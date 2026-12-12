@@ -1,0 +1,433 @@
+{
+  "15004de20c70c07f": {
+    "action": "변경",
+    "attachment_name": "(제2019-221호_2019.10.14)「요양급여의_적용기준_및_방법에_관한_세부사항」일부개정(최종).hwp",
+    "attachment_ordinal": 2,
+    "body": "혈관색전술 시 사용하는 Detachable coil은 허가사항 범위 내에서 다음의 경우에 요양급여를 인정함.\n\n- 다   음 -\n\n1. 급여대상 및 급여개수\n 가. 뇌동맥류\n  - 최대 직경 1.0mm당 1개 사용을 원칙으로 하되,\n  - 4.0mm 초과 8.0mm미만은 해당 직경당 인정개수에 2개를 추가하여 산정가능하며, \n  - 8.0mm 이상은 해당 직경당 인정개수에 4개를 추가하여 산정할 수 있음.\n  - 다만, 고난이도 병변*의 경우에는 인정개수 이외 8.0mm 미만은 2개, 8.0mm 이상은 4개를 추가하여 산정할 수 있음.\n 나. 경동맥해면동정맥루(Carotid Cavernous Fistula) 또는 동정맥루(Arteriovenous Fistula): 10개\n 다. 두개강내 또는 두개강외(경동맥과 추골동맥)의 모동맥 혈관폐색\n  - 혈관 단경(transverse diameter) 기준 1.0mm당 2개 사용을 원칙으로 함. \n 라. 선천성 관상동맥의 동정맥루: 10개\n\n※ 나.다.라의 경우 급여개수를 초과하여 사용 시에는 사례별로 인정함. \n\n* 고난이도 병변: 목이 넓거나(Dome to neck ratio 1.5이하 혹은 neck size 4mm이상) lobulation이 있는 경우",
+    "class_header": "Ⅲ. 치료재료 › 제5장 중재적 시술료",
+    "class_no": "보험급여",
+    "effective_date": "20191101",
+    "key": "mohw_benefit:aebc706a0beb11d804f2c1dc",
+    "notice_date": "20191014",
+    "notice_label": "고시",
+    "notice_number": "2019-221",
+    "page_path": "criteria/mohw-benefit-aebc706a0beb11d804f2c1dc.html",
+    "sequence": "2100000183598:15004de20c70c07f",
+    "series": "mohw_benefit",
+    "series_label": "보험급여",
+    "source_locator": {
+      "comparison": {
+        "cells": [
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "rows": [
+          9,
+          9
+        ],
+        "table": 8
+      },
+      "new": {
+        "cells": [
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "rows": [
+          9,
+          9
+        ],
+        "table": 8
+      },
+      "old": {
+        "cells": [
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "rows": [
+          9,
+          9
+        ],
+        "table": 8
+      }
+    },
+    "source_name": "(제2019-221호_2019.10.14)「요양급여의_적용기준_및_방법에_관한_세부사항」일부개정(최종).hwp",
+    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000183598",
+    "status": "in_force",
+    "title": "Detachable coil의 급여기준",
+    "valid_to": ""
+  },
+  "8732d8065f91e8cb": {
+    "action": "변경",
+    "attachment_name": "(2022-248호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.hwp",
+    "attachment_ordinal": 1,
+    "body": "약물치료에 불응하는 난치성 뇌전증 환자에게 사용하는 SEEG Electrode 및 Cable, Anchor, Guiding Stylet은 다음과 같은 경우에 요양급여를 인정함.\n\n- 다   음 -\n\n가. 급여대상\n자473가(1)(다) 뇌전증수술-진단을 위한 전극삽입 및 제거-전극삽입술-입체뇌파전극삽입 \n\n나. 급여개수\n상기 수술시 SEEG Electrode 및 Cable, Anchor는 실사용량으로 인정하며, Guiding Stylet은 수술 당 1회 인정함.\n단, Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없음.\n\n다. Cable 산정방법\n실구입가의 1/4 산정함.",
+    "class_header": "Ⅲ. 치료재료 › 제4장 처치 및 수술료 등",
+    "class_no": "보험급여",
+    "effective_date": "20221101",
+    "key": "mohw_benefit:86a46d2b60af8092bfc736dd",
+    "notice_date": "20221031",
+    "notice_label": "고시",
+    "notice_number": "2022-248",
+    "page_path": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html",
+    "sequence": "2100000215506:8732d8065f91e8cb",
+    "series": "mohw_benefit",
+    "series_label": "보험급여",
+    "source_locator": {
+      "comparison": {
+        "cells": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "rows": [
+          4,
+          4
+        ],
+        "table": 2
+      },
+      "new": {
+        "cells": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "rows": [
+          4,
+          4
+        ],
+        "table": 2
+      },
+      "old": {
+        "cells": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rows": [
+          4,
+          4
+        ],
+        "table": 2
+      }
+    },
+    "source_name": "(2022-248호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.hwp",
+    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000215506",
+    "status": "in_force",
+    "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
+    "valid_to": ""
+  },
+  "9b092549b9c0a395": {
+    "action": "변경",
+    "attachment_name": "(제2022-204호)_요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwp",
+    "attachment_ordinal": 1,
+    "body": "약물치료에 불응하는 난치성 뇌전증 환자에게 사용하는 SEEG Electrode 및 Cable, Anchor는 다음과 같은 경우에 요양급여를 인정함.\n\n- 다   음 -\n\n 가. 급여대상\n자473가(1)(다) 뇌전증수술-진단을 위한 전극삽입 및 제거-전극삽입술-입체뇌파전극삽입 \n\n 나. 급여개수\nCortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없으며 상기 수술시 실사용량으로 인정함. (단, Cable은 실구입가의 1/4 인정)",
+    "class_header": "Ⅲ. 치료재료 › 제4장 처치 및 수술료 등",
+    "class_no": "보험급여",
+    "effective_date": "20220901",
+    "key": "mohw_benefit:86a46d2b60af8092bfc736dd",
+    "notice_date": "20220830",
+    "notice_label": "고시",
+    "notice_number": "2022-204",
+    "page_path": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html",
+    "sequence": "2100000214140:9b092549b9c0a395",
+    "series": "mohw_benefit",
+    "series_label": "보험급여",
+    "source_locator": {
+      "comparison": {
+        "cells": [
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            15,
+            5
+          ]
+        ],
+        "rows": [
+          15,
+          15
+        ],
+        "table": 10
+      },
+      "new": {
+        "cells": [
+          [
+            15,
+            3
+          ],
+          [
+            15,
+            5
+          ]
+        ],
+        "rows": [
+          15,
+          15
+        ],
+        "table": 10
+      },
+      "old": {
+        "cells": [
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        "rows": [
+          15,
+          15
+        ],
+        "table": 10
+      }
+    },
+    "source_name": "(제2022-204호)_요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwp",
+    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000214140",
+    "status": "in_force",
+    "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
+    "valid_to": "20221101"
+  },
+  "c4f39aa09c4dae7c": {
+    "action": "변경",
+    "attachment_name": "(제2023-121호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(7월 시행).hwp",
+    "attachment_ordinal": 3,
+    "body": "티눈제거술은 국민건강보험 요양급여의 기준에 관한 규칙[별표2]비급여대상 제1호 나목에 의거 비급여 대상이나 손ㆍ발에 실시한 티눈제거술은 요양급여로 인정하며 수가 산정방법은 다음과 같이 함.\n\n- 다   음 -\n 가. 급여대상 \n   1) 손(2부위): ①다섯 손가락, \n      ②손등과 손바닥\n   2) 발(2부위): ①다섯 발가락, \n      ②발등과 발바닥\n\n 나. 산정방법\n   손·발 각 부위별로 산정하며, 각각의 동일 부위내에서 2개 이상을 제거하는 경우 치료방법에 상관없이 제1의 것은 소정점수의 100%, 제2의 것부터는 50%를 산정하되 최대 200%까지 산정함.",
+    "class_header": "I. 행위 › 제9장 처치 및 수술료 등",
+    "class_no": "보험급여",
+    "effective_date": "20230701",
+    "key": "mohw_benefit:ff0a7fc98e0d73713add247a",
+    "notice_date": "20230630",
+    "notice_label": "고시",
+    "notice_number": "2023-121",
+    "page_path": "criteria/mohw-benefit-ff0a7fc98e0d73713add247a.html",
+    "sequence": "2100000226308:c4f39aa09c4dae7c",
+    "series": "mohw_benefit",
+    "series_label": "보험급여",
+    "source_locator": {
+      "comparison": {
+        "cells": [
+          [
+            23,
+            0
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            23,
+            4
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            23,
+            7
+          ]
+        ],
+        "rows": [
+          23,
+          23
+        ],
+        "table": 9
+      },
+      "new": {
+        "cells": [
+          [
+            23,
+            4
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            23,
+            7
+          ]
+        ],
+        "rows": [
+          23,
+          23
+        ],
+        "table": 9
+      },
+      "old": {
+        "cells": [
+          [
+            23,
+            0
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            23,
+            2
+          ]
+        ],
+        "rows": [
+          23,
+          23
+        ],
+        "table": 9
+      }
+    },
+    "source_name": "(제2023-121호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(7월 시행).hwp",
+    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000226308",
+    "status": "in_force",
+    "title": "자14-1 티눈제거술의 급여기준",
+    "valid_to": ""
+  },
+  "cc6b80bb09bea8ed": {
+    "action": "변경",
+    "attachment_name": "(2019-131호_2019.6.27)「요양급여의_적용기준_및_방법에_관한_세부사항」일부개정.hwp",
+    "attachment_ordinal": 2,
+    "body": "혈관색전술 시 사용하는 Detachable Coil은 허가사항 범위 내에서 다음의 경우에 요양급여를 인정함.\n\n- 다   음 -\n\n1. 급여대상 및 급여개수\n 가. 뇌동맥류\n  - 최대 직경 1.0mm당 1개 사용을 원칙으로 하되,\n  - 4.0mm 초과 8.0mm미만은 해당 직경당 인정개수 2개를 추가하여 산정가능하며, \n  - 8.0mm 이상은 해당 직경당 인정개수에 4개를 추가하여 산정할 수 있음.\n  - 다만, 고난이도 병변*의 경우에는 인정개수 이외 8.0mm 미만은 2개, 8.0mm 이상은 4개를 추가하여 산정할 수 있음.\n 나. 경동맥해면동정맥루(Carotid Cavernous Fistula) 또는 동정맥루(Arteriovenous Fistula): 10개\n 다. 두개강내 또는 두개강외(경동맥과 추골동맥)의 모동맥 혈관폐색\n  - 혈관 단경(transverse diameter) 기준 1.0mm당 2개 사용을 원칙으로 함. \n 라. 선천성 관상동맥의 동정맥루: 10개\n\n※ 나.다.라의 경우 급여개수를 초과하여 사용 시에는 사례별로 인정함. \n\n* 고난이도 병변: 목이 넓거나(Dome to neck ratio 1.5이하 혹은 neck size 4mm이상) lobulation이 있는 경우",
+    "class_header": "Ⅰ. 행위",
+    "class_no": "보험급여",
+    "effective_date": "20190801",
+    "key": "mohw_benefit:581fa3f5d53ade2d68e7b0a5",
+    "notice_date": "20190627",
+    "notice_label": "고시",
+    "notice_number": "2019-131",
+    "page_path": "criteria/mohw-benefit-581fa3f5d53ade2d68e7b0a5.html",
+    "sequence": "2100000180620:cc6b80bb09bea8ed",
+    "series": "mohw_benefit",
+    "series_label": "보험급여",
+    "source_locator": {
+      "comparison": {
+        "cells": [
+          [
+            23,
+            0
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            23,
+            5
+          ]
+        ],
+        "rows": [
+          23,
+          23
+        ],
+        "table": 4
+      },
+      "new": {
+        "cells": [
+          [
+            23,
+            3
+          ],
+          [
+            23,
+            5
+          ]
+        ],
+        "rows": [
+          23,
+          23
+        ],
+        "table": 4
+      },
+      "old": {
+        "cells": [
+          [
+            23,
+            0
+          ],
+          [
+            23,
+            2
+          ]
+        ],
+        "rows": [
+          23,
+          23
+        ],
+        "table": 4
+      }
+    },
+    "source_name": "(2019-131호_2019.6.27)「요양급여의_적용기준_및_방법에_관한_세부사항」일부개정.hwp",
+    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000180620",
+    "status": "in_force",
+    "title": "Detachable coil의 급여기준",
+    "valid_to": "20191101"
+  }
+}

@@ -1233,3 +1233,65 @@ def test_catch_up_collection_runs_only_when_today_has_no_successful_collection(t
     assert _decide_catch_up(tmp_path / "done", "23 14 * * 1-6", today) == "run=false"
     assert _decide_catch_up(tmp_path / "missed", "23 14 * * 1-6", "20000101") == "run=true"
     assert _decide_catch_up(tmp_path / "regular", "23 12 * * 1-5", today) == "run=true"
+
+def test_audit_checks_compressed_stage4b_payload(tmp_path, benefit_candidate, monkeypatch, capsys):
+    import gzip
+
+    from drug_criteria.contracts.stage4b import compact, digest
+    from drug_criteria.storage.material_observation import promote
+
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    directory = tmp_path / "data" / "stage4b"
+    pairs = [["B0000001", "품목"]]
+    promote(directory, "20261211", pairs, [["material", 1, 1, 1, "B0000001", "B0000001", digest(compact(pairs))]])
+    marker = "stage4b-fixture-secret"
+    (directory / "sample.json.gz").write_bytes(gzip.compress(marker.encode()))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("LAW_OC", marker)
+    audit = _step("build", AUDIT)["run"].splitlines()[1:-1]
+    with pytest.raises(SystemExit) as error:
+        exec(compile("\n".join(audit), "workflow_audit", "exec"), {})
+    assert error.value.code == 1
+    output = capsys.readouterr().out
+    assert "sample.json.gz" in output
+    assert marker not in output
+
+
+def test_stage4b_candidate_reuse_replacement_and_withdrawal(tmp_path, benefit_candidate, monkeypatch):
+    from drug_criteria.contracts.stage4b import compact, digest
+    from drug_criteria.storage.material_observation import CURRENT, promote
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "data" / "criteria.db").write_bytes(b"fixture")
+    monkeypatch.setenv("PREPARE_CANDIDATE", "true")
+    monkeypatch.delenv("QA_REVIEW_PATH", raising=False)
+    source = "\n".join(_step("build", AUDIT)["run"].splitlines()[1:-1])
+    audit = compile(source, "workflow_audit", "exec")
+    root = Path("data/stage4b")
+
+    def edition(day, code):
+        rows = [[code, "품목"]]
+        return promote(root, day, rows, [["material", 1, 1, 1, code, code, digest(compact(rows))]])
+
+    def paths(path):
+        return set(Path(name) for name in path.read_text().split("\0") if name)
+
+    first = edition("20261211", "B0000001")
+    prior = {root / CURRENT, root / first["projection"]["name"], *root.glob("material-observation-*.json")}
+    prior_listing = b"".join(os.fsencode(path) + b"\0" for path in sorted(prior))
+    monkeypatch.setattr(subprocess, "check_output", lambda args: prior_listing if str(root) in args else b"")
+
+    same = edition("20261212", "B0000001")
+    exec(audit, {})
+    candidate = Path("candidate")
+    published = {path for path in paths(candidate / "canonical-paths") if path.is_relative_to(root)}
+    assert same["projection"] == first["projection"]
+    assert len(published) == 4 and prior <= published
+    assert not paths(candidate / "canonical-withdrawals")
+    candidate.rename("candidate-reuse")
+
+    new = edition("20261213", "B0000002")
+    exec(audit, {})
+    published = {path for path in paths(candidate / "canonical-paths") if path.is_relative_to(root)}
+    assert len(published) == 3 and root / new["projection"]["name"] in published
+    assert paths(candidate / "canonical-withdrawals") == prior - {root / CURRENT}

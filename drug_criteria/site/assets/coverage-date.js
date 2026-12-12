@@ -11,6 +11,7 @@ const CoverageDate=(()=>{
     return kst.toISOString().slice(0,10).replaceAll('-','');
   }
   const iso=value=>value.replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
+  const currentNoticeLine=checked=>`법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(${iso(checked)} 확인).`;
   function state(member,value){
     if(!valid(value))return '';
     const start=member.valid_from,end=member.valid_to;
@@ -109,7 +110,7 @@ const CoverageDate=(()=>{
     const unchecked=document.getElementById('care-date-unchecked');
     const originalHrefs=new WeakMap(),listeners=[];
     function carry(anchor){
-      if(!anchor)return;
+      if(!anchor||anchor.hasAttribute('data-pinned-care-date'))return;
       const raw=originalHrefs.get(anchor)??anchor.getAttribute('href');
       if(!raw||raw.startsWith('#')||anchor.hasAttribute('download'))return;
       const url=new URL(raw,location.href);
@@ -136,32 +137,33 @@ const CoverageDate=(()=>{
       element.hidden=!text;
       element.dataset.active=String(text==='시행 중');
       paintNotice(element,current());
-      paintCurrent(element,text==='시행 중'||last?.state==='시행 중');
+      paintCurrent(element,(text==='시행 중'||last?.state==='시행 중')&&!unverified,last?.date||checked);
     }
-    function paintCurrent(element,running){
+    function paintCurrent(element,running,checked){
       const note=element.closest?.('[data-current-scope]')?.querySelector?.('[data-notice-current]');
       if(!note)return;
-      const show=running&&!element.dataset.end&&Boolean(element.dataset.checked);
+      const show=running&&!element.dataset.end&&Boolean(checked);
       note.hidden=!show;
       note.dataset.eligible=show?'true':'';
-      note.dataset.checked=show?element.dataset.checked:'';
-      note.dataset.dated=show&&!String(element.textContent||'').includes(iso(element.dataset.checked))?'true':'';
+      note.dataset.checked=show?checked:'';
       note.textContent=show?' · 기준 그대로':'';
-      if(!currentQueued){currentQueued=true;Promise.resolve().then(placeCurrentLead);}
+      refreshCurrentLead();
     }
     let currentQueued=false;
+    function refreshCurrentLead(){
+      if(!currentQueued){currentQueued=true;Promise.resolve().then(placeCurrentLead);}
+    }
     function placeCurrentLead(){
       currentQueued=false;
       const notes=[...(document.querySelectorAll?.('[data-notice-current]')||[])].filter(note=>note.dataset.eligible==='true');
       let lead=document.getElementById?.('notice-current-lead');
       if(!notes.length){if(lead)lead.hidden=true;return;}
       if(!lead){lead=document.createElement('p');lead.id='notice-current-lead';lead.className='meta notice-current-lead';}
-      const checked=notes.map(note=>note.dataset.checked).sort()[0];
-      const dated=notes[0].dataset.dated==='true';
-      lead.textContent=`아래 기준의 고시가 법제처에 '현행이 아닙니다'로 나와도, 기준은 ${dated?`${iso(checked)} 확인까지 `:''}바뀌지 않았습니다.`;
+      const checked=notes[0].dataset.checked;
+      lead.textContent=currentNoticeLine(checked);
       const scope=notes[0].closest('[data-current-scope]');
-      const anchor=scope.closest('ul,ol')||scope.closest('article')||scope;
-      if(anchor.previousElementSibling!==lead)anchor.before(lead);
+      if(scope.tagName==='LI'){if(scope.firstElementChild!==lead)scope.prepend(lead);}
+      else if(scope.previousElementSibling!==lead)scope.before(lead);
       lead.hidden=false;
     }
     function refreshLinks(){
@@ -270,10 +272,15 @@ const CoverageDate=(()=>{
     document.addEventListener('click',onLink,true);
     document.addEventListener('auxclick',onLink,true);
     paint();
-    return {paintState,refreshLinks,carry,current,inForceOnly:()=>Boolean(inForceOnly?.checked),
+    return {paintState,refreshLinks,refreshCurrentLead,carry,current,inForceOnly:()=>Boolean(inForceOnly?.checked),
+      select:value=>{
+        if(!input||!valid(value))return;
+        input.value=iso(value);
+        input.dispatchEvent(new Event('change'));
+      },
       onChange:listener=>{listeners.push(listener);listener(current())}};
   }
-  return {valid,today,iso,state,proven,label,noticeMember,noticeAt,memberKey,forRecord,init};
+  return {currentNoticeLine,valid,today,iso,state,proven,label,noticeMember,noticeAt,memberKey,forRecord,init};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=CoverageDate;
 const coverageDate=typeof document==='undefined'?null:CoverageDate.init();

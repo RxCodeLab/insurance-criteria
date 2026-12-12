@@ -26,6 +26,7 @@ from drug_criteria.site.home import render_index_page
 from drug_criteria.site.inputs import SiteInputs
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, last_success_label, latest_notice_date, latest_notice_label
 from drug_criteria.site.presentation.tables import browser_entry_fields
+from drug_criteria.site.stage4b import stage4b_output
 from drug_criteria.site.targets import target_pages
 from drug_criteria.site.urls import SITE_URL, crawler_files, page_redirects, page_slugs
 
@@ -33,7 +34,7 @@ from drug_criteria.site.urls import SITE_URL, crawler_files, page_redirects, pag
 LOOKUP_PATH = "search-lookup.json"
 
 
-def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepared=None):
+def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepared=None, report_size=False):
     criteria_documents = [*inputs.documents, *inputs.hira_documents]
     mfds_rows, mfds_build = project_mfds(inputs.mfds_items, lambda path, content: emit(f"mfds/{path}", content))
 
@@ -137,17 +138,28 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                                       [(SITE_URL + entry["path"], entry["lastmod"]) for entry in catalog] +
                                       [(SITE_URL + path, latest_notice) for path in target_entries]):
         emit(path, content.encode())
-    if coverage is not None:
-        emit("coverage/index.html", coverage_page(coverage).encode())
+    shared = [inputs.coverage, coverage_page(coverage).encode()] if coverage is not None else []
+    if shared:
+        emit("coverage/index.html", shared[1])
+    stage4b_digest, stage4b_assets = (
+        stage4b_output(inputs.stage4b, coverage, inputs.relations, inputs.last_success_date, emit)
+        if inputs.stage4b is not None else ("", None)
+    )
     if books is None:
         home = render_index_page(catalog, footer, inputs.documents, latest_notice, mfds_build,
                                  series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
                                  coverage=coverage, coverage_bytes=inputs.coverage, target_digest=target_digest,
+                                 stage4b_digest=stage4b_digest,
                                  collected=inputs.last_success_date, newest_notices=inputs.newest_notices)
-        emit("index.html", (home + "\n").encode())
+        home = (home + "\n").encode()
     else:
-        emit("index.html", approved_home(inputs, books, mfds_build, lookup_bytes=lookup_bytes, product_digest=product_digest,
-                                         target_digest=target_digest))
+        home = approved_home(inputs, books, mfds_build, lookup_bytes=lookup_bytes, product_digest=product_digest,
+                             target_digest=target_digest, stage4b_digest=stage4b_digest)
+    if stage4b_assets is not None:
+        stage4b_assets.check_home(home, *shared)
+        if report_size:
+            stage4b_assets.report(len(home), *(len(content) for content in shared))
+    emit("index.html", home)
     return (len(index), len(mfds_rows), len(catalog), len(names)), drug_groups, catalog
 
 
@@ -191,7 +203,10 @@ def build_output(public: Path, inputs: SiteInputs, *, lookup=None, prepared=None
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
 
-    counts, _, _ = project_output(inputs, write, lookup=lookup, prepared=prepared)
+    counts, _, _ = project_output(inputs, write, lookup=lookup, prepared=prepared, report_size=inputs.stage4b is not None)
+    if inputs.stage4b is not None:
+        sizes = [path.stat().st_size for path in public.rglob("*") if path.is_file()]
+        print(f"사이트 전체 {sum(sizes):,} B / {len(sizes):,}개")
     return counts
 
 
@@ -215,7 +230,8 @@ def approved_book_pages(books: dict, inputs: SiteInputs, members: dict | None = 
 
 
 def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
-                  lookup_bytes: bytes | None = None, product_digest: str = "", target_digest: str = "") -> bytes:
+                  lookup_bytes: bytes | None = None, product_digest: str = "", target_digest: str = "",
+                  stage4b_digest: str = "") -> bytes:
     drug_documents = [*inputs.documents, *inputs.hira_documents]
     newest = {}
     for document in drug_documents:
@@ -248,6 +264,6 @@ def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
     home = render_index_page(catalog, footer, inputs.documents, latest_notice_date(inputs.documents), mfds_build,
                              series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
                              coverage=json.loads(inputs.coverage), coverage_bytes=inputs.coverage,
-                             target_digest=target_digest, collected=inputs.last_success_date,
+                             target_digest=target_digest, stage4b_digest=stage4b_digest, collected=inputs.last_success_date,
                              newest_notices=inputs.newest_notices)
     return (home + "\n").encode()

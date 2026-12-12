@@ -69,8 +69,8 @@ function paged(section,count,limit,drawOne,moreLabel,list=section,onProgress){
   section.append(more);
   draw();
 }
-const SECTION_ORDER=['sec-targets','sec-criteria','sec-hira-products','sec-hira-other','sec-mfds','sec-docs'];
-const PRODUCT_LEAD_ORDER=['sec-targets','sec-hira-products','sec-hira-other','sec-criteria','sec-mfds','sec-docs'];
+const SECTION_ORDER=['sec-targets','sec-criteria','sec-stage4b-material','sec-stage4b-procedure','sec-stage4b-special','sec-hira-products','sec-hira-other','sec-mfds','sec-docs','sec-stage4b-alternates'];
+const PRODUCT_LEAD_ORDER=['sec-targets','sec-hira-products','sec-hira-other','sec-criteria','sec-stage4b-material','sec-stage4b-procedure','sec-stage4b-special','sec-mfds','sec-docs','sec-stage4b-alternates'];
 function orderSections(){
   const order=view?.productsLead?PRODUCT_LEAD_ORDER:SECTION_ORDER;
   const rank=node=>{const index=order.indexOf(node.id);return index<0?order.length:index};

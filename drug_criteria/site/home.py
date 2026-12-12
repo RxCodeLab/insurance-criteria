@@ -6,6 +6,7 @@ from hashlib import sha256
 from html import escape as html_escape
 
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, SOURCE_CREDIT, SOURCE_PAGE
+from drug_criteria.contracts.stage4b import MANIFEST_PATH
 from drug_criteria.search.drug_targets import TARGET_INDEX
 from drug_criteria.contracts.criteria_constants import ACTION_LABELS, FORM_SUFFIX, ROLE_ORDER
 from drug_criteria.contracts.site_series import SERIES_LABELS
@@ -25,7 +26,7 @@ __BASE_CSS__
 __SEARCH_CSS__
 </style>__COVERAGE_STYLE__</head><body>
 <h1>__MAIN_TITLE__</h1>
-<div class="bar"><div class="bar-input" role="search" aria-label="급여기준 검색"><input id="q" type="search" autocomplete="off" placeholder="__PLACEHOLDER__" aria-label="검색어" aria-describedby="search-scope query-help" enterkeyhint="search"></div>__SCOPE__<p id="query-help">검색어의 시행일 형식 <span>YYYY-MM-DD</span></p>__DATE_CONTROL__<nav class="result-navigation" aria-label="검색 결과 바로가기"><p id="result-counts" role="status"></p></nav></div>
+<div class="bar"><div class="bar-input" role="search" aria-label="급여기준 검색"><input id="q" type="search" autocomplete="off" placeholder="__PLACEHOLDER__" aria-label="검색어" aria-describedby="search-scope query-help" enterkeyhint="search"></div>__SCOPE__<p id="query-help">검색어의 시행일 형식 <span>YYYY-MM-DD</span>__STAGE4B_QUERY_HELP__</p>__DATE_CONTROL__<nav class="result-navigation" aria-label="검색 결과 바로가기"><p id="result-counts" role="status"></p></nav></div>
 __INTRO__
 <div id="search-recovery" aria-live="polite"></div>
 <main><div id="status" class="meta" aria-live="polite"><p>급여기준 검색 자료를 불러오는 중…</p></div>
@@ -145,7 +146,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
                       latest_notice: str = "", mfds_build: str = "", *, product_suffixes: tuple[str, ...] = PRODUCT_STRIPPED,
                       lookup_bytes: bytes | None = None, series_notes: dict[str, dict] | None = None,
                       coverage: dict | None = None, coverage_bytes: bytes | None = None, product_digest: str = "",
-                      target_digest: str = "", collected: str = "", newest_notices: dict | None = None) -> str:
+                      target_digest: str = "", stage4b_digest: str = "", collected: str = "", newest_notices: dict | None = None) -> str:
     notes = series_notes or {}
     role_ranks = {role: rank for rank, role in enumerate(ROLE_ORDER)}
     head = index_head(latest_notice)
@@ -161,6 +162,8 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         head += f'\n<meta name="search-lookup" content="search-lookup.json" data-sha256="{digest}">'
     if product_digest:
         head += f'\n<meta name="search-products" content="{PRODUCT_INDEX_FILE}" data-sha256="{product_digest}">'
+    if stage4b_digest:
+        head += f'\n<meta name="search-stage4b" content="{MANIFEST_PATH}" data-sha256="{stage4b_digest}">'
     if target_digest:
         head += f'\n<meta name="search-targets" content="{TARGET_INDEX}" data-sha256="{target_digest}">'
     if newest_notices:
@@ -170,6 +173,9 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         .replace("__SCOPE__", scope)
         .replace("__HIRA_PRODUCT_SOURCE__", (f'<p class="meta">약가기준 출처 <a href="{SOURCE_PAGE}">'
                                              f'{SOURCE_CREDIT}</a></p>') if product_digest else "")
+        .replace("__STAGE4B_QUERY_HELP__", (' · 치료재료·행위 코드, 산정특례 V코드 · '
+                                             '<a href="targets/material.html?mode=all" data-coverage-link>치료재료 품명 찾기</a>')
+                 if stage4b_digest else "")
         .replace("__DATE_CONTROL__", date_control(search=True, collected=collected) if coverage is not None else "")
         .replace("__COVERAGE_STYLE__", coverage_style() if coverage is not None else "")
         .replace("__COVERAGE_SCRIPT__", date_script() if coverage is not None else "")

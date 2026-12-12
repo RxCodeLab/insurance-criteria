@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 from drug_criteria.verify.site_links import TARGETS_PREFIX, bare_regimen_rows, check_links, is_html
+from drug_criteria.verify.stage4b_links import check_stage4b_links
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -32,6 +33,12 @@ def main(argv: list[str] | None = None) -> None:
         for path, count in sorted(bare.items()):
             print(f"[오류] 제목이 \"항암요법\"뿐인 요법 행 {count}개: {path}", file=sys.stderr)
         raise SystemExit(f"요법 이름 없는 관계 행 {sum(bare.values())}개 (페이지 {len(bare)}개)")
+    try:
+        routes = check_stage4b_links(root, files)
+    except (OSError, ValueError, LookupError, TypeError) as error:
+        raise SystemExit(f"[오류] {error}") from None
+    if routes:
+        print(f"치료재료·행위 대상 색인의 경로와 출처 {routes:,}건을 확인했습니다")
     print(f"targets/ 페이지 {report.pages}개의 내부 링크 {report.links}개를 확인했습니다 (요법 이름 없는 행 0개)")
 
 

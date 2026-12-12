@@ -1,0 +1,24 @@
+.stage4b-page main { max-width: 60rem; margin: 0 auto; padding: 1rem; overflow-wrap: anywhere; }
+.stage4b-page nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.stage4b-section { border-top: 1px solid var(--control-line); padding: 1rem 0; }
+.stage4b-section h2 { margin: 0 0 .65rem; }
+.stage4b-section article { padding: .35rem 0; }
+.stage4b-section details { margin: .5rem 0; }
+.stage4b-section summary { cursor: pointer; }
+.stage4b-section form { display: grid; grid-template-columns: max-content minmax(0, 24rem); gap: .5rem .65rem; align-items: center; }
+.stage4b-section input, .stage4b-section select, .stage4b-section button { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--control-line); border-radius: .35rem; padding: .4rem .55rem; }
+.stage4b-section button { cursor: pointer; justify-self: start; }
+.stage4b-section form button { grid-column: 2; }
+.stage4b-list { padding-left: 1.25rem; }
+.stage4b-list li { padding: .35rem 0; }
+.stage4b-list .meta { display: block; }
+.stage4b-state { font-weight: 600; }
+.stage4b-field { margin: .35rem 0; }
+@media (max-width: 36rem) {
+  .stage4b-section form { grid-template-columns: 1fr; }
+  .stage4b-section form button { grid-column: 1; }
+}
+
+.stage4b-token{white-space:nowrap}
+.stage4b-section [role="status"]{overflow-wrap:normal;word-break:keep-all}
+.stage4b-list li:focus{outline:2px solid var(--link);outline-offset:3px}

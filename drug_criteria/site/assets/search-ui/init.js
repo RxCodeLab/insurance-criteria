@@ -20,14 +20,20 @@ const updateFilters=filterHost?createFilters(filterHost):null;
 const initialQuery=new URLSearchParams(location.search).get('q');
 if(initialQuery!==null)q.value=initialQuery;
 let committedQuery=q.value,composing=false;
+function commitInput(){
+  const parsed=stage4bSite&&Stage4b.input(q.value,coverageDates?.current());
+  committedQuery=parsed?.query??q.value;
+  if(parsed?.inline){q.value=committedQuery;coverageDates?.select(parsed.day)}
+  syncUrl();
+}
 const mfdsFiles=new Map();
 const productQueries=new Map();
+if(initialQuery!==null&&stage4bSite&&Stage4b.input(q.value,coverageDates?.current()).inline)commitInput();
 if(queryTerms().length)render();
 else if(initialQuery!==null)syncUrl();
 coverageDates?.onChange?.(()=>{if(view)updateCriteria()});
 loadCriteria().then(ensureDocuments);
 if(coveragePin)loadCoverage();
-const commitInput=()=>{committedQuery=q.value;syncUrl()};
 const handleInput=()=>{commitInput();scheduleRender()};
 q.addEventListener('compositionstart',()=>{composing=true;clearTimeout(renderTimer)});
 q.addEventListener('compositionend',()=>{composing=false;handleInput()});

@@ -10,6 +10,9 @@ on:
       - "*.py"
       - drug_criteria/**
       - data/coverage/*.json
+      - data/stage4b/**
+      - data/ledgers/selective_benefit_43592.json
+      - data/ledgers/copay_exception_36368.json
       - data/qa_publication.json
       - requirements.txt
       - requirements-semantic.txt
@@ -358,6 +361,11 @@ jobs:
           except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
               raise SystemExit("::error::약가기준 수집 자료와 매니페스트를 확인하세요.") from None
           PY
+      - name: Refresh treatment material observation
+        if: github.event_name != 'push'
+        env:
+          HIRA_DATA_GO_KEY: ${{ secrets.HIRA_DATA_GO_KEY }}
+        run: python -m drug_criteria.cli.fetch_material_observation
       - name: Normalize benefit and HIRA series
         run: |
           python -m drug_criteria.cli.parse_benefit
@@ -442,6 +450,8 @@ jobs:
           LAW_OC: ${{ secrets.LAW_OC }}
           DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
           HIRA_DATA_GO_KEY: ${{ secrets.HIRA_DATA_GO_KEY }}
+          HIRA_CACHE_KEY: ${{ secrets.HIRA_CACHE_KEY }}
+          KOREAN_LAW_MCP_KEY: ${{ secrets.KOREAN_LAW_MCP_KEY }}
         run: |
           python - <<'PY'
           import gzip
@@ -455,7 +465,10 @@ jobs:
           from drug_criteria.sources.law.benefit import benefit_publication_paths, benefit_withdrawal_paths
           from drug_criteria.contracts.hira_products import PRODUCTS_FILE, PROVENANCE_FILE
           from drug_criteria.storage.hira_products import product_snapshot_path
-          secrets = [value for name in ("LAW_OC", "DATA_GO_KEY", "HIRA_DATA_GO_KEY") if (value := os.environ.get(name))]
+          from drug_criteria.storage.material_observation import material_edition_paths
+          from drug_criteria.storage.stage4b import stage4b_source_paths
+          secret_names = ("LAW_OC", "DATA_GO_KEY", "HIRA_DATA_GO_KEY", "HIRA_CACHE_KEY", "KOREAN_LAW_MCP_KEY")
+          secrets = [value for name in secret_names if (value := os.environ.get(name))]
           secrets.extend(urllib.parse.unquote(value) for value in list(secrets))
           forms = {form for value in secrets for form in (value, urllib.parse.quote(value, safe=""), urllib.parse.quote_plus(value))}
           encoded = [form.encode("utf-8") for form in forms]
@@ -475,7 +488,7 @@ jobs:
           audit_roots.extend(Path("data/items").glob("*"))
           audit_roots.extend(Path("data/ledgers").glob("hira_onc_notices.json"))
           audit_roots.extend(Path("data/normalized_benefit").glob("*.json"))
-          git_roots = ["data/normalized"]
+          git_roots = ["data/normalized", "data/stage4b"]
           if Path("data/mfds/items").is_dir():
               git_roots.append("data/mfds")
           git_paths = subprocess.check_output(
@@ -514,7 +527,19 @@ jobs:
               withdrawals = sorted(set(withdrawals) | {
                   path for name in prior_blobs.split(b"\0") if name and (path := Path(os.fsdecode(name))) != product_snapshot
               })
-          tracked.update(benefit_paths)
+          material_root = Path("data/stage4b")
+          material_paths = material_edition_paths(material_root) if material_root.exists() else set()
+          material_candidates = set(material_root.glob("material-observation-*.json")) | set(
+              material_root.glob("material-code-name-*.json.gz"))
+          material_withdrawals = material_candidates - material_paths
+          previous = subprocess.check_output(["git", "ls-files", "-z", "--cached", "--", str(material_root)])
+          withdrawals = sorted(set(withdrawals) | {Path(os.fsdecode(item)) for item in previous.split(b"\0") if item}
+                               & material_withdrawals)
+          stage4b_inputs = stage4b_source_paths(material_root)
+          stage4b_seen = {path for path in tracked if path.is_relative_to(material_root)}
+          audit_roots.extend(material_candidates | material_paths | stage4b_seen)
+          tracked.difference_update(stage4b_seen)
+          tracked.update(material_paths | stage4b_inputs | benefit_paths)
           for path in raw_paths:
               if path.is_dir() and not path.is_symlink():
                   tracked.update(path.rglob("*"))
@@ -531,7 +556,7 @@ jobs:
           pages_paths = {
               path for path in pages_root.rglob("*") if not any(part.startswith(".") for part in path.parts)
           }
-          if any(path.is_symlink() for path in (*canonical, *withdrawals, *pages_paths)):
+          if any(path.is_symlink() for path in (*canonical, *withdrawals, *pages_paths, *audit_roots)):
               sys.exit(link_error)
           paths = sorted(set(canonical) | set(withdrawals) | {path for path in audit_roots if path.is_file()}
                          | pages_paths)
@@ -543,13 +568,17 @@ jobs:
               if not overlap or not path.is_file():
                   return False
               tail = b""
-              source_file = gzip.open(path, "rb") if path == product_snapshot and path.suffix == ".gz" else path.open("rb")
-              with source_file as source:
-                  while chunk := source.read(1024 * 1024):
-                      window = tail + chunk
-                      if any(form in window for form in encoded):
-                          return True
-                      tail = window[-overlap:]
+              readers = [path.open]
+              if path.suffix == ".gz" and (path == product_snapshot or path.is_relative_to(material_root)):
+                  readers.append(lambda mode: gzip.open(path, mode))
+              for reader in readers:
+                  tail = b""
+                  with reader("rb") as source:
+                      while chunk := source.read(1024 * 1024):
+                          window = tail + chunk
+                          if any(form in window for form in encoded):
+                              return True
+                          tail = window[-overlap:]
               return False
           try:
               leaked = [path for path in paths if contains_secret(path)]

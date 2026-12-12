@@ -32,9 +32,8 @@ function updateRows(container,rows,entries){
     rows.delete(key);
   }
   entries.forEach(([key,create],index)=>{
-    if(rows.has(key))return;
-    const node=create();
-    container.insertBefore(node,container.children[index]||null);
+    const node=rows.get(key)||create();
+    if(container.children[index]!==node)container.insertBefore(node,container.children[index]||null);
     rows.set(key,node);
   });
 }
@@ -90,6 +89,10 @@ function sourceFailures(){
   if(data.criteria.state==='failed')failures.push({id:'criteria',label:'급여기준',
     message:'급여기준을 불러오지 못했습니다',retry:loadCriteria});
   const current=view;
+  if(current?.stage4bState==='failed')failures.push({id:'stage4b',label:'치료재료·행위·산정특례',
+    message:'치료재료·행위·산정특례 자료를 불러오지 못했습니다.',retry:()=>{
+      current.stage4b=null;showStage4b(current);
+    }});
   if(['failed','stale'].includes(current?.products.state))failures.push({id:'mfds',label:'식약처 허가 품목',
     message:'식약처 허가 품목을 불러오지 못했습니다.'+(current.products.state==='stale'
       ?' 사이트가 갱신되었습니다. 계속 실패하면 새로고침해 주세요.':''),
@@ -109,6 +112,7 @@ function stateNotes(empty,localFailures){
   const message=(key,text)=>notes.push([key,()=>el('p',text)]);
   if(data.criteria.state==='loading')message('criteria-loading','급여기준 검색 자료를 불러오는 중…');
   if(data.coverage.state==='loading')message('coverage-loading','수록 범위 자료를 불러오는 중…');
+  if(view?.stage4bState==='pending')message('stage4b-loading','치료재료·행위·산정특례 자료를 불러오는 중…');
   if(view&&PRODUCT_NOTES[view.products.state])message(`products:${view.products.state}`,PRODUCT_NOTES[view.products.state]);
   if(view&&data.documents.state==='idle')message('documents-idle','관련 문서 검색 자료를 기다리는 중…');
   if(view&&data.documents.state==='loading')message('documents-loading','관련 문서 검색 자료를 불러오는 중…');
@@ -123,6 +127,9 @@ function stateNotes(empty,localFailures){
       }]);
     }else message(`failed:${failure.id}`,failure.message);
   }
+  if(view?.stage4bState==='failed')notes.push(['stage4b-recovery',()=>{
+    const note=el('p');note.append(jump('치료재료·행위·산정특례 복구로 이동','recovery-stage4b'));return note;
+  }]);
   if(empty)notes.push([`empty:${view.query}:${data.coverage.state}:${JSON.stringify(activeFilters)}`,()=>{
     const empty=el('section',undefined,'empty'),edit=el('button','검색어 수정','retry');
     edit.type='button';edit.addEventListener('click',()=>{q.focus();q.select()});
@@ -174,18 +181,20 @@ function render(){
   const productState=products.length?'loading':terms.some(term=>Array.from(term).length<2)?'short':'none';
   const effective=effectiveSearchTerms(terms);
   view={query:terms.join(' '),criteria:filteredCriteria(terms),
-        products:{state:productState},documentTerms:effective.join(' '),documents:matching(data.documents.rows,effective)};
+        products:{state:productState},stage4bState:stage4bSite&&CoverageDate.valid(coverageDates?.current())?'pending':'idle',documentTerms:effective.join(' '),documents:matching(data.documents.rows,effective)};
   if(view.criteria.length)root.append(criteriaNode(view.criteria));
   view.documentsSection=documentsNode(view.documents,effective);
   if(view.documentsSection)root.append(view.documentsSection);
   if(products.length)showProducts(view,products);
   else renderStatus();
   showTargets(view);
+  showStage4b(view);
   ensureDocuments();
   if(data.lookup.state==='idle')loadLookup();
   if(data.hiraProducts.state==='idle')loadHiraProducts();
 }
 function renderStatus(){
+  coverageDates?.refreshCurrentLead?.();
   updateFilters?.();
   placeHiraProducts();
   const showProductsSection=matchesFilters(productFacets);
@@ -213,7 +222,9 @@ function renderStatus(){
     if(heading.textContent!==label)heading.textContent=label;
   }
   const similar=view.criteria.filter(items=>items.tier==='semantic'),direct=view.criteria.filter(items=>items.tier!=='semantic');
-  const documentsOnly=complete&&!provisional&&documentCount>0&&!view.criteria.length&&!productCount&&!hiraCount;
+  const stageMatches=view.stage4bCounts||[];
+  const stageSettled=!view.stage4bState||['idle','ready'].includes(view.stage4bState);
+  const documentsOnly=stageSettled&&!stageMatches.length&&complete&&!provisional&&documentCount>0&&!view.criteria.length&&!productCount&&!hiraCount;
   const count=(n,label,unit,id,destinationLabel)=>{
     if(!n)return null;
     const shortcut=documentsOnly&&id==='sec-docs';
@@ -232,11 +243,12 @@ function renderStatus(){
     direct.length?count(direct.length,'급여기준','개','sec-criteria',provisional?criteriaCount(direct):null):
       hiraLeads&&document.getElementById('product-criterion')?count(1,'급여기준','개','product-criterion'):null,
     count(similar.length,'유사 기준','개',view.criteriaList?.note?.parentElement?'similar-criteria':'sec-criteria'),
+    ...stageMatches.map(([id,title,n])=>count(n,title,'건',id)),
     hiraLeads?null:hiraLink,
     count(productCount,'식약처 허가 품목','개',productName?'mfds-product':'sec-mfds',productLabel),
     data.criteria.state!=='failed'&&count(documentCount,'관련 고시문 및 첨부자료','건','sec-docs'),
   ].filter(Boolean);
-  const empty=complete&&!coveragePending&&!links.length;
+  const empty=stageSettled&&complete&&!coveragePending&&!links.length;
   setStatus(links,empty);
   updateDocumentScope(documentsOnly&&!Object.keys(activeFilters).length);
 }

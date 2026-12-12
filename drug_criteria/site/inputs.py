@@ -8,6 +8,7 @@ from drug_criteria.storage.hira_products import products_fetched_on, read_produc
 from drug_criteria.storage.hira_snapshot import digest, read_snapshot
 from drug_criteria.storage.mfds_public import iter_mfds_records
 from drug_criteria.storage.mfds_state import MfdsState
+from drug_criteria.storage.stage4b import Stage4bInputs
 
 
 @dataclass(frozen=True)
@@ -30,6 +31,7 @@ class SiteInputs:
     mfds_checked_through: str = ""
     hira_faq: list[dict] = field(default_factory=list)
     newest_notices: dict = field(default_factory=dict)
+    stage4b: Stage4bInputs | None = None
 
 
 def read_last_success_date(path: Path) -> str:

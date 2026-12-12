@@ -14,6 +14,11 @@ from drug_criteria.infra.common import atomic_json, file_sha256, today_kst
 from drug_criteria.l1.drug_evidence import publication_drug_rows
 from drug_criteria.parsing.documents import PARSER_VERSION
 from drug_criteria.search.product_membership import permit_mismatches
+from drug_criteria.contracts.ledger import ledger_from_json
+from drug_criteria.contracts.stage4b import DIRECTORY as STAGE4B_DIRECTORY
+from drug_criteria.l1.selective_target_classes import selective_target_classes
+from drug_criteria.l1.target_cost_special import special_target
+from drug_criteria.storage.stage4b import load_stage4b
 from drug_criteria.site.build import approved_output, build_output, prepare_targets
 from drug_criteria.site.inputs import load_site_inputs
 from drug_criteria.site.publish import publish_output
@@ -118,6 +123,11 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
             as_of = today_kst()
             approved_spans = approved_criterion_spans(inputs, as_of) if phase1 else None
             lookup = lookup_builder(semantic_cache, semantic_threads, as_of, approved_spans)
+        if phase1 and (include_series or (data_root / STAGE4B_DIRECTORY).exists()):
+            ledger = ledger_from_json(**read_json(data_root / "ledgers" / "selective_benefit_43592.json"))
+            cost_ledger = ledger_from_json(**read_json(data_root / "ledgers" / "copay_exception_36368.json"))
+            inputs = replace(inputs, stage4b=load_stage4b(data_root, selective_target_classes(ledger),
+                                                          {"V193": special_target(cost_ledger, "V193")}))
         target_inputs = None
         if phase1:
             drug_rows = publication_drug_rows(data_root, read_json(LEDGER_SUCCESSIONS))
@@ -148,7 +158,7 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                     print(f'분류 기준 대상 검토 {node} → {", ".join(keys)}', file=sys.stderr)
             coverage, books = assemble_coverage(publication, series_documents, series_notes, page_slugs,
                                                 mfds_count=len(inputs.mfds_items or ()), drug_rows=drug_rows,
-                                                collected_through=inputs.last_success_date,
+                                                collected_through=inputs.last_success_date, stage4b=inputs.stage4b,
                                                 hira_reviewed_through=inputs.hira_reviewed_through,
                                                 product_codes={row["insurance_code"].lower() for row in inputs.hira_products})
             published_text = set(restricted.fingerprints)

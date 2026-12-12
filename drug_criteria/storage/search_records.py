@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES
+from drug_criteria.contracts.stage4b import MANIFEST_VERSION
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS, ROLE_ORDER
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, product_shard_path
 from drug_criteria.contracts.paths import BASE, DB_PATH
@@ -78,6 +79,13 @@ def _read_search_asset(public: Path | None, name: str, filename: str) -> tuple[o
         return json.loads(content), None
     except (OSError, ValueError):
         return None, LookupProblem.UNREADABLE
+
+
+def read_published_stage4b(public: Path | None, filename: str):
+    value, problem = _read_search_asset(public, "search-stage4b", filename)
+    if value is not None and (not isinstance(value, dict) or value.get("version") not in (1, MANIFEST_VERSION)):
+        return None, LookupProblem.UNREADABLE
+    return value, problem
 
 
 def read_published_lookup(public: Path | None = None) -> tuple[object | None, LookupProblem | None]:

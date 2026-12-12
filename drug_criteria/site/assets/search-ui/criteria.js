@@ -386,6 +386,7 @@ function updateCriteria(){
   }
   updateMfdsNotice();
   renderStatus();
+  showStage4b(view);
 }
 async function loadBenefitMembers(){
   if(!coveragePin)return null;

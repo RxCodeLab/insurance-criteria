@@ -4,6 +4,7 @@ import urllib.parse
 
 from drug_criteria.contracts.criteria_constants import ACTION_LABELS
 from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, SOURCE_CREDIT, SOURCE_PAGE
+from drug_criteria.contracts.stage4b import OPERATIONS
 from drug_criteria.contracts.site_series import (
     attachment_label, book_page_label, notice_heading, notice_history_lines, series_evidence, series_revision_date,
 )
@@ -87,10 +88,94 @@ def product_markup(groups: list[tuple[str, list[dict]]]) -> list[str]:
     return parts
 
 
+def stage4b_locator(locator):
+    notice, attachment, _, table, row, column, url = locator
+    return (f"제{notice}호 · 첨부 {attachment} · 표 {table} · 행 {row} · 열 {column or '전체'}", url)
+
+
+def stage4b_target_lines(target):
+    kind = target["area"] if target["area"] == "산정특례" else f'{target["area"]} 대상'
+    details = [target["namespace"], OPERATIONS.get(target.get("operation")), target["state"]]
+    if last := target.get("last"):
+        details.append(f"{date_label(last[0])}까지 {last[1]} 확인")
+    if observed := target.get("observed"):
+        details.append(f"{date_label(observed)} 관측")
+    if review := target.get("review_year"):
+        details.append(f"{review} 심사년도 · {date_label(target['released'])} 공개")
+    if effective := target.get("effective"):
+        details.append(f"{date_label(effective)} 시행")
+    if notice := target.get("notice"):
+        details.append(f"제{notice}호")
+    selective = target.get("selective")
+    if selective:
+        if selective["rate"] is not None:
+            details.append(f'본인부담률 {selective["rate"]}%')
+        else:
+            details.append("본인부담률은 적용 범위에 따라 다릅니다." if selective["conflict"] else "본인부담률 확인 불가")
+    details.append(target.get("rights"))
+    heading = f"{kind} {target['label']} · " + " · ".join(filter(None, details))
+    links = {}
+    for field, label in (("path", "대상 페이지"), ("source", "출처"), ("official_url", "공식 원문"),
+                         ("predecessor", "이전 기준"), ("successor", "후속 기준")):
+        if address := target.get(field):
+            links.setdefault(address, label)
+    lines = [(label, address) for address, label in links.items()]
+    evidence = target.get("proof") or target.get("last")
+    if not selective and evidence and isinstance(evidence[2], list) and len(evidence[2]) == 7:
+        lines.append(stage4b_locator(evidence[2]))
+    for day, _, operation, locator in target.get("announcements", ()):
+        change = {"suspension": "급여중지", "suspend": "급여중지", "resume": "급여중지 해제",
+                  "new": "신설", "change": "변경", "delete": "삭제"}.get(operation, operation)
+        label, url = stage4b_locator(locator)
+        lines.append((f"{date_label(day)} {change} 예고 · {label}", url))
+    if selective:
+        for scope, _, _, fields in selective["groups"]:
+            scope_label = scope.split("|", 1)[-1]
+            _, code_ref = fields["printed_code"]
+            material, name_ref = fields.get("code_name", (None, code_ref))
+            label, url = stage4b_locator(name_ref)
+            name = f" · 구분 {material}" if material else ""
+            lines.append((f"적용 범위 {scope_label}{name} · {label}", url))
+            label, url = stage4b_locator(code_ref)
+            lines.append((f"코드 근거 · {label}", url))
+            if rate_field := fields.get("copay_rate"):
+                label, url = stage4b_locator(rate_field[1])
+                lines.append((f"본인부담률 근거 · {label}", url))
+    else:
+        labels = {"code_name": "구분", "copay_rate": "본인부담률", "registration_period": "등록기간", "target": "대상",
+                  "listed_codes": "상병코드"}
+        fields = target.get("fields", {})
+        for field in labels:
+            if field in fields:
+                value, locator = fields[field]
+                label, url = stage4b_locator(locator)
+                unit = "%" if field == "copay_rate" and not str(value).endswith("%") else ""
+                lines.append((f"{labels[field]} {value}{unit} · {label}", url))
+    for locator in target.get("field_locators", ()):
+        label, url = stage4b_locator(locator)
+        lines.append((f"마지막 확인의 항목별 근거 · {label}", url))
+    return heading, lines
+
+
+def stage4b_markup(targets, site_url):
+    if not targets:
+        return []
+    parts = ['<section><h2>치료재료·행위·산정특례 검색</h2><ul>']
+    for target in targets:
+        heading, lines = stage4b_target_lines(target)
+        parts.append(f"<li>{html.escape(heading)}<ul>")
+        for label, address in lines:
+            href = address if address.startswith("https://") else site_url + "/" + address
+            parts.append(f'<li><a href="{html.escape(href)}">{html.escape(label)}</a></li>')
+        parts.append("</ul></li>")
+    return [*parts, "</ul></section>"]
+
+
 def build_html_report(terms: list[str], records: list[dict],
                       latest: tuple[str, str] | None = None, *,
                       criterion_groups: list[CriterionGroup] | None = None,
-                      products: list[tuple[str, list[dict]]] | None = None, lead_products: bool = False) -> str:
+                      products: list[tuple[str, list[dict]]] | None = None, lead_products: bool = False,
+                      stage4b_targets=(), stage4b_site_url: str = "") -> str:
     criteria = [record for record in records if not record.get("role")]
     documents = [record for record in records if record.get("role")]
     if criterion_groups is None:
@@ -118,6 +203,7 @@ def build_html_report(terms: list[str], records: list[dict],
 <button>최신 데이터에서 검색</button></form>
 <p style='margin:.4em 0 0'>이 보고서는 생성 시점의 자료입니다. <a href="{SITE_URL}?q={urllib.parse.quote(' '.join(terms))}">웹 검색 서비스에서 최신 이력 보기</a></p></div>"""]
 
+    parts.extend(stage4b_markup(stage4b_targets, stage4b_site_url))
     products = products or []
     if lead_products:
         parts.extend(product_markup(products[:1]))

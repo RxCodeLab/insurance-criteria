@@ -395,7 +395,7 @@ test('one lead sentence above the first eligible row and a marker on every eligi
   assert.equal(note.textContent,' · 기준 그대로');
   assert.equal(later.textContent,' · 기준 그대로');
   assert.equal(placed.length,1);
-  assert.equal(placed[0].textContent,"아래 기준의 고시가 법제처에 '현행이 아닙니다'로 나와도, 기준은 2026-12-08 확인까지 바뀌지 않았습니다.");
+  assert.equal(placed[0].textContent,"법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(2026-12-08 확인).");
   assert.equal(placed[0].hidden,false);
   page.controller.paintState(row({kind:'operative',start:'20250201',end:'20261101',checked:'20261208'},first));
   await null;
@@ -413,6 +413,6 @@ test('one lead sentence above the first eligible row and a marker on every eligi
   await null;
   assert.equal(beyond.textContent,'2026-12-08까지 시행 중 확인');
   assert.equal(note.textContent,' · 기준 그대로');
-  assert.equal(placed.at(-1).textContent,"아래 기준의 고시가 법제처에 '현행이 아닙니다'로 나와도, 기준은 바뀌지 않았습니다.");
+  assert.equal(placed.at(-1).textContent,"법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(2026-12-08 확인).");
 });
 

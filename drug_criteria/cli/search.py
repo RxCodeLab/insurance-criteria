@@ -3,9 +3,12 @@ import re
 import sys
 import webbrowser
 from pathlib import Path
+from urllib.parse import urlencode
 
 from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, product_route
+from drug_criteria.contracts.coverage_dates import parse_date
 from drug_criteria.contracts.paths import DATA
+from drug_criteria.contracts.stage4b import dated_path
 from drug_criteria.contracts.site_series import attachment_label, book_page_label, notice_heading, notice_history_lines, series_evidence
 from drug_criteria.search.local import (
     SIMILAR_NOTE, TIER_LABELS, CriterionGroup, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
@@ -14,8 +17,9 @@ from drug_criteria.search.local import (
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
 from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET_LINK, code_shard, resolve_targets
 from drug_criteria.search.products import product_groups, product_results
+from drug_criteria.search.stage4b import resolve_published
 from drug_criteria.search.query_shape import brand_query, criteria_phrase, product_query, products_first, query_shape, title_names_brand
-from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header
+from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header, stage4b_target_lines
 from drug_criteria.storage import search_records
 from drug_criteria.storage.search_records import LookupProblem, SearchFallback
 
@@ -79,7 +83,8 @@ class KoreanHelpFormatter(argparse.HelpFormatter):
 
 
 def main() -> None:
-    parser = SearchArgumentParser(description="급여기준 변경 이력을 검색합니다.",
+    prog = f"python -m {__spec__.name}" if __name__ == "__main__" and __spec__ else Path(sys.argv[0]).name
+    parser = SearchArgumentParser(prog=prog, description="급여기준 변경 이력을 검색합니다.",
                                   add_help=False, formatter_class=KoreanHelpFormatter)
     parser.add_argument_group("위치 인수").add_argument(
         "terms", metavar="검색어", nargs="*", help="검색할 기준명·성분명·제품명 또는 문구")
@@ -87,7 +92,13 @@ def main() -> None:
     options.add_argument("-h", "--help", action="help", help="도움말을 표시하고 종료")
     options.add_argument("--no-open", action="store_true", help="HTML 보고서를 브라우저에서 열지 않음")
     options.add_argument("--site", type=Path, help="검색할 로컬 게시 빌드 경로")
+    options.add_argument("--date", metavar="YYYYMMDD", help="대상 자료의 진료일")
     args = parser.parse_args()
+    if args.date:
+        try:
+            parse_date(args.date)
+        except ValueError as error:
+            parser.exit(2, f"오류: {error}\n")
     terms = [collapse_search_whitespace(" ".join(args.terms))]
     if not search_phrase(terms):
         parser.exit(2, "오류: 검색어가 필요합니다.\n")
@@ -109,6 +120,13 @@ def main() -> None:
         parser.exit(2, f"오류: {exc}\n")
     lookup = published_lookup(args.site, index_hashes)
     phrase = search_phrase(terms)
+    target_root = args.site or search_records.PUBLIC
+    try:
+        phrase, target_day, stage4b_targets = resolve_published(target_root, phrase, args.date or "")
+        terms = [phrase]
+    except (OSError, ValueError, KeyError, TypeError):
+        target_day, stage4b_targets = "", []
+        print("경고: 치료재료·행위 대상 자료를 확인할 수 없습니다.", file=sys.stderr)
     key, _ = product_query(phrase)
     products_index, product_problem = search_records.read_published_products(
         args.site, key=key, route=product_route(key, code_key(phrase)))
@@ -146,6 +164,12 @@ def main() -> None:
     for target in published_targets(args.site, phrase):
         print(f"약제 대상: {target['label']} ({target['level']}) · {target['reason']}")
         print(f"  {TARGET_LINK} {target['path']}")
+    for target in stage4b_targets:
+        print_stage4b_target(target_root, target)
+    if target_day and not any(row["namespace"] == "3074384" or row["namespace"] == "28658"
+                              and row.get("scope") == "item" for row in stage4b_targets):
+        browse = "targets/material.html?" + urlencode({"q": phrase})
+        print(f"치료재료 품명에서 검색 → {target_root / dated_path(browse, target_day)}")
     count_label = "수록 이력" if any(record.get("book_pages") for record in criteria) else "개정 이력"
     similar_label = f" · 유사 기준 {similar}개" if similar else ""
     print(f"검색어: {terms} — 급여기준 {len(direct)}개 · {count_label} {len(criteria)}건{similar_label} · "
@@ -198,7 +222,9 @@ def main() -> None:
             report_groups.append(CriterionGroup(group.tier, restored[position:position + len(group.records)]))
             position += len(group.records)
         out.write_text(build_html_report(terms, restored[:len(documents)], latest, criterion_groups=report_groups,
-                                         products=grouped_products, lead_products=lead_products), encoding="utf-8")
+                                         products=grouped_products, lead_products=lead_products,
+                                         stage4b_targets=stage4b_targets,
+                                         stage4b_site_url=target_root.resolve().as_uri()), encoding="utf-8")
     except OSError:
         parser.exit(2, f"오류: HTML 보고서를 저장할 수 없습니다: {out}\n")
     print(f"\nHTML 보고서: {out}")
@@ -207,6 +233,14 @@ def main() -> None:
             webbrowser.open(out.as_uri())
         except Exception:
             pass
+
+
+def print_stage4b_target(root, target):
+    heading, lines = stage4b_target_lines(target)
+    print(heading)
+    for label, address in lines:
+        location = address if address.startswith("https://") else root / address
+        print(f"  {label} · {location}")
 
 
 def print_products(groups: list[tuple[str, list[dict]]]) -> None:

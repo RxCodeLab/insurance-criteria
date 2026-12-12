@@ -135,7 +135,7 @@ def benefit_member(document: dict, entry: dict, page: str, horizon: str | None) 
                       "attachment_sha256": attachment["sha256"], "locator": locator})
     return {"item_id": identifier, "revision_id": revision, "page_path": page,
             "title_display": title_display(entry["title"]), "domain": domain, "path_display": path,
-            "official_url": entry["source_url"], "kind": kind, "valid_from": start,
+            "official_url": entry["source_url"], "notice_number": version["발령번호"], "kind": kind, "valid_from": start,
             "valid_to": end, "unverified_from": unverified, "proof": proof}
 
 
@@ -486,9 +486,54 @@ def ended_baseline_member(entry, version):
             "valid_from": start, "valid_to": end, "earlier_unknown": True, "unverified_from": None, "proof": []}
 
 
+def stage4b_coverage(sources, data):
+    by_id = {source["id"]: source for source in sources}
+    months = defaultdict(list)
+    for rows in data.historical_materials.values():
+        for start, end, *_ in rows:
+            months[start[:6]].append((start, end))
+    windows = [[min(rows)[0], max(rows, key=lambda row: row[1])[1]] for _, rows in sorted(months.items())]
+    december = sum(any(end and start <= data.december_checked < end for start, end, *_ in rows)
+                   for rows in data.december_materials.values())
+    material = by_id["28658"]
+    material.update(status="published", publish_mode="full", historical_windows=windows,
+                    december_codes=december, december_checked=data.december_checked)
+    periods = ", ".join(f"{start}–{serialize_date(parse_date(end) - timedelta(days=1))}" for start, end in windows)
+    note_source(material, len(data.historical_materials), None,
+                f"과거 {len(windows)}개 확인 구간 {periods} · {data.december_checked} 고시 별표 {december:,}코드 · 이후 이력 미확인",
+                "과거 코드")
+    witnesses = by_id["36723"]
+    witnesses.update(status="link", publish_mode="link")
+    note_source(witnesses, len(data.witness_rows), None, "원문에서 확인한 코드 연결 · 전체 행위수가 목록 미수록", "연결")
+    for identifier, grouped in (("43592", data.selective_classes), ("36368", data.special)):
+        source = by_id[identifier]
+        source.update(status="published", publish_mode="full")
+        periods = [(start, end) for rows in grouped.values() for _, start, end, _ in rows]
+        if periods:
+            lower = min(start for start, _ in periods)
+            upper = serialize_date(parse_date(max(end for _, end in periods)) - timedelta(days=1))
+            history = f"{lower}–{upper} 확인한 코드의 원문 근거 · 코드별 확인일 상이 · 전체 목록 미수록"
+        else:
+            history = "확인한 코드 없음"
+        note_source(source, len(grouped), None, history, "코드")
+    for identifier, label, count, history, unit, url in (
+        ("3074384", "심평원 치료재료 품명 관측", len(data.observed_materials),
+         f'{data.material_receipt["fetched_on_kst"]} 관측판 · 코드와 품명 · 조회일 급여 상태 및 금액 미확인',
+         "코드", material["feeds"][1]["official_url"]),
+        ("15077713", "심평원 행위 통계 분류", len(data.statistic_rows),
+         f'{data.statistics["review_year"]}년 심사 · {data.statistics["released_on"]} 공개 · 통계 분류 탐색',
+         "행", "https://www.data.go.kr/data/15077713/fileData.do"),
+    ):
+        source = dict(id=identifier, label=label, scope_label=label, status="published", publish_mode="full",
+                      phase="B", regime="건강보험 관련 참고자료", reference_history="", official_url=url,
+                      feeds=[{"role": "official", "label": "공식 자료", "official_url": url}])
+        note_source(source, count, None, history, unit)
+        sources.append(source)
+
+
 def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_count=0, as_of=None,
                       drug_rows=(), collected_through=None, hira_reviewed_through=None,
-                      reviewed_conflicts=None, reviewed_successions=None, reviewed_renames=None, product_codes=()):
+                      reviewed_conflicts=None, reviewed_successions=None, reviewed_renames=None, product_codes=(), stage4b=None):
     sources = load_registry()
     as_of = as_of or today_kst()
     parse_date(as_of)
@@ -644,6 +689,8 @@ def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_
         note_source(supplemental, count, None, "검토된 게시 자료", unit)
         if count:
             sources.append(supplemental)
+    if stage4b is not None:
+        stage4b_coverage(sources, stage4b)
     view = {"schema_version": 1, "as_of": as_of, "sources": sources,
             "benefit_members": [members[key] for key in sorted(members)], "date_members": date_members}
     view["build_id"] = sha256(canonical_json([view, [books[key] for key in sorted(books)]])).hexdigest()
