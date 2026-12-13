@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200503288",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200503288-9a9f1d49",
    "content_sha256": "9a9f1d49200cc5dc89ca6e508573457e4eb2251c4c3655c64d78d431f893d04d",
    "ee_text": "다음 증상의 진통ㆍ소염(항염) : 삠, 타박상, 근육통, 골절통, 관절통, 요(허리)통, 어깨결림, 동창(언 상처)",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503288/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2021-07-28",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:09Z",
    "last_observed_at": "2026-08-28T13:24:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503288-142fe5aa",
+   "content_sha256": "142fe5aa55b56a26db1860049519b0f11cd85b621361676ca0c45e3af486328b",
+   "text": "1일 1～2회 1회 1매씩 환부(질환 부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503288/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

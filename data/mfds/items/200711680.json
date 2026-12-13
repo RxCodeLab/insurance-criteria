@@ -12,17 +12,26 @@
  "edi_code": "657806650",
  "atc_code": "R03DC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200711680",
- "history_fetched_at": "2026-09-08T08:42:00Z",
  "revisions": [
   {
    "revision_id": "200711680-241613cb",
    "content_sha256": "241613cb11ef7104b1109db698431ae79cfc86c380fea16b1770c45f8437304b",
    "ee_text": "다음 제증상이 있는 알레르기성 비염의 완화 : 재채기, 콧물, 가려움증, 코막힘",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711680/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:00Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711680-9f6cea4d",
+   "content_sha256": "9f6cea4dd9053a959bb2a693b8e8804040b6f7b041911853e9555fcfffe588f1",
+   "text": "성인(18세 이상): 1일 2정을 나누어 복용한다. 물과 함께 씹지 않고 복용하고, 하루 중 식사와 상관없이 투여할 수 있다. 꽃가루 노출이 높은 경우에 필요 시 1일 3정까지 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711680/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

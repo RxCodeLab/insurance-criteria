@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01CR05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300218",
- "history_fetched_at": "2026-08-28T13:24:01Z",
  "revisions": [
   {
    "revision_id": "200300218-c8934b89",
    "content_sha256": "c8934b89e8ce03c7e340af24bfca9e2276ba722a2bdb72de09eaed736e65598e",
    "ee_text": "1. 유효균종 이 약에 감수성인 녹농균(내성균 포함), 프로테우스(내성균 포함), 폐렴간균(내성균 포함), 대장균, 시트로박터, 인플루엔자균, 포도구균, 연쇄구균, 폐렴구균, 장구균(내성균 포함), 세라티아(내성균 포함), 엔테로박터, 박테로이드 2. 적응증 패혈증, 급만성기관지염, 농흉, 폐렴, 폐농양, 신우신염, 방광염, 자궁내막염, 골반사강염, 기관지확장증, 만성호흡기질환의 2차 감염, 임균성요도염, 복막염, 복강내 농양, 골반농양, 난관염, 피부 및 연조직감염증, 담관염, 호기성균 및 혐기성균의 혼합감염증",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300218/EE",
    "first_observed_at": "2026-08-28T13:24:01Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300218-d3f57e91",
+   "content_sha256": "d3f57e91998fcb6a023ec7b187a5cb07137e4ca2f967e406ec72743413c8b3bc",
+   "text": "<정맥주사시> 성인 : 1일 300 mg/kg을 4회로 나누어 정맥주사한다. (설박탐 100 mg, 피페라실린 200 mg에 해당) - 중증감염의 경우에는 치료기간이 길어지거나 피페라실린 추가 투여가 허용될 수도 있다. - 정맥주사의 경우에는 주사용수, 생리식염수 또는 포도당 주사액에 용해하여 천천히 주사한다. 또한 난치성, 중증감염증에는 증상에 따라 적의 증량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300218/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

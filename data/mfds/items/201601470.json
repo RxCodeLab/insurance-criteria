@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:21Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201601470-5b292611",
+   "content_sha256": "5b292611ac796ac8c43024705298c3bef92e1cf0289cb07f13715c28cd3395b8",
+   "text": "1회 사용 시 1∼2회 좌우 비강에 분무하며, 1일 3회 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601470/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:08Z",
+   "last_observed_at": "2026-12-13T05:26:08Z"
+  }
  ]
 }

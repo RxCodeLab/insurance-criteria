@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301884",
- "history_fetched_at": "2026-09-08T08:37:07Z",
  "revisions": [
   {
    "revision_id": "200301884-a989882c",
    "content_sha256": "a989882cca656fc5e9c9aa74652b2f59c461a075102219ffa030f85e13b4be8e",
    "ee_text": "1. 주효능효과 급만성 변비, 수술전후 및 분만전후, 장내분변제거, 임신부변비, X-선 촬영시 장내분변 제거 2. 다음 질환에도 사용할 수 있다. 결장조루수술후 배변",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301884/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:07Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301884-b9c7c2c1",
+   "content_sha256": "b9c7c2c16b314ea6c2b53ea3102e5593fbdde3022c5ee38f59ef3515108dbfb1",
+   "text": "성인 1일 1회, 비사코딜로서 10-15mg을 취침전에 경구투여한다. 단, 연령 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301884/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

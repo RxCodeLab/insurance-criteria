@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "H02AB09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901827",
- "history_fetched_at": "2026-09-08T08:54:38Z",
  "revisions": [
   {
    "revision_id": "201901827-b9980258",
    "content_sha256": "b998025804dc24763da1ce9eb08a19e59f96b6982bde69e973414ef738a98042",
    "ee_text": "급성 순환 부전(출혈성 쇼크, 외상 후 쇼크) 및 급성 쇼크-유사 상태 기관지 천식",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901827/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:38Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-03-27"
+   "last_observed_at": "2026-12-13T05:26:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201901827-e8ecdd6e",
+   "content_sha256": "e8ecdd6eabb17559799fc6cc2a66febff1d421ab729b13414bac5cdb0f1012f2",
+   "text": "급성 순환 부전(출혈성 쇼크, 외상 후 쇼크) 및 급성 쇼크-유사 상태: 일반적으로 하이드로코티손 250-1000mg을 정맥 주사 또는 천천히 정맥 점적 투여한다. 용량은 환자의 나이 및 증상에 따라 적절히 증감한다. 기관지 천식: (1) 일반적으로 성인에서 초기용량으로 하이드로코티손 100-500mg을 정맥 주사 또는 천천히 정맥 점적 투여한다. 증상이 호전되지 않는 경우, 4-6시간마다 하이드로코티손 50-200mg을 천천히 추가 투여 한다. 용량은 환자의 나이 및 증상에 따라 적절히 증감한다. (2) 일반적으로 2세 이상의 소아에서 초기용량으로 하이드로코티손 5-7mg/kg을 정맥 주사 또는 천천히 정맥 점적 투여한다. 증상이 호전되지 않는 경우, 6시간마다 하이드로코티손 5-7mg/kg을 천천히 투여한다. (3) 일반적으로 2세 미만의 소아에서 하이드로코티손 5mg/kg을 6시간마다 정맥 주사 또는 천천히 정맥 점적 투여한다. 증상이 호전되지 않는 경우, 6-8시간마다 하이드로코티손 5mg/kg을 천천히 추가 투여한다. 용량은 환자의 나이 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901827/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:33Z",
+   "last_observed_at": "2026-12-13T05:26:33Z"
   }
  ]
 }

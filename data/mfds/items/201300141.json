@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11DA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201300141",
- "history_fetched_at": "2026-09-08T08:45:43Z",
  "revisions": [
   {
    "revision_id": "201300141-e1fa2810",
    "content_sha256": "e1fa2810eca85e44c52f908ee53de8846d49d22509e60e17b1001e2d0cbdc623",
    "ee_text": "티아민염산염주사는 티아민 결핍이나 각기병 치료에 효과적이다. 각기병은 “건성”형이나 “습성”형으로 나타날 수 있다. 식욕부진, 구역, 구토 또는 수술전이나 수술후 상태 같은 경구 투여가 가능하지 않는 경우 비경구적 투여가 적용된다. 또한 “흡수장애 증후군” (지방변) 같은 위장관 흡수 장애가 있는 경우에도 마찬가지다.",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201300141/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:43Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201300141-54c8f516",
+   "content_sha256": "54c8f5167f8ae9bf8c92ad7b36c5c8b9b51d5da9e72795ad38fab326238243a0",
+   "text": "심부전이 있는 “습성”각기는 정맥 주사 경로로 응급을 요하는 심장 상태로 다뤄야 한다. 각기병 치료에서, 10~20mg의 티아민을 2주 동안 일일 3회 근육 내에 투여한다. 신체 조직 포화에 이르기 위해, 5~10mg의 티아민이 들어있는 종합 비타민 제제를 1개월 간 매일 경구 투약할 것을 권장한다. 불충분한 식습관을 교정하고 충분하고 균형 잡힌 식사를 하도록 처방해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201300141/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

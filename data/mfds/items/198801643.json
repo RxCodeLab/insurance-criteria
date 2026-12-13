@@ -13,6 +13,11 @@
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198801643",
  "history_fetched_at": "2026-12-08T02:24:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "57f61a740596f0c6543b6fc5bff5b9bea85980b4c87aa295e40ee9941f5a5ef7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801643/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198801643-57f61a74",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "57f61a740596f0c6543b6fc5bff5b9bea85980b4c87aa295e40ee9941f5a5ef7",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801643/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198801643-bc1803f5",
+   "content_sha256": "bc1803f51d5c80903441a9ae28c372f8ccb9fdd663db57f723ac71c5b1c46695",
+   "text": "성인 1회 1정 1일 3회 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801643/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199806592",
- "history_fetched_at": "2026-09-08T08:32:23Z",
  "revisions": [
   {
    "revision_id": "199806592-b8457cab",
    "content_sha256": "b8457cab2d3b024ee7cddb4d1982860aab7ceb4bbb5b013a49b50fce39d26e87",
    "ee_text": "악성종양질환의 화학요법 보조약",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806592/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:23Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199806592-697bcc68",
+   "content_sha256": "697bcc68738ea441f43bacda9c913f8c589f1fa0ccbe3f24187c1f6ff702a9ec",
+   "text": "돼지비장가수분해물로서 1회 117.50 mg, 1일 3회 식전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806592/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

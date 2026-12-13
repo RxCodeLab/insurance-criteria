@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A02AD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403207",
- "history_fetched_at": "2026-09-08T08:47:20Z",
  "revisions": [
   {
    "revision_id": "201403207-41fd5680",
    "content_sha256": "41fd56804bdce49570bfead3617c70494cf4018b5bb789af4f296e462e4380d2",
    "ee_text": "다음 질환의 제산작용 및 증상의 개선 : 위.십이지장궤양, 위염, 위산과다, 속쓰림, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403207/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:20Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2022-09-07"
+   "last_observed_at": "2026-12-13T05:25:54Z"
   },
   {
    "revision_id": "201403207-2e86f65e",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:47:20Z",
    "last_observed_at": "2026-09-08T08:47:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403207-e9714756",
+   "content_sha256": "e971475674503ce1706a2ef99f1a5b368519e1ffbe893ee69436ed279581a028",
+   "text": "성인 및 12세 이상의 소아 : 알마게이트로서 1회 1 ∼ 1.5 g을 1일 3회, 식후 30분 ∼ 1시간에 경구 복용한다. 필요시 취침 전에 1회 더 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403207/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

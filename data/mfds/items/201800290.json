@@ -7,22 +7,31 @@
  "permit_date": "20180122",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M081198]차전자피|[M050805]센나열매|[M082795]센나엽|[M040538]진피|[M040813]후박",
+ "main_item_ingr": "[M040813]후박|[M040538]진피|[M082795]센나엽|[M050805]센나열매|[M081198]차전자피",
  "main_item_ingr_eng": "Citrus Unshiu Peel/Magnolia Bark/Psyllium Husk/Senna Leaf/Sennae Fructus",
  "edi_code": "",
  "atc_code": "A06AC51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201800290",
- "history_fetched_at": "2026-09-08T08:52:47Z",
  "revisions": [
   {
    "revision_id": "201800290-4ceccbe1",
    "content_sha256": "4ceccbe19e9052553b38679ff7f1296f94929b031052d1363477cb99d1c2504a",
    "ee_text": "﹡ 변비 ﹡ 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800290/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:47Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-01-22"
+   "last_observed_at": "2026-12-13T05:26:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800290-a15b785d",
+   "content_sha256": "a15b785d5e4e8084e9a14c65e68133f1a2bb5c4ed9100ff7f1168f2a71dec93f",
+   "text": "만15세 이상 성인 : 1회 1포(4g) 만11세 이상 ~ 만15세 미만 : 1회 2/3포 만7세 이상 ~ 만11세 미만 : 1회 1/2포 만3세 이상 ~ 만7세 미만 : 1회 1/3포 상기량을 1일 2회 한도로 하여 되도록이면 공복시에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800290/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

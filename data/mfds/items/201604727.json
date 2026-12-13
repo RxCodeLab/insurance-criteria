@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604727",
- "history_fetched_at": "2026-09-08T08:51:06Z",
  "revisions": [
   {
    "revision_id": "201604727-0bd0cb06",
    "content_sha256": "0bd0cb067c1f4126d5485ed243ff848bf6d6e46b8b4f8d57e0bc1c51fa7c87e7",
    "ee_text": "다음의 질환 및 증상으로 인한 통증 완화 : 관절염, 요통, 염좌(삠)",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604727/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:06Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604727-dc52ad99",
+   "content_sha256": "dc52ad9905419310024d3f00c6579de6d3ec92599bf829564f76e38961eefb31",
+   "text": "- 성인 및 2세 이상의 소아 : 1일 1~4회 환부에 얇게 도포하되, 주무르지 않는다. - 2세 이하의 유아 : 전문의와 상담할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604727/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
   }
  ]
 }

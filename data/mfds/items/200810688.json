@@ -12,17 +12,26 @@
  "edi_code": "641702920",
  "atc_code": "A02BC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810688",
- "history_fetched_at": "2026-09-08T08:42:54Z",
  "revisions": [
   {
    "revision_id": "200810688-e9b2765e",
    "content_sha256": "e9b2765e88ec8ded560521e7b7f529e80487f08dca649cdef0ea905a5740a86c",
    "ee_text": "1. 십이지장궤양의 단기치료 2. 위궤양의 단기치료 3. 미란성식도염의 단기치료 4. 헬리코박터필로리에 감염된 위·십이지장궤양의 재발 방지를 위한 항생제 병용요법",
-   "ee_doc_id": "25",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810688/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:54Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810688-dfb9c3bf",
+   "content_sha256": "dfb9c3bf096ce369968c04a255895cf3b7057a1b9f4967ef3ba5390e8135ece4",
+   "text": "1. 십이지장궤양의 단기치료: 통상 성인 1회 10mg을 1일 1회 경구투여한다. 통상 4주까지 투여한다. 2. 위궤양의 단기치료: 통상 성인 1회 10mg을 1일 1회 경구투여한다. 통상 4∼6주 투여한다. 3. 미란성식도염의 단기치료: 통상 성인 1회 20mg을 1일 1회 경구투여한다. 통상 8주 투여한다. 4. 헬리코박터필로리에 감염된 위 • 십이지장궤양의 재발방지를 위한 항생제 병용요법: 통상, 성인은 이 약 10mg과 아목시실린 1,000 mg, 클래리트로마이신 500 mg을 1일 2회 1주간 병용투여한다. 이 약은 식사 1시간 전에 물과 함께 삼켜야 하며 씹거나 부수어서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810688/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

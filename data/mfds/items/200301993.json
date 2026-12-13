@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301993",
- "history_fetched_at": "2026-08-28T13:24:03Z",
  "revisions": [
   {
    "revision_id": "200301993-5b9f5aac",
    "content_sha256": "5b9f5aac879d054d9cba9d4c1300d7e27e0073e7a0e3ab182aa88e0439dca882",
    "ee_text": "다음 경우의 비타민 B1, B2, B6, C, E의 보급 - 육체피로, 임신ㆍ수유기, 병중ㆍ병후의 체력저하시, 노년기 말초혈행장애 및 갱년기시 다음 증상의 완화 - 어깨ㆍ목결림, 수족저림ㆍ수족냉증(손발이 차가움)",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301993/EE",
    "first_observed_at": "2026-08-28T13:24:03Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2022-03-04",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2022-03-04",
    "first_observed_at": "2026-08-28T13:24:03Z",
    "last_observed_at": "2026-08-28T13:24:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301993-da4f6edb",
+   "content_sha256": "da4f6edbd193e6559f48f969a7b5197803a5f9755f6598f007271ee885c614e0",
+   "text": "만 8세 이상 어린이 및 성인: 1일 3회, 1회 1캡슐씩 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301993/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

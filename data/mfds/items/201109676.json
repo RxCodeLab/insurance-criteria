@@ -43,5 +43,16 @@
    "first_observed_at": "2026-09-08T08:44:57Z",
    "last_observed_at": "2026-09-08T08:44:57Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201109676-2ca940a2",
+   "content_sha256": "2ca940a23e3a58802050517da35e3137bb709dddb30ab0327bd5e4accd822ce2",
+   "text": "만 16세 이상 1회 권장용량인 0.5mL을 삼각근에 근육주사하며, 둔부에는 주사하지 않는다. 예외적으로, 혈소판감소증 환자나 출혈위험이 있는 환자에게는 피하주사 할 수도 있다. 장기면역을 위하여 1차접종 후 6 ~ 12개월에 1회 추가접종(2차접종)한다. 이 백신의 접종 후 A형 간염바이러스에 대한 항체의 지속성에 관련된 자료는 없으나, 현재의 자료에서는 기초접종 후 10년까지 방어수준이 지속되는 것으로 보인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201109676/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
  ]
 }

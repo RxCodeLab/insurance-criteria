@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "J04AK02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197400039",
- "history_fetched_at": "2026-12-06T13:57:25Z",
  "revisions": [
   {
    "revision_id": "197400039-9e947e34",
    "content_sha256": "9e947e345967c839ab69a096d402f8bb2b9bf0a6c98c8312c89278a8b5dde7c2",
    "ee_text": "○ 유효균종 결핵균 ○ 적응증 폐결핵 및 기타 결핵증",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400039/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "1979-02-17",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "9e947e345967c839ab69a096d402f8bb2b9bf0a6c98c8312c89278a8b5dde7c2",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "197400039-835ea762",
+   "content_sha256": "835ea762656f475c6a0527edd9f23567c2a09ab6e2118d017e945e3366199729",
+   "text": "1. 초기치료 염산에탐부톨로서 1일 체중 kg당 15 mg을 24시간마다 1회 경구투여한다. 2. 재치료 이 약으로서 1일 체중 kg당 25 mg을 24시간마다 1회 투여한다. 60일 투여 후에는 1일 체중 kg당 15 mg을 24시간마다 1회 투여한다. 25 mg씩 투여할 때는 월 1회 안과검사를 받는다. 원칙적으로 다른 항결핵제와 병용투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400039/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

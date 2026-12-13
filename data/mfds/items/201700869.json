@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201700869",
- "history_fetched_at": "2026-09-06T21:45:47Z",
  "revisions": [
   {
    "revision_id": "201700869-223a11ba",
    "content_sha256": "223a11ba32996f82a3e8ea531e2a7507a45ff56a30766d36cd0d400d3b17e7c8",
    "ee_text": "다음 질환에 수반하는 여러 증상의 개선 : 근무력증, 심부전, 만성간염에 있어서의 간기능의 개선, 두부외상 후유증, 조절성 안정피로",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700869/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:47Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201700869-b7987ec2",
+   "content_sha256": "b7987ec259894a14e6ba692f6f6daf918bf6c130eb49e1f0a50c815c18c47e90",
+   "text": "삼인산아데노신이나트륨으로서 보통 성인 1회 5∼20mg을 1일 1∼2회 피하, 근육 또는 정맥주사 한다. 정맥주사인 경우 포도당주사액 10∼20mL에 혼합한 후 3~5분간에 걸쳐 천천히 주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700869/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

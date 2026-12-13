@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401528",
- "history_fetched_at": "2026-08-27T11:05:59Z",
  "revisions": [
   {
    "revision_id": "202401528-eef7f653",
    "content_sha256": "eef7f65393efd626e52c733f38e544820ddf788bbf7c7f63b207170c7ea6481b",
    "ee_text": "다음의 외부 요인으로 발생하는 눈의 건조 증상(불쾌감, 찌르는듯한 통증, 자극)에서 눈의 습윤 : 바람, 연기, 공해, 먼지, 건조한 열, 에어컨, 항공여행, 장시간 컴퓨터 사용",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401528/EE",
    "first_observed_at": "2026-08-27T11:05:59Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-25",
+   "last_observed_at": "2026-12-13T05:27:35Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401528-27fe3593",
+   "content_sha256": "27fe359353b03636fd3094b2a2819c355f88fc831a7a6b8abdbdb5ca167b0300",
+   "text": "각 눈에 1방울씩 1일 4∼6회 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401528/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

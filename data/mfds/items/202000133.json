@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000133",
- "history_fetched_at": "2026-08-28T13:25:14Z",
  "revisions": [
   {
    "revision_id": "202000133-dbd0b241",
    "content_sha256": "dbd0b241be689ae0cbd77178b35f08f12ca2222d5f829e69b4e4fdc8f0a00ab3",
    "ee_text": "기침, 가래, 콧물, 코막힘, 재채기",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000133/EE",
    "first_observed_at": "2026-08-28T13:25:14Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-01-08",
+   "last_observed_at": "2026-12-13T05:26:49Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000133-0108d8b6",
+   "content_sha256": "0108d8b6fb593b3301325d67fc94b7d4fe0725114e739e3ca5605b04f2f14fe6",
+   "text": "소아 1회 24시간 동안 4회 이상 복용하지 않는다. 6세 ∼ 12세: 10 mL, 4~6시간마다 복용 2세 ∼ 6세: 5 mL, 4~6시간마다 복용 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000133/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

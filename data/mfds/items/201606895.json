@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11CC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201606895",
- "history_fetched_at": "2026-08-28T13:24:53Z",
  "revisions": [
   {
    "revision_id": "201606895-d4294407",
    "content_sha256": "d4294407ce7ec9970ae9a1def42c43e7b8621500159bb0f90e854c749442bd72",
    "ee_text": "비타민D 결핍의 예방",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606895/EE",
    "first_observed_at": "2026-08-28T13:24:53Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2018-10-23",
+   "last_observed_at": "2026-12-13T05:26:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606895-f3bce4c5",
+   "content_sha256": "f3bce4c5e8602f7b80d5ed82186ba3ff1b7daa5b9745c3e650824cc8dabe9394",
+   "text": "이 약은 식사와 함께 복용하며, 복용 전 흔들어서 복용한다. 이 약 1방울은 콜레칼시페롤 200IU를 함유한다. 0-1세 소아 : 1일 2방울 (400IU)을 복용한다. 1-18세 소아 : 1일 3방울 (600IU)을 복용한다. 비타민 D 결핍 위험이 높은 어린이의 경우 1일 5방울 (1,000IU)까지 복용할 수 있다. 성인 : 1일 4~5방울 (800~1,000IU)을 복용한다. 사용방법 1. 용기는 어린이 보호용 마개로 씌워진 유리병 1개와 경구용 점적기(스포이드) 1개가 있다. 2. 마개 위를 누르면서, 동시에 옆으로 돌려서 그림1과 같이 병을 연다. 3. 그림 2와 같이 플라스틱 용기에 들어있는 경구용 점적기(스포이드)를 돌려서 꺼낸다. 4. 약을 경구용 점적기(스포이드)로 빨아들인 후 방울수를 재어 숟가락에 떨어뜨려 복용한다. 5. 그림 3과 같이 원래의 마개로 병을 닫고 경구용 점적기(스포이드)는 플라스틱 용기에 넣는다. 6. 병과 경구용 점적기(스포이드)를 포장 용기에 넣는다. <그림 1> 마개 위를 누른 상태에서 돌려서 연다. <그림 2> 플라스틱 용기에 들어있는 점적기 (스포이드)를 돌려서 꺼낸다. <그림 3> 사용 후에는 원래의 마개로 병을 닫는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606895/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

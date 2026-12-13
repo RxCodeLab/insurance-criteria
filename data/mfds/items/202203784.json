@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BN01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203784",
- "history_fetched_at": "2026-09-08T09:01:35Z",
  "revisions": [
   {
    "revision_id": "202203784-6f73364b",
    "content_sha256": "6f73364b97012319717048daff3d7678e7a3fcf444e0e59d1f9ff5ff5349a77b",
    "ee_text": "12세 이상에서 SARS-CoV-2 바이러스에 의한 코로나19의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203784/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:35Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-10-07"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203784-625084c0",
+   "content_sha256": "625084c0dfb47461f4204e40a7e6d128cd6ab63d7db635846f456447d7e50a38",
+   "text": "1. 투여 용량 이 약(코미나티2주 0.1mg/mL(토지나메란, 릴토지나메란))은 근육주사로 0.3mL 투여한다. 이 약은 기초접종 또는 추가접종을 받은 후 최소 3개월 이후에 투여할 수 있다. 기초 접종(12세 이상)에 대한 자세한 내용은 기존 코미나티주 및 코미나티주0.1mg/mL의 허가사항을 참조한다. 2. 투여방법 이 약은 근육주사로 투여한다. 사용 전에 희석해서는 안 된다. 가급적 위팔 삼각근에 투여한다. 이 약의 바이알에는 0.3mL씩 6회 용량이 들어있다. 1개의 바이알에서 6회 용량을 취하기 위해서는 최소잔여형 주사기 및 주사바늘을 사용해야한다. 최소잔여형 주사기와 주사바늘 조합제품의 잔류량은 35마이크로리터 이하여야 한다. 표준 주사기와 주사바늘을 사용하는 경우 1개의 바이알에서 6회째 용량을 취하지 못할 수 있다. 주사기 및 주사바늘의 종류와 관계없이, - 각 1회 용량에는 이 약 0.3mL가 포함되어야 한다. - 바이알에 남아있는 백신의 양이 0.3mL가 안 되는 경우에는 바이알과 내용물을 폐기해야한다. - 여러 바이알에 남아있는 백신을 모아서 사용해서는 안 된다. 혈관내, 피하 또는 피내 주사해서는 안 된다. 동일한 주사기로 다른 백신 또는 약물과 혼합해서 사용해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203784/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

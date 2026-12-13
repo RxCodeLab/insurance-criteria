@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400237",
- "history_fetched_at": "2026-08-28T13:24:34Z",
  "revisions": [
   {
    "revision_id": "201400237-58092018",
    "content_sha256": "580920187259ad6fcecd7ab6c7b09f3cde8aac20646e545f2f84e4081e2fbec0",
    "ee_text": "급성 ㆍ 만성통증, 위염, 십이지장궤양, 식도염, 방사선요법시 소화장애에의한 위통",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400237/EE",
    "first_observed_at": "2026-08-28T13:24:34Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2024-06-11",
+   "last_observed_at": "2026-12-13T05:25:51Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:34Z",
    "last_observed_at": "2026-08-28T13:24:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400237-264b7cda",
+   "content_sha256": "264b7cda9450c19eced4b22c9b0290b4092a22b4902d8cfcd7fc37c6a023c4c7",
+   "text": "성인 1일 4회, 1회 1/2~1포(1포:10ml)씩 복용한다. 사용하기 전에 현탁액을 잘 흔들어 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400237/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

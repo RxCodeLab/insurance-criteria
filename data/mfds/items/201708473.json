@@ -3,7 +3,7 @@
  "complete": true,
  "item_seq": "201708473",
  "item_name": "리코발라민주(메코발라민)",
- "entp_name": "(주)대웅제약",
+ "entp_name": "(주)인트로바이오파마",
  "permit_date": "20171221",
  "cancel_date": "",
  "status": "정상",
@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03BA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201708473",
- "history_fetched_at": "2026-09-08T08:52:42Z",
  "revisions": [
   {
    "revision_id": "201708473-7d3d9812",
    "content_sha256": "7d3d9812ab6d40515d596f35c36998c231fcefd8f0a693df641c34951b5ac8dc",
    "ee_text": "1. 말초성 신경장애 2. 비타민 B12 결핍에 의한 거대적아구성빈혈",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708473/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:42Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-12-21"
+   "last_observed_at": "2026-12-13T05:26:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201708473-83854706",
+   "content_sha256": "8385470685fdacceac747eb0455d322f6f318c4295630f279397ce5eecbaea4b",
+   "text": "1. 말초성 신경장애 성인 : 메코발라민으로서 1일 1회 500 ㎍을 주 3회 근육 또는 정맥 주사한다. 2. 거대적아구성빈혈 성인 : 메코발라민으로서 1일 1회 500 ㎍을 주 3회 근육 또는 정맥 주사한다. 증상 소실 후에는 1～3개월에 1회 500 ㎍을 근육 또는 정맥 주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708473/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

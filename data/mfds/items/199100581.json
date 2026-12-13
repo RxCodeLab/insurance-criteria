@@ -5,29 +5,33 @@
  "item_name": "유한메페남산캅셀250밀리그람(수출용)",
  "entp_name": "(주)유한양행",
  "permit_date": "19910227",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261201",
+ "status": "취하",
  "main_item_ingr": "[M100591]메페남산",
  "main_item_ingr_eng": "Mefenamic Acid",
  "edi_code": "",
  "atc_code": "M01AG01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100581",
- "history_fetched_at": "2026-12-11T06:03:55Z",
  "revisions": [
   {
    "revision_id": "199100581-5ba03ad1",
    "content_sha256": "5ba03ad1412508f723c090c8fce217fb50fc426683db4e24974d0294db207a5a",
    "ee_text": "(경구) 1. 다음 질환에 사용할 수 있다. 두통, 치통, 요통, 골관절염(퇴행성 관절질환), 외상후 . 수술후 . 분만후 염증 및 동통, 부비동염에 수반하는 동통, 월경통 (어린이용 시럽제) 1. 다음 질환에 사용할 수 있다. 유.소아의 급성기도 감염증의 해열",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100581/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:09Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5ba03ad1412508f723c090c8fce217fb50fc426683db4e24974d0294db207a5a",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "199100581-55e547f1",
+   "content_sha256": "55e547f1aa7a41e09b13ebde08b86222305b91dab5fc2c116d58392173fbce72",
+   "text": "(경구) 성인 : 메페남산으로서 초회량 500mg을 경구투여한 후 6시간마다 250mg씩 경구투여한다. 공복시의 투여는 피하는 것이 바람직하다. 연령, 질환, 증상에 따라 적절히 증감한다. (어린이용 시럽제) 어린이.유아 : 메페남산으로서 1회 체중 kg당 6.5mg(0.2ml/kg)을 1일 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100581/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

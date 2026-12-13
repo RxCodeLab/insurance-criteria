@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:33Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402898-8706500a",
+   "content_sha256": "8706500a67630263e1d1fb78c95bed183684a94173f51e08d6576768a9ddd372",
+   "text": "만 15세 이상 및 성인: 1일 3회, 1회 1포, 식후 30분에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402898/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:37Z",
+   "last_observed_at": "2026-12-13T05:27:37Z"
+  }
  ]
 }

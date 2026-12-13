@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A04AD51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199800924",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199800924-57896aa0",
    "content_sha256": "57896aa09c9d9d3278b04f02ac60f12f0f62ef94c4983fa112d2517a0955e2ac",
    "ee_text": "멀미에 의한 어지러움, 구토, 두통의 예방 및 완화",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800924/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199800924-dd17cac6",
+   "content_sha256": "dd17cac6fe554e8490e06579d8e91b9ae4fa0ce30f7223ecab8a6574a2083aa1",
+   "text": "<1회복용량> [내수용, 수출용1] 연령구분 1회 복용량 만 15세 이상 1병(30mL) 만 11세이상 ~만 15세미만 ⅔병(20mL) 만 7세 이상 ~ 만 11세 미만 ½병(15mL) 만 3세 이상 ~ 만 7세 미만 ⅓병(10mL) [수출용2] 연령구분 1회 복용량 만 15세 이상 2포(30mL) 만 11세이상 ~만 15세미만 1 ⅓포(20mL) 만 7세 이상 ~ 만 11세 미만 1포(15mL) 만 3세 이상 ~ 만 7세 미만 ⅔포(10mL) 멀미의 예방에는 승차 30분 전에 1회 복용량을 복용한다. 또 필요시 추가 복용할 경우에는 1회 복용량을 4시간 이상의 간격을 두고 복용한다. 1일 복용횟수는 2회를 한도로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800924/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

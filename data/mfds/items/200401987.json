@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401987",
- "history_fetched_at": "2026-08-28T13:24:05Z",
  "revisions": [
   {
    "revision_id": "200401987-4b9ade78",
    "content_sha256": "4b9ade781d0a47dc607eba39014a5868c07bb133261370392bbbef842b71ac4e",
    "ee_text": "뇌졸중(전신불수,수족불수,언어장애,혼수,정신혼미,안면신경마비,고혈압,두근거림,정신불안,급·만성경풍,자율신경실조증,인사불성)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401987/EE",
    "first_observed_at": "2026-08-28T13:24:05Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401987-d414e5c5",
+   "content_sha256": "d414e5c54cb07c2f64a7b0b9d2070c75f562a8fa6cf9498b03a51ff5cb9f6f5b",
+   "text": "보통 성인 1회 1포(30㎖) 1회 8∼15세 2/3포(20㎖) 5∼7세 1/2포(15㎖) 2~4세 1/3포(10㎖) 1세 이하 1/4포(7.5㎖)를 1일 1~2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401987/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

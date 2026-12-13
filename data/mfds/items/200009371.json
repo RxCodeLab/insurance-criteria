@@ -7,7 +7,7 @@
  "permit_date": "20000701",
  "cancel_date": "20251230",
  "status": "취하",
- "main_item_ingr": "[M223188]코데인인산염수화물|[M051259]이부프로펜|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M051259]이부프로펜|[M223188]코데인인산염수화물",
  "main_item_ingr_eng": "Acetaminophen/Codeine Phosphate Hydrate/Ibuprofen",
  "edi_code": "",
  "atc_code": "N02AJ09",
@@ -20,8 +20,19 @@
    "ee_text": "1. 19세 이상 성인 : 염증에 의한 경증 및 중등도의 통증 완화 2. 13세 이상~18세 이하의 소아: 아세트아미노펜이나 이부프로펜과 같은 다른 진통제로 경감되지 않은 염증에 의한 급성 중등도 통증의 치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009371/EE",
    "first_observed_at": "2026-08-27T12:57:05Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200009371-d2dae494",
+   "content_sha256": "d2dae494f918fa3f13db0ba5f34660e2be9312326988fefcd2241f27e2d957d6",
+   "text": "1. 13세 이상~18세 이하의 소아 및 19세 이상 성인: 1회 1~2캡슐을 4시간 간격으로 경구투여한다. 1일 최대 12캡슐 까지 투여한다. 2. 13세 이상~18세 이하의 소아: 치료기간은 3일까지로 제한해야 하고, 효과적인 통증 완화가 달성되지 않을 경우, 전문의와 상의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009371/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

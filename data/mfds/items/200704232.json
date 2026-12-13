@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200704232",
- "history_fetched_at": "2026-09-08T08:41:22Z",
  "revisions": [
   {
    "revision_id": "200704232-1ebcb6fb",
    "content_sha256": "1ebcb6fbef67a9967ba22a46826018471850fb9a0bb5a0be96151290ccb7369c",
    "ee_text": "1. 간염, 호흡기 질환등 세균 및 바이러스성 감염 질환외 보조치료 2. 항체 생성 결핍증 - 면역자극 3. 면역 골수 조절 4. 골수 독성제에 기인한 백혈구 감소증의 예방 5. 1차, 2차 백혈구 감소증 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704232/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:22Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200704232-132933aa",
+   "content_sha256": "132933aab2d06a127a8be3deb69a780369d58e199d0fc9fd6fb303768b786857",
+   "text": "보통 성인 1회 1캅셀(치모모둘린으로서 80밀리그람), 1일 1~2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704232/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

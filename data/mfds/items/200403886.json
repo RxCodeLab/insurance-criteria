@@ -7,22 +7,31 @@
  "permit_date": "20040420",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223278]판테틴|[M080392]콩기름불검화물|[M090847]비타민E",
+ "main_item_ingr": "[M090847]비타민E|[M080392]콩기름불검화물|[M223278]판테틴",
  "main_item_ingr_eng": "Pantethine/Tocopherol/Unsaponifiable Matter of Soybean Oil",
  "edi_code": "",
  "atc_code": "C10B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403886",
- "history_fetched_at": "2026-08-28T13:24:06Z",
  "revisions": [
   {
    "revision_id": "200403886-740071b1",
    "content_sha256": "740071b116a6732717c496a74e3222808ddee341760d076fc705f761ba64d02c",
    "ee_text": "1. 고콜레스테롤 혈증의 개선 2. 고콜레스테롤 혈증에 수반되는 말초혈행장애(수족냉증,저림)의 완화",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403886/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:21Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403886-a755ff78",
+   "content_sha256": "a755ff7870470c4d23f0fe01972b15d7946154c49b642d028cae89b0afe50e25",
+   "text": "성인 1회 2캡슐 1일 3회, 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403886/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

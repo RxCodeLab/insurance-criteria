@@ -12,17 +12,26 @@
  "edi_code": "658603380",
  "atc_code": "G04BD06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604598",
- "history_fetched_at": "2026-09-08T08:51:05Z",
  "revisions": [
   {
    "revision_id": "201604598-c99ff745",
    "content_sha256": "c99ff74527b348e8ba9ea7e4c1c0d6dd596f42b1f23f0765a3db747425ff56d8",
    "ee_text": "1. 하기질환 또는 아래 상태에 의한 빈뇨, 요실금 : 신경인성방광, 신경성빈뇨, 불안정방광, 방광자극상태(만성방광염, 만성전립샘염) 2. 과활동 방광의 소변 절박감, 빈뇨 및 절박성 요실금",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604598/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:05Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604598-1e9188d4",
+   "content_sha256": "1e9188d418be292aebb1554797a12f15862a3f2cd4b068793880ef0a49aa4ffa",
+   "text": "성인 : 프로피베린염산염으로서 1일 1회 20 mg을 식후 경구투여 한다. 증상에 따라 적정 증감하지만, 효과가 불충분하고 안전성에 문제가 없다면 20 mg을 1일 2회까지 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604598/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

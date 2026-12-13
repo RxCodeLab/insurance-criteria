@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01XE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801271",
- "history_fetched_at": "2026-09-08T08:52:57Z",
  "revisions": [
   {
    "revision_id": "201801271-a6bb565c",
    "content_sha256": "a6bb565cdb3c59f7734e66a54aec5c7381e81b4c4714aeb17b99d3b8712b6a6c",
    "ee_text": "○유효균종 이 약에 감수성이 있는 대장균, 장내구균속, 황색포도상구균, 클레브시엘라속, 엔테로박터속 ○적응증 급성방광염을 포함한 단순 요로감염의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801271/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:57Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-03-23"
+   "last_observed_at": "2026-12-13T05:26:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801271-67fb65d3",
+   "content_sha256": "67fb65d3903621acec5982225586ef3250aa871f35f473a478a787b36a94f1ec",
+   "text": "니트로푸란토인으로서 보통 성인 1회 50~100밀리그램을 1일 4회 식후 및 취침시에 경구투여한다. 장기간 억제 치료에서는 성인 1회 50~100밀리그램을 1일 1회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801271/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:23Z",
+   "last_observed_at": "2026-12-13T05:26:23Z"
   }
  ]
 }

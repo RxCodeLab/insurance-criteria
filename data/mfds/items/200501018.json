@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501018",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200501018-17c84f09",
    "content_sha256": "17c84f0907360d50e5e5c1bac2a683790bbe07f8802b4ce06d531424b8de9e71",
    "ee_text": "○ 눈의 건조감의 완화 ○ 야맹증 ○ 눈의 피로 ○ 각기 ○ 다음 경우의 비타민 A, B1, B2, B6, C의 보급 : 육체피로, 병중ㆍ병후의 체력저하시, 임신ㆍ수유기 ○ 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 견통 등)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501018/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501018-c5744b3f",
+   "content_sha256": "c5744b3f1d57b14e543bd24a1274ce9f9b9de0db35d947728f995b53d5cab12a",
+   "text": "만 36개월부터 만 12세 미만 : 1일 2회, 1회 1정 만 12세 이상 및 성인 : 1일 2회, 1회 2정을 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501018/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

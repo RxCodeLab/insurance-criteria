@@ -7,22 +7,31 @@
  "permit_date": "20020524",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222958]도파민염산염|[M044300]포도당일수화물",
+ "main_item_ingr": "[M044300]포도당일수화물|[M222958]도파민염산염",
  "main_item_ingr_eng": "Dopamine Hydrochloride/Glucose Monohydrate",
  "edi_code": "640001560",
  "atc_code": "C01CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201226",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200201226-341c554f",
    "content_sha256": "341c554fa1200762a0096c80a65c96a07c7dddaccce750b948802a55e9a0e76e",
    "ee_text": "심근경색, 외상, 내독성 패혈증, 수술후 신장애, 만성심대상부전증(울혈성심부전)으로 인한 쇽, 핍뇨, 무뇨증, 심박출량 감소로 인한 저혈압",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201226/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201226-d4f06cf6",
+   "content_sha256": "d4f06cf6201e7b01c3c4d3300942f15d1f6011b629a2243b2d41b7a1b829c743",
+   "text": "1. 용량 성인 : 도파민염산염으로서 체중 ㎏당 2.5㎍/분을 정맥주사 한다. 중증의 경우에는 체중 ㎏당 5∼10㎍/분에서 20∼50㎍/분까지 증량하여 정맥주사 할 수 있다. 연령, 증상에 따라 적절히 증감한다. 2. 이 약을 투여하기 전에 혈액이나 혈장을 투여하여 정맥압이 10∼15㎝H2O, 폐기압(pulmonary wedge pressure)이 14∼18㎜Hg가 되도록 한다. 3. 체중 ㎏당 50㎍/분 이상 투여할 경우에는 요량 검사를 자주 한다. 4. 환자 치료시 혈량, 심내막 수축의 증대 및 말초혈관 관류의 분배에 대한 치료방법을 지속적으로 평가한다. 도파민의 용량을 감소하고 있거나 일시적으로 유지되고 있는 용량에 대한 지표인 소변유속의 감소, 빈맥증가 또는 새로운 율동부정으로의 발전에 특별히 주의하면서 환자의 반응에 따라 조정한다. 5. 모든 강력한 정맥 투여약물은 주입속도를 조절하는 것을 주의하여 부주의한 일시투여를 피한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201226/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

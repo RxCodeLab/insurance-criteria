@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400477",
- "history_fetched_at": "2026-09-08T09:02:48Z",
  "revisions": [
   {
    "revision_id": "202400477-e96ecfce",
    "content_sha256": "e96ecfce84bc158586e8c46f92f82c7c2f62cd290eea4976f1515ba4781d78cc",
    "ee_text": "1. 단일 응고인자 결핍의 보충 2. 와파린(Warfarin) 효과의 신속한 역전(reversal)을 위해 사용 3. 비타민 K 결핍증(Vitamin K Deficiency) 4. 급성 파종혈관내응고증 5. 혈전성 저혈소판혈증자색반병 6. 유전성 응고억제제 결핍증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400477/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:48Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-03-06"
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400477-fd2d7c36",
+   "content_sha256": "fd2d7c36a0c19ee1b1708b16860a1860a78a467a6ec4b54effadc24f39480dc0",
+   "text": "1. 수혈세트를 사용하여 정맥으로 투여한다. 2. 사용량은 임상소견과 원인에 따라 결정된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400477/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

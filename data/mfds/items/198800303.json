@@ -7,27 +7,31 @@
  "permit_date": "19880912",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M096429]시아노코발라민|[M040064]니코틴산아미드|[M222996]리보플라빈포스페이트나트륨|[M204304]피리독신염산염|[M082390]덱스판테놀|[M050704]비오틴|[M223258]티아민염산염",
+ "main_item_ingr": "[M223258]티아민염산염|[M050704]비오틴|[M082390]덱스판테놀|[M204304]피리독신염산염|[M222996]리보플라빈포스페이트나트륨|[M040064]니코틴산아미드|[M096429]시아노코발라민",
  "main_item_ingr_eng": "Biotin/Cyanocobalamin/Dexpanthenol/Nicotinamide/Pyridoxine Hydrochloride/Riboflavin Sodium Phosphate/Thiamine Hydrochloride",
  "edi_code": "",
  "atc_code": "A11EA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800303",
- "history_fetched_at": "2026-12-07T20:16:48Z",
  "revisions": [
   {
    "revision_id": "198800303-10355b88",
    "content_sha256": "10355b88fd63136b3adca9cfbc35364f54e8f88102ebbf448201b8171311906b",
    "ee_text": "다음과 같은 경우 이 약에 함유된 비타민의 보급 또는 결핍증의 예방 1) 육체피로 2) 임신ㆍ수유기 3) 병중ㆍ병후의 체력저하시 4) 영양불량, 체중감소 5) 위장관질환 6) 신경염, 피부염 7) 화학요법제 투여시",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800303/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "10355b88fd63136b3adca9cfbc35364f54e8f88102ebbf448201b8171311906b",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198800303-40c00ca7",
+   "content_sha256": "40c00ca7080aa9ab0af41ef1e37d4f5a7c4f610dcf5b23eeefa6189e71c7f294",
+   "text": "1회 1앰플(2 mL)을 근육 또는 정맥주사 한다. 연령, 증상에 따라 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800303/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

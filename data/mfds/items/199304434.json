@@ -12,7 +12,6 @@
  "edi_code": "650700611",
  "atc_code": "R03BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304434",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199304434-3b5dba27",
@@ -20,9 +19,27 @@
    "ee_text": "기관지 천식",
    "ee_doc_id": "14",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304434/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304434-be423ddb",
+   "content_sha256": "be423ddbc297985dd9df4b3f51b31aabcfeefa6b380666686dc7c96021cb7168",
+   "text": "심한 천식기간의 치료요법으로서 코티코스테로이드의 흡입 투여를 시작할 때 그리고 경구 스테로이드를 감량하거나 중단하고자 할 때의 용법은 다음과 같습니다. 1. 성인(12세이상) : 1일 200 ~ 1600mcg의 용량을 2 ~ 4회 분할 투여합니다. 경증 1일 200 ~ 800㎍ , 중증 1일 800 ~1600㎍ 단, 유지용량이 1일 800㎍ 인 경우 1일 1회 투여도 가능합니다. 2. 소아(5 ~ 12세이하) : 1일 200 ~ 800㎍ 의 용량을 2 ~ 4회 분할 투여합니다. 중증 천식의 경우 1일 투여량은 800㎍ 까지 증량할 수 있습니다. 단, 유지용량이 1일 400㎍ 인 경우 1일 1회 투여도 가능합니다. 치료효과를 증진시키고자 하는 환자에게는 경구 코티코스테로이드제와의 병용요법보다는 일반적으로 본제의 용량을 증가시키는 것이 전신적 부작용의 위험이 적으므로 더욱 바람직합니다. - 경구스테로이드에 비의존성인 환자 치료효과는 통상 10일 이내에 나타납니다. 기관지에 과잉의 점액분비가 있는 환자에게는 초기에 경구 스테로이드제와 함께 단기간 투여할 수도 있습니다. - 경구 스테로이드에 의존성인 환자 경구 스테로이드제에서 풀미코트 터부헬러로 전환하고자 할 때에는 환자는 비교적 안정된 상태여야 합니다. 고용량의 풀미코트 터부헬러를 약 10일 이상 이전에 사용한 경구스테로이드와 병용하여 투여합니다. 이후로 경구용량은 가능한 한 최소량에 이를 때까지, 예컨데 prednisolon의 경우 매월 2.5mg씩 또는 이와 동등한 양으로 점차 감소시킵니다. 경구 스테로이드제를 풀미코트터부헬러로 완전히 대체할 수 있습니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304434/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:33:17Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3b5dba278bfae0f26c1dfd105b2a25e1f3e8100f5225bb2cb26aa89d72f84c5d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304434/EE"
  ]
 }

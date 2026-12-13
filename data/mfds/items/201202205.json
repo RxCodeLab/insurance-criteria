@@ -12,17 +12,15 @@
  "edi_code": "621400101,621400102,621400103,621400104,621400108",
  "atc_code": "V08AB10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201202205",
- "history_fetched_at": "2026-09-08T08:45:14Z",
  "revisions": [
   {
    "revision_id": "201202205-be701177",
    "content_sha256": "be7011776bdaba6d4c17679501701271ec20f8cb24aa19302f0b29725c8bc66c",
    "ee_text": "(주사제) * 350 mgI/mL 1. 혈관조영 : 사지정맥, 사지동맥, 복부혈관, 흉부혈관, 심장혈관(관상동맥 등), 뇌혈관 2. 정맥요로조영(IVP) 3. CT 조영증강 : 두부, 체부 4. 관절조영",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202205/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:14Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2018-08-02"
+   "last_observed_at": "2026-12-13T05:25:43Z"
   },
   {
    "revision_id": "201202205-34237080",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:45:14Z",
    "last_observed_at": "2026-09-08T08:45:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201202205-7555ce57",
+   "content_sha256": "7555ce57361cd2db98091b815fb595e7b5fa0ca2fa26f2a1d4e3b507b0d2398e",
+   "text": "(주사제) * 350 mgI/mL 환자의 상태 및 조영부위 등을 고려하며 다음 권장량 범위 이내에서 1회 주입량 및 총 주입량을 결정하고, 이를 정맥주사하거나 카테터 삽입 또는 천자에 의해 주입한다. 1. 혈관조영 1) 일반 혈관조영 사지정맥 : 10 ~ 100 mL 반복투여(상지 10 ~ 50 mL, 하지 50 ~ 100 mL), 총 주입량 250 mL 이하 사지동맥 : 10 ~ 80 mL, 총 주입량 250 mL 이하 복부혈관 : 1회 5 ~ 60 mL, 총 주입량 250 mL 이하 흉부혈관 : 하행성 대동맥 1회 5 ~ 50 mL, 총 주입량 250 mL 이하 심장혈관 : 심강내 조영시 1회 30 ~ 80 mL, 총 주입량 250 mL 이하 관상동맥 선택적 조영시 : 1회 4 ~ 10 mL, 총 주입량 250 mL 이하 폐동맥 : 1회 5 ~ 50 mL, 총 주입량 170 mL 이하 뇌혈관 : 1회 5 ~ 15 mL, 총 주입량 100 mL 이하 2) 동맥 디지털감산혈관조영(IADSA) 사지동맥 : 선택적 조영 시 1회 5 ~ 10 mL, 총 주입량 250 mL 이하 복부혈관 : 1회 3 ~ 40 mL, 총 주입량 250 mL 이하 흉부혈관 : 1회 3 ~ 40 mL, 총 주입량 250 mL 이하 뇌혈관 : 일반적인 검사 시 30 ~ 60 mL, 선택적 혈관조영 시 5 ~ 10 mL 3) 정맥 디지털감산혈관조영(IVDSA) 1회 10 ~ 50 mL, 총 주입량 100 ~ 250 mL 2. 정맥요로조영 : 40 ~ 100 mL 3. CT 조영증강 : 두부 촬영 시 50 ~ 100 mL, 체부 촬영 시 40 ~ 200 mL, 총 주입량 250 mL 이하 4. 관절조영 : 1회 주입량 10 mL 이하",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202205/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AD06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103414",
- "history_fetched_at": "2026-09-08T09:00:08Z",
  "revisions": [
   {
    "revision_id": "202103414-5bae452b",
    "content_sha256": "5bae452b6d89847fe75f108ba8f693c1c038bc024a271cda6e52fc7014b62ad6",
    "ee_text": "만 9세 이상에서 면포, 구진, 농포가 나타나는 중등도 여드름의 국소치료(얼굴 또는 몸통)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103414/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:08Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-04-27"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103414-35a786bb",
+   "content_sha256": "35a786bbb39297d199ebaa1badceb1fb1ca839e46ec58b114fc8345015ad1756",
+   "text": "얼굴(이마, 코, 턱, 오른쪽 볼, 왼쪽 볼)과 몸통의 환부를 깨끗이 씻고 건조시킨 피부에 1일 1회, 저녁에 얇게 바른다. 여드름이 있는 경우:1회 펌핑은 얼굴 전체를 도포하는데 충분하다.(예 : 이마, 볼, 코, 턱) 여드름이 있는 경우: 2회 펌핑은 윗 몸통 전체를 도포하는데 충분하다.(예 : 닿을 수 있는 윗 등, 어깨, 가슴) 만약 중간 등과 아래 등에도 여드름이 있다면 추가로 1회 펌핑하여 바를 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103414/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

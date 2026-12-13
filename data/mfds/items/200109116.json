@@ -12,17 +12,15 @@
  "edi_code": "653603031",
  "atc_code": "S01EC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200109116",
- "history_fetched_at": "2026-09-08T08:35:51Z",
  "revisions": [
   {
    "revision_id": "200109116-2721504d",
    "content_sha256": "2721504d5da3ee5cce6e2fba47926e4419237385022e84c580d19e0874e77a7e",
    "ee_text": "고안압증 또는 개방각 녹내장 환자의 상승된 안압 치료",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109116/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:51Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2022-10-27"
+   "last_observed_at": "2026-12-13T05:25:16Z"
   },
   {
    "revision_id": "200109116-c0296a21",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:35:51Z",
    "last_observed_at": "2026-09-08T08:35:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200109116-6dd2a444",
+   "content_sha256": "6dd2a44478c936666c55e80b97371492b2801b38f6c183d019ab6b24cdda2bad",
+   "text": "1일 2회 1방울 투여한다. 일부 환자는 1일 3회 1방울 투여 시 효과가 더 좋을 수 있다. 투여 후 비루관을 차단하거나 눈꺼풀을 닫아야 전신 흡수를 막아 전신 부작용을 감소시킬 수 있다. 다른 항녹내장 약물을 본제로 대체할 경우, 타약물을 중단하고, 다음날 본제를 투여한다. 다른 점안제와 병용하는 경우 적어도 5분 이상 간격으로 투여한다. 사용하기 전에 잘 흔들어서 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109116/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

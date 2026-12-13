@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907733",
- "history_fetched_at": "2026-08-28T13:25:13Z",
  "revisions": [
   {
    "revision_id": "201907733-3af0bf2d",
    "content_sha256": "3af0bf2d47a85a1bdc8bd78e705f2597b1bd2c4cedd23649fea9cf1283d906e8",
    "ee_text": "상처, 화상, 찢긴 상처(수유기 중의 유두균열(갈라짐) 등), 욕창, 급ㆍ만성 피부염, 습진, 피부궤양, 기저귀 발진, 햇볕에 탄 데(일광피부염)의 보조치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907733/EE",
    "first_observed_at": "2026-08-28T13:25:13Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-11-05",
+   "last_observed_at": "2026-12-13T05:26:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907733-ab247c96",
+   "content_sha256": "ab247c964309d2bf0eab8ed475f912bf31e0ac3f67529edb1e0ba88370f309df",
+   "text": "1) 상처를 청결히 한 후 환부에 1일 1-수회 바른다. 2) 수유기 중의 유두균열에는 매 수유 직후 유두에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907733/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:46Z",
+   "last_observed_at": "2026-12-13T05:26:46Z"
   }
  ]
 }

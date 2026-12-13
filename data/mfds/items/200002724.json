@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03BX04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200002724",
- "history_fetched_at": "2026-09-08T08:34:02Z",
  "revisions": [
   {
    "revision_id": "200002724-84bb03c3",
    "content_sha256": "84bb03c3cd1c568239545fa7991e53ca931b2c977c768a3c8a7f485fb574c35b",
    "ee_text": "성인의 뇌졸중 후 강직 증상 치료",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002724/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:02Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200002724-57a23b9b",
+   "content_sha256": "57a23b9b08d7c69fb3132db703dc5b9ecc703390b18b3ed82427fbefdceafb56",
+   "text": "성인 : 톨페리손염산염으로서 1회 100-150㎎ 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. 투여방법 : 이 약은 물과 함께 식후에 복용해야 한다. 식사량이 부족할 경우 이 약의 생체이용률이 감소될 수 있다. 소아환자 : 어린이에 대한 이 약의 안전성 및 유효성이 확립되지 않았다. 신장애환자 : 신장애환자에 대한 이 약의 사용경험은 제한적이며, 이 환자군에서 이상반응의 빈도가 더 높게 나타났다. 그러므로 중등도의 신기능 저하 환자에 대하여는 개인에 따라 환자의 상태 및 신기능을 긴밀히 모니터링하여 용량을 조절하는 것을 권장한다. 중증의 신질환자에게 이 약의 사용은 권장되지 않는다. 간장애한자 : 간장애환자에 대한 이 약의 사용경험은 제한적이며, 이 환자군에서 이상반응의 빈도가 더 높게 나타났다. 그러므로 중등도의 간기능 저하 환자에 대하여는 개인에 따라 환자의 상태 및 신기능을 긴밀히 모니터링하여 용량을 조절하는 것을 권장한다. 중증의 간장애 환자에게 이 약의 사용은 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002724/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

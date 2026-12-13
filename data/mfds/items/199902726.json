@@ -12,17 +12,26 @@
  "edi_code": "643503991,643503993",
  "atc_code": "B03AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199902726",
- "history_fetched_at": "2026-09-08T08:32:55Z",
  "revisions": [
   {
    "revision_id": "199902726-1681c4cf",
    "content_sha256": "1681c4cfa0daf817c00737ea1b0f63d6a0af5071aa3e2dca44878822c03a789f",
    "ee_text": "철 결핍성 빈혈",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902726/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:55Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902726-ae39fb2c",
+   "content_sha256": "ae39fb2cbb97fdf027ad2438dca3cf5033cd8ef216accd7b3986336b326a36aa",
+   "text": "○ 성인 : 철로서 1일 1회 100 ㎎ ○ 12세 이상 어린이～19세 미만 : 1회 50 ㎎, 1일 2회 ○ 1세 이상 어린이～12세 미만 어린이 : 1회 50 ㎎, 1일 1～2회 ○ 1세 이하 : 철로서 1일 1회 15～50 ㎎(훼럼키드액에 한함) ◎ 식전, 식사 중 또는 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902726/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

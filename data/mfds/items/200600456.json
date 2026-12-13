@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:14Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600456-a5a4fd78",
+   "content_sha256": "a5a4fd786bc8136b112e61071ed5104c8e8c0e0c483723f5a4e3363e9a95b851",
+   "text": "PT/INR 및 CYP2C9, VKORC1 유전자의 특정 유전형(사용상의 주의사항 중 4. 일반적 주의 참조)에 따라 개인별로 차이가 있으나 보통 초기용량은 와파린나트륨으로서 1일 2～5 mg, 유지용량은 1일 2～10 mg이다. 고령자나 쇠약환자는 적은 용량이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600456/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
  ]
 }

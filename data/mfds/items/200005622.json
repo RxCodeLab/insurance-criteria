@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005622",
- "history_fetched_at": "2026-08-28T13:23:56Z",
  "revisions": [
   {
    "revision_id": "200005622-ff32c91b",
    "content_sha256": "ff32c91bc79dd19d6be1ba9bfba303a869ab8c21ce52fd7a656edc0351197cd7",
    "ee_text": "한방의료보험용",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005622/EE",
    "first_observed_at": "2026-08-28T13:23:56Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005622-3fef458e",
+   "content_sha256": "3fef458e31ab7ccf956e8b794eb472b2caf752a7c5179a3c35999f20e5809ac7",
+   "text": "용법ㆍ용량 : 한방의료보험용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005622/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

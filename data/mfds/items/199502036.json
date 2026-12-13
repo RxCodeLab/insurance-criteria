@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199502036",
- "history_fetched_at": "2026-09-08T08:29:43Z",
  "revisions": [
   {
    "revision_id": "199502036-08bf1646",
    "content_sha256": "08bf16469b301e8c90155cec543bd2509a7a36c983f1f7cf022d55c96b2183c2",
    "ee_text": "위장관 경련 및 과민성대장증후군",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502036/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199502036-21ce03e7",
+   "content_sha256": "21ce03e7d3e4bba4dd555f2594acaf11059729063b137c04f0d9af5d2fd81762",
+   "text": "성인 : 브롬화오틸로늄으로서 1회 20-40㎎을 1일 2-3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502036/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

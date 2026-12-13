@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "R03DX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903766",
- "history_fetched_at": "2026-09-06T21:46:16Z",
  "revisions": [
   {
    "revision_id": "201903766-9b5a62bf",
    "content_sha256": "9b5a62bf1284fd7a791037e5c23e040bcfb281ae9e6022f35c4b8df9f3abf362",
    "ee_text": "1. 천식 성인에서 기존 치료에 적절하게 조절되지 않는 중증 호산구성 천식 치료의 추가 유지 요법 2. 다발혈관염을 동반한 호산구육아종증 성인에서 다발혈관염을 동반한 호산구육아종증 (EGPA)의 추가 유지 요법 3. 과다 호산구 증후군 성인에서 과다 호산구 증후군(HES)의 추가 유지 요법(FIP1L1-PDGFRα 양성 환자 제외)",
-   "ee_doc_id": "38",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903766/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:46:16Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2026-09-02"
+   "last_observed_at": "2026-12-13T05:26:39Z"
   },
   {
    "revision_id": "201903766-a7bcb6b9",
@@ -43,6 +41,17 @@
    "official_revision_date": "2019-06-05",
    "first_observed_at": "2026-09-06T21:46:16Z",
    "last_observed_at": "2026-09-06T21:46:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903766-ee51d8d2",
+   "content_sha256": "ee51d8d222fa3868c1da39dd88244ee1f6c29c1352f6a07860138210a26a13ad",
+   "text": "1. 천식 벤라리주맙 30mg을 4주 간격으로 3회 피하주사하고, 이후에는 8주 간격으로 피하주사 하는 것이 권장된다. 2. 다발혈관염을 동반한 호산구육아종증 벤라리주맙 30mg을 4주 간격으로 피하주사 하는 것이 권장된다. 3. 과다 호산구 증후군 벤라리주맙 30mg 을 4주 간격으로 피하주사 하는 것이 권장된다. (사용상의 주의사항 중 10. 적용상의 주의 참조)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903766/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

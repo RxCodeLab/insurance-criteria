@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "J01MA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199303299",
- "history_fetched_at": "2026-12-04T21:02:32Z",
  "revisions": [
   {
    "revision_id": "199303299-27e6bce9",
@@ -21,7 +20,8 @@
    "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:56Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199303299/EE",
    "official_revision_date": "2020-05-21"
   },
   {
@@ -35,8 +35,21 @@
    "last_observed_at": "2026-09-08T08:28:56Z"
   }
  ],
+ "usage_revisions": [
+  {
+   "revision_id": "199303299-a83ac418",
+   "content_sha256": "a83ac418facd6667d4f2ed7f5b15f083fe371f205a67f48454fe8fe4c92378f1",
+   "text": "○ 보통 성인 오플록사신으로서 300～600 mg을 1일 2～3회 분할 복용한다. ○ 한센병의 경우에는 이 약으로서 400～600 mg을 1일 2～3회 분할 복용한다. 원칙적으로 다른 항한센병약과 병용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199303299/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:32:12Z",
+ "history_fetched_at_verified": true,
  "history_revision": [
   "27e6bce9883b9a0c3a5fa38c63bc97ebb604d52b96c933aa78bfd9e5271caf8d",
-  "9"
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199303299/EE"
  ]
 }

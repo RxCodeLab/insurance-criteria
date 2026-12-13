@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:36:33Z",
    "last_observed_at": "2026-09-08T08:36:33Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209642-a37a9f4d",
+   "content_sha256": "a37a9f4dc5451b11bbce9555226f5fe65ed8591e1b19f8b8a5bf7d2e0ce2dd8d",
+   "text": "1일 1-2회 적당량을 환부에 바르고 증상에 따라 적절히 증감한다. 이 약은 활성이 강한 코르티코이드이므로 2주이상의 연속적인 치료 또는 1주에 50g(액제 50mL) 이상을 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209642/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
  ]
 }

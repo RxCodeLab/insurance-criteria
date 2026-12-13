@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201207445",
- "history_fetched_at": "2026-09-08T08:45:34Z",
  "revisions": [
   {
    "revision_id": "201207445-662d5281",
    "content_sha256": "662d52819016fa800d1893f29a5a1295914e71dc6dc2631c9d5348ed2ac71fc3",
    "ee_text": "다른 치료법으로 잘 치료되지 않는 중증의 결절성-낭포성 여드름(좌창), 특히 체간 병변이 관련된 낭포성 및 접촉성 여드름",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201207445/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:34Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201207445-842f6dd6",
+   "content_sha256": "842f6dd6706b25d5c43fbe547c8082a15f4b8aaf2d28b53d3ae01530f6e2e0c9",
+   "text": "1. 초기용량 : 환자에 따라 약효 및 부작용이 다르므로 1일 체중 kg당 0.5밀리그람을 약 4주간 복용하면서 반응을 관찰한다. 2. 유지용량 : 환자에 따라 1일 체중 kg당 0.1-1.0밀리그람을 복용하되 1일 체중kg당 1.0 밀리그람은 제한된 기간동안만 투여할 것. 3. 치료에 보통 총 16주가 소요되며 치료 중단후에도 증상 호전이 있을 수 있다, 따라서 증세가 재발될 경우에 상기 치료과정을 반복하되 최소한 8주간의 휴약기간이 경과된 후 치료를 재개해야 할 것. 4. 저용량의 경우는 1일 1회, 고용량의 경우는 1일 수회 분할하여 식사시 투여할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201207445/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:45Z",
+   "last_observed_at": "2026-12-13T05:25:45Z"
   }
  ]
 }

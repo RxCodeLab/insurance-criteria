@@ -12,17 +12,26 @@
  "edi_code": "651602720",
  "atc_code": "G03DB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003691",
- "history_fetched_at": "2026-08-27T13:24:19Z",
  "revisions": [
   {
    "revision_id": "202003691-ff14c775",
    "content_sha256": "ff14c775552ac5053f7576a6b842a6596783faff5fa8d820a4fa39ad6b6fe449",
    "ee_text": "자궁내막증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003691/EE",
    "first_observed_at": "2026-08-27T13:24:19Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-05-21",
+   "last_observed_at": "2026-12-13T05:26:57Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003691-6f032013",
+   "content_sha256": "6f03201300ce6dd77b0fa6451b04686073e3f2955c351341fa80bc7d9d55b027",
+   "text": "복용 중지 기간 없이 1일 1정 복용한다. 가능하면 매일 같은 시간에 약간의 물과 함께 복용하며 식사여부와 관계없이 복용할 수 있다. 질 출혈 여부와 상관없이 연속으로 복용해야하며 복용하던 팩을 다 복용하면 중지 기간 없이 다음 팩의 복용을 시작한다. 자궁내막증 환자에서 15개월을 초과하는 기간동안 치료한 경험은 없다. 월경 주기 중 아무 날에나 복용을 시작할 수 있다. 복용을 잊었거나 이 약 복용 후 3-4시간 이내에 구토 또는 설사를 한 경우 효과가 감소될 수 있다. 복용을 잊은 정제가 1 정 이상이라면 기억나는 즉시 1정을 복용하고, 다음날 종전과 같은 시간에 복용을 계속한다. 구토나 설사로 인해 흡수되지 않았다면 마찬가지로 1정을 추가로 복용한다. 신장애 환자 : 신장애 환자에서 용량 조절이 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003691/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:57Z",
+   "last_observed_at": "2026-12-13T05:26:57Z"
   }
  ]
 }

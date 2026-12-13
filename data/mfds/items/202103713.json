@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103713",
- "history_fetched_at": "2026-09-08T09:00:09Z",
  "revisions": [
   {
    "revision_id": "202103713-5c988f87",
    "content_sha256": "5c988f878a90ba2cd8594143f1c258e36afdc3787bbedc6931c7027eb76d1842",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103713/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:09Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-05-06"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103713-9cad9539",
+   "content_sha256": "9cad95395c93bdf8de1a08959e279a872987bd78e705761a004855a1e48c04cc",
+   "text": "성인(만 15세 이상) : 1회 1포(20환) 만 11 이상∼ 만 15세 미만 : 1회 13.3환 만 8세 이상 ~ 만 11세 미만 : 1회 10환 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103713/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

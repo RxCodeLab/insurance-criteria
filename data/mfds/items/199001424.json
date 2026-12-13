@@ -12,22 +12,26 @@
  "edi_code": "655000231",
  "atc_code": "L03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199001424",
- "history_fetched_at": "2026-12-10T03:24:58Z",
  "revisions": [
   {
    "revision_id": "199001424-999f3159",
    "content_sha256": "999f3159c91a0cee1817703f6f882e2776807f05e7209c1a65ae70e2480429ef",
    "ee_text": "1. 자궁출혈 및 대하, 월경불순, 장출혈, 오장 및 위장기능 활성화, 해독작용 2. 소화기암, 간암, 환자의 절제수술 후 화학요법 병용에 의한 면역기능의 항진",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001424/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:03Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "999f3159c91a0cee1817703f6f882e2776807f05e7209c1a65ae70e2480429ef",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "199001424-ef4223b1",
+   "content_sha256": "ef4223b105d2c3ac2e5a5a53c60c822f3cb24eea475f1ac0a561b54fdd486a2e",
+   "text": "1. 자궁출혈 및 대하, 월경불순, 장출혈, 오장 및 위장기능 활성화, 해독작용 상황균사체추출물로서 550～1,100 mg을 1일 2회, 식전에 경구투여한다. 2. 소화기암, 간암, 환자의 절제수술 후 화학요법 병용에 의한 면역기능의 항진 상황균사체추출물로서 1,100 mg을 1일 3회, 식후에 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001424/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201508373",
- "history_fetched_at": "2026-08-27T13:43:19Z",
  "revisions": [
   {
    "revision_id": "201508373-39a84dc9",
    "content_sha256": "39a84dc9921dee977a1503e465c6ee4a24e2598e57dfed410e7c0be841ad4295",
    "ee_text": "위산과다, 속쓰림, 신트림",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508373/EE",
    "first_observed_at": "2026-08-27T13:43:19Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:06Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201508373-f0561d0f",
+   "content_sha256": "f0561d0f94c2be1ce1ac59da85ccd1192c251d9a754f68b8b38ff1a484aebd72",
+   "text": "16세 이상 1회 1정(75 mg), 1일 2정(150 mg)까지 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508373/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

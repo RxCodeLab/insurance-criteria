@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:31Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203690-d8b97226",
+   "content_sha256": "d8b97226788915659aceeeb758e21253ae4ca750557587b267d064e8e7d1c0e6",
+   "text": "○ 성인 : 1일 2회, 1회 1정 식후 경구 투여한다. 이 약은 분쇄하거나 분할 또는 씹지 않고 전체를 복용한다. 이상반응을 최소화하기 위하여 최단 기간 동안 투여해야 한다. ○ 간장애 환자 투여용량 감량이 필요한 간장애 환자 초기 치료 시, 이 약의 투여가 권장되지 않는다(사용상의 주의사항 중 5. 일반적 주의 항 참조). ○ 고령자 고령자 중 투여용량의 감량이 필요한 경우에는, 이 약의 투여가 권장되지 않는다(사용상의 주의사항 중 9. 고령자에 대한 투여 항 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203690/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
  ]
 }

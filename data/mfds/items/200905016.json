@@ -7,22 +7,31 @@
  "permit_date": "20090707",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051110]염화리소짐|[M227994]초산토코페롤50%|[M087036]제피아스코르빈산|[M088762]동클로로필린나트륨",
+ "main_item_ingr": "[M088762]동클로로필린나트륨|[M087036]제피아스코르빈산|[M227994]초산토코페롤50%|[M051110]염화리소짐",
  "main_item_ingr_eng": "Ascorbic Acid Coated/Chlorophyllin Copper Sodium/Lysozyme Chloride/Tocopherol Acetate 50%",
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200905016",
- "history_fetched_at": "2026-09-08T08:43:24Z",
  "revisions": [
   {
    "revision_id": "200905016-c9225130",
    "content_sha256": "c9225130ee9de8b9564e7019c4f9a1b93b801e3840583b5933b3a6ed47b076b5",
    "ee_text": "치은염ㆍ 치조농루에 의한 여러증상(잇몸의 발적ㆍ부기ㆍ출혈,고름 등)의 완화",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905016/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:24Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200905016-88bfeda4",
+   "content_sha256": "88bfeda45269ca3badf0b94e292b3d8998177482e3fef010f670f6b4f35fe90b",
+   "text": "성인 1회 1캡슐 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905016/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

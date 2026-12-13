@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201107627",
- "history_fetched_at": "2026-09-08T08:44:54Z",
  "revisions": [
   {
    "revision_id": "201107627-20e12c6d",
    "content_sha256": "20e12c6da6d0c813e11af18ed38e6f1a6fc33046557a4cb6d2f39c26312a1914",
    "ee_text": "뇌혈관 결손에 의한 2차 증상및 변성 또는 퇴행성 뇌기질성 정신증후군 - 노인성 인식장애 : 기억력저하, 착란, 방향감각상실, 의욕및 자발성 저하, 집중력감소 - 감정 및 행동변화 : 정서불안, 자극과민성, 관심부족 - 노인성 가성우울증",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201107627/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:54Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201107627-1f3562fa",
+   "content_sha256": "1f3562fae397be79c2c79df31ad59df67258b0c810f05a4dd3daa647f690f2bf",
+   "text": "1회 1캡슐, 1일 2-3회 복용한다. 필요한 경우 의사의 지시하에 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201107627/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

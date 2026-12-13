@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07EA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402704",
- "history_fetched_at": "2026-09-06T21:47:52Z",
  "revisions": [
   {
    "revision_id": "202402704-27c87d77",
    "content_sha256": "27c87d777483f61175f96eea670eee0239f6ecb56e8a3c77d6b854b631dd0967",
    "ee_text": "단백뇨 배출량이 1.0g/일 이상 (또는 요중 단백질 대 크레아티닌 비율(UPCR)이 0.8g/g 이상)인 원발성 IgA 신병증(immunoglobulin A nephropathy, IgAN) 성인 환자의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402704/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:52Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-11-18"
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402704-de160aa1",
+   "content_sha256": "de160aa15b893dc7f145088abac48974f7a3d108ec0b203350b11a94162fe402",
+   "text": "이 약은 1일 1회 16mg을 경구 투여한다. 권장 치료기간은 9개월이다. 치료를 중단하는 경우, 마지막 2주 동안은 1일 1회 8mg으로 용량을 감량해야 한다. 이 약은 아침에, 최소 식사 1시간 전에 통째로 삼켜야 하며, 캡슐을 열거나 부수거나 씹지 않아야 한다. 복용을 놓친 경우, 다음 예정된 시간에 처방된 용량을 복용하며, 복용량을 두 배로 늘리지 않는다. 담당의사의 재량에 따라 재치료를 고려할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402704/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

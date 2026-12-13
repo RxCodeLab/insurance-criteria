@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:34:55Z",
    "last_observed_at": "2026-09-08T08:34:55Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100630-0d312068",
+   "content_sha256": "0d312068ef259de001e3a55c06f28cd45c83adf1fa114de6aa168a5cbc006746",
+   "text": "1회 1-2방울 1일 2-4회 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100630/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
  ]
 }

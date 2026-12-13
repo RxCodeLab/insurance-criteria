@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600919",
- "history_fetched_at": "2026-09-08T08:30:10Z",
  "revisions": [
   {
    "revision_id": "199600919-a702c205",
    "content_sha256": "a702c205e6348a295b5df1c9ebd543a5ad418cd92c0951b0219a60c5a6550dae",
    "ee_text": "1. 주효능 효과 과민성대장증후군(복통, 변비, 설사, 복부팽만감, 식후 속이 답답한 증상) 및 위장관의 기질적 병변에 수반되는 2차적인 과민성대장증후군",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600919/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:10Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199600919-5f443233",
+   "content_sha256": "5f443233edf90d5c41233deab361d935edc2cfba71c66394c434ae9ee994b841",
+   "text": "ㆍ성인 : 염산메베베린으로서 1회 100mg 1일 4회 또는 1회 135mg 1일 3회 식전 20분에 경구투여한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600919/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

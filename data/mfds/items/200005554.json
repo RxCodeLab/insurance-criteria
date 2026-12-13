@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005554",
- "history_fetched_at": "2026-09-08T08:34:23Z",
  "revisions": [
   {
    "revision_id": "200005554-97f637a0",
    "content_sha256": "97f637a0be827b855fc561e229a47be6a8ebe48f25c28ddec53a45fec2d8afe6",
    "ee_text": "- 의료 기국의 살균소독 렌즈부착의 장치류, 내시경류, 마취장치류, 인공호흡장치류, 메스, 카테터등의 외과 수술용 기구, 산부인과, 비뇨기과용 기구, 치과용 기구와 또는 보조기구 주사기 체온계 및 가열 멸균 할 수 없는 고무, 플라스틱 기구등",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005554/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:23Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005554-1550af6a",
+   "content_sha256": "1550af6a9f4607c0fd55f8c9010a5171f9b0eb0e52080447959fe7e5a1fb34cb",
+   "text": "사용시 완충화제(탄산수소나트륨, 제3인산나트륨등)을 가하여 PH7.5-8.5로 맞추어 사용한다. 1. 피소독물을 액에 완전히 담근다. 세공이 있는 기구류는 주의하여 액과 충분히 접촉시킨다. 2. 점적시간 체액등이 부착된 기구의 소독: 1시간 이상 체액등이 부착되지 않은 기구의 소독: 30분 이상 3. 침적한후 건져낸 부착물이 있으면 제거하고 다량의 멸균수로 충분히 세정한다. 사용목적에 따라 상수로 세정하여도 좋다. 세정이 있는 기구류는 내용을 주의하여 세정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005554/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20100817",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223237]테트라히드로졸린염산염|[M040802]황산아연",
+ "main_item_ingr": "[M040802]황산아연|[M223237]테트라히드로졸린염산염",
  "main_item_ingr_eng": "Tetrahydrozoline Hydrochloride/Zinc Sulfate",
  "edi_code": "",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201005063",
- "history_fetched_at": "2026-09-08T08:44:12Z",
  "revisions": [
   {
    "revision_id": "201005063-53252ad6",
    "content_sha256": "53252ad6df6106f903307ecd041d02d46210b03a29d29894a9cc92b5626baa36",
    "ee_text": "안구 저자극에 따른 눈의 불편함 및 충혈의 일시적 경감",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005063/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:12Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201005063-9d657b89",
+   "content_sha256": "9d657b8972b7e37aecf074fe90d44454622f1f59ed5ec66e8becef5fc817f36d",
+   "text": "1회 1~2방울, 1일 4회까지 점안한다. 6세 이하 소아는 의사에 문의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005063/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

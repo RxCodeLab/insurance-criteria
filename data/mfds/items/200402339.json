@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AD17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200402339",
- "history_fetched_at": "2026-09-08T08:38:01Z",
  "revisions": [
   {
    "revision_id": "200402339-6c58f7c2",
    "content_sha256": "6c58f7c281145445066ce398cc29b7015cb50422b974d788dceb892e649b19e5",
    "ee_text": "변비시 하제",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402339/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:01Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200402339-33a7c479",
+   "content_sha256": "33a7c47908db80ac612e1ba0a505cb8d091d56619187bec8614fcb396e3f886d",
+   "text": "이 약 100ml 중 인산일수소나트륨 9g / 인산이수소나트륨 24g 함유 품목 공복에 사용하는 것이 좋다.(기상 전후 적어도 식사전 30분 이내 또는 취짐전) 권장용량을 마신 후 다시 1컵(236밀리리터)의 냉수를 마신다. (권장용량) 성인 또는 12세 이상 : 40mL 10∼12세 : 20mL 5∼10세 : 10mL",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402339/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:44:34Z",
    "last_observed_at": "2026-09-08T08:44:34Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101934-1169d71f",
+   "content_sha256": "1169d71fcf4518f0a7fc8071256ff366ebe9682ce5152d9ba14b0c6499a1a8c9",
+   "text": "0.45% 성인 백내장 수술 1일 전부터 시작하여, 수술일과 수술 후 첫 2주까지 지속적으로 1회 1방울 1일 2회 수술한 눈에 점안한다. 이 약은 알파 효능제, 항생제, 베타 차단제, 탄산 탈수효소 저해제, 조절 마비제, 산동제 등과 같은 다른 국소 점안제와 같이 투여할 수 있다. 이 경우 적어도 각각 5분 이상의 간격을 두고 투여한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101934/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
  ]
 }

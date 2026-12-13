@@ -7,7 +7,7 @@
  "permit_date": "19981029",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040108]디펜히드라민|[M204423]dl-캄파|[M279284]L-멘톨|[M222965]디부카인염산염|[M215133]에녹솔론",
+ "main_item_ingr": "[M215133]에녹솔론|[M222965]디부카인염산염|[M279284]L-멘톨|[M204423]dl-캄파|[M040108]디펜히드라민",
  "main_item_ingr_eng": "DL-Camphor/Dibucaine Hydrochloride/Diphenhydramine/Enoxolone/L-Menthol",
  "edi_code": "",
  "atc_code": "D04A",
@@ -20,8 +20,19 @@
    "ee_text": "벌레 물린데, 피부가려움, 습진, 두드러기, 피부염, 땀띠, 동창",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801231/EE",
    "first_observed_at": "2026-08-27T12:29:29Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199801231-3a592cb3",
+   "content_sha256": "3a592cb30d67a3759ee7d399efb14dca5427e4f345720418d6591ba50cb1bddb",
+   "text": "1일 수회 환부에 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801231/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

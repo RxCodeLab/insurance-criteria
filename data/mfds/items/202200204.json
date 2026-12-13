@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202200204",
- "history_fetched_at": "2026-08-28T13:25:27Z",
  "revisions": [
   {
    "revision_id": "202200204-d505287a",
    "content_sha256": "d505287a35d45e17d8c589e6f43483935e1c25b135b7842e48d099caec72d28a",
    "ee_text": "○ 다음 경우의 비타민 A, D, E, B1, B2, B6, C의 보급 - 육체피로 - 임신∙수유기 - 병중∙병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 발육기 - 노년기 - 이 약에 함유된 비타민 등의 효능∙효과는 다음과 같다(1일 보급량 기준) ∙ 비타민 D(“콜레칼시페롤농축물(분말형)”): 뼈, 이의 발육불량, 구루병의 예방 ∙ 비타민 B1(“비스벤티아민, 벤포티아민”): 다음 증상의 완화: 신경통, 근육통, 관절통(요통, 어깨결림 등), 각기, 눈의 피로 ∙ 비타민 B2(“리보플라빈”), B6(“피리독신염산염”): 다음 증상의 완화: 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 ○ 아연의 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200204/EE",
    "first_observed_at": "2026-08-28T13:25:27Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-01-11",
+   "last_observed_at": "2026-12-13T05:27:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202200204-0368dc80",
+   "content_sha256": "0368dc80078a802236fc692ff5d01a277e84f2fcadf6eb3c4d3df767982d7191",
+   "text": "만 8세 이상의 어린이 및 성인: 1일 1회, 1회 1정 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200204/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:16Z",
+   "last_observed_at": "2026-12-13T05:27:16Z"
   }
  ]
 }

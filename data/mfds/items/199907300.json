@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199907300",
- "history_fetched_at": "2026-09-08T08:33:25Z",
  "revisions": [
   {
    "revision_id": "199907300-6440f171",
    "content_sha256": "6440f171e873dc663b7d43c4339d63d8c7fb3dd465456ec312486688ec6da93d",
    "ee_text": "다음 질환 및 증상의 진통ㆍ소염 : 퇴행성관절염(골관절염), 어깨관절주위염, 건ㆍ건초염, 건주위염, 상완골상과염(테니스 엘보우 등), 근육통, 외상후의 종창ㆍ동통",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907300/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:25Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199907300-ff7a6864",
+   "content_sha256": "ff7a6864c2a93b03a59620da204184151e7f2a32b3e8a7e874b7327f84352849",
+   "text": "(경고제)(카타플라스마제) 약면의 박리지를 떼어낸 후 환부에 1일 2회 부착한다. (경고제/케펜텍-엘, 케토톱엘 플라스타) 약면의 박리지를 떼어낸 후 환부에 1일 1회 부착한다. (겔제3%) 증상에 따라 적당량을 1일 1 - 4회 환부에 바르고 잘 스며들도록 가볍게 문지른다. (겔제5%) 증상에 따라 적당량을 1일 1 - 2회 환부에 바르고 잘 스며들도록 가볍게 문지른다. (연고제)(로오숀제) 증상에 따라 적당량을 1일 수회 환부에 바르고 잘 스며들도록 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907300/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

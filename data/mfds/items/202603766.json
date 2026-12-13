@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603766",
+ "item_name": "펩토무스플러스현탁액(비스무트차살리실산염)",
+ "entp_name": "맥널티제약(주)",
+ "permit_date": "20261209",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M251876]비스무트차살리실산염",
+ "main_item_ingr_eng": "Bismuth Subsalicylate",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603766",
+ "revisions": [
+  {
+   "revision_id": "202603766-a3dbc434",
+   "content_sha256": "a3dbc43440be2700c981e62146649ee351b3c0f3a226caa628ef9f57ba92bd65",
+   "ee_text": "- 여행자 설사 및 설사의 완화 - 과식 및 과음으로 인한 복부 불편감 완화 : 속쓰림, 소화불량, 오심(구역), 가스, 트림, 복부팽만감",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603766/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603766-78c48d61",
+   "content_sha256": "78c48d61992f5a1770d90c48a30712c0dfd1205611005abfaed3c07f32904503",
+   "text": "1. 복용 전 잘 흔든다. 2. 다음의 증상 및 용량에 따라 투여한다. 다만 24시간 이내에 8회 용량(120 mL)을 초과하여 복용하지 않는다. ○ 성인 및 12세 이상 어린이 : - 설사/여행자 설사 : 30분마다 15 mL(1회 용량) 또는 시간당 30 mL(2회 용량) 사용하되 2일을 초과하여 사용하지 않는다. - 과식 및 과음 : 30분마다 15 mL(1회 용량) ○ 12세 미만 어린이 : 의사와 상의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603766/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

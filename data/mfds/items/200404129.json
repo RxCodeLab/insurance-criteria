@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200404129",
- "history_fetched_at": "2026-09-08T08:38:29Z",
  "revisions": [
   {
    "revision_id": "200404129-64c2d85c",
    "content_sha256": "64c2d85cd984f835391ea25c518514111aec0c0a90e11662587be41483dbac4e",
    "ee_text": "식체(위체), 소화불량, 위부팽만감, 위통",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404129/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:29Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200404129-2f761edb",
+   "content_sha256": "2f761edb44a7e0fdc691c8b034f51aa7ee49c3326b553f1cb27acfe16ead3697",
+   "text": "1-1. 보통 성인 1회 10환을 1일 3회 식전 또는 식간에 따뜻한 물 또는 생강차로 복용한다. 1-2. 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 따뜻한 물 또는 생강차로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404129/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

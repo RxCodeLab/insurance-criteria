@@ -12,17 +12,26 @@
  "edi_code": "644309810",
  "atc_code": "C10BA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400974",
- "history_fetched_at": "2026-08-28T13:25:36Z",
  "revisions": [
   {
    "revision_id": "202400974-7596f8da",
    "content_sha256": "7596f8da5b305bcc25c8e20d592f35654967cf8db63f5ec7d55a2b996c4d2d64",
    "ee_text": "관상동맥심질환(CHD) 고위험이 있는 성인 환자에서 로수바스타틴 단일치료요법 시 LDL-콜레스테롤 수치는 적절히 조절되지만 트리글리세라이드 수치가 적절히 조절되지 않는 복합형(IIb) 이상지질혈증의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400974/EE",
    "first_observed_at": "2026-08-28T13:25:36Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-04-25",
+   "last_observed_at": "2026-12-13T05:27:34Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400974-ad9782e4",
+   "content_sha256": "ad9782e4387594c24a3288defe03fd977e4161d4771998bf14ca7b0e3049ba12",
+   "text": "이 약을 투여전 및 투여중인 환자는 표준 콜레스테롤 저하식을 하여야 하고 이를 치료기간동안 지속하여야 한다. 이 약은 성인에 한하여 투여하며, 위장장애를 피하기 위하여 식사와 함께 1일 1회 2캡슐(캡슐 당 오메가-3-산에틸에스테르 1,000mg/로수바스타틴 10mg)을 투여한다. 오메가-3-산에틸에스테르와 로수바스타틴을 병용으로 복용하고 있는 환자인 경우, 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400974/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:34Z",
+   "last_observed_at": "2026-12-13T05:27:34Z"
   }
  ]
 }

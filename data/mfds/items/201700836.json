@@ -7,22 +7,31 @@
  "permit_date": "20170216",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M227778]디메티콘|[M223167]우르소데옥시콜산|[M050687]비사코딜",
+ "main_item_ingr": "[M050687]비사코딜|[M223167]우르소데옥시콜산|[M227778]디메티콘",
  "main_item_ingr_eng": "Bisacodyl/Dimethicone/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201700836",
- "history_fetched_at": "2026-08-28T13:24:54Z",
  "revisions": [
   {
    "revision_id": "201700836-1cdb72fb",
    "content_sha256": "1cdb72fbb9ea1f0fee692c9a677ad81a7ed80d608354c99363590ff176deda5a",
    "ee_text": "·변비 ·변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700836/EE",
    "first_observed_at": "2026-08-28T13:24:54Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201700836-dcb933d7",
+   "content_sha256": "dcb933d7277b4bbed193747ba13239a1391c27cea8e81d554d1fa09392e24346",
+   "text": "만 15세 이상 및 성인, 1회 1~2정, 1일 2회 아침, 저녁 공복시(식전 또는 식간)에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700836/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

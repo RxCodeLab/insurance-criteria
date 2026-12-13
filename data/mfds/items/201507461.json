@@ -12,17 +12,26 @@
  "edi_code": "679801451,679801452",
  "atc_code": "D07AC18",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507461",
- "history_fetched_at": "2026-09-08T08:49:47Z",
  "revisions": [
   {
    "revision_id": "201507461-f8c80d66",
    "content_sha256": "f8c80d668c7037734eee13a59f4828ea0e6594da783f9c78071b26f1654bd780",
    "ee_text": "다음의 코르티코이드 반응성 피부질환 : 습진ㆍ피부염군(아토피피부염, 지루피부염, 접촉성알레르기 피부염, 유사건선, 편평태선, 가려움발진 포함), 건선",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507461/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:47Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-20"
+   "last_observed_at": "2026-12-13T05:26:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507461-0adbc0c7",
+   "content_sha256": "0adbc0c7ec1e101a71c63959ad5d7c47479389672093684cb6880b0f5b2faec2",
+   "text": "ㆍ1일 1-2회 환부에 얇게 바르고 가볍게 문질러 준다. 4주 이상(소아의 경우 3주 이상) 계속해서 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507461/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
   }
  ]
 }

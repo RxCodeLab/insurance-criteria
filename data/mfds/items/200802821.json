@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C10AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200802821",
- "history_fetched_at": "2026-09-08T08:42:21Z",
  "revisions": [
   {
    "revision_id": "200802821-24b2df6e",
    "content_sha256": "24b2df6e7370761325592654ba411d9ef45dae237112fe09afab70041a4aadc4",
    "ee_text": "죽상 동맥경화의 예방",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802821/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:21Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200802821-97b7edc4",
+   "content_sha256": "97b7edc44674284c4e351f4148a41c97b9843e4a5494588c0e113b29b4764b79",
+   "text": "12세 이상의 소아 및 성인 : 1회 1정, 1일 3회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802821/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

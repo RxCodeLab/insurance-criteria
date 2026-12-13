@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BE11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500258",
- "history_fetched_at": "2026-09-08T08:38:51Z",
  "revisions": [
   {
    "revision_id": "200500258-6fd9b14e",
    "content_sha256": "6fd9b14ee727a0985caca7c0488c1a773a97b94635a6b43506389075ef777a3c",
    "ee_text": "발기부전의 치료",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500258/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:51Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500258-4e046111",
+   "content_sha256": "4e046111f9705b5aa1b2cd25cdca8579eaae92acea11caba558dced3eb8e3388",
+   "text": "성인남성에서 예상되는 성행위 약 30분에서 12시간 전에 100mg을 1회 복용합니다. 최대 권장 투여회수는 1일 1회입니다. 200mg으로의 증량은 100mg에 대한 이상반응 등을 충분히 확인한 후, 신중히 고려하여야 합니다. 이 약은 식사와 무관하게 복용할 수 있습니다. 고령자(65세 이상) : 고령 남성 환자에서 용량조절을 필요로 하지 않습니다. 신장애 환자: 경증의 신장애가 있는 남성 환자에서 용량조절을 필요로 하지 않습니다. 간장애 환자: 경증의 간기능 장애 환자(Child-Pugh A)에서 용량조절을 필요로 하지 않습니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500258/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

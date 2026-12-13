@@ -12,16 +12,14 @@
  "edi_code": "642102570",
  "atc_code": "R06AB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=196000011",
- "history_fetched_at": "2026-12-06T13:51:29Z",
  "revisions": [
   {
    "revision_id": "196000011-f51f8239",
    "content_sha256": "f51f82391a2ff927f4a99984b89ec7a9b74eb0e21f9052758cc23c181531e3f7",
    "ee_text": "고초열(꽃가루 알레르기비염(코염)), 두드러기, 가려움성 피부질환(습진ㆍ피부염, 피부가려움증, 약물발진), 알레르기 비염(코염), 혈관운동성 코염, 코감기에 의한 재채기·콧물·기침, 혈관운동성 부기",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196000011/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2019-08-26",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:36Z"
   }
  ],
- "history_revision": [
-  "f51f82391a2ff927f4a99984b89ec7a9b74eb0e21f9052758cc23c181531e3f7",
-  "13"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "196000011-b368b84b",
+   "content_sha256": "b368b84bc5626c94600aad44591ca086e67f367f789fa10e27c63e88eccfb299",
+   "text": "성인 : 클로르페니라민말레산염으로서 1회 2 〜 6 mg 1일 2 〜 4회 경구투여한다. 1일 24 mg을 초과해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196000011/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

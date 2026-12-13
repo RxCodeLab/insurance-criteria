@@ -12,17 +12,26 @@
  "edi_code": "643700351",
  "atc_code": "J01DC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100357",
- "history_fetched_at": "2026-09-08T08:34:51Z",
  "revisions": [
   {
    "revision_id": "200100357-f8ef6b84",
    "content_sha256": "f8ef6b844fce1156c1f2e070c11882886df59992e500ba01c7c9c90fa6063efe",
    "ee_text": "○ 유효균종 세포테탄에 감수성인 대장균, 시트로박터, 클레브시엘라, 엔테로박터, 세라티아, 프로테우스, 인플루엔자균, 박테로이드 ○ 적응증 - 패혈증 - 화상, 수술창 등의 표재성 2차감염 - 기관지염, 편도염(편도주위염, 편도주위농양), 기관지확장증(감염 시), 만성호흡기 질환의 2차감염, 폐렴, 폐농양, 농흉 - 신우신염, 방광염 - 담낭염, 담관염 - 복막염 - 자궁내감염, 골반사강염, 자궁주위조직염, 바토린선염",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100357/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:51Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100357-773d5f1d",
+   "content_sha256": "773d5f1df60025f83e02c0b642e7f1a9c698cada9db323ab0e2c86c381e992c6",
+   "text": "1. 정맥주사 ○ 성인 : 세포테탄으로서 1일 1 ～ 2 g(역가)을 2회 분할 정맥 또는 점적 정맥주사한다. ○ 중증 또는 난치성감염증 : 증상에 따라 이 약으로서 1일 성인은 4 g(역가)까지 증량하여 2회 분할 주사한다. 증상에 따라 적절히 증감한다. <주사액의 조제법> 정맥주사 시는 주사용수, 생리식염 주사액 또는 0.5 % 포도당 주사액에 녹여 천천히 주사한다. 또한 점적 정맥주사 시는 당액, 전해질액, 아미노산제제 등의 보액에 녹여 주사하되 녹일 때 주사용수는 사용하지 않는다(등장액이 아님). 2. 근육주사 ○ 성인 : 세포테탄으로서 1일 1 ～ 2 g(역가)을 2회 분할 근육주사 한다. 증상에 따라 적절히 증감한다. <주사액의 조제법> 근육주사 시는 이 약 0.5 g(역가)당 0.5 % 리도카인주사액 2 mL에 녹여 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100357/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

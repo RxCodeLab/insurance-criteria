@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BD04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302260",
- "history_fetched_at": "2026-09-08T09:02:15Z",
  "revisions": [
   {
    "revision_id": "202302260-f1d2f267",
    "content_sha256": "f1d2f267ae2d3f9c763c711d1aac7341573a96b4ca7eb46bf22a1d108293baaa",
    "ee_text": "절박성 요실금, 급뇨, 빈뇨와 같은 과민성 방광 증상의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302260/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:15Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-07-28"
+   "last_observed_at": "2026-12-13T05:27:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302260-80c4ce1d",
+   "content_sha256": "80c4ce1d7999739ea2d92b088bd62cfb551e7f838c28764625a3b1dc2d01981b",
+   "text": "18세 이상 사용 ○ 패치 사용 방법: - 이 약 1매를 개봉하여 복부, 엉덩이 또는 둔부의 부위의 깨끗하고 건조한, 매끄러운 피부 부위에 패치를 부착합니다. 패치를 지성 피부, 손상(잘리거나 긁힌 자국) 또는 염증이 있는(발진) 피부에 붙이지 마십시오. 패치가 피부에 부착하지 않을 수 있으므로 오일, 로션 또는 파우더 바른 피부에 패치를 붙이지 마십시오. - 옷 안에 패치를 착용하고 패치를 햇빛에 노출시키지 마십시오. - 패치를 더 작은 조각으로 자르지 마십시오. - 연속 4일 동안 한 번에 패치 하나만 ​​착용하십시오. - 4일 후 사용한 패치를 제거하고 새 패치를 부착합니다. - 이 제품을 사용하는 한 4일마다 패치를 교체하십시오. - 새 패치를 붙일 때마다 붙이는 위치(예: 복부, 엉덩이 또는 둔부)를 바꿉니다. - 패치가 떨어져 피부에 다시 ​​붙일 수 없는 경우 새 패치를 사용하십시오. ○ 사용한 패치를 폐기하는 방법: - 사용한 패치를 떼어낼 때는 접착면이 합쳐지도록 반으로 접습니다. - 다른 사람, 특히 어린이나 애완동물이 붙이거나 삼키지 않도록 버립니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302260/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:29Z",
+   "last_observed_at": "2026-12-13T05:27:29Z"
   }
  ]
 }

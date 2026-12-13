@@ -7,7 +7,7 @@
  "permit_date": "19970804",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M080221]스코폴리아엑스|[M252787]트리메부틴말레산염|[M070009]감초가루|[M050379]리파제|[M267745]디아스타제·프로테아제·셀룰라제|[M040634]침강탄산칼슘|[M040631]탄산수소나트륨|[M050448]메타규산알루민산마그네슘",
+ "main_item_ingr": "[M252787]트리메부틴말레산염|[M070009]감초가루|[M050379]리파제|[M267745]디아스타제·프로테아제·셀룰라제|[M040634]침강탄산칼슘|[M040631]탄산수소나트륨|[M050448]메타규산알루민산마그네슘|[M080221]스코폴리아엑스",
  "main_item_ingr_eng": "Diastase·Protease·Cellulase/Glycyrrhiza Powder/Lipase/Magnesium Aluminometasilicate/Precipitated Calcium Carbonate/Scopolia Extract/Sodium Bicarbonate/Trimebutine Maleate",
  "edi_code": "",
  "atc_code": "A02AX",
@@ -20,8 +20,19 @@
    "ee_text": "소화성 궤양에 따른 다음 증상의 개선: 위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 식체(위체), 구역,구토, 위통, 신트림, 소화불량",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701224/EE",
    "first_observed_at": "2026-08-27T13:40:39Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701224-f3044c52",
+   "content_sha256": "f3044c52ff47e14fde26ab703a03e0df40f913a17f4b24a24e0446feaafab562",
+   "text": "성인 1회 2정 1일 3회 매 식간 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701224/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604548",
- "history_fetched_at": "2026-09-08T08:51:04Z",
  "revisions": [
   {
    "revision_id": "201604548-4d00f243",
    "content_sha256": "4d00f243e5ab4b0a82ae59e6a71f5e8bafaf6ed7b8f103a3c629de9ae5aae8ea",
    "ee_text": "정신적·신체적 기능무력 증상의 보조요법",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604548/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:04Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604548-08f2a740",
+   "content_sha256": "08f2a740ec16531a6167ee5b3332055ebc496ef40ad378a33ff038ad1c548911",
+   "text": "19세 이상의 성인 : L-아스파르트산-L-아르기닌으로서 1회 1.0g씩 1일 2 ∼ 3회 식전에 복용할 것. 12 ∼ 18세 : 이 약으로서 1회 1.0g씩 1일 1 ∼ 2회 식전에 복용할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604548/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

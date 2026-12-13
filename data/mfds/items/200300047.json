@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300047",
- "history_fetched_at": "2026-09-08T08:36:40Z",
  "revisions": [
   {
    "revision_id": "200300047-68517238",
    "content_sha256": "68517238dbb7dabfa57b1c7c35407fef6a54180e8147b59db5a650c1cd2a1420",
    "ee_text": "1. 범발성 혈관내 혈액응고증(DIC) 2. 출혈성 병변 또는 출혈경향이 있는 환자의 혈액체외 순환시 관류혈액의 응고방지(혈액투석 및 혈장분리법)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300047/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:40Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300047-ea7a380f",
+   "content_sha256": "ea7a380f4741e654a1d2648b1095c798337c87dc2baacd77f7d20df29e844f0f",
+   "text": "1. 범발성혈관내혈액응고증 : 1일량을 5% 포도당주사액 1000mL에 용해해 매시 0.06-0.2mg/kg을 24시간에 걸쳐 정맥내에 지속주입 2. 혈액체외 순환시의 관류혈액의 응고방지 : 체외순환개시에 먼저, 20mg을 생리식염액 500mL에 용해한 액으로 혈액회로내외 세정ㆍ충전을 이행. 체외순환개시후는 매시 20~50mg을 5% 포도당주사액에 용해해 항응고제주입선에서 지속주입(증감)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300047/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

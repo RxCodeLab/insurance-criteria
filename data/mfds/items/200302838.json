@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200302838",
- "history_fetched_at": "2026-09-08T08:37:16Z",
  "revisions": [
   {
    "revision_id": "200302838-0749ea0b",
    "content_sha256": "0749ea0b31de54784184814c45145b5bcf6686c5bfc77c8a7ea68ddfb9a3904a",
    "ee_text": "소양인의 대·소변이 잘 나오지 않는 증상(대장의 가볍고 깨끗한 기운이 상승하지 못하고 쇠약해지는 증상 : 소양인의 이열변폐증)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302838/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:16Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302838-1a47e393",
+   "content_sha256": "1a47e39376f75f2730b02bcd4280cd8d7aef2fd68b96b9a13398a359de264b49",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302838/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

@@ -10,19 +10,28 @@
  "main_item_ingr": "[M215219]아토르바스타틴칼슘삼수화물",
  "main_item_ingr_eng": "Atorvastatin Calcium Trihydrate",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "C10AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602892",
- "history_fetched_at": "2026-09-26T17:32:47Z",
  "revisions": [
   {
    "revision_id": "202602892-dcfb1528",
    "content_sha256": "dcfb1528b4a132d70e02fefd2228eb37c0416a7007c682b7cd27ca596e217bb1",
    "ee_text": "고지혈증 원발성 고콜레스테롤혈증(이형접합 가족형 및 비가족형) 및 혼합형 이상지질혈증(Fredrickson Type Ⅱa 및 Ⅱb형) 환자의 상승된 총 콜레스테롤, LDL-콜레스테롤, 아포-B 단백, 트리글리세라이드 수치를 감소시키고 HDL-콜레스테롤치를 증가시키는 식이요법의 보조제",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602892/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-26T17:32:47Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-09-23"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602892-36231107",
+   "content_sha256": "36231107fe7cb82a6a636bfaff9a646117aa1c9aaf464ea41a796c80b4720064",
+   "text": "아토르바스타틴을 투여전 및 투여중인 환자는 표준 콜레스테롤 저하식을 하여야 하며, 하루 중 아무 때나 음식물과 상관없이 투약할 수 있다. 고지혈증 권장 초회 용량은 1일 1회 아토르바스타틴으로서 5mg 또는 10 mg이나, 더 많은 LDL-콜레스테롤치 감소가 요구되는 환자의 경우 1일 1회 20 mg 또는 40 mg(45 % 이상의 LDL-콜레스테롤치 감소가 요구되는 경우에 한함.)으로 시작할 수 있다. 이 약은 1일 1회 5 ～ 80 mg의 용량범위로 투여한다. 이 약의 초회용량 및 유지용량은 치료목표 및 반응 등을 고려하여 환자의 특성에 따라 개별화되어야 하며, 투여시작 및/혹은 용량적정 후, 2 ～ 4주안에 지질수치들을 분석하고, 이에 따라 용량을 조정해야 한다. 치료의 목표는 LDL-콜레스테롤치를 저하시키는 것이므로, 치료의 시작 및 치료반응 평가시 LDL-콜레스테롤치를 이용하는 것을 권장한다. 다만, LDL-콜레스테롤 수치를 이용할 수 없는 경우에는 치료반응을 모니터링하기 위해 총 콜레스테롤 수치를 사용한다. 신장애 환자 : 신장질환은 아토르바스타틴의 혈장농도나 LDL-콜레스테롤 저하효과에 영향을 미치지 않으므로 용량을 조절할 필요가 없다. 고령자 : 70세 이상의 고령 환자군에 대한 유효성과 안전성은 보통 성인 환자군의 경우와 유사하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602892/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

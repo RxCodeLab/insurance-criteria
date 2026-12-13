@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202204108",
- "history_fetched_at": "2026-09-08T09:01:39Z",
  "revisions": [
   {
    "revision_id": "202204108-07fe9d11",
    "content_sha256": "07fe9d1112924c96cbfb9c46d490b384b9eab71daa0c3962ddd744cda6dd5d97",
    "ee_text": "메니에르병에 의한 어지러움, 이명, 청력 소실",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204108/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:39Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-11-15"
+   "last_observed_at": "2026-12-13T05:27:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202204108-3765b51c",
+   "content_sha256": "3765b51cedadc51ba12511025b759fc93d3114fb3297b2251063c80a1ed91cf0",
+   "text": "성인 : 초기 용량으로 1회 베타히스틴염산염으로서 16 mg, 1일 3회 식사와 함께 경구투여한다. 유지 용량으로 보통 1일 베타히스틴염산염으로서 24 ~ 48 mg을 투여한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204108/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
   }
  ]
 }

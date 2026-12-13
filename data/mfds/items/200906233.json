@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A08AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906233",
- "history_fetched_at": "2026-09-08T08:43:29Z",
  "revisions": [
   {
    "revision_id": "200906233-b37402a9",
    "content_sha256": "b37402a9243d5087691c83eb8c4c39658c5d11b224b7114d2f36df8384e34496",
    "ee_text": "배에 피하지방이 많고 변비기가 있는 환자의 다음 증상 : 고혈압의 동반증상(두근거림, 어깨결림, 홍조), 비만, 부기, 변비.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906233/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:29Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906233-612dc43f",
+   "content_sha256": "612dc43f9529ab17ead022695631e3ec07610ef6046285c03e5af6ae2b3ebc1f",
+   "text": "보통 성인 1회 4정을 1일 3회, 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906233/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

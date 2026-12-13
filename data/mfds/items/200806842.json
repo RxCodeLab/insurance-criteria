@@ -12,17 +12,15 @@
  "edi_code": "655500660",
  "atc_code": "J05AJ01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200806842",
- "history_fetched_at": "2026-09-08T08:42:37Z",
  "revisions": [
   {
    "revision_id": "200806842-ff3c50e1",
    "content_sha256": "ff3c50e126bd27a835a436bd1d5baaf0064989d1b0551c7326830f227f4fcb5a",
    "ee_text": "성인 HIV-1 감염 성인환자의 치료를 위한 다른 항레트로바이러스제와 병용요법 소아 HIV-1에 감염된 청소년 및 최소 체중 25 kg 이상의 6세 이상 소아의 치료를 위한 다른 항레트로바이러스제와 병용요법.",
-   "ee_doc_id": "36",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806842/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:37Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2020-04-01"
+   "last_observed_at": "2026-12-13T05:25:34Z"
   },
   {
    "revision_id": "200806842-fd1e3499",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:42:37Z",
    "last_observed_at": "2026-09-08T08:42:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200806842-fd3b756d",
+   "content_sha256": "fd3b756d7cac281619dfb9b4cca17066de397ca1d9fe729165274f311a82fe20",
+   "text": "이 약은 HIV 감염 치료에 경험이 있는 의사에 의해 처방되어야 한다. 이 약은 다른 항레트로바이러스제와 병용투여 되어야 한다. 성인 이 약은 식사와 관계없이 1일 2회 400 mg씩 복용한다. 소아 6세 이상이고, 체중 25kg 이상: 1일 2회 400 mg 1정씩 복용 이 약은 씹거나 깨뜨리거나 쪼개어 복용하는 것은 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806842/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

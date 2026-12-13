@@ -7,22 +7,31 @@
  "permit_date": "20131113",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M250460]트리프롤리딘염산염수화물|[M203364]슈도에페드린염산염",
+ "main_item_ingr": "[M203364]슈도에페드린염산염|[M250460]트리프롤리딘염산염수화물",
  "main_item_ingr_eng": "Pseudoephedrine Hydrochloride/Triprolidine Hydrochloride Hydrate",
  "edi_code": "",
  "atc_code": "R01BA52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201310103",
- "history_fetched_at": "2026-08-28T13:24:33Z",
  "revisions": [
   {
    "revision_id": "201310103-a474a12d",
    "content_sha256": "a474a12d5d2e0fa3a1457f27996a5077d4167257d1a5f03f0cffe839589e200d",
    "ee_text": "코감기, 알레르기성 및 혈관운동성 비염에 의한 다음 증상의 완화 : 재채기, 콧물, 코막힘, 눈물",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201310103/EE",
    "first_observed_at": "2026-08-28T13:24:33Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:50Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201310103-de09cb64",
+   "content_sha256": "de09cb6454e8caf4c0968e0e627039ad524591e5243874b51d7cc04a6ab4354b",
+   "text": "성인 : 1회 1정 소아(8-14세) : 1회 1/2정, 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201310103/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:50Z",
+   "last_observed_at": "2026-12-13T05:25:50Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201601386",
- "history_fetched_at": "2026-09-08T08:50:20Z",
  "revisions": [
   {
    "revision_id": "201601386-9a643179",
    "content_sha256": "9a6431798b301a92081c16adae4b2e4696b45610b6e5c48e7d7a5ae555ee1bb6",
    "ee_text": "의료기구의 소독 및 멸균 (열에 민감한 내시경 포함)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601386/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:20Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:08Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201601386-4b95f366",
+   "content_sha256": "4b95f3668d4b05404e605a530b66bc1e28469556056c32ddf9fdcb359d2a1696",
+   "text": "1. 조제법: 미온수 1리터당 이 약 분말 15g 또는 20g의 비율로 조절하여 2-3분간 분말이 완전히 용해될 때까지 잘 섞는다. 2. 사용방법 가. 멸균하고자 하는 기구를 먼저 세척한 후 이 활성액에 5~10분간 담가둔다. 나. 사용전에 기구를 멸균수로 헹군다. 다. 멸균을 요하는 경우에는 2% 활성액에 10분간, 소독은 1.5% 활성액에 5분간 처리한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601386/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:08Z",
+   "last_observed_at": "2026-12-13T05:26:08Z"
   }
  ]
 }

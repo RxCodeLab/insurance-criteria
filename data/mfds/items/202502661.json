@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:34Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502661-eeffd678",
+   "content_sha256": "eeffd6789067d2860acab856217c585681ae17b8921d626322178f32eb2180cd",
+   "text": "성인 1 일 2 회, 아침 저녁으로 1 회 1 정씩 복용 이 약을 통째로 삼켜야 하며, 나누어 복용하거나 씹으면 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502661/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
  ]
 }

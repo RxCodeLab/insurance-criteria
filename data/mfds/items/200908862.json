@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T10:32:33Z",
    "last_observed_at": "2026-08-27T10:32:33Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200908862-c2207b96",
+   "content_sha256": "c2207b961b2d41d9636df370dfd6e1bcc185674aa6a03a3f0d7b1713a02de397",
+   "text": "성인 1일 2회, 1회 1캡슐 식후복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200908862/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
+  }
  ]
 }

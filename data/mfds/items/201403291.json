@@ -12,17 +12,26 @@
  "edi_code": "643802331",
  "atc_code": "S01GX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403291",
- "history_fetched_at": "2026-09-08T08:47:21Z",
  "revisions": [
   {
    "revision_id": "201403291-c55e9453",
    "content_sha256": "c55e945374e2d35d5b3af6dadee677b21e67750d7b2716d7c9ebff8c2676b3b3",
    "ee_text": "봄철 각막염이나 결막염, 알레르기성 결막염",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403291/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:21Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403291-e6a6e342",
+   "content_sha256": "e6a6e34240d1f0550068ad00a186a1fb208e299cc18ca7f008738e7eb0128051",
+   "text": "1회 1-2방울 1일 4회(아침, 점심, 저녁, 취침전) 점안(눈에 넣음)한다. 증상에 따라 적절히 증감한다. 1회 용기의 양은 양쪽 눈에 한번씩 적용하기에 충분하다.( 단, 해당 제품에 한함.)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403291/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

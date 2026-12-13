@@ -12,17 +12,26 @@
  "edi_code": "645102281",
  "atc_code": "V03AB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500369",
- "history_fetched_at": "2026-09-08T08:38:53Z",
  "revisions": [
   {
    "revision_id": "200500369-891f1173",
    "content_sha256": "891f117332c2f8b0f0f114b169e9e2121f1930c2810109784c7d3f828e75268f",
    "ee_text": "납중독 치료",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500369/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:53Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500369-3f4284f7",
+   "content_sha256": "3f4284f72f819bd63db401b5569905c87979864e6b58ed3d5a937b647750b230",
+   "text": "1회 1g을 포도당이나 생리식염수 250-500ml에 희석하여 약 1시간에 걸쳐서 정맥내로 점적주사한다. 최초 5일간 1일 2회,그 후 필요에 따라 2일간 휴약하고, 다시 5일간 점적주사한다. 소아는 체중 15kg당 0.5g이하,1일 2회 점적정주한다. 단, 15kg 당 1일 1g 이하여야 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500369/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

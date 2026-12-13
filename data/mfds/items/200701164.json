@@ -7,22 +7,31 @@
  "permit_date": "20070126",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051437]카르바조크롬|[M088252]아스코르빈산|[M089022]호박산토코페롤칼슘|[M051110]염화리소짐",
+ "main_item_ingr": "[M051110]염화리소짐|[M089022]호박산토코페롤칼슘|[M088252]아스코르빈산|[M051437]카르바조크롬",
  "main_item_ingr_eng": "Ascorbic Acid/Carbazochrome/Lysozyme Chloride/Tocopherol Calcium Succinate",
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200701164",
- "history_fetched_at": "2026-08-28T13:24:11Z",
  "revisions": [
   {
    "revision_id": "200701164-02b8ec5d",
    "content_sha256": "02b8ec5df080526085f1f8390f72a9189bab6f1e2118b750402715eadac5d50e",
    "ee_text": "치은염(잇몸염), 치조농루에 의한 여러 증상(잇몸의 발적[충혈되어 붉어짐], 부기, 출혈, 고름 등)의 완화",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701164/EE",
    "first_observed_at": "2026-08-28T13:24:11Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:28Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200701164-ecd5b966",
+   "content_sha256": "ecd5b966a459a9ea07f39f146a2d3f46a75a04a5a5b10e254cf6c484ab2f53ff",
+   "text": "* 성인 : 1회 2캡슐 * 소아(8-14세) : 1회 1캡슐 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701164/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

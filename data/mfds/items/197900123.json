@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900123",
- "history_fetched_at": "2026-12-06T14:51:50Z",
  "revisions": [
   {
    "revision_id": "197900123-364ee8bb",
    "content_sha256": "364ee8bbd35a16591da86279a1add556df782a27552745badfda4c75c1e0e3ae",
    "ee_text": "1. 주효능 효과 골관절염(퇴행성 관절질환), 류마티양 관절염 2. 다음 질환에도 사용할 수 있다. 강직성 척추염, 급성통풍성 관절염, 관절주위염(건염, 점액낭염, 건초염)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900123/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:33Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "364ee8bbd35a16591da86279a1add556df782a27552745badfda4c75c1e0e3ae",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "197900123-a80ee42f",
+   "content_sha256": "a80ee42fd4aec622f35cba7f0f513e4d1318e51631910eefa98feaf28b89d587",
+   "text": "성인 : 설린닥으로서 1회 100-200mg 1일 2회 식사와 함께 경구투여한다. 급성통풍성 관절염, 관절주위염에는 7-10일간 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900123/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

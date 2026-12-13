@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201208419",
- "history_fetched_at": "2026-08-28T13:24:29Z",
  "revisions": [
   {
    "revision_id": "201208419-0587e3b5",
    "content_sha256": "0587e3b59b4759c64b5c94cca462dacdd0985b98078113e53f4a7d34247ae2b5",
    "ee_text": "▪ 다음경우의 비타민(A, D, E, B 1 , B 6 , C)의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 발육기 - 노년기 ▪ 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. - 눈의 건조감의 완화, 야맹증(밤에 잘 못보는 증상) - 뼈, 이의 발육불량, 구루병의 예방",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201208419/EE",
    "first_observed_at": "2026-08-28T13:24:29Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201208419-0aaf98d5",
+   "content_sha256": "0aaf98d59c136290e5a26f5ce3d48e750c5f7c0340174d4ede5b9f0f1643319b",
+   "text": "· 만 36개월~만8세 : 1일 2회, 1회 1정 · 만 8세 이상 어린이 및 성인 : 1일 2회, 1회 2정 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201208419/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:45Z",
+   "last_observed_at": "2026-12-13T05:25:45Z"
   }
  ]
 }

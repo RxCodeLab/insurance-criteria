@@ -12,17 +12,26 @@
  "edi_code": "670303570",
  "atc_code": "R07AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201206458",
- "history_fetched_at": "2026-08-28T13:24:28Z",
  "revisions": [
   {
    "revision_id": "201206458-c0d3505f",
    "content_sha256": "c0d3505f995d657516d08fbf41b0afa3032c0846ef3367c15fdd906665e77c35",
    "ee_text": "미숙아의 무호흡증에 대한 치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206458/EE",
    "first_observed_at": "2026-08-28T13:24:28Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:44Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201206458-f4ac485f",
+   "content_sha256": "f4ac485fa6d2bbfa46a78d2147bd8424249a2d4a132f4632e18b5e933493893a",
+   "text": "초기용량 : 1회 1mL/kg을 시린지형 펌프를 이용하여 30분 이상 정맥내 투여(주사제)한다. 유지용량 : 1일 1회 0.25mL/kg을 경구투여(경구액제) 또는 시린지형 펌프를 이용하여 10분 이상 정맥내 투여(주사제)한다. 카페인시트르산염 투여용량 투여경로 투여횟수 초기용량 1mL/kg (카페인시트르산염 20mg/kg) 정맥내 투여 (30분 이상) 1회 유지용량 0.25mL/kg (카페인시트르산염 5mg/kg) 정맥내투여(10분 이상) 또는 경구투여 초기용량 투여 후 매 24시간 마다 테오필린을 투여한 적이 있는 신생아 또는 카페인을 섭취한 산모에서 태어난 신생아는 이 약을 투여하기 전에 혈중 카페인 농도를 측정해야 한다. 주기적으로 혈중 카페인 농도를 모니터링하여 50mg/L를 넘지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206458/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

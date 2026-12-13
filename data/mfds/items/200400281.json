@@ -7,22 +7,31 @@
  "permit_date": "20041011",
  "cancel_date": "20251016",
  "status": "취하",
- "main_item_ingr": "[M020009]황산네오마이신|[M020164]황산폴리믹신비|[M083538]바시트라신아연",
+ "main_item_ingr": "[M083538]바시트라신아연|[M020164]황산폴리믹신비|[M020009]황산네오마이신",
  "main_item_ingr_eng": "Bacitracin Zinc/Neomycin Sulfate/Polymyxin B Sulfate",
  "edi_code": "",
  "atc_code": "D06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400281",
- "history_fetched_at": "2026-09-08T08:37:32Z",
  "revisions": [
   {
    "revision_id": "200400281-4fc43ec2",
    "content_sha256": "4fc43ec20fab0f11e974974fdb2aa1280a9e69922a8e5aa317e9b0a8a9094765",
    "ee_text": "가벼운 절상, 찰과상, 화상으로 일한 통증완화 및 감염증 예방",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400281/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:32Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400281-a1b2d182",
+   "content_sha256": "a1b2d1820fa6fbbf3804572b4d459b8a5acc24cbaf7e9a640a790e2073a470f7",
+   "text": "환부를 깨끗이 하고 이 약 소량(손가락 끝의 표면적 정도의 양)을 1일 1-3회 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400281/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20161216",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051499]크로타미톤|[M279284]L-멘톨|[M249662]프레드니솔론발레로아세테이트|[M223254]티몰",
+ "main_item_ingr": "[M223254]티몰|[M249662]프레드니솔론발레로아세테이트|[M279284]L-멘톨|[M051499]크로타미톤",
  "main_item_ingr_eng": "Crotamiton/L-Menthol/Prednisolone Valeroacetate/Thymol",
  "edi_code": "",
  "atc_code": "D07CA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201607126",
- "history_fetched_at": "2026-08-28T13:24:54Z",
  "revisions": [
   {
    "revision_id": "201607126-c6f35182",
    "content_sha256": "c6f35182fef0ccb0241fb8367d26855239a4baea70d66867efaf7d1fad9ea3fb",
    "ee_text": "습진, 피부염, 가려움, 두드러기, 땀띠, 벌레물린데",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607126/EE",
    "first_observed_at": "2026-08-28T13:24:54Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201607126-f4d6d71d",
+   "content_sha256": "f4d6d71ddf9a21af04fbb4299f236ed0fab7260306de61069338c6fc1ba9cfdb",
+   "text": "1일 수회(여러 차례) 환부(질환 부위)에 적당량을 분무한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607126/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

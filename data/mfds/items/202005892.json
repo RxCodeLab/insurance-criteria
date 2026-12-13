@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202005892",
- "history_fetched_at": "2026-09-08T08:59:21Z",
  "revisions": [
   {
    "revision_id": "202005892-7522e9bd",
    "content_sha256": "7522e9bd359fe532919ef1ba2598bc5d25d5a12e80f245fa8bdd879bdda56128",
    "ee_text": "다음 질환 및 증상의 진통․소염 : 퇴행성관절염(골관절염), 어깨관절주위염, 건․건초염, 건주위염, 상완골상과염(테니스 엘보우 등), 근육통, 외상후의 종창․동통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005892/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:21Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-08-19"
+   "last_observed_at": "2026-12-13T05:27:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202005892-1aa0ec0f",
+   "content_sha256": "1aa0ec0f514308956bb317f2ecc0a5a655b3791b4b82bf94fe958dae909cb1c1",
+   "text": "약면의 박리지를 떼어낸 후 1회 1매를 1일 2회 환부에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005892/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:01Z",
+   "last_observed_at": "2026-12-13T05:27:01Z"
   }
  ]
 }

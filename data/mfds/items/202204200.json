@@ -7,21 +7,19 @@
  "permit_date": "20221121",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M246028]황산망간수화물|[M084707]크롬함유건조효모|[M243785]산화아연|[M258994]아스코르브산|[M244365]셀레늄함유건조효모",
+ "main_item_ingr": "[M244365]셀레늄함유건조효모|[M258994]아스코르브산|[M243785]산화아연|[M084707]크롬함유건조효모|[M246028]황산망간수화물",
  "main_item_ingr_eng": "Ascorbic Acid/Chromium in Dried Yeast/Manganese Sulfate Hydrate/Selenium In Dried Yeast/Zinc Oxide",
  "edi_code": "",
  "atc_code": "A11GB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202204200",
- "history_fetched_at": "2026-08-28T13:25:31Z",
  "revisions": [
   {
    "revision_id": "202204200-b7529edf",
    "content_sha256": "b7529edf32734c2113d6b7923b4e22590cb4179dfba988f6f78b8b9ef203b469",
    "ee_text": "○ 다음 경우의 비타민 C의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 ○ 아연의 보급 ○ 셀레늄의 보급",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204200/EE",
    "first_observed_at": "2026-08-28T13:25:31Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2024-06-05",
+   "last_observed_at": "2026-12-13T05:27:24Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2022-11-21",
    "first_observed_at": "2026-08-28T13:25:31Z",
    "last_observed_at": "2026-08-28T13:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202204200-7e308e6d",
+   "content_sha256": "7e308e6d5367c46bf74cf72489cd7196b94fb513a0099e17a9eb605dd9519dc5",
+   "text": "만 12세 이상 및 성인 : 1일 2회, 1회 1정 복용 또는 1일 1회, 1회 2정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204200/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
   }
  ]
 }

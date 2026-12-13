@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J07BC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202009318",
- "history_fetched_at": "2026-09-08T08:59:48Z",
  "revisions": [
   {
    "revision_id": "202009318-ae7dc451",
    "content_sha256": "ae7dc4515a50b48de8e67ac9a934d89cb35a520f5238bf38c287f9db2136fc54",
    "ee_text": "생후 12개월 이상의 소아 및 성인에서 A형 간염 바이러스에 의한 질병의 예방",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009318/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:48Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2025-03-17"
+   "last_observed_at": "2026-12-13T05:27:03Z"
   },
   {
    "revision_id": "202009318-a62490d5",
@@ -33,6 +31,17 @@
    "official_revision_date": "2020-12-29",
    "first_observed_at": "2026-09-08T08:59:48Z",
    "last_observed_at": "2026-09-08T08:59:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202009318-3ced6c96",
+   "content_sha256": "3ced6c96ab68cb3bdc4129b45af236e2bfdcfd27c638237c89e1e40a05e0f382",
+   "text": "1. 투여 일정 및 용량 - 생후 12개월 이상∼15세 이하의 소아 : 1회 용량 0.5 mL(250단위)를 1차 기초접종하고, 6∼12개월 후 동량을 2차 추가접종한다. - 16세 이상의 소아 및 성인 : 1회 용량 1.0 mL(500단위)를 1차 기초접종하고, 6∼12개월 후 동량을 2차 추가접종한다. - A형 간염 바이러스 노출 전 적어도 2주 전에 1차 기초접종해야 한다. 2. 투여 방법 이 백신은 근육주사하며, 혈관 내 또는 피내주사하지 않는다. 2세 이상의 소아 및 성인은 주로 상완 삼각근에 주사하고, 생후 12개월 이상∼2세 미만의 소아는 대퇴부 전외측 또는 상완 삼각근에 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009318/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201005679",
- "history_fetched_at": "2026-09-08T08:44:15Z",
  "revisions": [
   {
    "revision_id": "201005679-15d6e469",
    "content_sha256": "15d6e469dc10507d9d4f1def1955f8552f863c1bfdaf36f02725ed3a73a6d9af",
    "ee_text": "1. [마취] 정매괴마취, 전달마취, 침윤마취, 표면마취 2. [내과적 사용] 심실정 부정맥",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005679/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:15Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201005679-00abdb18",
+   "content_sha256": "00abdb1837af70045b60b666a489a39506014f55dd314052e1c2b0a3316a24f1",
+   "text": "ㆍ성인 1. 경막외마취(기준최고용량 : 염산리도카인으로서 1회 200mg) : 100-200mg 2. 전달마취(기준최고용량 : 염산리도카인으로서 1회 200mg) : 30-200mg 지지신경치단에는 300-100mg, 근간신경차단에는 50mg까지 3. 침윤마취(기준최고용량 : 염산리도카인으로서 1회 200mg) : 20-200mg 4. 표면마취 : 적당량 도포 또는 분무 ㆍ연령, 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다. [내과적 사용] ㆍ성인 1. 정맥내 1회 투여법 : 염산리도카인으로서 1회 50-100mg(1-2mg/kg)을 1-2분간 천천히 정맥주사한다. 효과가 나타나지 않는 경우에는 5분 후에 동량을 투여한다. 또한 효과의 지속을 기대하는 경우에는 10-20분 간격으로 동량을 추가투여할 수 있으나 1시간내 기준최고 투여량은 300mg 이다. 2. 점적정맥내투여법 : 정맥내 1회 투여가 유효하여 효과의 지속을 기대하는 경우에는 심전도의 연속감시하에 점적정맥주사한다. 염산리도카인으로서 1분간에 1-2mg의 속도로 정맥주사한다. 필요한 경우에 투여속도를 증강시킬 수 있으나 최대속도는 1분간 4mg이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005679/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

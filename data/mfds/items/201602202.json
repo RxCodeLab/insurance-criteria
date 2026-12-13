@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201602202",
- "history_fetched_at": "2026-09-08T08:50:27Z",
  "revisions": [
   {
    "revision_id": "201602202-ab359624",
    "content_sha256": "ab35962445f7ceabf501a42290a07f14516338699db41b8df4a1d5849c8fe009",
    "ee_text": "○ 유효균종 포도구균, 연쇄구균, 코리네박테륨, 클로스트리듐 ○ 적응증 - 농피증(농가진, 감염성습진양피부염, 심상성여드름(보통여드름), 모낭염, 종기 및 종기증, 화농성한선염, 농가진성습진), 화상ㆍ외상ㆍ봉합창ㆍ식피창에 의한 2차 감염",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602202/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:27Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201602202-21c39913",
+   "content_sha256": "21c399137ee26b24ae7dc9d415731b00088f503df725fbf491cbe7a319debc4d",
+   "text": "환부를 깨끗이 하고 1일 1~2회 적당량을 환부에 직접 바르거나 무균거즈에 넓게 펴발라 붙인다. 두껍게 바르지 않고 보통 1주 정도로 투여기간을 제한한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602202/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
   }
  ]
 }

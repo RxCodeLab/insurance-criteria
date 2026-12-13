@@ -12,17 +12,26 @@
  "edi_code": "649900380",
  "atc_code": "V04CX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200713364",
- "history_fetched_at": "2026-09-08T08:42:06Z",
  "revisions": [
   {
    "revision_id": "200713364-6a7fe18d",
    "content_sha256": "6a7fe18de1f3f4b0b8312440ca67d89aab1f890dc9f1f372e0fcf44b1ef31603",
    "ee_text": "헬리코박터 파이로리의 감염진단.",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713364/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:06Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200713364-41adadb7",
+   "content_sha256": "41adadb7e2cb6e1f7a29e530925b612194f94d5b41808319bd2efb552451fa84",
+   "text": "요소 (13C)로서 100 mg (1정)을 공복시에 경구투여.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713364/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

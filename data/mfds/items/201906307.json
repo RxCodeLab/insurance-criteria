@@ -23,5 +23,16 @@
    "last_observed_at": "2026-12-03T11:51:36Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906307-df5f508c",
+   "content_sha256": "df5f508cf2a45820680ced8c8a5e984bea84d30f8e1f6d870f514c3dc1ec7aa1",
+   "text": "부하용량으로 240 mg(120 mg씩 2회 연속 피하 주사)을 1회 투여하고, 이후 월 1회 120 mg을 피하 주사한다. 이 약의 투여를 잊은 경우 가능한 한 빨리 투여한다. 이후, 최종 투여 일자를 기준으로 이 약의 월 1회 투여 일정을 정할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906307/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
+  }
  ]
 }

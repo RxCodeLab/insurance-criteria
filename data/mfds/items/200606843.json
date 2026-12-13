@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05BB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200606843",
- "history_fetched_at": "2026-09-08T08:40:27Z",
  "revisions": [
   {
    "revision_id": "200606843-ea663144",
    "content_sha256": "ea663144b58466aff714905bb8821ed5ec6f86553bd00c8221f79c1daaa18fa4",
    "ee_text": "압박경화요법에 의한 하지의 정맥류 처치",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606843/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:27Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200606843-a6ebb75b",
+   "content_sha256": "a6ebb75bfe5e53ede8cfcffff37ac669c7a1f00bc474d2a0e8e7562380986c7c",
+   "text": "적용부위와 정맥의 크기 및 길이에 따라 - 소정맥 : 테트라데실황산나트륨 10mg/mL 농도, - 중/대정맥 : 테트라데실황산나트륨 30mg/ml 농도의 약액을 0.5～2mL 투여하되 가능한 적은 양의 약액을 천천히 정맥주사한다. 1개의 정맥류 부위에 어느 농도(10mg/mL 또는 30mg/mL)의 약액도 2mL 이상 투여하지 않도록 하고(보통 1mL 용량을 최대용량으로 추천함) 주사부위들간에는 적어도 6～12cm의 간격을 두어야 한다. 30mg/mL 농도의 약액인 경우 1회 10mL 이상은 주사하지 않는다. 다음 시술을 행하기까지 간격은 5～7일로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606843/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

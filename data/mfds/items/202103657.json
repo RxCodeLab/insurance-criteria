@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103657",
- "history_fetched_at": "2026-09-08T09:00:09Z",
  "revisions": [
   {
    "revision_id": "202103657-0414f96d",
    "content_sha256": "0414f96daeee227e4fae68a90d5bcf212a8cf71e40e0fed2712dbba4c7005b41",
    "ee_text": "마르고 탁한 기침의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103657/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:09Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-05-03"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103657-193ca50b",
+   "content_sha256": "193ca50b4b6bd3d72f07390cc95a351c7781c0cc74dfbc0f3a682eec916631a4",
+   "text": "다음의 1회 용량을 1일 3-4회 복용한다. 만 1세 초과 – 만 5세 이하 : 1회 10 mL 3개월 이상 – 만 1세 이하 : 1회 5 mL 3개월 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103657/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "D06AX08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200904958",
- "history_fetched_at": "2026-09-08T08:43:24Z",
  "revisions": [
   {
    "revision_id": "200904958-32eeb528",
    "content_sha256": "32eeb528a1b018c3bb9c5c45293066d256c8a69f54580c3894859dab23a98060",
    "ee_text": "(겔제) 티로트리신 감수성 균에 감염된 외상(예, 찰과상), 곪은 피부감염의 개선",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904958/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:24Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2018-08-02"
+   "last_observed_at": "2026-12-13T05:25:37Z"
   },
   {
    "revision_id": "200904958-bf00fb10",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:43:24Z",
    "last_observed_at": "2026-09-08T08:43:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904958-22ab705b",
+   "content_sha256": "22ab705b71a12de9576460e4e85dac8e47daccc9fdb30b037f59fa6c3d7972ec",
+   "text": "(겔제) 감염된 부위에 1일 2 ∼ 3회 적당량을 바른다. 가벼운 상처나 점막 부위의 감염에는 드레싱이 필요하지 않다. 심한 삼출성 상처에는 드레싱이 권장되며 이 약을 1 ～ 2회 사용시마다 드레싱을 교체하는 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904958/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

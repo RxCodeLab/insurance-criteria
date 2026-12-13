@@ -12,7 +12,11 @@
  "edi_code": "669800470",
  "atc_code": "J04AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302671",
- "history_fetched_at": "2026-12-04T21:02:30Z",
+ "history_fetched_at": "2026-12-13T05:30:17Z",
+ "history_revision": [
+  "dc45eb2628a430e2f0c140ed601e1106f056a1758c309e364d8703d70a2dfcea",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302671/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199302671-dc45eb26",
@@ -36,8 +40,16 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "dc45eb2628a430e2f0c140ed601e1106f056a1758c309e364d8703d70a2dfcea",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302671/EE"
- ]
+ "usage_revisions": [
+  {
+   "revision_id": "199302671-1cb1359f",
+   "content_sha256": "1cb1359fafc4c33559767712972e5207fa9a365cb24477e59ea62934f0af240a",
+   "text": "1. 성인 : 프로티온아미드로서 1일 0.5～1 g을 1～3회 분할 경구투여한다. 2. 소아 : 이 약으로서 1일 체중 kg당 10 mg을 1～3회 분할 경구투여한다. 원칙적으로 다른 항결핵제와 병용투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302671/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at_verified": true
 }

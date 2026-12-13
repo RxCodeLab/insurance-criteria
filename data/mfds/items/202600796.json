@@ -7,22 +7,31 @@
  "permit_date": "20260319",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M286603]정제불활화인플루엔자바이러스항원A형[A/Tasmania/318/2025CVR-351(H1N1)]|[M286604]정제불활화인플루엔자바이러스항원A형[A/Tasmania/787/2025CVR-388(H3N2)]|[M286605]정제불활화인플루엔자바이러스항원B형[B/Arizona/21/2025]",
+ "main_item_ingr": "[M286605]정제불활화인플루엔자바이러스항원B형[B/Arizona/21/2025]|[M286604]정제불활화인플루엔자바이러스항원A형[A/Tasmania/787/2025CVR-388(H3N2)]|[M286603]정제불활화인플루엔자바이러스항원A형[A/Tasmania/318/2025CVR-351(H1N1)]",
  "main_item_ingr_eng": "Purified Inactivated Influenza Virus Antigen A[A/Tasmania/318/2025CVR-351(H1N1)]/Purified Inactivated Influenza Virus Antigen A[A/Tasmania/787/2025CVR-388(H3N2)]/Purified Inactivated Influenza Virus Antigen B[B/Arizona/21/2025]",
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600796",
- "history_fetched_at": "2026-09-08T09:04:54Z",
  "revisions": [
   {
    "revision_id": "202600796-5123a694",
    "content_sha256": "5123a6941877fa413854e8a41167fe08c2860780bcedb3e415f0cf9a234a0ad3",
    "ee_text": "생후 6개월 이상 소아 및 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600796/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:54Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-03-19"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600796-67460587",
+   "content_sha256": "674605875f92a52c9ab084aa955dc5b332a58040137bc27ba17da151a0c59b17",
+   "text": "1. 투여일정 및 용량 연령 용량 투여 일정 생후 6개월부터 8세까지 0.5 mL씩 1회 또는 2회 * 용량 2회 용량인 경우, 최소 4주 간격을 두고 투여 9세 이상 1회 용량, 0.5 mL 해당 없음 *이전에 인플루엔자 백신을 접종하지 않은 9세 미만의 소아의 경우, 2회 접종한다. 2. 투여 방법 프리필드시린지에 부착된 주사기로 상완삼각근의 발달이 덜 된 소아의 경우 대퇴부 전외측, 그 외의 소아 및 성인의 경우 상완삼각근에 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600796/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

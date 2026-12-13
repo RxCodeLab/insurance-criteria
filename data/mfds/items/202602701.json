@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602701",
- "history_fetched_at": "2026-09-12T16:33:06Z",
  "revisions": [
   {
    "revision_id": "202602701-dc02e548",
    "content_sha256": "dc02e548509c1a1ed178def604732434b28a7ec42e3496cdf2d2e7e6f69b902e",
    "ee_text": "지방과다증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602701/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-12T16:33:06Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-09-09"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602701-f840fae5",
+   "content_sha256": "f840fae53b26982cfe792192b126ca279897bf0bb6d6c10e3af0a0af223c9604",
+   "text": "보통 성인 1일 3회, 1회 1포(2.3g) 식간 복용한다. 소아(7세-15세) 1일 3회, 1회 성인용량의 1/2포(1.15g)을 식간 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602701/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20041110",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040083]덱스트란70|[M227233]포비돈 K25|[M223237]테트라히드로졸린염산염|[M211346]폴리에틸렌글리콜400",
+ "main_item_ingr": "[M211346]폴리에틸렌글리콜400|[M223237]테트라히드로졸린염산염|[M227233]포비돈 K25|[M040083]덱스트란70",
  "main_item_ingr_eng": "Dextran 70/Polyethylene Glycol 400/Povidone K25/Tetrahydrozoline Hydrochloride",
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403821",
- "history_fetched_at": "2026-09-08T08:38:26Z",
  "revisions": [
   {
    "revision_id": "200403821-23ddd64c",
    "content_sha256": "23ddd64c109090bd22a27e5a1f6852297c2f55133d7012a2a4ca6542d3b3080a",
    "ee_text": "경미한 눈의 자극감으로 인한 눈충혈의 완화 눈 건조증의 완화 또는 자극감의 예방",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403821/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:26Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403821-58e363f5",
+   "content_sha256": "58e363f544a18ca2ec3ccde57d83b8a1d0542a62ec8f939bd4a2c2c842f2b782",
+   "text": "1-2방울 1일 4회까지 투여할수 있다. 6세이하 소아 : 의사와 상의한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403821/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

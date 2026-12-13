@@ -12,17 +12,15 @@
  "edi_code": "626900941",
  "atc_code": "N02CD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202105577",
- "history_fetched_at": "2026-09-06T21:47:23Z",
  "revisions": [
   {
    "revision_id": "202105577-8560c881",
    "content_sha256": "8560c8815e40e68de1f9975fba8cd993e79feb6a8e13b538861b7c3fdb052ad4",
    "ee_text": "성인에서의 편두통의 예방 체중 45kg 이상인 6-17세 소아에서의 삽화성 편두통의 예방",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105577/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:23Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2026-05-04"
+   "last_observed_at": "2026-12-13T05:27:12Z"
   },
   {
    "revision_id": "202105577-53156d91",
@@ -33,6 +31,17 @@
    "official_revision_date": "2021-07-27",
    "first_observed_at": "2026-09-06T21:47:23Z",
    "last_observed_at": "2026-09-06T21:47:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202105577-2c3d69b2",
+   "content_sha256": "2c3d69b22d9eec3592952d52baac203ac15fbd69cc2d995623da3de45dd8525d",
+   "text": "성인: 이 약은 1 회 225mg 을 1 개월 간격 또는 1 회 675mg(225mg 3 회 연속)을 3 개월 간격으로 피하 주사한다. 투여간격을 변경할 경우 다음 예정일부터 새로운 투여 일정으로 투여한다. 체중 45kg 이상인 6-17세 소아: 이 약은 1 회 225mg 을 1 개월 간격으로 피하 주사한다. 45kg 미만 소아 환자에게는 허가되지 않았다. 이 약의 투여를 잊은 경우 가능한 한 빨리 투여한다. 이후 최종 투여 일자를 기준으로 이 약의 투여 일정을 정할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105577/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:12Z",
+   "last_observed_at": "2026-12-13T05:27:12Z"
   }
  ]
 }

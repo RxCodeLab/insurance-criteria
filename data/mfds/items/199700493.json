@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01DA14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700493",
- "history_fetched_at": "2026-09-08T08:30:44Z",
  "revisions": [
   {
    "revision_id": "199700493-cad5dd62",
    "content_sha256": "cad5dd627d8a5af4c6cb3d5af9464c992154c5768d1b969bdeece1fde732450c",
    "ee_text": "1. 관동맥심질환(협심증, 심근경색 등) 2. 울혈성심부전의 보조요법(강심배당체 또는 이뇨제와 병용)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700493/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:44Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700493-e1471371",
+   "content_sha256": "e14713710a0ea691f568c448d8e8b09d10d7f93c0a1795cd986b8aac1c181857",
+   "text": "(경구 : 정제 20㎎) 성인 : 이소소르비드 모노니트레이트로서 1회 20㎎ 1일 2-3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (경구 : 정제 40㎎) 성인 : 이소소르비드 모노니트레이트로서 1회 20㎎ 1일 2회 또는 1일 1회 40㎎을 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (경구 : 서방형 캅셀제 50㎎) 성인 : 이소소르비드 모노니트레이트로서 1일 1회 50㎎을 아침에 경구투여한다. 의사의 지시에 따라 100㎎으로 증량할 수 있다. 순환부전 환자에 첫 용량 투여후 순환부전이 일어나거나 질산염제제 투여로 인한 두통이 일어나는 경우에는 이 약 20㎎ 정제를 이등분하여 아침, 저녁 투여하면서 치료를 시작한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700493/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

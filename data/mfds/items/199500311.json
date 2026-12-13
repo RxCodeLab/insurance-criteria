@@ -13,6 +13,10 @@
  "atc_code": "J01MA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500311",
  "history_fetched_at": "2026-12-04T21:05:10Z",
+ "history_revision": [
+  "a21e63d80b31841e3df150fcdd3ff243789a036e97a989e5fb037e5bd31b5537",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500311/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199500311-a21e63d8",
@@ -54,8 +58,15 @@
    "last_observed_at": "2026-09-08T08:29:26Z"
   }
  ],
- "history_revision": [
-  "a21e63d80b31841e3df150fcdd3ff243789a036e97a989e5fb037e5bd31b5537",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500311/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199500311-d07d9ded",
+   "content_sha256": "d07d9ded86c6eabe4dc652fb031f333575ce3e9b5c97a4a5d955a4f17c74694b",
+   "text": "오플록사신은 적어도 60분에 걸쳐서 천천히 정맥주사한다. 근육주사, 피하주사, 늑막주사, 격막내 주사로는 사용하지 않는다. 1. 신기능이 정상인(크레아티닌 청소율이 분당 50 mL 이상) 보통 성인 : 이 약으로서 1회 200 mg, 1일 2회 투여하고 효과발현 정도에 따라 1일 600mg까지 증량할 수 있다. 2. 신장애 환자는 다음과 같이 조절한다. 1) 크레아티닌 청소율이 분당 20～50 mL : 보통 상용량을 24시간마다 1일 1회 투여한다. 2) 20 mL 미만 : 보통 상용량의 1/2을 24시간마다 1일 1회 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500311/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

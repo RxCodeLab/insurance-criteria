@@ -12,17 +12,26 @@
  "edi_code": "666300291",
  "atc_code": "L03AA13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201203772",
- "history_fetched_at": "2026-09-08T08:45:16Z",
  "revisions": [
   {
    "revision_id": "201203772-f4c04636",
    "content_sha256": "f4c0463606ed7dd739461e73229709e6c0f92f4361fcc07133390c31ecedb1ce",
    "ee_text": "악성 종양에 대한 세포독성 화학요법을 투여 받는 환자의 발열성 호중구감소증의 발생과 호중구감소증의 기간 감소 (만성 골수성 백혈병과 골수이형성증후군은 제외함)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201203772/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:16Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201203772-edeadc61",
+   "content_sha256": "edeadc61c4d9f0fcc202c38fe21e9b18759fb3761b265c6a645792336dc44563",
+   "text": "이 약 6mg을 항암화학요법 이후 약 24시간 후에 피하주사한다. 소아에 대한 사용은 제한되어 있다. 말기 신장애 환자를 포함한 신장애 환자에게 용량 변경은 추천되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201203772/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

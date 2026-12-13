@@ -12,17 +12,26 @@
  "edi_code": "646901050",
  "atc_code": "J05AG04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200807029",
- "history_fetched_at": "2026-09-08T08:42:38Z",
  "revisions": [
   {
    "revision_id": "200807029-a88ebfb3",
    "content_sha256": "a88ebfb34ea28ab4a2e9c19d8c313822e34ee7ddece96a23a5fa7f2cc86b7dea",
    "ee_text": "항레트로바이러스제 치료 경험이 있는, 비뉴클레오사이드 역전사효소 저해제(NNRTI) 및 다른 항레트로바이러스제 사용에 실패한 HIV-1-감염 성인 환자의 치료를 위한 다른 항레트로바이러스제와 병용 요법",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807029/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:38Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200807029-a8e1ca94",
+   "content_sha256": "a8e1ca94dbf1603b0ccc7cd6d3817513ee89025a404a48d86331f8b252a2fb30",
+   "text": "이 약은 항상 다른 항레트로바이러스제와 병용 투여해야 한다. 성인: 권장용량 - 200 mg(100 mg정으로 2정)을 1일 2회(b.i.d.) 식후에 경구복용 음식의 종류는 에트라비린의 노출에 영향을 미치지 않는다. 이 약을 삼키기 어려운 환자들은 이 약을 물에 현탁시켜 복용할 수 있다. 이 약을 물에 넣어 잘 저은 후에 바로 복용하여야 하며, 약을 현탁시켜 먹은 컵은 물로 여러번 헹구어 복용하여 전체 용량을 다 복용할 수 있도록 한다. 소아 환자: 소아에서 에트라비린의 안전성과 유효성은 확립되지 않았다. 간장애: 경증 또는 중등도의 간장애 환자(Child-Pugh score A 또는 B)에서 용량 조절은 필요하지 않다. 중증의 간장애 환자에서 이 약의 약동학은 연구되지 않았다(Child-Pugh score C). 신장애: 신장애 환자에서 용량 조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807029/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:35Z",
+   "last_observed_at": "2026-12-13T05:25:35Z"
   }
  ]
 }

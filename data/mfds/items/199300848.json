@@ -13,6 +13,11 @@
  "atc_code": "M01AE19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300848",
  "history_fetched_at": "2026-12-12T06:07:42Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6c8015e73a42d0dc476b5dbcb7602ddccbfdbeeef97fe45d764ceb7cd2be9b84",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300848/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199300848-6c8015e7",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "6c8015e73a42d0dc476b5dbcb7602ddccbfdbeeef97fe45d764ceb7cd2be9b84",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300848/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199300848-497c1952",
+   "content_sha256": "497c1952172e4d191fcf2d322377abf802b4c4d88b0017eda520d53af72c3fb1",
+   "text": "1. 효능 ㆍ효과 1, 2의 경우 ○ 성인 : 록소프로펜나트륨(무수물)으로서 1회 60 mg을 1일 3회 경구투여한다. 1회 요법시에는 1회 60～120 mg을 경구투여한다. 2. 효능 ㆍ효과 3의 경우 ○ 성인 : 록소프로펜나트륨(무수물)으로서 1회 60 mg을 경구투여한다. 원칙적으로 1일 2회, 1일 최대 180 mg까지 투여할 수 있다. 공복시에는 복용을 피하는 것이 바람직하다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300848/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

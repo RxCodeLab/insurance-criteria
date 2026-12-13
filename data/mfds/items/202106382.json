@@ -33,5 +33,24 @@
    "first_observed_at": "2026-09-08T09:00:33Z",
    "last_observed_at": "2026-09-08T09:00:33Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106382-34d744c1",
+   "content_sha256": "34d744c164a0d584eba8580f07f73ae57ad79f8b28def12b20ed428cfc1db9bd",
+   "text": "1. 투여 일정 및 용량 이 백신은 1회 0.5 mL씩, 2개월 간격으로 총 2회 근육 주사한다. 접종 일정의 유연성이 필요한 경우, 두 번째 접종을 첫 번째 접종 후 2~6개월 사이에 할 수 있다. 질병 혹은 치료로 인해 면역이 저하/억제되거나 저하/억제되기 쉬운 사람 중에서 더 짧은 접종 간격이 이로울 것으로 판단되는 경우, 두 번째 접종은 첫 번째 접종 후 1~2개월 사이에 할 수 있다. 2. 투여 방법 근육주사로만 투여하며, 주로 삼각근에 투여한다. 이 백신은 분말 (항원)이 들어있는 바이알과 현탁액 (면역증강제)이 들어있는 바이알로 제공된다. 이 백신의 구성품인 분말과 현탁액은 반드시 투여 전에 재구성 되어야 한다. 투여 전 재구성 방법은 사용상의 주의사항 9. 적용상의 주의 항을 참고한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106382/UD",
+   "official_revision_date": "20210906"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:43:06Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "34d744c164a0d584eba8580f07f73ae57ad79f8b28def12b20ed428cfc1db9bd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106382/UD"
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20140812",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M050116]나프록센|[M249554]에스오메프라졸",
+ "main_item_ingr": "[M249554]에스오메프라졸|[M050116]나프록센",
  "main_item_ingr_eng": "Esomeprazole/Naproxen",
  "edi_code": "697100570",
  "atc_code": "M01AE52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403727",
- "history_fetched_at": "2026-08-28T13:24:37Z",
  "revisions": [
   {
    "revision_id": "201403727-df14f6a9",
    "content_sha256": "df14f6a98a4f29aa69c68759399ff3e491e05a1bdc96386eb2c8130519f55a14",
    "ee_text": "비스테로이드성 소염진통제(나프록센 등)와 관련한 위궤양 및/또는 십이지장궤양의 발생 위험이 있으면서 저용량 나프록센 또는 다른 비스테로이드성 소염진통제에 의해 충분하지 않은 환자에서의 골관절염, 류마티스성 관절염, 강직성척추염의 증상 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403727/EE",
    "first_observed_at": "2026-08-28T13:24:37Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-22",
+   "last_observed_at": "2026-12-13T05:25:55Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403727-a76de7bc",
+   "content_sha256": "a76de7bc00496eb40791d52fddc4071cc3b985d70159e7bf7e8b0beeea1ee987",
+   "text": "성인: 1일 2회, 1회 1정(나프록센 500mg/에스오메프라졸 20mg)씩 경구투여한다. 이 약은 쪼개거나 씹거나 부수지 말고 물과 함께 그대로 삼켜서 복용한다. 식전 최소 30분 전에 복용하는 것을 권장한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403727/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:55Z",
+   "last_observed_at": "2026-12-13T05:25:55Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500629",
- "history_fetched_at": "2026-08-28T13:25:37Z",
  "revisions": [
   {
    "revision_id": "202500629-a63fb026",
    "content_sha256": "a63fb026d0ed8260766c0293f2fc678848778698eb07f2db8838b6d752bcfeb1",
    "ee_text": "류마티스관절염, 신경통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500629/EE",
    "first_observed_at": "2026-08-28T13:25:37Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-03-19",
+   "last_observed_at": "2026-12-13T05:27:38Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500629-d4f074fb",
+   "content_sha256": "d4f074fb56178eb94fa37c27791e504c5a97a05648e456d42a65c479d32efcec",
+   "text": "보통 성인 1회 1포(1회 용량)을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500629/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:38Z",
+   "last_observed_at": "2026-12-13T05:27:38Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202187",
- "history_fetched_at": "2026-09-08T09:01:20Z",
  "revisions": [
   {
    "revision_id": "202202187-3b80a396",
    "content_sha256": "3b80a396e4686638afd8471c1361ed5cd3dfadc9cd64d8d420ac1ef720623f93",
    "ee_text": "의료기구의 소독 및 멸균(열에 민감한 내시경 포함)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202187/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:20Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-05-23"
+   "last_observed_at": "2026-12-13T05:27:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202187-c6464659",
+   "content_sha256": "c64646598285887e798fabbace719f7a853ec9128e2f37f114a50512f123e811",
+   "text": "1. 조제법: 미온수 1 리터 당 이 약 분말 16.2 g 을 넣고, 완전히 녹을 때까지 간헐적으로 15 분 이상 저어준다. 2. 사용방법 가. 멸균하고자 하는 기구를 먼저 세척한 후 이 활성액에 완전히 적셔 10분간 담가둔다. 나. 사용 중에는 이 용액의 뚜껑을 닫아둔다. 다. 권장 접촉시간이 지나면, 최소 음용수 수질의 물로 의료기기를 헹구고 건조한다. 라. 용액은 매일 준비해야 하며, 오염되었을 경우 즉시 교체해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202187/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:21Z",
+   "last_observed_at": "2026-12-13T05:27:21Z"
   }
  ]
 }

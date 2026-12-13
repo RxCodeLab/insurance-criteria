@@ -7,22 +7,31 @@
  "permit_date": "20161101",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M091722]디프테리아톡소이드(Park-Williams Noㆍ8균주)|[M217392]파상풍톡소이드(Harvard 균주)",
+ "main_item_ingr": "[M217392]파상풍톡소이드(Harvard 균주)|[M091722]디프테리아톡소이드(Park-Williams Noㆍ8균주)",
  "main_item_ingr_eng": "Diphtheria Toxoid (Strain: Park-Williams No.8)/Tetanus Toxoid (Strain: Harvard)",
  "edi_code": "",
  "atc_code": "J07AM51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201606436",
- "history_fetched_at": "2026-09-08T08:51:18Z",
  "revisions": [
   {
    "revision_id": "201606436-8ac7338e",
    "content_sha256": "8ac7338ec4216c03cf95bd41a1a5acdeb1c6af121b74087833b7f174657675aa",
    "ee_text": "디프테리아, 파상풍의 예방",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606436/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:18Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606436-d4f654d7",
+   "content_sha256": "d4f654d711876dd5402f45bbc6da7f060326f4304b47701ae6fe0fb5aef65ecb",
+   "text": "재접종 (대상 : 영ㆍ유아시절 기초접종을 일정대로 모두 접종한 사람) ㆍ 만 10세～12세 사이 ………… 0.5㎖ ㆍ 이후 매 10년 마다 ………… 0.5㎖ ※ 접종방법 혈관에 직접 투여하지 말 것 사용 전에 흔들어서 근육주사로 접종할 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606436/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

@@ -7,22 +7,20 @@
  "permit_date": "20100312",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M200675]베타메타손디프로피오네이트|[M092796]칼시포트리올",
+ "main_item_ingr": "[M092796]칼시포트리올|[M200675]베타메타손디프로피오네이트",
  "main_item_ingr_eng": "Betamethasone Dipropionate/Calcipotriol",
  "edi_code": "626700041",
  "atc_code": "D05AX52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201002062",
- "history_fetched_at": "2026-09-08T08:43:51Z",
  "revisions": [
   {
    "revision_id": "201002062-114250b9",
    "content_sha256": "114250b95d3cb04cbba39e2d66164890cffede9a467b082a564f1ad2d397fb2f",
    "ee_text": "청소년(12세 이상 18세 미만) 및 성인(18세 이상) : 중등도∼중증의 두피건선 및 두피 외 판상형 건선의 국소치료",
-   "ee_doc_id": "30",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002062/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:51Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2021-12-20"
+   "last_observed_at": "2026-12-13T05:25:39Z"
   },
   {
    "revision_id": "201002062-f1d2a442",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:43:51Z",
    "last_observed_at": "2026-09-08T08:43:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201002062-38579c95",
+   "content_sha256": "38579c95a69c8b07902b86cc84bcf9aab5ad96b758e646de41be3aac80162b70",
+   "text": "이 약은 1일 1회 환부에 적용한다. 두피에는 4주간, 두피 외 부위에는 8주간의 사용을 권장한다. 이 기간 후에는 의사의 감독 하에 반복적으로 사용할 수 있다. 하루 사용량은 15 g을 넘지 말아야 하며, 한 주간 최대 사용량은 청소년에서는 60g, 성인에서는 100 g을 넘지 말아야 한다. 이 약에 함유된 칼시포트리올이 적용되는 체표면적은 30 %를 넘어서는 안된다. 두피에 사용하는 경우, 환부 전체에 이 약을 사용한다. 보통 두피에는 하루에 1 g에서 4 g 사이의 양이면 충분하다.(4 g은 1티스푼에 해당한다). 이 약은 얼굴이나 눈에 직접 사용해서는 안된다. 이상적인 효과를 얻기 위해, 이 약의 사용 후 바로 샤워를 하거나 머리를 감는 것을 권장하지 않는다. 이 약은 밤 또는 낮 시간대에 피부에 남아있어야 한다. 이 약을 사용전에 병을 흔든다. 사용 후 손을 씻는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002062/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

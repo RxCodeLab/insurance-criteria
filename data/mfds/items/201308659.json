@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308659",
- "history_fetched_at": "2026-08-28T13:24:32Z",
  "revisions": [
   {
    "revision_id": "201308659-6f8f3bbd",
    "content_sha256": "6f8f3bbdc298da3a476622ad97acfa738ca06362ce00956af489ab714c0324c8",
    "ee_text": "1. 주효능 효과 다음 질환에 의한 비충혈 : 감기, 부비강염, 알레르기 등 상기도질환",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308659/EE",
    "first_observed_at": "2026-08-28T13:24:32Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:49Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308659-94d7be2d",
+   "content_sha256": "94d7be2dcfbd8870f6987ec7ef9c11d2409e5fdba8673db68a640c167f0e1793",
+   "text": "o 성인 : 염산슈도에페드린으로서 1회 30-60mg 1일 3-4회 경구투여한다. 1일 최대투 여량은 240mg이다. o 소아 1) 6-11세 1회 30mg, 2-5세 1회 15mg 1일 3-4회 투여한다. 1일 총 투여횟수는 4회를 초과하지 않는다. 2) 6개월-1세 : 1회 15mg 1일 2회 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308659/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:49Z",
+   "last_observed_at": "2026-12-13T05:25:49Z"
   }
  ]
 }

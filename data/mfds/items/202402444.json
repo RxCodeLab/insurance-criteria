@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402444",
- "history_fetched_at": "2026-08-27T13:35:19Z",
  "revisions": [
   {
    "revision_id": "202402444-18c29f47",
    "content_sha256": "18c29f47d6d832e547f3166743a711660c187ccca8ef93fa9a376afc83e043f4",
    "ee_text": "집중력 저하, 기억력 감퇴, 현기증 (동맥경화 증상)과 같은 증상이 동반되는 정신 기능 저하",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402444/EE",
    "first_observed_at": "2026-08-27T13:35:19Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-10-16",
+   "last_observed_at": "2026-12-13T05:27:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402444-e40f1b0e",
+   "content_sha256": "e40f1b0e82610ff0de8f13fed334380245629098645b497a3575ef8314c2e79a",
+   "text": "은행엽건조엑스로서 1회 240 mg, 1일 1회 1정 복용한다. 식사와 관계없이 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402444/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

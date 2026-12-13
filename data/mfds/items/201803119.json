@@ -12,17 +12,15 @@
  "edi_code": "651205210",
  "atc_code": "R06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803119",
- "history_fetched_at": "2026-09-08T08:53:26Z",
  "revisions": [
   {
    "revision_id": "201803119-66730527",
    "content_sha256": "667305272f8524103531233df0abe3c8f05e363b1c0d2f6be70eedc1b7af7732",
    "ee_text": "다년성 알레르기성 비염, 만성 두드러기, 피부질환에 수반된 소양증(습진, 피부염, 피부소양증, 양진)",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803119/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:26Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-11-14"
+   "last_observed_at": "2026-12-13T05:26:26Z"
   },
   {
    "revision_id": "201803119-5c4fd20d",
@@ -33,6 +31,17 @@
    "official_revision_date": "2018-07-30",
    "first_observed_at": "2026-09-08T08:53:26Z",
    "last_observed_at": "2026-09-08T08:53:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803119-cd48f823",
+   "content_sha256": "cd48f82376b3ebb1ed62cf91db416bdba31c6f3f05fd73fdc188716e86fa0da3",
+   "text": "성인 1일 1회 1정을 식후에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803119/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

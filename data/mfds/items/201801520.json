@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801520",
- "history_fetched_at": "2026-09-08T08:53:02Z",
  "revisions": [
   {
    "revision_id": "201801520-794bfcb1",
    "content_sha256": "794bfcb191bee2a161ec9399c79c09f5aab7ad2eba345c9d444c4a4f3314c308",
    "ee_text": "6개월 이상의 소아, 청소년, 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801520/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:02Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-05-29"
+   "last_observed_at": "2026-12-13T05:26:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801520-7058ef92",
+   "content_sha256": "7058ef9219e182e89f4c263622b87b64f0415b2bc06abd77426bbaf0d6858cd2",
+   "text": "아래의 용량을 근육주사하고, 같은 용량으로 매년 1회 접종한다. 1) 6∼35개월: 0.25mL를 1회 주사한다. 2) 만 3∼8세: 0.5mL를 1회 주사한다. 3) 만 9세 이상: 0.5mL를 1회 주사한다. 단, 이전에 인플루엔자에 감염되지 않았거나 인플루엔자 백신을 접종하지 않은 만 9세 미만의 영아 및 어린이의 경우에는 백신 접종 첫해에 4주 이상의 간격을 두고 2회 접종한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801520/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

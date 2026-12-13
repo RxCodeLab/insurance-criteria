@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200301",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200200301-191d5d0d",
    "content_sha256": "191d5d0d115e7bfcc25eb23c71d8f8745e5f010f98c40ece2427374e5a8abc19",
    "ee_text": "급ㆍ만성 간장애에 의한 뇌증의 개선, 간장애 환자의 아미노산 보급",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200301/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200301-e1762ecc",
+   "content_sha256": "e1762ecc4ec09e436bd6dbb5bb0d7743be30f4f691b3c3d32dd4583f8eeb0fa0",
+   "text": "○성인 : 총 아미노산으로서 1일 체중 kg 당 1～1.5 g을 최대용량으로 정맥 내 점적주사한다. ○투여속도 : 60분간에 총 아미노산으로서 10 g 정도의 농도가 바람직하며, 1분간 30～40적을 점적주사함을 원칙으로 한다. 소아, 고령자, 단백요구량이 많은 화상환자 등의 경우는 용량 및 주입속도를 적절히 조절하여 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200301/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

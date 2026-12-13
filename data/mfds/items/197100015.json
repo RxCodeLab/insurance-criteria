@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "V03AB32",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197100015",
- "history_fetched_at": "2026-12-06T13:54:33Z",
  "revisions": [
   {
    "revision_id": "197100015-e9694517",
    "content_sha256": "e96945173eb120c64166c2f38981a2a0f2b8f423895263e6bc35652d3a164288",
    "ee_text": "약물중독, 자가중독",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197100015/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:17Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2018-07-17"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   },
   {
    "revision_id": "197100015-7acb2d64",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:26:17Z"
   }
  ],
- "history_revision": [
-  "e96945173eb120c64166c2f38981a2a0f2b8f423895263e6bc35652d3a164288",
-  "10"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "197100015-05ca5124",
+   "content_sha256": "05ca51247e481ce25384f86e1adfd0e25069197840ed27a79a4136f75f191599",
+   "text": "성인 : 글루타티온으로서 1회 50-100mg, 1일 1-3회 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197100015/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

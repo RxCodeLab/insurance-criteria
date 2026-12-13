@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603653",
+ "item_name": "톡톡코프캡슐",
+ "entp_name": "일양바이오팜(주)",
+ "permit_date": "20261202",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M222957]덱스트로메토르판브롬화수소산염수화물|[M050059]구아야콜설폰산칼륨|[M251260]카르비녹사민말레산염|[M269540]dl-메틸에페드린말레산염|[M040059]노스카핀",
+ "main_item_ingr_eng": "Carbinoxamine Maleate/DL-Methylephedrine Maleate/Dextromethorphan Hydrobromide Hydrate/Noscapine/Potassium Guaiacolsulfonate",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603653",
+ "revisions": [
+  {
+   "revision_id": "202603653-da6ae941",
+   "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
+   "ee_text": "기침, 가래",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603653/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603653-b73fd4f9",
+   "content_sha256": "b73fd4f94e6dc947ed06ffd9a7b43bae7f63e89f4db3dda372989b98b6125933",
+   "text": "만 15세 이상 및 성인 : 1회 2캡슐, 1일 3회 만 8세 이상 15세 미만 : 1회 1캡슐, 1일 3회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603653/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

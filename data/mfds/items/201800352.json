@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201800352",
- "history_fetched_at": "2026-08-28T13:24:59Z",
  "revisions": [
   {
    "revision_id": "201800352-62af61c2",
    "content_sha256": "62af61c25ba82b92b02f98eb7f32950a078b8bb5c98ed2f372d04fe94abb567d",
    "ee_text": "치열ㆍ치핵의 아픔ㆍ가려움ㆍ부종(부기)ㆍ출혈의 일시적 완화 및 소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800352/EE",
    "first_observed_at": "2026-08-28T13:24:59Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-01-25",
+   "last_observed_at": "2026-12-13T05:26:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800352-c441b556",
+   "content_sha256": "c441b556169106e696d872bb1187bf08e9b46320f75b82ebc3b2d1ad4fc31ab3",
+   "text": "만 15세 이상 도포하는 경우 : 1일 3회의 범위 내에서 환부에 직접 바른다. 주입하는 경우 : 1일 3회의 범위 내에서 직장내에 삽입하여 주입한다. 직장내 적용할 경우 주입기를 튜브에 끼우고 직장내 삽입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800352/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

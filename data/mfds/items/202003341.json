@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A12CC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003341",
- "history_fetched_at": "2026-08-28T13:25:18Z",
  "revisions": [
   {
    "revision_id": "202003341-b418bc9c",
    "content_sha256": "b418bc9c8a747cfd41a1db4babac10c472e7780e7b33acd4fbae2e93b25cb678",
    "ee_text": "○다음 경우의 비타민 B6의 보급 -임신･수유기 -병중･병후의 체력저하 시 ○마그네슘결핍으로 인한 근육경련",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003341/EE",
    "first_observed_at": "2026-08-28T13:25:18Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-05-29",
+   "last_observed_at": "2026-12-13T05:26:56Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2020-05-08",
    "first_observed_at": "2026-08-28T13:25:18Z",
    "last_observed_at": "2026-08-28T13:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003341-8b63dc1d",
+   "content_sha256": "8b63dc1dd3e275d5bd1b780e52946b7784b10675a728db99d99ebeecb4475e17",
+   "text": "성인 1회 1정, 1일 3회, 식사 중 다량의 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003341/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:56Z",
+   "last_observed_at": "2026-12-13T05:26:56Z"
   }
  ]
 }

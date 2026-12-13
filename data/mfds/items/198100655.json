@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A03BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198100655",
- "history_fetched_at": "2026-12-06T18:03:53Z",
  "revisions": [
   {
    "revision_id": "198100655-78dc0183",
    "content_sha256": "78dc018371e173b86d759ea0ab449e3f290d5142e44bef2b01c1b5ca77b9b5e5",
    "ee_text": "유기인계 신경작용제 중독의 치료",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198100655/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:45Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2021-07-05"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   },
   {
    "revision_id": "198100655-56e562b2",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:26:45Z"
   }
  ],
- "history_revision": [
-  "78dc018371e173b86d759ea0ab449e3f290d5142e44bef2b01c1b5ca77b9b5e5",
-  "18"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198100655-68c70d3b",
+   "content_sha256": "68c70d3b8bd828cd2f67a5d675cbb378c4360c7b5aaa781e29b315cd15b9f858",
+   "text": "1. 용법 1) 이 약의 자동주사기를 단단히 잡고 노란 안전침을 당겨서 제거한다. 2) 주사기 앞 끝 부분을 외측넓적다리(마른 사람은 엉덩이 4분원의 상측부) 넓은 근육부분에 초록 부위를 90°각도로 대고 주사기가 작동할 때까지 세게 누른다. 이 약은 옷을 뚫고 주입 할 수 있지만, 주사 부위의 주머니가 비어 있는지 확인한다. 3) 최소한 10 초 동안 제자리에 단단히 고정하여 주입이 완료되도록 한다. 4) 자동주사기를 제거하고 몇 초 동안 주사 부위를 마사지한다. 바늘이 보이지 않으면 노란색 안전침이 제거되었는지 확인하고 2 단계와 3 단계를 반복하되 더 세게 누른다. 2. 용량 1회 1대를 근육주사한다. 증세에 따라 10~15분 간격으로 최대 3대까지 추가 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198100655/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

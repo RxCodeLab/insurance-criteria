@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701023",
- "history_fetched_at": "2026-12-07T19:00:30Z",
  "revisions": [
   {
    "revision_id": "198701023-a5235fdc",
    "content_sha256": "a5235fdcdd599886b8258adcbd9fb250ba9d60ab7abf3d2a12cd5bc7ae8647c2",
    "ee_text": "비교적 체력이 있고 때로는 하복부통, 어깨결림, 머리 무거움, 어지러움, 상기(기혈이 머리 쪽으로 치밀어 오름)되어 발의 차가움 등을 호소하는 사람의 다음 증상 : 월경이상, 월경불순, 월경통, 갱년기장애, 어깨결림, 어지러움, 머리 무거움, 타박상, 동창, 기미",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701023/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a5235fdcdd599886b8258adcbd9fb250ba9d60ab7abf3d2a12cd5bc7ae8647c2",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "198701023-d931d865",
+   "content_sha256": "d931d86585f3dd94bcc54cd52c8680b19751376e742838f361da3612319d794a",
+   "text": "보통 성인 1회 1～1.5포를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701023/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

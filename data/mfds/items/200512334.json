@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200512334",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200512334-636fd4c8",
    "content_sha256": "636fd4c819f67f2c4d6cd83177ff6d0d4f82532d15f30bca6b669596b6c0fa7d",
    "ee_text": "자양강장, 허약체질, 육체피로, 병후의 체력저하, 식욕부진, 영양장애, 발열성ㆍ소모성 질환",
-   "ee_doc_id": "30",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200512334/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:25Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200512334-80098172",
+   "content_sha256": "80098172c3885dff7f16dba776f7c5a8b5d9a5b566955e9ad0c492dd9039f6ed",
+   "text": "(내수용) 성인 1일 1회, 1회 1병 복용 (수출용) 성인 1일 1회, 1회 1포 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200512334/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

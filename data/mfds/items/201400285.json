@@ -7,22 +7,31 @@
  "permit_date": "20140122",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M202893]네오마이신황산염|[M020020]니스타틴|[M233313]폴리믹신B황산염",
+ "main_item_ingr": "[M233313]폴리믹신B황산염|[M020020]니스타틴|[M202893]네오마이신황산염",
  "main_item_ingr_eng": "Neomycin Sulfate/Nystatin/Polymyxin B Sulfate",
  "edi_code": "",
  "atc_code": "G01AA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400285",
- "history_fetched_at": "2026-09-08T08:46:43Z",
  "revisions": [
   {
    "revision_id": "201400285-02297359",
    "content_sha256": "02297359ec3703536f56f728840fba0ae12352d202f901a6ee5ba2cec009b2d3",
    "ee_text": "비특이성 세균성질염의 국소 치료",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400285/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:43Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400285-3957d742",
+   "content_sha256": "3957d742860b9b5294cb7521a641560325247540f627b7041a8a88b4a9d3dc5d",
+   "text": "성인 : 1일 1캡슐을 6일간 저녁에 질내에 깊숙이 삽입한다. 중증 또는 만성 감염의 경우 1일 1캡슐을 6 ∼ 12일간 저녁에 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400285/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

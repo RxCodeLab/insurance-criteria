@@ -12,17 +12,44 @@
  "edi_code": "",
  "atc_code": "A06AB20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106127",
- "history_fetched_at": "2026-08-28T13:25:25Z",
  "revisions": [
   {
    "revision_id": "202106127-ef2fae9a",
    "content_sha256": "ef2fae9af8c8ed8abf2d812edcd885491f897df724559a1536c8970eb9941eaa",
    "ee_text": "ㆍ변비 ㆍ변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106127/EE",
    "first_observed_at": "2026-08-28T13:25:25Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-24",
+   "last_observed_at": "2026-12-13T05:27:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106127-8c2ca275",
+   "content_sha256": "8c2ca2752b5bf27d79bf09b00d37f69227c163112ea5dac7e89b394ec470416b",
+   "text": "만 15세 이상 및 성인 : 1회 1~2정, 1일 2회 아침, 저녁 공복시(식전 또는 식간)에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "6",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106127/UD",
+   "official_revision_date": "20250904"
+  },
+  {
+   "revision_id": "202106127-f8196a41",
+   "content_sha256": "f8196a415f8aed236845c3db3e1d9a03e031bb36d8074bfa1b3ce44d18ee27ff",
+   "text": "· 만15세 이상 및 성인 : 1회 1정 1일 3회 식전(식간 또는 식후)에 복용한다. · 만 11세 이상 ~ 만 15세 미만 : 1회 1정 1일 2회 아침, 저녁 공복시(식전 또는 식간)에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20210824",
+   "first_observed_at": "2026-12-13T05:38:12Z",
+   "last_observed_at": "2026-12-13T05:38:12Z"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:38:12Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "8c2ca2752b5bf27d79bf09b00d37f69227c163112ea5dac7e89b394ec470416b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106127/UD"
  ]
 }

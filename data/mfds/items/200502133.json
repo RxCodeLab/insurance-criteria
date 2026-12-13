@@ -7,22 +7,31 @@
  "permit_date": "20050427",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040306]수산화마그네슘|[M223167]우르소데옥시콜산|[M080745]노회엑스",
+ "main_item_ingr": "[M080745]노회엑스|[M223167]우르소데옥시콜산|[M040306]수산화마그네슘",
  "main_item_ingr_eng": "Aloe Extract/Magnesium Hydroxide/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A06AB20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502133",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200502133-edea8414",
    "content_sha256": "edea8414889b743f8a1a543d0092dccbda946bf96bac60762edf22a0e4502d7e",
    "ee_text": "변비, 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502133/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502133-99404708",
+   "content_sha256": "99404708d4c8ddc5051a6ca42560cc3ad55f319e6a8fe01fea1848b37263561d",
+   "text": "만 15세 이상 및 성인 : 1회 1~2정, 1일 2회 아침, 저녁 공복시 (식전 또는 식간(식사때와 식사때 사이) 에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502133/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

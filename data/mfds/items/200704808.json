@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AF02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200704808",
- "history_fetched_at": "2026-09-08T08:41:26Z",
  "revisions": [
   {
    "revision_id": "200704808-4aef551e",
    "content_sha256": "4aef551ea3a2a544c317533c462ff9932713c53bb36d6c1ddc3b7d68571fdf94",
    "ee_text": "위산과다(위염, 위ㆍ십이지장궤양에 관련된 것도 포함), 속쓰림, 위부불쾌감, 위부팽만감, 식체(위체), 구역, 구토, 위통, 신트림, 가스제거",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704808/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:26Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200704808-1a0184ab",
+   "content_sha256": "1a0184ab3e087d8d89131cbc4f5bedc01ca5304bda07fac9e715608466f82827",
+   "text": "성인 1회 1포(10ml) 1일 4회 식간 및 취침시에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704808/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "642005190",
  "atc_code": "C04AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400054",
- "history_fetched_at": "2026-09-08T09:02:37Z",
  "revisions": [
   {
    "revision_id": "202400054-9ebf1853",
    "content_sha256": "9ebf18537d0889c4b2a5769995ef39294785d45db743e0404067d0cb525889e9",
    "ee_text": "* 5, 10 mg - 뇌경색 후유증에 수반되는 만성뇌순환장애에 의한 의욕저하의 개선 - 노인 동맥경화성 두통 - 고혈압의 보조요법 * 30 mg 일차성 퇴행성 혈관치매 및 복합성치매와 관련된 다음 치매증후군의 일차적 치료 : 기억력 손상, 집중력장애, 판단력장애, 적극성 부족",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400054/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:37Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2024-01-08"
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400054-7a39e251",
+   "content_sha256": "7a39e25101cf7ce77390e3c880e8e2b0e6d87f0fbd1159b6c056fa296682e4ed",
+   "text": "* 5 mg, 10 mg 성인 : 니세르골린으로서 1회 5 ∼ 10 mg을 1일 2 ∼ 3회 식전에 경구투여한다. 증상에 따라 적절히 증감한다. * 30 mg 성인 : 니세르골린으로서 1일 1회 30 mg을 식전에 경구투여한다. 이 용량에서 원하는 효과가 나타나지 않을 경우 60 mg까지 증량할 수 있다. 증상이 호전 된 후 감량이 가능하다. 신장기능에 이상이 있는 환자의 경우 (혈청 creatinine >175 µmol/L) (2 mg/dL)는 감량하여 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400054/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

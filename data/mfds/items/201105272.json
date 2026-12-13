@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201105272",
- "history_fetched_at": "2026-09-08T08:44:49Z",
  "revisions": [
   {
    "revision_id": "201105272-dd974d48",
    "content_sha256": "dd974d4831f8056c1f4810144a17a49d51ac2436ca8e60eec670a4f58bdb6569",
    "ee_text": "월경불순, 징가(癥瘕, 뱃속에 덩어리가 생겨 고정되어 있거나 이동함으로써 나타나는 생리통)의 완화",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105272/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:49Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201105272-042b4e47",
+   "content_sha256": "042b4e479bf84c4160bdd73fb1c774350a7f5315728c1881b173f102bdd471ea",
+   "text": "보통 성인 1회 8~10환을 1일 3회 식전 또는 식간에 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105272/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

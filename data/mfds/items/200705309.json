@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:14Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200705309-b38b45d1",
+   "content_sha256": "b38b45d182f89041d8d7340c4f70d3fa5f15e96f60126b0b12a5e2dfc7a4558a",
+   "text": "월경주기 제 14일부터 제26일까지 저녁에 1개를 질내 깊숙이 삽입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200705309/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
  ]
 }

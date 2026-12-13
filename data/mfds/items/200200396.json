@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200396",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200200396-43b4cd9e",
    "content_sha256": "43b4cd9edb2eda2fff43d56bbe3d7f8b80df40509734e7331c66b2517844c3a1",
    "ee_text": "정력감퇴, 음위증, 음부소양증(세균 또는 진균 감염 제외), 요통",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200396/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200396-7a245cc7",
+   "content_sha256": "7a245cc7d94f1d82ae5d47bb609626f54c55ea74442fe96048ec4cb42cd5864e",
+   "text": "보통 성인 1회 1포(20환)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200396/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

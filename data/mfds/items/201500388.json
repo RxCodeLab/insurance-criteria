@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11CC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500388",
- "history_fetched_at": "2026-08-28T13:24:40Z",
  "revisions": [
   {
    "revision_id": "201500388-6d68a119",
    "content_sha256": "6d68a1199247e72b2ca1689855049a7a5e006725f11275756436528db520eafc",
    "ee_text": "비타민 D가 결핍된 고령자에서 비타민 D 결핍의 예방과 치료",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500388/EE",
    "first_observed_at": "2026-08-28T13:24:40Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:58Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500388-1273c4fd",
+   "content_sha256": "1273c4fd9875771e2995c0df9220d90047567514ca44f8d380299c26dc5403a1",
+   "text": "의사의 처방에 따라 사용하되, 혈액 중 25-히드록시 비타민 D량을 확인하여 용량을 조절한다. 이 약 투여 후 고령자의 경우 3개월 내에 치료효과와 내약성이 검토되어야 하며, 이를 바탕으로 재 투여 여부를 결정한다. 과량 투여에 따라 이상반응이 증가하므로 필요량 이상으로 투여 되지 않도록 한다. 고령자 : 콜레칼시페롤로서 100,000IU을 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500388/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

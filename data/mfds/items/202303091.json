@@ -12,17 +12,26 @@
  "edi_code": "690303661",
  "atc_code": "S01BC11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303091",
- "history_fetched_at": "2026-09-08T09:02:30Z",
  "revisions": [
   {
    "revision_id": "202303091-f13b4f32",
    "content_sha256": "f13b4f32ab754c2a2560122e74c48144c7d9421685023656f3180b1f698816ab",
    "ee_text": "외안부 및 전안부의 염증성 질환의 대증치료(안검염, 결막염, 공막염(상공막염을 포함), 수술후 염증)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303091/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:30Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-11-08"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303091-08b2b3d7",
+   "content_sha256": "08b2b3d70205e028486bfbb7f961ed2e102b523ee53faf2b133144540ad14716",
+   "text": "<일회용> 1회 1방울, 1일 2회 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303091/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

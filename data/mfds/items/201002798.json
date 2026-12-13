@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01AE03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201002798",
- "history_fetched_at": "2026-08-27T13:22:27Z",
  "revisions": [
   {
    "revision_id": "201002798-1475761a",
    "content_sha256": "1475761a7d1d89942b0d38e192e53caed2d9a4a4ce6f8952a56919f444e97b42",
    "ee_text": "1. 다음 균종에 의한 각막궤양 : 녹농균, *세라치아속, 황색포도상구균, 폐렴연쇄상구균, 표피포도상구균, 2. 다음 균종에 의한 결막염 : 황색포도상구균, 표피포도상구균, 폐렴연쇄상구균 * 이 균종에 대한 효능연구는 10개 이하 경우에서 실시됨.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002798/EE",
    "first_observed_at": "2026-08-27T13:22:27Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201002798-91eabc37",
+   "content_sha256": "91eabc37bfd11ec4d18ac2bb8ce8b9542bb496521c0df4be5c972c0a4166c93c",
+   "text": "1. 각막궤양 : 첫날 6시간 동안은 15분마다, 첫날의 나머지 시간은 30분마다 2방울 점안한다. 두 번째 날은 1시간마다, 이후 3-14일째 기간은 4시간 마다 2방울 점안한다. 치료가 완전하지 않을 때는 14일 후에도 계속 점안할 수 있다. 2. 세균성 결막염 : 초기 2일간은 깨어있는 동안에 2시간 마다, 이후 5일간은 4시간마다 1-2방울 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002798/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

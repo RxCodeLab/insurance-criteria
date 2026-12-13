@@ -12,17 +12,26 @@
  "edi_code": "642200120",
  "atc_code": "G01AF19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901648",
- "history_fetched_at": "2026-09-08T08:32:45Z",
  "revisions": [
   {
    "revision_id": "199901648-a878942e",
    "content_sha256": "a878942e292a407b694904ebf0e6095b95ec0302ad5b99f25c51ca32ffcd285d",
    "ee_text": "칸디다성 질염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901648/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:45Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901648-f2d100a4",
+   "content_sha256": "f2d100a43215bb514d47937145b7db6da9a344cee27c11571cc24ea448d43b35",
+   "text": "- 보통 성인에서 세르타코나졸질산염으로서 1일 1회 500 mg을 기구를 사용하여 질안으로 깊숙히 삽입하며 취침시에 투여하는 것이 좋다. - 1회 투여후 증상이 지속되는 환자의 경우에는 1 ∼ 2주 후에 500 mg을 다시 투여한다. - 올바른 투여를 위한 참고사항 · 효과적인 국소작용 및 질 흡수를 위해 취침시 투여하는 것이 좋다. · 중성 또는 알카리성 비누로 질 부위를 세척 후, 누워서 다리를 약간 구부린 상태에서 1회용 기구를 사용하여 정제를 질안으로 깊숙히 넣는다. · 국소 자극을 피하기 위해서는 가급적 면내의를 입는 것이 좋다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901648/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

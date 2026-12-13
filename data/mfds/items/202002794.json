@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BX13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002794",
- "history_fetched_at": "2026-08-27T12:07:06Z",
  "revisions": [
   {
    "revision_id": "202002794-5d0b914a",
    "content_sha256": "5d0b914a77ee7eb52647eba4277dfe821744375c9fa613f39c26f81e96ab8d85",
    "ee_text": "1. 다음 질환의 지혈 및 자각증상의 개선 : 위ㆍ십이지장궤양, 미란성위염 2. 역류성식도염의 자각증상 개선 3. 위 생검 출혈시의 지혈",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002794/EE",
    "first_observed_at": "2026-08-27T12:07:06Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-21",
+   "last_observed_at": "2026-12-13T05:26:54Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002794-5ff80e0b",
+   "content_sha256": "5ff80e0ba7beb0370a25964cb2f31077904031badfb9c402e7c573708486d68d",
+   "text": "1. 위ㆍ십이지장궤양 및 미란성 위염의 지혈 및 자각증상 개선과 역류성 식도염의 자각증상 개선 : 알긴산나트륨으로서 보통 1회 1～3g(이 약 20～60mL)을 1일 3～4회 공복에 경구투여한다. 경구 투여가 불가능한 경우에는 코 존데(sonde)를 이용한 경비투여를 한다. 2. 위 생검 출혈 시의 지혈 : 이 약으로서 보통 1회 0.5～1.5g(이 약 10～30mL)을 내시경적으로 투여하고 1회 1.5g(이 약 30mL)을 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002794/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:54Z",
+   "last_observed_at": "2026-12-13T05:26:54Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L03AX22",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602006",
- "history_fetched_at": "2026-09-08T09:05:30Z",
  "revisions": [
   {
    "revision_id": "202602006-d61ee72a",
    "content_sha256": "d61ee72a8fae49525d3e2f6b5d44219e3c4d7756ca392d57c033b00474d3279b",
    "ee_text": "12세 이상 소아 및 성인에서의 활성화된 PI3K 델타 증후군(activated phosphoinositide 3-kinase delta syndrome, APDS)의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602006/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:30Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-07-10"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602006-4c3476ef",
+   "content_sha256": "4c3476ef5f47a2b4392980454fd1ba5185f850ed58298a3d06af2317199c399f",
+   "text": "이 약은 음식과 상관없이 복용한다. 이 약은 통째로 삼켜야 하며, 자르거나 부수거나 씹어서 복용하면 안 된다. 체중 45kg 이상인 12세 이상 소아 및 성인 환자는 이 약을 1회 1정(레니올리십으로서 70mg)씩 12시간 간격으로 1일 2회 복용한다. 체중 45kg 미만 환자에 대한 안전성 및 유효성은 확립되어 있지 않다. 복용 시간을 6시간 이상 잊은 경우, 예정된 다음 복용 시간에 다음 용량을 복용한다. 이 약을 복용한 후 1시간 이내에 구토한 경우에는 가능한 한 빨리 이 약을 다시 복용한다. 이 약을 복용한 후 1시간 이후에 구토한 경우에는 추가로 다시 복용해서는 안되며, 다음 예정된 시간에 복용한다. 임신 가능성이 있는 여성은 임신 여부를 확인한 후 이 약의 투여를 시작해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602006/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

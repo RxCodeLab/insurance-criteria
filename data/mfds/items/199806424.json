@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199806424",
- "history_fetched_at": "2026-09-08T08:32:21Z",
  "revisions": [
   {
    "revision_id": "199806424-10be217e",
    "content_sha256": "10be217e650c34f2754ddd903e641a21ab978bceab19f9248ad41f6fcff0d62b",
    "ee_text": "다음 증상의 완화 : 치질",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806424/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:21Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199806424-d2e91070",
+   "content_sha256": "d2e9107012f4b2396b9c283aff908149ae517c5bdbead25c50bb9d432702195e",
+   "text": "1일2회, 가능한 한 배변 후 적량을 환부(질환 부위)에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806424/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

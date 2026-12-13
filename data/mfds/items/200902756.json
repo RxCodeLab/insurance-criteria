@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BK02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200902756",
- "history_fetched_at": "2026-09-08T08:43:14Z",
  "revisions": [
   {
    "revision_id": "200902756-4a669e5f",
    "content_sha256": "4a669e5ff0c281c1c8aa41214eb769cf971bebb40f5f7b8d4a8444da9b4f85fa",
    "ee_text": "만 50세 이상의 성인에서의 대상포진의 예방",
-   "ee_doc_id": "28",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200902756/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:14Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200902756-993c11d3",
+   "content_sha256": "993c11d34c1fdaf2d056a26359870c167b5c581c0c15d3c970a5dcb2051f939f",
+   "text": "이 백신은 1회 0.65㎖ 피하주사하며, 상완부 (삼각근 부위)에 주사하는 것이 선호된다. 혈관내 또는 근육 주사를 하여서는 안된다. - 조제 및 투여방법 이 약과 함께 제공된 주사기내 첨부용제를 동결건조된 백신이 들어있는 바이알에 모두 넣고 완전히 혼화되도록 흔든다. 이 백신은 조제시 약간 흐리거나 반투명의 회색 빛이 도는 흰색 또는 연한 노란색의 액체이다. 용해액 전량을 주사기에 취한 후 0.65㎖피하 주사한다. 역가 손실을 최소화하기 위하여 조제 후 즉시 백신을 투여하여야 하며, 조제 후 30분 이내 사용하지 않은 백신은 폐기하여야 한다. 이 약은 냉장보관해야 하며 냉장고에서 꺼낸 후 즉시 조제한다. 또한 조제된 백신을 냉동하여서는 안 된다.이 약의 조제 및 투여 시 별도의 무균 주사침을 사용한다. 사용된 바늘은 적절하게 처리하며 다시 사용되어서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200902756/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

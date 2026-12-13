@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007131",
- "history_fetched_at": "2026-08-28T13:25:21Z",
  "revisions": [
   {
    "revision_id": "202007131-e129ba9d",
    "content_sha256": "e129ba9d82dee6876e59137acf3e88eb1bde6256a0316b74a961dc785a2ce1e0",
    "ee_text": "졸음, 피로회복",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007131/EE",
    "first_observed_at": "2026-08-28T13:25:21Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-19",
+   "last_observed_at": "2026-12-13T05:27:02Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007131-577be441",
+   "content_sha256": "577be441ff2e7c133fbbc7b8d9318d441a63f8373a89084e2f17e6e51630afa0",
+   "text": "15세 이상 소아 및 성인 : 1일 1회 1병을 복용한다. 15세 미만은 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007131/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

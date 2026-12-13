@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:19Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400967-26fdd0ab",
+   "content_sha256": "26fdd0ab361f6595eaa3ec0a9db4d1623fdeb7e6396f660952eda5f755949f9c",
+   "text": "성인 : 레바미피드로서 1회 100 mg을 1일 3회 경구투여한다.(먹는다, 복용(사용)한다) 다만, 위궤양의 경우에는 아침, 저녁 및 취침 전에 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400967/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
+  }
  ]
 }

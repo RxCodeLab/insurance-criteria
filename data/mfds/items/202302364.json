@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:32Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302364-a82638be",
+   "content_sha256": "a82638befe6bd02221be622574cc36675711ce2ab1a6c63f43879008b9466bcd",
+   "text": "이 약은 시타글립틴 100mg과 피오글리타존 15mg 또는 30mg을 병용 투여하는 제2형 당뇨병 환자에게 식사와 관계없이 1일 1회 1정을 투여할 수 있다. 특수 집단 이 약 투여 전 및 투여 후 주기적으로 신장 기능의 평가가 권장된다. -추정 사구체 여과율[estimated glomerular filtration rate(eGFR)]이 45 mL/min/1.73m2 이상인 경우 신기능에 따른 용량 조절은 필요하지 않다. -추정 사구체 여과율(eGFR)이 45 mL/min/1.73m2 미만인 경우 이 약을 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302364/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:30Z",
+   "last_observed_at": "2026-12-13T05:27:30Z"
+  }
  ]
 }

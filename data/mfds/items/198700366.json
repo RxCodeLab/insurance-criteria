@@ -13,6 +13,11 @@
  "atc_code": "M01AB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700366",
  "history_fetched_at": "2026-12-07T18:57:58Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8afbe586b4e7c74209e54f43fbcf918aeab2e838e942f373c4c54fb8dd828789",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700366/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198700366-8afbe586",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:27:21Z"
   }
  ],
- "history_revision": [
-  "8afbe586b4e7c74209e54f43fbcf918aeab2e838e942f373c4c54fb8dd828789",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700366/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198700366-7c1c432d",
+   "content_sha256": "7c1c432dc7466cb13aa92191ff5d3b95ad5e41ba2f59930dd5dfd0941b97572f",
+   "text": "급성증상 : 성인 에토돌락으로서 1회 200-400mg 1일 3-4회(매 6-8시간마다) 경 구투여 한다. 만성증상 : 초회량으로 1일 800-1200mg을 2-4회 분할 경구투여하고 유지량으로 1일 600-1200mg을 2-4회 분할 경구투여한다. 1일 1200mg을 넘지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700366/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

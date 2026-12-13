@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01DA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700837",
- "history_fetched_at": "2026-09-08T08:30:51Z",
  "revisions": [
   {
    "revision_id": "199700837-7c9e151a",
    "content_sha256": "7c9e151a0c8bbfefd30aa1d23e9723c0beed4243849c0f6c5e25e1ca4f2a840b",
    "ee_text": "(경구 : 정제, 서방형 정제·캅셀제) 1. 협심증, 심근경색, 관경화증(만성허혈성심질환, 무증후성허혈성심질환, 동맥경화성심질환) 2. 울혈성심부전의 보조요법(강심배당체 또는 이뇨제와 병용) (주사제) 1. 급성심부전(급성심근경색에 의한 좌심부전 포함) 2. 중증 또는 불안정형협심증 (구강 : 스프레이) 협심증, 좌심부전을 수반하는 급성심근경색, 폐부종",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700837/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700837-088c0778",
+   "content_sha256": "088c077830949219ce551c6d73b29f8d401fb04fd0568a31a1f664b7d19ceca3",
+   "text": "1. 성인 : 이소소르비드질산염으로서 2～7㎎/시간의 속도로 환자에 따라 용량을 조절하여 점적 정맥주사한다. 10㎎/시간까지 증량할 수 있다. 2. 주사용 증류수, 포도당주사액 등 적절한 수액으로 희석하여 사용하거나 희석하지 않고 그 대로 사용한다. 3. 희석사용액의 농도는 100㎍/mL(이 약 50mL를 적절한 수액으로 희석하여 500ml로 조제)이 며 수액투여량을 줄여야 할 경우 200㎍/mL 농도로 희석 사용할 수 있다(도표참조). 4. 이 약은 PVC 또는 폴리우레탄 수액셋트에 흡착되므로 점적 주사하는 경우에는 폴리에틸 렌, 폴리프로필렌, 폴리테트라플루오르에틸렌 수액셋트를 사용하며 PVC 또는 폴리우레탄 수액셋트를 사용하는 경우에는 적절히 증량한다. 5. 희석 조제할 경우 무균조건에서 포장을 여는 즉시 희석수액에 넣어야 한다. 연령, 증상에 따라 적절히 증감한다. <사용량 도표> 희 석 액 농 도 사 용 량 희 석 액 농 도 100㎍/mL 200㎍/mL microdrops/분 mL/시간 drops/분 ㎎/시간 microdrops/분 mL/시간 drops/분 10 3～4 1 5 1～2 20 7 2 10 3 30 10 3 15 5 40 13 4 20 7 50 17 5 25 8 60 20 6 30 10 70 23 7 35 12 80 27 8 40 13 90 30 9 45 15 100 33 10 50 17 1mL = 60 pediatric microdrops = 20 standard drops 계산 예) 이 약 용량 6㎎/시간을 처방받은 환자에게 100㎍/mL 희석액을 사용하는 경우 분당 60pediatric microdrops(시간당 60mL에 상응) 또는 20표준 점적속도에 맞춘다. 만약 수액 투여 제한으로 200㎍/mL 희석액을 사용하는 경우에는 분당 30pediatric microdrops(시간당 30mL 상응) 또는 10표준 점적속도에 맞춘다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700837/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

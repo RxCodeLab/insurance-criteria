@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906735",
- "history_fetched_at": "2026-09-08T08:43:32Z",
  "revisions": [
   {
    "revision_id": "200906735-5ca2c231",
    "content_sha256": "5ca2c23116ebb44db8a11423926a9f77e778b4f906a18f38559fa80f734ffd6a",
    "ee_text": "다음의 중증의 간질환 해독 : 간염, 간염후유증, 조직손상, 간경변",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906735/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:32Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906735-29fa4c8d",
+   "content_sha256": "29fa4c8d368d51ec1c28ef04927f90d19a52ac685a3c0232c53ec08224b0a6a0",
+   "text": "치료초기 1주일간은 엘-아스파라긴산-엘-오르니친으로서 1일 1g(2앰플)씩 주사하는 것이 바람직하며 본 용량은 3-4주 계속 할 수 있으며, 또는 주사와 경구요법을 격주로 사용할 수 있다. 중증에는 1일 2g(4앰플)으로 증량할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906735/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

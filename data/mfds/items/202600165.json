@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V08CA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600165",
- "history_fetched_at": "2026-09-08T09:04:40Z",
  "revisions": [
   {
    "revision_id": "202600165-8a33d205",
    "content_sha256": "8a33d2054095e5607f5bcb0bd8b859fd1d8f5b511130c8f1a3059c937e875a61",
    "ee_text": "성인 및 2세 이상의 소아 환자의 자기공명영상(MRI) 조영제 - 중추신경계(뇌, 척수 및 관련 조직) - 체부(두경부, 흉부, 복부, 골반 및 근골격계)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600165/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:40Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-01-20"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600165-89f3f32f",
+   "content_sha256": "89f3f32f89357d46043ee9a3d9722c3577d278df7ecbea93c1510f8b6c6ce096",
+   "text": "권장 용량은 체중 kg당 0.05 mmol/kg (0.1 mL/kg에 해당)을 2mL/sec 속도로 정맥 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600165/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

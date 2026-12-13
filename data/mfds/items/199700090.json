@@ -12,17 +12,26 @@
  "edi_code": "653400461",
  "atc_code": "L02AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700090",
- "history_fetched_at": "2026-08-28T13:23:48Z",
  "revisions": [
   {
    "revision_id": "199700090-4bef5321",
    "content_sha256": "4bef5321f2a58a8b7a960e13ae666dbe306d8875fcced018472b06ac8f6075f6",
    "ee_text": "1. 진행성전립선암 2. 고환절제술적용이 곤란하거나 에스트로겐 투여로 효과가 없는 전립선암 3. 생식샘자극호르몬(hMG, hCG, FSH)과 병행하여 체외수정을 위한 배란유도",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700090/EE",
    "first_observed_at": "2026-08-28T13:23:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700090-53c73a60",
+   "content_sha256": "53c73a607623325f44d3714dfc7dd171c69bb10ef006cc3f19ef621040149922",
+   "text": "1. 전립선암 : 보통 류프로렐린아세트산염으로서 1일 1회 1 mg(0.2 mL)을 피하주사한다. 2. 배란유도 : 보통 류프로렐린아세트산염으로서 1일 1회 1 mg(0.2 mL)을 피하주사하거나 1일 2회로 나누어 12시간마다 0.5 mg씩 피하주사한다. 환자에 따라 조절할 수 있다. 1) 장기요법에서 생식샘자극호르몬과 병용할 경우 : 생식샘자극호르몬의 투여를 시작하기 최소 1주 전에 월경주기의 황체기 중반에 1일 1 mg씩 투여한다. 난포가 완전히 성숙되어 사람융모성생식샘자극호르몬(hCG)의 투여를 시작하기 직전에 이 약의 투여를 중단한다. 2) 단기요법에서 생식샘자극호르몬과 병용할 경우 : 월경주기 초반에 생식샘자극호르몬과 함께 이 약을 투여한다. 난포가 완전히 성숙되어 hCG의 투여를 시작하기 직전에 이 약의 투여를 중단한다. 3) 배란전 내인성 황체형성호르몬(LH)의 급상승을 유도하기 위해 생식샘자극호르몬과 병용할 경우 : 생식샘자극호르몬으로 난소를 자극하고 난 후 난포 자극이 최상에 이르렀을 때 hCG를 대신하여 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700090/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

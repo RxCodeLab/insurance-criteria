@@ -12,17 +12,26 @@
  "edi_code": "665600111",
  "atc_code": "S01EE05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201201554",
- "history_fetched_at": "2026-09-08T08:45:12Z",
  "revisions": [
   {
    "revision_id": "201201554-226e3571",
    "content_sha256": "226e3571b94c9f03e20d0768dabeb92f2d3effc44c446cc4bb6572cf0912c67a",
    "ee_text": "다음 질환의 안압하강: 개방각 녹내장, 고안압증",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201554/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:12Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201201554-0b267410",
+   "content_sha256": "0b2674105a97b93f3d7841f794829cf10649c1fc5ba7d0f23eb8b84422fce6b0",
+   "text": "1회 1방울, 1일 1회 질환이 있는 눈에 점안한다. 저녁 투여를 권장한다. 여러 번 투여시 안압하강 효과가 감소될 가능성이 있으므로, 1일 1회를 초과하여 투여하지 않는다. 이 약은 일회용으로, 하나의 용기에 든 양은 양쪽 눈에 투여하기에 충분하다. 이 점안액 개봉 직후 한쪽 눈 또는 양쪽 눈에 투여한다. 개봉 후에는 무균 상태가 지속되지 않으므로 점안 후 남은 액과 용기는 바로 버린다. 이 약을 다른 점안제와 병용 투여 할 경우에는 최소 5분 이상의 간격을 두고 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201554/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

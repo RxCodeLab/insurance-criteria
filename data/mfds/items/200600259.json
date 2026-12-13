@@ -12,17 +12,26 @@
  "edi_code": "641900961",
  "atc_code": "J01CF06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600259",
- "history_fetched_at": "2026-09-08T08:39:47Z",
  "revisions": [
   {
    "revision_id": "200600259-699cdfae",
    "content_sha256": "699cdfae5b01617a301da244e08595b28822415ac5ab60708899e6a85f62a9e4",
    "ee_text": "페니실리나제를 생성하는 포도구균에 의한 감염",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600259/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:47Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600259-165ef3c8",
+   "content_sha256": "165ef3c8fe5cb58b656c0e9d84092eab360a2382222dc896117562d26ff94b20",
+   "text": "이 약은 중증 감염일 경우 1차 치료제로 사용하고 임상상태가 호전되면 경구투여로 대체한다. ○ 성인 : 나프실린으로서 1회 500mg(역가)을 1일 4～6회 근육주사하거나 1일 6회 정맥주사한다. 중증감염일 경우에는 4시간마다 1g을 근육주사 또는 정맥주사한다. ○ 유ㆍ소아(체중 40Kg 이하) : 1회 체중 Kg당 25mg(역가)을 1일 2회 근육주사한다. ○ 신생아 : 1회 체중 Kg당 10mg(역가)을 1일 2회 근육주사한다. 연령, 증상에 따라 적절히 증감한다. <이 약의 조제법> 1. 근육주사 Sterile Water for Injection(USP), 0.9% Sodium Chloride Injection(USP), Bacteriostatic Water for Injection(USP), 파라벤 또는 벤질 알코올을 함유한 Bacteriostatic Water for Injection (USP)를 아래표에 표시된 양으로 조제한다. <표 1> 나프실린나트륨의 양 조제용액의 양 조제 후 나프실린나트륨의 양 1g 3.4mL 4mL 2g 6.8mL 8mL 조제된 용액은 1mL에 250mg의 나프실린나트륨을 함유하게 된다. 조제 후 즉시 맑은 용액을 둔근내 깊숙히 주사한다. 조제된 용액은 실온보관(25℃)에서는 3일간, 냉장보관(2～8℃)시에는 7일간, 냉동보관(-20℃)시에는 90일간 안정하다. 2. 정맥주사 필요량을 15～30mL의 Sterile Water for Injection 또는 Sodium Chloride Injection에 희석한 후 5～10분간 주사한다. 이것은 정맥내 주입관을 통해 주입할 수도 있다. 정맥용 용액에 이 약을 첨가하기 위해서는 “근육주사”와 같은 방법으로 조제한다. 조제된 바이알의 내용물을 정맥용 용액에 즉시 또는 실온보관(25℃)시 8시간이내 또는 냉장보관(2～8℃)시 48시간이내에 첨가한다. <표 2 나프실린나트륨 주사의 안정성 기간> 실온보관(25℃) 냉장보관(4℃) 냉동보관(-15℃) 용액농도 (mg/mL) 10～200 30 2～30 10～30 10～200 10～30 250 10～250 Sterile Water for Injection 24시간 7일 90일 Isotonic Sodium Chloride 24시간 7일 90일 90일 M/6 Molar Sodium Lactate Solution 24시간 7일 90일 5% Dextrose in H2O 24시간 7일 90일 5% Dextrose in 0.45% NaCl 24시간 7일 90일 10% Invert Sugar 24시간 7일 90일 Lactated Ringe’rs Solution 24시간 7일 90일 위의 표에 명시된 용액은 이 약의 정맥주입시에만 사용되어야 하며 각각의 농도범위가 되도록 한다. 이 약의 안정성이 감소되기 전에 전체량이 투여될 수 있도록 약의 농도와 주입속도 및 주입량을 조정하도록 한다. 신생아, 유아에 대한 정맥주사 경험은 없으며, 정맥염의 발생빈도 때문에 상대적으로 짧은 기간(24～48시간)동안 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600259/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

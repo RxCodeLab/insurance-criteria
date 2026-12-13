@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500352",
- "history_fetched_at": "2026-08-28T13:23:46Z",
  "revisions": [
   {
    "revision_id": "199500352-6ba25781",
    "content_sha256": "6ba257813cdedb6465000e049208b2d2da762ed7e54473a1a0580774dc66e61e",
    "ee_text": "혈액순환장애(동맥경화)에 의한 제증상 ; 기억력 감퇴, 집중력 약화, 무기력증, 현기증, 만성피로",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500352/EE",
    "first_observed_at": "2026-08-28T13:23:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500352-bdab433c",
+   "content_sha256": "bdab433c34acb66443855ac950715363d8be556a561a5f8c39e1dcce7bd5b291",
+   "text": "성인 1일 3회, 1회 1～2캡슐을 식전 또는 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500352/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

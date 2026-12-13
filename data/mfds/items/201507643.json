@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "P03AC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507643",
- "history_fetched_at": "2026-09-08T08:49:49Z",
  "revisions": [
   {
    "revision_id": "201507643-8d9d9605",
    "content_sha256": "8d9d9605b8bc56758ae4e9ff7fed3d85bd80fb69b826ddcc41b42fb140bf8fbf",
    "ee_text": "옴의 치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507643/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:49Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507643-9b7a36b7",
+   "content_sha256": "9b7a36b75e8cfecbedd854680c065c8b82a0735604c2767ef0838b8d8dd42e26",
+   "text": "이 약을 머리부분을 제외한 몸 전체에 마사지하듯이 펴 바르고 12~14시간 후에 물로 씻어낸다. 이 약을 바를 때 손가락과 발가락 사이, 손목, 겨드랑이, 외부 생식기와 엉덩이 사이에 특별히 주의를 기울여 바른다. 이 약을 적용한 후 8시간 이내에 손을 씻은 경우에는 손에 다시 바른다. 보통 1회 적용으로 치료된다. 치료 후에도 가려움이 있을 수 있으나 이것은 치료되지 않은 것이 아니며 살아있는 옴벌레가 보이거나 새로운 병변이 나타나는 경우에만 다시 치료한다. 재치료 할 필요가 있는 경우에는 첫 번째 적용 후 7~10일 후에 이 용법을 1회 더 반복한다. 연령에 따른 적용량은 아래와 같으며 체표면적 등에 따라 적절히 증감한다. • 성인 및 12세 초과 소아 : 30 g • 5-12세 : 15 g",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507643/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

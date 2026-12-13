@@ -12,17 +12,15 @@
  "edi_code": "652500031",
  "atc_code": "L02AE04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199604920",
- "history_fetched_at": "2026-12-04T21:08:13Z",
  "revisions": [
   {
    "revision_id": "199604920-db1318eb",
    "content_sha256": "db1318ebd9d9dce18d6f6f2fb157edc451955946bb9bb1d203371b2f033db8ae",
    "ee_text": "불임 여성에서 체외수정시술 및 수정란 이식에서 성선호르몬 (사람폐경 생식샘자극호르몬(hMG), 난포자극호르몬(FSH), 사람융모성 생식샘자극호르몬(hCG))과 병행하여 배란을 유도하기 위한 보조적 치료",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604920/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:33Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2024-12-20"
+   "last_observed_at": "2026-12-13T05:25:11Z"
   },
   {
    "revision_id": "199604920-430eb549",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:30:33Z"
   }
  ],
- "history_revision": [
-  "db1318ebd9d9dce18d6f6f2fb157edc451955946bb9bb1d203371b2f033db8ae",
-  "20"
+ "usage_revisions": [
+  {
+   "revision_id": "199604920-068d3ed3",
+   "content_sha256": "068d3ed3c50a5d0de05dee2b2577f0be2fb3c6c31bba2c1a4b4ede8d7e203ddd",
+   "text": "황체기 중반 (생리주기 21~23일 또는 다음 생리주기 시작 5~7일 전)부터 배란이 유도되기 전까지 트립토렐린아세트산염으로서 1일 1회 0.1 mg을 매일 피하주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604920/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

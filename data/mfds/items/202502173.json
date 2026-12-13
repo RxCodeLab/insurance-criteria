@@ -12,17 +12,26 @@
  "edi_code": "646902851",
  "atc_code": "L04AC16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502173",
- "history_fetched_at": "2026-09-06T21:47:58Z",
  "revisions": [
   {
    "revision_id": "202502173-8180710f",
    "content_sha256": "8180710f1952cb17cec1e76d99ec7f4684d4e0aacbf11c89736265e86cc16adb",
    "ee_text": "1. 궤양성 대장염 및 크론병 보편적인 치료제, 생물학적 제제 또는 소분자약제 등에 적절히 반응하지 않거나, 반응이 없어지거나, 내약성이 없는 중등도에서 중증의 성인 활성 궤양성 대장염 또는 크론병의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502173/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:58Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-08-21"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502173-b1c6f3f2",
+   "content_sha256": "b1c6f3f28cd5c9da8ba447505ce4ae720afb06ae6935adc75db2a038fadb6157",
+   "text": "1. 궤양성 대장염 및 크론병 유도요법 (트렘피어정맥주사 사용) 이 약 200mg을 제 0주, 제 4주 및 제 8주에 최소 1시간에 걸쳐 정맥투여한다. 유지요법 (트렘피어프리필드시린지주/트렘피어원프레스오토인젝터주 사용) 권장용량: 이 약 100mg을 유도요법 시작 시점(제 0주)으로부터 제 16주 및 이후 8주마다 피하투여 투여 중 충분한 치료 효과를 보이지 않는 경우, 제 12주 및 이후 매 4주마다 200mg씩 투여하는 것을 고려할 수 있다. 치료 반응을 유지하기 위한 최소 용량을 사용하는 것을 권장한다. 면역억제제 및/또는 코르티코스테로이드제는 이 약의 치료 동안 병용할 수 있다. 이 약의 치료에 반응이 있는 환자에서 코르티코스테로이드제는 표준 치료 지침에 따라 감량하거나 중단할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502173/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

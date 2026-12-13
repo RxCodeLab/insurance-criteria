@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202105645",
- "history_fetched_at": "2026-09-08T09:00:25Z",
  "revisions": [
   {
    "revision_id": "202105645-4b0849cc",
    "content_sha256": "4b0849ccc8e562da33361c81abe428f6cdb97233f29a089b5be3b12742125e62",
    "ee_text": "여드름의 치유과정에서 수반된 함몰된 흉터부위의 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105645/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:25Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-07-29"
+   "last_observed_at": "2026-12-13T05:27:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202105645-2a19f198",
+   "content_sha256": "2a19f1981ad1ead5e4c5d67e79438ebfa45aef9d856dc9c2958cc888ad1676b1",
+   "text": "이 약은 2주 간격으로 총 3회 피내투여한다. 여드름 흉터부위의 면적 및 부피에 따라 적정 세포용량을 취하여 진피조직의 상층과 중층에 표피가 탱탱하게 당겨 하얗게 될 때까지 투여한다. 각 투여부위 당 50~100 ㎕정도로 임상의의 판단하에 적절히 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105645/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:12Z",
+   "last_observed_at": "2026-12-13T05:27:12Z"
   }
  ]
 }

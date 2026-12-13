@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201401660",
- "history_fetched_at": "2026-08-28T13:24:35Z",
  "revisions": [
   {
    "revision_id": "201401660-fd315ccc",
    "content_sha256": "fd315cccf2ce24a379458e4eb5872b7558b630dd5f06fb97e60a1db71028b11c",
    "ee_text": "기침 · 가래",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401660/EE",
    "first_observed_at": "2026-08-28T13:24:35Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:52Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201401660-a2957601",
+   "content_sha256": "a2957601276fac829f4e7a96f30375ffa8492e8a86fcb97dfabf57b9263519cc",
+   "text": "만 15세 이상 : 1일 3회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401660/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20120521",
  "cancel_date": "20251001",
  "status": "유효기간만료",
- "main_item_ingr": "[M040426]염화나트륨|[M040438]염화칼륨",
+ "main_item_ingr": "[M040438]염화칼륨|[M040426]염화나트륨",
  "main_item_ingr_eng": "Potassium Chloride/Sodium Chloride",
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201204832",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201204832-77fba31e",
    "content_sha256": "77fba31e9635f482b8079e6b6c20224f71ad312677deca5d89158d08f7f5ba7a",
    "ee_text": "눈의 피로, 누액(눈물)의 보조(눈의 건조), 하드콘택트렌즈 또는 소프트렌즈 착용 시 불쾌감, 눈의 침침함. (눈곱이 많을 때 등)",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201204832/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:44Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201204832-3b3166d5",
+   "content_sha256": "3b3166d5af535f612afaa35ce11505a0f8379182e4244fb4e06d016d34fc538e",
+   "text": "1회 2 ~ 3방울, 1일 5 ~ 6회 점안(눈에 넣음)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201204832/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

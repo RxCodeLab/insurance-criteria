@@ -12,17 +12,26 @@
  "edi_code": "644603950",
  "atc_code": "R05CB15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903606",
- "history_fetched_at": "2026-09-08T08:55:29Z",
  "revisions": [
   {
    "revision_id": "201903606-18346c6c",
    "content_sha256": "18346c6c313d554d62ce37805cb601cac6d95da5cd49957045929e2b89f3c6e0",
    "ee_text": "급ㆍ만성 호흡기질환에서의 점액용해 및 거담",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903606/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:29Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-05-31"
+   "last_observed_at": "2026-12-13T05:26:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903606-9cfa2119",
+   "content_sha256": "9cfa2119deec1743d4a3e123b04469f853684c2195204c401f7e636634f24da3",
+   "text": "성인: 에르도스테인으로서 1회 300 mg을 1일 2~3회 경구투여(복용)한다. 급성 호흡기질환에 투여 시 연속으로 10일 이상 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903606/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:38Z",
+   "last_observed_at": "2026-12-13T05:26:38Z"
   }
  ]
 }

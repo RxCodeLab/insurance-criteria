@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005200",
- "history_fetched_at": "2026-08-28T13:23:56Z",
  "revisions": [
   {
    "revision_id": "200005200-342b67ee",
    "content_sha256": "342b67ee8f5509834b1a2f74b84fc35da91146e13388845bd22b1c154e17df3e",
    "ee_text": "화농(곪음)성 또는 급성 피부질환의 초기, 두드러기, 급성 습진, 무좀",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005200/EE",
    "first_observed_at": "2026-08-28T13:23:56Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2025-01-15",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:56Z",
    "last_observed_at": "2026-08-28T13:23:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005200-ebae41e5",
+   "content_sha256": "ebae41e5d5d7972892da6a850fc0a6d7d8ca79f1146853038de60c22d75ca0c3",
+   "text": "보통 성인 1회 1포(1회 용량(3.0 g))를 1일 3회 식전 또는 식간(식사때와 식사때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005200/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

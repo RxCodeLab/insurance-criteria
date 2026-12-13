@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202008684",
- "history_fetched_at": "2026-08-28T13:25:22Z",
  "revisions": [
   {
    "revision_id": "202008684-d52823a2",
    "content_sha256": "d52823a2f21fd5840716e702c907ebfd6a1d4bf33f7c03b860b2e53efca298c5",
    "ee_text": "발열성소모성 질환, 병중병후, 소아의 발육기, 편식아동, 식욕부진, 영양장애 등의 경우의 영양보급, 자양강장, 허약체질",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008684/EE",
    "first_observed_at": "2026-08-28T13:25:22Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-12-10",
+   "last_observed_at": "2026-12-13T05:27:03Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202008684-7581c608",
+   "content_sha256": "7581c60872e498a0d83554084944ef5189b0d97472125a876ad57ff39c7a2b46",
+   "text": "8세 이상 15세 미만 : 1일 1회 1병 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008684/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

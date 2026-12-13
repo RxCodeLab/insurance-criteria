@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199902902",
- "history_fetched_at": "2026-09-08T08:32:57Z",
  "revisions": [
   {
    "revision_id": "199902902-6c68a16c",
    "content_sha256": "6c68a16c1c8e38481f5e3634a41590b1b6923d6a6dcf3d55f6bfcad14e2e7329",
    "ee_text": "소화불량증상(복부팽만감, 소화의 지연, 트림, 구역)의 개선",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902902/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:57Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902902-6998c6ee",
+   "content_sha256": "6998c6ee9a26e765040f19910b107d3fabc1088a9229d6aba2a73e0b1ac61cd4",
+   "text": "성인: 디히드록시디부틸에테르로서 1회 0.5 g을 1일 3회 식전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902902/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

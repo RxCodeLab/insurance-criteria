@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199501099",
- "history_fetched_at": "2026-09-08T08:29:33Z",
  "revisions": [
   {
    "revision_id": "199501099-2832a483",
    "content_sha256": "2832a483b70837e4a0ddd551b889b205b47d2af4c2c376677ea23f34e9c38889",
    "ee_text": "1. 주효능 효과 다음 질환의 제산작용 및 증상의 개선 : 위.십이지장궤양, 위염, 위산과다",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501099/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:33Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199501099-e5447162",
+   "content_sha256": "e5447162303c252cb451c1e9d0d1d0ec94251983da9fe131b4b906bb88c1a50e",
+   "text": "성인 : 수산화알루미늄으로서 1회 300-600mg 1일 3회 식간에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501099/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

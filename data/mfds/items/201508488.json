@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201508488",
- "history_fetched_at": "2026-08-28T13:24:46Z",
  "revisions": [
   {
    "revision_id": "201508488-b8ac8f3f",
    "content_sha256": "b8ac8f3f4597698193fb2fec611a398e95c36db0184dceb009869a754bc1e4f8",
    "ee_text": "티눈, 굳은살, 사마귀",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508488/EE",
    "first_observed_at": "2026-08-28T13:24:46Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:07Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201508488-6923222a",
+   "content_sha256": "6923222a4095eb8ded907f6029bb333601e23e6814969a8cddac7a3ed6ecb7af",
+   "text": "1일 1～3회 환부(질환 부위)에 바른다. 이 약을 사용시 질환부위에 하얀 필름층이 형성될 수 있다. 재 적용시 이를 문지르거나 벗겨내어 제거하고 사용한다. 3~4일간 사용한 후 더운 물에 환부(질환 부위)를 담가 부드러워진 각질을 벗겨낸다. 이 약의 1일 최대 사용량은 2g이며 1주일 이상 사용하지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508488/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:07Z",
+   "last_observed_at": "2026-12-13T05:26:07Z"
   }
  ]
 }

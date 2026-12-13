@@ -7,22 +7,31 @@
  "permit_date": "20191004",
  "cancel_date": "20241004",
  "status": "유효기간만료",
- "main_item_ingr": "[M223356]히드로클로로티아지드|[M090403]발사르탄",
+ "main_item_ingr": "[M090403]발사르탄|[M223356]히드로클로로티아지드",
  "main_item_ingr_eng": "Hydrochlorothiazide/Valsartan",
  "edi_code": "",
  "atc_code": "C09DA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907052",
- "history_fetched_at": "2026-08-28T13:25:12Z",
  "revisions": [
   {
    "revision_id": "201907052-962ec495",
    "content_sha256": "962ec495df30cabe1b2e5a729a5b631e93f9548b33e5d84000c2ee77b855b0cf",
    "ee_text": "단일요법으로 혈압이 적절하게 조절되지 않은 본태고혈압",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907052/EE",
    "first_observed_at": "2026-08-28T13:25:12Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-10-04",
+   "last_observed_at": "2026-12-13T05:26:44Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907052-e81aad2e",
+   "content_sha256": "e81aad2efe5caa9307b1763f3e3326cecbc9df19eeb9a135787816ada2f3ecaa",
+   "text": "○ 성인 권장용량은 발사르탄 80 mg/히드로클로로티아지드 12.5 mg 1일 1회 1정이며 식사와 상관없이 복용할 수 있으며 소량의 물로 복용한다. 발사르탄 160 mg/히드로클로로티아지드 12.5 mg은 혈압강하를 위해 발사르탄 160 mg/히드로클로로티아지드 12.5 mg으로 처방 받은 경우에 적용한다. 혈압강하효과는 2 ～ 4주 이후 최대효과를 나타낸다. ○ 신장애 환자 경증 ～ 중등도의 신장애 환자(크레아티닌청소율 30 mL/min 이상)에 대한 용량조절은 필요하지 않다. ○ 간장애 환자 담즙정체가 없는 경증 ～ 중등도 간장애 환자에서는 발사르탄으로서 1일 80 mg을 초과하여 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907052/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:44Z",
+   "last_observed_at": "2026-12-13T05:26:44Z"
   }
  ]
 }

@@ -7,22 +7,20 @@
  "permit_date": "20070521",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M100027]오르소시폰가루|[M098431]다엽가루",
+ "main_item_ingr": "[M098431]다엽가루|[M100027]오르소시폰가루",
  "main_item_ingr_eng": "Green Tea Powder/Orthosiphon Powder",
  "edi_code": "",
  "atc_code": "A08AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200705827",
- "history_fetched_at": "2026-09-08T08:41:31Z",
  "revisions": [
   {
    "revision_id": "200705827-ce281beb",
    "content_sha256": "ce281beb882a25007451a016cc9046aea747191ec322e30f38a9c38a1d76b531",
    "ee_text": "비만 또는 과체중시 체중감량(줄임) 보조제",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200705827/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:31Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2018-01-21"
+   "last_observed_at": "2026-12-13T05:25:30Z"
   },
   {
    "revision_id": "200705827-bb1d6059",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:41:31Z",
    "last_observed_at": "2026-09-08T08:41:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200705827-7f955545",
+   "content_sha256": "7f95554582bb2e8873a6a847185b000e75d1d45ec0767a521bf628f924bc19e2",
+   "text": "성인 : 1회 1 ∼ 2캡슐, 1일 3회 식사 중에 큰 컵으로 물 한 컵과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200705827/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

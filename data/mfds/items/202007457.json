@@ -12,17 +12,26 @@
  "edi_code": "645306451,645306721",
  "atc_code": "S01GX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007457",
- "history_fetched_at": "2026-09-08T08:59:35Z",
  "revisions": [
   {
    "revision_id": "202007457-978c0b90",
    "content_sha256": "978c0b90873a9a05e5413f26dc4503fcaf59cf5d9dc135f3ab356a270815df23",
    "ee_text": "알레르기성 결막염과 관련된 안구 가려움증의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007457/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:35Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-30"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007457-e2d30869",
+   "content_sha256": "e2d308691838b231db8d4960f1a2fbb2f96f56dc26de645b83302ca99b9458b5",
+   "text": "[다회용] 1회 1방울, 1일1회 점안한다. [1회용] 1회 1방울, 1일1회 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007457/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

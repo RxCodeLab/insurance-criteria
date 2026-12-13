@@ -7,7 +7,7 @@
  "permit_date": "20020916",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M096429]시아노코발라민|[M204304]피리독신염산염|[M223262]티아민질산염|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M223262]티아민질산염|[M204304]피리독신염산염|[M096429]시아노코발라민",
  "main_item_ingr_eng": "Acetaminophen/Cyanocobalamin/Pyridoxine Hydrochloride/Thiamine Nitrate",
  "edi_code": "",
  "atc_code": "N02BE51",
@@ -20,8 +20,19 @@
    "ee_text": "1)두통, 치통, 발치후 동통, 인후통, 귀의 통증, 관절통, 신경통, 요통, 근육통, 견통, 타박통, 골절통, 염좌통,월경통(생리통), 외상통의 진통 2)오한.발열시의 해열",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201964/EE",
    "first_observed_at": "2026-08-27T12:57:17Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201964-be0889a3",
+   "content_sha256": "be0889a3b551fb2652596f18651c59116142e018518fb7dafdcc6030612f66d7",
+   "text": "성인 1회 1-2정, 1일 3회 까지 공복시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201964/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

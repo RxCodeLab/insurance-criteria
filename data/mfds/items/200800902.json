@@ -7,22 +7,31 @@
  "permit_date": "20080123",
  "cancel_date": "20260824",
  "status": "취하",
- "main_item_ingr": "[M084752]히스타민2염산염|[M279284]L-멘톨",
+ "main_item_ingr": "[M279284]L-멘톨|[M084752]히스타민2염산염",
  "main_item_ingr_eng": "Histamine Dihydrochloride/L-Menthol",
  "edi_code": "",
  "atc_code": "M02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200800902",
- "history_fetched_at": "2026-09-08T08:42:11Z",
  "revisions": [
   {
    "revision_id": "200800902-56f2a6c9",
    "content_sha256": "56f2a6c9d936a6541324f6b06e1e2e872a3791404884049de44fc0db5ec6c65d",
    "ee_text": "아래와 관련된 근육과 관절의 작은 통증의 일시적인 경감 요통, 관절염, 염좌, 타박, 삠",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800902/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:11Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200800902-72335a0a",
+   "content_sha256": "72335a0a46f7595dd947492570f79792bd10b0d88225c04f469810ca76f9201b",
+   "text": "○ 성인이나 12세 이상의 아동 1. 보호필름을 벗겨낸 후 점착성이 있는 부분을 부착한다. 2. 패취에 부착된 필름을 제거한다. 3. 한 개의 패취를 적용부위에 부착한다. 4. 필요할 경우 새로운 패취를 붙인다. 하루에 4번 이상 사용하지 말 것 ○ 12세 이하의 아동 의사에게 문의할 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800902/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

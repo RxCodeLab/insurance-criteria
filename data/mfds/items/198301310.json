@@ -12,22 +12,26 @@
  "edi_code": "657200130",
  "atc_code": "N05CD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198301310",
- "history_fetched_at": "2026-12-06T21:14:17Z",
  "revisions": [
   {
    "revision_id": "198301310-810bee3a",
    "content_sha256": "810bee3a89d53af93cf40ba47acc59c120362613e7aa01b1a9a88126f7bf57e9",
    "ee_text": "불면증",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301310/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:53Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "810bee3a89d53af93cf40ba47acc59c120362613e7aa01b1a9a88126f7bf57e9",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "198301310-c619e81e",
+   "content_sha256": "c619e81e7db7edce2af8bbffd3737a24096facdc7e630c994ff846372bbd0e8d",
+   "text": "1. 성인 : 플루니트라제팜으로서 0.5-1㎎을 취침전에 경구투여하며 중증의 경우 2㎎까지 투여할 수 있다. 2. 고령자 및 쇠약 환자 : 이 약으로서 0.5㎎을 투여하며 뇌의 기질적 장애 환자의 경우에는 0.5㎎을 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301310/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

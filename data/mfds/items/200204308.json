@@ -12,17 +12,15 @@
  "edi_code": "052700330,670402680",
  "atc_code": "C07AA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200204308",
- "history_fetched_at": "2026-09-08T08:36:28Z",
  "revisions": [
   {
    "revision_id": "200204308-7d63fb21",
    "content_sha256": "7d63fb213a80630f8b0e5d4fdbe15e7270b7f0856a51fe93bbfa22038c9eb682",
    "ee_text": "증후성상실성부정빈맥(방실결절빈맥, WPW증후군 또는 발작성심방세동을 수반하는 상실성빈맥), 중증의 증후성심실성부정빈맥의 치료 및 예방",
-   "ee_doc_id": "31",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200204308/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:28Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2026-07-16"
+   "last_observed_at": "2026-12-13T05:25:17Z"
   },
   {
    "revision_id": "200204308-0c9b1d5b",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:36:28Z",
    "last_observed_at": "2026-09-08T08:36:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200204308-94a7bce0",
+   "content_sha256": "94a7bce074685c85a006e69c65027550bfce1ca44e143716c80210da74b8cff4",
+   "text": "1. 다른 부정맥용제와 마찬가지로 이 약 투여개시 및 용량증가시는 반드시 심장리듬 모니터 및 평가시설을 갖춘 의료기관의 지시 감독하에 투여하며 장기투여에 앞서 PES나 Holter 모니터 등의 방법을 이용하여 치료반응을 평가한다. 2. 이 약 투여는 적절한 임상평가를 거친 후 투여하며 용량은 환자의 치료반응과 내성에 기초하여 개인별로 정한다. 항정상태의 혈장농도 유지와 QT간격을 모니터하기 위해 2-3일 간격으로 천천히 용량을 늘린다. 3. 초기용량으로 성인 염산소타롤로서 1회 40-80㎎ 1일 1-2회 경구투여한다. 필요시 1일 240-320㎎까지 증량할 수 있다. 대부분의 환자의 경우 1일 160-320㎎의 2-3회 분할 투여로 충분한 치료 효과를 얻을 수 있다. 4. 치명적인 불응성 심실성 부정맥 환자는 1일 480-640㎎의 고용량을 투여할 수 있다. 그러나 이 용량에서는 특히 이 약 투여에 기인한 전부정맥효과(proarrhythmic effect)가 나타나므로 치료상의 유익성이 위험성을 상회한다고 판단되는 경우에만 투여한다. 5. 신장애 환자의 경우는 신장의 크레아티닌청소율에 따라 용량을 조절한다. 크레아티닌청소율(㎖/분) 용량 10-30 1/2 <10 1/4 신장애 환자의 경우에는 최종 배설반감기가 증가되므로 항정상태에 도달하기 위해 투여간격을 연장하는 것이 바람직하며 용량증가시는 적당한 투여간격에서 최소 5-6회 투여이후 증량한다. 6. 이 약은 classⅢ 항부정맥 효과를 가지고 있으므로 QT의 연장가능성을 관찰하며 필요한 경우 투여 형태, 투여기간 및 투여용량을 조절한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200204308/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

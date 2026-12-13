@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200209724",
- "history_fetched_at": "2026-09-08T08:36:33Z",
  "revisions": [
   {
    "revision_id": "200209724-2c8d311b",
    "content_sha256": "2c8d311bd6519096780f91b998e464f92136edfc36ca04625b8e18d480225b49",
    "ee_text": "심상성 여드름(보통 여드름) 및 광노화(미세주름)완화",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209724/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:33Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209724-d7ad0d55",
+   "content_sha256": "d7ad0d55044dc77b09ee2ccc51cae3dac2498ea2d49e31cf21174ba0e4d446a3",
+   "text": "1일 1회(취침시) 또는 2회 적당량을 환부에 바른다. 민감한 피부의 치료시에는 1일 1회 또는 이틀에 한 번씩 적용한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209724/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

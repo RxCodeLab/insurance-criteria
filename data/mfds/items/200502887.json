@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502887",
- "history_fetched_at": "2026-09-08T08:39:26Z",
  "revisions": [
   {
    "revision_id": "200502887-37946687",
    "content_sha256": "3794668789ae58a0658b991fde6f09ec0d6c18173c0eca91bd3cc39447155a40",
    "ee_text": "눈의 건조로 인한 자극감과 작열감의 일시적 완화 및 자극감의 예방",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502887/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:26Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502887-c690611a",
+   "content_sha256": "c690611a051b2afa0ad0d17e916f716435a8e142c0449279b78c6423d7f49290",
+   "text": "필요할 때마다 증상이 있는 눈에 1～2방울씩 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502887/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

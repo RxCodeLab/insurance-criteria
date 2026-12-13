@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01XX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003723",
- "history_fetched_at": "2026-09-06T21:46:36Z",
  "revisions": [
   {
    "revision_id": "202003723-35a9864f",
    "content_sha256": "35a9864f383f80adf20ce8ec916b49fc9fc8653eea272773bde939597916380d",
    "ee_text": "유효균종 이 약은 다음 미생물의 시험관내 및 임상적 감염에 활성을 나타낸다. * 통성호기성 그람양성균 : Staphylococcus aureus(methicillin-내성균주 포함), Streptococcus pyogenes, Streptococcus agalactiae, Streptococcus dysgalactiae subsp equisimilis, Enterococcus faecalis(vancomycin-감수성 균주에 한함) 적응증 1. 성인의 그람양성균에 의한 복합성 피부 및 피부 연조직 감염 2. 성인의 Methicillin 감수성 균주 및 내성 균주에 의한 right-side 심내막염을 포함하는 Staphylococcus aureus 균혈증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003723/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:46:36Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-05-21"
+   "last_observed_at": "2026-12-13T05:26:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003723-c6ac0eeb",
+   "content_sha256": "c6ac0eeb2665d0b54a07cd998d92f9273c159e33aca226e143c49e845b45cea8",
+   "text": "1. 성인의 복합성 피부 및 피부 연조직 감염 이 약 4mg/kg을 24시간마다 정맥 주사, 7~14일간 연속 투여한다. 정맥 주사시 0.9% 염화나트륨 주사액에 용해시켜 30분에 걸쳐 정맥 주입하도록 한다. 2. 성인의 Methicillin 감수성 균주 및 내성 균주에 의한 right-side 심내막염을 포함하는 Staphylococcus aureus 균혈증 치료 이 약 6mg/kg을 24시간마다 정맥주사, 최소 2~6주간 연속 투여한다. 정맥 주사시 0.9% 염화나트륨 주사액에 용해시켜 30분에 걸쳐 정맥 주입하도록 한다. 치료기간은 담당의사의 진단 치료에 의한다. 이 약 28일 이상 투여에 대한 안전성 자료가 제한적이다. 임상 3상에서 14명의 환자가 이 약을 28일 이상 투여 받았으며, 8명의 환자는 6주 또는 그 이상 투여하였다. 3. 신장애 환자 신장애 환자의 경우 권장 용량은 다음과 같다. 혈액투석 또는 복막투석이 필요한 환자의 경우 가능한 한 혈액 투석일의 혈액투석 이후에 이 약을 투여하도록 한다. 크레아티닌 청소율 용량 (성인의 복합성 피부 및 피부연조직 감염) 용량 (성인의 S.aureus 균혈증) ≥30 mL/분 4mg/kg, 매 24시간마다 1회 6mg/kg, 매 24시간마다 1회 <30mL/분, 혈액투석 또는 복막투석 환자 포함 4mg/kg, 매 48시간마다 1회 6mg/kg, 매 48시간마다 1회 4. 확인이 되었거나 예상되는 병원체가 그람 음성 세균이나 혐기성 세균이 포함된 경우에는 부가적인 항생제 투여(아즈트레오남, 메트로니다졸)가 실시될 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003723/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:57Z",
+   "last_observed_at": "2026-12-13T05:26:57Z"
   }
  ]
 }

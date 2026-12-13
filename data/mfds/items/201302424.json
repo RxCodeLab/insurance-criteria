@@ -12,17 +12,26 @@
  "edi_code": "078200110",
  "atc_code": "B05BB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201302424",
- "history_fetched_at": "2026-08-28T13:24:29Z",
  "revisions": [
   {
    "revision_id": "201302424-0109ba5a",
    "content_sha256": "0109ba5a91615f2d08877969efa2d58ebfa138669cd538c22c04f3a648bf616b",
    "ee_text": "(주사제) ○ 순환혈액량 및 조직간액의 감소시 세포외액의 보급ㆍ보정 ○ 대사성 산증의 보정",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201302424/EE",
    "first_observed_at": "2026-08-28T13:24:29Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201302424-593505ff",
+   "content_sha256": "593505ffdb35dd6814535152673fc98e6ae2d9ac1bbce201c0b3682b2a0691c5",
+   "text": "보통 성인 1회 500～1,000mL를 점적 정맥주사한다. 투여속도는 시간당 200mL로 한다. 투여량, 투여속도, 투여기간은 사용목적, 연령, 체중, 병용치료, 임상적 증상 및 실험실검사 결과에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201302424/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

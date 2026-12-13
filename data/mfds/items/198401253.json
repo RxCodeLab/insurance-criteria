@@ -12,22 +12,26 @@
  "edi_code": "642105000",
  "atc_code": "A02BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198401253",
- "history_fetched_at": "2026-12-06T22:24:33Z",
  "revisions": [
   {
    "revision_id": "198401253-56a76613",
    "content_sha256": "56a76613b293f0a77ecca25755f1c172da751e7d5de96e0939dd9326e37f0e12",
    "ee_text": "1. 위·십이지장궤양, 역류성식도염, 재발성궤양, 문합부궤양, 졸링거-엘리슨증후군, 2. 다음 질환의 위점막병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401253/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:00Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "56a76613b293f0a77ecca25755f1c172da751e7d5de96e0939dd9326e37f0e12",
-  "16"
+ "usage_revisions": [
+  {
+   "revision_id": "198401253-e03a7e62",
+   "content_sha256": "e03a7e6208fcdc09388f1d65a377c264082cd0ce3b0e409e1088269f00b900da",
+   "text": "1. 성인 : 시메티딘으로서 1회 400 mg 1일 2회(오전, 취침시) 경구투여하거나 1일 1회(취침시) 800 mg을 투여한다. 또한 1회 300 mg 1일 4회(식후, 취침시) 경구투여한다. 1회 400 mg 1일 4회(식후, 취침시)(총 1.6 g)까지 증량할 수 있다. 단, 다음 질환의 위점막병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기 에는 1회 200 mg 1일 2회 또는 1일 1회 400 mg을 투여한다. 2. 소아 : 1일 체중 kg당 20 〜 40 mg을 분할 경구투여한다. 3. 통증의 완화를 위해서 필요시 제산제를 투여할 수 있다. 환자에 따라서는 용량을 증가시킬 수 있으므로 이때에는 1회 투여량을 증가하지 말고 투여횟수를 늘린다. 1일 2.4 g을 초과하지 않는다. 4. 신기능부전 환자 : 이 약으로서 1회 300 mg 1일 2회, 12시간마다 투여한다. 환자의 증상에 따라 필요하다면 투여횟수를 1일 3회, 8시간마다 또는 그 이상 늘일 수 있으나 주의한다. 중증의 신기능부전 환자는 약물이 체내에 축적될 수 있으므로 환자의 반응에 따라 투여횟수를 최소한으로 줄인다. 혈액투석은 혈중 시메티딘치를 낮춘다. 혈액투석이 끝나면, 스케줄에 따라 약물을 다시 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401253/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

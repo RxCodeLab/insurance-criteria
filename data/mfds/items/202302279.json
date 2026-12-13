@@ -7,22 +7,31 @@
  "permit_date": "20230728",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M244179]메트포르민염산염|[M221584]빌다글립틴",
+ "main_item_ingr": "[M221584]빌다글립틴|[M244179]메트포르민염산염",
  "main_item_ingr_eng": "Metformin Hydrochloride/Vildagliptin",
  "edi_code": "649105770",
  "atc_code": "A10BD08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302279",
- "history_fetched_at": "2026-08-28T13:25:34Z",
  "revisions": [
   {
    "revision_id": "202302279-9eb5c44f",
    "content_sha256": "9eb5c44f46d32beb1371d2cf994839d3864cf0321b36a4a573158488301235ff",
    "ee_text": "이 약은 빌다글립틴과 메트포르민의 병용투여가 적합한 제2형 당뇨병 환자의 혈당조절을 향상사키기 위해 식사요법 및 운동용법의 보조제로 투여한다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302279/EE",
    "first_observed_at": "2026-08-28T13:25:34Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-07-28",
+   "last_observed_at": "2026-12-13T05:27:29Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302279-3f74c918",
+   "content_sha256": "3f74c91892ea78e4028a08b7ed1aeead5b76a1021130743900d0e8964dcb3587",
+   "text": "제2형 당뇨병 환자치료에 있어서, 이 약의 용량은 빌다글립틴 100mg과 메트포르민 2000mg을 넘지 않는 범위에서 유효성, 내약성을 근거로 개별화 되어야 한다. 빌다글립틴 1일 100mg이상의 용량은 권장되지 않는다. 이 약은 일반적으로 음식과 함께 투여하거나 식직후에 투여하는 것이 메트포르민으로 인한 위장관계 이상반응을 줄일 수 있다. 1. 이전 당뇨병 약물치료를 받은 경험이 없으며 단독요법으로 충분한 혈당조절이 어려운 경우: 이 약의 초기용량으로 이 약 50/500mg을 1일 1회, 1회 1정을 복용하며, 점진적으로 증량하여 50/1000mg 으로 1일 2회, 1회 1정까지 증량할 수 있다. 2. 빌다글립틴과 메트포르민의 병용요법에서 전환하는 환자: 빌다글립틴과 메트포르민의 병용요법에서 이 약으로 전환하는 환자는 빌다글립틴과 메트포르민의 기존 투여용량으로 시작할 수 있다. 이전에 다른 경구용 혈당강하제에서 이 약으로 전환하는 경우의 안전성 및 유효성을 검토한 연구는 실시되지 않았다. 제 2형 당뇨병 치료요법의 어떠한 변화도 혈당조절에 변화를 일으킬 수 있으므로 주의하여야 하며 적절한 모니터링이 이루어져야 한다. 이 약의 복용을 잊은 경우 그때 먹어야하는 경우가 아니라면 다음 식사와 같이 복용하며, 복용을 잊은 약을 보충하기위해 한 번에 두 배의 용량을 복용하지 않는다. 간장애 환자 이 약을 투여하기 전 ALT 또는 AST 수치가 정상 상한치의 2.5배를 초과하는 환자를 포함하여 간장애의 임상적 혹은 검사적 증거가 있는 환자에게 이 약은 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302279/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:29Z",
+   "last_observed_at": "2026-12-13T05:27:29Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900298",
- "history_fetched_at": "2026-09-08T08:32:30Z",
  "revisions": [
   {
    "revision_id": "199900298-4f30d0a6",
    "content_sha256": "4f30d0a676a35b815210a97dcfe24afd4b49014bb7371462ec2f1e7e8becfd26",
    "ee_text": "다음 질환 및 증상의 진통ㆍ소염 : 1. 건, 인대, 근육 및 관절의 외상성 염증(삠, 타박상 등) 2. 연조직 류마티스의 국소형(건초염, 어깨손증후군, 점액낭염, 관절주위염 등) 3. 류마티스 질환의 국소형(말초관절 및 척추의 골관절증 등)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900298/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:30Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199900298-0a3747a7",
+   "content_sha256": "0a3747a75b65afd153431fed246209bded32ec2d025fcfb1f3fbdf79cc4fd206",
+   "text": "통증 부위의 면적에 따라 2 - 4g을 1일 3 - 4회 환부에 바르고 잘 스며들도록 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900298/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

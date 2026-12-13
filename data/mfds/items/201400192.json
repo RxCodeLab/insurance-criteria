@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400192",
- "history_fetched_at": "2026-09-08T08:46:41Z",
  "revisions": [
   {
    "revision_id": "201400192-0e3fa406",
    "content_sha256": "0e3fa4069fc5db57ad53e1e5d67171bb439b8972c3512aa941b7bb83870e75de",
    "ee_text": "다른 치료법으로 잘 치료되지 않는 중증의 여드름(결절성, 낭포성, 응괴성), 특히 체간 병변과 관련된 낭포성 및 응괴성 여드름",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400192/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:41Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400192-084bfa94",
+   "content_sha256": "084bfa9439da5181d1bc4b41eb480290ae86ce6c6fa46d06e47a8cb084fce66e",
+   "text": "이 약에 대한 치료효과 및 이상반응은 용량 의존적이므로, 환자의 증상 및 상태에 따라 용량을 적절히 조절한다. ○ 초기용량 이소트레티노인으로서 1일 체중 kg당 0.5 mg을 반응을 관찰하며 투여한다. ○ 유지용량 이 약으로서 1일 체중 kg당 0.5～1.0 mg을 투여하며, 중증의 여드름 환자에게는 2.0 mg까지 증량할 수 있다. 저용량의 경우는 1일 1회, 고용량의 경우는 1일 2회 분할하여 식사와 함께 복용한다. 치료과정마다 체중 kg당 120 mg의 누적용량은 증상의 호전율을 높이고, 재발률을 낮춘다. 치료기간은 1일 복용량에 따라 달라질 수 있으나 보통 16～24주가 소요되고, 치료중단 후에도 증상호전이 있을 수 있다. 따라서 증상이 재발될 경우 상기 치료과정을 반복하되 최소한 8주간의 휴약기간이 경과된 후 치료를 재개해야 한다. ○ 신부전환자 : 투여경험이 매우 제한적이다. 이 약을 투여할 경우 이 약으로서 1일 10 mg에서 시작하여 용량을 조절한다. ○ 불내약성인 환자 : 저용량으로 치료를 계속한다. 이 경우 치료기간이 연장되며 재발의 위험이 높아진다. 이런 환자의 경우 적응 가능한 최대 용량으로 치료를 계속하여 최적의 효과를 얻을 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400192/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

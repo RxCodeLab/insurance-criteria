@@ -13,6 +13,11 @@
  "atc_code": "A03BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701643",
  "history_fetched_at": "2026-12-07T20:08:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8a6af34a869ddd74bb1a8fd57dcaddd6dee68c1ac71964a61576f3ac0f4fae7f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701643/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198701643-8a6af34a",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8a6af34a869ddd74bb1a8fd57dcaddd6dee68c1ac71964a61576f3ac0f4fae7f",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701643/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198701643-41b23d2b",
+   "content_sha256": "41b23d2b72bf51ff6887537b3e4262ac16845fce9e0d182a163c9a83344bc32b",
+   "text": "(경구 : 정제) 성인 : 부틸스코폴라민브롬화물로서 1회 10-20㎎ 1일 3-5회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (소아용 좌제) 1. 1세 이상의 유ㆍ소아 : 부틸스코폴라민브롬화물로서 1회 7.5㎎ 1일 3-5회 직장내에 삽입한다. 2. 영아 : 이 약으로서 1회 7.5㎎ 1일 2-3회 직장내에 삽입한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 부틸스코폴라민브롬화물로서 1회 10-20㎎을 피하, 근육 또는 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701643/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

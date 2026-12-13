@@ -7,22 +7,31 @@
  "permit_date": "20081124",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M082733]몰약틴크|[M082703]라타니아틴크|[M082899]카모밀레틴크",
+ "main_item_ingr": "[M082899]카모밀레틴크|[M082703]라타니아틴크|[M082733]몰약틴크",
  "main_item_ingr_eng": "Chamomille Tincture/Myrrh Tincture/Rhatany Tincture",
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200811134",
- "history_fetched_at": "2026-09-08T08:42:56Z",
  "revisions": [
   {
    "revision_id": "200811134-886865bc",
    "content_sha256": "886865bc17ff11a3bccbd249bd14cbc0f7e6a7f37b6be379914f31f22a501313",
    "ee_text": "치은염, 치조농루에 의한 여러 증상(잇몸의 발적ㆍ부기ㆍ출혈ㆍ고름 등)의 완화",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811134/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:56Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200811134-3eb188ed",
+   "content_sha256": "3eb188ed5d2e9db89c1e37f139d954de571e5e4dceaf03cf8597b2e4de89132d",
+   "text": "1회 1g(약 3cm)을 깨끗한 손가락 또는 칫솔에 묻혀 1일 2회(아침, 저녁) 잇몸을 맛사지한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811134/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

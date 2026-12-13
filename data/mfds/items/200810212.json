@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:19Z",
    "last_observed_at": "2026-08-28T13:24:19Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810212-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810212/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
  ]
 }

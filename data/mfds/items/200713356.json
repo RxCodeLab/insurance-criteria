@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200713356",
- "history_fetched_at": "2026-09-08T08:42:05Z",
  "revisions": [
   {
    "revision_id": "200713356-d12e145c",
    "content_sha256": "d12e145c74d5ea32ad823ad6274abf3881285dd81a6fb9838ba1afc8f83eeb0b",
    "ee_text": "1. 1 차성, 2 차성 카르니틴결핍증 2. 허혈성심질환에 의한 심근대사장애 : 협심증, 급성심근경색 3. 혈액투석중인 말기 신 질환자의 카르니틴 결핍증 치료",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713356/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:05Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200713356-00bc33cf",
+   "content_sha256": "00bc33cf2f01ef4b04af5638f6d079a1d682a7631cdd1cccdad684dc3d74200c",
+   "text": "1. 1 차성, 2 차성 카르니틴결핍증 허혈성 심질환에 의한 심근대사장애 : 협심증, 급성심근경색 성인 : 엘-카르티닌으로서 1 일 2 ～ 3 g을 2 ～ 3회 분할하여 근육 또는 정맥주사한다. 연령, 증상에 따라 적절히 증감한다. 2. 혈액투석중인 말기 신 질환자의 카르니틴 결핍증 치료 초기에는 10 ～ 20 mg / kg을 매회 혈액투석 종료시 2 ～ 3분에 걸쳐 정맥 주사한다. 단 혈액투석전 혈장 엘-카르니틴치에 따라 용량을 조절할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713356/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

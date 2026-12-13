@@ -7,22 +7,31 @@
  "permit_date": "20050725",
  "cancel_date": "20240612",
  "status": "취하",
- "main_item_ingr": "[M103672]프리뮤라건조엑스분말(6.5→1)|[M103671]지미건조엑스분말(7→1)|[M103670]헤데라건조엑스분말(5.8→1)",
+ "main_item_ingr": "[M103670]헤데라건조엑스분말(5.8→1)|[M103671]지미건조엑스분말(7→1)|[M103672]프리뮤라건조엑스분말(6.5→1)",
  "main_item_ingr_eng": "Flores Primulae Dried Extract Powder (6.5→1)/Hedera Dried Extract Powder (5.8→1)/Thymi Dried Extract Powder (7→1)",
  "edi_code": "",
  "atc_code": "R05FB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502786",
- "history_fetched_at": "2026-09-08T08:39:25Z",
  "revisions": [
   {
    "revision_id": "200502786-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502786/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:25Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502786-38455768",
+   "content_sha256": "384557689ba31d5075c7f11ac74ff042bad68e50671576812b188d57dcd27c5b",
+   "text": "12세 이상 어린이 및 성인 : 1 일 4 회 식간(식사때와 식사때 사이)에 15 mL씩 복용한다. 2세 ∼ 12세 미만 어린이 : 1 일 4 회 식간(식사때와 식사때 사이)에 5 mL씩 복용한다. 마지막 복용은 취침 전에 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502786/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

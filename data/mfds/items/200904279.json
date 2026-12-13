@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:21Z",
    "last_observed_at": "2026-08-28T13:24:21Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904279-28e2344b",
+   "content_sha256": "28e2344b07cf454c4fd7a802bc082a8c1f15ce83b69cb298cddd93c81885e6c3",
+   "text": "성인(만 15세 이상) 1회 1포(20환) 소아(만 11세 이상 - 만 15세 미만) 1회 13환 (만 8세 이상 - 만 11세 미만) 1회 10환 1일 3회 복용하며 복용간격을 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904279/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
  ]
 }

@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "D07AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106477",
- "history_fetched_at": "2026-09-08T09:00:34Z",
  "revisions": [
   {
    "revision_id": "202106477-4f551146",
    "content_sha256": "4f551146a4a594e74550efb2005f3f4e6acfc3678a972bb1e0af7f9f765d0d1f",
    "ee_text": "습진, 피부염, 두드러기, 벌레물린데, 가려움, 땀띠",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106477/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:34Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-09-10"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106477-5d3c52fa",
+   "content_sha256": "5d3c52fa8856e35f53789bf390e07efb9bd4e49c8e3a0fe9fe1ea64090aeccd7",
+   "text": "1일 수회(여러 차례) 질환 부위에 적당량을 바른다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106477/UD",
+   "official_revision_date": "20210910"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:44:36Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5d3c52fa8856e35f53789bf390e07efb9bd4e49c8e3a0fe9fe1ea64090aeccd7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106477/UD"
  ]
 }

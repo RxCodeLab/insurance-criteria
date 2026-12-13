@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C10AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000369",
- "history_fetched_at": "2026-09-08T08:33:31Z",
  "revisions": [
   {
    "revision_id": "200000369-9b36f51a",
    "content_sha256": "9b36f51ac6b6383fa9127a6ba4c41872328e21ff9c0dcdbf7d415b50c33e4662",
    "ee_text": "① 폐색성 동맥경화증을 수반하는 궤양, 동통 및 냉감의 개선 ② 고지혈증",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000369/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:31Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200000369-a18e0629",
+   "content_sha256": "a18e0629323eb9b6ce5b49f82941b2fea14165943cdda467ba7e168f1ce9e78b",
+   "text": "1. 폐색성 동맥경화증에 수반된 궤양, 동통 및 냉감의 개선: 1회 에이코사펜타엔산에칠으로서 600mg을 1일 3회 식후에 경구투여한다. 연령, 증상에 따라 적절히 증감한다. 2. 고지혈증: 1회 에이코사펜타엔산에칠으로서 600mg을 1일 3회 식후에 경구투여한다. 다만, 트리글리세라이드 이상에 의한 경우에는 그 정도에 따라 1회 에이코사펜타엔산에칠으로서 900mg을 1일 3회까지 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000369/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

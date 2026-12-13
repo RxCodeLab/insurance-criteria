@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02CD05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601500",
- "history_fetched_at": "2026-09-08T09:05:13Z",
  "revisions": [
   {
    "revision_id": "202601500-928c6c7e",
    "content_sha256": "928c6c7e7315bfc52e81f23b23a787ba996da4bdd28373a72754f2c568b53718",
    "ee_text": "성인에서 편두통의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601500/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:13Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-05-22"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601500-3b65c10c",
+   "content_sha256": "3b65c10c06ac1efb1016b14c4622a6c4466f91f41ede58904d56e73f5b5d1da9",
+   "text": "이 약의 치료는 의료전문가가 시작하고 감독해야 한다. 이 약은 0.9% 생리식염주사액으로 희석한 후 약 30분간 정맥 주입(IV infusion)한다. 이 약은 급속 정맥 주사(IV push 또는 bolus)해서는 안 된다. 이 약의 희석방법은 사용상의 주의사항 ‘7. 적용상의 주의’항을 참조한다. 성인 이 약의 권장 용량은 1회 100mg이며 12주 간격으로 정맥 주입한다. 일부 환자는 치료 효과를 고려하여 1회 300mg을 12주 간격으로 정맥 주입할 수 있다(사용상의 주의사항 ‘9. 전문가를 위한 정보’항 참조). 용량 증량의 필요성은 치료 시작 후 12주 이내에 평가한다. 용량을 변경하는 경우, 다음 예정된 투여일에 새로운 용량을 주입한다. 치료 시작 후 6개월 시점에 이 약의 전반적인 치료 효과와 투여 지속 여부를 평가한다. 이후의 지속 여부는 개별 환자에 따라 결정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601500/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

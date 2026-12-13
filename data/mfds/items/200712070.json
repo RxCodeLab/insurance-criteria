@@ -7,22 +7,31 @@
  "permit_date": "20071105",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M083712]우방자|[M091423]두시|[M051936]형개|[M088614]담죽엽|[M040006]감초|[M040048]길경|[M040198]박하|[M051105]연교|[M051133]영양각|[M050107]금은화",
+ "main_item_ingr": "[M088614]담죽엽|[M051936]형개|[M091423]두시|[M083712]우방자|[M040006]감초|[M040048]길경|[M040198]박하|[M051105]연교|[M051133]영양각|[M050107]금은화",
  "main_item_ingr_eng": "Arctium Fruit/Forsythia Fruit/Gazellae seu Saigae Cornu/Glycine Semen Preparatum/Licorice/Lonicera Flower/Lophatheri Herba/Mentha Herb/Platycodon Root/Schizonepeta Spike",
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200712070",
- "history_fetched_at": "2026-08-28T13:24:15Z",
  "revisions": [
   {
    "revision_id": "200712070-1ef010e8",
    "content_sha256": "1ef010e84009b24aa915b29f6a79ed31c5f56228ea1fd5b09662a369a698fdd2",
    "ee_text": "감기로 인한 목구멍 통증, 목마름, 기침, 두통",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712070/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200712070-1d0262f2",
+   "content_sha256": "1d0262f2e639894e84eed78b01500522367cdbef9edb93e06927cd761192efce",
+   "text": "보통 성인 1회 2캡슐, 7～14세 1캡슐을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712070/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20260618",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M286429]피페라퀸포스페이트|[M091257]디히드로아르테미시닌",
+ "main_item_ingr": "[M091257]디히드로아르테미시닌|[M286429]피페라퀸포스페이트",
  "main_item_ingr_eng": "Dihydroartemisinin/Piperaquine Phosphate",
  "edi_code": "",
  "atc_code": "P01BF07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601728",
- "history_fetched_at": "2026-09-08T09:05:18Z",
  "revisions": [
   {
    "revision_id": "202601728-d31e9bfb",
    "content_sha256": "d31e9bfb70f3b883534f83f70b4eb88cba4f35d5a2cce5a3c54b0a1d9f34cad7",
    "ee_text": "Plasmodium falciparum, P. vivax, P. malariae에 의해 발생한 말라리아의 임상적 발병 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601728/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:18Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-06-18"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601728-fcf3f333",
+   "content_sha256": "fcf3f3336ce51675d223b1ccc7ec7ceb37d965ef6f78d1e8675a6c9f51b2ee80",
+   "text": "의사의 지시에 따라 경구 투여하며, 권장 용량은 다음의 표와 같다. 체중(kg) 11kg 이상 17kg 미만 17kg 이상 25kg 미만 25kg 이상 36kg 미만 36kg 이상 60kg 미만 60kg 이상 80kg 미만 80kg 이상 1일차 1정 1.5정 2정 3정 4정 5정 2일차 1정 1.5정 2정 3정 4정 5정 3일차 1정 1.5정 2정 3정 4정 5정 총 투여량 3정 4.5정 6정 9정 12정 15정",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601728/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

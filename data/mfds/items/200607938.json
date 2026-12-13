@@ -12,17 +12,26 @@
  "edi_code": "642200270",
  "atc_code": "J05AF12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200607938",
- "history_fetched_at": "2026-09-08T08:40:33Z",
  "revisions": [
   {
    "revision_id": "200607938-2772c2f0",
    "content_sha256": "2772c2f031add6ee9e60a5cdf3c8058ab339da87bce054fd4491a28c05ac5003",
    "ee_text": "활동성 바이러스의 복제가 확인되고, 혈청 아미노전이효소(ALT또는 AST)의 상승이 확인된 만성B형간염 바이러스감염증 환자(HBeAg 양성 및 HBeAg 음성)의 바이러스 증식 억제",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607938/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:33Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200607938-c5e31934",
+   "content_sha256": "c5e31934744d34abeb7dca8c92875ccf3a43165bcd591e192edb9c2d9bb2562a",
+   "text": "성인 : 1회 30mg을 1일 1회 경구투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607938/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

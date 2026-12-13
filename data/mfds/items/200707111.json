@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AX53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200707111",
- "history_fetched_at": "2026-09-08T08:41:36Z",
  "revisions": [
   {
    "revision_id": "200707111-0331bc1c",
    "content_sha256": "0331bc1c99e0c128421ab7f0418beaa481467f35b30f5e72a6a6ac244b159d37",
    "ee_text": "수술시 및 위생목적의 손소독",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200707111/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:36Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-20"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200707111-145ac936",
+   "content_sha256": "145ac936133d4535ef460f086e87c3080c5bd09648749958471f183f992d9ee4",
+   "text": "이 약은 희석하지 않고 원액 그대로 사용한다. 1. 수술시 수술자의 손 소독 이 약 3ml를 손바닥에 취하여 양쪽 손과 팔(팔꿈치까지)에 골고루 묻혀준 후 60초 이상 문지르면서 건조시킨다. 이것을 2회 실시한다. 2. 위생 목적의 손 소독 이 약 3ml를 손바닥에 취하여 양쪽 손에 골고루 묻혀준 후 30초 동안 문지르면서 건조시킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200707111/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

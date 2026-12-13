@@ -12,17 +12,26 @@
  "edi_code": "643501450",
  "atc_code": "C10AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200708762",
- "history_fetched_at": "2026-09-08T08:41:44Z",
  "revisions": [
   {
    "revision_id": "200708762-108da81b",
    "content_sha256": "108da81bb9ee8a83bb38f0479064ac0664df835d30bfaf54719258a5851401e8",
    "ee_text": "고지혈증 원발성 고콜레스테롤혈증(이형접합 가족형 및 비가족형) 및 혼합형 이상지질혈증 환자의 상승된 총 콜레스테롤, LDL-콜레스테롤, 아포-B 단백 및 트리글리세라이드치를 감소시키고 HDL-콜레스테롤을 증가시키는 식이요법의 보조제 이 약 치료 개시전, 속발성 고지혈증의 원인이 있는지 확인하여야 하며, 총콜레스테롤, HDL-콜레스테롤 및 트리글리세라이드 등의 지질농도를 측정한다.",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708762/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:44Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200708762-159ef996",
+   "content_sha256": "159ef9963691b10c6dfd7851f19cb01871ba00ee45a43b90d6e76b4eff9aa207",
+   "text": "이 약 투여전 및 투여중인 환자는 반드시 표준 콜레스테롤 저하식을 해야 한다. 고지혈증 이 서방정은 심바스타틴(정제) 20 mg 및 40 mg을 투여하고자 하는 경우에만 투여한다. 초회 용량은 심바스타틴 서방정으로서 1일 1회 20 mg이며 최대 40 mg까지 투여할 수 있고, 하루 중 아무 때나 투여할 수 있다. 이 약은 부수거나, 분쇄하거나 또는 씹어서 복용해서는 안 되며, 정제 전체를 삼켜서 복용한다. 투여시작전 초기의 LDL-콜레스테롤치, 치료의 목표치 및 환자의 약물에 대한 반응에 따라 용량을 적절히 조절한다. 콜레스테롤치를 치료 시작 후 4주 및 그 이후 정기적으로 측정하여 투여량을 조절한다. 콜레스테롤 수치가 목표 수치 이하로 저하되면 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708762/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

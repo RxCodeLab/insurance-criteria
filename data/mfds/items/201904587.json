@@ -5,24 +5,22 @@
  "item_name": "실버세린시럽(콜린알포세레이트)",
  "entp_name": "한국휴텍스제약(주)",
  "permit_date": "20190705",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261209",
+ "status": "취하",
  "main_item_ingr": "[M257700]콜린알포세레이트",
  "main_item_ingr_eng": "Choline Alfoscerate",
  "edi_code": "649104501",
  "atc_code": "N07AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904587",
- "history_fetched_at": "2026-09-06T21:46:17Z",
  "revisions": [
   {
    "revision_id": "201904587-c6ed4bce",
    "content_sha256": "c6ed4bced73a36daeea3af14805852b82b3dbc784a75f54f289ac349507c4f74",
    "ee_text": "- 뇌혈관 결손에 의한 2차 증상 및 변성 또는 퇴행성 뇌기질성 정신증후군 : 기억력저하와 착란, 의욕 및 자발성저하로 인한 방향감각장애, 의욕 및 자발성 저하, 집중력감소 ☆국내임상시험결과 추가제출",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904587/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:46:17Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2021-07-28"
+   "last_observed_at": "2026-12-13T05:26:40Z"
   },
   {
    "revision_id": "201904587-9d79fe9d",
@@ -33,6 +31,17 @@
    "official_revision_date": "2019-07-05",
    "first_observed_at": "2026-09-06T21:46:17Z",
    "last_observed_at": "2026-09-06T21:46:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904587-35897ca9",
+   "content_sha256": "35897ca977b7c18ae543fdf4aa4e062e316ce4d949b5e63beeb5883d46b84d17",
+   "text": "콜린알포세레이트로서 1회 400 mg(1포)을 1일 2～3회 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904587/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:40Z",
+   "last_observed_at": "2026-12-13T05:26:40Z"
   }
  ]
 }

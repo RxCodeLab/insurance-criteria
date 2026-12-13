@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200703975",
- "history_fetched_at": "2026-09-08T08:41:21Z",
  "revisions": [
   {
    "revision_id": "200703975-9ff5d952",
    "content_sha256": "9ff5d952f05853ba8424ba0650d1ebcb2877e5cad07764594add1385104be19c",
    "ee_text": "다음 경우의 일시적 완화 : 동통, 근육통, 경증의 요통ㆍ관절통, 삠, 타박상",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200703975/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:21Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200703975-ea4ae984",
+   "content_sha256": "ea4ae98455e20d44e7d4656e0f92df4f838da4d37a6fc87fa116dae8652b373d",
+   "text": "환부에 충분히 바른 후 잘 스며들도록 가볍게 문지른다. 1일 3-4회 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200703975/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

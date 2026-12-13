@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702109",
- "history_fetched_at": "2026-09-08T08:31:13Z",
  "revisions": [
   {
    "revision_id": "199702109-325eab0b",
    "content_sha256": "325eab0b3e5a79bc2546848ddeb8b5d536f6f5c7fefc758d5633a95acade3f3c",
    "ee_text": "이질성 설사",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702109/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:13Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2009-04-30"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199702109-bcced17c",
+   "content_sha256": "bcced17cc148c49ff921cb087b9d930aff72faf689787c61f42f3dd456a62104",
+   "text": "보통 성인 1회 20환을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702109/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

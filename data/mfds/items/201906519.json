@@ -7,22 +7,31 @@
  "permit_date": "20190918",
  "cancel_date": "20240918",
  "status": "유효기간만료",
- "main_item_ingr": "[M040353]아세트아미노펜|[M223155]에페드린염산염|[M223183]카페인무수물",
+ "main_item_ingr": "[M223183]카페인무수물|[M223155]에페드린염산염|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine/Ephedrine Hydrochloride",
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906519",
- "history_fetched_at": "2026-08-27T13:02:25Z",
  "revisions": [
   {
    "revision_id": "201906519-f97af0db",
    "content_sha256": "f97af0dbfcd7e4e05c6275aa2cbd0a5b675e8775b5b21255473e9df6bad6f026",
    "ee_text": "감기의 제증상(인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906519/EE",
    "first_observed_at": "2026-08-27T13:02:25Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-09-18",
+   "last_observed_at": "2026-12-13T05:26:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906519-d7289c0a",
+   "content_sha256": "d7289c0a0b02392db376f94698e3b76b87081f1c798a8d8775aaa50367efb08f",
+   "text": "만15세 이상 : 1회 1정, 1일 3회 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906519/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
   }
  ]
 }

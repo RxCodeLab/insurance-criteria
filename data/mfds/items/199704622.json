@@ -12,17 +12,26 @@
  "edi_code": "657800350",
  "atc_code": "N02AA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199704622",
- "history_fetched_at": "2026-09-08T08:31:35Z",
  "revisions": [
   {
    "revision_id": "199704622-bef58b97",
    "content_sha256": "bef58b97250d2a94c0a37652d18373b3ac6e97699a69a9bbaf06ce5e5a57c9d4",
    "ee_text": "암 및 기타 만성질환 환자에서의 중등도 및 심한 통증의 완화",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704622/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:35Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199704622-027761d8",
+   "content_sha256": "027761d8505cd0bd8cd427e4f2cefdfa0d21da0f7893d239721b57f62a06fe9e",
+   "text": "1. 성인 및 13세 이상 청소년 : 1회 60∼120 mg을 12시간마다 투여한다. 정제는 씹지 않고 삼켜야 한다. 2. 고령자 : 투여량을 감량해야 한다. 3. 12세 이하 소아 : 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704622/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

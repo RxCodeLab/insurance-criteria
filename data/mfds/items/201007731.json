@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "H01AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201007731",
- "history_fetched_at": "2026-09-06T21:44:46Z",
  "revisions": [
   {
    "revision_id": "201007731-8b6890da",
    "content_sha256": "8b6890da3a0e0ef211321929c303f163d509b65e2e677b5dc6303ee62aa9105d",
    "ee_text": "성인: Two dynamic test에 의해 확인된 성장호르몬 결핍증을 가진 성인의 성장호르몬 대체요법으로서 환자는 아래의 기준을 충족시켜야 한다. 1) 유년기 개시형 결핍증 (Childhood Onset): 유년기에 성장호르몬 결핍증으로 진단받은 환자는 성장호르몬 대체요법을 시작하기 전에 반드시 재평가를 받아 성장호르몬 결핍증임이 확인되어야 한다. 2) 성인기 개시형 결핍증 (Adult Onset): 성장호르몬 대체요법을 시작하기 전에 시상하부 또는 뇌하수체 질환 등에 의한 2차적 성장호르몬 결핍증과 적어도 한 가지 이상의 다른 호르몬 결핍증 (프로락틴 제외)이 진단되어야 하며, 적절한 대체요법을 받고 있어야 한다.",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007731/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:46Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201007731-283c3e49",
+   "content_sha256": "283c3e498c5dfaffc144135caa5526816c28d3a08de1631b8fd3e35b22da6345",
+   "text": "성인성장호르몬 결핍증 : 치료 시작시 체중 kg당 0.125 IU (0.04 mg)/ 주 6~7회 분할하여 피하주사한다. 이 투여량은 환자 필요에 따라 최대 체중 kg당 0.25 IU (0.08 mg)/주까지 점차적으로 증량할 수 있다. 부작용의 발생 및 혈청 중 insulin-like growth factor (IGF-1)의 측정치를 투여량 증가의 지침으로 하여 연령과 성별에 맞게 투여용량을 적정화한다. 최소 효과 용량 (minimum effective dose)이 사용되어야 한다. 지속적인 부종 또는 중증의 이상감각의 경우에는 수근터널증후군 (carpal tunnel syndrome)을 피하기 위하여 감량해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007731/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

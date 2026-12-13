@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300112",
- "history_fetched_at": "2026-12-12T06:04:02Z",
  "revisions": [
   {
    "revision_id": "199300112-c02fc229",
    "content_sha256": "c02fc229f0b9d225db19aa901e086a486dcd0b2b1c2f70173dbee75e0a5bcd8e",
    "ee_text": "(연고제)(크림제) 상처, 피부궤양의 보조적 부분 치료 (첩부제) 상처, 피부궤양, 딱지의 초기 단계에서 보조적 부분 치료 (분말제) 상처, 피부궤양의 보조적 부분 치료 (정제) 정맥질환 : 정맥, 림프 부전과 관련된 증상의 개선(하지둔중감, 통증, 하지불온증상)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300112/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:41Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c02fc229f0b9d225db19aa901e086a486dcd0b2b1c2f70173dbee75e0a5bcd8e",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "199300112-8c745b51",
+   "content_sha256": "8c745b51650925abf5cf8c17f26533a9d99b422d68b9a7b2b9974f3ef0e3bd44",
+   "text": "(연고제)(크림제) 1일 1～2회 질환 부위에 적용한다. 권장 용량을 초과하지 않는다. (첩부제) 적용 전 질환 부위를 청결히 하고 소독한 후 매일 적용한다. (분말제) 질환 부위에 1일 1～2회 적량 적용한다. (정제) ○ 성인 : 최초 1일 3회 1회 2정, 유지량으로 1일 3회 1회 1정 식사와 함께 복용한다. ○ 소아(30개월 이상) : 1일 1～3정 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300112/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

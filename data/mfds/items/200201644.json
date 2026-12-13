@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201644",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200201644-a17ec9b0",
    "content_sha256": "a17ec9b05edd1268de6c648165916b29fb1c2ea8b33eda62a8a724fb85b5eb04",
    "ee_text": "만성두통의 증상완화(중년이후, 또는 고혈압의 경향이 있는 경우)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201644/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201644-303b3a14",
+   "content_sha256": "303b3a149289172b8565fb2c154e485a66f27ba76cdf8442c072d8f53ab3864a",
+   "text": "보통 성인 1회 1포(20환)를 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201644/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

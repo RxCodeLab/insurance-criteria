@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701555-d0ad9fce",
+   "content_sha256": "d0ad9fce6d7e218a93cf26235b34ed6c605b9f668ee553fbc3cf0f2363aa26ec",
+   "text": "(경구 : 정제) 성인 : 염산올페나드린으로서 1회 50㎎ 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 염산올페나드린으로서 1일 80-120㎎(4-6㎖)을 근육주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701555/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

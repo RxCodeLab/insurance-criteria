@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301937",
- "history_fetched_at": "2026-09-08T09:02:10Z",
  "revisions": [
   {
    "revision_id": "202301937-6016ed06",
    "content_sha256": "6016ed06b890fbb9616c0c5a528b820e319c756225d0c3983457bd4004e9e750",
    "ee_text": "1) 영양부족으로 인한 각막, 결막의 궤양성 질환에 영양공급 2) 콘택트렌즈 착용 등으로 인한 각막, 결막의 미세손상",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301937/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:10Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-06-26"
+   "last_observed_at": "2026-12-13T05:27:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301937-3290ff05",
+   "content_sha256": "3290ff058b37455265572f3adbbd6813fa23d285ef469ef16e80b31dc3e5593d",
+   "text": "1일 2~4회, 1회 2~3방울 점안한다. 점안 후 남은액과 용기는 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301937/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:29Z",
+   "last_observed_at": "2026-12-13T05:27:29Z"
   }
  ]
 }

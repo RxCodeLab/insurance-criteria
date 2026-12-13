@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V04CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200805162",
- "history_fetched_at": "2026-09-08T08:42:29Z",
  "revisions": [
   {
    "revision_id": "200805162-d3d8b647",
    "content_sha256": "d3d8b647ac56cfaaafeba71742d6706e6a6d28f348124a75747a25c42755b68f",
    "ee_text": "위장내 H. pylori 감염 진단의 보조수단으로 위의 요소분해효소(gastric urease) 검사",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805162/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:29Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200805162-6a4ed9a1",
+   "content_sha256": "6a4ed9a192c03ae1aa651bc7bae3bb1e6bd59ae12c9fa2a2259b39048a344c06",
+   "text": "1. 용량 : 1 회 1 캡슐을 손으로 직접 만지지 말고 다른 용기를 이용하여 복용하고, 씹거나 깨물지 않고 그대로 삼킨다.(제조 시 방사선량 27.8 KBq (0.75 μCi)) 2. 검사법 : 가. 이 약은 요소〔14C〕호흡 검사 키트내 시약이나 적당한 측정기의 검사에 필요한 기구와 함께 사용한다. 나. 환자는 4 시간 이상 금식후에 입을 헹구고 검사하도록 한다. 다. 이 약 1 캡슐(0.75 μCi)을 차가운 물 30 ~ 50 ml와 함께 복용한 후 25 분간 조용히 앉아 있는다. 라. 날숨을 포집한다. 마. 포집한 날숨을 요소〔14C〕호흡 검사에 적당한 기기를 사용하여 측정한다. 각 검체를 검사하기전에 백그라운드는 측정장비에 구비된 백그라운드용 검체를 이용하여 측정한다. 바. 결과는 다음 식에 따라 계산한다. 사. 양성결과의 판단 값: 14C-UBT 측정값이 100 dpm/mmolCO2 이상은 양성으로, 100 dpm/mmolCO2 미만이면 음성으로 판정한다. 3. 반응의 원리 헬리코박터 파이로리(Helicobacter pylori; H.pylori)는 위점막에 존재하는 G(-) 세균으로 요소분해(urease) 효소를 생성하며, 이 효소는 요소를 NH3와 CO2로 가수분해한다. 요소호흡검사(Urea Breath Test; UBT)는 14C으로 표지된 요소를 이용하여, 헬리코박터 파이로리에 의해 분해된 14CO2를 측정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805162/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

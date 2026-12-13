@@ -7,12 +7,17 @@
  "permit_date": "19870318",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040493]이소니코틴산히드라짓|[M020042]리팜피신",
+ "main_item_ingr": "[M020042]리팜피신|[M040493]이소니코틴산히드라짓",
  "main_item_ingr_eng": "Isoniazid/Rifampicin",
  "edi_code": "",
  "atc_code": "J04AM02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700084",
  "history_fetched_at": "2026-12-07T18:56:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "678981273d234a51b83eb39b11e99679a35d116a6737544ff3ebb3ceea9bd987",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700084/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198700084-67898127",
@@ -20,15 +25,21 @@
    "ee_text": "유효균종 : 본제에 감수성인 결핵균 적응증 : 폐결핵(초기요법이나 예방요법으로는 적당하지 않음)",
    "ee_doc_id": "6",
    "first_observed_at": "2026-08-27T13:41:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700084/EE",
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "678981273d234a51b83eb39b11e99679a35d116a6737544ff3ebb3ceea9bd987",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700084/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198700084-1f976084",
+   "content_sha256": "1f97608409a71059af3ecd0b6d7982355bfdfaf4ddd7ca3056ccdb02cc1ea1f1",
+   "text": "성인 : 1일 1회 2캅셀 복용(식전 1시간 혹은 식후 2시간에 복용) 영양결핍자, 신경병(neuropathy) 소질이 있는 자(당뇨병 환자 등) 및 청년기 환자에게는 피리독신을 병용 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700084/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

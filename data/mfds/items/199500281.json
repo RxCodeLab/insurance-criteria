@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500281",
- "history_fetched_at": "2026-08-28T13:23:46Z",
  "revisions": [
   {
    "revision_id": "199500281-5c1685e3",
    "content_sha256": "5c1685e338fd6164a81446cd601d2bd663f6cf2adcd6d32aec70773a80b49168",
    "ee_text": "다음 상태 시 아미노산 보급 : 저단백혈증, 저영양상태, 수술 전후",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500281/EE",
    "first_observed_at": "2026-08-28T13:23:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500281-ab0f413f",
+   "content_sha256": "ab0f413fddc6530ae2357267cb267bba9a01ec392da54a0ab5715876645aa4b3",
+   "text": "○말초 정맥 투여 시 -성인 : 일반적으로 1회 200～400 mL를 점적정주한다. -투여속도 : 200 mL 당 약 120분(1분간 약 25적)을 기준으로 총 아미노산의 양으로서 60분간에 10 g 전후가 체내 이용에 바람직하고, 소아, 고령자, 중증환자에게는 천천히 주입한다. ○중심 정맥 투여 시 일반적으로 성인 1일 400～800 mL를 고칼로리 수액법에 의해 중심정맥 내에 지속적으로 주입한다. 생체의 아미노산 이용 효율 상, 당류 수액제와 동시 투여하는 것이 바람직하다. 연령, 증상, 체중에 따라 적당히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500281/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

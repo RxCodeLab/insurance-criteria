@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511291",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200511291-d1ed0fe0",
    "content_sha256": "d1ed0fe072e7be546214513ed8e8fc68696006b85ac2234f786d7058a3b42cb2",
    "ee_text": "각막부종의 일시적 완화",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511291/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:25Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511291-2f7745f8",
+   "content_sha256": "2f7745f8c4d5855f9adbd7c0114f3499def8e3c0b193ad44ae6dd1c1d6bb8d89",
+   "text": "증상이 있는 눈에 매 3~4시간마다 1~2방울씩 점안한다. 또는 의사의 지시에 따라 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511291/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "654302960",
  "atc_code": "C03CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200604259",
- "history_fetched_at": "2026-09-08T08:40:13Z",
  "revisions": [
   {
    "revision_id": "200604259-2e3e6bf1",
    "content_sha256": "2e3e6bf1f7168227e6aa49c44304ced2f1f0209f37149569dc8064f8504c0e77",
    "ee_text": "부종(울혈심부전, 간경변, 신질환)",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604259/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:13Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200604259-e78d1745",
+   "content_sha256": "e78d1745a31c80da07f9c13be547359ce53350eb972ac5b555ca91ffb6a010e5",
+   "text": "아침식사 또는 다른 식사시에 약간의 물과 함께 복용한다. ○ 성인 1. 울혈심부전에 기인한 부종 토르세미드로서 초기용량 및 평균유지용량으로 1일 1회 5 mg을 경구투여한다. 치료효과가 적절하지 않으면 임상 증상에 따라 1일 1회 20 mg까지 투여할 수 있다. 2. 간경변(복수)에 기인한 부종 초기용량으로 1일 1회 5 mg을 경구투여한다. 임상증상에 따라 1일 용량을 40 mg까지 증량할 수 있다. 3. 신질환에 기인한 부종 초기용량으로 1일 5 ～ 20 mg을 경구투여한다. 임상증상에 따라 1일 100 mg까지 투여할 수 있다. ○ 간부전 환자 중증 간부전 환자에는 이 약을 투여하지 않는다. ○ 고령자 고령자에게 특별한 용량조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604259/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201106",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200201106-5a762feb",
    "content_sha256": "5a762feba365605a62b33512472fe0d1bb3fb64e5740318b0576c9d54bfcdc74",
    "ee_text": "다음 경우의 비타민 A, E, B1, B2, B6, C, D 의 보급 - 육체피로, 병중 ·병후의 체력저하시, 임신 ·수유기, 발육기, 노년기 등의 영양보급 - 눈의 건조감의 완화, 야맹증 - 뼈, 이의 발육불량, 구루병의 예방",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201106/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201106-6d7984de",
+   "content_sha256": "6d7984de57704a633cf3ffa1dacb961e9d95127803b3758d3fc5f9fa90fad9c9",
+   "text": "성인 1회 1캅셀, 1일 1회 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201106/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

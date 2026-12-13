@@ -12,17 +12,15 @@
  "edi_code": "652100480",
  "atc_code": "N03AG04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801023",
- "history_fetched_at": "2026-12-04T22:02:54Z",
  "revisions": [
   {
    "revision_id": "199801023-128af5a3",
    "content_sha256": "128af5a3420011938a6ffd66ee18ddf4d2f2dfef1810dade09f105e413a6ce5c",
    "ee_text": "- 다른 항뇌전증약으로 충분히 조절되지 않거나 다른 항뇌전증약과 병용요법을 실시할 수 없는 저항성 부분 뇌전증(2차성 전신화 발작의 유무에 관계없이) 환자에 대하여 다른 항뇌전증약과의 병용요법 - 영아연축(West Syndrome)의 치료에 대한 단독요법",
-   "ee_doc_id": "23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801023/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:45Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2019-07-10"
+   "last_observed_at": "2026-12-13T05:25:12Z"
   },
   {
    "revision_id": "199801023-0a4bf4c3",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:31:45Z"
   }
  ],
- "history_revision": [
-  "128af5a3420011938a6ffd66ee18ddf4d2f2dfef1810dade09f105e413a6ce5c",
-  "23"
+ "usage_revisions": [
+  {
+   "revision_id": "199801023-fde1ce93",
+   "content_sha256": "fde1ce9352f11ed138552e518a5da5e1445446aa2df541e82965e09aca1cbd4d",
+   "text": "1. 성인 : 1일 1회 또는 1일 2회 식전이나 식후에 경구 투여한다. 치료개시 용량으로 현재 복용중인 약물에 1g을 투여하며 필요에 따라 임상적 반응과 내약성에 따라 1주일 혹은 그 이상의 간격으로 0.5g 씩 증량할 수 있다. 1일 용량 2g‐3g 범위에서 최고의 치료율을 나타낸다. 1일 최대 권장용량은 3g이다. 2. 신기능 장애 환자 및 고령자 ; 신장을 통해서 배설되므로 고령자 및 특히 크레아티닌청소율이 60mL/분 미만인 환자에 투여시에는 주의한다. 이러한 환자에 대하여서는 더 낮은 용량으로 투여를 개시하여야 하며, 진정작용이나 착란증상이 나타나는지 면밀히 관찰한다. 3. 소아 : 치료개시 권장용량은 1일 체중 kg당 40mg 이며 체중에 따른 유지권장 용량은 다음과 같다. 체중 권장용량 10‐15kg 0.5‐1g/일 15‐30kg 1‐1.5g/일 30‐50kg 1.5‐3g/일 >50kg 2‐3g/일 체중 별 1일 최대 권장용량은 위 표를 초과하지 않는다. 4. 영아연축(West syndrome) : 치료개시 권장용량은 1일 체중 kg당 50mg이며 필요에 따라 1주일 간격으로 최대 1일 체중 kg당 150mg까지 증량할 수 있다. 일반적으로 2주일 이내에 반응이 나타난다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801023/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

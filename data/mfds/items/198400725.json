@@ -7,27 +7,31 @@
  "permit_date": "19841114",
  "cancel_date": "20260101",
  "status": "유효기간만료",
- "main_item_ingr": "[M040006]감초|[M040536]지실|[M040523]작약|[M040336]시호",
+ "main_item_ingr": "[M040336]시호|[M040523]작약|[M040536]지실|[M040006]감초",
  "main_item_ingr_eng": "Bupleurum Root/Licorice/Peony Root/Poncirus Immature Fruit",
  "edi_code": "",
  "atc_code": "A03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400725",
- "history_fetched_at": "2026-12-06T21:18:28Z",
  "revisions": [
   {
    "revision_id": "198400725-4fe2ac8d",
    "content_sha256": "4fe2ac8d74b52619fc28cfa2bbf714c04b940c763dc019c092a983b5d1e4805e",
    "ee_text": "흉복부가 무겁고 괴로움이 있는 경우의 다음 증상 : 위염, 위통, 복통",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400725/EE",
    "first_observed_at": "2026-08-28T13:23:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4fe2ac8d74b52619fc28cfa2bbf714c04b940c763dc019c092a983b5d1e4805e",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198400725-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400725/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

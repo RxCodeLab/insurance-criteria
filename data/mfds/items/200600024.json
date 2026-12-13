@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "L01CE04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600024",
- "history_fetched_at": "2026-09-08T08:39:43Z",
  "revisions": [
   {
    "revision_id": "200600024-57187510",
    "content_sha256": "57187510e32e0c732ddb8fd217c2e787f1a5dd00ce5ec6adf73f8e19cce377a8",
    "ee_text": "1. 표준화학요법에 실패한 저항성(Refractory) 또는 재발성(Recurrent) 난소암 환자의 치료 2. 1차화학요법에 실패한 저항성 또는 재발성 제한병기(Limited disease) 소세포 폐암 환자의 치료 3. 1차화학요법에 실패한 저항성 또는 재발성 진행병기(Extensive disease) 소세포 폐암 환자의 치료",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600024/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:43Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2019-03-08"
+   "last_observed_at": "2026-12-13T05:25:25Z"
   },
   {
    "revision_id": "200600024-5eb5f181",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:39:43Z",
    "last_observed_at": "2026-09-08T08:39:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600024-4aef3c8a",
+   "content_sha256": "4aef3c8a88f3ceea7de6fb0f1058810fe9ce2ddfd53ffbbb0838d582191cb51a",
+   "text": "이 약은 1일 0.5mg/㎡ 을 포도당(DW용액) 주사액 100mL에 용해시켜 21일 간격으로 1일 1회 30분씩 5일간 정맥내 infusion한다. 두번째 치료주기부터는 환자의 상태에 따라 적절히 용량을 증감하여 투여한다. 이 약의 제1상 임상시험에서 결정된 최대내약용량(MTD)은 0.7mg/㎡/day였고, 제2상 임상시험에서는 0.4~0.6mg/㎡/day의 범위의 용량이 사용되었다. 종양의 진행(Progression)이 없는 경우, 종양반응이 지연될 수 있으므로 최소한 6주기 이상의 투여가 권장된다. 이 약 투여중 중증의 호중구감소증이 나타날 경우, 콜로니 생성촉진인자(Colony-stimulatingfactor)를 이 약 투여종료 24시간후부터 다음 치료주기 시작전까지 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600024/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

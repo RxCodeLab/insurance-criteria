@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:34Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502587-aae9e94c",
+   "content_sha256": "aae9e94ce2b367657d4725dc93508981ea952f0f3890964221d41121deba6c05",
+   "text": "이 약(텔미사르탄/암로디핀/클로르탈리돈 20/2.5/6.25mg)은 본태성 고혈압 환자의 초기요법으로 사용되며, 1일 1회, 1회 1정을 식사와 관계없이 복용한다. 가능하면 매일 같은 시간(예: 아침)에 복용하는 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502587/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902899-ecbbe0d7",
+   "content_sha256": "ecbbe0d7ffb028861eafbb9bb7c9018b5335debba9c58c571126ff8437d6907b",
+   "text": "성인 1회 5ml, 1일 2회 복용함. 연령, 증상에 따라 적절히 증감함.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902899/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

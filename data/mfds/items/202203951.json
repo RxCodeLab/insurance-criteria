@@ -12,17 +12,26 @@
  "edi_code": "645406270",
  "atc_code": "G04BD15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203951",
- "history_fetched_at": "2026-08-29T23:00:49Z",
  "revisions": [
   {
    "revision_id": "202203951-3bc8a478",
    "content_sha256": "3bc8a4784998ac6ea4280543fe537a769204432703a43ebc531ecf4f9c07f526",
    "ee_text": "과민성 방광의 배뇨 절박감, 빈뇨 및 절박성 요실금 증상의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203951/EE",
    "first_observed_at": "2026-08-29T23:00:49Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-10-31",
+   "last_observed_at": "2026-12-13T05:27:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203951-5d14eab5",
+   "content_sha256": "5d14eab55e339b5c922294dcd04f87686735b79ba8ab2063bb6ed49414774183",
+   "text": "성인: 비베그론으로 50mg을 1 일 1 회 식후에 경구 투여 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203951/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
   }
  ]
 }

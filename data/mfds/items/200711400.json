@@ -12,17 +12,26 @@
  "edi_code": "657801261",
  "atc_code": "N01AB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200711400",
- "history_fetched_at": "2026-09-08T08:41:58Z",
  "revisions": [
   {
    "revision_id": "200711400-8f072698",
    "content_sha256": "8f07269810ec791010c678bb8b7e4748b2d25e906f757f10c1e8d3ea2e6e585b",
    "ee_text": "전신마취",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711400/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:58Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711400-ab27f403",
+   "content_sha256": "ab27f4038f2c9481020737abe8614b6c195e462164d0a85dcb3e53cbea5f0d3a",
+   "text": "○성인 1. 유도 : 수면량의 단시간형 바르비탈계 약물 또는 기타 정맥마취제를 투여한 후 이소플루란과 산소 또는 산소·아산화질소 혼합가스로서 유도한다. 이 약과 산소 또는 산소·아산화질소 혼합가스로도 유도할 수 있다. 최초 0.5%에서 시작한다. 보통, 1.5-3.0%의 농도로서 약 7-10분이면 수술마취에 도달한다. 2. 유지 : 산소·아산화질소와의 혼합가스로 투여시 이 약 1.0-2.5%로 수술마취상태가 유지되며 산소와의 혼합가스로 투여시에는 이 약 0.5-1.0%가 부가적으로 요구된다. 유지기의 혈압은 이 약의 폐포내농도에 반비례하며 마취의 심도로 인하여 과도한 혈압강하가 나타날 수 있으므로 이러한 경우에는 이 약의 농도를 감소시킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711400/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20130725",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M090403]발사르탄|[M250577]레르카니디핀염산염",
+ "main_item_ingr": "[M250577]레르카니디핀염산염|[M090403]발사르탄",
  "main_item_ingr_eng": "Lercanidipine Hydrochloride/Valsartan",
  "edi_code": "668902550",
  "atc_code": "C09DB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308391",
- "history_fetched_at": "2026-08-28T13:24:31Z",
  "revisions": [
   {
    "revision_id": "201308391-771c434a",
    "content_sha256": "771c434a83cbc0a2d99660d374c7c3d436ac927cb01081d73768aa82dc01b5ae",
    "ee_text": "레르카니디핀 단독요법으로 혈압이 적절하게 조절되지 않는 본태성 고혈압",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308391/EE",
    "first_observed_at": "2026-08-28T13:24:31Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:48Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308391-6f817b9b",
+   "content_sha256": "6f817b9b16d67c343b2977078618ea110d1a1192c706d08ceed623b5056628d6",
+   "text": "이 약의 권장용량은 1일 1회, 1회 1정으로, 최소 식사 15분전에 물과 함께 복용한다. 가능하면 매일 같은 시간(예 : 아침)에 복용하는 것이 권장된다. 이 약을 투여하기 전에 레르카니디핀으로 용량을 조절할 것이 권장되나, 다음과 같이 혈압이 조절되지 않는 경우 이 약으로 바로 전환하는 것을 고려할 수 있다. - 10/80밀리그램 : 레르카니디핀 10밀리그램으로 혈압이 적절하게 조절되지 않는 환자에게 투여한다. - 10/160밀리그램 : 레르카니디핀 10밀리그램으로 또는 이 약 10/80밀리그램으로 혈압이 적절하게 조절되지 않는 환자에게 투여한다. - 20/160밀리그램 : 이 약 10/160밀리그램으로 혈압이 적절하게 조절되지 않는 환자에게 투여한다. ° 신장애 환자: 경증 및 중등도 신장애 환자인 경우 용량조절이 필요치 않으나 레르카니디핀 1일 투여량이 20mg으로 증량 시 주의가 필요하다. 중증의 신장애 환자 (크레아티닌 청소율 10mL/min 미만) 및 투석 환자는 이 약을 투여하지 않는다. ° 간장애 환자: 경증 및 중등도 간장애 환자의 경우 발사르탄 1일 투여량은 80mg을 초과해서는 안되며, 레르카니디핀 1일 투여량은 20mg으로 증량 시 주의가 필요하다. 중증의 간장애, 답즙성 간경변, 담도폐쇄·담즙 분비정지 환자에게 이약을 투여하지 않는다. ° 고령자: 만 65세 이상의 고령자의 경우, 저용량으로부터 투여를 시작하며 환자 상태를 관찰하면서 신중하게 투여한다. ° 소아: 만 18세 미만의 소아 환자에 대한 안전성·유효성이 확립되어 있지 않아 이 약의 투여가 권장되지 않는다..",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308391/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

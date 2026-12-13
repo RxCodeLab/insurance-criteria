@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L02BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500906",
- "history_fetched_at": "2026-09-08T08:48:30Z",
  "revisions": [
   {
    "revision_id": "201500906-89230675",
    "content_sha256": "89230675256a7a654933c157a9887747d6adcd4939bfe07f7f95dd240c113b7d",
    "ee_text": "전립선암",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500906/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:30Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500906-a896703d",
+   "content_sha256": "a896703d035cc54cbd0d0ab9899871e988c8c94a03d11ae1b7437e6ea4abd974",
+   "text": "통상적으로, 성인은 비칼루타마이드로서 1일 1회 80mg, 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500906/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

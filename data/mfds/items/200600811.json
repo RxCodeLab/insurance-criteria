@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:10Z",
    "last_observed_at": "2026-08-28T13:24:10Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600811-9160066e",
+   "content_sha256": "9160066ea9c04b99561c38f23df56192dea188445210f558cf4028f50e09dc79",
+   "text": "히드로코르티손으로서 1일 10～120mg, 1～4회 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600811/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
  ]
 }

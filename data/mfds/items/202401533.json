@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L03AA14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401533",
- "history_fetched_at": "2026-09-08T09:03:05Z",
  "revisions": [
   {
    "revision_id": "202401533-ee561782",
    "content_sha256": "ee5617828e277bac25764482c07ec4ae61d94ea23bd5572c1de4ac53b2374ec6",
    "ee_text": "고형암 및 악성 림프종에 대한 세포독성 화학요법을 투여 받는 성인 및 2세 이상 소아 환자의 중증 호중구감소증 기간 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401533/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:05Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-25"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401533-410d5c1c",
+   "content_sha256": "410d5c1cf5b4796b75c1b05df395975684d396e0a3d2938dfcceabc1f7e643d4",
+   "text": "성인 이 약 6mg을 항암화학요법 이후 약 24시간 후에 피하주사한다. 2세 이상의 소아 체중이 45kg 이상일 경우 이 약 6mg을 항암화학요법 이후 약 24시간 후에 피하주사한다. 체중이 45kg 미만일 경우 표 1.을 참고하여 체중에 따라 투여용량을 조절할 수 있는 바이알 제제를 항암화학요법 이후 약 24시간 후에 피하주사한다. 표 1. 2세 이상 소아에서의 권장용량 체중(kg) 용량 < 10 0.6mg(0.06ml) ≥ 10에서 <20 1.5mg(0.15ml) ≥ 20에서 <30 2.5mg(0.25ml) ≥ 30에서 <45 4.0mg(0.40ml) 2세 미만의 소아 환자에 있어 이 약의 안전성 및 유효성은 확립되어 있지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401533/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

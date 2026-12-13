@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405119",
- "history_fetched_at": "2026-09-08T08:47:56Z",
  "revisions": [
   {
    "revision_id": "201405119-7d8a03ce",
    "content_sha256": "7d8a03ce38755e51f76477e0614c40d5298c4f57bdcafd407c172c8f2d9eb83b",
    "ee_text": "감기, 코감기, 두통, 어깨결림, 근육통, 손과 어깨통증",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405119/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:56Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405119-efe6ae8b",
+   "content_sha256": "efe6ae8b47566e901c4b5998fa0c6fb8ed701ff4972b0a1a85e07939c9968b7f",
+   "text": "보통 성인 1회 1포(75mL)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405119/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:57Z",
+   "last_observed_at": "2026-12-13T05:25:57Z"
   }
  ]
 }

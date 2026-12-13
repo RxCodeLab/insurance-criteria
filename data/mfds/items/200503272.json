@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200503272",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200503272-bca3b34a",
    "content_sha256": "bca3b34a2e0da934d5cc526f9247dac679338d0fcf53fd67cb1ff5c8b01f6b71",
    "ee_text": "월경불순, 자궁허냉, 대하, 적탁(赤濁, 소변이 혼탁한 적색을 띠는 증상), 백탁(白濁, 소변이 혼탁한 백색을 띠는 증상), 월경시 요통, 복통, 두통, 어지러움, 손·발의 차가움, 소화불량, 혈액부족, 쇠약, 건망, 정충(怔忡, 심계항진), 빈뇨, 구역, 구토, 히스테리, 냉적, 혈적, 생리기능 장애",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503272/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503272-a1d2eb3d",
+   "content_sha256": "a1d2eb3ddd5e1f47b4b27faf71cd6128333e8604e5452298d183c3e8bb880106",
+   "text": "1-1, 2-1. 보통 성인 1회 1포(1회 용량)를 1일 2회 식전 또는 식간에 물 또는 따뜻한 물로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503272/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

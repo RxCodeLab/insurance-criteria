@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197000040",
- "history_fetched_at": "2026-12-06T13:53:29Z",
  "revisions": [
   {
    "revision_id": "197000040-59a309ed",
    "content_sha256": "59a309edc518c68427bb20c20474dfdfd06ecfd8715bb8995cc19a674951eb83",
    "ee_text": "○ 만성 간질환의 간기능 개선 ○ 간기능 장애에 의한 다음 증상의 개선 : 육체피로, 전신권태",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000040/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "59a309edc518c68427bb20c20474dfdfd06ecfd8715bb8995cc19a674951eb83",
-  "27"
+ "usage_revisions": [
+  {
+   "revision_id": "197000040-6408e145",
+   "content_sha256": "6408e1452e07c8ca0f21ed92caf2e77dc6c564ed59a96d20e714d26641f45fbe",
+   "text": "(캡슐제) 성인 : 1회 1캡슐, 1일 3회 복용한다. (정제) 성인 : 1회 1정, 1일 3회 복용한다. (겔제) 성인 : 1회 1포, 1일 3회 복용한다. (액제) 성인 : 1회 1병, 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000040/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

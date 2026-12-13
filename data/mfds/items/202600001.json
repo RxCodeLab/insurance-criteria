@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600001",
- "history_fetched_at": "2026-09-08T09:04:36Z",
  "revisions": [
   {
    "revision_id": "202600001-2c185cb5",
    "content_sha256": "2c185cb52431cac40712867a248958b18ed1917ade54b648b2691dc8f2cebce5",
    "ee_text": "다음 증상의 진통 소염 : 어깨 결림, 허리 통증, 타박상, 삠, 관절통, 근육통, 언 상처, 골절통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600001/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:36Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-01-02"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600001-fee89d32",
+   "content_sha256": "fee89d32ce185808513e6b93ae06a3e09118b866f3b182e2a93ba69385c81645",
+   "text": "1일 1 ~ 수매를 환부에 적당히 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600001/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

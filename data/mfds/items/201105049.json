@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:17Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201105049-eaa016b6",
+   "content_sha256": "eaa016b6220b095a8d662c284202056fd811b6bb2e951abf0e1da095d4286c1f",
+   "text": "- 성인 1) 말초동맥 순환장애, 어지러움, 이명 : 은행엽건조엑스로서 1회 40밀리그램 1일 3회 또는 1회 80밀리그램 1일 2회 경구투여한다. 2) 기질성 뇌기능장애 : 은행엽건조엑스로서 1회 40-80밀리그램 1일 3회 또는 1회 120밀리그램 1일 2회 경구투여한다. ㆍ 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105049/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901531",
- "history_fetched_at": "2026-09-08T08:54:30Z",
  "revisions": [
   {
    "revision_id": "201901531-9c8c9bc0",
    "content_sha256": "9c8c9bc08cdb3ae7f488fc61ca45a21e249d117bef76a6aa219137961214b5f1",
    "ee_text": "골관절증의 증상 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901531/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:30Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-03-13"
+   "last_observed_at": "2026-12-13T05:26:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201901531-8aaf5099",
+   "content_sha256": "8aaf50997d2fa65de541673b3effd3b118b038bb1fd887b53f5a867284f13acf",
+   "text": "성인 1일 2회 , 1회 1정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901531/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:32Z",
+   "last_observed_at": "2026-12-13T05:26:32Z"
   }
  ]
 }

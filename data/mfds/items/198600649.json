@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198600649",
- "history_fetched_at": "2026-12-07T18:52:21Z",
  "revisions": [
   {
    "revision_id": "198600649-2083ad8a",
    "content_sha256": "2083ad8a3563d89b487fb01c68cdc0061f64369f6a909f48385a91d884627c3f",
    "ee_text": "소화효소결핍 및 담즙분비부전으로 인한 다음의 증상 : 1. 부패 및 발효성 소화장애(가스제거) 2. 복부팽만감 3. 소화불량",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600649/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "2083ad8a3563d89b487fb01c68cdc0061f64369f6a909f48385a91d884627c3f",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198600649-26b6ac40",
+   "content_sha256": "26b6ac40c3fb1e2cb10d6bef70ccde77cf4a080ffddcfb2c112a92281a8cea66",
+   "text": "성인 1회 1-2정 1일 3회 식사시 또는 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600649/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

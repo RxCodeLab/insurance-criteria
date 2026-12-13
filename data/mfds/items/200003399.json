@@ -12,17 +12,26 @@
  "edi_code": "648600321,648600322,648600324",
  "atc_code": "D01AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200003399",
- "history_fetched_at": "2026-09-08T08:34:08Z",
  "revisions": [
   {
    "revision_id": "200003399-b242772f",
    "content_sha256": "b242772f9e4a4af75107950608da694c23947cec057586349b1089d90ad6b01a",
    "ee_text": "1. 피부사상균, 효모 곰팡이, 기타 진균에 의한 피부진균증 예: 백선, 어루러기, 피부칸디다증, 칸디다성 외음염 및 칸디다성 귀두염 2. 상기 진균류에 중복감염된 피부질환 3. 코리네박테륨에 의한 홍색음선",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003399/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:08Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200003399-df5daaab",
+   "content_sha256": "df5daaab7df2df54b005f928ca10c4edb10a713e4077a45f6c752c841323ddb0",
+   "text": "1일 2~3회 환부(질환부위)에 얇게 바르고 부드럽게 문지른다. 치료기간은 질환의 정도와 위치에 따라 다르다. 일반적으로 다음과 같다. 피부진균증 3~4 주 어루러기 1~3 주 홍색음선 2~4 주 칸디다성 외음염 및 칸디다성 귀두염 1~2 주 적응증에 따라 완전한 치료효과를 얻기 위해서 충분한 기간동안 규칙적으로 사용한다. 진균학적으로 완치되지 않은 경우, 치료기간에 따라 모든 증상이 사라진 뒤에도 일반적으로 약 2주간 치료를 계속한다. 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003399/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

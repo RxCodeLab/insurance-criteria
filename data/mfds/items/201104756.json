@@ -7,7 +7,7 @@
  "permit_date": "20110728",
  "cancel_date": "20261126",
  "status": "취하",
- "main_item_ingr": "[M262968]아바카비르황산염|[M086332]라미부딘",
+ "main_item_ingr": "[M086332]라미부딘|[M262968]아바카비르황산염",
  "main_item_ingr_eng": "Abacavir Sulfate/Lamivudine",
  "edi_code": "650002840",
  "atc_code": "J05AR02",
@@ -20,8 +20,19 @@
    "ee_text": "다른 항레트로바이러스제와 병용하여 HIV의 감염 치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201104756/EE",
    "first_observed_at": "2026-08-27T13:41:30Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
+   "last_observed_at": "2026-12-13T05:25:42Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201104756-c17d20f0",
+   "content_sha256": "c17d20f090aa5d69cad019f7a7bfb757d076fb12f832bf0cf22517d79f6ce6dc",
+   "text": "이 약은 HIV 감염 치료에 경험이 있는 의사에 의해 처방되어야 하며, 음식물의 섭취와 상관없이 투여 할 수 있다. 이 약은 고정용량정제이며 용량조절이 필요한 환자에게 처방되어서는 안 된다. 성분 중 하나의 용량 조절 또는 중단이 필요한 경우, 아바카비르 또는 라미부딘 개별 처방이 가능하며, 이런 경우 의사는 개별 제품 정보를 참조해야 한다. 1. 성인, 청소년 및 체중 25kg 이상의 소아 : 권장 용량은 1일 1회 1정이다. 2. 체중 25kg 미만의 소아 : 이 약은 감량이 불가능한 고정용량 정제이므로 25kg 미만의 소아에게 투여해서는 안 된다. 3. 신장애 환자 : 이 약은 필요한 용량 조절을 할 수 없기 때문에 크레아티닌 청소율이 30ml/min 미만인 환자에게는 권장되지 않는다. 4. 간장애 환자 : 아바카비르는 주로 간으로 대사된다. 중등증 또는 중증의 간장애가 있는 환자는 용량을 뒷받침할 만한 자료가 없기 때문에 투여를 피해야한다. 경증의 간장애 환자(Child-Pugh 점수 5-6)에게 아바카비르를 투여하는 경우, 가능한 경우 아바카비르 혈장 수치 모니터링을 포함하여, 주의 깊은 모니터링이 필요하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201104756/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

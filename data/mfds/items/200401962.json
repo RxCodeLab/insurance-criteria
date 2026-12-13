@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401962",
- "history_fetched_at": "2026-08-28T13:24:05Z",
  "revisions": [
   {
    "revision_id": "200401962-4116fe0a",
    "content_sha256": "4116fe0a2fa0eda8f1a5d1c4e7722120dc22a718b495e1c8920da6001d96a353",
    "ee_text": "식체(위체) 경향이 있는 다음 증상 : 식욕감퇴(식욕부진)",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401962/EE",
    "first_observed_at": "2026-08-28T13:24:05Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2020-04-10",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2009-04-30",
    "first_observed_at": "2026-08-28T13:24:05Z",
    "last_observed_at": "2026-08-28T13:24:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401962-3e69dc03",
+   "content_sha256": "3e69dc039dce41ad3b991eefa34c31025f0507a3ad8369f3547cf105784315f2",
+   "text": "보통 성인1회 1환을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401962/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

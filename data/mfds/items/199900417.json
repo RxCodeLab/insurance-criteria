@@ -12,17 +12,26 @@
  "edi_code": "646800580",
  "atc_code": "M01AB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900417",
- "history_fetched_at": "2026-09-08T08:32:32Z",
  "revisions": [
   {
    "revision_id": "199900417-d2c454ac",
    "content_sha256": "d2c454ac1759ac90e9a7680533ada71fc45217857fefe2df07e7302693c5805c",
    "ee_text": "* 400 mg 류마티스관절염, 골관절염",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900417/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:32Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199900417-18e0cacb",
+   "content_sha256": "18e0cacb8fbf058561ebb95dc7ae66a5d33f745e15a82b6dbd2e97e33f4d86a5",
+   "text": "에토돌락 서방정을 사용하기 전 서방정의 잠재적 유익성과 위험성과 다른 치료 방법을 주의 깊게 고려해야 한다. 이 약 초기 치료에 대한 반응을 관찰한 후 환자 개개인에 따라 용량·용법을 조절해야 한다. 성인 : 권장 시작용량은 에토돌락으로서 1회 400 ～ 800 mg을 1일 1회 경구투여한다. 환자 개개인의 상태에 따라 유효한 최소용량을 설정하여야 하며, 장기간 복용시 에토돌락으로서 1일 600 mg으로 충분할 수 있다. 이 약의 치료효과는 1주 또는 대부분 2주 이내에 나타난다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900417/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

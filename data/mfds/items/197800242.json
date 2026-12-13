@@ -13,6 +13,11 @@
  "atc_code": "A02AD05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197800242",
  "history_fetched_at": "2026-12-06T14:49:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f729218321505f4426a3304e640707f9fd8a3b8723ecdd95f503f47611c17171",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800242/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197800242-f7292183",
@@ -33,9 +38,15 @@
    "last_observed_at": "2026-08-28T13:23:38Z"
   }
  ],
- "history_revision": [
-  "f729218321505f4426a3304e640707f9fd8a3b8723ecdd95f503f47611c17171",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800242/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "197800242-02ed42ec",
+   "content_sha256": "02ed42ec2c1c0b6d6e2ff2dfd1a922eb89a87ef5d1118765723b241e6a78b4da",
+   "text": "성인 : 규산알루민산마그네슘으로서 1회 0.5-1g 1일 3-4회 공복시에 경구투여한다. 연령 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800242/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

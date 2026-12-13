@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200503032",
- "history_fetched_at": "2026-09-08T08:39:29Z",
  "revisions": [
   {
    "revision_id": "200503032-0747867b",
    "content_sha256": "0747867b0dc6df1e1a84615fada25aefd3386ec3c82fbe8af46fc82ae103189f",
    "ee_text": "양성 전립샘비대증에 따른 배뇨장애",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503032/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:29Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503032-00607934",
+   "content_sha256": "00607934a5d3754781eaecfc7adf96de4105aa0fcc53fbaae6e2881540426798",
+   "text": "성인 : 탐스로신염산염으로서 1일 1회 0.2 mg을 식후에 경구투여한다. 이 약을 통째로 삼켜야 하며 부수거나 씹으면 안된다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503032/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

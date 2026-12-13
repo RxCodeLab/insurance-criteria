@@ -12,17 +12,26 @@
  "edi_code": "671702021",
  "atc_code": "R05CA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200303268",
- "history_fetched_at": "2026-09-08T08:37:16Z",
  "revisions": [
   {
    "revision_id": "200303268-c97a48c0",
    "content_sha256": "c97a48c0b1c7324b9ac6ca660300774646bd7c09cf796a7bef9bd11c4ccda4b0",
    "ee_text": "만성 염증성 기관지 질환의 증상 개선, 기침을 동반한 호흡기의 급성 염증 완화",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200303268/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:16Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200303268-6c195c89",
+   "content_sha256": "6c195c89a17886902951aae62def242d25a730ff00a184a423e245e4a299c7e5",
+   "text": "성인 및 15세 이상 : 아이비엽70%에탄올유동엑스로서 1회 100 mg을 1일 3회 복용(사용)한다. 4～14세 : 이 약으로서 1회 100 mg을 1일 2회 복용(사용)한다. 2～3세 : 이 약으로서 1회 50 mg을 1일 3회 복용(사용)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200303268/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

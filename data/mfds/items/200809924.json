@@ -12,17 +12,26 @@
  "edi_code": "694000650",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200809924",
- "history_fetched_at": "2026-09-08T08:42:51Z",
  "revisions": [
   {
    "revision_id": "200809924-ed0853c8",
    "content_sha256": "ed0853c8fbe2ef39645ef749671ba5c755e538d2f396f05c4416ee88c1789a7e",
    "ee_text": "급ㆍ만성장염, 급ㆍ만성설사, 급성이질 각종 원인에 기인한 장내 이상발효",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200809924/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:51Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200809924-29fe6c87",
+   "content_sha256": "29fe6c87ae76eadaea8132fc076340d53b53050f8793b28cec61b71bb3625ee9",
+   "text": "(성인) 1회 2캅셀 1일 3회 복용 (첫회에는 4캅셀 복용) (어린이) 1회 1캅셀 1일 3회 복용 유아의 경우 캅셀 내용물을 소량의 물이나 우유에 타서 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200809924/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

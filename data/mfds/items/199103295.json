@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199103295",
- "history_fetched_at": "2026-12-11T08:31:17Z",
  "revisions": [
   {
    "revision_id": "199103295-78dd308e",
    "content_sha256": "78dd308e0cabff9495a553cd7e6646318532bf70f886bda2821e2f6252f7b915",
    "ee_text": "기침, 가래, 천식",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199103295/EE",
    "first_observed_at": "2026-08-28T13:23:44Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "78dd308e0cabff9495a553cd7e6646318532bf70f886bda2821e2f6252f7b915",
-  "27"
+ "usage_revisions": [
+  {
+   "revision_id": "199103295-83588405",
+   "content_sha256": "83588405f0b6752e382c2d50aa0797ff900b8d215772937f16c4396505f65fae",
+   "text": "성인 1회 8㎖ 소아 1회 11세 이상 - 15세 미만 5㎖ 8세 이상 - 11세 미만 4㎖ 3세 이상 - 8세 미만 2㎖ 2세 이상 - 3세 미만 1.5㎖ 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다. 1일 3회 복용한다. 1일 6회까지 복용할 수 있고 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199103295/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

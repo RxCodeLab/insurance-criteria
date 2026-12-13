@@ -7,22 +7,31 @@
  "permit_date": "20140710",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M259864]유메클리디늄브롬화물(미분화)|[M259813]빌란테롤트리페나테이트(미분화)",
+ "main_item_ingr": "[M259813]빌란테롤트리페나테이트(미분화)|[M259864]유메클리디늄브롬화물(미분화)",
  "main_item_ingr_eng": "Umeclidinium Bromide Micronized/Vilanterol Trifenatate Micronized",
  "edi_code": "650002960",
  "atc_code": "R03AL03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403055",
- "history_fetched_at": "2026-09-08T08:47:17Z",
  "revisions": [
   {
    "revision_id": "201403055-e7d4941a",
    "content_sha256": "e7d4941ab1ac964fbda2d8f2f8f4e997978650fc56c41251f4accffe792eeac1",
    "ee_text": "기관지확장제로서 성인의 만성폐쇄성폐질환의 증상 완화를 위한 유지요법제",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403055/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:17Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403055-80b6f2be",
+   "content_sha256": "80b6f2be629347ef60f815a232fc9bf9774d0ab30d46b388b33a6d853fbf7490",
+   "text": "이 약은 1일 1회, 매일 같은 시간에 경구로 흡입한다. 1일 1회를 초과하여 투여해서는 안된다. 1. 성인 유메클리디늄 62.5㎍ 및 빌란테롤 25㎍ 1일 1회 흡입한다. 2. 고령자(65세 초과) 고령자 환자에게 투여시 용량 조절이 필요하지 않다. 3. 신장애 환자 신장애 환자에게 투여시 용량 조절이 필요하지 않다. 4. 간장애 환자 경증 또는 중등증 간장애 환자에게 투여시 용량 조절이 필요하지 않다. 중증의 간장애 환자에 대한 안전성유효성은 확립되지 않았다. 5. 소아 소아(18세 미만)의 만성폐쇄성폐질환 환자에 대한 이 약의 적절한 사용경험은 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403055/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

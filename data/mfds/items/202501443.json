@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501443",
- "history_fetched_at": "2026-09-06T21:47:56Z",
  "revisions": [
   {
    "revision_id": "202501443-37d7a0e9",
    "content_sha256": "37d7a0e9a2b07ecc743351861fd00ba89a617cd4a9161b18068ab3dbf27f7e8f",
    "ee_text": "이명(귀울림), 두통, 기억력감퇴, 집중력장애, 우울감, 어지러움 등의 치매성증상을 수반하는 기질성 뇌기능장애의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501443/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:56Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-06-12"
+   "last_observed_at": "2026-12-13T05:27:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501443-6770869c",
+   "content_sha256": "6770869c64e6ee9bc67885c8f79af0c1e970e854c1ce015ab3f75639406644a1",
+   "text": "(성인) 기질성 뇌기능장애 : 은행엽건조엑스로서 1회 120mg(1캡슐) 1일 2회 경구투여한다.(복용한다) 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501443/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:40Z",
+   "last_observed_at": "2026-12-13T05:27:40Z"
   }
  ]
 }

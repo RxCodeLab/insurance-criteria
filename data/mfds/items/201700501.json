@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:23Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201700501-3b987036",
+   "content_sha256": "3b987036568817d108d720a2f42cf2643a20ade386ee63d69bcc5a6905019b65",
+   "text": "- 만 15세 이상 및 성인: 1일 3회, 1회 2캡슐 식후30분에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700501/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
+  }
  ]
 }

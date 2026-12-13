@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507747",
- "history_fetched_at": "2026-09-08T08:49:52Z",
  "revisions": [
   {
    "revision_id": "201507747-1cdb72fb",
    "content_sha256": "1cdb72fbb9ea1f0fee692c9a677ad81a7ed80d608354c99363590ff176deda5a",
    "ee_text": "·변비 ·변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507747/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:52Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507747-da82b405",
+   "content_sha256": "da82b4052c729e83ffdf12b2ddf2afcd12226b795f4417aafe9864c562ae573b",
+   "text": "- 1일 1회 취침 전 - 4일 이상 변통(배변)이 없을 시 - 15세 이상 : 200∼400mg(1/2∼1정), 5∼14세 : 100∼200mg(1/4∼1/2정)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507747/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

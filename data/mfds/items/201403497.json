@@ -7,22 +7,31 @@
  "permit_date": "20140730",
  "cancel_date": "20240730",
  "status": "유효기간만료",
- "main_item_ingr": "[M222995]리보플라빈부티레이트|[M040679]판토텐산칼슘|[M204304]피리독신염산염|[M040064]니코틴산아미드|[M051415]푸르설티아민|[M256191]콘드로이틴설페이트나트륨|[M208932]γ-오리자놀",
+ "main_item_ingr": "[M208932]γ-오리자놀|[M222995]리보플라빈부티레이트|[M040679]판토텐산칼슘|[M204304]피리독신염산염|[M040064]니코틴산아미드|[M051415]푸르설티아민|[M256191]콘드로이틴설페이트나트륨",
  "main_item_ingr_eng": "Calcium Pantothenate/Fursultiamine/Gamma-Oryzanol/Nicotinamide/Pyridoxine Hydrochloride/Riboflavin Butyrate/Sodium Chondroitin Sulfate",
  "edi_code": "",
  "atc_code": "A11EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403497",
- "history_fetched_at": "2026-09-08T08:47:24Z",
  "revisions": [
   {
    "revision_id": "201403497-70ba2e47",
    "content_sha256": "70ba2e476d37a1f7402a3a2a36e8c0c4e31d221e75b8412a2f476e8323e29858",
    "ee_text": "1.다음 경우의 비타민(B₁,B₂,B₆)의 보급 육체피로, 임신수유기, 병증병후의 체력저하시 2.다음 증상의 완화 신경통, 근육통, 관절통(요통,견통)각기, 눈의 피로",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403497/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:24Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403497-05abd8b6",
+   "content_sha256": "05abd8b6900db4ca8a187ec4d1bd102a3c4e1857f256b50e7f3f16b3a5812f1f",
+   "text": "만 8세 이상 어린이 및 성인 : 1일 1회 1정",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403497/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

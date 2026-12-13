@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002379",
- "history_fetched_at": "2026-09-08T08:58:19Z",
  "revisions": [
   {
    "revision_id": "202002379-1b75bb8f",
    "content_sha256": "1b75bb8fa04b6ec364b8d93df77a2ab5eb86bf4c361abfce4d67611f34809762",
    "ee_text": "단순포진 바이러스 감염증(입술포진)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002379/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:19Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-05"
+   "last_observed_at": "2026-12-13T05:26:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002379-01fe3ab5",
+   "content_sha256": "01fe3ab5b8874f96d35e1698d9739835bb0ce2c30d34feaf999eb517bfb6325b",
+   "text": "1. 성인(16세 이상) 1) 이 약은 취침 시간을 제외하고 약 2시간 간격으로 환부에 바른다. 2) 치료는 4일간 계속하여야 하며 감염 후 증상이 나타나는 즉시 치료를 시작하는 것이 바람직하다. 2. 소아(16세 미만) 소아에 대한 안전성 및 유효성이 확립되어 있지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002379/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:53Z",
+   "last_observed_at": "2026-12-13T05:26:53Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20201013",
  "cancel_date": "20251013",
  "status": "유효기간만료",
- "main_item_ingr": "[M114278]티니벨리센나열매 가루|[M050687]비사코딜",
+ "main_item_ingr": "[M050687]비사코딜|[M114278]티니벨리센나열매 가루",
  "main_item_ingr_eng": "Bisacodyl/Tinnevelly Senna Fruit Powder",
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202006971",
- "history_fetched_at": "2026-09-08T08:59:30Z",
  "revisions": [
   {
    "revision_id": "202006971-e65974a1",
    "content_sha256": "e65974a155acd38902ff0cf9bfc50a51360618cecd3eafbb105231f7c52d01fa",
    "ee_text": "· 변비 · 변비에 다른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006971/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:30Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-13"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202006971-7a2a5b85",
+   "content_sha256": "7a2a5b85134b39a42b06c7b8a20d3b0e85cb98dd582a48a4c5322230669cac11",
+   "text": "성인(만 15세 이상) : 1회 1-2정, 1일 1회 취침시에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006971/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

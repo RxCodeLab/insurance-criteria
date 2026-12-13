@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D02AE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202100993",
- "history_fetched_at": "2026-08-28T13:25:23Z",
  "revisions": [
   {
    "revision_id": "202100993-47bbbccc",
    "content_sha256": "47bbbccc1b8fc3795a13f254ff4f012049e3f9ed3e836755055a1095656b94a2",
    "ee_text": "비늘 및 과다 각화 피부질환(예: 비늘증, 각질화된 습진 및 건선) 손발의 과다 각화증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100993/EE",
    "first_observed_at": "2026-08-28T13:25:23Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-02-01",
+   "last_observed_at": "2026-12-13T05:27:05Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202100993-f70b941c",
+   "content_sha256": "f70b941cc386b9f49ffd9d2548eff92d0c005e2194d7fe9396ccfdbbfa7d9457",
+   "text": "성인: 1일 1-2회 환부를 씻은 다음 이 약을 바른 후 충분히 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100993/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
   }
  ]
 }

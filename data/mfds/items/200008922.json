@@ -12,17 +12,26 @@
  "edi_code": "656900482",
  "atc_code": "V09XA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008922",
- "history_fetched_at": "2026-09-08T08:34:35Z",
  "revisions": [
   {
    "revision_id": "200008922-81a0436f",
    "content_sha256": "81a0436f43d184fc26d5bcd33fb3260c0fd166ca6f5a0de23fd22e5393beaea8",
    "ee_text": "가. 부신 신티그램에 의한 부신 질환 부위의 위치 진단",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008922/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:35Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008922-9a025047",
+   "content_sha256": "9a0250478f0aaaa22962a71f672931b326253611b3e795d5b0ebf444e4856f46",
+   "text": "생리식염주사액 또는 주사용수를 가해 2배 이상으로 희석하고, 그것의 약 18.5 MBq(0.5 mCi)을 피검자에게 30초 이상에 걸쳐 천천히 정맥주사하고, 정맥주사 7일째이후부터 probe형 신틸레이션 검출기 스캐너 또는 신티카메라를 이용하여 검출기를 체외쪽에서 부신부위를 향하게 하고 주사(走査) 또는 촬영함으로써 부신신티그램을 얻는다. 연령, 체중에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008922/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

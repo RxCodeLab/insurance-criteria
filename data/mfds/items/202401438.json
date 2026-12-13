@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401438",
- "history_fetched_at": "2026-08-28T13:25:36Z",
  "revisions": [
   {
    "revision_id": "202401438-d58f81ff",
    "content_sha256": "d58f81ffb75dcc56dc456791a7bf1870712c0726e4d338d7b707856af8c087ee",
    "ee_text": "1) 주효능효과: 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 건염(힘줄염), 급성통풍, 월경곤란증 2) 다음 질환에도 사용할 수 있습니다.: 활액낭염, 골격근장애(염좌(삠), 좌상(타박상), 외상(상처), 요천통(허리통증)), 수술후 동통(통증), 편두통, 발치후 동통(통증)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401438/EE",
    "first_observed_at": "2026-08-28T13:25:36Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-13",
+   "last_observed_at": "2026-12-13T05:27:35Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401438-c143b69a",
+   "content_sha256": "c143b69ac69221597f9a04f44d00915dede59ba12b93fe7a104c4110ab73b2a7",
+   "text": "1.류마티양 관절염, 골관절염, 강직성 척추염 성인: 나프록센으로서 1회 250~500mg(1캡슐~2캡슐) 1일 2회(12시간마다) 경구투여한다.(복용한다.) 2. 급성통풍 성인: 나프록센으로서 초회량으로 750mg(3캡슐)을 경구투여하고(복용하고) 발작이 소실될 때까지 8시간 간격으로 250mg(1캡슐)을 경구투여한다.(복용한다.) 3. 골격근장애, 수술후 동통(통증), 발치후 동통(통증), 월경곤란증, 건염(힘줄염), 활액(윤활)낭염 성인: 나프록센으로서 초회량으로 500mg(2캡슐)을 경구투여한(복용한) 후 6~8시간 간격으로 250mg(1캡슐)씩 투여한다. 1일 총용량이 1,250mg(5캡슐)을 초과하지 않도록 한다. 4. 편두통 성인: 나프록센으로서 초회량으로 750mg(3캡슐)을 경구투여한다.(복용한다.) 필요하면 1일 250~500mg(1캡슐~2캡슐)을 더 투여할 수 있으며 초회량의 투여 30분 후에 투여한다. 1일 총용량이 1,250mg(5캡슐)을 초과하지 않도록 한다. 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401438/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

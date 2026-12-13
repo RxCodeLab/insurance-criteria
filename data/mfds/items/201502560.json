@@ -12,17 +12,26 @@
  "edi_code": "648902910",
  "atc_code": "N07XX08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502560",
- "history_fetched_at": "2026-09-06T21:45:24Z",
  "revisions": [
   {
    "revision_id": "201502560-53da4481",
    "content_sha256": "53da4481c917053235d491eb616010e47a28311fe026684cdb6d0e3ddfb913f8",
    "ee_text": "트랜스티레틴 가족성 아밀로이드성 다발신경병증(이 약은 1단계 증후성 다발신경병증 성인 환자에서 말초신경 손상을 지연시킨다.)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502560/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:24Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502560-0ddc1365",
+   "content_sha256": "0ddc136582c02aa0116199015f5616d63a2cc546352df09494249c415a6b3189",
+   "text": "이 약은 권장용량으로 1일 1회, 1회 20mg 경구투여한다. 이 약은 경구 투여제제로 연질 캡슐을 으깨거나 자르지 않고 통째로 삼킨다. 이 약은 식사와 관계없이 복용할 수 있다. 이 약 복용 후 바로 구토를 하였을 때에는 구토물로부터 이 약을 확인한다. 이 약이 구토물로부터 확인되면 가능한 한 이 약을 추가로 복용하고, 확인된 캡슐이 없는 경우에는 추가 투여하지 않고 평소와 같이 다음 날 이 약의 투여를 재개한다. 1. 투여시 고려사항 1) 트랜스티레틴 아밀로이드성 다발신경병증 환자의 관리에 대한 지식이 충분한 의사가 치료를 시작하고, 이러한 의사의 감독하에 치료가 유지되어야 한다. 2) 이 약은 트랜스티레틴 가족성 아밀로이드성 다발신경병증 환자의 표준치료법(대증요법 포함)에 추가하며, 의사는 환자를 모니터링하고 표준치료의 일부로서 간이식을 포함한 다른 치료의 필요성에 대하여 평가를 계속하여야 한다. 3) 장기이식에 이 약 사용에 관한 자료가 없으므로, 장기이식을 받은 환자에서 이 약의 투여는 중단되어야 한다. 2. 간장애 환자 1) 경증-중등도의 간장애 환자에서 용량조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502560/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:01Z",
+   "last_observed_at": "2026-12-13T05:26:01Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "670103800",
  "atc_code": "R05CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502813",
- "history_fetched_at": "2026-08-28T13:24:43Z",
  "revisions": [
   {
    "revision_id": "201502813-e8326bd4",
    "content_sha256": "e8326bd480118d38e0dd4279151ad7a5f9fbf1f000c973ba0eb63bcde54dcad0",
    "ee_text": "다음 질환에서의 객담배출곤란 : 기관지염, 기관지천식, 후두염, 부비동염, 낭성섬유증",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502813/EE",
    "first_observed_at": "2026-08-28T13:24:43Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:01Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502813-b8878e53",
+   "content_sha256": "b8878e53ae8ee7397df7afd7bca3564b085a00e0b632fb6b7b46b85e84b0111f",
+   "text": "아세틸시스테인으로서 다음 용량을 식전에 소량의 물과 함께 복용한다. 1. 급성질환 : 12세 이상 소아 및 성인은 1일 1회 600 mg을 복용한다. 2. 낭성섬유증 : 6세 이상 소아는 1일 1회 600 mg을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502813/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:01Z",
+   "last_observed_at": "2026-12-13T05:26:01Z"
   }
  ]
 }

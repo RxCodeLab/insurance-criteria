@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AB20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200402939",
- "history_fetched_at": "2026-08-28T13:24:05Z",
  "revisions": [
   {
    "revision_id": "200402939-edea8414",
    "content_sha256": "edea8414889b743f8a1a543d0092dccbda946bf96bac60762edf22a0e4502d7e",
    "ee_text": "변비, 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402939/EE",
    "first_observed_at": "2026-08-28T13:24:05Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200402939-f577375d",
+   "content_sha256": "f577375da0785ebcdb8b5ab509da729a8e66f61b032b6c877030532b905ca8ce",
+   "text": "만 15 세 이상 및 성인 : 1 회 1 정, 1 일 3 회 식전(식간(식사 때와 식사 때 사이) 또는 식후)에 복용한다. 만 11 세 이상 ~ 만 15 세 미만 : 1 회 1 정 , 1 일 2 회 식전(식간(식사 때와 식사때 사이) 또는 식후)에 복용한다. 복용간격은 4 시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임) 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402939/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

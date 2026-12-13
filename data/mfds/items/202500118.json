@@ -12,17 +12,26 @@
  "edi_code": "664602830",
  "atc_code": "C03BA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500118",
- "history_fetched_at": "2026-08-27T12:26:40Z",
  "revisions": [
   {
    "revision_id": "202500118-2a126bef",
    "content_sha256": "2a126bef191e6275301148ec1d3767e5c4a2a515f06f351d81875b0f7d5fe23d",
    "ee_text": "1. 본태고혈압, 신장성고혈압, 수축기고혈압 2. 경증 ～ 중등도 만성 안정심부전(NYHA functional class II or III) 3. 부종(간경변, 신질환)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500118/EE",
    "first_observed_at": "2026-08-27T12:26:40Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-01-15",
+   "last_observed_at": "2026-12-13T05:27:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500118-6981ecc6",
+   "content_sha256": "6981ecc6df29eeccb9b3ea4b947282c75b8291cab473a7d9c1b43af7089aeaea",
+   "text": "이 약의 용량은 개개 환자에 대한 최소유효량을 측정하여 설정되어야 하며, 이는 고령 환자에 있어 특히 중요하다. 이 약은 경구로 투여하며 아침에 한 번 투여하는 것이 권장된다. ○ 성인 : 1. 고혈압 : 초기 권장량은 1일 25 mg이다. 대부분의 환자에서 25 mg 용량으로 최대효과를 얻을 수 있으나 이 용량으로도 충분하지 않다고 판단되면 1일 50 mg까지 증량 가능하다. 추가로 혈압을 낮출 필요가 있는 경우에는 다른 치료요법과 병행할 수 있다. 2. 만성 안정심부전 : 초기 권장량은 1일 25 ～ 50 mg이다. 중증인 경우 1일 100 ～ 200 mg으로 증량 가능하다. 통상적인 유지용량은 최소유효량을, 예를 들어, 1일 25 ～ 50 mg을 매일 또는 격일로 투여한다. 만족할 만한 치료효과를 얻지 못 할 경우에는 디기탈리스 또는/및 ACE억제제를 병용할 수 있다. 3. 부종 : 측정에 의해 확인된 최소유효량을 제한된 기간 동안만 투여한다. 1일 50 mg을 초과하지 않는다. ○ 소아 : 최소유효량을 투여한다. 예를 들어, 초기용량은 0.5 ～ 1 mg/kg/48 hr으로 하며, 최대용량은 1.7 mg/kg/48 hr으로 한다. ○ 고령자 및 신장애 환자 : 경증 신부전 환자와 고령 환자에게는 최소유효량을 사용한다. 건강한 성인에 비하여 고령 환자에 있어서 이 약의 흡수는 동등하나 제거속도가 느리므로 권장량은 감소되어야 한다. 고령 환자에게 이 약을 투여시에는 세심한 관찰이 요구된다. 이 약과 티아지드계 이뇨제들은 크레아티닌청소율이 30 mL/min이하이면 이뇨작용을 상실한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500118/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:37Z",
+   "last_observed_at": "2026-12-13T05:27:37Z"
   }
  ]
 }

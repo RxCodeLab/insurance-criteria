@@ -13,6 +13,10 @@
  "atc_code": "N03AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199403283",
  "history_fetched_at": "2026-12-04T21:04:51Z",
+ "history_revision": [
+  "198b4747c3022be3ffbd1ca51f55ac5d8bdb134a030e0bf2d49e0cf3ab546e73",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403283/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199403283-198b4747",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:29:22Z"
   }
  ],
- "history_revision": [
-  "198b4747c3022be3ffbd1ca51f55ac5d8bdb134a030e0bf2d49e0cf3ab546e73",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403283/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199403283-2b352896",
+   "content_sha256": "2b3528967d524022e0ce2cadb329e9a723b3aba91eaa5f3cbcb175708f27f1ca",
+   "text": "(경구 : 정제) ○ 성인 1. 불면 : 페노바르비탈로서 1일 30-200㎎을 취침전에 경구투여한다. 2. 진정·간질 : 이 약으로서 30-200㎎을 1-4회 분할투여한다. ○ 소아 간질 : 이 약으로서 체중 ㎏당 3-6㎎을 투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) ○ 성인 1. 진정·간질 : 페노바르비탈나트륨으로서 1일 50-200㎎을 1-2회 피하 또는 근육주사한다. 2. 간질중첩상태 : 이 약으로서 200-600㎎을 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403283/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

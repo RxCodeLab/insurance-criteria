@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603724",
+ "item_name": "락비알더블캡슐(락토바실루스카제이변종람노수스의동결건조배양물)",
+ "entp_name": "(주)씨엠지제약",
+ "permit_date": "20261207",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M113500]락토바실루스카제이변종람노수스균동결건조배양물",
+ "main_item_ingr_eng": "Lactobacillus Casei Var.Rhamnosus Lyophilizate",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603724",
+ "revisions": [
+  {
+   "revision_id": "202603724-879ef2cc",
+   "content_sha256": "879ef2cc933d457d78c755c17372dbca3a0c4385cf3af47d761a6de5be6dc890",
+   "ee_text": "장내균총의 정상화에 의한 정장 및 설사증상의 개선",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603724/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603724-7a5b8bce",
+   "content_sha256": "7a5b8bce922bcd7e9a40efef668aac006bb0ecda7a5a1cf9413ae1e5a68501f3",
+   "text": "성인 1일 1-4캡슐을 개봉하지 않고 물과 함께 삼킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603724/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

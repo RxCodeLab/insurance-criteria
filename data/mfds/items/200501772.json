@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501772",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200501772-e400bf5b",
    "content_sha256": "e400bf5be6e8026a45980a6d3604b0e576d3733bfd5a7f7a0eb169a02e3de9b1",
    "ee_text": "빈뇨, 배뇨통, 잔뇨감",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501772/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501772-9fea96a6",
+   "content_sha256": "9fea96a6515828d15e35d92d7bea925356116adae349fba511f4f17a75c6f46c",
+   "text": "보통 성인 1회(5.0그램)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501772/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

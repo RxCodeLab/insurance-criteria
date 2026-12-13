@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05CB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401853",
- "history_fetched_at": "2026-09-08T08:37:55Z",
  "revisions": [
   {
    "revision_id": "200401853-edf14f01",
    "content_sha256": "edf14f01caf6deb32094709a48c5afedddd0d18c84b66243783c77f1f8bfc905",
    "ee_text": "다음 질환에 사용할 수 있다. 다음 질환에서의 객담배출곤란 : 급,만성기관지염, 부비강염",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401853/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:55Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401853-bbd662f4",
+   "content_sha256": "bbd662f474e5c5a0b0927c19f488f3f3eb4f0cd398de10c482d48656ae8d077c",
+   "text": "초기용량으로 1일 3-4회, 300mg씩 복용. 유지용량으로 1일 2회, 300mg씩 복용.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401853/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

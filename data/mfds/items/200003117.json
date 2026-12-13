@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G02BB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200003117",
- "history_fetched_at": "2026-09-08T08:34:07Z",
  "revisions": [
   {
    "revision_id": "200003117-3ce3ac5f",
    "content_sha256": "3ce3ac5f80b0228deb555aefefaf2e7ddaca7d1c1ba78cd2d1d13a611f474189",
    "ee_text": "피임",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003117/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:07Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200003117-92623441",
+   "content_sha256": "926234415ba49a9969905b0109ddae879996848f3e9263cbeb96b43e1d8c3f9b",
+   "text": "성교 10분 ~ 1시간 전에 질 깊숙이 좌약 1개를 삽입한다. 이 약 삽입 후 1시간내에 성교를 하지 못하거나 성교를 반복할 때에는 다시 1개를 삽입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003117/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

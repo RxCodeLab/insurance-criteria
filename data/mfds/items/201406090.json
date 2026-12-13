@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201406090",
- "history_fetched_at": "2026-09-08T08:48:11Z",
  "revisions": [
   {
    "revision_id": "201406090-be17fc32",
    "content_sha256": "be17fc32642dea5c72b1ecf72a4d08eabf07278af8971d75b71b0c1ee61d57e4",
    "ee_text": "생후 6개월 이상의 소아, 청소년, 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스들에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201406090/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:11Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2018-04-27"
+   "last_observed_at": "2026-12-13T05:25:58Z"
   },
   {
    "revision_id": "201406090-79a3b8b1",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:48:11Z",
    "last_observed_at": "2026-09-08T08:48:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201406090-4a729882",
+   "content_sha256": "4a729882e32cd20afba5dc4ef09b0fe0fbae7e50b3972dec1ba71f0e126c4024",
+   "text": "생후 6개월 이상의 소아, 청소년, 성인에게 1회 0.5mL를 근육주사하고, 같은 용량으로 매년 1회 접종한다. (근육량에 따라) 삼각근 또는 대퇴부 전외측에 투여하는 것이 권장된다. 단, 이전에 인플루엔자 백신을 접종하지 않은 만9세 미만의 소아의 경우에는 4주 이상의 간격을 두고 2회 접종한다. 생후 6개월 미만의 소아에서 이 백신의 안전성 및 유효성은 확립되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201406090/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

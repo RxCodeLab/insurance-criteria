@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400723",
- "history_fetched_at": "2026-12-06T21:18:27Z",
  "revisions": [
   {
    "revision_id": "198400723-4ba1da07",
    "content_sha256": "4ba1da0793788c34527f06bc3f71ae9b646edcb61d4740c59710efdf55f91001",
    "ee_text": "마르고, 안색이 나쁘고, 식욕이 없고, 설사가 계속되는 경향이 있는 사람의 다음 증상 : 식욕감퇴(식욕부진), 만성 설사, 병후의 체력저하, 피로권태",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400723/EE",
    "first_observed_at": "2026-08-28T13:23:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4ba1da0793788c34527f06bc3f71ae9b646edcb61d4740c59710efdf55f91001",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "198400723-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400723/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

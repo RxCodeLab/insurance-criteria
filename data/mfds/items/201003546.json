@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201003546",
- "history_fetched_at": "2026-09-08T08:44:03Z",
  "revisions": [
   {
    "revision_id": "201003546-a0d101ee",
    "content_sha256": "a0d101ee56e2258d92c9b32198de4acb52b48c2d02ad9182571af03f745700f2",
    "ee_text": "다음 질환에 사용할 수 있다. : 골관절염(퇴행성 관절질환)",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003546/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:03Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201003546-90f89eaa",
+   "content_sha256": "90f89eaae57251f526c818335310acc0904d0d965944b193fa3d2a4f71f27044",
+   "text": "성인 : 글루코사민황산염으로서 1회 500밀리그램 1일 3회 식전에 6주간 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003546/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

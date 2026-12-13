@@ -12,17 +12,26 @@
  "edi_code": "643900052",
  "atc_code": "S01GX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199604593",
- "history_fetched_at": "2026-09-08T08:30:30Z",
  "revisions": [
   {
    "revision_id": "199604593-a7d7d873",
    "content_sha256": "a7d7d873c125fb6c9c4b2dbe5274478a3715fefd1944931f9589e76176cd3689",
    "ee_text": "알레르기성 결막염 및 안검결막염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604593/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:30Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199604593-a7f050af",
+   "content_sha256": "a7f050af7219398ad5131bd2475d5efccd0283031936154366e882b8d0d4ff84",
+   "text": "1회 1방울 1일 2-6회 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604593/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198901475",
- "history_fetched_at": "2026-12-08T23:46:05Z",
  "revisions": [
   {
    "revision_id": "198901475-997e123b",
    "content_sha256": "997e123baf2a3ab4825ecb6fc9df4e368ca92bbb0e013b89861893c1abb645a3",
    "ee_text": "목이 건조하고 가래가 잘 나오지 않고 심하게 기침하는 증상",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901475/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "997e123baf2a3ab4825ecb6fc9df4e368ca92bbb0e013b89861893c1abb645a3",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "198901475-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901475/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

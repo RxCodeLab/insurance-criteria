@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:30:00Z",
    "last_observed_at": "2026-08-27T12:30:00Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604594-049226aa",
+   "content_sha256": "049226aa8af3e8178c8a21bc1c6b8a10c6e57ed9295488b858b537ab7ce8a03e",
+   "text": "1 일 1∼수매를 환부(질환 부위)에 적당히 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604594/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
+  }
  ]
 }

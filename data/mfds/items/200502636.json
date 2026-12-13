@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C08CA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502636",
- "history_fetched_at": "2026-09-08T08:39:22Z",
  "revisions": [
   {
    "revision_id": "200502636-ba95b825",
    "content_sha256": "ba95b82578042e9f1c3444fda44427a520be97e420eea9cefe2ee394c7a93bc6",
    "ee_text": "본태고혈압",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502636/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:22Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502636-5358e472",
+   "content_sha256": "5358e4720db861ffb0558e987f3fbdf83917fb06ed721ca4a480f09c467b6fb2",
+   "text": "성인 : 니솔디핀으로서 권장 초기용량 1일 1회 10 mg으로 경구투여하며 필요시 최대 1일 1회 40 mg까지 증량이 가능하다. ○ 신장애 환자 : 니솔디핀은 단백질과 결합률이 높고(> 99 %) 투석에 의해 제거되지 않으므로 투석환자에 대해서는 용량 조절이 필요치 않다. ○ 고령자 : 니솔디핀의 혈장농도가 증가할 수 있으므로 초기용량 1일 1회 10 mg으로 시작하여야 한다. ○ 이 약 경구투여 시 소량의 물과 함께 복용하며 자몽쥬스와 함께 복용해서는 안 된다. 또한 이 약을 그대로 삼켜야 하며, 분할하거나 씹거나 부수어서 복용하지 말아야 한다. 이 약과 음식과의 상호작용(최고혈중농도 상승, 혈중농도-시간곡선에서의 면적감소)이 관찰되었으므로 이 약은 공복상태로 약 24시간 간격으로 복용하되 매일 같은 시기 특히 아침식사 전에 복용하는 것이 좋다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502636/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

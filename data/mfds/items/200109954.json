@@ -12,17 +12,26 @@
  "edi_code": "649800051",
  "atc_code": "N02AF02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200109954",
- "history_fetched_at": "2026-09-08T08:35:57Z",
  "revisions": [
   {
    "revision_id": "200109954-3bd494c5",
    "content_sha256": "3bd494c562ccd8529d7db4370f31d1f9c5d9bc13e11baebc540600d08d497654",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 중등도 및 심한 동통, 마취보조제로서 수술전후 및 분만시 동통",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109954/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200109954-ba5d46c1",
+   "content_sha256": "ba5d46c143fac7edc2bf9fbd416a297da8300075bc71cbb0a27b3f3b1a994960",
+   "text": "성인 : 염산날부핀으로서 1회 체중 70kg당 10mg을 피하, 근육, 정맥주사한다. 필요할 경우 3-6시간마다 반복 투여한다. 1회 최대 투여량은 20mg이고 1일 최대 투여량은 160mg이다. 마취보조제로서 사용할 경우에는 유도용량으로 체중 kg당 0.3-3.0mg을 10-15분간 정맥내 주입하고 유지용량으로 체중 kg당 0.25-0.5mg을 필요 시 1회 정맥주사한다. 연령, 증상, 다른약물과의 상호작용에 따라 적절히 증감한다. 마약 의존성이 있는 환자, 만성적으로 마약을 복용한 환자는 염산날부핀 투여로 인하여 금단증상이 나타난다. 마약 금단증상이 심하게 나타나면 동통의 완화가 일어날 때까지 적은 양의 몰핀을 천천히 정맥주사함으로써 조절될 수 있다. 투여 전에 복용한 진통제가 몰핀, 메페리딘, 코데인 등 기타 유사한 작용지속시간을 가진 마약이라면 그 환자에게 염산날부핀예상용량의 1/4을 투여하여 금단증상(복부경련, 구역, 구토, 유루, 비루, 불안, 운동불안, 체온상승, 기모현상)이 일어나는지를 관찰한다. 심한 증상이 나타나지 않으면, 염산날부핀으로 원하는 진통 효과가 나타날 때까지 적당한 간격으로 점차적으로 증량하여 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109954/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

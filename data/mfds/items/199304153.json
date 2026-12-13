@@ -12,7 +12,6 @@
  "edi_code": "658900240",
  "atc_code": "B02BC07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304153",
- "history_fetched_at": "2026-09-08T08:28:57Z",
  "revisions": [
   {
    "revision_id": "199304153-effa73c2",
@@ -21,8 +20,26 @@
    "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:57Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304153/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304153-598e34dd",
+   "content_sha256": "598e34ddddfaa1e604967b596206ac27f89c96622a7364e5fb82cb4148b95d8e",
+   "text": "상처의 출혈 정도에 따라 알맞은 용량을 사용하여 부위에 직접 바른다. 심한 출혈일 경우에는 두껍게 바른다. 사용전 마른 스폰지로 상처 부위를 가볍게 두드린다. 이는 출혈의 정도를 알기 위함이며, 사용시 건조되고 부드러운 FORCEP을 사용함이 효과적이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304153/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:32:43Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "effa73c2612ea0c9d685ab701fe1d72faa191227dec594e1529b6985f6acceaa",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304153/EE"
  ]
 }

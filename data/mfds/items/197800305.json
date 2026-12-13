@@ -12,22 +12,26 @@
  "edi_code": "642201490",
  "atc_code": "H03BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197800305",
- "history_fetched_at": "2026-12-06T14:49:50Z",
  "revisions": [
   {
    "revision_id": "197800305-8891b45d",
    "content_sha256": "8891b45db07732fc0728c1eca0fe5792fd4c4f635785a2f3aa3e145c562bef42",
    "ee_text": "갑상선기능항진증",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800305/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:30Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8891b45db07732fc0728c1eca0fe5792fd4c4f635785a2f3aa3e145c562bef42",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "197800305-b8b22194",
+   "content_sha256": "b8b221944165b92584d6275b78e59a8299d8ab20824f5caa27371bccf5460747",
+   "text": "1. 성인 : 초기량으로 프로필티오우라실로서 1일 100-300mg을 3-4회 분할 경구 투여하며, 중증에는 1일 400-600mg까지 투여할 수 있다. 갑상선기능항진증이 소실되면 1-4주간 점진적으로 감량하여 유지량으로 서 1일 25-100mg을 1-2회 분할 투여한다. 2. 소아 : 초기량은 5-9세는 1일 100-200mg을, 10-14세는 1일 200-300mg을 1 일 2-4회 분할 투여한다. 갑상선기능항진증이 소실되면 1-4주간 점진적으로 감량하여 유지량으로 서 1일 50-100mg을 1-2회 분할 투여한다. 3. 임부 : 초기량 1일 150-300mg을 3-4회 분할 투여한다. 갑상선기능항진증이 소실되면 1-4주간 점진적으로 감량해서 유지량으로 서 1일 50-100mg을 1-2회 분할 투여한다. 정상 임신시 갑상선 기능 검사치가 저하되지 않으면 2주마다 검사를 실시 하여 필요최저용량을 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800305/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

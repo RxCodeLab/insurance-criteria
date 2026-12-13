@@ -12,17 +12,26 @@
  "edi_code": "641903680",
  "atc_code": "C01EB15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701304",
- "history_fetched_at": "2026-09-08T08:30:59Z",
  "revisions": [
   {
    "revision_id": "199701304-4f3ac4fe",
    "content_sha256": "4f3ac4fea0531b360411463b4263d5dc6f092bd340410415d47ed4b819c28091",
    "ee_text": "성인: 1차 항협심증 치료제로 적절히 조절되지 않거나, 내약성이 없는 안정형 협심증 환자의 증상적 치료를 위한 병용 요법",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701304/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:59Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701304-c8eb274c",
+   "content_sha256": "c8eb274c96180afdabf01e5a7434fdf7f151c6f8ab5e7600fb2e86cca39123bb",
+   "text": "성인: 1일 3회, 1회 20mg씩 아침, 점심, 저녁 식사 시 복용한다 신장애 환자 중등도의 신기능 장애 (크레아티닌 클리어런스 30-60 ml/min) 환자는 1일 2회, 1회 20mg씩 아침, 저녁 식사 시 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701304/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

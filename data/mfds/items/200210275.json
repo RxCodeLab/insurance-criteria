@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:36:37Z",
    "last_observed_at": "2026-09-08T08:36:37Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200210275-4f97c9b4",
+   "content_sha256": "4f97c9b43703e41dfaa1a605ea7afd505b87e51128345da6cdc91130bdd48c67",
+   "text": "(액제) * 5000 mg / 10mL 12세 이상의 청소년 및 성인 : L-아스파르트산-L-아르기닌으로서 1일 1회 5 g을 복용할 것. 아침에 복용하는 것이 좋지만 취침전에도 복용 가능하다. 적은양의 물과 함께 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200210275/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
  ]
 }

@@ -7,7 +7,7 @@
  "permit_date": "20060518",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M050302]디프로필린|[M204422]dl-메틸에페드린염산염|[M222957]덱스트로메토르판브롬화수소산염수화물|[M222973]디펜히드라민염산염",
+ "main_item_ingr": "[M222973]디펜히드라민염산염|[M222957]덱스트로메토르판브롬화수소산염수화물|[M204422]dl-메틸에페드린염산염|[M050302]디프로필린",
  "main_item_ingr_eng": "DL-Methylephedrine Hydrochloride/Dextromethorphan Hydrobromide Hydrate/Diphenhydramine Hydrochloride/Diprophylline",
  "edi_code": "",
  "atc_code": "R05FA02",
@@ -20,8 +20,19 @@
    "ee_text": "기침, 가래",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604321/EE",
    "first_observed_at": "2026-08-27T12:29:39Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
+   "last_observed_at": "2026-12-13T05:25:26Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200604321-d9baed43",
+   "content_sha256": "d9baed43d8e9c27bcf15af71ae0b29bab192c3c88891f318dc8a7be26f1cc656",
+   "text": "연령에 따라 다음 용량을 1일 3회, 식후 30분에 복용하십시오. 만 15세 이상 : 1회 2캡슐 만 11세 이상 ∼ 만 15세 미만 : 1회 1캡슐과 1/3캡슐 (4/3 캡슐) 만 8세 이상 ∼ 만 11세 미만 : 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604321/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

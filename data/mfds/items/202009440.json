@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:29Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202009440-94761df3",
+   "content_sha256": "94761df320e4cb1391553387aede5f2baf494be606f590e372b7a7812eae8ae5",
+   "text": "이 약을 투여전 및 투여중인 환자는 반드시 표준 콜레스테롤 저하식을 해야 한다. 성인의 경우 통상 초회용량으로 피타바스타틴칼슘으로서 1회 1~2 밀리그램을 1일 1회 복용한다. LDL-콜레스테롤치의 저하효과가 충분하지 않은 경우 1일 최대 4밀리그램까지 증량할 수 있다. LDL-콜레스테롤치, 치료목표 및 환자의 반응에 따라 4주 또는 그 이상의 간격을 두고 용량을 적절히 증감하며 , 이약의 치료효과는 지속적인 투여로 유지된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009440/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
+  }
  ]
 }

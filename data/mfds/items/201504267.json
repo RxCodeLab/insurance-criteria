@@ -7,22 +7,31 @@
  "permit_date": "20150630",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M256384]티몰롤말레산염|[M246721]타플루프로스트|[M256384]티몰롤말레산염|[M246721]타플루프로스트",
+ "main_item_ingr": "[M246721]타플루프로스트|[M256384]티몰롤말레산염|[M246721]타플루프로스트|[M256384]티몰롤말레산염",
  "main_item_ingr_eng": "Tafluprost/Timolol Maleate",
  "edi_code": "665600131,665600311",
  "atc_code": "S01ED51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504267",
- "history_fetched_at": "2026-09-08T08:49:16Z",
  "revisions": [
   {
    "revision_id": "201504267-d1ca52b0",
    "content_sha256": "d1ca52b06b9120b425de86b144fd589d71731b877df015fee19f798aa4611274",
    "ee_text": "국소베타차단제 또는 프로스타글란딘유도체에 불충분하게 반응하는 개방각 녹내장환자ㆍ고안압환자에서의 안압감소",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504267/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:16Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504267-b7a1a8d7",
+   "content_sha256": "b7a1a8d754175f472f36813721bf7bf751c862da4ce835fd5ddeb3f95c3c787b",
+   "text": "<다회용> 1회 1방울, 1일 1회 점안한다. 여러 번 투여 시 안압하강 효과가 감소될 가능성이 있으므로, 1일 1회를 초과하여 투여하지 않는다. 이 약을 다른 점안제와 병용 투여할 경우에는 최소 5분 이상의 간격을 두고 투여한다. <일회용> 1회 1방울, 1일 1회 점안한다. 여러 번 투여 시 안압하강 효과가 감소될 가능성이 있으므로, 1일 1회를 초과하여 투여하지 않는다. 이 약을 다른 점안제와 병용 투여할 경우에는 최소 5분 이상의 간격을 두고 투여한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504267/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

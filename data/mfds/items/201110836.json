@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V03A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201110836",
- "history_fetched_at": "2026-09-08T08:45:05Z",
  "revisions": [
   {
    "revision_id": "201110836-63a4f028",
    "content_sha256": "63a4f028529a741b0eecdd45548f39aa8f16067e18f3bcfcae0548cf26cc7c5c",
    "ee_text": "급성포르피린증 발작의 회복",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110836/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:05Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201110836-8a66dca7",
+   "content_sha256": "8a66dca735bbd5d495329548fb5de64b32a440382d0fec060425c7685ccdcb51",
+   "text": "□ 용법용량 1일 1회 3mg/kg 용량을 4일간 투여한다. 1일 투여량은 250mg(1앰플)을 초과해서는 안 된다. <투여 방법> - 희석된 주사용액을 아래팔중간정맥 또는 중심정맥에 투여한다. - 주사용액의 삼투압이 높으므로 매우 느린 속도로 최소 30분 이상 정맥 주입하고, 필터가 장착된 정맥투여 튜브 사용이 권장된다. - 주사용액 주입 후, 0.9% 생리식염주사액 100ml를 투여한다. 먼저 0.9% 생리식염주사액 10ml로 3~4회 일시주사(bolus injection)하고, 나머지 액은 10~15분 동안 주입한다. <용액조제> - 이 약은 점적 주사 직전에 희석한다. - 환자 체중에 따라 계산된 투여량을 앰플에서 꺼내어 0.9% 생리식염주사액 100mL 유리병에 희석한다. PVC 플라스틱 용기는 유리병에 비해 헤민의 분해속도가 빠르므로 유리병 사용을 권장한다. - 조제된 주사용액은 1시간 이내에 사용해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110836/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

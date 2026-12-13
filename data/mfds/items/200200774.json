@@ -12,17 +12,26 @@
  "edi_code": "652100261",
  "atc_code": "D01AE14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200774",
- "history_fetched_at": "2026-09-08T08:36:06Z",
  "revisions": [
   {
    "revision_id": "200200774-4395d41a",
    "content_sha256": "4395d41a0e0e27119d95468b79d63c7f8bd4d9b409ddf90fa0cbce9ccf6a5eb6",
    "ee_text": "1. 피부사상균, 효모균, 곰팡이성 진균(곰팡이)에 의한 지간(손, 발가락사이)형 족부백선(발백선증, 무좀) 2. 지루성 피부염(두피)의 국소치료",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200774/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:06Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200774-e9f34fea",
+   "content_sha256": "e9f34fea272885ac6da7b79a16d51fa28fd8ea71c20d3bcda83e3ef2827a4913",
+   "text": "1. 피부사상균, 효모균, 곰팡이성 진균(곰팡이)에 의한 지간(손, 발가락사이)형 족부백선(발백선증, 무좀) 감염부위와 주변피부에 하루 두 번 바른다. 초기의 증상이 감소하더라도 재발방지를 위해 치료는 초 4주 동안 계속한다. 2. 지루성 피부염(두피)의 국소치료 감염부위에 하루 두 번 4주 동안 바른다. 임상적 개선은 1주 이내에 나타나며 치료 4주째까지 계속된다. 만약, 치료 4주 후에도 증상의 개선이 없는 경우 전문가와 상담한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200774/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

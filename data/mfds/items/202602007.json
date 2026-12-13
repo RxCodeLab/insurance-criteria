@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX21",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602007",
- "history_fetched_at": "2026-09-08T09:05:30Z",
  "revisions": [
   {
    "revision_id": "202602007-8c87d05c",
    "content_sha256": "8c87d05c721ced67c907584bf8d56ef1691f0d334114ead0fe0ea2a2820b6a27",
    "ee_text": "트랜스티레틴 가족성 아밀로이드성 다발신경병증(1단계 또는 2단계 다발신경병증이 있는 성인 환자)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602007/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:30Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-07-10"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602007-9980afd9",
+   "content_sha256": "9980afd9f137a76db20c96441cd3f961ded97b53f5902a33e765dc60b232dbe6",
+   "text": "이 약은 아밀로이드증 환자 관리에 대해 지식이 있는 진료의가 처방과 감독을 해야 한다. 1) 용량 이 약의 권장 용량은 45 밀리그램이며, 월 1회 피하주사한다. 이 약으로 치료를 받는 환자에게 1일 권장섭취량의 비타민 A 보충을 권장한다(사용상의주의사항 1. 경고 참조). 3단계 다발신경병증으로 진행된 환자의 치료를 계속할지 여부는 전반적인 유익성과 위해성 평가를 바탕으로 의사의 판단에 따른다. 투여를 놓친 경우 이 약의 투여를 놓친 경우, 가능한 한 빨리 다음 용량을 투여해야 한다. 마지막 투여일로부터 한 달 간격으로 투여를 다시 시작하도록 한다. 2) 용법 이 약은 피하로만 투여한다. 환자 또는 간병인이 처음 주사하는 경우, 적절한 자격을 갖춘 의료전문가의 지도하에 실시해야 한다. 환자 및/또는 간병인은 이 약의 피하주사에 대한 교육을 받아야 한다(사용상의주의사항 10. 적용상의 주의 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602007/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

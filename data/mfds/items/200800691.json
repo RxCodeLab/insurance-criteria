@@ -12,17 +12,26 @@
  "edi_code": "674900620",
  "atc_code": "G03HA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200800691",
- "history_fetched_at": "2026-08-28T13:24:15Z",
  "revisions": [
   {
    "revision_id": "200800691-82d6cae8",
    "content_sha256": "82d6cae8a31627dba4c08d8380b39c599257be0d043b5f49594845c1b3081936",
    "ee_text": "수술 불가능한 전립선암",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800691/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200800691-f033473c",
+   "content_sha256": "f033473c30b4fa3caf087c94dc68429901c05df7c1adec17f021e1c51a6645ac",
+   "text": "이 약은 식사 후 적당한 음료와 함께 복용한다. 이 약의 최대 일일용량은 300mg이다. 이 약은 1회 2정, 1일 2-3회 복용한다. 개선 또는 관해(remission)발생 후에도 치료를 중단하거나 용량을 감량 해서는 안 된다. - LHRH 효능약으로 치료시 남성호르몬의 초기증가를 억제하고자 할 경우 처음 5-7일 동안 이 약 2정을 1일 2회 단독 투여하고, 이후 3-4주 동안 이 약 2정을 1일 2회 LHRH 효능약(LHRH 효능약 용법용량 참조)과 병용투여한다. - LHRH 효능약으로 치료를 받고 있거나 고환 절제를 한 환자에서 나타나는 홍조의 치료 이 약을 1일 1-3정(50-150mg)을 복용하고 필요시 이 약 2정을 1일 3회(300mg)까지 증량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800691/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

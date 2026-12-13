@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199903253-384aff33",
+   "content_sha256": "384aff33b6fcc5a19106b39840c6912be79d255a796e336659308d6bf2b2e564",
+   "text": "1. 용법 1) 폐경과 관련된 외음부 및 질 위축증의 치료에는 증상을 조절할 수 있는 최소용량을 사용해야 하며, 가능한 한 신속하게 사용을 중지한다. 2) 3-6개월 간격으로 사용을 중지하거나 감량을 시도한다. 2. 용량 증상의 정도에 따라 1일 2-4g을 질내 국소 적용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903253/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

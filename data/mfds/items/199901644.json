@@ -12,17 +12,26 @@
  "edi_code": "642200210",
  "atc_code": "A05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901644",
- "history_fetched_at": "2026-09-08T08:32:45Z",
  "revisions": [
   {
    "revision_id": "199901644-bfb18088",
    "content_sha256": "bfb180885e7c393eedaf85b56b8086895ea6e55403416d76d93454f4a9748137",
    "ee_text": "다음 질환의 보조 치료 : 독성 간질환 , 만성 간염, 간경변",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901644/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:45Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901644-5f97df6d",
+   "content_sha256": "5f97df6db556310208e31bef47c2e69ecca64b2f46f5805d8de9916b1cc249b0",
+   "text": "성인 : 실리마린으로서 초기용량 1회 140mg(또는 실리빈으로서 1회 60mg), 1일 3회, 유지용량 1회 70mg(또는 실리빈으로서 1회 30mg), 1일 3회[또는 1회 140mg(또는 실리빈으로서 60mg), 1일 2회]복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901644/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

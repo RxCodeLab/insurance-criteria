@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "H03CA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201505077",
- "history_fetched_at": "2026-08-28T13:24:44Z",
  "revisions": [
   {
    "revision_id": "201505077-72e1a80d",
    "content_sha256": "72e1a80d462c6b00765a11f89459478342de95c8f81802a88a1285b1673222f8",
    "ee_text": "갑상선 기능 항진증에 대한 수술 전 처치",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505077/EE",
    "first_observed_at": "2026-08-28T13:24:44Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:03Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201505077-f02ef6d9",
+   "content_sha256": "f02ef6d9dea0601f5dcd72f70d8d39d1acd80be721f110b108d3b2e51edba3aa",
+   "text": "24개월 이상의 소아 및 성인 : 이 약을 1회 0.1~0.3mL를 물이나 우유에 희석하여 1일 3회 6일간 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505077/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

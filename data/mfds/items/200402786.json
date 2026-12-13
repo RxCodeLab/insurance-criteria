@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200402786",
- "history_fetched_at": "2026-08-28T13:24:05Z",
  "revisions": [
   {
    "revision_id": "200402786-fa1bafe1",
    "content_sha256": "fa1bafe160157cdbff8ec84425bfb46e15e2d60514f9175d90313866f8491f82",
    "ee_text": "다음 증상의 진통·소염(항염) : 삠, 타박상, 근육통, 골절통, 관절통, 요통, 어깨결림, 동창(언 상처)",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402786/EE",
    "first_observed_at": "2026-08-28T13:24:05Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200402786-24106bb2",
+   "content_sha256": "24106bb27e3a477b1ac490e8522d74f8a6e8d5d46c8d482fa8ae1eb5a38de9ca",
+   "text": "1일 1~2회, 1회 1매씩 환부(질환 부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402786/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

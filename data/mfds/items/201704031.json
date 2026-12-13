@@ -7,22 +7,20 @@
  "permit_date": "20170620",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M283939]정제불활화인플루엔자바이러스항원A형[A/Victoria/4897/2022 (H1N1)pdm09 - like strain (A/Victoria/4897/2022, IVR-238)]|[M284739]정제불활화인플루엔자바이러스항원A형[A/Thailand/8/2022 (H3N2)-like strain (A/California/122/2022, SAN-022)]|[M266472]정제 불활화 인플루엔자 바이러스 항원 B형 [B/Phuket/3073/2013 - like strain (B/Phuket/3073/2013, wild type)]|[M282833]정제불활화인플루엔자바이러스항원B형[B/Austria/1359417/2021 - like strain (B/Michigan/01/2021, wild type)]",
+ "main_item_ingr": "[M282833]정제불활화인플루엔자바이러스항원B형[B/Austria/1359417/2021 - like strain (B/Michigan/01/2021, wild type)]|[M266472]정제 불활화 인플루엔자 바이러스 항원 B형 [B/Phuket/3073/2013 - like strain (B/Phuket/3073/2013, wild type)]|[M284739]정제불활화인플루엔자바이러스항원A형[A/Thailand/8/2022 (H3N2)-like strain (A/California/122/2022, SAN-022)]|[M283939]정제불활화인플루엔자바이러스항원A형[A/Victoria/4897/2022 (H1N1)pdm09 - like strain (A/Victoria/4897/2022, IVR-238)]",
  "main_item_ingr_eng": "Purified Inactivated Influenza Virus Antigen A [A/Thailand/8/2022 (H3N2)-like strain (A/California/122/2022, SAN-022)]/Purified Inactivated Influenza Virus Antigen B [B/Austria/1359417/2021 - like strain (B/Michigan/01/2021, wild type)]/Purified Inactivated Influenza Virus Antigen B [B/Phuket/3073/2013 - like strain (B/Phuket/3073/2013, wild type)]/Purified influenza virus antigen(split virion, inactivated) [A/Victoria/4897/2022 (H1N1)pdm09 - like strain (A/Victoria/4897/2022, IVR-238)]",
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201704031",
- "history_fetched_at": "2026-09-08T08:51:58Z",
  "revisions": [
   {
    "revision_id": "201704031-be17fc32",
    "content_sha256": "be17fc32642dea5c72b1ecf72a4d08eabf07278af8971d75b71b0c1ee61d57e4",
    "ee_text": "생후 6개월 이상의 소아, 청소년, 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스들에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201704031/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:58Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2018-06-15"
+   "last_observed_at": "2026-12-13T05:26:18Z"
   },
   {
    "revision_id": "201704031-1742973b",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:51:58Z",
    "last_observed_at": "2026-09-08T08:51:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201704031-efac88f7",
+   "content_sha256": "efac88f7dbf18f27f3d1087018103fff0384dcdddc68cd64c2ebcebb544a22f0",
+   "text": "생후 6개월 이상의 소아, 청소년, 성인에게 1회 0.5mL를 접종하고, 같은 용량으로 매년 1회 접종한다. 이 백신은 반드시 근육주사 또는 피하주사로 투여하며, 근육주사 시 선호부위는 생후 6개월~만 3세 미만 소아의 경우 허벅지 전외측(또는 근육량이 충분한 경우 삼각근)이며 만 3세 이상의 소아, 청소년, 성인의 경우 삼각근이다. 단, 이전에 인플루엔자 백신을 한 번도 접종하지 않은 만 9세 미만 소아의 경우에는 백신 접종 첫해에 4주 이상의 간격을 두고 2회 접종한다. 생후 6개월 미만의 소아에서 이 백신의 안전성 및 유효성은 확립되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201704031/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

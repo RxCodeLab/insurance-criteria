@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03DA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501952",
- "history_fetched_at": "2026-09-08T09:04:07Z",
  "revisions": [
   {
    "revision_id": "202501952-f8576411",
    "content_sha256": "f8576411dde03b2a5d60ec8f2ff87f6240d9c2d31f8c7c84f5354d08633286d3",
    "ee_text": "프로게스테론 결핍으로 인한 불임 여성의 ART(Assisted Reproductive Technique)의 한 부분으로서 황체 기능의 보충요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501952/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:07Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-07-28"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501952-4ceaec32",
+   "content_sha256": "4ceaec32be0fb2be21c8cfc7bf7f673369f87f91474e5e96f2ca855ad85bf9d6",
+   "text": "난자채취일부터 최대 10주까지 100mg을 1일 2~3회 질내로 투여한다. 35세 이상의 경우에는 1일 3회 요법이 권장된다. ※ 적용방법 1) 질정삽입기구 및 질정의 포장지를 제거한다. 2) 질정 1개를 질정삽입기구의 납작한 부분에 떨어지지 않도록 잘 맞춰 끼운다. 3) 서거나 앉거나 또는 등을 기댄 채 무릎을 구부린 상태로, 질정삽입기구의 납작한 부분을 질 내로 넣는다. 4) 질정이 질 내로 투입될 수 있도록 막대 피스톤을 밀어 넣는다. 5) 질정삽입기구를 꺼낸 후, 버리도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501952/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

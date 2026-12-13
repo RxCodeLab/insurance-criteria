@@ -12,22 +12,26 @@
  "edi_code": "655603121",
  "atc_code": "J01DC13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300472",
- "history_fetched_at": "2026-12-12T06:06:32Z",
  "revisions": [
   {
    "revision_id": "199300472-ba7dacee",
    "content_sha256": "ba7daceea68dfa5240d203d2f6ca4fa375c74731f2161ee7b3cc954e82b97bdc",
    "ee_text": "○ 유효균종 폐렴연쇄구균, 대장균, 시트로박터, 클레브시엘라, 엔터로박터, 세라티아, 프로테우스 불가리스, 프로테우스 미라빌리스, 모르가넬라 모르가니, 프로비덴시아 레트게리, 인플루엔자균, 박테로이드 ○ 적응증 - 패혈증, 감염성 심내막염 - 만성기관지염, 기관지확장증(감염 시), 폐렴, 폐농양, 농흉 - 신우신염, 방광염 - 담낭염, 담관염 - 자궁부속기염, 자궁내감염, 골반사강염, 자궁주위조직염, 바토린선염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300472/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:44Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ba7daceea68dfa5240d203d2f6ca4fa375c74731f2161ee7b3cc954e82b97bdc",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "199300472-63de29e5",
+   "content_sha256": "63de29e59cce964e4b37470e6854b0841fbbd0189ad1d08372968b32b39d6efd",
+   "text": "○ 성인 : 세프부페라존으로서 1일 1～2g(역가)을 2회로 분할하여, 정맥 또는 점적 정맥주사한다. ○ 소아 : 1일 체중 Kg당 40～80mg(역가)을 2～4회로 분할하여 정맥 또는 점적 정맥주사한다. ○ 난치성 또는 중증감염증 : 성인 1일 4g(역가), 소아 1일 체중 Kg당 120mg(역가)까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다. <이 약의 조제법> 정맥주사 시는 주사용수, 생리식염 주사액, 포도당 주사액에 용해하여 천천히 주사한다. 또한 보액에 가하여 점적 정맥주사 할 수도 있다 다만, 점적 정맥주사용의 보액으로 주사용수는 사용하지 않는다(등장액이 아님.).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300472/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

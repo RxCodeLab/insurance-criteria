@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03BX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401613",
- "history_fetched_at": "2026-09-08T08:37:51Z",
  "revisions": [
   {
    "revision_id": "200401613-3c3415f9",
    "content_sha256": "3c3415f9fa9d62325c10f9ac2bd12421e33bfdc7bf04cdf3bf02a5b046cca9e3",
    "ee_text": "급성 척추질환으로 인한 동통성 근육수축의 보조치료",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401613/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:51Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401613-003acbab",
+   "content_sha256": "003acbab45eb28f50a812b7fb156d7c37ccfa81aad1723af37a537a189d4450f",
+   "text": "(경구 : 캡슐제) 티오콜키코시드로서 1회 8mg을 1일 2회 경구투여한다.(1일 최대 16mg) 최대 연속 투여일은 7일이며 권장용량을 초과한 용량이나 장기간 사용은 피해야 한다. 16세 미만 소아에게는 투여하지 않는다. (주사제) 티오콜키코시드로서 1회 4mg을 1일 2회 근육주사한다.(1일 최대 8mg) 최대 연속 투여일은 5일이며 권장용량을 초과한 용량이나 장기간 사용은 피해야 한다. 16세 미만 소아에게는 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401613/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

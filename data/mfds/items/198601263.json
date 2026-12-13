@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601263",
- "history_fetched_at": "2026-12-07T18:53:39Z",
  "revisions": [
   {
    "revision_id": "198601263-f8fc9943",
    "content_sha256": "f8fc994316205a7198d95660e50e0a794c488ffe94b450a8f693d7a69b7d52dd",
    "ee_text": "고혈압에 따른 이름의 제증상 : 동계, 수족의마비, 견통, 흥분, 이명,현기, 두증감",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601263/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f8fc994316205a7198d95660e50e0a794c488ffe94b450a8f693d7a69b7d52dd",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "198601263-2e008490",
+   "content_sha256": "2e008490e723341db067d5e62bfc932d0de05e1e08bf440d5169d0f6b77dafed",
+   "text": "대인 1일병 1환 조석 1/2환을 복용하기 쉬운 크기로 적당히 깨어 잘게 하거나 씹어서 잘게 깨어 물 또는 온탕으로 복용한다. 상기의 양을 원칙으로 하나 각각의 증례에 따라 판단을 하여 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601263/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

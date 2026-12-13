@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301966",
- "history_fetched_at": "2026-09-08T09:02:11Z",
  "revisions": [
   {
    "revision_id": "202301966-cbd6dc14",
    "content_sha256": "cbd6dc146ed0861cacd665d527c976f938da7964c71a0ef591ae5594bdc191be",
    "ee_text": "○ 다음경우의 비타민 A, B1, B2의 보급 - 육체피로 - 임신 · 수유기 - 병중 · 병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능 · 효과는 다음과 같다. · 눈의 건조감의 완화 · 야맹증(밤에 잘 못보는 증상) · 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등), 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 · 각기 · 눈의피로",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301966/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:11Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-06-27"
+   "last_observed_at": "2026-12-13T05:27:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301966-677abbcf",
+   "content_sha256": "677abbcfce8feb0f29970c8147eb43820d047de43f4fa727a0ea0c554e135d8e",
+   "text": "만 8세 이상 및 성인 : 1일 2회, 1회 2캡슐 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301966/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:29Z",
+   "last_observed_at": "2026-12-13T05:27:29Z"
   }
  ]
 }

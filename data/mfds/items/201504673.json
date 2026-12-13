@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504673",
- "history_fetched_at": "2026-09-08T08:49:19Z",
  "revisions": [
   {
    "revision_id": "201504673-dc6fe82c",
    "content_sha256": "dc6fe82c855b888c0a04641417ebd9805e3316d9a4bb7e6de4af5b818dc5ae3f",
    "ee_text": "유기인 제제의 중독",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504673/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:19Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504673-801c018d",
+   "content_sha256": "801c018d418fdc43a92fc38482eaa5d903007b8fdd84c38ec78a4675a79cf5cd",
+   "text": "○ 성인 : 염화프랄리독심으로서 1일 1회 1-2g을 생리식염주사액 100mL에 용해시켜 15-30분 이상에 걸쳐 점적정맥주사한다. 필요에 따라 1시간 후 1-2g을 반복주사할 수 있다. 정제의 경우 1일 1회 1-2g을 경구투여한다. ○ 소아 : 처음 주입시 프랄리독심으로서 체중 kg당 20-40mg을 생리식염주사액으로 5%용액을 만들어 30분 이상에 걸쳐 점적정맥주사한다. 중독의 심각성과 치료반응을 살펴 투여하고, 필요한 경우 1시간에 평균 체중 kg당 10mg의 양을 유지한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504673/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

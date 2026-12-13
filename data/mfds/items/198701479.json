@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A07AX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701479",
- "history_fetched_at": "2026-12-07T20:07:51Z",
  "revisions": [
   {
    "revision_id": "198701479-7463868f",
    "content_sha256": "7463868fe95bf25ba4f93a20d6b3f9a8f06062e1415acd8b69149c018ce1ac2d",
    "ee_text": "급성 세균성 설사",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701479/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:26Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "7463868fe95bf25ba4f93a20d6b3f9a8f06062e1415acd8b69149c018ce1ac2d",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "198701479-dbffd7b3",
+   "content_sha256": "dbffd7b3abecb20527b11ebb92d650abd6db6211352e1168c71c0eba4fa61561",
+   "text": "성인 : 니푸록사지드로서 1회 200 mg을 1일 4회 복용한다. 3일 이상 복용하지 않는다. 복용 기간 동안 수분을 공급하고 설사의 심각도, 환자의 나이와 상태에 따라 수분의 정도와 공급방법을 조절한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701479/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

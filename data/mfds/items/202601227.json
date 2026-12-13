@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601227",
- "history_fetched_at": "2026-09-08T09:05:07Z",
  "revisions": [
   {
    "revision_id": "202601227-96c57701",
    "content_sha256": "96c57701c578c6eaebaa6164fdf94122529a65fc7ce669852834e9da3ba1f752",
    "ee_text": "대장(X선, 내시경)검사 시의 전처치용 장세척",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601227/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:07Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-27"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601227-bbb88f18",
+   "content_sha256": "bbb88f183605d593106bd567b42f42dda72a55faddc4e8b9aedcb2d5c4b2badc",
+   "text": "성인에서 아래와 같이 복용한다. 1. 분할 복용 방법 1) 검사전날 검사 전날 이른 저녁에 이 약 4포를 425mL의 물과 함께 30분 동안 복용하고, 그 후 30분 동안 물 425mL를 두 차례 더 복용한다. 2) 검사당일 검사 전날 저녁에 약을 복용 후 10~12시간이 지난 검사 당일 오전에 추가로 이 약 4포를 425mL의 물과 함께 30분 동안 복용하고, 그 후 30분 동안 물 425mL를 두 차례 더 복용한다. 적어도 검사 2시간 전 또는 의사가 지시한 시간까지 이 약 복용 및 추가 물 섭취를 완료한다. 2. 당일 검사 시 복용 방법 이 약 4포를 425mL 물과 함께 30분 동안 복용하고, 그 후 30분 동안 물 425mL를 두 차례 더 복용한다. 1~2시간 후, 이 약 4포를 425mL 물과 함께 30분 동안 복용하고, 그 후 30분 동안 물 425mL를 두 차례 더 복용한다. 적어도 검사 2시간 전 또는 의사가 지시한 시간까지 이 약 복용 및 추가 물 섭취 완료한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601227/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

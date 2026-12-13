@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300468",
- "history_fetched_at": "2026-12-06T21:11:23Z",
  "revisions": [
   {
    "revision_id": "198300468-ad86058c",
    "content_sha256": "ad86058c1c5e1d084db5706b3d11408c06813b42fd5c14d4fe115c6e45dc6aae",
    "ee_text": "자양강장, 허약체질, 육체피로, 병중ㆍ병후, 발열성ㆍ소모성질환, 임신ㆍ수유기 등의 영양보급",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300468/EE",
    "first_observed_at": "2026-08-28T13:23:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ad86058c1c5e1d084db5706b3d11408c06813b42fd5c14d4fe115c6e45dc6aae",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "198300468-b4949a98",
+   "content_sha256": "b4949a98a1e001a1c811b6ee243fbc91b7b1fa7d6eb68c06f4a338aac517d41c",
+   "text": "통상 성인 1일 1캡슐 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300468/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

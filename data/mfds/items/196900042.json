@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=196900042",
- "history_fetched_at": "2026-12-06T13:52:54Z",
  "revisions": [
   {
    "revision_id": "196900042-41151b68",
    "content_sha256": "41151b68118925b1be163f87d408f781757d915c29ee37d81576b3cfb25f6eef",
    "ee_text": "설사, 체함, 묽은변, 토사",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196900042/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:16Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "41151b68118925b1be163f87d408f781757d915c29ee37d81576b3cfb25f6eef",
-  "17"
+ "usage_revisions": [
+  {
+   "revision_id": "196900042-e9215647",
+   "content_sha256": "e9215647dbc0d46c689bfe32df8aeeb287089261be44660a92a3a95bf8079ee1",
+   "text": "성인 : 20 mL 1일 3회 식후 잘 흔들어서 복용한다. 만19세 미만의 소아를 대상으로 하는 용법은 인정하지 아니한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196900042/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199602566",
- "history_fetched_at": "2026-12-04T21:07:41Z",
  "revisions": [
   {
    "revision_id": "199602566-1daf28f4",
    "content_sha256": "1daf28f44eb3cba602814bbd981a8890e5450cd0b6350a2466c3b70a5766c039",
    "ee_text": "지속적으로 ALT가 상승되어 있는 만성간염",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602566/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:23Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2018-01-21"
+   "last_observed_at": "2026-12-13T05:25:11Z"
   },
   {
    "revision_id": "199602566-4853df7a",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:30:23Z"
   }
  ],
- "history_revision": [
-  "1daf28f44eb3cba602814bbd981a8890e5450cd0b6350a2466c3b70a5766c039",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "199602566-d79e7c89",
+   "content_sha256": "d79e7c89ea1f230b843681763cf17bd952873ee59ff0bf2079393ff9ecd2f340",
+   "text": "성인 : 비페닐디메틸디카르복실레이트로서 1회 7.5 mg, 1일 3회 경구투여한다. 1 ～ 2개월을 사용해도 증상의 개선이 없을 때에는 1회 15 mg, 1일 3회로 증량할 수 있다. ALT치가 정상으로 돌아오면 1회 7.5 mg, 1일 2회 경구투여한다. 보통 투여기간은 6 ～ 12개월간으로 한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602566/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

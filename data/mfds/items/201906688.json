@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906688",
- "history_fetched_at": "2026-08-28T13:25:11Z",
  "revisions": [
   {
    "revision_id": "201906688-35f154a8",
    "content_sha256": "35f154a899a46fb26a2d3514756cd2aa61bc35f75cc74ffb5912de1248445701",
    "ee_text": "인후(목구멍)가 부어서 아픈 다음 증상 : 편도염, 편도주위염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906688/EE",
    "first_observed_at": "2026-08-28T13:25:11Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-09-24",
+   "last_observed_at": "2026-12-13T05:26:44Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906688-cfcfba7f",
+   "content_sha256": "cfcfba7fea5af510fdf13e1c0a447afdf3da6cf5be6260eeefa9574304a37102",
+   "text": "보통 성인 1회 2캡슐, 1회 7～14세 성인 용량의 2/3(4/3캡슐) 4～6세 성인 용량의 1/2(1캡슐) 2～3세 성인 용량의 1/3(2/3캡슐) 1세 이하 성인 용량의 1/4(1/2캡슐)을 1일 3회 식전 또는 식간에(식사때와 식사때 사이0에) 미지근한 물에 녹여서 입이나 목 등을 적셔가면서 소량씩 천천히 복용한다(캡슐로 삼키지 말것.).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906688/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:44Z",
+   "last_observed_at": "2026-12-13T05:26:44Z"
   }
  ]
 }

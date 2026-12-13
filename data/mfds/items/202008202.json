@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03DA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202008202",
- "history_fetched_at": "2026-08-27T12:40:59Z",
  "revisions": [
   {
    "revision_id": "202008202-2aba13ad",
    "content_sha256": "2aba13ad8a1a9e6c1ed3a6d6c596fc79dfac09feacb9c75b5fb43e63a43342fc",
    "ee_text": "여성의 ART(Assisted Reproductive Technology) 한 부분으로서 황체기 보충요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008202/EE",
    "first_observed_at": "2026-08-27T12:40:59Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-11-25",
+   "last_observed_at": "2026-12-13T05:27:02Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202008202-220afa46",
+   "content_sha256": "220afa46fda687964d9941aa0e687aef221ed31b767aaefba0e0032c8b2dd666",
+   "text": "난모세포 채취부터 시작하여 400mg을 1일 2회 질 내 삽입한다. 임신 사실이 확인되었을 경우, 해당 약제를 38일 동안 계속해서 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008202/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

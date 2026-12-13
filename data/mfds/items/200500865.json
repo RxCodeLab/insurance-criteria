@@ -7,22 +7,31 @@
  "permit_date": "20050809",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040131]리도카인|[M087237]프릴로카인",
+ "main_item_ingr": "[M087237]프릴로카인|[M040131]리도카인",
  "main_item_ingr_eng": "Lidocaine/Prilocaine",
  "edi_code": "",
  "atc_code": "N01BB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500865",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200500865-83b86f81",
    "content_sha256": "83b86f81666b8f2ccda367ba78012ab0048e9657539854201a35afc21ae11c80",
    "ee_text": "1. 주사바늘 삽입시 또는 표재성 외과적 처치시 피부의 표면마취 2. 생식기 점막 표면마취(예 : 콘딜롬 제거전)",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500865/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500865-c1599638",
+   "content_sha256": "c1599638fbc3e5084422412d0e2948a6eeadf58aeff3287b965b1d49ef4d03f3",
+   "text": "○ 성인 1. 피부 : 이 약을 적용한 후 밀봉테이프로 덮는다. 적용 부위에 대한 밀봉은 보통 1-3시간 유지되어야 하며 밀봉테이프 제거후 최소 1시간은 효과가 지속된다. 1) 주사바늘 삽입시(예 : 정맥삽관, 채혈) 이 약 약 2g을 최소 1시간, 최대 5시간 적용한다. 2)표재성 외과적 소수술시[예 : 연속종(軟屬腫)의 적출] 이 약 1.5 -2g/10㎠을 1시간 적용한다. 3) 표재성 외과적 대수술시(예 : 파열된 피부이식) 이 약 1.5-2g/10㎠을 최소 2시간, 최대 5시간 적용한다. 2. 생식기 점막 : 콘딜롬 제거시 처치 부위에 이 약 약 10g을 5-10분간 적용한 후 이 약을 제거하고 즉시 시술을 개시한다. ○ 3개월-12개월영아 : 총량 2g, 적용부위 16㎠를 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500865/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

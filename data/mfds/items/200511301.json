@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D07AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511301",
- "history_fetched_at": "2026-09-08T08:39:37Z",
  "revisions": [
   {
    "revision_id": "200511301-935217f9",
    "content_sha256": "935217f921a8a728272230845bd294c1dd180b34b6d020e63c33d493d3b8bca7",
    "ee_text": "중등도 - 중증의 두부 건선",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511301/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:37Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511301-46ed650c",
+   "content_sha256": "46ed650c80e63686860d505bd13f27d6231e1c448b6f5ed26d68cf9aa4442ba8",
+   "text": "이 약은 가장 강력한 등급의 국소 코르티코스테로이드에 속하며, 장기간 사용은 심각한 부작용을 초래할 수 있다(사용상의 주의사항 참조). 국소 코르티코스테로이드를 이용한 치료를 4주 이상 임상적으로 필요로 하는 경우에는 덜 강력한 코르티코스테로이드 제제의 사용을 고려해야 한다. 이 약을 반복적이면서 단시간에 사용으로 악화를 조절할 수 있다. 이 약을 1일 1회 건조한 병소 부위에만 도포한 뒤 15분 동안 그대로 둔다. 병소 부위를 제외한 몸(얼굴, 목, 어깨, 눈, 입술 등)에 이 약이 묻지 않도록 주의해야 하며, 이 약을 바른 손을 깨끗이 씻는다. 15분 후에 이 약을 바른 병소 부위에 물을 적시고 문질러 거품을 낸 다음 충분히 헹궈낸다. 필요시 헹굼을 용이하게 하기 위해 일반 샴푸를 추가적으로 사용할 수도 있다. 치료는 연속 4주 이상을 경과하지 않도록 한다. 원하는 치료효과가 얻어지면 사용을 중지하도록 하고, 필요시 대체 치료제로 전환한다. 만일 4주 동안 치료한 후에도 호전되지 않는다면 진단의 재평가가 필요할 수 있다. 사용량은 1주에 50g(50mL)을 넘지 말아야 한다. 의사의 지시·감독에 따라 악화를 조절하기 위해 이 약을 반복적으로 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511301/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

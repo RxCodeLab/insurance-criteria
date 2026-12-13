@@ -12,17 +12,15 @@
  "edi_code": "644300671",
  "atc_code": "L01AX04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601511",
- "history_fetched_at": "2026-12-04T21:06:55Z",
  "revisions": [
   {
    "revision_id": "199601511-78018e1c",
    "content_sha256": "78018e1c6f481697c0f2289602bef7df3a7d4766decff56050334a16ff931de4",
    "ee_text": "악성흑색종, 호지킨병, 평활근육종을 포함한 연조직육종",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601511/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:16Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2023-02-19"
+   "last_observed_at": "2026-12-13T05:25:11Z"
   },
   {
    "revision_id": "199601511-afec8aae",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:30:16Z"
   }
  ],
- "history_revision": [
-  "78018e1c6f481697c0f2289602bef7df3a7d4766decff56050334a16ff931de4",
-  "19"
+ "usage_revisions": [
+  {
+   "revision_id": "199601511-f133fe7c",
+   "content_sha256": "f133fe7c64638ede52f220eb6392cf0bff2d361edf3f3148f779e603a0010b84",
+   "text": "1. 악성흑색종 : 다카르바진으로서 1일 체중 kg당 2～4.5 mg을 10일간 정맥주사하여, 4주마다 반복할 수 있다. 2. 호지킨병 : 다른 항암제와 병용한다. 이 약으로서 1일 150 mg/㎡을 5일간 정맥주사하여, 4주마다 반복하거나 375 mg/㎡을 15일마다 정맥주사할 수 있다. 3. 기타 : 다른 항암제와 병용한다. 이 약으로서 1일 250 mg/㎡을 1～5일간 정맥주사하여, 3주마다 반복할 수 있다. 내약량 및 유효량은 환자에 따라 다르므로 최적의 치료효과를 얻기 위하여 용량을 신중하게 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601511/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

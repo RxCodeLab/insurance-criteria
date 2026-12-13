@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200104081",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200104081-d810af10",
    "content_sha256": "d810af10172e5eea6b13cd8f1cd9c1ee549fe3e1a790da49c1177fadc55e75ed",
    "ee_text": "여름감기, 더위로 인한 식욕부진, 설사, 전신권태",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104081/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200104081-6370b423",
+   "content_sha256": "6370b423447a971721881a4a3a2a836cee958184f84c62b50281d95638f7d2f8",
+   "text": "보통 성인 1회 1포(1회용량)를 1일 3회 식전 또는 식간(식사때와 식사때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104081/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

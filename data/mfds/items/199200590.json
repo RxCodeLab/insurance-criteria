@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AF02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199200590",
- "history_fetched_at": "2026-12-11T08:31:40Z",
  "revisions": [
   {
    "revision_id": "199200590-e9a22d0e",
    "content_sha256": "e9a22d0e92e90c797dd78b6143655398af9118fc51e1475cd38282e7d57a58a4",
    "ee_text": "위산과다(위염, 위ㆍ십이지장궤양에 관련된 것도 포함), 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199200590/EE",
    "first_observed_at": "2026-08-28T13:23:44Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e9a22d0e92e90c797dd78b6143655398af9118fc51e1475cd38282e7d57a58a4",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "199200590-ed19004e",
+   "content_sha256": "ed19004e36224ba09952c9d34f22a2ba340480a004dd0e74a4d7ccb0b0815ead",
+   "text": "성인 1회 1포(10 mL)을 1일 3회 식간에 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199200590/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

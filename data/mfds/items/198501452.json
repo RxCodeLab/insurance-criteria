@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N04AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198501452",
- "history_fetched_at": "2026-12-06T22:31:54Z",
  "revisions": [
   {
    "revision_id": "198501452-e074a6e7",
    "content_sha256": "e074a6e781e07c617d027cba69e3ca88cf0567aa45ecd9cb4fa26707863f986a",
    "ee_text": "1. 특발성 파킨슨증 2. 기타의 파킨슨증(뇌염후, 동맥경화성)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501452/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:07Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e074a6e781e07c617d027cba69e3ca88cf0567aa45ecd9cb4fa26707863f986a",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198501452-edf42137",
+   "content_sha256": "edf4213710bd5da70fede682c242d07286dc7eba4eb0b78df8a1fe4129d3250b",
+   "text": "성인 : 염산비페리덴으로서 1회 1㎎ 1일 2회를 시작으로 점차 증량하여 1일 3-6㎎을 분할 경구투여한다. 필요에 따라 증량할 수 있으며 1일 최대 16㎎까지 투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501452/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

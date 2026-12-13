@@ -12,16 +12,14 @@
  "edi_code": "661700171",
  "atc_code": "G03GA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200711802",
- "history_fetched_at": "2026-08-28T13:24:15Z",
  "revisions": [
   {
    "revision_id": "200711802-41a98e7f",
    "content_sha256": "41a98e7fd163e7babda17b12be5e4f92e7ffa5c3fb6ca465600cd0714f141f9f",
    "ee_text": "중증의 황체형성호르몬(LH)와 난포자극호르몬(FSH) 결핍 여성에서 FSH와 병용하여 난포 발달의 자극",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711802/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2023-01-30",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:15Z",
    "last_observed_at": "2026-08-28T13:24:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711802-84eec598",
+   "content_sha256": "84eec5982b1246d8efccf0e9850bc2e4c7d927fbd70ce6a342a5bb68a2352714",
+   "text": "이 약의 치료는 반드시 불임분야의 치료에 경험 있는 의사의 감독 하에 시작되어야 한다. 이 약의 자가투약은 자발적이고, 잘 훈련되었으며 전문가에게 상담이 가능한 환자에 한해 시행되어야 한다. 이 약은 난포자극호르몬(FSH)과 병용하여 황체형성호르몬(LH)과 난포자극호르몬(FSH)이 결핍 여성에서 난모세포로부터 태반성선자극호르몬(hCG)투여 후에 난포의 발달 및 그에 이른 최종 성숙을 촉진시키는 것이 목적이다. 이 약은 FSH와 함께 매일 투여해야 한다. 대상 환자들은 무배란이고 내인성 에스트로겐 분비가 적다면, 치료는 어느 때나 시작할 수 있다. 이 약은 폴리트로핀 알파(재조합 FSH)와 병용하여 투여되어야 한다. 이 약은 피하주사한다. 이 약은 반드시 사용직전에 제공된 용제에 녹이도록 한다. 추천되는 시작 용법은 75-150IU의 FSH와 이 약 75IU를 1일 1회 투여하는 것이다. 치료는 환자 개개인의 반응에 따라 조절되어야 하며, 각 환자의 반응은 (i) 초음파로 난포 크기와, (ii) 에스트로겐 반응으로 평가한다. FSH용량 증가가 요구된다면, 용량은 7-14일 간격으로 37.5-75IU 증량한다. 한 주기당 투여 기간을 5주까지 연장하는 것이 가능하다. 최적 반응이 얻어지면, 마지막으로 이 약과 FSH를 주사한 후 24-48시간째에 hCG 5000-10000IU를 1회 주사한다. 환자에게 hCG 투여 당일과 그 다음날에 성교가 추천되며, 자궁내 인공수정을 수행하거나 임상 증례에 대한 의사의 소견에 따라 또 다른 의학 보조 생식술을 수행할 수 있다. 배란 후에 황체자극 물질(LH/hCG)이 결핍되면 황체의 미성숙으로 인해 임신 실패를 유발할 수 있으므로 황체기 지지 요법도 고려될 수 있다. 반응이 과도하다고 판단되면 치료는 중단되어야 하고 hCG는 투여하지 않는다. 다음 주기 치료는 이전주기보다 더 낮은 FSH용량으로 시작해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711802/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

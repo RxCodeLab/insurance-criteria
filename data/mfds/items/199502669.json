@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199502669",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199502669-f04ae8e8",
    "content_sha256": "f04ae8e810e90457e1b3a0ed337bbd5033e40c1e953dca63cfa22c5ad916383e",
    "ee_text": "다음 원인으로 인한 타액분비감소 - 약물치료, 구강 또는 인후 부근의 방사선 치료, 타액선 감염, 구강 또는 인후감염, 치아 또는 구강수술, 발열, 정서적요인",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502669/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199502669-1b0b1b96",
+   "content_sha256": "1b0b1b969623e0344c7b5d28518b254f6613e17111d901b618b0c7f5a66f817f",
+   "text": "구강내 습기를 유지하는데 필요한 만큼 또는 의사의 지시에 따라 이 약을 구강이나 인후에 1 ～ 2회 동안 직접 분무한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502669/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

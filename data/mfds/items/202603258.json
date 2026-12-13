@@ -10,19 +10,28 @@
  "main_item_ingr": "[M268656]밀크시슬열매건조엑스",
  "main_item_ingr_eng": "Milk-Thistle Fruit Dried Extract",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "A05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603258",
- "history_fetched_at": "2026-11-07T18:56:01Z",
  "revisions": [
   {
    "revision_id": "202603258-57ad1c58",
    "content_sha256": "57ad1c58defb5afdf481b7c4cd228e711d77aba72d2fd6e20c8e3a3a8652ae01",
    "ee_text": "다음 질환의 보조치료: 독성 간질환, 만성간염, 간경변",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603258/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:56:01Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-26"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603258-2e6c0590",
+   "content_sha256": "2e6c0590bd1e93a7e94d95e01257d48a0e7495efba04bc195981d979402e1f82",
+   "text": "성인 : 1회 1정, 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603258/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

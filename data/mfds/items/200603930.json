@@ -12,17 +12,15 @@
  "edi_code": "652000170",
  "atc_code": "J01RA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200603930",
- "history_fetched_at": "2026-09-08T08:40:01Z",
  "revisions": [
   {
    "revision_id": "200603930-f4495e83",
    "content_sha256": "f4495e83f6772d183d9fb6510919205eb9e3832067e9c614d5ffa6a288965bc4",
    "ee_text": "1. 유효균종 연쇄구균, 폐렴연쇄구균, 보르데텔라 백일해, 방선균, 디프테리아균, 클라미디아, 폐렴미코플라스마, 클로스트리듐 퍼프린젠스, 비피도박테륨, 박테로이디즈 프라질리스, 푸조박테륨, 베요넬라, 유박테륨, 펩토연쇄구균 2. 적 응 증 1) 급·만성 또는 재발성 구강 감염증 치아농양, 연조직염, 치관주위염, 치은염, 구내염, 치주염, 이하선염, 하악염",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200603930/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:01Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2019-06-21"
+   "last_observed_at": "2026-12-13T05:25:26Z"
   },
   {
    "revision_id": "200603930-3831800e",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-22",
    "first_observed_at": "2026-09-08T08:40:01Z",
    "last_observed_at": "2026-09-08T08:40:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200603930-c3ba643e",
+   "content_sha256": "c3ba643ec9e1e7fc9800a6b78a5afcd9aa65b31196fa7486fa83e474c7c25139",
+   "text": "성인및 15세 이상 소아: 1회 2정, 1일 2~3회 경구투여한다. 10-14세: 1회 1정,1일 3회 경구투여한다. 6-9세: 1회 1정, 1일 2회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200603930/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

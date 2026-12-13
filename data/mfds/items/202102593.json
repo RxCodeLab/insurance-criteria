@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202102593",
- "history_fetched_at": "2026-09-08T09:00:04Z",
  "revisions": [
   {
    "revision_id": "202102593-e4a5f91e",
    "content_sha256": "e4a5f91ea7da4bc76cf2af8abb579e30c60020daf2ce385e5105aae71d66a9ce",
    "ee_text": "기관지염, 기관지천식, 콧물, 묽은 가래를 수반하는 기침, 비염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102593/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:04Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-03-25"
+   "last_observed_at": "2026-12-13T05:27:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202102593-e564c08f",
+   "content_sha256": "e564c08fd10133b3b451aaac4a5d758fdaf75b1c8138d51405425a058f5b119b",
+   "text": "보통 성인 1회 용량(3.0g)을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102593/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:09Z",
+   "last_observed_at": "2026-12-13T05:27:09Z"
   }
  ]
 }

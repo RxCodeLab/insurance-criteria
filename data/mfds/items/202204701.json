@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202204701",
- "history_fetched_at": "2026-09-08T09:01:47Z",
  "revisions": [
   {
    "revision_id": "202204701-36287cbd",
    "content_sha256": "36287cbd345dd33da66c54152517f4d0fd5b586a54b05192cc20fa8e02bc7b95",
    "ee_text": "폐경 후 여성의 에스트로겐 결핍으로 인한 질 위축증(질 건조증)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204701/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:47Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2022-12-30"
+   "last_observed_at": "2026-12-13T05:27:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202204701-d4f649dd",
+   "content_sha256": "d4f649dd95c83cb88e2e9eb2693aa5c1d05b4c17a2f576977408adbafbb855c6",
+   "text": "이 약은 위축성 질염의 징후가 나타난 후 언제든지 투여를 시작할 수 있다. - 초기 요법: 3주동안 1일 1회, 적절한 취침때에 1회 1g의 겔 투여 - 유지 요법: 1주 2회, 적절한 취침때에 1회 1g의 겔을 투여하는 것을 권장한다. 12주 이후 치료 지속 여부는 의사의 지시에 따른다. 폐경 후 증상에 대한 초기요법과 유지요법에 대해서는 가장 짧은 기간동안 가장 적은 유효용량을 사용한다. 투여를 잊었을 경우, 투여를 잊은 뒤 12시간 이내에는 즉시 투여하여야 한다. 만약 12시간 이상 경과한 경우에는 약을 투여하지 말고, 다음의 정상적인 시간에 투여해야 한다. 이 약은 1회 주입용량(표시선)이 표기된 의약품주입기구를 사용하며, 1회 주입용량(표시선)은 에스트리올 50마이크로그램을 함유하고 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204701/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:25Z",
+   "last_observed_at": "2026-12-13T05:27:25Z"
   }
  ]
 }

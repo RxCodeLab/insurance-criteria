@@ -12,17 +12,26 @@
  "edi_code": "669804550",
  "atc_code": "A05AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405995",
- "history_fetched_at": "2026-08-28T13:24:40Z",
  "revisions": [
   {
    "revision_id": "201405995-41705fd8",
    "content_sha256": "41705fd85d31449f82e44c11e418c841fd7fbeb454ea4dfc8274bf7e6586b8b6",
    "ee_text": "지속적으로 SGPT가 상승되어 있는 만성지속성 간염",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405995/EE",
    "first_observed_at": "2026-08-28T13:24:40Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:58Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405995-1c8574c2",
+   "content_sha256": "1c8574c23ae1277e8b01ea570b209f6bc169bf3c0920cc58fc60cbcfe2332628",
+   "text": "보통 성인 1회 1캡슐, 1일 3회 식후 경구 투여한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405995/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

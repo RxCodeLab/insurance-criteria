@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AT",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511435",
- "history_fetched_at": "2026-09-08T08:39:38Z",
  "revisions": [
   {
    "revision_id": "200511435-3d60fe97",
    "content_sha256": "3d60fe97248dc2e499641263802bd80011bdcfad034710c458c9a586c1555d18",
    "ee_text": "치아의 미백",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511435/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:38Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511435-572f1bb1",
+   "content_sha256": "572f1bb137178b90f6c37984b714b782f159ad78f034a6fdbac740d0b4080399",
+   "text": "1) 구강상태가 건강한지를 확인한다. 2) 구강내를 깨끗이 양치질하여 깨끗한 상태를 유지한다. 3) 환자의 치아를 본떠서 모형을 만든다. 4) 모형에 표백하고자 하는 치아 앞부분에 재료가 들어갈 공간을 만들기 위해 블록 아웃레진을 0.5mm두께로 발라준다. 5) 모형을 광중합기에 넣어 30초간 경화시킨다. 6) 경화된 모형으로 옴니백을 사용하여 치아에 장착할 프라스틱 트레이를 만든다. 7) 치아에 맞게 트레이를 가위로 잇몸 윗부분 0.5mm부터 잘라낸다. 8) 트레이에 더존 오팔레센스 겔을 1/2정도 채운다. 9) 환자 치아에 장착하고 잇몸밖으로 나온 일부 겔을 칫솔로 닦아내고 양치질을 한다. 10) 매일 1회 약 4시간 정도 장착, 약 10일간 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511435/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

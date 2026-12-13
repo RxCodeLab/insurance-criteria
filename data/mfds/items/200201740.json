@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201740",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200201740-8707b93f",
    "content_sha256": "8707b93f00c7c0f4d766a5aa64605eed450dbb0377fae1f7670d9f7dd639f8ba",
    "ee_text": "감기 제증상 (콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201740/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201740-b9a568df",
+   "content_sha256": "b9a568df941ebcb777998f242c97a3f3fc37c31295d10630510b97c8b9433bed",
+   "text": "만 15세 이상의 성인 1회 1포 1일 3회 식후 30분에 복용한다. 어린이 1회 만 11세 이상 - 만 15세 미만 2/3포 만 7세 이상 - 만 11세 미만 1/2포 만 3세 이상 - 만 7세 미만 1/3포 만 2세 이상 -만 3세 미만 1/4포 1일 3회 식후 30분에 복용한다. 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201740/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

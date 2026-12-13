@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AD07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200606454",
- "history_fetched_at": "2026-09-08T08:40:25Z",
  "revisions": [
   {
    "revision_id": "200606454-5ad2efc1",
    "content_sha256": "5ad2efc1f06a2e89c477dd3aa4e3bb40dfaa702b26e4fbecb504e221e79827c4",
    "ee_text": "두드러기, 고초열, 알레르기성 비염, 습진, 소양증, 맥관부종, 결막염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606454/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:25Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200606454-f1802bd0",
+   "content_sha256": "f1802bd06beefb5deb5fe040387eaabd1708b7e72679fd964065ebec84bac727",
+   "text": "성인 : 메퀴타진으로서 1회 5mg을 1일 2회 경구투여합니다. 연령, 증상에 따라 적절히 증감하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606454/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

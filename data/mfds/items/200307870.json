@@ -12,17 +12,26 @@
  "edi_code": "641601850",
  "atc_code": "A07EC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200307870",
- "history_fetched_at": "2026-09-08T08:37:21Z",
  "revisions": [
   {
    "revision_id": "200307870-36a321bd",
    "content_sha256": "36a321bdd1d9dab9536e456f43d7372a05ebc6fc47adf205e5e3d2610cf33071",
    "ee_text": "경증 및 중등증의 궤양성 대장염(특히 항문에서 20㎝까지 발병하는 직장염, 원위 직장 S상 결장염)의 급성발작 치료 및 재발예방",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200307870/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:21Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200307870-6a2d7609",
+   "content_sha256": "6a2d7609a762727cd6ab8fa0ac0c978981d2164f3a45e53ada5fcce83fb9a571",
+   "text": "경증 및 중등증의 궤양성 대장염의 급성발작 치료 : 통상 성인의 경우 1개(500mg)을 1일 3회 직장내 삽입한다. 장기간 유지요법 및 재발예방 : 통상 성인의 경우 1회 1개(500mg)를 1일 2회 직장내 삽입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200307870/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J05AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301871",
- "history_fetched_at": "2026-09-08T08:37:06Z",
  "revisions": [
   {
    "revision_id": "200301871-b7cb54c2",
    "content_sha256": "b7cb54c28b1f6af3225e11679f2b7d3499d6b818510dea4716a8809bdc6640b8",
    "ee_text": "객담객출곤란, 만성부비강염, 소수술 중 또는 후의 출혈",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301871/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:06Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301871-852d4473",
+   "content_sha256": "852d447326a4667afe4317e1945d8eed69a5f08113415e261aec05bd6a00d5ea",
+   "text": "염화리소짐으로서 보통 성인 20~90mg(역가)을 1일 3회 경구투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301871/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

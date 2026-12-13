@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603698",
+ "item_name": "이니보주200단위(클로스트리디움보툴리눔독소A형)",
+ "entp_name": "(주)이니바이오",
+ "permit_date": "20261204",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M096119]클로스트리디움보툴리눔독소A형",
+ "main_item_ingr_eng": "Clostridium Botulinum Toxin Type A",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603698",
+ "revisions": [
+  {
+   "revision_id": "202603698-0befb0ce",
+   "content_sha256": "0befb0ced925bed34088f649981dd627686cbcefc4092d61f9fdc152b6d43557",
+   "ee_text": "19세 이상 65세 미만의 성인에 있어서 눈썹주름근 (Corrugator muscle) 그리고/또는 눈살근 (Procerus muscle) 활동과 관련된 중등증 내지 중증의 심한 미간 주름의 일시적 개선",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603698/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603698-73633ec3",
+   "content_sha256": "73633ec307d6d5a6276d7db4b39ec92e4ea162133907340d85dec1c81315fa7c",
+   "text": "이 약을 멸균생리식염주사액(0.9% 염화나트륨) 5.0mL로 희석하여 30G의 주사바늘을 사용해 미간주름 총 5곳(각 눈썹주름근의 중앙(middle of corrugator supercilii muscle) 및 안쪽 눈썹주름근(medial corrugator supercilii muscle) 2곳, 눈살근(procerus muscle) 1곳)에 0.1 mL(4 U/0.1 mL)씩 총 20 U을 단회 근육주사(IM)한다(아래 그림 참고). A. 눈썹주름근의 중앙(Middle of corrugator supercilii muscle) B. 안쪽 눈썹주름근(Medial corrugator supercilii muscle) C. 눈살근(Procerus muscle) 눈꺼풀 처짐의 합병증을 줄이기 위해 특히 큰 눈썹 억제근을 가진 대상자에서는 위 눈꺼풀올림근 (Levator palpebrae superioris) 근처의 주사는 피한다. 안쪽 눈썹주름근과 눈썹중앙에 주사할 때는 안와상연으로부터 최소 1 cm 떨어진 곳에 주사하여야 한다. 본제 투여 시 혈관에 투여하지 않도록 주의하여야 하며, 안와 가장자리 밑의 삼출을 막기 위해서 주사 전 엄지 또는 검지를 안와 가장자리 아래에 단단하게 놓는다. 주사하는 동안 바늘은 위쪽 중간을 향해야 하며, 주입 용량을 정확하게 해야 한다. 눈썹주름근 (Corrugator muscle)과 눈둘레근 (Orbicularis oculi muscle)이 이마 중간을 움직이며 미간안면주름을 만든다. 눈살근 (Procerus muscle)과 눈썹내림근(Depressor supercilii muscle)이 이마를 아래로 당긴다. 이러한 근육들에 의해 찡그림 또는 미간 주름이 생성된다. 근육의 위치, 크기, 사용은 개개인별로 다양하다. 유효한 용량은 주입된 표면 근육을 작동시키는 환자 능력에 대한 전체 관찰에 의해 결정된다. 미간주름에 대한 이 약의 치료효과는 약 3~4 개월간 지속되나 환자에 따라 효과가 길어지거나 짧아질 수 있다. 미간주름 개선에 대한 안전성 및 유효성은 단회 투여 후 16주간 평가되었다. 잦은 빈도의 이 약의 투여에 대한 안전성 및 유효성은 임상적으로 평가되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603698/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "D08AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199803877",
- "history_fetched_at": "2026-12-04T22:04:48Z",
  "revisions": [
   {
    "revision_id": "199803877-fe58152c",
    "content_sha256": "fe58152ca664df5b17949baa63731d4e413d8e3faf0c6c21ccae53a23e6f7ccb",
    "ee_text": "- 손 및 피부의 소독 - 수술부위의 피부소독",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803877/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:16Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2021-05-06"
+   "last_observed_at": "2026-12-13T05:25:13Z"
   },
   {
    "revision_id": "199803877-0c40cd12",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:32:16Z"
   }
  ],
- "history_revision": [
-  "fe58152ca664df5b17949baa63731d4e413d8e3faf0c6c21ccae53a23e6f7ccb",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "199803877-59c0aeb8",
+   "content_sha256": "59c0aeb86e18be9f5e91acbf69af973a3b610c58b8cf7b8327d46b49e423bfd9",
+   "text": "이 약으로 소독부위를 닦아낸다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803877/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

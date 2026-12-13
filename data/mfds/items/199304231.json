@@ -12,16 +12,34 @@
  "edi_code": "652001281",
  "atc_code": "L04AA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304231",
- "history_fetched_at": "2026-08-27T10:43:00Z",
+ "history_fetched_at": "2026-12-13T05:32:45Z",
  "revisions": [
   {
    "revision_id": "199304231-282bab6a",
    "content_sha256": "282bab6ade20fad147c6e4471b98ffde15e9738b8ced4ea7505d6cbb55ab3c2b",
    "ee_text": "ㆍ신장, 심장 이식시 거부 반응 억제 ㆍ재생불량성 빈혈",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304231/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-27T10:43:00Z",
    "last_observed_at": "2026-11-28T21:15:09Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304231/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304231-d2d449d1",
+   "content_sha256": "d2d449d1a9c215eea15455db8a1dd07e70463aefdb1cbd8b1904d81ca4eb8da0",
+   "text": "(주사제) 이 약은 생리식염수(1바이알당 생리식염수 50mL)에 희석시켜 6시간 이상 천천히 주정맥에 정맥주사하며 주입전 1시간 전에 항히스타민을 정맥주사하는 것이 바람직하다. 이 약은 보통 다른 면역억제제와 병용 투여하는 요법으로 처방된다. 용법용량은 다음 권고 용량을 참고로 투여하며, 적응증, 투여요법 및 타 면역 억제제와의 병용 등을 고려하여 조절할 수 있다. 점차적인 용량 감소없이 치료를 중단할 수 있다. - 신장 이식시 1) 거부반응 발생의 예방 1일 1-1.5 mg/kg을 2-9일간 주사하거나, 누적용량으로 2-13.5mg/kg을 투여한다. 2) 중증의 급성거부 반응 임상적 또는 생물학적 증세가 없어질때까지 1일 1.5mg/kg을 3-14일간 주사하거나, 누적용량으로 4.5-21mg/kg을 투여한다. - 심장이식시 1) 거부반응 발생의 예방 1일 1-1.5mg/kg을 2-5일간 주사하거나, 누적용량으로 2-7.5mg/kg를 투여한다. 2) 급성 거부반응 1일 1.5mg/kg을 3-14일간 주사하거나, 누적용량으로 4.5-21mg/kg을 투여한다. - 재생불량성 빈혈 1일 2.5-3.5mg/kg을 5일간 주사하거나, 누적용량으로 12.5-17.5mg/kg을 투여한다. 이 약의 재생불량성 빈혈 치료에 대한 사용이 대조 임상시험으로 확립되지는 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304231/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "282bab6ade20fad147c6e4471b98ffde15e9738b8ced4ea7505d6cbb55ab3c2b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304231/EE"
  ]
 }

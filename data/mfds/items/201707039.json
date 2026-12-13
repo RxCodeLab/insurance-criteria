@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201707039",
- "history_fetched_at": "2026-09-08T08:52:20Z",
  "revisions": [
   {
    "revision_id": "201707039-170324f3",
    "content_sha256": "170324f33804152c8d5ce16177e3615723e1157ce565916e98c62a0f9dead264",
    "ee_text": "○ 다음 경우의 비타민 E, B1의 보급 - 육체피로 - 임신 · 수유기 - 병중 · 병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능 · 효과는 다음과 같다. · 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨 · 목결림, 수족저림 · 수족냉증(손발이 차가움) · 다음 증상의 완화 : 신경통, 근육통, 관절통(요(허리)통, 어깨결림 등) · 각기 · 눈의 피로 ○ 마그네슘결핍으로 인한 근육경련",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707039/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:20Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707039-6543e1b3",
+   "content_sha256": "6543e1b350cdeaf9f89b18fac5bbda0ae28a706dcb2a54dd1b445bb7a7f9d0c1",
+   "text": "만 12세 이상 및 성인: 1일 2회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707039/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

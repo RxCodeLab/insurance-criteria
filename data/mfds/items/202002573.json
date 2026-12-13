@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AB58",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002573",
- "history_fetched_at": "2026-08-28T13:25:17Z",
  "revisions": [
   {
    "revision_id": "202002573-b125b022",
    "content_sha256": "b125b02210f25411239aed92ad9bebd1df1555b6d15aedec40115bbce107136c",
    "ee_text": "대장(X선, 내시경) 검사 시의 전처치용 장세척",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002573/EE",
    "first_observed_at": "2026-08-28T13:25:17Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-10",
+   "last_observed_at": "2026-12-13T05:26:54Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002573-60c828b9",
+   "content_sha256": "60c828b97c7f72b276958be46209476a56ba55ed72775c9077154d9e6e8ed4d3",
+   "text": "만 19세 이상 80세 미만 성인에서 아래와 같이 복용한다. [복용방법] 대장내시경 검사 4-5시간 전에 다음과 같이 2회에 걸쳐 복용한다. 1) 10분간에 걸쳐 조제방법대로 조제한 이 약 1컵(230mL)을 복용하고 이후 20여분 간에 걸쳐 물 460mL(230mL*2컵)를 수 회에 나누어 복용한다. 2) 첫 회 과정을 마친 후, 다시 30여분에 걸쳐 1)에서 시행한 과정을 한 차례 더 반복한다. 만일, 본 과정을 진행하는 중에 메스꺼움이나 구토 증상이 생기면 20-30분 정도 복용을 중단했다가 다시 복용을 진행하는 것이 도움이 될 수 있다. [조제방법] 1) 첫 복용 직전에 파우치 A제 1포와 파우치 B제 1포를 1회용 용기에 넣고, 물을 230mL 표시선까지 채운 후 잘 휘저어 용액을 균질하게 조제한다. 2) 첫 복용이 끝난 후, 남은 파우치 A제 1포와 파우치 B제 1포를 이용해 1)과정과 동일하게 용액을 한번 더 조제한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002573/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:54Z",
+   "last_observed_at": "2026-12-13T05:26:54Z"
   }
  ]
 }

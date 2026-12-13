@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AE06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301108",
- "history_fetched_at": "2026-09-08T08:36:57Z",
  "revisions": [
   {
    "revision_id": "200301108-54f84747",
    "content_sha256": "54f84747d284bc2cdaa6c8bd3f8fa7dfc0175d08a6179da3104ca15720a23ba9",
    "ee_text": "만성 두드러기, 피부 가려움, 습진, 알레르기천식, 음식에 의한 알레르기, 알레르기 비염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301108/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:57Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301108-28a3a349",
+   "content_sha256": "28a3a3491d108bfd9e9a2414c28080f8e5a1074998d3f6e4c1c3ef8115ef8cf4",
+   "text": "성인: 옥사토마이드로서 1회 30 mg, 1일 2회(아침, 저녁 식사 후) 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301108/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

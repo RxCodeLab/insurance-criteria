@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "C05CA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604350",
- "history_fetched_at": "2026-09-08T08:51:00Z",
  "revisions": [
   {
    "revision_id": "201604350-251b5722",
    "content_sha256": "251b572282150fcbc879b21cc6aed6f7a1a268909e354ffefe9c3b6cb446de54",
    "ee_text": "1. 정맥부전과 관련된 증상의 개선 : 다리 중압감, 통증 2. 모세혈관 취약증에 의한 장애의 보조치료 3. 치질과 관련된 징후의 치료",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604350/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:00Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2024-12-11"
+   "last_observed_at": "2026-12-13T05:26:12Z"
   },
   {
    "revision_id": "201604350-c7a0db63",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:51:00Z",
    "last_observed_at": "2026-09-08T08:51:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604350-be30c315",
+   "content_sha256": "be30c3154cabe43b569a489909be0b385973e31233fc92e64800f5a1803f32bc",
+   "text": "성인 : 디오스민으로서 1회 300㎎ 1일 2회(점심, 저녁식사시) 경구투여한다(복용한다).치질의 재발이나 악화시에는 1일 1200-1800㎎까지 투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604350/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

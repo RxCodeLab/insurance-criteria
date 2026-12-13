@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AB54",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810809",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200810809-74c2049b",
    "content_sha256": "74c2049b2226e532bcf3c385b924d94c166b9767a8b946fe9166f7f4e2cb8d84",
    "ee_text": "코감기(급성비염), 알레르기 비염 또는 부비동염에 의한 다음 증상의 완화 : 코막힘, 콧물, 재채기, 눈물, 인후통, 머리무거움",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810809/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810809-0dfd32e3",
+   "content_sha256": "0dfd32e38f0ceba3e53e29707fb98f0740fcaaa263f92d6222135f19ad8fdcf3",
+   "text": "1회 만 15세 이상 : 24mL 만 11세 이상 ~ 만 15세 미만 : 16mL 만 7세 이상 ~ 만 11세 미만 : 12mL 만 3세 이상 ~ 만 7세 미만 : 8mL 만 2세 이상 ~ 만 3세 미만 : 6mL 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다. 1일 4회, 매 식후 및 필요한 경우에는 취침 전에 복용한다. 또한, 필요에 따라 약 4시간마다 1일 6회까지 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810809/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

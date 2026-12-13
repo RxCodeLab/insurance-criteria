@@ -12,17 +12,26 @@
  "edi_code": "653006471",
  "atc_code": "A06AD65",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201905631",
- "history_fetched_at": "2026-08-28T13:25:10Z",
  "revisions": [
   {
    "revision_id": "201905631-96c57701",
    "content_sha256": "96c57701c578c6eaebaa6164fdf94122529a65fc7ce669852834e9da3ba1f752",
    "ee_text": "대장(X선, 내시경)검사 시의 전처치용 장세척",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905631/EE",
    "first_observed_at": "2026-08-28T13:25:10Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-08-09",
+   "last_observed_at": "2026-12-13T05:26:41Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905631-9e2f7f48",
+   "content_sha256": "9e2f7f48e55351f472e2d0b9c295bb3ba15eebb55aca6102e8f184bb75c660b2",
+   "text": "18세 이상 성인 (Dose1(파우치포장), Dose2(A제, B제 파우치포장)) [조제 방법] 이 약을 복용하기 전 아래와 같이 2개의 서로 다른 용액 500mL로 조제한다. 1차 복용(Dose 1): 1차 복용(Dose 1) 1포를 물에 섞어 500mL가 되도록 녹인 후, 잘 흔들어 용액을 균질하게 조제한다. 2차 복용(Dose 2): 2차 복용(Dose 2) 파우치 A제 1포와 파우치 B제 1포를 물에 섞어 500mL가 되도록 녹인 후, 잘 흔들어 용액을 균질하게 조제한다. 필요 시 이 용액을 마시기 전에 냉장할 수 있다. 조제된 용액은 냉장에서 보관하고 24시간 이내에 사용해야 한다. [복용 방법] 조제용액을 아래와 같이 분할(2일 투여) 또는 분할하지 않고(1일 투여) 복용한다. 1) 분할 복용 방법(2일 투약 일정) : 대장내시경 검사 전날 저녁에 1차 복용(Dose1) 조제 용액 500mL를 30분 동안 복용하고, 다음 30분 동안 물 500mL를 추가로 마신다. 그 다음날 아침에 2차 복용(Dose2(A제+B제)) 조제 용액 500mL를 30분 동안 복용하고, 다음 30분 동안 물 500mL을 추가로 마신다. 이 과정은 검사를 시작하기 최소한 1시간 전(마취가 필요한 경우 2시간 전)에 완료되어야 한다. 2) 비분할 아침 복용 방법(1일 투약 일정) : 대장내시경 검사 당일 아침에 1차 복용(Dose1) 조제 용액 500mL를 30분 동안 복용하고, 다음 30분 동안 물 500mL를 추가로 마신다. Dose1 복용 최소 1시간 후 2차 복용(Dose2(A제+B제)) 조제 용액 500mL를 30분 동안 복용하고, 다음 30분 동안 물 500mL를 추가로 마신다. 이 과정은 검사를 시작하기 최소한 1시간 전(마취가 필요한 경우 2시간 전)에 완료되어야 한다. ◯ 신장애 환자에 대한 투여 경증 및 중등도의 신장애 환자의 경우 용량 조절이 필요하지 않다. ◯ 간장애 환자에 대한 투여 경증 및 중등도의 간장애 환자의 경우 용량 조절이 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905631/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:41Z",
+   "last_observed_at": "2026-12-13T05:26:41Z"
   }
  ]
 }

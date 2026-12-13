@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D07AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906293",
- "history_fetched_at": "2026-09-08T08:56:18Z",
  "revisions": [
   {
    "revision_id": "201906293-935217f9",
    "content_sha256": "935217f921a8a728272230845bd294c1dd180b34b6d020e63c33d493d3b8bca7",
    "ee_text": "중등도 - 중증의 두부 건선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906293/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:18Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-09-04"
+   "last_observed_at": "2026-12-13T05:26:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906293-8e05f26f",
+   "content_sha256": "8e05f26f8e93bdce944646c97e264ab8a9c097e6465be5a039e8d062375e9380",
+   "text": "이 약을 1일 1회 병소 부위에 도포하고 15분 후에 물을 적시고 문질러 거품을 낸 다음 헹궈낸다. 치료는 연속 4주 이상을 경과하지 않도록 하며, 원하는 치료효과가 얻어지면 사용을 중지하도록 한다. 만일 4주 동안 치료한 후에도 호전되지 않는다면 진단의 재평가가 필요할 수 있다. 사용량은 1주에 50g(50mL 또는 1.75oz)을 넘지 말아야 한다. 이 약은 의사에 의해 지시된 경우가 아닌 한 밀봉요법으로 사용해서는 안된다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906293/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
   }
  ]
 }

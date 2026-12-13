@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:29Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202006074-f04c7cbf",
+   "content_sha256": "f04c7cbf17cf507234cf9329e17886a427abd6383e87be99eb0316097ce7b216",
+   "text": "덱시부프로펜으로서 1회 200mg을 1일 3~6회 경구투여한다. 단, 1일 덱시부프로펜으로서 1,200mg을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006074/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:01Z",
+   "last_observed_at": "2026-12-13T05:27:01Z"
+  }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "M02AA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803902",
- "history_fetched_at": "2026-09-08T08:53:39Z",
  "revisions": [
   {
    "revision_id": "201803902-8f7289e9",
    "content_sha256": "8f7289e9f38cec05d92137037159ae2c36340c5b72eea50f33cf8b8b64fb7f72",
    "ee_text": "다음 질환 및 증상의 진통·소염(항염) : 퇴행성관절염(골(뼈)관절염), 어깨관절주위염, 건·건초염(힘줄·힘줄윤활막염), 건(힘줄)주위염, 상완골(위팔뼈)상과염(테니스 엘보우 등), 근육통, 외상(상처)후의 종창(부기)·동통(통증)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803902/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:39Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2019-08-26"
+   "last_observed_at": "2026-12-13T05:26:27Z"
   },
   {
    "revision_id": "201803902-69aed2d3",
@@ -33,6 +31,17 @@
    "official_revision_date": "2018-10-04",
    "first_observed_at": "2026-09-08T08:53:39Z",
    "last_observed_at": "2026-09-08T08:53:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803902-8dfc29d8",
+   "content_sha256": "8dfc29d8465f075fa7b48437c9a87b272f4ee3e43854b7054d424eb5a903ca7f",
+   "text": "약면의 박리(벗겨내기)지를 떼어낸 후 환부(질환부위)에 1일 2회 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803902/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

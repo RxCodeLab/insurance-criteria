@@ -12,17 +12,26 @@
  "edi_code": "641902700",
  "atc_code": "C08CA14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801203",
- "history_fetched_at": "2026-09-08T08:31:49Z",
  "revisions": [
   {
    "revision_id": "199801203-ba95b825",
    "content_sha256": "ba95b82578042e9f1c3444fda44427a520be97e420eea9cefe2ee394c7a93bc6",
    "ee_text": "본태고혈압",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801203/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199801203-2414f98c",
+   "content_sha256": "2414f98c14b6655494ca86a460db771b01d58a9321918c590c596eeacefb662e",
+   "text": "성인 : 실니디핀으로서 1일 1회 5 ～ 10 mg을 아침식사 후 경구투여 한다. 효과가 충분하지 않을 경우에는 1일 1회 20 mg까지 증량하며 증상에 따라 적절히 증감한다. 다만 중증 고혈압 환자에서는 1일 1회 10 ～ 20 mg을 아침식사 후 경구투여 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801203/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

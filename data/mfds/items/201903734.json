@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903734",
- "history_fetched_at": "2026-08-28T13:25:08Z",
  "revisions": [
   {
    "revision_id": "201903734-286238c3",
    "content_sha256": "286238c3b12d46d86e2ad405992ae10e43fd39d2ee3a5cf7ad3fca20120802ff",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903734/EE",
    "first_observed_at": "2026-08-28T13:25:08Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-06-04",
+   "last_observed_at": "2026-12-13T05:26:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903734-804786c0",
+   "content_sha256": "804786c07bd74ba08d029eda4fe0e69f1b737f371bc5443f163b9281b6e4075f",
+   "text": "만 15세 이상 및 성인 : 1회 2정 1일 3회 식후복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903734/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

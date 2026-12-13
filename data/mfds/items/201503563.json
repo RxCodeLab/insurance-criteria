@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201503563",
- "history_fetched_at": "2026-09-08T08:49:09Z",
  "revisions": [
   {
    "revision_id": "201503563-6899d235",
    "content_sha256": "6899d2356cb25280922f750d13cff1ae53bc8fcda88ad635d8a1d621d4ef60b8",
    "ee_text": "경증 또는 중증도의 심상성 여드름의 국소치료. 염증성 및 비염증성 병변의 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503563/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:09Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201503563-42f782ae",
+   "content_sha256": "42f782ae93fcc6178d502d10c871aa92fd0dd5c24953adab2f5449857a070c05",
+   "text": "하루에 한번 또는 두 번 전체 병변 부위에 얇게 바른다. 피부에 적용하기 전에 충분히 씻은 다음 건조시켜야 한다. 치료 효과는 6~8주 사용 후 나타난다. 여드름이 거의 드문 사춘기 이전의 소아에 대한 용법, 용량은 설정되어 있지 않다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503563/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:02Z",
+   "last_observed_at": "2026-12-13T05:26:02Z"
   }
  ]
 }

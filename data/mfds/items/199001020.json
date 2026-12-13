@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199001020",
- "history_fetched_at": "2026-12-10T03:22:37Z",
  "revisions": [
   {
    "revision_id": "199001020-5874473c",
    "content_sha256": "5874473ce2defdba952e0a847a164a994c7dc50e538fa76ba5dbda795e3576fa",
    "ee_text": "식욕부진, 위장허약, 병중병후, 육체피로, 허약체질, 냉증, 혈색불량",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001020/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:02Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5874473ce2defdba952e0a847a164a994c7dc50e538fa76ba5dbda795e3576fa",
-  "3"
+ "usage_revisions": [
+  {
+   "revision_id": "199001020-a705d2d9",
+   "content_sha256": "a705d2d9372cb1d58b596d3cb8e3c7e4b98eea45d05f34cedb6c48ce340e63f5",
+   "text": "1회 400밀리그람씩 1일 3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001020/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

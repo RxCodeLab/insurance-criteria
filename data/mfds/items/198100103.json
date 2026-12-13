@@ -12,22 +12,26 @@
  "edi_code": "646800920",
  "atc_code": "C03DB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198100103",
- "history_fetched_at": "2026-12-06T18:01:29Z",
  "revisions": [
   {
    "revision_id": "198100103-f9cae3c0",
    "content_sha256": "f9cae3c05ae9774cb14da7f122f697491e4788f559d2f2978f4e9824866b5928",
    "ee_text": "울혈성심부전, 신장기능이 정상인 고혈압, 복수를 수반한 간경변",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198100103/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f9cae3c05ae9774cb14da7f122f697491e4788f559d2f2978f4e9824866b5928",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198100103-92836536",
+   "content_sha256": "92836536ba3a63b31222926e381060e94a0ab0278eb13c398447e7a78037367b",
+   "text": "이 약은 단독으로 투여할 수 있으나 치아짓 또는 칼륨 배설성 이뇨제와 병용투여하는 것이 바람직하다. ○ 성인 1. 울혈성심부전 : 염산아밀로라이드로서 1일 5-10㎎을 경구투여한다. 2. 고혈압 : 이 약으로서 1일 5-10㎎을 혈압강하제와 병용투여한다. 3. 복수를 수반한 간경변 : 이 약으로서 1일 5㎎의 저용량과 다른 이뇨제의 저용량과 병용투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198100103/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

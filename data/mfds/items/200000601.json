@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200000601-ae3275de",
+   "content_sha256": "ae3275de771084e2281d342d1d72f53f9aa916b57b8b71e7720d60fabadfd690",
+   "text": "성인 1회 2캡슐, 1일 2-3회 복용한다. 연령, 증상에 따라 적의 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000601/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
  ]
 }

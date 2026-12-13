@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199602425",
- "history_fetched_at": "2026-09-08T08:30:21Z",
  "revisions": [
   {
    "revision_id": "199602425-7da92b44",
    "content_sha256": "7da92b4410e9e529a8a72b66c5130fe2b70e5282b7e4765aa6767a788447cb3b",
    "ee_text": "(크림제)(겔제) 다음의 피부진균증 : 1) 백선 : 체부백선, 완선, 족부백선 2) 피부칸디다증 3) 어루러기 4) 지루피부염 (액제-1%) 비듬 (액제-2%)(비누) 효모균(Pityrosporum)에 의한 다음의 피부질환 : 비듬, 지루피부염, 어루러기",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602425/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:21Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199602425-2a110864",
+   "content_sha256": "2a1108644f72f0aae45e072af30e7c7bbd36a6d77ae7e0a908e2286de0e26631",
+   "text": "(크림제)(겔제) 보통 1일 1회 바른다. 감염의 심한 정도에 따라 1일 2회 바를 수 있다. 증상이 소실된 후에도 수일간 계속 바른다. 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다. (액제-1%) 두피와 머리카락에 이 약을 바르고 일반샴푸처럼 3 - 5분간 적용한 후에 헹구어 낸다. 치료 : 보통 1주 2회, 2-4주간 적용 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다. (액제-2%)(비누) 감염부위(몸통, 얼굴, 두피, 머리카락)에 이 약을 바르고 일반샴푸처럼 3 - 5분간 적용한 후에 헹구어 낸다. 1. 비듬 및 지루피부염 1) 치료 : 1주 2회, 2-4주간 적용 2) 재발방지 : 1-2주마다 1회 적용 2. 어루러기 1) 치료 : 1일 1회, 최대 5일간 적용 2) 재발방지 : 어루러기 반점은 일광에 노출되면 더욱 선명해지므로 일광에 노출시키기 전에 단일 요법으로 1일 1회, 최대 3일간 적용 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602425/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

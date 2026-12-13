@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11GA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100586",
- "history_fetched_at": "2026-08-28T13:23:58Z",
  "revisions": [
   {
    "revision_id": "200100586-40ca8433",
    "content_sha256": "40ca8433d999b2c5c18ac3eb26e8a150b264e73060482948b0c19e515073179e",
    "ee_text": "1. 괴혈병의 예방과 치료 2. 비타민 C의 요구량이 증가하는 소모성 질환 1) 임신·수유기 및 병중 병후(병을 앓는 동안이나 회복 후)의 체력저하 2) 육체피로 3. 다음 질환 중 비타민 C 결핍으로 추정되는 경우 1) 잇몸출혈, 비출혈(코피), 혈뇨 등의 모세관출혈 2) 햇빛·피부병 등에 의한 색소침착(기미, 주근깨) 3) 흡수불량",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100586/EE",
    "first_observed_at": "2026-08-28T13:23:58Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2019-08-26",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:58Z",
    "last_observed_at": "2026-08-28T13:23:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100586-c3019776",
+   "content_sha256": "c3019776111b57d5a4e91ce3e0115f28c27a8f0749991c6fa1af880a19c1dfd8",
+   "text": "○ 성인 : 아스코르빈산으로서 보통 500∼1000 mg을 1일 1회 또는 수회(여러 차례) 분할하여 복용한다. - 충분한 양의 물과 함께 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100586/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

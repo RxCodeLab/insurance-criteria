@@ -7,7 +7,7 @@
  "permit_date": "19990804",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223087]시트르산나트륨수화물|[M243246]아세트산나트륨수화물|[M251286]염화마그네슘수화물|[M217500]염화칼슘수화물|[M040438]염화칼륨|[M040426]염화나트륨",
+ "main_item_ingr": "[M040426]염화나트륨|[M040438]염화칼륨|[M217500]염화칼슘수화물|[M251286]염화마그네슘수화물|[M243246]아세트산나트륨수화물|[M223087]시트르산나트륨수화물",
  "main_item_ingr_eng": "Calcium Chloride Hydrate/Magnesium Chloride Hydrate/Potassium Chloride/Sodium Acetate Hydrate/Sodium Chloride/Sodium Citrate Hydrate",
  "edi_code": "652400250",
  "atc_code": "S01KX",
@@ -20,8 +20,19 @@
    "ee_text": "최대 60분내의 안과영역 수술시 관류액",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907068/EE",
    "first_observed_at": "2026-08-27T10:36:56Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199907068-c46518aa",
+   "content_sha256": "c46518aa52e3b2b4017129a1945951d08c0e58c88450c67f7ad4f692330dbc40",
+   "text": "500mL 유리병 이 제제는 수술종류에 따라 정해진 용법에 의해 사용한다. 용기에 공기 주입부가 없으므로 플라스틱 스파이크 내에 공기주입부가 있는 수액 세트를 사용한다. 플라스틱 flip-off 캡을 벗겨내고 멸균알코올와이프(wipe)로 고무마개를 닦아서 소독한 후 스파이크를 무균적으로 고무 마개의 가운데 부분을 통해 용기에 끼워 넣는다. 용액을 흐르게 하여 공기를 제거한 후 관류를 시작한다. 15mL 플라스틱 병 이 약의 어댑터 플러그는 관류바늘을 끼울 수 있게 고안되었다. 아래와 같은 방법으로 병에 주사바늘을 부착하여 조직을 관류할 수 있다. 외부관류는 관류바늘 없이 실시할 수 있다. LUER-LOK† Hub 안과용 관류바늘을 위한 어댑터 플러그 사용법 1. 종이를 벗겨서 블리스터로부터 이 약의 병을 무균적으로 제거한다. 2. 멸균관류바늘을 끼운다. 단단하게 고정될 때까지 밀어넣고 가볍게 돌린다. 3. 사용 전 기능에 문제가 없도록 조립을 확인한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907068/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

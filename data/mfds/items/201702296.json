@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:23Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702296-c977d7eb",
+   "content_sha256": "c977d7eb85bc3c2eb10956363ccef22873fadcf743898eb712b0279e76c53e4e",
+   "text": "1회 1방울 1일 5∼6회 점안한다. 증상에 따라 적절히 증감한다. 점안 후 남은 액과 용기는 바로 버린다(일회용에 한함).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702296/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
+  }
  ]
 }

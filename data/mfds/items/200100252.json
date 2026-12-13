@@ -7,22 +7,31 @@
  "permit_date": "20010817",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040426]염화나트륨|[M040438]염화칼륨",
+ "main_item_ingr": "[M040438]염화칼륨|[M040426]염화나트륨",
  "main_item_ingr_eng": "Potassium Chloride/Sodium Chloride",
  "edi_code": "644913480",
  "atc_code": "B05BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100252",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200100252-b6b4a595",
    "content_sha256": "b6b4a59585451ec7a8b44d836e7c0ebd75c3c737c4acf75ecfe706b7e60cc25d",
    "ee_text": "탈수증, 수술전후 등의 수분ㆍ전해질 보급",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100252/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100252-822b235e",
+   "content_sha256": "822b235e45cad83d72ab5e636b6f940a10b21c32526a066edf1681ecd4a190eb",
+   "text": "정맥주사한다. 용량은 환자의 연령, 체중, 증상, 검사결과에 따라 의사가 적절히 조절한다. 각 환자별로 유지나 대체를 위한 체액요구량을 계산하고, 이를 기초로 이 약을 투여해야 한다. 투여속도는 칼륨농도로서 시간당 10mEq 또는 1일 120mEq를 초과해서는 안된다. 치료중 혈당, 혈청 전해질농도, 체액과 전해질 평형의 변화를 자주 모니터링하는 것이 중요하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100252/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

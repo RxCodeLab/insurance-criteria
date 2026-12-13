@@ -7,21 +7,19 @@
  "permit_date": "19970923",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M215133]에녹솔론|[M223240]토코페롤아세테이트|[M223211]클로르페니라민말레산염|[M230875]l-멘톨|[M204423]dl-캄파|[M203279]살리실산메틸|[M215133]에녹솔론|[M203279]살리실산메틸|[M204423]dl-캄파|[M230875]l-멘톨|[M223211]클로르페니라민말레산염|[M223240]토코페롤아세테이트",
+ "main_item_ingr": "[M215133]에녹솔론|[M223240]토코페롤아세테이트|[M223211]클로르페니라민말레산염|[M230875]l-멘톨|[M204423]dl-캄파|[M203279]살리실산메틸|[M215133]에녹솔론|[M223240]토코페롤아세테이트|[M223211]클로르페니라민말레산염|[M230875]l-멘톨|[M204423]dl-캄파|[M203279]살리실산메틸",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/DL-Camphor/Enoxolone/L-Menthol/Methyl Salicylate/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702967",
- "history_fetched_at": "2026-12-04T22:01:13Z",
  "revisions": [
   {
    "revision_id": "199702967-e8c1c2f7",
    "content_sha256": "e8c1c2f7793ef783232381d86848e976abe1436213eb44547ac74fc7873ab21c",
    "ee_text": "- 다음 증상의 진통·소염 : 삠, 타박상, 근육통, 관절통, 골절통, 요통, 어깨결림, 신경통, 류마티스통증 - 피부가려움, 벌레물린데 - 동창",
-   "ee_doc_id": "23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702967/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2021-06-30",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
   },
   {
@@ -34,8 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:49Z"
   }
  ],
- "history_revision": [
-  "e8c1c2f7793ef783232381d86848e976abe1436213eb44547ac74fc7873ab21c",
-  "23"
+ "usage_revisions": [
+  {
+   "revision_id": "199702967-f60df4bd",
+   "content_sha256": "f60df4bd4574f625f1c217ec0352f3782fa6913e16ad99bb71b1d6a053c70d00",
+   "text": "1일 1～수회 환부에 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702967/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20180313",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223211]클로르페니라민말레산염|[M222724]페닐레프린염산염",
+ "main_item_ingr": "[M222724]페닐레프린염산염|[M223211]클로르페니라민말레산염",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/Phenylephrine Hydrochloride",
  "edi_code": "",
  "atc_code": "R01BA53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801146",
- "history_fetched_at": "2026-09-08T08:52:56Z",
  "revisions": [
   {
    "revision_id": "201801146-a500fe35",
    "content_sha256": "a500fe357335888b0020310bfff5698afb84b2f9db2a06479db7ec6e608103ba",
    "ee_text": "- 감기 또는 알레르기성 및 혈관운동성 비염에 의한 다음 증상의 완화 : 재치기, 콧물, 코막힘, 눈물 - 부비동염에 의함 비충혈의 일시적 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801146/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:56Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-03-13"
+   "last_observed_at": "2026-12-13T05:26:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801146-35de33bd",
+   "content_sha256": "35de33bdf8b402df8e09abbb0c92d153d31024a6f390be355e9f32b4121d7bca",
+   "text": "- 성인(만12세) : 4시간마다 1정씩 복용하되, 24시간 동안 6정을 초과하지 않거나, 의사의 지시에 따른다. - 만 6-12세 소아 : 4시간마다 1/2정씩 복용하되, 24시간동안 3정을 초과하지 않거나, 의사의 지시에 따른다. - 만5세 이하 소아 : 의사의 지시에 따른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801146/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:23Z",
+   "last_observed_at": "2026-12-13T05:26:23Z"
   }
  ]
 }

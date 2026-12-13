@@ -7,22 +7,31 @@
  "permit_date": "20031007",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040306]수산화마그네슘|[M040634]침강탄산칼슘|[M081653]파모티딘",
+ "main_item_ingr": "[M081653]파모티딘|[M040634]침강탄산칼슘|[M040306]수산화마그네슘",
  "main_item_ingr_eng": "Famotidine/Magnesium Hydroxide/Precipitated Calcium Carbonate",
  "edi_code": "",
  "atc_code": "A02BA53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200302155",
- "history_fetched_at": "2026-08-28T13:24:03Z",
  "revisions": [
   {
    "revision_id": "200302155-f920d928",
    "content_sha256": "f920d928cca1e1be31a1b1ed680f027511fa20cd055519d34d18a0ee6e92d86f",
    "ee_text": "위산과다 및 속쓰림과 관련된 가슴앓이의 경감",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302155/EE",
    "first_observed_at": "2026-08-28T13:24:03Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302155-9a2676da",
+   "content_sha256": "9a2676da03b1417b25bd379f99f9a83255aba3716706742ee3c1bcda6807b4a9",
+   "text": "성인 및 15세 이상의 환자 : 이 약 1정을 씹어서 복용한다. 24시간 안에 2정을 초과하여 복용하지 마십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302155/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

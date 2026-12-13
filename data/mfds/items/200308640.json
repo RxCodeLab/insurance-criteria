@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01XD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200308640",
- "history_fetched_at": "2026-09-08T08:37:25Z",
  "revisions": [
   {
    "revision_id": "200308640-9122d240",
    "content_sha256": "9122d2402f9ecb6915f3349e6e94679ac82ade417a4a7fa5f800d127f0c7f498",
    "ee_text": "1. 유효균종 : 질트리콤나스, 이질아메바, 혐기성균 2. 적응증 : 주효능 효과 .트리코모나스 증 : 트리코모나스 전립선 정관염, 요도염, 질염, 자궁내막염, 자궁 경관염, 자궁경부미란 및 지알디아증, 빈센트씨 완상구립염 .아메바증 : 급성장아메바, 아메바성 간종양, 급성 아메바성이질 .혐기성균 감염증 : 복부내감염증(복막염, 복부내농양, 간옹양 등), 피부 및 피부조직 감염증, 부인과 감염증(자궁내막염, 자궁실질내막염, 난관, 난소농양 등), 세균성 패혈증, 골 및 관절 감염증, 중추신경계 감염증(뇌종양, 뇌수막염 등), 하기도 감염증 (폐염, 농흉, 폐농양 등), 심낵막염, 수술후 감염증의 예방",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200308640/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:25Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200308640-eb54cfa9",
+   "content_sha256": "eb54cfa9436ae742df76827d07a9ff0811b4b62f4fea02cffece8ab448c02ed1",
+   "text": "트리코모나스증 : 메트로니다졸로서 보통 성인 1회 250밀리그람 1일 2회 10일간 경구투여한다. 아 메 바 증 : 보통 성인 1회 750밀리그람을 1일 3회 5-10일간 경구 투여한다. 혐 기 성 균 : · 치료 : 보통성인 메트로니다졸로서 1회 500밀리그람씩 1일 3-4회 경구 투여한다. 1일 최대량 4.0그람이 초과하지 않도록 하고 보통 7-10일간 치료한다. · 수술후 예방 : 보통 성인 메트로니다졸로서 초회 1-2그람 다음부터 1회 250밀리그람씩 1일 3회 경구투여한다. 보통 수술후 7일간 투여한다. 단, 연령 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200308640/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

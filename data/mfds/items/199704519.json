@@ -12,17 +12,26 @@
  "edi_code": "652500230",
  "atc_code": "A07EC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199704519",
- "history_fetched_at": "2026-09-08T08:31:33Z",
  "revisions": [
   {
    "revision_id": "199704519-10cf9977",
    "content_sha256": "10cf9977cc783dc6c761ffab4186a89bdf94126ba9c1ea920be028a6f3db9e6b",
    "ee_text": "경증에서 중등도의 궤양성 대장염, 크론병의 치료",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704519/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:33Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199704519-efea355e",
+   "content_sha256": "efea355e475e34fc37a17b9fd7dcf2867669b79b69ba795ab14440d6dd23db22",
+   "text": "이 약은 으깨거나 씹어서 복용할 수 없다. 투여를 용이하게 하기 위해 분할하거나, 투여 직전에 물이나 주스에 현탁 시켜 먹을 수 있다. 1. 궤양성 대장염 성인은 급성발병시에는 메살라진으로서 1일 4g까지 1일 1회 또는 2~4회 분할하여 투여하며, 유지요법에는 1일 2g을 1일 1회로 경구투여한다. 만 6세 이상의 소아는 급성발병 시에는 1일 30~50mg/kg을, 유지요법에는 1일 15~30mg/kg을 분할하여 경구 투여한다. 1일 총 복용량이 급성발병 시에는 4g, 유지요법에는 2g을 초과해서는 안 된다. 원칙적으로 40kg을 초과하지 않는 소아의 권장량은 성인의 절반 용량이며 40kg인 소아의 권장량은 일반 복용량에 해당한다. 2. 크론병 성인은 메살라진으로서 1일 4g까지를 분할하여 경구 투여한다. 만 6세 이상의 소아는 급성발병 시에는 1일 30~50mg/kg을, 유지요법에는 1일 15~30mg/kg을 분할하여 경구 투여한다. 원칙적으로 40kg을 초과하지 않는 소아의 권장량은 성인의 절반용량이며 40kg소아의 권장량 성인의 일반 복용량에 해당한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704519/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

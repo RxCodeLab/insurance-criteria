@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "S01GA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304353",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199304353-1b22c617",
@@ -20,9 +19,27 @@
    "ee_text": "눈의 피로, 결막충혈, 수영 후 눈의 불쾌감 또는 먼지나 땀이 눈에 들어갔을 때, 자외선 및 기타 광선에 의한 안염(설안염), 안검염(눈꺼풀의 진무름), 하드콘택트 렌즈를 끼고 있을 때의 불쾌감, 눈의 가려움, 눈의 침침함(눈곱이 많을 때 등).",
    "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304353/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304353-cee0f152",
+   "content_sha256": "cee0f15229ed89c00142366c232fba8c0e9562fd72517783ab208fb989806712",
+   "text": "1회 2～3방울 1일 5-6회 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304353/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:33:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1b22c617d287d30855687bc2c191325f61f2fecf94bf503e0b709c6602b6146e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304353/EE"
  ]
 }

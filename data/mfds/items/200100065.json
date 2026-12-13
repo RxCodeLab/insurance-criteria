@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100065",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200100065-dabaa4b0",
    "content_sha256": "dabaa4b063b51843cff01bda72ebcbe07c4a311c4a645c781a6d4dbf80bad0dc",
    "ee_text": "위열(胃熱)에 의한 치통",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100065/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100065-ec088803",
+   "content_sha256": "ec08880324f9aad53dfa88d8a9853ee9e081381fa98c375d064a70269129ebd9",
+   "text": "보통 성인 1회 1포(2.6 그램)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100065/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

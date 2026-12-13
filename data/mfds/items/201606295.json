@@ -7,22 +7,31 @@
  "permit_date": "20161026",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M264784]아메리카집먼지진드기 정제추출물|[M264783]유럽집먼지진드기 정제추출물|[M264784]아메리카집먼지진드기 정제추출물|[M264783]유럽집먼지진드기 정제추출물",
+ "main_item_ingr": "[M264783]유럽집먼지진드기 정제추출물|[M264784]아메리카집먼지진드기 정제추출물|[M264783]유럽집먼지진드기 정제추출물|[M264784]아메리카집먼지진드기 정제추출물",
  "main_item_ingr_eng": "American House Dust Mite Allergen Extract/Purified Europe House Dust Mite Allergen Extract",
  "edi_code": "",
  "atc_code": "V01AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201606295",
- "history_fetched_at": "2026-09-08T08:51:17Z",
  "revisions": [
   {
    "revision_id": "201606295-98966f89",
    "content_sha256": "98966f8938f43c83b7b928270de556553dab2815fa30829b250ffb5ac5fabb24",
    "ee_text": "IgE 매개 알러젠에 대한 특이면역요법-집먼지진드기에 의한 알레르기성 비염의 치료",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606295/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:17Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606295-59bc3af0",
+   "content_sha256": "59bc3af0c73a7781bf6454d0de8204018290165f4e4831bf0b3c400389a37a4c",
+   "text": "5세 이상 소아 및 성인 : 입안에 아무것도 없는 상태에서 혀 밑에 놓고 녹여(설하투여) 1일 1회 투여하며, 완전히 녹을 때까지 기다린 후 삼킨다. 그 후 5분동안 양치나 음식을 삼간다. 이 약을 처음 복용할 때는 의사의 감독 하에 복용하며, 30분간 관찰하기를 권장한다. 개시요법 액트에어 100 IR 및 300 IR 설하정을 포함하는 첫 달 치료팩에 해당된다. 첫째 날은 100 IR 1정을 설하투여 후 완전히 녹을 때 까지 기다린 후 삼킨다. 둘째 날은 100 IR 2정을 동시에 설하투여 후 완전히 녹을 때까지 기다린 후 삼킨다. 셋째 날부터 30일까지는 300 IR 1정을 동일한 방법으로 1일 1회 투약한다. 구분 일수 복용량 작은 블리스터 1일 100IR 1정 2일 100IR 2정 큰 블리스터 3일 300IR 1정 4일 300IR 1정 5일 300IR 1정 : : 30일 300IR 1정 둘째 달부터는 치료가 끝날 때까지 유지요법팩 300 IR 1정/일로 치료를 지속해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606295/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:14Z",
+   "last_observed_at": "2026-12-13T05:26:14Z"
   }
  ]
 }

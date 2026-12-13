@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J04AK01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199402370",
- "history_fetched_at": "2026-08-28T13:23:46Z",
  "revisions": [
   {
    "revision_id": "199402370-5005ce6a",
    "content_sha256": "5005ce6ab55a966a42c10342e257b23f6c77641b0f2321a2702fb9fbdee92f63",
    "ee_text": "1. 유효균종 : 결핵균 2. 주효능효과 : 폐결핵 및 기타결핵증",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402370/EE",
    "first_observed_at": "2026-08-28T13:23:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:10Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199402370-ac51f5cf",
+   "content_sha256": "ac51f5cf86efbb6cf13612a35ee54c00a86c28a7bb0bd563e3dd07bb0c225b5a",
+   "text": "타 항결핵제와 병용할 것. 성인 : 피라진아미드로서 1일 1.5∼2g(3∼4정)을 1∼3회 분할 경구투여한다. (1일 최고 3그람) 소아는 아직 용량이 확립되지 않았다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402370/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

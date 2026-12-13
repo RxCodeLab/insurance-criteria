@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A16A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900322",
- "history_fetched_at": "2026-12-06T14:52:36Z",
  "revisions": [
   {
    "revision_id": "197900322-d422813c",
    "content_sha256": "d422813c547242e75c10e27511431fa218790528d74096e1147a5e8424749fdb",
    "ee_text": "손발 및 하지가 차가우며, 하지 또는 하복부가 아프기 쉬운 사람의 다음 증상 : 동창, 두통, 하복부통, 요통",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900322/EE",
    "first_observed_at": "2026-08-28T13:23:38Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d422813c547242e75c10e27511431fa218790528d74096e1147a5e8424749fdb",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "197900322-9fea96a6",
+   "content_sha256": "9fea96a6515828d15e35d92d7bea925356116adae349fba511f4f17a75c6f46c",
+   "text": "보통 성인 1회(5.0그램)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900322/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

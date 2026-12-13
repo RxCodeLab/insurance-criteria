@@ -12,17 +12,26 @@
  "edi_code": "670800463",
  "atc_code": "A10AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200907209",
- "history_fetched_at": "2026-09-08T08:43:34Z",
  "revisions": [
   {
    "revision_id": "200907209-5c5895aa",
    "content_sha256": "5c5895aac756ba20ce448b0ff167acec684dcfdc1ad463802aaeccb1ec7639a0",
    "ee_text": "인슐린요법이 요구되는 당뇨병",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907209/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:34Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200907209-9d0dd33c",
+   "content_sha256": "9d0dd33ca2fd5950caf657b678360489b9c59bd76403e22537851b31a2d17616",
+   "text": "이 약의 용량은 환자의 상태에 따라 의사가 결정한다. 이 약은 피하주사로만 투여되어야 하며, 정맥으로 투여되어서는 안 된다. 팔 상부, 대퇴부, 엉덩이, 혹은 복부에 피하주사한다. 지방 이상증(lipodystrophy) 및 피부 아밀로이드증의 위험을 줄이기 위해 주사위치는 같은 위치에 약 한 달에 한 번 이상 주사 되지 않도록 돌아가면서 주사해야 한다. 인슐린을 주사할 때, 주사 바늘이 혈관으로 들어가지 않도록 주의한다. 주사 후 주사 위치를 마사지하면 안 된다. 환자들은 적절한 주사 기술을 사용하기 위하여 교육받아야 한다. 인슐린 혼합액은 인슐린 제제들을 혼합할 필요가 없도록 고안된 중성 인슐린과 이소판 인슐린의 혼합물로 정의된 제품이다. 환자의 치료 요법은 개인의 대사 요건에 기초되어야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907209/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

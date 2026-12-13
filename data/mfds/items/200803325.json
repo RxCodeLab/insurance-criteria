@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200803325",
- "history_fetched_at": "2026-09-08T08:42:23Z",
  "revisions": [
   {
    "revision_id": "200803325-68bfdaea",
    "content_sha256": "68bfdaeaabf0728260316f459b407af54344e4e8e9e0c8c29370ed479b09c352",
    "ee_text": "1. Adams-Stokes 증후군의 발작 시(고도의 서맥, 심박동정지 포함) 2. 심근경색이나 세균 내 독소 등에 의한 급성 심부전, 수술 후의 저심박출량 증후군",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803325/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:23Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200803325-89800991",
+   "content_sha256": "898009918f849a18f536eb120ab495cf7629423bcbd26a90d146b17403423430",
+   "text": "1. 점적 정맥주사 초기용량으로 이소프로테레놀염산염으로서 1 ～ 2 mg(5 ～ 10 mL)을 5 % 포도당주사액 500 mL에 희석하여 분당 0.5 ～ 5 μg(희석액 0.25 ～ 2.5 mL)의 속도로 심박수 또는 심전도를 모니터하면서 점적 정맥주사한다. 2. Bolus 정맥주사 초기용량으로 0.2 mg(1 mL)을 5 % 포도당주사액 또는 생리식염주사액 10 mL에 희석하여 천천히 정맥주사한다. 3. 근육 또는 피하주사 희석되지 않은 1 : 5,000용액 0.2 mg(1 mL)을 근육 또는 피하주사한다. 4. 심장내 주사 희석되지 않은 1 : 5,000용액 0.02 mg(0.1 mL)을 심장내 주사한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803325/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

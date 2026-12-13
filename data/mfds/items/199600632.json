@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600632",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199600632-d0549904",
    "content_sha256": "d0549904f9c20dd62af2c6d3117988d0fbd4322135d4f6cddd4546d04f8a8280",
    "ee_text": "치과영역에 대한 전달마취, 침윤마취",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600632/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199600632-1388ef66",
+   "content_sha256": "1388ef661a9ff7056ae604f10da1f3c730508588f669e3d81a3aa38d75220328",
+   "text": "전달마취 또는 침윤마취에 리도카인염산염수화물로서 6-40㎎(이 약으로서 0.3～2mL)를 사용하며 구강외과 영역에는 리도카인염산염수화물로서 60-100㎎(이 약으로서 3～5mL)를 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600632/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

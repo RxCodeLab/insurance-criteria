@@ -12,17 +12,15 @@
  "edi_code": "657200900",
  "atc_code": "N05AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400475",
- "history_fetched_at": "2026-12-06T21:17:31Z",
  "revisions": [
   {
    "revision_id": "198400475-5a52b718",
    "content_sha256": "5a52b71808042a1815e1e60213e9eb375953a14cf9c971b0023d4884aec2e337",
    "ee_text": "정신분열증(조현병), 제1형 양극성 장애와 관련된 조증삽화, 정신병적 장애의 증상, 투렛증후군(Gilles de la Tourette's syndrome)",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400475/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:57Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2023-11-13"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   },
   {
    "revision_id": "198400475-0c7e75df",
@@ -45,9 +43,15 @@
    "last_observed_at": "2026-09-08T08:26:57Z"
   }
  ],
- "history_revision": [
-  "5a52b71808042a1815e1e60213e9eb375953a14cf9c971b0023d4884aec2e337",
-  "27"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198400475-af87cef9",
+   "content_sha256": "af87cef99bcde75b585c95d209dedd8cd46d4823890dfdc72c12ba808459a887",
+   "text": "○ 성인 및 소아(14세 이상) 정신분열증(조현병), 제1형 양극성 장애와 관련된 조증삽화, 정신병적 장애의 증상, 투렛증후군(Gilles de la Tourette's syndrome) : 할로페리돌로서 초회량 1일 1-15㎎을 2-3회 분할 경구투여한다(중증의 경우 최대 100㎎까지 투여 할 수 있다). 치료 반응에 도달할 경우, 최소 유효 유지량으로 점차 줄여 용량을 조절한다. 연령, 증상에 따라 적절히 증감하며, 고령자 및 쇠약 환자는 할로페리돌로서 초회량 1일 1-6mg을 2-3회 분할 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400475/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

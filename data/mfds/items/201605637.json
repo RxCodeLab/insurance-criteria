@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:22Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605637-21d63b15",
+   "content_sha256": "21d63b155ad0d47d83b5246d8f9cda72751712d5f0440f5f21b58718beb383c9",
+   "text": "이 약을 1회 1 방울 씩, 1일 2회 약 12시간 간격을 두고 각 눈에 점안한다. 이 약을 인공누액과 동시에 사용할 경우에는 15분의 시간 차이를 두고 투여할 수 있다. 점안 후 남은 액과 용기는 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605637/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
+  }
  ]
 }

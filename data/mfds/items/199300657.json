@@ -12,22 +12,26 @@
  "edi_code": "645400800",
  "atc_code": "C08CA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300657",
- "history_fetched_at": "2026-12-12T06:06:36Z",
  "revisions": [
   {
    "revision_id": "199300657-bcb5f833",
    "content_sha256": "bcb5f83354b185ee76b97498d20a754b0e8cc478cb6ed3dea95fa377b4a3d691",
    "ee_text": "고혈압, 신실질성고혈압",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300657/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "bcb5f83354b185ee76b97498d20a754b0e8cc478cb6ed3dea95fa377b4a3d691",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "199300657-6e108be5",
+   "content_sha256": "6e108be5b96a45ef4a1e96d04cb586ca1d2a68a5cd0896a91d754eb070b43efb",
+   "text": "성인 : 바니디핀염산염으로서 1일 1회 10 ～ 15 mg을 아침 식사 후 경구투여한다. 단 1일 5 ～ 10 mg으로 투여를 시작하고 필요에 따라 점차 증량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300657/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

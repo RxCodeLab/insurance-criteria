@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402525",
- "history_fetched_at": "2026-09-08T08:47:07Z",
  "revisions": [
   {
    "revision_id": "201402525-0c5b0eff",
    "content_sha256": "0c5b0effd38520112a4adf8757292f7a83b3307a117aa4dea067692a41baf9b3",
    "ee_text": "○ 유효균종 대장균, 클레브시엘라, 시트로박터, 엔테로박터, 세라티아, 프로테우스, 인플루엔자균, 박테로이드 ○ 적응증 - 폐렴, 만성호흡기 질환의 2차 감염, 폐농양, 농흉, 기관지염, 기관지확장증(감염 시) - 신우신염, 방광염 - 담관염, 담낭염, 간농양 - 복막염 - 자궁내감염, 자궁부속기염, 자궁주위조직염, 골반사강염 - 패혈증 - 수막염",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402525/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:07Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402525-8f5f7673",
+   "content_sha256": "8f5f767342e568adc6a67ab9ea52134dc5b49a2e4da5da82ddb2f16cc2e6460a",
+   "text": "정맥주사, 정맥 점적 주사 혹은 근육주사 성인 ; latamoxef sodium 1~2g을 하루에 2회에 걸쳐 주사한다. 어린이 : latamoxef sodium 40-80mg/kg을 하루에 2~4회 걸쳐 주사한다. 용량은 나이, 몸무게, 증상에 따라 조절될 수 있다. 중증 감염의 경우, 성인은 1일 4g까지, 어린이의 경우 150mg/kg까지 증량하여 2~4회에 나누어 주사한다. 주사 용액 제조 : 정맥 주사 : 주사 용수, 5% 글루코오스 혹은 0.9% 염화 나트륨 용액에 latamoxef sodium을 용해시킨 다음 사용한다. 근육주사 : 0.5% 리도카인 용액 2~3ml에 latamoxef sodium을 용해시킨 다음 사용한다. 용액 제조 이후 바로 사용한다. 비록 저장이 가능하더라도 냉장에서 72시간, 상온에서 24시간 안에 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402525/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

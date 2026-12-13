@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D04A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600795",
- "history_fetched_at": "2026-08-27T12:30:37Z",
  "revisions": [
   {
    "revision_id": "202600795-08aaba1e",
    "content_sha256": "08aaba1e25992b6d4d21a2f64d422fa15ad96111e1b748fa6b3f9e2a62b0864d",
    "ee_text": "벌레물린데, 가려움, 동창(언 상처)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600795/EE",
    "first_observed_at": "2026-08-27T12:30:37Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-03-19",
+   "last_observed_at": "2026-12-13T05:27:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600795-f62d94bf",
+   "content_sha256": "f62d94bf8134abbe1c5112ef311a7907c20553f81263d57e1ad60752e2c562e9",
+   "text": "1일 1 ~ 수회(여러 차례), 1회 1매씩 환부(질환부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600795/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

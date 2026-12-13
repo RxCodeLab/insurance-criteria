@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A07XA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405411",
- "history_fetched_at": "2026-09-26T17:30:17Z",
  "revisions": [
   {
    "revision_id": "201405411-12c29519",
    "content_sha256": "12c29519e9eddb5691817fd1874127c6547331a73369b17ca330819d366b09d2",
    "ee_text": "소아(3개월 이상) : 급성 설사 증상에 대한 경구용 수분 및 전해질 공급의 보조적인 치료",
-   "ee_doc_id": "32",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405411/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-26T17:30:17Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2026-09-23"
+   "last_observed_at": "2026-12-13T05:25:57Z"
   },
   {
    "revision_id": "201405411-5f9ce7b5",
@@ -33,6 +31,17 @@
    "first_observed_at": "2026-09-08T08:47:59Z",
    "last_observed_at": "2026-09-12T16:32:33Z",
    "official_revision_date": "2017-09-23"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405411-c616d8df",
+   "content_sha256": "c616d8dfd228599bfaca6e8487118ed86021d887579bc3e5b48301106735498c",
+   "text": "소아(3개월 이상) 이 약은 경구용 수분보급제와 함께 경구로 투여한다. 권장 용량은 체중에 따라 결정한다: 1회1.5mg/kg, 1일 3회, 일정한 간격으로 투여한다. - 9kg 미만: 1회 10mg 1포씩 1일 3회 투여. - 9kg 이상 13kg 미만: 1회 10mg 2포씩 1일 3회 투여. - 13kg 이상 27kg 이하: 1회 30mg 1포씩 1일 3회 투여. - 27kg 초과: 1회 30mg 2포씩 1일 3회 투여. 정상적인 배변이 2회 있을 때까지 투여하며, 증상이 5일 이상 지속되는 경우에는 반드시 의사의 조언을 구해야 한다. 치료는 7일을 넘겨서는 안 되며, 이 약의 장기 투여는 권장하지 않는다. 이 약을 음식물, 물 한 컵 또는 분유에 넣어서 복용할 수 있으며, 잘 혼합한 후 즉시 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405411/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:57Z",
+   "last_observed_at": "2026-12-13T05:25:57Z"
   }
  ]
 }

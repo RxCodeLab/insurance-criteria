@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199001019",
- "history_fetched_at": "2026-12-10T03:22:37Z",
  "revisions": [
   {
    "revision_id": "199001019-5874473c",
    "content_sha256": "5874473ce2defdba952e0a847a164a994c7dc50e538fa76ba5dbda795e3576fa",
    "ee_text": "식욕부진, 위장허약, 병중병후, 육체피로, 허약체질, 냉증, 혈색불량",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001019/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:02Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5874473ce2defdba952e0a847a164a994c7dc50e538fa76ba5dbda795e3576fa",
-  "3"
+ "usage_revisions": [
+  {
+   "revision_id": "199001019-1eff23f2",
+   "content_sha256": "1eff23f2563ab87d35d01dce80eaed21bed492091e2fca88938a00c84eff90f0",
+   "text": "1회 3g씩 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001019/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J06BB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403365",
- "history_fetched_at": "2026-09-08T08:38:20Z",
  "revisions": [
   {
    "revision_id": "200403365-21737dfd",
    "content_sha256": "21737dfd5de05512d8de11bfe9807818c26fca5599c1f4f53202ca3fa22e0031",
    "ee_text": "1. HBsAg 양성혈액 오염사고 후의 B형 간염 발증의 예방 2. 신생아의 B형 간염 예방(원칙적으로 침강B형간염 백신을 병용)",
-   "ee_doc_id": "31",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403365/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:20Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403365-361c0558",
+   "content_sha256": "361c0558b5c8d26d19bca70fca5cd026229bb43f49384e7952712216178f6a35",
+   "text": "1. 오염사고 후 B형간염 발증 예방: 보통 성인이 1회 1,000 ～ 2,000단위를 근육주사하며 필요에 따라 증량 또는 동량 반복 투여한다. 소아는 체중 kg당 32 ～ 48단위를 투여한다. 투여 시기는 오염사고 후 7일 이내로 하며 48시간 이내 투여가 바람직하다. 2. 신생아의 B형간염 예방 : 초회주사는 100 ～ 200단위를 근육 주사한다. 초회주사 시기는 생후 5일 이내로 하며 12시간 이내 투여가 바람직하다. 추가주사는 체중 kg당 32 ～ 48단위로 하며, 시기는 초회주사 후 2 ～ 3개월 사이에 투여하는 것이 바람직하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403365/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

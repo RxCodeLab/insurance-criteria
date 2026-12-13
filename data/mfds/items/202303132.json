@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L04AC18",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303132",
- "history_fetched_at": "2026-09-06T21:47:46Z",
  "revisions": [
   {
    "revision_id": "202303132-13b264ab",
    "content_sha256": "13b264ab5c16eaa8ba24746702f2334177e122ac00b55054ca871947803f6b06",
    "ee_text": "크론병 기존 치료제나 생물학적제제등에 적절히 반응하지 않거나, 반응이 없어지거나, 내약성이 없는 중등도에서 중증의 활성 크론병 성인 환자(18세 이상)의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303132/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:46Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-11-15"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303132-e12c5bd8",
+   "content_sha256": "e12c5bd88ea4a8ae0c2e98a30ad5b393d7acd7c8979bcd47f5a81c516d2e320b",
+   "text": "크론병 스카이리치주 사용 정맥 투여(IV) 유도 요법: 권장 유도 용량 600mg을 0주, 4주, 8주에 정맥 주입한다. 스카이리치카트리지주 사용 피하 투여(SC) 유지 요법: 권장 유지 용량 360mg을 첫 유도 투여 시점으로부터 12주 후에 피하 투여하고, 그 이후에는 8주마다 한 번씩 피하 투여한다. 24주까지 치료적 유익성을 보이지 않는 환자의 경우 투여 중단을 고려한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303132/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

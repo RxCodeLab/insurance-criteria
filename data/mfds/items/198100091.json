@@ -13,6 +13,11 @@
  "atc_code": "C07AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198100091",
  "history_fetched_at": "2026-12-06T18:01:28Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "37dc852bf5640dc5d87b85bfe11170d2d750f20629c9479594d5c667fbecc8dc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198100091/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198100091-37dc852b",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "37dc852bf5640dc5d87b85bfe11170d2d750f20629c9479594d5c667fbecc8dc",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198100091/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198100091-2e443095",
+   "content_sha256": "2e443095f933974f43fe9a121c8807c6fcb9fc001120b55071f5bec2940221bd",
+   "text": "1. 기외수축(상실성, 심실성), 발작성빈맥의 예방, 빈맥성심방세동, 발작성심방세동, 동빈맥 : 성인 프로프라놀롤염산염로서 1회 10 ∼ 30 mg 1일 3 ∼ 4회 식전 및 취침시에 경구투여한다. 2. 협심증 : 이 약으로서 1일 80 ∼ 240 mg을 2 ∼ 4회 분할투여한다. 3. 고혈압 : 초회량으로서 1회 40 mg 1일 2회 투여하고 효과가 불충분한 경우에는 증량할 수 있다. 유지량은 1일 120 ∼ 240 mg이다. 4. 비후성대동맥판하협착증 : 이 약으로서 1회 20 ∼ 40 mg 1일 3 ∼ 4회 투여한다. 5. 크롬친화세포종(알파차단제와 병용) : 수술전 3일간 1일 60 mg을 분할 투여한다. 유지량은 1일 30 mg이다. 6. 갑상샘중독증의 보조요법 : 이 약으로서 1회 10 ∼ 40 mg을 1일 3 ∼ 4회 투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198100091/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05CB14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101032",
- "history_fetched_at": "2026-09-08T08:35:03Z",
  "revisions": [
   {
    "revision_id": "200101032-eb0bd1db",
    "content_sha256": "eb0bd1dbd305a78550edb02d4c2bbe5e347a913cb39d247ac2aba1e5fec55e88",
    "ee_text": "점액분비장애로 인한 급, 만성호흡기질환 : 급, 만성기관지염, 천식성기관지염",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101032/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:03Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200101032-763d788f",
+   "content_sha256": "763d788fd9e4e4e0aea4ec6afb820fa64a93ee14deef5e87d25acd3010e47518",
+   "text": "성인 1회 1정, 1일 3회 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101032/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

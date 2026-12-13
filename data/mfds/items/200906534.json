@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906534",
- "history_fetched_at": "2026-09-08T08:43:30Z",
  "revisions": [
   {
    "revision_id": "200906534-2d42bfab",
    "content_sha256": "2d42bfab723eb7c66adf5d6733490a477f50a699ed3439b8f3019a25582eabc4",
    "ee_text": "치아 과민증상의 완화, 잇몸질환 및 충치 예방",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906534/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:30Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906534-9d2fdd4e",
+   "content_sha256": "9d2fdd4eb0f94db14494871a8485964e3cc6650a5485559d2cd2f0b093d168b1",
+   "text": "이 약을 약 2.5㎝ 이상 부드러운 칫솔에 묻혀서 일일 2회 1분 이상씩 칫솔질한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906534/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

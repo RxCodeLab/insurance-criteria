@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101861",
- "history_fetched_at": "2026-12-11T06:09:49Z",
  "revisions": [
   {
    "revision_id": "199101861-02c130a1",
    "content_sha256": "02c130a18aca4d8ef4f7c564a309ffcae68f776cdfc4dee26c1b12d20d1834fe",
    "ee_text": "가래가 끊어지지 않는 기침, 기관지염, 기관지천식",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101861/EE",
    "first_observed_at": "2026-08-28T13:23:44Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "02c130a18aca4d8ef4f7c564a309ffcae68f776cdfc4dee26c1b12d20d1834fe",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "199101861-aaefa4be",
+   "content_sha256": "aaefa4beb70c02ddb1f8b89038780d2f126f520d20439f7bfc121fed6f2e8b0f",
+   "text": "보통 성인 1회 1회 용량(3.0g)를 1일 3회 식전 또는 식간(식사 때와 식사 때사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101861/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

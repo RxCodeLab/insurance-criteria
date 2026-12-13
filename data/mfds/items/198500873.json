@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500873",
- "history_fetched_at": "2026-12-06T22:30:12Z",
  "revisions": [
   {
    "revision_id": "198500873-1bd8dc67",
    "content_sha256": "1bd8dc674192a5a163eb3a5c921af057821afbb886d6bde05047f4ba34d3a653",
    "ee_text": "신경통, 관절통, 근육통",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500873/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "1bd8dc674192a5a163eb3a5c921af057821afbb886d6bde05047f4ba34d3a653",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "198500873-eb48f14f",
+   "content_sha256": "eb48f14f3f9d3ca75fd28376072cb7d24c67326b8a8005fb9b1208d9939bcf93",
+   "text": "중환: 보통 성인 1회 8환을 1일 2회(아침, 저녁) 식전 또는 식간에(식사때와 식사때 사이에) 복용하십시오. 소환: 보통 성인 1회 33환을 1일 2회(아침, 저녁) 식전 또는 식간에(식사때와 식사때 사이에) 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500873/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

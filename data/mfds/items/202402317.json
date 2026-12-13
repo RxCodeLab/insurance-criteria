@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:33Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402317-f32826eb",
+   "content_sha256": "f32826ebaa9a5829978e10813410e9b79653e0ed200ccf627ba9732d2b3b71e7",
+   "text": "만 12세 이상 소아 및 성인: 1회 1~2포씩 1일 3-4회 (4-6시간 마다) 필요시 물 없이 혀 위에 놓고 직접 복용한다. 1일 최대 4그램 (8포)을 초과하여 복용하지 않는다. 이 약은 가능한 최단기간동안 최소 유효용량으로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402317/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "051600162",
  "atc_code": "M02AA15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108778",
- "history_fetched_at": "2026-09-08T08:35:48Z",
  "revisions": [
   {
    "revision_id": "200108778-ea44cc45",
    "content_sha256": "ea44cc45e6e8a4ec5b2638e457f5409e08964caa54cca0110b1fa9e0a2ec5bf4",
    "ee_text": "다음 질환 및 증상의 진통·소염(항염) : 1. 건(힘줄), 인대, 근육 및 관절의 외상(상처)성 염증(삠, 타박상 등) 2. 연조직 류마티스 질환의 국소형(건초염(힘줄윤활막염), 어깨손증후군, 점액낭염, 관절주위염 등) 3. 류마티스 질환의 국소형(말초관절 및 척추의 골(뼈)관절증 등)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108778/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:48Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200108778-d540a3d5",
+   "content_sha256": "d540a3d594a7667011bcba48e3b821aed3bceb1ec9cfd23fd68871447fa46a37",
+   "text": "이 약은 외용제제로, 피부에만 사용한다. 12세 이상의 청소년 및 성인: 1일 3-4회, 통증 부위의 면적에 따라 2-4g을 환부(질환 부위)에 바르고 가볍게 문지른다(이 약 2-4g은 400-800cm2의 부위에 사용하기에 충분하다). 이 약을 7일간 사용한 후에도 증상의 개선이 보이지 않거나 더 악화된 경우에는 사용을 중지하고 의사, 치과의사, 약사와 상의한다. 의사의 지시가 없는 경우 근육 및 관절 손상에 이 약을 7일 이상 사용해서는 안된다. 이 약은 14일 이상 사용하지 않는다. 사용 후에는 손을 깨끗이 씻는다(손가락 관절에 사용하는 경우 제외).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108778/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

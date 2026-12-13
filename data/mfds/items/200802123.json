@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200802123",
- "history_fetched_at": "2026-09-08T08:42:18Z",
  "revisions": [
   {
    "revision_id": "200802123-6926f9a8",
    "content_sha256": "6926f9a850776afc24a9f9cc1611be09de4688241b3dd3903711867c03c406e1",
    "ee_text": "경구 또는 장관내 영양섭취가 불가능, 불충분 또는 금기인 경우의 유아, 소아 및 정상 또는 저체중의 신생아 또는 조산아에서의 비경구 영양보급",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802123/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:18Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200802123-517d216c",
+   "content_sha256": "517d216c82bd6d5f6f83d203f0b42aba93af8f20be591a892a72b8a9c63e2c71",
+   "text": "(주사제) ○용량 소아의 체중, 연령 및 단백이화작용의 정도에 따라 -아미노산으로는 1일 체중 kg 당 1.5～3.5 g -질소로는 1일 체중 kg 당 0.23～0.53 g -이 약으로는 1일 체중 kg 당 15～35 mL ○용법 -신생아 및 유아 : 24시간 연속주입 -소아 : 24시간 연속 주입 또는 하루 8～12시간 순환 주입(cyclical infusion) -주입속도 : 0.05 mL/kg/분을 초과하지 않는다. 유속은 용량, 주입용액의 특성, 24시간 동안 투여되는 총 용적 및 주입기간에 따라 조정하여야 한다. 이 약은 보통 병용 또는 혼합의 방법으로 소아의 필요에 적합한 에너지 공급원과 투여된다. 이 약은 또한 배합여부와 안정성이 확인된 경우 탄수화물, 지질, 전해질, 미량원소를 조합한다. 영양혼합제의 조성에 포함될 수 있다. ○투여경로 -단독투여 시 : 중심정맥 투여 -병용투여 또는 다른 약물과 혼합 투여 시 : 주입하는 용액의 최종 삼투압에 따라 말초 또는 중심정맥으로 투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802123/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

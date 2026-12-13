@@ -12,17 +12,26 @@
  "edi_code": "671805621,671805622",
  "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201309204",
- "history_fetched_at": "2026-08-28T13:24:32Z",
  "revisions": [
   {
    "revision_id": "201309204-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309204/EE",
    "first_observed_at": "2026-08-28T13:24:32Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:49Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201309204-70f1ceb5",
+   "content_sha256": "70f1ceb533ed521a2227c7d865d92d325fa254fbaf9096ee7839191248c79bc8",
+   "text": "다음 용량을 1일 3 〜 4회 식후 및 취침 시 경구투여한다. 성인 및 15세 이상 청소년 : 1회 20 mL 소아 : 1회 12세 이상 〜 15세 미만 13 mL",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309204/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:49Z",
+   "last_observed_at": "2026-12-13T05:25:49Z"
   }
  ]
 }

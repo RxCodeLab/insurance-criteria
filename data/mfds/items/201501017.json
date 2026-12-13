@@ -7,7 +7,7 @@
  "permit_date": "20150226",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222870]아젤라스틴염산염|[M222904]플루티카손프로피오네이트",
+ "main_item_ingr": "[M222904]플루티카손프로피오네이트|[M222870]아젤라스틴염산염",
  "main_item_ingr_eng": "Azelastine Hydrochloride/Fluticasone Propionate",
  "edi_code": "642204311",
  "atc_code": "R01AD58",
@@ -20,8 +20,19 @@
    "ee_text": "중등도에서 중증의 연중 또는 계절성 알레르기성 비염 증상 치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501017/EE",
    "first_observed_at": "2026-08-27T13:21:35Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
+   "last_observed_at": "2026-12-13T05:25:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501017-c1e7c969",
+   "content_sha256": "c1e7c969e26f2c31e226f341df96de01aa50aeb9cb35a5432de65fc0f634ae93",
+   "text": "6세 이상의 소아 및 성인 : 1일 2회, 각 비공마다 1회씩 분무 (1회 분무 시, 아젤라스틴염산염 0.137mg과 플루티카손프로피오네이트 0.05mg이 방출된다. 1일 총 용량은 아젤라스틴염산염 0.548mg과 플루티카손프로피오네이트 0.2mg이다.)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501017/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

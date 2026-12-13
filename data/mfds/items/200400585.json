@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400585",
- "history_fetched_at": "2026-09-08T08:37:37Z",
  "revisions": [
   {
    "revision_id": "200400585-d9fe3384",
    "content_sha256": "d9fe3384d76347fede762f906d1ea8b921c6b8c9869544fa9133177a04b2d0e1",
    "ee_text": "1. 수용성 비타민 B, C의 심한 부족 및 흡수불량의 신속한 치료 (특히, 알콜중독, 급성 감염후, 수술후 및 정신분열상태) 2. 만성 간헐성 혈액투석중인 환자에서 비타민 B, C의 유지",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400585/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:37Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400585-f0d59a38",
+   "content_sha256": "f0d59a38adcc8faa576f6278323ee56d2911a3076c758c351def912af5622f94",
+   "text": "1. 정맥주사로만 사용하며 점적주사한다. 1) 각 앰플 5mL씩 50～100mL 생리식염수 또는 5%포도당액에 희석하여 15～30분간 점적 주사한다. 2) 각 앰플(총 10mL)을 사용직전에 주사기에 넣고 섞은 후 10분동안 천천히 주사한다. 2. 성인(고령자 포함) 다음과 같은 상태의 환자에서 심한 비타민의 결핍 또는 흡수불량에 대한 치료 알콜, 마약, 바르비탈산염 등에서 오는 혼수나 환각, 혼수상태의 지속시 나타나는 허탈 앰플 2～3세트의 양을 8시간 간격으로 주사하거나 환자의 상태에 따라 주사한다. 혼수나 E.C.T. 등에 기인한 정신병, 급성 감염에 따른 독성 1세트의 양을 1일 2회, 7일간 주사한다. 혈액투석 앰플 1세트의 양을 식염수에 희석하여 투석이 끝날 때까지 2주마다 주사한다. 3. 어린이 어린이에게 거의 사용하지 않으나 투여시의 용법은 다음과 같다. 6세미만 : 성인용량의 1/4 6～10세 : 성인용량의 1/3 10～14세 : 성인용량의 1/2～2/3 14세이상 : 성인용량",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400585/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

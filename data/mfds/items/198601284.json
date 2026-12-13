@@ -10,24 +10,28 @@
  "main_item_ingr": "[M226319]독시라민석시네이트",
  "main_item_ingr_eng": "Doxylamine Succinate",
  "edi_code": "",
- "atc_code": "N05CM",
+ "atc_code": "R06AA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601284",
- "history_fetched_at": "2026-12-07T18:53:41Z",
  "revisions": [
   {
    "revision_id": "198601284-e94d0d17",
    "content_sha256": "e94d0d174a2681e0de6603dea1cf2cb1441ba85c602ec49cf046f97b35e362ca",
    "ee_text": "불면증의 보조치료 및 진정",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601284/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:16Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e94d0d174a2681e0de6603dea1cf2cb1441ba85c602ec49cf046f97b35e362ca",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198601284-c85f2b9e",
+   "content_sha256": "c85f2b9e42dbfe275b4bc1051be067fb8a6897a7d0a756bf01aa6cb9d197455e",
+   "text": "성인 : 독시라민석시네이트로서 1일 1회 25mg을 반드시 수면 30분전에 경구투여한다. 연령 ,증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601284/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

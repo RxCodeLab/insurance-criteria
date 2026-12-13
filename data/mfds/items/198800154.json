@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "P02CA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800154",
- "history_fetched_at": "2026-12-07T20:16:09Z",
  "revisions": [
   {
    "revision_id": "198800154-fde38b74",
    "content_sha256": "fde38b74a741521c6aecdafdd8894160fd681f324d52a294df2416ec9ade237f",
    "ee_text": "회충, 요충, 편충, 십이지장충의 감염 및 이들 혼합감염의 치료",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800154/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:34Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "fde38b74a741521c6aecdafdd8894160fd681f324d52a294df2416ec9ade237f",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198800154-2503cc90",
+   "content_sha256": "2503cc900d42a924cac65f786db7a7643ff5b4e5a5a9fc7ee012fc42d3a61228",
+   "text": "(정제) 성인 및 소아 구별없이 500mg을 단회 복용한다. (현탁액) 성인 및 소아 구별없이 500mg(15mL)을 단회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800154/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

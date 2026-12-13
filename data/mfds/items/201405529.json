@@ -12,17 +12,26 @@
  "edi_code": "659900902",
  "atc_code": "A03AX13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405529",
- "history_fetched_at": "2026-08-28T13:24:39Z",
  "revisions": [
   {
    "revision_id": "201405529-d9b54dc4",
    "content_sha256": "d9b54dc464e34ab4aae4206ffdac28ee008fd2597e52c76b94a8315844dceddf",
    "ee_text": "1. 주 효능·효과 1) 위내시경 검사 시 장내 기포 제거 2) 복부(배 부분) X선 촬영 시 장내 가스 제거 3) 위장관내 가스로 인한 복부 증상(복구(배 부분)팽만감, 공기 연하증(공기 삼킴증) 등)의 개선",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405529/EE",
    "first_observed_at": "2026-08-28T13:24:39Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:57Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405529-4db437a4",
+   "content_sha256": "4db437a43c0df026e230ea9bf8446e5987d222426d7435b355dd43c06c70e2cb",
+   "text": "1. 위 내시경 검사 시 장내 기포 제거 성인 : 시메티콘으로서 검사 15∼40분전에 40∼80mg을 약 10mL의 물과 함께 경구투여 한다(복용한다). 2. 복부(배부분) X-선 검사 시 장내 가스 제거 성인 : 검사 3∼4일전부터 1회 40∼80mg 1일 3회 식후 또는 식간(식사 때와 식사 때 사이)에 투여한다. 3. 위장관 내 가스로 인한 복부(배부분)증상의 개선 성인 : 1회 40∼80mg 1일 3회 식후 또는 취침 시에 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405529/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:57Z",
+   "last_observed_at": "2026-12-13T05:25:57Z"
   }
  ]
 }

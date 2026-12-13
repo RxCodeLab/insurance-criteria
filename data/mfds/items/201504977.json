@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504977",
- "history_fetched_at": "2026-09-08T08:49:23Z",
  "revisions": [
   {
    "revision_id": "201504977-c03be82a",
    "content_sha256": "c03be82af6c633a87252f16515f6c68d8fb2b9b65067da9b9fc0a211b568561a",
    "ee_text": "1. 안구 저자극에 따른 눈의 불편함 및 충혈의 일시적 경감 2. 눈 건조증의 완화 3. 바람이나 태양 노출시 작열감과 자극의 일시적 경감 4. 기타 자극감의 예방",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504977/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:23Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504977-9d657b89",
+   "content_sha256": "9d657b8972b7e37aecf074fe90d44454622f1f59ed5ec66e8becef5fc817f36d",
+   "text": "1회 1~2방울, 1일 4회까지 점안한다. 6세 이하 소아는 의사에 문의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504977/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03BX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201708033",
- "history_fetched_at": "2026-09-08T08:52:35Z",
  "revisions": [
   {
    "revision_id": "201708033-b566f8c2",
    "content_sha256": "b566f8c2793c5f139041f87c2c72b4c27e26dac38f803e6cdf9a4c49ce20bacd",
    "ee_text": "근골격계 질환에 수반하는 동통성 연축 : 요배통증, 경견완 증후군, 견관절 주위염, 변형성 척추증",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708033/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:35Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-11-24"
+   "last_observed_at": "2026-12-13T05:26:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201708033-c3e06417",
+   "content_sha256": "c3e06417909cde178f0f7eba81c6ecc3347012d50c9750c5e19dd24e67ef6397",
+   "text": "성인 : 메실산프리디놀로서 1회 2㎎ 1일 1회 근육 또는 정맥주사한다. 연령 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708033/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:21Z",
+   "last_observed_at": "2026-12-13T05:26:21Z"
   }
  ]
 }

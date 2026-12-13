@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:12Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400101-5f50a3e3",
+   "content_sha256": "5f50a3e3e4686e308e54a466a3fb4fcdc312ff06a75b425a0397f86eea4e199e",
+   "text": "타항결핵제와 병용할 것. 24시간에 1회 투여할 것. 13세 이하의 소아에는 투여치 않는 것이 좋다. 1. 초기치료 1일 체중 kg당 에탐부톨로서 15mg을 24시간 마다 1회 투여한다. 2. 재치료 1일 체중 kg당 에탐부톨로서 25mg을 24시간 마다 1회 경구투여한다. 60일 투여 후에는 1일 체중 kg당 15mg을 24시간 마다 1회 경구투여한다. 에탐부톨로서 25mg씩 투여할 경우에는 월 1회 안검사를 받을 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400101/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
  ]
 }

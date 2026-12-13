@@ -7,22 +7,31 @@
  "permit_date": "20251128",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223292]푸르설티아민염산염|[M040064]니코틴산아미드",
+ "main_item_ingr": "[M040064]니코틴산아미드|[M223292]푸르설티아민염산염",
  "main_item_ingr_eng": "Fursultiamine Hydrochloride/Nicotinamide",
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503122",
- "history_fetched_at": "2026-09-08T09:04:28Z",
  "revisions": [
   {
    "revision_id": "202503122-78d538dd",
    "content_sha256": "78d538dd232cddfc22313e952e9add483683eaa217b3fc7e1844dd194a7e9097",
    "ee_text": "○ 다음 경우의 비타민 B1의 보급 - 육체피로 - 임신․수유기 - 병중․병후(병을 앓는 동안이나 회복 후)의 체력 저하 시",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503122/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:28Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-11-28"
+   "last_observed_at": "2026-12-13T05:27:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503122-8841dca8",
+   "content_sha256": "8841dca8df2c71a7662acab8306160a64528b6cb552dd6e085ccca88da491297",
+   "text": "만 8세 이상 1일 1회, 1회 1정 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503122/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

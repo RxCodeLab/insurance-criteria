@@ -7,22 +7,31 @@
  "permit_date": "20151123",
  "cancel_date": "20251123",
  "status": "유효기간만료",
- "main_item_ingr": "[M085155]시클로피록스올아민|[M222842]리도카인염산염수화물|[M040264]살리실산",
+ "main_item_ingr": "[M040264]살리실산|[M222842]리도카인염산염수화물|[M085155]시클로피록스올아민",
  "main_item_ingr_eng": "Ciclopirox Olamine/Lidocaine Hydrochloride Hydrate/Salicylic Acid",
  "edi_code": "",
  "atc_code": "D01AE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507830",
- "history_fetched_at": "2026-08-28T13:24:46Z",
  "revisions": [
   {
    "revision_id": "201507830-4a196b2a",
    "content_sha256": "4a196b2a80dc2aeb39962bf101a0a282af9157ac366e29735e1c79e5d41ea4fd",
    "ee_text": "무좀, 완선(사타구니백선), 체부백선",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507830/EE",
    "first_observed_at": "2026-08-28T13:24:46Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:06Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507830-bc746ea9",
+   "content_sha256": "bc746ea993ed9f9407867d524ac4a946854016c809f1982c7341e61feabf5f11",
+   "text": "1일 1∼2회 적당량을 환부에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507830/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "646601680",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108434",
- "history_fetched_at": "2026-09-08T08:35:45Z",
  "revisions": [
   {
    "revision_id": "200108434-252df86e",
    "content_sha256": "252df86e472eaf9810915a5d42227635a1b1a91cce405ddb1a8451df5d84263e",
    "ee_text": "인공신장기의 투석액 통로로부터 칼슘 및 마그네슘 침전물을 제거",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108434/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:45Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200108434-bda62ebe",
+   "content_sha256": "bda62ebea137eacbea2d351b5366e4f9b1eeb5404089b07ada566fee1b44dbca",
+   "text": "이 제품을 인공신장기의 홀더에 부착시키면 자동적으로 카트리지 안으로 물이 흐른다. 카트리지 안의 분말이 용해·희석되어 인공신장기의 투석액 통로를 흐른다. 이때, 희석비율은 인공신장기에서 자동적으로 결정된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108434/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603695",
+ "item_name": "아이포린디점안액0.1%(시클로스포린)",
+ "entp_name": "한미약품(주)",
+ "permit_date": "20261204",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M085565]시클로스포린",
+ "main_item_ingr_eng": "Cyclosporine",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603695",
+ "revisions": [
+  {
+   "revision_id": "202603695-53cd3b4a",
+   "content_sha256": "53cd3b4ad97b643a80e626066972a8d03061ce49cc345c0f3ec8897aecdca73c",
+   "ee_text": "1. 인공눈물 치료에도 개선을 보이지 않는 안구건조증을 지닌 성인환자에서 중증의 각막염의 치료 2. 소아 및 청소년(만 4세~만 18세)에서 중증의 봄철 각결막염의 치료",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603695/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603695-0174c56f",
+   "content_sha256": "0174c56f72fef11fe22d2ca1e1978cb7f766b1824454200a1bacbcd67728f140",
+   "text": "사용 전에 용기를 가볍게 흔들어 준다. 점안하는 것을 잊은 경우 다음날 원래 투여하던 일정대로 투약을 지속한다. 한꺼번에 한쪽 눈에 1방울을 초과하여 점안하지 않도록 한다. 이 약 점안 후 전신 흡수를 줄이기 위해 2분간 비루관을 눌러주고 눈을 감고 있도록 한다. 다른 점안제와 같이 사용할 경우 투여 간격을 최소 15분 이상 두도록 한다. 1. 인공눈물 치료에도 개선을 보이지 않는 안구건조증을 지닌 성인환자에서 중증의 각막염의 치료 : 이 약을 1회 1방울, 1일 1회 질환이 있는 눈에 점안한다. 취침 전 투여를 권장한다. 치료에 대한 반응은 최소 6개월마다 평가 하여야 한다. 2. 소아 및 청소년(만 4세~만 18세)에서 중증의 봄철 각결막염의 치료 : 이 약을 1회 1방울, 1일 4회(아침, 정오, 오후, 저녁) 질환이 있는 눈에 점안한다. 계절이 지난 후에 봄철 각결막염의 징후와 증상이 지속된다면, 이를 적절하게 조절할 수 있도록 권장용량 또는 1회 1방울, 1일 2회로 용법용량을 감량하여 치료를 유지할 수 있다. 징후와 증상이 치료된다면 치료를 중지하고 재발 시 다시 시작한다. 12개월 초과 투약에 대한 안전성․유효성이 확립되어 있지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603695/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

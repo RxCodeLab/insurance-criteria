@@ -12,17 +12,26 @@
  "edi_code": "647304620",
  "atc_code": "C05CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003378",
- "history_fetched_at": "2026-09-08T08:58:44Z",
  "revisions": [
   {
    "revision_id": "202003378-1055eee6",
    "content_sha256": "1055eee6d1e6ff4f0d7464850d8b269c3dfe2c7ecc0bee7cc3792f085d458998",
    "ee_text": "만성정맥부전으로 인한 다음 증상의 개선 : 하지부종, 하지중압감, 통증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003378/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:44Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-05-11"
+   "last_observed_at": "2026-12-13T05:26:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003378-db49dd7e",
+   "content_sha256": "db49dd7e463ac4cf7c55a3048ce7c3d801b22746b93cc19aa5e807318a8b331a",
+   "text": "성인 : 포도엽건조엑스로서 1일 1회 360 mg을 아침 식전에 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003378/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:56Z",
+   "last_observed_at": "2026-12-13T05:26:56Z"
   }
  ]
 }

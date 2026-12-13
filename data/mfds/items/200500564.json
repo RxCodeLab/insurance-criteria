@@ -12,17 +12,26 @@
  "edi_code": "642100250",
  "atc_code": "A02BC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500564",
- "history_fetched_at": "2026-09-08T08:38:56Z",
  "revisions": [
   {
    "revision_id": "200500564-48a96177",
    "content_sha256": "48a961778b16c599a29d5fc14a25f02d43ef8d8e0792c14205676799dede96b1",
    "ee_text": "십이지장궤양의 단기치료, 급성위염 및 만성위염의 위점막 병변의 개선 위궤양의 단기치료",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500564/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:56Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2018-11-21"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500564-831fd34b",
+   "content_sha256": "831fd34b7e2bf4a22eba5b8cc88ca8ed5ef68acc418076df7cea514345512000",
+   "text": "1. 십이지장궤양의 단기치료 : 통상 레바프라잔염산염으로 1일 1회 200mg을 경구 투여한다. 2. 급성위염 및 만성위염의 위점막 병변의 개선 : 통상 레바프라잔염산염으로 1일 1회 200mg을 경구 투여한다. 3. 위궤양의 단기치료 : 통상 레바프라잔염산염으로 1일 1회 200mg을 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500564/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

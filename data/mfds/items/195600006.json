@@ -12,16 +12,14 @@
  "edi_code": "644902282,644902292,644914991",
  "atc_code": "B05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=195600006",
- "history_fetched_at": "2026-12-06T13:50:23Z",
  "revisions": [
   {
    "revision_id": "195600006-9189c38c",
    "content_sha256": "9189c38ca97ab1f575838ccf5ac39c91bb60032d0d229b0f608129b6985ba131",
    "ee_text": "1. 고칼륨혈증, 순환허탈, 저혈당시의 에너지 보급 2. 심질환(G,I,K요법) 그 외 수분, 에너지 보급 3. 약물·독물 중독",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195600006/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   },
   {
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-12-06T13:50:23Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "9189c38ca97ab1f575838ccf5ac39c91bb60032d0d229b0f608129b6985ba131",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "195600006-6ff57f9b",
+   "content_sha256": "6ff57f9b5c0decf4ea73325a2d93b9f8ff8be3bc75965c246a866f1aa593983f",
+   "text": "○ 성인 : 1회 20~500 mL 정맥주사한다. ○ 점적정맥주사 속도는 포도당으로서 시간당 0,5 g/kg 이하로 한다. ○ 주사제의 용해희석에는 적당량을 사용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195600006/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

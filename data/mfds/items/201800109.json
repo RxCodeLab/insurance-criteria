@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201800109",
- "history_fetched_at": "2026-09-08T08:52:46Z",
  "revisions": [
   {
    "revision_id": "201800109-4c5e44cb",
    "content_sha256": "4c5e44cbf8e558bcdf89034db6b4d8ff47c25f0c0e46158b34ab53abc363e2ac",
    "ee_text": "치과영역에 있어서의 표면마취",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800109/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:46Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2018-01-09"
+   "last_observed_at": "2026-12-13T05:26:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800109-8e1007a8",
+   "content_sha256": "8e1007a8968a0a7b4960aa5270c5ff42618c0ebe811e671a2928c3b7e5e4aee2",
+   "text": "치과영역 : 적당량을 마취하고자 하는 부위에 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800109/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

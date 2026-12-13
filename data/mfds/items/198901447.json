@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198901447",
- "history_fetched_at": "2026-12-08T23:45:52Z",
  "revisions": [
   {
    "revision_id": "198901447-0bee0000",
    "content_sha256": "0bee00009d289f5798065aab01f8dff94c508929d8203c9097690469aa1e6d93",
    "ee_text": "기분이 우울하고 인후, 식도부에 이물감이 있고 때로는 숨참, 어지러움, 구역 등을 동반하는 다음 증상 : 불안신경증, 신경성위염, 입덧, 기침, 쉰목소리",
-   "ee_doc_id": "10",
-   "official_revision_date": "2017-09-23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901447/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   },
   {
@@ -33,9 +31,15 @@
    "last_observed_at": "2026-08-28T13:23:42Z"
   }
  ],
- "history_revision": [
-  "0bee00009d289f5798065aab01f8dff94c508929d8203c9097690469aa1e6d93",
-  "10"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198901447-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901447/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

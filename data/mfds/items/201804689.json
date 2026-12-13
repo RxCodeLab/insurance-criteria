@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V03AB32",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201804689",
- "history_fetched_at": "2026-09-08T08:53:51Z",
  "revisions": [
   {
    "revision_id": "201804689-7996c777",
    "content_sha256": "7996c777f14feed35a84d57b52783faef59c20f20da28fe45e79d344341e432c",
    "ee_text": "약물중독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804689/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:51Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-11-27"
+   "last_observed_at": "2026-12-13T05:26:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201804689-3ec8ce78",
+   "content_sha256": "3ec8ce782d190c863388ff02eb8777c3bee3db05c87c1686a4ef71177e576d80",
+   "text": "성인 : 글루타치온으로서 1회 50-100mg, 1일 1-3회 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804689/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:28Z",
+   "last_observed_at": "2026-12-13T05:26:28Z"
   }
  ]
 }

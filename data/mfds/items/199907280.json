@@ -12,17 +12,26 @@
  "edi_code": "642800250",
  "atc_code": "N05CD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199907280",
- "history_fetched_at": "2026-09-08T08:33:24Z",
  "revisions": [
   {
    "revision_id": "199907280-dda91a97",
    "content_sha256": "dda91a97d927c8b3cf1451bcec0570e3a5216b745e9d41de0007c201c2f3e774",
    "ee_text": "잠들기 어렵거나, 밤에 자주 깨거나 새벽에 잠이 깨는 불면증, 수면휴식을 필요로 하는 급만성 병적상태",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907280/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:24Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199907280-21fc10d7",
+   "content_sha256": "21fc10d777aae1c4415dcc0543dbdd9430eda2b1191c2077e495336ab969fc73",
+   "text": "성인 : 염산플루라제팜으로서 1일 1회 15㎎을 취침전에 경구투여하고 중증의 경우에는 30㎎을 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907280/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

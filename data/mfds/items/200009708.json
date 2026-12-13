@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:11Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200009708-60d9039c",
+   "content_sha256": "60d9039c07ed2226fd62e0344fee44179b9724517be8b77b8c3fc907c8f8aa36",
+   "text": "성인 : 에페리손염산염으로서 1회 50㎎ 1일 3회 식후에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009708/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
  ]
 }

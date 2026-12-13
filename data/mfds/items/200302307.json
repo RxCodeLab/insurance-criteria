@@ -12,17 +12,26 @@
  "edi_code": "645301861",
  "atc_code": "H01BA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200302307",
- "history_fetched_at": "2026-09-08T08:37:12Z",
  "revisions": [
   {
    "revision_id": "200302307-f3159e69",
    "content_sha256": "f3159e6970c99b398b23286783fad0214218d0b6011407d958afc6dc0c2850a7",
    "ee_text": "식도정맥류 출혈, 제1형 간신증후군",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302307/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:12Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302307-50a15d43",
+   "content_sha256": "50a15d43b8e2a967187c4c4574947daebea239cc7d2eb1959de7ea8331f13963",
+   "text": "식도정맥류 출혈: 보통 성인의 경우 초기량으로 초산테를리프레신 1~2mg을 혈압 및 심박수를 관찰하면서 정맥주사하며, 유지량으로 이 약 1mg을 4~6시간마다 투여한다. 투여기간은 병의 경과에 따라 2일 또는 3일로 제한한다. 1일 최대투여량은 체중 kg당 20㎍씩 6회이며, 혈압 및 심박수를 충분히 관찰한다. 제1형 간신증후군: 1일 3~4mg을 3~4회로 나누어 투여한다. 투여시작 3일후에도 혈청 크레아티닌의 감소가 나타나지 않으면 투여를 중단할 것이 권고된다. 혈청 크레아티닌 130 μmol/L 이하, 또는 혈청 크레아티닌 치가 간신증후군으로 진단할 당시보다 적어도 30% 떨어질 때까지 사용하는 것이 이 처치법의 목표이다. 통상 10일간 치료한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302307/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

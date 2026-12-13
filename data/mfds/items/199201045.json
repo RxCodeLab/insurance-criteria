@@ -12,22 +12,26 @@
  "edi_code": "651902260",
  "atc_code": "N04BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199201045",
- "history_fetched_at": "2026-12-11T08:32:00Z",
  "revisions": [
   {
    "revision_id": "199201045-853a77de",
    "content_sha256": "853a77de6b6db9113b3f6c91ec855a844b8703834b4b4d90a93da87d248038e4",
    "ee_text": "파킨슨병, 파킨슨증후군(약물로 인한 파킨슨증후군 제외)",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201045/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:25Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "853a77de6b6db9113b3f6c91ec855a844b8703834b4b4d90a93da87d248038e4",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "199201045-368f157c",
+   "content_sha256": "368f157cc575502103209dc1b86946432cc1f5a6b11f05bf1a561274ce071e28",
+   "text": "1. 레보도파를 투여하지 않았던 환자 레보도파의 양으로서 1회 100-125㎎ 1일 100-300㎎에서 시작하여 매일 또는 격일로 레보도파로서 100-125㎎씩 증량하되, 최적 투여량을 정하여 유지량으로 한다(증감)(표준유지량 : 레보도파의 양으로 1회 200-250㎎ 1일 3회). 다만, 레보도파의 양으로 1일 1500㎎을 초과하지 않는다. 2. 레보도파를 투여중인 환자 레보도파 단일제제 복용후, 적어도 8시간의 간격을 두어야 하며, 레보도파의 1일 유지량의 약1/5에 해당하는 레보도파의 양을 초회량으로 하여 1일 3회 분할 경구투여한다. 이후, 최적투여량을 정하여 유지량으로 하고(표준유지량 : 레보도파의 양으로 1회 200-250㎎ 1일 3회), 레보도파의 양으로 1일 1500㎎을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201045/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

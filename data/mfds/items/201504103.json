@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504103",
- "history_fetched_at": "2026-08-27T13:52:46Z",
  "revisions": [
   {
    "revision_id": "201504103-3803974b",
    "content_sha256": "3803974b1cb158390331e99480718db286ed23424fc6c7f7553db1deb070d79e",
    "ee_text": "급ㆍ만성 간염, 간경변, 간성혼수, 고암모니아혈증, 수술 전ㆍ후의 간기능 상태 개선, 피로회복",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504103/EE",
    "first_observed_at": "2026-08-27T13:52:46Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:03Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504103-0d83a574",
+   "content_sha256": "0d83a574109b22c353994fb8406199f2c8e9d20494288b0ee6f8f2e560641a9c",
+   "text": "통상 성인 1일 500∼1000밀리그램을 2∼3회 나누어 경구 투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504103/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

@@ -7,7 +7,7 @@
  "permit_date": "20080908",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040202]반하|[M051291]인삼|[M040073]대황|[M040071]대추|[M040180]모려|[M050037]계지|[M040225]복령|[M040789]황금|[M218953]이상 연조엑스로서|[M051196]용골|[M040336]시호|[M050752]생강",
+ "main_item_ingr": "[M040202]반하|[M051291]인삼|[M040073]대황|[M040071]대추|[M040180]모려|[M050037]계지|[M040225]복령|[M050752]생강|[M040336]시호|[M051196]용골|[M218953]이상 연조엑스로서|[M040789]황금",
  "main_item_ingr_eng": "As Soft Extract/Bupleurum Root/Cinnamomi Ramulus/Ginseng/Jujube/Longgu/Oyster Shell/Pinellia Tuber/Poria/Raw Ginger/Rhubarb/Scutellaria Root",
  "edi_code": "",
  "atc_code": "N07XX",
@@ -20,7 +20,7 @@
    "ee_text": "정신불안이 있고, 두근거림, 불면 등을 동반하는 다음의 증상 : 고혈압의 동반증상(두근거림, 불안, 불면), 신경과민, 갱년기 신경과민, 야제증(夜啼症, 어린이가 밤에 우는 증상)",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200809357/EE",
    "first_observed_at": "2026-08-28T13:24:19Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:19Z",
    "last_observed_at": "2026-08-28T13:24:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200809357-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200809357/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

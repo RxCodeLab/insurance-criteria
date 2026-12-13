@@ -12,17 +12,44 @@
  "edi_code": "",
  "atc_code": "L01XL",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106211",
- "history_fetched_at": "2026-09-08T09:00:31Z",
  "revisions": [
   {
    "revision_id": "202106211-5c6648c8",
    "content_sha256": "5c6648c80ac94cc5288914e02896572f3b15e342e9d2333c0289ca1bb2e84983",
    "ee_text": "간세포암 제거술(수술, 고주파절제술, 경피적에탄올 주입술) 후 종양제거가 확인된 환자에서 보조요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106211/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:31Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-27"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106211-b1e6ec77",
+   "content_sha256": "b1e6ec77782740dbd7cd911f89bbe04ee07d4ac499778d0dfa560fdf0d3a826f",
+   "text": "투여 전 백을 부드럽게 3~4회 정도 잘 흔들어 세포가 용제에 완전히 부유될 수 있게 한다. 투여 시 22G 이하의 주사침으로 정맥점적 주사하며 1시간 이내에 투여될 수 있도록 한다. 1회 투여용량은 1.0x109 ~ 2.0x1010 세포가 포함된 200 ㎖이며, 투여주기 및 횟수는 다음과 같다. 주기 (week) 투여횟수 1주 간격 4회 2주 간격 4회 4주 간격 4회 8주 간격 4회 총 투여횟수 16회",
+   "doc_id": "11",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106211/UD",
+   "official_revision_date": "20221121"
+  },
+  {
+   "revision_id": "202106211-efffb7e5",
+   "content_sha256": "efffb7e5135cca71c09f77884081f9700b3a7971241080b600edba73d5d4fb42",
+   "text": "투여 전 백을 부드럽게 3~4회 정도 잘 흔들어 세포가 용제에 완전히 부유될 수 있게 한다. 투여 시 22G 이하의 주사침으로 정맥점적 주사하며 1시간 이내에 투여될 수 있도록 한다. 1회 투여용량은 1x109 ~ 2x1010 세포가 포함된 200 ㎖이며, 투여주기 및 횟수는 다음과 같다. 주기 (week) 투여횟수 1주 간격 4회 2주 간격 4회 4주 간격 4회 8주 간격 4회 총 투여횟수 16회",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20210827",
+   "first_observed_at": "2026-12-13T05:39:57Z",
+   "last_observed_at": "2026-12-13T05:39:57Z"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:39:57Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "b1e6ec77782740dbd7cd911f89bbe04ee07d4ac499778d0dfa560fdf0d3a826f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106211/UD"
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "658604931",
  "atc_code": "S01EA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600549",
- "history_fetched_at": "2026-09-08T09:04:48Z",
  "revisions": [
   {
    "revision_id": "202600549-5f363721",
    "content_sha256": "5f363721ddf91b9cd42f38d731a177f46bc636b8233d1d02d7c1020a0ae2026a",
    "ee_text": "다음 질환의 안압 하강 : 개방각 녹내장, 고안압",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600549/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:48Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-24"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600549-688539a9",
+   "content_sha256": "688539a94c4107c922e15a43ca2ff048e1eba3208662b9399b57634ef2038981",
+   "text": "* 0.15% 1회 1방울 1일 3회(8시간 간격) 점안한다. · 다른 점안제와 같이 가능한 전신흡수를 줄이기 위해 1분동안 누낭을 내안각에 눌러줄 것(누점폐색)이 권장된다. · 한 가지 이상의 점안제를 사용할 때에는 5～15분 간격을 두고 투여한다. 단회 투여 용기는 개봉 후 즉시 사용하여야 하며, 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600549/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

@@ -13,6 +13,11 @@
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199201472",
  "history_fetched_at": "2026-12-11T08:32:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9f38cd1af3071cf20f531b13687d07073ea4200e589c1c5b058e093a274d53f6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201472/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199201472-9f38cd1a",
@@ -33,9 +38,15 @@
    "last_observed_at": "2026-08-28T13:23:44Z"
   }
  ],
- "history_revision": [
-  "9f38cd1af3071cf20f531b13687d07073ea4200e589c1c5b058e093a274d53f6",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201472/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199201472-465c2dc9",
+   "content_sha256": "465c2dc96a7161f00b06c959bb645d3ec079c0c02cb4df2a205177c1fac2ec0a",
+   "text": "(주사제) 0.5 % ○ 성인 1. 경막외마취 : 리도카인염산염으로서 25 ∼ 150 mg, 교감신경차단에는 25 ∼ 100 mg 2. 전달마취 : 리도카인염산염으로서 15 ∼ 200 mg, 지지신경차단에는 15 ∼ 50 mg, 근간신경차단에는 최대 25 mg 3. 침윤마취 : 리도카인염산염으로서 10 ∼ 200 mg 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201472/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

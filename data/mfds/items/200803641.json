@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:16Z",
    "last_observed_at": "2026-08-28T13:24:16Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200803641-777ba5d5",
+   "content_sha256": "777ba5d512a106b0eb0528765080e3df5d06641222be2002124bebc50b4700d0",
+   "text": "성인 및 6세 이상의소아: 식사에 상관없이 1회 1정(염산레보세티리진으로써 5mg), 1일 1회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. 신장애 환자는 신장기능(크레아티닌 청소율(CLCR(ml/min))에 따라 용량을 조절한다. 크레아티닌 청소율CLCR(ml/min) 용량 및 횟수 경증 50 ≤ CLCR ＜ 80 1회 1정, 1일 1회 중등증 30 ≤ CLCR ＜ 50 1회 1정, 2일 1회 중증 10 ≤ CLCR ＜ 30 1회 1정, 3일 1회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803641/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
  ]
 }

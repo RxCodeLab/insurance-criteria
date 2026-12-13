@@ -7,22 +7,31 @@
  "permit_date": "20200706",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M082091]생지황즙|[M051291]인삼|[M040225]복령|[M200168]꿀",
+ "main_item_ingr": "[M200168]꿀|[M040225]복령|[M051291]인삼|[M082091]생지황즙",
  "main_item_ingr_eng": "Ginseng/Honey/Poria/Rehmanniae Glutinosae Liboschitz var. Purpureae Makino",
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004888",
- "history_fetched_at": "2026-08-28T13:25:20Z",
  "revisions": [
   {
    "revision_id": "202004888-a9c555bb",
    "content_sha256": "a9c555bb850cdca8a827928ad781c5a1630c44c3ff674b3696c3020c63da7e13",
    "ee_text": "다음의 경우의 자양강장: 병중병후, 허약체질, 육체피로, 권태, 갱년기 장애",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004888/EE",
    "first_observed_at": "2026-08-28T13:25:20Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-07-06",
+   "last_observed_at": "2026-12-13T05:26:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004888-c3915ead",
+   "content_sha256": "c3915ead81cae72d08bcb5744865d18361c3ab0160fe572f32be10113b41ce71",
+   "text": "보통 성인 1회 22.5 g 1회 7~14세 15 g(성인 용량의 2/3), 4~6세 11.25 g(성인 용량의 1/2), 2~3세 7.5 g(성인 용량의 1/3), 1세 이하 5.625 g(성인 용량의 1/4)을 1일 2회 아침, 저녁 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004888/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:59Z",
+   "last_observed_at": "2026-12-13T05:26:59Z"
   }
  ]
 }

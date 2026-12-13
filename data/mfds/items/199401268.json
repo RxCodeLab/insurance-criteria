@@ -7,22 +7,31 @@
  "permit_date": "19940709",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040006]감초|[M040048]길경",
+ "main_item_ingr": "[M040048]길경|[M040006]감초",
  "main_item_ingr_eng": "Licorice/Platycodon Root",
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199401268",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199401268-b320282c",
    "content_sha256": "b320282c548849ba30de5ea0695b9ffd9a1a44d45cd95f610b899412ca63c848",
    "ee_text": "인후가 부어서 아픈 다음의 증상 : 편도염, 편도주위염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401268/EE",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:10Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199401268-bfb64f26",
+   "content_sha256": "bfb64f2672c02d3626dce71230c27d7be1850c09c5616f5388e7a1683149bfcc",
+   "text": "보통 성인 1회(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401268/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

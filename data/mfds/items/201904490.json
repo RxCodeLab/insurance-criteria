@@ -7,7 +7,7 @@
  "permit_date": "20190701",
  "cancel_date": "20240701",
  "status": "유효기간만료",
- "main_item_ingr": "[M223098]아목시실린수화물|[M248503]묽은클라불란산칼륨",
+ "main_item_ingr": "[M248503]묽은클라불란산칼륨|[M223098]아목시실린수화물",
  "main_item_ingr_eng": "Amoxicillin Hydrate/Dilute Potassium Clavulanate",
  "edi_code": "",
  "atc_code": "J01CR02",
@@ -20,8 +20,19 @@
    "ee_text": "○ 유효균종 폐렴연쇄구균(페니실린 MIC ≤ 2mcg/mL), 헤모필루스 인플루엔자(베타락타마제 생성 균주 포함), 모락셀라 카타랄리스(베타락타마제 생성균주 포함) ○ 적응증 소아환자에서 재발성 또는 지속성 급성중이염의 치료. 소아환자에서 재발성 급성 부비동염의 치료 단, 다음의 위험인자 중 하나를 갖고 있어야 함. ㆍ 3개월 이내에 급성중이염 또는 급성 부비동염으로 인한 항생제 투여 경험이 있는 - 2세 이하의 소아 또는 - 보육기관(어린이집)에 다니는 소아 (daycare attendance).",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904490/EE",
    "first_observed_at": "2026-08-27T12:50:44Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
+   "last_observed_at": "2026-12-13T05:26:40Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904490-6f2a8323",
+   "content_sha256": "6f2a83234108c696c92bacf869ad03ac92a0107579111a58a680d15659f3f9c0",
+   "text": "○ 3개월 이상 소아환자 : 이 약의 권장용량은 아목시실린 함량(600 mg/5 mL)을 기준으로 90mg/kg/일을 12시간 간격으로 나누어 복용하며, 급성중이염에는 10일간, 급성부비동염에는 7일간 투여한다. 체중 (kg) 투여용량 8 12시간마다 3.0mL 투여 12 12시간마다 4.5mL 투여 16 12시간마다 6.0mL 투여 20 12시간마다 7.5mL 투여 24 12시간마다 9.0mL 투여 28 12시간마다 10.5mL 투여 32 12시간마다 12.0mL 투여 36 12시간마다 13.5mL 투여 ○ 40kg 이상 소아환자: 40kg 이상 소아환자에서 이 약의 사용경험은 없다. ○ 성인: 성인에서 이 약의 사용경험은 없다. ○ 간장애 환자 : 간기능 장애 환자에게 이 약을 투여할 경우에는 주의하여야 하고 간기능을 정기적으로 모니터링하여야 한다. ○ 이 약은 위장장애의 가능성을 최소화하기 위하여 식사초기에 투여한다. 이 약의 식사초기 투여 시 클라불란산칼륨의 흡수가 증가한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904490/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:40Z",
+   "last_observed_at": "2026-12-13T05:26:40Z"
   }
  ]
 }

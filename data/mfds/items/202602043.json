@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01EB21",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602043",
- "history_fetched_at": "2026-09-08T09:05:31Z",
  "revisions": [
   {
    "revision_id": "202602043-7bc8385e",
    "content_sha256": "7bc8385ea38b8277a87c0bbceb400416db7983e9904b98947c02cf8b25bcbb69",
    "ee_text": "이 약은 성인 환자에서 다음의 진단검사 시 사용할 수 있는 약물부하제로, 진단 목적으로만 사용한다. 1) 운동부하 검사가 불가능하거나 적절하지 않은 환자에서 심근관류영상(Myocardial Perfusion Imaging, MPI) 2) 관상동맥조영술 중 단일 관상동맥 협착 병변에서의 분획혈류예비력(Fractional Flow Reserve, FFR) 측정. 단, FFR의 반복 측정이 예상되지 않는 경우에 한함",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602043/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:31Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-07-14"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602043-fabed726",
+   "content_sha256": "fabed726d18e322104ebd9abe476486c10888bf73bbe270a94135cdb9a33c394",
+   "text": "이 약은 심장 모니터링 및 소생 장비가 갖추어진 의료기관에서만 투여한다(‘1. 경고’ 참조). 이 약 투여 시 심박수가 빠르게 증가할 수 있으므로 환자는 앉거나 누운 상태에서 투여 후 ECG 파라미터와 심박수, 혈압이 투여 전으로 회복할 때까지 모니터링을 철저히 수행한다(‘5. 일반적 주의’ 참조). 1. 권장용량 환자의 체중과 관계없이 이 약 5mL(레가데노손으로서 400μg)를 말초정맥을 통해 단회 주사한다. 2. 투여 방법 1) 심근관류 영상(MPI): 22 게이지 이상의 굵은 카테터나 주삿바늘을 사용하여 말초정맥을 통해 10초 이내에 신속히 볼루스 주사하고, 이 약 투여 직후 0.9% 염화나트륨 주사액 5mL를 주입하여 주사라인을 세척한다(세척주입). 2) 분획혈류예비력(FFR) 측정: 22 게이지 이상의 굵은 카테터나 주삿바늘을 사용하여 말초정맥을 통해 10초 이내에 신속히 볼루스 주사하고, 이 약 투여 직후 0.9% 염화나트륨 주사액 10mL를 주입하여 주사라인을 세척한다(세척주입). 3. 반복 투여가 고려되는 경우 1) 심근관류 영상(MPI): 이 약은 24시간 동안 1회만 투여한다. 반복 투여의 안전성과 내약성은 확립되지 않았다. 2) 분획혈류예비력(FFR) : 이 약은 24시간 동안 최소 10분 이상의 간격으로 최대 2회까지 투여할 수 있다. 다만, 최소 10분 이상 간격으로 2회 투여 시 두 번째 투여에 대한 안전성 정보는 제한적이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602043/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

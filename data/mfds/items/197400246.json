@@ -12,22 +12,26 @@
  "edi_code": "653700240",
  "atc_code": "A02AA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197400246",
- "history_fetched_at": "2026-12-06T13:57:30Z",
  "revisions": [
   {
    "revision_id": "197400246-fe3aa82f",
    "content_sha256": "fe3aa82fd3bb9a827e29cbe0e7aa8c2d6d2fc5b70013da39757467875a4ac07f",
    "ee_text": "1. 주효능 효과 1) 다음 질환의 제산작용 및 증상의 개선 : 위·십이지장궤양, 위염, 위산과다 2) 변비증",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400246/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "fe3aa82fd3bb9a827e29cbe0e7aa8c2d6d2fc5b70013da39757467875a4ac07f",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "197400246-f0874883",
+   "content_sha256": "f087488384bfa7bd2c13c6418820b34a02b40a65a871e22716ba8f3c56ea41cd",
+   "text": "1. 성인 1) 위ㆍ십이지장궤양, 위염, 위산과다 : 수산화마그네슘으로서 1일 1-2.5g을 수회 분할 경 구투여한다. 2) 변비증 : 1일 1-2g을 1-2회 분할 경구투여한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400246/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A04AD51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503244",
- "history_fetched_at": "2026-09-08T09:04:32Z",
  "revisions": [
   {
    "revision_id": "202503244-9e10f901",
    "content_sha256": "9e10f901d2b9184459e96c8289a126a62981700e95a89f9abfb8d8d54c113b30",
    "ee_text": "멀미에 의한 어지러움·구토·두통의 예방 및 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503244/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:32Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-12-11"
+   "last_observed_at": "2026-12-13T05:27:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503244-2526cd8c",
+   "content_sha256": "2526cd8c67ca2122656d28c1a521a15025c328f1157acb0e9babf872dd2abcd1",
+   "text": "성인(만 15세 이상) : 1회 2정 소아(만 8세 이상 ~ 만 15세 미만) : 1회 1정 멀미의 예방에는 승차 30분에서 1시간 전에 복용한다. 또 필요 시 추가 복용할 경우에는 4시간 이상 간격을 두고 복용한다. 1일 복용 횟수는 2회를 한도로 한다. 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503244/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

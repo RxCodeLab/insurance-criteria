@@ -13,6 +13,11 @@
  "atc_code": "B05XA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197300090",
  "history_fetched_at": "2026-12-06T13:55:58Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e7a6c0e27da3c1a90dcf04c373246fd93c103e860ba98ca5eb63c596e107c252",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300090/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197300090-e7a6c0e2",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e7a6c0e27da3c1a90dcf04c373246fd93c103e860ba98ca5eb63c596e107c252",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300090/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "197300090-ddb28ab9",
+   "content_sha256": "ddb28ab91c77da44193130e6abc441df793896a67f1a544439467ce89020bc75",
+   "text": "성인 : 염화칼슘수화물로서 0.4 ∼ 1g을 1일 1회, 매우 천천히(칼슘으로서 0.68∼1.36mEq/분) 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300090/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07AM51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201000170",
- "history_fetched_at": "2026-09-08T08:43:43Z",
  "revisions": [
   {
    "revision_id": "201000170-d0344353",
    "content_sha256": "d03443534b5c9a1c24725a360c1c0f3c2079f304f355eb34b89cf00438fb7fa8",
    "ee_text": "만 10세 이상의 어린이 및 청소년과 성인의 디프테리아 및 파상풍의 예방",
-   "ee_doc_id": "30",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201000170/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:43Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201000170-642289e9",
+   "content_sha256": "642289e93e4fd5fd14a859517b611cac83de8ddda12c0b8f57c95d037e902275",
+   "text": "1. 영⋅유아시절 소아용 DTaP 의 기초접종을 일정대로 모두 접종받은 만 10세 이상의 어린이 및 청소년과 성인을 대상으로 재접종한다. 2. 현탁액이므로 사용하기 전에 잘 흔들어 0.5mL 을 근육주사한다. 3. 이후 적절한 면역력을 유지하기 위하여 최소 10년 간격으로 0.5mL 추가접종한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201000170/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
   }
  ]
 }

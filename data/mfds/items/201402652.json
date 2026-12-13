@@ -12,17 +12,26 @@
  "edi_code": "053601780",
  "atc_code": "C04AF01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402652",
- "history_fetched_at": "2026-09-08T08:47:08Z",
  "revisions": [
   {
    "revision_id": "201402652-0f75946d",
    "content_sha256": "0f75946dce84f8ab498bdc3d1084614bd5d38128c45eea6500a2b492bc22cd13",
    "ee_text": "1. 다음 질환에 의한 말초순환장애: 고혈압, 메니에르증후군, 폐색성혈전혈관염(버거병) 2. 갱년기장애, 망맥락막의 순환장애에 의한 여러 증상의 개선",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402652/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:08Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402652-c56624e3",
+   "content_sha256": "c56624e368b49b814c5b2dfb4f7faa34da6ff58d49a9455f710f1342698fb210",
+   "text": "1일 30~150I.U.를 3회 분할하여 경구투여 한다(먹는다,복용한다). 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402652/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

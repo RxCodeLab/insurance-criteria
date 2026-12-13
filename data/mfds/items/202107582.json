@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107582",
- "history_fetched_at": "2026-09-08T09:00:49Z",
  "revisions": [
   {
    "revision_id": "202107582-4a84dd76",
    "content_sha256": "4a84dd7671e41b92f2f7d5e96cac53da03f7f82d1c494492bdbc48a878286177",
    "ee_text": "다음 질환의 평활근 경련 완화 : 과민성대장증후군, 통증성 결장 게실증, 원발성 월경곤란증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107582/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:49Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2021-11-23"
+   "last_observed_at": "2026-12-13T05:27:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107582-31bb2fe0",
+   "content_sha256": "31bb2fe0e1f253007639df263bd6813840f93a992fede5193a15d768e6cc43f3",
+   "text": "성인 : 1회 1캡슐, 1일 1-3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107582/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

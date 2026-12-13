@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308927",
- "history_fetched_at": "2026-09-08T08:46:16Z",
  "revisions": [
   {
    "revision_id": "201308927-86b18836",
    "content_sha256": "86b18836f32aa06325c6d3865a7aaa3285f0e8b6b48aae7f47fbe6d989c5b53d",
    "ee_text": "남성형 탈모증(남성에 한함)",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308927/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:16Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308927-76e103a7",
+   "content_sha256": "76e103a7400a6f779cbe98f47dbb22bc7ed3490f019978a9b1eda5668d67c718",
+   "text": "1) 모발과 두피를 완전히 건조시킨 후, 이 약 0.5-1mL를 1일 2회(아침, 저녁), 최소 4개월 동안, 환부에만 바른다. 2) 1일 총 투여량이 2mL를 초과하지 않는다. 3) 이 약의 사용 중단 후에는 탈모가 재발될 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308927/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:49Z",
+   "last_observed_at": "2026-12-13T05:25:49Z"
   }
  ]
 }

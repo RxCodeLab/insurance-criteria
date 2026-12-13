@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201110747",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201110747-5d076a13",
    "content_sha256": "5d076a13cf26e394c8af72dd0d4e67d5674f101d04290bc0ac330afcaebf7524",
    "ee_text": "1) 두통, 치통, 발치(이를 뽑음)후 동통(통증), 인후(목구멍)통, 귀의 통증, 관절통, 신경통, 요(허리)통, 근육통, 견통(어깨결림, 어깨통증), 타박통, 골절통, 염좌통(삠통증), 월경통(생리통), 외상(상처)통의 진통 2) 오한(춥고 떨리는 증상), 발열시의 해열",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110747/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201110747-7fb165aa",
+   "content_sha256": "7fb165aa629a4d88e822f6d24e26b186e522d2c05a18cc9e810726cf5b69a0d9",
+   "text": "성인 및 만 15세 이상 1회 2정을 1일 3회 공복(빈 속)시를 피하여 복용한다. 복용간격은 4시간이상으로 하며 1일 최대 6정(이부프로펜으로서 1,200mg)까지 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110747/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

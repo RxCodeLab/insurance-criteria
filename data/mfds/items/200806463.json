@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AE14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200806463",
- "history_fetched_at": "2026-09-08T08:42:36Z",
  "revisions": [
   {
    "revision_id": "200806463-d98b906b",
    "content_sha256": "d98b906b00dc17165a00d17c93d34256edf746b7d502fa6def94543afc2dc8a8",
    "ee_text": "조갑진균증(손ㆍ발톱무좀)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806463/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:36Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200806463-0979ea29",
+   "content_sha256": "0979ea297f387daa09bde6ade719cdc4607e59f6916cd0e7e776269f4361d412",
+   "text": "이 약을 처음 사용할 때에는 먼저 손톱깍기나 가위등으로 가능한 한 많은 환부를 제거하고 남아있는 환부는 손발톱용 사포(Sand paper)나 줄을 사용하여 거칠게 해주어야 한다. 특별한 지시가 없는 한 이 약은 첫째달은 이틀에 한번씩, 둘째달에는 주 2회 이상, 셋째달 이후에는 주 1회 얇은 막이 형성되도록 환부에 바른다. 매주 1회 정도는 손발톱 부위의 라카막을 씻어낸 상태에서 사포를 사용하여 처음과 같이 환부를 거칠게 해준다. 중도에 라카막이 벗겨졌을 경우에는 벗겨진 부분에만 바르는 것으로 충분하다. 가능한 한 취침전에 바르고, 바른후 물에 의해 씻겨졌을 경우 다시 바른다. 적용기간은 증상의 정도에 따라 다르나 6개월을 초과하지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806463/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

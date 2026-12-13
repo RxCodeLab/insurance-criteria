@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004005",
- "history_fetched_at": "2026-09-08T08:59:00Z",
  "revisions": [
   {
    "revision_id": "202004005-2896897b",
    "content_sha256": "2896897b8bf166bc4192c350da20a8465f038baaf6b3f1c50b57faaba2e3c877",
    "ee_text": "각종 주사제의 용제로 사용",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004005/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:00Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-05-28"
+   "last_observed_at": "2026-12-13T05:26:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004005-c3d5bf2e",
+   "content_sha256": "c3d5bf2ed0a4b9d67d90eba40552bbb87ec54c89c83a82c6ee96950f0dd6505f",
+   "text": "용제로 적당히 사용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004005/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:58Z",
+   "last_observed_at": "2026-12-13T05:26:58Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20160211",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040096]디멘히드리네이트|[M223081]스코폴라민브롬화수소산염수화물",
+ "main_item_ingr": "[M223081]스코폴라민브롬화수소산염수화물|[M040096]디멘히드리네이트",
  "main_item_ingr_eng": "Dimenhydrinate/Scopolamine Hydrobromide Hydrate",
  "edi_code": "",
  "atc_code": "A04AD51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201600779",
- "history_fetched_at": "2026-08-28T13:24:47Z",
  "revisions": [
   {
    "revision_id": "201600779-54917551",
    "content_sha256": "54917551830beb9139221f985ce4478a28167e168f9da47e5170b7ade989daa2",
    "ee_text": "멀미에 의한 어지러움ㆍ구토ㆍ두통의 예방 및 완화",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600779/EE",
    "first_observed_at": "2026-08-28T13:24:47Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:07Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201600779-a3cc08a5",
+   "content_sha256": "a3cc08a50028a240060b974cd2d292ab70370922d498eb360306459a3075c5dc",
+   "text": "성인(만 15세이상) : 1회 2정 소아(만 8세이상 ~ 만 15세미만) : 1회 1정 멀미의 예방에는 승차 30분에서 1시간 전에 복용하십시오. 또 필요시 추가 복용 할 경우에는 4시간 이상 간격을 두고 복용하십시오. 1일 복용횟수는 2회를 한도로 하십시오. 입안에서 녹이거나 씹어서 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600779/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:07Z",
+   "last_observed_at": "2026-12-13T05:26:07Z"
   }
  ]
 }

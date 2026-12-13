@@ -7,22 +7,31 @@
  "permit_date": "20261123",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M261072]디히드로코데인타르타르산염|[M270039]dl-메틸에페드린염산염|[M223211]클로르페니라민말레산염|[M095727]염화암모늄|[M278323]펠라고니움시도이데스11%에탄올추출물(1→8~10)",
+ "main_item_ingr": "[M278323]펠라고니움시도이데스11%에탄올추출물(1→8~10)|[M095727]염화암모늄|[M223211]클로르페니라민말레산염|[M270039]dl-메틸에페드린염산염|[M261072]디히드로코데인타르타르산염",
  "main_item_ingr_eng": "Ammonium Chloride/Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Dihydrocodeine Tartrate/Pelargonium Sidoides 11% Ethanol Extract (1→8~10)",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603571",
  "revisions": [
   {
    "revision_id": "202603571-e73629ba",
    "content_sha256": "e73629bac239d6946809c387ec3bcd7319c2d67f479f8dff2a6a81290c331132",
    "ee_text": "1. 급성 기관지염의 증상 및 징후 개선 2. 급성 상기도감염의 기침, 가래",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603571/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-28T21:16:49Z",
-   "last_observed_at": "2026-11-28T21:16:49Z",
-   "official_revision_date": "2026-11-23"
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ],
- "history_fetched_at": "2026-11-28T21:16:49Z"
+ "usage_revisions": [
+  {
+   "revision_id": "202603571-09b3998d",
+   "content_sha256": "09b3998df074e43eeeee6db186d91a54961d8056080bc1cfc0c17ed67b508f07",
+   "text": "이 약은 성인 1회 1포(20 mL), 1일 3회 식후 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603571/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20250414",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040096]디멘히드리네이트|[M040064]니코틴산아미드|[M040133]리보플라빈",
+ "main_item_ingr": "[M040133]리보플라빈|[M040064]니코틴산아미드|[M040096]디멘히드리네이트",
  "main_item_ingr_eng": "Dimenhydrinate/Nicotinamide/Riboflavin",
  "edi_code": "",
  "atc_code": "A04AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500872",
- "history_fetched_at": "2026-09-08T09:03:49Z",
  "revisions": [
   {
    "revision_id": "202500872-9e10f901",
    "content_sha256": "9e10f901d2b9184459e96c8289a126a62981700e95a89f9abfb8d8d54c113b30",
    "ee_text": "멀미에 의한 어지러움·구토·두통의 예방 및 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500872/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:49Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-04-14"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500872-66447ff6",
+   "content_sha256": "66447ff6989ae2bd22a4c431529dec3b62f61adeb338ca8bc42c70bcb8d5d734",
+   "text": "<연령 구분에 따른 1회 복용량> - 만 15세 이상 : 2포 - 만 11세 이상 ~ 만 15세 미만 : 4/3포 - 만 7세 이상~ 만 11세 미만 : 1포 - 만 3세 이상~ 만 7세 미만 : 2/3포 멀미의 예방에는 승차 30분 전에 1회 복용량을 복용한다. 또 필요시 추가 복용할 경우에는 1회 복용량을 4시간 이상의 간격을 두고 복용한다. 1일 복용횟수는 3회를 한도로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500872/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

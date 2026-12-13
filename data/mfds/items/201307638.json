@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201307638",
- "history_fetched_at": "2026-09-08T08:46:06Z",
  "revisions": [
   {
    "revision_id": "201307638-57eea206",
    "content_sha256": "57eea206866b5f4eeb0fdc0c6089a3699dda1b5f8b76932c84dd4fb3d8cbf4c0",
    "ee_text": "· 다음 경우의 비타민 A, E, B1, B2, B6, C의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 눈의 건조감의 완화 - 야맹증(밤에 잘 못보는 증상) · 철 결핍성 빈혈의 예방 및 치료",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307638/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:06Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307638-1db08538",
+   "content_sha256": "1db08538dbc668abc8c0d4fe8d7101875033ae22b6f0b2345d62c9bf52a9d174",
+   "text": "만 12세 이상 어린이 및 성인 : 1회 1캡슐, 1일 2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307638/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

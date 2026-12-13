@@ -7,22 +7,31 @@
  "permit_date": "20090626",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M050687]비사코딜|[M081950]도큐세이트나트륨|[M223167]우르소데옥시콜산",
+ "main_item_ingr": "[M223167]우르소데옥시콜산|[M081950]도큐세이트나트륨|[M050687]비사코딜",
  "main_item_ingr_eng": "Bisacodyl/Docusate Sodium/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200904507",
- "history_fetched_at": "2026-08-28T13:24:21Z",
  "revisions": [
   {
    "revision_id": "200904507-19fd76fa",
    "content_sha256": "19fd76fafbf287745a567424af913d0af723d4f4834a0e09cf14e58815f989e5",
    "ee_text": "· 변비 · 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부(배부분)팽만, 장내이상발효, 치질",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904507/EE",
    "first_observed_at": "2026-08-28T13:24:21Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904507-4454bb9e",
+   "content_sha256": "4454bb9e9b127450d1039945df8b2a5363c2892c68e269485ae76bc38f2612e5",
+   "text": "만 15세 이상 : 1회 2정씩 1일 2회를 한도로 하여 되도록이면 공복시에 복용한다. 복용간격은 4시간 이상으로 한다. 만 8세 이상 ~ 만 15세 미만 : 1회 1정씩 1일 2회를 한도로 하여 되도록이면 공복시에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회(처음)는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904507/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20200416",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040131]리도카인|[M223237]테트라히드로졸린염산염|[M203915]클로르헥시딘염산염",
+ "main_item_ingr": "[M203915]클로르헥시딘염산염|[M223237]테트라히드로졸린염산염|[M040131]리도카인",
  "main_item_ingr_eng": "Chlorhexidine Hydrochloride/Lidocaine/Tetrahydrozoline Hydrochloride",
  "edi_code": "",
  "atc_code": "C05AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002671",
- "history_fetched_at": "2026-08-28T13:25:17Z",
  "revisions": [
   {
    "revision_id": "202002671-ccf3f0dd",
    "content_sha256": "ccf3f0dd4457cd0902b96ca6b422fc6e467bfd3e9adb4d135ba3ed360e14d37d",
    "ee_text": "치열·치핵의 아픔·가려움·부종(부기)·출혈의 일시적 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002671/EE",
    "first_observed_at": "2026-08-28T13:25:17Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-16",
+   "last_observed_at": "2026-12-13T05:26:54Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002671-32446cf3",
+   "content_sha256": "32446cf33b0428799ff4e625702e047776bb18b53c1de295931766015ffd02cd",
+   "text": "만 15세 이상 및 성인 1회 1개, 1일 3회의 범위 내에서 직장내에 삽입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002671/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:54Z",
+   "last_observed_at": "2026-12-13T05:26:54Z"
   }
  ]
 }

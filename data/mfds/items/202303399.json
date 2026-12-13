@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T09:02:35Z",
    "last_observed_at": "2026-09-08T09:02:35Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303399-4dd08b56",
+   "content_sha256": "4dd08b561fcb89222332abcf235c8b6042a13b3ec5834bc30ba7f9b7145b0cde",
+   "text": "1. 천식 성인 및 청소년 (12세 이상) 권장 용량 이 약 210 mg을 4주마다 피하 주사한다. 2. 비용종을 동반한 만성 비부비동염 성인 권장용량 이 약 210 mg을 4주마다 피하 주사한다. 투여 누락 투여가 누락된 경우에는 가능한 빨리 해당 용량을 투여한다. 그 이후, 환자는 일반적인 투여일에 투여를 재개할 수 있다. 이미 다음 투여 시기가 된 경우에는 예정된 대로 투여한다. 투여 방법 이 약은 피하 주사로 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303399/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "681400141",
  "atc_code": "L02AE04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201708203",
- "history_fetched_at": "2026-09-08T08:52:38Z",
  "revisions": [
   {
    "revision_id": "201708203-5f8ba3cb",
    "content_sha256": "5f8ba3cb90e5068ae24fefc3b7358bcd94531cb997112788cd3dd99185ae8b02",
    "ee_text": "1. 호르몬 의존성 국소진행성 또는 전이성 전립선 암 2. 중추성 성 조숙증",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708203/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:38Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2020-03-27"
+   "last_observed_at": "2026-12-13T05:26:22Z"
   },
   {
    "revision_id": "201708203-3474f82e",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-12-01",
    "first_observed_at": "2026-09-08T08:52:38Z",
    "last_observed_at": "2026-09-08T08:52:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201708203-021b073a",
+   "content_sha256": "021b073a09353387dca3a72465f798590742e31f4d38a04810adf8cc420ce99b",
+   "text": "이 약은 1바이알을 6개월(24주)에 한 번씩 단회 근육내 주사한다. 트립토렐린에 의한 소아 치료는 중추성 성 조숙증 치료 경험이 있는 소아 내분비 전문가, 소아과 의사 또는 내분비 전문가의 전반적인 감독하에 이루어져야 한다. 여아 8세 이전, 남아 10세 이전에 투약을 시작하는 것을 권고하며 신체적인 사춘기 연령 시기에서는 치료를 중단해야 하고, 골성숙이 12 세 이상인 여아의 경우, 치료를 지속하지 않는 것이 권장된다. 골나이를 근거로 중단할 최적의 시간과 관련하여 남아의 경우, 사용 가능한 자료가 제한적이나, 골성숙이 13-14 세인 남아의 경우, 치료를 중단하는 것이 권장된다. 주사로 투여하는 다른 의약품과 마찬가지로, 주사 부위는 주기적으로 바꾸어야 한다. 이 약은 미세과립의 현탁액이므로 의도하지 않은 정맥 내 주사는 엄격히 금지되어 있으며, 의사의 감독 하에 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708203/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

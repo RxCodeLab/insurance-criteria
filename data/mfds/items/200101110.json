@@ -7,22 +7,31 @@
  "permit_date": "20010420",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M082390]덱스판테놀|[M204304]피리독신염산염|[M040064]니코틴산아미드|[M222996]리보플라빈포스페이트나트륨|[M223258]티아민염산염|[M258994]아스코르브산|[M223240]토코페롤아세테이트|[M040397]에르고칼시페롤|[M222991]레티놀팔미테이트",
+ "main_item_ingr": "[M222991]레티놀팔미테이트|[M082390]덱스판테놀|[M204304]피리독신염산염|[M040064]니코틴산아미드|[M222996]리보플라빈포스페이트나트륨|[M223258]티아민염산염|[M258994]아스코르브산|[M223240]토코페롤아세테이트|[M040397]에르고칼시페롤",
  "main_item_ingr_eng": "Ascorbic Acid/Dexpanthenol/Ergocalciferol/Nicotinamide/Pyridoxine Hydrochloride/Retinol Palmitate/Riboflavin Sodium Phosphate/Thiamine Hydrochloride/Tocopherol Acetate",
  "edi_code": "657200570",
  "atc_code": "B05XC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101110",
- "history_fetched_at": "2026-08-28T13:23:58Z",
  "revisions": [
   {
    "revision_id": "200101110-e3ddf8ca",
    "content_sha256": "e3ddf8ca18b9112240c2638f9fa584d949690b8bbd311843437dd51581fd2c7e",
    "ee_text": "다음과 같은 응급환자의 영양보급 수술시, 중화상, 골절, 중증의 감염질환, 혼수상태 등",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101110/EE",
    "first_observed_at": "2026-08-28T13:23:58Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200101110-78cb8c6b",
+   "content_sha256": "78cb8c6b2706a04ec38cea8c20dcd6f1994133a7f6414ca77614b53a3c7dbe28",
+   "text": "성인 : 1일 1회 1앰플(1바이알) 5 mL를 정맥주사용 포도당 주사액, 생리식염 주사액 및 혈액 대용제, 단백아미노산제제 등의 주사액 500～1,000 mL에 직접 혼합하여 점적정맥주사 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101110/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

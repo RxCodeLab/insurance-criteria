@@ -12,17 +12,26 @@
  "edi_code": "643702601,643704631",
  "atc_code": "S01BA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200308",
- "history_fetched_at": "2026-09-08T08:36:01Z",
  "revisions": [
   {
    "revision_id": "200200308-7f5e47a5",
    "content_sha256": "7f5e47a554857b1f427e9421566ce572af709f4e7463011727e879b772394726",
    "ee_text": "(점안액 0.02%) 외안부의 염증성 질환(안검염, 결막염, 각막염, 공막염, 상공막염 등) (점안액 0.1%) 외안부 및 전안부의 염증성 질환 (안검염, 결막염, 각막염, 공막염, 상공막염, 홍채염, 홍채모양체염, 포도막염, 수술후 염증 등)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200308/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:01Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200308-8da55b6a",
+   "content_sha256": "8da55b6a7835203da043dc66595502192e504be0b5a53abeafc369dcf9cb0ab2",
+   "text": "1회 1-2방울 1일 2-4회 점안한다. 증상에 따라 적절히 증감한다. 점안 후 남은 액과 용기는 바로 버린다.(일회용에 한함)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200308/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

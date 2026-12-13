@@ -7,22 +7,31 @@
  "permit_date": "20231013",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M266682]메트포르민염산염 콜로이드성이산화규소|[M268745]리나글립틴(미분화)",
+ "main_item_ingr": "[M268745]리나글립틴(미분화)|[M266682]메트포르민염산염 콜로이드성이산화규소",
  "main_item_ingr_eng": "Linagliptin Micronized/Metformin Hydrochloride with Colloidal Anhydrous Silica",
  "edi_code": "671807850",
  "atc_code": "A10BD11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302914",
- "history_fetched_at": "2026-08-28T13:25:35Z",
  "revisions": [
   {
    "revision_id": "202302914-8946655e",
    "content_sha256": "8946655ee5636ce7e034c346f06c98ca0658e9c33ec880161411602c68949aa9",
    "ee_text": "이 약은 리나글립틴과 메트포르민의 병용투여가 적합한 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302914/EE",
    "first_observed_at": "2026-08-28T13:25:35Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-10-13",
+   "last_observed_at": "2026-12-13T05:27:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302914-7e8d744e",
+   "content_sha256": "7e8d744ec33e684e55a6420c5a6ac15d840a15dc4b4984c5e1b7593bb997690e",
+   "text": "항당뇨요법에 있어서 이 약은 리나글립틴 5mg과 메트포르민염산염(서방성) 1000mg을 투여하는 환자에게 식사와 함께 1일 1회 1정을 투여할 수 있다. 이 약은 메트포르민으로 인한 위장관계 이상반응을 줄이기 위해서 식사와 함께 1일 1회 되도록 저녁 시간에 복용한다. 서방성 특성을 유지하기 위해, 이 약은 쪼개거나 부수거나 갈거나 씹지 말고 삼켜야 한다. 이 약이 불완전하게 용해되어 대변으로 배설될 수 있다. 대변으로 배설된 물질에 약물의 주성분이 포함되어 있는지 여부에 대해서는 알려진 바 없다. 만약 환자가 이 약이 대변 중에서 발견되었다는 사실을 반복적으로 보고할 경우, 의료진은 혈당이 적절히 조절되고 있는지 평가하여야 한다(사용상의 주의사항, 5. 일반적 주의 항 참조). 특수집단 신장애 신기능에 따른 용량조절이 필요하므로, 이 약 투여 전 및 투여 후 주기적으로 신장기능의 평가가 권장된다. 경증의 신장애 환자[크레아티닌 청소율(CrCl) ≧ 60mL/min 또는 추정 사구체 여과율(eGFR) ≧ 60mL/min/1.73 m2]에서는 이 약의 용량 조절은 필요하지 않다. 크레아틴 청소율(CrCl)이 45mL/min 이상 및 60mL/min 미만 또는 추정 사구체 여과율(eGFR)이 45mL/min/1.73m2 이상 및 60mL/min/1.73m2 미만인 중등도 신장애 환자(CKD stage 3A)에서 내약성이 우수하고 유산산증 위험을 증가시킬 만한 다른 증상을 동반하지 않은 경우 다음과 같이 메트포르민염산염의 용량조절을 통해 사용할 수 있다. 메트포르민염산염의 시작용량은 1일 1회 500mg 또는 750mg이므로, 이 약으로 투여를 시작해서는 안 된다. 메트포르민염산염의 1일 최대용량은 1000mg이다. 만약 크레아티닌 청소율(CrCl)이 45mL/min 미만 또는 추정 사구체여과율(eGFR) 45mL/min/1.73m2 미만으로 감소되는 경우, 이 약을 즉시 중단하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302914/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

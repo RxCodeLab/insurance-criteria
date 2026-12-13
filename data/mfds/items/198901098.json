@@ -13,6 +13,11 @@
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198901098",
  "history_fetched_at": "2026-12-08T23:45:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3ffc0624235fbd9e5d7e21a9bde9dc62bd065086cd7036085d8b95f6b249eabf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901098/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198901098-3ffc0624",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "3ffc0624235fbd9e5d7e21a9bde9dc62bd065086cd7036085d8b95f6b249eabf",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901098/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198901098-2ef264b3",
+   "content_sha256": "2ef264b3e1959724fdad1f0d11bf5d3d6034130ba219d289892eef3390822e52",
+   "text": "1일 1,2회 환부（질환 부위）에 붙인다．",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901098/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

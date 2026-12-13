@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05BE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199800184",
- "history_fetched_at": "2026-09-08T08:31:37Z",
  "revisions": [
   {
    "revision_id": "199800184-c96fc2d3",
    "content_sha256": "c96fc2d3c19b3e7a353d9e77b446b916f8da8dd8f984019852274bdef143e4c7",
    "ee_text": "불안장애의 치료 또는 불안증상의 단기완화",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800184/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:37Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199800184-d279fbc9",
+   "content_sha256": "d279fbc91bf58c543e900a749780e916e2e366100ad70856e40625a98cd65330",
+   "text": "성인 : 초회량으로 염산부스피론으로서 1회 5㎎ 1일 3회 경구투여한다. 필요에 따라 적정치료반응을 얻기 위해 2-3일 간격으로 1일 5㎎씩 증량하여 1일 20-30㎎을 분할투여하는 것이 바람직하다. 1일 총투여량은 60㎎을 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800184/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20140527",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223083]시메티콘|[M222992]로페라미드염산염",
+ "main_item_ingr": "[M222992]로페라미드염산염|[M223083]시메티콘",
  "main_item_ingr_eng": "Loperamide Hydrochloride/Simethicone",
  "edi_code": "",
  "atc_code": "A07DA53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402408",
- "history_fetched_at": "2026-08-28T13:24:35Z",
  "revisions": [
   {
    "revision_id": "201402408-a6d24bbf",
    "content_sha256": "a6d24bbf01630077bc8362d49a7c505682d4ebc71790031022a8f8521d8c1223",
    "ee_text": "장내 가스에 기인한 복부팽만감, 경련을 수반하는 설사 증상 조절",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402408/EE",
    "first_observed_at": "2026-08-28T13:24:35Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:53Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402408-3a3e8fa8",
+   "content_sha256": "3a3e8fa81d706defe2fdbd074651f34bbbdf5ca44eb0661cef0a7be8dc28bd1e",
+   "text": "탈수를 막기 위해 많은 양의 물과 함께 씹어서 복용한다. 성인 및 12세 이상 어린이 : 초회량은 2정을 물과 함께 씹어서 복용하고, 계속 묽은 변이 있으면 1정을 물과 함께 씹어서 복용한다. 1일 최대 4정을 넘지 않도록 한다. 9-11세 어린이 : 초회량은 1정을 물과 함께 씹어서 복용하고, 계속 묽은 변이 있으면 1/2정을 물과 함께 씹어서 복용한다. 1일 최대 3정을 넘지 않도록 한다. 6-8세 어린이 : 초회량은 1정을 물과 함께 씹어서 복용하고, 계속 묽은 변이 있으면 1/2정을 물과 함께 씹어서 복용한다. 1일 최대 2정을 넘지 않도록 한다. 6세 이하 어린이에는 투여하지 않는 것을 원칙으로 하며, 의사의 지시에 따른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402408/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

@@ -7,7 +7,7 @@
  "permit_date": "20130624",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M252787]트리메부틴말레산염|[M095415]브로멜라인|[M040678]판크레아틴|[M223083]시메티콘|[M222951]데히드로콜산",
+ "main_item_ingr": "[M222951]데히드로콜산|[M223083]시메티콘|[M040678]판크레아틴|[M095415]브로멜라인|[M252787]트리메부틴말레산염",
  "main_item_ingr_eng": "Bromelain/Dehydrocholic Acid/Pancreatin/Simethicone/Trimebutine Maleate",
  "edi_code": "",
  "atc_code": "A03A",
@@ -20,8 +20,19 @@
    "ee_text": "위,십이지장성 소화불량, 담즙과 췌액의 분비기능 이상, 위절제 및 담낭절제 후의 소화불량, 과민성대장증후군, 이완성, 과연동성 변비, 소화관 운동 저하에 의한 위장관 전이 항진성 설사",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307819/EE",
    "first_observed_at": "2026-08-27T13:41:01Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
+   "last_observed_at": "2026-12-13T05:25:48Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307819-4bb4e540",
+   "content_sha256": "4bb4e540c416630d2dc4d20bb303a4139fc76ec32948439bc3a46a08a4a3e934",
+   "text": "성인 1회 4정 1일 3회 식전 30분에 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307819/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

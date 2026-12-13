@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199502406",
- "history_fetched_at": "2026-09-08T08:29:47Z",
  "revisions": [
   {
    "revision_id": "199502406-4d58ac3c",
    "content_sha256": "4d58ac3c147f73e7cd60d7f376131f1e6dd8e35f8f3d2d898952d40b82e216a9",
    "ee_text": "B형 간염의 예방",
-   "ee_doc_id": "36",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502406/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199502406-c492a25a",
+   "content_sha256": "c492a25ac6d48290d8a691e1f2b49b41481dc9afc0c605e3e5cc03f94e54ecc4",
+   "text": "통상성인은 1회1.0ml(20ug)를 근육내 주사하며, 신생아 및 유ㆍ소아는 1회 0.5ml(10ug)를 근육내 주사한다. 기본면역 : 1차접종 : 접종 개시일 2차접종 : 1차접종 1개월후 3차접종 : 1차접종 6개월후 단, 감염 노출의 위험이 높은 경우나 기본 면역 일정에 맞출 수 없는 부득이한 경우등 조속한 면 역획득이 필요한 경우에는 1개월간격으로 3회 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502406/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

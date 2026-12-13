@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601903",
- "history_fetched_at": "2026-09-08T09:03:28Z",
  "revisions": [
   {
    "revision_id": "202601903-5a6bfe33",
    "content_sha256": "5a6bfe33d1c9a1ab7f746f3641d1564c226b6215bba81c08596c0334d29f8fe5",
    "ee_text": "〇 의료용가스 - 다음과 같은 광범위한 질환에서의 산소결핍증 치료 · 호흡근의 마비 · 일산화탄소 중독 · 출혈, 외상, 쇼크 · 마취 시의 호흡마비 · 중증의 심질환(순환계 허탈 등) · 폐부종 등으로 인한 기도의 폐쇄 - 폐쇄 순환 마취 시 단독 투여 또는 이산화탄소와 병용투여",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601903/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:28Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2026-06-30"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601903-727553fb",
+   "content_sha256": "727553fbd96ce52bf9ca8f0fde3c62ac8f5e2c0b0375bb9c84b1ddfd70c778fc",
+   "text": "의사의 지시에 따라 적량 사용한다. 보통 40-100%농도에서 비강캐뉼라 또는 마스크를 사용하여 흡입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601903/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

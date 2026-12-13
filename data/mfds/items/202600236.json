@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600236",
- "history_fetched_at": "2026-09-08T09:04:43Z",
  "revisions": [
   {
    "revision_id": "202600236-e44cdf86",
    "content_sha256": "e44cdf86c98a1abdc6202a7aa991e4f3cdc33f0e06d932b0952ac1ebccca32ba",
    "ee_text": "1) 자양강장 2) 허약체질 3) 육체피로, 병중병후(병을 앓는 동안이나 회복 후), 발열성 소모성질환의 영양보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600236/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:43Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-01-28"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600236-208a3ac5",
+   "content_sha256": "208a3ac55b3d55ed38c9177442a3d8e29486d40382675b7c5902960669496e44",
+   "text": "15세 이상 성인 : 1회 1병, 1일 1회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600236/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

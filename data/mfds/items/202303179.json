@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03AE10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303179",
- "history_fetched_at": "2026-09-08T09:02:32Z",
  "revisions": [
   {
    "revision_id": "202303179-66fa5b22",
    "content_sha256": "66fa5b2256bbb5f3da96774cab983d0d3ceecbd842875a581bcff3ad7aac274b",
    "ee_text": "1. 철 결핍성 빈혈의 예방 및 치료 2. 다음 경우의 비타민 B6, C 의 보급 - 육체피로 - 임신, 수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력 저하 시",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303179/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:32Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-11-21"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303179-04d1a2b2",
+   "content_sha256": "04d1a2b2b83b34431f6052612ac3ad43823e5b1c0125928f109313072cef6f24",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 1캡슐을 식후 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303179/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501407",
- "history_fetched_at": "2026-09-08T09:03:59Z",
  "revisions": [
   {
    "revision_id": "202501407-c484feda",
    "content_sha256": "c484fedadcede8bc12e5903c8599e9e3c1427959432e5269e2cc15339c94bd7e",
    "ee_text": "○ 유효균종 포도구균(포도알균), 연쇄구균, 코리네박테륨, 클로스트리듐 ○ 적응증 - 농피증(고름피부증)[농가진(고름딱지증), 감염성습진양피부염, 심상성여드름(보통여드름), 모낭염, 종기 및 종기증, 화농성한선염, 농가진성습진], 화상ㆍ외상(상처)ㆍ봉합창(꿰맴상처)ㆍ식피창(피부 이식후 생긴 상처)에 의한 2차 감염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501407/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:59Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-06-09"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501407-1aa55091",
+   "content_sha256": "1aa5509182c6857e12554f53827941da7530f8c7b179beb4689392f6cde76e87",
+   "text": "1일 3～4회 적당량을 환부(질환 부위)에 부드럽게 바른다. 다만 드레싱을 할 경우에는 1일 1～2회 정도로 횟수를 줄이는 것이 바람직하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501407/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604386",
- "history_fetched_at": "2026-09-08T08:51:01Z",
  "revisions": [
   {
    "revision_id": "201604386-361330fa",
    "content_sha256": "361330fad2659a6b880713dba41c546b309181e2b3fbfccf7f7d41fd2d872474",
    "ee_text": "1. 십이지장궤양의 단기치료 2. 위궤양의 단기치료 3. 미란성식도염의 단기치료",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604386/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:01Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604386-89aaa636",
+   "content_sha256": "89aaa636a16714179dbd81a3f32c12a5980da97509884cb65dd4284eab1862c8",
+   "text": "1. 십이지장궤양의 단기치료 통상 성인 1회 10mg을 1일 1회 경구투여한다. 통상 4주까지 투여한다. 2. 위궤양의 단기치료 통상 성인 1회 10mg을 1일 1회 경구투여한다. 통상 4∼6주 투여한다. 3. 미란성식도염의 단기치료 통상 성인 1회 20mg을 1일 1회 경구투여한다. 통상 8주 투여한다. 이 약은 식사 1시간 전에 물과 함께 삼켜야 하며 씹거나 부수어서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604386/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

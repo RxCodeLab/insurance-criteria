@@ -12,17 +12,26 @@
  "edi_code": "624900481",
  "atc_code": "S01EE03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201007673",
- "history_fetched_at": "2026-09-08T08:44:20Z",
  "revisions": [
   {
    "revision_id": "201007673-82518bd4",
    "content_sha256": "82518bd417ce68b34eb6d9fd56ac123606e582e810e4aaa415cfc7d14be951a7",
    "ee_text": "다음 질환의 안압하강 : 개방각 녹내장, 고안압증",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007673/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:20Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201007673-a21a8b35",
+   "content_sha256": "a21a8b3581d8fa76c6cd4729efa1785971de9f28154fbda309a0255c658d3ed0",
+   "text": "1일 1회, 1회 1방울씩 저녁에 해당하는 눈에 투여한다. 자주 투여하면 오히려 효과가 저하될 수 있으므로 1일 1회씩만 투여한다. 이약과 함께 다른 점안제를 병용투여 할 경우에는 최소 5분 이상의 간격을 두고 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007673/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

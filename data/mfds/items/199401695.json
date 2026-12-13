@@ -12,17 +12,26 @@
  "edi_code": "641801640",
  "atc_code": "C05CA53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199401695",
- "history_fetched_at": "2026-09-08T08:29:16Z",
  "revisions": [
   {
    "revision_id": "199401695-c2051992",
    "content_sha256": "c20519923efb9ac6243bc489a372c08ec86a924dd0f9daa8472749c72faa7c1c",
    "ee_text": "1. 정맥임파부전 : 하지(다리)부종(부기), 통증, 초기욕창 2. 치질",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401695/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:16Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199401695-7070e6c1",
+   "content_sha256": "7070e6c12ad3c937febe2a7785a821692fb1137509dc1c2e6e53e2fc7107a5c8",
+   "text": "1. 정맥질환에는 1일 2회, 1회 1정을 아침, 저녁 식사시 복용한다. 2. 급성치질에는 처음 4일간은 1일 2회, 1회 3정을, 이후 3일간은 1일 2회, 1회 2정을 아침, 저녁에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401695/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

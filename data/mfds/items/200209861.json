@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V01AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200209861",
- "history_fetched_at": "2026-09-08T08:36:34Z",
  "revisions": [
   {
    "revision_id": "200209861-0f07ede8",
    "content_sha256": "0f07ede8e0b4edea115922a40d3eded3c4f53b9fb30adc9fb8a9bc2c34bf9a18",
    "ee_text": "IgE-mediated 알레르기에 기인한 알레르기성 건초열(알레르기성 비염), 알레르기성 결막염 또는 알레르기성 기관지천식 등 알레르기성 질환 치료",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209861/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:34Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209861-6b592fd7",
+   "content_sha256": "6b592fd7b4f8510ab785a6f2d9dcf628a8dbf387d6823120a8780b390b30d43e",
+   "text": "바이알을 잘 흔들어서 섞어 준후 약물을 취해 천천히 피하주사한다. 정맥 또는 근육주사하지 않고 주사부위를 문지르지 않는다. 7-14일 간격으로 다음과 같이 주사한다. 매우 민감하거나 15세 미만의 소아인 경우 No.0 바이알(검은색 라벨)이 추가되며, No.0 방이알을 다음 과 같이 먼저투여한 후 No.1 바이알(초록색 라벨)로 넘어간다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209861/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

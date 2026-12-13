@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11CC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600953",
- "history_fetched_at": "2026-09-08T08:30:11Z",
  "revisions": [
   {
    "revision_id": "199600953-d820634b",
    "content_sha256": "d820634bc1069b1bb6803d512b7283c1d2de4915bc5bd461677f1488bcd4712c",
    "ee_text": "1. 다음 질환에 있어서 비타민 D 대사이상에 수반되는 증상(저칼슘혈증, 테타니, 뼈의 통증, 뼈의 병변 등)의 개선 - 만성신부전, 부갑상선기능저하증, 비타민 D 저항성 구루병·골연화증 2. 골다공증",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600953/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:11Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199600953-c0fb7b96",
+   "content_sha256": "c0fb7b9641483a08377455c02699f458338293a5489540ca91416cc7656ca6ac",
+   "text": "환자의 혈청 칼슘수치의 충분한 관리 하에 투여량을 조절한다. ○ 성인 1. 만성신부전·골다공증 : 알파칼시돌로서 1일 1회 0.5～1 ㎍을 경구투여 한다. 2. 부갑상선기능저하증, 기타 비타민 D 대사이상에 따른 질환 : 이 약으로서 1일 1회 1～4 ㎍을 경구투여 한다. ○ 어린이 1. 골다공증 : 알파칼시돌로서 1일 1회 체중 kg당 0.01～0.03 ㎍을 경구투여 한다. 2. 기타 질환 : 이 약으로서 1일 1회 체중 kg당 0.05～0.1 ㎍을 경구투여 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600953/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

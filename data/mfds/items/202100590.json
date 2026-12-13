@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:29Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202100590-c549a279",
+   "content_sha256": "c549a279eaeb723d8ed3c12dbb2f86d4475b162e12661a2750ddd14f3c489ca0",
+   "text": "성인 : 레바미피드로서 1회 1정(150 mg)을 1일 2회(아침, 저녁) 경구투여한다. 이 약은 공복 상태에서 복용한다. 이 약은 서방정이므로 분쇄하거나 분할 또는 씹지 않고 전체를 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100590/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
+  }
  ]
 }

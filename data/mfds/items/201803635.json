@@ -7,22 +7,31 @@
  "permit_date": "20180907",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M230875]l-멘톨|[M223240]토코페롤아세테이트|[M204304]피리독신염산염|[M081480]미녹시딜",
+ "main_item_ingr": "[M081480]미녹시딜|[M204304]피리독신염산염|[M223240]토코페롤아세테이트|[M230875]l-멘톨",
  "main_item_ingr_eng": "L-Menthol/Minoxidil/Pyridoxine Hydrochloride/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803635",
- "history_fetched_at": "2026-08-28T13:25:01Z",
  "revisions": [
   {
    "revision_id": "201803635-bbdac689",
    "content_sha256": "bbdac689385fd504a529668820faaf6ccc53e4e4123cc0de299b4c2362535a69",
    "ee_text": "남성형 탈모증(안드로젠탈모증)의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803635/EE",
    "first_observed_at": "2026-08-28T13:25:01Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-09-07",
+   "last_observed_at": "2026-12-13T05:26:27Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803635-09fed9cb",
+   "content_sha256": "09fed9cbf7c079244ba00d68266eff920d78cccc6955467f70ccec77d8d3df73",
+   "text": "1) 모발과 두피를 완전히 건조시킨 후, 이 약 0.5 ~ 1mL를 1일 2회(아침, 저녁), 최소 4개월 동안 환부에만 바른다. 2) 1일 총 투여량이 2mL를 초과하지 않는다. 3) 이 약의 사용 중단 후에는 탈모가 재발될 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803635/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

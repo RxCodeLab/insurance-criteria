@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B02AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200102988",
- "history_fetched_at": "2026-09-08T08:35:33Z",
  "revisions": [
   {
    "revision_id": "200102988-d3d663e9",
    "content_sha256": "d3d663e9dae043d9d00b2e6a708c206e9e6fdf2a6489a02e82d3282ea8627ade",
    "ee_text": "1. 전신적 섬유소용해항진과 관련있다고 생각되는 출혈 경향 (백혈병, 재생불량성 빈혈, 자반병, 암 등 및 수술 중ㆍ수술 후의 이상 출혈) 2. 국소적 섬유소용해항진과 관련있다고 생각되는 이상출혈 (폐출혈, 성기출혈, 신출혈, 전립선 수술 중ㆍ수술 후의 이상 출혈)",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102988/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:33Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102988-3f29fc4d",
+   "content_sha256": "3f29fc4d3f9ca3bdeaf148ae8fbabedc75e251ce055929750813c9bf56c49201",
+   "text": "트라넥삼산으로서 보통 성인 1일 250～500mg을 1～2회에 분할 정맥 또는 근육주사한다. 수술 중ㆍ수술 후의 출혈 등에는 필요에 따라 1회 500～1000mg을 정맥 또는 500～2500mg을 점적 정맥주사한다. 연령, 증상에 따라 적절히 증감한다. 이 약은 허가된 투여경로(정맥 또는 근육주사)로만 투여하여야 하며, 경막 내 또는 경막 외로 투여하지 않아야 한다. 잘못된 투여경로로 인한 치명적인 투약 오류 위험를 방지하기 위해 주사기에 약품명 및 투여경로(정맥 또는 근육주사)를 명확히 표시하는 것을 권장한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102988/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

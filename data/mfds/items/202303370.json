@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303370",
- "history_fetched_at": "2026-09-08T09:02:34Z",
  "revisions": [
   {
    "revision_id": "202303370-31591b7c",
    "content_sha256": "31591b7c04b0a3475e1c9eeab8b0a3df5affec608adf83ed2fe97aa197c8579c",
    "ee_text": "1세 이상의 소아, 청소년 및 성인에서 Vibrio cholerae serogroup O1에 의해 발병되는 콜레라의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303370/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:34Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-12-19"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303370-e2be38ec",
+   "content_sha256": "e2be38ec36ca8f86d1851202f7b267cab5f080410888a311a09aeed074c0b86d",
+   "text": "투여방법: 1세 이상의 소아, 청소년 및 성인에게 한 튜브(1.5 mL) 전량을 경구 투여한다. 필요 시 물 한 모금 정도 섭취할 수 있다. 투여일정: 2주 간격으로 2회 경구 투여한다. 유비콜-에스는 비경구적(근육내, 피하, 정맥내)으로 투여해서는 안된다. *단, 41세 이상 성인에서는 허가 전 임상연구가 실시되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303370/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

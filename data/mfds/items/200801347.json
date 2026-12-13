@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200801347",
- "history_fetched_at": "2026-09-08T08:42:13Z",
  "revisions": [
   {
    "revision_id": "200801347-7d1d43b8",
    "content_sha256": "7d1d43b8b612c309d6bfe432e4d3887a0b050c426d00a447ff691fdf4840135a",
    "ee_text": "수술시 수술자 및 보건위생종사자의 손 소독",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801347/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:13Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200801347-3d212bf3",
+   "content_sha256": "3d212bf396c60baca23c822e8f6cfac8768a57fd0544db1cd639633c3c18c87d",
+   "text": "1. 수술시의 손 소독 : 이 약 5mL를 손과 팔꿈치까지 적용하고 약 3분간 솔 또는 스폰지를 사용하여 문지른다. 손톱, 표피, 손가락 사이의 부위에 특히 주의하며 문지른다. 따뜻한 물로 씻어내고 다시 이 약 5mL로 3분간 씻고 물로 깨끗이 세척한 후 완전히 말린다. 2. 보건위생종사자의 손 소독 : 이 약 5mL를 손과 팔꿈치까지 적용하고 1분간 씻는다. 물로 깨끗이 세척한 후 완전히 말린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801347/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200503158",
- "history_fetched_at": "2026-09-08T08:39:30Z",
  "revisions": [
   {
    "revision_id": "200503158-339a5efa",
    "content_sha256": "339a5efa638afd2374a49c13987278a5d9767f4f38a487ce40f6523a5a8d7381",
    "ee_text": "당뇨병성 다발성 신경염의 완화",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503158/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:30Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503158-89d7618a",
+   "content_sha256": "89d7618a0fd2b7883b41424953f2b8a26fd0452731c7cd814fdeab4fa26b5a64",
+   "text": "○ 성인 : 치옥트산으로서 1일 200～600mg을 2～3회 분할하여 식사 30분전에 특별한 처방이 없는 한 씹지말고 약간의 물과 함께 경구투여 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503158/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

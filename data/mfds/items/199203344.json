@@ -12,22 +12,26 @@
  "edi_code": "626900280",
  "atc_code": "L02BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199203344",
- "history_fetched_at": "2026-12-12T06:02:52Z",
  "revisions": [
   {
    "revision_id": "199203344-5bf8d5d5",
    "content_sha256": "5bf8d5d5ad5559f855aa5515c602545e942b9522f95dcf253e521078dc23808d",
    "ee_text": "유방암",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199203344/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:37Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5bf8d5d5ad5559f855aa5515c602545e942b9522f95dcf253e521078dc23808d",
-  "19"
+ "usage_revisions": [
+  {
+   "revision_id": "199203344-37e8efa1",
+   "content_sha256": "37e8efa167243d38f9b0c86076ffaa81c2da39917ee43882ccf9d1a6d5902926",
+   "text": "타목시펜으로서 성인 1일 20～40 mg을 2회(아침, 저녁)로 분할하여 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199203344/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

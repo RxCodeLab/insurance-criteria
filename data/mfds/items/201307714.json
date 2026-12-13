@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201307714",
- "history_fetched_at": "2026-09-08T08:46:06Z",
  "revisions": [
   {
    "revision_id": "201307714-4c5e44cb",
    "content_sha256": "4c5e44cbf8e558bcdf89034db6b4d8ff47c25f0c0e46158b34ab53abc363e2ac",
    "ee_text": "치과영역에 있어서의 표면마취",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307714/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:06Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307714-80a1de48",
+   "content_sha256": "80a1de48fe50fe1a896fabb31479abfbaa4abeae3f6972e970b9f83b80b47438",
+   "text": "소면구 또는 면봉에 본 약을 적량 취하여 처치 대상부위에 도포하거나 안접한다. 마취발현후 탈지면으로 닦아내고 처치 후 양치질을 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307714/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

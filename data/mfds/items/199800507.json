@@ -7,22 +7,31 @@
  "permit_date": "19981030",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M244189]L-리신아세트산염|[M218567]L-메티오닌|[M204442]L-페닐알라닌|[M103060]L-트레오닌|[M270256]L-트립토판|[M209360]L-발린|[M209366]L-알라닌|[M222531]L-류신|[M088656]글리신|[M214313]L-티로신|[M222530]L-이소류신|[M103077]L-아르기닌|[M202247]L-아스파르트산|[M204427]L-글루탐산|[M215288]L-히스티딘|[M214861]L-프롤린|[M204435]L-세린",
+ "main_item_ingr": "[M209366]L-알라닌|[M209360]L-발린|[M270256]L-트립토판|[M103060]L-트레오닌|[M204442]L-페닐알라닌|[M218567]L-메티오닌|[M244189]L-리신아세트산염|[M222531]L-류신|[M088656]글리신|[M214313]L-티로신|[M204435]L-세린|[M214861]L-프롤린|[M215288]L-히스티딘|[M204427]L-글루탐산|[M202247]L-아스파르트산|[M103077]L-아르기닌|[M222530]L-이소류신",
  "main_item_ingr_eng": "Glycine/L-Alanine/L-Arginine/L-Aspartic Acid/L-Glutamic Acid/L-Histidine/L-Isoleucine/L-Leucine/L-Lysine Acetate/L-Methionine/L-Phenylalanine/L-Proline/L-Serine/L-Threonine/L-Tryptophan/L-Tyrosine/L-Valine",
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199800507",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199800507-f6fb2ba0",
    "content_sha256": "f6fb2ba074f965fbd9618ec7a257200c32795a4d0073cd1e0f4322ff1ebf6775",
    "ee_text": "다음 상태에 있는 급·만성 신부전시에 아미노산 보급 : 저단백혈증, 저영양상태, 수술전후",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800507/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199800507-0c253f1a",
+   "content_sha256": "0c253f1a72e6f2fdef24c30eb1b853170a058ee2fa790b6cdcf5a04ee875e8cc",
+   "text": "○만성신부전 시 -말초정맥 투여하는 경우 ㆍ투여용량 : 일반적으로 성인에는 1일 1회 200 mL를 천천히 정맥 내 점적주사한다. ㆍ투여속도 : 200 mL당 120～180분(1분간 약25～15적)을 기준으로 하며, 소아, 고령자, 중증의 환자는 보다 천천히 주입한다. ㆍ또한, 투석요법 시행 시에는 투석종료 90～60분전부터 투석회로의 정맥 측에 주입한다. 생체의 아미노산 이용 효율 상, 섭취열량을 1500 kcal/일 이상으로 한다. -고칼로리 수액요법으로 투여하는 경우 : 통상 성인에는 1일 400 mL를 중심정맥 내에 지속적으로 주입한다. 또한, 생체의 아미노산 이용 효율 상, 투여질소 1.6 g(이 약 : 200 mL)당 500 kcal 이상의 비단백열량을 투여한다. ○급성신부전 시 위의 고칼로리 수액 요법에 의해 투여한다. 연령, 증상, 체중에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800507/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

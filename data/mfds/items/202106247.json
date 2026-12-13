@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "C05AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106247",
- "history_fetched_at": "2026-08-28T13:25:25Z",
  "revisions": [
   {
    "revision_id": "202106247-c5da32f8",
    "content_sha256": "c5da32f8b47eaa18142fcb6f75853527e2b758abc09817180c03d6f5bdaba58c",
    "ee_text": "치열·치핵의 아픔·가려움·부종(부기)·출혈의 일시적 완화 및 소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106247/EE",
    "first_observed_at": "2026-08-28T13:25:25Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-30",
+   "last_observed_at": "2026-12-13T05:27:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106247-9733ae2e",
+   "content_sha256": "9733ae2e9f74c1a0b608fa279f6c0d0edecea062f6b2675da83aa476732321ad",
+   "text": "성인 및 청소년 (만 15세 이상) 1일 3회의 범위 내에서 환부에 직접 바른다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106247/UD",
+   "official_revision_date": "20210830"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:41:22Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9733ae2e9f74c1a0b608fa279f6c0d0edecea062f6b2675da83aa476732321ad",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106247/UD"
  ]
 }

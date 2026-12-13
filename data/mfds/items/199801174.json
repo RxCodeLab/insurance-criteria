@@ -7,22 +7,31 @@
  "permit_date": "19980501",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M080328]트록세루틴|[M080307]염산헵타미놀|[M080879]은행엽엑스",
+ "main_item_ingr": "[M080879]은행엽엑스|[M080307]염산헵타미놀|[M080328]트록세루틴",
  "main_item_ingr_eng": "Ginkgo Leaf Extract/Heptaminol Hydrochloride/Troxerutin",
  "edi_code": "",
  "atc_code": "C05B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801174",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199801174-54ffb9dc",
    "content_sha256": "54ffb9dc1528e3a400e585604b15bdeb91a798e6dcb86a5c3bf3bc772596371e",
    "ee_text": "정맥류로 인한 다음 증상 : 하지(다리) 중압감, 정맥염 치핵과 관련된 여러 증상",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801174/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199801174-995d74ab",
+   "content_sha256": "995d74ab4a77f6c74a789a8dd397b01507af45e451b3c533559d129fc5a64bba",
+   "text": "정맥질환 : 1회 1정 1일 2회(아침, 저녁) 식사 중 경구투여한다(복용한다.). 치질증상 : 1회 1정 1일 3-4회 식사 중 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801174/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

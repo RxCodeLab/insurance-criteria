@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BE09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002543",
- "history_fetched_at": "2026-09-08T08:58:21Z",
  "revisions": [
   {
    "revision_id": "202002543-6fd9b14e",
    "content_sha256": "6fd9b14ee727a0985caca7c0488c1a773a97b94635a6b43506389075ef777a3c",
    "ee_text": "발기부전의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002543/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:21Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-10"
+   "last_observed_at": "2026-12-13T05:26:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002543-b06719ef",
+   "content_sha256": "b06719ef7030f05cf78525f3b812bb37e1655342557b509640625dcdafcb2f64",
+   "text": "성인 : 성행위 약 25분내지 60분전에 초회 권장용량 10mg을 경구 투여한다. 유효성과 내약성에 따라, 용량을 20mg까지 증가 또는 5mg까지 감소할 수 있다. 최대 권장용량은 1일 1회 20mg이다. 최대 권장 투여회수는 1일 1회이다. 이 약은 식사와 무관하게 투여할 수 있으며 고지방식과 함께 복용 시 작용발현이 지연될 수 있다. CYP 3A4저해제인 에리스로마이신과 병용 투여할 때 5mg을 초과하지 말아야 한다. 고령자(65세이상): 고령자에서 이 약의 청소율이 감소하기 때문에, 초회용량을 5mg으로 한다. 유효성과 내약성에 따라, 용량을 10mg 및 20mg으로 증량할 수 있다 (4. 이상반응 10) 참조). 간장애 환자: 경증 및 중등도의 간장애환자는 초회용량을 5mg으로 한다. (Child-Pugh A-B) 유효성과 내약성에 따라, 용량을 10mg 및 20mg으로 증량할 수 있다. 신장애 환자: 경증 내지 중등도의 신장애환자에서 용량조절은 필요없다. 중증(crCL<30ml/min)의 신장애환자에서 초회용량을 5mg으로 한다. 유효성과 내약성에 따라, 용량을 10mg 및 20mg으로 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002543/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:54Z",
+   "last_observed_at": "2026-12-13T05:26:54Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20060911",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M089240]라타노프로스트|[M222894]티몰롤말레산염",
+ "main_item_ingr": "[M222894]티몰롤말레산염|[M089240]라타노프로스트",
  "main_item_ingr_eng": "Latanoprost/Timolol Maleate",
  "edi_code": "073400021",
  "atc_code": "S01ED51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200209402",
- "history_fetched_at": "2026-09-08T08:36:29Z",
  "revisions": [
   {
    "revision_id": "200209402-fca527ac",
    "content_sha256": "fca527ac2aa0a171da127e1d642329172f52cc83f78b57109fe6e2dc709cec82",
    "ee_text": "개방각 녹내장 환자 또는 국소 베타차단제에 불충분하게 반응하는 고안압 환자의 안압 감소",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209402/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:29Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209402-0f1daa03",
+   "content_sha256": "0f1daa0399f4d2a041b01d00dd8603d17305ffe5fea54c87f59b1ca913881cef",
+   "text": "성인 : 1회 1방울 1일 1회 질환이 있는 눈에 점안한다. 자주 투여하는 것에 의해 안압하강작용이 감약될 가능성이 있으므로, 1일 1회를 초과해서 투여하지 않는다. 1회 용량을 빠뜨렸더라도 계획된 대로 다음회 투약을 하여 치료를 지속하여야 한다. 용량은 매일 1방울을 초과하지 않는다. 다른 점안제를 사용하는 경우 각 점안제를 최소 5분 이상 간격을 두고 투여한다. 점안하기 전에 콘택트렌즈를 먼저 제거하여야 하고 점적 후 15분이 지난 후에 다시 착용할 수 있다. 어린이 및 청소년에 대한 안전성 및 유효성은 확립되지 않았다. 코눈물관 폐색(nasolacrimal occlusion) 방법을 사용하거나 눈꺼풀을 2분간 감고 있는 경우 전신적 흡수가 줄어든다. 이것은 전신적 이상반응을 줄이고 국소작용을 증가시키는 결과를 가져온다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209402/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

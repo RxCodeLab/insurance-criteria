@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100103",
- "history_fetched_at": "2026-12-10T03:29:27Z",
  "revisions": [
   {
    "revision_id": "199100103-778ac4a1",
    "content_sha256": "778ac4a1ea81826a38ef272a20086c66e5608f97d1b32c90663dc488ffd17ef5",
    "ee_text": "타박상으로 인한 부은 것 및 통증",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100103/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:07Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2009-04-30"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "778ac4a1ea81826a38ef272a20086c66e5608f97d1b32c90663dc488ffd17ef5",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "199100103-efc69650",
+   "content_sha256": "efc696506b7a7d79a16ce3dd7cfb7634a635487e1af0496253613dd014f3294e",
+   "text": "보통 성인 1회 1포(4그램)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100103/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

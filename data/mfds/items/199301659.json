@@ -13,6 +13,11 @@
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199301659",
  "history_fetched_at": "2026-12-12T06:11:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ce029361ce635972b02f7dc62a7704bbd43daec1aca71914ac95ae16190a4709",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301659/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199301659-ce029361",
@@ -26,9 +31,15 @@
    "official_revision_date": "1994-04-10"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ce029361ce635972b02f7dc62a7704bbd43daec1aca71914ac95ae16190a4709",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301659/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199301659-618a0c9c",
+   "content_sha256": "618a0c9ca04ac3023752399e7458100376b9266ef34fbd940676461091c2ffc5",
+   "text": "성인 1) 말초동맥순환장애, 어지러움, 이명(귀울림): 은행엽건조엑스로서 1회 40밀리그램 1일 3회 또는 1회 80밀리그램, 1일 2회 경구투여한다.(복용한다). 2) 기질성 뇌기능장애 : 은행엽건조엑스로서 1회 40~80밀리그램 1일 3회 또는 1회 120밀리그램 1일 2회 경구투여한다(복용한다). 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301659/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

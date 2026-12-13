@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201804148",
- "history_fetched_at": "2026-09-08T08:53:43Z",
  "revisions": [
   {
    "revision_id": "201804148-37b528e0",
    "content_sha256": "37b528e01dd233a80149788ea0850d7be769ac5fa7b4226977cc603b4a1082ef",
    "ee_text": "○ 원발 쓸개관 간경화증(Primary Billary Cirrhosis : PBC)의 간기능 개선 ○ 급격한 체중 감소를 겪은 비만 환자에서의 담석예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804148/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:43Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-10-22"
+   "last_observed_at": "2026-12-13T05:26:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201804148-f668df15",
+   "content_sha256": "f668df15434d91749ddea77b6014058d3180c775c5eb37b65f7a2d5a806bd341",
+   "text": "○ 원발 쓸개관 간경화증(Primary Biliary Cirrhosis: PBC) 의 간기능 개선 성인 우르소데옥시콜산으로서 1회 300mg 1일 3회 식사와 함께 경구투여한다. ○ 담석예방 급격한 체중을 감량한 환자에서 담석 예방을 위한 권장 용량으로 1일 2회, 1회 300mg을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804148/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

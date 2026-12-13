@@ -7,22 +7,31 @@
  "permit_date": "20260205",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M103749]핀넨(α+β) |[M082246]캄펜|[M082093]시네올|[M103750]멘톤|[M082249]멘톨|[M050615]보르네올",
+ "main_item_ingr": "[M050615]보르네올|[M082249]멘톨|[M103750]멘톤|[M082093]시네올|[M082246]캄펜|[M103749]핀넨(α+β)",
  "main_item_ingr_eng": "Borneol/Camphen/Eucalyptol/Menthol/Menthone/Pinene (Alpha+Beta)",
  "edi_code": "",
  "atc_code": "A05A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600329",
- "history_fetched_at": "2026-09-08T09:04:45Z",
  "revisions": [
   {
    "revision_id": "202600329-ce1191e6",
    "content_sha256": "ce1191e674ea683f168e0235c46d93b41e04af024bf26e529fcd41328ca022ee",
    "ee_text": "담석증, 담석 수술 후 결석 재발방지",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600329/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:45Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-05"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600329-f9d36d95",
+   "content_sha256": "f9d36d95cb3530b12aeaa87e7eb7a6a1774b0e0ecb91184e119d469f7e9969c6",
+   "text": "성인 : 1회 1-2캡슐, 1일 3회 식전 30분전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600329/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

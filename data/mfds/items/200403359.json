@@ -12,17 +12,26 @@
  "edi_code": "643601841",
  "atc_code": "J06BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403359",
- "history_fetched_at": "2026-09-08T08:38:20Z",
  "revisions": [
   {
    "revision_id": "200403359-467e0592",
    "content_sha256": "467e059256bb35ec4b8b78f51074d2925893946f7ca14bc8c063e7755cd4f3d7",
    "ee_text": "파상풍의 발생 예방 및 발생 후의 증상 경감",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403359/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:20Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403359-0c6083c9",
+   "content_sha256": "0c6083c9a9afdd9d4c280d08e723a4d19b4631dde41f8013a669ac8d07106adc",
+   "text": "1. 파상풍의 잠복기 초기에 사용하여 파상풍 발생을 예방: 250 I.U를 근육주사 한다. 2. 파상풍 발생 후 증상 경감: 5,000I.U. 이상을 근육 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403359/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

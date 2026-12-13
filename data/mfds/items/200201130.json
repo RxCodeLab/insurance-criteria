@@ -7,22 +7,31 @@
  "permit_date": "20020531",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051644]염산트리플루오페라진|[M070967]요오드화이소프로파마이드",
+ "main_item_ingr": "[M070967]요오드화이소프로파마이드|[M051644]염산트리플루오페라진",
  "main_item_ingr_eng": "Isopropamide Iodide/Trifluoperazine Hydrochloride",
  "edi_code": "",
  "atc_code": "A03CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201130",
- "history_fetched_at": "2026-09-08T08:36:09Z",
  "revisions": [
   {
    "revision_id": "200201130-4920c50c",
    "content_sha256": "4920c50c2d0b8fcbc6e14576bd12be885d65a7048c04ec8e8b4ffdc87bf95d19",
    "ee_text": "위장관질환, 특히 정신적인 요인에 의한 소화기능이상, 위ㆍ십이지장 궤양, 급ㆍ만성 위염, 과산증, 유문 경축, 경련성 결장, 기능성 설사",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201130/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:09Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201130-64f7cd75",
+   "content_sha256": "64f7cd753c09c266b130872cfd88e14e1b1284e47548c9685f10afbd82b592b0",
+   "text": "성인 1회 1정 1일 2회 아침식사 및 취침시에 복용한다. 증상이 심한 경우에는 1회 2정 1일 2회 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201130/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

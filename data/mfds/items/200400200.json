@@ -12,17 +12,26 @@
  "edi_code": "644500750",
  "atc_code": "J04AB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400200",
- "history_fetched_at": "2026-09-08T08:37:30Z",
  "revisions": [
   {
    "revision_id": "200400200-6a5bcae8",
    "content_sha256": "6a5bcae86082b9343d176165c5ac86316333de8114a19c46176ef573a121e065",
    "ee_text": "1. CD4 림프구수가 200cells/μL 이하의 면역기능저하환자에 있어서 Mycobacterium avium intracellulare complex(MAC) 감염억제 2. 비결핵성 마이코박테리아에 의한 감염증 3. 폐결핵",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400200/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:30Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400200-8fac3f84",
+   "content_sha256": "8fac3f84d69cfbd303ac1c58bd8c175cc8f75d036e701f1c88d210664fdf9d1e",
+   "text": "1. 성인 1) CD4 림프구수가 200cells/μL 이하인 면역기능저하환자에 있어서 MAC 감염 억제 : 리파부틴으로서 1일 1회 300mg(역가)을 투여한다. 구역, 구토, 위장관 이상이 있는 환자의 경우 음식과 함께 1회 150mg(역가)을 1일 2회 복용하는 것이 효과적이다. 2) 비결핵성 마이코박테리아에 의한 국소 또는 전신감염증 : 1일 450～600mg(역가)으로 병용투여한다. 음성판정 후 6개월까지 투여를 지속한다. 3) 폐결핵 : 1일 150～450mg(역가)을 최소한 6개월 이상 지속하여 투여한다. 일반적으로 이 약은 리파마이신류에 속하지 않는 다른 항마이코박테리아 약물과 병용투여하여야 한다. 2. 중증의 신부전 환자(크레아티닌청소율 30mL/min 미만) : 용량을 1/2로 감소시켜 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400200/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300276",
- "history_fetched_at": "2026-12-06T21:10:44Z",
  "revisions": [
   {
    "revision_id": "198300276-7d8a03ce",
    "content_sha256": "7d8a03ce38755e51f76477e0614c40d5298c4f57bdcafd407c172c8f2d9eb83b",
    "ee_text": "감기, 코감기, 두통, 어깨결림, 근육통, 손과 어깨통증",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300276/EE",
    "first_observed_at": "2026-08-28T13:23:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "7d8a03ce38755e51f76477e0614c40d5298c4f57bdcafd407c172c8f2d9eb83b",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198300276-46377246",
+   "content_sha256": "463772460010e85ac17577cf226ed5b89b8c6fe375f16ec99cf524bf5cf16521",
+   "text": "보통 성인 1회 3.0그램(1회 용량)을 1일 3회 식전 또는 식간(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300276/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

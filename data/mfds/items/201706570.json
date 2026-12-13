@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201706570",
- "history_fetched_at": "2026-09-08T08:52:13Z",
  "revisions": [
   {
    "revision_id": "201706570-0b01ca4e",
    "content_sha256": "0b01ca4e6164f3296a423d5445a03f246d3556e044656650628ff347afb72f45",
    "ee_text": "치질, 항문직장 질환, 염증이 있는 치질 부위, 치핵과 관련된 항문직장의 가려움 및 작열감과 불쾌감의 일시적 완화",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706570/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:13Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201706570-c6728fe4",
+   "content_sha256": "c6728fe4dc333b42017bc4a721d62558a07f046c0122742f702e201980f61a1a",
+   "text": "- 성인 : 이 약을 사용하기 전 환부를 순한 비누와 따뜻한 물로 씻은 후 부드러운 천이나 티슈로 건조한다. 1일 4회 환부에 얇게 도포한다. - 12세 미만의 소아 : 의사와 상의할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706570/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

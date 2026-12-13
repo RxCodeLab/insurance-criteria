@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000025",
- "history_fetched_at": "2026-12-06T14:53:51Z",
  "revisions": [
   {
    "revision_id": "198000025-b60c92d7",
    "content_sha256": "b60c92d77ea91ecf2c6c3ad1a2bfc2b43e160eb1a76590257e94f58be5cbac66",
    "ee_text": "기침, 기침으로 인한 가슴통증",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000025/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "b60c92d77ea91ecf2c6c3ad1a2bfc2b43e160eb1a76590257e94f58be5cbac66",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "198000025-ebe84300",
+   "content_sha256": "ebe843001178012654b2ed3f2ee06b91e9d68cb3303a765d218ab31f8edf45db",
+   "text": "보통 성인 1회 1포(1회용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000025/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

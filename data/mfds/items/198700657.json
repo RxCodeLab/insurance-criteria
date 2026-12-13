@@ -13,6 +13,11 @@
  "atc_code": "A01AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700657",
  "history_fetched_at": "2026-12-07T18:59:14Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "eb7a67ebb5f9d0dfa08121780356f7aadf0e02228a5e67f7742dc7e953925e9b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700657/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198700657-eb7a67eb",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "eb7a67ebb5f9d0dfa08121780356f7aadf0e02228a5e67f7742dc7e953925e9b",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700657/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198700657-d3e86c04",
+   "content_sha256": "d3e86c047bfb926b0136ff59409ed7557afbc6edd73d45e2411d622fc0da5995",
+   "text": "(구강 : 0.1% 연고제, 파스타제) ㆍ1일 1-수회 환부에 적당량을 바른다. ㆍ연령, 증상에 따라 적절히 증감한다. (구강 : 첩부정) ㆍ1환부에 트리암시놀론아세토니드로서 1회 0.025mg 1일 1-2회 백색면을 환부점막에 부착한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700657/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

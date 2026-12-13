@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603436",
- "history_fetched_at": "2026-11-14T19:18:54Z",
  "revisions": [
   {
    "revision_id": "202603436-75223071",
    "content_sha256": "752230717793297ace326bc51b2003307ecd6e63a769b8176d6f33944c625a2f",
    "ee_text": "○ 다음경우의 비타민 D, E, B1, B2, B6, C의 보급 - 육체피로 - 임신․수유기 - 병중․병후(병을 앓는 동안이나 회복 후)의체력저하시 - 발육기 - 노년기 - 이 약에 함유된 비타민 등의 효능․효과는 다음과 같다. (1일 보급량 기준) ․ 뼈, 이의 발육불량 ․ 구루병의 예방 ․ 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등), 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 ․ 각기 ․ 눈의피로 ․ 햇빛․피부병 등에 의한 색소침착(기미, 주근깨)의 완화 ․ 잇몸출혈․비출혈(코피)예방 ○ 아연의 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603436/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-14T19:18:54Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-11-09"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603436-905bb121",
+   "content_sha256": "905bb12139d4c0def4a9a0b0e8eb67d76367b3cf1ad973c5e306fe36cb688242",
+   "text": "만 12세 이상 : 1일 1회 1병(바이알) 및 2정, 경구용 액제를 정제 2정과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603436/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

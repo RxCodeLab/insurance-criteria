@@ -13,6 +13,11 @@
  "atc_code": "D08AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000168",
  "history_fetched_at": "2026-12-06T17:59:12Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "254caeaaea387d569240e0a30718e7aeab72d392282278e2e9ea2c41f2b9c233",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000168/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198000168-254caeaa",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:26:39Z"
   }
  ],
- "history_revision": [
-  "254caeaaea387d569240e0a30718e7aeab72d392282278e2e9ea2c41f2b9c233",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000168/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198000168-5ee0b9b6",
+   "content_sha256": "5ee0b9b6ddaae718d8162b448d9fd72b851da6f95371a2e205bb3abe7cd8b1cb",
+   "text": "1일 수회 환부에 적당량 바른다. 필요에 따라 드레싱 또는 붕대로 덮어 준다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000168/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

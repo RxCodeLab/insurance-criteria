@@ -7,22 +7,31 @@
  "permit_date": "20191122",
  "cancel_date": "20241122",
  "status": "유효기간만료",
- "main_item_ingr": "[M264046]DL-메틸에페드린염산염|[M222957]덱스트로메토르판브롬화수소산염수화물|[M223211]클로르페니라민말레산염|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M223211]클로르페니라민말레산염|[M222957]덱스트로메토르판브롬화수소산염수화물|[M264046]DL-메틸에페드린염산염",
  "main_item_ingr_eng": "Acetaminophen/Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Dextromethorphan Hydrobromide Hydrate",
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908050",
- "history_fetched_at": "2026-08-27T13:02:38Z",
  "revisions": [
   {
    "revision_id": "201908050-49e7512b",
    "content_sha256": "49e7512bbd32b8814dc5bcd3d99d4170a24e7ba6cf000a5fb32674d63ac1c70e",
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908050/EE",
    "first_observed_at": "2026-08-27T13:02:38Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-11-22",
+   "last_observed_at": "2026-12-13T05:26:47Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908050-3a6e4680",
+   "content_sha256": "3a6e46801c5ffdfcc85603edef9dd8be1e87339ae9999495846727101b468554",
+   "text": "다음의 1회 용량을 1일 3회 ,식후 30분 및 취침 시에 복용한다. 복용 간격은 4시간으로 한다. 만 15세 이상 20㎖ 만 11세 이상 - 만 15세 미만 13㎖ 만 7세 이상 - 만 11세 미만 10㎖ 만 3세 이상 - 만 7세 미만 6.5㎖ 만 2세 이상 - 만 3세 미만 5㎖ 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908050/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:47Z",
+   "last_observed_at": "2026-12-13T05:26:47Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "643601961",
  "atc_code": "B02BD04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403368",
- "history_fetched_at": "2026-09-08T08:38:20Z",
  "revisions": [
   {
    "revision_id": "200403368-d1115606",
    "content_sha256": "d111560642ff37800b64252a49b06938815c8a4fd8974aff969bfd4736534867",
    "ee_text": "사람혈액응고제IX인자 결핍증 환자의 출혈시 또는 외과적 수술의 전 조치",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403368/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:20Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403368-be5da4b9",
+   "content_sha256": "be5da4b95027bbd1765a0d066d707fcd752b5e85e34621e5e443dc02a3ae51d2",
+   "text": "1회에 체중 Kg당 10～20 단위를 첨부된 용제로 용해하여 천천히 정맥 또는 점적정맥주사 한다. 투여량은 지혈정상화에 필요한 양을 환자증상에 따라 결정한다. 체중, 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403368/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:36:38Z",
    "last_observed_at": "2026-09-08T08:36:38Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200210727-4ec82191",
+   "content_sha256": "4ec82191b7cb9b5d46a23cb256a80e14effb79bf96a0c1e365d0ebec27244894",
+   "text": "- 수술자의 손, 팔의 살균소독 : 이 약 5mL를 취하여 손과 팔에 약 5분간 잘 문질러 거품을 충분히 낸 후 흐르는 물로 철저히 씻어낸다. - 수술부위의 살균소독 : 이 약을 직접 바르거나 또는 적당량을 사용하여 잘 문질러 거품을 충분히 낸 후 멸균거즈로 닦아낸다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200210727/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
  ]
 }

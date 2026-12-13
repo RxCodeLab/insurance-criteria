@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100101",
- "history_fetched_at": "2026-12-10T03:29:27Z",
  "revisions": [
   {
    "revision_id": "199100101-938badf8",
    "content_sha256": "938badf88966093391c675d08fb1a3b504dfef366db28f3afcec187432df3b9b",
    "ee_text": "소화기능이 약해서 음식생각이 없고, 먹어도 소화되지 않고, 식후에 다시 배부른 증상",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100101/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:07Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "938badf88966093391c675d08fb1a3b504dfef366db28f3afcec187432df3b9b",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "199100101-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100101/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

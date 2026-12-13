@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201550",
- "history_fetched_at": "2026-09-08T08:36:13Z",
  "revisions": [
   {
    "revision_id": "200201550-e83b382d",
    "content_sha256": "e83b382d688fb70dc783f08651a2503abd85473cd1e7e7fc994285e6a2c063a7",
    "ee_text": "다음 질환 및 증상의 진통ㆍ소염(항염) : 퇴행성관절염(골관절염), 어깨관절주위염, 건ㆍ건초염(힘줄윤활막염), 건주위염, 상완골(위팔뼈)상과염(테니스 엘보우 등), 근육통, 외상후의 종창(부기)ㆍ동통(통증)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201550/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:13Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201550-b57a7612",
+   "content_sha256": "b57a7612861f3bbc6ac8f108f978590bb300adb5fcf0e8b45f31051a208af392",
+   "text": "증상에 따라 적당량을 1일 1 - 4회 환부(질환 부위)에 바르고 잘 스며들도록 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201550/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

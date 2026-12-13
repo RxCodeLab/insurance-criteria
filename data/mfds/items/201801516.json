@@ -7,22 +7,31 @@
  "permit_date": "20180406",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223289]폴산|[M096429]시아노코발라민|[M204304]피리독신염산염",
+ "main_item_ingr": "[M204304]피리독신염산염|[M096429]시아노코발라민|[M223289]폴산",
  "main_item_ingr_eng": "Cyanocobalamin/Folic Acid/Pyridoxine Hydrochloride",
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801516",
- "history_fetched_at": "2026-09-08T08:53:02Z",
  "revisions": [
   {
    "revision_id": "201801516-c516733d",
    "content_sha256": "c516733d83052aa8e593207cad16837b5c5a0a01107ae62e7dfee1c211ab74a3",
    "ee_text": "○ 다음경우의 비타민B6의 보급 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 이 약에 함유된 비타민 등의 효능․효과는 다음과 같다. ㆍ다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801516/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:02Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-04-06"
+   "last_observed_at": "2026-12-13T05:26:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801516-0a28a471",
+   "content_sha256": "0a28a471734b85a58d7ea1930ea636a625ed5355c23b284eaf1e3df929c9f1a3",
+   "text": "만8세이상 및 성인 : 1일 2회 , 1회 1정 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801516/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L02BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200908471",
- "history_fetched_at": "2026-09-08T08:43:37Z",
  "revisions": [
   {
    "revision_id": "200908471-456d9deb",
    "content_sha256": "456d9debec0f0d26502a8545fec2979327f5a152f9b9aeb8e696afabb4b866ae",
    "ee_text": "1. 국소 진행성, 비전이성 전립선암 환자에서 단독투여 또는 전립선 근치절제술이나 방사선 요법의 보조요법 2. 외과적 혹은 약물적 거세가 적절치 않은 국소 진행성, 비전이성 전립선암 환자의 치료 3. 전립선 근치절제술이나 방사선요법을 받지 않는 국소 전립선암 환자에서 초기치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200908471/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:37Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200908471-e4aca4a2",
+   "content_sha256": "e4aca4a290f1af65e115a35696cebb2acbcccdb8e54324638bb83f0721b86659",
+   "text": "성인 남자 및 노인 : 1일 1회 비칼루타마이드 150mg 비칼루타마이드 150mg 용법은 최소 2년간, 또는 질환이 진행되기 전까지 지속적으로 투여해야 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200908471/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20041220",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223083]시메티콘|[M254326]알베린시트르산염",
+ "main_item_ingr": "[M254326]알베린시트르산염|[M223083]시메티콘",
  "main_item_ingr_eng": "Alverine Citrate/Simethicone",
  "edi_code": "",
  "atc_code": "A03AX58",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401505",
- "history_fetched_at": "2026-08-28T13:24:04Z",
  "revisions": [
   {
    "revision_id": "200401505-5f99f068",
    "content_sha256": "5f99f06814d7dc104fd062527ac2e2f40a827e09c65ad9f23382971620e4d110",
    "ee_text": "위장관계 경련의 진경 및 장내 가스 제거, 복부팽만으로 인한 소화기계 통증의 경감",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401505/EE",
    "first_observed_at": "2026-08-28T13:24:04Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401505-e0492549",
+   "content_sha256": "e0492549062096ff8a064565b8ea82d925505b6fd77db148646c26894d355dff",
+   "text": "성인: 1회 1캡슐, 1일 2〜3회 식전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401505/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

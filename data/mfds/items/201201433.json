@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201201433",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201201433-80049952",
    "content_sha256": "80049952008b7e36addf86213bc1bbe1a74dc50785ad89359fbfe01d1e2e38e7",
    "ee_text": "다음 효소 결핍 또는 결함과 관련된 호모시스틴뇨증의 보조치료 1. cystathionine beta-synthase(CBS) 2. 5,10-methylenetetrahydrofolate reductase(MTHFR) 3. cobalamin cofactor metabolism(cbl)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201433/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201201433-40d1ca1a",
+   "content_sha256": "40d1ca1aa5a56b9b14919ae39b726c09625069bbe0e4f52583047f448ef9b822",
+   "text": "소아 및 성인 이 약은 1일 100 mg/kg의 용량을 1일 2회 복용하는 것을 권장한다. 다만 호모시스테인과 메티오닌의 혈장농도에 따라 용량을 조절해야한다. 일부 환자의 경우 1일 200 mg/kg 이상 투여가 필요하다. 고메티오닌혈증의 위험이 있기 때문에 CBS 결핍환자에게 용량을 상향조절 할 때는 주의가 필요하다. 이런 환자의 경우 혈중메티오닌 수치를 면밀히 모니터링 해야 한다. 신장애 및 간장애환자 신장 결손 또는 비알콜성 간지방 환자에서의 베타인 치료의 경험으로 시스타단의 용량에 변화를 줄 필요가 없음이 입증되었다. 병은 개봉 전에 약간 흔들어 준다. 베타인 무수물을 분배할 수 있는 100mg, 150mg, 1g의 스푼이 제공된다. 계량스푼 위로 쌓인 부분을 용기의 편평한 부분으로 깎는 것이 권장된다. 이렇게 함으로써, 작은 계량스푼은 100mg, 중간크기의 계량스푼은 150mg, 가장 큰 계량스푼은 1g을 계량할 수 있다. 분말은 물, 주스, 우유, 유동식 또는 음식과 완전히 용해될 때 까지 섞어주며, 바로 복용한다. 치료상의 모니터링 이 치료의 목적은 총 혈장의 호모시스테인의 농도를 15μM 이하로 유지하기 위함이다. 꾸준한 반응성은 보통 1개월 내에 나타난다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201433/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

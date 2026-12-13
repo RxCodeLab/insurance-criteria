@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201888",
- "history_fetched_at": "2026-09-08T09:01:18Z",
  "revisions": [
   {
    "revision_id": "202201888-6473719b",
    "content_sha256": "6473719be714a766798e31366f187317e02abd98c2ae4c94935518762d143475",
    "ee_text": "부종을 동반한 염증 증상의 완화, 외상 또는 수술 후의 부종",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201888/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:18Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-05-10"
+   "last_observed_at": "2026-12-13T05:27:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201888-4294672b",
+   "content_sha256": "4294672b7e83d793f705118ace07f923edcd807594a544539b64ebca55b83a79",
+   "text": "성인 및 12세 이상의 소아 : 브로멜라인으로서 1회 45~90mg, 1일 3회 복용한다. 식사 30분 전에 물과 함께 복용한다. 체내에서의 작용기전의 아직 해명되지 않은 점이 많고 용량, 효과관계도 밝혀진 것이 아니므로 목적 없이 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201888/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:21Z",
+   "last_observed_at": "2026-12-13T05:27:21Z"
   }
  ]
 }

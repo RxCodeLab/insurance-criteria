@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A06AB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200604039",
- "history_fetched_at": "2026-09-08T08:40:20Z",
  "revisions": [
   {
    "revision_id": "200604039-058b0020",
    "content_sha256": "058b00201bbdcf0cf0184b229cee16c684f1153e65b4f1493c25889811308050",
    "ee_text": "변비 변비에 수반하는 다음 증상의 완화 : 두중(머리무거움), 현기증, 식욕부진(식욕감퇴), 복부팽만, 장내이상발효",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604039/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:20Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2021-05-20"
+   "last_observed_at": "2026-12-13T05:25:26Z"
   },
   {
    "revision_id": "200604039-571a28d1",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:40:20Z",
    "last_observed_at": "2026-09-08T08:40:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200604039-cc322fb6",
+   "content_sha256": "cc322fb6be8e21045db9024c23932f56f4ca567f774e1091dbd568b42b155dc5",
+   "text": "성인 및 15세 이상 : 1일 1회, 1회 1.5～3g을 뜨거운 물 150mL에 넣고 15분간 달인 후, 찌꺼기를 제거하고 가능한 취침 전 복용한다. 단 초회는 소량을 사용하고 통변의 상황을 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604039/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

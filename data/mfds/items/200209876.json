@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V01AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200209876",
- "history_fetched_at": "2026-09-08T08:36:36Z",
  "revisions": [
   {
    "revision_id": "200209876-e3dde16f",
    "content_sha256": "e3dde16fcf90a091ad43d2cf34ad8edbf5aaf5e6d9ecaa69991ec7497f71034e",
    "ee_text": "IgE-mediated 알레르기에 기인한 알레르기성 건초열(알레르기성 비염), 알레르기성 결막염 또는 알레르기성 기관지천식등 알레르기성 질환 치료",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209876/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:36Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209876-395774a0",
+   "content_sha256": "395774a028a811e0720588fcb703e24002400d0fd0495798e5c8457e08321bc7",
+   "text": "1) 첫번째 주사로부터 2주후 다음 주사할 것. 2) 그 후 주사와 다음 주사의 간격은 2-4주로 늘일 수 있음. 3) 일반적으로 개인 최대 투여량은 No.2 바이알 1.0ml임 4) No.2 바이알의 반복 처방 변화 시, 첫 용량은 이전 내성 용량의 절반으로 줄여야 함. 5) 그런 연후 개인 최대 내성용량까지 다시 증가시킬 수 있음",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209876/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

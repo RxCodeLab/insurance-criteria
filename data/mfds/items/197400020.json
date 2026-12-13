@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197400020",
- "history_fetched_at": "2026-12-06T13:56:45Z",
  "revisions": [
   {
    "revision_id": "197400020-4a1925d4",
    "content_sha256": "4a1925d45270e2ce29f4560a056b356d36413ab79bc6a73ed7c28d46e440ad44",
    "ee_text": "복부팽만감이 있는 다음 증상 : 대변이 조금 나올 뿐 배변이 끝난 느낌이 없는 상태, 복통",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400020/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:19Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4a1925d45270e2ce29f4560a056b356d36413ab79bc6a73ed7c28d46e440ad44",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "197400020-0b2dcb5a",
+   "content_sha256": "0b2dcb5a95efdca05cdd40290499637607fe0cf48516ab90039b5b9d8795f53f",
+   "text": "보통 성인 1회 용량(4g)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400020/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

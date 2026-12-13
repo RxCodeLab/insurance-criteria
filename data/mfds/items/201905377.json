@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX22",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201905377",
- "history_fetched_at": "2026-09-08T08:55:57Z",
  "revisions": [
   {
    "revision_id": "201905377-8ece25a5",
    "content_sha256": "8ece25a5994c4068d77864ee62b3afe7fbd8af50daf3bc6aa15967a0d5bfaa38",
    "ee_text": "알레르기성 비염ㆍ결막염ㆍ피부염, 만성두드러기",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905377/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:57Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-07-30"
+   "last_observed_at": "2026-12-13T05:26:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905377-4853e79c",
+   "content_sha256": "4853e79c891e29b31202e3e92d60d4f334790e0f33b0a6c86814354b6b8ef3bf",
+   "text": "성인 및 12세 이상의 소아 : 에바스틴으로서 1일 1회 10mg을 경구투여한다. 6-11세 소아 : 이 약으로서 1일 1회 5mg을 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905377/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:41Z",
+   "last_observed_at": "2026-12-13T05:26:41Z"
   }
  ]
 }

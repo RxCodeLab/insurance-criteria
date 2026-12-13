@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:42:07Z",
    "last_observed_at": "2026-09-08T08:42:07Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200713886-f483b688",
+   "content_sha256": "f483b68810dd322da7ff67ce2845168e0a930e191ab17cefaa5981cc7feb9e5b",
+   "text": "(캡슐제) * 130 mg ○ 성인 : 페노피브레이트로서 1일 1회 130 mg을 식후 즉시 경구투여한다. ○ 소아 : 소아에 대한 이 약의 사용에 관한 임상자료는 아직 없다. 페노피브레이트는 반드시 식이요법과 병행하여 투여한다. 이 약은 빈속에서는 흡수가 덜 될 수 있으므로 식후 즉시 투여한다(145 mg 제제 제외). ○ 고령자 : 신기능이 감소되지 않은 경우 일반적으로 용량 감량이 필요하지 않다. ○ 신장애 환자 : 중등도～중증 신장애 환자(혈청 크레아티닌치 2.5 mg/dL 이상)의 경우 이 약을 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713886/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
  ]
 }

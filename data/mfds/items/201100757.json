@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V01AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201100757",
- "history_fetched_at": "2026-09-08T08:44:28Z",
  "revisions": [
   {
    "revision_id": "201100757-98ac1164",
    "content_sha256": "98ac1164807e650c968e6d6396ce050316d7ccdc5c7967b5e46e45bc2ad8ad79",
    "ee_text": "IgE 매개 알러젠에 대한 특이면역요법 - 집먼지진드기에 의한 알레르기성 비염 및 알레르기성 천식의 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100757/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:28Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201100757-3aef752d",
+   "content_sha256": "3aef752d0bdc869add83e76d48f40025c82d3e7e06169f3ef0660716ac0b44ee",
+   "text": "○ 이 약은 식전 동일 시간에 1일 1회 설하투여하며, 1회 투여시 최소 1분간 머금고 있다가 삼킨다. 아침식사 전 투여가 권장된다. 권장용량을 참조하여 환자의 반응 및 치료상태에 따라 전문의가 조절한다. 1. 개시요법 : 복용량 증량 <권장용량> 바이알 No.1 (파란색 라벨), No.2 (녹색 라벨), No.3 (황색 라벨)가 개시요법에 사용된다. 투여일 바이알 No. 1 (파란색 라벨) 바이알 No. 2 (녹색 라벨) 바이알 No. 3 (황색 라벨) 1 주차 2 주차 3 주차 1일 1 방울 1 방울 1 방울 2일 2 방울 2 방울 2 방울 3일 3 방울 3 방울 3 방울 4일 4 방울 4 방울 4 방울 5일 6 방울 6 방울 6 방울 6일 8 방울 8 방울 8 방울 7일 10 방울 10 방울 10 방울 2. 유지요법 : 복용량 유지 <권장용량> 바이알 No. 4 (주황색 라벨), 바이알 No. 5 (보라색 라벨)가 유지요법에 사용된다. 바이알 No. 4 (주황색 라벨) 바이알 No. 5 (보라색 라벨) 14세 이상 4주, 5주 1일 1회, 1회 3 방울 6주부터 1일 1회, 1회 2 방울 4세 이상 14세 미만 4주부터 1일 1회, 1회 3 방울 투여되지 않음",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100757/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

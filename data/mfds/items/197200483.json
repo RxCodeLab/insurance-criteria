@@ -7,12 +7,17 @@
  "permit_date": "19720828",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040580]무수카페인|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M040580]무수카페인",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine",
  "edi_code": "",
  "atc_code": "N02BE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197200483",
  "history_fetched_at": "2026-12-06T13:55:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "48cc8e3da249efa5832beee18632231ae162dcb5373e5cb80110a8b51173d23a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197200483/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197200483-48cc8e3d",
@@ -20,7 +25,7 @@
    "ee_text": "두통, 치통, 발치후 동통(통증), 인후통, 귀의 통증, 관절통, 신경통, 요통, 근육통,견통(어깨결림), 타박통, 골절통, 염좌통(삠통증), 월경통(생리통), 외상통의 진통, 오한, 발열시의 해열",
    "ee_doc_id": "20",
    "first_observed_at": "2026-08-27T12:56:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197200483/EE",
    "official_revision_date": "2023-08-16"
@@ -35,9 +40,15 @@
    "last_observed_at": "2026-08-27T12:56:37Z"
   }
  ],
- "history_revision": [
-  "48cc8e3da249efa5832beee18632231ae162dcb5373e5cb80110a8b51173d23a",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197200483/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "197200483-0946a722",
+   "content_sha256": "0946a722d012bba38e8f379524aeaab28b8632982f3e1e1e13f9d75930b7b023",
+   "text": "성인 1회 1포,1일 3회를 한도로 하고 공복시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197200483/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

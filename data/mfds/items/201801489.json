@@ -7,22 +7,31 @@
  "permit_date": "20180404",
  "cancel_date": "20240304",
  "status": "취하",
- "main_item_ingr": "[M213126]덱스케토프로펜트로메타몰|[M255410]트라마돌염산염",
+ "main_item_ingr": "[M255410]트라마돌염산염|[M213126]덱스케토프로펜트로메타몰",
  "main_item_ingr_eng": "Dexketoprofen Trometamol/Tramadol Hydrochloride",
  "edi_code": "",
  "atc_code": "N02AJ14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801489",
- "history_fetched_at": "2026-08-28T13:24:59Z",
  "revisions": [
   {
    "revision_id": "201801489-5020d4a7",
    "content_sha256": "5020d4a76279b862c085eae51dc6950a3a0ae41afc0480530c5685c39d132bd9",
    "ee_text": "트라마돌과 덱스케토프로펜 복합제를 필요로 하는 성인의 중등도 내지 중증의 급성 통증 증상의 단기 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801489/EE",
    "first_observed_at": "2026-08-28T13:24:59Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-04-04",
+   "last_observed_at": "2026-12-13T05:26:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801489-b3f41241",
+   "content_sha256": "b3f41241392f64c10e664bb789e283dbd971e4b1586a274ed9f01c4cf5dd9c16",
+   "text": "이 약은 충분한 물과 함께 섭취한다. 음식물과 동시에 섭취하면 이 약의 흡수율을 저하시킬 수 있으므로, 빠른 효과가 필요한 경우 최소 식사 30분 전에 투여한다. 성인 1회 1정 투여를 권장하며, 필요시 추가용량 투여간격은 최소 8시간 이상으로 하되, 1일 3정을 초과하지 않도록 한다. 이 약은 단기간만 투여하여야 하며 증상이 있는 기간에만 사용하도록 제한하며, 어떠한 경우에도 5일을 초과하여 복용하지 않도록 한다. 통증의 강도 및 환자의 반응에 따라 단일성분 진통제로의 변경이 고려되어야 한다. 증상 조절에 필요한 최소 용량을 최단기간 투여하여 이상반응을 최소화한다. 고령자 초기 권장 용량은 1정으로 추가 용량은 최소 8시간 간격으로 투여하며, 1일 2정을 초과하지 않도록 한다. 이 약에 대한 우수한 내약성이 확인된 이후에만 용량을 성인의 권장용량인 1일 최대 3정으로 증량할 수 있다. 75세 이상의 고령자의 경우 사용 경험이 제한적이므로 주의하여 사용한다. 간장애 환자 경도 내지 중등도의 간장애 환자의 경우 복용횟수를 줄여 1일 2정 초과하지 않도록 투여하며, 면밀히 관찰하여야 한다. 중증의 간장애 환자에게는 투여하지 않는다. 신장애 환자 경도의 신장애 환자(크레아티닌 청소율 60~89 mL/분)의 경우 초기투여시 1일 2정을 초과하지 않도록 하며, 중등도 내지 중증의 신장애 환자(크레아티닌 청소율 ≤59 mL/분)에게는 투여하지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801489/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V09GX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201404987",
- "history_fetched_at": "2026-09-08T08:47:52Z",
  "revisions": [
   {
    "revision_id": "201404987-664c444b",
    "content_sha256": "664c444b0e767fc770f53d504c4d42c95b728707f23695a8d9d2403dac3c5675",
    "ee_text": "양전자방출단층촬영(Positron emission tomography, PET)을 이용한 다음의 심근관류평가에 사용한다. 1)심근 관류 영상과 병용하여 관상동맥질환, 좌심실기능이상 환자에서의 잔류 포도당대사 및 가역적인 수축기 기능소실이 있는 좌심실 심근의 확인 2)MBF(Myocardial blood flow 심근혈류) 및 CRF(Coronary flow reserve: 관상동맥예비혈량)의 측정 3) 심근의 에너지대사, 지방산대사, 산소대사율의 측정",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404987/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:52Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404987-46c81bfc",
+   "content_sha256": "46c81bfc8dea795ff8343ed485e72e70da45246b33ee277e20d6f5db0ef0c725",
+   "text": "1. 휴식기영상 1) 이 약을 무균조작으로 취하여 성인환자(70kg) 1인당 10mCi (370 MBq)에 해당하는 양을 큰 정맥에 삽입한 카테터를 통해 급속 정맥주사한다. 2)주사액을 투여한지 3분 후에 영상을 시작하고 총 10~20분 동안 영상을 얻는다. 1. 부하기 영상 1) 휴식기영상을 얻었다면, 부하기 영상은 이 약을 처음 투여한지 40분 후 또는 동위원소가 충분히 제거된 후에 시작한다. 2) 스트레스 유발약물은 그 약의 투여방법대로 투여한다. 3)이 약을 무균조작으로 취하여 스트레스유발약물 투여 8분 후에 10mCi (370 MBq)에 해당하는 양을 급속정맥주사한다. 3) 주사액을 투여한지 3분 후에 영상을 시작하고 총 10~20분 동안 영상을 얻는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404987/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:56Z",
+   "last_observed_at": "2026-12-13T05:25:56Z"
   }
  ]
 }

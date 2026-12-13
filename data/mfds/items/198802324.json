@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "V03AB32",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802324",
- "history_fetched_at": "2026-12-08T02:25:56Z",
  "revisions": [
   {
    "revision_id": "198802324-7acb2d64",
    "content_sha256": "7acb2d64128238a5186e2ab6f2bec629a6b05d60391d73ff2de66b1a98dd1698",
    "ee_text": "(정제)(캡슐제) 약물중독 (주사제) 1. 약물중독, 알코올중독 2. 만성 간질환에서의 간기능의 개선",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802324/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "7acb2d64128238a5186e2ab6f2bec629a6b05d60391d73ff2de66b1a98dd1698",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "198802324-f76b98e9",
+   "content_sha256": "f76b98e96c9ef0a8b47520769a0dd555b22edd7ccce1c5f05f511312959d667a",
+   "text": "(정제)(캡슐제) 성인 : 글루타치온으로서 1회 50-100mg, 1일 1-3회 복용한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 글루타치온으로서 1일 1회 100-200mg을 첨부한 주사용수에 용해시켜 근육 또는 정맥주사 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802324/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

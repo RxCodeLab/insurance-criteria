@@ -12,16 +12,14 @@
  "edi_code": "698000070",
  "atc_code": "J01DC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300840",
- "history_fetched_at": "2026-09-08T08:36:53Z",
  "revisions": [
   {
    "revision_id": "200300840-a1463421",
    "content_sha256": "a14634212e4e5769978703ca26b8c261cca1226c13b1a837ef113d2910438278",
    "ee_text": "○ 유효균종 폐렴연쇄구균, 인플루엔자균, 포도구균, 스트렙토콕쿠스 피오게네스(그룹A-베타용혈성), 대장균, 프로테우스 미라빌리스, 클레브시엘라, 임균 ○ 적응증 - 중이염 - 폐렴, 인후두염, 편도염, 기관지염 - 신우신염, 방광염, 임균성 요도염 - 부스럼, 옹종, 모낭염, 연조직염, 감염성 죽종, 피하농양, 생인손, 창상감염",
-   "ee_doc_id": "14",
-   "official_revision_date": "2017-09-23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300840/EE",
    "first_observed_at": "2026-08-27T12:35:59Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +29,17 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300840/EE",
    "first_observed_at": "2026-08-27T12:35:59Z",
    "last_observed_at": "2026-08-28T13:24:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300840-15ca135d",
+   "content_sha256": "15ca135dd50fd1ea739a77a75fd060d317ceffa818a2b535f4c0b902893026eb",
+   "text": "○ 성인 : 세파클러수화물로서 1회 250mg(역가)을 8시간마다 경구 투여한다. 중증감염증(폐렴 등)과 감수성이 낮은 감염증의 경우 2배로 증량 투여할 수 있다. 급성 임균성 요도염의 경우 이 약 3g과 프로베네시드 1g을 단회 병용 투약한다. ○ 소아 : 1일 체중 Kg당 20mg(역가)을 8시간마다 분할 투여한다. 중증감염증, 중이염 및 감수성이 낮은 감염의 경우에는 1일 체중 Kg당 40mg(역가)을 투여할 수 있으며 최대용량은 1일 1g(역가)이다. ○ 신기능 손상 환자 : 용량 변화 없이 투여할 수 있다. 베타용혈성 연쇄구균감염의 치료는 적어도 10일간 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300840/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

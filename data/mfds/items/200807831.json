@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200807831",
- "history_fetched_at": "2026-09-08T08:42:43Z",
  "revisions": [
   {
    "revision_id": "200807831-0dbd74fb",
    "content_sha256": "0dbd74fbbdc0faaff46d2912a07fd1755e873324b80da028b5e3f14074956c36",
    "ee_text": "다음과 같은 질환 및 증상의 소염(항염) · 진통 퇴행성관절염(골관절염), 요통, 어깨관절 주위염, 건(힘줄) · 건초염(힘줄윤활막염), 건(힘줄)주위염, 상완골(위팔뼈)상과염(테니스엘보우), 근육통, 외상(상처) 후의 종창(부기) · 동통(통증)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807831/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:43Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200807831-f561cff8",
+   "content_sha256": "f561cff8784284a9d6e91c9a9e45f3051a36c29b43cb9f03c05766980de06596",
+   "text": "증상에 따라 적당량을 하루에 수회(여러 차례) 환부(질환 부위)에 도포한다(바른다)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807831/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:35Z",
+   "last_observed_at": "2026-12-13T05:25:35Z"
   }
  ]
 }

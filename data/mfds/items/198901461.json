@@ -7,27 +7,31 @@
  "permit_date": "19890410",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040006]감초|[M040487]의이인|[M040769]행인|[M040135]마황",
+ "main_item_ingr": "[M040135]마황|[M040769]행인|[M040487]의이인|[M040006]감초",
  "main_item_ingr_eng": "Apricot Kernel/Coix Seed/Ephedra Herb/Licorice",
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198901461",
- "history_fetched_at": "2026-12-08T23:45:58Z",
  "revisions": [
   {
    "revision_id": "198901461-8b781cb0",
    "content_sha256": "8b781cb0c6d451a75d36775cbd7eac5ff2490b26045733790f03c59379e55ba2",
    "ee_text": "근육통, 관절통, 신경통",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901461/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8b781cb0c6d451a75d36775cbd7eac5ff2490b26045733790f03c59379e55ba2",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "198901461-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901461/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

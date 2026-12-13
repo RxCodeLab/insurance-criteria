@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AX58",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403522",
- "history_fetched_at": "2026-08-28T13:24:37Z",
  "revisions": [
   {
    "revision_id": "201403522-5f99f068",
    "content_sha256": "5f99f06814d7dc104fd062527ac2e2f40a827e09c65ad9f23382971620e4d110",
    "ee_text": "위장관계 경련의 진경 및 장내 가스 제거, 복부팽만으로 인한 소화기계 통증의 경감",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403522/EE",
    "first_observed_at": "2026-08-28T13:24:37Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-21",
+   "last_observed_at": "2026-12-13T05:25:54Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403522-e0492549",
+   "content_sha256": "e0492549062096ff8a064565b8ea82d925505b6fd77db148646c26894d355dff",
+   "text": "성인: 1회 1캡슐, 1일 2〜3회 식전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403522/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

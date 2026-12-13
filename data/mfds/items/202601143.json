@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601143",
- "history_fetched_at": "2026-09-08T09:05:03Z",
  "revisions": [
   {
    "revision_id": "202601143-0d2d72f3",
    "content_sha256": "0d2d72f370013223dc23189b3d1aff8f3644e5194a8ecbd5fa333d7ac9851d94",
    "ee_text": "○ 다음 경우의 비타민 B6의 보급 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. · 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601143/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:03Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-20"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601143-8bce66ec",
+   "content_sha256": "8bce66ec2d60206bcf008bf842bfe7a10db58f1017a178077a46d030f824d83c",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 1정 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601143/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

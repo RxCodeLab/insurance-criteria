@@ -7,22 +7,31 @@
  "permit_date": "20210310",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M236913]제피아스코르브산|[M040133]리보플라빈|[M204304]피리독신염산염",
+ "main_item_ingr": "[M204304]피리독신염산염|[M040133]리보플라빈|[M236913]제피아스코르브산",
  "main_item_ingr_eng": "Ascorbic Acid Coated/Pyridoxine Hydrochloride/Riboflavin",
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202102215",
- "history_fetched_at": "2026-09-08T09:00:02Z",
  "revisions": [
   {
    "revision_id": "202102215-1770acb4",
    "content_sha256": "1770acb4ec8dcfdce624b9e86c6440e8d513044d891e0098bd029304953adf1a",
    "ee_text": "1. 다음경우의 비타민 B2, B6, C의 보급: 육체피로, 임신․수유기, 병중․병후(병을 앓는 동안이나 회복 후)의 체력저하시 2. 이 약에 함유된 비타민 등의 효능․효과는 다음과 같다. - 햇빛․피부병 등에 의한 색소침착(기미, 주근깨)의 완화 - 잇몸출혈․비출혈(코피) 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102215/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:02Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-03-10"
+   "last_observed_at": "2026-12-13T05:27:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202102215-42173dd8",
+   "content_sha256": "42173dd84cc380d1a1300ab5417a1cc5eb81d810c9ed3ad4503a5527406d84b4",
+   "text": "만 8세이상: 1일 1회 1포를 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102215/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:09Z",
+   "last_observed_at": "2026-12-13T05:27:09Z"
   }
  ]
 }

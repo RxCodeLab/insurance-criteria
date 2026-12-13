@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200705737",
- "history_fetched_at": "2026-09-08T08:41:31Z",
  "revisions": [
   {
    "revision_id": "200705737-7448f1ce",
    "content_sha256": "7448f1ce31b28db33c45ad928cc55df4c01994ea480f918aeba2b1594a6d6a83",
    "ee_text": "양성전립선 비대증의 치료 : 비후된 전립선의 퇴행, 요류 개선, 양성전립선비대증의 증상의 개선, 급성요폐의 발생빈도 감소, 전립선 경요도 절제술(Transurethral Resection of the Postate) 및 전립선 절제수술 등을 포함한 수술의 필요성 감소",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200705737/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:31Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-22"
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200705737-8f0c9cb7",
+   "content_sha256": "8f0c9cb788f14d5c78be47c937d44ef15b75e1e0add9d8fe4e9fe490c4e0abac",
+   "text": "식사와 관계없이 1일 1회 1정(5mg)을 복용한다. 복용시 증상이 개선되더라도 최소 6개월간의 치료가 필요하다. - 신부전증 : 약물동력학적으로볼 때, 본 제제의 투여시 어떤 변화도 없었으므로 여러 종류의 신부전 환자(creatinine clearance 가 9ml/min)에게 용량을 조절할 필요가 없다. - 노인에게의 투여 : 70세 이상의 노인에게 있어 본제의 배설이 약간 감소되기는 하나 용량을 조절할 필요는 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200705737/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

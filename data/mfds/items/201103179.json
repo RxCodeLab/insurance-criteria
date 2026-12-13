@@ -12,17 +12,26 @@
  "edi_code": "650701060",
  "atc_code": "R03DX07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201103179",
- "history_fetched_at": "2026-09-06T21:44:46Z",
  "revisions": [
   {
    "revision_id": "201103179-e16711f9",
    "content_sha256": "e16711f9710135c52ac649de2a2cc8bf102a15ca5efb3ca54cf2b794f51d8645",
    "ee_text": "기관지확장제의 부가요법제로서, 증상악화 병력이 있고, 만성기관지염을 수반한 중증의 만성폐쇄성폐질환의 유지요법제",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103179/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:46Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201103179-970c4077",
+   "content_sha256": "970c40770de912eca64b5557aad696ec05c330d36eaab0f09531be1a3013123c",
+   "text": "18세 이상의 성인 : 1일 1회, 1회 1정씩 식사와 관계없이 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103179/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

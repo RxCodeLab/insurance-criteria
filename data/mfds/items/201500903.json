@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:20Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500903-d081ce42",
+   "content_sha256": "d081ce42e2edc6e84f02099f394933f8ba3b79fcbb4cb316ef0f331d1b7f300f",
+   "text": "성인 1 일 1 회 티옥트산으로서 600 mg을 충분한 물과 함께 아침식사 약 30 분 전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500903/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
  ]
 }

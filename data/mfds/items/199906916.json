@@ -12,17 +12,26 @@
  "edi_code": "652606920",
  "atc_code": "N04BX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199906916",
- "history_fetched_at": "2026-09-08T08:33:15Z",
  "revisions": [
   {
    "revision_id": "199906916-c11c36d6",
    "content_sha256": "c11c36d68c6ad1ce6911960f1578b54bb8a79e588c4ff302336950a6ff3b858d",
    "ee_text": "레보도파/도파 탈탄산효소억제제 표준요법으로 증상이 개선되지 않는 파킨슨 증후군 환자에 대하여 레보도파/도파 탈탄산효소 억제제의 보조치료제",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906916/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:15Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199906916-edd38375",
+   "content_sha256": "edd3837512f0a593de59e07f128f3f36f5b479bcd9d58bd73c663ddacaa30f0f",
+   "text": "이 약은 각 레보도파/도파 탈탄산효소억제제(benserazide 또는 carbidopa)와 동시에 경구 투여 한다. 이 약은 레보도파 표준제제와 사용할 수 있다. 레보도파/도파 탈탄산효소억제제 서방 제제의 병용제로서 이 약의 효능은 입증되지 않았다. 이 약은 음식물과 함께 또는 단독으로 투여할 수있다. 이 약 200mg정 1정을 각 레보도파/도파 탈탄산효소억제제 용량과 투여한다. 이 약의 최고 권장 용량은 1회 200mg 1일 10회 즉 2000mg이다. 이 약은 레보도파의 효능을 증강시킨다. 그러므로 레보도파 관련 도파민성 부작용 즉 운동장애, 구역, 구토 및 환각을 감소시키기 위해서는 이 약 투여초기 1일에서 1주일이내에 간혹 레보도파의 용량을 조절할 필요가 있다. 레보도파의 1일 용량은 환자의 임상적 상태에 따라 투여간격을 연장하거나 1회 용량을 감소함으로써 약 10 ~ 30%감소시켜야 한다. 이 약 투여를 중단할 경우 파킨슨 증상의 조절을 위하여 다른 항파킨슨 질환제, 특히 레보도파의 용량을 조절할 필요가 있다. 이 약은 levodopa/carbidopa 표준제제에서의 levodopa의 생체내 이용율보다 levodopa/ benserazide표준제제의 levodopa의 생체내 이용율을 약간 더(5-10%)증가시킨다. 그러므로 levodopa/benserazide표준제제를 투여받는 환자는 이 약 투여초기 levodopa용량의 더 많은 감소가 필요할 수 있다. 신부전은 이약의 약물동력학에 영향을 미치지 않으므로 용량조절의 필요성이 없다. 그러나 투석을 받는 환자는 투여간격의 연장을 고려할 수 있다. 고령자 : 고령자에 대한 이 약의 용량조절은 요구되지 않는다. 소 아 : 18세 이하의 환자에 대한 연구는 시행되지 않았으므로 이 연령이하의 환자에서의 사용은 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906916/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000129",
- "history_fetched_at": "2026-08-28T13:23:52Z",
  "revisions": [
   {
    "revision_id": "200000129-71a43f47",
    "content_sha256": "71a43f473de90ebffc10e6c57fa5d3a447f10ce281319978361f42a1dabbc11a",
    "ee_text": "구토, 위무력, 위하수, 위장카타르, 소화불량",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000129/EE",
    "first_observed_at": "2026-08-28T13:23:52Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200000129-6aca7c15",
+   "content_sha256": "6aca7c1577b566ecee55bcf0489cb00b9e00ac55fb8854c559de49da2df88210",
+   "text": "보통 성인 1회 1포(3.6g)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000129/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

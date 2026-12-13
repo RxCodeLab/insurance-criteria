@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501062-d3e86c04",
+   "content_sha256": "d3e86c047bfb926b0136ff59409ed7557afbc6edd73d45e2411d622fc0da5995",
+   "text": "(구강 : 0.1% 연고제, 파스타제) ㆍ1일 1-수회 환부에 적당량을 바른다. ㆍ연령, 증상에 따라 적절히 증감한다. (구강 : 첩부정) ㆍ1환부에 트리암시놀론아세토니드로서 1회 0.025mg 1일 1-2회 백색면을 환부점막에 부착한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501062/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
  ]
 }

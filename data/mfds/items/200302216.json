@@ -12,17 +12,26 @@
  "edi_code": "643601080",
  "atc_code": "B01AC19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200302216",
- "history_fetched_at": "2026-09-08T08:37:11Z",
  "revisions": [
   {
    "revision_id": "200302216-ba7c23d4",
    "content_sha256": "ba7c23d4b9b632f5128bb9f90e23d5e0e75358f1987d03edfc0b6863776d065d",
    "ee_text": "1. 만성동맥폐색증(버거씨병, 폐색성 동맥경화증, 당뇨병성 말초혈관병증 등)에 따른 궤양, 동통 및 냉감의 개선 2. 원발성 폐고혈압증",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302216/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:11Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302216-3009b416",
+   "content_sha256": "3009b416290f64a370ffab8552066b2a2db5ec8fcc394ab1bb4f2d73e2b522af",
+   "text": "만성동맥폐색증(버거씨병, 폐색성 동맥경화증, 당뇨병성 말초혈관병증 등)에 동반한 궤양, 동통 및 냉감의 개선 : 보통 성인은 베라프로스트나트륨으로서 1일 0.12mg(6정)을 3회 분할해서(1회 2정씩 복용) 식후에 경구투여한다. 원발성 폐고혈압증 : 1) 보통 성인은 베라프로스트나트륨으로서 1일 0.06mg(3정)을 3회 분할해서(1회 1정씩 복용) 식후에 경구투여하기 시작하여 증상(이상반응)을 충분히 관찰하면서 점차 증량한다, 증량할 경우에는 투여회수를 1일 3-4회, 최고용량을 1일 0.18mg(9정)으로 한다. 2) 환자에 따라 약물에 대한 내성이 다양하게 나타나므로 본제의 투여 시 소량으로 시작하며, 증량하는 경우 환자의 상태를 면밀히 관찰한다. 3) 본제는 경구 투여 제제이므로 중증의 증상을 갖는 환자 등에서는 효과가 없을 수 있다. 혈류역학적 지표 그리고/또는 임상 증상이 충분히 개선되지 않는 경우, 주사제나 다른 치료로 전환하는 등의 적절한 치료를 실시해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302216/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

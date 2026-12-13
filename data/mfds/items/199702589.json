@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02AA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702589",
- "history_fetched_at": "2026-08-28T13:23:48Z",
  "revisions": [
   {
    "revision_id": "199702589-cbf3d004",
    "content_sha256": "cbf3d004ddd79d0e908043748e97cb4349f0c2f9c8f3ae2e549696571a72e554",
    "ee_text": "1. 구강내 소독 2. 발치수술 또는 구강수술 후의 소독·살균",
-   "ee_doc_id": "35",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702589/EE",
    "first_observed_at": "2026-08-28T13:23:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2022-10-02",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199702589-a9e6de0c",
+   "content_sha256": "a9e6de0c5b76f8a5c23820439b6bc7d155b3192dc33b3dd378128ec05fcaa144",
+   "text": "벤제토늄염화물로서 통상 1회 적당량을 1일 2 〜 3회 사용해서 입안을 헹구어 낸다. 단, 구강내 소독에는 이 약을 2.5배 희석하여 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702589/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

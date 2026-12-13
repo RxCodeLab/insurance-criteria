@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V04CL",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199704509",
- "history_fetched_at": "2026-09-08T08:31:32Z",
  "revisions": [
   {
    "revision_id": "199704509-a7a0af7a",
    "content_sha256": "a7a0af7adc5739ff391f08fe4702f1de4338ee11dae366e7f7973688df0bf20c",
    "ee_text": "알레르기성천식, 알레르기성 비염등 알레르기성 질환의 알레르겐의 확인",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704509/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:32Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199704509-d944d8e6",
+   "content_sha256": "d944d8e603e5d0fda208baf07da6d599b2238b508c3615162dd248be835c800e",
+   "text": "반드시 의사이외의 사용은 금지함. 통상 난자 또는 절피법에 의하여 피부면에 출혈이 되지 않을 정도로 상처를 내어 여기에 알레르기진단용항원 1적을 적하하고 15-30분후에 나타나는 팽진직경이 대조액의 2배이상 또는 5미리미터 이상을 양성으로 한다. 알레르기피부반응이 양성으로 나타났을 때 해당되는 진단용알레르기피내엑기스 일정량에 대조액 일정량을 혼합 하여 10배 희석하고, 이 열배 희석한 액 0.02 미리리터를 피내주사하여 항원에 대한 과민도(역치)를 측정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704509/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

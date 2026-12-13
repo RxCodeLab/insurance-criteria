@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:16Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200903579-dd4edc89",
+   "content_sha256": "dd4edc89726b365c7fbef3b9e9cd10fb3359095f33866c26bcb6629f92560d59",
+   "text": "성인 1회 1∼2정 1일 3회 경구투여한다. 1일 최대용량은 6정을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903579/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
  ]
 }

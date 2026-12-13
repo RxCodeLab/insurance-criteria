@@ -10,19 +10,28 @@
  "main_item_ingr": "[M286763]네란도밀라스트",
  "main_item_ingr_eng": "Nerandomilast",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "L04AA61",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603159",
- "history_fetched_at": "2026-11-07T18:54:32Z",
  "revisions": [
   {
    "revision_id": "202603159-bb5efbcb",
    "content_sha256": "bb5efbcb319281966e4a2736afff113f5012c34aabbdb5a040afeb5023b9cdd1",
    "ee_text": "특발성폐섬유증의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603159/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:54:32Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-15"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603159-3304e6bb",
+   "content_sha256": "3304e6bb7eb2dc6a8b8976e5cece60d0e1dcf8e9e98fb812a988b11de0d69221",
+   "text": "1. 권장 용량 성인: 이 약은 1회 18 mg을 1일 2회, 12시간 간격으로 경구 투여한다. 이 약은 식사와 관계없이 복용할 수 있다. 내약성이 좋지 않은 경우 1회 9 mg, 1일 2회로 감량할 수 있다. 다만, 피르페니돈과 병용하는 경우는 감량하지 않는다. 2. 병용투여 시 용량 조절(사용상의 주의사항 4. 상호작용 참고) ① 피르페니돈과 병용투여 이 약을 피르페니돈과 병용투여하는 경우 권장 용량은 1회 18 mg 1일 2회이며, 9 mg 1일 2회로 감량해서는 안 된다. ② CYP3A 억제제와 병용투여 강력한 CYP3A 억제제와 병용투여 시, 이 약은 1회 9 mg 1일 2회로 감량해야 한다. 중등도 또는 약한 CYP3A 억제제와 병용투여 시, 용량 조절은 권장되지 않는다. ③ CYP3A 유도제와의 병용투여 강력한 또는 중등도의 CYP3A 유도제와 병용투여 시, 이 약의 권장 용량은 1회 18 mg 1일 2회이며, 9 mg 1일 2회로 감량해서는 안 된다. 3. 투여를 누락한 경우 이 약의 복용을 누락했을 경우, 다음 예정된 시간에 정해진 용량을 복용해야 한다. 추가 용량을 복용해서는 안 되며, 최대 권장 용량인 1회 18 mg 1일 2회를 초과해서는 안 된다. 4. 정제를 삼키기 어려운 경우 투여 방법 이 약을 탄산이 없는 실온의 물(다른 음료나 다른 종류의 액체는 사용하지 않는다) 약 100 mL에 통째로 넣은 후 정제가 아주 작은 조각으로 분산될 때까지 약 15-20분 동안 규칙적으로 저어준다(정제는 완전히 녹지 않는다). 분산액은 혼합 후 2시간 이내에 마셔야 한다. 분산액을 즉시 마시지 않을 경우 복용 전에 다시 저어야 한다. 잔을 약 100 mL의 물로 헹군 물도 마셔서 전체 용량을 복용할 수 있도록 한다. 5. 특수집단(사용상의 주의사항 10. 전문가를 위한 정보 2) 약동학적 정보 참고) 신 장애 환자 경증, 중등증 또는 중증 신 장애 환자에서 용량 조절은 필요하지 않다. 말기 신장병(eGFR <15 mL/min/1.73 m2) 환자에서 약동학, 안전성 및 유효성은 연구되지 않았다. 말기 신장병 환자에서 이 약의 투여는 권장되지 않는다. 간 장애 환자 경증(Child-Pugh class A) 또는 중등증(Child-Pugh class B) 간 장애 환자에서 용량 조절은 필요하지 않다. 중증(Child-Pugh class C) 간 장애 환자에서 이 약의 약동학, 안전성 및 유효성은 확립되지 않았다. 중증 간 장애 환자에서 이 약의 투여는 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603159/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

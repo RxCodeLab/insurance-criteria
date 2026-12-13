@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201505085",
- "history_fetched_at": "2026-09-08T08:49:26Z",
  "revisions": [
   {
    "revision_id": "201505085-6fb6aa0b",
    "content_sha256": "6fb6aa0b63ac3e31e3858131c50e6e472464b14d9dff4ec214e7a8a06d6ea79e",
    "ee_text": "임신기간이 34주 미만인 조산아에서 혈역학적으로 유의한 동맥관 개존증의 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505085/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:26Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201505085-22d51567",
+   "content_sha256": "22d51567ef5583f69811d12a1bbececb27cb3386c8d75075da6ec922c5cc4049",
+   "text": "정맥으로만 주입한다. 이 약을 사용한 치료는 숙련된 신생아 전문의의 감독 하에 신생아 중환자실에서만 실시되어야 한다. 치료 과정으로서, 24시간 간격으로 3회 정맥 주입한다. 초회 주입은 생후 6시간 이후에 실시되어야 한다. 이부프로펜 용량은 아래와 같이 체중에 따라 조절한다: - 초회 주입 : 10mg/kg - 2, 3회 주입 : 5mg/kg 만일 동맥관이 최종 주입 후 48시간에 막히지 않거나, 다시 열린다면, 위의 3회 투여 2차 과정을 실시할 수 있다. 만일 2차 치료 후 상태가 변화되지 않는다면, 동맥관 개존증 수술이 필요할 수 있다. 주입 방법: 이 약은 가급적 희석하지 않은 상태로 15분에 걸쳐 주입하여야 한다. 만일 필요하다면 9mg/mL(0.9%) 생리식염주사액 또는 50mg/mL(5%) 포도당 주사액으로 주입 용량을 조절할 수 있다. 남은 액은 폐기한다. 총 주입량에는 총 1일 투여 수액량을 고려한다. 만일 첫 투여 또는 두 번째 투여 후 무뇨 또는 소변감소 증상이 나타난다면, 다음 투여는 뇨 배출이 정상수준으로 회복될 때까지 보류되어야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505085/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

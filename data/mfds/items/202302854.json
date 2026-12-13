@@ -12,17 +12,26 @@
  "edi_code": "659901920",
  "atc_code": "A03AX12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302854",
- "history_fetched_at": "2026-09-08T09:02:25Z",
  "revisions": [
   {
    "revision_id": "202302854-e3e88781",
    "content_sha256": "e3e88781fe43ad5fc5103aa8988ca3c0a9c37ad60493b15865d4f0cdc463661f",
    "ee_text": "- 비뇨기계의 경련 및 통증: 신염성 산통 - 소화관 및 담도계의 기능장애에 의한 통증 - 부인과의 경련성 통증 - 임신중 수축의 보조치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302854/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:25Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-10-04"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302854-878c9bcb",
+   "content_sha256": "878c9bcb6abda3f06f3ef56875da67837658fd4abb7c3c391b35a42c2dffdd10",
+   "text": "○ 성인 : 이 약을 1회 1정, 물 한 컵에 녹이거나 설하에 넣어 증상발현 시에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302854/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

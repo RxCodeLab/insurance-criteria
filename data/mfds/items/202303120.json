@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11HA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303120",
- "history_fetched_at": "2026-09-08T09:02:31Z",
  "revisions": [
   {
    "revision_id": "202303120-84844158",
    "content_sha256": "848441582374e424fdeb21a5b70d565b4d7f833712f9eff37140ef661fa84093",
    "ee_text": "비오틴 결핍으로 인한 손·발톱 또는 모발 성장 장애",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303120/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:31Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-11-13"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303120-967e0402",
+   "content_sha256": "967e04029da01ea1e0bc33c3323707e3e163bcd2a81b5b0e05dc0322ef2f8d17",
+   "text": "1일 1회 1정, 식사 전 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303120/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

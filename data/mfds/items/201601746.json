@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:22Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201601746-79662bbc",
+   "content_sha256": "79662bbcf9b10dec27449e7dd8a6e2dfce6f8ea9ca7d336d930bc88c0a13bc52",
+   "text": "이 약을 재구성하여 1 mL (이 약 100 mg)을 매 4주마다 상완, 허벅지, 또는 복부에 피하 주사한다.(사용상의 주의사항 ‘9.적용상의 주의, 재구성 및 투여 방법’항 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601746/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
+  }
  ]
 }

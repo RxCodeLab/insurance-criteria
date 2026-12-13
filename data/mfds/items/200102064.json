@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200102064",
- "history_fetched_at": "2026-08-28T13:23:58Z",
  "revisions": [
   {
    "revision_id": "200102064-4fcb6df6",
    "content_sha256": "4fcb6df611a1429d5663504c1dc97d6b0b9c469237a031ac633700b5524319ad",
    "ee_text": "남성 성기 촉각의 예민성 감소.",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102064/EE",
    "first_observed_at": "2026-08-28T13:23:58Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102064-1fafb62b",
+   "content_sha256": "1fafb62b8643ac636f04e189778ab6ea9ff7164d5a5e7dc2b3db75cfa1af5140",
+   "text": "성교 5~15분전에 본제로서 0.25~0.66그람(리도카인으로서 23~62밀리그람)을 도포한다. 용량과 적용시간은 개개인에 따라 다르며 최저 유효량을 사용한다. 24시간 이내에 최대 2그람(리도카인으로서 184밀리그람)을 초과하여 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102064/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

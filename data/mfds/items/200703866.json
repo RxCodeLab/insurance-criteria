@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D02AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200703866",
- "history_fetched_at": "2026-09-08T08:41:21Z",
  "revisions": [
   {
    "revision_id": "200703866-f3066419",
    "content_sha256": "f306641972188750bc6166965a78c189122dee4654b4fe43e6e238441a9fd10e",
    "ee_text": "기저귀발진의 치료 및 예방, 기저귀발진과 관련된 갈라진 피부 또는 경미한 피부자극으로부터 피부보호",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200703866/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:21Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200703866-f86251fd",
+   "content_sha256": "f86251fd81812a1a13bd0a6f83566f36627f96a401613e1456f25537e9a2c8d3",
+   "text": "1일 1~수회 환부에 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200703866/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

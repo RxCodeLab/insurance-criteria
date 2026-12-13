@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602208",
- "history_fetched_at": "2026-09-08T09:05:35Z",
  "revisions": [
   {
    "revision_id": "202602208-aece082d",
    "content_sha256": "aece082d9f36200a5d4f4b2da236c4a9bf705911319cc005a35c300ec2711d58",
    "ee_text": "이 약은 성인 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602208/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:35Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-07-30"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602208-fa6cc451",
+   "content_sha256": "fa6cc4514f36567f4a091d5add0acaf26243f76c61ef7de3f4abc913c20ed1d3",
+   "text": "용량 보통 성인에게 트렐라그립틴으로서 100mg을 주1회 동일한 요일에 경구 투여한다. 이 약의 분할선은 용량 조절을 위한 것이 아니다. 정제를 분할하거나 분쇄하여 투여하지 않는다. 용법 트렐라그립틴 정제는 주1회 동일한 요일에 경구 투여한다. 특수 환자군에서의 용법·용량 1. 고령자 고령자는 일반적으로 신기능이 저하되어 있는 경우가 많으므로 이상반응의 발현에 주의하고, 환자의 상태를 충분히 관찰하면서 신중히 투여한다. 2. 소아 저체중출생아, 신생아, 영아, 유아 및 소아에 대한 안전성은 확립되어 있지 않다(임상 경험이 없다). 3. 신기능 장애 중등도의 신기능 장애 환자에서는 배설 지연으로 인해 트렐라그립틴의 혈중농도가 상승할 수 있으므로 100 mg 투여는 권장되지 않는다. - 중증의 신기능 장애 환자 또는 투석 중인 말기 신부전 환자에는 투여하지 않는다. - 경증의 신기능 장애 환자에서는 용량 조절이 필요하지 않다. 4. 간기능 장애 간기능 장애 환자에서는 용량 조절이 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602208/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

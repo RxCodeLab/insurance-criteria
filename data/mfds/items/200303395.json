@@ -12,17 +12,26 @@
  "edi_code": "695100010",
  "atc_code": "V09IX04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200303395",
- "history_fetched_at": "2026-09-08T08:37:17Z",
  "revisions": [
   {
    "revision_id": "200303395-9be0be0c",
    "content_sha256": "9be0be0c8f31940a7711802def414d9f4267fa91afd8aab1066fd78652a2aa81",
    "ee_text": "다음 경우의 양전자방출단층촬영(Positron Emissoion Tomography, PET)에 사용한다 1. 다른 검사방법에 의해 이상소견이 밝혀졌거나 혹은 이상이 의심되는 환자 또는 이미 악성종양 진단을 받은 환자에 있어서 악성도의 평가에 도움이 되는 비정상적인 포도당 대사를 측정할때 2. 심근 관류 영상과 병용하여 관상동맥질환 및 좌심실 기능이상 환자에서의 잔류 포도당 대사 및 가역적인 수축기 기능소실이 있는 좌심실 심근을 확인할때 3. 간질발작 부위와 관련된 비정상적인 포도당 대사 부위를 확인",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200303395/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:17Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200303395-2b00bab9",
+   "content_sha256": "2b00bab98b01ffddf8477c01c7e1bd76ffa18bf6d5c4d3111eba3607db059bbc",
+   "text": "- 악성종양, 심장병, 간질에 있어서 성인환자(70kg) 1인당 185-370MBq(5-10mci)에 해당하는 양을 정맥주사한다. - 일반적으로 플루데옥시글루코스 18F 주사액(이하 FDG 주사액)은 환자에게 4-6시간 금식시킨 후 투여하여야 한다. 심장병의 경우에는 FDG 주사액은 금식시킨 환자 또는 포도당을 섭취한 환자에 투여될 수 있다. - FDG 주사액에 대한 최적 투여 속도와 안전한 상한 투여량은 확립되어 있지 않다. 연속 투여 시 FDG 주사액의 투여간격은 이전 투여의 실질적인 붕괴(물리적, 생물학적)를 수용할 수 있을 만큼 충분히 길어야 한다. - 최종 투여환자(제조시간으로부터 장시간 경과한 약을 투여 받는)에 대한 투여량은 적절한 붕괴상수를 사용하여 합성 후 시간(End of synthesis, EOS)으로부터 계산되어야 하며, 투여 전에 적당한 방사능 검정 시스템을 이용하여 측정되어야 한다. (별 표) 플루오린(18F)의 반감기 : 110분 분(minutes) 잔존분율 0 1.00 15 0.909 30 0.826 60 0.683 110 0.500 220 0.250 440 0.060",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200303395/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

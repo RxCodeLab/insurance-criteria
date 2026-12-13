@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AF05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401575",
- "history_fetched_at": "2026-09-08T09:03:06Z",
  "revisions": [
   {
    "revision_id": "202401575-f5161597",
    "content_sha256": "f5161597afe216c3e359a3dbe92f6812185ec5f3e62ab9ccaa999062c33cc0e9",
    "ee_text": "- 유효균종 : 프로피오니박테리움 아크네(Propionibacterium acnes),스타필로코커스 에피더미디스(Staphylococcus epidermidis) - 적응증 : 경증-중등도의 구진과 농포가 있는 심상성 좌창(여드름)의 국소 적 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401575/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:06Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-28"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401575-2bcd456f",
+   "content_sha256": "2bcd456f6fa67ae4fda5c9516f7b639817f527e4a8188a1debf05087fd6ade52",
+   "text": "세안 후 마른 상태에서 병변 부위에 얇게 아침, 저녁으로 1일 2회 도포.(눈과 입을 피하여 도포)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401575/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

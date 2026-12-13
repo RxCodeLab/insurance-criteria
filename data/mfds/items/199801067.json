@@ -12,17 +12,26 @@
  "edi_code": "651200030",
  "atc_code": "C10AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801067",
- "history_fetched_at": "2026-09-08T08:31:46Z",
  "revisions": [
   {
    "revision_id": "199801067-20b2b3cf",
    "content_sha256": "20b2b3cf0c997f93325183f33a31f5241161ed3d8fe38a073b4866d5ec7a785e",
    "ee_text": "원발성고지혈증 : 고콜레스케롤혈증(IIa형), 고콜레스테롤혈증과 고트리글리세라이드혈증의 복합형(IIb,III형), 고트리글리세라이드혈증(IV,V형)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801067/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:46Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199801067-525004e3",
+   "content_sha256": "525004e39060b8e38762220e845976a6250dc082ff756baa104477cc0fb90713",
+   "text": "성인 : 페노피브레이트로서 1일 1회 250mg을 식 후 즉시 경구투여하되, 반드시 식이요법을 병행한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801067/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

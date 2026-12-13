@@ -7,22 +7,31 @@
  "permit_date": "20190828",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040135]마황|[M040048]길경|[M040769]행인|[M050036]육계|[M051301]자소엽|[M050058]구아이페네신",
+ "main_item_ingr": "[M050058]구아이페네신|[M051301]자소엽|[M050036]육계|[M040769]행인|[M040048]길경|[M040135]마황",
  "main_item_ingr_eng": "Apricot Kernel/Cinnamon Bark/Ephedra Herb/Guaifenesin/Perilla Leaf/Platycodon Root",
  "edi_code": "",
  "atc_code": "R05FB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906129",
- "history_fetched_at": "2026-08-28T13:25:10Z",
  "revisions": [
   {
    "revision_id": "201906129-78dd308e",
    "content_sha256": "78dd308e0cabff9495a553cd7e6646318532bf70f886bda2821e2f6252f7b915",
    "ee_text": "기침, 가래, 천식",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906129/EE",
    "first_observed_at": "2026-08-28T13:25:10Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-08-28",
+   "last_observed_at": "2026-12-13T05:26:42Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906129-497ab238",
+   "content_sha256": "497ab23817c9b4e68b994aef9aa9a58d980985c9521caab455a8788bf0a29de6",
+   "text": "다음 1회 용량을 1일 3회 식후 30분에 복용한다. 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다. -만 15세 이상 : 1회 1포(20mL) -만 11세 이상 ~ 만 15세 미만 : 1회 2/3포(13.3mL) -만 8세 이상 ~ 만 11세 미만 : 1회 1/2포(10mL) -만 5세 이상 ~ 만 8세 미만 : 1회 1/3포(6.7mL) -만 3세 이상 ~ 만 5세 미만 : 1회 1/4포(5mL) -만 2세 이상 ~ 만 3세 미만 : 1회 1/5포(4mL)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906129/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:42Z",
+   "last_observed_at": "2026-12-13T05:26:42Z"
   }
  ]
 }

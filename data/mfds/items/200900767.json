@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200900767",
- "history_fetched_at": "2026-09-08T08:43:03Z",
  "revisions": [
   {
    "revision_id": "200900767-a129e8ec",
    "content_sha256": "a129e8ec55006f28cad1741011fb8a4ef449fe71f7ec63b0e13e0ac3824042e8",
    "ee_text": "인후가 부어서 아픈 다음 증상 : 편도염, 편도주위염",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900767/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:03Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2010-04-09"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200900767-94941614",
+   "content_sha256": "94941614f00e7e031365680bedbe32d519bf7e4c909a1049f82d48c107426127",
+   "text": "보통 성인 1회 2캡슐, 1회 7～14세 성인 용량의 2/3(4/3캡슐) 4～6세 성인 용량의 1/2(1캡슐) 2～3세 성인 용량의 1/3(2/3캡슐) 1세 이하 성인 용량의 1/4(1/2캡슐)을 1일 3회 식전 또는 식간(식사때와 식사때 사이) 에 미지근한 물에 녹여서 입이나 목 등을 적셔가면서 소량씩 천천히 복용한다(캡슐로 삼키지 말 것.).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900767/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

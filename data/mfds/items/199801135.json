@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11GB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801135",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199801135-950830af",
    "content_sha256": "950830afca206bde7207937382ae0dec1845b54d0e2047490779f23880bcc205",
    "ee_text": "고혈압의 저하 및 예방",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801135/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199801135-fba0e257",
+   "content_sha256": "fba0e257be59212a17f054a7eda16c99e397dcc5c2c435e4d5739bdc3d093a84",
+   "text": "성인 1일 1회 1캅셀을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801135/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

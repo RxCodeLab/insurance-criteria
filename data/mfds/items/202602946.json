@@ -9,20 +9,29 @@
  "status": "정상",
  "main_item_ingr": "[M245218]일라프라졸|[M207094]탄산수소나트륨",
  "main_item_ingr_eng": "Ilaprazole/Sodium Bicarbonate",
- "edi_code": "",
- "atc_code": "",
+ "edi_code": "641706730",
+ "atc_code": "A02BC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602946",
- "history_fetched_at": "2026-10-03T17:24:21Z",
  "revisions": [
   {
    "revision_id": "202602946-664ad51f",
    "content_sha256": "664ad51ff96d22566dd66cb6caf951e9333e93b98a1420e07ad8eb94621cc2bd",
    "ee_text": "미란성 식도염의 단기 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602946/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-10-03T17:24:21Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-09-30"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602946-c764cc58",
+   "content_sha256": "c764cc586920fd22bea5b715a127c9383bde14ab49ecc1f17298033ad0a0053a",
+   "text": "이 약은 일라프라졸 10mg, 탄산수소나트륨 250mg을 함유하고 있다. 이 약은 2정으로 복용해야 하며, 그 외의 용법으로 복용해서는 안 된다. 미란성식도염의 단기치료: 통상 성인 1회 이 약 2정을 1일 1회 경구투여한다. 통상 8주 투여한다. 이 약은 식사 1시간 전에 물과 함께 삼켜야 하며 씹거나 부수어서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602946/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

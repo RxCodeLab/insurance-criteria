@@ -5,24 +5,33 @@
  "item_name": "제일벤게이카타플라스마(L-멘톨)(수출용)",
  "entp_name": "제일헬스사이언스(주)",
  "permit_date": "20131017",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261208",
+ "status": "취하",
  "main_item_ingr": "[M279284]L-멘톨|[M279284]L-멘톨",
  "main_item_ingr_eng": "L-Menthol",
  "edi_code": "",
  "atc_code": "M02AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201309777",
- "history_fetched_at": "2026-09-08T08:46:26Z",
  "revisions": [
   {
    "revision_id": "201309777-921e00c5",
    "content_sha256": "921e00c5d288aceb2c272d9d7ce49ad208bfa323c6fcbf216a6efdc7aef6282e",
    "ee_text": "다음 질환 및 증상의 진통·소염: 염좌, 타박, 근육통, 관절통, 골절통, 요통, 견통, 동상",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309777/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:26Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:50Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201309777-196e2d8d",
+   "content_sha256": "196e2d8d74a67787e6498b5322f5aa2d900db084885e19e7946d51b7c0765f0a",
+   "text": "어른 또는 12세 이상 소아, 고령자 ; 환부에 1일 3-4회 이상 붙이지 말 것 12세 미만 소아 : 의사와 상의할 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309777/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:50Z",
+   "last_observed_at": "2026-12-13T05:25:50Z"
   }
  ]
 }

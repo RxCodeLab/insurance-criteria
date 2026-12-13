@@ -7,21 +7,19 @@
  "permit_date": "20141218",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M096429]시아노코발라민|[M246203]DL-카르니틴염산염|[M222998]L-리신염산염|[M254960]시프로헵타딘오로트산염수화물",
+ "main_item_ingr": "[M254960]시프로헵타딘오로트산염수화물|[M222998]L-리신염산염|[M246203]DL-카르니틴염산염|[M096429]시아노코발라민",
  "main_item_ingr_eng": "Cyanocobalamin/Cyproheptadine Orotate Hydrate/DL-Carnitine Hydrochloride/L-Lysine Hydrochloride",
  "edi_code": "",
  "atc_code": "A15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405939",
- "history_fetched_at": "2026-08-28T13:24:40Z",
  "revisions": [
   {
    "revision_id": "201405939-0e812b17",
    "content_sha256": "0e812b17d9cbe64ce9161fadede641097f5b3379b8a9fdc89441f2bebe4a15cf",
    "ee_text": "식욕부진",
-   "ee_doc_id": "26",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405939/EE",
    "first_observed_at": "2026-08-28T13:24:40Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2020-09-30",
+   "last_observed_at": "2026-12-13T05:25:58Z",
    "normalizer_version": 3
   },
   {
@@ -41,6 +39,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:40Z",
    "last_observed_at": "2026-08-28T13:24:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405939-befdc6d4",
+   "content_sha256": "befdc6d458d2c1917ff93754083e326509a14a38cb1aae238c46d427ae524e52",
+   "text": "○ 성인 : 1일 2회, 1회 1캡슐을 아침ㆍ저녁 식전에 8일간 복용, 이후부터는 1일 2회, 1회 2캡슐을 아침ㆍ저녁 식전에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405939/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

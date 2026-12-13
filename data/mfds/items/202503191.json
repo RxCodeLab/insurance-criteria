@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A10BF02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503191",
- "history_fetched_at": "2026-09-08T09:04:30Z",
  "revisions": [
   {
    "revision_id": "202503191-41753d69",
    "content_sha256": "41753d69f8e35bc619ce53eda93634b177ab0b668484629afedc9a9e74d2adca",
    "ee_text": "식이요법만으로는 충분히 조절되지 않거나 혹은 식이요법과 설폰닐우레아의 병용요법으로 치료가 되지 않은 인슐린 비의존성 당뇨병",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503191/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:30Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-12-08"
+   "last_observed_at": "2026-12-13T05:27:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503191-6d802433",
+   "content_sha256": "6d80243356258081a847d0cb61e77cd044ca49bb20120081f12bd0200451beba",
+   "text": "식사 전 소량의 물과 함께 한번에 복용하거나 소량의 음식과 함께 복용한다. 성인은 초기 50밀리그람을 하루 3회 복용한다. 내약성에 따라 4-12주간의 치료 후 유지용량으로 100밀리그람을 1일 3회까지 정상적으로 증량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503191/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

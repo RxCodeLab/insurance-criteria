@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502338-8b8202aa",
+   "content_sha256": "8b8202aa8fbea846add5cb06a908fd1d4a1e1375005f7e283bdcac9b5ddf35c5",
+   "text": "1일 3회 식후 30분 복용, 1회 1병(100mL)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502338/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
  ]
 }

@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:46:12Z",
    "last_observed_at": "2026-09-08T08:46:12Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308298-d2a45f45",
+   "content_sha256": "d2a45f456f749716e4f668364810a3a7c9a5e7e66df6410ef8bdf7b94f1dd67b",
+   "text": "(캡슐제) ○ 성인 및 체중 30 Kg 이상의 소아 : 세픽심으로서 1회 50～100mg(역가) 1일 2회 경구투여한다. 중증 또는 효과가 불충분한 경우에는 1회 200mg(역가) 1일 2회 투여한다. 연령, 증상에 따라 적절히 증감한다. (산제) ○ 소아 : 세픽심으로서 1회 체중 Kg 당 1.5～3mg(역가) 1일 2회 경구투여한다. 중증 또는 효과가 불충분한 경우에는 1회 체중 Kg당 6mg(역가) 1일 2회 투여 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308298/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
+  }
  ]
 }

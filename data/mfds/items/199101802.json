@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101802",
- "history_fetched_at": "2026-12-11T06:09:28Z",
  "revisions": [
   {
    "revision_id": "199101802-dfa8214f",
    "content_sha256": "dfa8214f622d83b889cd018070c01e7b529d1b0d55750ef78409e3f023c6f5d1",
    "ee_text": "급격히 일어나는 근육의 경련을 수반하는 통증",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101802/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:15Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "dfa8214f622d83b889cd018070c01e7b529d1b0d55750ef78409e3f023c6f5d1",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "199101802-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101802/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

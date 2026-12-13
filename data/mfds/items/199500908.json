@@ -12,17 +12,26 @@
  "edi_code": "641701140",
  "atc_code": "A05BA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500908",
- "history_fetched_at": "2026-09-08T08:29:32Z",
  "revisions": [
   {
    "revision_id": "199500908-6b506dbe",
    "content_sha256": "6b506dbe3104e78026d8e7e4ddb8002255e15536cc6edffeb0b427a9092651e4",
    "ee_text": "만성 알코올 중독",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500908/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:32Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500908-74993ad0",
+   "content_sha256": "74993ad02fe3e37989b79976678b157699778cc9fd4edf4964ef0b127cce4374",
+   "text": "성인 : 메타독신으로서 1회 500 mg, 1일 2회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500908/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

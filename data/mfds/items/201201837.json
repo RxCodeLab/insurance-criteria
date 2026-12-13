@@ -12,17 +12,26 @@
  "edi_code": "641605440",
  "atc_code": "B02AB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201201837",
- "history_fetched_at": "2026-09-08T08:45:13Z",
  "revisions": [
   {
    "revision_id": "201201837-4d43fa43",
    "content_sha256": "4d43fa43e57466aff9af72e1c114777db56bebc49d1aafa89e2281c4ed5fb61c",
    "ee_text": "○ 단백분해 효소(트립신, 칼리크레인, 플라스민 등)의 일탈에 의한 만성췌장염의 급성증상의 완화 ○ 위절제 수술 후 역류성 식도염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201837/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:13Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201201837-8fd4e953",
+   "content_sha256": "8fd4e9533ee1a5897f43d9b364bceda78553066eca68711d1086bcd619779d0b",
+   "text": "○ 만성췌장염 성인 : 카모스타트로메실산염으로서 1회 200mg을 1일 3회 경구투여 한다. ○ 위절제 수술 후 역류성 식도염 성인 : 이 약으로서 1회 100mg을 1일 3회 투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201837/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

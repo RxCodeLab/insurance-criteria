@@ -12,17 +12,26 @@
  "edi_code": "645600830",
  "atc_code": "R03DA11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710105",
- "history_fetched_at": "2026-09-08T08:41:51Z",
  "revisions": [
   {
    "revision_id": "200710105-85d2351b",
    "content_sha256": "85d2351b61a14eee364d1c0c1a2baf680df4aee523c4ba8b2f20d2e08214279c",
    "ee_text": "기관지 천식, 만성폐쇄성기관지염",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710105/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:51Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710105-0ca2fb06",
+   "content_sha256": "0ca2fb068377d955a6d9aed71b00ecc6d8a62b6e8ab3afdf1b492c31b30c70d6",
+   "text": "성인 : 독소필린으로서 1회 400 mg을 1일 2 ～ 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710105/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

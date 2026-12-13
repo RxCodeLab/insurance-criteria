@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501520",
- "history_fetched_at": "2026-09-08T09:04:00Z",
  "revisions": [
   {
    "revision_id": "202501520-cdbaf20b",
    "content_sha256": "cdbaf20bb90e02c0f348a103899cb9265e24db6e1c66093bfe69fd233e6f2d9e",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림, 소화불량, 식욕감퇴(식욕부진), 과식, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501520/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:00Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-06-19"
+   "last_observed_at": "2026-12-13T05:27:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501520-fba2a16a",
+   "content_sha256": "fba2a16a270a58c7a4de49faade592d48a1076249ee2994fc475d13eb2b1708c",
+   "text": "1일 3회, 식후 또는 식간에(식사때와 식사때 사이에) 복용하며 1회 복용량은 아래와 같다. 만 15세 이상 및 성인 : 1.3g(1포) 만 11세 이상~ 만 15세 미만 : 0.87g(2/3포) 만 8세 이상~ 만 11세 미만 : 0.65g(1/2포) 만 5세 이상~ 만 8세 미만 : 0.43g(1/3포) 만 3세 이상~ 만 5세 미만 : 0.33g(1/4포) 만 1세 이상~ 만 3세 미만 : 0.26g(1/5포)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501520/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:40Z",
+   "last_observed_at": "2026-12-13T05:27:40Z"
   }
  ]
 }

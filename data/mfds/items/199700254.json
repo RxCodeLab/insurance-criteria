@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01CE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700254",
- "history_fetched_at": "2026-09-08T08:30:40Z",
  "revisions": [
   {
    "revision_id": "199700254-4972a6e9",
    "content_sha256": "4972a6e9cc5178a9961f26e6256149e41c11b6d40ba9508ede53a6408294cacb",
    "ee_text": "급성울혈성심부전의 단기치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700254/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:40Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700254-3f9db7f5",
+   "content_sha256": "3f9db7f5501a1ce7a9c5226d82596e11863b06d81b1f357c086573c5dce1ab10",
+   "text": "1.초회량 암리논으로서 체중 ㎏당 0.75㎎의 부하용량을 약 2~3분에 걸쳐 천천히 정맥주사한다. 2.유지량 5~10㎍/㎏/분의 용량을 지속적으로 점적 정맥주사한다. 1일 총투여량은 초회량을 포함하 여 체중 ㎏당 10㎎을 넘지 않도록 한다.(한정된 수의 환자들에게 치료기간을 단축시키기 위해 체중 ㎏당 18㎎의 고용량을 투여한 임상예가 있다.) 3.임상반응에 따라 초회량 투여후 30분에 체중 ㎏당 0.75㎎의 부하용량을 추가하여 정맥주사할 수 있다. 4.투여속도 및 치료기간은 환자의 반응에 따라 조절하는데 임상반응의 정도나 부작용에 따라 감량하거나 주입속도를 감소시킨다. 위와 같은 방법으로 투여할 경우 이 약의 혈장농도는 약 3㎍/㎖로 예상되며 심장지수의 증가는 0.5~7㎍/㎖의 범위에서 혈장 농도와 직선적인상관관계를 나타낸다. 5.환자의 개선도는 심박출량의 증가, 폐모세혈관 혈압의 감소, 호흡곤란의 완화, 좌위호흡 및 피로와 같은 심부전 증상의 개선에 의해 알 수 있다. 6.저혈압의 측정 및 체액의 균형 조절 등의 평가를 위해 중심정맥압(CVP)을 모니터하고, 충분한 효과를 얻기 위해서는 반드시 투여전에 체액 및 전해질의 보정 또는 조절을 실시한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700254/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

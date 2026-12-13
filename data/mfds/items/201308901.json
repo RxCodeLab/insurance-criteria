@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308901",
- "history_fetched_at": "2026-09-08T08:46:15Z",
  "revisions": [
   {
    "revision_id": "201308901-7667b84c",
    "content_sha256": "7667b84c29f5ff1852f625df8e288be7142f944e063862610521a6b4f07295a1",
    "ee_text": "다음의 피부진균증 : 1) 백선 : 체부백선, 완선, 족부백선 2) 피부칸디다증 3) 어루러기 4) 지루피부염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308901/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:15Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308901-7af8a9cd",
+   "content_sha256": "7af8a9cdef77e34de5795191853538c6d051263c3827f02df832dba5d883ca69",
+   "text": "보통 1일 1회 바른다. 감염의 심한 정도에 따라 1일 2회 바를 수 있다. 증상이 소실된 후에도 수일간 계속 바른다. 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308901/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:49Z",
+   "last_observed_at": "2026-12-13T05:25:49Z"
   }
  ]
 }

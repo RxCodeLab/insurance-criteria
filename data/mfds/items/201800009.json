@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "V01AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201800009",
- "history_fetched_at": "2026-09-08T08:52:45Z",
  "revisions": [
   {
    "revision_id": "201800009-4a6e9db9",
    "content_sha256": "4a6e9db937f331cbbabdca748864f23adaaabe8cb8c9d041067d5e8cc5593756",
    "ee_text": "5세 이상의 소아 및 성인에서 약물로 증상이 조절되지 않는 집먼지진드기에 의한 중등도~중증의 알레르기성 비염의 치료 성인에서 약물로 증상이 조절되지 않는 집먼지진드기에 의한 알레르기성 천식의 치료",
-   "ee_doc_id": "23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800009/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:45Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2025-04-18"
+   "last_observed_at": "2026-12-13T05:26:22Z"
   },
   {
    "revision_id": "201800009-ea22e885",
@@ -33,6 +31,17 @@
    "official_revision_date": "2018-01-03",
    "first_observed_at": "2026-09-08T08:52:45Z",
    "last_observed_at": "2026-09-08T08:52:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800009-55978727",
+   "content_sha256": "55978727f90de1f5e31d55de2b5ecbc3bb5da5ec5efe515534a535710f0b4167",
+   "text": "1일 1회 1정 설하투여 이 약을 처음 투여할 때에는, 알레르기 질환에 대한 경험이 있는 의사의 감독 하에서 투여를 권장하며, 모든 즉각적인 이상반응에 대해 논의하고 가능한 처치를 할 수 있도록 최소 30분 동안 환자를 관찰하기를 권장한다. 이 약은 동결건조 설하정이므로 블리스터 개봉 후 즉시 마른 손가락을 이용하여 혀 밑에 넣고, 약 1분간 삼키지 않아야 하며, 이 약 투여 후 5분간 음식이나 음료를 섭취하지 않아야 한다. 만일 환자가 이 약의 투여를 중단한 기간이 7일 이하라면 환자는 투약을 재개할 수 있다. 그러나, 이 약의 투약중단 기간이 7일을 초과하는 경우, 투여를 재개하기 전에 의사와 상의하는 것을 권장한다. 이 약의 18개월 이상 투여에 대한 안전성·유효성이 입증되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800009/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

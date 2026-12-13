@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J07AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201003743",
- "history_fetched_at": "2026-09-08T08:44:05Z",
  "revisions": [
   {
    "revision_id": "201003743-8a5a4eb4",
    "content_sha256": "8a5a4eb4a398e094d5e94c3c88262587c7c41c5266da49965ab89bc04caeb628",
    "ee_text": "만 2세 이상의 소아 및 성인의 Vibrio cholerae serogroup O1에 의한 콜레라 예방",
-   "ee_doc_id": "45",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003743/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:05Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2018-08-24"
+   "last_observed_at": "2026-12-13T05:25:39Z"
   },
   {
    "revision_id": "201003743-1282f29f",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:44:05Z",
    "last_observed_at": "2026-09-08T08:44:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201003743-9f1e43c7",
+   "content_sha256": "9f1e43c78897535ab02b17d644ef571a7b53fe218cf6c0184fca187bd5456475",
+   "text": "1. 투여방법 경구로 복용한다. 복용에 앞서 포에 별도로 포장된 발포과립을 접종 연령에 따른 1) 및 2) 항에 따라 냉수에 녹인 용액과 유리병에 든 백신 현탁액을 혼합한다. 1) 만 6세 이상의 소아와 성인 포에 별도로 포장된 발포과립을 냉수 약 150mL에 녹인 후, 이 용액에 백신 유리병 전량을 혼합하여 경구로 복용한다. 2) 만 2세 - 만 6세 사이의 소아 포에 별도로 포장된 발포과립을 냉수 약 150mL에 녹인 후 절반은 버리고, 남은 용액 (약 75mL)에 백신 유리병 전량을 혼합하여 경구로 복용한다. 2. 투여 일정 1) 만 6세 이상 소아 및 성인 - 기초 투여: 최소 1주일 이상의 간격으로 2회 투여. 예방을 목적으로 하는 시점 1주일 이전에 투여가 완료되도록 복용한다. 만약 투여간격이 6주가 경과되었다면 다시 처음부터 시작한다. - 추가 투여: 지속적인 면역을 위해서는 기초투여 후 2년 이내에는 1회 추가 투여한다. 만약 마지막 백신 복용 후 2년 이상이 지났다면 기초투여부터 다시 시작한다. 2) 만 2세 - 만 6세의 소아 - 기초 투여: 최소 1주일 이상의 간격으로 3회 투여. 예방을 목적으로 하는 시점 1주일 이전에 투여가 완료되도록 복용한다. 만약 투여간격이 6주가 경과되었다면 다시 처음부터 시작한다. - 추가 투여: 지속적인 면역을 위해서는 기초투여 후 6개월에 1회 추가 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003743/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200131",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200200131-2e5acd0e",
    "content_sha256": "2e5acd0e84c27af779d90f9f19fc1c92e243e4f2eaee65e2c9b0c22091d7eb70",
    "ee_text": "적취(積聚, 뱃속에 덩어리가 생겨 아픈 증상), 음식으로 인한 소화기능장애",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200131/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200131-2e6c1bcf",
+   "content_sha256": "2e6c1bcf6f0e75ffe40453a2c0118584aa5b382c1be8f5d8303856c73f3ef28e",
+   "text": "1. 보통 성인 1회 1포(1회 용량)를 1일 2회 식전 또는 식간에 복용한다. 2. 보통 성인 1일 1회 대환은 2환, 중환은 4환을 씹어서, 소환은 1포(30환)를 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200131/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

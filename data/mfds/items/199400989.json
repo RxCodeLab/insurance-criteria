@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:09Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199400989-b221cd9c",
+   "content_sha256": "b221cd9c1c98069c875fc60ffaf18bc4e3b2102774d8d9b374dc35dfb68b4086",
+   "text": "성인 : 베라파밀염산염으로서 1회 5 〜 10 mg을 천천히 정맥주사한다. 필요에 따라 반복투여 가능하다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400989/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

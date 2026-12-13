@@ -33,5 +33,24 @@
    "first_observed_at": "2026-09-08T09:00:31Z",
    "last_observed_at": "2026-09-08T09:00:31Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106217-09ef1936",
+   "content_sha256": "09ef1936e0feea737046d6bca97b3e734269afc8f9e34c511b3f7e0c846d408b",
+   "text": "성인 1일 3회, 1회 구형흡착탄 2g(4정) 복용",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106217/UD",
+   "official_revision_date": "20210827"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:39:59Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "09ef1936e0feea737046d6bca97b3e734269afc8f9e34c511b3f7e0c846d408b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106217/UD"
  ]
 }

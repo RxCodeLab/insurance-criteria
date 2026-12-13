@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100565",
- "history_fetched_at": "2026-12-11T06:03:54Z",
  "revisions": [
   {
    "revision_id": "199100565-cd78ee26",
    "content_sha256": "cd78ee267f8fe2bc4ae5e9d4c7d0ec75bc23a7a7173697ba9c9f12cbcafdaba6",
    "ee_text": "자양강장, 허약체질, 육체피로, 병후체력저하, 영양장애, 발열성ㆍ소모성질환, 산전ㆍ산후등의 영양보급",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100565/EE",
    "first_observed_at": "2026-08-28T13:23:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "cd78ee267f8fe2bc4ae5e9d4c7d0ec75bc23a7a7173697ba9c9f12cbcafdaba6",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "199100565-a8f2e03d",
+   "content_sha256": "a8f2e03d93f9cf3b17d50997445f0a60806ee5086c64f67162d0b8f61a66b910",
+   "text": "15세 이상 성인 : 1일 1회 1병을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100565/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A11HA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700431",
- "history_fetched_at": "2026-12-07T18:58:41Z",
  "revisions": [
   {
    "revision_id": "198700431-7c05224f",
    "content_sha256": "7c05224f690f063dd1931df264fd59ed73466d4b580d8d0712664e4c5f64dd48",
    "ee_text": "1. 비타민 E 결핍증 2. 말초순환기능장애 및 갱년기 시 다음 증상의 완화 - 어깨ㆍ 목 결림, 수족저림(손발저림)ㆍ 수족냉증(손발이 차가움), 간헐성 파행증(이따금 절뚝거림), 동상 등",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700431/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:21Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2019-12-30"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   },
   {
    "revision_id": "198700431-c5451922",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:27:21Z"
   }
  ],
- "history_revision": [
-  "7c05224f690f063dd1931df264fd59ed73466d4b580d8d0712664e4c5f64dd48",
-  "16"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198700431-9056cae4",
+   "content_sha256": "9056cae4e97fa20b2f6b0fa6adb5ec55cb346e8c4b263cb83219ec45eeeaa7af",
+   "text": "비타민 E로서 1일 50～1,000 IU를 경구투여(복용) 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700431/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

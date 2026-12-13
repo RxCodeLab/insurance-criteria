@@ -7,7 +7,7 @@
  "permit_date": "20160719",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M283839]정제불활화인플루엔자바이러스항원A형[A/Victoria/4897/2022 IVR-238(H1N1)]|[M284478]정제불활화인플루엔자바이러스항원A형[A/Thailand/8/2022 IVR-237(H3N2)]|[M266296]정제불활화 인플루엔자바이러스항원 B형[B/Phuket/3073/2013]|[M282088]정제불활화인플루엔자바이러스항원B형[B/Austria/1359417/2021 BVR-26]",
+ "main_item_ingr": "[M282088]정제불활화인플루엔자바이러스항원B형[B/Austria/1359417/2021 BVR-26]|[M266296]정제불활화 인플루엔자바이러스항원 B형[B/Phuket/3073/2013]|[M284478]정제불활화인플루엔자바이러스항원A형[A/Thailand/8/2022 IVR-237(H3N2)]|[M283839]정제불활화인플루엔자바이러스항원A형[A/Victoria/4897/2022 IVR-238(H1N1)]",
  "main_item_ingr_eng": "Purified Inactivated Influenza Virus Antigen A [A/Thailand/8/2022 IVR-237(H3N2)]/Purified Inactivated Influenza Virus Antigen A [A/Victoria/4897/2022 IVR-238(H1N1)]/Purified Inactivated Influenza Virus Antigen B [B/Phuket/3073/2013]/Purified Influenza Virus Antigen B type(Split virion, Inactivated)[B/Austria/1359417/2021, BVR-26]",
  "edi_code": "",
  "atc_code": "J07BB02",
@@ -21,7 +21,7 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604421/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:02Z",
-   "last_observed_at": "2026-11-28T21:15:22Z"
+   "last_observed_at": "2026-12-13T05:26:12Z"
   },
   {
    "revision_id": "201604421-be17fc32",
@@ -42,6 +42,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:51:02Z",
    "last_observed_at": "2026-09-08T08:51:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604421-ee96665f",
+   "content_sha256": "ee96665f5263226e1a20ea68c6a134bb13c3dd2c0371bd8a67cfcbcabc8269b3",
+   "text": "생후 6개월 이상의 소아 및 성인에게 1회 용량 0.5 mL를 접종하고, 같은 용량으로 매년 1회 접종한다. 이 백신은 생후 6개월 이상~만 3세 미만 소아의 경우 대퇴부 전외측 (또는 근육량이 충분한 경우 상완 삼각근), 만 3세 이상의 소아 및 성인의 경우 상완 삼각근에 근육 주사 한다. 단, 이전에 인플루엔자 백신을 접종하지 않은 만 9세 미만 소아의 경우 백신 접종 첫해 4주 이상의 간격을 두고 2회 접종한다. 생후 6개월 미만의 소아에서 이 백신의 안전성 및 유효성은 확립되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604421/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

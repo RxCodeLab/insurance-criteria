@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900046",
- "history_fetched_at": "2026-12-06T14:51:19Z",
  "revisions": [
   {
    "revision_id": "197900046-85bb968a",
    "content_sha256": "85bb968aa2e36bc43175722c527b639e1c90678ee947768444da05817046899e",
    "ee_text": "손발이 차가워지기 쉽고, 요량이 많은 사람의 다음 증상 : 위장허약, 위무력, 설사, 구토, 위통",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900046/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:33Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "85bb968aa2e36bc43175722c527b639e1c90678ee947768444da05817046899e",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "197900046-0b2dcb5a",
+   "content_sha256": "0b2dcb5a95efdca05cdd40290499637607fe0cf48516ab90039b5b9d8795f53f",
+   "text": "보통 성인 1회 용량(4g)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900046/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

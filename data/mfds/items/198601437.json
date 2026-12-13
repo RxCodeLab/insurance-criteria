@@ -13,6 +13,11 @@
  "atc_code": "C04AX20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601437",
  "history_fetched_at": "2026-12-07T18:54:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fc708b5e66eae759e278e3f8e87f5e37f740bdf5a73685c631b4c4a785b6f3ba",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601437/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198601437-fc708b5e",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "fc708b5e66eae759e278e3f8e87f5e37f740bdf5a73685c631b4c4a785b6f3ba",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601437/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198601437-c068513e",
+   "content_sha256": "c068513e7136edef34004203946be0ade7abc60a44eff92fe579ef7961f2f5ef",
+   "text": "(경구 : 정제) 성인 : 염산부플로메딜로서 1일 300-600㎎을 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 염산부플로메딜로서 1회 50㎎ 1일 2회(아침, 저녁) 정맥 또는 근육주사하거나 1일 100-400㎎을 포도당주사액 또는 생리식염주사액으로 점적 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601437/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

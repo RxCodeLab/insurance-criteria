@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005800",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200005800-65b6d9d5",
    "content_sha256": "65b6d9d5ec8d8398346b26726a05397baadc76d5ae939f6fd0042d88bbfad7b2",
    "ee_text": "허약 체질로 혈색이 좋지 못한 사람의 다음과 같은 증상 : 빈혈, 불면증, 정신불안, 신경과민",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005800/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005800-1a47e393",
+   "content_sha256": "1a47e39376f75f2730b02bcd4280cd8d7aef2fd68b96b9a13398a359de264b49",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005800/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

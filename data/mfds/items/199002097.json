@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "C01DA14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199002097",
- "history_fetched_at": "2026-12-10T03:27:46Z",
  "revisions": [
   {
    "revision_id": "199002097-0cdb2c99",
    "content_sha256": "0cdb2c99066b5793066900244e83a5683bef1763103568b1950262680d0d68f9",
    "ee_text": "1. 관동맥심질환(협심증, 심근경색등) 2. 울혈성심부전의 보조요법(강심배당체 또는 이뇨제와 병용)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199002097/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:05Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0cdb2c99066b5793066900244e83a5683bef1763103568b1950262680d0d68f9",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "199002097-109439ee",
+   "content_sha256": "109439ee7b916063c77600851d71c7dbb68f023f68c7079e8be98ef88dd8da8c",
+   "text": "성인: 이소소르비드일질산염으로서 1일 1회 50밀리그램을 아침에 경구투여한다, 협심증인 경우 의사의 지시에 따라 100mg으로 증량할 수 있다. 순환부전 환자에 첫 용량 투여후 순환부전이 일어나거나 질산염제제 투여로 인한 두통이 일어나는 경우에는 이 약 20mg정제를 이등분하여 아침, 저녁 투여하면서 치료를 시작한다. 연령, 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199002097/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

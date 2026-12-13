@@ -13,6 +13,11 @@
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400743",
  "history_fetched_at": "2026-12-06T21:19:18Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3b9a4827f24dce384579f780962b0459c0843014d6515ec9923e7bd06c09fab2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400743/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198400743-3b9a4827",
@@ -33,9 +38,15 @@
    "last_observed_at": "2026-08-28T13:23:40Z"
   }
  ],
- "history_revision": [
-  "3b9a4827f24dce384579f780962b0459c0843014d6515ec9923e7bd06c09fab2",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400743/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198400743-896ca402",
+   "content_sha256": "896ca402c7e1e4c0e79e36edf8a526151b87cb6408f032ff748899782aecddfa",
+   "text": "1-1. 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400743/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

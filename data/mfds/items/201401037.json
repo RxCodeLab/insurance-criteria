@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201401037",
- "history_fetched_at": "2026-09-08T08:46:49Z",
  "revisions": [
   {
    "revision_id": "201401037-e5565dfc",
    "content_sha256": "e5565dfc8fe148bfa8d4039af09f9ccf7b9c30fcf6dc4fabadbf078d7a777097",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 수술후 . 외상후 . 발치후 동통",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401037/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:49Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:52Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201401037-7d006704",
+   "content_sha256": "7d0067042ca1690f800f189115c36c5e7b0624f73ab3737a6556d0d2c0f5dd8d",
+   "text": "급성증상 : 성인 에토돌락으로서 1회 200-400mg 1일 3-4회(매 6-8시간마다) 경구투여한다. 만성증상 : 초회량으로 1일 800-1200mg을 2-4회 분할 경구투여하고 유지량으로 1일 600-1200mg을 2-4회 분할 경구투여한다. 1일 1200mg을 넘지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401037/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
   }
  ]
 }

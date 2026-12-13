@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201702575",
- "history_fetched_at": "2026-09-08T08:51:52Z",
  "revisions": [
   {
    "revision_id": "201702575-de115d3a",
    "content_sha256": "de115d3a824e5eb7055de9d6a5c7112d5883d2b837d63c3330ad901ec43a105a",
    "ee_text": "1. 질 세균 감염 2. 구내염 및 치육염",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702575/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:52Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702575-352c532b",
+   "content_sha256": "352c532b9032b9e82b80509df0f8244b1eaa94b4230b1502a0418c7cbac1abe4",
+   "text": "1. 질 세균 감염 : 용액을 적신 거즈를 질 안에 넣고 가벼운 압력으로 해당부위를 1 ∼ 3분간 누른다. 3 ∼ 4일 간격으로 두 번 사용하고, 증상이 사라지지 않으면 의사와 상담한다. 2. 구내염 및 치육염 : 이 약을 적신 면봉 등을 이용해 여러번 반복하여 발라준다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702575/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

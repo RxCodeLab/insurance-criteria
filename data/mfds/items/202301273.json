@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301273",
- "history_fetched_at": "2026-09-08T09:02:00Z",
  "revisions": [
   {
    "revision_id": "202301273-0f17433b",
    "content_sha256": "0f17433b9658a846d22e3345c5a0aa8dbec304160573c883e00ff65d04dd9385",
    "ee_text": "조제용",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301273/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:00Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-04-19"
+   "last_observed_at": "2026-12-13T05:27:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301273-24a6c077",
+   "content_sha256": "24a6c077c64e3986339953b55a573985400dda45f9494e2e279aeb0b163e8c6b",
+   "text": "처방 시 적의 사용 (이 약 1 정은 작약으로서 2.0 g에 해당한다.)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301273/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:28Z",
+   "last_observed_at": "2026-12-13T05:27:28Z"
   }
  ]
 }

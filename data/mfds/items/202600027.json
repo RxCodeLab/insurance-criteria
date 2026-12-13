@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600027",
- "history_fetched_at": "2026-09-08T09:04:37Z",
  "revisions": [
   {
    "revision_id": "202600027-e9ee5512",
    "content_sha256": "e9ee5512891dadfecd4e5c125a8c208521a67de51d84bc11fa29671069fa90e1",
    "ee_text": "1. 다음경우의 비타민 B6의 보급 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 2. 철 결핍성 빈혈의 예방 및 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600027/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:37Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-01-05"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600027-efef40cf",
+   "content_sha256": "efef40cff4969eb056a2701f1058c647f2e670da3cc3ee8b428a304fafb0e98c",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600027/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

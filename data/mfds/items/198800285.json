@@ -13,6 +13,11 @@
  "atc_code": "J01DC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800285",
  "history_fetched_at": "2026-12-07T20:16:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "39646b50fc29e67a2151148da9368c53c57cc35fa5d7b5d6a6deb6b5dc5a92c3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800285/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198800285-39646b50",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:27:32Z"
   }
  ],
- "history_revision": [
-  "39646b50fc29e67a2151148da9368c53c57cc35fa5d7b5d6a6deb6b5dc5a92c3",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800285/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198800285-a6b20409",
+   "content_sha256": "a6b20409842a6a8bd0a0a2495b51b932f0ca7d095a63239a3aa9cd2b2df155be",
+   "text": "○ 성인 : 세파만돌로서 1회 500mg～1g(역가)을 4～8시간마다 정맥 또는 근육주사한다. 피부조직감염증 : 1회 500mg(역가)을 6시간마다 투여한다. 중증 감염증 : 1회 1g(역가)을 4～6시간마다 투여할 수 있다. 감수성이 낮은 세균에 의한 감염증 : 1회 2g(역가)을 4시간마다 투여할 수 있다. 1일 총 투여량은 12g(역가)까지 투여할 수 있다. ○ 유‧소아 : 세파만돌로서 1일 체중 Kg당 50～100mg(역가)을 4～8시간마다 분할 정맥 또는 근육주사한다. 중증 감염증에는 1일 체중 Kg당 150mg(역가)까지 증량할 수 있으나 성인량을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800285/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

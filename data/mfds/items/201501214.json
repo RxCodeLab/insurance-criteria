@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501214",
- "history_fetched_at": "2026-09-08T08:48:35Z",
  "revisions": [
   {
    "revision_id": "201501214-315b9204",
    "content_sha256": "315b92048bf64ff44d1a89d030d0c7f15b1d67c942c7db49ca7eae77ac00ade4",
    "ee_text": "비교적 체력이 있고 상기(기혈이 머리 쪽으로 치밀어 오름)되어 변비 경향이 있는 사람의 다음 증상 : 월경불순, 월경곤란, 월경 시나 산후의 정신불안, 요통, 변비, 고혈압의 수반 증상(두통, 어지러움, 어깨 결림)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501214/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:35Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501214-f53ae0f0",
+   "content_sha256": "f53ae0f069beb504fd1796d8bc20958c93f94ddd8d70915cb66e210f1118f6ba",
+   "text": "보통 성인 1일 6.0g을 2∼3회 나누어 식전 또는 식간(식사 때와 식사 때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501214/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

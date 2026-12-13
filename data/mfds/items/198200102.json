@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198200102",
- "history_fetched_at": "2026-12-06T18:04:38Z",
  "revisions": [
   {
    "revision_id": "198200102-98e72d9e",
    "content_sha256": "98e72d9eebbde1e222bb4a651a0517ea808eb23ccda9f28aa4c9fee9e1b1e14f",
    "ee_text": "경미한 베인 상처, 긁힌 상처, 화상의 감염 방지",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200102/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:47Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "98e72d9eebbde1e222bb4a651a0517ea808eb23ccda9f28aa4c9fee9e1b1e14f",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198200102-d8490cdb",
+   "content_sha256": "d8490cdbe24383333bd0227deecfa8db41bcce9a73d4bc32588e6088a934e372",
+   "text": "상처부위를 깨끗이 하고 1일 1～3회 적당량을 상처부위에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200102/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

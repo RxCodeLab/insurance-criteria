@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600946",
- "history_fetched_at": "2026-08-27T13:40:29Z",
  "revisions": [
   {
    "revision_id": "202600946-096ba9e0",
    "content_sha256": "096ba9e08236f98e94be1ce47cf3dc7886b5d352e2680044f37306c42e7c417c",
    "ee_text": "1. 만성 다발성 관절염, 류마티스관절염 2. 관절증 3. 강직척추염 4. 외상 및 수술 후 통증성 부종(부기) 또는 염증 5. 염증, 통증 및 발열을 수반하는 감염증의 치료보조",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600946/EE",
    "first_observed_at": "2026-08-27T13:40:29Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-02",
+   "last_observed_at": "2026-12-13T05:27:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600946-f72fdadd",
+   "content_sha256": "f72fdadd60b6a9f8a987f07a3e3df371cdf6a9ccf6752e1ff1cd1cd3982f3671",
+   "text": "성인: 덱시부프로펜으로서 1회 300 mg을 1일 2～4회 경구투여한다.(복용한다) 단, 1일 덱시부프로펜으로서 1,200 mg을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600946/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20141217",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M261974]정제디프테리아톡소이드 (디프테리아균 Park-Williams No.8주)|[M261975]정제파상풍톡소이드 (파상풍균 Harvard A-47주)|[M261976]정제백일해방어항원 (백일해균 Tohama1상주)",
+ "main_item_ingr": "[M261976]정제백일해방어항원 (백일해균 Tohama1상주)|[M261975]정제파상풍톡소이드 (파상풍균 Harvard A-47주)|[M261974]정제디프테리아톡소이드 (디프테리아균 Park-Williams No.8주)",
  "main_item_ingr_eng": "Purified B. Pertussis Protecting Antigen (Strain: Tohama, Phase 1)/Purified Diphtheria Toxoid (Strain: Park-Williams No.8)/Purified Tetanus Toxoid (Strain: Harvard)",
  "edi_code": "",
  "atc_code": "J07AJ52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405907",
- "history_fetched_at": "2026-09-08T08:48:08Z",
  "revisions": [
   {
    "revision_id": "201405907-efe5746f",
    "content_sha256": "efe5746fcc67542031818fffe5bbc0e90ea02ec2de4036ba64e35b280b927355",
    "ee_text": "백일해, 디프테리아, 파상풍의 예방",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405907/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:08Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405907-7214ed99",
+   "content_sha256": "7214ed99f466c21857c4feefb9b5e31d00a9235acce718cc451b40bb30ba42d9",
+   "text": "의사의 지시에 따라 근육주사 또는 피하주사 한다. 기본접종 : 1회 용량 0.5ml씩 생후 2, 4, 6개월에 3회 접종 추가접종 : 18개월과 4~6세에 접종",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405907/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

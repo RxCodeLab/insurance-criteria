@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601737",
- "history_fetched_at": "2026-09-08T08:30:17Z",
  "revisions": [
   {
    "revision_id": "199601737-49f6c3a3",
    "content_sha256": "49f6c3a3ed65ccc05dda6cf5a8131280a07cbcd947c2169a249e86cede663aa4",
    "ee_text": "1. 주효능 효과 장내균총 이상(항생물질, 화학요법제 투여 등)에 의한 여러 증상의 개선 : 정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601737/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:17Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199601737-8b3640c9",
+   "content_sha256": "8b3640c9070befccb0e0a3052aa1f158c061e1d65022f3d11dcca9550cc9dcec",
+   "text": "성인 : 1회 1g (생균수로서 1×108개), 1일 3회 경구 투여한다. 소아 : 1회 1g (생균수로서 1×108개), 1일 2회 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601737/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

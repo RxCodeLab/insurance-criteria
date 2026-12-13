@@ -7,27 +7,31 @@
  "permit_date": "19901107",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M050687]비사코딜|[M081910]센나열매엑스|[M081899]센나엽가루|[M081393]센나열매가루",
+ "main_item_ingr": "[M081393]센나열매가루|[M081899]센나엽가루|[M081910]센나열매엑스|[M050687]비사코딜",
  "main_item_ingr_eng": "Bisacodyl/Senna Leaf Powder/Sennae Fructus Extract/Sennae Fructus Powder",
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000622",
- "history_fetched_at": "2026-12-08T23:47:25Z",
  "revisions": [
   {
    "revision_id": "199000622-8092f99e",
    "content_sha256": "8092f99eabbf1a01a945fdb731cc2b62cd1b10c754461093008e341ecc3c2b94",
    "ee_text": "· 변비 · 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000622/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:00Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8092f99eabbf1a01a945fdb731cc2b62cd1b10c754461093008e341ecc3c2b94",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "199000622-0cca04b5",
+   "content_sha256": "0cca04b5c66dcd7a85dfc37efbe040359aa1ef3d95c62d9834230263ced018df",
+   "text": "성인 1회 1-2정 1일 1회 취침시에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000622/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

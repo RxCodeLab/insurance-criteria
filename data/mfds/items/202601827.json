@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601827",
- "history_fetched_at": "2026-09-08T09:05:22Z",
  "revisions": [
   {
    "revision_id": "202601827-74609bf4",
    "content_sha256": "74609bf4f98399b9985e3042a7d33dfbf698dc49aa2c6366a1c795cdaea245d6",
    "ee_text": "췌장 외분비 기능장애",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601827/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:22Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-06-29"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601827-6e99d889",
+   "content_sha256": "6e99d8898b32020bd23f2df3adbff1544902cd7a51e446c810864accb0ae74a1",
+   "text": "복용량은 췌장 손상의 중증도와 식사의 구성에 따라 항상 다르다. 1. 성인 및 12세 이상의 청소년 권장용량은 판크레아스분말로서 지방소화력단위 20,000 ∼ 40,000 EP 단위/식사 이다. 소화불량의 정도에 따라, 필요량은 이보다 상당히 높을 수 있다. 특히, 낭성섬유증환자에 있어서는 적절한 지방 흡수를 위해 필요한 효소의 용량을 초과하여서는 안되며, 식사의 양과 구성을 고려해야 한다. 용량은 주의를 기울여 증량되어야 하며, 증상(예, 지방변, 위통증)의 개선과 연관되어야 한다. 1일 체중 kg당 지방소화력단위 15,000 ∼ 20,000 EP단위 또는 지방 섭취량 g당 4,000 EP단위의 용량을 초과하지 않는다. 2. 4세 이상 12세 미만의 소아 판크레아스분말로서 체중 kg당 지방소화력단위 500 EP 단위/식사의 체중에 따른 복용으로 시작한다. 이 약은 식사 중 혹은 식사 직후 충분한 양의 물과 함께 복용한다. 이 약은 장용정이므로 씹거나 분쇄 또는 분할하지 말고 통째로 삼켜야 하며, 이 약을 씹을 경우 효능이 감소할 수 있고, 구강내에서 효소가 용출되어 구강내 점막을 손상시킬 수 있다. 복용기간은 질환의 정도에 따라 다르다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601827/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

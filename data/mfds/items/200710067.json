@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710067",
- "history_fetched_at": "2026-09-08T08:41:51Z",
  "revisions": [
   {
    "revision_id": "200710067-56f2a6c9",
    "content_sha256": "56f2a6c9d936a6541324f6b06e1e2e872a3791404884049de44fc0db5ec6c65d",
    "ee_text": "아래와 관련된 근육과 관절의 작은 통증의 일시적인 경감 요통, 관절염, 염좌, 타박, 삠",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710067/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:51Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710067-3b56e4b4",
+   "content_sha256": "3b56e4b4bd5dac8facaf2b48647592204c77ca8d5847bd3e402ed4bf67f409f0",
+   "text": "○ 성인이나 12세 이상의 아동 적용부위를 깨끗하게 하고 건조시킨다. 패취에 부착된 필름을 제거한다. 7일 동안 하루에 3번 내지 4번 이상 사용하지 말 것 적어도 8시간 적용 후에는 피부에서 패취를 떼어낼 것 ○ 12세 이하의 아동 의사에게 문의할 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710067/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

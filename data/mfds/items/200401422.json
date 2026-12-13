@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401422",
- "history_fetched_at": "2026-08-28T13:24:04Z",
  "revisions": [
   {
    "revision_id": "200401422-3e17610a",
    "content_sha256": "3e17610aa549f2028c8680f107d92928cb9549f5b96783323611f27e21b76971",
    "ee_text": "어깨결림, 요(허리)통, 근육통 근육피로, 타박, 염좌(삠), 관절통 가벼운 동상",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401422/EE",
    "first_observed_at": "2026-08-28T13:24:04Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401422-d8463bac",
+   "content_sha256": "d8463bace1d6a96c41c46d0afc43adb26e8b896914044268d2da0d9bac92bd70",
+   "text": "1일 수회（여러 차례） 환부（질환 부위）에 부착한다．",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401422/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

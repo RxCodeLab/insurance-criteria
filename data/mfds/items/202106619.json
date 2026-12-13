@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106619",
- "history_fetched_at": "2026-09-08T09:00:36Z",
  "revisions": [
   {
    "revision_id": "202106619-0f39c233",
    "content_sha256": "0f39c233b51587a229d1a75b90ca9b1e5e159e1fb38df83ed10c651a54476e3e",
    "ee_text": "급성 기관지염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106619/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:36Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-09-23"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106619-1ce32341",
+   "content_sha256": "1ce32341b81c2e623ed3cad22bc7ac638cb68aaf865bed1d38ca0166c988ac39",
+   "text": "성인 및 12세 이상: 1회 9mL, 1일 3회 - 6세 이상∼12세 미만: 1회 6mL, 1일 3회 - 1세 이상∼6세 미만: 1회 3mL, 1일 3회 식전 30분에 경구 복용한다. 증상이 완화된 후에도 재발을 방지하기 위하여 수일동안 투여를 지속하는 것이 좋다. 치료기간은 3주를 초과하여서는 안 된다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106619/UD",
+   "official_revision_date": "20210923"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:46:17Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "1ce32341b81c2e623ed3cad22bc7ac638cb68aaf865bed1d38ca0166c988ac39",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106619/UD"
  ]
 }

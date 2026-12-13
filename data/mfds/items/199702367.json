@@ -12,17 +12,26 @@
  "edi_code": "657800301",
  "atc_code": "C01CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702367",
- "history_fetched_at": "2026-09-08T08:31:17Z",
  "revisions": [
   {
    "revision_id": "199702367-11ecb5a6",
    "content_sha256": "11ecb5a69382f7fb7e834d5f7f1b236d3bb00f8fb9168b9146dd96725536fdbc",
    "ee_text": "심근경색, 외상, 내독성패혈증, 수술후·신장애·만성심대상부전증(울혈성심부전)으로 인한 쇽, 핍뇨, 무뇨증, 심박출량 감소로 인한 저혈압",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702367/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:17Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199702367-361e8973",
+   "content_sha256": "361e8973f50e4796368f3a61253129cc7eac67f88fa4e3ad33ebb01066295654",
+   "text": "1. 용량 성인 : 염산도파민으로서 체중 ㎏당 2-5㎍/분을 정맥주사한다. 중증인 경우에는 체중 ㎏당 5-10㎍/분에서 20-50㎍/분까지 증량하여 정맥주사할 수 있다. 연령, 증상에 따라 적절히 증감한다. 2. 이 약을 투여하기 전에 혈액이나 혈장을 투여하여 정맥압이 10-15㎝ H2O, 폐쐐기압이 14-18mmHg가 되도록 한다. 3. 체중 ㎏당 50㎍/분 이상 투여할 경우에는 요량 검사를 자주 한다. 4. 희석용액 정맥주사시 250㎖ 또는 500㎖의 다음 용액에 희석하여 사용한다. : 생리식염주사액, 5% 포도당주사액, 5% 포도당가 0.9% 생리식염주사액, 0.45% 생리식염주사액에 용해시킨 5% 포도당, 젖산함유 링겔액에 용해시킨 5% 포도당, 젖산나트륨주사액, 젖산함유 링겔액 등",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702367/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

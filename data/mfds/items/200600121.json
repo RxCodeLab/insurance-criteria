@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A01A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600121",
- "history_fetched_at": "2026-09-08T08:39:45Z",
  "revisions": [
   {
    "revision_id": "200600121-390544c4",
    "content_sha256": "390544c4a96961be8425eed9ea3155f26764dde713b5a6a45236b36ee6697eb2",
    "ee_text": "치주(치아주위조직)치료 후 치은염(잇몸염), 경ㆍ중등도 치주(치아주위조직)염의 보조치료",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600121/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:45Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2019-09-16"
+   "last_observed_at": "2026-12-13T05:25:25Z"
   },
   {
    "revision_id": "200600121-15b8f90c",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:39:45Z",
    "last_observed_at": "2026-09-08T08:39:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600121-fb45cd01",
+   "content_sha256": "fb45cd01f856da3d69e989eb579026b9978425ffb1bd18cd2e9d81c1ca8dcc06",
+   "text": "성인 : 초기량으로는 옥수수의 불검화정량추출물로서 1회 70㎎(2캡슐), 1일 3회 식전에 경구투여(복용) 한다. 유지량으로는 1회 35㎎(1캡슐), 1일 3회 식전에 경구투여(복용) 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600121/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

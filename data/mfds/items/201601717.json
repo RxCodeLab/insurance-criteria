@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201601717",
- "history_fetched_at": "2026-09-08T08:50:24Z",
  "revisions": [
   {
    "revision_id": "201601717-9a50c22c",
    "content_sha256": "9a50c22c21497c07e9bf0b25494932895da0ec5213873232346cd0228f8155c8",
    "ee_text": "주효능 효과 장내균총이상(항생물질, 화학요법제 투여등)에 의한 여러증상의 개선 : 정장, 변비, 묽은변, 복부팽만가, 장내이상발효",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601717/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:24Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201601717-ffee4494",
+   "content_sha256": "ffee4494e7d105bdd1787c21132baf58c649c74ffe470a3fefddaade269f3dee",
+   "text": "성인 : 락토바실루스아시도필루스균으로서 1회 75밀리그람(생균수로서 1.0x10^7)개 1일 3회 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601717/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
   }
  ]
 }

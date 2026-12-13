@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501897",
- "history_fetched_at": "2026-09-08T08:39:14Z",
  "revisions": [
   {
    "revision_id": "200501897-ceea818e",
    "content_sha256": "ceea818e541acdb3bcd73af10f4c2a6b926cb2c56413558b3eb518e56bf1c6de",
    "ee_text": "자양강장, 허약체질, 육체피로, 병중ㆍ병후(병을 앓는 동안이나 회복 후), 발열성, 소모성질환, 임신, 수유기 등의 영양보급",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501897/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:14Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501897-718f34be",
+   "content_sha256": "718f34be8401eab40ad0685b5f4682a8e884ed7be4247ebbfd218577b13b31f4",
+   "text": "성인 1회 1~2정(500㎎~1000㎎), 1일 3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501897/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

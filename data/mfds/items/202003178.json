@@ -12,17 +12,26 @@
  "edi_code": "649104850",
  "atc_code": "A03FA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003178",
- "history_fetched_at": "2026-09-08T08:58:39Z",
  "revisions": [
   {
    "revision_id": "202003178-6e49ab70",
    "content_sha256": "6e49ab7051abf1f3b818a9080ba4e1e478bcfff9754f1db27de9296b6e39e4c0",
    "ee_text": "기능성소화불량으로 인한 소화기증상(속쓰림, 구역, 구토)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003178/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:39Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-29"
+   "last_observed_at": "2026-12-13T05:26:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003178-4ac886e8",
+   "content_sha256": "4ac886e8f3abe04411aa40dca160a95b1936482170e325b3ab38cb12ccfd157c",
+   "text": "성인: 모사프리드시트르산염무수물로서 1일 15 mg을 1일 1회 경구투여한다. 이 약은 식사를 피하여 공복 상태에서 복용한다.(사용상의 주의사항 중 '3. 일반적 주의 항 2) 항' 참조) 이 약은 서방성 제제이므로 부수거나, 분쇄하거나 또는 씹어서 복용해서는 안되며, 정제 전체를 삼켜서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003178/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:55Z",
+   "last_observed_at": "2026-12-13T05:26:55Z"
   }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:31Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202204272-35172ba3",
+   "content_sha256": "35172ba3bd33980fa161448a86750e2d58bcfb7633af5965d9f33e2c8a4eee40",
+   "text": "1일 3회 식후 30분 및 필요 시 취침시에 복용하되, 복용간격을 4시간으로 한다. - 만 15세 이상: 1회 3포 - 만 11세 이상 ~ 만 15세 미만: 1회 2포 - 만 7세 이상 ~ 만 11세 미만: 1회 1½포 - 만 3세 이상 ~ 만 7세 미만: 1회 1포 - 만 2세 이상 ~ 만 3세 미만: 1회 3/4포",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204272/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
+  }
  ]
 }

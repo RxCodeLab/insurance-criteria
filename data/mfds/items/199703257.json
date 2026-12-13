@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AD04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199703257",
- "history_fetched_at": "2026-09-08T08:31:24Z",
  "revisions": [
   {
    "revision_id": "199703257-77475a39",
    "content_sha256": "77475a39c64e41bcefcb28cdc8c32464fedcdbe773263c370915c0c370b82d21",
    "ee_text": "1. 주효능 효과 다음 질환 및 증상에 있어서 제산효과 : 위.십이지장궤양, 위산과다, 급.만성 위염",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703257/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:24Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199703257-551d5ff4",
+   "content_sha256": "551d5ff41dcf151b10dee7f8716136b1b2912a720bf53584a66304f55ba32589",
+   "text": "만 15세 이상 소아 및 성인 : 히드로탈시트로서 1회 0.5-1.0g 1일 4회 식간 및 취침시에 경구투여 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703257/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

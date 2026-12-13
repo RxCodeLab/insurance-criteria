@@ -12,17 +12,26 @@
  "edi_code": "651602411,651602421",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901949",
- "history_fetched_at": "2026-09-08T08:54:42Z",
  "revisions": [
   {
    "revision_id": "201901949-879ef2cc",
    "content_sha256": "879ef2cc933d457d78c755c17372dbca3a0c4385cf3af47d761a6de5be6dc890",
    "ee_text": "장내균총의 정상화에 의한 정장 및 설사증상의 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901949/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:42Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-03-29"
+   "last_observed_at": "2026-12-13T05:26:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201901949-f4ebef59",
+   "content_sha256": "f4ebef590bfc4f2201b2ec2b66d0778f87798a473d62dc1529b9f7248e71abed",
+   "text": "성인 - 1일 2g～8g을 경구투여한다. 소아 - 2세 이상의 소아에게 1일 1g～4g을 경구 투여한다. 1회 투여용량을 식간에 음료 또는 우유와 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901949/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:34Z",
+   "last_observed_at": "2026-12-13T05:26:34Z"
   }
  ]
 }

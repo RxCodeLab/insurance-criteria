@@ -7,22 +7,31 @@
  "permit_date": "20190408",
  "cancel_date": "20240408",
  "status": "유효기간만료",
- "main_item_ingr": "[M223083]시메티콘|[M222888]클레보프리드말산염",
+ "main_item_ingr": "[M222888]클레보프리드말산염|[M223083]시메티콘",
  "main_item_ingr_eng": "Clebopride Malate/Simethicone",
  "edi_code": "",
  "atc_code": "A03FA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902135",
- "history_fetched_at": "2026-08-28T13:25:05Z",
  "revisions": [
   {
    "revision_id": "201902135-90c8668c",
    "content_sha256": "90c8668cce260adebaf9bcfeb5b87d8b8bd93af7565ca48ca07674d49d2ece05",
    "ee_text": "1) 공기연하증 및 고창에 수반하는 다음의 소화기능이상 : 고창성 소화불량, 신경성 위장장애, 과민성대장증후군 2) 엑스선 촬영시 장내 가스제거 3) 수술후 고창에 수반하는 소화기능이상",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902135/EE",
    "first_observed_at": "2026-08-28T13:25:05Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-04-08",
+   "last_observed_at": "2026-12-13T05:26:34Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902135-99405922",
+   "content_sha256": "99405922c79ddc535c4d4ccdc7322018416c6bf5e18dcf7fbbd131fb4edf87bc",
+   "text": "성인 : 1회 1캡슐 1일 3회 식전 복용한다. 엑스선 촬영 시 장내 가스제거를 위해 검사 2시간 전에 1캡슐을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902135/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:34Z",
+   "last_observed_at": "2026-12-13T05:26:34Z"
   }
  ]
 }

@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:43:54Z",
    "last_observed_at": "2026-09-08T08:43:54Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201002417-17e70f4a",
+   "content_sha256": "17e70f4a030a9c17996bcee3f4a9eca31c046045881c4da1cd02cc6a4914c597",
+   "text": "성인 : 1회 1정을 1일 3회 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002417/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
  ]
 }

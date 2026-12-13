@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L01XD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200801610",
- "history_fetched_at": "2026-09-08T08:42:16Z",
  "revisions": [
   {
    "revision_id": "200801610-6e8615c7",
    "content_sha256": "6e8615c70851f3bdee7b1dd570c4207b00aea2f27a4ebafa4b61a9a044995bcc",
    "ee_text": "포토프린을 이용한 광역학요법을 다음에 적용할 수 있다. - 완전 폐쇄성 식도암 또는 Nd:YAG 레이저술로 충분히 치료할 수 없 는 부분 폐쇄성 식도암 환자의 완화 - 완전 또는 부분 폐쇄성 기관지내의 비소세포폐암(NSCLC)환자의 폐쇄 감소와 증상의 완화",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801610/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:16Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200801610-799ff87c",
+   "content_sha256": "799ff87ce401f749abd1398c3e3348ecd7903c38c29047cf4dee17f6698dc3af",
+   "text": "이 약물을 이용한 광역학요법(Photodynamic Therapy:PDT)은 2단계의 과정으로 진행된다. 제 1 단계 : 2mg/kg의 용량으로 3-5분에 걸쳐 천천히 정맥 주사한다. 제 2 단계 : 주사 후 40-50 시간 후에 레이저 빛을 조사한다. 남아있는 종양이 있을 경우 부드럽게 괴사된 조직을 제거하고, 96-120 시간이 지난 후에는 두번째 레이저를 조사 할 수 있다. 임상시험에서 내시경을 이용한 괴사 조직제거술은 초기 레이저 조사 후 2일 후에 시행하였다. 빛 조사와 괴사 조직제거술에는 표준 내시경술이 이용된다. 환자는 초기치료 후 적어도 30일 지난 후에야 두 번째 광역학요법 치료를 받을 수 있다; 세번까지 이 광역학요법 치료를 받을 수 있다(각 시술간에는 적어도 30일 간의 간격을 두어야 한다). 약물 조제 : 5%포도당 주사액 또는 0.9% 생리식염주사액에 녹여 2.5mg/ml농도의 용액으로 만들어 정맥주사한다. 바이알 크기 희석액 부피 이용가능한 용량 농도 75mg 31.8ml 30.0ml 2.5mg/ml 15mg 6.6ml 6.0ml 2.5mg/ml 레이저 빛의 조사 : 광역학요법은 종양성장 형태와 크기를 고려해서 행해 져야 한다. 레이저 시스템은 종양의 크기 및 위치를 고려해서 광선전도관 의 형태 및 크기를 선택하며 630±3nm 파장의 광량을 일정하게 제공하 여야 한다. 광량은 암의 위치와 적응증에 따라 조절된다. 폐쇄성 기관지내암 : 종양의 길이에 따라 200 joules/cm 식도암 : 종양의 길이에 따라 300 joules/cm 광량은 전체 광선전도관 조사량(방사량)(Ｗ), 조사시간(초), 광선전도관의 길이(cm)을 기초매개변수로 계산하여 적용한다. 광량(J/cm)= 전체 광선전도관 조사량(방사량)(Ｗ) x 조사시간(초)/광선전도 관 길이(cm)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801610/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

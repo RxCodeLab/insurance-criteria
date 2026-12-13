@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197000208",
- "history_fetched_at": "2026-12-06T13:54:31Z",
  "revisions": [
   {
    "revision_id": "197000208-cf980bd3",
    "content_sha256": "cf980bd3cb92f0b8db48ff37a408bf1b0a3b9e4852615a8bbe2cb4a0b0afe75f",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림, 식욕감퇴(식욕부진), 소화불량, 과식",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000208/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "cf980bd3cb92f0b8db48ff37a408bf1b0a3b9e4852615a8bbe2cb4a0b0afe75f",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "197000208-edc800e5",
+   "content_sha256": "edc800e5a6a8078d34694f74fc94a8a71ed10c876a95a4b9c3a195dd358b124a",
+   "text": "성인 1회 5정, 1일 3회 식간 및 취침시 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000208/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

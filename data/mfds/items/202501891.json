@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AX06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501891",
- "history_fetched_at": "2026-09-08T09:04:05Z",
  "revisions": [
   {
    "revision_id": "202501891-a95e9110",
    "content_sha256": "a95e9110584055cf2696692abd3fd0280183573cba60b05de9bb04060150f440",
    "ee_text": "원발성 담즙성 담관염(PBC) 성인 환자의 치료 - 우르소데옥시콜산(UDCA)에 반응이 불충분한 환자에서 UDCA와 병용요법 - UDCA에 내약성이 없는 환자에서 이 약의 단독요법 비대상성 간경화(예, 복수, 정맥류 출혈 및 간성 뇌 병증) 환자에 대한 이 약의 투여는 권장되지 않는다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501891/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:05Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-07-24"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501891-39f174a7",
+   "content_sha256": "39f174a7d2ff9455365b49e4c82b022dcaed2efd9a4e2e4c4c0746bbddd16148",
+   "text": "이 약 투여를 시작하기 전에 근육 통증 또는 근병증을 확인한다. 가임 여성은 임신 여부를 확인한다. 이 약의 권장 용량은 1일 1회 80 mg이며, 식사와 관계없이 경구 복용한다. 담즙산 결합 수지를 복용하는 경우, 이 약과 최소 4시간 이상의 간격을 두고 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501891/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

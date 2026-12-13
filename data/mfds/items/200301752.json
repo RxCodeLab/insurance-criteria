@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:12Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301752-ab29ebe2",
+   "content_sha256": "ab29ebe21fc2b3253d97f73b66908de30182f8f3949589a8a9150695db71439f",
+   "text": "성인 : 1회2정, 1일4회까지 공복시를 피하여 복용한다. 연령,증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301752/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
  ]
 }

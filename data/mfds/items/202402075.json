@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402075",
- "history_fetched_at": "2026-09-08T09:03:16Z",
  "revisions": [
   {
    "revision_id": "202402075-42210c3e",
    "content_sha256": "42210c3e92c5d6b3747a42ffbae3bf38a8b51824631c01de2caece2288dcf205",
    "ee_text": "코감기(급성비염(코염)), 알레르기성 비염(코염) 또는 부비동염에 의한 다음 증상의 완화 : 코막힘, 콧물, 재채기, 눈물, 인후통(목구멍통증), 머리 무거움",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402075/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:16Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-08-28"
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402075-8ab4f5d8",
+   "content_sha256": "8ab4f5d81730d1fb554d96f7b36c86c2633e4b41930346c6bc6c9fa982518a58",
+   "text": "성인 및 만 15세 이상 : 1회 2정, 1일 3회 만 8세 ~ 만 15세 미만 : 1회 1정, 1일 3회 매 식후복용하고 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402075/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

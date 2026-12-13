@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904259",
- "history_fetched_at": "2026-08-27T12:10:19Z",
  "revisions": [
   {
    "revision_id": "201904259-0162f240",
    "content_sha256": "0162f24003ef8ac1e754a64a70c914a6bcae8a7e79e77c40663546382d846c9c",
    "ee_text": "1. 천식의 방지 및 지속적 치료 2. 계절 및 연중 알레르기비염 증상 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904259/EE",
    "first_observed_at": "2026-08-27T12:10:19Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-06-19",
+   "last_observed_at": "2026-12-13T05:26:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904259-4069dd49",
+   "content_sha256": "4069dd494262aa607b07a035c675bcfc4eea1e6c2ecd00739cd0739ce2c2870c",
+   "text": "이 약은 1일 1회 복용하되, 천식 환자의 경우 저녁에 복용하고, 알레르기비염 환자의 경우는 환자의 상태에 따라 투약시간을 정한다. 천식과 알레르기비염이 모두 있는 환자는 1일 1회, 1회 1정을 저녁에 복용하도록 한다. 천식 또는 알레르기비염 5 mg 츄정 6～14세 어린이 : 몬테루카스트로서 1일 1회 5 mg을 씹어서 복용한다. 이 약은 식사 전 1시간 또는 식사 후 2시간에 투여한다. 4 mg 츄정 2～5세 어린이 : 몬테루카스트로서 1일 1회 4 mg을 씹어서 복용한다. 이 약은 식사 전 1시간 또는 식사 후 2시간에 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904259/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

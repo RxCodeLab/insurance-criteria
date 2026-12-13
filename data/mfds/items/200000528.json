@@ -12,17 +12,26 @@
  "edi_code": "643700271",
  "atc_code": "J01DB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000528",
- "history_fetched_at": "2026-09-08T08:33:32Z",
  "revisions": [
   {
    "revision_id": "200000528-4e697b4f",
    "content_sha256": "4e697b4f56d3120af24e95ec91c31045b3d79e1f119fbe7ef17f107712eeb47b",
    "ee_text": "○ 유효균종 황색포도구균, 표피포도구균, 화농성연쇄구균, 대장균, 클레브시엘라속, 프로테우스미라빌리스 ○ 적응증 요로감염증, 담관염, 자궁내감염, 자궁부속기염등 부인과 감염증, 피부 및 연조직감염증, 골 및 관절감염증, 외과의 감염예방 및 잠재감염치료",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000528/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:32Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200000528-f0c14cd1",
+   "content_sha256": "f0c14cd13698ba96143e6cd068dc47ccbffb6f0b017b2da77ad08c09315ccf25",
+   "text": "1. 성인 세파제돈나트륨으로서 그람양성균에 의한 감염증의 경우 1일 1~2g(역가)을 2~3회 분할 정맥주사하고 그람음성균에 의한 감염증의 경우 1일 3~4g(역가)을 2~3회 분할 투여한다. 생명을 위협하는 감염증 및 중등도 감수성균에 의한 감염증의 경우에는 1일 6g(역가)까지 증량할 수 있다. 2. 신기능손상 환자: 투여량 및 투여간격은 신손상의 정도(특히 간손상인 경우)에 따라 결정된다. 주사액의 조제: 정맥주사 시는 이 약 1g(역가)을 주사용수 5mL에 녹여 2~3분간에 걸쳐 천천히 주사한다. 용해 후 가능한 한 6시간 이내에 사용하는 것이 바람직하나 실온에서 24시간 보관 시 역가의 변화는 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000528/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "653102921",
  "atc_code": "J01MA14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201506838",
- "history_fetched_at": "2026-09-08T08:49:39Z",
  "revisions": [
   {
    "revision_id": "201506838-cebe6c89",
    "content_sha256": "cebe6c89eaf12ddf18af11da2030b3067c7c1d7df4bb465ed420c8cbdedad3e5",
    "ee_text": "1. 유효균종 1) 그람양성균 : Enterococcus faecalis (많은 종이 중간정도의 감수성 보임), Staphylococcus aureus (메티실린에 감수성이 있는 균주 포함), Streptococcus milleri group(Streptococcus anginosus, Streptococcus constellatus), Streptococcus pneumoniae(페니실린과 마크로라이드에 내성이 있는 균주 포함), Streptococcus pyogenes(A group), Streptococcus mitior, Streptococcus agalactiae, Streptococcus dysgalactiae, Staphylococcus cohnii, Staphylococcus epidermidis(메티실린에 감수성이 있는 균주 포함), Staphylococcus haemolyticus, Staphylococcus hominis, Staphyloccocus saprophyticus, Staphylococcus simulans 2) 그람음성균 : Haemophilus influenzae (β-lactamase 음성균과 양성균주 포함), Haemophilus parainfluenzae, Klebsiella pneumoniae, Moraxella catarrhalis(β-lactamase 음성균과 양성균주 포함), E. coli, Enterobacter cloacae, Bordetella pertussis, Klebsiella oxytoca, Enterobacter aerogenes, Enterobacter intermedius, Enterobacter sakazaki, Proteus mirabilis, Proteus vulgaris, Morganella morganii, Providencia rettgeri 3) 이형균 : Chlamydia pneumoniae, Mycoplasma pneumoniae, Legionella pneumophila, Coxiella burnettii 4) 혐기성균 : Bacteroides distasonis, Bacteroides fragilis, Bacteroides ovatus, Bacteroides thetaiotaomicron, Bacteroides uniformis, Fusobacterium spp., Porphyromonas spp., Porphyromonas anaerobius, Porphyromonas asaccharolyticus,Porphyromonasmagnus,Prevotellaspp., Propionibacterium spp., Clostridium perfringens, Peptostreptococcus species 2. 적응증 1) 호흡기 감염 : 급성 부비동염, 만성 기관지염의 급성 악화, 지역사회감염폐렴 2) 피부 및 연조직 감염 3) 합병 복강내 감염 이 약을 포함한 플루오로퀴놀론계 약물은 중대한 이상반응과 관련이 있으므로 급성세균성부비동염 및 만성기관지염의 급성세균성악화는 다른 치료 방법이 없는 환자에게 사용한다.",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506838/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:39Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2020-05-21"
+   "last_observed_at": "2026-12-13T05:26:05Z"
   },
   {
    "revision_id": "201506838-48c1ec18",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:49:39Z",
    "last_observed_at": "2026-09-08T08:49:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201506838-50e9e4d4",
+   "content_sha256": "50e9e4d44abc0661f591a7f149d30cab0ce777e5ba3af719f2f1ffc58c0ce2f5",
+   "text": "○ 성인 : 목시플록사신으로서 1일 400 mg을 60분 이상 정맥주입한다. ○ 신장애 환자(크레아티닌청소율 30 mL/min/1.73㎡ 미만 포함) : 용량조절이 필요하지 않다. ○ 투여기간 투여기간은 감염정도 또는 임상반응에 따라 결정되어야 한다. 권장기간은 다음과 같다. - 급성 부비동염에 대한 순차요법의 총 치료기간(정맥/경구) : 10일 - 만성 기관지염의 급성 악화에 대한 순차요법의 총 치료기간(정맥/경구) : 5일 - 지역사회감염폐렴에 대한 순차요법의 총 치료기간(정맥/경구) : 7 ∼ 14일 - 단순 피부 및 연조직 감염에 대한 순차요법의 총 치료기간(정맥/경구) : 7일 - 합병 피부 및 연조직 감염에 대한 순차요법의 총 치료기간(정맥/경구) : 7 ∼ 21일 - 합병 복강내 감염에 대한 순차요법의 총 치료기간(정맥/경구) : 5 ∼ 14일",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506838/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
   }
  ]
 }

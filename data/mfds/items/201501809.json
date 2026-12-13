@@ -7,22 +7,31 @@
  "permit_date": "20150402",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M227778]디메티콘|[M273864]우담즙 건조엑스|[M051916]헤미셀룰라제|[M040678]판크레아틴",
+ "main_item_ingr": "[M040678]판크레아틴|[M051916]헤미셀룰라제|[M273864]우담즙 건조엑스|[M227778]디메티콘",
  "main_item_ingr_eng": "Dimethicone/Hemicellulase/Ox Bile Dried Extract/Pancreatin",
  "edi_code": "",
  "atc_code": "A09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501809",
- "history_fetched_at": "2026-08-28T13:24:42Z",
  "revisions": [
   {
    "revision_id": "201501809-286238c3",
    "content_sha256": "286238c3b12d46d86e2ad405992ae10e43fd39d2ee3a5cf7ad3fca20120802ff",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501809/EE",
    "first_observed_at": "2026-08-28T13:24:42Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:00Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501809-9fa4411c",
+   "content_sha256": "9fa4411cfb44d4721bac9bf28493a85055f9aa7f7e328d58da6bc555ad2bfca3",
+   "text": "만 15세 이상 : 1회 2정 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501809/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:00Z",
+   "last_observed_at": "2026-12-13T05:26:00Z"
   }
  ]
 }

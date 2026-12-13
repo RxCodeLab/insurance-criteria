@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07AP01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801540",
- "history_fetched_at": "2026-09-08T08:53:02Z",
  "revisions": [
   {
    "revision_id": "201801540-33a4bdab",
    "content_sha256": "33a4bdab76a8b9807dc6e4d03b87bb838973aea6a306b769797a04e2e28f9c36",
    "ee_text": "만5세 이상 소아 및 성인에서 장티푸스의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801540/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:02Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-04-09"
+   "last_observed_at": "2026-12-13T05:26:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801540-295277cb",
+   "content_sha256": "295277cb4b90d8d50fce51cf3f0a32967e4554d019f77ee0c85eabfe4a9032af",
+   "text": "만5세 이상 소아와 성인에 연령에 관계없이 동일한 접종용량과 접종기간을 적용한다. 1일, 3일, 5일차에 공복이거나 식사 1시간 전 이 약을 1회 1캡슐 씩 차갑거나 미지근한 물(37°C 이하)과 함께 복용한다. 이 약은 씹어서는 안 되며 가능한 한 빨리 삼켜야 한다. 예방을 목적으로 하는 시점 7~10일 이전에 접종이 완료되도록 복용한다. 추가접종 적절한 추가접종 스케줄에 대한 연구는 수행된 바 없다. 다만, 제한된 자료에 의하면 건강한 성인에서 기초접종에 의한 면역반응은 3년간 지속되었다. 장티푸스가 유행하고 있는 지역으로 여행할 때 최종 백신접종일로부터 3년이 경과된 상태라면 추가 접종하는 것이 권장된다. 장티푸스 유행 지역에서 실시한 현장조사 결과 예방접종 후 7년까지 62%(95% CI: 48–73%)의 예방효과를 보였다. 추가접종은 초기 접종일정과 같이 1일, 3일, 5일차에 각 1캡슐을 복용해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801540/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

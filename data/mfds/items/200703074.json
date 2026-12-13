@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:52:36Z",
    "last_observed_at": "2026-08-27T13:52:36Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200703074-e1e0a07c",
+   "content_sha256": "e1e0a07c3583c18daa64d4ecd6dd4fa60eb63d83f7d69fcdf45ccda46771e7aa",
+   "text": "* 100 mg/mL 치료초기 1주일간은 L-아스파라긴산-L-오르니틴으로서 1일 1 g(2앰플)씩 정맥주사하는 것이 바람직하며 이 용량은 3 ～ 4주 계속 할 수 있으며, 또는 주사와 경구요법을 격주로 사용할 수 있다. 중증에는 1일 2 g(4앰플)으로 증량할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200703074/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:29Z",
+   "last_observed_at": "2026-12-13T05:25:29Z"
+  }
  ]
 }

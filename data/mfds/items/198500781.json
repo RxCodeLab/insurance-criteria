@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A10X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500781",
- "history_fetched_at": "2026-12-06T22:29:39Z",
  "revisions": [
   {
    "revision_id": "198500781-a636a82c",
    "content_sha256": "a636a82ceff30a99a1bddac83c3a5aa3cb0c2c4a87e8752b0645b573eafcf9db",
    "ee_text": "소갈(당뇨 등)의 입마름(갈증으로 물을 마시고 많이 먹는데도 여위며 자주 소변을 보는 증세가 있는 사람의 입이 마르는 증상)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500781/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a636a82ceff30a99a1bddac83c3a5aa3cb0c2c4a87e8752b0645b573eafcf9db",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "198500781-dda94622",
+   "content_sha256": "dda94622076965419e2fb0cd8831faf01ba71b91cfdf34e9cb1b6cedc47cde8f",
+   "text": "(대환) 보통 성인 1회 1환을 1일 1회 식전 또는 식간(식사 때와 식사 때 사이)에 물 또는 따뜻한 물과 함께 복용한다. (소환) 보통 성인 1회 15환을 1일 1회 식전 또는 식간(식사 때와 식사 때 사이)에 물 또는 따 뜻한 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500781/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "D03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106197",
- "history_fetched_at": "2026-09-08T09:00:30Z",
  "revisions": [
   {
    "revision_id": "202106197-1b64345f",
    "content_sha256": "1b64345fe9eb278eb03a6043c68ebcf1cdf8d062fcb734e139fb76749223f908",
    "ee_text": "다음과 같은 상처에 이식하여 기능적인 표피층이 생성되도록 한다. 1. 심한 이도화상이 체표면적의 30% 이상을 차지하는 화상 2. 삼도화상이 체표면적의 10% 이상을 차지하는 화상",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106197/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:30Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-27"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106197-46e9ec74",
+   "content_sha256": "46e9ec741a41412866cf357f95fb5d71c2da2ce42fbc97580bc09a41ada34301",
+   "text": "이 약 1개(56cm2)당 1~4X107 개의 세포가 들어있다. 환자의 피부조직을 떼어내 세포를 분리, 배양하여 만든 이 약을 환자 본인에게 이식한다. 이 약은 피부조직에서 세포를 분리, 배양시작 후 적어도 15일이 경과된 시점에서 제조되며 그 후 한 차례 또는 여러 차례 시술이 가능하다. 시술에 필요한 이 약의 수는 환자의 상태나 이식할 상처부위를 고려하여 미리 결정한다. 초기에 상처부위의 죽은 피부를 제거하고 임시로 진피대체품을 사용하여 깨끗하고 혈관이 생성된 상처부위를 준비함으로써 이 약의 생착률을 증가시킬 수 있다. 이 약을 미리 준비된 상처부위에 고정시킨다. 이 약은 겹치는 부위를 최소화하며 상처부위에 밀착시킨다. 바셀린 거즈 위에 한 겹의 성근 거즈를 덮어 고정시킨 후 7~10일 동안 건드리지 않는다. 바깥쪽에 흡수력이 높은 거즈 5겹 정도를 덮어 주고 매일 갈아주어 감염을 방지한다. 7~10일 후 표피층이 부착된 바셀린 거즈까지 제거하는데 생착된 이 약이 조금이라도 떼어지면 바셀린 거즈의 제거를 중단하고 24시간을 더 기다린 후 다시 시도한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106197/UD",
+   "official_revision_date": "20210827"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:39:26Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "46e9ec741a41412866cf357f95fb5d71c2da2ce42fbc97580bc09a41ada34301",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106197/UD"
  ]
 }

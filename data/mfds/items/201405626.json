@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11HA30",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405626",
- "history_fetched_at": "2026-09-08T08:48:04Z",
  "revisions": [
   {
    "revision_id": "201405626-9b0137d0",
    "content_sha256": "9b0137d0f08e1c43138c2fcf1e493f6800b556ff523ffc6b38760c3197d631bd",
    "ee_text": "1. 주효능 효과 1) 판토텐산결핍증의 예방 및 치료 2) 판토텐산의 수요가 증대하고 식사로부터 섭취가 불충분한 때의 보급(소모성질환, 갑상선기능항진증, 임부, 수유부 등) 3) 다음 질환 중 판토텐산의 결핍 또는 대사장애가 관여한다고 추정되는 경우: 스트렙토마이신 및 카나마이신에 따른 부작용의 예방 및 치료, 접촉피부염, 급 만성습진, 수술 후 장관 마비",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405626/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:04Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405626-43608644",
+   "content_sha256": "43608644460002ff47267fcd3493672134bc9fa8afba0846512bcfd1ccb57806",
+   "text": "성인: D-판테놀로서 1회 20~100mg 1일 1~2회 근육 또는 정맥주사한다. 수술 후 장관 마비에는 1회 50~500mg 1일 1~3회 투여하고 필요 시 6회까지 증가할 수 있다. 연령, 증상에 따라 적절히 증감한다. 주사액의 조제: 정맥주사시는 이 약 500mg을 포도당주사액 또는 유산염링겔용액 등의 정맥주사용액과 혼합하여 천천히 정맥내 주입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405626/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:57Z",
+   "last_observed_at": "2026-12-13T05:25:57Z"
   }
  ]
 }

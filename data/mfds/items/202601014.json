@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601014",
- "history_fetched_at": "2026-09-08T09:05:00Z",
  "revisions": [
   {
    "revision_id": "202601014-f4aa3020",
    "content_sha256": "f4aa3020c2af64672de837d7fde0dc076900092dd0a48700df6793acab0ce760",
    "ee_text": "○ 아토피습진으로 인한 가려움 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601014/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:00Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-09"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601014-a43af441",
+   "content_sha256": "a43af4413b4a3e84fd2c011b4bd92d0f681996bc700216b13d6424e35f687fc7",
+   "text": "○ 1～12세 : 달맞이꽃종자유로서 1회 900～1,800 mg(감마리놀렌산으로서 80～160 mg)을 1일 2회 복용한다. 1세 미만의 영아는 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601014/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

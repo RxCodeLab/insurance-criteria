@@ -12,17 +12,15 @@
  "edi_code": "671805860",
  "atc_code": "M01AE20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501350",
- "history_fetched_at": "2026-09-08T08:48:37Z",
  "revisions": [
   {
    "revision_id": "201501350-e19b2b6e",
    "content_sha256": "e19b2b6e07370de1d49e0bebef0071f40bc380f2a5a0182a7eab0c2c88c38966",
    "ee_text": "다음 질환의 증상이나 징후의 완화 : 골관절염, 류마티스관절염, 요통(허리통증), 급성 통증(예 : 외상 후 동통, 원발월경통)",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501350/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:37Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2022-05-31"
+   "last_observed_at": "2026-12-13T05:25:59Z"
   },
   {
    "revision_id": "201501350-a8451f88",
@@ -43,6 +41,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:48:37Z",
    "last_observed_at": "2026-09-08T08:48:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501350-7a33ccff",
+   "content_sha256": "7a33ccff9af7d6a266de976aa7746d91687c270bb3124b4906c6eb148a6edadd",
+   "text": "이 약은 서방성 정제이므로 분쇄하거나 분할 또는 씹지 않고 전체를 복용한다. 성인 : 1일 2회, 1회 1정(펠루비프로펜으로서 45mg) 식후 경구 투여한다. 원발월경통의 경우, 초기 권장 투여량은 이 약 1정이며, 필요 시 투여 첫 날에 이 약 1정을 추가로 투여한다. 투여 둘째 날부터는 필요 시 권장량으로서 이 약 1회 1정, 1일 2회 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501350/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

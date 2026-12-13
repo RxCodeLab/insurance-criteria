@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197600024",
- "history_fetched_at": "2026-12-06T14:46:35Z",
  "revisions": [
   {
    "revision_id": "197600024-e88cb64f",
    "content_sha256": "e88cb64fb4075af0760104dae5a1465efd0f922aca444df5f57f8aecb96172cc",
    "ee_text": "체질이 허약한 여성으로 어깨가 결리며 피로하기 쉽고, 정신불안 등의 정신신경증상, 때때로 변비가 있는 사람의 다음 증상 : 냉증, 허약체질, 월경불순, 월경곤란, 갱년기장애",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600024/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:24Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e88cb64fb4075af0760104dae5a1465efd0f922aca444df5f57f8aecb96172cc",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "197600024-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600024/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "643301620",
  "atc_code": "M01AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300064",
- "history_fetched_at": "2026-12-06T18:07:09Z",
  "revisions": [
   {
    "revision_id": "198300064-4206ccff",
    "content_sha256": "4206ccff3d20dbec889a688f7a36d6e6e31d921b7065421d60a8c6579bf944d9",
    "ee_text": "1. 주효능 효과 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 건염(힘줄염), 급성통풍, 월경곤란증 2. 다음 질환에도 사용할 수 있다. 활액(윤활)낭염, 골격근장애(염좌(삠), 좌상(타박상), 외상(상처), 요천통(허리통증)), 수술후 동통(통증), 편두통, 발치(이를 뽑음)후 동통(통증)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300064/EE",
    "first_observed_at": "2026-08-28T13:23:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4206ccff3d20dbec889a688f7a36d6e6e31d921b7065421d60a8c6579bf944d9",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198300064-be125b1c",
+   "content_sha256": "be125b1c8c303817e435f25587a681289e1a59cd1d16f8d3181b14e23f73e8a1",
+   "text": "1. 류마티양 관절염, 골관절염, 강직성 척추염 성인 나프록센나트륨으로서 1회 275-550mg 1일 2회(12시간마다) 경구투여(복용)한다. 2. 급성통풍 성인 나프록센나트륨으로서 초회량(처음 복용량)으로 825mg을 경구투여(복용)하고 발작이 소실(없어짐)될 때까지 8시간 간격으로 275mg을 경구투여(복용)한다. 3. 골격근장애, 수술후 동통(통증), 발치(이를 뽑음)후 동통(통증), 월경곤란증, 건염(힘줄염), 활액(윤활)낭염 성인 나프록센나트륨으로서 초회량(처음 복용량)으로 550mg을 경구투여(복용)한 후 6-8시간간격으로 275mg씩 투여한다. 1일 총용량이 1375mg을 초과하지 않도록 한다. 4. 편두통 성인 나프록센나트륨으로서 초회량(처음 복용량)으로 825mg을 경구투여(복용)한다. 필요하면 1일 275-550mg을 더 투여할 수 있으며 초회량(처음 복용량)의 투여 30분 후에 투여한다. 1일 총용량이 1375mg을 초과하지 않도록 한다. 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300064/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

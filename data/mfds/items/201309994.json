@@ -12,17 +12,26 @@
  "edi_code": "698002140",
  "atc_code": "C08CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201309994",
- "history_fetched_at": "2026-08-28T13:24:33Z",
  "revisions": [
   {
    "revision_id": "201309994-f1b06cf8",
    "content_sha256": "f1b06cf8710cf1324a6fb7a5f701502c2157267ed61371605020b69ba4499d7c",
    "ee_text": "1. 고혈압, 관상동맥의 고정폐쇄(안정형협심증) 또는 관상혈관계의 혈관 경련과 혈관수축(이형협심증)에 의한 심근성허혈증 2. 최근 혈관조영술로 관상동맥심질환이 확인된 환자로 심부전이 없거나 심박출량이 40% 미만이 아닌 환자의 -협심증으로 인한 입원의 위험성 감소 -관상동맥 혈관재생술에 대한 위험성 감소",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309994/EE",
    "first_observed_at": "2026-08-28T13:24:33Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:50Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201309994-3672c5fe",
+   "content_sha256": "3672c5fe45a9a6357b84c6538c6b25d03375c83adea785366369b74b799d5248",
+   "text": "성인: 암로디핀으로서 1일 1회 5㎎을 경구투여하며 환자의 반응에 따라 1일 최고 10㎎까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309994/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:50Z",
+   "last_observed_at": "2026-12-13T05:25:50Z"
   }
  ]
 }

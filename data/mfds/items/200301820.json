@@ -12,17 +12,26 @@
  "edi_code": "643503091",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301820",
- "history_fetched_at": "2026-09-08T08:37:05Z",
  "revisions": [
   {
    "revision_id": "200301820-cea732a8",
    "content_sha256": "cea732a84947d45a51f9a979534eed65543c6dc3b751f059dcb075dd4dae3ede",
    "ee_text": "건조한 눈, 하드콘택트렌즈 착용시",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301820/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:05Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301820-ded49c95",
+   "content_sha256": "ded49c9570be7ee4a538eb8353067289d9e7cb31f927dbd39d190df086b3f9ee",
+   "text": "1회 1-2방울 1일 4-5회 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301820/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

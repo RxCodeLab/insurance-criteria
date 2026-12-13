@@ -7,22 +7,31 @@
  "permit_date": "19950707",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223212]d-클로르페니라민말레산염|[M040218]베타메타손|[M223212]d-클로르페니라민말레산염|[M040218]베타메타손",
+ "main_item_ingr": "[M040218]베타메타손|[M223212]d-클로르페니라민말레산염|[M040218]베타메타손|[M223212]d-클로르페니라민말레산염",
  "main_item_ingr_eng": "Betamethasone/D-Chlorpheniramine Maleate",
  "edi_code": "",
  "atc_code": "H02BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199504329",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199504329-0a04733d",
    "content_sha256": "0a04733d31bbed1a7f613f0603f3c2eb53ad076f13774d82f4a1054883931207",
    "ee_text": "- 급성 두드러기, 알레르기성 비염, 약진 - 아토피성 피부염, 습진, 접촉성 피부염의 급성기 및 급성악화기",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504329/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199504329-318794b1",
+   "content_sha256": "318794b11c8ce7b5e7961243dc5e39c51d956b9af7b2a097a2009405e8080d87",
+   "text": "1. 성인 및 12세 이상 소아 초기에는 1회 1 ～ 2정, 1일 1 ～ 4회 경구투여한다. 유지량은 1일 3 ～ 4정이다. 2. 6세이상 ～ 12세미만 어린이 1회 1/2 ～ 1정, 1일 2회 투여한다. 증상이 개선되면 최소 유지량으로 감량하여 중단하고 오랫동안 사용하지 않도록 주의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504329/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

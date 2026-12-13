@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502114",
- "history_fetched_at": "2026-09-08T09:04:11Z",
  "revisions": [
   {
    "revision_id": "202502114-853b00b3",
    "content_sha256": "853b00b32203e6c126e9b750901d8d736c773ea9f02817fa75b69b98fc3d1589",
    "ee_text": "피부 균열, 동상, 티눈, 땀띠, 접촉성 피부염, 외상, 화상, 치핵에 의한 통증, 항문열상, 습진·피부염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502114/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:11Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-08-13"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502114-39a6ba3b",
+   "content_sha256": "39a6ba3bc1625de6292be977045b803cdc030d3845236a53fef677ceb1f3486b",
+   "text": "환부를 청결하게 한 후 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502114/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

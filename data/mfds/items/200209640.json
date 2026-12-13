@@ -7,22 +7,31 @@
  "permit_date": "20020702",
  "cancel_date": "20250106",
  "status": "취하",
- "main_item_ingr": "[M245424]불활화백일해균69kDa외막단백질(균주명:Tohama주, 1상)|[M245423]불활화백일해균선모적혈구응집소(균주명:Tohama주, 1상)|[M245422]백일해톡소이드(균주명:Tohama주, 1상)|[M104500]파상풍톡소이드(균주명:Massachusetts주)|[M104501]디프테리아톡소이드(균주명:Mass8주)",
+ "main_item_ingr": "[M104501]디프테리아톡소이드(균주명:Mass8주)|[M104500]파상풍톡소이드(균주명:Massachusetts주)|[M245422]백일해톡소이드(균주명:Tohama주, 1상)|[M245423]불활화백일해균선모적혈구응집소(균주명:Tohama주, 1상)|[M245424]불활화백일해균69kDa외막단백질(균주명:Tohama주, 1상)",
  "main_item_ingr_eng": "B. Pertussis Toxoid (Strain: Tohama, Phase 1)/Diphtheria Toxoid (Strain: Mass8 Strain)/Inactivated B. Pertussis B69kDa outer membrane Protein (Strain: Tohama, Phase 1)/Inactivated B. pertussis Filamentous Hemagglutinin (Strain: Tohama, Phase 1)/Tetanus Toxoid (Strain: Massachusetts)",
  "edi_code": "",
  "atc_code": "J07A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200209640",
- "history_fetched_at": "2026-09-08T08:36:32Z",
  "revisions": [
   {
    "revision_id": "200209640-22c1e6b2",
    "content_sha256": "22c1e6b21f3c6da02c0d98690fe408e333234913bf155ee1b3a68382a94fabb2",
    "ee_text": "디프테리아, 파상풍 및 백일해의 예방",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209640/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:32Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209640-ee249bb4",
+   "content_sha256": "ee249bb4b90c95ebb3314f17b62d4e34b04bf2345f3f99dffa8860ca92e319c8",
+   "text": "1. 기초접종 : 1회 용량 0.5mL씩 생후 2, 4, 6 개월에 3회 접종한다. 2. 추가접종 : 기초접종 후 생후 15∼18개월, 4∼6세에 1회 0.5mL을 접종한다 . 이 약은 근육 심부에 주사하며, 절대로 정맥 주사하여서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209640/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

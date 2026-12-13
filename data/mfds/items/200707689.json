@@ -12,17 +12,26 @@
  "edi_code": "648901061",
  "atc_code": "G01AA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200707689",
- "history_fetched_at": "2026-09-08T08:41:38Z",
  "revisions": [
   {
    "revision_id": "200707689-6513ef5c",
    "content_sha256": "6513ef5cb932203947274cca8b90907a04a7ea9664b733359953e7b6a5ab3e30",
    "ee_text": "세균성 질증(헤모필루스 질염, 가드네렐라 질염, 비특이성 질염, 코리네박테리움 질염, 혐기성 질증)",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200707689/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:38Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200707689-47b3220f",
+   "content_sha256": "47b3220feb5636d6ad204ccd5cb9b77418edff69d39b9e6eef378e58dd339ff1",
+   "text": "클린다마이신포스페이트로서 100mg (이 약으로서 약 5g)을 1일 1회 취침전 3-7일간 질내에 투여합니다. 연령, 증상에 따라 적절히 증감합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200707689/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

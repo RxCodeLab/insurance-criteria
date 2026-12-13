@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:40:51Z",
    "last_observed_at": "2026-08-27T13:40:51Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200402069-0b22e9cd",
+   "content_sha256": "0b22e9cdbc42735ee650a768dd91f4866d04ae67d2da8213cb3ead156a6eb2eb",
+   "text": "성인 1회 1정, 1일 3회 식전에 경구투여 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402069/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
  ]
 }

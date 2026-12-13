@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01AB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203616",
- "history_fetched_at": "2026-09-08T09:01:33Z",
  "revisions": [
   {
    "revision_id": "202203616-8f072698",
    "content_sha256": "8f07269810ec791010c678bb8b7e4748b2d25e906f757f10c1e8d3ea2e6e585b",
    "ee_text": "전신마취",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203616/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:33Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-09-20"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203616-c32c61a4",
+   "content_sha256": "c32c61a468d909646003dad39ee0dc8d26c18300b7c7fe3acc3df060f4dc3eb9",
+   "text": "O 성인 1. 유도 : 세보플루란과 산소 또는 산소·아산화질소 혼합가스로서 흡입한다. 또한, 수면량의 정맥마취제를 투여하고 이 약과 산소 또는 산소·아산화질소 혼합가스로서 흡입하여 유도할 수 있다. 보통 0.5-5.0%로 유도할 수 있다. 2. 유지 : 환자의 임상상태를 관찰하면서 산소·아산화질소와 병용하여 최소유효농도로 외과적 마취상태를 유지한다. 보통 4.0% 이하로 유지한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203616/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

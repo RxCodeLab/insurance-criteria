@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200503343",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200503343-f4c157fd",
    "content_sha256": "f4c157fdaed321eadbbf0e76ae6eebcb9b1c1a1f86fa58ff4eb7d7b27347aad7",
    "ee_text": "진통.소염-염좌, 타박, 근육통, 관절통, 골절통, 요통, 견통, 동창",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503343/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503343-f7835e0b",
+   "content_sha256": "f7835e0b23a27cf4f1cb9bfdae3b1e95ebcb0b9612a14422902f628875a56988",
+   "text": "1일 1-2회 약면의 비닐을 떼어버리고 나서 환부에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503343/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

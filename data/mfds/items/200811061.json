@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01BA52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200811061",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200811061-96986368",
    "content_sha256": "9698636863faf6e0cd9fde8eccb3685aba82b159f6213e3945f4ce5b9952243c",
    "ee_text": "(정제)(시럽제) 코감기, 알레르기 및 혈관운동성 코염에 의한 다음 증상의 완화 : 재채기, 콧물, 코막힘, 눈물 (캡슐제) 코감기, 알레르기 및 혈관운동성 코염에 의한 다음 증상의 완화 : 재채기, 콧물, 코막힘",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811061/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200811061-83dd7636",
+   "content_sha256": "83dd76367cfa1185ecdd755a2aa212b49b51a043e931d4a763a94d0731f217db",
+   "text": "(정제) 성인 : 1회 1정 소아(12 〜 14세) : 1회 1/2정 1일 3회 식후에 복용한다. (캡슐제) 성인 : 1회 1캅셀 소아(12 〜 14세) : 1회 1/2캅셀 1일 3회 식후에 복용한다. (시럽제) 성인 및 12세 이상의 소아 : 1회 10 mL 12세 미만 소아 : 의사의 진료를 받는다. 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811061/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

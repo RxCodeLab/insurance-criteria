@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "D08AJ57",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801854",
- "history_fetched_at": "2026-09-08T08:53:06Z",
  "revisions": [
   {
    "revision_id": "201801854-918664a8",
    "content_sha256": "918664a8970a9b37028ab44fcf626769b34c62eda7689bc7115a2b355eaf7b49",
    "ee_text": "- 질, 외음부, 음경귀두를 포함한 항문생식기 부분에서 진단, 수술 전 및 카테터 삽입 전 소독 - 작은 상처부위의 단기적인 소독",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801854/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:06Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2021-03-15"
+   "last_observed_at": "2026-12-13T05:26:24Z"
   },
   {
    "revision_id": "201801854-cea4e95a",
@@ -33,6 +31,17 @@
    "official_revision_date": "2018-04-30",
    "first_observed_at": "2026-09-08T08:53:06Z",
    "last_observed_at": "2026-09-08T08:53:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801854-78efbef7",
+   "content_sha256": "78efbef7da1cb515e13cafb69602b3a721cb32a8f8e84d964d862b71f39baea6",
+   "text": "국소적으로만 사용한다. 치료 부위에 직접 분사하거나 면봉 등을 이용해서 해당 부위에 충분히 바르고 최소 1~2분간 기다린다. 필요 시 다음 시술(예: 붕대감기, 밴드 등)을 진행할 수 있다. 지금까지 이 약의 사용경험은 최대 14일까지이므로 이 약은 단기적으로만 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801854/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

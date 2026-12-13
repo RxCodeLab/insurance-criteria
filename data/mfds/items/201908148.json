@@ -7,7 +7,7 @@
  "permit_date": "20191128",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M112693]홍삼70%에탄올 연조엑스|[M110561]음양곽10%에탄올 유동엑스|[M084567]녹용50%에탄올유동엑스|[M223167]우르소데옥시콜산|[M204304]피리독신염산염|[M040064]니코틴산아미드|[M223262]티아민질산염|[M222996]리보플라빈포스페이트나트륨",
+ "main_item_ingr": "[M222996]리보플라빈포스페이트나트륨|[M223262]티아민질산염|[M040064]니코틴산아미드|[M204304]피리독신염산염|[M223167]우르소데옥시콜산|[M084567]녹용50%에탄올유동엑스|[M110561]음양곽10%에탄올 유동엑스|[M112693]홍삼70%에탄올 연조엑스",
  "main_item_ingr_eng": "Cervi Parvum Cornu 50% Ethanol Fluid Extract/Epimedium Herb 10% Ethanol Fluid Extract/Nicotinamide/Pyridoxine Hydrochloride/Red Ginseng 70% Ethanol Soft Extract/Riboflavin Sodium Phosphate/Thiamine Nitrate/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A11EX",
@@ -20,7 +20,7 @@
    "ee_text": "1. 다음의 경우의 비타민 B 1 , B 2 , B 6 의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 2. 자양강장",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908148/EE",
    "first_observed_at": "2026-09-01T22:58:22Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
+   "last_observed_at": "2026-12-13T05:26:48Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +31,17 @@
    "official_revision_date": "2019-11-28",
    "first_observed_at": "2026-09-01T22:58:22Z",
    "last_observed_at": "2026-09-01T22:58:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908148-ffc22a6b",
+   "content_sha256": "ffc22a6b329645cc11b7981b38f9831f5227c2ba896b5371f27b70bd2535d5e3",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 1병 만 24개월 이상 ~ 만 8세 미만 : 1일 1회, 1회 1/2병 만 12개월 이상 ~ 만 24개월 미만 : 1일 1회, 1회 1/4병 만 3개월 이상 ~ 만 12개월 미만 : 1일 1회, 1회 1/6병",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908148/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:48Z",
+   "last_observed_at": "2026-12-13T05:26:48Z"
   }
  ]
 }

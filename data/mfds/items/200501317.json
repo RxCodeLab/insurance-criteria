@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501317",
- "history_fetched_at": "2026-09-08T08:39:08Z",
  "revisions": [
   {
    "revision_id": "200501317-85a57598",
    "content_sha256": "85a575985bc1eb91e66baea00a5baeaa29e86cf3e08ac392b8306cdcae7e3b0e",
    "ee_text": "(정제)(시럽제) ○ 유효균종 칸디다 ○ 적응증 소화관칸디다증, 구강칸디다증 (질좌제) ○ 유효균종 칸디다 ○ 적응증 외음질칸디다증",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501317/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501317-f1a2f39c",
+   "content_sha256": "f1a2f39cd1b52657772960f6af34906c73c2a317ed50f3375301e4ee48007136",
+   "text": "(정제) ○ 성인 : 니스타틴으로서 1회 50～100만단위(역가)를 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (질좌제) ○ 성인 : 니스타틴으로서 1회 10만단위(역가)를 1일 1～2회, 10～14일간 질내에 깊숙이 삽입한다. 월경 중에도 치료를 계속해야 한다. 증상에 따라 적절히 증감한다. (시럽제) ○ 성인 및 소아 : 니스타틴으로서 1회 40～60만단위(4～6mL)를 1일 3～4회 경구투여한다. ○ 유아 : 1회 20만단위(2mL)를 1일 1～4회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501317/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

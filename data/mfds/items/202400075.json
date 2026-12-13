@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400075",
- "history_fetched_at": "2026-08-28T13:25:35Z",
  "revisions": [
   {
    "revision_id": "202400075-ac6d647c",
    "content_sha256": "ac6d647ce38251ade1c4e472ae8f5e746afab8cb562f79b87e7fabe41020ea4d",
    "ee_text": "○ 다음경우의 비타민 B 1 의 보급 - 육체피로 - 임신․수유기 - 병중․병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ․ 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) ․ 각기, 눈의 피로 ○ 아연의 보급 ○ 셀레늄의 보급",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400075/EE",
    "first_observed_at": "2026-08-28T13:25:35Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2024-06-17",
+   "last_observed_at": "2026-12-13T05:27:33Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2024-01-10",
    "first_observed_at": "2026-08-28T13:25:35Z",
    "last_observed_at": "2026-08-28T13:25:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400075-38068386",
+   "content_sha256": "380683861080eea51bf123f07989fcc1aa4fec6403360dd44bcf7908ad48ca3a",
+   "text": "만 12세 이상 및 성인 : 1회 1정, 1일 2회 또는 1회 2정, 1일 1회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400075/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

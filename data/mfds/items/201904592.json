@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904592",
- "history_fetched_at": "2026-09-08T08:55:46Z",
  "revisions": [
   {
    "revision_id": "201904592-478be9cc",
    "content_sha256": "478be9cc569becb27738e4db669d35c8f055c91ca25c9735e5e2d4b74c38b94f",
    "ee_text": "- 수술전 환자의 피부소독 - 주사기 바늘, 카테타 삽입 전 환자의 피부소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904592/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:46Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-07-08"
+   "last_observed_at": "2026-12-13T05:26:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904592-cbe0fe92",
+   "content_sha256": "cbe0fe923330992f8b4d65f4f6989f517bd50043bc74331680173ce93258ff49",
+   "text": "소독부위에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904592/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:40Z",
+   "last_observed_at": "2026-12-13T05:26:40Z"
   }
  ]
 }

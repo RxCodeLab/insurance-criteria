@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02AA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201107308",
- "history_fetched_at": "2026-09-08T08:44:54Z",
  "revisions": [
   {
    "revision_id": "201107308-3a3f8e27",
    "content_sha256": "3a3f8e279b55feb758917a5e116faa02d8cac28ddc90249efd6e70027d06440a",
    "ee_text": "1. 주효능효과 다음 질환에 의한 염증의 완화 : 인두염, 편도염, 구내염.",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201107308/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:54Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201107308-fbd05533",
+   "content_sha256": "fbd055336fd0874755f581dd4aed1de9a85a4cbced0c8605067fe1733c93f1de",
+   "text": "성인 : 염화세틸피리디늄으로서 1회 1.5mg(1매) 1일 4~5회 씹거나 삼키지말고 입안 에서 천천히 녹여 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201107308/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

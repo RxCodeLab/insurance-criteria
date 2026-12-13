@@ -12,17 +12,26 @@
  "edi_code": "650901461",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200712772",
- "history_fetched_at": "2026-09-08T08:42:03Z",
  "revisions": [
   {
    "revision_id": "200712772-46e174cc",
    "content_sha256": "46e174ccf35bb50c0b27286968bafadcdd21c750137bf8d6dd6616215d0bdf37",
    "ee_text": "급만성 신부전시의 아미노산 보급: 복막투석, 혈액투석 후 아미노산손실의 보충",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712772/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:03Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200712772-1e7566db",
+   "content_sha256": "1e7566dbff07d33a51edbe4707b00aaa1f2fee94a650b091a2235a53f292edad",
+   "text": "○ 성인 : 총 아미노산으로서 체중 kg 당 1일 0.5~1.5g을 최대용량으로하여 정맥 내 점적주사한다. ○ 투여속도 : 1분간 20적을 점적주사함을 원칙으로 한다. 칼로리는 이 약 투여 전 또는 이 약과 동시에 경구 또는 비 경구적으로 투여한다. 소아, 고령자, 단백요구량이 많은 화상환자 등의 경우는 용량 및 주입속도를 조절하여 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712772/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "697200130",
  "atc_code": "B02BC07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201002529",
- "history_fetched_at": "2026-09-08T08:43:56Z",
  "revisions": [
   {
    "revision_id": "201002529-effa73c2",
    "content_sha256": "effa73c2612ea0c9d685ab701fe1d72faa191227dec594e1529b6985f6acceaa",
    "ee_text": "수술(안과적 수술 및 비뇨기계 수술은 제외) 시 결찰(ligation)이나 통상적 방법으로 지혈하는 것이 불가능하거나 지혈되지 않을 때, 지혈 보조요법",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002529/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:56Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201002529-2832b56e",
+   "content_sha256": "2832b56ec69e902134d647c760bd72573b43f8d1dfcea3b5d1eb8c4e907b16fa",
+   "text": "상처의 출혈 정도에 따라 알맞은 용량을 출혈 부위에 직접 적용하고, 마른 거즈를 이용하여 적절한 압력을 가한다. 눌러주는 시간은 출혈의 종류와 정도에 따라 달라질 수 있지만, 일반적으로는 1-5분이면 충분하다. 이 약은 젖은 장갑이나 기구, 조직 표면에 잘 붙는 경향이 있으므로, 이 약을 적용할 때에는 건조한 핀셋을 사용해야 한다. 필요한 경우 출혈부위에 남겨둘 수도 있지만 이때에는 상처를 봉합하기 전 과량의 약은 제거해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002529/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

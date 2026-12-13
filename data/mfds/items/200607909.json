@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200607909",
- "history_fetched_at": "2026-09-08T08:40:33Z",
  "revisions": [
   {
    "revision_id": "200607909-9f7a8605",
    "content_sha256": "9f7a860543f7997ba546db0b206aa78fc8704b8497e13cd6e13aa4e6a9a56f55",
    "ee_text": "허약체질, 식욕부진, 영양불량, 소모성질환, 피로, 병중, 병후, 임부, 임신, 수유기, 발육기, 노년의 비타민 보급",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607909/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:33Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200607909-5f8b73c4",
+   "content_sha256": "5f8b73c474d2617667dc65eb261a019266b6607f05372844148525df9d412486",
+   "text": "성인: 1회 1캡슐, 1일 2회 복용 소아: 1회 1캡슐, 1일 1회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607909/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

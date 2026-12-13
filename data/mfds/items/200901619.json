@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:06:41Z",
    "last_observed_at": "2026-08-27T12:06:41Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200901619-64554f4b",
+   "content_sha256": "64554f4bde256a7c8b09a59071c0695e8448d06ed547796db16cc43ad1323bd6",
+   "text": "1일 3회 2정씩 식전에 복용하고 필요에 따라서는 취침전에 추가로 2정 복용가능하다. 충분한 양의 물과 함께 복용하는 것이 좋다. 권장량을 최소 3-4주간 복용할 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901619/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
  ]
 }

@@ -12,7 +12,6 @@
  "edi_code": "649801760",
  "atc_code": "C01CA17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302799",
- "history_fetched_at": "2026-09-08T08:28:53Z",
  "revisions": [
   {
    "revision_id": "199302799-c7c92750",
@@ -21,8 +20,26 @@
    "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:53Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302799/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302799-55b37ea0",
+   "content_sha256": "55b37ea081bb4f36da043e8862795ab3bc8eb9a7d7c1337b0d4a8ccc811b7983",
+   "text": "성인 : 염산미도드린으로서 1회 2.5㎎ 1일 2-3회 경구투여한다. 장기치료하는 경우에는 최소 유효량을 투여한다. 연령, 증상에 따라 적절히 증감한다. 누운자세 고혈압 위험을 줄이기 위해 늦어도 취침 4시간 전에 복용해야한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302799/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:31:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c7c92750a75a28ca77f5d728b5dfafc3a2918bf481d421336acbcbef8d6b62c4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302799/EE"
  ]
 }

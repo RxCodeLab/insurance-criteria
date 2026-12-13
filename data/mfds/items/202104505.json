@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202104505",
- "history_fetched_at": "2026-09-08T09:00:16Z",
  "revisions": [
   {
    "revision_id": "202104505-38d5e1a6",
    "content_sha256": "38d5e1a673480f16667f96474505343886ceeeb81b9cb12cc4f67d3daa9f1d18",
    "ee_text": "(주사제 200 mgI/mL) 1. 뇌수조조영 2. 척수조영 3. 혈관조영 : 디지털감산혈관조영(DSA) (주사제 250 mgI/mL) 혈관조영 : 1. 말초정맥조영 2. 뇌동맥조영 (주사제 300 mgI/mL) 1. 뇌수조조영 2. 척수조영 3. 혈관조영 : 동맥조영, 정맥조영 4. 정맥요로조영(IVP) 5. CT 조영증강 (주사제 370 mgI/mL) 1. 혈관조영 : 관상동맥조영, 흉부대동맥조영, 복부대동맥조영, 심장혈관조영, 선택적 내장동맥조영, 말초동맥조영 2. 정맥요로조영(IVP) 3. CT 조영증강",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104505/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:16Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-06-11"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202104505-ef2ab3e8",
+   "content_sha256": "ef2ab3e8ed6d9d1e2d1b5638b314d9b88acd9587566c750757314f9a5ed4f2c8",
+   "text": "(주사제 200 mgI/mL) 1. 뇌수조조영 : 성인 3～15 mL 2. 척수조영 : 성인 5～15 mL 3. 디지털감산혈관조영(DSA) : 의사의 지시에 따라 투여한다. (주사제 250 mgI/mL) 의사의 지시에 따라 정맥주사하거나 카테터로 삽입 또는 직접 천자에 의해 주입한다. 1. 말초정맥조영 : 성인 50 mL, 체중과 나이에 따라 결정한다. 2. 뇌동맥조영 : 5∼10 mL (주사제 300 mgI/mL) 의사의 지시에 따라 정맥주사하거나 카테터 삽입 또는 직접 천자에 의해 주입한다. 1. 뇌수조조영 : 3∼15 mL 2. 척수조영 : 5∼15 mL 3. 혈관조영 뇌동맥조영 : 5∼10 mL 정맥조영 : 30∼50 mL 말초동맥조영 : 40∼50 mL 4. 정맥요로조영 : 40∼100 mL 5. CT 조영증강 : 0.5∼2.0 mL/kg (주사제 370 mgI/mL) 의사의 지시에 따라 정맥주사하거나 카테터 삽입 또는 직접 천자에 의해 주입한다. 1. 혈관조영 관상동맥조영 : 8∼15 mL 흉부대동맥조영 : 1.0∼1.2 mL/kg 복부대동맥조영 : 1.0∼1.2 mL/kg 심장혈관조영 : 1.0∼1.2 mL/kg 선택적 내장동맥조영 : 의사의 지시에 따라 투여함 말초동맥조영 : 40∼50 mL 2. 정맥요로조영 : 20∼100 mL 3. CT 조영증강 : 0.5∼2.0 mL/kg",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104505/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

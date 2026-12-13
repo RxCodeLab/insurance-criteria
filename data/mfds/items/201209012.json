@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201209012",
- "history_fetched_at": "2026-09-08T08:45:38Z",
  "revisions": [
   {
    "revision_id": "201209012-6fd9b14e",
    "content_sha256": "6fd9b14ee727a0985caca7c0488c1a773a97b94635a6b43506389075ef777a3c",
    "ee_text": "발기부전의 치료",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201209012/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:38Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201209012-94eb94db",
+   "content_sha256": "94eb94db6eb07b7c481c0accb5a72b6ea90c9a5c5d25e5e0efd6e7d8eae68439",
+   "text": "성인남성에서 예상되는 성행위 약 1시간 전에 권장용량 50mg 또는 100mg을 1일 1회 혀 위에 놓고 녹여서 물 없이 투여하며, 경우에 따라서는 성행위 4시간 전에는 30분전에 투여하여도 된다. 유효성과 내약성에 따라 용량을 최대 100mg까지 증감할 수 있으며 최대 권장 투여회수는 1일 1회이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201209012/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

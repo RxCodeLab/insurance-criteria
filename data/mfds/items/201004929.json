@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07AG51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004929",
- "history_fetched_at": "2026-09-08T08:44:11Z",
  "revisions": [
   {
    "revision_id": "201004929-d7485b71",
    "content_sha256": "d7485b712e74152038961b3626c9d0cb32c1b741ca3f04bd79cfacacb3f37991",
    "ee_text": "2 개월 이상의 영아에서 헤모필루스 인플루엔자 비형(Haemophilus influenzae type b)에 의한 침습성 감염증의 예방",
-   "ee_doc_id": "25",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004929/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:11Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004929-7b340e9b",
+   "content_sha256": "7b340e9b3330fc99ba27afa9c4644a55333ed23224c496388b510dd8903ca7cc",
+   "text": "1. 기초접종 1 회 0.5 mL씩 생후 2, 4, 6 개월에 3회 접종한다. 2. 추가접종 생후 12~15 개월에 1회 0.5 mL를 접종한다. 대퇴부 전외측에 근육내 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004929/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

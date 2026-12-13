@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=195900045",
- "history_fetched_at": "2026-12-06T13:50:59Z",
  "revisions": [
   {
    "revision_id": "195900045-78dd308e",
    "content_sha256": "78dd308e0cabff9495a553cd7e6646318532bf70f886bda2821e2f6252f7b915",
    "ee_text": "기침, 가래, 천식",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195900045/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "78dd308e0cabff9495a553cd7e6646318532bf70f886bda2821e2f6252f7b915",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "195900045-7bd62438",
+   "content_sha256": "7bd624388a18ba5b2f486abdf00c275061d463ac0ca5dc8a1ef059c905163731",
+   "text": "성인 : 1회 10g 소아 : 1회 11-14세 7g, 8-10세 5g, 5-7세 3g 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195900045/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07DA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201110138",
- "history_fetched_at": "2026-09-08T08:45:02Z",
  "revisions": [
   {
    "revision_id": "201110138-62023d31",
    "content_sha256": "62023d31bfd09f6cad6e29e049a6fe7716a1d7f540a51a741bc44bd1586e45ae",
    "ee_text": "급성 설사의 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110138/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:02Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201110138-6afb4332",
+   "content_sha256": "6afb4332fc5e2db6a8eef882ce1ab7dba1b766d734c7536c2b7655d740f3283e",
+   "text": "ㆍ성인(15세 이상) 1회 1매(로페라미드로서 0.5mg)을 1일 2회 복용한다. (설사가 멈추면 복용하지 말 것, 복용간격은 4시간 이상이어야 한다.)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110138/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

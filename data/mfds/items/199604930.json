@@ -12,17 +12,26 @@
  "edi_code": "665600181",
  "atc_code": "S01EC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199604930",
- "history_fetched_at": "2026-09-08T08:30:33Z",
  "revisions": [
   {
    "revision_id": "199604930-05ed09e2",
    "content_sha256": "05ed09e23f5b32f70a3c8752538b925565505d1bd824a9cb83d52d2f8ceb9a15",
    "ee_text": "개방각 녹내장 또는 고안압 환자의 안압 상승 - 점안용 베타차단제와 병용하여 개방각 녹내장 보조요법 - 베타차단제에 반응을 보이지 않거나 베타차단제 투여가 불가능한 환자에게 단독투여",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604930/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:33Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199604930-f096bbc8",
+   "content_sha256": "f096bbc8eac83fef7e669773d36a05dc156ac77d8e875477def442474f37c82f",
+   "text": "1. 점안용 베타차단제와 병용 시 : 1회 1방울 1일 2회 점안한다. 2. 단독투여 시 : 1회 1방울 1일 3회 점안한다. 3. 다른 안과용 녹내장치료제의 대체사용시 일일투여량 투여후 기존 약물 투여를 중단하고 다음날 이 약 투여를 시작한다. 4. 다수의 점안제 병용시 : 각 점안액을 최소 10분 간격으로 투여한다. 약 2분간 비루관을 막거나 눈을 감고 있으면 이 약의 전신 흡수가 줄어들어 전신 부작용을 줄이고, 투여 부위에서의 국소적 효과를 높일 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604930/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

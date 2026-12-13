@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07AL02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502247",
- "history_fetched_at": "2026-09-08T09:04:13Z",
  "revisions": [
   {
    "revision_id": "202502247-1b81e5a1",
    "content_sha256": "1b81e5a13b97e37b68c454115c6f246781a28ced6aff03bb6b0a715a071d5f5e",
    "ee_text": "18세 이상의 성인에서 폐렴구균 혈청형(3, 6A, 7F, 8, 9N, 10A, 11A, 12F, 15A, 15B, 15C, 16F, 17F, 19A, 20A, 22F, 23A, 23B, 24F, 31, 33F 및 35B)에 의한 침습적 질환 및 폐렴의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502247/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:13Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-08-27"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502247-cf361964",
+   "content_sha256": "cf3619645909137a06a68297241a2eaaaca08043681ed081eabb576a38c1e609",
+   "text": "이 백신은 1회 0.5 mL를 근육주사한다. 근육주사로만 투여해야 하며, 정맥투여해서는 안 된다. 1. 18세 이상 성인 1회 용량을 1회 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502247/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

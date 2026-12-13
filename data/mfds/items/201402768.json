@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402768",
- "history_fetched_at": "2026-09-08T08:47:09Z",
  "revisions": [
   {
    "revision_id": "201402768-64b74a63",
    "content_sha256": "64b74a638a7bd8e3654454037269d393f072bd443a27795dd3b1c4d3ffcdc5a9",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 다음 질환의 제산작용 및 증상의 개선 : 위.십이지장궤양, 위염, 위산과다(속쓰림, 구역, 구토, 위통, 신트림), 역류성식도염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402768/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:09Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402768-f993806c",
+   "content_sha256": "f993806c382067d4f47f888a958f6e0ad622796aa728227ea84f5234a402f774",
+   "text": "- 1포 중 알마게이트 1000mg 성인 : 알마게이트로서 1회 1g 1일 4회 식후 1-2시간 및 취침시에 경구투여 한다. 소아(6-12세) : 성인용량의 1/2을 투여한다. 연령, 증상에 따라 적절히 증감한다. - 1포 중 알마게이트 1500mg 성인 : 알마게이트로서 1회 1.5g 1일 3회 식후 1-2시간에 경구투여한다. 위.십이지장궤양이 심할 경우 1회 1.5g 1일 4회 식후 1-2시간 및 취침시에 투여 할 수 있다. 소아(6-12세) : 성인용량의 1/2을 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402768/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

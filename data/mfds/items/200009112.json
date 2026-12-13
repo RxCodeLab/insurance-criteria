@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200009112",
- "history_fetched_at": "2026-09-08T08:34:41Z",
  "revisions": [
   {
    "revision_id": "200009112-794bfcb1",
    "content_sha256": "794bfcb191bee2a161ec9399c79c09f5aab7ad2eba345c9d444c4a4f3314c308",
    "ee_text": "6개월 이상의 소아, 청소년, 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009112/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:41Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200009112-1bf2f830",
+   "content_sha256": "1bf2f8308089e916a87d04dfc0c697ed411b4172dc19f091b2992d44811a9ffa",
+   "text": "아래의 용량을 첫해에 근육주사하고, 아형이 변하지 않았다면 같은 용량으로 매년 1회 접종한다. 1) 6-35개월: 0.25밀리리터를 최소 4주이상 간격으로 2회 주사한다. 2) 만3-8세: 0.5밀리리터를 최소 4주이상 간격으로 2회 주사한다. 3) 만9세 이상: 0.5밀리리터를 1회 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009112/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

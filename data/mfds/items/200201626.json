@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201626",
- "history_fetched_at": "2026-09-08T08:36:14Z",
  "revisions": [
   {
    "revision_id": "200201626-d00e5118",
    "content_sha256": "d00e51183cbf5225ea14c5ab20d023061e47144ea18f576e4c244b3b2079df34",
    "ee_text": "소양인의 식체(위체), 비만(痞滿)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201626/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:14Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2009-04-30"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201626-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201626/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

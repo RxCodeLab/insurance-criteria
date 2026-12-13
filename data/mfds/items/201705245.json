@@ -7,7 +7,7 @@
  "permit_date": "20170705",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223183]카페인무수물|[M050058]구아이페네신|[M204422]dl-메틸에페드린염산염|[M222957]덱스트로메토르판브롬화수소산염수화물|[M223211]클로르페니라민말레산염|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M223211]클로르페니라민말레산염|[M222957]덱스트로메토르판브롬화수소산염수화물|[M204422]dl-메틸에페드린염산염|[M050058]구아이페네신|[M223183]카페인무수물",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine/Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Dextromethorphan Hydrobromide Hydrate/Guaifenesin",
  "edi_code": "",
  "atc_code": "R05X",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상 (콧물, 코막힘, 재채기, 기침, 인후통, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705245/EE",
    "first_observed_at": "2026-08-27T13:01:15Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
+   "last_observed_at": "2026-12-13T05:26:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201705245-26a55c8e",
+   "content_sha256": "26a55c8edee96b151b135bd5d8ad951566f2c9a7f79709e5d7ff49e46c72cdb2",
+   "text": "용법은 1일 3회 식후 30분에 복용하는 것으로 한다. 다만, 내용액제 및 시럽제는 다음의 1회 용량을 매 식후 및 필요한 경우는 취침시에 복용하는 것으로 하고 원칙적으로 복용간격은 4시간으로 한다. 1회 용량 만 15세 이상 12ml 만 11세 이상 – 만 15세 미만 8ml 만 7세 이상- 만 11세 미만 6ml 만 3세 이상 – 만 7세 미만 4ml 만 1세 이상 – 만 3세 미만 3ml 생후 만 3개월 미만의 영아를 대상으로 하는 용법은 인정하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705245/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

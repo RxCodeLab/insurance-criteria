@@ -7,22 +7,31 @@
  "permit_date": "20110401",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040043]글리세린|[M222937]나파졸린염산염",
+ "main_item_ingr": "[M222937]나파졸린염산염|[M040043]글리세린",
  "main_item_ingr_eng": "Glycerin/Naphazoline Hydrochloride",
  "edi_code": "",
  "atc_code": "S01GA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201101880",
- "history_fetched_at": "2026-09-08T08:44:33Z",
  "revisions": [
   {
    "revision_id": "201101880-8a23443c",
    "content_sha256": "8a23443cdeef0c48bdd49950ab54a2f74d7a1b1f7c86d86b20905a44dfdda836",
    "ee_text": "자극에 의한 눈의 충혈 및 건조상태의 일시적 경감",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101880/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:33Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101880-31713373",
+   "content_sha256": "31713373430ad8008a944864d07453eaa7edef80881bd9bc0de0e122c79e52db",
+   "text": "1일 1-4회, 1회 1-2방울을 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101880/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

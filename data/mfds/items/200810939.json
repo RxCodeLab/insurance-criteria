@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:16Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810939-a53f336d",
+   "content_sha256": "a53f336d2e38a1d61af40be632f8066ec8f0fa98677dd579026c41ec21a060ed",
+   "text": "(주간용) 성인 및 12세 이상의 청소년 : 4 ∼ 6시간마다 1회 1 ∼ 2정씩 복용한다. (야간용) 성인 및 12세 이상의 청소년 : 4시간마다 1회 1 ∼ 2정씩 복용한다. 주간용과 야간용을 합쳐서 1일 8정을 초과하여 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810939/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
  ]
 }

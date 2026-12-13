@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502724",
- "history_fetched_at": "2026-08-27T12:30:36Z",
  "revisions": [
   {
    "revision_id": "202502724-668a70ea",
    "content_sha256": "668a70eacf30ca866b38911ecc0dd0567b4773bd2526d49315c4984625f4dbad",
    "ee_text": "습진, 피부염, 땀띠, 옻 등에 의한 피부염, 가려움, 벌레물림, 두드러기, 동창",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502724/EE",
    "first_observed_at": "2026-08-27T12:30:36Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-10-23",
+   "last_observed_at": "2026-12-13T05:27:42Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502724-6073ddab",
+   "content_sha256": "6073ddab25fea0db22dec7e048fe4d5af7a99d8ea5ec4ae25ed1420db746866c",
+   "text": "1일 수회 환부(질환 부위)에 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502724/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03DA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200706721",
- "history_fetched_at": "2026-08-27T12:40:56Z",
  "revisions": [
   {
    "revision_id": "200706721-89338fb9",
    "content_sha256": "89338fb981677c078785d6afc1cbe537241b2e2f94ad4dce1f6c70c304ad521d",
    "ee_text": "1. 무월경 2. 월경곤란증, 월경전증후군 3. 기능성 자궁출혈 4. 황체호르몬 결핍으로 인한 절박 유ㆍ조산, 습관성 유ㆍ조산 5. 황체기능부전에 의한 불임증",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706721/EE",
    "first_observed_at": "2026-08-27T12:40:56Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:31Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200706721-2d194582",
+   "content_sha256": "2d194582b876dfa3496c262cc45dd815dad36bd146e1491fb1f330541fc65fc2",
+   "text": "1. 무월경: 월경주기의 마지막 2 주일간 프로게스테론으로서 1회 25mg을 주 3회 근육주사한다. 2. 월경곤란증, 월경전증후군: 월경시작 전 1주일간 매일 프로게스테론으로서으로서 10-25mg을 근육주사한다. 3. 기능성 자궁출혈: 월경예정일이 시작되기 2일 전까지 5일간 프로게스테론으로서 1일 5-10mg을 근육주사한다. 4. 절박 유산: 프로게스테론으로서 10-50mg을 1일 1-2회 나누어 근육주사한다. 5. 습관성 유산: 임신초기부터 프로게스테론으로서 5-20mg을 주 3회 근육주사한다. 6. 황체기능부전에 의한 불임증: 프로게스테론으로서 10-50mg을 1일 1-2회 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706721/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502162",
- "history_fetched_at": "2026-08-28T13:25:38Z",
  "revisions": [
   {
    "revision_id": "202502162-32ce6965",
    "content_sha256": "32ce6965d4806193d7577bc345343f8a945f439bc4db428d0e5d9a5db7217554",
    "ee_text": "1. 다음경우의 비타민 E, B1, B2, B6, C의 보급 - 육체피로 - 임신∙수유기 - 병중∙병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 2. 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. 1) 비타민B1(벤포티아민) ∙ 다음 증상의 완화: 신경통, 근육통, 관절통(요(허리)통, 어깨결림 등) ∙ 각기 ∙ 눈의 피로 2) 비타민B2(리보플라빈, 리보플라빈부티레이트), B6(피리독신염산염, 피리독살포스페이트수화물) ∙ 다음 증상의 완화: 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 3. 아연의 보급",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502162/EE",
    "first_observed_at": "2026-08-28T13:25:38Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-08-21",
+   "last_observed_at": "2026-12-13T05:27:41Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2025-08-20",
    "first_observed_at": "2026-08-28T13:25:38Z",
    "last_observed_at": "2026-08-28T13:25:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502162-2c261331",
+   "content_sha256": "2c26133103e23d9754dcc27097566ccda2d59e679049b772e52acc886c18d289",
+   "text": "만 12세 이상 및 성인: 1일 1회 2정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502162/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

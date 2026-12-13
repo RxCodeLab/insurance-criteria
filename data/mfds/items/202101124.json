@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J06BD06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202101124",
- "history_fetched_at": "2026-09-08T08:59:55Z",
  "revisions": [
   {
    "revision_id": "202101124-fe4b4295",
    "content_sha256": "fe4b429583142c672fb30503185f4cd3517dfc2d4731d004513ffbf7b1226057",
    "ee_text": "PCR 검사 등을 통해 코로나바이러스감염증-19가 확진된 성인으로서, 다음 기준에 모두 해당하는 고위험군 경증*에서 모든 중등증 환자의 치료 1) 실내 공기에서 산소포화도가 94%를 초과하는 자 2) 보조적인 산소 공급이 필요하지 않은 자 3) 투여 전 7일 이내에 증상이 발현한 자 * 고위험군 경증 : 고령자(50세 초과), 비만(체질량지수[BMI] 30kg/m2 초과), 심혈관질환(고혈압 포함), 만성 폐질환(천식 포함), 당뇨, 만성 신장질환(투석 포함), 만성 간질환, 질환 또는 치료에 의한 면역 억제 상태(예: 암치료, 골수 또는 장기 이식, 면역결핍, HIV, 겸상 적혈구 빈혈, 지중해 빈혈, 그리고 면역 약화 약물의 장기간 복용) 중 하나 이상에 해당하는 경증 환자",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101124/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:55Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-09-17"
+   "last_observed_at": "2026-12-13T05:27:05Z"
   },
   {
    "revision_id": "202101124-fa90154b",
@@ -33,6 +31,17 @@
    "official_revision_date": "2021-02-05",
    "first_observed_at": "2026-09-08T08:59:55Z",
    "last_observed_at": "2026-09-08T08:59:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202101124-81df3aa3",
+   "content_sha256": "81df3aa30126e9b96ee7d5ff1662e871c547d96c78ff3e1033c6fd585256d56f",
+   "text": "성인(18세 이상) 이 약 40mg/kg을 60분(±15분)간 정맥으로 단회 점적주입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101124/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
   }
  ]
 }

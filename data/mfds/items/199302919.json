@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302919",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199302919-fc323456",
@@ -20,9 +19,27 @@
    "ee_text": "다음 증상의 진통 ㆍ 소염[항염] : 삠, 타박상, 근육통, 관절통, 골절통, 요[허리]통, 어깨결림, 동창[언 상처]",
    "ee_doc_id": "27",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302919/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302919-0d5e33ca",
+   "content_sha256": "0d5e33ca7fc6458c44ed49f8fc3a1195a178dafcf2dc63787a9a412fa63d1e28",
+   "text": "1일 1~2회 1회 1매씩 약면의 비닐을 떼어버리고 나서 환부[질환 부위]에 부착하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302919/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:31:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fc323456f9d31df05f2f5adf069f5c4b80a68c41de8076027c2977ca1b92f063",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302919/EE"
  ]
 }

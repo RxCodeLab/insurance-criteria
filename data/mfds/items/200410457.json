@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A01AB23",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200410457",
- "history_fetched_at": "2026-09-08T08:38:41Z",
  "revisions": [
   {
    "revision_id": "200410457-9218d5e0",
    "content_sha256": "9218d5e03d877b2963adeb7564a36470aac64263d91cbbfde0c3f929a190541b",
    "ee_text": "미노사이클린 염산염에 감수성인 Porphyromonas gingivalis, Prevotella intermedia, Prevotella melaninogenica, Eikenella corrodens, Fusobacterium nucleatum, Capnocytophaga spp., Aggregatibacter actinomycetemcomitans 에 의한 치주염(만성 변연성 치주염)의 여러 증상의 개선",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410457/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:41Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2019-03-04"
+   "last_observed_at": "2026-12-13T05:25:21Z"
   },
   {
    "revision_id": "200410457-64ef50f3",
@@ -43,6 +41,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:38:41Z",
    "last_observed_at": "2026-09-08T08:38:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200410457-8e18e08c",
+   "content_sha256": "8e18e08c4e77775d897db5b1097eed00fc69ba9fa1f80abc53fdc2f74b71f8fc",
+   "text": "통상 1주일에 1회 치주낭에 충분한 양을 주입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410457/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

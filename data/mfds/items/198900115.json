@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900115",
- "history_fetched_at": "2026-12-08T02:27:58Z",
  "revisions": [
   {
    "revision_id": "198900115-15990c28",
    "content_sha256": "15990c28682490123c569d7a7b8982ec565eb9b76a35c79140a6de6c6ede807a",
    "ee_text": "안면통, 두통",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900115/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:47Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "15990c28682490123c569d7a7b8982ec565eb9b76a35c79140a6de6c6ede807a",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "198900115-4f78d6d3",
+   "content_sha256": "4f78d6d3b1ca946890cefe9f54792955c00bd12a16d518462e7cc81e1db2bc4a",
+   "text": "보통 성인 1회 1포(1회 용량)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900115/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

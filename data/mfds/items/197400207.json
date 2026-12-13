@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197400207",
- "history_fetched_at": "2026-12-06T13:57:29Z",
  "revisions": [
   {
    "revision_id": "197400207-b7fef01c",
    "content_sha256": "b7fef01cdd74e1eeb7a19f93128b1ff6496d0461fe23c09c5e1118252de951b4",
    "ee_text": "다음 질환의 제산작용 및 증상의 개선 : 위.십이지장 궤양, 위염, 위산과다(속쓰림, 위통, 구역, 구토)",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400207/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:20Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "b7fef01cdd74e1eeb7a19f93128b1ff6496d0461fe23c09c5e1118252de951b4",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "197400207-b60043ed",
+   "content_sha256": "b60043ed80893c0ff22724575d3152a3af7b07c2f5a4705076d01db895c75292",
+   "text": "성인 1회 1포(인산알루미늄으로서 2.2-2.75g), 1일 3-4회 식간[식사때와 식사때 사이] 및 취침시 경구투여한다[복용한다]. 연령[나이], 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400207/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402047",
- "history_fetched_at": "2026-09-08T08:47:00Z",
  "revisions": [
   {
    "revision_id": "201402047-160ca4f3",
    "content_sha256": "160ca4f38b699bfb2e9cd71805ea2af064dfc725a0b94577eed8a376703ceecf",
    "ee_text": "치과영역에 대한 침윤마취 또는 전달마취",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402047/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:00Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402047-c299ddc0",
+   "content_sha256": "c299ddc00310a7d630a8e5d31e8d3dc27914d178c4489824f1c022a611a57df9",
+   "text": "침윤마취 또는 전달마취에는 통상 성인 0.3~1.8mL(리도카인염산염으로서 6~36mg, 에피네프린으로서 0.00375~0.0225mg)을 사용한다. 구강외과영역에서 마취에는 3~5mL(리도카인염산염으로서 60~100mg, 에피네프린으로서 0.0375~0.625mg)을 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402047/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

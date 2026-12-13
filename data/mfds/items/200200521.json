@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200521",
- "history_fetched_at": "2026-09-08T08:36:04Z",
  "revisions": [
   {
    "revision_id": "200200521-88a76371",
    "content_sha256": "88a763716347aa9d27c9bc8dd46918cef3c8ee5c3491602cc371ef166d3a094d",
    "ee_text": "1. 주효능효과 위 십이지장 궤양, 역류성식도염, 폴링거-엘리슨 증후군, 상부소화관 출혈(소화성 궤양, 급성스트레스 궤양, 출혈성 위염에 의한)재발성 궤양",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200521/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:04Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200521-d1677a6f",
+   "content_sha256": "d1677a6f29837380f35f3568047d7ed1d99789cf11a5d47c07890459b99afaa6",
+   "text": "1. 근육주사 6~8시간 마다 300mg씩 투여한다.(희석은 필요없다) 2. 정맥주사 6~8시간 마다 300mg씩 투여한다. 몇몇 환자들에게서 용량을 증가하는 것이 필요할지 모른다. 이같은 경우에는 300mg씩 투여횟수를 증가하는 것으로 용량을 증가시키나 1일 2400mg 이상은 투여해서는 안된다. Cimebidine 300mg을 NaCl(0.9%) 또는 다른 적당한 I.V. 용액에 희석하여 총 용적 20 ml로 만든후 5분이상의 시간동안 주입한다. 3. 간헐성 (점적) 정맥 주입 6~8 시간 마다 300 mg을 I5-20분 이상에 걸쳐 주입한다. 몇몇 환자에 있어서 용량증가가 필요할지 모른다. 이때에는 300 mg의 투여횟수를 증가시키는 것으로 용량을 증가시키며, 1일 2400 mg 이상을투여해서는 안된다. 4. 지속적인 정맥 주입시간당 37.5 mg (1일 900 mg)을 투석한다. 보다 빠른 위의 pH 상승을 요구하는 환자들에게는정맥 주입으로 초회 투여량 150 mg의 투여는 지속적인 주입에 선행되어야 한다. 24시간 이상동안 일정한 주입 속도를 유지하기 위해 900mg의 Cimeudine을 적절한 I.V 용액에 희석하라. 5. 신기능장애 환자에 대한 투여12시간마파 300밀리그람리 정맥 주사한다용량 증가가 필요하다면 투여횟수를 8시간마다로 늘리고 주의하여 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200521/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

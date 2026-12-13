@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03CC07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403398",
- "history_fetched_at": "2026-09-08T08:47:22Z",
  "revisions": [
   {
    "revision_id": "201403398-76ac641c",
    "content_sha256": "76ac641c2694b3f08d2f0b777d0d9cbba2df4ea0044dd45eee27fb15ba961aed",
    "ee_text": "1. 이 약은 자궁을 적출하지 않은 여성에 있어서 다음 질환 치료시 사용한다. 1) 폐경과 연관된 중등도에서 중증의 혈관운동 증상의 치료 2) 폐경 후 골다공증 예방 2. 중요한 사용상의 제한 1) 이 약은 여성 개개인에서 치료의 목표 및 위험성과 일관되게 최단 기간 동안 사용한다. 폐경 후 여성은 지속적 치료의 필요여부를 결정하기 위하여 임상적으로 적절하게 주기적으로 재평가되어야 한다. 2) 폐경 후 골다공증의 예방을 위해서만 처방하는 경우, 치료는 골다공증의 위험이 심각한 여성에서만 고려해야만 하며, 비-에스트로겐 약물을 신중하게 고려해야 한다.",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403398/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:22Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403398-0e13c1bb",
+   "content_sha256": "0e13c1bbf2188b3e752bee8a8669af330e6984fdc673e4c292648f2dd540f7a8",
+   "text": "1. 폐경과 연관된 중등도에서 중증 혈관운동 증상의 치료 권장 용량으로 1일 1회 1정 복용한다. 2. 폐경 후 골다공증의 예방 권장 용량으로 1일 1회 1정 복용한다. 3. 일반적인 투여 정보 음식물과 무관하게, 이 약을 1일 1회 1정 복용한다. 정제는 씹거나 부수지 않고, 통째로 삼켜야 한다. 4. 칼슘 및 비타민 D 보충요법에 대한 권장 사항 폐경 후 골다공증 예방을 위해 이 약을 복용하는 여성은, 음식으로부터 칼슘 및/또는 비타민 D의 1일 섭취량이 불충분한 경우 식이요법으로 보충제를 추가 복용한다. 5. 복용을 놓친 경우의 투여 지침 이 약의 복용을 놓친 경우, 다음 투여 예정 시간에 거의 도달하지 않는 한 기억난 즉시 복용하도록 환자를 주지 시킨다. 2회 투여량을 동시에 복용해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403398/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

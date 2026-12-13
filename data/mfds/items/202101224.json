@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202101224",
- "history_fetched_at": "2026-08-28T13:25:23Z",
  "revisions": [
   {
    "revision_id": "202101224-bee8753e",
    "content_sha256": "bee8753e91150c0caa2d9f165a96b651ee072e58c18129894c88cd2e3d9108df",
    "ee_text": "경미한[가벼운]베임, 긁힘, 화상에 의한 감염증 예방 및 일시적인 통증완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101224/EE",
    "first_observed_at": "2026-08-28T13:25:23Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-02-09",
+   "last_observed_at": "2026-12-13T05:27:05Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202101224-5554041e",
+   "content_sha256": "5554041ef28b0c7b271fc019b69f0bead8dae41a115dd56921474bba75970c32",
+   "text": "성인 및 2세 이상 소아 : 1일 1~3회 적당량을 상처부위에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101224/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
   }
  ]
 }

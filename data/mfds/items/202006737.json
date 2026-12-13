@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202006737",
- "history_fetched_at": "2026-09-08T08:59:27Z",
  "revisions": [
   {
    "revision_id": "202006737-613e9c21",
    "content_sha256": "613e9c21bb818e8cb1937d8fa76b20c4937da5fb59658d14c62821ac0cdd930d",
    "ee_text": "태양증(太陽證; 오한, 발열, 두통, 몸살, 코막힘, 기침 등을 수반하는 감기)이 속에 침입하여 생긴 다음 증상 : 번갈(煩渴; 입 마름, 갈증), 소변불리(小便不利; 배뇨장애, 요량감소)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006737/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:27Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-05"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202006737-e55122ed",
+   "content_sha256": "e55122ed5b7a9d7500d61e11562de06dde48132e496218e9e01feb8d9b36f9a9",
+   "text": "보통 성인 1회 2정(1회 용량, 1.70 g)을 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006737/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

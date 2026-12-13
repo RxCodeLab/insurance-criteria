@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801121",
- "history_fetched_at": "2026-09-08T08:31:47Z",
  "revisions": [
   {
    "revision_id": "199801121-3dc85789",
    "content_sha256": "3dc857890b7c018b890b4132d506682fc71a144db40bf886858c6247bc0847a2",
    "ee_text": "(정제) ○ 유효균종 포도구균 ○ 적응증 - 골수염 - 패혈증 - 심내막염, 낭포성섬유증 - 기관지 폐렴 - 창상감염, 부스럼, 옹종 등 피부감염증 (연고제) ○ 유효균종 포도구균, 연쇄구균, 코리네박테륨, 클로스트리듐 ○ 적응증 - 농피증(농가진, 감염성습진양피부염, 심상성여드름(보통여드름), 모낭염, 종기 및 종기증, 화농성한선염, 농가진성습진), 화상ㆍ외상ㆍ봉합창ㆍ식피창에 의한 2차 감염 (첩부제) ○ 유효균종 포도구균 ○ 적응증 - 농피증(농가진, 모낭염, 종기), 화상ㆍ외상ㆍ봉합창ㆍ식피창에 의한 2차 감염",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801121/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:47Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199801121-06d18ff4",
+   "content_sha256": "06d18ff42aa8d6bbc719115ddeea5ccb92097bb3cf7c36938577067f98948c8f",
+   "text": "(정제) ○ 성인 : 푸시딘산으로서 1일 1～1.5g(역가)을 2～3회 분할하여 식사 중에 경구투여한다. ○ 6세 이상의 소아 : 1일 체중 Kg당 20～40mg(역가)을 3회 분할하여 투여한다. 중증감염의 경우 2배까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다. (연고제) 환부를 깨끗이 하고 1일 1～2회 적당량을 환부에 직접 바르거나 무균거즈에 넓게 펴발라 붙인다. 두꺼운 층에는 적용을 피하며 보통 1주 정도로 투여기간을 제한한다. (첩부제) 환부를 깨끗이 하고 종이를 떼어낸 후 1일 1매 환부에 직접 부착시킨다. 그 위에 적당한 거즈 또는 붕대로 고정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801121/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

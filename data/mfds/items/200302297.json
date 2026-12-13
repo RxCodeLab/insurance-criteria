@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:47:35Z",
    "last_observed_at": "2026-08-27T13:47:35Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302297-cc1bbb86",
+   "content_sha256": "cc1bbb867135f61a903b8a161c8ffb3970dc8bf2ec90de37d363081b5ed7b1b7",
+   "text": "1. 정맥림프 기능부전과 관련된 증상의 개선 성인 : 포도씨건조엑스로서 1일 300 mg을 1일 2회 분할 투여한다. 2. 유방암 치료로 인한 림프부종 : 이 약으로서 1일 300 mg, 1일 2회 분할 투여한다. 3. 안과질환☆ 성인 : 이 약으로서 1일 3정(150 mg)을 2회에 나누어 복용(아침 2정, 저녁 1정)한다. ☆ 국내임상시험결과 추가제출",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302297/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
  ]
 }

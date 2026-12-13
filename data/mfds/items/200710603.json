@@ -12,17 +12,26 @@
  "edi_code": "678900040",
  "atc_code": "B05BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710603",
- "history_fetched_at": "2026-08-28T13:24:14Z",
  "revisions": [
   {
    "revision_id": "200710603-f852d635",
    "content_sha256": "f852d635f55a957f6b83c1dda58c9298f7ff58908e5d861a779db449fd4ede01",
    "ee_text": "◦ 탈수증, 수술전후 등의 수분ㆍ전해질 보급 ◦ 에너지 보급",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710603/EE",
    "first_observed_at": "2026-08-28T13:24:14Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710603-17758242",
+   "content_sha256": "17758242085c2f8be8e33498ed244a3da5ef34b0926005b6d50aa226f1fbeb62",
+   "text": "보통 성인 1회 500-1000ml를 점적 정맥주사한다. 투여속도는 포도당으로서 1시간에 체중 kg당 0.5g이하로 한다. 투여량, 투여속도는 연령, 체중, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710603/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "052600021,052600022,052600023,052600024,052600026",
  "atc_code": "V08AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507429",
- "history_fetched_at": "2026-09-08T08:49:46Z",
  "revisions": [
   {
    "revision_id": "201507429-3e9c2e34",
    "content_sha256": "3e9c2e34024b0492cee1c702a6beb3b10f1bb6dd2a3c1e147b1ee7620608562a",
    "ee_text": "1. 혈관조영 2. 정맥요로조영(IVP) 3. CT 조영증강 4. 체강조영 : 관절조영, 소화관조영 5. 조영증강 유방촬영술(Contrast-Enhanced Mammography): 알려지거나 의심스러운 유방병변이 있는 환자 중 ᆞ유방촬영술(mammography)(초음파검사 실시 여부와 상관없이)에 추가적으로 진단이 필요한 환자 ᆞ자기공명영상(Magnetic Resonance Imaging) 검사를 이용할 수 없는 환자",
-   "ee_doc_id": "29",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507429/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:46Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2024-11-29"
+   "last_observed_at": "2026-12-13T05:26:05Z"
   },
   {
    "revision_id": "201507429-385a8e34",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:49:46Z",
    "last_observed_at": "2026-09-08T08:49:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507429-4327e1ce",
+   "content_sha256": "4327e1ce72380f04c6f464dd809283d42ab63dcee96dba93d74df99ef0c3a206",
+   "text": "투여용량은 검사방법, 나이, 체중, 심박출량, 환자의 상태, 기술에 따라 달라진다. 일반적으로 다른 요오드계 X선 조영제와 같은 요오드 농도, 용량을 사용하며, 투여 전후에 충분한 수분공급을 한다. 추천 투여용량은 다음과 같다. <정맥조영> 적응증 농도 용량 정맥요로조영 성인 소아<7 kg 소아≥7 kg 300/350 mgI/mL 300 mgI/mL 300 mgI/mL 40～80 mL 1.5～2 mL/kg 1.5 mL/kg 환자의 체중과 신장상태에 따라 조절 통상 65～70 mL 통상 60 mL 최대 40 mL 사지정맥조영 240/300 mgI/mL 20～100 mL/사지 정맥 DSA 300/350 mgI/mL 20～60 mL/inj CT 조영증강 성인 소아 240 mgI/mL 300 mgI/mL 350 mgI/mL 240 mgI/mL 300 mgI/mL 125～250 mL 100～200 mL 100～150 mL 2～3 mL/kg 1～3 mL/kg 30～60 gI 30～60 gI 35～52.5 gI 최대 40 mL, 드물게 100 mL까지 투여 조영증강 유방촬영술 (Contrast-Enhanced Mammography) 300 mgI/mL 350 mgI/mL 1.5 mL/kg 1.3 mL/kg <동맥조영> 적응증 농도 용량 동맥조영 대동맥과 분기동맥조영 선택적 뇌동맥조영 대퇴동맥조영 300/350 mgI/mL 300 mgI/mL 300 mgI/mL 30～60 mL/inj (최대 250 mL) 5～10 mL/inj 30～80 mL/inj 평균 40 mL/inj 대동맥-대퇴동맥부는 권고량중 높은쪽, 직접대퇴동맥조영술은 낮은 쪽의 양을 선택 심혈관조영 성인 좌심실 및 대동맥근조영 선택적 관상동맥조영 소아 350 mgI/mL 350 mgI/mL 300/350 mgI/mL 30～60 mL/inj 1.5～8 mL/inj 반복주입 시 최대 250 mL 나이, 체중, 병리적 상태에 따라 4～6 mL/kg으로 조절 동맥 DSA 240/300 mgI/mL 1～15 mL/inj <척수조영> 적응증 농도 용량 요추 및 흉추조영 (요추주입) 240 mgI/mL 8～12 mL 경추조영(요추주입) 240 mgI/mL 300 mgI/mL 10～12 mL 7～10 mL 경추조영(경추주입) 240 mgI/mL 300 mgI/mL 6～10 mL 6～8 mL CT 뇌수조조영 240 mgI/mL 4～12 mL 이상반응을 최소화하기 위하여 투여용량은 총 요오드로서 3 g을 초과해서는 안된다. <체강조영> 적응증 농도 용량 관절조영 240 mgI/mL 300 mgI/mL 350 mgI/mL 5～20 mL 5～15 mL 1～10 mL ERP/ERCP 240 mgI/mL 20～50 mL 헤르니아조영 240 mgI/mL 50 mL 헤르니아 크기에 따라 용량 결정 자궁난관조영 240 mgI/mL 300 mgI/mL 15～50 mL 15～25 mL 침샘조영 240/300 mgI/mL 0.5～2 mL 소화관조영 <경구투여> 성인 소아 <직장내투여> 소아 150/350 mgI/mL 300/350 mgI/mL 100～150 mgI/mL 로 희석한 액 개인에 따라 용량 결정 2～4 mL/kg 5～10 mL/kg 최대 50 mL 예) 이 약 240, 300, 350주사제를 1:1 또는 1:2로 희석",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507429/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
   }
  ]
 }

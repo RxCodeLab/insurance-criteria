@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100422",
- "history_fetched_at": "2026-12-10T03:30:33Z",
  "revisions": [
   {
    "revision_id": "199100422-1bae46df",
    "content_sha256": "1bae46df3dcf7e9ce39c14a609ce2f8a68c2d2813b0f69d3ae5d8828b7761e49",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 견관절주위염, 고관절주위염, 경견완증후군, 요통, 급성통풍, 수술후 . 외상후 염증 및 동통, 건염, 활액낭염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100422/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:08Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "1bae46df3dcf7e9ce39c14a609ce2f8a68c2d2813b0f69d3ae5d8828b7761e49",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "199100422-c29863f8",
+   "content_sha256": "c29863f81d2fd9e9914fef6a41db16fca246e4a5943e6ef5bc51cff8eadd925a",
+   "text": "(경구) o 성 인 : 급성통풍을 제외한 모든 질환에는 테녹시캄으로서 1회 20mg 1일 1회 같은 시간에 경구투여한다. 이 약의 치료효과는 치료 초기에 명백히 나타나나, 혈장농도가 항정상태(Steady State)에 도달되는 초기 2주일간 점차 더 증가된다. 1일 20mg이상 투여는 바람직하지 않다. 장기투여하는 경우에는 1일 10mg으로 감량할 수 있다. o 급성통풍 : 처음 2일간 1일 1회 40mg을 경구투여하고 다음 5일간 1일 1회 20mg을 투여한다. 연령, 증상에 따라 적절히 증감한다. (주사) 성 인 : 테녹시캄으로서 1회 20mg 1일 1회 정맥주사 또는 근육주사한다. 이 약은 환의 초기 치료에 투여하며 계속적인 치료에는 경구제 사용이 적당하다. 일 20mg이상 투여는 바람직하지 않다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100422/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

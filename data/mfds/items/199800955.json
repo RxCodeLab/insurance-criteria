@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199800955",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199800955-5406fd22",
    "content_sha256": "5406fd2213152090401f03f4939ed66bcf786b92ca719c07f862860c20ce6578",
    "ee_text": "만성 간장해에 의한 뇌증의 개선",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800955/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199800955-a204ddf5",
+   "content_sha256": "a204ddf5aec61a2a8d99bf44cf6e3332b6f71ccc874899ffd9c5cdfa140132c7",
+   "text": "○성인 : 일반적으로 1회 500 mL를 점적정주한다. ○투여속도 : 통상 성인 500 mL당 180분 이상을 기준으로 한다. ○중심정맥 투여 시 : 이 약의 500 mL를 당질 수액 등에 혼합해, 24시간에 걸쳐 중심 정맥 내에 지속 주입한다. 연령, 증상, 체중에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800955/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

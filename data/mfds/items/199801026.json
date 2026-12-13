@@ -7,21 +7,19 @@
  "permit_date": "19981029",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040678]판크레아틴|[M100297]셀룰라제|[M223167]우르소데옥시콜산|[M223083]시메티콘",
+ "main_item_ingr": "[M223083]시메티콘|[M223167]우르소데옥시콜산|[M100297]셀룰라제|[M040678]판크레아틴",
  "main_item_ingr_eng": "Cellulase/Pancreatin/Simethicone/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801026",
- "history_fetched_at": "2026-12-04T22:02:55Z",
  "revisions": [
   {
    "revision_id": "199801026-286238c3",
    "content_sha256": "286238c3b12d46d86e2ad405992ae10e43fd39d2ee3a5cf7ad3fca20120802ff",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "44",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801026/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2025-05-19",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
   },
   {
@@ -34,8 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:49Z"
   }
  ],
- "history_revision": [
-  "286238c3b12d46d86e2ad405992ae10e43fd39d2ee3a5cf7ad3fca20120802ff",
-  "44"
+ "usage_revisions": [
+  {
+   "revision_id": "199801026-39cc2168",
+   "content_sha256": "39cc2168a4e5203b8f668b5303a4e11afae56e4abdb869193a31ebbc1e2cf4f4",
+   "text": "성인 1회 1-2정, 소아(만 8세~만15세미만) 1회 1정 1일 3회, 식사 후 씹지 말고 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801026/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

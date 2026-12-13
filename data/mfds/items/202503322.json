@@ -7,11 +7,17 @@
  "permit_date": "20251219",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M089055]칸데사르탄실렉세틸|[M263840]S-암로디핀베실산염2.5수화물",
+ "main_item_ingr": "[M263840]S-암로디핀베실산염2.5수화물|[M089055]칸데사르탄실렉세틸",
  "main_item_ingr_eng": "Candesartan Cilexetil/S-Amlodipine Besylate 2.5 Hydrate",
  "edi_code": "656005910",
  "atc_code": "C09DB07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503322",
+ "history_fetched_at": "2026-12-12T06:01:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4c076462ce17e1c61a75538235705bff84690a921d6ad9948d12f99b28666c2b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503322/EE"
+ ],
  "revisions": [
   {
    "revision_id": "202503322-4c076462",
@@ -19,11 +25,17 @@
    "ee_text": "칸데사르탄실렉세틸 또는 에스암로디핀(암로디핀) 단독요법으로 혈압이 적절하게 조절되지 않는 본태성 고혈압",
    "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T12:48:15Z",
-   "last_observed_at": "2026-12-12T06:01:26Z",
+   "last_observed_at": "2026-12-13T05:27:43Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503322/EE",
    "official_revision_date": "2025-12-19"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-12T06:13:04Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "81867e926de955d3a865b403e8b7a08e5978d3d5d4cc1325aee82033bbd077ff",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503322/UD"
  ],
  "usage_revisions": [
   {
@@ -37,17 +49,5 @@
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503322/UD",
    "official_revision_date": "20251219"
   }
- ],
- "history_fetched_at": "2026-12-12T06:01:26Z",
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4c076462ce17e1c61a75538235705bff84690a921d6ad9948d12f99b28666c2b",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503322/EE"
- ],
- "usage_history_fetched_at": "2026-12-12T06:13:04Z",
- "usage_history_fetched_at_verified": true,
- "usage_history_revision": [
-  "81867e926de955d3a865b403e8b7a08e5978d3d5d4cc1325aee82033bbd077ff",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503322/UD"
  ]
 }

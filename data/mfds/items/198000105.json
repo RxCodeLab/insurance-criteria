@@ -13,6 +13,11 @@
  "atc_code": "J01AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000105",
  "history_fetched_at": "2026-12-06T17:58:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "aaf06c97c367328a85848c2a0bf20871007dc6d413f1ffe68c6562be1c2fd431",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000105/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198000105-aaf06c97",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "aaf06c97c367328a85848c2a0bf20871007dc6d413f1ffe68c6562be1c2fd431",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000105/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198000105-4e692888",
+   "content_sha256": "4e69288834c4bfbdb49631c3ad763612a5efa4adb81700481c3fbc55d900b8bd",
+   "text": "○ 성인 : 독시사이클린으로서 초회량으로는 1회 100 mg(역가)을 12시간마다 경구투여한다. 유지량으로는 1일 100 mg(역가)을 1 ∼ 2회 분할 투여한다. ○ 12세 이상 청소년 : 체중 45 kg이하인 경우는 초회량으로는 체중 kg당 4 mg(역가)을 1일 2회 분할 경구 투여한다. 유지량으로는 1일 체중 kg당 2 mg(역가)을 1 ∼ 2회 분할 투여한다. 체중 45 kg 초과하는 경우는 성인 용량에 해당하는 용량을 투여한다. ○ 중증 감염증인 경우 초회량을 12시간마다 투여한다. 이 약은 증세가 가라앉고 열이 내린 후에도 24 ～ 48시간을 더 투여하여야 한다. 연쇄구균감염증에는 류마티스열이나 사구체신염의 발현을 방지하기 위하여 적어도 10일간 투여를 계속한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000105/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

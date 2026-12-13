@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01AD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201404471",
- "history_fetched_at": "2026-09-06T21:45:16Z",
  "revisions": [
   {
    "revision_id": "201404471-9e323b4b",
    "content_sha256": "9e323b4baa6c87771bc0d32e1ffe4a814784f1b50f7a1f8585ac5cbcf4a2fedd",
    "ee_text": "연중 알레르기 비염",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404471/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:16Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404471-8d4183db",
+   "content_sha256": "8d4183db8598addd2b0547275d04ef6a46c8671b80b5b5a75ce94b7772cd5268",
+   "text": "성인에서는 1일 1회, 각 비강에 1회(1 분무당 덱사메타손시페실레이트로서 200㎍) 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404471/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:56Z",
+   "last_observed_at": "2026-12-13T05:25:56Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A05BA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403872",
- "history_fetched_at": "2026-09-08T08:38:26Z",
  "revisions": [
   {
    "revision_id": "200403872-acca38da",
    "content_sha256": "acca38daa7a545cbd16dc547a40ac8509db1af9b65d16aa2a48ca91354ef4e7d",
    "ee_text": "* 100 mg/mL 다음의 중증의 간질환 해독의 보조 치료 : 간염, 간염 후유증, 간경변",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403872/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:26Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-16"
+   "last_observed_at": "2026-12-13T05:25:21Z"
   },
   {
    "revision_id": "200403872-865c8da3",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:38:26Z",
    "last_observed_at": "2026-09-08T08:38:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403872-e1e0a07c",
+   "content_sha256": "e1e0a07c3583c18daa64d4ecd6dd4fa60eb63d83f7d69fcdf45ccda46771e7aa",
+   "text": "* 100 mg/mL 치료초기 1주일간은 L-아스파라긴산-L-오르니틴으로서 1일 1 g(2앰플)씩 정맥주사하는 것이 바람직하며 이 용량은 3 ～ 4주 계속 할 수 있으며, 또는 주사와 경구요법을 격주로 사용할 수 있다. 중증에는 1일 2 g(4앰플)으로 증량할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403872/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

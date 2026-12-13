@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01GX08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200709018",
- "history_fetched_at": "2026-09-08T08:41:46Z",
  "revisions": [
   {
    "revision_id": "200709018-b068c6f5",
    "content_sha256": "b068c6f51999816b3dfb061a2179da1f24d94bccc5591e5739c6849eb8b9f7d8",
    "ee_text": "계절성 알러지성 결막염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200709018/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:46Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200709018-5eac761f",
+   "content_sha256": "5eac761f6b53083df611181fff657ca39d87d53ee653622ca86e69eceeceed19",
+   "text": "성인 및 3세 이상 소아: 1회 1적, 1일 2회 양쪽 눈의 결막낭에 점적한다. 치료기간은 6주를 초과하지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200709018/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

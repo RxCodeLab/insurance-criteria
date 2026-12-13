@@ -7,22 +7,31 @@
  "permit_date": "20090224",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040048]길경|[M040006]감초|[M050022]강활|[M051936]형개|[M051105]연교|[M083712]우방자|[M040205]방풍|[M040279]석고",
+ "main_item_ingr": "[M040279]석고|[M040048]길경|[M040006]감초|[M050022]강활|[M051936]형개|[M051105]연교|[M083712]우방자|[M040205]방풍",
  "main_item_ingr_eng": "Arctium Fruit/Forsythia Fruit/Gypsum Fibrosum/Licorice/Ostericum Root/Platycodon Root/Saposhnikovia Root/Schizonepeta Spike",
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200901453",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200901453-a129e8ec",
    "content_sha256": "a129e8ec55006f28cad1741011fb8a4ef449fe71f7ec63b0e13e0ac3824042e8",
    "ee_text": "인후가 부어서 아픈 다음 증상 : 편도염, 편도주위염",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901453/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200901453-86dc9072",
+   "content_sha256": "86dc9072759b2fad3849b866afbf98cb0f028d93e77b34a7cb09c76b49c18836",
+   "text": "보통 성인 1회 1포(30 mL)를 1일 3회 식전 또는 식간에 입이나 목 등을 적셔가면서 소량씩 천천히 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901453/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

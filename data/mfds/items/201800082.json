@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201800082",
- "history_fetched_at": "2026-09-08T08:52:46Z",
  "revisions": [
   {
    "revision_id": "201800082-c6fc9f95",
    "content_sha256": "c6fc9f950146dc30e84c281d7abef499879980696fcdd34a99de9b0d38f69c77",
    "ee_text": "경미한 베임, 창상, 화상에 의한 감염증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800082/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:46Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2018-01-08"
+   "last_observed_at": "2026-12-13T05:26:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800082-2480772a",
+   "content_sha256": "2480772a79d121a8ab7c5a5eddc25b00a4ed0702f970f5fb5ce17bc01d196de6",
+   "text": "환부를 깨끗이 한 후 1일 1~3회 적당량을 환부에 바르고 필요에 따라 멸균거즈를 덮는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800082/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

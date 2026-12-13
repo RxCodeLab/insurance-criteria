@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900059",
- "history_fetched_at": "2026-08-28T13:23:50Z",
  "revisions": [
   {
    "revision_id": "199900059-4ea38452",
    "content_sha256": "4ea384525741aeebbd82ada14881f5a1e3492d229f8c7f931f9b36a772a3852e",
    "ee_text": "중풍, 혼모(머리가 맑지 않음), 풍열",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900059/EE",
    "first_observed_at": "2026-08-28T13:23:50Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199900059-7e9a5ff0",
+   "content_sha256": "7e9a5ff099573c7216ae051008bdef5629935b49b08691fea90c61111f2ec374",
+   "text": "보통 성인 1일 1회 1포(1회 용량)를 식전 또는 식간에 따뜻한 물로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900059/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

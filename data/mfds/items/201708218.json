@@ -7,22 +7,31 @@
  "permit_date": "20171204",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M200675]베타메타손디프로피오네이트|[M051543]클로트리마졸|[M202821]겐타마이신황산염",
+ "main_item_ingr": "[M202821]겐타마이신황산염|[M051543]클로트리마졸|[M200675]베타메타손디프로피오네이트",
  "main_item_ingr_eng": "Betamethasone Dipropionate/Clotrimazole/Gentamicin Sulfate",
  "edi_code": "",
  "atc_code": "D07CC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201708218",
- "history_fetched_at": "2026-08-28T13:24:58Z",
  "revisions": [
   {
    "revision_id": "201708218-e69d73d9",
    "content_sha256": "e69d73d90e4269ea26fe0210370311b28681a5cdde3058101cbd64f8780ddb81",
    "ee_text": "세균성 또는 진균성 감염 또는 감염이 우려되는 코르티코이드 반응성 피부질환 : 알레르기피부염, 접촉피부염, 아토피피부염, 지루피부염, 습진, 간찰진, 박탈피부염, 만성단순태선(신경성피부염)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708218/EE",
    "first_observed_at": "2026-08-28T13:24:58Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-12-04",
+   "last_observed_at": "2026-12-13T05:26:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201708218-631bfbff",
+   "content_sha256": "631bfbff4f1c91f425651095c80ce140a51b55f0d5c546b46b5cd9be356035c4",
+   "text": "1일 2회 아침, 저녁 적당량을 환부와 그 주위에 엷게 바른 후 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708218/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

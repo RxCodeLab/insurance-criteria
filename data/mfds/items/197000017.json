@@ -12,22 +12,26 @@
  "edi_code": "644903261,644903272",
  "atc_code": "B05XA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197000017",
- "history_fetched_at": "2026-12-06T13:53:27Z",
  "revisions": [
   {
    "revision_id": "197000017-c6c0c80c",
    "content_sha256": "c6c0c80c4941a1022c9f332c61d30110c3757923889a0a9b62e249fe2e6a65dc",
    "ee_text": "1. 저칼륨혈증(이뇨제 투여후의 저칼륨혈증 포함) 2. 디기탈리스 중독",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000017/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c6c0c80c4941a1022c9f332c61d30110c3757923889a0a9b62e249fe2e6a65dc",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "197000017-9b85fb45",
+   "content_sha256": "9b85fb4535061fe76dfe58547ceacdc8ccfe47d32b2d5c636c4476f6a2050ff2",
+   "text": "(정제) 1. 치료용량 : 염화칼륨으로서 보통 성인 1일 1,200～3,000mg을 적절히 나누어 복용한다. 2. 예방용량 : 이뇨제 투여환자의 경우 이 약으로서 1일 1회 600mg을 복용한다. 식사직후에 복용하되 씹거나 부수어 복용하지 않도록 한다. (주사제) 염화칼륨으로서 보통 성인 0.5～3g을 링거액, 포도당 주사액 또는 생리식염 주사액 등에 희석해 농도를 0.3%(칼륨으로서 40 mEq) 이하로 하여 분당 8mL 이하의 속도로 4시간 이상에 걸쳐 점적 정맥주사한다. 1일량은 이 약으로서 7.5g(칼륨으로서 100 mEq) 이하로 한다. 투여량, 투여속도는 연령, 체중, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000017/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

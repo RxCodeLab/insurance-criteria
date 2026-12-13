@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:24Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801363-59796351",
+   "content_sha256": "5979635102f34f1f2b3a7cc20e1d7d94525b255afe3c44147d76a7bc92479952",
+   "text": "성인 : 록시스로마이신으로서 1회 150 mg(역가)을 1일 2회 아침, 저녁식전에 경구투여한다. 폐렴의 경우 1일 1회 300 mg(역가)을 아침 식전에 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801363/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:23Z",
+   "last_observed_at": "2026-12-13T05:26:23Z"
+  }
  ]
 }

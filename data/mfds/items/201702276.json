@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G02CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201702276",
- "history_fetched_at": "2026-09-08T08:51:49Z",
  "revisions": [
   {
    "revision_id": "201702276-bb63d325",
    "content_sha256": "bb63d3256a3c5398f20be0f0f9bd5d1f0aa08b9142c8e1f7a7251ba8501435ab",
    "ee_text": "갱년기 장애 증상의 개선",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702276/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:49Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702276-ed72245b",
+   "content_sha256": "ed72245ba954d76cc7f6c0b6e4e7c522e87d051f3bd4f3b49b86f503945ce7b1",
+   "text": "자하거추출물로서 1회 2 mL, 1주일에 3회씩 2주간(총 6회) 피하주사 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702276/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
   }
  ]
 }

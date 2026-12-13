@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201117",
- "history_fetched_at": "2026-08-28T13:25:28Z",
  "revisions": [
   {
    "revision_id": "202201117-1d914b41",
    "content_sha256": "1d914b4143613a0c9c4ae07070e163524f6fb085b4b522ee9b9d72fcc1fae60e",
    "ee_text": "설사, 체함, 묽은 변, 토사",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201117/EE",
    "first_observed_at": "2026-08-28T13:25:28Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-03-21",
+   "last_observed_at": "2026-12-13T05:27:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201117-17788321",
+   "content_sha256": "17788321348785165d16cbb51481c2745c4c30688cffb24ca39161cca73701d2",
+   "text": "1일 3회 식후에 복용한다. 복용간격은 4시간 이상으로 한다. - 만 15세 이상 및 성인 : 1회 4정 - 만 11세 이상 ~ 만 15세 미만 : 1회 3정 - 만 8세 이상 ~ 만 11세 미만 : 1회 2정",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201117/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:18Z",
+   "last_observed_at": "2026-12-13T05:27:18Z"
   }
  ]
 }

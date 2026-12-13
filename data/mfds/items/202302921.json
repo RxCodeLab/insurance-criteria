@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:32Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302921-fdb83478",
+   "content_sha256": "fdb83478cd6ccb3c2944a4562cfb4be5f760cb4116c3a93b65a184cfd2a61ab5",
+   "text": "성인 : 스피로노락톤으로서 1일 50-100㎎을 분할 경구투여한다. 이뇨제로 투여할 때는 다른 이뇨제와 병용하는 것이 좋으며, 이 약의 투여를 중지할 경우에는 2-3일간에 걸쳐 감량하고 중단한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302921/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
  ]
 }

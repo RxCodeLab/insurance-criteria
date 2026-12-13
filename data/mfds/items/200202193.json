@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T11:59:33Z",
    "last_observed_at": "2026-08-27T11:59:33Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202193-a04310b7",
+   "content_sha256": "a04310b7e4d4aa7b52441617bae867d02b77659409b50944815060245d2fd208",
+   "text": "○ 보통 성인 레보플록사신으로서 1회 100 mg을 1일 2~3회 경구투여한다. 중증 또는 효과가 불충분한 환자는 이 약으로서 1회 200 mg, 1일 3회 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202193/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
  ]
 }

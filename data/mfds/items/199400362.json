@@ -12,7 +12,11 @@
  "edi_code": "642901550",
  "atc_code": "B01AC10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199400362",
- "history_fetched_at": "2026-12-04T21:03:06Z",
+ "history_fetched_at": "2026-12-13T05:36:24Z",
+ "history_revision": [
+  "6608f4592b3d75c32b022b06b6a7e78042af8d6e1020ef4487295e69b4b4b877",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400362/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199400362-6608f459",
@@ -34,8 +38,16 @@
    "last_observed_at": "2026-09-08T08:29:03Z"
   }
  ],
- "history_revision": [
-  "6608f4592b3d75c32b022b06b6a7e78042af8d6e1020ef4487295e69b4b4b877",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400362/EE"
- ]
+ "usage_revisions": [
+  {
+   "revision_id": "199400362-9f131c6f",
+   "content_sha256": "9f131c6f59f09d37cc003f5604c280b14ac6084a7ab1986f809c4415f3ed56ce",
+   "text": "○ 인도부펜으로서 보통 1일 200～400mg을 2회로 나누어 식후 경구투여한다. ○ 고령자 : 의사는 투여시 환자의 연령증가에 따라 신기능도 점차 손실됨을 고려하여 용량설정에 주의해야 하며, 필요할 경우 용량을 감소하여야 한다. 65세 이상 고령자의 1일 권장량은 이 약으로서 100～200mg이다. ○ 신기능이 저하된 환자에게는 신부전 정도에 따라서 용량을 감소시켜야 한다. 다음과 같은 용량표를 참고한다. 크레아티닌 청소율 인도부펜 투여량 분당 80mL < 분당 40～80mL 분당 40mL > 1회 100～200mg을 1일 2회 1회 100mg을 1일 1～2회 100mg을 격일 또는 매일",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400362/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at_verified": true
 }

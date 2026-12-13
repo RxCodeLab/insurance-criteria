@@ -12,17 +12,26 @@
  "edi_code": "643605061",
  "atc_code": "L03AA17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403786",
- "history_fetched_at": "2026-09-08T08:47:30Z",
  "revisions": [
   {
    "revision_id": "201403786-69c9f84d",
    "content_sha256": "69c9f84d3de54cd7447daa231221b7c99bda5b7e8120afe5483a59cb75d7af55",
    "ee_text": "고형암 및 악성 림프종에 대한 세포독성 화학요법을 투여 받는 환자의 중증 호중구감소증 기간 감소",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403786/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:30Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403786-726eb17a",
+   "content_sha256": "726eb17a9ab9b06b96a3ce0736c8ca75a2887ff0d0ec10d6fcec0b1f12cf5b6c",
+   "text": "이 약 6 mg을 세포독성 화학요법 완료 후 약 24시간 후에 피하주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403786/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:55Z",
+   "last_observed_at": "2026-12-13T05:25:55Z"
   }
  ]
 }

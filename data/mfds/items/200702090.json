@@ -7,22 +7,31 @@
  "permit_date": "20070215",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M095517]트라보프로스트|[M256384]티몰롤말레산염",
+ "main_item_ingr": "[M256384]티몰롤말레산염|[M095517]트라보프로스트",
  "main_item_ingr_eng": "Timolol Maleate/Travoprost",
  "edi_code": "653603061",
  "atc_code": "S01ED51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200702090",
- "history_fetched_at": "2026-09-08T08:41:04Z",
  "revisions": [
   {
    "revision_id": "200702090-f10d5785",
    "content_sha256": "f10d578564bac27612686cc83501340a912004c72fddacb61c23e31b1076ed37",
    "ee_text": "개방각 녹내장 환자 및 국소 베타 차단제 혹은 프로스타글란딘 유도체에 불충분하게 반응하는 고안압증 환자의 안압감소",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702090/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:04Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200702090-fb5dece9",
+   "content_sha256": "fb5dece94be123df9b6433a7b61df62ab520fd6c55e9d4ab4ee8ddecaf87f779",
+   "text": "성인(고령자포함): 아침 혹은 저녁에 질환이 있는 눈의 결막낭에 1일 1회 1방울 점안한다. 매일 같은 시간에 점안하도록 한다. 점안 후 2분간 비루(鼻漏, nasolacrimal)를 막거나 눈을 살짝 감도록 한다. 이로서 점안제의 전신흡수를 감소시켜 전신적인 부작용을 줄이고 국소작용을 증가시킬 수 있다. 1회 용량을 빠뜨렸더라도 계획된대로 다음 회 투약을 하여 치료를 지속하여야 한다. 용량은 매일 1방울을 초과하여서는 안된다. 1가지 이상의 점안제를 사용하고 있다면 각각 5분 이상의 시간 간격을 두고 약물을 투여하여야 한다. 다른 녹내장 점안제에서 이 약으로 바꿀 경우 본 약제는 다른 약제의 투여를 중단한 다음날 투여한다. 소아 및 청소년 : 안전성 및 유효성은 확립되지 않았다. 간/신장애 환자 : 본 제 혹은 티몰롤 5mg/ml 점안제에 의한 시험결과는 없다. 중등도 내지 중증의 간장애와 신장애(크레아티닌 청소율 14ml/min 이하) 환자에게 실시한 트라보프로스트에 대한 실험결과 용량변경의 필요성은 없었다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702090/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:29Z",
+   "last_observed_at": "2026-12-13T05:25:29Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "644902341",
  "atc_code": "B05XA19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400093",
- "history_fetched_at": "2026-12-06T21:15:24Z",
  "revisions": [
   {
    "revision_id": "198400093-dcaf3c94",
    "content_sha256": "dcaf3c941ea2fd24219a08336b74c5fda05b9c15fdf14e2f23353fbcb4a61e71",
    "ee_text": "○ 저칼슘혈증에 의한 테타니 또는 그 관련 증상 ○ 고칼륨혈증",
-   "ee_doc_id": "25",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400093/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:55Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2022-08-08"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   },
   {
    "revision_id": "198400093-24f3f709",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:26:55Z"
   }
  ],
- "history_revision": [
-  "dcaf3c941ea2fd24219a08336b74c5fda05b9c15fdf14e2f23353fbcb4a61e71",
-  "25"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198400093-9d7b5ab4",
+   "content_sha256": "9d7b5ab4e416c9f4afdaba80aa19639bcc9314d9ee8d7e8bac20e5778c84f633",
+   "text": "성인 : 글루콘산칼슘으로서 0.4∼2 g을 분당 0.68∼1.36mEq의 속도로 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400093/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

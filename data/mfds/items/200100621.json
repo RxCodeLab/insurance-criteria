@@ -7,22 +7,31 @@
  "permit_date": "20010515",
  "cancel_date": "20250701",
  "status": "유효기간만료",
- "main_item_ingr": "[M253700]클로스트리듐부티리쿰토아균|[M200641]바실루스폴리퍼멘티쿠스엔에스피균",
+ "main_item_ingr": "[M200641]바실루스폴리퍼멘티쿠스엔에스피균|[M253700]클로스트리듐부티리쿰토아균",
  "main_item_ingr_eng": "Bacillus Polyfermenticus NSP/Clostridium Butyricum Toa",
  "edi_code": "",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100621",
- "history_fetched_at": "2026-09-08T08:34:55Z",
  "revisions": [
   {
    "revision_id": "200100621-97581d9a",
    "content_sha256": "97581d9ac50e49a6ee12c1839cf2bb504e73ab43f501469427e9569fd0f6dc90",
    "ee_text": "정장, 변비, 묽은변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100621/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:55Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100621-1a3cd7d0",
+   "content_sha256": "1a3cd7d0d873137d0e65fb72ddd7b4e25ac1f9c9cdd24350be1bde54e2fabeab",
+   "text": "만 15세 이상 : 1회 2캡슐, 1일 3회 식후 또는 식간에 경구 투여한다. 만 11세 이상 – 만 15세 미만 : 1회 2캡슐, 1일 2회 식후 또는 식간에 경구 투여한다. 만 8세 이상 – 만 11세 미만 : 1회 1캡슐, 1일 3회 식후 또는 식간에 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100621/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

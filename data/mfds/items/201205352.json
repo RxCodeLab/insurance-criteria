@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201205352",
- "history_fetched_at": "2026-09-08T08:45:19Z",
  "revisions": [
   {
    "revision_id": "201205352-c639f3a5",
    "content_sha256": "c639f3a5d2f1f34cf2416d196713ac8214783fbfb12431e47a1fd45dbaae088c",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 다음 질환의 제산작용 및 증상의 개선 : 위 ㆍ 십이지장궤양, 위염, 위산과다(속쓰림, 구역, 구토, 위통, 신트림), 역류성식도염.",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201205352/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:19Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201205352-de06c77a",
+   "content_sha256": "de06c77a32a7624106958547c9fb53601f45fe1a50a7b38fe769f51a28ed4ab4",
+   "text": "- 1포 중 알마게이트 1000mg ㆍ 성인 : 알마게이트로서 1회 1g, 1일 4회 식후 1-2시간 및 취침시에 경구투여한다(복용한다). ㆍ 소아(6-12세) : 성인용량의 1/2을 투여한다. ㆍ 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201205352/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

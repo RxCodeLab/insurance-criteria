@@ -12,17 +12,26 @@
  "edi_code": "662503300",
  "atc_code": "C05BX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201508220",
- "history_fetched_at": "2026-09-08T08:49:58Z",
  "revisions": [
   {
    "revision_id": "201508220-2e1dd252",
    "content_sha256": "2e1dd25240938cfb39b0765b72e52ad121ea998562a8b3fd46b086af24ae0c28",
    "ee_text": "항진된 모세혈관 파열과 투과장애를 수반하는 혈관손상, 당뇨병성모세혈관장애, 당뇨병성망막변증, 정맥기능부전, 혈전후 증후군, 말초울혈성부종, 치질.",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508220/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:58Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201508220-f99e22e9",
+   "content_sha256": "f99e22e95f4550079390eecc4738ef6b115c51644d17858ce03c9ec1388b2d35",
+   "text": "성인 : 도베실레이트칼슘으로서 다음 용량을 경구투여한다. 1. 혈관손상 및 망막변증 : 1일 500-1000mg 2. 정맥질환 : 1일 750mg을 1-3주간 투여하고 그 후에는 1일 500mg을 투여한다. 식후에 충분한 음료와 함께 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508220/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

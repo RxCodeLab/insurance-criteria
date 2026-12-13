@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200812020",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200812020-5ba92158",
    "content_sha256": "5ba921586ed3a2b0e7d3eeeb1ac60b097954138629af0da8cd8da3370092f47f",
    "ee_text": "수술시 수술자 및 보건 위생종사자의 손 소독",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200812020/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200812020-cca5d428",
+   "content_sha256": "cca5d428b8fe7ae4a2b706b23282866d2b67fff0587aa7eddb25acd231fadfc7",
+   "text": "이 약의 약액이 흡수된 스폰지를 손과 팔꿈치까지 적용하여 3분간 손으로 문지른다. 손톱, 표피, 손가락 사이의 부위를 특히 주의하여 문지른다. 필요에 따라 솔을 사용하여 문지른다. 따뜻한 물로 씻어내고 다시 반복하여 3분간 씻고 물로 깨끗이 세척한 후 완전히 말린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200812020/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

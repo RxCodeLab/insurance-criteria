@@ -12,17 +12,26 @@
  "edi_code": "646300231,646300232,646300233",
  "atc_code": "V08CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201708523",
- "history_fetched_at": "2026-09-08T08:52:42Z",
  "revisions": [
   {
    "revision_id": "201708523-5f2ec2dd",
    "content_sha256": "5f2ec2dddd6925d10cbeeb481cc2ee8b5ed5dd17ed5783b28f14fe7b7d077a06",
    "ee_text": "1. 뇌신경계 및 척추의 자기공명영상(MRI) 조영제 2. 체부(MR혈관조영 포함)의 자기공명영상(MRI) 조영제",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708523/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:42Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-12-22"
+   "last_observed_at": "2026-12-13T05:26:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201708523-448362c3",
+   "content_sha256": "448362c373754c25fbeff5bc9b00126f9f93c792358c237b040f0af5cbe4b0e9",
+   "text": "성인 및 소아(영･유아 포함)는 이 약 0.1 mmol/kg(0.2 mL/kg)을 정맥투여 한다. 성인에 한하여 - 연수막 종양의 진단 및 단독 전이병소 확인과 같은 예외적인 경우에는 0.2 mmol/kg(0.4 mL/kg)을 추가로 정맥투여 할 수 있다. - 혈관조영 시 영상결과에 따라 0.1 mmol/kg(0.2 mL/kg)을 추가 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708523/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

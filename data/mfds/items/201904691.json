@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:26Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904691-520fa211",
+   "content_sha256": "520fa211636d3062ca377b1944c913c0300a506af875f11ca8e03f5d3bdd0988",
+   "text": "사용 전 잘 흔들어 섞은 후 1회 1방울을 1일 2회 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904691/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:40Z",
+   "last_observed_at": "2026-12-13T05:26:40Z"
+  }
  ]
 }

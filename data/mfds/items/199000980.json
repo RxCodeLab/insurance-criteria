@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000980",
- "history_fetched_at": "2026-12-10T03:22:03Z",
  "revisions": [
   {
    "revision_id": "199000980-032e7f50",
    "content_sha256": "032e7f505fb5ae7841b0860936d24a68343ea14297446ebc0a122b2e539b6688",
    "ee_text": "치은염(잇몸염)·치조(이틀)농루에 의한 여러 증상(잇몸의 발적(충혈되어 붉어짐)·부기·출혈·고름 등)의 완화",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000980/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:01Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "032e7f505fb5ae7841b0860936d24a68343ea14297446ebc0a122b2e539b6688",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "199000980-3b91dbdb",
+   "content_sha256": "3b91dbdbbe88d07ac2b5e1b0fe7a8c076b5b487758087c20302eb429d5058920",
+   "text": "성인 : 1회 2캅셀 소아(8-14세) : 1회 1캅셀 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000980/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

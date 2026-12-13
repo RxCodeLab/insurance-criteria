@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A11HA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800193",
- "history_fetched_at": "2026-12-07T20:16:43Z",
  "revisions": [
   {
    "revision_id": "198800193-3ba5aacf",
    "content_sha256": "3ba5aacfe0f0df14e1cb5e2d962646cafa7844e29504fd34fc76345a35ba9b5d",
    "ee_text": "1. 비타민 E 결핍증 2. 말초순환기능 장애 및 갱년기시 다음 증상의 완화 : 어깨·목 결림, 수족저림·수족냉증, 간헐성 파행증, 동상 등.",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800193/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "3ba5aacfe0f0df14e1cb5e2d962646cafa7844e29504fd34fc76345a35ba9b5d",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "198800193-4f892788",
+   "content_sha256": "4f892788068229620c92f15580ef6c65fcb17587ed21dc88ad315defdb57f048",
+   "text": "비타민 E로서 1일 50～1,000 IU를 경구투여 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800193/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

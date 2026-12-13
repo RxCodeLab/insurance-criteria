@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000595",
- "history_fetched_at": "2026-12-08T23:47:23Z",
  "revisions": [
   {
    "revision_id": "199000595-e4b1d6ae",
    "content_sha256": "e4b1d6aebce9d8d776eb8c3ee252402b42dd32fbace7b5075d4c7f518fff434b",
    "ee_text": "(캡슐제) 류마티스 관절염,골관절염(퇴행성 관절질환), 요통, 외상후ㆍ수술후 염증 및 통증 (주사제) 류마티스 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 급성통풍, 외상후ㆍ수술후 염증 및 통증",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000595/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:59Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e4b1d6aebce9d8d776eb8c3ee252402b42dd32fbace7b5075d4c7f518fff434b",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "199000595-b675bc07",
+   "content_sha256": "b675bc0760220dcfef778e22dc1e401a521c5359c5fbaca5703e8d5d8d631409",
+   "text": "(캡슐제) 성인 : 케토프로펜으로서 1회 50 ∼ 100 mg 1일 2회 경구투여한다. 증상에 따라 적절히 증감한다. (주사제) 성인 : 케토프로펜으로서 1일 100 mg을 1 ∼ 2회 분할 근육주사하며 중증에는 1회 100 mg 1일 2회 주사한다. 장기투여는 피하고 상태가 호전되면 경구제로 바꾸어 투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000595/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

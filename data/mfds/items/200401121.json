@@ -12,17 +12,26 @@
  "edi_code": "644802871",
  "atc_code": "C05AD07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401121",
- "history_fetched_at": "2026-09-08T08:37:44Z",
  "revisions": [
   {
    "revision_id": "200401121-613132d2",
    "content_sha256": "613132d25f69a116cb0d3c1eeceb278326c1e6637aa2a4b2b2a329421f7d9f24",
    "ee_text": "치질로 인한 다음 증상의 일시적 완화 : 불쾌감, 작열감, 가려움",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401121/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:44Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401121-da08a563",
+   "content_sha256": "da08a5635b09004b9a9ba65e26c3ce905c0a160421855c6fd926eed939d3c457",
+   "text": "성인 : 1일 3회까지 환부에 직접 바른다. 12세 이하의 소아 : 의사와 상의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401121/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

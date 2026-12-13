@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J07AH08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201204936",
- "history_fetched_at": "2026-09-08T08:45:17Z",
  "revisions": [
   {
    "revision_id": "201204936-f799b5f5",
    "content_sha256": "f799b5f5e43288b713e7a1194b7ff3164336bb3ef71935d421d115d6187fa016",
    "ee_text": "생후 2개월 이상의 소아 ~ 만 55세 이하의 성인에서 Neisseria meningitidis A, C, W135 및 Y 군에 의한 침습성 수막구균 질환의 예방 (단, 생후 2개월~생후 23개월의 영아에서 Neisseria meningitidis A군의 효능효과는 입증되지 않음)",
-   "ee_doc_id": "36",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201204936/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:17Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2019-03-06"
+   "last_observed_at": "2026-12-13T05:25:44Z"
   },
   {
    "revision_id": "201204936-50946e9c",
@@ -43,6 +41,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:45:17Z",
    "last_observed_at": "2026-09-08T08:45:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201204936-eaf45ec7",
+   "content_sha256": "eaf45ec7fb49c3a212f937dde79ab74863275500045030b2b8ea16218fe9c644",
+   "text": "1회 0.5 mL을 근육주사한다. 주사부위는 영아의 경우 대퇴부 전외측에 하고, 어린이와 청소년 및 성인의 경우 상완부 삼각근에 한다. 이 백신은 액상 바이알 2(MenCWY 용액)로 동결건조 바이알 1(MenA 분말)을 재현탁하여 투여 준비한다. 이 백신의 조제 및 재현탁 방법의 자세한 방법은 '사용상의 주의사항' 중 '10. 적용상의 주의'를 참고한다. 연령대별 접종방법은 다음과 같다. • 생후 2개월~생후 23개월의 영아 - 접종을 시작하는 생후 2개월부터 생후 6개월까지 영아의 경우 처음 3회 접종을 각각 0.5mL씩 최소 2개월의 간격을 두고 접종하고, 4차 접종은 적어도 6개월 간격을 두고 만 1세 이후에 실시한다. - 이 백신 접종 경험이 없는 생후 7개월~생후 23개월의 영아의 경우 0.5mL 씩 총 2회 접종을 한다. 두 번째 접종은 첫 번째 접종 후 최소 3개월의 간격을 두고 만 1세 이후에 실시한다. • 만 2세 이상의 소아 ~ 만 55세 이하의 성인의 경우 0.5mL을 1회 접종한다. 이 백신의 추가접종의 필요성과 시점은 아직 결정되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201204936/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

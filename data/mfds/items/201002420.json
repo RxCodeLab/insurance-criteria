@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201002420",
- "history_fetched_at": "2026-09-08T08:43:54Z",
  "revisions": [
   {
    "revision_id": "201002420-0383e520",
    "content_sha256": "0383e520c41d370b694163f1481b9e17daab2b8a9a07b0a207063aba26c7c2a6",
    "ee_text": "골관절증(퇴행관절질환), 류마티스관절염의 증상 완화",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002420/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:54Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201002420-17e70f4a",
+   "content_sha256": "17e70f4a030a9c17996bcee3f4a9eca31c046045881c4da1cd02cc6a4914c597",
+   "text": "성인 : 1회 1정을 1일 3회 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002420/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

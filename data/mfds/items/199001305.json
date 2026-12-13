@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A02X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199001305",
- "history_fetched_at": "2026-12-10T03:23:39Z",
  "revisions": [
   {
    "revision_id": "199001305-71b1cc4e",
    "content_sha256": "71b1cc4e74fdcf885af41fb2120f7cc2f03150ef9b6d90d474105ce9c0a6e5bb",
    "ee_text": "위염, 식도염, 소화불량, 가슴쓰림, 열공(구멍)헤르니아(탈장), 복부(배부분)팽만감",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001305/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:03Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "71b1cc4e74fdcf885af41fb2120f7cc2f03150ef9b6d90d474105ce9c0a6e5bb",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "199001305-76849b6a",
+   "content_sha256": "76849b6a38a1b9affce1ca3130fdbe4dc395c18c9f2ad6fcc70b5a255735f0cd",
+   "text": "성인 1회 10g 1일 2 ~ 4회 식전 및 취침시에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001305/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

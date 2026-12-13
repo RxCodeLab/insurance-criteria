@@ -12,17 +12,26 @@
  "edi_code": "652601360",
  "atc_code": "R03DA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199800979",
- "history_fetched_at": "2026-09-08T08:31:45Z",
  "revisions": [
   {
    "revision_id": "199800979-ea766bea",
    "content_sha256": "ea766beaa7cc35c2267c107d7b5e42a2bd24b8407b54e8c810108ec47a29ea6b",
    "ee_text": "1. 주효능ㆍ효과 다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지 천식, 만성 기관지염, 폐기종, 천식성 기관지염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800979/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:45Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199800979-a57baf7a",
+   "content_sha256": "a57baf7a04e078c57332816b3ece5e8ca024c34adf43d7e401afd963026a98ba",
+   "text": "ㆍ성인 : 테오필린으로서 1회 200mg, 1일 2회 12시간 간격으로 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800979/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

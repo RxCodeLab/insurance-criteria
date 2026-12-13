@@ -13,6 +13,10 @@
  "atc_code": "N02BE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500967",
  "history_fetched_at": "2026-12-04T21:05:15Z",
+ "history_revision": [
+  "48cc8e3da249efa5832beee18632231ae162dcb5373e5cb80110a8b51173d23a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500967/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199500967-48cc8e3d",
@@ -36,8 +40,15 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "48cc8e3da249efa5832beee18632231ae162dcb5373e5cb80110a8b51173d23a",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500967/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199500967-13c265e2",
+   "content_sha256": "13c265e2fb523da282eb13e0423ba7cc7fa750750e67905952fc005bdce8fd57",
+   "text": "성인 1회 1포, 1일 2회까지 공복시를 피하여 복용한다. 복용간격은 6시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500967/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

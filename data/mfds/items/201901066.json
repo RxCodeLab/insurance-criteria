@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901066",
- "history_fetched_at": "2026-09-08T08:54:19Z",
  "revisions": [
   {
    "revision_id": "201901066-2c575088",
    "content_sha256": "2c575088a316d97716eefc788b04954c6880f85a9008db4908ac6a5cb9695cb2",
    "ee_text": "국소 베타차단제 또는 프로스타글란딘유도체에 불충분하게 반응하거나 사용이 불가능한 개방각 녹내장 환자·고안압 환자에서의 안압감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901066/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:19Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-02-21"
+   "last_observed_at": "2026-12-13T05:26:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201901066-a31825fc",
+   "content_sha256": "a31825fcf7bf1ba5971571c683f7883c2055523f32b7593b4fec16c8da188012",
+   "text": "1회 1방울, 1일 2회 점안한다. 이 약을 다른 점안제와 병용투여할 경우에는 최소 5분 이상의 간격을 두고 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901066/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:31Z",
+   "last_observed_at": "2026-12-13T05:26:31Z"
   }
  ]
 }

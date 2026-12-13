@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400034",
- "history_fetched_at": "2026-12-06T21:14:51Z",
  "revisions": [
   {
    "revision_id": "198400034-c9d037cc",
    "content_sha256": "c9d037cc626b464bb72eef39f12de48bf76c16b79011073f5f8a0491c6eab1b0",
    "ee_text": "명치가 답답한 감이 있고, 트림을 수반하는 다음 증상 : 속쓰림, 구역, 구토, 설사, 위장염, 구취",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400034/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:55Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c9d037cc626b464bb72eef39f12de48bf76c16b79011073f5f8a0491c6eab1b0",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "198400034-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400034/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

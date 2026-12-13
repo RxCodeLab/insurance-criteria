@@ -12,17 +12,26 @@
  "edi_code": "650204530",
  "atc_code": "M05BA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507146",
- "history_fetched_at": "2026-09-08T08:49:42Z",
  "revisions": [
   {
    "revision_id": "201507146-77771ded",
    "content_sha256": "77771ded87093b2f87f931dee63ced330a297a81bed8514b0443d04eaf6e0c0d",
    "ee_text": "폐경후 여성의 골다공증 치료 남성의 골다공증 치료",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507146/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:42Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507146-6a8e5f37",
+   "content_sha256": "6a8e5f37fcb13c6e002e694e7eedf99773c9074c2b954911a3bf06bbfdad508e",
+   "text": "1주 1회 1정(70mg 발포정)을 아침에 음식물, 음료수 또는 다른 약물을 섭취하기 최소한 30분전에 복용한다. 30분 이내 혹은 음식물, 음료수 또는 다른 약물과 함께 이 약을 복용하면 약물의 체내흡수가 저하되어 효과가 감소할 수 있다(사용상의 주의사항, 5. 상호작용 참조). 발포정을 실온의 일반적인 물 반잔(120mL)에 용해한다(광천수 또는 향미수 금지). 발포가 끝난 후 최소 5분간 기다린 후 약 10초간 용액을 섞은 후 복용한다. 이 약 복용 후 최소 30분간 그리고 최초 음식물 섭취 후 까지 누워서는 안 된다. 이 약을 취침전이나 기상 전에 복용해서는 안 된다. 이러한 복용법을 따르지 않았을 경우 식도 이상 작용 위험이 증가될 수 있다(사용상의 주의사항, 1. 경고 및 4. 일반적 주의, 2) 환자에게 제공되어야 할 정보 참조). 칼슘과 비타민 D 식이 섭취가 불충분할 경우, 환자는 칼슘과 비타민 D를 보충 받아야 한다(사용상의 주의사항, 4. 일반적 주의, 2) 환자에게 제공되어야 할 정보 참조). 1주 1회씩 이 약을 복용하는 환자가 정해진 복용일에 복용하는 것을 잊어버린 경우 다음날 아침에 1정을 복용해야하며, 기존에 정해진 복용일에 다시 복용하고 이후 주1회 정기적으로 복용한다. 단 같은 날 2정을 복용해서는 안된다(사용상의 주의사항, 4. 일반적 주의, 2) 환자에게 제공되어야 할 정보 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507146/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
   }
  ]
 }

@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:46:29Z",
    "last_observed_at": "2026-09-08T08:46:29Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201310042-efd6d62f",
+   "content_sha256": "efd6d62fe99c66091b37da82f73829d6f7d1c1d19796ca31445a819efd114d9c",
+   "text": "성인 및 12세 이상의 소아 : 알마게이트로서 1회 1 g을 1일 3회, 식후 30분 ∼ 1시간에 씹어서 경구 복용한다. 필요시 취침 전에 1회 더 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201310042/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:50Z",
+   "last_observed_at": "2026-12-13T05:25:50Z"
+  }
  ]
 }

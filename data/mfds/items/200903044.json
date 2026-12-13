@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03BX08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200903044",
- "history_fetched_at": "2026-09-08T08:43:15Z",
  "revisions": [
   {
    "revision_id": "200903044-12d2332b",
    "content_sha256": "12d2332b2736f2822b31179832f90c9579b0b31c656f62b71bc89168cb9d03d5",
    "ee_text": "급성, 동통성 근골격계 질환에 수반하는 증상 완화",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903044/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:15Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200903044-d03c4c63",
+   "content_sha256": "d03c4c63d6e16de13f55cd623e83d2fbc28c0a87ead17dc037e67f20b27effab",
+   "text": "성인 : 시클로벤자프린염산염으로서 1일 1회 15mg을 경구 투여하며, 필요 시 1일 30mg까지 투여할 수 있다. 매일 일정한 시간에 복용할 것을 권장한다. 2~3주 이상 장기 투여하지 않으며, 간 장애 환자나 고령자에게는 투여하지 않는다. 이 약은 씹거나 분쇄하지 않고 온전한 제형으로 삼키도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903044/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

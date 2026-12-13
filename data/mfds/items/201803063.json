@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803063",
- "history_fetched_at": "2026-09-08T08:53:25Z",
  "revisions": [
   {
    "revision_id": "201803063-9f12a2e1",
    "content_sha256": "9f12a2e1c292dea16e229161cc947e8dbc9f4d66f4c646718d14da2a75c2bd69",
    "ee_text": "인후염의 단기 증상 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803063/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:25Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-07-24"
+   "last_observed_at": "2026-12-13T05:26:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803063-655551c9",
+   "content_sha256": "655551c95d9e5623bb635c0623829937362aac292b93b7fab77e223fc9211398",
+   "text": "성인, 12세 이상 어린이 및 청소년 : 이 약 1개를 입안에서 서서히 녹여서 복용한다. 필요시 3∼6시간 간격으로 1일 최대 5개 복용한다. 이 약은 최대 3일간 사용하도록 권장된다. 12세 미만 어린이는 복용하지 않는다. 고령자 : 현재까지 사용경험이 제한적이므로 제시된 권장량은 없다. 이 약은 국소 자극을 피하기 위해 입안에서 굴리면서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803063/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

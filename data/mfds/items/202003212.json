@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003212",
- "history_fetched_at": "2026-09-08T08:58:39Z",
  "revisions": [
   {
    "revision_id": "202003212-84f114a5",
    "content_sha256": "84f114a5eda6de52a278b03b714b85afa3f8624da2d9a222c3d688794254d60e",
    "ee_text": "위부불쾌감, 위부팽만감, 위통, 위산과다, 속쓰림, 신트림, 과식, 체함, 소화불량, 소화촉진, 식욕부진, 구역, 구토",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003212/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:39Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-29"
+   "last_observed_at": "2026-12-13T05:26:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003212-53df4cad",
+   "content_sha256": "53df4cadf6a7853584c4bcc51898b73e0fca2b5ad08f9df995c99beaace69484",
+   "text": "성인(15세 이상): 1회 2정 1일 3회 식후 복용 8세 이상 ∼ 15세 미만: 1회 1정 1일 3회 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003212/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:55Z",
+   "last_observed_at": "2026-12-13T05:26:55Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "077600011",
  "atc_code": "L04AC11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201508041",
- "history_fetched_at": "2026-09-08T08:49:57Z",
  "revisions": [
   {
    "revision_id": "201508041-3400982a",
    "content_sha256": "3400982aca3c88dd0845e9e58e65d9c365a86bc8f06acfc0abd8ec932676e286",
    "ee_text": "인체면역결핍바이러스 (HIV) 음성 및 제8형 인체헤르페스바이러스 (HHV-8) 음성인 다발성 캐슬만병 환자의 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508041/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:57Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201508041-3fdd488b",
+   "content_sha256": "3fdd488b6a87863e97b69c5e34db69ca94e1c6bcb208e9cec15b3d594be8df7c",
+   "text": "이 약은 매 3주마다 11mg/kg을 1시간 이상에 걸쳐 정맥 주입하며 치료 실패 전까지 투여한다.(사용상의 주의사항 7. 적용상의 주의 참고) 이 약의 치료 첫 12개월 동안과 그 이후 투여 3주기 마다 매 용량 투여 전에 혈액학적 검사가 수행되어야 한다. 이 약의 투여 이전에 표 1에 기술된 치료 기준이 만족되지 못할 경우 치료를 미루는 것을 고려해야 한다. 용량 감소는 권고되지 않는다. 표 1. 치료 기준 검사 항목 이 약 첫 투여 전에 만족해야 할 요건 재투여 기준 절대호중구수 (ANC) ≥ 1.0 × 109/L ≥ 1.0 × 109/L 혈소판 수 ≥ 75 × 109/L ≥ 50 × 109/L 헤모글로빈a < 170 g/L < 170 g/L a 이 약은 다발성 캐슬만병 환자에서 헤모글로빈 수치를 증가시킬 수 있다. 환자가 중증 감염이 있거나 다른 중증 비혈액학적 독성이 있는 경우 이 약의 치료를 보류해야 하며 회복 이후에 같은 용량으로 재시작할 수 있다. 환자가 이 약의 주사와 관련하여 중증 주입 관련 반응, 아나필락시스, 중증 알레르기 반응 또는 사이토카인 분비 증후군을 보이면 이 약의 추가 투여는 중단되어야 한다. 이 약의 투여 첫 48주 동안 이 약과 관련된 독성 때문에 2번을 초과하는 투여 연기가 있었다면 이 약의 중단이 고려되어야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508041/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

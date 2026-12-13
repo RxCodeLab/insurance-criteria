@@ -12,17 +12,26 @@
  "edi_code": "645305870",
  "atc_code": "M01AH01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201802512",
- "history_fetched_at": "2026-09-08T08:53:17Z",
  "revisions": [
   {
    "revision_id": "201802512-403e51d3",
    "content_sha256": "403e51d3d855626c25a853dab1072f2d6a2263c4893b57b45e613aadc5f75b78",
    "ee_text": "(캡슐제) 1. 골관절염(퇴행관절염)의 증상이나 징후의 완화 2. 류마티스관절염의 증상이나 징후의 완화 3. 강직척추염의 증상 및 징후의 완화 4. 성인의 급성 통증 완화(수술후, 발치후 진통) 5. 원발월경통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802512/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:17Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-06-15"
+   "last_observed_at": "2026-12-13T05:26:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201802512-ea0d87e1",
+   "content_sha256": "ea0d87e1def7951e69e7110527d28f764de23c23538e355dd7dbb1df1a04ef3d",
+   "text": "(캡슐제) 이 약의 최소 권장량은 환자에 따라 조절되어야 하며, 식사와 관계없이 투여할 수 있다. ○ 성인 : 1. 골관절염(퇴행관절염) : 세레콕시브로서 200 mg을 1일 1회, 또는 1회 100 mg씩 1일 2회로 나누어 복용한다. 2. 류마티스관절염 : 세레콕시브로서 1회 100 mg 또는 200 mg을 1일 2회 복용한다. 3. 강직척추염(AS) : 세레콕시브로서 200 mg을 1일 1회, 또는 1회 100 mg씩 1일 2회로 나누어 투여한다. 6 주 후에 효과가 관찰되지 않으면, 1일 400 mg 까지 투여할 수도 있다. 1일 400 mg 투여한지 6 주 후에 효과가 관찰되지 않으면, 다른 치료 방법을 고려해야 한다. 4. 급성 통증 및 원발월경통 : 초기 권장 투여량은 세레콕시브로서 400 mg이며 필요시 투여 첫날에 200 mg을 추가로 투여한다. 투여 둘째 날부터는 필요시 권장량으로서 1회 200 mg씩 1일 2회 투여한다. ○ 간장애 환자 : 중등도의 간장애(Child-Pugh Class II) 환자에 대해서는 용량을 1일 권장량의 약 50%로 감소시켜야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802512/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:25Z",
+   "last_observed_at": "2026-12-13T05:26:25Z"
   }
  ]
 }

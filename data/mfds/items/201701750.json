@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:23Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701750-81cee8da",
+   "content_sha256": "81cee8da3195b4f6f12c308e025401208cbaf332b4cd92e81e5a20871e8a0e5d",
+   "text": "이 약은 1일 1회 복용하되, 천식 환자의 경우 저녁에 복용하고, 알레르기비염 환자의 경우는 환자의 상태에 따라 투약시간을 정한다. 천식과 알레르기비염이 모두 있는 환자는 1일 1회, 1회 1정을 저녁에 복용하도록 한다. 천식 또는 알레르기 비염 4mg 츄정 2~5세 어린이:몬테루카스트로서 1일 1회 4mg을 씹어서 복용한다. 이 약은 식사 전 1시간 또는 식사 후 2시간에 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701750/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
+  }
  ]
 }

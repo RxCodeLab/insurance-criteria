@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603106",
- "history_fetched_at": "2026-11-05T18:33:23Z",
  "revisions": [
   {
    "revision_id": "202603106-9f107156",
    "content_sha256": "9f1071561d00f055c13be3be3ef3b23d2e95ddbab64924f258c5ac2f2b5c967a",
    "ee_text": "백내장수술(수정체이식),각막이식수술,녹내장수술등 각종 안과수술 보조제",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603106/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-05T18:33:23Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-12"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603106-cef6382f",
+   "content_sha256": "cef6382f5c2771bcf881e8be0fdb258418f9669f82e12e4f18d4c1b946294873",
+   "text": "1. 백내장 수술 및 안내 렌즈 이식술 이 약 필요량을 바늘 또는 캐뉼라를 통해 수정체 제거 전 또는 후에 안구전방에 천천히 주입합니다. 백내장 적출전 또는 안내렌즈 삽입전에 주입되어야만 보조제로서의 각막내피 보호효과가 최적일 수 있으므로 낭내 및 낭외 백내장 수술전에 주입합니다. 이 약은 수술기구 및 삽입 될 안내 렌즈의 코팅에 사용될 수 있습니다. 2. 각막이식술 각막이식편을 제거하고 각막표면과 수위가 맞을 때까지 이 약으로 전 방을 채웁니다. 이 약 위에 공여 이식편을 놓고 봉합합니다. 3. 녹내장 여과술 섬유주 절제술동안 전방용량을 보충하고 유지하기 위해 이 약을 각막 천자를 통해 주입합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603106/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

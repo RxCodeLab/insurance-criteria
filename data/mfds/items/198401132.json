@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198401132",
- "history_fetched_at": "2026-12-06T22:24:16Z",
  "revisions": [
   {
    "revision_id": "198401132-0b601da5",
    "content_sha256": "0b601da55dde4f247586ac9eb5fbdee234b0e93818d61e342007e1e8eb6e7c6f",
    "ee_text": "(정제)☆ 수술 후 사지의 유연부 부종(부기) 및 부기 ☆ 국내임상시험 결과 추가 제출",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401132/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:59Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2020-01-06"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   },
   {
    "revision_id": "198401132-d4003612",
@@ -45,9 +43,15 @@
    "last_observed_at": "2026-09-08T08:26:59Z"
   }
  ],
- "history_revision": [
-  "0b601da55dde4f247586ac9eb5fbdee234b0e93818d61e342007e1e8eb6e7c6f",
-  "16"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198401132-fcdc6ac0",
+   "content_sha256": "fcdc6ac0e81fd6987c5d02584e51d212250ded4cae5af61c2de21cf912b76d85",
+   "text": "(정제)☆ 성인 : 1회 1정, 1일 3회 복용한다. ☆ 국내임상시험 결과 추가 제출",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401132/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

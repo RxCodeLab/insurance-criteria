@@ -5,8 +5,8 @@
  "item_name": "멜라토서방정2밀리그램(멜라토닌)",
  "entp_name": "한림제약(주)",
  "permit_date": "20200302",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261204",
+ "status": "취하",
  "main_item_ingr": "[M278007]멜라토닌",
  "main_item_ingr_eng": "Melatonin",
  "edi_code": "",
@@ -20,8 +20,19 @@
    "ee_text": "수면의 질이 저하된 55세 이상의 불면증 환자의 단기치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001452/EE",
    "first_observed_at": "2026-08-27T13:16:48Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
+   "last_observed_at": "2026-12-13T05:26:51Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001452-56723abc",
+   "content_sha256": "56723abc353ab8bf4e87c7a31de1bb0bebb90454210a672a179ee8baa4cd7a03",
+   "text": "1일 1회 1정을 식사 후 취침 1~2 시간 전에 경구 투여하며, 씹거나 부수지 않고 통째로 복용한다. 이 약은 13주까지 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001452/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:51Z",
+   "last_observed_at": "2026-12-13T05:26:51Z"
   }
  ]
 }

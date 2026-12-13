@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803073",
- "history_fetched_at": "2026-08-28T13:25:01Z",
  "revisions": [
   {
    "revision_id": "201803073-725a7af4",
    "content_sha256": "725a7af41c885269fd43350b2c03724763012712fa6612246b2944883b56f3bd",
    "ee_text": "1. 비타민 B12 결핍증의 예방 및 치료 2. 비타민 B12 의 수요가 증대하여 식사로부터의 섭취가 불충분 한 경우의 보급 (소모성 질환, 갑상선 기능 항진증, 임산부, 수유부 등) 3. 거대적 아구성 빈혈 4. 광절열두조충증 5. 악성 빈혈에 수반하는 신경 장애 6. 흡수 부전 증후군 (스프루 등) 7. 다음 질환 중 비타민 B12의 결핍 또는 대사 장애가 관여한다고 추정되는 경우 (1) 영양성 및 임신성 빈혈 (2) 위 절제 후의 빈혈 (3) 간경화에 따른 빈혈 (4) 방사선에 의한 백혈구 감소증 (5) 신경통 (6) 말초 신경염, 말초 신경 마비 효과가 불출분한 경우 1개월 이상 사용하지 않는다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803073/EE",
    "first_observed_at": "2026-08-28T13:25:01Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-07-24",
+   "last_observed_at": "2026-12-13T05:26:26Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803073-4846f6d7",
+   "content_sha256": "4846f6d72e28f53d688200d96622b0e878792fc8d814259479f8d86320d381b3",
+   "text": "시아노코발라민으로서 성인 1 회 1,000μg까지 피하, 근육 내 또는 정맥 주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803073/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

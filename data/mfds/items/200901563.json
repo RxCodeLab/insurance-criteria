@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:52:39Z",
    "last_observed_at": "2026-08-27T13:52:39Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200901563-9d8cf2e0",
+   "content_sha256": "9d8cf2e0f7dc9e884c9a8aa406213efdddc0de49b0ffbd664e0234340cc52094",
+   "text": "* 500 mg/mL, 5 g/10 mL 간성뇌증(혼수전단계•혼수포함)에서 L-아스파르트산-L-오르니틴으로서 1일 40 g(8앰플)까지 적정 수액제에 혼합하여 점적 정맥 주사할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901563/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
  ]
 }

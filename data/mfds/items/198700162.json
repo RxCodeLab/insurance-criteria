@@ -12,22 +12,26 @@
  "edi_code": "644900061,644914191",
  "atc_code": "B05BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700162",
- "history_fetched_at": "2026-12-07T18:57:40Z",
  "revisions": [
   {
    "revision_id": "198700162-114dd141",
    "content_sha256": "114dd141e521fef9eb62ce3f8c05964726579cb8a9ceb9c4d523996960cf1dd0",
    "ee_text": "○ 탈수증, 수술전후 등의 수분ㆍ전해질 보급 ○ 에너지 보급",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700162/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "114dd141e521fef9eb62ce3f8c05964726579cb8a9ceb9c4d523996960cf1dd0",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "198700162-f3a31e45",
+   "content_sha256": "f3a31e45b3f636344d71c9603e407774e04f96ab046864d28dac3ca86b1a6118",
+   "text": "보통 성인 1회 500～1,000mL를 점적 정맥주사한다. 투여속도는 포도당으로서 1시간에 체중 kg당 0.5g 이하로 한다. 투여량, 투여속도는 연령, 체중, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700162/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

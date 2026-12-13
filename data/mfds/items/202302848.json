@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302848",
- "history_fetched_at": "2026-09-08T09:02:25Z",
  "revisions": [
   {
    "revision_id": "202302848-370c8a94",
    "content_sha256": "370c8a94cd233cbf28527f57d9038f44da48ca6642f5889fae07cb906fea4dee",
    "ee_text": "효모균(Malassezia furfur (이전명칭: Pityrosporum))에 의한 비듬, 지루피부염의 치료와 재발방지 및 어루러기의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302848/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:25Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-09-27"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302848-605a511f",
+   "content_sha256": "605a511fad5161adf4c2dc85cd803f28b8e03f0c23675d326b8dbd2cca2d9446",
+   "text": "감염부위(몸통, 얼굴, 두피, 머리카락)에 이 약을 바르고 일반샴푸처럼 3 - 5분간 적용한 후에 헹구어 낸다. 1. 비듬 및 지루피부염 1) 치료 : 1주 2회, 2-4주간 적용 2) 재발방지 : 1-2주마다 1회 적용 2. 어루러기 1) 치료 : 1일 1회, 최대 3일간 적용 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302848/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

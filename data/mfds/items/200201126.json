@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D07AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201126",
- "history_fetched_at": "2026-09-08T08:36:09Z",
  "revisions": [
   {
    "revision_id": "200201126-99520176",
    "content_sha256": "9952017676d29ac549f0691334697910887833bdcd2e9d8cc50154e7e9944483",
    "ee_text": "다음 질환을 포함하는 모든 형태의 피부염 및 습진 : 아토피피부염, 광피부염, 자극성 및 알레르기피부염(기저귀발진을 포함), 지루피부염",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201126/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:09Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201126-13f7e1bd",
+   "content_sha256": "13f7e1bddbca7b2db396f14e78ff5b160ea600be172e476a3568be821b873515",
+   "text": "1일 1-4회 적당량을 환부에 바른다. 성인의 경우 투여기간은 2-3주를 넘지 않도록 하고, 투여량이 1주일간 100g을 넘지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201126/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

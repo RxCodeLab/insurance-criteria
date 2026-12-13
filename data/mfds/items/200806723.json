@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:15Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200806723-28cd450b",
+   "content_sha256": "28cd450b1a53274c2e20236cbc839366232b62ec6fd406e556e1ff413cbc18d2",
+   "text": "성인: 말레인산트리메부틴으로서 1회 100~200mg 1일 3회 식전에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806723/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903769",
- "history_fetched_at": "2026-09-08T08:55:32Z",
  "revisions": [
   {
    "revision_id": "201903769-b39bd546",
    "content_sha256": "b39bd546101d044e3a613d445254c2e079a5121384b4c97236ab63e1447a5270",
    "ee_text": "수술전 환자의 피부소독 주사기 바늘, 카테타 삽입 전 환자의 피부소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903769/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:32Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-06-05"
+   "last_observed_at": "2026-12-13T05:26:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903769-757f4494",
+   "content_sha256": "757f4494e986772a7dc0fee13ece5ac51aa4e171565147f33821b0211a22448f",
+   "text": "희석하지 않고 바로 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903769/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

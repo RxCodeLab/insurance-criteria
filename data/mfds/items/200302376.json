@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:03Z",
    "last_observed_at": "2026-08-28T13:24:03Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302376-b4949a98",
+   "content_sha256": "b4949a98a1e001a1c811b6ee243fbc91b7b1fa7d6eb68c06f4a338aac517d41c",
+   "text": "통상 성인 1일 1캡슐 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302376/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
  ]
 }

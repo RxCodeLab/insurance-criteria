@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R07AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201603468",
- "history_fetched_at": "2026-09-08T08:50:46Z",
  "revisions": [
   {
    "revision_id": "201603468-0f39c233",
    "content_sha256": "0f39c233b51587a229d1a75b90ca9b1e5e159e1fb38df83ed10c651a54476e3e",
    "ee_text": "급성 기관지염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201603468/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:46Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201603468-8388a390",
+   "content_sha256": "8388a390d261c32246596475c5b6d4e28630e9c33b22a0d0e01593ea027e1eb0",
+   "text": "성인 및 12세 이상: 1회 1정, 1일 3회, 소량의 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201603468/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:11Z",
+   "last_observed_at": "2026-12-13T05:26:11Z"
   }
  ]
 }

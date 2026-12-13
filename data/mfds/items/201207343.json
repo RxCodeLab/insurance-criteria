@@ -12,17 +12,26 @@
  "edi_code": "696300170",
  "atc_code": "A02BC06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201207343",
- "history_fetched_at": "2026-09-08T08:45:33Z",
  "revisions": [
   {
    "revision_id": "201207343-e437c3de",
    "content_sha256": "e437c3de2b0d45877919e11a5af79a1d3744d453a63d6662441a6fde47319b47",
    "ee_text": "1. 미란성 식도염의 치료 2. 미란성 식도염의 치료 후 유지 3. 증후성 비미란성 위식도 역류질환(Non-Erosive Gastroesophageal Reflux Disease)과 관련된 속쓰림의 치료",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201207343/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:33Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2018-01-04"
+   "last_observed_at": "2026-12-13T05:25:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201207343-5e52755e",
+   "content_sha256": "5e52755ebe82cbd700cefc0e9638892fd5be88ba97497ae8c8bf08725e2942a1",
+   "text": "이 약은 식사와 관계없이 투여할 수 있다. 이 약은 통째로 삼켜야 한다. 약을 삼키기 어려운 환자는 다음 중 하나의 방법으로 투여한다. 1) 캡슐을 개봉하여 그 과립을 1 큰술(15 mL)의 사과소스에 뿌린 후 즉시 투여하며, 이 경우에도 과립을 씹어서 복용해서는 안 된다. 2) 캡슐을 개봉하여 그 과립을 깨끗한 용기에 담아 20mL의 물과 혼합하여 혼합액 전체를 경구투여용 주사기에 넣고 과립이 가라앉지 않도록 부드럽게 흔들어준 후, 혼합물을 경구로 즉시 투여한다. 이 경우에 물과 과립 혼합물을 이후에 사용하기위해 남겨서는 안된다. 추가적으로 주사기에 10 mL의 물을 다시 넣고 부드럽게 흔든 뒤 경구 투여하는 것을 2회 반복한다. 3) 캡슐을 개봉하여 그 과립을 깨끗한 용기에 담아 20mL의 물과 혼합하여, 혼합액 전체를 카테터가 달린 주사기에 넣고 과립이 가라앉지 않도록 부드럽게 흔들어준 후, 혼합물을 즉시 비위관(≥16 French)을 통해 위로 투여한다. 이 경우에 물과 과립 혼합물을 이후에 사용하기 위해 남겨서는 안된다. 추가적으로 주사기에 10 mL의 물을 다시 넣고 부드럽게 흔든 뒤 비위관으로 투여하는 것을 2회 반복한다. 이 약은 성인 및 12세 이상의 청소년에게 다음과 같이 투여한다. 1. 미란성 식도염의 치료 덱스란소프라졸 60mg을 1일 1회 8주까지 경구투여한다. 2. 미란성 식도염의 치료 후 유지 성인의 경우 덱스란소프라졸 30mg을 1일 1회 6개월까지 경구투여한다. 12세 이상의 청소년의 경우 덱스란소프라졸 30mg을 1일 1회 16주까지 경구투여한다. 3. 증후성 비미란성 위식도 역류질환(Non-Erosive Gastroesophageal Reflux Disease) 관련 증상의 치료 덱스란소프라졸 30mg을 1일 1회 4주 동안 경구투여한다. 간장애 환자: 경증의 간장애 환자(Child-Pugh Class A)에는 이 약의 용량조절이 필요하지 않다. 중등증의 간장애 환자(Child-Pugh Class B)에는 이 약 30mg이 1일 최고 용량으로 고려될 수 있다. 중증의 간장애 환자(Child-Pugh Class C)를 대상으로는 임상시험이 실시되지 않았다(사용상의 주의사항 중 ‘9. 간장애 환자에 대한 투여’ 항 참고).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201207343/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:45Z",
+   "last_observed_at": "2026-12-13T05:25:45Z"
   }
  ]
 }

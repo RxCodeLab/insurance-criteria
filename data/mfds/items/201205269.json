@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:17Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201205269-3547fb05",
+   "content_sha256": "3547fb05c69b3155b5df76214b9564aa3b0f84a51c092bfbd4f6a887897b43f2",
+   "text": "성인 : 항암제(시스플라틴 등) 투여 전 1시간 이내에 라모세트론염산염으로서 1일 1회 0.1 mg을 경구투여한다. 다만, 항암화학요법의 각 주기별로 이 약의 투여기간은 5일 이내로 한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201205269/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
  ]
 }

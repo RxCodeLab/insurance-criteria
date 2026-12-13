@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004101",
- "history_fetched_at": "2026-08-27T11:00:23Z",
  "revisions": [
   {
    "revision_id": "202004101-6c819412",
    "content_sha256": "6c8194129b6f97b9235fb17c138cfc121d225899c8c1c9393101002d63908c05",
    "ee_text": "1. 위궤양 2. 다음 질환의 위점막병변(미란, 출혈, 발적, 부종)의 개선: 급성위염, 만성위염의 급성악화기",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004101/EE",
    "first_observed_at": "2026-08-27T11:00:23Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-05-29",
+   "last_observed_at": "2026-12-13T05:26:58Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004101-0c1790f3",
+   "content_sha256": "0c1790f34e1c0ec16023cbbc22bc08b5670c4ed626416df12be30f3b33669828",
+   "text": "보통 성인은 폴라프레징크로서 1회 75mg (1정)을 1일 2회 아침식사후 및 취침전에 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004101/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:58Z",
+   "last_observed_at": "2026-12-13T05:26:58Z"
   }
  ]
 }

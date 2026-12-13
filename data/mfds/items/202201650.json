@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201650",
- "history_fetched_at": "2026-09-08T09:01:16Z",
  "revisions": [
   {
    "revision_id": "202201650-f920d928",
    "content_sha256": "f920d928cca1e1be31a1b1ed680f027511fa20cd055519d34d18a0ee6e92d86f",
    "ee_text": "위산과다 및 속쓰림과 관련된 가슴앓이의 경감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201650/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:16Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-04-21"
+   "last_observed_at": "2026-12-13T05:27:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201650-1b351f42",
+   "content_sha256": "1b351f421cebc302ca5d2a67972ad57e5260949bf5557b5265eefe4c5c93bb65",
+   "text": "성인 및 만 15세 이상의 환자 : 이 약 1일 1회 1정을 복용한다. 24시간 안에 2정 이상을 복용하지 마십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201650/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:20Z",
+   "last_observed_at": "2026-12-13T05:27:20Z"
   }
  ]
 }

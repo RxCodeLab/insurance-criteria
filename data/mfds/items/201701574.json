@@ -12,17 +12,26 @@
  "edi_code": "643507730",
  "atc_code": "G03XC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201701574",
- "history_fetched_at": "2026-08-28T13:24:55Z",
  "revisions": [
   {
    "revision_id": "201701574-af73c3e0",
    "content_sha256": "af73c3e0ae3ae54714a9a6431181576e96eba375fa8a04a91b5e334233fa3f59",
    "ee_text": "폐경 후 여성의 골다공증 치료 및 예방",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701574/EE",
    "first_observed_at": "2026-08-28T13:24:55Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701574-df7508a2",
+   "content_sha256": "df7508a292d297630f40952b807cfead88729a9d6aac2e3b87a006e6f0a72ca4",
+   "text": "라록시펜 투여가 필요한 환자로서 비타민D 섭취가 불충분한 경우에 복용한다. 1일 1회, 1회 1캡슐 씩 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701574/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301784",
- "history_fetched_at": "2026-09-08T08:37:04Z",
  "revisions": [
   {
    "revision_id": "200301784-eaa1767d",
    "content_sha256": "eaa1767d6993fe39abb0bd74039df9c96ca6a2e5a5d6346af704cfa669f4e6a8",
    "ee_text": "다음 질환 및 증상의 진통, 소염(항염) 1. 퇴행성관절염(골관절염) 2. 어깨관절주위염 3. 건(힘줄)·건초(힘줄윤활막)염 4. 상완골(위팔뼈)상과염(테니스엘보우 등) 5. 근육통 6. 외상(상처)후의 종창(부기)·동통(통증)",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301784/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:04Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301784-6bd545f6",
+   "content_sha256": "6bd545f628e498527b0418ef876f4f02f8ea051e179b6f7e13becc8b1148c3e8",
+   "text": "약면의 박리(벗겨짐)지를 떼어낸 후 환부(질환부위)에 1일 2회 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301784/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

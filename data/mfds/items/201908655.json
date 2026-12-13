@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05FA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908655",
- "history_fetched_at": "2026-08-28T13:25:14Z",
  "revisions": [
   {
    "revision_id": "201908655-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908655/EE",
    "first_observed_at": "2026-08-28T13:25:14Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-26",
+   "last_observed_at": "2026-12-13T05:26:49Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908655-7c02ef39",
+   "content_sha256": "7c02ef39db028427d8b9bdf13299735c8c822edb77d190de7c02937381f8a73f",
+   "text": "다음 1회 용량을 1일 4회 식후 30분 및 취침 시 복용한다. 단 1일 5~6회 복용할 경우에는 원칙적으로 약 4시간 간격을 두고 복용한다. 만 15세 이상: 15mL",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908655/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

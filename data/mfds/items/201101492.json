@@ -12,17 +12,26 @@
  "edi_code": "647803511,647803521,647803531,647803541,647803551",
  "atc_code": "V03AF03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201101492",
- "history_fetched_at": "2026-09-08T08:44:31Z",
  "revisions": [
   {
    "revision_id": "201101492-d4aff390",
    "content_sha256": "d4aff3908dd9e30a857e5611f9343cc6fefa3118380cb62c419e2be871380307",
    "ee_text": "1. 엽산대사길항제의 독성 경감 2. 진행성대장암에서의 5-Fluorouracil(5-FU)과의 병용투여",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101492/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:31Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101492-e5c9539d",
+   "content_sha256": "e5c9539d7889497ab1087b792e837d9c51998d3ce7c93c494b9c943943b077c4",
+   "text": "1. 메토트렉세이트 통상요법 : 메토트렉세이트(엽산길항제)의 통상 투여량으로 이상반 응이 발현되었을 경우, 폴리네이트로서 1회 6-12mg을 6시간마다 1일 4회 근육 주 사한다. 또 메토트렉세이트를 과량투여한 경우에는 투여한 메토트렉세이트와 동량을 투여한다. 2. 메토트렉세이트ㆍ폴리네이트 구원요법 : 메토트렉세이트 투여종료 후 3시간 후부터 폴리네이트로서 1회 15mg을 3시간마다 9회 정맥주사하고, 이후 6시간마다 8회 정맥주사 또는 근육주사한다. 메토트렉세이트에 의하는 것으로 생각되는 중증의 이상반응이 나타나는 경우에는 용량을 증가하고, 투여기간을 연장한다. 3. 진행성대장암에서의 5-Fluorouracil(5-FU)과의 병용투여 : 두가지 요법 중 선택한다. 1) 1일 폴리네이트칼슘 200mg/㎡을 최소 3분 이상 천천히 정맥주사하고 계속해서 5-FU 370mg/㎡을 정맥주사한다. 2) 1일 폴리네이트칼슘 20mg/㎡를 정맥주사하고 계속해서 5-FU 425mg/㎡를 정맥주사한다. 이 때 5-FU와 폴리네이트의 침전이 형성될 수 있으므로 동시투여하지 않는다. 위의 치료를 5일동안 계속하고, 이를 4주 간격으로 반복한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101492/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

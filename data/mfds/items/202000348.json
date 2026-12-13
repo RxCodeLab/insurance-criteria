@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000348",
- "history_fetched_at": "2026-08-27T13:02:44Z",
  "revisions": [
   {
    "revision_id": "202000348-12bfc0eb",
    "content_sha256": "12bfc0eb5285c47f71ea3aa39bf242197b4e11cb32cb174bf8d8b9cc8f5ca63c",
    "ee_text": "두통, 신경통, 근육통, 생리통, 염좌통, 감기로 인한 발열 및 동통 다음 질환에도 사용할 수 있습니다 : 치통, 관절통, 류마티양 동통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000348/EE",
    "first_observed_at": "2026-08-27T13:02:44Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-01-21",
+   "last_observed_at": "2026-12-13T05:26:49Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000348-ce5d74aa",
+   "content_sha256": "ce5d74aa9dad185f6a6f24a740f8d263886a701719598c00df4ec1d7525bdab8",
+   "text": "성인 : 6시간마다 2정씩, 1일 최대 8정을 초과하지 않습니다. 연령, 질환, 증상에 따라 적절히 증감합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000348/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

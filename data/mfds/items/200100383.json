@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AX04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100383",
- "history_fetched_at": "2026-09-08T08:34:52Z",
  "revisions": [
   {
    "revision_id": "200100383-951e1ebc",
    "content_sha256": "951e1ebcae33f580bcc42729903f5050a16afdaf7007db71efae44d79226c5e1",
    "ee_text": "1. 주효능 효과 과민성대장증후군(복통, 복부팽만감, 복부경련, 변비, 설사, 변비와 설사의 반복 , 구역, 구토), 담관운동부전",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100383/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:52Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100383-1c58e184",
+   "content_sha256": "1c58e184d9a7099ebd89114837ffc2bdffc96ea52be2182d077ae31d99df4500",
+   "text": "성인 : 브롬화피나베륨으로서 1회 50mg 1일 3회 식사중에 충분한 물과 함께 투여 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100383/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

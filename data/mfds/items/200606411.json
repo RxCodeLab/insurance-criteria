@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200606411",
- "history_fetched_at": "2026-09-08T08:40:25Z",
  "revisions": [
   {
    "revision_id": "200606411-8bcb55eb",
    "content_sha256": "8bcb55eb9f85a59f1a304bd734aa1ad213f1e7761d6962a7d5cfb02951a42d00",
    "ee_text": "종기, 고름집",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606411/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:25Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200606411-b8541f92",
+   "content_sha256": "b8541f925790c8ab7acc51bfd79b4f96b2ff7ab818893ab32ce98eeba1c28576",
+   "text": "1일 1회 내지 2일 1회 1) 파종이 되기 전에는 고약만 환부(질환부위)에 충분히 덮히도록 부착한다. 2) 파종이 된 후에는 농(고름)이 박힌 부위에 발근고를 삽입한 후 그 위에 고약을 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606411/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

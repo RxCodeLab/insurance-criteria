@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200404143",
- "history_fetched_at": "2026-09-08T08:38:29Z",
  "revisions": [
   {
    "revision_id": "200404143-bbccabe0",
    "content_sha256": "bbccabe0c695dcff5bf0363db7c114e7f84bfc518337c90bf7c1c9bcd1d7f094",
    "ee_text": "변비 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상 발효, 치질",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404143/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:29Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200404143-8b657603",
+   "content_sha256": "8b65760386d3baf75e0958a159c65e555b065604155c460f23c9d8bea93fb430",
+   "text": "만 15세 이상 : 1회 1포(4.0g) 만 11세 이상 ~ 만15세 미만 : 1회 2/3포 만 7세 이상 ~ 만11세 미만 : 1회 1/2포 만 3세 이상 ~ 만 7세 미만 : 1회 1/3포 상기량을 1일 2회를 한도로 하여 되도록이면 공복시에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404143/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

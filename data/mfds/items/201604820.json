@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:52:48Z",
    "last_observed_at": "2026-08-27T13:52:48Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604820-ea1cce1c",
+   "content_sha256": "ea1cce1ca8a8ee60d6c91e8bb01d148f316427007b6fc292fddb1ecd1085298a",
+   "text": "L-아스파르트산-L-오르니틴으로서 1회 6 g, 1일 2회 많은 양의 물에 녹여 식후에 복용한다(산제에 한함). 식후에 복용한다(액제에 한함).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604820/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
+  }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AB14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100461",
- "history_fetched_at": "2026-12-10T03:30:36Z",
  "revisions": [
   {
    "revision_id": "199100461-ca58f117",
    "content_sha256": "ca58f1174daf89f8e0a36b49168c514c7afbdc9b347f5703d0bf71d1ae685bda",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염,골관절염(퇴행성 관절질환),견관절주위염,외상에 의한 염증",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100461/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:08Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ca58f1174daf89f8e0a36b49168c514c7afbdc9b347f5703d0bf71d1ae685bda",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "199100461-4814048b",
+   "content_sha256": "4814048be124492c1ba42ca2a0183163248591e7c853ac3d3a4e5d63d853fd21",
+   "text": "성인 : 프로글루메타신말레산염으로서 1일 300-600㎎을 2-3회 분할 경구투여한다. 연령,증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100461/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

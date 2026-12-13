@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101635",
- "history_fetched_at": "2026-12-11T06:08:52Z",
  "revisions": [
   {
    "revision_id": "199101635-63057c9e",
    "content_sha256": "63057c9ea3ccfb0456a3dc682b1f7bdb38e1d75dabb1af00a4c1056b7a35a5a3",
    "ee_text": "허리 부위 부종, 기침",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101635/EE",
    "first_observed_at": "2026-08-28T13:23:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   },
   {
@@ -35,9 +33,15 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "63057c9ea3ccfb0456a3dc682b1f7bdb38e1d75dabb1af00a4c1056b7a35a5a3",
-  "7"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199101635-0624ca64",
+   "content_sha256": "0624ca640c30cdebf9211133fd1e91bab222ad0cf0732855d92d272bbe30b2a7",
+   "text": "(정제) 1. 보통 성인 1회 3정을 1일 3회 식전 또는 식간에 복용한다. (과립제)(산제) 2, 3, 4. 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101635/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

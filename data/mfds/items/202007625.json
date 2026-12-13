@@ -12,17 +12,15 @@
  "edi_code": "621804180",
  "atc_code": "A10BH08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007625",
- "history_fetched_at": "2026-09-08T08:59:36Z",
  "revisions": [
   {
    "revision_id": "202007625-77960c27",
    "content_sha256": "77960c2752cdaf39caaf2ebed21d34f998ab16a18432b006d18f8f3e845c2a87",
    "ee_text": "이 약은 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법 보조제로 투여한다. - 단독요법 - 병용요법",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007625/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:36Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2023-03-31"
+   "last_observed_at": "2026-12-13T05:27:02Z"
   },
   {
    "revision_id": "202007625-d27901dc",
@@ -33,6 +31,17 @@
    "official_revision_date": "2020-11-05",
    "first_observed_at": "2026-09-08T08:59:36Z",
    "last_observed_at": "2026-09-08T08:59:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007625-9ed408d7",
+   "content_sha256": "9ed408d775f6fe42fa00e99ab1d1cf16e0291afb8130c90fc3b19db0a8f109c9",
+   "text": "단독요법 또는 병용요법 시 이 약의 권장 용량은 1일 1회 20 mg 이다. 식사와 관계없이 복용할 수 있다. 설포닐우레아와 병용투여 시에는 저혈당발생의 위험을 감소시키기 위해 설포닐우레아의 감량을 고려할 수 있다. 신장애 환자에서 용법·용량 조절이 필요하지 않다. 경증에서 중등증의 간장애 환자에서 용법·용량 조절이 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007625/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

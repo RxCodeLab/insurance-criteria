@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511366",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200511366-a5bec2e2",
    "content_sha256": "a5bec2e2cb1ac83039b018f7b4744f8cc5975146889d964a0ff98158800f561f",
    "ee_text": "경구 또는 위장관내 영양섭취가 불가능하거나, 불충분 또는 금지되어 정맥 영양공급을 실시해야 하는 환자들에게 수분, 전해질, 아미노산 및 칼로리 보급",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511366/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:25Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511366-639084bb",
+   "content_sha256": "639084bba1e5fe95c43e722d8197fd01523aca280a497fd23ff7654a2dcf052e",
+   "text": "용법 중심정맥으로 투여한다. 투여속도는 총 투여량, 투여되는 최종 혼합액의 특성, 1일 투여량, 투여시간 등을 고려하여 결정한다. 통상, 투여시작 30분 동안 점차적으로 투여량을 증가시켜서 적정한 투여량에 도달시킨다. 투여기간이 한정되어 있지는 않으나, 장기간 투여할 경우에는 적절한 미네랄 및 비타민을 공급해주어야 한다. 최대 주입속도는 2.0mL/kg/시간을 넘지 않도록 한다. (시간당 아미노산 0.08 g/kg, 포도당 0.24 g/kg, 지방 0.08g/kg 해당함) 용량 환자의 상태와 열량소비 그리고 대사 요구량에 따라 용량을 결정한다. - 환자의 영양상태와 이화작용의 정도에 따라 용량을 결정하되 1일 40kcal/kg을 초과하지 않는다. 단, 화상환자같이 특수한 경우 예외적으로 초과할 수 있다. - 1일 최대투여량 : 환자의 체중 kg당 40mL (체중 kg당 아미노산 1.54g, 포도당 4.8g, 지방 1.6g에 해당함)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511366/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

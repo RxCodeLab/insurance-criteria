@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002390",
- "history_fetched_at": "2026-08-28T13:25:16Z",
  "revisions": [
   {
    "revision_id": "202002390-e6e6514d",
    "content_sha256": "e6e6514de6ef48f2fad932de222927b44cd814325822035e4bae031cd1843f3d",
    "ee_text": "기침, 가래, 천식, 구내염(입안염),편도염, 인·후두(목구멍)염으로 인한 목쉼·목의 불쾌감·인후(목구멍)통·목이 부어오름",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002390/EE",
    "first_observed_at": "2026-08-28T13:25:16Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-06",
+   "last_observed_at": "2026-12-13T05:26:53Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002390-2c460cda",
+   "content_sha256": "2c460cdab5211ff2b4c372651164fcb1e5e05390c9b88f4259458946008fa6af",
+   "text": "다음 복용량을 씹거나 삼키지 말고, 입안에서 천천히 녹여서 복용한다. ○만 15세 이상 및 성인 : 1회 1정씩 1일 6회. (복용간격 2시간이상) ○만 11이상~만 15세 미만 : 1회 1정씩 1일 4회. (복용간격 3시간이상) ○만 8세이상~만 11세미만 : 1회 1정씩 1일 3회. (복용간격 4시간이상)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002390/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:53Z",
+   "last_observed_at": "2026-12-13T05:26:53Z"
   }
  ]
 }

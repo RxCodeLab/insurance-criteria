@@ -7,22 +7,31 @@
  "permit_date": "20050715",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M083749]염화칼슘이수화물|[M228772]초산마그네슘사수화물|[M040554]초산칼륨|[M090757]메치오닌|[M082502]초산나트륨삼수화물|[M082328]로이신|[M095198]이소로이신|[M260146]염산라이신|[M090697]트레오닌|[M216460]트립토판|[M095200]발린|[M095195]아르기닌|[M040426]염화나트륨|[M040305]수산화나트륨|[M089112]세린|[M260134]초산아연이수화물|[M241184]인산이수소나트륨이수화물|[M044300]포도당일수화물|[M090208]중쇄트리글리세라이드|[M086212]대두유|[M085066]페닐알라닌|[M104146]염산히스티딘일수화물|[M081907]알라닌|[M050979]아스파라긴산|[M085161]글루타민산|[M088656]글리신|[M096663]프롤린",
+ "main_item_ingr": "[M082502]초산나트륨삼수화물|[M090757]메치오닌|[M040554]초산칼륨|[M228772]초산마그네슘사수화물|[M083749]염화칼슘이수화물|[M082328]로이신|[M095198]이소로이신|[M260146]염산라이신|[M090697]트레오닌|[M216460]트립토판|[M095200]발린|[M095195]아르기닌|[M040426]염화나트륨|[M040305]수산화나트륨|[M089112]세린|[M260134]초산아연이수화물|[M241184]인산이수소나트륨이수화물|[M044300]포도당일수화물|[M090208]중쇄트리글리세라이드|[M086212]대두유|[M085066]페닐알라닌|[M104146]염산히스티딘일수화물|[M081907]알라닌|[M050979]아스파라긴산|[M085161]글루타민산|[M088656]글리신|[M096663]프롤린",
  "main_item_ingr_eng": "Alanine/Arginine/Aspartic Acid/Calcium Chloride Hydrate/Glucose Monohydrate/Glutamic Acid/Glycine/Isoleucine/L-Histidine Hydrochloride Monohydrate/L-Leucine/L-Lysine Hydrochloride/Magnesium Acetate Tetrahydrate/Methionine/Monobasic Sodium Phosphate Dihydrate/Phenylalanine/Potassium Acetate/Proline/Serine/Sodium Acetate Hydrate/Sodium Chloride/Sodium Hydroxide/Soybean Oil/Threonine/Triglycerides Medium-Chain/Tryptophan/Valine/Zinc Acetate Hydrate",
  "edi_code": "",
  "atc_code": "B05BA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511364",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200511364-492f1c39",
    "content_sha256": "492f1c39ec040f8ccdae73102ea5e3bb82d76b0f6228652deb59765951d33292",
    "ee_text": "경구 또는 위장관내 영양섭취가 불가능하거나, 불충분 또는 금지되어 경정맥 영양공급을 실시해야 하는 환자들에게 수분, 전해질, 아미노산 및 칼로리 보급.",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511364/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:25Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511364-89988824",
+   "content_sha256": "89988824a66cb5661d9670cc925e3742b474180dc87fca616e82729371ba01b3",
+   "text": "용법 말초정맥으로 투여한다. 투여속도는 총 투여량, 투여되는 최종 혼합액의 특성, 1일 투여량, 투여시간 등을 고려하여 결정한다. 통상, 투여시작 30분～1시간 동안 점차적으로 투여량을 증가시켜서 적정한 투여량에 도달시킨다. 12~24시간에 걸쳐서 투여하는 것이 바람직하다. 7일을 초과하여 투여하지 않는다. 최대 주입속도는 2.5mL/kg/시간을 넘지 않도록 한다. (시간당 아미노산 0.08 g/kg, 포도당0.16 g/kg, 지방 0.1g/kg 해당함) 용량 환자의 상태와 열량소비 그리고 대사 요구량에 따라 용량을 결정한다. - 환자의 영양상태와 이화작용의 정도에 따라 용량을 결정하되 1일 40kcal/kg을 초과하지 않는다. 단, 화상환자같이 특수한 경우 예외적으로 초과할 수 있다. - 1일 최대투여량 : 환자의 체중 kg당 40mL (체중 kg당 아미노산 1.28g, 포도당 2.56g, 지방 1.6g에 해당함",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511364/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

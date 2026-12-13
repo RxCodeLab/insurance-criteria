@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303315",
- "history_fetched_at": "2026-09-08T09:02:33Z",
  "revisions": [
   {
    "revision_id": "202303315-72c872cd",
    "content_sha256": "72c872cdcff9311df451863486e41dfc8fc3601a36162405959417ea4179828c",
    "ee_text": "전신마취 진통 및 진정.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303315/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:33Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-12-11"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303315-87b1ab10",
+   "content_sha256": "87b1ab10d09415ea72bb691c54c5669abdbb190ae84b1ee89873ec549bf23ef5",
+   "text": "산소와 병용하며, 산소의 흡기중 농도는 가능한 한 30%이상 이어야 한다. 단, 사용목적 환자에 상태에 따라 적절히 산소의 농도를 증감할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303315/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

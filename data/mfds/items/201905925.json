@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B02AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201905925",
- "history_fetched_at": "2026-09-08T08:56:10Z",
  "revisions": [
   {
    "revision_id": "201905925-6841a95b",
    "content_sha256": "6841a95b35962cbb175a241f8065d65292bd4808200bdf29a25b8045fc6b99ec",
    "ee_text": "1. 전신적 섬유소용해항진과 관련있다고 생각되는 출혈 경향(백혈병, 재생불량성 빈혈, 자반병, 암 등 및 수술 중ㆍ수술 후의 이상 출혈) 2. 국소적 섬유소용해항진과 관련있다고 생각되는 이상출혈 (폐출혈, 성기출혈, 신출혈, 전립선 수술 중ㆍ수술 후의 이상 출혈)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905925/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:10Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-08-21"
+   "last_observed_at": "2026-12-13T05:26:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905925-3fff491f",
+   "content_sha256": "3fff491f454208602acbe17004132178c47f19ed5e7eacbec3f01b2ac1a8300b",
+   "text": "트라넥사민산으로서 보통 성인 1일 750∼2000mg을 3∼4회에 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905925/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:42Z",
+   "last_observed_at": "2026-12-13T05:26:42Z"
   }
  ]
 }

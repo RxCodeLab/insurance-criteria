@@ -13,6 +13,11 @@
  "atc_code": "N06AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198200325",
  "history_fetched_at": "2026-12-06T18:05:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bc450b750a8223eaaa661155da39e210175158b762a441121ede3f0e3e8ccc71",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200325/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198200325-bc450b75",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "bc450b750a8223eaaa661155da39e210175158b762a441121ede3f0e3e8ccc71",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200325/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198200325-9a4b13c5",
+   "content_sha256": "9a4b13c53409e40910e02ba4f46d638ed23e43c3052be29b0d3dfbdd29de5d7c",
+   "text": "1. 우울증, 우울상태 성인 : 초회량으로 염산이미프라민으로서 1일 25-75㎎을 분할 경구투여하고 200㎎까지 점차적으로 증량투여한다. 필요시 300㎎까지 증량할 수 있다. 2. 유뇨증 1) 소아 : 이 약으로서 1일 25-50㎎을 1-2회 분할투여한다. 2) 유아 : 1일 1회 25㎎을 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200325/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

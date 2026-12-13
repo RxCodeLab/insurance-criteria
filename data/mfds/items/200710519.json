@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D02AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710519",
- "history_fetched_at": "2026-08-28T13:24:14Z",
  "revisions": [
   {
    "revision_id": "200710519-1fb670f0",
    "content_sha256": "1fb670f0b3059500fcbd5da2d4097b21bb5068bce18362c41f96b9046c441df8",
    "ee_text": "진행성 지장 각피증(주부 습진의 건조형), 손ㆍ발바닥 각피증, 어린선, 노인성 건피증(피부건조증), 모공성 태선, 아토피 피부",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710519/EE",
    "first_observed_at": "2026-08-28T13:24:14Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710519-dcdc83d3",
+   "content_sha256": "dcdc83d364a5937924de1bc1914453b18d5856ede9331b4c8901bcfcda2f421b",
+   "text": "1일 1~수회(여러 차례) 환부(질환 부위)를 씻은 다음 이 약을 바른 후 충분히 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710519/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

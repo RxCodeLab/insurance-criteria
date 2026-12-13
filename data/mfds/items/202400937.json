@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A10BD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400937",
- "history_fetched_at": "2026-08-28T13:25:35Z",
  "revisions": [
   {
    "revision_id": "202400937-eed8bf7a",
    "content_sha256": "eed8bf7a32ba1ff237719bb4c3f49cdcf6aefe7a0e9ba51e24ff0882c1897477",
    "ee_text": "이 약은 다파글리플로진과 리나글립틴의 병용투여가 적합한 제2형 당뇨병 환자의 혈당 조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400937/EE",
    "first_observed_at": "2026-08-28T13:25:35Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-04-22",
+   "last_observed_at": "2026-12-13T05:27:34Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400937-ee23bcc2",
+   "content_sha256": "ee23bcc2454ccd6fc40ab8379522c7819b9b944794dc18487b4316b60b13c4ce",
+   "text": "이 약은 다파글리플로진 10 mg 과 리나글립틴 5 mg을 투여하는 환자에게 식사와 관계없이 1일 1회 1정을 투여할 수 있다. 특수 집단 신장애 환자 이 약 투여 전 및 투여 후 주기적으로 신장기능을 평가하는 것이 권장된다. - 추정 사구체 여과율[estimated glomerular filtration rate(eGFR)]이 45mL/min/1.73m2 이상인 경우 신기능에 따른 용량 조절은 필요하지 않다. - eGFR 45 mL/min/1.73m2 미만인 경우 이 약을 투여하는 것은 권장하지 않는다. 간장애 환자 경증 또는 중등증의 간장애 환자에 대한 용량 조절은 필요하지 않다. 중증의 간장애 환자에 대하여 이 약의 사용은 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400937/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:34Z",
+   "last_observed_at": "2026-12-13T05:27:34Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R01B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500297",
- "history_fetched_at": "2026-12-06T22:26:20Z",
  "revisions": [
   {
    "revision_id": "198500297-13625422",
    "content_sha256": "13625422f5e86af02c6b14379a561bbeddbcc1ba7c3e11d2f936fda41aa2c052",
    "ee_text": "코막힘, 부비동염, 만성비염",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500297/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "13625422f5e86af02c6b14379a561bbeddbcc1ba7c3e11d2f936fda41aa2c052",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "198500297-cd8fde74",
+   "content_sha256": "cd8fde74859dc8c3f28e75b4d8febbdaf7902b9ff1b318df96e7f93b4dedc391",
+   "text": "보통 성인 1회 1포(3.0g)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500297/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

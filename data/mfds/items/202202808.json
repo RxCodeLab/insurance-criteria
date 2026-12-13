@@ -5,8 +5,8 @@
  "item_name": "라미나지츄어블정200밀리그램(알긴산나트륨)",
  "entp_name": "(주)태준제약",
  "permit_date": "20220706",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261207",
+ "status": "취하",
  "main_item_ingr": "[M040385]알긴산나트륨",
  "main_item_ingr_eng": "Sodium Alginate",
  "edi_code": "",
@@ -20,8 +20,19 @@
    "ee_text": "1. 다음 질환의 지혈 및 자각증상의 개선 : 위·십이지장궤양, 미란성위염 2. 역류성식도염의 자각증상 개선",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202808/EE",
    "first_observed_at": "2026-08-27T12:07:07Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
+   "last_observed_at": "2026-12-13T05:27:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202808-13c02888",
+   "content_sha256": "13c0288885c0429944410b20bbc116530c2c8ae5d4dd6b2645eca7047b73d4de",
+   "text": "위·십이지장궤양 및 미란성 위염의 지혈 및 자각증상 개선과 역류성 식도염의 자각증상 개선 성인 및 만 3세 이상의 소아: 알긴산나트륨으로서 보통 1회 1～3g(이 약 5정~15정)을 1일 3～4회 공복에 경구투여한다. 복용 시 삼키기 전 충분히 씹어 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202808/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:22Z",
+   "last_observed_at": "2026-12-13T05:27:22Z"
   }
  ]
 }

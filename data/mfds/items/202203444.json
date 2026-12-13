@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05FA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203444",
- "history_fetched_at": "2026-08-28T13:25:30Z",
  "revisions": [
   {
    "revision_id": "202203444-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203444/EE",
    "first_observed_at": "2026-08-28T13:25:30Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-08-31",
+   "last_observed_at": "2026-12-13T05:27:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203444-1b8846c4",
+   "content_sha256": "1b8846c4e9d70b5b49c8b6d1cb8bc6c848baff0118ad22b2af8fb4e333e5ea0e",
+   "text": "- 1일 5-6회, 약 4시간 간격을 두고 복용한다. 만 15세 이상 : 1회 20ml 만 11세 이상 - 만 15세 미만 : 1회 13.3ml 만 8세 이상 - 만 11세 미만 : 1회 10ml 만 5세이상 - 만 8세 미만 : 1회 6.7ml 만 3세 이상 - 만 5세 미만 : 1회 5ml 만 2세 이상 - 만 3세 미만 : 1회 4ml - 만2세 미만의 영·유아를 대상으로 하는 용법은 인정하지 아니한다. 다만, 꼭 필요할 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203444/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

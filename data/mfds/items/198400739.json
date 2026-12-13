@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "G02CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400739",
- "history_fetched_at": "2026-12-06T21:18:47Z",
  "revisions": [
   {
    "revision_id": "198400739-db7da9c6",
    "content_sha256": "db7da9c612514b1fcaa902a664a15d7696785c83d7e31082a9ba1667d05e7d7c",
    "ee_text": "손발이 화끈거리며 입술이 마르는 사람의 다음 증상 : 월경불순, 월경곤란, 대하, 갱년기장애, 불면, 신경과민, 습진, 하지의 냉감, 동창",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400739/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "db7da9c612514b1fcaa902a664a15d7696785c83d7e31082a9ba1667d05e7d7c",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198400739-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400739/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

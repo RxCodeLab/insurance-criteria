@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200907902",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "200907902-693d05c3",
    "content_sha256": "693d05c3b4e0fedd1965d08574869da5841733bf8450a007b95e0202fe0e1b9a",
    "ee_text": "1. 정맥 ㆍ 림프 순환장애로 인한 다음 증상 : 하지(다리) 중압감, 통증, 하지(다리)불안 2. 치질과 관련된 여러 증상",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907902/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200907902-775a6f3c",
+   "content_sha256": "775a6f3cd777050f092e07d0dc22c7f2f4c6259ecd7bbe0a18c64758534f82c8",
+   "text": "성인 1일 1회 7mL를 경구투여한다.(복용한다) 이 약은 물 한컵과 함께 식사 중에 복용하는 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907902/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "643506461",
  "atc_code": "R01AD59",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201208430",
- "history_fetched_at": "2026-08-28T13:24:29Z",
  "revisions": [
   {
    "revision_id": "201208430-dc36b036",
    "content_sha256": "dc36b03611e453cb9a822779672ad5a557efe5b0d232ade31613c096a548a810",
    "ee_text": "연중 알러지성 비염",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201208430/EE",
    "first_observed_at": "2026-08-28T13:24:29Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201208430-bbb2cb60",
+   "content_sha256": "bbb2cb6001b7dde26b538e88b2710f2bef02d88cba0c162fc0628c67cb0aee9d",
+   "text": "12세 이상의 소아 및 성인 : 1일 2회, 각 비공마다 1회 분무 (펌프를 1회 누를 때마다 이 약으로서 100mg씩 방출되며, 이것은 모메타손푸로에이트 0.05mg과 아젤라스틴염산염 0.14mg을 포함한다. 1일 총 용량은 모메타손푸로에이트 0.2mg과 아젤라스틴염산염 0.56mg이다.)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201208430/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:45Z",
+   "last_observed_at": "2026-12-13T05:25:45Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AC30",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201167",
- "history_fetched_at": "2026-09-08T09:01:12Z",
  "revisions": [
   {
    "revision_id": "202201167-3241725b",
    "content_sha256": "3241725bf940bf34a3c579cb02df5d805b604531466970b52eae43359c77145a",
    "ee_text": "비듬 및 이와 연관된 각질 탈락, 가려움 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201167/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:12Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-03-23"
+   "last_observed_at": "2026-12-13T05:27:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201167-f0f6deca",
+   "content_sha256": "f0f6deca79da66735e2fd174321155c48cab0173a608396cefb73bfe3fe962bb",
+   "text": "사용 전 잘 흔들어 적당량을 젖은 모발 및 두피에 도포 및 마사지 후 헹구어 낸다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201167/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:18Z",
+   "last_observed_at": "2026-12-13T05:27:18Z"
   }
  ]
 }

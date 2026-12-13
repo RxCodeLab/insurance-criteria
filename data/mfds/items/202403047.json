@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:33Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202403047-ae9bc6d1",
+   "content_sha256": "ae9bc6d1d89dff7cd0e5c0750a695003f2f214423e47a342c239381d8407d29e",
+   "text": "도네페질염산염 10mg과 메만틴염산염 20mg을 병용으로 투여하여야 하는 환자에서 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환하여, 1일 1회 1정을 취침 전 매일 동일한 시간에 투여한다. 이 약은 음식물의 섭취와 상관없이 복용할 수 있다. 중등증 및 중증 신장애 환자, 간장애 환자, 저체중인 85세 이상 여성 환자에 대한 이 약의 안전성․유효성은 연구되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202403047/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:37Z",
+   "last_observed_at": "2026-12-13T05:27:37Z"
+  }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20051108",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M098432]아티카인염산염|[M251244]에피네프린타르타르산염|[M098432]아티카인염산염|[M251244]에피네프린타르타르산염",
+ "main_item_ingr": "[M251244]에피네프린타르타르산염|[M098432]아티카인염산염|[M251244]에피네프린타르타르산염|[M098432]아티카인염산염",
  "main_item_ingr_eng": "Articaine Hydrochloride/Epinephrine Tartrate",
  "edi_code": "670603310",
  "atc_code": "N01BB58",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502596",
- "history_fetched_at": "2026-09-08T08:39:22Z",
  "revisions": [
   {
    "revision_id": "200502596-b50fc871",
    "content_sha256": "b50fc871e2390db9d87c1b1f6d9bc1a78884d099da435af6402e2b870871ac18",
    "ee_text": "치과 영역에서의 국소, 침윤 및 전도마취",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502596/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:22Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502596-d70538bf",
+   "content_sha256": "d70538bf53017a9fa59c1333bede6f617f05feb1840623831748ae8ceffdfbb7",
+   "text": "구강점막내에 국소주사 또는 국부주사한다. 흡입시험을 해서 혈관에 주입되지 않는 지 확인해야 한다. 주입속도는 1분당 1mL을 넘어서는 안된다. (성인) 일반시술시 사용되는 추천용량은 표1과 같다. 실제 사용용량은 수술 처치의 종류 및 정도, 마취의 깊이, 근육이완 정도 및 환자의 상태 등에 따라 결정한다. 어떤 경우라도 원하는 결과를 얻을 수 있는 최소용량을 투여해야 한다. 체중 kg당 아티카인염산염으로서 7mg을 초과해선 안된다. [표1] 추천용량은 가이드로만 사용된다. 처치 용량(mL) 아티카인염산염 총용량(mg) 침윤 0.5~2.5 20~100 신경차단 0.5~3.4 20~136 구강수술 1.0~5.1 40~204 (소아, 4세이상) 나이, 체중, 시술의 형태에 따라 마취용량을 결정한다. 아티카인염산염 평균투여량(mg)을 아래 식으로 계산된다. 아티카인염산염 (mg) = 소아체중 ×1.33 최대사용량은 체중 kg당 아티카인염산염으로서 5mg(이 약 0.125ml)을 초과해선 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502596/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

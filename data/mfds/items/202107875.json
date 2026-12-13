@@ -7,22 +7,31 @@
  "permit_date": "20211210",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M203915]클로르헥시딘염산염|[M223237]테트라히드로졸린염산염|[M246661]프라목신염산염",
+ "main_item_ingr": "[M246661]프라목신염산염|[M223237]테트라히드로졸린염산염|[M203915]클로르헥시딘염산염",
  "main_item_ingr_eng": "Chlorhexidine Hydrochloride/Pramoxine Hydrochloride/Tetrahydrozoline Hydrochloride",
  "edi_code": "",
  "atc_code": "C05AD07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107875",
- "history_fetched_at": "2026-08-28T13:25:27Z",
  "revisions": [
   {
    "revision_id": "202107875-c5da32f8",
    "content_sha256": "c5da32f8b47eaa18142fcb6f75853527e2b758abc09817180c03d6f5bdaba58c",
    "ee_text": "치열·치핵의 아픔·가려움·부종(부기)·출혈의 일시적 완화 및 소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107875/EE",
    "first_observed_at": "2026-08-28T13:25:27Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2021-12-10",
+   "last_observed_at": "2026-12-13T05:27:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107875-2c5ff982",
+   "content_sha256": "2c5ff982c7632825ceb344b952c11bb0bdec3cf72cfdc64cbaffc11f4d13ba80",
+   "text": "만 15세 이상 및 성인 : 1회 1개, 1일 3회의 범위 내에서 직장내에 삽입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107875/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

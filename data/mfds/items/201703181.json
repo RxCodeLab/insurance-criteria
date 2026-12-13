@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201703181",
- "history_fetched_at": "2026-09-08T08:51:57Z",
  "revisions": [
   {
    "revision_id": "201703181-f71b7576",
    "content_sha256": "f71b75766f951e0ba1b97b702f5c504fa7ea68b519471259f3b9fb4c623e5b97",
    "ee_text": "외상(타박상, 삠, 멍) 후의 통증ㆍ혈종ㆍ힘줄주위조직염ㆍ근육통ㆍ관절염, 혈전성정맥염, 혈행장해에 의한 통증과 염증성 질환(주사 후의 단단해짐 및 통증), 동창, 비후흉터ㆍ켈로이드의 치료와 예방, 주부습진의 건조형, 근육성 기운목(유아기)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201703181/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:57Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201703181-bd57f320",
+   "content_sha256": "bd57f32045a1d70dc73b55382a4fd03d49d124aec22bcd71857826049a03c137",
+   "text": "통상, 증상에 따라 적량을, 1일 1～수회 문질러 바르거나 가제 등에 펴바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201703181/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

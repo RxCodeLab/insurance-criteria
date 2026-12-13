@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "N01BA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300828",
- "history_fetched_at": "2026-09-08T08:36:52Z",
  "revisions": [
   {
    "revision_id": "200300828-83be6baf",
    "content_sha256": "83be6bafd45661c98ad0b82dbd3dccc8457df84904f2baba122e8b7f9f66c732",
    "ee_text": "(겔제) * 7.5% 치아발생에 따른 잇몸 자극감의 일시적 완화",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300828/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:52Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2018-08-26"
+   "last_observed_at": "2026-12-13T05:25:18Z"
   },
   {
    "revision_id": "200300828-32ecb76b",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:36:52Z",
    "last_observed_at": "2026-09-08T08:36:52Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300828-f4425226",
+   "content_sha256": "f4425226fa27a746759b81577a4303cc2a554cedc484e81397c113f074419232",
+   "text": "(겔제) * 7.5% 손을 깨끗이 한 후 튜브 입구 부분의 표시된 절단선을 따라 자른 후, 손가락이나 면봉에 적량을 덜어 잇몸 주위에 바른다. 1일 4회를 넘기지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300828/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

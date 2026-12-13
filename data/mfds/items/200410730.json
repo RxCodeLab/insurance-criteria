@@ -12,17 +12,26 @@
  "edi_code": "643501781",
  "atc_code": "S01GX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200410730",
- "history_fetched_at": "2026-09-08T08:38:42Z",
  "revisions": [
   {
    "revision_id": "200410730-09c4ed6c",
    "content_sha256": "09c4ed6cf1b7fc42c35e66329e21051815cd4f489599564bbc97c271cb6ea3c4",
    "ee_text": "알레르기성 결막염",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410730/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:42Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200410730-fef05c4b",
+   "content_sha256": "fef05c4b266d02c9f7d0db539fa4f6546249a56cbb34f47b5c2dacc45937a691",
+   "text": "1회 1-2방울, 1일 4회(아침, 점심, 저녁 및 취침전) 점안한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410730/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "644303851",
  "atc_code": "V04CH02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101716",
- "history_fetched_at": "2026-09-08T08:35:16Z",
  "revisions": [
   {
    "revision_id": "200101716-4cfa3fab",
    "content_sha256": "4cfa3fab0e1c289606d741008aeffde7355b56d006030d4a155a5ea2a477fa53",
    "ee_text": "신기능검사",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101716/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:16Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200101716-d60eadc7",
+   "content_sha256": "d60eadc79761dae615b7536e21a1819410ecef662f17bb76a73e62f3679f818b",
+   "text": "20-40 밀리그람을 정맥주사 후 방광경으로 처음 배설기간을 측정한다. (참 고) 정산인의 처음 배설기간은 3-5분이고 늦어도 10분이내면 기능이상은 아니다. 신장해가 있는 경우에는 처음 배설기간이 지연된다. 이밖에 색소가 뇨증 배설 최고농도에 도달하는 시간 (정상 5-7분), 배설지속기간(정상 90분)을 측정하는 경우도 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101716/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

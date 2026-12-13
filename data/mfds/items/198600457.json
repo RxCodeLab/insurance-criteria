@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "R03CC15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198600457",
- "history_fetched_at": "2026-12-07T18:51:49Z",
  "revisions": [
   {
    "revision_id": "198600457-4d9c70f2",
    "content_sha256": "4d9c70f2c9d3f5fcbdbd809880b1658f8c232d001b34f75ed05284ab9650e831",
    "ee_text": "다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 급성기관지염 ☆ 국내임상시험결과 추가제출(의약품재평가 진행 중)",
-   "ee_doc_id": "25",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600457/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2023-03-02",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:40Z"
   }
  ],
- "history_revision": [
-  "4d9c70f2c9d3f5fcbdbd809880b1658f8c232d001b34f75ed05284ab9650e831",
-  "25"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198600457-91d2e902",
+   "content_sha256": "91d2e902cc86f0b45fdd711692489d9370547a22f9c63b769bdae39d5a3cd7f0",
+   "text": "소아: 포르모테롤푸마르산염수화물로서로서 1일 체중 kg당 4 μg을 2 ～ 3회 분할 경구투여한다. <소아의 1일 표준투여량> 연 령 1일량 (포르모테롤푸마르산염수화물로서) 10 ～ 11세 120 ～ 160 μg 7 ～ 9세 80 ～ 120 μg 4 ～ 6세 60 ～ 80 μg 1 ～ 3세 40 ～ 60 μg 6개월 ～ 1세 미만 20 ～ 40 μg 연령, 증상에 따라 적절히 증감한다. ☆ 국내임상시험결과 추가제출(의약품재평가 진행 중)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600457/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

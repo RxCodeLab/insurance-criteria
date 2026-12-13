@@ -7,7 +7,7 @@
  "permit_date": "20200316",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M279128]돌루테그라비르나트륨(미분화)|[M086332]라미부딘",
+ "main_item_ingr": "[M086332]라미부딘|[M279128]돌루테그라비르나트륨(미분화)",
  "main_item_ingr_eng": "Dolutegravir Sodium Micronized/Lamivudine",
  "edi_code": "650003200",
  "atc_code": "J05AR25",
@@ -20,7 +20,7 @@
    "ee_text": "항레트로바이러스 치료 경험이 없거나, 기존 항레트로바이러스 치료 요법에 치료 실패 없이 안정된 바이러스 수치 억제 효과를 보이며, 이 약의 개별 항레트로바이러스 성분에 대하여 알려진 또는 의심되는 내성 관련 치환이 없는 성인 및 12세 이상(체중 40 kg 이상) 청소년의 인체면역결핍바이러스(HIV-1) 감염 치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001791/EE",
    "first_observed_at": "2026-08-27T13:41:32Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
+   "last_observed_at": "2026-12-13T05:26:52Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +31,17 @@
    "official_revision_date": "2020-03-16",
    "first_observed_at": "2026-08-27T13:41:32Z",
    "last_observed_at": "2026-08-27T13:41:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001791-a462f9aa",
+   "content_sha256": "a462f9aac40142e0121a31ba825314bc6e11dd42b2d0dd022d673e2c3663d89e",
+   "text": "이 약은 HIV-1 감염 치료에 경험이 있는 의사에 의해 처방되어야 하며, 경구로 투여한다. 음식물의 섭취와 상관없이 투여할 수 있다. 1. 성인 및 12세 이상 청소년(체중 40 kg 이상) 권장 용량은 1일 1회, 1정이다. 이 약은 감량이 불가능한 고정용량 정제이므로, 체중이 40 kg 미만인 청소년 및 성인에게 투여해서는 안 된다. 이 약은 구성성분 중 어느 것에라도 내성이 있는 경우 권장하지 않는다. 이 약의 개별 성분 중 하나의 용량 조절이 필요한 경우, 돌루테그라비르 또는 라미부딘 개별 처방이 가능하며, 이런 경우 의사는 개별 제품 정보를 참조해야 한다. 2. 복용을 잊은 경우 환자가 이 약의 복용을 잊은 경우 다음 번 투여시점까지 4시간 이상 남아있으면 가능한 빨리 이 약을 복용한다. 만약 다음 번 투여시점이 4시간 이내이면 잊은 정제를 복용하지 않고 평소 투여 일정대로 복용을 다시 시작한다. 3. 신장애 환자 이 약은 크레아티닌 청소율이 30mL/min 미만인 환자에게는 사용이 권장되지 않는다. 4. 간장애 환자 경증 또는 중등증의 간장애 환자(Child-Pugh score A 또는 B)에서 용량 조절은 필요하지 않다. 중증 간장애 환자(Child-Pugh score C)에 대한 자료는 없으므로, 중증 간장애 환자에게는 이 약을 주의하여 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001791/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:52Z",
+   "last_observed_at": "2026-12-13T05:26:52Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20161006",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M103014]폴리에틸렌글리콜3350|[M204410]D-소르비톨|[M223336]피코설페이트나트륨수화물",
+ "main_item_ingr": "[M223336]피코설페이트나트륨수화물|[M204410]D-소르비톨|[M103014]폴리에틸렌글리콜3350",
  "main_item_ingr_eng": "D-Sorbitol/Polyethylene Glycol 3350/Sodium Picosulfate Hydrate",
  "edi_code": "669502121",
  "atc_code": "A06AD65",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201605940",
- "history_fetched_at": "2026-08-28T13:24:52Z",
  "revisions": [
   {
    "revision_id": "201605940-96c57701",
    "content_sha256": "96c57701c578c6eaebaa6164fdf94122529a65fc7ce669852834e9da3ba1f752",
    "ee_text": "대장(X선, 내시경)검사 시의 전처치용 장세척",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605940/EE",
    "first_observed_at": "2026-08-28T13:24:52Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605940-62db1ec6",
+   "content_sha256": "62db1ec62e60f656e4350614ffa3cb27097cdc7b0d49475070367471ae5ebd0e",
+   "text": "1. 용액의 조제 이 약 150mL를 제공된 혼합용기에 따르고 물을 추가하여 용기의 표시선(약 500mL)까지 채운 후 잘 흔들어 용액을 균질하게 조제한다. 2. 용법·용량 성인에서 아래와 같이 분할 투여 방법으로 북용한다. 1) 검사 전날 저녁 : 검사 전날 저녁에 조제 용액 전부를 30분 동안 복용한다. 추가로 빈 용기에 물을 용기의 표시선(약 500mL)까지 채운 후 30분 이내에 마신다. 2) 검사 당일 : 검사 당일 아침에 조제 용액 전부를 30분 동안 복용한다. 추가로 빈 용기에 물을 용기의 표시선(약 500mL)까지 채운 후 30분 이내에 마신다. 이 과정은 대장내시경 검사를 시작하기 최소한 4시간 전에 완료되어야 한다. 이 약 복용 후 대장 정결도가 낮은 경우 전기소작기는 사용하지 않는다(사용상의 주의사항 1. 경고 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605940/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:14Z",
+   "last_observed_at": "2026-12-13T05:26:14Z"
   }
  ]
 }

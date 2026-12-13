@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201600837",
- "history_fetched_at": "2026-08-27T12:07:29Z",
  "revisions": [
   {
    "revision_id": "201600837-ef127c40",
    "content_sha256": "ef127c40fc01e42761de5edf8af2927579c8c3570dcf97af9e69d7b91f1cd063",
    "ee_text": "다음 질환에 의환 염증의 완화 : 만성 박리(벗겨짐)성 치은염(잇몸염), 미란(짓무름) 또는 궤양을 수반하는 난치성 구내염(입안염) 및 설염(혀염)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600837/EE",
    "first_observed_at": "2026-08-27T12:07:29Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:07Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201600837-c2176e4c",
+   "content_sha256": "c2176e4cd2b981e35189243a3d087b9e54a4cf5ca4eb35d9d8bbfea51dd94f5f",
+   "text": "1일 1~수회 환부(질환 부위)에 적당량을 바르십시오. 연령(나이), 증상에 따라 적절히 증감하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600837/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:07Z",
+   "last_observed_at": "2026-12-13T05:26:07Z"
   }
  ]
 }

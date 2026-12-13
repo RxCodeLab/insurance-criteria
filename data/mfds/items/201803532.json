@@ -12,17 +12,26 @@
  "edi_code": "650103191",
  "atc_code": "S01EE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803532",
- "history_fetched_at": "2026-09-08T08:53:34Z",
  "revisions": [
   {
    "revision_id": "201803532-18bfba2e",
    "content_sha256": "18bfba2e689723b41f9cb9ecb15db88055204cffbdd539913afaf10790dd680f",
    "ee_text": "다음 질환의 안압하강: ㆍ성인 개방각 녹내장, 만성 폐쇄각 녹내장, 고안압 ㆍ소아 소아 녹내장, 고안압",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803532/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:34Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-08-30"
+   "last_observed_at": "2026-12-13T05:26:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803532-a43ba41a",
+   "content_sha256": "a43ba41a47a77455499e8d165330bfb82a69038303045c1e206d7293a4d6757a",
+   "text": "ㆍ 성인 질환이 있는 눈에 1회 1방울 1일 1회 점안한다. 이 약은 저녁에 투여했을 때 안압하강의 최적 효과를 얻을 수 있다. 투여횟수를 늘리면 안압하강 효과가 감소하므로 1일 1회를 초과하여 투여하면 안된다. 이 약을 다른 약물과 병용투여할 경우에는 5분 이상의 시간 차이를 두고 투여하여야 한다. 점안하기 전에 콘택트렌즈를 먼저 제거하여야 하고 점적 후 15분이 지난 후에 다시 착용할 수 있다. 단회 투여 용기는 개봉 후 즉시 사용하여야 하며, 점안 후 남은 액과 용기는 바로 버린다. ㆍ 소아 이 약은 성인과 같은 용법·용량으로 소아에게 투여될 수 있다. 그러나 임신주수 36주 미만의 조산아에 대한 투여 경험은 없다. 만 1세 미만의 소아에 대한 투여 경험은 매우 제한적이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803532/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

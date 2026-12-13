@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A10XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202102055",
- "history_fetched_at": "2026-09-08T09:00:01Z",
  "revisions": [
   {
    "revision_id": "202102055-ef864d11",
    "content_sha256": "ef864d118f372561c8bd303eb267221136b29fd58bd4a56fd78e3d3c17f5bde6",
    "ee_text": "당뇨병성 말초신경장애에 수반되는 자각증상(저림감, 통증), 진동감각 이상, 심장박동 변동 이상의 개선(당화혈색소가 높은 경우)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102055/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:01Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-03-05"
+   "last_observed_at": "2026-12-13T05:27:08Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202102055-9a3cacdf",
+   "content_sha256": "9a3cacdf4a6af92239a02ad91cbe76415d2a10a460a0ae4dbd66b2318266b4fd",
+   "text": "성인의 경우, 1회 1정(에팔레스타트로 50mg), 1일 3회 식전 투여. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102055/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:08Z",
+   "last_observed_at": "2026-12-13T05:27:08Z"
   }
  ]
 }

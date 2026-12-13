@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200080",
- "history_fetched_at": "2026-09-08T08:35:59Z",
  "revisions": [
   {
    "revision_id": "200200080-ef1e576f",
    "content_sha256": "ef1e576fce4ea5091203be37b8b10eedbb203312ecbd34031db637f380ab6beb",
    "ee_text": "1. 지주막하출혈 수술 후의 뇌혈관 연축 및 이에 수반하는 뇌허혈 증상의 개선. 2. 뇌혈전증(급성기)에 수반하는 운동장해의 개선.",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200080/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200080-63f0b4ec",
+   "content_sha256": "63f0b4ec164a53b680bd938af49664608e37c640e53c0eb35e7038cc0c75b3d6",
+   "text": "1. 지주막하출혈 수술 후의 뇌혈관 연축 및 이에 수반하는 뇌허혈 증상의 개선. 1) 보통 성인, 1일 오자그렐나트륨으로서 80 mg을 적당량의 전해질수액 또는 당류수액에 용해하여 24시간에 걸쳐서 정맥내 지속 투여한다. 2) 투여는 지주막하출혈수술 후 조기에 시작하여 2주간 지속하는 것이 바람직하다. 연령, 증상에 따라 적절히 증감한다. 2. 뇌혈전증(급성기)에 수반하는 운동장해의 개선. 1) 보통 성인, 1회 오자그렐나트륨으로서 80 mg을 적당량의 전해질수액 또는 당류수액에 용해하여 2시간에 걸쳐서 1일 아침,저녁 2회의 지속정주를 약 2주간 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200080/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

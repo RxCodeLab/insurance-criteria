@@ -12,17 +12,26 @@
  "edi_code": "648603831",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201706393",
- "history_fetched_at": "2026-08-28T13:24:57Z",
  "revisions": [
   {
    "revision_id": "201706393-028f9da2",
    "content_sha256": "028f9da2078e1f9ff7b86eac6a0bb6c3bb60a0c1884ab9b6b23b7683f782a9ca",
    "ee_text": "안구건조증이나 바람 · 태양에 노출되어 생기는 화끈거리는 증상, 자극감, 불쾌감을 일시적으로 완화시킴, 자극감을 예방하기 위하여 사용할 수 있다.",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706393/EE",
    "first_observed_at": "2026-08-28T13:24:57Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:19Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201706393-5b4666a9",
+   "content_sha256": "5b4666a9308f7d0f35fdbb5122e11029912b3a31e368de77c9da9bab20c1247d",
+   "text": "필요시 증상이 있는 눈에 1 ~ 2 방울씩 점안하고 점안 후 남은 액과 용기는 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706393/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:19Z",
+   "last_observed_at": "2026-12-13T05:26:19Z"
   }
  ]
 }

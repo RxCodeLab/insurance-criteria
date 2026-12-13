@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601266",
- "history_fetched_at": "2026-12-07T18:53:39Z",
  "revisions": [
   {
    "revision_id": "198601266-ff9e97e1",
    "content_sha256": "ff9e97e188e23d7e7789e1a6c680cfd5678d9c281cb7b80002e161c2acdcd2fe",
    "ee_text": "허약체질, 피로회복, 과로, 자한(自汗, 정신이 멀쩡하고 움직이지도 않았는데 저절로 땀이 나는 증상), 병중병후",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601266/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:15Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ff9e97e188e23d7e7789e1a6c680cfd5678d9c281cb7b80002e161c2acdcd2fe",
-  "16"
+ "usage_revisions": [
+  {
+   "revision_id": "198601266-f68fe986",
+   "content_sha256": "f68fe9860b26dbf1bad0b8f88ada4240641cf2c8eb1651a004960046c26c82bf",
+   "text": "보통 성인 1회 1병(100mL)을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601266/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

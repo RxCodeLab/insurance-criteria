@@ -7,22 +7,31 @@
  "permit_date": "20130222",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040131]리도카인|[M020054]바시트라신|[M040131]리도카인|[M020054]바시트라신",
+ "main_item_ingr": "[M020054]바시트라신|[M040131]리도카인|[M020054]바시트라신|[M040131]리도카인",
  "main_item_ingr_eng": "Bacitracin/Lidocaine",
  "edi_code": "",
  "atc_code": "D06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201305833",
- "history_fetched_at": "2026-08-28T13:24:30Z",
  "revisions": [
   {
    "revision_id": "201305833-d8fc384a",
    "content_sha256": "d8fc384aa49d6fc982fc979a3547357218b6ede71e011e7255c0774c1f445ce9",
    "ee_text": "다음과 같은 증상으로 인한 감염예방 및 일시적 통증완화 -경미한 베임 -긁힘 -화상",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201305833/EE",
    "first_observed_at": "2026-08-28T13:24:30Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:47Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201305833-4d51b752",
+   "content_sha256": "4d51b752dfbc24a010db60269feaf2d5b789fdd7eb6d4252775b756558323952",
+   "text": "성인 및 2세 이상의 소아 : 환부를 깨끗이 한 후 1일 1~3회 적당량을 환부에 바르고 필요에 따라 멸균거즈를 덮는다. 2세 이하의 소아 : 의사와 상의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201305833/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

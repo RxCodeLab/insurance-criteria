@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:14:51Z",
    "last_observed_at": "2026-08-27T12:14:51Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101493-2af6618b",
+   "content_sha256": "2af6618be326ec2a4aab8a2a45e472108d1067ebe25a2f48c817a2494dd8c9e5",
+   "text": "○ 성인 : 록소프로펜나트륨(무수물)으로서 1회 90 mg을 1일 2회 경구투여한다. 이 약은 부수거나 씹거나 녹이지 말고 그대로 삼켜서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101493/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
  ]
 }

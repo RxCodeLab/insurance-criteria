@@ -12,17 +12,15 @@
  "edi_code": "642506601",
  "atc_code": "S01AE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201104802",
- "history_fetched_at": "2026-09-08T08:44:48Z",
  "revisions": [
   {
    "revision_id": "201104802-73b08974",
    "content_sha256": "73b089742be1d257dbc336be1c28b7528a5321aa376ee932a021da93b09f0671",
    "ee_text": "<유효균종> 포도상구균속, 연쇄상구균속, 폐렴구균, 장구균속, 마이크로코커스속, 모락셀라속, 코리네박테리움속, 클레브시엘라속, 엔테로박터속, 세라티아속, 프로테우스속, 모르가넬라 모르가니속, 프로비덴시아속, 인플루엔자균, Hemophilus aegypticus (Koch-Weeks균), 슈도모나스속, 녹농균, 버크홀데리아 세파시아, 스테노트로포모나스(잔토모나스) 말토필리아, 아시네토박터속, 아크네균 <적응증> 세균성 결막염, 각막염(각막궤양을 포함), 검판선염, 안과수술시의 무균화요법",
-   "ee_doc_id": "26",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201104802/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:48Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2022-12-16"
+   "last_observed_at": "2026-12-13T05:25:42Z"
   },
   {
    "revision_id": "201104802-6d9563f2",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:44:48Z",
    "last_observed_at": "2026-09-08T08:44:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201104802-7ade2dc5",
+   "content_sha256": "7ade2dc585d2bb091a162beedd510fbfad24d170b21ca23dc83b4736eb4285b6",
+   "text": "성인 및 소아에 1회 1적, 1일 3회, 14일간 점안한다. 안과수술시 무균화 요법 : 수술 전 2 일간 1일 5회 점안, 수술 후 14일간 1일 3회～6회 점안",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201104802/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

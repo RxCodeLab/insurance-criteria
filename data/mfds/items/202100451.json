@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01GA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202100451",
- "history_fetched_at": "2026-09-08T08:59:51Z",
  "revisions": [
   {
    "revision_id": "202100451-979cba69",
    "content_sha256": "979cba6979a7c02244ed8c1d528fe7f3238517cb8f78267ae14fac744782eed3",
    "ee_text": "경미한 자극에 의한 눈 충혈 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100451/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:51Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-01-15"
+   "last_observed_at": "2026-12-13T05:27:04Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202100451-d0663b37",
+   "content_sha256": "d0663b37b524135788854dbb6add8eb7c9740f88412be89bfec4bd9e02401035",
+   "text": "성인 및 5세 이상의 소아 : 6-8시간마다 1방울을 점안(눈에 넣음)한다. 1일 4회를 초과하여 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100451/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:04Z",
+   "last_observed_at": "2026-12-13T05:27:04Z"
   }
  ]
 }

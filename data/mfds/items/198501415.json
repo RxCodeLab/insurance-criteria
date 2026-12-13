@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A04AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198501415",
- "history_fetched_at": "2026-12-06T22:31:22Z",
  "revisions": [
   {
    "revision_id": "198501415-b86ff30d",
    "content_sha256": "b86ff30dce063a51beabd9108c0792b3e51a3d466a7f6207f12934fa6b963060",
    "ee_text": "1. 주효능 효과 멀미에 의한 구역•구토의 예방",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501415/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "b86ff30dce063a51beabd9108c0792b3e51a3d466a7f6207f12934fa6b963060",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "198501415-47ebe6a1",
+   "content_sha256": "47ebe6a156cb182a9ac3aa74e7a336d03e082cb802c854d3ab0c2b844b5944ba",
+   "text": "1. 이 패취는 최소한 4시간 전에 귀뒤의 털이 없는 건조한 피부의 표면에 붙여야 한다. 2. 성인 : 1회 1매(스코폴라민으로서 1.5mg)의 패취를 사용한다. 3. 이 패취를 붙인 후 비누로 손을 깨끗이 씻어야 한다. 4. 패취를 떼어낸 뒤에는 부착했던 부위와 손을 비누로 깨끗이 씻어 이 약의 잔여물이 눈에 들어가는 것을 막아야 한다. 5. 미리 붙여져 있던 패취가 떨어져 나가게 된 경우에는 다른 패취를 붙인 쪽의 반대편 귀 뒤에 붙여야 한다. 6. 패취 한 개는 효과가 3일간 지속된다. 7. 3일 이상 적용해야 할 경우 첫번째 것은 제거하고 다른 패취를 붙인 쪽의 반대편 귀 뒤에 붙여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501415/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -7,12 +7,17 @@
  "permit_date": "19910206",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223183]카페인무수물|[M223081]스코폴라민브롬화수소산염수화물|[M223008]메클리진염산염수화물",
+ "main_item_ingr": "[M223008]메클리진염산염수화물|[M223081]스코폴라민브롬화수소산염수화물|[M223183]카페인무수물",
  "main_item_ingr_eng": "Anhydrous Caffeine/Meclizine Hydrochloride Hydrate/Scopolamine Hydrobromide Hydrate",
  "edi_code": "",
  "atc_code": "A04AD51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100996",
  "history_fetched_at": "2026-12-11T06:05:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9e10f901d2b9184459e96c8289a126a62981700e95a89f9abfb8d8d54c113b30",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100996/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199100996-9e10f901",
@@ -20,15 +25,21 @@
    "ee_text": "멀미에 의한 어지러움·구토·두통의 예방 및 완화",
    "ee_doc_id": "11",
    "first_observed_at": "2026-08-27T12:48:38Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100996/EE",
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "9e10f901d2b9184459e96c8289a126a62981700e95a89f9abfb8d8d54c113b30",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100996/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199100996-718f04b5",
+   "content_sha256": "718f04b53cf5c4774d27d92b8520fcd05fbc638516bbb8539a0b4a9d0274e0d3",
+   "text": "만15세 이상 및 성인 : 멀미의 예방에는 승차 30분에서 1시간 전에 1회 1정을 복용한다. 또 필요시 추가복용 할 경우에는 1회 1정을 4시간 이상 간격을 두고 복용한다. 1일 복용회수는 2회를 한도로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100996/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

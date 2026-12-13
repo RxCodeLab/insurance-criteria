@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "B05AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106185",
- "history_fetched_at": "2026-09-08T09:00:30Z",
  "revisions": [
   {
    "revision_id": "202106185-9ff28d82",
    "content_sha256": "9ff28d82b07c3ec926d941f6a62860d7929cc810b72a28f01469a428491559e2",
    "ee_text": "흉통 발현 후 72시간 이내에 관상동맥성형술을 시행하여 재관류된 급성 심근경색 환자 중 좌심실 구혈률이 40% 이하인 환자에서의 좌심실 구혈률의 개선",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106185/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:30Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2026-02-27"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   },
   {
    "revision_id": "202106185-09e06dec",
@@ -34,5 +32,24 @@
    "first_observed_at": "2026-09-08T09:00:30Z",
    "last_observed_at": "2026-09-08T09:00:30Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106185-24ec0692",
+   "content_sha256": "24ec06929f6b41f14cadad5fa5d542be04403b474b7473ad4d42fa7dfaf34196",
+   "text": "이 약 1프리필드시린지의 용량은 골수채취 시점의 환자의 체중에 의해 다음과 같이 제조되며, 관상동맥 내로 투여한다. 체중 용량 및 분량 60 kg 이하 10 mL / 5 × 107세포수 61 kg ～ 80 kg 14 mL / 7 × 107세포수 81 kg 이상 18 mL / 9 × 107세포수 1) 이 약의 주성분은 자가골수유래 중간엽줄기세포이므로 환자 자신의 골수를 채취하여 제조한다. 2) 이 약은 다음과 같이 관상동맥 내로 투여한다. (1) 환자에게 관상동맥조영술을 시행한다. (2) 풍선도자를 이용하여 저압으로 풍선확장술을 시행하면서 이 약을 다음과 같이 3 ~4회 나누어 주입한다. ① 풍선을 확장하여 2~3분 동안 혈류의 흐름을 막으면서 주입한다. ② 풍선 확장을 없애 3~4분 동안 혈류가 흐르도록 한다. ③ 위의 과정을 추가로 2~3회 반복 실시한다. 3) 이 약의 주입이 끝난 후, 재차 관상동맥조영술을 시행하여 선행혈류를 확인한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106185/UD",
+   "official_revision_date": "20210826"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:39:24Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "24ec06929f6b41f14cadad5fa5d542be04403b474b7473ad4d42fa7dfaf34196",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106185/UD"
  ]
 }

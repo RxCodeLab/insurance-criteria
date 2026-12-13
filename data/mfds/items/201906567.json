@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906567",
- "history_fetched_at": "2026-09-08T08:56:25Z",
  "revisions": [
   {
    "revision_id": "201906567-9ffab8db",
    "content_sha256": "9ffab8db76a804e1d1cbc4908979daa7e6a691cd5d66815ae2c842365e05355c",
    "ee_text": "한방건강보험용",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906567/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:25Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-09-19"
+   "last_observed_at": "2026-12-13T05:26:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906567-9ffab8db",
+   "content_sha256": "9ffab8db76a804e1d1cbc4908979daa7e6a691cd5d66815ae2c842365e05355c",
+   "text": "한방건강보험용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906567/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "698500310",
  "atc_code": "R06AX19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200411068",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200411068-af4f7bf2",
    "content_sha256": "af4f7bf27770658db719a2941db63c9bdde5be254bef899340490136d42e7416",
    "ee_text": "기관지천식, 알레르기성비염, 두드러기, 습진, 피부염, 아토피성피부염, 피부소양증, 가려움",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200411068/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200411068-febc5800",
+   "content_sha256": "febc580014a84830180fea63d3f4dab50069bcf0ee7415e5b824ede4a09997ad",
+   "text": "아젤라스틴염산염으로서 1회 1밀리그람, 기관지천식인 경우에는 1회 2밀리그람을 1일 2회 아침식사 후 및 취침전에 경구투여한다. 연령 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200411068/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

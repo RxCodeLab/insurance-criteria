@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908278",
- "history_fetched_at": "2026-09-08T08:57:13Z",
  "revisions": [
   {
    "revision_id": "201908278-7fea21ea",
    "content_sha256": "7fea21ead0f6964c6865c1d6138b37f4aebfb57326914daf0515c75f9da6fe37",
    "ee_text": "습진, 열상(화상), 그 외의 질환에 따른 미란(짓무름) 및 궤양",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908278/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:13Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-06"
+   "last_observed_at": "2026-12-13T05:26:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908278-6637edeb",
+   "content_sha256": "6637edeb657b36d2fb74d0b34c932a5b7181fb4235df317dfdd80bff56b931b7",
+   "text": "1일 수회(여러 차례) 환부(질환 부위)에 도포한다(바른다).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908278/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:48Z",
+   "last_observed_at": "2026-12-13T05:26:48Z"
   }
  ]
 }

@@ -10,9 +10,14 @@
  "main_item_ingr": "[M271841]L-아스파르트산-L-오르니틴|[M271841]L-아스파르트산-L-오르니틴",
  "main_item_ingr_eng": "L-Ornithine-L-Aspartate",
  "edi_code": "651600895",
- "atc_code": "A05BA06",
+ "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601922",
  "history_fetched_at": "2026-12-07T18:55:25Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "65212b83d88eccffe03d623504034f66c67fba0acc2a26579626461555cc800b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601922/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198601922-65212b83",
@@ -20,7 +25,7 @@
    "ee_text": "중증의 간질환 해독의 보조 치료 (예: 간경변)",
    "ee_doc_id": "27",
    "first_observed_at": "2026-08-27T13:52:26Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601922/EE",
    "official_revision_date": "2021-06-07"
@@ -35,9 +40,15 @@
    "last_observed_at": "2026-08-27T13:52:26Z"
   }
  ],
- "history_revision": [
-  "65212b83d88eccffe03d623504034f66c67fba0acc2a26579626461555cc800b",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601922/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198601922-ea1cce1c",
+   "content_sha256": "ea1cce1ca8a8ee60d6c91e8bb01d148f316427007b6fc292fddb1ecd1085298a",
+   "text": "L-아스파르트산-L-오르니틴으로서 1회 6 g, 1일 2회 많은 양의 물에 녹여 식후에 복용한다(산제에 한함). 식후에 복용한다(액제에 한함).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601922/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

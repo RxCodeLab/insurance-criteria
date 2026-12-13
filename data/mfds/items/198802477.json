@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802477",
- "history_fetched_at": "2026-12-08T02:26:29Z",
  "revisions": [
   {
    "revision_id": "198802477-1ef7d5b2",
    "content_sha256": "1ef7d5b293f666173d7f9f19ced710d30d24a59e26856c894f8a5426d323979b",
    "ee_text": "다음에 제시하는 의료용 기계기구의 소독 및 멸균 주사기, 수술용 기구, 유리, 프라스틱, 고무, 섬유를 원료로 한 의료용 기계 기구",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802477/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:43Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "1ef7d5b293f666173d7f9f19ced710d30d24a59e26856c894f8a5426d323979b",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "198802477-d1477b34",
+   "content_sha256": "d1477b343ccb3858b3fc2542e3b0e63c8b4c66e6bb0f61aa617cceccc26cdf47",
+   "text": "밀폐구조의 실내에 피멸균물을 넣고 밀폐 후에 진공펌프로서 실내를 -720mmHg까지 감압한다. 다음에 본품을 실내에 가스압력이 1kg/㎠까지 도입한다. 실내의 온도를 40도까지 가온하고 멸균시간은 4시간을 표준으로 하나 피멸균물의 성질, 형상 또는 부착세균의 종류, 정도에 따라 본품의 사용량, 온도 및 멸균시간을 조절한다. 멸균시간 종료후 진공펌프로 실내를 -720mmHg까지 감압한 후 탄산가스를 상압까지 도입한 후 피멸균물을 꺼낸다. 이때 재기 가스의 처리의 처리는 파이프로서배기가스를 수중에 도입하여 산화에틸렌을 흡수시켜 제거한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802477/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

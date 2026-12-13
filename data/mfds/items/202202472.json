@@ -7,22 +7,31 @@
  "permit_date": "20220613",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M103077]L-아르기닌|[M209360]L-발린|[M281781]L-트립토판|[M103060]L-트레오닌|[M204442]L-페닐알라닌|[M218567]L-메티오닌|[M281780]L-리신아세트산염|[M222531]L-류신|[M251877]L-시스테인염산염수화물|[M204435]L-세린|[M214861]L-프롤린|[M088656]글리신|[M209366]L-알라닌|[M215288]L-히스티딘|[M222530]L-이소류신",
+ "main_item_ingr": "[M103077]L-아르기닌|[M209360]L-발린|[M281781]L-트립토판|[M103060]L-트레오닌|[M204442]L-페닐알라닌|[M218567]L-메티오닌|[M281780]L-리신아세트산염|[M222531]L-류신|[M251877]L-시스테인염산염수화물|[M222530]L-이소류신|[M215288]L-히스티딘|[M209366]L-알라닌|[M088656]글리신|[M214861]L-프롤린|[M204435]L-세린",
  "main_item_ingr_eng": "Glycine/L-Alanine/L-Arginine/L-Cysteine Hydrochloride Hydrate/L-Histidine/L-Isoleucine/L-Leucine/L-Lysine Acetate/L-Methionine/L-Phenylalanine/L-Proline/L-Serine/L-Threonine/L-Tryptophan/L-Valine",
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202472",
- "history_fetched_at": "2026-08-28T13:25:29Z",
  "revisions": [
   {
    "revision_id": "202202472-ceec1cab",
    "content_sha256": "ceec1cab7970035ef14bd4e8e9e7cd97290cc2e657a12fd90eba075dff91c5cf",
    "ee_text": "다음 상태시의 아미노산 보급 : 저단백혈증, 저영양상태, 수술전후",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202472/EE",
    "first_observed_at": "2026-08-28T13:25:29Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-06-13",
+   "last_observed_at": "2026-12-13T05:27:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202472-47c51ec0",
+   "content_sha256": "47c51ec06161c59cd1feeca253984dd65894c76bec25b038f1c2406f1b02754d",
+   "text": "○성인 : 총 아미노산으로서 체중 kg 당 1일 1 ~ 1.5 g을 최대용량으로 정맥 내 점적주사한다. ○투여속도 : 60분간에 총 아미노산으로서 10 g 정도의 농도가 바람직하며, 1분간 80 ~ 130적을 점적주사함을 원칙으로 한다. 소아, 고령자, 단백요구량이 많은 화상환자 등의 경우는 용량 및 주입속도를 조절하여 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202472/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:22Z",
+   "last_observed_at": "2026-12-13T05:27:22Z"
   }
  ]
 }

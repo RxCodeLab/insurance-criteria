@@ -12,17 +12,26 @@
  "edi_code": "665600301,665600351",
  "atc_code": "S01EX06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908209",
- "history_fetched_at": "2026-09-06T21:46:25Z",
  "revisions": [
   {
    "revision_id": "201908209-12e18226",
    "content_sha256": "12e18226622fcbd722adb9c0717cba630d27742d883697f294a0801a4685775b",
    "ee_text": "다음의 질환의 안압하강 : 개방각 녹내장, 고안압증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908209/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:46:25Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-03"
+   "last_observed_at": "2026-12-13T05:26:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908209-beda4fdd",
+   "content_sha256": "beda4fddc492df5c4a2d348aae72f4d189e6d15db136aec8266d9794d915da8f",
+   "text": "이 약을 1회 1방울, 1일 1회 질환이 있는 눈에 점안한다. 점안 후 남은 액과 용기는 바로 버린다. (1회용에 한함)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908209/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:48Z",
+   "last_observed_at": "2026-12-13T05:26:48Z"
   }
  ]
 }

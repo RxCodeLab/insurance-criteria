@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R02AA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197600539",
- "history_fetched_at": "2026-12-06T14:46:58Z",
  "revisions": [
   {
    "revision_id": "197600539-cbd51d34",
    "content_sha256": "cbd51d340c7223bc747981e5387e023bb88339a95a9b80169e9a234c09949b1e",
    "ee_text": "(구강 : 트로키제) 1. 주효능 효과 다음 질환에 의한 염증의 완화 : 인두염, 편도염, 구내염 (구강 : 0.025%, 0.05% 구강분무액제) 1. 다음 질환에 사용할 수 있다. 구강내 살균소독",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600539/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:25Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "cbd51d340c7223bc747981e5387e023bb88339a95a9b80169e9a234c09949b1e",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "197600539-5e671faf",
+   "content_sha256": "5e671faf3eb65ff9ad19735c9ed608830704ced7a182632c3ba9b15eac090062",
+   "text": "(구강 : 트로키제) ㆍ성인 : 염화세틸피리디늄으로서 1회 1.5mg 1일 4-5회 씹거나 삼키지 말고 입안에서 천천히 녹여 복용한다. ㆍ연령, 증상에 따라 적절히 증감한다. (구강 : 0.025%, 0.05% 구강분무액제) ㆍ식사 후 또는 대화전 등 구강청정을 요할 때 1-수회 구강내에 분무한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600539/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

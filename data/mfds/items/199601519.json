@@ -13,6 +13,10 @@
  "atc_code": "D01AC14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601519",
  "history_fetched_at": "2026-12-04T21:06:55Z",
+ "history_revision": [
+  "e87d376e9b0933398079541d38dcf87ac21e24d79871ff5c5545a52df48c31b9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601519/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199601519-e87d376e",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:30:16Z"
   }
  ],
- "history_revision": [
-  "e87d376e9b0933398079541d38dcf87ac21e24d79871ff5c5545a52df48c31b9",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601519/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199601519-53e0ffaa",
+   "content_sha256": "53e0ffaa138c368bd7fef54abf0cb8f5cdd2e19d2187ff98108df6749d9ef7d3",
+   "text": "이 약을 매일 1 ∼ 2회(저녁 또는 아침·저녁) 환부 및 환부주위 약 1 cm의 건강한 피부에 균일하게 바른다. 치료기간은 감염부위 및 감염의 정도에 따라 달라지는데, 보통 2 ∼ 4주면 치료효과가 나타나나 재발방지를 위해 4주 투여량을 원칙으로 한다. 소아에 대한 안전성 및 유효성은 확립되어 있지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601519/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

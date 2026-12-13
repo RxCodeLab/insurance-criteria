@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:15Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200806455-755e49cc",
+   "content_sha256": "755e49cc64a9e9ecc74887767b913310dc39b181f0f7b8377ad12401d1c70e17",
+   "text": "환자에 따라서 효과와 내약성이 다르므로 반드시 의사가 환자의 상황에 맞게 용량을 결정한다. 보통 다음과 같이 투여한다. 통상 성인은 보글리보스로서 1회 0.2mg을 1일 3회 매 식전에 경구투여 한다. 또 효과가 불충분한 경우에는 경과를 충분히 관찰하면서 1회량을 0.3mg까지 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806455/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
  ]
 }

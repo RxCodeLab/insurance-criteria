@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602609",
- "history_fetched_at": "2026-09-08T09:05:43Z",
  "revisions": [
   {
    "revision_id": "202602609-157efe2f",
    "content_sha256": "157efe2fa6095a71b14a8892580b9db6502aaa0d5ff09d9ad055a984fbdd4a25",
    "ee_text": "경증(가벼운 증상)에서 중등도의 골(뼈)관절염(퇴행성관절염)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602609/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:43Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-09-02"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602609-91d18e4a",
+   "content_sha256": "91d18e4ac770270b484f1c8df5604f55b4cf54f93d717cfa54856133af37effe",
+   "text": "성인 : 콘드로이틴설페이트나트륨으로서 1일 1회 1,200 mg(1포)를 식사와 함께 이 약 그대로 복용하거나, 물에 희석하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602609/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

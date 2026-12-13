@@ -12,17 +12,26 @@
  "edi_code": "642101100",
  "atc_code": "N02CC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200802188",
- "history_fetched_at": "2026-09-08T08:42:18Z",
  "revisions": [
   {
    "revision_id": "200802188-ed033f2f",
    "content_sha256": "ed033f2f19c0fbcd3b07761f86d9ca8093d008f94a829d5720e7b637c5d2f3f6",
    "ee_text": "• 성인: 전조증상을 수반하거나 수반하지 않는 편두통의 급성치료. • 15세 이상의 청소년: 전조증상을 수반하거나 수반하지 않고, 치료없이 4시간 이상 지속되는 편두통의 통증 급성치료. 단, 편두통 관련 증상(눈부심, 소리공포증, 구역)에 대한 이 약의 유효성은 확립되지 않았다.",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802188/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:18Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2018-01-30"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200802188-5b3812db",
+   "content_sha256": "5b3812db56809b2b58f2c24075664b800a29e568fcaebc2d65d5e15d69896009",
+   "text": "• 성인 : 편두통 발현시 이 약 1정을 복용한다. 24시간 내 재발시 1정을 재투여할 수 있다. 재투약은 초회 투여와 최소 2시간 이상의 간격을 둔다. 1일 총 투여량으로 25밀리그램(2정)을 초과해서는 안된다. • 15세 이상의 청소년 : 편두통 발현시 이 약 1정을 복용한다. • 이 약은 물과 함께 복용한다. 이 약은 식사와 관계없이 복용할 수 있다. • 편두통 예방의 목적으로는 이 약을 복용하지 않는다. • 만약 이 약의 일차 투여 후에 치료반응이 없다면, 같은 증상 발현시 이 약을 재투여해서는 안된다. • 30일동안 평균 4회 이상의 편두통 치료에 대한 이 약의 안전성은 확립되지 않았다. • 신장애 환자 : 경증의 신장애 환자에 있어 용량조절은 필요하지 않다. 중등도 또는 중증의 신장애 환자의 경우 24시간 내 1정을 초과하여 복용하지 않는다. • 간장애 환자 : 간장애 환자에 대한 임상 및 약동학 연구가 행하여지지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802188/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

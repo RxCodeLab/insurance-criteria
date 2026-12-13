@@ -5,24 +5,33 @@
  "item_name": "뉴팩탄240mg(소의폐추출물)(수출용)",
  "entp_name": "(주)유한양행",
  "permit_date": "20100112",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261201",
+ "status": "취하",
  "main_item_ingr": "[M086634]소의폐추출물",
  "main_item_ingr_eng": "Lung Surfactan (Bovine)",
  "edi_code": "",
  "atc_code": "R07AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201000332",
- "history_fetched_at": "2026-09-08T08:43:45Z",
  "revisions": [
   {
    "revision_id": "201000332-0a929a5d",
    "content_sha256": "0a929a5d811923bd2b9daa44acb5d4e5a8b4a3bc9a3d635f30de9059ffd22dcc",
    "ee_text": "신생아 호흡 곤란 증후군(Neonatal respiratory distress syndrome, RDS)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201000332/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:45Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201000332-c3173e04",
+   "content_sha256": "c3173e04c096a497349428f6a8e615773c82222bf152e313bc9e4e5296918a50",
+   "text": "생리 식염수(240mg/8ml)로 잘 현탁하여 kg당 120mg을 기관내에 주입한다. 폐에 골고루 분포되도록 4-5회로 나누어 매회 주입시마다 체위를 변화시킨다. 매회 주입시마다 100% 산소를 주입하면서 경피 산소분압을 모니터하여 80mmHg 또는 그 이상인것을 확인한다. 최초 투여시기는 8시간이내가 바람직하며 추가투여는 환자의 상태에 따라 결정한다. 이때 투여 용량은 60-120mg/kg이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201000332/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
   }
  ]
 }

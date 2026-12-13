@@ -12,17 +12,15 @@
  "edi_code": "646902051",
  "atc_code": "L04AB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500861",
- "history_fetched_at": "2026-09-06T21:45:21Z",
  "revisions": [
   {
    "revision_id": "201500861-c9a6d735",
    "content_sha256": "c9a6d7350e05a01b672be573fa36ad3ecc26e60a2429a747c20cd3f1cdb28e9d",
    "ee_text": "1. 류마티스 관절염 이 약은 메토트렉세이트와 병용하여 투여한다. 메토트렉세이트를 포함한 질환완화약제(DMARDs) 치료에 불충분한 반응을 보인 성인 환자에서 중등도에서 중증의 활성 류마티스 관절염의 치료 이 약은 관절 손상 진행 속도를 감소시키고(X-선 측정 결과) 신체 활동 기능을 향상시킨다. 2. 건선성 관절염 이 약은 단독 또는 메토트렉세이트와 병용하여 투여한다. 기존의 질환완화약제(DMARDs) 치료에 불충분한 반응을 보인 성인 환자에서 활성 건선성 관절염의 치료 이 약은 X선으로 측정했을 때 질환과 관련된 구조적 손상 진행의 지연 및 신체 활동 기능을 향상시킨다. 3. 강직성 척추염 보편적인 치료에 불충분한 반응을 보인 성인 환자에서 중등도에서 중증의 활성 강직성 척추염의 치료",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500861/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:21Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-12-27"
+   "last_observed_at": "2026-12-13T05:25:59Z"
   },
   {
    "revision_id": "201500861-8e7038c6",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-06T21:45:21Z",
    "last_observed_at": "2026-09-06T21:45:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500861-43ff41a2",
+   "content_sha256": "43ff41a2868f3910213be056b4d1a5e225dcf8b504f52dbb780639d0d942c2ce",
+   "text": "이 약 2 mg/kg을 30분간 정맥 내 주입한다. 제0주, 제4주에 투여하고 이후 8주마다 투여한다. 이 약의 투여는 주입 관련 문제를 다룰 수 있는 숙련된 의사가 실시하고 감독해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500861/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

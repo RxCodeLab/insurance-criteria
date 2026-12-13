@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03BB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900710",
- "history_fetched_at": "2026-09-08T08:54:10Z",
  "revisions": [
   {
    "revision_id": "201900710-c3ee9dc5",
    "content_sha256": "c3ee9dc5314ecbe9ff9c2e333074951cc40b5ad0f1aa0af1c6e1c1275ed7790a",
    "ee_text": "1. 위장관계의 경련 및 기능적 운동장애 2. 소화관 내시경 검사 전 투약 : 십이지장의 무긴장증과 오디괄약근의 이완",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900710/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:10Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-01-30"
+   "last_observed_at": "2026-12-13T05:26:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900710-2e158476",
+   "content_sha256": "2e158476856b3c8d8403eb9d529725eb4456cc98a0861ff5570fb4dbb17c326c",
+   "text": "(주사제) 1. 과민성 대장통증을 동반한 위장관경련 : 시메트로퓸브롬화물으로서 1회 5 mg을 근육 또는 정맥주사한다. 2. 검사 전 투약 : 이 약으로서 1회 10 mg을 40분 이상에 걸쳐 정맥주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900710/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:31Z",
+   "last_observed_at": "2026-12-13T05:26:31Z"
   }
  ]
 }

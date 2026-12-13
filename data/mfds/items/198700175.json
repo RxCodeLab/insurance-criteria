@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "B05XA16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700175",
- "history_fetched_at": "2026-12-07T18:57:54Z",
  "revisions": [
   {
    "revision_id": "198700175-f38df4f5",
    "content_sha256": "f38df4f5ec5f3853bffcf7db76a50ed108c6d6429d0e3b5a1f69b7a7d7c1a5bb",
    "ee_text": "개심술시 심정지 및 심근보호 목적으로 사용되는 관류용액",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700175/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f38df4f5ec5f3853bffcf7db76a50ed108c6d6429d0e3b5a1f69b7a7d7c1a5bb",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198700175-060b8e5c",
+   "content_sha256": "060b8e5c5403552f64da2652f03113a6b0437df0f90ad47faea2552098beb48d",
+   "text": "1. 이 액은 탄산수소나트륨(이 액 1000mL에 8.4% 탄산수소나트륨 10mL)를 넣은 후 사용(24시간 이내)하여야 한다. 2. 용액을 4℃로 냉각시켜 대동맥 차단 즉시 대동맥 기시부에 심폐기의 관상동맥관류용 모터펌프를 이용하여 관류시킨다. 일반적으로, 초회관류량, 재관류량 및 재관류횟수, 체외순환시간, 대동맥 차단시간, 주입시의 압력 등은 환자의 상태, 수술의 진행상태 등에 따라 의사에 의해 정해진다. 관류와 동시에 4℃로 냉각된 생리식염액 또는 링거액을 흉강에 주입하여 심장주위의 국소냉각을 유도한다. 국소냉각 용액은 적절한 냉각상태를 유지하기 위해 계속 또는 주기적으로 교체해야한다. 관류된 용액은 우심방이나 우심실의 절개창을 통해 흡입 제거한다. 심근온도를 관찰하기 위해 Thermistor probe를 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700175/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01ED01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200806312",
- "history_fetched_at": "2026-09-08T08:42:35Z",
  "revisions": [
   {
    "revision_id": "200806312-7e8315c1",
    "content_sha256": "7e8315c1a3b2a0d3a0b51391ff91c37354e176b911acf4fec68b70b01ced58fb",
    "ee_text": "다음에서의 안압 하강 : 만성 개방각 녹내장 환자, 무수정체성 녹내장 환자, 속발성 녹내장 환자, 안압상승 환자",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806312/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:35Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200806312-8ff90289",
+   "content_sha256": "8ff90289bd5300e9e466526a54e5d9090f9e7b09872219af26068aaf604c4eae",
+   "text": "이 약을 1일 1회 1방울을 아침에 질환이 있는 눈에 점안한다. 이 약으로 치료효과가 충분치 않을 경우에는 안압하강을 위해 병용요법을 고려할 수 있으나, 두 가지 베타차단제를 병용투여하는 것은 권장되지 않는다(사용상의 주의사항 6. 상호작용 2) 베타차단제항 참조). 다른 점안제를 병용할 때는 이 약을 사용하기 적어도 10분 전에 먼저 점안하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806312/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

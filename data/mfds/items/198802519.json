@@ -13,6 +13,11 @@
  "atc_code": "M05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802519",
  "history_fetched_at": "2026-12-08T02:26:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4377bba6804357df5530e3e094471733ec87bf7c9e2f5ef681756e94448dc837",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802519/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198802519-4377bba6",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:27:43Z"
   }
  ],
- "history_revision": [
-  "4377bba6804357df5530e3e094471733ec87bf7c9e2f5ef681756e94448dc837",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802519/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198802519-fba7ce07",
+   "content_sha256": "fba7ce07f3b2e5a09adacce37d76492ad46052ab6dfa07ff8a872cd5a95767f0",
+   "text": "1일 1회 경구투여하는 것을 원칙으로 하며 위장장애가 있을 경우에는 분할 투여할 수 있다. 흡수를 극대화하기 위하여 투여전후 2시간 이내에 다음과 같은 두 가지는 투여를 피하도록 한다. - 음식물, 특히 칼슘이 많이 함유되어 있는 우유나 유제품 - 미네랄이 첨가된 비타민제나 칼슘, 아연, 철분, 마그네슘 또는 알루미늄이 고농도로 함유된 제산제 ○ 파제트병 1) 초기 치료 시 (1) 디소디움 에티드로네이트로서 1일 체중 Kg당 5∼10mg을 경구투여한다. 단, 6개월 이상 계속해서 투여하지 않는다. (2) 다음과 같은 경우에는 1일 체중 Kg당 10~20mg을 경구투여한다. 단, 3개월 이상 계속해서 투여하지 않는다. -저용량으로 효과가 나타나지 않을 때 -신속한 골교체현상을 억제할 필요가 있을 때, 특히 비가역적 신경성 장애가 발생할 가능성이 있을 때 -상승된 심박출량을 감소시킬 필요가 있을 때 (3) 1일 체중 Kg당 20mg을 초과하지 않는다. 2) 재치료 시 적어도 90일간 휴약한 후 신중히 모니터링하면서 초기 치료 시와 같은 투여법으로 실시한다. ○ 이상부위의 골화 1) 둔부 전면 대체환자 : 수술 후 3개월 동안 이 약으로서 1일 체중 Kg당 20mg을 경구투여 한다. 2) 척수상해환자 : 이 약으로서 1일 체중 Kg당 20mg을 경구투여한다. ○ 골다공증 1) 이 약으로서 1일 1회 200mg을 식후 2시간에 경구투여한다. 중증의 경우(골량 감소정도가 심하거나 골다공증에 의하여 안정시 통증이 있거나 일상생활에서 운동시 통증이 대단히 심한 환자)에는 1일 1회 400mg을 식후 2시간에 경구투여한다. 2) 2주간 투약하고 10∼12주간 휴약한 후, 이것을 1주기로 하여 간헐 투여한다. 3) 1일 400mg을 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802519/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

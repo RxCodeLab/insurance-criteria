@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX25",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301861",
- "history_fetched_at": "2026-09-08T08:37:06Z",
  "revisions": [
   {
    "revision_id": "200301861-22a2984e",
    "content_sha256": "22a2984e160fe4c499160a85cd585fcc671f5d32d146d50215f5784a5b1ba79b",
    "ee_text": "관절통, 신경통,류마티스,어깨걸림,견관절주위염,두통,편두통,간질환,동맥경화,임신오저,해독,야뇨증,음향의상성난청,신염,네프로제,메니에르씨병",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301861/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:06Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301861-c7cfcdcc",
+   "content_sha256": "c7cfcdcc73f4d2ec2f751c44e9c0eaca7af8540ef23e459bc11eb85b7ccf6da2",
+   "text": "통상 1-2 캡슐을 1일 3회 식간에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301861/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

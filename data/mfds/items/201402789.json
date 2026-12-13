@@ -12,17 +12,26 @@
  "edi_code": "651204120",
  "atc_code": "A03AB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402789",
- "history_fetched_at": "2026-09-08T08:47:09Z",
  "revisions": [
   {
    "revision_id": "201402789-08bf1646",
    "content_sha256": "08bf16469b301e8c90155cec543bd2509a7a36c983f1f7cf022d55c96b2183c2",
    "ee_text": "위장관 경련 및 과민성대장증후군",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402789/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:09Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402789-bac49862",
+   "content_sha256": "bac4986246a42c9f1bad472602a424a84d44ae079e4a17c64c328b0b397b9a21",
+   "text": "성인 : 옥틸로늄브롬화물으로서 1회 40mg을 1일 2-3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402789/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

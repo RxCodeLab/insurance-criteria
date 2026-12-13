@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603637",
+ "item_name": "아이코타이드정(아이코트로킨라)",
+ "entp_name": "(주)한국얀센",
+ "permit_date": "20261130",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M286988]아이코트로킨라",
+ "main_item_ingr_eng": "Icotrokinra",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603637",
+ "revisions": [
+  {
+   "revision_id": "202603637-d1e9991b",
+   "content_sha256": "d1e9991b160c5e268732be7da53633907f400f45c0c2fe3e052040a7f2607ec4",
+   "ee_text": "전신치료요법 또는 광선 요법을 필요로 하는 중등도에서 중증의 성인 및 12세 이상의 소아 판상 건선의 치료",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603637/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603637-fafdf575",
+   "content_sha256": "fafdf575a1db74d1d274a9be2cf8702121d650c0ea45f1c4d7c7ca402ecf16bd",
+   "text": "성인 권장 용량 이 약 200 mg을 1일 1회 경구 투여한다. 소아 권장 용량(12세 이상 18세 미만이며 체중이 40 kg 이상) 이 약 200 mg을 1일 1회 경구 투여한다. 이 약은 아침에 일어난 직후 공복 상태에서 물과 함께 복용하고 최소 30분간 음식 섭취를 피해야 한다. 이 약의 정제는 반드시 통째로 삼켜야 하며, 분쇄, 절단 또는 씹어서 복용하면 안 된다. 정제를 삼키기 어려운 경우, 이 약 200 mg 정제를 물에 분산시켜 투여할 수 있다. - 이 약 200 mg 정제 1정을 최소 120 mL의 물 담긴 컵에 넣는다. 정제가 분산되기까지 몇 분 걸릴 수 있으며 완전히 분산되지 않을 수 있다. 혼합액은 노란색, 유백색 또는 탁하게 보일 수 있으며, 물 속에 작은 조각 남아 있을 수 있으나 삼켜도 안전하다. - 복용 전에 컵을 부드럽게 흔들고 혼합액을 모두 삼킨다. - 모든 용량을 복용하기 위해 최소 120 mL의 물을 추가하여 컵을 헹구어 내용물을 완전히 마신다. 물에 이 약을 분산시킨 후 15분 이내에 복용해야 한다. 복용을 잊은 경우 가능한 빨리 복용하도록 하며, 다음 날부터는 정상적인 투약 일정에 따라 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603637/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

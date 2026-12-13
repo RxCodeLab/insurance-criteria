@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07BB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301183",
- "history_fetched_at": "2026-09-06T21:47:40Z",
  "revisions": [
   {
    "revision_id": "202301183-d9146fbe",
    "content_sha256": "d9146fbeed4957c1e4464b830d014148d4f416c6acda6d674040f7b942c492f8",
    "ee_text": "⃝ 설사 및 여행자 설사에 기인한 복통의 완화 ⃝ 과식 및 과음으로 인한 다음의 증상을 완화한다. : 소화불량, 속쓰림, 오심, 트림, 복부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301183/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:40Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-04-11"
+   "last_observed_at": "2026-12-13T05:27:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301183-4802e9e0",
+   "content_sha256": "4802e9e02ae76474637e889148c10cd316a14d414f7add2891b5a59aad351f22",
+   "text": "1. 복용 전 잘 흔든다. 2. 다음의 증상 및 용량에 따라 투여한다. 다만 24시간 이내에 8회 용량(240mL)을 초과하여 복용하지 않는다. ⃝ 성인 및 12세 이상 어린이 : - 설사/여행자 설사 : 30분마다 30mL(1회 용량) 또는 시간당 60mL(2회 용량) 사용하되 2일을 초과하여 사용하지 않는다. - 과식 및 과음 : 30분마다 30mL(1회 용량) ⃝ 12세 미만 어린이: 의사와 상의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301183/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:28Z",
+   "last_observed_at": "2026-12-13T05:27:28Z"
   }
  ]
 }

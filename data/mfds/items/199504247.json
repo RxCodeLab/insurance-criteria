@@ -12,17 +12,15 @@
  "edi_code": "653603181",
  "atc_code": "S01EA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199504247",
- "history_fetched_at": "2026-12-04T21:06:12Z",
  "revisions": [
   {
    "revision_id": "199504247-4dc93266",
    "content_sha256": "4dc93266077197bec3462fb67fcf1a3fa01e5e4d8da55c843be68c00258ca5a5",
    "ee_text": "안방수 생성 억제로 인한 안압하강 최대 내성 약물 요법 중인 환자의 단기간의 추가 안압하강 이 약은 방수 생성을 억제하기 때문에 최대 내성 약물 요법으로 이미 2가지의 방수억제제(예. 베타차단제 및 탄산탈수소효소저해제)를 사용하는 환자에게 투여 시 안압을 유의하게 감소시키지 않을 수 있다. 대부분의 환자들에게 치료 효과는 한 달 미만이다.",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504247/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:54Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2022-01-30"
+   "last_observed_at": "2026-12-13T05:25:11Z"
   },
   {
    "revision_id": "199504247-61be4b7d",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:29:54Z"
   }
  ],
- "history_revision": [
-  "4dc93266077197bec3462fb67fcf1a3fa01e5e4d8da55c843be68c00258ca5a5",
-  "22"
+ "usage_revisions": [
+  {
+   "revision_id": "199504247-aff35066",
+   "content_sha256": "aff35066dbe5b7907c3c4bddd3cf0d83eab14c5d440929409f3cc17083e87679",
+   "text": "1회 1-2방울 1일 3회 점안한다. 다른 녹내장 치료제와 병용 투여시 약 5분 간격으로 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504247/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

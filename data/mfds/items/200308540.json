@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05BA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200308540",
- "history_fetched_at": "2026-09-08T08:37:24Z",
  "revisions": [
   {
    "revision_id": "200308540-f3ecf74d",
    "content_sha256": "f3ecf74dd86b2d08709854649048312e5d41c61c65985a88596e0a09031d8d8f",
    "ee_text": "1. 신경증에서의 불안·긴장·우울 2. 정신신체장애에서의 불안·긴장·우울",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200308540/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:24Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200308540-2821a948",
+   "content_sha256": "2821a9482edeec9973b402fa640cee6e045e19d021d69dc1d29968ffd929fb08",
+   "text": "○ 성인 1. 표준 용량 1) 외래환자 : 브로마제팜으로서 1회 1.5-3㎎ 1일 3회 경구투여한다. 2) 중증환자(특히 입원환자) : 이 약으로서 1회 6-12㎎ 1일 2-3회 투여한다. 상기 용법·용량은 일반적인 권장용량으로서 용법·용량은 환자개인별로 결정한다. 외래환자는 일반적으로 저용량부터 치료를 시작하여 천천히 최적용량까지 증량한다. 수주후 또는 3개월 이내에 치료경과에 따라 치료중지를 시도한다. 3개월 또는 그 이하의 기간동안 치료시 대개 특별한 문제는 발생되지 않는다. 부득이 더 이상의 기간동안 치료가 필요한 경우에는 천천히 감량하면서 치료를 중지한다. 2. 특수 용법·용량 고령자 및 쇠약 환자 : 이 약의 작용에 민감하므로 성인 표준 용법·용량의 ½이하의 용량을 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200308540/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

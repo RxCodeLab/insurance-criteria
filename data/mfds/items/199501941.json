@@ -13,6 +13,10 @@
  "atc_code": "M01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199501941",
  "history_fetched_at": "2026-12-04T21:05:50Z",
+ "history_revision": [
+  "9f2a912ac61d88d6fde4c80a7de9ac1603a805542c96fb2b7891e71e0cfd2146",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501941/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199501941-9f2a912a",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:29:41Z"
   }
  ],
- "history_revision": [
-  "9f2a912ac61d88d6fde4c80a7de9ac1603a805542c96fb2b7891e71e0cfd2146",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501941/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199501941-538597dd",
+   "content_sha256": "538597dde39d92ab552fd5a7398ee84dd2c6dad6ce4d21a46a03b0593ae94d3a",
+   "text": "탈니플루메이트로서 1회 370 mg 1일 3회 경구투여한다. 중증일 경우에는 1회 740 mg을 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501941/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

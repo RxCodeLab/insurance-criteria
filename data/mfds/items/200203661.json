@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200203661",
- "history_fetched_at": "2026-09-08T08:36:28Z",
  "revisions": [
   {
    "revision_id": "200203661-ac44ae88",
    "content_sha256": "ac44ae8865a33ac9bdfdf3e47c8be018ec721e56d69ccb9e713025a798b4bc74",
    "ee_text": "더위에 의한 열감을 느끼는 목마름, 과음에 의한 황달, 음주 후의 새벽설사, 피가 섞인 대변, 열성 설사",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200203661/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:28Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200203661-1a47e393",
+   "content_sha256": "1a47e39376f75f2730b02bcd4280cd8d7aef2fd68b96b9a13398a359de264b49",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200203661/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

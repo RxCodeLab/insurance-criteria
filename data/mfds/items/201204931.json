@@ -7,22 +7,31 @@
  "permit_date": "20120522",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M083252]인산이수소나트륨일수화물|[M228832]인산수소나트륨무수물",
+ "main_item_ingr": "[M228832]인산수소나트륨무수물|[M083252]인산이수소나트륨일수화물",
  "main_item_ingr_eng": "Anhydrous Dibasic Sodium Phosphate/Monobasic Sodium Phosphate Monohydrate",
  "edi_code": "",
  "atc_code": "A06AD17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201204931",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201204931-d7db2398",
    "content_sha256": "d7db239895a6e507ad437c25ea49cdd1db425c66b6a415e4da4252683e0fafe2",
    "ee_text": "18세 이상 성인에서 대장내시경 검사전 처치시 결장 세척",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201204931/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:44Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201204931-cf03963b",
+   "content_sha256": "cf03963be075d13666407a9c0a2b8224d6268e14d8db23358afb65f1b003a71b",
+   "text": "성인에서 결장 세정시 이 약의 권장 용량은 32정이며(인산나트륨으로서 48g) 다음과 같이 약 2 리터의 물과 함께 경구 복용한다: 1. 검사 전날 저녁 : 이 약 4정을 약 240mL의 물과 함께 15분 간격으로 총 20정을 복용한다. 2. 검사 당일 : 검사 3~5시간 전부터 시작하여 4정을 약 240mL의 물과 함께 15분 간격으로 총 12정을 복용한다. 이 약을 투여받은 환자는 이 약의 투여 전,후 및 투여 중에 적절히 수분을 섭취하도록 한다. 이전에 이 약을 결장 세정에 복용한 경우에는 7일 이내에 다시 복용하지 않도록 한다. 추가적인 관장액 또는 설사약은 필요하지 않으며 추가 약물, 특히 인산나트륨을 함유한 제제를 복용하지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201204931/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

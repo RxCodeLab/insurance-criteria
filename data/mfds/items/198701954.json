@@ -13,6 +13,11 @@
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701954",
  "history_fetched_at": "2026-12-07T20:10:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "54613d0806862bb800b427a97863b38d76c7734a4b1327d007409992c1021a3e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701954/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198701954-54613d08",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:27:27Z"
   }
  ],
- "history_revision": [
-  "54613d0806862bb800b427a97863b38d76c7734a4b1327d007409992c1021a3e",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701954/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198701954-d088ae94",
+   "content_sha256": "d088ae9422eabb71a6786b94647b9cc69ce4297ea771778c13fde1b17d5daebf",
+   "text": "산소와 병용하며, 산소의 흡기중 농도는 가능한 한 30%이상 이어야 한다. 단, 사용목적 환자에 상태에 따라 적절한 산소의 농도를 증감할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701954/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

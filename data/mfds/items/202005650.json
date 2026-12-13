@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202005650",
- "history_fetched_at": "2026-08-28T13:25:21Z",
  "revisions": [
   {
    "revision_id": "202005650-c5da32f8",
    "content_sha256": "c5da32f8b47eaa18142fcb6f75853527e2b758abc09817180c03d6f5bdaba58c",
    "ee_text": "치열·치핵의 아픔·가려움·부종(부기)·출혈의 일시적 완화 및 소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005650/EE",
    "first_observed_at": "2026-08-28T13:25:21Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-08-05",
+   "last_observed_at": "2026-12-13T05:27:01Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202005650-ae532adc",
+   "content_sha256": "ae532adcfaea1e33ac311c18e72a212a3e3ebd1d4c5e08dfc24a4039304c580b",
+   "text": "1일 1~3회 환부(질환 부위)에 적당량을 뿌리거나 가아제 또는 탈지면에 적셔서 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005650/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:01Z",
+   "last_observed_at": "2026-12-13T05:27:01Z"
   }
  ]
 }

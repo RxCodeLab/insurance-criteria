@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501961",
- "history_fetched_at": "2026-09-08T08:39:15Z",
  "revisions": [
   {
    "revision_id": "200501961-45215baa",
    "content_sha256": "45215baaefa408786f88c86b23fc418c57090863cf81f7e5659c817774db938c",
    "ee_text": "사마귀의 제거",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501961/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:15Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501961-e74c22cf",
+   "content_sha256": "e74c22cf1237e779ae5efcfa1276be5ced42d87fb3eb7a745eb695754be36a34",
+   "text": "1일 2회 환부에 바른다. 1) 따뜻한 비눗물로 환부를 닦은 후 마른 수건으로 완전히 건조시키고 금강사판을 사용하여 사마귀 표면을 부드럽게 문질러 벗겨 내고 사용한다. 2) 제공한 도구를 이용하여 약액 몇 방울을 환부에 조심스럽게 떨어뜨린다. 완전히 건조된 후 다시 약액 몇 방울을 환부에 떨어뜨리고 건조시킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501961/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

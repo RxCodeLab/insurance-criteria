@@ -12,17 +12,15 @@
  "edi_code": "656900761",
  "atc_code": "V09CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008914",
- "history_fetched_at": "2026-09-08T08:34:34Z",
  "revisions": [
   {
    "revision_id": "200008914-8ead4351",
    "content_sha256": "8ead43517694d2b897f968ff995f7bb35609efa86e666b841111e12992e5ef1c",
    "ee_text": "1. 진단용 방사성의약품인 디메르캅토숙신산테크네튬(99mTc) 주사액의 조제용 2. 디메르캅토숙신산테크네튬(99mTc) 주사액의 효능ㆍ효과 : 신장 신티 그래피에 의한 신장 질환의 진단",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008914/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:34Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2022-05-11"
+   "last_observed_at": "2026-12-13T05:25:15Z"
   },
   {
    "revision_id": "200008914-e44c5ad1",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:34:34Z",
    "last_observed_at": "2026-09-08T08:34:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008914-e635b2aa",
+   "content_sha256": "e635b2aabde717aefe8c24c1189a41410fc143440ac2a1bc0b43fd5e0f4488c5",
+   "text": "1. 디메르캅토숙신산테크네튬(99mTc)주사액조제 이 약을 냉장고에서 꺼내 5분간 방치하여 실온으로 한 후, 과테크네튬산나트륨(99mTc) 주사액 2 mL을 가하고 잘 흔들어서 실온에서 10분간 방치하여 디메르캅토숙신산테크네튬(99mTc) 주사액을 조제한다. 2. 신장 신티그래피 디메르캅토숙신산테크네튬(99mTc) 주사액 37-185 MBq(1-5 mCi)을 주정맥(elbow vein)으로 주사하고 1시간 이상 경과한 후에 피검부를 감마카메라 또는 스캐너를 사용하여 신장 신티그램을 얻는다. 연령, 체중에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008914/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

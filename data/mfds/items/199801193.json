@@ -12,17 +12,26 @@
  "edi_code": "651901280",
  "atc_code": "N05AL01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801193",
- "history_fetched_at": "2026-09-08T08:31:49Z",
  "revisions": [
   {
    "revision_id": "199801193-e4099683",
    "content_sha256": "e4099683a33b26ef3d03164eb2b9e94c55dea17c1f5e4237296406064c666fb6",
    "ee_text": "정신분열증, 우울증, 정신신경증",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801193/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199801193-bea764a7",
+   "content_sha256": "bea764a7f8d2b5e10196707c559e65e577f5c1d7ec71f6762e870dc563576251",
+   "text": "ㆍ성인 1. 정신분열증 : 설피리드로서 1일 300-600㎎을 2-3회 분할 경구투여한다. 1일 1200㎎까지 증량할 수 있다. 2. 우울증 : 이 약으로서 1일 150-300㎎을 2-3회 분할투여한다. 1일 600㎎까지 증량할 수 있다. 3. 정신신경증 : 이 약으로서 1일 150-300㎎을 3회 분할투여한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801193/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

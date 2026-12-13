@@ -7,7 +7,7 @@
  "permit_date": "20230927",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M258339]다파글리플로진프로판디올수화물|[M235069]피오글리타존염산염",
+ "main_item_ingr": "[M235069]피오글리타존염산염|[M258339]다파글리플로진프로판디올수화물",
  "main_item_ingr_eng": "Dapagliflozin Propanediol Hydrate/Pioglitazone Hydrochloride",
  "edi_code": "645406360",
  "atc_code": "A10BD33",
@@ -20,7 +20,7 @@
    "ee_text": "이 약은 다파글리플로진과 피오글리타존의 병용투여가 적합한 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다.",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302837/EE",
    "first_observed_at": "2026-08-28T13:25:35Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +31,17 @@
    "official_revision_date": "2023-09-27",
    "first_observed_at": "2026-08-28T13:25:35Z",
    "last_observed_at": "2026-08-28T13:25:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302837-1e8755f0",
+   "content_sha256": "1e8755f0bb85b77282194de07be92b0e6cb52c093cd4ba4a2e6cfdc90216d7d8",
+   "text": "이 약은 식사와 관계없이 1일 1회, 1회 1정을 투여한다. 정제는 분할하지 않는다. 메트포르민과 다파글리플로진으로 충분한 혈당조절을 할 수 없는 환자에게 이 약의 권장 시작 용량은 1일 1회 다파글리플로진 10mg/피오글리타존 15mg이다. 이 약은 내약성 및 혈당조절 반응에 따라 10/30mg 1일 1회로 증량할 수 있다. 다파글리플로진과 피오글리타존 병용요법에서 이 약으로 전환하는 환자는 기존 복용량을 투여한다. 이 약으로 치료를 시작하거나, 용량을 증가하는 경우, 피오글리타존 투여에서 관찰된 체액 저류와 관련된 체중 증가, 부종, 울혈성 심부전 증상 및 징후에 대해 주의깊게 관찰하여야 한다. 특수 집단 이 약 투여 전 및 투여 후 주기적으로 신장 기능의 평가가 권장된다. 사구체 여과율[estimated glomerular filtration rate(eGFR)]이 45mL/min/1.73m2이상인 경우 신기능에 따른 용량 조절은 필요하지 않다. 사구체 여과율(eGFR)이 45mL/min/1.73m2미만인 경우 이 약을 투여하지 않는다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302837/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

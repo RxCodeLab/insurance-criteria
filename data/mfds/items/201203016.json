@@ -12,17 +12,15 @@
  "edi_code": "621100191",
  "atc_code": "L03AB07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201203016",
- "history_fetched_at": "2026-09-08T08:45:15Z",
  "revisions": [
   {
    "revision_id": "201203016-50a9305d",
    "content_sha256": "50a9305d5f6bb9928ab2bb302ecbd2352bd1a4748e04da4ef82063bc2ff1f5f5",
    "ee_text": "성인의 재발성 다발성 경화증의 치료 이 약은 장애의 진행을 느리게 하고 재발의 횟수를 감소시킨다. 단, 임상시험 시 재발성 다발성 경화증을 지난 3년간 재발 사이에 지속적인 진행 없이 신경계 기능이상(재발)이 적어도 2번 나타난 경우로 정의하였다.",
-   "ee_doc_id": "29",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201203016/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:15Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2023-12-21"
+   "last_observed_at": "2026-12-13T05:25:43Z"
   },
   {
    "revision_id": "201203016-e9fb72e0",
@@ -43,6 +41,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:45:15Z",
    "last_observed_at": "2026-09-08T08:45:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201203016-f7c0fa51",
+   "content_sha256": "f7c0fa51f49cf6777066b1770c0a9202baa60159865df50fc039c12529dfff88",
+   "text": "치료는 반드시 다발성경화증의 치료경험이 있는 의사의 감독 하에 투여하여야 한다. 성인: 재발성다발성 경화증 치료의 추천용량은 30마이크로그램(0.5mL 용액)으로 1주일에 1번 근육주사한다. 고용량(60마이크로그램)을 1주일에 1번 투여한 경우에 추가적인 이점은 나타나지 않는다. 적정(Titration): 독감유사증상의 발생 및 중증도 감소에 도움을 위해 적정이 치료 시작 시 수행될 수 있다. 프리필드시린지를 이용한 적정은 치료 초기에서 주 당 1/4 용량을 점진적 증량하여 4주에 전체 투여용량 (30mcg/주)에 도달하도록 할 수 있다. 다른 적정방법으로 전체투여량으로 증량하기 전, 주 1회 약1/2 용량으로 치료를 시작할 수 있다. 초기 적정기간 이후에는 충분한 효능을 얻기 위해서 1주일에 1번씩 30마이크로그램의 투여에 도달해야 하고 지속되어야 한다. 전체투여용량에 도달하게 되면 아보넥스 펜의 사용을 시작할 수 있다. 주사 이전과 주사 후 24시간 동안 이 약의 투여로 인해 나타날 수 있는 독감유사증상을 감소시키기 위해 해열진통제 사용을 추천한다. 이러한 증상은 투여 초기 몇 달간 지속될 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201203016/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:14Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200611049-32b94b30",
+   "content_sha256": "32b94b3058c2f0de570d0d6ec985d4da7c5b4bef989c330b4d9b1257f965cfbd",
+   "text": "(성인) 기질성 뇌기능장애 : 은행엽건조엑스로서 1회 1캡슐(120mg) 1일 2회 경구투여한다.(먹는다, 복용한다) 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611049/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
  ]
 }

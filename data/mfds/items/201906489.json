@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906489",
- "history_fetched_at": "2026-09-08T08:56:23Z",
  "revisions": [
   {
    "revision_id": "201906489-286efed7",
    "content_sha256": "286efed76b7714e49a0ae451453889e2c9cacb282a60491125ff6238d9095ed5",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토, 소화촉진",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906489/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:23Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-09-17"
+   "last_observed_at": "2026-12-13T05:26:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906489-7923940a",
+   "content_sha256": "7923940a924e85cfcbbe792919588f1b9b876bdd05aba0faa88b28676876d757",
+   "text": "만 15세이상: 1회 1병(75밀리리터)을 1일 1~3회 식후 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906489/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
   }
  ]
 }

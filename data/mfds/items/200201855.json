@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:57:17Z",
    "last_observed_at": "2026-08-27T12:57:17Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201855-a66bafd3",
+   "content_sha256": "a66bafd3d748965487f074051a89f6ea0aee9358387f0b0a400f8d0e9800ecce",
+   "text": "만 15세 이상 및 성인 : 1회 1정, 1일 1회까지로 하고 공복(빈 속)시를 피하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201855/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
  ]
 }

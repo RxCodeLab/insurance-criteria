@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N05AD06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800802",
- "history_fetched_at": "2026-12-08T02:21:44Z",
  "revisions": [
   {
    "revision_id": "198800802-ca07819b",
    "content_sha256": "ca07819b18af50ae44ced300cc6a55e2e209a175f12c09425f4425ff334aa041",
    "ee_text": "(경구 : 정제) 정신분열증 (주사제) 급성 정신분열증",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800802/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ca07819b18af50ae44ced300cc6a55e2e209a175f12c09425f4425ff334aa041",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "198800802-6818ba01",
+   "content_sha256": "6818ba011b70f662456da152e0aa68033b2d9ae659798f786bb096d4516afebf",
+   "text": "(경구 : 정제) ○ 성인 브롬페리돌로서 1일 1회 5㎎을 저녁식사후 경구투여한다. 증상에 따라 1일 50㎎까지 투여할 수 있다. 1. 증증 : 이 약으로서 1일 1회 10-20㎎을 투여한다. 2. 경증 및 장기요법 : 이 약으로서 1일 1회 5-10㎎을 투여한다. 3. 고령자 및 쇠약 환자는 감량하여 투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 이 약으로서 5-10㎎을 1일 1회 근육주사하며 가능한 한 빨리 경구투여로 대치한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800802/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

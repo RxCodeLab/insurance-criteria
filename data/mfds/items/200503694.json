@@ -7,22 +7,31 @@
  "permit_date": "20051212",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M084786]플로목세프나트륨|[M040426]염화나트륨",
+ "main_item_ingr": "[M040426]염화나트륨|[M084786]플로목세프나트륨",
  "main_item_ingr_eng": "Flomoxef Sodium/Sodium Chloride",
  "edi_code": "",
  "atc_code": "J01DH51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200503694",
- "history_fetched_at": "2026-09-08T08:39:32Z",
  "revisions": [
   {
    "revision_id": "200503694-a42a7836",
    "content_sha256": "a42a7836b9d1f790da1c9a5cf7c9663d916a7752ac081d29bc3a0ad8bcf9cee0",
    "ee_text": "○ 유효균종 포도구균, 연쇄구균(장내구균은 제외), 폐렴연쇄구균, 펩토연쇄구균, 모락셀라 카타랄리스, 임균, 대장균, 클레브시엘라, 프로테우스, 인플루엔자균, 박테로이드 ○ 적응증 - 패혈증, 감염성 심내막염 - 외상 및 수술창 등의 표재성 2차감염 - 인후두염, 편도염, 기관지염, 기관지확장증의 감염 시, 만성 호흡기 질환의 2차감염 - 신우신염, 방광염, 전립선염, 임균성 요도염 - 담낭염, 담관염 - 복막염, 골반복막염, 다글라스와농양 - 자궁부속기염, 자궁내감염, 골반사강염, 자궁방결합직염, 바토린선염 - 중이염, 부비동염",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503694/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:32Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503694-53b4c99d",
+   "content_sha256": "53b4c99de4ddadd7399697e626fbec1b0205666051b6104c5ef643582259b0cc",
+   "text": "○ 성인 : 플로목세프로서 1～2g(역가)를 2회로 분할하여 정맥 또는 점적 정맥주사한다 ○ 난치성 또는 중증감염증 : 성인 1일 4g(역가)까지 증량하여 3～4회로 분할 투여한다. 연령 및 증상에 따라 적절히 증감한다. <주사액의 조제법> 연통침을 사이에 끼워서 첨부된 용해액(생리식염주사액)에 잘 진탕하여 용해 후 사용한다.(사용상 주의사항 중 “13. 키트주사제의 용해 조작방법” 참고)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503694/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

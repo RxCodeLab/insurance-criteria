@@ -12,16 +12,14 @@
  "edi_code": "645302121",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802664",
- "history_fetched_at": "2026-12-08T02:26:49Z",
  "revisions": [
   {
    "revision_id": "198802664-78e6ce1c",
    "content_sha256": "78e6ce1c70321b5c3556c149920c82e7ad9b66aab2fbb714f086329ca44a642c",
    "ee_text": "노인성 백내장 초기증상으로서의 렌즈혼탁",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802664/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2023-08-24",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:42Z"
   }
  ],
- "history_revision": [
-  "78e6ce1c70321b5c3556c149920c82e7ad9b66aab2fbb714f086329ca44a642c",
-  "27"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198802664-5495b5b6",
+   "content_sha256": "5495b5b6b1095f3b0306909c98d7627640501447a1e7837582989e30df193691",
+   "text": "성인 : 1회 1방울 1일 1-3회 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802664/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

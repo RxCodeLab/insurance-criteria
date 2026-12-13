@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203977",
- "history_fetched_at": "2026-09-08T09:01:38Z",
  "revisions": [
   {
    "revision_id": "202203977-d3e514f9",
    "content_sha256": "d3e514f9c98df341c7fa1af87947534c3c731aa42277231f6ce666ceff835380",
    "ee_text": "대변이 굳고(딱딱하며) 변비 경향이 있는 사람의 다음 증상 : 치핵, 치열, 변비",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203977/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:38Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-11-02"
+   "last_observed_at": "2026-12-13T05:27:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203977-ebdc9c9b",
+   "content_sha256": "ebdc9c9b919583657b2e8c70e646dd8271f860846f39063a536cd2e8c4ef539d",
+   "text": "1. 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203977/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
   }
  ]
 }

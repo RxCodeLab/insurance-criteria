@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G02CX04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200801517",
- "history_fetched_at": "2026-09-08T08:42:15Z",
  "revisions": [
   {
    "revision_id": "200801517-8bb604dc",
    "content_sha256": "8bb604dcf313339a38ef2366893d7b9eee7e3d45e14edac1049030b5a18a3075",
    "ee_text": "갱년기의 다음 증상의 완화 : 홍조, 발한(땀이 남), 수면 장애 등 갱년기에 의한 정신적, 자율신경적 증상",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801517/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200801517-fd48849f",
+   "content_sha256": "fd48849f9fd1cf278e26f0bf3fa61e242b8a6f132f92e9910a363c918aa7a010",
+   "text": "1회 1정씩 1일 2회(아침, 저녁), 씹지 않고 소량의 물과 함께 복용한다. 식사와 무관하게 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801517/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

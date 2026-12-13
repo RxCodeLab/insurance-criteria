@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907898",
- "history_fetched_at": "2026-09-08T08:57:01Z",
  "revisions": [
   {
    "revision_id": "201907898-be256e3a",
    "content_sha256": "be256e3a5863126da8047aa7998542920434995092d11eafd9128430313d958e",
    "ee_text": "양성전립샘비대증: -양성전립샘비대증 증상의 개선 -비후된전립샘의 퇴행 및 요류 개선 -급성 요폐의 발생빈도 감소 -전립샘경요도절제술(TransurethralResectionoftheProstate)및 전립샘 절제수술 등을 포함한 수술의 필요성 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907898/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:01Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-11-13"
+   "last_observed_at": "2026-12-13T05:26:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907898-0ee8060d",
+   "content_sha256": "0ee8060d2659e056c05a0ebefd1cee42314c70ff0e35499ac33bb5e8891214d4",
+   "text": "피나스테리드로서 1일 1회 5mg을 식사와 관계없이 경구투여한다. -복용시 증상이 개선되더라도 최소6개월간의 치료가 필요하다. -신부전환자: 약물동력학적으로 볼 때 이약의투여시어떤변화도 없었으므로 여러종류의 신부전환자(크 레아티닌청소율:9.0mL/min)에게 용량조절 할 필요가 없다. -고령자: 70세 이상 고령자에게 있어 이 약의 배설이 약간 감소되기는 하나 용량을 조절 할 필요는 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907898/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:47Z",
+   "last_observed_at": "2026-12-13T05:26:47Z"
   }
  ]
 }

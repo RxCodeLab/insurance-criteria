@@ -7,7 +7,7 @@
  "permit_date": "20070417",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M236177]아스코르브산 90%과립|[M241191]티아민질산염3배산|[M100456]리보플라빈3배산|[M241190]피리독신염산염3배산|[M040064]니코틴산아미드|[M255994]시아노코발라민1000배산|[M255819]토코페롤아세테이트 2배산|[M083515]에르고칼시페롤과립|[M249996]무수황산제이구리|[M247651]건조레티놀아세테이트분말|[M051233]유비데카레논|[M051783]푸마르산철|[M040262]산화마그네슘|[M246028]황산망간수화물|[M243785]산화아연",
+ "main_item_ingr": "[M255994]시아노코발라민1000배산|[M040064]니코틴산아미드|[M241190]피리독신염산염3배산|[M100456]리보플라빈3배산|[M241191]티아민질산염3배산|[M236177]아스코르브산 90%과립|[M255819]토코페롤아세테이트 2배산|[M083515]에르고칼시페롤과립|[M249996]무수황산제이구리|[M247651]건조레티놀아세테이트분말|[M051233]유비데카레논|[M051783]푸마르산철|[M040262]산화마그네슘|[M246028]황산망간수화물|[M243785]산화아연",
  "main_item_ingr_eng": "Anhydrous Cupric Sulfate/Ascorbic Acid Granules 90%/Cyanocobalamin Powder 0.1%/Dried Retinol Acetate Powder/Ergocalciferol Granules/Ferrous Fumarate/Magnesium Oxide/Manganese Sulfate Hydrate/Nicotinamide/Pyridoxine Hydrochloride Powder 33.3%/Riboflavin Powder 33.3%/Thiamine Nitrate Powder 33.3%/Tocopherol Acetate Powder 50%/Ubidecarenone/Zinc Oxide",
  "edi_code": "",
  "atc_code": "A11AB",
@@ -20,7 +20,7 @@
    "ee_text": "1. 다음의 경우 비타민 A, B1, B2, B6, C, D, E의 보급 - 육체피로, 임신·수유기, 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하 시, 발육기, 노년기 2. 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. - 눈의 건조감의 완화, 야맹증(밤에 잘 못보는 증상) - 뼈, 이의 발육불량, 구루병의 예방 3. 철 결핍성 빈혈의 예방 및 치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704407/EE",
    "first_observed_at": "2026-08-27T10:32:28Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
+   "last_observed_at": "2026-12-13T05:25:30Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-27T10:32:28Z",
    "last_observed_at": "2026-08-27T10:32:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200704407-88c8984e",
+   "content_sha256": "88c8984e0446a34f349a2099df9b26ed6d3bea9786fe6cf407304ea3d1f423e8",
+   "text": "성인 1회 1정, 1일 1회 식후에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704407/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

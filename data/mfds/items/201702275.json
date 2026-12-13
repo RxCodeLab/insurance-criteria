@@ -7,21 +7,19 @@
  "permit_date": "20170502",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223287]펜톡시베린시트르산염|[M204422]dl-메틸에페드린염산염|[M050058]구아이페네신",
+ "main_item_ingr": "[M050058]구아이페네신|[M204422]dl-메틸에페드린염산염|[M223287]펜톡시베린시트르산염",
  "main_item_ingr_eng": "DL-Methylephedrine Hydrochloride/Guaifenesin/Pentoxyverine Citrate",
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201702275",
- "history_fetched_at": "2026-08-28T13:24:56Z",
  "revisions": [
   {
    "revision_id": "201702275-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702275/EE",
    "first_observed_at": "2026-08-28T13:24:56Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2022-02-24",
+   "last_observed_at": "2026-12-13T05:26:17Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:56Z",
    "last_observed_at": "2026-08-28T13:24:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702275-0ebae40f",
+   "content_sha256": "0ebae40f7d5e5936946344574b8e8480185480466b41dca3fd81d8cf0dc35a70",
+   "text": "다음의 1회 용량을 1일 5-6회 복용한다. 약 4시간 간격을 두고 복용한다. 만 15세 이상 1회 20 mL (4포) 만 11세 이상 - 만 15세 미만 1회 13 mL (2와 2/3포) 만 8세 이상 - 만 11세 미만 1회 10 mL (2포) 만 5세 이상 - 만 8세 미만 1회 6.5 mL (1과 1/3포) 만 3세 이상 - 만 5세 미만 1회 5 mL (1포) 만 2세 이상 - 만 3세 미만 1회 4 mL (4/5포) 만2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702275/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
   }
  ]
 }

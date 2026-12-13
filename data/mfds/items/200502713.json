@@ -7,22 +7,31 @@
  "permit_date": "20050321",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040678]판크레아틴|[M051800]프로자임",
+ "main_item_ingr": "[M051800]프로자임|[M040678]판크레아틴",
  "main_item_ingr_eng": "Pancreatin/Prozyme",
  "edi_code": "",
  "atc_code": "B06AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502713",
- "history_fetched_at": "2026-09-08T08:39:23Z",
  "revisions": [
   {
    "revision_id": "200502713-7162d82d",
    "content_sha256": "7162d82d723355f4e17f3c706ebba92bfb9c2b8a17171191937bafdae2ad6fc8",
    "ee_text": "급만성부비강염, 부비강염 수술후, 비용종 수술후 치료(소염)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502713/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:23Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502713-dced7fe2",
+   "content_sha256": "dced7fe2424dfd1528d0fec1f749f867aea03ddaf1240d37ce856cbf4a7a99ff",
+   "text": "성인 1회 1캡슐, 1일 3회, 소아 1회 1캡슐, 1일 2회 식사중 또는 식사직후 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502713/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

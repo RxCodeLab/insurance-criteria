@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511290",
- "history_fetched_at": "2026-09-08T08:39:37Z",
  "revisions": [
   {
    "revision_id": "200511290-468f5c14",
    "content_sha256": "468f5c14b107a116537008148cb8ad31b11a15e7149e79e46972b21e1873e0af",
    "ee_text": "눈의 건조증상의 완화",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511290/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:37Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511290-055c3a7e",
+   "content_sha256": "055c3a7e5471b4c29030f2a4641e6bc866a71b5890abbc2c2cc390d4452db13d",
+   "text": "(정제) * 2 mg/g 성인 : 증상의 정도에 따라 1회 1방울 1일 2 ～ 5회 결막낭 내에 점안하고, 취침 시에는 약 30분 전에 점안한다(그렇지 않을 경우 눈꺼풀의 점착 위험이 증대된다). 일반적으로 건조성 각결막염 치료는 장기간 또는 지속적인 치료가 필요하므로 안과의사와 상담하여야 한다. 소아 : 소아에 대한 임상시험 경험은 없다. 소아에게는 의사의 책임 하에 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511290/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

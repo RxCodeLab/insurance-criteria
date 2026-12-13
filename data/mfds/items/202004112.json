@@ -12,17 +12,26 @@
  "edi_code": "641806900",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004112",
- "history_fetched_at": "2026-09-08T08:59:03Z",
  "revisions": [
   {
    "revision_id": "202004112-ee2121e7",
    "content_sha256": "ee2121e76665f0745419d50f8dd40f08fb76283659114a27bb632998acaaa7c9",
    "ee_text": "급•만성 장염, 급•만성 설사, 급성이질, 각종 원인에 기인한 장내 이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004112/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:03Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-05-29"
+   "last_observed_at": "2026-12-13T05:26:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004112-0b7db880",
+   "content_sha256": "0b7db88037cbad7548412d5b04157c092f6abddba6edbfb0ba603a997bfd192a",
+   "text": "- 성인 : 1회 2캡슐, 1일 3회 복용(첫회에는 4캡슐 복용) - 어린이 : 1회 1캡슐 1일 3회 복용 - 유아의 경우 캡슐 내용물을 소량의 물이나 우유에 타서 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004112/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:58Z",
+   "last_observed_at": "2026-12-13T05:26:58Z"
   }
  ]
 }

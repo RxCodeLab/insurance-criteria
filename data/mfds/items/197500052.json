@@ -12,22 +12,26 @@
  "edi_code": "644903291",
  "atc_code": "H01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197500052",
- "history_fetched_at": "2026-12-06T13:58:34Z",
  "revisions": [
   {
    "revision_id": "197500052-d94e77ce",
    "content_sha256": "d94e77ceae7b99553b612c4030cc8f51cb64bc25e870a528a5062609535d7e59",
    "ee_text": "다음 경우의 자궁수축의 유발, 촉진 및 자궁출혈의 치료 : 분만유도, 진통미약, 분만후 출혈, 이완성 자궁출혈, 자궁퇴축부전, 제왕절개술(태아만출 후), 유산, 인공임신중절",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197500052/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:21Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d94e77ceae7b99553b612c4030cc8f51cb64bc25e870a528a5062609535d7e59",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "197500052-846e0f66",
+   "content_sha256": "846e0f663805ceae361f8212088c5368539b50b496407b0e0c5bd59588ae02b6",
+   "text": "원칙적으로 점적정맥주사를 한다. 1. 분만유도 및 진통미약 -점적정맥주사 옥시토신으로서 보통 5-10단위를 5%포도당주사액(500mL)등에 혼합하여, 점적속도를 분당 1-2밀리단위(mU)로 시작하여 진통이 나타나는 상황 및 태아심박 등을 관찰하면서 적절히 증감한다. 점적속도는 분당 20밀리단위를 초과하지 않는다. 2. 분만후 출혈, 이완성 자궁출혈, 자궁퇴축부전, 유산, 인공임신중절 - 점적정맥주사 이 약으로서 보통 5-10단위를 5% 포도당주사액(500mL)등에 혼합하여 자궁수축 상황 등을 관찰하면서 적절히 증감한다. - 정맥주사(분만후 출혈, 이완성 자궁출혈의 경우) 이 약으로서 5-10단위를 정맥내에 천천히 주사한다. - 근육주사 이 약으로서 5-10단위를 근육내에 천천히 주사한다. 3. 제왕절개술(태아만출 후) - 점적정맥주사 이 약으로서 보통 5-10단위를 5% 포도당액(500mL)등에 혼합하여 자궁수축 상황 등을 관찰하면서 적절히 증감한다. - 근육주사 이 약으로서 5-10단위를 근육내에 주사한다. - 자궁 근육주사 이 약으로서 5-10단위를 자궁근층내에 직접 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197500052/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

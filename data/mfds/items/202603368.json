@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603368",
- "history_fetched_at": "2026-11-07T18:57:08Z",
  "revisions": [
   {
    "revision_id": "202603368-57a92b20",
    "content_sha256": "57a92b2075c1ccd08e17b7275a09174f1ebf4b195c275ef058959f3560a74b6d",
    "ee_text": "요중 단백질 대 크레아티닌 비율(UPCR)이 1.5 g/g 이상인 성인 원발성 IgA 신병증(immunoglobulin A nephropathy, IgAN)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603368/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:57:08Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-11-03"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603368-7a40c825",
+   "content_sha256": "7a40c82529794270c50e6fe4ebbe8fe6508997f755e097c1e899c4d670657510",
+   "text": "이 약은 1일 1회 0.75 mg을 음식과 관계없이 경구 투여한다. 이 약은 통째로 삼켜야 하며, 쪼개거나 부수거나 씹지 않아야 한다. 복용을 놓친 경우, 다음 예정된 시간에 처방된 용량을 복용한다. 누락된 용량을 보충하기 위해 복용량을 두 배로 늘리지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603368/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

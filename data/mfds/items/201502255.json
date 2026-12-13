@@ -7,22 +7,31 @@
  "permit_date": "20150415",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M083205]감초엑스|[M241012]아선약20%에탄올추출액(1→2.5)|[M241013]황련ㆍ황백50%에탄올추출액(1→2.5)|[M071030]인삼유동엑스|[M240817]육계70%에탄올틴크(1→5)|[M241014]황금연조엑스(2.5→1)|[M280588]용담에탄올추출액(1→0.88)",
+ "main_item_ingr": "[M280588]용담에탄올추출액(1→0.88)|[M241014]황금연조엑스(2.5→1)|[M240817]육계70%에탄올틴크(1→5)|[M071030]인삼유동엑스|[M241013]황련ㆍ황백50%에탄올추출액(1→2.5)|[M241012]아선약20%에탄올추출액(1→2.5)|[M083205]감초엑스",
  "main_item_ingr_eng": "Cinnamon Bark 70% Ethanol Tincture (1→5)/Coptis Rhizome·Phellodendron Bark 50% Ethanol Extract (1→2.5)/Gambir 20% Ethanol Extract (1→2.5)/Gentian Root and Rhizome Ethanol Extract (1→0.88)/Ginseng Fluid Extract/Glycyrrhiza Extract/Scutellaria Root Soft Extract (2.5→1)",
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502255",
- "history_fetched_at": "2026-08-28T13:24:42Z",
  "revisions": [
   {
    "revision_id": "201502255-842286bb",
    "content_sha256": "842286bb5dd55d0f98ca0ccb22a68edbbb132defae93a9915c709150d954834b",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토, 정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502255/EE",
    "first_observed_at": "2026-08-28T13:24:42Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:00Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502255-cb52405a",
+   "content_sha256": "cb52405ad9b1b2eda0fa929a32953bba2321b21366edefeb903e7e986f443c29",
+   "text": "성인 및 15세 이상 : 1회 10 mL 소아 : 1회 11 ∼ 14세 6.5 mL, 8 ∼ 10세 5.0 mL, 5 ∼ 7세 3.5 mL, 3 ∼ 4세 2.5 mL, 1 ∼ 2세 2.0 mL 1일 3회 식후에 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502255/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:00Z",
+   "last_observed_at": "2026-12-13T05:26:00Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C08CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400295",
- "history_fetched_at": "2026-09-08T08:37:31Z",
  "revisions": [
   {
    "revision_id": "200400295-fc09aeca",
    "content_sha256": "fc09aeca6baca9dbb0b3934ebb4d4aad9aec7d7daae77310d1d7d48c21c077d7",
    "ee_text": "고혈압, 협심증",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400295/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:31Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400295-4d0a77fd",
+   "content_sha256": "4d0a77fd8cc48b3c2780448ddeb77eafc6c5b1ba5f2c89c6db7593901f9a4357",
+   "text": "이 약을 복용시 물과 함께 그대로 삼켜야 하며 분할하거나 씹거나 부수어서 복용하지 않는다. 성인 1. 고혈압 펠로디핀으로서 초회량으로 1일 1회 5㎎을 유지량으로 1일 5-10㎎을 아침에 경구투여한다. 1 일 최대 20㎎을 초과하지 않는다. 이 약은 β-차단제 또는 이뇨제와 병용투여할 수 있으며 다른 혈압강하제가 부적절할 경우에는 이 약 단독요법으로서 투여할 수 있다. 2. 협심증 초회량으로 1일 1회 5㎎을 투여하며 필요에 따라 10㎎으로 증량할 수 있다. 1일 최대 20㎎을 초 과하지 않는다. 이 약은 β-차단제에 의하여 충분한 효과가 나타나지 않는 경우에 병용투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400295/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

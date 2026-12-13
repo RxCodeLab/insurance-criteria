@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01AX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200604139",
- "history_fetched_at": "2026-09-08T08:40:20Z",
  "revisions": [
   {
    "revision_id": "200604139-d0694df3",
    "content_sha256": "d0694df3e966122f7ee95a9c8773bd67c74b9453d9d47b0b432a96e8dafffa5d",
    "ee_text": "수술, 검사 및 외과적 처치시의 전신마취, 흡입 마취시의 유도, 흡입마취의 유도, 타 마취제 사용시의 보",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604139/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:20Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200604139-b66dd9b7",
+   "content_sha256": "b66dd9b7ec32566f89bde2e289552472fdb084195974264f9c80b660e423e1cf",
+   "text": "통상 요구되는 마취종류에 따라 다음 용량을 근육주사하고 필요에 따라 초회량의 1/2을 추가 투여 하십시오. 고양이 : 체중 kg당 케타민 11 - 33mg(제품으로 0.22 - 0.66ml) 개 : 체중 kg당 케타민 11 - 22mg(제품으로 0.22 - 0.44ml) 영장류(고릴라, 원숭이, 침팬지) : 체중 kg당 케타민 3 - 15mg(제품으로서 0.06 - 0.3ml)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604139/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

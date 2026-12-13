@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810994",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200810994-a0acbcb7",
    "content_sha256": "a0acbcb7d41d61399dc79ca54a67666c977a413933181b944494a2b31a35e578",
    "ee_text": "담즙분비장애, 변비에 의한 완하제",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810994/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810994-e6a5cbc0",
+   "content_sha256": "e6a5cbc07bcde2607aabaa67a0f164e1931ef2f942928e6db5d0d3351bf5c3bf",
+   "text": "성인 1일 4회, 식후에 1정 및 취침전에 1-2정을 복용한다. 소아의 경우 1회 1정 1일 2회 아침식사후와 취침전에 각각 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810994/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

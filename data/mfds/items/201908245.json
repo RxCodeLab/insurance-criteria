@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05AH01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908245",
- "history_fetched_at": "2026-09-08T08:57:13Z",
  "revisions": [
   {
    "revision_id": "201908245-4852ff60",
    "content_sha256": "4852ff60aa97841656315db64294da367df336a92c99c01bfdbfc5239a1d4933",
    "ee_text": "조현병 및 양극성 장애에 수반되는 경도 및 중등도 초조 증상의 빠른 조절",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908245/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:13Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-05"
+   "last_observed_at": "2026-12-13T05:26:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908245-a89ad2ee",
+   "content_sha256": "a89ad2ee81df2190b63082f95dcacd698d0b6c78e997a427ae96b6866c5bdb9e",
+   "text": "이 약은 급성 기관지 경련 발생 시 즉시 조치 할 수 있는 훈련된 직원과 장비를 갖춘 의료기관에서 전문 의료인의 감독 하에 투여해야 한다. 이 약은 경구 흡입에 의해 1회 10밀리그램(분무량 9.1밀리그램)을 투여하고, 24시간 이내에 재투여 하지 않는다. 이 약 투여 전에 천식, 만성폐쇄성폐질환 또는 기타 호흡기 질환의 병력 여부를 확인하기 위해 흉부 청진을 실시한다. 투여 후에는 호흡기 부작용(기관지 연축)의 징후나 증상에 대해 최소 한 시간 동안 환자를 관찰해야 한다. 이 약 투여 후 기관지 연축 등과 같은 심한 호흡기 부작용이 나타날 경우, 살부타몰과 같은 속효성 베타 작용 기관지 확장제를 투여 할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908245/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:48Z",
+   "last_observed_at": "2026-12-13T05:26:48Z"
   }
  ]
 }

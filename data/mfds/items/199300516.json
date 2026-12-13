@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300516",
- "history_fetched_at": "2026-12-12T06:06:33Z",
  "revisions": [
   {
    "revision_id": "199300516-5deae6cb",
    "content_sha256": "5deae6cb2a4e65f54c48c6658a4445a2363261f501f6181ec02c39e77fd41d86",
    "ee_text": "1. 뇌순환장애(허혈 및 뇌졸중후증상, 어지러움·두통·건망증 등 뇌동맥경화증 증상) 2. 눈의 혈류순환장애 3. 말초동맥순환장애(간헐성파행, 휴식시 동통, 당뇨병성혈관병증, 위축증, 혈관신경병증)",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300516/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:44Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5deae6cb2a4e65f54c48c6658a4445a2363261f501f6181ec02c39e77fd41d86",
-  "17"
+ "usage_revisions": [
+  {
+   "revision_id": "199300516-3c03d171",
+   "content_sha256": "3c03d171519332751bc052ca2675ca5938debd5e8f85575863700577e4a96a0e",
+   "text": "(경구 : 정제) 성인 : 펜톡시필린으로서 1회 400㎎ 1일 2-3회 식후에 소량의 음료와 함께 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 1. 정맥주사 : 성인 펜톡시필린으로서 1일 100㎎을 주사하며 환자를 눕히고 적어도 5분간 걸쳐서 천천히 정맥주사하거나 필요시 동맥주사한다. 환자의 개별적인 반응을 시험하기 위해 처음에는 50㎎을 생리식염주사액에 희석시켜 10㎖로 만들어 투여하는 것이 바람직하다. 2. 점적 정맥주사 : 처음에는 1일 100㎎을 250-500㎖의 주입용액(생리식염주사액, 5% 과당주사액 등)에 혼합하여 90-180분동안 점적 정맥주사한다. 그 다음날 부터 1일 용량이 300㎎이 될 때까지 매일 50㎎씩 증량한다. 심한 순환장애시에는 1일 2회 주사한다. 3. 동맥주사 : motor-driven syringe를 사용하여 1일 100-300㎎을 생리식염주사액 20-50㎖에 혼합하여 10㎎/분의 속도로 천천히 주사한다. 4. 정맥주사나 점적 정맥주사의 보조요법으로 정제 100-200㎎을 투여할 수 있다. 증상이 개선된 후에는 경구투여로 치료를 계속할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300516/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

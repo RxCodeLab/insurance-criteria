@@ -7,22 +7,31 @@
  "permit_date": "20030603",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223095]L-아르기닌염산염|[M213600]L-포스포세린|[M099285]폴리네이트칼슘|[M100992]코바마미드|[M202240]L-글루타민|[M213606]L -포스포트레오닌",
+ "main_item_ingr": "[M213606]L -포스포트레오닌|[M202240]L-글루타민|[M100992]코바마미드|[M099285]폴리네이트칼슘|[M213600]L-포스포세린|[M223095]L-아르기닌염산염",
  "main_item_ingr_eng": "Calcium Folinate/Cobamamide/L-Arginine Hydrochloride/L-Glutamine/L-Phosphoserine/L-Phosphothreonine",
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301506",
- "history_fetched_at": "2026-08-28T13:24:02Z",
  "revisions": [
   {
    "revision_id": "200301506-6d5c54e9",
    "content_sha256": "6d5c54e972e19dd91f2223bec079f3d37903e601a4130fd0be1e0965d5e8251b",
    "ee_text": "피로회복, 육체피로, 병중ㆍ병후(병을 앓는 동안이나 회복 후) 영양보급",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301506/EE",
    "first_observed_at": "2026-08-28T13:24:02Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301506-34d887e4",
+   "content_sha256": "34d887e4ec561d4f117f38c18e071c2af70bf40e470529f541ab17c953d6d1ea",
+   "text": "성인 : 1일 2병(바이알)을 식전 복용 어린이 : 1일 1병(바이알)을 아침에 복용 ※ 상부캡 돌출 부위를 끝까지 꾹 누르고 산제와 액제가 잘 섞이도록 충분히 흔들어준 후 상부캡을 좌측으로 돌려 개봉하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301506/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "J01MA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300319",
- "history_fetched_at": "2026-12-12T06:05:07Z",
  "revisions": [
   {
    "revision_id": "199300319-80fbc58c",
    "content_sha256": "80fbc58cfd89b8cb76b9a79d3378f902e323d36f660a46d8063af0da73af4dbb",
    "ee_text": "1.유효균종 : 포도상구균(Staphylococcus)속, 연쇄상구균(Streptococcus)속, 장구균속, 모르가넬라속, 프로비덴시아속, 대장균, 시트로박터속, 클렙시엘라속, 엔테로박터속, 세라티아속, 프로테우스속, 슈도모나스속, 펩토스트렙토코쿠스속, CNS(coagulase-negative staphylococci), 아시네토박터속, 클라미디아 2. 적응증 : 단순성 요로감염증(방광염, 요도염 등), 골반내 감염증, 자궁경관염 이 약을 포함한 플루오로퀴놀론계 약물은 중대한 이상반응과 관련이 있으므로 단순요로감염은 다른 치료 방법이 없는 환자에게 사용한다.",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300319/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "80fbc58cfd89b8cb76b9a79d3378f902e323d36f660a46d8063af0da73af4dbb",
-  "22"
+ "usage_revisions": [
+  {
+   "revision_id": "199300319-ebb1185d",
+   "content_sha256": "ebb1185dd88123b552a3aad4af3e6bde7238706348182acdf0d282e37cdf3e5b",
+   "text": "1. 단순 요로감염증 (방광염, 요도염 등) 1) 성인 : 발로플록사신으로서 1회 100 mg을 1일 2회 경구투여한다. 2)신장애 환자(크레아티닌청소율이 40 mL/min 이하의 중증의 신기능 장애 환자) : 이 약으로서 1회 100 mg을 2일 1회 투여한다. 2. 골반내 감염증, 자궁경관염 1)성인 : 이 약으로서 1회 200 mg을 1일 2회, 7일간 투여한다(골반내 감염증의 경우 증상 개선 정도에 따라 14일까지 복용할 수 있다.). 2)신장애 환자(크레아티닌청소율이 40 mL/min 이하의 중증의 신기능 장애환자) : 이 약으로서 1회 200 mg을 2일 1회 투여한다. ※혈중 크레아티닌 농도만이 알려져 있을 때는 다음 계산식으로 크레아티닌청소율을 구할 수 있다. ○ 남자 : 크레아티닌청소율(mL/min) = 체중(kg)×(140-나이) / 72×혈장 크레아티닌농도(mg/mL) ○ 여자 : 0.85×남자에 대해 구해진 값",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300319/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

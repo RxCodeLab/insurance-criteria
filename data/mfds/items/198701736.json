@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701736",
- "history_fetched_at": "2026-12-07T20:09:14Z",
  "revisions": [
   {
    "revision_id": "198701736-a2128d94",
    "content_sha256": "a2128d94d8266d87ff7c9ea2713258b2038927427ce90cae4292b04c87438952",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 급성통풍",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701736/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:27Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a2128d94d8266d87ff7c9ea2713258b2038927427ce90cae4292b04c87438952",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "198701736-0d2c7222",
+   "content_sha256": "0d2c72229f996cb5d7a12d03907c85defdbe4d4b85bdae89793153a30ee93c17",
+   "text": "성인 : 피라지노부타존으로서 1회 300mg 1일 2-3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701736/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

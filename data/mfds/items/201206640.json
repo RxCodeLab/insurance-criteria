@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A04AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201206640",
- "history_fetched_at": "2026-09-08T08:45:28Z",
  "revisions": [
   {
    "revision_id": "201206640-e05a7537",
    "content_sha256": "e05a7537514e24fd99c9727e0a6049a95574be1073bb945b51587c4d7bfd6072",
    "ee_text": "화학요법, 방사선요법에 의해 유발되는 구역 및 구토",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206640/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:28Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201206640-11350cef",
+   "content_sha256": "11350cefb1a6ed39b2c8e44b7141b2514e90cae8b3b0db332a0e1f05c7856a6a",
+   "text": "1. 성인 1) 화학요법 화학요법을 받는 동안 (화학요법 치료 후 최대 일주일까지) 1회 1정, 1일 2회를 혀 위에 놓고 붕해되면 물 없이복용, 또는 1회 2정, 1일 1회를 혀 위에 놓고 붕해되면 물 없이복용하도록 한다. 초회용량은 화학요법을 시작하기 전 1시간 이내에 투여하며, 1일 최대용량은 9mg을 초과하지 말아야 한다. 2) 방사선요법 방사선요법을 받는 동안 1회 2정, 1일 1회를 혀 위에 놓고 붕해되면 물 없이복용한다. 초회용량은 방사선요법을 시작하기 전 1시간 이내에 투여하며, 1일 최대용량은 9mg을 초과하지 말아야 한다. 2. 고령자 : 특별한 용법ㆍ용량의 변경은 필요치 않다. 3. 신장애 및 간장애 환자 : 특별한 용법ㆍ용량의 변경은 필요치 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206640/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

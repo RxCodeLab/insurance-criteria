@@ -12,17 +12,26 @@
  "edi_code": "652400101",
  "atc_code": "S01EB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199403259",
- "history_fetched_at": "2026-09-08T08:29:22Z",
  "revisions": [
   {
    "revision_id": "199403259-6cb1c356",
    "content_sha256": "6cb1c35625697b127aca98f552aeeca3c3bc265869faecb4c9cbd57fa5cae15a",
    "ee_text": "수술시 동공 축소",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403259/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:22Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199403259-62ddf968",
+   "content_sha256": "62ddf9685d974192c274ad9614df1177fd617e04b7f74914a52190db283616bd",
+   "text": "멸균된 바이알을 포장지에서 무균 조작하에 꺼낸 후 건조 멸균주사기에 내용물을 충전하고 관주하기 전 주사침을 캐뉼라로 대치한다. 본품(1.5ml)을 충분한 동공 축소를 유도하기 위해 안구 전방에 0.5 mL 이하의 용량을 주입한다. 투약후 2~5분 내에 최대의 동공 축소효과가 나타난다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403259/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

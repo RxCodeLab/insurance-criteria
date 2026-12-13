@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200704461",
- "history_fetched_at": "2026-09-08T08:41:23Z",
  "revisions": [
   {
    "revision_id": "200704461-0de7dfda",
    "content_sha256": "0de7dfdacd6fa3f9f202c7a8230d3705acc20604b07f51c4a94aa1dffd8a3a70",
    "ee_text": "- 하기도 감염 e.g 가관지 염증, 만성기관지염의 급성단계, pneumococci, staphylococci, haemophilus influenzae 등에 의한 폐렴 - 중이염, 충농증, 편도선염, 인두염, 후두염과 같은 귀, 코, 인후의 감염(원인균 : staphylococci, streptococci, haemophilus influenza에 의한 감염), 성홍열, 단독",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704461/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:23Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200704461-f5c7a5f3",
+   "content_sha256": "f5c7a5f36ea399771c6f405ab3bbaf7d0817a81409b2ea3ffad472e98d6d4635",
+   "text": "유아 및 8세 미만의 소아: 체중 1kg당 30-50mg을 2,3,4회에 나누어 복용한다. 8-14세까지의 소아: 일일복용량은 총 1-1.5g을 2,3,4회에 나누어 복용한다. 14세 이상부터 성인: 일일복용량은 총 1-2이고 2,3,4회에 나누어 복용한다. 14세 이상부터 성인까지의 일일 최대 복용량은 총 4g이고 2,3,4회에 나누어 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704461/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

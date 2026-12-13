@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05CH01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500950",
- "history_fetched_at": "2026-08-27T13:17:33Z",
  "revisions": [
   {
    "revision_id": "202500950-21a599f0",
    "content_sha256": "21a599f033bb7034dd276b7c125a52396de3d22951ae9ff60ff4023999c3930b",
    "ee_text": "수면의 질이 저하된 55세 이상의 불면증 환자의 단기치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500950/EE",
    "first_observed_at": "2026-08-27T13:17:33Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-04-22",
+   "last_observed_at": "2026-12-13T05:27:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500950-56723abc",
+   "content_sha256": "56723abc353ab8bf4e87c7a31de1bb0bebb90454210a672a179ee8baa4cd7a03",
+   "text": "1일 1회 1정을 식사 후 취침 1~2 시간 전에 경구 투여하며, 씹거나 부수지 않고 통째로 복용한다. 이 약은 13주까지 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500950/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

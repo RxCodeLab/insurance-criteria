@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602987",
- "history_fetched_at": "2026-10-03T17:25:34Z",
  "revisions": [
   {
    "revision_id": "202602987-643d4e1b",
    "content_sha256": "643d4e1b22d0628f41c667e523b04a970ee3df8a976a411ca18ff233aa11b98b",
    "ee_text": "남성 성기 촉각의 예민성 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602987/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-10-03T17:25:34Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-01"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602987-73add283",
+   "content_sha256": "73add28337bb36e6235e066b926302dc1872c69d41cc6a4c7d30a99e34db10aa",
+   "text": "성교 5∼15분 전에 연고로서 0.25∼0.66그램(리도카인으로서 26.4∼69.7 밀리그램)을 도포한다. 용량과 적용시간은 개인에 따라 다르며 최저유효량을 사용한다. 24시간 이내에 최대 1.74그램(리도카인으로서 184밀리그램)을 초과하여 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602987/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

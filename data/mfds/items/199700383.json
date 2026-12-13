@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700383-80a713e5",
+   "content_sha256": "80a713e52cab881d7d45d673372e53bd3b525c4907a264ca86afb2d1707996a0",
+   "text": "○성인(70 kg 환자 기준) : 1일 1000～1500 mL를 정맥 내 점적주사한다. ○투여속도 : 60분간에 체중 kg 당 2 mL(분당 45적)를 투여한다. 단, 1일 최대투여량은 D-소르비톨로서 100g으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700383/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401672",
- "history_fetched_at": "2026-09-08T08:37:53Z",
  "revisions": [
   {
    "revision_id": "200401672-9b60b908",
    "content_sha256": "9b60b908ce3320499ffd1703f9fa0242781c2f5b94a30b398d28f4cb0825f65f",
    "ee_text": "담석증",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401672/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:53Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401672-d072dc8f",
+   "content_sha256": "d072dc8ff55cc33987baf6e45e3539a0b0e3978d341309bbbc8c09caf139973b",
+   "text": "성인 : 우르소데스옥시콜린산으로서 1회 200-250mg, 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401672/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

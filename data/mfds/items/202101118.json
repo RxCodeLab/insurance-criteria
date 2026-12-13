@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202101118",
- "history_fetched_at": "2026-08-28T13:25:23Z",
  "revisions": [
   {
    "revision_id": "202101118-6f8cdeed",
    "content_sha256": "6f8cdeedbeb087651d6594cfb1aac9c1697cd20af96a75d52edce80b24fd1820",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효, 식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101118/EE",
    "first_observed_at": "2026-08-28T13:25:23Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-02-04",
+   "last_observed_at": "2026-12-13T05:27:05Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202101118-4dc28ae4",
+   "content_sha256": "4dc28ae4738e1d6f2c38de2039f92ef9aa0e20bcce9699d9538f34a4d461ceff",
+   "text": "대환(1환) 보통 성인(만 15세 이상) 1회 1환, 1일 3회 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101118/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
   }
  ]
 }

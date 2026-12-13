@@ -12,22 +12,26 @@
  "edi_code": "642200650",
  "atc_code": "C03BA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500892",
- "history_fetched_at": "2026-12-06T22:30:15Z",
  "revisions": [
   {
    "revision_id": "198500892-6cf107b8",
    "content_sha256": "6cf107b822fd2537223876ffde38035e5aaaf4263b972c227668e166563a47c8",
    "ee_text": "1. 고혈압 2. 심성부종, 간성부종, 신성부종, 정맥부전으로 인한 말초성부종",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500892/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:05Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "6cf107b822fd2537223876ffde38035e5aaaf4263b972c227668e166563a47c8",
-  "16"
+ "usage_revisions": [
+  {
+   "revision_id": "198500892-ef0780f2",
+   "content_sha256": "ef0780f237f8b8887c27867728ba9eebae8ec4515f1c608518c657caa8d671a8",
+   "text": "○ 성인 1. 고혈압 지파미드로서 1일 1회 20 mg을 아침식사 후 경구투여한다. 경증의 경우에는 10 mg을 투여한다. 다른 혈압강하제와 병용투여할 경우에는 초회량은 1일 20 mg을 초과하지 않는다. 2. 부종 이 약으로서 1일 1회 40 mg을 아침식사 후 경구투여한다. 환자의 반응에 따라 1일 20 mg으로 감량한다. 중증의 경우에는 일시적으로 60 ∼ 80 mg까지 한꺼번에 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500892/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

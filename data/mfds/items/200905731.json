@@ -7,22 +7,31 @@
  "permit_date": "20090721",
  "cancel_date": "20250701",
  "status": "유효기간만료",
- "main_item_ingr": "[M081393]센나열매가루|[M081198]차전자피|[M040811]회향|[M040214]백출|[M040523]작약|[M040006]감초|[M040073]대황",
+ "main_item_ingr": "[M040073]대황|[M040006]감초|[M040523]작약|[M040214]백출|[M040811]회향|[M081198]차전자피|[M081393]센나열매가루",
  "main_item_ingr_eng": "Atractylodes Rhizome White/Fennel/Licorice/Peony Root/Psyllium Husk/Rhubarb/Sennae Fructus Powder",
  "edi_code": "",
  "atc_code": "A06A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200905731",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "200905731-76b00931",
    "content_sha256": "76b009314dd68455ebe9a099dde81ada2c9e66554a767129b97222dde846620c",
    "ee_text": "ㆍ 변비 ㆍ 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴). 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905731/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200905731-eadc2c1a",
+   "content_sha256": "eadc2c1a15f50750514c98a00adfd5af8a583790b0275538d8142fb22e47635f",
+   "text": "보통 성인 1회 1포(4.0g) 1일 2회를 한도로 하여 되도록이면 공복 시에 복용하고 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905731/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

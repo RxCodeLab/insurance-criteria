@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200708253",
- "history_fetched_at": "2026-09-08T08:41:41Z",
  "revisions": [
   {
    "revision_id": "200708253-f728f74b",
    "content_sha256": "f728f74b343d129804229b897c72f078999ec71abd256dabb4f2cdc478ab71c8",
    "ee_text": "ㆍ 다음 질환에 사용 할 수 있다. 치주질환(치아지지조직질환, 치은염, 치주증(유년형 치주염)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708253/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:41Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-21"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200708253-701d107c",
+   "content_sha256": "701d107cfddf0bd9e9d914fb64133a8657cc6181a42cd0b7471f1bff73f5a41e",
+   "text": "ㆍ 성인 : 초기량으로는 옥수수불검화정량추출물로서 1회 70mg 1일 3회 식전에 경구투여한다. ㆍ 유지량으로는 1회 35mg 1일 3회 식전에 투여한다. ㆍ 연량, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708253/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

@@ -13,6 +13,11 @@
  "atc_code": "D07AB09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197800036",
  "history_fetched_at": "2026-12-06T14:49:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "57ae72d1f9ee79eab20cfce10e4f673635d150b7194954df191043097c0116f7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800036/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197800036-57ae72d1",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "57ae72d1f9ee79eab20cfce10e4f673635d150b7194954df191043097c0116f7",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800036/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "197800036-ebdb97e9",
+   "content_sha256": "ebdb97e998ab1fcb71765587c19f29876d1308100f635aad738de9d5e24f0240",
+   "text": "1일 2 ∼ 3회 적량 환부에 도포하고 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800036/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11CC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201606896",
- "history_fetched_at": "2026-09-08T08:51:21Z",
  "revisions": [
   {
    "revision_id": "201606896-d4294407",
    "content_sha256": "d4294407ce7ec9970ae9a1def42c43e7b8621500159bb0f90e854c749442bd72",
    "ee_text": "비타민D 결핍의 예방",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606896/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:21Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606896-df093238",
+   "content_sha256": "df0932382af2295cfe58033ae0615e5665347e920352d704a66e4b6762027352",
+   "text": "의사의 처방에 따라 사용하되, 혈액 중 25-히드록시 비타민 D량을 확인하여 용량을 조절한다. 이 약 투여 후 치료효과와 내약성이 검토되어야 하며, 이를 바탕으로 재 투여 여부를 결정한다. 과량 투여에 따라 이상반응이 증가하므로 필요량 이상으로 복용하지 않도록 한다. 이 약은 경구용으로만 사용하고 주사용으로 사용하지 않는다. 성인 : 1개월마다 1회 1 (25,000 IU)을 식사와 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606896/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

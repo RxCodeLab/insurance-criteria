@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401974",
- "history_fetched_at": "2026-08-28T13:24:05Z",
  "revisions": [
   {
    "revision_id": "200401974-d1620c9d",
    "content_sha256": "d1620c9d2f26762afa6ef300932db2acacf63f6d23ebd370ea889141065fcb0f",
    "ee_text": "고혈압에 수반되는 다음의 제증상 수족마비, 어깨질병, 흥분, 이명, 현기증, 동계, 두중감",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401974/EE",
    "first_observed_at": "2026-08-28T13:24:05Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401974-46f230dc",
+   "content_sha256": "46f230dc9b9410abee4bb88f9c4c744c6f17388ae0ed6bae5883059b5db5536c",
+   "text": "성인 1회 1/2환 1일 2회, 15세이하의 소아는 복용하지 말 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401974/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

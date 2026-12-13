@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L01DB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200203152",
- "history_fetched_at": "2026-09-08T08:36:26Z",
  "revisions": [
   {
    "revision_id": "200203152-5eaaf716",
    "content_sha256": "5eaaf716778a2d7333d3191fbe890acf7b51bd6ee17b510170bef76fbb133e29",
    "ee_text": "성인 급성 골수성 백혈병, 성인 및 소아 재발성 급성 림프성 백혈병의 2차 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200203152/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:26Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200203152-524e9209",
+   "content_sha256": "524e9209f8b45d58a0e6e237d59251e96f090d0872e932a6c3faa1f383e92907",
+   "text": "1. 급성 골수성 백혈병 ○ 성인 : 염산아이다루비신으로서 체표면적당 12mg(역가)/m2을 3일간 연속 정맥주사하거나(시타라빈 병용투여) 또는 단일 혹은 복합요법으로 체표면적당 8mg/m2을 5일간 연속 정맥주사한다. 2. 재발성 급성 림프성 백혈병 ○ 성인 : 체표면적당 12mg(역가)/m2을 3일간 연속 정맥주사한다. ○ 소아 : 체표면적당 10mg(역가)/m2을 3일간 연속 정맥주사한다. <이 약의 조제법> 반드시 정맥주사로만 주사하여야 하며 바이알 중의 내용물 5mg을 주사용수 5mL로 용해한다. 조제된 용액은 0.9% 생리식염주사액을 점적 정맥 주사하면서 정맥내의 바늘의 위치를 확인한 후 수주관의 튜브를 통하여 5～10분 천천히 정맥주사한다. 이 방법은 중증의 연조직염이나 괴사를 초래할 수 있는 혈전증이나 정맥부위의 혈액 유출을 최소화시킨다. 정맥 경화증은 가는 정맥이나 동일부위의 정맥에 반복 주사함으로써 발생될 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200203152/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

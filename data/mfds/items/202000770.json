@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000770",
- "history_fetched_at": "2026-08-28T13:25:15Z",
  "revisions": [
   {
    "revision_id": "202000770-b65af219",
    "content_sha256": "b65af219436d1fc4522b85c4c8eb3b8ea76db332aaaf1b490aa87cef90c9eefa",
    "ee_text": "1. 손상된 모발, 감염성이 아닌 손톱의 발육 부진 2. 탈모의 보조치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000770/EE",
    "first_observed_at": "2026-08-28T13:25:15Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-02-10",
+   "last_observed_at": "2026-12-13T05:26:50Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000770-0ddb014b",
+   "content_sha256": "0ddb014bd7a0b5c74c1a5ab82fb7058e0077b2e7966fbd372a95cfe41bc5636e",
+   "text": "성인: 1회 1캡슐을 1일 3회 식후에 복용한다. 12세 이상 소아: 1회 1캡슐을 1일 1∼2회 식후에 복용한다. 12세 미만은 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000770/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:50Z",
+   "last_observed_at": "2026-12-13T05:26:50Z"
   }
  ]
 }

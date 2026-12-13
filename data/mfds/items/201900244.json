@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "P02CA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900244",
- "history_fetched_at": "2026-09-08T08:54:05Z",
  "revisions": [
   {
    "revision_id": "201900244-61e71c04",
    "content_sha256": "61e71c046bacc85d8e1f9edb063c58c996d77d352bdef780c5b7178ede3a5f10",
    "ee_text": "회충, 요충, 십이지장충, 편충, 아메리카 구충, 분선충의 감염 및 이들 혼합감염의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900244/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:05Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-01-18"
+   "last_observed_at": "2026-12-13T05:26:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900244-7c1aee5a",
+   "content_sha256": "7c1aee5a24c7d53b20e0f679a20e2eb3e5a8b591b1cab0aedca574f75437988d",
+   "text": "1. 성인 및 24개월 이상의 소아는 아래의 양을 복용 1) 요충 : 1일 1회 알벤다졸로서 400 mg을 복용한다. 박멸을 위하여 7일 뒤, 한번만 더 이 약으로서 400 mg을 복용한다. 2) 회충, 십이지장충, 편충, 아메리카구충 : 이 약으로서 400 mg을 단회 복용한다. 3) 분선충의 다른 기생충(조충)과 중증 혼합 감염시 : 1일 1회 이 약으로서 400 mg 씩 3일간 복용한다. - 삼키기 어려울 경우 씹거나 소량의 물로 복용할 수 있으며 식사를 중단하거나 하제를 쓰는 등의 특별한 과정은 필요 없다(정제, 저작정에 한함). - 치료 3주 후 검사를 하여 치료되지 않았으면 경우에 따라 2차 투여를 실시할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900244/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:30Z",
+   "last_observed_at": "2026-12-13T05:26:30Z"
   }
  ]
 }

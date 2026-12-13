@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202104462",
- "history_fetched_at": "2026-09-08T09:00:16Z",
  "revisions": [
   {
    "revision_id": "202104462-38318205",
    "content_sha256": "3831820559ebbaff85065c4f5c5a8aab3ce1009c7784e145920ae4c9b698b8fe",
    "ee_text": "피하지방결손부위의 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104462/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:16Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-06-09"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202104462-0ad97da7",
+   "content_sha256": "0ad97da771515c5c94d65e9488fe249a838181a9a11a964a1370f6c0b6839016",
+   "text": "바이알에 충전된 세포를 주사기를 이용하여 충분히 현탁시킨 후 피하지방결손 부위 크기에 따라 적정 세포 용량을 취하여 피하에 이식한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104462/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

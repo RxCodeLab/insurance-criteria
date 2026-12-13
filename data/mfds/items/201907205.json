@@ -12,17 +12,15 @@
  "edi_code": "641607080",
  "atc_code": "D11AH04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907205",
- "history_fetched_at": "2026-09-08T08:56:41Z",
  "revisions": [
   {
    "revision_id": "201907205-011cfbba",
    "content_sha256": "011cfbba2bb2405ad6db49a4e40dda7eb671a0b36d69936047589b9d4ecbd129",
    "ee_text": "최소 4주간의 강력한 국소 스테로이드 치료에도 반응하지 않는 성인의 만성 중증 손습진(PGA(physician's global assessment)따라 평가)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907205/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:41Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2021-11-23"
+   "last_observed_at": "2026-12-13T05:26:45Z"
   },
   {
    "revision_id": "201907205-da198237",
@@ -33,6 +31,17 @@
    "official_revision_date": "2019-10-14",
    "first_observed_at": "2026-09-08T08:56:41Z",
    "last_observed_at": "2026-09-08T08:56:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907205-39fd68e7",
+   "content_sha256": "39fd68e741a98cc8696efeb580386247aa9ffae638a8ad6e545cc456d4b6249b",
+   "text": "- 1일 1회 10~30mg을 식사와 함께 또는 식사 직후 복용한다. 매일 같은 시간에 복용하는 것이 바람직하다. - 초기용량으로 알리트레티노인으로서 30mg을 투여하고, 이상반응에 따라 10mg으로 감량한다. - 당뇨, 비만, 심혈관계 위험요소가 있거나 이상지질혈증 환자 : 초기 용량으로 10mg을 투여하고 내약성과 효과에 따라 필요시 30mg으로 증량할 수 있다. 이 약을 투여하는 동안 주기적으로 혈중 지질 프로파일 및 혈당 확인이 필요할 수 있다. - 손이 깨끗해지거나 거의 깨끗해지는 치료 목표에 도달하면 바로 투여를 중단한다. 초기 12주 치료 후에도 손습진의 정도가 중증일 경우 치료를 중단하고, 치료 24주까지 치료 목표에 도달하지 못한 경우에도 투여를 중단한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907205/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:45Z",
+   "last_observed_at": "2026-12-13T05:26:45Z"
   }
  ]
 }

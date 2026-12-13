@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004255",
- "history_fetched_at": "2026-09-08T08:59:05Z",
  "revisions": [
   {
    "revision_id": "202004255-15b8f90c",
    "content_sha256": "15b8f90cd4e49abde167bd87c7103aa549c74254c8b278ead473c2d51a099aab",
    "ee_text": "치주치료 후 치은염, 경ㆍ중등도 치주염의 보조치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004255/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:05Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-06-05"
+   "last_observed_at": "2026-12-13T05:26:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004255-e5b8b7c6",
+   "content_sha256": "e5b8b7c6eebc6555abf6a4be87f1ae66ed4ace342555513da5dc305ddb071b96",
+   "text": "초기량: 1회 2정 1일 3회 식전에 경구투여 유지량: 1회 1정 1일 3회 식전에 경구투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004255/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:58Z",
+   "last_observed_at": "2026-12-13T05:26:58Z"
   }
  ]
 }

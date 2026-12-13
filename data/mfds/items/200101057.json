@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101057",
- "history_fetched_at": "2026-08-28T13:23:58Z",
  "revisions": [
   {
    "revision_id": "200101057-9cc4a1ff",
    "content_sha256": "9cc4a1ff04a3cdb860ce3b1e6c72a8757aafb56472f1d1173c75f3f413281840",
    "ee_text": "기침, 가래, 인후(목구멍)의 염증에 의한 인후(목구멍)의 목쉼, 통증·부기, 불쾌감",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101057/EE",
    "first_observed_at": "2026-08-28T13:23:58Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200101057-380d814c",
+   "content_sha256": "380d814c8871c73626331297e2e9b0eeef20af1e791b2f28cb453a6db03852a3",
+   "text": "성인 및 15세 이상 청소년 : 1회 1포 11세 이상 15세 미만 : 1회 2/3포 7세 이상 11세 미만 : 1회 1/2포 3세 이상 7세 미만 : 1회 1/3포 3세 미만은 복용하지 않는다. 1일 3 〜 6회 물 없이 복용한다. 복용간격은 2시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101057/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

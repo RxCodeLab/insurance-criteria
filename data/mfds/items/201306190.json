@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201306190",
- "history_fetched_at": "2026-09-08T08:45:53Z",
  "revisions": [
   {
    "revision_id": "201306190-b00bfa73",
    "content_sha256": "b00bfa73e5ff6f343bc235fddab036ba7bec45add88f260e3d3231d710c95bca",
    "ee_text": "메니에르 증후군, 메니에르병에 의한 어지러움",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306190/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:53Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201306190-7250c831",
+   "content_sha256": "7250c831846bf8d858d90cc2f1648759fc0de1be589b686d123cad27cdd3c088",
+   "text": "성인 : 베타히스틴메실산염으로서 1회 6~12mg 1일 3회 식후에 경구투여한다. 연령 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306190/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "674400820",
  "atc_code": "A03AC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201602307",
- "history_fetched_at": "2026-09-08T08:50:29Z",
  "revisions": [
   {
    "revision_id": "201602307-bd7b6301",
    "content_sha256": "bd7b6301726a7f73f97abfa0d2f37ceaf1d4b7d1ce159a0a700ca5e42c346f98",
    "ee_text": "1. 다음 질환에서의 급성 경련성 동통: 간담도산통, 여러 원인에 의한 복부산통, 신장·요관의 산통 2. 다음질환에서의 복부 경련 및 동통: 위장관 이상운동증, 담석증, 담낭염, 수술 후 유착",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602307/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:29Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201602307-066e4371",
+   "content_sha256": "066e43715192705075f93af6516b1c2eb1ef52d3325eba07a1e447fee2506f11",
+   "text": "ㆍ성인: 염산티로프라미드로서 1회 100mg 1일 2-3회 경구투여한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602307/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
   }
  ]
 }

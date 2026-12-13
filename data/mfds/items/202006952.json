@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202006952",
- "history_fetched_at": "2026-09-08T08:59:30Z",
  "revisions": [
   {
    "revision_id": "202006952-8a6845c6",
    "content_sha256": "8a6845c637dcf7885d69207acfb18992d1d136eaaeec18a2592e991b843b50fa",
    "ee_text": "상한음증(傷寒陰證)(감기, 식욕부진, 설사 등)으로 머리가 아프고 몸이 아픈 것을 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006952/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:30Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-12"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202006952-40c973cd",
+   "content_sha256": "40c973cde57543d2b8759ff7724de14d8afacaddb6d21e9a9a1d841b9ab092d5",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006952/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

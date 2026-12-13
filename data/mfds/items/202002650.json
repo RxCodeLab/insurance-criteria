@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01AX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002650",
- "history_fetched_at": "2026-09-08T08:58:23Z",
  "revisions": [
   {
    "revision_id": "202002650-05f72aac",
    "content_sha256": "05f72aac953fbe718dc0bac62852ef4f9c63c2b5745dcde7fad7e640500abe49",
    "ee_text": "1. 수술, 검사 및 외과적 처치시의 전신마취 2. 흡입마취의 유도 3. 기타 마취제 사용시의 보조",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002650/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:23Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-14"
+   "last_observed_at": "2026-12-13T05:26:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002650-f01f51e8",
+   "content_sha256": "f01f51e8aed561902d9c4a40176f6b3563f928948747d44f1517ebc2c461f810",
+   "text": "◯ 성인 1. 정맥주사 : 케타민으로서 초회 체중 ㎏당 1-2㎎을 천천히(1분간 이상) 투여하고 필요에 따라 반량 내지 동량을 추가로 투여한다. 2. 근육주사 : 이 약으로서 초회 체중 ㎏당 5-10㎎을 투여하고 필요에 따라 초회량의 동량 또는 그 이하의 양을 추가로 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002650/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:54Z",
+   "last_observed_at": "2026-12-13T05:26:54Z"
   }
  ]
 }

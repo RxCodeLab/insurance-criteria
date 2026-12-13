@@ -12,17 +12,26 @@
  "edi_code": "653702310",
  "atc_code": "A03FA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904554",
- "history_fetched_at": "2026-09-08T08:55:45Z",
  "revisions": [
   {
    "revision_id": "201904554-6e49ab70",
    "content_sha256": "6e49ab7051abf1f3b818a9080ba4e1e478bcfff9754f1db27de9296b6e39e4c0",
    "ee_text": "기능성소화불량으로 인한 소화기증상(속쓰림, 구역, 구토)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904554/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:45Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-07-04"
+   "last_observed_at": "2026-12-13T05:26:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904554-3c878f5c",
+   "content_sha256": "3c878f5c0bed14ff35a801eb30aaae8545eb658acaf2913f08548af562af2362",
+   "text": "성인: 모사프리드시트르산염무수물로서 1일 15mg을 3회로 나누어 식전 또는 식후에 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904554/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:40Z",
+   "last_observed_at": "2026-12-13T05:26:40Z"
   }
  ]
 }

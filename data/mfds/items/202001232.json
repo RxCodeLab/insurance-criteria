@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202001232",
- "history_fetched_at": "2026-09-08T08:57:53Z",
  "revisions": [
   {
    "revision_id": "202001232-aa54f74a",
    "content_sha256": "aa54f74ac901e70b6a721915c197ab12fabb9bbf3979ba719215d99da283ae27",
    "ee_text": "탈모의 보조치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001232/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:53Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-02-21"
+   "last_observed_at": "2026-12-13T05:26:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001232-536070f4",
+   "content_sha256": "536070f441996226038898ee24fa771d807bf804db79c79ad1cdef667147f51f",
+   "text": "성인: 1회 1정을 1일 3회 복용한다. 치료기간은 6주이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001232/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:51Z",
+   "last_observed_at": "2026-12-13T05:26:51Z"
   }
  ]
 }

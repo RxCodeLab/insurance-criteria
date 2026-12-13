@@ -7,7 +7,7 @@
  "permit_date": "20020704",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051213]우리딘|[M096429]시아노코발라민|[M070702]시티딘|[M240075]염산피리독신|[M040558]염산치아민|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M040558]염산치아민|[M240075]염산피리독신|[M070702]시티딘|[M096429]시아노코발라민|[M051213]우리딘",
  "main_item_ingr_eng": "Acetaminophen/Cyanocobalamin/Cytidine/Pyridoxine Hydrochloride/Thiamine Hydrochloride/Uridine",
  "edi_code": "",
  "atc_code": "N02BE51",
@@ -20,8 +20,19 @@
    "ee_text": "요통, 좌골신경통,류마치스성 통증, 말초신경증, 말초 및 기관의 다발성 신경염, 류마치스성 관절 및 말초관절의 신경염",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200553/EE",
    "first_observed_at": "2026-08-27T12:57:13Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200553-5ed6c768",
+   "content_sha256": "5ed6c76807b73bc55edd64b0858e0aaa6d570675e954b158ad2cf393d295e14d",
+   "text": "성인 1회 1정 1일 3회까지 공복시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200553/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

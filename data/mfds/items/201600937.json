@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201600937",
- "history_fetched_at": "2026-08-28T13:24:47Z",
  "revisions": [
   {
    "revision_id": "201600937-308ca29f",
    "content_sha256": "308ca29ff1e5c693d138bdf487499478ece137d2a5b89aeba647ff8336943662",
    "ee_text": "1. 주사바늘 삽입시 또는 표재성 외과적 처치시 피부의 표면마취 2. 생식기 점막 표면마취(예 : 콘딜롬 제거전) 3. 세척이나 표제성 수술(예 : 피브린, 농, 피사부위의 제거)에 앞서 다리궤양의 표면마취",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600937/EE",
    "first_observed_at": "2026-08-28T13:24:47Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:08Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201600937-7dfca9d2",
+   "content_sha256": "7dfca9d283d8050f399a83b4b0ecef4b3e6569f16c08ca4385fa09c7cc4a5be7",
+   "text": "○ 성인 1. 피부 : 이 약을 적용한 후 밀봉테이프로 덮는다. 적용 부위에 대한 밀봉은 보통 1-3시 간 유지되어야 하며 밀봉테이프 제거후 최소 1시간은 효과가 지속된다. 1) 주사바늘 삽입시(예 : 정맥삽관, 채혈) 이 약 약 2g을 최소 1시간, 최대 5시간 적용한 다. 2)표재성 외과적 소수술시[예 : 연속종(軟屬腫)의 적출] 이 약 1.5 -2g/10㎠을 1시간 적 용한다. 3) 표재성 외과적 대수술시(예 : 파열된 피부이식) 이 약 1.5-2g/10㎠을 최소 2시간, 최 대 5시간 적용한다. 2. 생식기 점막 : 콘딜롬 제거시 처치 부위에 이 약 약 10g을 5-10분간 적용한 후 이 약 을 제거하고 즉시 시술을 개시한다. 3. 다리궤양 : 이 약을 적용한 후 밀봉테이프로 덮는다. 개봉한 튜브를 단회로 사용하며 매조작 후에는 남아있는 그림을 버리도록 한다. 적어도 30분간 1-2g/10cm2을 적용하며 매 치료시마다 10g을 초과하지 않도록 한다. 투고하기 어려운 조직의 다리궤양에 대해서는 적용시간을 60분으로 연장할 수 있으며, 크림 제거 후 10분 이내에 궤양을 세척하도록 한다. 1-2개월간 15번까지 사용했을때 효과가 감소하거나 국소반응이 증가하지 않았다. ○ 3개월-12개월영아 : 총량 2g, 적용부위 16㎠를 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600937/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:08Z",
+   "last_observed_at": "2026-12-13T05:26:08Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903252",
- "history_fetched_at": "2026-09-08T08:55:14Z",
  "revisions": [
   {
    "revision_id": "201903252-7c45c9bc",
    "content_sha256": "7c45c9bc948d1ad4a1ae8cb139c6c80ce76bb638135a0a0ca403bee3c3059b79",
    "ee_text": "캡슐제 제제용",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903252/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:14Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-05-21"
+   "last_observed_at": "2026-12-13T05:26:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903252-26be41dc",
+   "content_sha256": "26be41dc4318d4e2552b32f4e024806234f268afafe5965e6fc2c8a92bdfa795",
+   "text": "캡슐제 제조시 의약품의 충전에 사용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903252/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:37Z",
+   "last_observed_at": "2026-12-13T05:26:37Z"
   }
  ]
 }

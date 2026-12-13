@@ -7,22 +7,31 @@
  "permit_date": "20021121",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M080221]스코폴리아엑스|[M040038]규산마그네슘|[M040308]건조수산화알루미늄겔",
+ "main_item_ingr": "[M040308]건조수산화알루미늄겔|[M040038]규산마그네슘|[M080221]스코폴리아엑스",
  "main_item_ingr_eng": "Dried Aluminium Hydroxide Gel/Magnesium Silicate/Scopolia Extract",
  "edi_code": "",
  "atc_code": "A02AG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200228",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200200228-6024ce51",
    "content_sha256": "6024ce51939977122a5a1b988e348fff56590780fd84d1ea322d291a4e15684b",
    "ee_text": "위산과다, 속쓰림, 위부(상복부)불쾌감, 위부(상복부)팽만감, 체함, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200228/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200228-8f7b42d9",
+   "content_sha256": "8f7b42d99ecb08b1a091707c2533121630670cad17e5d5e0250b2163f8d5122d",
+   "text": "만 15세 이상 및 성인 1회 2∼4정 1일 3회 식간(식사때와 식사때 사이에)에 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200228/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

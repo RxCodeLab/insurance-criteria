@@ -7,22 +7,31 @@
  "permit_date": "20240624",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051649]결정트립신|[M095415]브로멜라인",
+ "main_item_ingr": "[M095415]브로멜라인|[M051649]결정트립신",
  "main_item_ingr_eng": "Bromelain/Crystallized Trypsin",
  "edi_code": "",
  "atc_code": "M09AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401517",
- "history_fetched_at": "2026-08-28T13:25:36Z",
  "revisions": [
   {
    "revision_id": "202401517-6c9494cf",
    "content_sha256": "6c9494cfce915c20dad060c694c8e562e43838f14c41a7ebacfcb6fa063f2d38",
    "ee_text": "다음 질환 및 증상의 염증성 부종의 완화 : 수술 및 외상후, 유즙울체",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401517/EE",
    "first_observed_at": "2026-08-28T13:25:36Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-24",
+   "last_observed_at": "2026-12-13T05:27:35Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401517-7daf9a19",
+   "content_sha256": "7daf9a1979acc59df5d5f853b0dbfecc22e786b3623bf795aa7cdac10d17bdce",
+   "text": "성인 : 첫날 1회 2정, 1일 4회, 이후 유지량으로 1회 1정, 1일 4회 복용한다. 체내에서의 작용기전은 아직 해명되지 않은 점이 많고 용량, 효과관계도 밝혀진 것이 아니므로 목적 없이 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401517/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

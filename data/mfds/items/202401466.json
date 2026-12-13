@@ -12,17 +12,26 @@
  "edi_code": "079000011,079000021",
  "atc_code": "V08AB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401466",
- "history_fetched_at": "2026-09-08T09:03:03Z",
  "revisions": [
   {
    "revision_id": "202401466-20ab1004",
    "content_sha256": "20ab100446076e76063ad4611313cf1ea2fa67e2f68fcf590c774af6422fb018",
    "ee_text": "(주사제 370 mgI/mL) 1. 혈관조영: 관상동맥조영, 흉부대동맥조영, 복부대동맥조영, 심장혈관조영, 선택적 내장동맥조영, 말초동맥조영 2. 정맥요로조영(IVP) 3. CT 조영증강",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401466/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:03Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-18"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401466-65012461",
+   "content_sha256": "6501246154f34f65be168d7c7189b902a61fe08877455768dadf249c1a8d5720",
+   "text": "(주사제 370 mgI/mL) 의사의 지시에 따라 정맥주사하거나 카테터 삽입 또는 직접 천자에 의해 주입한다. 1. 혈관조영 관상동맥조영: 8∼15 mL 흉부대동맥조영: 1.0∼1.2 mL/kg 복부대동맥조영: 1.0∼1.2 mL/kg 심장혈관조영: 1.0∼1.2 mL/kg 선택적 내장동맥조영: 의사의 지시에 따라 투여함 말초동맥조영: 40∼50 mL 2. 정맥요로조영 : 20∼100 mL 3. CT 조영증강 : 0.5∼2.0 mL/kg",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401466/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "19960120",
  "cancel_date": "20250701",
  "status": "유효기간만료",
- "main_item_ingr": "[M083185]속미|[M040006]감초|[M050036]육계|[M040225]복령|[M051291]인삼|[M040214]백출|[M040550]천궁|[M040523]작약|[M219019]이상 건조엑스로서|[M040070]당귀",
+ "main_item_ingr": "[M040225]복령|[M050036]육계|[M040006]감초|[M083185]속미|[M051291]인삼|[M040214]백출|[M040550]천궁|[M040523]작약|[M219019]이상 건조엑스로서|[M040070]당귀",
  "main_item_ingr_eng": "Angelica Gigas Root/As Dried Extract/Atractylodes Rhizome White/Cinnamon Bark/Cnidium Rhizome/Ginseng/Hulled Millet/Licorice/Peony Root/Poria",
  "edi_code": "",
  "atc_code": "A07XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601992",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199601992-d6c7f2c4",
    "content_sha256": "d6c7f2c4d9a8a8321f0ee24b692a9c1f4b404bbc374c2a042e0d978bd1599db5",
    "ee_text": "급·만성장염, 설사, 궤양성 대장염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601992/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199601992-4c5cb920",
+   "content_sha256": "4c5cb920964bd1a9d1bf19eca691370dbe932498cf4dfdb2569ec2a2fba36002",
+   "text": "보통 성인 1회 20환 1회 11～14세 13환, 8～10세 10환을 1일 3회 식전 또는 식간에 복용한다. 7세 이하는 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601992/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

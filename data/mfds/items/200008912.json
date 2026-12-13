@@ -12,17 +12,26 @@
  "edi_code": "656900871",
  "atc_code": "V09BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008912",
- "history_fetched_at": "2026-09-08T08:34:33Z",
  "revisions": [
   {
    "revision_id": "200008912-e9393092",
    "content_sha256": "e9393092c10d5724525edf2471e8871aab09d40952b6b6eeb7f63a79bcabfe32",
    "ee_text": "1. 진단용 방사성의약품인 피로인산테크네튬(99mTc) 주사액의 조제용 2. 피로인산테크네튬(99mTc) 주사액의 효능ㆍ효과 1) 심장 신티그래피에 의한 심장 질환의 진단 2) 뼈 신티그래피에 의한 골격 질환의 진단",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008912/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:33Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008912-a82eb50d",
+   "content_sha256": "a82eb50dfa7a9a7807d1fa9b961f4b3c97363458703f0df10f5f4c340d03ea82",
+   "text": "1. 심장 신티그래피 이 약을 냉장고에서 꺼내 실온으로 한 후, 생리식염주사액 2～4 mL을 가해 잘 흔들어 섞은 후 약 절반량을 정맥주사하고 약 30분 후에 과테크네튬산나트륨(99mTc)주사액 370～740 MBq(10～20 mCi)을 정맥주사한다. 체외에서 검출기를 흉부로 향하게 하고 신틸레이션 스캐너 또는 신틸레이션 카메라를 사용하여 정맥주사후 신속히 RI 심장혈관조영술을 실시한다. RI 심장혈관조영술 실시가 종료된 후, 심장 pool 신티그램을 얻는다. 2. 뼈 신티그래피 이 약을 냉장고에서 꺼내 실온으로 한 후 과테크네튬산나트륨(99mTc) 주사액 1～9 mL를 가해 잘 흔들어서 실온에 5분간 방치한다. 피로인산 테크네튬(99mTc) 주사액 185～555 MBq(5～15 mCi)을 환자에게 정맥주사하고 1～6시간 후에 체외에서 검출기를 진단하고자 하는 부위를 향하게 하고 신틸레이션 스캐너 또는 신틸레이션 카메라를 사용하여 뼈 신티그램을 얻는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008912/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

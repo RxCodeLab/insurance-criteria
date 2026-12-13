@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202101751",
- "history_fetched_at": "2026-09-08T08:59:58Z",
  "revisions": [
   {
    "revision_id": "202101751-497f34c6",
    "content_sha256": "497f34c6e25d2407c712b98b2a885aefb26b92f89781f406d3855915a36370aa",
    "ee_text": "1. 진단용 1) 131I 갑상선 섭취율에 의한 갑상선 기능 검사 2) 신티그램에 의한 갑상선 질환의 진단 3) 신티그램에 의한 갑상선암 전이소(轉移巢)의 발견 2. 치료용 1) 갑상선기능항진증의 치료 2) 갑상선암 및 전이소(轉移巢)의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101751/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:58Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-02-22"
+   "last_observed_at": "2026-12-13T05:27:08Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202101751-045717e2",
+   "content_sha256": "045717e2e46ba74753d477c70cc977d1cd35a1b0982f3ba6e1788eb73d6b6c94",
+   "text": "1. 진단용 1) 131I 갑상선 섭취율의 측정 : 0.185~1.85MBq(5~50μCi)을 경구투여하고, 일정시간 후 갑상선부위의 방사능을 측정한다. 2) 신티그래피 : 0.74~3.7MBq(20~100μCi)을 경구투여하고, 일정시간 후 신티그램을 얻는다. 3) 갑상선암 전이소(轉移巢)의 신티그래피 : 18.5~370MBq(0.5~10mCi)을 경구투여하고, 일정시간 후 신티그램을 얻는다. 2. 치료용 1) 바세도우씨병의 치료 : 투여량은 131I 갑상선의 섭취율, 갑상선의 추정 중량, 유효 반감기 등을 근거로 하여, 적절한 용량(기대조사선량 30-70Gy)을 산정하여 투여한다. 2) 중독성 결절성 갑상선종의 치료 : 결절의 크기, 기능의 정도, 증상 등에 의해 적절한 용량을 투여한다. 3) 갑상선암 및 전이소(轉移巢)의 치료 : 1회 1.11~7.4GBq(30~200mCi)을 투여하고, 일정한 기간 후 증상 등을 관찰하여 적절한 용량을 재투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101751/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:08Z",
+   "last_observed_at": "2026-12-13T05:27:08Z"
   }
  ]
 }

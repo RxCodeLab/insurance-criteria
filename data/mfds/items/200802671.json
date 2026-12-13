@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200802671",
- "history_fetched_at": "2026-09-08T08:42:20Z",
  "revisions": [
   {
    "revision_id": "200802671-026d19e5",
    "content_sha256": "026d19e5af30ca3e4a431e76a059cc199f828ee424d249a4cecf501e7be689e7",
    "ee_text": "1) 뇌혈액순환장애 및 뇌영양장애(뇌혈관부전), 다음 증상을 수반하는 뇌기능장애 : 지적 및 경각능력저하, 어지러움, 이명, 두통, 시력장애, 기억력감퇴, 불안, 우울감, 내이성난청, 혈관성ㆍ대사성 경부증상으로 인한 청각 및 언어능력 저하 2) 동맥경화성 혈관증, 괴저 상태의 당뇨병성 혈관손상, PAOD-(말초동맥폐색질환 또는 간헐성파행증) 폐색성 혈관내막염, 레이노드병과 기타 호르몬성 및 신경성 혈관장애, 혈관증, 혈관증으로 인한 영양장애등과 같은 말초동맥순환장애",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802671/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:20Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200802671-dcb0fb58",
+   "content_sha256": "dcb0fb588be60aa566d454f16e5649214c39223e79fb74e1d2b9f687f2acb551",
+   "text": "-1일 5 ~ 10mL를 근육주사 또는 정맥주사하거나 2일마다 15mL를 정맥 주사한다. -급성치료시: 1일 25밀리리터를 정맥주사 또는 점적정주한다 -중증치료시: 1일 25-50밀리리터를 정맥주사 또는 점적정주 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802671/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

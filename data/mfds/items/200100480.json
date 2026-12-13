@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100480",
- "history_fetched_at": "2026-09-08T08:34:54Z",
  "revisions": [
   {
    "revision_id": "200100480-c83be754",
    "content_sha256": "c83be7547c59df37015affc973478af3047f3a44c0e4fa51681ac808bcae6ee0",
    "ee_text": "기분이 우울하고 인후(목구멍), 식도부에 이물감이 있고 때로는 숨참, 어지러움, 구역 등을 동반하는 다음 증상 : 불안신경증, 신경성위염, 입덧, 기침, 쉰목소리",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100480/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:54Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100480-37c4ca9a",
+   "content_sha256": "37c4ca9a9d1942597d4e38e83c4fa638ff9ab6c33c684b0fd2eec7fd63727900",
+   "text": "보통 성인 1회 3정을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100480/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

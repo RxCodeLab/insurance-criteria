@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:34Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501547-55c0ab9a",
+   "content_sha256": "55c0ab9ab1f94620607cabcfae999049b9fd110225848e1ab065bb507aabeec6",
+   "text": "다음의 1회 용량을 1일 3회까지로 하고 공복시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다. 만 15세 이상 3포 만 11세 이상 ~ 만 15세 미만 2포 만 7세 이상 ~ 만 11세 미만 3/2포 만 3세 이상 ~ 만 7세 미만 1포(10mL) 만 2세 이상 ~ 만 3세 미만 3/4포 만2세 미만의 영·유아를 대상으로 하는 용법은 인정하지 아니한다. 다만, 꼭 필요할 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501547/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:40Z",
+   "last_observed_at": "2026-12-13T05:27:40Z"
+  }
  ]
 }

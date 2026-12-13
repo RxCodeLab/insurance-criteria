@@ -12,22 +12,26 @@
  "edi_code": "645102662,645102672",
  "atc_code": "B05BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197000026",
- "history_fetched_at": "2026-12-06T13:53:28Z",
  "revisions": [
   {
    "revision_id": "197000026-b970c025",
    "content_sha256": "b970c025db79b32dd3619015cfa9a1c7492b8c7b988cdb7c195632cde2625f2f",
    "ee_text": "○ 순환혈액량 및 조직간액의 감소시 세포외액의 보급ㆍ보정 ○ 대사성 산증의 보정",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000026/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "b970c025db79b32dd3619015cfa9a1c7492b8c7b988cdb7c195632cde2625f2f",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "197000026-510e4620",
+   "content_sha256": "510e46200c6e742feb99be91d71f144e99941bcc87454cf8731468f999851b3c",
+   "text": "보통 성인 1회 500～1,000mL를 점적 정맥주사한다. 투여속도는 시간당 300～500mL(분당 75～120방울)로 한다. 투여량, 투여속도는 연령, 체중, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000026/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

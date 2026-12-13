@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201112189",
- "history_fetched_at": "2026-09-08T08:45:07Z",
  "revisions": [
   {
    "revision_id": "201112189-43dfb2a8",
    "content_sha256": "43dfb2a8703c31c4cd7e11905d577b401928ad162bda2675acc2fa056fa9779a",
    "ee_text": "다음 질환의 보조 치료 : 급ㆍ만성 간질환, 담석 재발의 방지, 전자간증/자간증 관련 간질환",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201112189/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:07Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201112189-bf714706",
+   "content_sha256": "bf71470629fa94b69a5f34ddae4ac358d76dffec4e7c0443dd126cdcf6668688",
+   "text": "성인 : 필수인지질성물질로서 초기용량으로 1회 600mg, 1일 3회 복용한다. 유지용량으로 1회 300mg, 1일 3회 식간에 물이나 음료와 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201112189/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

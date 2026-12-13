@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197800318",
- "history_fetched_at": "2026-12-06T14:49:51Z",
  "revisions": [
   {
    "revision_id": "197800318-5dddd40b",
    "content_sha256": "5dddd40b38bd924355ab03095975c8e924a1996f3b4fb82902310a28cc040948",
    "ee_text": "전신권태, 신경통, 신경쇠약, 식욕감퇴(식욕부진), 손발이 참",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800318/EE",
    "first_observed_at": "2026-08-28T13:23:38Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5dddd40b38bd924355ab03095975c8e924a1996f3b4fb82902310a28cc040948",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "197800318-80f64ce3",
+   "content_sha256": "80f64ce39c19b234fa20e486855ebdf9fd4604d35fcfb0c86bb5710ba90b649f",
+   "text": "(대환) 보통 성인 1회 2환을 1일 3회 식전 또는 식간에 씹어서 복용한다. (소환) 보통 성인 1회 30환을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800318/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

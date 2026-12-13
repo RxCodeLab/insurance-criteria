@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000570",
- "history_fetched_at": "2026-09-08T08:33:35Z",
  "revisions": [
   {
    "revision_id": "200000570-1681c4cf",
    "content_sha256": "1681c4cfa0daf817c00737ea1b0f63d6a0af5071aa3e2dca44878822c03a789f",
    "ee_text": "철 결핍성 빈혈",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000570/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:35Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200000570-4a685757",
+   "content_sha256": "4a685757e6c904ba5560b51f0cbcf284c85dfef87acf6006de237597cdf10d8a",
+   "text": "(캡슐제) 성인 : 철로서 1회 62.5 ㎎, 1일 2회 식간에 복용한다. (액제)(볼그란액, 브러든액, 훼리탑액, 헬비디액, 레디라인액, 레드볼액, 헤모레디액, 헤모잘액, 로제파액에 한함) ○ 성인 : 철로서 1회 62.5 ㎎, 1일 2회 식간에 복용한다. ○ 어린이 : 1회 31.25 ㎎, 1일 2회 식간에 복용하거나, 1회 62.5㎎을 1일 1회 식간에 복용한다. (액제)(산타몬액, 동화훼리닥터액, 사니퍼액, 헤론비타액, 훼리온액, 엑스트라퍼액에 한함) ○ 성인 : 철로서 1회 40 ㎎, 1일 2회 식간에 복용한다. ○ 어린이 : 1회 20 ㎎, 1일 2회 (액제)(훼너프액에 한함) ○ 성인 : 철로서 1회 44.5 ㎎, 1일 2회 식간에 복용한다. ○ 어린이 : 1회 44.5 ㎎, 1일 1회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000570/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

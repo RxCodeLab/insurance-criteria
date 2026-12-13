@@ -7,22 +7,31 @@
  "permit_date": "20071115",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040476]우슬|[M050022]강활|[M040548]창출|[M040790]황기|[M040445]오미자|[M040213]인삼|[M040214]백출|[M040258]산약|[M040030]구기자|[M040205]방풍|[M050533]방기|[M051364]숙지황|[M040070]당귀|[M040523]작약|[M040793]황백|[M040089]두충|[M050609]보골지|[M050719]토사자|[M086023]골쇄보|[M083081]귀판",
+ "main_item_ingr": "[M040030]구기자|[M040476]우슬|[M050022]강활|[M040548]창출|[M040790]황기|[M040445]오미자|[M040213]인삼|[M040214]백출|[M040258]산약|[M040205]방풍|[M050533]방기|[M051364]숙지황|[M040070]당귀|[M040523]작약|[M040793]황백|[M040089]두충|[M050609]보골지|[M050719]토사자|[M086023]골쇄보|[M083081]귀판",
  "main_item_ingr_eng": "Achyranthes Root/Angelica Gigas Root/Astragalus Root/Atractylodes Rhizome/Atractylodes Rhizome White/Cuscutae Semen/Dioscorea Rhizome/Drynaria Rhizome/Eucommiae Cortex/Ginseng/Lycium Fruit/Ostericum Root/Peony Root/Phellodendron Bark/Prepared Rehmannia Root/Psoraleae Semen/Saposhnikovia Root/Schisandra Fruit/Sinomenium Stem/Testudinis Chinemis Plastrum et Carapax",
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200712467",
- "history_fetched_at": "2026-08-28T13:24:15Z",
  "revisions": [
   {
    "revision_id": "200712467-1bd8dc67",
    "content_sha256": "1bd8dc674192a5a163eb3a5c921af057821afbb886d6bde05047f4ba34d3a653",
    "ee_text": "신경통, 관절통, 근육통",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712467/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200712467-fbc12e85",
+   "content_sha256": "fbc12e85aa9d2885cb83ed49a0cb6da603dd42593aaf30913b5a288070c5ebf2",
+   "text": "보통 성인 1회 1포(1환)(1회 용량)를 1일 2회(아침·저녁) 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712467/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

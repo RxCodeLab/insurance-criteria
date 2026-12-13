@@ -12,17 +12,15 @@
  "edi_code": "670301320",
  "atc_code": "R03CC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700443",
- "history_fetched_at": "2026-12-07T18:58:42Z",
  "revisions": [
   {
    "revision_id": "198700443-820fd011",
    "content_sha256": "820fd01169e9f0886f4fe22708531b5fdf0bf1a2f50b90fca3f996053461135e",
    "ee_text": "다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700443/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:22Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2020-11-30"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   },
   {
    "revision_id": "198700443-d67d66ba",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:27:22Z"
   }
  ],
- "history_revision": [
-  "820fd01169e9f0886f4fe22708531b5fdf0bf1a2f50b90fca3f996053461135e",
-  "19"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198700443-11ae1e33",
+   "content_sha256": "11ae1e334967f65391c2efbb78e1e06d4090d134b60e0cb269e0419f495adc69",
+   "text": "성인 : 페노테롤브롬화수소산염으로서 1회 2.5 mg을 1일 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700443/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

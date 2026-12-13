@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:08:56Z",
    "last_observed_at": "2026-08-27T13:08:56Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904198-9ab51107",
+   "content_sha256": "9ab51107c34df2f81d278241315894e159ff4e0c3992082b3d6ed147614bb105",
+   "text": "1. 천식, 두드러기, 습진•피부염, 피부가려움, 가려움발진(痒疹), 가려움을 동반한 보통건선 성인 : 에피나스틴염산염으로서 1일 1회 20 mg을 경구 투여한다. 증상에 따라 적절히 증감한다. 2. 알레르기비염 성인 : 이 약으로서 1일 1회 10～20 mg을 경구 투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904198/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
+  }
  ]
 }

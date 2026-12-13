@@ -13,6 +13,11 @@
  "atc_code": "J01FA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900095",
  "history_fetched_at": "2026-12-06T14:51:50Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "153ad1c08b1b8f0647da189c6f5463e980e116307a9e3d76de8be932243c71b5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900095/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197900095-153ad1c0",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "153ad1c08b1b8f0647da189c6f5463e980e116307a9e3d76de8be932243c71b5",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900095/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "197900095-73426d62",
+   "content_sha256": "73426d629b8fa08009f60e4cfc28dafc0874030d7f48a44e1a6badcc9e05506a",
+   "text": "(정제) 성인 : 록시스로마이신으로서 1회 150㎎(역가)을 1일 2회 아침, 저녁식전에 경구투여한다. 폐렴의 경우 1일 1회 300mg(역가)을 아침 식전에 투여한다. 연령, 증상에 따라 적절히 증감한다. (소아용 정제)(과립제)(현탁제) 소아 : 임상실험에서 사용한 평균투여용량은 1일 체중 Kg당 6mg(역가)이다. 이 약은 1일 체중 Kg당 5～8mg(역가)을 2회 분할 경구투여하며, 체중에 따른 용량은 다음과 같다. - 보통 체중 6～11Kg의 소아인 경우 : 1회 25mg(역가)씩 1일 2회 식전 복용(소아용 정제, 과립제에 한함.), 1회 2.5mL씩 1일 2회 식전 복용(현탁제에 한함.) - 체중 12～23Kg의 소아인 경우 : 1회 50mg(역가)씩 1일 2회 식전 복용(소아용 정제, 과립제에 한함.), 1회 5mL씩 1일 2회 식전 복용(현탁제에 한함.) - 체중 24～40Kg의 소아인 경우 : 1회 100mg(역가)씩 1일 2회 식전 복용(소아용 정제, 과립제에 한함.), 1회 10mL씩 1일 2회 식전 복용(현탁제에 한함.)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900095/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

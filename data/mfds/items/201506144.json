@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201506144",
- "history_fetched_at": "2026-08-27T13:25:35Z",
  "revisions": [
   {
    "revision_id": "201506144-a2191839",
    "content_sha256": "a21918394f3531f00217a7ce89037b2c6087a6089d369e0b2f1d78ae6fe2ae03",
    "ee_text": "금연의 보조요법제",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506144/EE",
    "first_observed_at": "2026-08-27T13:25:35Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:04Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201506144-bfba654a",
+   "content_sha256": "bfba654aff80809acc822f59883c39cce57d3420908874b31d7cdd778c21f860",
+   "text": "성인 : 본 제품을 투약할 때에는 완전히 금연하여야 하며, 다른 니코틴 제제와 병용(함께사용)하여서는 안된다. 매일 아침에 일어나자마자 패취 1매를 부착하고 취침 시에 떼어낸다. 깨끗하게 씻은 손으로 패취의 박리지 한쪽을 떼어내고 털이 없는 피부의 건조하고 손상되지 않은 부위 (엉덩이, 상완, 가슴 등)에 부착하고 나머지 박리지를 떼어내어 완전히 부착한다. 이때 패취의 접착면이 손에 직접 닿지 않도록 주의한다. 손바닥 또는 손가락으로 꾹 눌러부착하고 가장자리를 손가락으로 문질러 잘 붙도록 한다. 매일 부착부위를 바꾸어 준다. 본 제품의 투여량 및 투여기간은 환자의 니코틴 의존성에 근거하여 결정한다. 하루 20개비 이상을 피우는 흡연자에게는 25mg/16hours 패취로 치료를 개시하여 8주간 사용 한다. 그 이후에 니코틴 양을 점진적으로 감소시켜 15mg/16hour 패취를 2주간 투여하고 10mg/16hours 패취를 마지막 2주간 사용한다. 하루 20개비 미만을 피우는 흡연자에게는 15mg/16hours 패취로 치료를 개시하여 약 8주간 사용한다. 그 이후에는 용량을 줄인 10mg/16hours 패취를 4주간 사용한다. 일반적으로 총 사용기간이 6개월을 초과하여 사용하지 않도록 한다. [사용기간] 하루 20개비 이상 흡연자 하루 20개비 미만 흡연자 순서 용량 사용기간 순서 용량 사용기간 단계1 25mg/16hours 패취 처음 8주 - - - 단계2 15mg/16hours 패취 이후 2주 단계2 15mg/16hours 패취 처음 8주 단계3 10mg/16hours 패취 마지막 2주 단계3 10mg/16hours 패취 마지막 4주",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506144/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:04Z",
+   "last_observed_at": "2026-12-13T05:26:04Z"
   }
  ]
 }

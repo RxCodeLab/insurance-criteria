@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402821",
- "history_fetched_at": "2026-09-08T09:03:30Z",
  "revisions": [
   {
    "revision_id": "202402821-093890d6",
    "content_sha256": "093890d620e74b32235228aa526ba350c2940c54f7871a581239e310663727a0",
    "ee_text": "19세 이상 65세 이하의 성인에 있어서 눈썹주름근(corrugator muscle) 그리고/또는 눈살근(procerus muscle) 활동과 관련된 중등증 내지 중증의 심한 미간 주름의 일시적 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402821/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:30Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-11-28"
+   "last_observed_at": "2026-12-13T05:27:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402821-074f35d6",
+   "content_sha256": "074f35d6f127aca3b59b180bc6cdf71e290560b3db6db06ae9006c830a5082ee",
+   "text": "0.9% 무보존제 멸균 식염수로 200U/5.0 mL (4U/0.1 mL)가 되도록 희석한다. 30 게이지 주사바늘을 사용하여 각 눈썹주름근(Corrugator muscle)의 두 곳과 눈살근(Procerus muscle) 의 한 곳 총 5개 부위에 0.1 mL씩 주사하여 총 20U을 주사한다. (아래 그림 참고) A. 눈썹주름근의 중앙(Middle of corrugator supercilii muscle) B. 안쪽 눈썹주름근(Medial corrugator supercilii muscle) C. 눈살근(Procerus muscle) 눈꺼풀처짐의 합병증을 줄이기 위해 특히 큰 눈썹 억제근을 가진 환자에서는 위눈꺼풀올림근(Levator palpebrae superioris) 근처의 주사는 피한다. 안쪽 눈썹주름근과 눈썹중앙에 주사할 때는 눈주변 상연으로 부터 최소 1cm 떨어진 곳에 주사하여야 한다. 이 약 투여 시 혈관에 투여하지 않도록 주의하여야 하며, 눈주변 가장자리 밑의 삼출을 막기 위해서 주사 전 엄지 또는 검지를 눈주변 가장자리 아래에 단단하게 놓는다. 주사하는 동안 바늘은 위쪽 중간을 향해야 하며, 주입 용량을 정확하게 해야 한다. 눈썹주름근(Corrugator muscle)과 눈둘레근(Orbicularis oculi muscle)이 이마 중간을 움직이며 미간얼굴주름을 만든다. 눈살근(Procerus muscle)과 눈썹내림근육(Depressor supercilii muscle)이 이마를 아래로 당긴다. 이러한 근육들에 의해 찡그림 또는 미간 주름이 생성된다. 근육의 위치, 크기, 사용은 개개인별로 다양하므로 유효한 용량은 주입된 표면 근육을 작동시키는 환자 능력에 대한 전체 관찰에 의해 결정된다. 미간주름에 대한 이 약의 안전성 및 유효성은 단회투여 후 16주 동안 평가되었다. 잦은 빈도의 이 약의 투여에 대한 안전성 및 유효성은 임상적으로 평가되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402821/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:37Z",
+   "last_observed_at": "2026-12-13T05:27:37Z"
   }
  ]
 }

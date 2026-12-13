@@ -12,22 +12,26 @@
  "edi_code": "644901581",
  "atc_code": "A02BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197800055",
- "history_fetched_at": "2026-12-06T14:49:14Z",
  "revisions": [
   {
    "revision_id": "197800055-22e478ae",
    "content_sha256": "22e478ae61aec51277ae1c3266b4fdc08bd8c0f82c0506c8a58b5991179062cc",
    "ee_text": "졸링거-엘리슨증후군, 상부소화관출혈(소화성궤양, 급성스트레스궤양, 출혈성위염에 의한)",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800055/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:28Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "22e478ae61aec51277ae1c3266b4fdc08bd8c0f82c0506c8a58b5991179062cc",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "197800055-dd5f2b7d",
+   "content_sha256": "dd5f2b7d98b40c004860e3799a0b5fd77702762a40a5ff900fcb04a3688bb57e",
+   "text": "1. 성인 1) 정맥주사 시메티딘으로서 1회 200 mg을 4 〜 6시간마다 정맥주사한다. 1일 2 g을 초과하지 않는다. 2) 점적 정맥주사 이 약으로서 1회 200 mg을 4 〜 6시간마다 2시간동안 점적 정맥주사한다. 최대주입속도는 시간당 150 mg 또는 2 mg/체중 kg/hr을 초과하지 않는다. 계속적으로 정맥주입할 경우 평균주입속도는 24시간동안 매시간당 75 mg을 초과하지 않는 것이 좋으며 1일 최대 주입량은 2 g을 초과하지 않는다. 2. 소아 : 1일 체중 kg당 20 〜 40 mg을 분할 정맥주사한다. 연령, 증상에 따라 적절히 증감한다. * 에취투믹스주(염산시메티딘)(제이더블유중외제약) 성인 : 시메티딘으로서 1회 300 mg을 6 〜 8시간마다 15 〜 20분 동안 점적 정맥주사한다. 필요에 의해 용량을 증가할 때에는 매회 300 mg을 여러 번 반복 투여하는데 1일 2,400 mg을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800055/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103228",
- "history_fetched_at": "2026-08-28T13:25:24Z",
  "revisions": [
   {
    "revision_id": "202103228-87ba5f7b",
    "content_sha256": "87ba5f7bde8266c4f370aeda364705899070ea1d58b7d4cc52232d31ccd52fb6",
    "ee_text": "다음 경우의 비타민 B 1 , B 6 의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103228/EE",
    "first_observed_at": "2026-08-28T13:25:24Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-04-21",
+   "last_observed_at": "2026-12-13T05:27:10Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103228-f10e3d30",
+   "content_sha256": "f10e3d301831153f7165ddec8af9ef7721e95a1b7db2ba46229b3e29b4ab45ba",
+   "text": "၀ 만 8세 이상 : 1회 20 mL ၀ 만 24개월 이상 ~ 만 8세 미만 : 1회 10 mL ၀ 만 12개월 이상 ~ 만 24개월 미만 : 1회 5 mL ၀ 만 3개월 이상 ~ 만 12개월 미만 : 1회 3 mL 1일 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103228/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:10Z",
+   "last_observed_at": "2026-12-13T05:27:10Z"
   }
  ]
 }

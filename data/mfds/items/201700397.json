@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201700397",
- "history_fetched_at": "2026-09-08T08:51:28Z",
  "revisions": [
   {
    "revision_id": "201700397-0562ef4c",
    "content_sha256": "0562ef4cb207730189d5198eac864eeaf07680fd329d39d5851ca2b32a598bab",
    "ee_text": "여드름 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700397/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:28Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201700397-38ca7119",
+   "content_sha256": "38ca711945e3b47eac67fbabd2585c8660ea44efe0ab19c47f9c30b90506229f",
+   "text": "1일 2회 아침, 저녁으로 환부에 얇게 펴 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700397/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

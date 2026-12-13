@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201108895",
- "history_fetched_at": "2026-08-28T13:24:26Z",
  "revisions": [
   {
    "revision_id": "201108895-b4307436",
    "content_sha256": "b4307436ea9e9a968a69cf7f3bc30618ad26e8b778cb9b2dba016117c138ae40",
    "ee_text": "다음 경우의 비타민 A, D, E, B1, B2, B6, C의 보급 : 육체피로, 임신 ㆍ 수유기, 병중 ㆍ 병후의 체력저하시, 발육기, 노년기 • 눈의 건조감의 완화 • 야맹증(밤에 잘 못보는 증상) • 뼈, 이의 발육불량 • 구루병의 예방",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201108895/EE",
    "first_observed_at": "2026-08-28T13:24:26Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2021-11-17",
+   "last_observed_at": "2026-12-13T05:25:42Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:26Z",
    "last_observed_at": "2026-08-28T13:24:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201108895-458b307c",
+   "content_sha256": "458b307ce150cfa5ba479f26fedb7c226b8848c727f11711c32bf1344a5cf274",
+   "text": "만 12세 이상 및 성인 : 1회 2정, 1일 3회 만 36개월 이상 ∼ 만 12세 미만 : 1회 1정, 1일 3회 식후 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201108895/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

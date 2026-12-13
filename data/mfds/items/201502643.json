@@ -12,17 +12,26 @@
  "edi_code": "050800241,050800381",
  "atc_code": "J06BB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502643",
- "history_fetched_at": "2026-09-08T08:48:57Z",
  "revisions": [
   {
    "revision_id": "201502643-b0af0d9e",
    "content_sha256": "b0af0d9e458bd5c068e57d3f565ef87738802d5f5dfa8958c12984ba620c5b61",
    "ee_text": "간이식환자에서 B형 간염의 재발 방지",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502643/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:57Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502643-19350040",
+   "content_sha256": "19350040cc5eaea5792cafa9047fb96aae61ff92c30bae4ca5a87f85d69d4848",
+   "text": "다음의 투여 용량대로 10,000 IU를 5% 포도당 주사액 150ml에 희석하여 점적 정맥주사 한다. HBV-DNA(-), HBeAg(-) HBV-DNA(+)또는 HBeAg(+) 수술 중 10,000 IU 1회 투여 20,000IU 1회 투여 수술 후 1주일까지 10,000 IU/day 수술 후 1개월까지 10,000 IU/week 수술 후 1개월 이후 10,000 IU/4weeks 다만, 1년 이상 장기간 이 약을 투여하는 경우에는 이 약의 사용경험이 있는 의사의 감독 하에 anti-HBs의 농도를 유지하며 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502643/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:01Z",
+   "last_observed_at": "2026-12-13T05:26:01Z"
   }
  ]
 }

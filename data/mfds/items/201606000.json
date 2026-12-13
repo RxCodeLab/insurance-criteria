@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L01XX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201606000",
- "history_fetched_at": "2026-09-08T08:51:15Z",
  "revisions": [
   {
    "revision_id": "201606000-dfd98902",
    "content_sha256": "dfd98902114c981b01d56c772380a51f8fae078974220a6be3425abc28455df4",
    "ee_text": "1. 흑색종, 재발성, 전이성 또는 수술이 불가능한 난소암 2. 방사선요법과 병용하여 입술을 제외한 두경부의 1차 편평세포암종(표피유사암종)에 대한 국소치료 3. 내성이 있는 만성골수성백혈병",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606000/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:15Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606000-219da3be",
+   "content_sha256": "219da3be3d45d1d43b2122c320472eb9ce03351bcb4c4504da93cfee72904d3d",
+   "text": "환자의 실제체중 또는 표준체중 중 적은 쪽에 근거하여 투여량을 결정한다. 이 약을 다른 골수억제제와 병용투여하는 경우 용량조절이 필요할 수 있다. 1. 고형종양 1) 간헐요법 : 히드록시우레아로서 체중 kg당 80mg을 1일 1회, 3일 간격으로 경구투여한다. 2) 지속요법 : 이 약으로서 체중 kg당 20~30mg을 1일 1회, 매일 경구투여한다. (일반적으로 지속요법보다는 간헐요법의 경우가 중증 이상반응의 발현 가능성이 적음) 3) 방사선치료와의 병용요법(두경부암종) 이 약으로서 체중 kg당 80mg을 1일 1회, 3일 간격으로 경구투여한다. 방사선치료 개시 최소 7일전에 이 약의 투여를 시작해야 하며, 환자를 지속적으로 관찰하여 이상증세 또는 중증 이상반응이 나타나지 않는 한 방사선치료 기간 및 방사선치료 후에도 계속 투여한다. 일반적으로 병용 시 방사선조사량을 조정할 필요는 없다. 2. 내성이 있는 만성골수성백혈병 간헐요법에 의한 투여방법이 확립되기 전까지는 지속요법(이 약으로서 체중 kg당 20~30mg을 1일 1회, 매일 경구투여)이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606000/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:14Z",
+   "last_observed_at": "2026-12-13T05:26:14Z"
   }
  ]
 }

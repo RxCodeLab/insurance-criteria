@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01BA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199504344",
- "history_fetched_at": "2026-09-08T08:29:58Z",
  "revisions": [
   {
    "revision_id": "199504344-de9ffd45",
    "content_sha256": "de9ffd45f03f887d018910dd8f26fb42067df9578feb39d77ce7be4bfe2ef406",
    "ee_text": "안검 및 안구의 결막, 각막 및 안구 전방의 스테로이드 감수성의 염증성 질환.",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504344/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:58Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199504344-aca53203",
+   "content_sha256": "aca532034eb33e4725025313ac095d0577ed45d91812c488888c56f4ad0a846d",
+   "text": "1회 1-2방울 1일 4회 점안한다. 처음 24-48시간 동안은 2시간마다 2방울 증량 투여할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504344/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

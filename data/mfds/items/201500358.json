@@ -12,17 +12,26 @@
  "edi_code": "645702731",
  "atc_code": "J05AX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500358",
- "history_fetched_at": "2026-09-08T08:48:22Z",
  "revisions": [
   {
    "revision_id": "201500358-f3e3cda6",
    "content_sha256": "f3e3cda6174637c274bb85766020f2424734e84ebf8728228537f8f874fb72f0",
    "ee_text": "(정제)(시럽제) 다음의 바이러스 감염증 : 단순포진, 대상포진, 수두, 면역저하 환자에서의 홍역, 아급성경화범뇌염(SSPE)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500358/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:22Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500358-2db3014c",
+   "content_sha256": "2db3014cf63ce7ff59508a1b86f1bc5ae9a80b6fc67046c998abd61bf614669b",
+   "text": "1. 성인 이노시플렉스로서 1일 3~4 g(이 약으로서 60~80 mL)을 1회 500 mg~1g(10~20mL)씩 4~6시간마다 분할 경구투여한다. 2. 소아 : 1일 체중 kg당 50~100 mg을 1일 6회 분할 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500358/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

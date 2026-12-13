@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03AE10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710572",
- "history_fetched_at": "2026-08-28T13:24:14Z",
  "revisions": [
   {
    "revision_id": "200710572-635e8644",
    "content_sha256": "635e86441a3fdb1ce15e3b5b962a070a4fbd70032cb6f7eac73254379900a765",
    "ee_text": "철 결핍성 빈혈의 예방 및 치료",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710572/EE",
    "first_observed_at": "2026-08-28T13:24:14Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710572-9b132cd2",
+   "content_sha256": "9b132cd2628809884562e5a948ace9843180d38c5b27fd504bbbb3ab6d39407a",
+   "text": "성인 및 12세 이상의 어린이 : 1회 1캡슐, 1일 1회 식후 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710572/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

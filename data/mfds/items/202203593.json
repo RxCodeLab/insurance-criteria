@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203593",
- "history_fetched_at": "2026-09-08T09:01:33Z",
  "revisions": [
   {
    "revision_id": "202203593-969d8d57",
    "content_sha256": "969d8d5731ef97653cf753a54c46e9a900d7140f42e4b5cfa5a25976ce6d0be6",
    "ee_text": "50세 이상의 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스들에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203593/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:33Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2026-09-03"
+   "last_observed_at": "2026-12-13T05:27:23Z"
   },
   {
    "revision_id": "202203593-67f236eb",
@@ -33,6 +31,17 @@
    "official_revision_date": "2022-09-19",
    "first_observed_at": "2026-09-08T09:01:33Z",
    "last_observed_at": "2026-09-08T09:01:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203593-5eadfc9e",
+   "content_sha256": "5eadfc9e12fae4b992830417e34e0f1ee0ef7268b899d5207f09f7d66966c994",
+   "text": "1. 투여일정 및 용량 1회 0.5 mL을 근육 주사하고, 같은 용량으로 매년 1회 접종한다. 2. 투여방법 - 프리필드시린지에 부착된 주사기로 상완삼각근에 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203593/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

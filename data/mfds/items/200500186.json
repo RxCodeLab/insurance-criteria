@@ -12,16 +12,14 @@
  "edi_code": "645902620",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500186",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200500186-e150860a",
    "content_sha256": "e150860a0f3ba0ca6f40a006ef1b969e145850a70a71c28694d0ffa14642f952",
    "ee_text": "1) 칼슘 결핍 및 기타 칼슘의 보급 2) 다음 경우의 비타민 D의 보급: 임신·수유기, 발육기, 노년기 3) 이 약에 함유된 비타민 D(콜레칼시페롤)의 효능·효과는 다음과 같다.: 뼈, 이의 발육불량, 구루병의 예방",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500186/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2021-09-17",
+   "last_observed_at": "2026-12-13T05:25:22Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:07Z",
    "last_observed_at": "2026-08-28T13:24:07Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500186-a035db95",
+   "content_sha256": "a035db958f948bcccb4e843b4a3860f8873bb9b992a25050028e3c44a97cd257",
+   "text": "성인 및 12세 이상 소아 : 1일 1회 1 - 2정 3-12세 : 1일 1회 1정 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500186/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

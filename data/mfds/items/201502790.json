@@ -12,16 +12,14 @@
  "edi_code": "644913980",
  "atc_code": "A10BH",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502790",
- "history_fetched_at": "2026-08-28T13:24:43Z",
  "revisions": [
   {
    "revision_id": "201502790-a2084396",
    "content_sha256": "a20843968da7d724d8fddbd950dc1cc211dd35ace7a968e9a68c4fceeb4b9277",
    "ee_text": "이 약은 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다. - 단독 요법 - 병용 요법",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502790/EE",
    "first_observed_at": "2026-08-28T13:24:43Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2021-02-09",
+   "last_observed_at": "2026-12-13T05:26:01Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:43Z",
    "last_observed_at": "2026-08-28T13:24:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502790-637340d1",
+   "content_sha256": "637340d11b7f42d0145d2274fc9d9eb2d71286134f314988f9432052f19cdb9b",
+   "text": "이 약은 단독요법 또는 병용요법 시 1일 2회 아침저녁으로 100mg을 투여한다. 이 약은 식사와 관계없이 투여할 수 있다. 신장애 환자 - 경증에서 증등증의 신장애 환자(크레아티닌 청소율 ≥30mL/min) : 용량 조절이 필요하지 않다. - 중증의 신장애 환자(크레아티닌 청소율 <30mL/min) 또는 말기 신장애(ESRD) 환자 : 1일 1회 100mg 투여가 권장된다. 말기신장애환자는 혈액투석 시점과 관계없이 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502790/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:01Z",
+   "last_observed_at": "2026-12-13T05:26:01Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "643505450",
  "atc_code": "R06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201001424",
- "history_fetched_at": "2026-09-08T08:43:49Z",
  "revisions": [
   {
    "revision_id": "201001424-66730527",
    "content_sha256": "667305272f8524103531233df0abe3c8f05e363b1c0d2f6be70eedc1b7af7732",
    "ee_text": "다년성 알레르기성 비염, 만성 두드러기, 피부질환에 수반된 소양증(습진, 피부염, 피부소양증, 양진)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201001424/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:49Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201001424-d7ab8736",
+   "content_sha256": "d7ab87367ad40122b32bc20760717ff71784eb37dab6fa3084c71705f528f679",
+   "text": "통상, 성인에게 1회 1정(이 약은 칼슘염이며 베포타스틴으로서 7.11mg을 포함한다)을 1일 2회 경구투여한다. 이 약은 구강 내에서 타액으로 신속하게 붕해되나 구강 점막 흡수에 의한 효과 발현을 기대하는 약은 아니기 때문에 혀 위에 놓고 녹여서 물과 함께 복용하거나 물 없이 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201001424/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
   }
  ]
 }

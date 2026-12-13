@@ -12,17 +12,26 @@
  "edi_code": "646601660",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108432",
- "history_fetched_at": "2026-09-08T08:35:45Z",
  "revisions": [
   {
    "revision_id": "200108432-6a274372",
    "content_sha256": "6a27437217cf3a916d8f6ef0de0f65a56a51034017916514810820dbea946feb",
    "ee_text": "인공신장기의 투석액 통로에서 유기침전물, 지방, 단백질 제거",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108432/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:45Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200108432-bda62ebe",
+   "content_sha256": "bda62ebea137eacbea2d351b5366e4f9b1eeb5404089b07ada566fee1b44dbca",
+   "text": "이 제품을 인공신장기의 홀더에 부착시키면 자동적으로 카트리지 안으로 물이 흐른다. 카트리지 안의 분말이 용해·희석되어 인공신장기의 투석액 통로를 흐른다. 이때, 희석비율은 인공신장기에서 자동적으로 결정된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108432/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:15Z",
    "last_observed_at": "2026-08-28T13:24:15Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711837-355fae80",
+   "content_sha256": "355fae80b4d26c6b32c12b7e84a2b38db6d07b7515ad3dc122593d75570e0333",
+   "text": "통상 개시용량은 염산메트포르민/글리벤클라미드 500/2.5mg 1일 1정, 염산메트포르민과 글리벤클라미드 병용투여 환자에서는 1일 2정을 식사와 함께 투여한다. 환자의 혈당치에 따라 1-2 주 간격으로 1정씩 증량하며, 최대용량은 염산메트포르민/글리벤클라미드 500/5mg으로서 1일 4정까지 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711837/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
  ]
 }

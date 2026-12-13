@@ -13,6 +13,11 @@
  "atc_code": "C07AB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198600879",
  "history_fetched_at": "2026-12-07T18:52:24Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fc09aeca6baca9dbb0b3934ebb4d4aad9aec7d7daae77310d1d7d48c21c077d7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600879/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198600879-fc09aeca",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "fc09aeca6baca9dbb0b3934ebb4d4aad9aec7d7daae77310d1d7d48c21c077d7",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600879/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198600879-fd8e6f46",
+   "content_sha256": "fd8e6f46362e30447b7544234a25b21b99047f1cf544b61c857088abf7ed172a",
+   "text": "1. 고혈압 : 성인 초회량은 아테놀올으로서 1일 1회 50㎎ 단독 또는 이뇨제(치아짓계)와 병용 경구투여하고 1-2주내에 효과가 발현되지 않을 경우 1일 1회 100㎎으로 증량 투여한다. 1일 100㎎ 이상 초과하지 않는다. 2. 협심증 : 이 약으로서 1일 100㎎을 1-2회 분할 투여하고 1일 100㎎ 이상 초과하지 않는다. 3. 신장애 환자 크레아티닌청소율(㎖/분/1.73㎡) 용 량 15-35 1일 50㎎ <15 1일 25㎎ 또는 2일에 50㎎ 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600879/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,34 @@
  "edi_code": "672000101",
  "atc_code": "A16A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106133",
- "history_fetched_at": "2026-09-08T09:00:29Z",
  "revisions": [
   {
    "revision_id": "202106133-fc9b76fc",
    "content_sha256": "fc9b76fc6d00a368613387a66e0bc2a4b9fe65b4ced87089ffb8f3abecfd30b3",
    "ee_text": "크론병으로 인한 누공 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106133/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:29Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-24"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106133-45ea46db",
+   "content_sha256": "45ea46db351cbbaef74f33b926ef2e63534fd0302163623487ce72a77340b53e",
+   "text": "누공관의 직경과 길이를 측정하여 누공관의 표면적을 기준으로 1cm2당 큐피스템주 약 1x107 cells를 투여한다. 누공의 직경 누공길이(cm) 당 투여 용량 1 cm 이하 1 mL/3 x 107 cells 1 cm 초과 ~ 2 cm 이하 2 mL/6 x 107 cells 투여방법은 다음과 같다. 마취상태에서 큐피스템주를 투여하기 전에 누공관에 있는 농양 및 육아조직(granulation tissue) 등을 먼저 깨끗하게 제거하고 내공을 봉합한다. 큐피스템주를 24G 주사바늘을 사용하여 내공주변과 누공관 점막하에 표면적당 투여량이 균등하도록 투여하고, 피브린글루로 누공관을 채워 막아준다. 단, 누공관의 형태가 불규칙하거나 주사하기 어려운 경우에는 큐피스템주의 일부를 피브린글루와 혼합하여 누공관을 채워 막아준다. 혼합시 큐피스템은 전체혼합 용량의 30% 이하로 한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106133/UD",
+   "official_revision_date": "20210824"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:38:29Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "45ea46db351cbbaef74f33b926ef2e63534fd0302163623487ce72a77340b53e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106133/UD"
  ]
 }

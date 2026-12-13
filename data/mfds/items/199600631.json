@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05AB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600631",
- "history_fetched_at": "2026-09-08T08:30:07Z",
  "revisions": [
   {
    "revision_id": "199600631-2e357a03",
    "content_sha256": "2e357a0313c9fd713338387cbea8e332f424d5b540cb922c9d46eea62116afff",
    "ee_text": "정신분열병, 수술전·후의 구토, 메니에르증후군에 의한 어지러움, 이명",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600631/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:07Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199600631-670f8630",
+   "content_sha256": "670f8630acfa8e097659749d6e4a8cf67cfda7b38695e5125df4e28c330855f2",
+   "text": "○ 성인 : 페르페나진으로서 1회 2～5 mg을 근육 주사한다. 연령, 증상에 따라 적절히 증감한다. ○ 고령자 : 고령자에게 권고 성인 용량의 1/4 또는 1/2을 주의하여 투여한다. ○ 소아 : 14세 이하의 소아에게 투여해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600631/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

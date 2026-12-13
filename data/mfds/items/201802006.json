@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201802006",
- "history_fetched_at": "2026-09-08T08:53:07Z",
  "revisions": [
   {
    "revision_id": "201802006-d10c2d1b",
    "content_sha256": "d10c2d1bdad9b642990cf1c72ae4ff1cecd2b65acefdb68ef548e481c031d905",
    "ee_text": "베임, 창상, 화상에 의한 감염증 예방 및 통증완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802006/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:07Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-05-11"
+   "last_observed_at": "2026-12-13T05:26:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201802006-224868bc",
+   "content_sha256": "224868bc996e0259a5f11e6837bc2cb80d02d6e339c14734f2314f6222c80502",
+   "text": "2세 이상 : 1일 1 ∼ 3회 질환부위에 적당량을 바른다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802006/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

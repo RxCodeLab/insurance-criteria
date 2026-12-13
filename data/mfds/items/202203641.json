@@ -12,17 +12,26 @@
  "edi_code": "666300411",
  "atc_code": "L01FX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203641",
- "history_fetched_at": "2026-09-08T09:01:34Z",
  "revisions": [
   {
    "revision_id": "202203641-a6318e07",
    "content_sha256": "a6318e07b7ce62539878a45da7e1afbe17cd07ba0c05d4eada7bdf7d04faecd8",
    "ee_text": "이전에 한 가지 이상의 전신요법을 받은 경험이 있는 균상식육종 또는 시자리증후군 성인 환자의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203641/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:34Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-09-22"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203641-9dbf3366",
+   "content_sha256": "9dbf3366eaee16c83c86d9920511ac7b1e3963a6836afa3751d81b9d55f49ff4",
+   "text": "1mg/kg으로 최소 60분 동안 정맥주사로 투여한다. 첫 주기(28일)에는 매 주에(1, 8, 15 및 22일) 투여하며, 이후 주기에는 질병의 진행 또는 허용할 수 없는 독성이 나타나기 전까지 각 28일 주기의 2주 마다(1, 15일) 투여한다. 이 약은 예정일로부터 2일 이내에 투여해야 한다. 이 약의 투여가 2일 이상 늦어진 경우, 가능한 한 빨리 다음 용량을 투여해야 하며, 이후 새로운 투여일을 기준으로 투약 일정을 다시 계산해야 한다. 이 약을 처음 투여하는 경우, 해열제 및 항히스타민제의 사전 투약이 권장된다. 주입 관련 반응이 발생하는 경우, 이 약을 다음 투여할 때도 사전 투약을 실시한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203641/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

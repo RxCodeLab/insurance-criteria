@@ -7,22 +7,31 @@
  "permit_date": "20190122",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040435]염화암모늄|[M223211]클로르페니라민말레산염|[M204422]dl-메틸에페드린염산염|[M222957]덱스트로메토르판브롬화수소산염수화물",
+ "main_item_ingr": "[M222957]덱스트로메토르판브롬화수소산염수화물|[M204422]dl-메틸에페드린염산염|[M223211]클로르페니라민말레산염|[M040435]염화암모늄",
  "main_item_ingr_eng": "Ammonium Chloride/Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Dextromethorphan Hydrobromide Hydrate",
  "edi_code": "",
  "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900312",
- "history_fetched_at": "2026-08-28T13:25:03Z",
  "revisions": [
   {
    "revision_id": "201900312-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900312/EE",
    "first_observed_at": "2026-08-28T13:25:03Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-01-22",
+   "last_observed_at": "2026-12-13T05:26:30Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900312-c71ad238",
+   "content_sha256": "c71ad2386f4f430004409a98a584235b0f96aaa2c4c153b8568f48b130e7b820",
+   "text": "- 성인 : 1회 20 mL - 소아 : 1회 11세 이상 ~ 15세 미만 13 mL 8세 이상 ~ 11세 미만 10 mL 5세 이상 ~ 8세 미만 7 mL 3세 이상 ~ 5세 미만 5 mL 2세 이상 ~ 3세 미만 4 mL 만 2세 미만 : 의사의 진료를 받는다. - 1일 3 ~ 4회 식후 및 취침 시에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900312/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:30Z",
+   "last_observed_at": "2026-12-13T05:26:30Z"
   }
  ]
 }

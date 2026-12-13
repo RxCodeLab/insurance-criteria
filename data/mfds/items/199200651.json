@@ -13,6 +13,11 @@
  "atc_code": "H02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199200651",
  "history_fetched_at": "2026-12-11T08:31:45Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5b23df003382d8e34cf94c582c4e28f2a8d89e106ec76a7f7d1a13aed54752cf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199200651/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199200651-5b23df00",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:28:22Z"
   }
  ],
- "history_revision": [
-  "5b23df003382d8e34cf94c582c4e28f2a8d89e106ec76a7f7d1a13aed54752cf",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199200651/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199200651-0d4184de",
+   "content_sha256": "0d4184de83970af56bc89b8014cd3b76f908241e767bdc73e2967b9a64dbdbf7",
+   "text": "(주사제) 질환의 종류, 증상, 개인차, 병용하는 다른 요법 등을 감안하여 각 환자에 따라 검토를 요한다. 보통 성인에 대하여 1. 정맥, 근육주사 : 베타메타손으로서 1회 2 ～ 8 mg을 증상에 따라 3 ～ 6시간마다 동량 주사한다. 2. 점적 정맥주사 : 베타메타손으로서 1회 2 ～ 10 mg 1일 1 ～ 2회 생리식염 주사액 또는 포도당 주사액과 함께 주사한다. 3. 관절강내 주사 : 베타메타손으로서 0.1 ～ 4 mg을 관절의 대소에 따라 투여를 결정한다. 4. 연조직내 주사 : 베타메타손으로서 0.4 ～ 5 mg을 연조직내 주사한다. 원칙적으로 투여 간격을 2 주 이상이어야 한다. 5. 결막하, 구후 주사 : 베타메타손으로 0.4 ～ 2 mg을 주사한다. 6. 척수강내, 흉강내 주입 : 베타메타손으로서 1 ～ 4 mg을 주 1 ～ 3회 증상에 따라 결정한다. 7. 난관내 주입 : 베타메타손으로서 0.4 ～ 1 mg을 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199200651/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

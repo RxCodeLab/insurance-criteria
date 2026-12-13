@@ -12,22 +12,26 @@
  "edi_code": "644301321",
  "atc_code": "L01CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199301704",
- "history_fetched_at": "2026-12-12T06:11:03Z",
  "revisions": [
   {
    "revision_id": "199301704-00557d0c",
    "content_sha256": "00557d0c7108b7f385af9aa4c93e8ea49602358e0362caeb33f7fcd4ff1ad258",
    "ee_text": "1. 다음 질환의 고식적 치료에 단독 또는 다른 화학요법제와 병용요법 3기, 4기 호지킨병, 림프구성, 조직구성 림프종을 포함한 비호지킨 림프종, 진행성 고환암, 카포시육종, X 조직구증, 진행성 균상식육종 2. 융모막암, 유방암의 고식적 치료에 2차 약물요법",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301704/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:50Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "00557d0c7108b7f385af9aa4c93e8ea49602358e0362caeb33f7fcd4ff1ad258",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "199301704-d33926e5",
+   "content_sha256": "d33926e53c3bda11defd2853e2e2b53d766e8441850ea1014bbd98a3d5a046a4",
+   "text": "1. 이 약의 초기 용량은 황산빈블라스틴으로서 성인은 3.7 ㎎/㎡, 소아는 2.5 ㎎/㎡이며, 백혈구수를 측정하여 백혈구수가 4,000/㎣ 이상이면 1주 간격으로 다음과 같이 단계적으로 증량할 수 있다(단독요법). 성인용량 소아용량 1회 용량 3.7 ㎎/㎡ (체표면적) 2.5 ㎎/㎡ (체표면적) 2회 용량 5.5 ㎎/㎡ 3.75 ㎎/㎡ 3회 용량 7.4 ㎎/㎡ 5.0 ㎎/㎡ 4회 용량 9.25 ㎎/㎡ 6.25 ㎎/㎡ 5회 용량 11.1 ㎎/㎡ 7.5 ㎎/㎡ 최대 용량 18.5 ㎎/㎡ 12.5 ㎎/㎡ 2. 대부분 성인의 상용량은 5.5～7.4 ㎎/㎡이나 최소의 이상반응으로 최적의 치료효과를 얻기 위해 환자의 이 약에 대한 내성, 혈액검사수치의 변화 등 임상반응에 따라 용량을 조심스럽게 증감한다. 3. 간장애 시 투여량을 조절한다(이 약의 대사와 제거는 간을 통해서 이루어지므로 간기능 장애 시 이상반응이 나타날 수 있다). 4. 이 약은 1주 간격으로 1회 정맥내에 주사한다. 이 약의 주사는 1분 이내로 한다. 5. 혈청빌리루빈치가 3 ㎎/dL 이상이면 용량을 50% 감량해야 한다. 6. 1주 권장 용량을 7일로 분할 투여하는 것은 장기간 중추신경계의 손상으로 인해 근육경련에서 사망에까지 이르게 하므로 권장 용법ㆍ용량을 엄격하게 준수하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301704/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

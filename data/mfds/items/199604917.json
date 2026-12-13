@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01EB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199604917",
- "history_fetched_at": "2026-09-08T08:30:32Z",
  "revisions": [
   {
    "revision_id": "199604917-f931f553",
    "content_sha256": "f931f55365135f3225ea5e4f00b1a0302df89ab173ce9478913ba14f942aac9a",
    "ee_text": "녹내장, 진단 또는 치료를 목적으로 하는 축동",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604917/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:32Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199604917-a303d851",
+   "content_sha256": "a303d85189f68047f4994cdaccf6fdaa8d419b224c2392c17189ba0f877f976b",
+   "text": "(점안액) 1회 1-2방울 1일 3-5회 점안한다. 증상에 따라 적절히 증감한다. (안연고) 1일 1회 취침시 결막낭내에 소량(1.3cm) 도포한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604917/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

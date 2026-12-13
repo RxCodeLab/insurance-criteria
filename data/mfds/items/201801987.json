@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:25:00Z",
    "last_observed_at": "2026-08-28T13:25:00Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801987-89d465d9",
+   "content_sha256": "89d465d92b6c23bc4fb5aa0cd1b496bdc4138e7b7a6a55b8fea8a33083eb2b6d",
+   "text": "이 약은 성인에 한하여 1일 1회, 저녁식사와 함께 투여한다. 메트포르민염산염과 아토르바스타틴칼슘수화물 단일제를 병용으로 복용하고 있는 환자에게 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환하여 투여한다. 이 약의 안전성·유효성은 메트포르민염산염 1500mg과 아토르바스타틴 40mg 용량에서 확인되었다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801987/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
+  }
  ]
 }

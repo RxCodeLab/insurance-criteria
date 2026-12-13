@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AF02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202795",
- "history_fetched_at": "2026-09-08T09:01:25Z",
  "revisions": [
   {
    "revision_id": "202202795-3ba523b3",
    "content_sha256": "3ba523b3cb5b3be91a0973ddd654e556cf2c3a12293214adae3b52fd64d88a43",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202795/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:25Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-07-05"
+   "last_observed_at": "2026-12-13T05:27:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202795-56ca79cd",
+   "content_sha256": "56ca79cdcb13d68bb63d4c433286e09447130831aa0cb93525b36dab0bf0e368",
+   "text": "만 15세 이상 1회 10 mL을 1일 3회 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202795/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:22Z",
+   "last_observed_at": "2026-12-13T05:27:22Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "693202406",
  "atc_code": "S01BA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202100394",
- "history_fetched_at": "2026-09-08T08:59:51Z",
  "revisions": [
   {
    "revision_id": "202100394-bb1aa3e0",
    "content_sha256": "bb1aa3e0bd9e2e86951ac0cb7f151f95cc666308c9f02d5f23f133a3edd8432a",
    "ee_text": "안검염, 결막염, 각막염, 공막염, 포도막염, 수술 후 염증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100394/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:51Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-01-14"
+   "last_observed_at": "2026-12-13T05:27:04Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202100394-be90ea8e",
+   "content_sha256": "be90ea8ed533c89f33ef537a101f7b7814a96d6bdb761fded0a8e70734e93e83",
+   "text": "1회 1-2방울 1일 2-4회 점안한다. 처음 1-2일간은 필요시 매시간 사용할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100394/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:04Z",
+   "last_observed_at": "2026-12-13T05:27:04Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500282",
- "history_fetched_at": "2026-09-08T08:38:51Z",
  "revisions": [
   {
    "revision_id": "200500282-67751bed",
    "content_sha256": "67751bed5b6e50a10ee42a27e255f673d3b0edcf056cfb77196a2bd294a439cb",
    "ee_text": "1. 뇌졸중, 심근경색 또는 말초동맥성질환이 있는 환자에서 죽상동맥경화성 증상의 개선 2. 급성관상동맥증후군[불안정성 협심증 또는 비Q파 심근경색 환자에 있어서 약물치료 또는 관상중재시술(PCI)(stent 시술을 하거나 하지 않은 경우) 및 관상동맥회로우회술(CABG)을 받았거나 받을 환자를 포함]이 있는 환자에서 죽상동맥경화성 증상(심혈관계 이상으로 인한 사망, 심근경색, 뇌졸중 또는 불응성 허혈)의 개선 3. 한 가지 이상의 혈관성 위험인자를 가지고 있고, 비타민 K 길항제(VKA) 투여가 적합하지 않으며, 출혈 위험이 낮은 심방세동 환자에서 뇌졸중을 포함한 죽상혈전증 및 혈전색전증의 위험성 감소",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500282/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:51Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500282-6dcc15a0",
+   "content_sha256": "6dcc15a0dc84b32e299efb621c69da128e3e6889d08a1159aefc0f21b7ab6972",
+   "text": "1. 뇌졸중, 심근경색 또는 말초동맥성 질환이 있는 환자에게 투여 시 : 음식물의 섭취와 상관없이 1일 1회 1정(75mg)을 투여한다. 2. 급성관상동맥증후군(불안정성 협심증 또는 비Q파 심근경색)이 있는 환자에게 투여 시 : 이 약 300mg을 초회 투여하고 이후에 1일 1회 1정(75mg)을 음식물의 섭취와 상관없이 유지 용량으로 투여한다. 이 때 아스피린 75 ～ 325mg을 1일 1회 이 약과 병용투여 하여야 한다. 고령자 또는 신질환 환자에 대한 용량 조절은 필요하지 않다. 3. 심방세동 환자에게 투여 시 : 이 약 1일 1회 1정 (클로피도그렐로서 75 밀리그램)을 투여한다. 이 때 아스피린 75~100 밀리그램을 1일 1회 이 약과 병용투여 하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500282/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

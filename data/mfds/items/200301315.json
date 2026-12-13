@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301315",
- "history_fetched_at": "2026-08-28T13:24:02Z",
  "revisions": [
   {
    "revision_id": "200301315-22b9162c",
    "content_sha256": "22b9162c42f4d88a0f4fd869edc6563ede99a55807ab2ae0a4880e41aa449b90",
    "ee_text": "류마티양 관절염, 골관절염, 배통, 두통, 월경통, 외상후 소염ㆍ진통, 유행성 감기로 인한 발열 및 통증.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301315/EE",
    "first_observed_at": "2026-08-28T13:24:02Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301315-801b694c",
+   "content_sha256": "801b694ca89261b77b8a8a78ab33531dbe4dcf934f0cac361c2718fa885dbdd6",
+   "text": "성인 및 12세 이상의 소아 : 1회 1~2정을 4~6시간마다 물과 함께 복용한다. 1일 최대 6정 (1200mg)까지 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301315/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

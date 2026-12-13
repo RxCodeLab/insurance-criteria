@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D02AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400017",
- "history_fetched_at": "2026-08-28T13:24:33Z",
  "revisions": [
   {
    "revision_id": "201400017-7e7bae96",
    "content_sha256": "7e7bae9604399905e6228245851ba9a60cabb8d96b256a1859a866412d7bfb59",
    "ee_text": "기저귀 발진의 치료 및 예방, 기저귀 발진으로 인한 벗겨진 피부의 보호 및 보습효과의 지속",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400017/EE",
    "first_observed_at": "2026-08-28T13:24:33Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:51Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400017-7efa8479",
+   "content_sha256": "7efa8479df508b74d786728bafa27e06abdc00ba68d758e8ae90b0b0047248c8",
+   "text": "1) 젖은 기저귀를 즉시 교체할 것 2) 기저귀가 닿는 부분을 깨끗하게 할 것 3) 적용 부위가 마르도록 할 것 4) 필요할 경우, 기저귀 교체 후 적정량의 크림을 환부에 도포할 것. - 특히 취침 전 혹은 수시로 젖은 기저귀 사용이 있을 경우 사용할 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400017/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

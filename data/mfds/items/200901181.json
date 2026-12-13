@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:16Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200901181-13624388",
+   "content_sha256": "13624388f77b6bd783a779fa75e4cfabb5a395bd58faf6b507d2f0afa1f40d3f",
+   "text": "성인 : 부틸스코폴라민브롬화물로서 1회 10-20㎎ 1일 3-5회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. 복통 등 증상의 원인이 의학적으로 확인되지 않은 경우, 이 약을 계속 복용해서는 안 된다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901181/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
  ]
 }

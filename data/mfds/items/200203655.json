@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200203655",
- "history_fetched_at": "2026-09-08T08:36:27Z",
  "revisions": [
   {
    "revision_id": "200203655-78ebc2bb",
    "content_sha256": "78ebc2bb934dfca59e8ff165477ea6ff631fdf1530237b6e20a7dc257da12b37",
    "ee_text": "소양인의 신열(身熱), 두통",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200203655/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:27Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2010-04-09"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200203655-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200203655/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

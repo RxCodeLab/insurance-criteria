@@ -12,17 +12,26 @@
  "edi_code": "644704921",
  "atc_code": "R01AD13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200900802",
- "history_fetched_at": "2026-09-08T08:43:03Z",
  "revisions": [
   {
    "revision_id": "200900802-7876cdae",
    "content_sha256": "7876cdae8e696b263e6dd08cddf03d8aa91b8052b2d3b7cd7ce0143a1fd0ebc6",
    "ee_text": "계절성 알레르기 비염 성인 및 6세 이상 소아의 계절성 알레르기 비염 증상 치료 통년성 알레르기 비염 성인 및 12세 이상 청소년의 통년성 알레르기 비염 증상 치료",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900802/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:03Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200900802-52c879f6",
+   "content_sha256": "52c879f6f7fcaff0bff7c4cb6e611dbf8cfaeffafef01904fea7f5744f7afc4f",
+   "text": "1회 분무 당 50mcg이 방출된다. 제품을 개봉하여 부드럽게 흔들어 준 후 8번 정도 시험분사하여 사용하고, 4일 이상 사용하지 않았을 경우에는 부드럽게 흔들어 준 후 한번 혹은 미세한 분무액(mist)이 나올 때까지 다시 시험분사한 후에 사용한다. 1일 최대용량은 양쪽 비공에 각각 2번씩 분무(1일 200mcg)를 초과해서는 안된다. 계절성 알레르기 비염 성인 및 6세 이상 소아의 권장용량은 1일 200mcg이다. 1일 1회 200mcg을 투여하며, 양쪽 비공에 각각 2번씩 분무한다. (1 분무당 50mcg) 통년성 알레르기 비염 성인 및 12세 이상 청소년의 권장용량은 1일 200mcg이다. 1일 1회 200mcg을 투여하며, 양쪽 비공에 각각 2번씩 분무한다. (1 분무당 50mcg)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900802/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

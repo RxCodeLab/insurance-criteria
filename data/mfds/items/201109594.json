@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201109594",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201109594-16532590",
    "content_sha256": "165325901f43b2a69d46315601689db595b5079070ae01a96a4e54f87b8a9085",
    "ee_text": "1. 주효능.효과 1) 다음 질환에서의 객담배출 곤란 급. 만성기관지염, 기관지 확장증, 천식성 기관지염, 기관지 천식, 세기관지염 낭성 섬유증 2) 인.후두염, 부비강염, 삼출성 및 장액성 중이염",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201109594/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201109594-91d9952c",
+   "content_sha256": "91d9952c0a88229d90988359ebe3d6d7bbcdbe716bfe5adb22a5fc7a01e0634a",
+   "text": "아세틸시스테인으로서 다음 용량을 식전에 소량의 물과 함께 경구 투여한다. 1. 급성질환 성 인 : 1회 200mg 1일 3회 소 아 : 6-14세 1회 200mg 1일 2회 2. 만성질환 성 인 : 1회 200mg 1일 2회 소 아 : 6-14세 1회 100mg 1일 3회 3. 낭성 섬유증 소 아 : 6세 이상 1회 200mg 1일 3회, 2-5세 1회 100mg 1일 4회 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201109594/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

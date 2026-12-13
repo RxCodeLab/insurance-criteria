@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907863",
- "history_fetched_at": "2026-09-08T08:57:01Z",
  "revisions": [
   {
    "revision_id": "201907863-3189e653",
    "content_sha256": "3189e653dce2e47f67aaa112ac29eab22c19aede37caeb4cf57a6d0efb85719b",
    "ee_text": "상처의 세척, 소독 및 화상의 국소 살균 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907863/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:01Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-11-11"
+   "last_observed_at": "2026-12-13T05:26:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907863-fcc92f06",
+   "content_sha256": "fcc92f063cbb94a0c94c32df65e849ef4da4241d3ee8386bf7ba0352ff22c9aa",
+   "text": "환자의 연령, 체중, 임상적 상태, 수반되는 치료 및 치료에 대한 임상적 반응에 따라 적절히 적용한다. 국소 적용으로만 사용되어야 하며, 정맥 내 또는 경구 투여하지 말아야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907863/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:47Z",
+   "last_observed_at": "2026-12-13T05:26:47Z"
   }
  ]
 }

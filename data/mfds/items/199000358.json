@@ -12,22 +12,26 @@
  "edi_code": "642901951",
  "atc_code": "J01DC14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000358",
- "history_fetched_at": "2026-12-08T23:47:07Z",
  "revisions": [
   {
    "revision_id": "199000358-a42a7836",
    "content_sha256": "a42a7836b9d1f790da1c9a5cf7c9663d916a7752ac081d29bc3a0ad8bcf9cee0",
    "ee_text": "○ 유효균종 포도구균, 연쇄구균(장내구균은 제외), 폐렴연쇄구균, 펩토연쇄구균, 모락셀라 카타랄리스, 임균, 대장균, 클레브시엘라, 프로테우스, 인플루엔자균, 박테로이드 ○ 적응증 - 패혈증, 감염성 심내막염 - 외상 및 수술창 등의 표재성 2차감염 - 인후두염, 편도염, 기관지염, 기관지확장증의 감염 시, 만성 호흡기 질환의 2차감염 - 신우신염, 방광염, 전립선염, 임균성 요도염 - 담낭염, 담관염 - 복막염, 골반복막염, 다글라스와농양 - 자궁부속기염, 자궁내감염, 골반사강염, 자궁방결합직염, 바토린선염 - 중이염, 부비동염",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000358/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:58Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a42a7836b9d1f790da1c9a5cf7c9663d916a7752ac081d29bc3a0ad8bcf9cee0",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "199000358-94fb9c10",
+   "content_sha256": "94fb9c10c531dadf78ab570edd25a92940ffd31fc6f2202d379ff5b2884e6ccd",
+   "text": "○ 성인 : 플로목세프로서 1～2g(역가)를 2회로 분할하여 정맥 또는 점적 정맥주사한다 ○ 소아 : 1일 체중 Kg당 60～80mg(역가)을 3～4회로 분할하여 정맥 또는 점적 정맥주사한다. ○ 미숙아, 신생아 : 1회 체중 Kg당 20mg(역가)을 생후 3일까지는 1일 2～3회, 4일 이후는 1일 3～4회 정맥내 주사 또는 점적 정맥주사한다. ○ 난치성 또는 중증감염증 : 성인 1일 4g(역가)까지 증량하여 3～4회로 분할 투여하며, 미숙아, 신생아, 소아에서는 1일 체중 Kg당 150mg(역가)까지 증량하여 3～4회로 분할 투여한다. 연령 및 증상에 따라 적절히 증감한다. <주사액의 조제법> 정주용 0.5g 및 1g(역가)의 10mL 용량 바이알 : 4mL 이상의 주사용 증류수, 5% 포도당 주사액 또는 생리식염액을 가하여 잘 흔들어서 용해시킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000358/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

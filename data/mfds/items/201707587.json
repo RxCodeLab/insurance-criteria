@@ -12,17 +12,26 @@
  "edi_code": "670401820",
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201707587",
- "history_fetched_at": "2026-08-28T13:24:58Z",
  "revisions": [
   {
    "revision_id": "201707587-ce029361",
    "content_sha256": "ce029361ce635972b02f7dc62a7704bbd43daec1aca71914ac95ae16190a4709",
    "ee_text": "1. 주효능 효과 1) 말초동맥 순환장애(간헐성 파행증(이따금 절뚝거림))의 치료 2) 어지러움, 혈관성 및 퇴행성 이명(귀울림) 3) 이명(귀울림), 두통, 기억력감퇴, 집중력장애, 우울감, 어지러움 등의 치매성 증상을 수반하는 기질성 뇌기능장애의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707587/EE",
    "first_observed_at": "2026-08-28T13:24:58Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-10-25",
+   "last_observed_at": "2026-12-13T05:26:21Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707587-eee6eae0",
+   "content_sha256": "eee6eae00e4e5ee1575e7ab72ab5e84ed95f56d02369624eccdf1a288cbe509d",
+   "text": "성인 1) 말초동맥순환장애, 어지러움, 이명(귀울림): 은행엽 건조엑스로서 1회 40밀리그람 1일 3회 또는 1회 80밀리그람, 1일 2회 경구투여한다.(먹는다, 복용한다) 2) 기질성 뇌기능장애 : 은행엽 건조엑스로서 1회 40~80밀리그람 1일 3회 또는 1회 120밀리그람 1일 2회 경구투여한다.(먹는다, 복용한다) 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707587/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:21Z",
+   "last_observed_at": "2026-12-13T05:26:21Z"
   }
  ]
 }

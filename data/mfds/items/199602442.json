@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V06DE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199602442",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199602442-fe2fae4b",
    "content_sha256": "fe2fae4bd2fc2560dca6f4885560583949da45031d4c605e1196cf6c35042013",
    "ee_text": "성인 : 체중감소, 영양장애, 노인의 단백질이 부족한 식사",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602442/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199602442-56bca3fb",
+   "content_sha256": "56bca3fb5da5ff4eb0b6ed5d55d565900ab8216b7124297d58b364cce0a9501c",
+   "text": "성인 : 1일 1-4회, 1회 10밀리리터를 식전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602442/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

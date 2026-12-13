@@ -12,16 +12,14 @@
  "edi_code": "643301810",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900129",
- "history_fetched_at": "2026-12-08T02:28:28Z",
  "revisions": [
   {
    "revision_id": "198900129-f9dbc9cc",
    "content_sha256": "f9dbc9cc96e52cbfb1daf91a050b0b83678a0570c59a7cddb6de86eb7e010336",
    "ee_text": "1. 칼슘 결핍 및 기타 칼슘 보급 2. 다음 경우의 비타민 D의 보급 - 임신ㆍ수유기, 발육기, 노년기 - 이 약에 함유된 비타민D(에르고칼시페롤)의 효능ㆍ효과는 다음과 같다. ㆍ 뼈, 이의 발육불량 ㆍ 구루병의 예방",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900129/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2021-10-21",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:42Z"
   }
  ],
- "history_revision": [
-  "f9dbc9cc96e52cbfb1daf91a050b0b83678a0570c59a7cddb6de86eb7e010336",
-  "20"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198900129-3c47db0a",
+   "content_sha256": "3c47db0a68363787a826bd81bcd10ccc60815879570ed34c5e5aeecf0a3ea3d4",
+   "text": "일반적으로 저녁 식후 바로 2정을 복용하고 부족시에는 아침, 점심 식후 바로 1정씩 복용합니다. 1일 4정을 초과하지 않습니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900129/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

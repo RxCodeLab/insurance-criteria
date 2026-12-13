@@ -12,22 +12,26 @@
  "edi_code": "641701581",
  "atc_code": "A02AD05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197700189",
- "history_fetched_at": "2026-12-06T14:47:50Z",
  "revisions": [
   {
    "revision_id": "197700189-178d0499",
    "content_sha256": "178d0499637b287b86b45f2adeb075ff7bc0e64e251958382ad47088cbfaccbc",
    "ee_text": "다음 질환의 제산작용 및 증상의 개선 : 위산과다 위ㆍ십이지장염 위염.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197700189/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "178d0499637b287b86b45f2adeb075ff7bc0e64e251958382ad47088cbfaccbc",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "197700189-02ed42ec",
+   "content_sha256": "02ed42ec2c1c0b6d6e2ff2dfd1a922eb89a87ef5d1118765723b241e6a78b4da",
+   "text": "성인 : 규산알루민산마그네슘으로서 1회 0.5-1g 1일 3-4회 공복시에 경구투여한다. 연령 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197700189/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

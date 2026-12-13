@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107355",
- "history_fetched_at": "2026-09-08T09:00:46Z",
  "revisions": [
   {
    "revision_id": "202107355-74a9c3d8",
    "content_sha256": "74a9c3d8ec0ce3ba9f92cff9c523a00719c7960f4b90115031d0ea7583bfaea3",
    "ee_text": "(동의보감 내경편 대변문) 식욕이 없고, 명치가 답답하고, 몸이 무거운 느낌을 수반하는 다음 증상 : 소화불량, 구토, 설사, 복통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107355/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:46Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-11-08"
+   "last_observed_at": "2026-12-13T05:27:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107355-68dd282b",
+   "content_sha256": "68dd282b0ea063437e1a9da3fa5f01a6798c5ffba1bcc76400c26e3e9a46c1d4",
+   "text": "보통 성인 1회 1포(11.00 g)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107355/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "B05XA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197500143",
- "history_fetched_at": "2026-12-06T13:59:04Z",
  "revisions": [
   {
    "revision_id": "197500143-dd5f0521",
    "content_sha256": "dd5f05213aadbc6f55458bffe3a02d5619a193e61cf12b1a755a64042099f56a",
    "ee_text": "1. 산증(아시도시스) 2. 급성두드러기",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197500143/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "dd5f05213aadbc6f55458bffe3a02d5619a193e61cf12b1a755a64042099f56a",
-  "3"
+ "usage_revisions": [
+  {
+   "revision_id": "197500143-37b84b3b",
+   "content_sha256": "37b84b3b71518cecc2766ce4d06869db2e7dde1d5a3d50e653668c240096542f",
+   "text": "성인 : 탄산수소나트륨으로서 1회 1～5g (12～60mEq)씩 정맥주사한다. 산증(아시도시스)에 통상용량은 일반적으로 다음 식에 의하여 산출하고 정맥주사한다. 필요량(mEq)=부족염기량(Base Deficit mEq/L)×0.2×체중(kg) 연령 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197500143/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199403379",
- "history_fetched_at": "2026-09-08T08:29:23Z",
  "revisions": [
   {
    "revision_id": "199403379-a62f094f",
    "content_sha256": "a62f094f71e21075fb2bfeb0d84858db1c3304aff6871fb76ac7e2c4c480da13",
    "ee_text": "○ 유효균종 포도구균, 연쇄구균, 코리네박테륨, 클로스트리듐 ○ 적응증 농피증(고름피부증)(농가진(고름딱지증), 감염성습진양피부염, 심상성여드름(보통여드름), 모낭염, 종기 및 종기증, 화농(곪음)성한선염, 농가진(고름따지증)성습진), 화상ㆍ외상(상처)ㆍ봉합(꿰맴)창ㆍ식피창(피부 이식후 생긴 상처)에 의한 2차 감염",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403379/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:23Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199403379-ba9f8c43",
+   "content_sha256": "ba9f8c4377a84c47fe4e708d72bba95562a5bd37209d5cd5e1b2a50d625bdc06",
+   "text": "환부(질환 부위)를 깨끗이 하고 1일 1～2회 적당량을 환부(질환 부위)에 직접 바르거나 무균거즈에 넓게 펴발라 붙인다. 두꺼운 층에는 적용을 피하며 보통 1주 정도로 투여기간을 제한한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403379/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

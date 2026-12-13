@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BF03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002324",
- "history_fetched_at": "2026-09-08T08:58:18Z",
  "revisions": [
   {
    "revision_id": "202002324-5b0d86f2",
    "content_sha256": "5b0d86f2ac97e1a4499f6baf1b56e9f5cdb5e5c6f626764bca8ec24fdcfd2ffb",
    "ee_text": "생후 6주 이상의 소아에서 폴리오의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002324/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:18Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-02"
+   "last_observed_at": "2026-12-13T05:26:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002324-8b886258",
+   "content_sha256": "8b886258f3dbfb5d71a0737af55ed568b7b38622dcd2974d802830c622dd6680",
+   "text": "1회 용량 0.5 mL을 생후 6, 10, 14주 영아에 3회 근육 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002324/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:53Z",
+   "last_observed_at": "2026-12-13T05:26:53Z"
   }
  ]
 }

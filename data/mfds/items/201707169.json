@@ -12,17 +12,26 @@
  "edi_code": "622803010",
  "atc_code": "R06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201707169",
- "history_fetched_at": "2026-09-08T08:52:22Z",
  "revisions": [
   {
    "revision_id": "201707169-66730527",
    "content_sha256": "667305272f8524103531233df0abe3c8f05e363b1c0d2f6be70eedc1b7af7732",
    "ee_text": "다년성 알레르기성 비염, 만성 두드러기, 피부질환에 수반된 소양증(습진, 피부염, 피부소양증, 양진)",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707169/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:22Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707169-ec22f67c",
+   "content_sha256": "ec22f67cc71f6caef5e82ca63e133cc31a7ed9b9105648e3b21e57e8bb981ed3",
+   "text": "통상, 성인에게는 베실산 베포타스틴으로서 1회 10mg을 1일 2회 경구 투여한다. 또한 연령, 증상에 따라 적절하게 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707169/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

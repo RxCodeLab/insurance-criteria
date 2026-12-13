@@ -7,22 +7,31 @@
  "permit_date": "20130114",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M050752]생강|[M040523]작약|[M050036]육계|[M040006]감초|[M051259]이부프로펜",
+ "main_item_ingr": "[M051259]이부프로펜|[M040006]감초|[M050036]육계|[M040523]작약|[M050752]생강",
  "main_item_ingr_eng": "Cinnamon Bark/Ibuprofen/Licorice/Peony Root/Raw Ginger",
  "edi_code": "",
  "atc_code": "M01AE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201301235",
- "history_fetched_at": "2026-08-28T13:24:29Z",
  "revisions": [
   {
    "revision_id": "201301235-65d74680",
    "content_sha256": "65d74680f3860d06b9b1432c5958e68ce94e8b5dfb3566d357d6cc20d1cf20a1",
    "ee_text": "1. 두통, 치통, 발치(이를 뽑음)후 동통(통증), 인후(목구멍)통, 귀의 통증, 관절통, 신경통, 요(허리)통, 근육통, 견통(어깨결림), 타박통, 골절통, 염좌통(삠통증), 월경통(생리통), 외상(상처)통의 진통 2. 오한(춥고 떨리는 증상), 발열시의 해열",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201301235/EE",
    "first_observed_at": "2026-08-28T13:24:29Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201301235-f5bfe270",
+   "content_sha256": "f5bfe2704bbb63e9456972f46ce7b866e08499626775952531f1865a0ed6d2bb",
+   "text": "성인 및 만 15세 이상 1회 2정을 1일 3회 공복(빈 속)시를 피하여 복용한다. 복용간격은 4시간 이상으로 하며 1일 최대 6정(이부프로펜으로서 1,200mg)까지 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201301235/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

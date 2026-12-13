@@ -13,6 +13,11 @@
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701676",
  "history_fetched_at": "2026-12-07T20:09:10Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a0f80c2bc9ca12244b97415319098c266d9e08e656f9d3eeee3e777647853ea1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701676/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198701676-a0f80c2b",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a0f80c2bc9ca12244b97415319098c266d9e08e656f9d3eeee3e777647853ea1",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701676/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198701676-b643ff36",
+   "content_sha256": "b643ff3636a9a8a071a0590fd61b517f228f9b94317a8ddd9c4e625a1503e4b3",
+   "text": "성인 : 디클로페낙나트륨으로서 초회량은 1일 100mg이며 완화한 경우나 장기 투여의 경우에는 1일 75-100mg을 2-3회 분할 경구투여한다. 어린이 : 1일 체중 kg당 0.5-3mg을 2-3회 분할 경구투여한다. 연령, 질환, 증상에 따라 적절히 증감한다. 이 약의 심혈관계 이상반응을 최소화하기위해 최단기간동안 최소유효용량을 사용하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701676/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

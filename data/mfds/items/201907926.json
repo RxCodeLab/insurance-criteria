@@ -7,22 +7,31 @@
  "permit_date": "20191114",
  "cancel_date": "20241114",
  "status": "유효기간만료",
- "main_item_ingr": "[M258994]아스코르브산|[M223240]토코페롤아세테이트|[M244350]판토텐산칼슘|[M040064]니코틴산아미드|[M096429]시아노코발라민|[M204304]피리독신염산염|[M040133]리보플라빈|[M096428]벤포티아민",
+ "main_item_ingr": "[M096428]벤포티아민|[M040133]리보플라빈|[M204304]피리독신염산염|[M096429]시아노코발라민|[M040064]니코틴산아미드|[M244350]판토텐산칼슘|[M223240]토코페롤아세테이트|[M258994]아스코르브산",
  "main_item_ingr_eng": "Ascorbic Acid/Benfotiamine/Calcium Pantothenate/Cyanocobalamin/Nicotinamide/Pyridoxine Hydrochloride/Riboflavin/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "A11EC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907926",
- "history_fetched_at": "2026-09-08T08:57:02Z",
  "revisions": [
   {
    "revision_id": "201907926-7439dfa1",
    "content_sha256": "7439dfa1f244642e0342207a6f709f5ce21a3d07048893000f0744782240264b",
    "ee_text": "*다음 경우의 비타민E, B1, B2, B6, C의 보급 - 육체피로 - 임신․수유기 - 병중․병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 -이 약에 함유된 비타민등의 효능.효과는 다음과 같다. ․ 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨․목결림, 수족저림․수족냉증(손발 이 차가움) ․ 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등), 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 ․ 각기 ․ 눈의피로",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907926/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:02Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-11-14"
+   "last_observed_at": "2026-12-13T05:26:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907926-46315e0b",
+   "content_sha256": "46315e0bef1a2952750f351b89696f3e1638ee30e35eacd4c91ca0b2bb4c68b1",
+   "text": "만15세 이상 및 성인 1회 1캡슐 1일 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907926/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:47Z",
+   "last_observed_at": "2026-12-13T05:26:47Z"
   }
  ]
 }

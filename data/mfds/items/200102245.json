@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J04AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200102245",
- "history_fetched_at": "2026-09-08T08:35:23Z",
  "revisions": [
   {
    "revision_id": "200102245-9e947e34",
    "content_sha256": "9e947e345967c839ab69a096d402f8bb2b9bf0a6c98c8312c89278a8b5dde7c2",
    "ee_text": "○ 유효균종 결핵균 ○ 적응증 폐결핵 및 기타 결핵증",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102245/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:23Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102245-21107c9e",
+   "content_sha256": "21107c9e3e8479777a3fa730c1a61ab83c15e25ce1f33f1bc853e9bc3b0d2306",
+   "text": "1. 성인 : 파라아미노살리실산칼슘수화물로서 1일 10～15 g을 2～3회 분할 경구투여한다. 2. 소아 : 이 약으로서 1일 체중 kg당 0.15 g을 2회 분할 경구투여한다. 원칙적으로 다른 항결핵제와 병용투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102245/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

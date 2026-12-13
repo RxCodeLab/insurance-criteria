@@ -7,22 +7,31 @@
  "permit_date": "20200218",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M096428]벤포티아민|[M204304]피리독신염산염",
+ "main_item_ingr": "[M204304]피리독신염산염|[M096428]벤포티아민",
  "main_item_ingr_eng": "Benfotiamine/Pyridoxine Hydrochloride",
  "edi_code": "",
  "atc_code": "A11DB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202001134",
- "history_fetched_at": "2026-09-08T08:57:51Z",
  "revisions": [
   {
    "revision_id": "202001134-0e051a3c",
    "content_sha256": "0e051a3c0b7d4675f66c20dafe118c0c08cace40d10be483380ff85af2c625db",
    "ee_text": "비타민 B1 및 B6 결핍으로 인한 신경계 질환",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001134/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:51Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-02-18"
+   "last_observed_at": "2026-12-13T05:26:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001134-bc0281c6",
+   "content_sha256": "bc0281c616947f7ebc2ab09c8d58f3f0a81823f947abc0d824d320fb02dfcb7a",
+   "text": "성인 1회 1정, 1일 1회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001134/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:51Z",
+   "last_observed_at": "2026-12-13T05:26:51Z"
   }
  ]
 }

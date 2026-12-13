@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01GA52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201701457",
- "history_fetched_at": "2026-09-08T08:51:40Z",
  "revisions": [
   {
    "revision_id": "201701457-53252ad6",
    "content_sha256": "53252ad6df6106f903307ecd041d02d46210b03a29d29894a9cc92b5626baa36",
    "ee_text": "안구 저자극에 따른 눈의 불편함 및 충혈의 일시적 경감",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701457/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:40Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701457-9d657b89",
+   "content_sha256": "9d657b8972b7e37aecf074fe90d44454622f1f59ed5ec66e8becef5fc817f36d",
+   "text": "1회 1~2방울, 1일 4회까지 점안한다. 6세 이하 소아는 의사에 문의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701457/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

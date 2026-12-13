@@ -12,17 +12,26 @@
  "edi_code": "643200970",
  "atc_code": "R05DB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701054",
- "history_fetched_at": "2026-09-08T08:30:53Z",
  "revisions": [
   {
    "revision_id": "199701054-aa2351b1",
    "content_sha256": "aa2351b107c957346a08289e5a0fd8c3a4d5c8a9904171174e50cdbd284f12d1",
    "ee_text": "기침",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701054/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:53Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701054-8f6659f2",
+   "content_sha256": "8f6659f2cb5a9e9df482b0d778770cbaad53135537b79a8a4db5f6b75476d23e",
+   "text": "성인 : 벤조나테이트로서 보통 1회 100～200 mg을 1일 3회 경구투여한다. 이 약은 씹지 말고 삼킨다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701054/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

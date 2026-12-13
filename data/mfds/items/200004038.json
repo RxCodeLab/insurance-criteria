@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C10B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200004038",
- "history_fetched_at": "2026-08-28T13:23:55Z",
  "revisions": [
   {
    "revision_id": "200004038-740071b1",
    "content_sha256": "740071b116a6732717c496a74e3222808ddee341760d076fc705f761ba64d02c",
    "ee_text": "1. 고콜레스테롤 혈증의 개선 2. 고콜레스테롤 혈증에 수반되는 말초혈행장애(수족냉증,저림)의 완화",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004038/EE",
    "first_observed_at": "2026-08-28T13:23:55Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200004038-8b971667",
+   "content_sha256": "8b9716676fd3c13fd85b3c42213b208e4c157ab3faf7a534ba8530f98d4eacbd",
+   "text": "통상 성인 1회 2캅셀, 1일 3회 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004038/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

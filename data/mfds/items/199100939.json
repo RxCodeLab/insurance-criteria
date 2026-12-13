@@ -13,6 +13,10 @@
  "atc_code": "D07AC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100939",
  "history_fetched_at": "2026-12-04T12:25:22Z",
+ "history_revision": [
+  "6b3f88fa583d3a0538f7eea82721a19cfd0f9e6cca1b794bcab9772621bb3cde",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100939/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199100939-6b3f88fa",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:28:10Z"
   }
  ],
- "history_revision": [
-  "6b3f88fa583d3a0538f7eea82721a19cfd0f9e6cca1b794bcab9772621bb3cde",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100939/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199100939-c1bac2ae",
+   "content_sha256": "c1bac2ae2c57c114435251d5ec4fa395345f0af753b7aa41a75c599106a122d8",
+   "text": "1일 1-3회 적당량을 환부에 바른다. 증상이 완화되면 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100939/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

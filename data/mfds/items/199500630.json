@@ -12,17 +12,26 @@
  "edi_code": "640900630",
  "atc_code": "A02AD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500630",
- "history_fetched_at": "2026-09-08T08:29:29Z",
  "revisions": [
   {
    "revision_id": "199500630-47b87c44",
    "content_sha256": "47b87c449e27b4f3eb714845285a0afa27412e522c64f1e456cb33c8b81ce04c",
    "ee_text": "다음 질환의 제산작용 및 증상의 개선 : 위·십이지장궤양, 위염, 위산과다, 속쓰림, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500630/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:29Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500630-efd6d62f",
+   "content_sha256": "efd6d62fe99c66091b37da82f73829d6f7d1c1d19796ca31445a819efd114d9c",
+   "text": "성인 및 12세 이상의 소아 : 알마게이트로서 1회 1 g을 1일 3회, 식후 30분 ∼ 1시간에 씹어서 경구 복용한다. 필요시 취침 전에 1회 더 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500630/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

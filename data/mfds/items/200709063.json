@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:32:38Z",
    "last_observed_at": "2026-08-27T12:32:38Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200709063-c0c3634e",
+   "content_sha256": "c0c3634e1d7e5bc511035dfea29a0755111eb0ee5d7ca301bd3c30e8842e62a5",
+   "text": "통상 성인 1일 3회, 1회 1정씩 식전 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200709063/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
  ]
 }

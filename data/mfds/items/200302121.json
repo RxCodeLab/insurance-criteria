@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:12Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302121-3fcec232",
+   "content_sha256": "3fcec232add9b61beb0885c8e46995bb5a94e44cd003c293b959847fb5ccafbf",
+   "text": "성인 : 티옥트산으로서 1일 1회 600mg을 식사 30분전에 특별한 처방이 없는 한 씹지말고 약간의 물과 함께 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302121/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
  ]
 }

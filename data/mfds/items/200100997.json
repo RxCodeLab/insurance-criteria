@@ -12,17 +12,26 @@
  "edi_code": "698000870",
  "atc_code": "R06AX13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100997",
- "history_fetched_at": "2026-09-08T08:35:01Z",
  "revisions": [
   {
    "revision_id": "200100997-266bda52",
    "content_sha256": "266bda52ccb61875a92c97f9d24fcfcd6752852a4644dfc4c1982b8e94e52b37",
    "ee_text": "알레르기성 비염(재채기, 코막힘, 가려움, 눈의 작열감), 만성 특발성 두드러기",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100997/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:01Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100997-e1ee394d",
+   "content_sha256": "e1ee394d6b1296b0041d11910544d5c8d4f9bb31eb396ef38a847ef1995497f5",
+   "text": "(경구 : 정제) 성인 및 12세 이상의 소아 : 로라타딘으로서 1일 1회 10mg을 경구투여한다. 6-12세 미만의 소아 - 체중 30kg이상 : 이 약으로서 1일 1회 10mg 투여한다. - 체중 30kg이하 : 이 약으로서 1일 1회 5mg 투여한다. 연령, 증상에 따라 적절히 증감한다. (경구 : 시럽제) 성인 및 12세 이상의 소아 : 로라타딘으로서 1일 1회 10mg을 경구투여한다. 2-12세 미만의 소아 - 체중 30kg 이상 : 이 약으로서 1일 1회 10mg 투여한다. - 체중 30kg 이하 : 이 약으로서 1일 1회 5mg 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100997/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

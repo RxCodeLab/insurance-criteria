@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199501432",
- "history_fetched_at": "2026-08-28T13:23:46Z",
  "revisions": [
   {
    "revision_id": "199501432-0c05ae76",
    "content_sha256": "0c05ae76778ee81a998e8679e8f985a6dd625ca3b57be593c3732d8524e13c5b",
    "ee_text": "차고 딱딱한 음식을 먹은 후 명치가 답답하고 아픈 증상",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501432/EE",
    "first_observed_at": "2026-08-28T13:23:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199501432-aae83c12",
+   "content_sha256": "aae83c121e21221dbe2529827eb33c529799660a99056ae7c82d05a74ce4f013",
+   "text": "보통 성인 1회 1포(1회 용량)(1병)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501432/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

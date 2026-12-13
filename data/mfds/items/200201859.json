@@ -12,17 +12,26 @@
  "edi_code": "664100231",
  "atc_code": "V04CX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201859",
- "history_fetched_at": "2026-09-08T08:36:15Z",
  "revisions": [
   {
    "revision_id": "200201859-d3bf0e87",
    "content_sha256": "d3bf0e874a088653ad6f2be6be3fea93b040ce99b4f3888984a1d29d793fb086",
    "ee_text": "1. 간기능 검사(혈장 소실(없어짐)율, 혈중 정체율과 간혈류량 측정): 간질환의 진단, 예후 치유의 판정 2. 순환기능 검사(심박출량, 평균 순환시간 또는 이상혈류량의 측정): 심장 혈관계 질환의 진단 3. 형광 안저혈관 조영술",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201859/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:15Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201859-8635fc31",
+   "content_sha256": "8635fc311b1748f714d539b0bcbc9d80133c590623d7d43b60585921f902ceb3",
+   "text": "1. 간기능 검사 1) 혈장 소실(없어짐)율 측정법(정밀법): 25mg을 주사용수 5mL에 녹이고 0.5mg/kg을 정맥주입한다. (주정맥) 반대측 주정맥에서 5, 10, 15분 후 채혈하여 정량한다. 혈장 소실율은 간질환의 성상, 심한 정도에 따라 점점 감소한다. 2) 혈중 정체율 측정법(1회 채혈법): 1)의 방법에 따르며 15분 후에 1회 채혈하여 정량한다. 3) 간혈류량 측정법: 25mg을 소량의 주사용수에 용해하고 생리식염액으로 2.5~5 mg/mL 용액이 되도록 희석한다. 초회에 3mg을 정맥주입하고 이어서 0.27~0.49mg/분으로 약 50분간 채혈이 끝날 때까지 일정속도로 정맥주입한다. 점적정주 개시 20분 후부터 5분마다 6회 채혈하여 측정한다. 2. 순환기능 검사(지시약 희석법): 25mg을 주사용수 5mL에 용해하고 성인은 1회 5~10mg을 전완정맥에 주입하고 805nm 파장에서 광량변화를 기록한다. 3. 형광 안저혈관조영술: 최고 40mg을 주사용수 2mL에 녹여 전주정맥에 주입한다. 주입 후 즉시 5mL 생리식염수를 주입한다. 용량은 촬영장비의 감도 및 기술에 따라 달라질 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201859/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

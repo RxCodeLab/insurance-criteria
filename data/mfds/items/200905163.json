@@ -7,7 +7,7 @@
  "permit_date": "20090710",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M252787]트리메부틴말레산염|[M040634]침강탄산칼슘|[M070009]감초가루|[M050379]리파제|[M080221]스코폴리아엑스|[M267745]디아스타제·프로테아제·셀룰라제|[M040631]탄산수소나트륨|[M050448]메타규산알루민산마그네슘",
+ "main_item_ingr": "[M040634]침강탄산칼슘|[M070009]감초가루|[M050379]리파제|[M080221]스코폴리아엑스|[M267745]디아스타제·프로테아제·셀룰라제|[M040631]탄산수소나트륨|[M050448]메타규산알루민산마그네슘|[M252787]트리메부틴말레산염",
  "main_item_ingr_eng": "Diastase·Protease·Cellulase/Glycyrrhiza Powder/Lipase/Magnesium Aluminometasilicate/Precipitated Calcium Carbonate/Scopolia Extract/Sodium Bicarbonate/Trimebutine Maleate",
  "edi_code": "",
  "atc_code": "A02AX",
@@ -20,8 +20,19 @@
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 식체(위체), 구역, 구토, 위통, 신트림, 소화불량, 식욕감퇴(식욕부진), 과식, 소화촉진, 소화불량으로 인한 위부팽만감",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905163/EE",
    "first_observed_at": "2026-08-27T13:40:59Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200905163-f2c0958d",
+   "content_sha256": "f2c0958d58966cbb8dfdece77dcb936e65701aac4e3b378e4b7a699b896353a9",
+   "text": "성인 1회 2정, 1일 3회 매 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905163/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

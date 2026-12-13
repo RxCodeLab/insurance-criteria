@@ -2,7 +2,7 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "202401079",
- "item_name": "비타포유정",
+ "item_name": "데일리포유정",
  "entp_name": "(주)한풍제약",
  "permit_date": "20240502",
  "cancel_date": "",
@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401079",
- "history_fetched_at": "2026-09-08T09:02:57Z",
  "revisions": [
   {
    "revision_id": "202401079-641f48fd",
    "content_sha256": "641f48fd3332df3089e232770e56e63cc7b74c9899f8099f77f1ce37ef89583b",
    "ee_text": "○ 다음 경우의 비타민 A, D, E, B1, B2, B6, C의 보급 - 육체피로 - 임신∙수유기 - 병중∙병후(병을 앓는 동안이나 회복 후)의 체력 저하 시 - 발육기 - 노년기 - 이 약에 함유된 비타민 등의 효능∙효과는 다음과 같다. • 눈의 건조함의 완화 • 야맹증(밤에 잘 못 보는 증상) • 뼈, 이의 발육불량 • 구루병의 예방 • 다음 증상의 완화: 신경통, 근육통, 관절통(요통, 어깨결림 등) • 각기 • 눈의 피로 ○ 철 결핍성 빈혈의 예방 및 치료 ○ 아연의 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401079/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:57Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-05-02"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401079-72690e1a",
+   "content_sha256": "72690e1a2c52da7cf449c45f74d151cf5d5a7d8d6a04059820e3f4fa79835731",
+   "text": "만 12세 이상 및 성인: 1일 1회, 1회 1정을 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401079/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

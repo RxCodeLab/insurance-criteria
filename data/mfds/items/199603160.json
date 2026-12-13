@@ -13,6 +13,10 @@
  "atc_code": "A02BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199603160",
  "history_fetched_at": "2026-12-04T21:07:42Z",
+ "history_revision": [
+  "8b98a665bbcaa73135efae851cd130179f137b4ec8fa6561d8cbc28fcb62b752",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603160/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199603160-8b98a665",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:30:27Z"
   }
  ],
- "history_revision": [
-  "8b98a665bbcaa73135efae851cd130179f137b4ec8fa6561d8cbc28fcb62b752",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603160/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199603160-9f08be2b",
+   "content_sha256": "9f08be2bcf50e101f345a7b79d0f34d2e1051b78ba1723baeaf9835495754d58",
+   "text": "1. 위·십이지장궤양과 비스테로이드성 소염진통제 투여로 인한 위.십이지장염 및 위·십이지장궤양의 치료: 1회 1정 (미소프로스톨로서 200㎍)) 씩 1일 4회 4~8주간 식사시및 취침시에 경구투여한다. 2. 비스테로이드성 소염 진통제 투여로 인한 위·십이지장염 및 위·십이지장궤양의 예방 : 1일 2~4정 (미소프로소톨로서 400~800㎍)을 식사시 및 취침시에 분할 경구 투여한다. 이 약은 의사의 지시에 따라 비스테로이드성 소염진통제 치료기간에 투여한다. 부작용으로 일어날 수 있는 설사를 최소한 줄이기 위해 이 약은 음식과 함께 투여하며 마그네슘 함유 제산제와 병용을 피한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603160/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

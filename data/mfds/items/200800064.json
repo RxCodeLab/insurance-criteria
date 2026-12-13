@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C08DB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200800064",
- "history_fetched_at": "2026-09-08T08:42:08Z",
  "revisions": [
   {
    "revision_id": "200800064-577ff172",
    "content_sha256": "577ff172d5a95c87321764c06986d6fef3f4f7ab66a1595ad8a8b464a314bc73",
    "ee_text": "협심증, 본태성고혈압(경증-중등도)",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800064/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:08Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200800064-4935f5e8",
+   "content_sha256": "4935f5e803cfc3eaeaa2cfe6959030bf9e0d6571186e97c01669984cce2bf396",
+   "text": "성인 : 딜티아젬염산염으로서 1회 30-60mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800064/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

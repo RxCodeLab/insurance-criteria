@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:17Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201007457-8d9383aa",
+   "content_sha256": "8d9383aa859a8b2a4e84a4bb6d86355c647964d4d2acd26ae783e8d78295dbf4",
+   "text": "보통, 성인표준량으로서 1일 1,500~2,000mL(1,500~2,000Kcal)를 비강튜브, 위루 또는 장루에서 위, 십이지장 또는 공장 내에 지속적 또는 1일 수회에 나누어 투여한다. 투여속도는 100mL/시간으로 한다. 경구 섭취가 가능한 경우에는 1일 1회 또는 수회에 나누어 경구 투여할 수 있다. 투여개시 시에는 보통 1일당 성인 400mL(400Kcal)를 물로 희석(0.5Kcal/mL 정도)하여 저속도(100mL/시간 이하)로 투여하며, 임상증상에 주의하면서 증량하여 2~7일에 표준량에 도달하도록 한다. 연령, 증상, 체중에 따라 투여량, 투여농도, 투여속도를 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007457/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
  ]
 }

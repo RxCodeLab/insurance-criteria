@@ -7,22 +7,31 @@
  "permit_date": "20190618",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051015]알란토인|[M040131]리도카인|[M223240]토코페롤아세테이트|[M223298]프레드니솔론아세테이트",
+ "main_item_ingr": "[M223298]프레드니솔론아세테이트|[M223240]토코페롤아세테이트|[M040131]리도카인|[M051015]알란토인",
  "main_item_ingr_eng": "Allantoin/Lidocaine/Prednisolone Acetate/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "C05AA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904220",
- "history_fetched_at": "2026-08-28T13:25:08Z",
  "revisions": [
   {
    "revision_id": "201904220-09f57f5f",
    "content_sha256": "09f57f5f32264c84ed33845dd2fe978748463d4dec82f280c304fa84f7f19db5",
    "ee_text": "치열ㆍ치핵의 아픔ㆍ가려움ㆍ부종(부기)ㆍ출혈의 일시적 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904220/EE",
    "first_observed_at": "2026-08-28T13:25:08Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-06-18",
+   "last_observed_at": "2026-12-13T05:26:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904220-27a50f56",
+   "content_sha256": "27a50f56a5fd99447b2a04a7e88dbd62c260ea7f11e5d532bec0f010fdd48eb6",
+   "text": "도포하는 경우 1일 3회의 범위 내에서 환부에 직접 바른다 주입하는 경우 만 15세 이상 및 성인 : 1회 2g, 1일 3회의 범위 내에서 직장내 삽입하여 주입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904220/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "644309351",
  "atc_code": "R07AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202001761",
- "history_fetched_at": "2026-08-28T13:25:15Z",
  "revisions": [
   {
    "revision_id": "202001761-81c1667c",
    "content_sha256": "81c1667c477816e5773a67e1284e76e00fef54252db20ae19af6b515cce2639d",
    "ee_text": "급성기관지염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001761/EE",
    "first_observed_at": "2026-08-28T13:25:15Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-03-13",
+   "last_observed_at": "2026-12-13T05:26:52Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001761-89971cde",
+   "content_sha256": "89971cde268e988b5301c5bbeb887cab9d0fce4e90eea4a43863cb5e6bee2ef8",
+   "text": "성인 : 1회 9ml, 1일 3회, 식전 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001761/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:52Z",
+   "last_observed_at": "2026-12-13T05:26:52Z"
   }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503637-636692dc",
+   "content_sha256": "636692dc5575ac74d7c8362c46b72b1b7445c2659827946452b249713817d93a",
+   "text": "1회 1정, 1일 3회 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503637/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
  ]
 }

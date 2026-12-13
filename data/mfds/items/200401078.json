@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R03CC12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401078",
- "history_fetched_at": "2026-09-08T08:37:43Z",
  "revisions": [
   {
    "revision_id": "200401078-a1a7c78f",
    "content_sha256": "a1a7c78f7ca0b09b30a03e6552842056f52975ab0292f129598c6089a788fb17",
    "ee_text": "기관지천식, 기관지경련을 수반하는 만성기관지염, 폐기종 및 기타 폐관련 질환",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401078/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:43Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401078-7fef2319",
+   "content_sha256": "7fef2319241a44977f87d23ffd324b38b970bd84894230e9959d5ab7bb671e1f",
+   "text": "- 12세 이상 소아 및 성인 : 초기권장용량은 1일 1회 10mL이다. 투여 1-2주후 증상에 따라 1일 1회 20mL까지 증량할 수 있다. 중증 신기능부전환자(크레아티닌 청소율<50mL/min)에서 초기 권장용량은 5mL으로 한다. - 소아(2-12세) : 일반적으로 권장용량은 1일 1회 10mL이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401078/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

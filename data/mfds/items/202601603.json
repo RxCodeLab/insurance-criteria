@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601603",
- "history_fetched_at": "2026-09-08T09:05:16Z",
  "revisions": [
   {
    "revision_id": "202601603-8c16c6b1",
    "content_sha256": "8c16c6b1190d1621e983947780e5fe406d4499851bb1bea6da106d253a654792",
    "ee_text": "여드름, 뾰루지",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601603/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:16Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-06-04"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601603-3cebed3b",
+   "content_sha256": "3cebed3b48a27a904d371e3b61c520ea274806758ee3e84310bd006949c67529",
+   "text": "비누 등으로 세안 후 적당량을 1일 수회 환부(질환 부위)에 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601603/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20120222",
  "cancel_date": "20260824",
  "status": "취하",
- "main_item_ingr": "[M070611]살리실산글리콜|[M223254]티몰|[M203279]살리실산메틸|[M204418]d-캄파|[M279284]L-멘톨",
+ "main_item_ingr": "[M279284]L-멘톨|[M204418]d-캄파|[M203279]살리실산메틸|[M223254]티몰|[M070611]살리실산글리콜",
  "main_item_ingr_eng": "D-Camphor/Glycol Salicylate/L-Menthol/Methyl Salicylate/Thymol",
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201201060",
- "history_fetched_at": "2026-09-08T08:45:11Z",
  "revisions": [
   {
    "revision_id": "201201060-15a7defb",
    "content_sha256": "15a7defb394f25a120ce367c3191c875e211125a9e2805561bd4dfcc40fd6e10",
    "ee_text": "다음 경우에서의 근육이나 관절 통증의 일시적 경감 : 관절염, 근육통, 염좌, 타박상, 삠",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201060/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:11Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201201060-24540709",
+   "content_sha256": "24540709971f2eece4617e436ef66f1a52f090b6f71c80c711656003e7bba88f",
+   "text": "성인 또는 12세 이상 사용 할 것. 적용할 부위를 깨끗이 하고 건조시킬 것. 사용전에 제품을 위, 아래로 흔들어 사용할 것. 3초 이상 환부에 적용하지 말 것. 12세 이하의 경우 : 의사에게 문의할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201060/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

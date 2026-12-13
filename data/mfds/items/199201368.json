@@ -7,27 +7,31 @@
  "permit_date": "19920707",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222998]L-리신염산염|[M218567]L-메티오닌|[M204442]L-페닐알라닌|[M103060]L-트레오닌|[M214274]L-트리프토판|[M209360]L-발린|[M222531]L-류신|[M222530]L-이소류신|[M214313]L-티로신|[M204435]L-세린|[M209366]L-알라닌|[M103077]L-아르기닌|[M088656]글리신|[M215288]L-히스티딘|[M214861]L-프롤린",
+ "main_item_ingr": "[M209360]L-발린|[M214274]L-트리프토판|[M103060]L-트레오닌|[M204442]L-페닐알라닌|[M218567]L-메티오닌|[M222998]L-리신염산염|[M222531]L-류신|[M222530]L-이소류신|[M214313]L-티로신|[M204435]L-세린|[M209366]L-알라닌|[M103077]L-아르기닌|[M088656]글리신|[M215288]L-히스티딘|[M214861]L-프롤린",
  "main_item_ingr_eng": "Glycine/L-Alanine/L-Arginine/L-Histidine/L-Isoleucine/L-Leucine/L-Lysine Hydrochloride/L-Methionine/L-Phenylalanine/L-Proline/L-Serine/L-Threonine/L-Tryptophan/L-Tyrosine/L-Valine",
  "edi_code": "640001151,640001161",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199201368",
- "history_fetched_at": "2026-12-11T08:32:10Z",
  "revisions": [
   {
    "revision_id": "199201368-8feb80fe",
    "content_sha256": "8feb80fecdaca9161ac97a59da42cdc917762804db3cea4f635aeab88fe1038b",
    "ee_text": "다음 상태의 아미노산 보급: 저단백혈증, 저영양상태, 수술전후",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201368/EE",
    "first_observed_at": "2026-08-28T13:23:44Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8feb80fecdaca9161ac97a59da42cdc917762804db3cea4f635aeab88fe1038b",
-  "17"
+ "usage_revisions": [
+  {
+   "revision_id": "199201368-012c85b5",
+   "content_sha256": "012c85b5f51a4c2262403dfb4e6b2b640c6f95761344984c455f90a3c7516e02",
+   "text": "○성인 : 총 아미노산으로서 체중 kg당 1일 1～1.5 g을 최대용량으로 정맥 내 점적주사를 한다(성인 1일 1 mL/kg 정맥 내 점적주사, 최대 투여량 20 mL/kg). ○투여속도 : 60분간에 총 아미노산으로서 10 g정도의 농도가 바람직하며, 1분간 25～30적을 점적주사함을 원칙으로 한다. 소아, 고령자, 단백요구량이 많은 화상 환자 등의 경우는 용량 및 주입속도를 적절히 조절하여 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201368/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400042",
- "history_fetched_at": "2026-09-08T09:02:37Z",
  "revisions": [
   {
    "revision_id": "202400042-e4671fbf",
    "content_sha256": "e4671fbf5ae6c367f383804e32366da4927e7e7011cc49409d0b6623c9df6bcc",
    "ee_text": "전립선비대에 의한 배뇨(소변을 눔)곤란 · 잔뇨 및 잔뇨감 · 빈뇨",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400042/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:37Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2024-01-05"
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400042-38fb3719",
+   "content_sha256": "38fb3719aa7552aa2394001dfb0f131dff5fcb2647271c625c9e85be129bdabc",
+   "text": "성인 1회 2캡슐씩, 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400042/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

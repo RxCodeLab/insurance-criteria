@@ -7,12 +7,17 @@
  "permit_date": "19790315",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040353]아세트아미노펜|[M223183]카페인무수물|[M040499]이소프로필안티피린",
+ "main_item_ingr": "[M040499]이소프로필안티피린|[M223183]카페인무수물|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine/Isopropylantipyrine",
  "edi_code": "",
  "atc_code": "N02BE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900277",
  "history_fetched_at": "2026-12-06T14:52:34Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c6e5ac7ecd83f1515b8deefe8c8cde1dcd58ad43b1fc4e47bbc2bc6419c8aaab",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900277/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197900277-c6e5ac7e",
@@ -20,15 +25,21 @@
    "ee_text": "다음 질환의 진통 및 해열시 단기치료: - 두통, 치통, 발치(이를 뽑음)후 동통(통증), 인후(목구멍)통, 귀의 통증, 관절통, 신경통, 요(허리)통, 근육통, 견통(어깨통증), 타박통, 골절통, 염좌통(삔 통증), 월경통(생리통), 외상(상처)통의 진통 - 오한(춥고 떨리는 증상), 발열시의 해열",
    "ee_doc_id": "26",
    "first_observed_at": "2026-08-27T12:56:38Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900277/EE",
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c6e5ac7ecd83f1515b8deefe8c8cde1dcd58ad43b1fc4e47bbc2bc6419c8aaab",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900277/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "197900277-e7b0918d",
+   "content_sha256": "e7b0918df84b821f4b574508d7c45eaf2e90dec137201da45ae64440d0a7ab24",
+   "text": "성인 1회 1정 1일 3회까지 공복(빈속)시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다. 이 약은 원칙적으로 단기 복용한다. 15세 미만의 소아는 이 약을 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900277/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

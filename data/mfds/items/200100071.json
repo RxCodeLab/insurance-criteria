@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100071",
- "history_fetched_at": "2026-09-08T08:34:46Z",
  "revisions": [
   {
    "revision_id": "200100071-8092f99e",
    "content_sha256": "8092f99eabbf1a01a945fdb731cc2b62cd1b10c754461093008e341ecc3c2b94",
    "ee_text": "· 변비 · 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100071/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:46Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100071-91b98ec0",
+   "content_sha256": "91b98ec0729ea938e5846c667f07ecbc917d3234d04a01374cf2d7691ec2ee2d",
+   "text": "보통 성인(만 15세 이상) 1회 1포(3.9g), 만 11세 이상 ~ 만 15세 미만 2/3포(2.6g), 만 7세 이상 ~ 만 11세 미만 1/2포(2.0g), 만 3세 이상 ~ 만 7세 미만 1/3포(1.3g)를 1일 2회 아침, 저녁 공복시(식전 또는 식간)에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100071/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

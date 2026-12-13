@@ -12,17 +12,26 @@
  "edi_code": "644704951",
  "atc_code": "N07XX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202295",
- "history_fetched_at": "2026-09-08T09:01:21Z",
  "revisions": [
   {
    "revision_id": "202202295-3dcbaac2",
    "content_sha256": "3dcbaac2513aa90776f41725aa5978e4a95427034dc9530622dce9c2fa2bb1c7",
    "ee_text": "근위축성측삭경화증 (amyotrophic lateral sclerosis) 환자의 생존기간을 연장시키거나 기관절개시점을 늦추어 준다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202295/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:21Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-05-31"
+   "last_observed_at": "2026-12-13T05:27:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202295-b46dcf19",
+   "content_sha256": "b46dcf19fbd130f238f0502536156b60ecb66274f3a573c1179fccde8a607eb9",
+   "text": "성인 및 노인에 대한 이 약의 권장용량은 1일 100mg/20ml이며, 매 12시간 간격으로 50mg/10ml씩 경구투여, 또는 PEG관(Percutaneous endoscopic gastrostomy tubes)을 이용하여 투여한다. 용량을 증가시킴으로서 특별하게 유익성이 증가되는 것은 기대할 수 없으나 이상반응은 증가한다. 음식물로 인한 생체이용률(bioavailability)의 감소를 방지하기 위하여 최소한 식사 1시간 전 또는 2시간 이후에 이 약을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202295/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:22Z",
+   "last_observed_at": "2026-12-13T05:27:22Z"
   }
  ]
 }

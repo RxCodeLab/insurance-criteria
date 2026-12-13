@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202008345",
- "history_fetched_at": "2026-09-08T08:59:43Z",
  "revisions": [
   {
    "revision_id": "202008345-e729ad2d",
    "content_sha256": "e729ad2d59470b4733eab70cd76421b86f6c5a2c21af75ea4b0249346ea3d400",
    "ee_text": "1. 관류 2. 피부, 창상(상처)면, 점막의 세정, 습포(적셔서 대는 것) 3. 함수(양치질), 분무흡입제로서 점막세정, 객담(가래)배출 촉진 4. 의료용구의 세정",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008345/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:43Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-11-30"
+   "last_observed_at": "2026-12-13T05:27:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202008345-d8692483",
+   "content_sha256": "d86924834288e1d7d30e3df0ea0b16cfd862d4bb3bb4ac2a07f0f1268cda6f0b",
+   "text": "1. 관류액으로 사용시에는 의사의 지시에 따라 적량 사용한다. 2. 피부, 창상(상처)면, 점막의 세정, 습포(적셔서 대는 것)에 적량 사용한다. 3. 함수(양치질), 분무흡입에 적량 사용한다. 4. 의료용 기구의 세정에 쓴다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008345/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

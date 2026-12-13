@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "H02AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202321",
- "history_fetched_at": "2026-09-08T09:01:22Z",
  "revisions": [
   {
    "revision_id": "202202321-59aeb0ac",
    "content_sha256": "59aeb0ac0882fa6f51bd67a9a3196b620e107436cdc4c81fa1170724eefa371b",
    "ee_text": "류마티스관절염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202321/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:22Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-06-02"
+   "last_observed_at": "2026-12-13T05:27:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202321-fae09a80",
+   "content_sha256": "fae09a80152f73a5dde276837f416efe9aa4aa5b6fc83c11949c66ea3017d6de",
+   "text": "○ 관절내주사 대관절(슬관절 등) : 덱사메타손으로서 7.5 mg 중관절(주관절 등) : 덱사메타손으로서 2.5～5 mg 소관절(지관절 등) : 덱사메타손으로서 1.25 mg 까지 보통 성인 단회 관절내주사 한다. ○ 정맥주사 성인 : 덱사메타손으로서 2.5 mg을 2주에 1회 정맥주사 한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202321/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:22Z",
+   "last_observed_at": "2026-12-13T05:27:22Z"
   }
  ]
 }

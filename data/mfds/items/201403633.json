@@ -7,7 +7,7 @@
  "permit_date": "20140805",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M203364]슈도에페드린염산염|[M223211]클로르페니라민말레산염|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M223211]클로르페니라민말레산염|[M203364]슈도에페드린염산염",
  "main_item_ingr_eng": "Acetaminophen/Chlorpheniramine Maleate/Pseudoephedrine Hydrochloride",
  "edi_code": "",
  "atc_code": "R05X",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403633/EE",
    "first_observed_at": "2026-08-27T13:00:13Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
+   "last_observed_at": "2026-12-13T05:25:54Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403633-4a806c7a",
+   "content_sha256": "4a806c7a11e7076591f22a3f114d1ddd408413ce971cc8faac46d17f9a58caf8",
+   "text": "다음의 1회 용량을 1일 3-4회, 식후 30분 및 취침시에 복용한다. 복용간격은 4시간으로 한다. 만 15세 이상 : 20mL 만 11세 이상 - 만 15세 미만 : 13.33mL 만 7세 이상 - 만11세 미만 : 10mL 만 3세 이상 - 만 7세 미만 : 6.67mL 만 2세 이상 - 만 3세 미만 : 5mL 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403633/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

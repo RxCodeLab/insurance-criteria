@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601367",
- "history_fetched_at": "2026-09-08T09:05:10Z",
  "revisions": [
   {
    "revision_id": "202601367-d42120a8",
    "content_sha256": "d42120a8a40d35e5c2353b884f007c36e5de31bd4e1ca9bc0899f4c0852718b4",
    "ee_text": "1) 두부암 또는 경부암에 대한 방사선요법에 의해 일어나는 타액선의 기능저하로 인한 구강건조증의 치료 2) 쇼그렌증후군 환자의 구강건조증 또는 안구건조증 치료.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601367/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:10Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-05-11"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601367-9ae7c872",
+   "content_sha256": "9ae7c872e7e3cc4e8e218bc47b274f466c7c23ceb1640927e31c1644b7a0980b",
+   "text": "1) 두부암 또는 경부암 환자 이 약은 초기용량으로 1정(5㎎)을 1일 3회 경구투여한다. 통상 1일 투여량은 3~6정(15~30㎎, 1회 투여량 : 2정). 비록 치료초기에 개선이 있었을지라도 최소 12주동안 유지요법으로 투여할 때 유익한 반응이 나타난다. 투여량을 증가함에 따라, 일반적으로 부작용의 발현빈도도 증가한다. 내약성이 있고 효과적인 최저용량을 유지용량으로 한다. 2) 쇼그렌증후군 환자 1회 1정을 1일 4회, 6주간 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601367/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

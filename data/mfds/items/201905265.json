@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201905265",
- "history_fetched_at": "2026-08-28T13:25:09Z",
  "revisions": [
   {
    "revision_id": "201905265-711fcaa7",
    "content_sha256": "711fcaa7e921386301693f7e76db397ea16ce11048789fc7f62942d27b4a3c46",
    "ee_text": "다음 경우에서의 통증의 일시적 경감 : 치질, 경증(가벼운 증상)의 화상, 외상(상처), 자상(찔린상처)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905265/EE",
    "first_observed_at": "2026-08-28T13:25:09Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-07-24",
+   "last_observed_at": "2026-12-13T05:26:40Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905265-5f988f63",
+   "content_sha256": "5f988f63468901d956b3d82a34c35f71623ac7cb259304405cd97c22e40a3fd6",
+   "text": "증상에 따라 적당량 도포한다. 1일 최대 투여용량은 20g(리도카인으로서 1,000mg)을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905265/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:40Z",
+   "last_observed_at": "2026-12-13T05:26:40Z"
   }
  ]
 }

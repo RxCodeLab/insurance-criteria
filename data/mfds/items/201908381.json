@@ -12,17 +12,26 @@
  "edi_code": "642308210",
  "atc_code": "A02BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908381",
- "history_fetched_at": "2026-09-08T08:57:15Z",
  "revisions": [
   {
    "revision_id": "201908381-0f285e51",
    "content_sha256": "0f285e51ea1b30401cc01e50591d247f627e8f45212ab36f6faae2e7ad16b925",
    "ee_text": "1. 주효능 효과 위.십이지장궤양, 문합부궤양, 상부소화관출혈(소화성궤양, 급성스트레스궤양, 출혈성위염에 의한), 역류성식도염, 졸링거-엘리슨증후군, 다음 질환의 위점막 병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908381/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:15Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-12"
+   "last_observed_at": "2026-12-13T05:26:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908381-0a7d43d4",
+   "content_sha256": "0a7d43d450008185566d13f26552645296da12c844691503168d37b588ddd19c",
+   "text": "1. 위.십이지장궤양, 문합부궤양, 상부소화관출혈(소화성궤양, 급성스트레스궤양, 출혈성궤양에 의한), 역류성식도염, 졸링거-엘리슨증후군 : 성인 파모티딘으로서 1회 20mg 1일 2회(아침식사후, 저녁식사후 또는 취침시) 경구투여하거 나또는 1회 40mg 1일 1회(취침시) 경구투여한다. 상부소화관 출혈의 경우에는 보통 주사제로 치료를 개시하고, 경구투여가 가능하게 된 후에는 경구투여로 바꾼다. 2. 다음 질환의 위점막 병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기 성인 : 파모티딘으로서 1회 10mg 1일 2회(아침식사후, 저녁식사후 또는 취침 시) 경구투여하거나 또는 1회 20mg 1일 1회(취침시) 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908381/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:48Z",
+   "last_observed_at": "2026-12-13T05:26:48Z"
   }
  ]
 }

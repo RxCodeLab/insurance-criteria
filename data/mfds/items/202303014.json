@@ -12,17 +12,26 @@
  "edi_code": "694004350",
  "atc_code": "A02BC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303014",
- "history_fetched_at": "2026-09-08T09:02:28Z",
  "revisions": [
   {
    "revision_id": "202303014-54dbf58d",
    "content_sha256": "54dbf58d1bbae3545ad7524bb8620fa358d561f23a0a675c3be322c327cdd685",
    "ee_text": "위·십이지장 궤양 과거력이 있는 환자에 있어서, 1일 100mg 이하의 저용량 아스피린 투여에 의한 위·십이지장 궤양 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303014/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:28Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-10-30"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303014-8ffa43b8",
+   "content_sha256": "8ffa43b8b13f38fbba2a013d067717019351801e8921f3a4cd4f092dfe75424f",
+   "text": "성인에서의 상용량은 라베프라졸나트륨으로서 5mg을 1일 1회 경구 투여하는 것이다. - 간장애 환자 간경변 환자에서 간성뇌증의 이상반응이 보고되었다. 따라서 신중히 투여하여야 한다. - 소아 소아에 대한 안전성이 확립되어 있지 않다. - 고령자 간기능이 저하되어 있는 경우가 많으므로 신중히 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303014/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

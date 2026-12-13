@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908517",
- "history_fetched_at": "2026-09-08T08:57:18Z",
  "revisions": [
   {
    "revision_id": "201908517-dddf96ff",
    "content_sha256": "dddf96ffc82eb03cb8c613563e4360c93d3ec8dac1e7c07be9b2e2c3f7d257ea",
    "ee_text": "인후염의 단기 증상 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908517/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:18Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-18"
+   "last_observed_at": "2026-12-13T05:26:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908517-2826e629",
+   "content_sha256": "2826e629e66a997c3f9ae275b98f65011a1cf9847285dbb6e428e09ea5a91798",
+   "text": "구강에 단기간으로만 사용해야 한다. 18세 이상 성인 : 필요 시 3~6시간 마다 1회 3번씩 인후(목구멍)에 분사한다. 1일 최대 5회(15번)까지 사용한다. 분사할 때 숨을 쉬면 안 된다. 이 약은 최대 3일간 사용하도록 권장된다. 18세 미만 소아는 복용하지 않는다. 고령자 : 현재까지 사용경험이 제한적이므로 제시된 권장량은 없다. 최초 사용 시에는 최소 4번 이상 시험분사 후 사용한다. 매 사용 전 1번 이상 시험분사를 해야 한다. 이 약을 사용하기 전에 분무구를 몸 반대 방향으로 놓고, 미세하고 균일하게 분사되는지를 항상 확인해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908517/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:48Z",
+   "last_observed_at": "2026-12-13T05:26:48Z"
   }
  ]
 }

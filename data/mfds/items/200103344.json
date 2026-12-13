@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200103344",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200103344-061a4c59",
    "content_sha256": "061a4c59b8181e5da2004e5a882732e00de67df0bc6012ffecd1b2a186a4c71d",
    "ee_text": "다음질환의 치료보조 : 만성간질환, 지방간, 간경변, 중독성 간질환",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103344/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200103344-c8cfb79a",
+   "content_sha256": "c8cfb79aeb721e9e3dba2d1463059efe400abc5c4dcb9a0f1dd4ab665ba6dae0",
+   "text": "성인 1일 1회 1캅셀, 1일 3회 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103344/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

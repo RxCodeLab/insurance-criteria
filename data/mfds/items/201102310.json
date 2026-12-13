@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AB15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201102310",
- "history_fetched_at": "2026-09-08T08:44:35Z",
  "revisions": [
   {
    "revision_id": "201102310-b650850a",
    "content_sha256": "b650850a980bddb7e1632558c69e10beed0848e62fea06d3f67de193074ffc45",
    "ee_text": "수술후 중등도 통증에 대한 단기 요법에 사용된다. 병원에서 반드시 처방을 받아야 한다. 치료기간은 최대 7일이다.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201102310/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:35Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201102310-1a57eda2",
+   "content_sha256": "1a57eda2ecad4347347fcaaac3a77ae64376a012baa0ca9786bf719108ae96a5",
+   "text": "음식을 섭취한 후 복용하도록 한다. 이 약은 단기 투여(7일 이내)하고 장기 투여 하지 않는다. 증상을 개선하기 위해 최단 기간동안 최소 유효량을 투여하여 이상반응을 최소화 할 수 있다. 성인 1회 10mg을 4-6시간마다 투여하여 1일 40mg을 초과하지 않도록 한다. 마약성 진통제(몰핀, 페티딘 등)는 함께 복용 할 수 있고 통증이 가장 심한 수술후 초기에 최적의 진통효과를 위해 사용 할 수 있다. 이 약은 Opioid 결합을 방해하지 않고, Opioid와 관련한 호흡저하증세나 진정 작용을 악화 시키지 않는다. 주사제를 투여받은 환자가 정제 투여로 전환한 경우, 총 1일 혼용량은 90mg을 초과해서는 안되고(노인, 신장장애환자, 50kg 미만 환자는 60mg), 정제 용량은 40mg을 초과해서는 안된다. 환자는 가능한 빨리 경구투여로 전환해야 한다. 노인 노인들은 심각한 이상반응의 증가 위험이 있다. 비스테로이드성 소염진통제(NSAID)가 필요할 경우 최단기간 동안 최소 유효량을 투여하도록 한다. 비스테로이드성 소염진통제 투여 시 위장관 출혈에 대한 정기적인 모니터링이 필요하다. 소아 이 약은 16세 이하 소아에게는 투여하지 않는 것이 바람직하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201102310/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

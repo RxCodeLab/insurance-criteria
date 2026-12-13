@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901442",
- "history_fetched_at": "2026-08-28T13:23:51Z",
  "revisions": [
   {
    "revision_id": "199901442-784f1f07",
    "content_sha256": "784f1f076f141351d07c76c2a8c8875948a8d7cab5b3f858869cab71c35e2009",
    "ee_text": "칼슘 결핍 및 기타 칼슘 보급",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901442/EE",
    "first_observed_at": "2026-08-28T13:23:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901442-663b9945",
+   "content_sha256": "663b9945d07e7d30dbc594c0f301f4972c69c14ad8d2e75550e7070a39064f84",
+   "text": "○ 성인 : 1회 3정, ○ 8∼14세 : 1∼2정, ○ 3∼7세 : 1정씩 1일 3회 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901442/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

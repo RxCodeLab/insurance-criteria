@@ -12,22 +12,26 @@
  "edi_code": "645100222",
  "atc_code": "B05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197300057",
- "history_fetched_at": "2026-12-06T13:55:56Z",
  "revisions": [
   {
    "revision_id": "197300057-417c5b7d",
    "content_sha256": "417c5b7d04347b1bd570f6fdaa580729f693f615c12571566bdc3572705b954b",
    "ee_text": "1. 간질환, 당뇨병시의 수분·에너지 보급 2. 수술전·후의 수분·에너지 보급",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300057/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "417c5b7d04347b1bd570f6fdaa580729f693f615c12571566bdc3572705b954b",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "197300057-8d3d3087",
+   "content_sha256": "8d3d308746038251e5bb8062320cb58fd82c9f01dcee0fb5b47d4db7016e0536",
+   "text": "○ 성인 : D-소르비톨로서 보통 1회 4∼50 g 1일 1∼수회 천천히 정맥주사 또는 점적정맥주사한다. ○ 1일 최대량은 이 약으로서 100 g이다. ○ 점적정맥주사 속도는 이 약으로서 시간당 0.5 g/kg이하로 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300057/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

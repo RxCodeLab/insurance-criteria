@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801817",
- "history_fetched_at": "2026-08-27T13:01:29Z",
  "revisions": [
   {
    "revision_id": "201801817-322de244",
    "content_sha256": "322de24465f741816b6905f8f9d18a3e45aa59569d509e8931e74ca2b9660bf3",
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801817/EE",
    "first_observed_at": "2026-08-27T13:01:29Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-04-27",
+   "last_observed_at": "2026-12-13T05:26:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801817-054175ad",
+   "content_sha256": "054175ad0dfd58386a18e891ffc563ed872b75c98d89b7b3ac40bfc9ef5137d1",
+   "text": "성인 1일 3회, 1회 1병(30ml)을 식후에 복용한다 어린이 1회 11세 이상 ~ 15세 미만 2/3(20ml) 7세 이상 ~ 11세 미만 1/2(15ml) 3세 이상 ~ 7세 미만 1/3(10ml) 2세 이상 ~ 3세 미만 1/4(7.5ml) ** 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801817/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

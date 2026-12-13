@@ -7,7 +7,7 @@
  "permit_date": "20040402",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M085595]말레인산돔페리돈|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M085595]말레인산돔페리돈",
  "main_item_ingr_eng": "Acetaminophen/Domperidone Maleate",
  "edi_code": "",
  "atc_code": "N02CX",
@@ -20,8 +20,19 @@
    "ee_text": "편두통 증후의 치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401471/EE",
    "first_observed_at": "2026-08-27T12:57:32Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401471-e1118b0b",
+   "content_sha256": "e1118b0b5c7d64078b10b3e9cb57364574ec48fb631f6b7df481dd5b00330476",
+   "text": "성인 1회 2정씩 1일 최대 8정까지 복용하며, 복용간격은 4시간 이상으로 한다. 편두통이 시작하거나 임박한 것을 알았을 때 즉시 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401471/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

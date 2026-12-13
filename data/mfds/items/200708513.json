@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200708513",
- "history_fetched_at": "2026-09-08T08:41:42Z",
  "revisions": [
   {
    "revision_id": "200708513-c2a50445",
    "content_sha256": "c2a5044552971a6ded892c9fcf84964d080f9a5dfd1899657b8e181ae64a0387",
    "ee_text": "1. 다음 질환에 의한 여러 증상의 개선 : 뇌동맥경화증 2. 이명, 난청 3. 다음 질환에 의한 말초순환장애 : 폐색성혈전혈관염(버거병), 레이노병 및 레이노증후군",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708513/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:42Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200708513-cc429347",
+   "content_sha256": "cc4293471ec284dccff4ba1b48311f418bcf4215c867af6dac0aa26aadbd7bfd",
+   "text": "성인 : 구연산니카메테이트로서 1일 150-300㎎을 3회 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708513/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

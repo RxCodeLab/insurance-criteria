@@ -7,22 +7,31 @@
  "permit_date": "20040802",
  "cancel_date": "20240503",
  "status": "취하",
- "main_item_ingr": "[M081192]메칠엔에스디아세틸시스테인|[M101122]췌장의단백분해효소",
+ "main_item_ingr": "[M101122]췌장의단백분해효소|[M081192]메칠엔에스디아세틸시스테인",
  "main_item_ingr_eng": "Methyl-N,S-Diacetylcysteine/Pancreatic Protease",
  "edi_code": "",
  "atc_code": "R05CB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401303",
- "history_fetched_at": "2026-09-08T08:37:46Z",
  "revisions": [
   {
    "revision_id": "200401303-ca7a3308",
    "content_sha256": "ca7a33088c03b47adf3217ef222c1f8263e552c8852b8274b0c581e382a66bb0",
    "ee_text": "다음 질환에서의 객담배출곤란 : 급·만성기관지염, 부비강염, 중이염, 인·후두염",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401303/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:46Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401303-dbd94df9",
+   "content_sha256": "dbd94df9fac99fc1d7c5b6719941647be8ce04cfda3db86bfdf64604af71b045",
+   "text": "성인 1회 1-2정 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401303/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

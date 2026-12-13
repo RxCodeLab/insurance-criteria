@@ -7,22 +7,31 @@
  "permit_date": "20260410",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M249960]사카로마이세스보울라르디균|[M040678]판크레아틴|[M100297]셀룰라제|[M227778]디메티콘|[M223167]우르소데옥시콜산",
+ "main_item_ingr": "[M223167]우르소데옥시콜산|[M227778]디메티콘|[M100297]셀룰라제|[M040678]판크레아틴|[M249960]사카로마이세스보울라르디균",
  "main_item_ingr_eng": "Cellulase/Dimethicone/Pancreatin/Saccharomyces Boulardii/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601028",
- "history_fetched_at": "2026-08-28T13:25:38Z",
  "revisions": [
   {
    "revision_id": "202601028-8d2c93aa",
    "content_sha256": "8d2c93aaa73583cb2932002c74d12fd0715b1486ec4bae3688059edcb7fed8a2",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감, 정장, 변비, 묽은 변, 복부 팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601028/EE",
    "first_observed_at": "2026-08-28T13:25:38Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-10",
+   "last_observed_at": "2026-12-13T05:27:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601028-acf34841",
+   "content_sha256": "acf348415a2e9607744295904f8d21cfed8f27ead0a37ffa398700f0a392b33d",
+   "text": "만 15세 이상 및 성인 : 1일 3회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601028/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

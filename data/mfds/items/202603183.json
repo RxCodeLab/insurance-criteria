@@ -10,19 +10,28 @@
  "main_item_ingr": "[M222856]비소프롤롤푸마르산염",
  "main_item_ingr_eng": "Bisoprolol Fumarate",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "C07AB07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603183",
- "history_fetched_at": "2026-11-07T18:54:49Z",
  "revisions": [
   {
    "revision_id": "202603183-8ebb226f",
    "content_sha256": "8ebb226f3dc5e62d172b2aced41905cb7af73ec8cae1f1927fdcb9821c3eb3ab",
    "ee_text": "좌심실 수축기능이 저하된 안정형 만성 심부전의 치료 : 이 약은 ACE저해제 및 이뇨제, 그리고 필요에 따라 강심배당체와 병용한다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603183/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:54:49Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-19"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603183-6f317833",
+   "content_sha256": "6f317833480a659fb2f5bbdb91099e9af69fe5634f4cca9ba6f2f513fea9bbd0",
+   "text": "아침 공복시 또는 아침 식사 때 씹지 않고 음료와 함께 복용한다. 안정형 만성 심부전 성인 : 비소프롤롤푸마르산염으로서 다음과 같이 용량을 증량하며 1일 1회 경구투여한다. 심부전의 급성증상이 없는 안정된 상태에서 이 약의 투여를 시작하여야 한다. 용량증량단계 이 약의 초회 투여용량은 1일 1.25mg이다. 내약성을 관찰하며 2.5mg, 3.75mg, 5mg, 7.5mg, 10mg의 순서로 매 단계마다 2주 이상의 간격을 두고 서서히 증량한다. 유지용량으로 1일 1회 10mg을 투여한다. 권장되는 1일 최대용량은 1일 1회 10mg 이다. 용량 증량 기간에는 혈압, 심박수 등의 환자상태 및 심부전 증상의 악화 여부를 면밀히 관찰하여야 한다. 치료용량 조절 최대 권장용량에서 내약성이 좋지 않은 경우, 점진적으로 용량을 줄이는 것을 고려한다. 일과적인 심부전의 증상 악화, 저혈압 또는 서맥이 발생한 경우, 병용약물의 용량 변경이 권장된다. 필요한 경우 일시적인 이 약의 용량 감소 또는 투약중지가 요구될 수 있으며, 이후 심부전 증상이 안정되면, 이 약의 투여 재개 또는 용량 증량을 고려해야 한다. 이 약의 투약을 갑자기 중단하면 심부전 증상의 급성 악화가 야기될 수 있으므로 서서히 용량을 줄이는 것이 권장된다. 이 약에 의한 안정형 만성 심부전 치료는 일반적으로 장기적 치료이다. 간장애 또는 신장애 환자 이 질환을 가진 만성심부전 환자군에서 약물동력학 정보가 확인되지 않았으므로, 이들 환자에게 용량을 증량할 때는 특히 주의한다. 고령자 이 약의 용량조절은 필요하지 않다. 소아 이 약은 소아에 대한 사용한 경험이없으므로 투여가 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603183/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

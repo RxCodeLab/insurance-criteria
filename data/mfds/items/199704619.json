@@ -12,17 +12,26 @@
  "edi_code": "657801460",
  "atc_code": "N02AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199704619",
- "history_fetched_at": "2026-09-08T08:31:34Z",
  "revisions": [
   {
    "revision_id": "199704619-bb08fbf5",
    "content_sha256": "bb08fbf5f1da86858ffe3abba6a6d3b02c618e5b56a9f77b99bef89b3f22d8ce",
    "ee_text": "심한 만성 통증의 완화",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704619/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:34Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199704619-e90cc12b",
+   "content_sha256": "e90cc12bea39db36385b15c4af9f21f10ace1490513da9091484619835aa5f1d",
+   "text": "(서방성 정제) 이 약은 12시간 간격으로 1일 2회 씹지 않고 그대로 삼켜서 복용한다. 투여용량은 통증의 정도와 환자의 이전 진통제 요구량에 따라 결정한다. 환자가 심한 통증을 호소하면, 보통 이 약으로서 1회 10∼20 mg, 1일 2회 투여하는 것으로 시작하며, 통증이 심해지거나, 모르핀에 대한 내성이 증가하면 모르핀 용량을 더 증량해야 한다. 다른 모르핀 경구제제에서 이 약으로 변경하는 경우에는 1일 모르핀 용량은 이전 사용량과 동일한 양을 절반씩 나누어 아침, 저녁으로 분할투여 한다. 이전에 모르핀 주사제를 투여하던 환자에게 대신 이 약을 투여할 경우에는 경구투여로 인한 모르핀 진통효과의 감소를 보충하기 위해 모르핀 용량을 충분히(약 50∼100 %) 증량하며, 환자 개인별로 용량을 조정한다. 이 약은 서방성 제형이므로 이와 관련된 모르핀의 장기간 지속효과 및 총 용량에 주의하고 필요할 경우 모르핀 주사제를 보충투여 한다. 다른 모르핀 경구제제와 마찬가지로, 급성복증 및 복부수술 후에 사용할 때에는 주의해서 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704619/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

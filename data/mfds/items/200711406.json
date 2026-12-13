@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200711406",
- "history_fetched_at": "2026-09-08T08:41:58Z",
  "revisions": [
   {
    "revision_id": "200711406-5e57f5de",
    "content_sha256": "5e57f5de9c94748ac8ef01af48c45c9444403cf7a77b6844f5fd84cb6391e93c",
    "ee_text": "다음 질환의 보조 치료 : 간기능장애, 독성 간질환, 초기 간경변",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711406/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:58Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711406-01cde76a",
+   "content_sha256": "01cde76a26c8114095b516feea805f2e44aaeb3ed836cd425e0c4db11c9305ad",
+   "text": "성인 : 아르기닌티디아시케이트로서 1회 100-200mg, 1일 2회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711406/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

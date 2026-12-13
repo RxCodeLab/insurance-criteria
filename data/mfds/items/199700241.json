@@ -12,17 +12,26 @@
  "edi_code": "658600751",
  "atc_code": "C01EA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700241",
- "history_fetched_at": "2026-09-06T21:44:12Z",
  "revisions": [
   {
    "revision_id": "199700241-bd6eb922",
    "content_sha256": "bd6eb922d2a097db548091ff4d4bcf434cde940a461b698e2a31f00a7ae5ac6d",
    "ee_text": "1. 진동병에서 말초혈행장애에 수반하는 자각증상의 개선 및 말초순환·신경·운동기능장애의 회복(점적 정맥주사) 2. 혈행재건술 후의 혈류유지(점적 정맥주사) 3. 만성동맥폐색증[폐색성혈전혈관염(버거병), 폐색성동맥경화증]에 의한 사지궤양 및 안정시 동통의 개선(동맥주사 또는 동맥주사가 부적당한 경우에는 점적 정맥주사)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700241/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:12Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700241-d3840e81",
+   "content_sha256": "d3840e811c421e6c7aad999d6242353873521876336d18b8ea4b4a72c55d7ca0",
+   "text": "1. 동맥주사 성인 : 알프로스타딜로서 1일 10-15㎍을 생리식염주사액 5㎖에 녹여 주입펌프를 써서 지속적(약 0.1-0.15ng/㎏/분)으로 동맥주사한다. 증상에 따라 0.05-0.2ng/㎏/분의 범위에서 적절히 증감한다. 2. 점적 정맥주사 성인 : 이 약으로서 1회 40-60㎍을 수액 500㎖에 녹여 1일 1회 2시간에 걸쳐서(5-10ng/㎏/분) 점적 정맥주사한다. 다만, 투여속도는 1.2㎍/㎏/2시간을 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700241/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

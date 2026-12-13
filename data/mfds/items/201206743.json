@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AB16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201206743",
- "history_fetched_at": "2026-08-28T13:24:28Z",
  "revisions": [
   {
    "revision_id": "201206743-d28d3da0",
    "content_sha256": "d28d3da06857c0641a737c6f47dfe9c2930ec9ceb7507c6088c1725bc997de1b",
    "ee_text": "(서방정) 류마티스관절염, 강직척추염, 골관절염(퇴행관절염) 및 견갑상완골의 관절주위염, 요통, 좌골통, 비관절성 류머티즘으로 인한 통증",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206743/EE",
    "first_observed_at": "2026-08-28T13:24:28Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201206743-17b0b242",
+   "content_sha256": "17b0b242ee53db44fa8d3eb09b4f5f7943cb8836526ba1833bfc2cbd69eba4a0",
+   "text": "○ 성인 : 아세클로페낙으로서 1회 200 mg을 1일 1회 복용한다. 이 약은 씹거나 부수지 말고 그대로 복용한다. 이 약의 심혈관계 이상반응을 최소화하기 위해 최저 유효 용량으로 최단 기간 동안 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206743/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:45Z",
+   "last_observed_at": "2026-12-13T05:25:45Z"
   }
  ]
 }

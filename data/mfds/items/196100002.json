@@ -12,22 +12,26 @@
  "edi_code": "643303331",
  "atc_code": "J01GA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=196100002",
- "history_fetched_at": "2026-12-06T13:51:29Z",
  "revisions": [
   {
    "revision_id": "196100002-53bb3556",
    "content_sha256": "53bb3556363eb2e203a82ea6a40a21b391253f1260d289f8b824906a83cac884",
    "ee_text": "○ 유효균종 결핵균, 인플루엔자균, 페스트균, 야토병균, 브루셀라, 폐렴간균 ○ 적응증 결핵, 인플루엔자, 세균성심내막염(페니실린 G 또는 암피실린과 병용투여할 경우에 한함), 폐렴간균에 의한 폐렴, 와일병, 페스트, 야토병, 브루셀라증",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196100002/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:14Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2005-01-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "53bb3556363eb2e203a82ea6a40a21b391253f1260d289f8b824906a83cac884",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "196100002-904750e0",
+   "content_sha256": "904750e0eb99a88c2f5c0579f05578adce80eb2a8df7f9f9ff3d53342302c6a5",
+   "text": "1. 결핵 ○ 성인 : 스트렙토마이신으로서 1일 1회 1g(역가)을 근육주사한다. 주 2～3일 투여하거나 처음 1～3개월간은 매일 투여하고 그 후에는 주 2일 투여한다. 필요한 경우에는 국소에 투여한다. ○ 고령자 : 1일 1회 0.5～0.75g(역가)을 투여한다. ○ 소아 및 체중이 현저히 적은 사람은 적절히 감량하여 투여한다. 원칙적으로 다른 항결핵제와 병용투여한다. 2. 기타질환 ○ 성인 : 1일 1～2g(역가)을 1～2회 분할하여 근육주사한다. 연령, 증상에 따라 적절히 증감한다. <이 약의 조제법> 이 약 1 바이알에 주사용수 또는 생리식염주사액 3～5mL를 가한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196100002/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

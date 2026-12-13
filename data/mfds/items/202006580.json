@@ -7,22 +7,31 @@
  "permit_date": "20200924",
  "cancel_date": "20250924",
  "status": "유효기간만료",
- "main_item_ingr": "[M040131]리도카인|[M223240]토코페롤아세테이트|[M051015]알란토인|[M222973]디펜히드라민염산염|[M203915]클로르헥시딘염산염|[M223353]히드로코르티손아세테이트|[M204422]dl-메틸에페드린염산염",
+ "main_item_ingr": "[M223240]토코페롤아세테이트|[M051015]알란토인|[M222973]디펜히드라민염산염|[M203915]클로르헥시딘염산염|[M223353]히드로코르티손아세테이트|[M204422]dl-메틸에페드린염산염|[M040131]리도카인",
  "main_item_ingr_eng": "Allantoin/Chlorhexidine Hydrochloride/DL-Methylephedrine Hydrochloride/Diphenhydramine Hydrochloride/Hydrocortisone Acetate/Lidocaine/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "C05A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202006580",
- "history_fetched_at": "2026-08-27T12:30:18Z",
  "revisions": [
   {
    "revision_id": "202006580-5de05204",
    "content_sha256": "5de05204f416f461febfff228d581026f9bde31fe11cb736ecd51e964a21be35",
    "ee_text": "치열ㆍ치핵의 아픔ㆍ가려움, 부종(부기)ㆍ출혈의 일시적 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006580/EE",
    "first_observed_at": "2026-08-27T12:30:18Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-09-24",
+   "last_observed_at": "2026-12-13T05:27:01Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202006580-56a90494",
+   "content_sha256": "56a90494a04101e41802f0ee29c74dd6fc086600b863cd84ba6b85ffa6e7d57a",
+   "text": "성인 (만 15세 이상) : 1일 1～3회 적량을 환부에 직접 바르거나 직장내에 주입하여 사용한다. 직장내 적용할 경우 주입기를 튜브에 끼우고 직장내에 삽입한다. 만 15세 미만의 어린이 : 1일 1～3회 적량을 환부에 직접 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006580/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:01Z",
+   "last_observed_at": "2026-12-13T05:27:01Z"
   }
  ]
 }

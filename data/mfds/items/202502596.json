@@ -7,7 +7,7 @@
  "permit_date": "20251001",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223211]클로르페니라민말레산염|[M040133]리보플라빈|[M254445]티페피딘시트르산염|[M264046]DL-메틸에페드린염산염|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M264046]DL-메틸에페드린염산염|[M254445]티페피딘시트르산염|[M040133]리보플라빈|[M223211]클로르페니라민말레산염",
  "main_item_ingr_eng": "Acetaminophen/Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Riboflavin/Tipepidine Citrate",
  "edi_code": "",
  "atc_code": "",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502596/EE",
    "first_observed_at": "2026-08-27T13:05:54Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
+   "last_observed_at": "2026-12-13T05:27:42Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502596-5ab6a9b7",
+   "content_sha256": "5ab6a9b7bff4e7b19490969053ebae97cb1071784bc9128c654f2ce43b86f342",
+   "text": "다음의 1회 용량을 1일 3회 식후 30분에 복용하며, 복용간격은 4시간으로 한다. 연령 1회 복용량 만 15세 이상 1포 (1,400mg) 만 11세 이상 ~ 만 15세 미만 2/3포 (933mg) 만 7세 이상 ~ 만 11세 미만 1/2포 (700mg) 만 3세 이상 ~ 만 7세 미만 1/3포 (467mg) 만 2세 이상 ~ 만 3세 미만 1/4포 (350mg)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502596/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

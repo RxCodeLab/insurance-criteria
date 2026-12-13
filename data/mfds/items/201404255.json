@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201404255",
- "history_fetched_at": "2026-09-08T08:47:39Z",
  "revisions": [
   {
    "revision_id": "201404255-7b4eb658",
    "content_sha256": "7b4eb6580c61861d82427f9a646b188161ba41bf8e7def1605bbf58f48adfd38",
    "ee_text": "경증 여드름 또는 중등도 여드름",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404255/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:39Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404255-38117afa",
+   "content_sha256": "38117afa56d2888fa41527d7065ba87eb3086624a9cd35e43a4e6bd692f84c0f",
+   "text": "이 약은 외용제로만 사용한다. 안과용, 경구용, 질내투여로 사용하지 않는다. 입, 눈, 입술, 기타 점막 또는 자극을 받거나 손상된 피부와의 접촉은 피해야 한다. ● 성인과 청소년(만 12세 이상) : 전체 여드름이 난 부위에 하루에 한 번, 밤에 완두콩 크기만한 양을 얇게 펴바른다. 이 약을 적용하기 전에 환부를 순한 비누로 부드럽게 씻어내며 완전히 건조한다. 만약 겔이 피부에 쉽게 발리지 않는다면 너무 많이 사용한 것이다. 적용 후 손을 씻어야 한다. 이 약의 과도한 사용은 유효성을 향상시키지 않고 피부 자극 위험이 증가될 수 있음을 환자에게 안내해야 한다. 만약 과도한 건조 또는 박리가 발생할 경우, 사용 빈도를 줄이거나 일시적으로 사용을 중단해야 한다. 이 약의 12주 초과 사용에 대한 안전성과 유효성은 평가되지 않았다. ● 소아(만 12세 미만): 만 12세 미만의 소아에겐 안전성과 유효성이 확립 되어 있지 않기 때문에, 이 약의 사용은 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404255/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:55Z",
+   "last_observed_at": "2026-12-13T05:25:55Z"
   }
  ]
 }

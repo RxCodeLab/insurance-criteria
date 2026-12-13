@@ -12,7 +12,6 @@
  "edi_code": "668900231",
  "atc_code": "G03GA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302842",
- "history_fetched_at": "2026-09-08T08:28:54Z",
  "revisions": [
   {
    "revision_id": "199302842-4757337c",
@@ -21,8 +20,26 @@
    "ee_doc_id": "16",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:54Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302842/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302842-17ec658b",
+   "content_sha256": "17ec658b19799fbe35b0d5195426b941494b0865bd80939b05435aac57d2689f",
+   "text": "* 아이브이에프씨주(1,000, 5,000 IU), 프레그닐주(1,500, 5,000 IU), 코리오몬주(5,000 IU) ○ 여성 1. 무배란성 불임증 : 적정량의 메노트로핀(HMG) 또는 인난포자극호르몬(FSH)을 투여한 후에 의사의 지시에 따라 태반성성선자극호르몬(HCG)으로서 최대 10,000 IU를 근육주사한다. 2. 보조생식술에서 배란 촉진 : 다발성 난포 생성을 유도한 후에 이 약으로서 최대 10,000 IU를 투여한다. 이 약 투여 후 34 ～ 36시간 후에 난모회수가 이루어진다. 3. 황체기능부전 : 배란 후 5일째 이 약으로서 1,500 ～ 5,000 IU를 투여하고 9일째 재투여 한다. 4. 습관성 유산 : 임신 8주 이내에 진단 즉시 치료를 시작하여 임신 14 주까지 계속 투여한다. 초회 이 약으로서 10,000 IU를 투여하고 그 후 1회 5,000 IU씩 주 2회 투여한다. 5. 절박 유산 : 임신 8주 이내에 진단 즉시 치료를 시작하여 임신 14주까지 계속 투여한다. 초회 이 약으로서 10,000 IU를 투여하고 그 후 1회 5,000 IU씩 주 2회 투여한다. ○ 남성 1. 저성선자극호르몬성 성선기능저하증 : 최소 4개월 간 이 약으로서 2,000 IU를 주 2회 투여한다. 이 때 HMG 75 IU를 주 3회 병용투여한다. 2. 잠복고환 : 수주간 연령에 따라 이 약으로서 500 ～ 1,000 IU를 격일로 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302842/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:31:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4757337c335e37355096549dede6c7390a1004e3702f6cc21408742e995798da",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302842/EE"
  ]
 }

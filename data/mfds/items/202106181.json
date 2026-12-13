@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "M09AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106181",
- "history_fetched_at": "2026-09-08T09:00:30Z",
  "revisions": [
   {
    "revision_id": "202106181-ffcebb52",
    "content_sha256": "ffcebb525ab268e96a7616cd06f8e49be0326b42b5ad8262dd5b95e71d722d34",
    "ee_text": "무릎관절의 부분적 연골결손 환자(결손부위 크기 : 단독병변의 경우 15㎠이하, 다발성의 병변의 경우 20㎠이하)의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106181/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:30Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-26"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106181-dc0c9397",
+   "content_sha256": "dc0c9397edd0bee53043cb44d724d832b209106f1c45254fc9599954548e6a06",
+   "text": "바이알에 충진 된 세포를 충분히 현탁 시킨 후, 결손부위에 이식하되 충분한 양(1바이알(0.4ml) 중 1200만개 이상의 알엠에스자가연골유래연골세포)을 이식한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106181/UD",
+   "official_revision_date": "20210826"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:39:23Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "dc0c9397edd0bee53043cb44d724d832b209106f1c45254fc9599954548e6a06",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106181/UD"
  ]
 }

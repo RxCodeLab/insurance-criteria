@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200610732",
- "history_fetched_at": "2026-09-08T08:40:40Z",
  "revisions": [
   {
    "revision_id": "200610732-2853cdf0",
    "content_sha256": "2853cdf040642628253b2be03c3a2674e67bcd698389d1ef68dfd4fa97278cc3",
    "ee_text": "만 1～15세의 소아에서의 A형간염의 예방",
-   "ee_doc_id": "35",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200610732/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:40Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200610732-219858d4",
+   "content_sha256": "219858d483779472cb0ddb2560cfc0d1725f30efc5275c58bfbaa1f1279821ff",
+   "text": "1. 투여 일정 및 용량 생후 12개월 ~ 만 15세의 소아의 경우 1회 용량 0.5mL를 1차 접종하고, 장기 면역을 위하여 1차 접종 후 6~36개월에 1회 추가접종 하는 것을 권장하나 1차 접종 후 7년까지 추가 접종이 가능하다. 자료에 따르면, 이 백신의 접종 일정에 따라 2회 접종 받은 면역기능이 정상적인 피접종자는 다른 추가 접종이 필요하지 않으며, 이는 공식 권장사항과 일치한다. 2. 투여방법 이 백신은 삼각근에 근육주사 하며, 둔부에는 주사하지 않는다. 예외적으로, 혈소판감소증 환자나 출혈위험이 있는 환자에게는 피하주사 할 수도 있다. 정맥주사 또는 피내주사를 해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200610732/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903207",
- "history_fetched_at": "2026-09-08T08:55:12Z",
  "revisions": [
   {
    "revision_id": "201903207-0ae3aaef",
    "content_sha256": "0ae3aaeffe0878fc7dacaa69932b6a46f593b805bbc375204ae627fc6982f16b",
    "ee_text": "1. 성인에서 만성 특발성 변비의 치료 2. 만성 비암성 통증 성인환자에서 마약성 진통제(opioid) 유발성 변비의 치료. - 디페닐헵탄 마약성진통제(예. 메타돈)을 복용하는 환자에서 이 약의 유효성은 확립되지 않았다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903207/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:12Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-05-17"
+   "last_observed_at": "2026-12-13T05:26:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903207-347d3e0d",
+   "content_sha256": "347d3e0d8170b0cf01fe4db2b0a20ba77c7aea86a2729b7068ba3b0a53f428a1",
+   "text": "이 약은 음식물 및 물과 함께 1일 2회 경구로 복용해야 한다. 이 약은 통째로 삼켜야 하며 쪼개거나 씹으면 안 된다. 치료 유지 필요성을 정기적으로 평가해야 한다. 1. 성인 만성 특발성 변비 및 마약성 진통제 유발성 변비: 권장 투여 용량은 24 mcg 1일 2회이다. 2. 간장애 - 중등도의 간기능장애(Child-Pugh Class B)가 있는 환자들의 경우, 권장 시작 용량은 16 mcg 1일 2회이다. - 중증의 간기능장애(Child-Pugh Class C)가 있는 환자들의 경우, 권장 시작 용량은 8 mcg 1일 2회이다. - 이 용량에 내약성이 있고 적절한 기간 후에 적절한 반응을 얻지 못했다면, 환자 반응을 적절히 모니터링 하면서 최대 용량까지 증량할 수 있다. 3. 신장애 신장애 환자에서의 용량조절은 필요하지 않다. 4. 고령자 고령자에 대한 추가적인 투여용량 권장사항은 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903207/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:37Z",
+   "last_observed_at": "2026-12-13T05:26:37Z"
   }
  ]
 }

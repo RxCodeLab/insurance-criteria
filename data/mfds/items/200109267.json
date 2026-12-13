@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:35:55Z",
    "last_observed_at": "2026-09-08T08:35:55Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200109267-58cc9fe5",
+   "content_sha256": "58cc9fe5140f67ea8688f8b8a09c93bc96e6e6baac3074813d8bafbe9bf37ca6",
+   "text": "(주사제 350 mgI/mL) 검사 방법 및 조영 부위에 따라 투여량을 조절하며, 특히 소아 환자는 신기능과 체중에 따라 조절한다. 조 영 술 평균투여량(mL/kg) 총투여량(mL) 정맥요로조영 1 50～100 CT 조영증강 두부 체부 1 1.8 40～100 90～180 동맥조영 말초 하지 복부 2.2 1.8 3.6 105～205 80～190 155～330 혈관심장조영 성인 소아 1.9 4.6 65～270 10～130",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109267/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
  ]
 }

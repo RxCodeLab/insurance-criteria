@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:21Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507449-f9428363",
+   "content_sha256": "f94283637e522df129b53d7ff5596006c878b3a9477ab5c4715ba6350a8b0a62",
+   "text": "티옥트산으로서 통상 성인 1일 1회 10∼25mg을 정맥내 주사한다. 단, 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507449/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
+  }
  ]
 }

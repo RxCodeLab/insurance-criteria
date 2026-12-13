@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199803684-26a4002f",
+   "content_sha256": "26a4002fb3686904aaa22731be1be030e8cb4ec214ac30519b26fb1dea79138b",
+   "text": "성인(15세이상, 80세미만) : 1회 2정씩 복용하되 복용후 5시간 이상 지나도 증상이 완화되지 않으면 다시 2정을 복용하십시오. 단, 1일 2회(4정)을 넘지 않도록 하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803684/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

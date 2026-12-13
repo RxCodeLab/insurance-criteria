@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200713117",
- "history_fetched_at": "2026-09-08T08:42:05Z",
  "revisions": [
   {
    "revision_id": "200713117-c47013b7",
    "content_sha256": "c47013b7cf9900ca1ec992f286d75db54b89572ae30c855a182eeeb414c33fea",
    "ee_text": "의료용 가스(제재용)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713117/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:05Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200713117-fe3fd34d",
+   "content_sha256": "fe3fd34d3b7ece39839aa3f21b269d40aa0377323c6fa554a8d974189074f2cd",
+   "text": "의사의 지시에 따라 적량을 사용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713117/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

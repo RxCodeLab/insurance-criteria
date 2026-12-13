@@ -7,22 +7,31 @@
  "permit_date": "20030618",
  "cancel_date": "20240503",
  "status": "취하",
- "main_item_ingr": "[M051574]테마제팜|[M080221]스코폴리아엑스|[M050753]수크랄페이트",
+ "main_item_ingr": "[M050753]수크랄페이트|[M080221]스코폴리아엑스|[M051574]테마제팜",
  "main_item_ingr_eng": "Scopolia Extract/Sucralfate/Temazepam",
  "edi_code": "",
  "atc_code": "A02BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300971",
- "history_fetched_at": "2026-08-28T13:24:02Z",
  "revisions": [
   {
    "revision_id": "200300971-6f9281f1",
    "content_sha256": "6f9281f1171d94b2c1a5c4f8429c856948f9bb8021341e1f372da31a24d6569a",
    "ee_text": "위ㆍ십이지장궤양, 위산과다, 위염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300971/EE",
    "first_observed_at": "2026-08-28T13:24:02Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300971-9031db14",
+   "content_sha256": "9031db14ee77c91fe6bc84688865faa8ed6b9b5d48890aaf8783f4c39ac547c2",
+   "text": "성인 1회 2정 1일 3회 식간 및 취침시에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300971/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

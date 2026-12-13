@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202100035",
- "history_fetched_at": "2026-09-08T08:59:49Z",
  "revisions": [
   {
    "revision_id": "202100035-0dc2bf79",
    "content_sha256": "0dc2bf79289883a6647fe6cafd552345027761b28adcba00b9a59289526d8426",
    "ee_text": "입술 통증, 구각염, 구내염, 치은염, 치아 통증 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100035/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:49Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-01-04"
+   "last_observed_at": "2026-12-13T05:27:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202100035-39b54d76",
+   "content_sha256": "39b54d769266344c98706486049f8e22a8927de05a8e06cd97deaf4c509dc091",
+   "text": "1일 수회 적당량을 면봉이나 깨끗한 손으로 덜어 환부에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100035/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

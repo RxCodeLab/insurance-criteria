@@ -7,22 +7,31 @@
  "permit_date": "20170619",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M200188]노닐산바닐릴아미드|[M204423]dl-캄파|[M230875]l-멘톨|[M203279]살리실산메틸|[M200188]노닐산바닐릴아미드|[M204423]dl-캄파|[M230875]l-멘톨|[M203279]살리실산메틸|[M200188]노닐산바닐릴아미드|[M204423]dl-캄파|[M230875]l-멘톨|[M203279]살리실산메틸",
+ "main_item_ingr": "[M200188]노닐산바닐릴아미드|[M203279]살리실산메틸|[M230875]l-멘톨|[M204423]dl-캄파|[M200188]노닐산바닐릴아미드|[M204423]dl-캄파|[M230875]l-멘톨|[M203279]살리실산메틸|[M200188]노닐산바닐릴아미드|[M204423]dl-캄파|[M230875]l-멘톨|[M203279]살리실산메틸",
  "main_item_ingr_eng": "DL-Camphor/L-Menthol/Methyl Salicylate/Vanillyl Nonylamide",
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201704002",
- "history_fetched_at": "2026-08-28T13:24:56Z",
  "revisions": [
   {
    "revision_id": "201704002-adca09aa",
    "content_sha256": "adca09aa0232dcac6a2891ab7fc708fe4717c38a1e72685c1cca785530acb039",
    "ee_text": "다음 증상의 진통ㆍ소염 : 타박상, 삠, 요통, 어깨결림, 근육통, 관절통",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201704002/EE",
    "first_observed_at": "2026-08-28T13:24:56Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201704002-95dd0ae6",
+   "content_sha256": "95dd0ae6642a2cc124516e33ba801729d61581a4f99b74e2a5b87dfec7657cfb",
+   "text": "약면의 박리지를 벗기고 1일 1～3회 환부에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201704002/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

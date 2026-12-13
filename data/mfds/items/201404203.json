@@ -7,22 +7,31 @@
  "permit_date": "20140912",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M260514]호프45%메탄올건조엑스(7∼10→1)·말토덱스트린·무수콜로이드성이산화규소혼합물(70:29.8:0.2)|[M260513]길초근45%메탄올건조엑스(5∼8→1)·말토덱스트린·무수콜로이드성이산화규소혼합물(75:24.8:0.2)",
+ "main_item_ingr": "[M260513]길초근45%메탄올건조엑스(5∼8→1)·말토덱스트린·무수콜로이드성이산화규소혼합물(75:24.8:0.2)|[M260514]호프45%메탄올건조엑스(7∼10→1)·말토덱스트린·무수콜로이드성이산화규소혼합물(70:29.8:0.2)",
  "main_item_ingr_eng": "Dried Hop 45% Methanol Extract (7~10→1)·Maltodextrin·Silica, Colloidal Anhydrous Mixture (70:29.8:0.2)/Dried Valerian Root 45% Methanol Extract (5~8→1)·Maltodextrin·Silica, Colloidal Anhydrous Mixture (75:24.8:0.2)",
  "edi_code": "",
  "atc_code": "N05C",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201404203",
- "history_fetched_at": "2026-09-08T08:47:39Z",
  "revisions": [
   {
    "revision_id": "201404203-c7ba4199",
    "content_sha256": "c7ba4199cbd28a1250dbf80eae7ec3456ffcd232493e3a7b9d242a0e2ad3087d",
    "ee_text": "1. 수면 유도 및 수면 유지 2. 수면시 불편함 해소",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404203/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:39Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404203-1b74c436",
+   "content_sha256": "1b74c43668d498f9366913e9e10679e3a02946b974a037b208c592f7d38edf8b",
+   "text": "성인 및 12세 이상 청소년 수면 1시간 전에 1정을 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404203/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:55Z",
+   "last_observed_at": "2026-12-13T05:25:55Z"
   }
  ]
 }

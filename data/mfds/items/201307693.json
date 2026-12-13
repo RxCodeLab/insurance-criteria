@@ -12,17 +12,26 @@
  "edi_code": "622801292",
  "atc_code": "D07AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201307693",
- "history_fetched_at": "2026-08-28T13:24:30Z",
  "revisions": [
   {
    "revision_id": "201307693-0140c424",
    "content_sha256": "0140c4243c3ca06c18c7b6e9bf3aabc4fbef561da5cac8f1b121ad1266f44c82",
    "ee_text": "습진ㆍ피부염군, 피부가려움, 벌레물린데",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307693/EE",
    "first_observed_at": "2026-08-28T13:24:30Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:48Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307693-dcea9a9c",
+   "content_sha256": "dcea9a9c55b29337701313b1957ecadb2617936bad4d4644a38a602f5a3680c1",
+   "text": "사용 전 잘 흔들어 섞은 후 1일 1~3회 적당량을 환부(질환부위)에 바르고 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307693/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

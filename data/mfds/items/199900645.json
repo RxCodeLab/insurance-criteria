@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900645",
- "history_fetched_at": "2026-09-08T08:32:35Z",
  "revisions": [
   {
    "revision_id": "199900645-23aac419",
    "content_sha256": "23aac419c959a930d552810a777b7bd2de782031bc0dd183191d5ee3b0e98113",
    "ee_text": "1. 주효능 효과 수술전, 수술후 및 신경증에서의 불안, 긴장, 초조, 두드러기, 피부질환에 수반되는 가려 움(습진,피부염,피부가려움증) 2. 다음 질환에도 사용할 수 있다. 수술전, 수술후의 구역, 구토 알코올중독의 금단증상",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900645/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:35Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199900645-98ffca01",
+   "content_sha256": "98ffca01cadfca44f014f0802d93e1a7da0362f17b799b04c3e3a30bb3d38cc5",
+   "text": "1. 피부과 영역: 염산히드록시진으로서 보통 성인 1일 30~60mg을 2~3회 분할 경구 투여한다. 2. 정신과 영역: 염산히드록시진으로서 보통 성인 1일 75~150mg을 3~4회 분할 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900645/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

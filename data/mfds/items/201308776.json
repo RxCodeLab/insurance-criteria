@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V06B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308776",
- "history_fetched_at": "2026-09-08T08:46:14Z",
  "revisions": [
   {
    "revision_id": "201308776-ec5cd604",
    "content_sha256": "ec5cd604930d85e0ba0520a1b27573d664f8ec9c0b76c4cd9fd3fc658b56179f",
    "ee_text": "성인 기준으로 1일 식이 단백 섭취량이 40g 이하로 제한되어 있는 만성 신부전환자에서 불완전한 단백질 대사로 인한 손상 감소",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308776/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:14Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308776-d85d5612",
+   "content_sha256": "d85d56120204813ef98592465b045388a92c6d5860d57f8b5f55c0b93969ee33",
+   "text": "통상적으로 70kg 성인을 기준으로 저단백식이(단백질 0.3-0.4g/kg/day)와 병용하여, 1회 4-8정씩, 1일 3회 식사 중에 씹지말고 그대로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308776/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:49Z",
+   "last_observed_at": "2026-12-13T05:25:49Z"
   }
  ]
 }

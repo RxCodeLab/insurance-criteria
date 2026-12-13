@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502846",
- "history_fetched_at": "2026-09-08T09:04:23Z",
  "revisions": [
   {
    "revision_id": "202502846-e99da86b",
    "content_sha256": "e99da86b6198a87dd2bf80686ccc86fd270a384c88639b0c3f98a424f5e2146c",
    "ee_text": "기능 무력증의 보조치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502846/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:23Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-11-04"
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502846-57adb6b6",
+   "content_sha256": "57adb6b6c2129a530872c80ef2b85c746f321aaf350d8ebb13f521bb9aa93365",
+   "text": "성인 : 시트룰린말산염으로서 1회 2정, 1일 3회 복용한다. 소아(6세이상) : 시트룰린말산염으로서 1회 2정, 1일 2회 복용한다. 단, 4주 이상 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502846/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

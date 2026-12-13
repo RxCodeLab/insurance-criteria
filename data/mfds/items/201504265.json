@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V03AE03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504265",
- "history_fetched_at": "2026-09-08T08:49:16Z",
  "revisions": [
   {
    "revision_id": "201504265-f5bfa6bf",
    "content_sha256": "f5bfa6bff8d5f2616059a9c6b9154d3c05d39bb3f9faa31b54b6f9198c565851",
    "ee_text": "혈액투석이나 복막투석을 받는 만성신부전 환자 또는 인 제한 식이요법만으로 혈청 인산 수치가 충분히 조절되지 않고 1.78 mmol/L 이상인 투석을 하지 않는 만성 신장 질환 환자의 고인산혈증 치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504265/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:16Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504265-6fc4fca1",
+   "content_sha256": "6fc4fca1080502ce678ec21217a4659c28d47c5f70284c750b5d6c73d264219e",
+   "text": "이 약은 소량의 부드러운 음식(예: 사과소스 또는 이와 비슷한 음식)에 섞어서 즉시(15분 이내) 복용해야 한다. 이 약 투여 전에 약포를 미리 개봉해서는 안 된다. 또한 다음번 투여를 위해 이 약을 음식과 미리 섞어서 보관해서는 안 된다. 이 약은 녹지 않으므로 복용을 위해 액체에 녹이지 않는다. 1. 성인 (65세 이상 고령자 포함) 이 약을 처음 복용하는 환자는 혈청 인산농도에 따라, 다음과 같은 초기 투여량을 매식사와 함께 혹은 식후 즉시 분복한다. 처치 전 혈청 인산 농도 1일 권장 초기 투여량 1.8 mmoL/L(5.6 mg/dL) < 농도 ≤ 2.4 mmol/L (7.4 mg/dL) 750mg 2.4 mmoL/L(7.4 mg/dL) < 농도 ≤ 2.9 mmol/L (9.0 mg/dL) 1500mg 2.9 mmol/L (9.0 mg/dL) < 농도 2250mg 규칙적으로 혈청 인산농도를 모니터링하면서 적정 혈청 인산농도에 도달할 때까지 2~3주 간격으로 투여량을 조정한다. 투여량 조정 시 탄산란탄 츄정의 다양한 함량 제형을 이용하여 투여량을 서서히 증량할 수 있다. 혈청 인산농도는 란탄으로서 750mg/일 용량에서 조절되기 시작하였고, 대부분의 환자에서 1500~3000mg/일 용량에서 적정 혈청 인산농도로 조절되었다. 환자들은 인산이나 물의 섭취량을 조절하기 위해서 권장된 식이요법을 준수해야 한다. 이 약은 부드러운 음식과 섞어먹는 산제이므로, 복용시 물을 복용할 필요는 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504265/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

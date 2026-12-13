@@ -7,22 +7,31 @@
  "permit_date": "19970901",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M279284]L-멘톨|[M040131]리도카인|[M051499]크로타미톤|[M051543]클로트리마졸",
+ "main_item_ingr": "[M051543]클로트리마졸|[M051499]크로타미톤|[M040131]리도카인|[M279284]L-멘톨",
  "main_item_ingr_eng": "Clotrimazole/Crotamiton/L-Menthol/Lidocaine",
  "edi_code": "",
  "atc_code": "D01AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701565",
- "history_fetched_at": "2026-08-28T13:23:48Z",
  "revisions": [
   {
    "revision_id": "199701565-4a196b2a",
    "content_sha256": "4a196b2a80dc2aeb39962bf101a0a282af9157ac366e29735e1c79e5d41ea4fd",
    "ee_text": "무좀, 완선(사타구니백선), 체부백선",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701565/EE",
    "first_observed_at": "2026-08-28T13:23:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701565-3cbaf7b0",
+   "content_sha256": "3cbaf7b08bdcac32cdba734e86229e2bc5e04e05830e73abee4c3cc02785630b",
+   "text": "1일 2～3회 적당량을 환부(질환 부위)에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701565/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

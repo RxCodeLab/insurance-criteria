@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05BB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400028",
- "history_fetched_at": "2026-09-08T08:46:40Z",
  "revisions": [
   {
    "revision_id": "201400028-34a900d2",
    "content_sha256": "34a900d28a09b86c5febc11f9905ffd60cd2fb1b02bbe0fa31ebb7e99302fcc1",
    "ee_text": "압박경화요법에 의한 세정맥(minor venule) 및 거미상정맥의 치료",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400028/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:40Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400028-312f4ea7",
+   "content_sha256": "312f4ea734f72aad60afdfa5a02e3e2f0fc5b884d673ff37ce6f8155493b0ed7",
+   "text": "이 약 0.1~1.0 mL를 최대 10개부위까지 각각 정맥 주사한다(최대용량 10 mL). 30게이지의 바늘을 이용하여 정맥내의 혈액이 모두 배출될 수 있도록 천천히 주사한다. 거미상정맥의 처치시에는 공기차단술(air block technique)이 이용될 수 있다. 이 약을 정맥내에 주입한 후, 즉시 연속적 압박요법을 시행한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400028/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

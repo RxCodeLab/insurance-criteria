@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX24",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901642",
- "history_fetched_at": "2026-08-27T13:08:49Z",
  "revisions": [
   {
    "revision_id": "201901642-1037b837",
    "content_sha256": "1037b8377a1a4ff947d1953d874aa52e53f1f8e10ecd22b76401df9662e3c8a4",
    "ee_text": "1. 기관지천식 2. 알레르기비염 3. 두드러기, 습진ㆍ피부염, 피부가려움, 가려움발진(痒疹), 가려움을 동반한 보통건선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901642/EE",
    "first_observed_at": "2026-08-27T13:08:49Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-03-19",
+   "last_observed_at": "2026-12-13T05:26:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201901642-fb8318de",
+   "content_sha256": "fb8318defc1affbfa75f07738a5b02bbcf5e1e5f20208c87097286bfc63cf717",
+   "text": "1. 천식, 두드러기, 습진ㆍ피부염, 피부가려움, 가려움발진(痒疹), 가려움을 동반한 보통건선 성인 : 에피나스틴염산염으로서 1일 1회 20 mg을 경구 투여한다. 증상에 따라 적절히 증감한다. 2. 알레르기비염 성인 : 이 약으로서 1일 1회 10～20 mg을 경구 투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901642/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:33Z",
+   "last_observed_at": "2026-12-13T05:26:33Z"
   }
  ]
 }

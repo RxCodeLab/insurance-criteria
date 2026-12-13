@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05ZA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200601051",
- "history_fetched_at": "2026-09-08T08:39:54Z",
  "revisions": [
   {
    "revision_id": "200601051-2732320c",
    "content_sha256": "2732320c2fb3b1993b502f1becb5520f66903993862f9dc5a01a07814d7c32d9",
    "ee_text": "만성신부전 환자에 사용되는 인공신장투석관류액의 염기성 용액",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200601051/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:54Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200601051-62bfe7ad",
+   "content_sha256": "62bfe7ad0293daf013ea0e94f14f80c041952078b6dc0f702be33aaff3a57f59",
+   "text": "환자의 상태 및 사용하는 인공 신장기의 종류에 따라 적절한 인공신장투석용 산성 용액을 선택하여 이 액 및 정제수와 희석하여 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200601051/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

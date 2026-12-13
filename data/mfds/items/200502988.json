@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V06DE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502988",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200502988-db3b76cc",
    "content_sha256": "db3b76ccf5472f6270fd46ff74c69427172a8d97cce933a2fdb638b0dc43a757",
    "ee_text": "자양강장, 허약체질, 육체피로, 병중·병후, 발열성소모성질환, 임신·수유기등의 영양보급",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502988/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502988-eaad059c",
+   "content_sha256": "eaad059ce04c58eed33cdb82af24bd5c5f2a54eaa36d2308f1705d01321cbc0d",
+   "text": "성인 : 1회 2캡슐, 1일 1～2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502988/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

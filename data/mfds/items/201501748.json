@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R03BB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501748",
- "history_fetched_at": "2026-09-06T21:45:23Z",
  "revisions": [
   {
    "revision_id": "201501748-c31ffbee",
    "content_sha256": "c31ffbeedb3bbb6e6ecaa86717259be4b206c7cadad5b83f5b138a595c939e98",
    "ee_text": "기관지확장제로 만성폐쇄성 폐질환의 유지요법제로 사용한다.",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501748/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:23Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501748-55e522d2",
+   "content_sha256": "55e522d2e90fd5b0892c4c7c5ad7f397e3e500be08f37d143b7a082821fd06ef",
+   "text": "권장용량: 매일 같은 시간에 이 약 1캡슐을 흡입용기에 장착하여 흡입한다. 이 약은 꼭 흡입용기를 사용하여 흡입투여해야 한다. 권장용량을 초과하여 투여해서는 안된다. 이 약은 경구투여해서는 안된다. 노인환자에게도 권장용량을 투여할 수 있다. 신부전 환자에게도 권장용량을 투여할 수 있다. 그러나 신장으로 주로 배설되는 모든 약제들과 마찬가지로 중등증 및 중증 신부전 환자에게 이 약을 투여할 경우에는 투여후 증상을 자세히 모니터해야 한다. 간부전 환자에게도 권장용량을 투여할 수 있다. 이 약의 소아에 대한 안전성·유효성은 아직 확립되어 있지 않으므로 18세 미만의 소아에게는 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501748/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:00Z",
+   "last_observed_at": "2026-12-13T05:26:00Z"
   }
  ]
 }

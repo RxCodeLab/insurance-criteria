@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:26Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905528-ec533f95",
+   "content_sha256": "ec533f950e2047cb2bf05c0545324c6720f94680ed106d87d728831f67821e08",
+   "text": "1회 1방울 1일 5~6회 점안한다. 증상에 따라 적절히 증감한다. 보통 0.1% 제제를 투여하고 중증 질환 등에서 효과가 불충분한 경우에는 0.3% 제제를 투여한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905528/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:41Z",
+   "last_observed_at": "2026-12-13T05:26:41Z"
+  }
  ]
 }

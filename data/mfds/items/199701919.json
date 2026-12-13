@@ -7,22 +7,31 @@
  "permit_date": "19970303",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M097831]차전자피가루|[M081393]센나열매가루",
+ "main_item_ingr": "[M081393]센나열매가루|[M097831]차전자피가루",
  "main_item_ingr_eng": "Psyllium Husk Powder/Sennae Fructus Powder",
  "edi_code": "",
  "atc_code": "A06AC51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701919",
- "history_fetched_at": "2026-09-08T08:31:10Z",
  "revisions": [
   {
    "revision_id": "199701919-8092f99e",
    "content_sha256": "8092f99eabbf1a01a945fdb731cc2b62cd1b10c754461093008e341ecc3c2b94",
    "ee_text": "· 변비 · 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701919/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:10Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701919-75688237",
+   "content_sha256": "75688237079992d0dc73b4515cd73045a641b8c24537b808b0328a18524616a2",
+   "text": "성인 1회 1~1.5포(3.5~5.25g) 1일 2회 아침, 저녁 공복시 (식전 또는 식간)에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701919/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

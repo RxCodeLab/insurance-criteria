@@ -7,7 +7,7 @@
  "permit_date": "20240226",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051415]푸르설티아민|[M040262]산화마그네슘|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M040262]산화마그네슘|[M051415]푸르설티아민",
  "main_item_ingr_eng": "Acetaminophen/Fursultiamine/Magnesium Oxide",
  "edi_code": "",
  "atc_code": "N02BE51",
@@ -20,8 +20,19 @@
    "ee_text": "○ 두통, 치통, 발치후 동통(통증), 인후통, 귀의 통증, 관절통, 신경통, 요통, 근육통, 견통(어깨결림), 타박통, 골절통, 염좌통(삔 통증), 월경통(생리통), 외상통의 진통 ○ 오한, 발열시의 해열",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400402/EE",
    "first_observed_at": "2026-08-27T13:04:58Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400402-d364afe7",
+   "content_sha256": "d364afe7aa4512fdfe3d3e88800d4637fd01959d2f96f05c18bf825363e8efba",
+   "text": "만 15세 이상 및 성인 : 1회 1정, 1일 3회까지로 하고 공복(빈 속)시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400402/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

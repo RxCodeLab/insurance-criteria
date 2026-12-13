@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:14Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200701021-974fe136",
+   "content_sha256": "974fe136098300be8228a07ed7d93f2534bac049f70f3268999f67af73a099f5",
+   "text": "성인 : 아미오다론염산염으로서 초기에 1일 600mg을 8-10일간 경구투여하며 증상에 따라 800-1000mg으로 증량할 수 있다. 유지량은 1일 200-400mg, 1주에 5일간 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701021/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
  ]
 }

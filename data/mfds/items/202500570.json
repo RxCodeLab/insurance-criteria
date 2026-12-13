@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500570",
- "history_fetched_at": "2026-09-08T09:03:46Z",
  "revisions": [
   {
    "revision_id": "202500570-cc6f5099",
    "content_sha256": "cc6f5099bfc96398e103ea104b73f124502b38e4d3fabfd1e154be5aea007038",
    "ee_text": "- 수술부위의 살균소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500570/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:46Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-03-14"
+   "last_observed_at": "2026-12-13T05:27:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500570-94943c7d",
+   "content_sha256": "94943c7dc687aeda227f289fb32a3c9c7916a8a6f1179f6d5aacfc0d7ce99616",
+   "text": "- 주입기 손잡이 부분 끝에 있는 뚜껑을 눌러 소독액이 스폰지로 스며들게 하고 소독부위에 바른다. 사용시 주입기에 부착된 스폰지로 약액의 양을 조절한다. - 머리와 목에는 사용하지 않고, 면적이 작은 부위에는 사용하지 않는다. - 문질러 닦아내지 않는다. 균일하게 도포하고 동일한 부위에 중복하여 적용하지 않는다. - 약액이 고이지 않게 하고 약액에 많이 흐르면 스폰지를 이용하여 흡수시키고, 균일하게 도포되도록 해야 한다. 이 때 약액이 사용부위 밖으로 흐르면 거즈로 닦아낸다. - 약액이 배꼽으로 들어가면 면봉으로 닦아낸다. - 약액이 흘러내리는 것을 막기 위해 목 양쪽에 필요에 따라 타올을 준비하고 수술포를 덮기 전에 제거한다. - 손가락, 발가락 등 피부가 접힌 부위에 적용시 액체가 마를 때까지 적용부위를 멸균장갑을 낀 손으로 잡아서 벌려줘야 한다. 그렇지 않으면 피부끼리 붙을 가능성이 있다. - 반드시 일회용으로만 사용하고 남은 용액은 폐기한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500570/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:38Z",
+   "last_observed_at": "2026-12-13T05:27:38Z"
   }
  ]
 }

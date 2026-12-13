@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500644",
- "history_fetched_at": "2026-09-08T08:38:58Z",
  "revisions": [
   {
    "revision_id": "200500644-a34b8575",
    "content_sha256": "a34b857580b4288d3d7906a98ca3519f922121f04e58c8e699955b8bd2ac9768",
    "ee_text": "- 여러 기관과 조직에서의 염증과 관련된 염증성 및 퇴행성 과정 - 외상(삠, 탈구, 타박, 골절), 혈액삼출 및 관절내 삼출 - 수술 후 및 외상 후의 유연부 부종 및 부기",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500644/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:58Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500644-2e6c0590",
+   "content_sha256": "2e6c0590bd1e93a7e94d95e01257d48a0e7495efba04bc195981d979402e1f82",
+   "text": "성인 : 1회 1정, 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500644/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

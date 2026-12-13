@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J06BD08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401068",
- "history_fetched_at": "2026-09-08T09:02:57Z",
  "revisions": [
   {
    "revision_id": "202401068-70f503d0",
    "content_sha256": "70f503d05110e0ca048653269e7f04c91756735c14da6468d310594343c97f62",
    "ee_text": "RSV(Respiratory Syncytial Virus)로 인한 하기도 질환의 예방 1. 생후 첫 RSV 계절에 진입하거나 생후 첫 RSV 계절 도중인 신생아 및 영아 2. 생후 두 번째 RSV 계절동안 중증 RSV 질환에 대한 위험이 높은 생후 24 개월 이하의 소아",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401068/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:57Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-04-30"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401068-ddf481e5",
+   "content_sha256": "ddf481e5f0d5a7e4372869e524173a5690df3dc5433162f2e23a2c049c4e89b1",
+   "text": "이 약은 근육 내 주사로만 투여한다. 생후 첫 RSV 계절에 진입하거나 생후 첫 RSV 계절 도중인 신생아 및 영아 권장 용량은 체중이 5kg 미만인 영아는 50 mg 고정 용량의 단회 투여이고, 체중이 5 kg 이상인 영아는 100 mg 고정 용량의 단회 투여이다. 이 약은 RSV 계절 도중 태어난 영아의 경우 출생 시점부터 투여되어야 하고 RSV 계절에 태어나지 않은 경우, RSV 계절 진입시점 직전에 투여되는 것이 바람직하다. 생후 두 번째 RSV 계절에 진입하며 중증 RSV 질환에 대한 위험이 높은 소아 권장 용량은 2 회의 근육 내 주사로 투여되는 200 mg 단회 투여이다(2 x 100 mg). 심폐우회술 (cardiopulmonary bypass)을 통한 심장 수술을 받는 소아 심폐우회술 (cardiopulmonary bypass)을 통한 심장 수술을 받는 소아의 경우, 이 약의 혈청 농도를 적절한 수준으로 유지하기 위해 수술 후 환자가 안정화되자마자 추가 용량을 투여하는 것을 권장한다. 생후 첫 RSV 계절 수술이 이 약의 투여 후 90일 이내인 경우 추가 용량을 체중에 따라 투여한다(5kg 미만시 50 mg, 5kg 이상시 100 mg). 이 약의 투여 후 90일 이상 경과한 경우 추가 용량은 체중에 관계없이 50mg을 단회 투여한다. 생후 두 번째 RSV 계절 수술이 이 약의 투여 후 90일 이내인 경우 추가 용량은 체중에 관계없이 200mg을 투여해야 한다. 이 약의 투여 후 90일 이상 경과한 경우 추가 용량은 체중에 관계없이 100 mg 을 투여하여 남은 RSV 계절을 대비할 수 있다. 투여 방법 이 약은 근육 내 투여하며, 대퇴부 전외측이 선호된다. 좌골 신경 손상 위험이 있으므로 주사 부위로 둔부 근육을 일상적으로 사용해서는 안 된다. 2 회 주사하여야 하는 경우, 각기 다른 부위에 주사해야 한다. 사용, 취급 및 폐기에 대한 지침은 ‘사용상의 주의사항’ 중 ‘8. 보관 및 취급상의 주의사항’을 참조한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401068/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

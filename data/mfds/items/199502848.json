@@ -12,17 +12,15 @@
  "edi_code": "647200670",
  "atc_code": "M01AX17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199502848",
- "history_fetched_at": "2026-12-04T21:05:57Z",
  "revisions": [
   {
    "revision_id": "199502848-96dd3fc4",
    "content_sha256": "96dd3fc4f734bbe6c342014219b624cbe3cfe64741b0ce3fdf1be3fc1b67f114",
    "ee_text": "급성통증(수술후 통증, 치통, 두통, 요통), 원발성 월경통 니메술리드는 2차 치료 목적으로만 사용해야 하며, 환자 개개인의 전반적인 위험성 평가에 근거하여 처방해야 한다.",
-   "ee_doc_id": "34",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502848/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:51Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2024-02-21"
+   "last_observed_at": "2026-12-13T05:25:11Z"
   },
   {
    "revision_id": "199502848-8efc9ed5",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:29:51Z"
   }
  ],
- "history_revision": [
-  "96dd3fc4f734bbe6c342014219b624cbe3cfe64741b0ce3fdf1be3fc1b67f114",
-  "34"
+ "usage_revisions": [
+  {
+   "revision_id": "199502848-03c0dda6",
+   "content_sha256": "03c0dda6a451a9fe431605678b6c95e444fe65a7fd906de589d933e8a2fc9dea",
+   "text": "성인 : 니메술리드로서 1회 50-100 mg, 1일 2회 식후에 경구 투여한다. 이 약을 투여하기 전에 각 환자에 대한 이 약의 잠재적인 위험성과 유익성을 고려하여, 치료상의 유익성이 위험성을 상회하는 경우에만 투여한다. 이 약은 각 환자의 치료 목적과 일치하도록 가능한 최단 기간동안 최소 유효용량을 사용해야 하며, 최대 15일을 초과하여 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502848/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

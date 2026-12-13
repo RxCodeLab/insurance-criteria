@@ -12,17 +12,26 @@
  "edi_code": "628800843",
  "atc_code": "D07AC13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201605451",
- "history_fetched_at": "2026-09-08T08:51:12Z",
  "revisions": [
   {
    "revision_id": "201605451-bef85d47",
    "content_sha256": "bef85d47224b82ae30c98800f2233112ed8a35b393254e02570858f122dd6700",
    "ee_text": "코르티코이드에 반응하는 피부질환의 가려움 및 염증의 완화",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605451/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:12Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605451-ec2a1c00",
+   "content_sha256": "ec2a1c009289467cc151d3f508c23b6a3832f65982f13c4b02214a4bbbcab7c8",
+   "text": "1일 1회 환부에 얇게 바르고 완전히 스며들 때까지 가볍게 문지른다. 밀봉붕대법은 삼가한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605451/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
   }
  ]
 }

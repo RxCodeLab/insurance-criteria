@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503235",
- "history_fetched_at": "2026-09-08T09:04:31Z",
  "revisions": [
   {
    "revision_id": "202503235-9c1e5ab3",
    "content_sha256": "9c1e5ab3134de2311ea62e4f68eb8e95634cb4e6562caaff115788aa8ce57557",
    "ee_text": "근위축성측삭경화증(ALS)에 의한 기능장애의 진행을 늦추어 준다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503235/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:31Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-12-10"
+   "last_observed_at": "2026-12-13T05:27:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503235-7f992289",
+   "content_sha256": "7f99228964c91da105ef8dfde2129d965b08203aa52b2faa5ed2e8d94b4397c2",
+   "text": "밤새 금식 후 아침 공복상태에서 105mg(5mL)를 경구 혹은 영양보급관을 통해 투여한다. 자세한 투여방법은 주의사항의 ’11. 적용상의 주의’를 참조한다. 이 약의 투여기와 휴약기를 합친 28일간을 1주기로 하고, 이와 같은 주기로 반복 투여한다. 제 1주기는 14일간 연속 투여 후 14일 간 휴약하고, 제 2주기 이후는 14일 중 10일간 투여 후 14일간 휴약한다. 용법 관련 주의사항 이 약은 식사의 영향을 받아 혈중 농도가 감소하므로, 밤새 금식 후 아침 공복상태에서 복용하도록 하며, 복용 후 적어도 1시간 동안은 물 이외의 음식물 섭취를 피해야 한다. 아래 표를 참조하여 적절한 금식시간을 확보한 후 투여하여야 한다. 식사 유형 이 약 투여 전후 금식시간 고지방 식사 (800-1,000칼로리, 지방 50%) 투여 전 8시간, 투여 후 1시간 저지방 식사 (400-500칼로리, 지방 25%) 투여 전 4시간, 투여 후 1시간 칼로리 보충제 (250칼로리, 예: 단백질 음료) 투여 전 2시간, 투여 후 1시간 영양보급관을 통한 투여 비위관(nasogastric tube, NG tube) 또는 경피적 내시경 위루관(percutaneous endoscopic gastrostomy tube, PEG tube)으로 투여할 수 있다. 투여 전후에 카테터 팁이 있는 주사기를 사용하여 최소 30mL의 물로 영양보급관을 씻어낸다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503235/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

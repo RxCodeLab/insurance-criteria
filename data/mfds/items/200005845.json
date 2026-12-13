@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005845",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200005845-44099c8f",
    "content_sha256": "44099c8f166c73bb4e66a11627502224bcccf4d92d2d893ec5ef6b0166acb050",
    "ee_text": "기침, 천식",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005845/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005845-96bea47a",
+   "content_sha256": "96bea47a63cf82b18777f400bc595a52220163f46896418438893155787c05d0",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식후에 따뜻한 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005845/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

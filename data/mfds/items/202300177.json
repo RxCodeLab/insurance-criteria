@@ -7,22 +7,31 @@
  "permit_date": "20230109",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040634]침강탄산칼슘|[M085578]란소프라졸",
+ "main_item_ingr": "[M085578]란소프라졸|[M040634]침강탄산칼슘",
  "main_item_ingr_eng": "Lansoprazole/Precipitated Calcium Carbonate",
  "edi_code": "649808110",
  "atc_code": "A02BC53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202300177",
- "history_fetched_at": "2026-08-28T13:25:32Z",
  "revisions": [
   {
    "revision_id": "202300177-2afa616a",
    "content_sha256": "2afa616a58df36983510b493dc5d83e7696ca71afbb0457699ae3f6d36e28ac2",
    "ee_text": "1. 활동성 양성 위궤양의 단기치료 2. 미란성 역류식도염의 단기치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300177/EE",
    "first_observed_at": "2026-08-28T13:25:32Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-01-09",
+   "last_observed_at": "2026-12-13T05:27:26Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202300177-1e31d41f",
+   "content_sha256": "1e31d41f49ee093bca5806eefbd3f023c6ac2313cd00f139374b4b4744773fbe",
+   "text": "이 약은 식사하기 적어도 1시간 전 공복에 복용한다. 이 약을 복용할 때는 적어도 반 컵 이상의 물과 함께 그대로 삼킨다. 물 이외의 다른 음료수와 복용하지 않는다. 이 약은 씹거나 부수어서는 안 된다. O 성인 1. 활동성 양성 위궤양의 단기치료 : 30/600 mg을 1일 1회 8주 동안 경구투여 2. 미란성 역류식도염의 단기치료 : 30/600 mg을 1일 1회 8주 동안 경구투여 O 고령자 : 고령자에서 이 약의 클리어런스가 감소되므로 용량조정이 필요하다. O 간장애 환자 : 간장애 환자는 이 약의 대사, 배설이 지연될 수 있으므로 용량 조정 등 신중히 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300177/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:26Z",
+   "last_observed_at": "2026-12-13T05:27:26Z"
   }
  ]
 }

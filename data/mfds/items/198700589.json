@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700589",
- "history_fetched_at": "2026-12-07T18:59:13Z",
  "revisions": [
   {
    "revision_id": "198700589-191d5d0d",
    "content_sha256": "191d5d0d115e7bfcc25eb23c71d8f8745e5f010f98c40ece2427374e5a8abc19",
    "ee_text": "급ㆍ만성 간장애에 의한 뇌증의 개선, 간장애 환자의 아미노산 보급",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700589/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "191d5d0d115e7bfcc25eb23c71d8f8745e5f010f98c40ece2427374e5a8abc19",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "198700589-04a0de03",
+   "content_sha256": "04a0de03d1a29912e96a0945abae37647282806c3e5c62559372182c8b541e57",
+   "text": "○투여용량 : 1회 500～1000 mL를 점적주사한다. ○투여속도 : 500 mL당 180～300분(1분간 약 40～50적)의 속도를 기준으로 한다. ○중심정맥 투여 시 : 500～1000 mL를 당질수액 등에 혼합하여 24시간 동안 중심정맥 내에 지속적으로 주입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700589/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

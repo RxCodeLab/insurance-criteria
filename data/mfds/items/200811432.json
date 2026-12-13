@@ -7,22 +7,31 @@
  "permit_date": "20081205",
  "cancel_date": "20250701",
  "status": "유효기간만료",
- "main_item_ingr": "[M050687]비사코딜|[M245135]센나및센나열매메탄올건조엑스(1000→7)",
+ "main_item_ingr": "[M245135]센나및센나열매메탄올건조엑스(1000→7)|[M050687]비사코딜",
  "main_item_ingr_eng": "Bisacodyl/Senna·Sennae Fructus Methanol Dried Extract (1000→7)",
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200811432",
- "history_fetched_at": "2026-09-08T08:42:57Z",
  "revisions": [
   {
    "revision_id": "200811432-09303084",
    "content_sha256": "09303084334c25b1b13e66810125b1d39b3cc98af43cb66c9d4b4a81412c368f",
    "ee_text": "· 변비 · 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만감, 장내이상발효, 치핵",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811432/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:57Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200811432-8244a6cb",
+   "content_sha256": "8244a6cbefbdb09fdefaae0df653917c3f3aad68e900e3c1ddf5db6e8963f5da",
+   "text": "보통 성인 1일 1회 2～3정, 11세 이상～15세 미만 1일 1회 1～2정을 취침 전 또는 공복 시에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다. 11세 미만은 복용하지 않는다. <용법관련 주의> 1. 장용성 정제이므로 깨물거나 부수지 말고 그대로 복용할 것. 2. 제산제 또는 우유와 함께 복용하지 말 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811432/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

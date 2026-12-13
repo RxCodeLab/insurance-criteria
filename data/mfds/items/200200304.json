@@ -12,17 +12,26 @@
  "edi_code": "645100361",
  "atc_code": "B05CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200304",
- "history_fetched_at": "2026-09-08T08:36:02Z",
  "revisions": [
   {
    "revision_id": "200200304-d45a5f83",
    "content_sha256": "d45a5f836413cf5e3393a4aa3d07aad65c29fb670af775264ca51612103edac5",
    "ee_text": "1. 체강. 조직, 상처, 요도, 카테터, 외과 배농관의 세척시 관류 2. 외과용 붕대, 기구, 실험실 표본의 세정, 헹굼, 담금 3. 약품조제나 정맥내 투여되지 않는 영양혼합제의 조제시 희석 또는 용해제",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200304/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:02Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200304-194c1d42",
+   "content_sha256": "194c1d42e3c9389e53dfb5c92683889f9ee4fcd8c5e5c38c6298aecf732b289f",
+   "text": "1. 관류로 사용시는 의사의 지시에 따라 적량 사용한다. 2. 세정, 헹굼, 희석, 용해제로 적량 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200304/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

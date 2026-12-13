@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199806929-eea468bb",
+   "content_sha256": "eea468bb55ff1400d33a7f391ba5d579e0a88e8b00e5b276b977f12597f65c5a",
+   "text": "성인 1회 2정 1일 3회 식후 30분에 복용한다. 어린이 1회 : 7-14세 1정",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806929/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000630",
- "history_fetched_at": "2026-12-06T18:00:53Z",
  "revisions": [
   {
    "revision_id": "198000630-d3c0c49d",
    "content_sha256": "d3c0c49d46de2b5819e4ea3766017956cd4086ffc48217a920eea550ad0b15b4",
    "ee_text": "감기, 기침.",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000630/EE",
    "first_observed_at": "2026-08-28T13:23:38Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d3c0c49d46de2b5819e4ea3766017956cd4086ffc48217a920eea550ad0b15b4",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198000630-ebe84300",
+   "content_sha256": "ebe843001178012654b2ed3f2ee06b91e9d68cb3303a765d218ab31f8edf45db",
+   "text": "보통 성인 1회 1포(1회용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000630/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

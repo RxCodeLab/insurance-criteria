@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA18",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903227",
- "history_fetched_at": "2026-08-27T12:29:00Z",
  "revisions": [
   {
    "revision_id": "201903227-369ba08c",
    "content_sha256": "369ba08c1e0448b71f5fbb42bc11dd6c4ae36426c41006d7f17bf61d87dc4c42",
    "ee_text": "다음 질환으로 인해 눈물 생성이 억제된 환자에 있어 눈물 생성의 증가 : 건조각결막염과 관련된 안염증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903227/EE",
    "first_observed_at": "2026-08-27T12:29:00Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-05-20",
+   "last_observed_at": "2026-12-13T05:26:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903227-219d1613",
+   "content_sha256": "219d161359803238e1223d1dd8e45c5117b4948724c8de31ba16f275d13c4bf3",
+   "text": "이 약을 1회 1적, 1일 2회 약 12시간 간격을 두고 각 눈에 점안한다. 이 약을 인공누액과 동시에 사용할 경우에는 15분의 시간 차이를 두고 투여할 수 있다. 점안 후 남은 액과 용기는 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903227/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:37Z",
+   "last_observed_at": "2026-12-13T05:26:37Z"
   }
  ]
 }

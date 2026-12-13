@@ -7,22 +7,31 @@
  "permit_date": "20260511",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040064]니코틴산아미드|[M040133]리보플라빈",
+ "main_item_ingr": "[M040133]리보플라빈|[M040064]니코틴산아미드",
  "main_item_ingr_eng": "Nicotinamide/Riboflavin",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601365",
- "history_fetched_at": "2026-09-08T09:05:10Z",
  "revisions": [
   {
    "revision_id": "202601365-a5e08572",
    "content_sha256": "a5e08572dd6dd1e7138333cc4aa2b381edc30278dbcbe67922e186e418761318",
    "ee_text": "○ 다음 경우의 비타민 B2의 보급: - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601365/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:10Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-05-11"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601365-e159debe",
+   "content_sha256": "e159debee641d520001d773699074ab84db636202f1d3d0e9c2eb08e4aa10ed7",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 2정 또는 1일 2회, 1회 1정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601365/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

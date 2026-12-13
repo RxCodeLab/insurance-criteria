@@ -13,6 +13,10 @@
  "atc_code": "A06AB56",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199902913",
  "history_fetched_at": "2026-12-04T22:07:32Z",
+ "history_revision": [
+  "0b5004a7565e537b73b20c6b0db772b3be6df3eb8c3d4ab7bfac1e8f499c5ded",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902913/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199902913-0b5004a7",
@@ -33,8 +37,15 @@
    "last_observed_at": "2026-08-28T13:23:51Z"
   }
  ],
- "history_revision": [
-  "0b5004a7565e537b73b20c6b0db772b3be6df3eb8c3d4ab7bfac1e8f499c5ded",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902913/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199902913-70c55f05",
+   "content_sha256": "70c55f05ae0b01dad5858898e9b030a21f98c4b3347a87cab59a741896d16a09",
+   "text": "15세 이상 성인 : 1일 1회 1-2정을 취침전(또는 공복(빈 속)시)에 투여한다. 단, 변비의 증상은 개인차가 있으므로 초회량(처음 복용량)은 최소로 하고 변비의 상태, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902913/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

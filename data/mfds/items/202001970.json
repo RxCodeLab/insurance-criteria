@@ -12,17 +12,26 @@
  "edi_code": "665507950",
  "atc_code": "R03CC11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202001970",
- "history_fetched_at": "2026-08-27T13:24:53Z",
  "revisions": [
   {
    "revision_id": "202001970-d9914978",
    "content_sha256": "d99149781e5971e645401e5333c5f8e12f5b151ffae4e2efe026a447f5685791",
    "ee_text": "다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지 천식, 급성 기관지염, 만성 기관지염, 폐기종",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001970/EE",
    "first_observed_at": "2026-08-27T13:24:53Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-03-19",
+   "last_observed_at": "2026-12-13T05:26:52Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001970-33ef6ae1",
+   "content_sha256": "33ef6ae1fc7f9d30a2cbb80959a01696a950ae1e45921d734f6672eccf389aa7",
+   "text": "1일 1회, 1회 다음 용량을 가슴, 등 또는 상완부의 피부에 붙인다. - 6개월 ~ 3세 미만 : 0.5mg - 3세 ~ 9세 미만 : 1mg - 9세 이상 : 2mg",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001970/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:52Z",
+   "last_observed_at": "2026-12-13T05:26:52Z"
   }
  ]
 }

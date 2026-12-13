@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:18Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307766-4e3ce2c4",
+   "content_sha256": "4e3ce2c4af584ef31b6e409c81e2344bde674deace771a1082cd3175e434f5cb",
+   "text": "- 만 24개월 이상 ~ 만 8세 미만: 1일 1회, 1회 1정 - 만 8세 이상: 1일 2회 - 1회 1정 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307766/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
+  }
  ]
 }

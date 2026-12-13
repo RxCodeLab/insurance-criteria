@@ -12,17 +12,26 @@
  "edi_code": "643502503",
  "atc_code": "R05CA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301817",
- "history_fetched_at": "2026-09-08T08:37:04Z",
  "revisions": [
   {
    "revision_id": "200301817-c97a48c0",
    "content_sha256": "c97a48c0b1c7324b9ac6ca660300774646bd7c09cf796a7bef9bd11c4ccda4b0",
    "ee_text": "만성 염증성 기관지 질환의 증상 개선, 기침을 동반한 호흡기의 급성 염증 완화",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301817/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:04Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2011-03-21"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301817-e9f1d2d7",
+   "content_sha256": "e9f1d2d71e4a665ef8e8f6d069f544163d20043120af46c79f5eeb51c94f3783",
+   "text": "(시럽제)(유동엑스제)(현탁제) 성인 및 15세 이상 : 아이비엽70%에탄올유동엑스로서 1회 100 mg(시럽 5mL)을 1일 3회 복용한다. 4～14세 : 이 약으로서 1회 100 mg(시럽 5mL)을 1일 2회 복용한다. 2～3세 : 이 약으로서 1회 50 mg(시럽 2.5mL)을 1일 3회 복용한다. (정제) 성인 및 15세 이상 : 아이비엽70%에탄올유동엑스로서 1회 100 mg을 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301817/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

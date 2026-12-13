@@ -7,22 +7,31 @@
  "permit_date": "20160330",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040702]포도당|[M040438]염화칼륨|[M040426]염화나트륨",
+ "main_item_ingr": "[M040426]염화나트륨|[M040438]염화칼륨|[M040702]포도당",
  "main_item_ingr_eng": "Glucose/Potassium Chloride/Sodium Chloride",
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201601694",
- "history_fetched_at": "2026-08-28T13:24:48Z",
  "revisions": [
   {
    "revision_id": "201601694-5d9730c0",
    "content_sha256": "5d9730c034a5d973c8af116841db9e7ce358bb35f33023e39ffc38918d750b3a",
    "ee_text": "소프트콘택트렌즈 또는 하드콘택트렌즈를 착용하고 있을 때의 불쾌감, 눈물 보충 (눈의 건조), 눈의 피로, 눈의 흐림 (눈꼽이 많을 때)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601694/EE",
    "first_observed_at": "2026-08-28T13:24:48Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:09Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201601694-4f7c78cb",
+   "content_sha256": "4f7c78cb00dc054c18d2463cbd71096eb352d53069cba4484220f2ccf2825d6d",
+   "text": "1회 2～3적, 1일 5～6회 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601694/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
   }
  ]
 }

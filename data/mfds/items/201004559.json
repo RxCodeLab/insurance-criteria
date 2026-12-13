@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004559",
- "history_fetched_at": "2026-09-08T08:44:08Z",
  "revisions": [
   {
    "revision_id": "201004559-6121c90e",
    "content_sha256": "6121c90e5563832e624aacec50b9acb593154f4f94758a9e30734cece47753a6",
    "ee_text": "철 결핍성 빈혈의 예방 및 치료, 궤양성 대장염 및 위ㆍ십이지장궤양 등 출혈성 질환에 수반되는 빈혈",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004559/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:08Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004559-822bf7bf",
+   "content_sha256": "822bf7bf438058e16981f4b1cb0f4571379b578d30d9c05e1d8323a1592312b2",
+   "text": "성인 및 12세 이상 어린이 1일 1회, 1캡슐 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004559/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402258",
- "history_fetched_at": "2026-09-08T09:03:20Z",
  "revisions": [
   {
    "revision_id": "202402258-c6a983b4",
    "content_sha256": "c6a983b4229f9732cab26eb5e984d9718bcff2724acfc792e9beb11924d29e4f",
    "ee_text": "○ 다음 경우의 비타민 B1, B2, B6, E, C의 보급 - 육체피로, 임신ㆍ수유기, 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시, 노년기 ○다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) ○각기 ○눈의피로",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402258/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:20Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-09-19"
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402258-520e56d1",
+   "content_sha256": "520e56d18f4d5580822241ae704980edea4fbe789287374df4ceb63e7704b97d",
+   "text": "성인: 1일 1회, 1회 2정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402258/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

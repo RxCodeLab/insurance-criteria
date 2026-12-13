@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05CA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201905869",
- "history_fetched_at": "2026-09-08T08:56:09Z",
  "revisions": [
   {
    "revision_id": "201905869-61845ce2",
    "content_sha256": "61845ce29e6088fedd5b225af452de3880fde75e9e44e6f7b0bed98371014f70",
    "ee_text": "1. 화농성ㆍ숙변성ㆍ세균성 또는 기타 원인에 의한 국소적 또는 광범위 복부(복막염) 수술의 감염예방목적의 보조 치료 2. 뼈와 연조직 손상 3. 흉막강 농양",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905869/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:09Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-08-20"
+   "last_observed_at": "2026-12-13T05:26:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905869-a208ec5f",
+   "content_sha256": "a208ec5fc4dcee8e1f734f258d6ed2f21c74af9e0a0d04efebf9c8c2f8a6eb39",
+   "text": "1. 복막염 1) 수술 중 봉합 전에 2% 타우로리딘 주사액 100～200 mL를 복강내 주입한다. 2) 수술 후 분비물에서 균이 검출되지 않을 때까지 배농관을 통하여 1일 2% 타우로리딘 주사액 100～200 mL씩 관주하고, 1～2시간동안 막아두었다가 유출시킨다. 2. 뼈와 연조직 손상 수술부위를 37℃로 데운 0.5% 타우로리딘 주사액으로 간헐적으로 세척한다. 3. 흉막강 농양 수술 후 배농관을 통하여 2% 타우로리딘 주사액 100 mL씩 1일 2회 관주하고, 1～2시간 동안 막아두었다가 유출시킨다. * 소아는 연령과 체중에 따라 적절히 감량한다. * 반복 주입시의 통증을 감소시키기 위해 염산리도카인을 0.1% 농도로 혼합하여 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905869/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:42Z",
+   "last_observed_at": "2026-12-13T05:26:42Z"
   }
  ]
 }

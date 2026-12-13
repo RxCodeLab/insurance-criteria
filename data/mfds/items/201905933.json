@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201905933",
- "history_fetched_at": "2026-09-08T08:56:10Z",
  "revisions": [
   {
    "revision_id": "201905933-e46a3f9e",
    "content_sha256": "e46a3f9ec579685e9977abc61e2afa22c1fcf3ba649fc0ce5b070598b0e8f1d0",
    "ee_text": "(정제)(액제)(현탁액) 다음 질환의 보조 치료 : 독성 간질환, 간세포 보호, 만성 간염, 간경변 (캡슐제) 다음 질환의 보조 치료 : 독성 간질환 , 만성 간염, 간경변",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905933/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:10Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-08-22"
+   "last_observed_at": "2026-12-13T05:26:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905933-4c1e55e0",
+   "content_sha256": "4c1e55e09f0008417f494f81ac9d1f10e88c9a10dea87507256c9d69fd7d93e0",
+   "text": "(정제)(액제)(현탁액) 성인 : 실리마린으로서 1회 35-140mg(또는 실리빈으로서 1회 15-60 mg), 1일 3회 복용한다. (캡슐제) 성인 : 실리마린으로서 초기용량 1회 140mg(또는 실리빈으로서 1회 60mg), 1일 3회, 유지용량 1회 70mg(또는 실리빈으로서 1회 30mg), 1일 3회[또는 1회 140mg(또는 실리빈으로서 60mg), 1일 2회]복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905933/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:42Z",
+   "last_observed_at": "2026-12-13T05:26:42Z"
   }
  ]
 }

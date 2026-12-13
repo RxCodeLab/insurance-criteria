@@ -13,6 +13,10 @@
  "atc_code": "J01DD16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500901",
  "history_fetched_at": "2026-12-04T21:05:15Z",
+ "history_revision": [
+  "b40309fa9d4c8abbc0405b7f23312a4e99ca4a946939fb916e3208dbeefb7a0e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500901/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199500901-b40309fa",
@@ -44,8 +48,15 @@
    "last_observed_at": "2026-09-08T08:29:32Z"
   }
  ],
- "history_revision": [
-  "b40309fa9d4c8abbc0405b7f23312a4e99ca4a946939fb916e3208dbeefb7a0e",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500901/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199500901-c825fc12",
+   "content_sha256": "c825fc1241a286acc261cb6d3c8e1e373e437a9d20a4b811c550fb343901f43f",
+   "text": "성인 : 세프디토렌피복실로서 1회 100 mg(역가)을 1일 3회 식후에 경구투여 한다. 증상에 따라 적당히 증감하거나, 중증 또는 효과가 불충분하다고 생각되는 경 우는 1회 200 mg(역가)을 1일 3회 식후에 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500901/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

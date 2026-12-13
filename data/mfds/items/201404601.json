@@ -7,22 +7,31 @@
  "permit_date": "20141007",
  "cancel_date": "20240503",
  "status": "취하",
- "main_item_ingr": "[M040308]건조수산화알루미늄겔|[M040629]탄산마그네슘|[M040631]탄산수소나트륨|[M099577]스코폴리아엑스10배산|[M261464]디아스타제·프로테아제·셀룰라제1000|[M040634]침강탄산칼슘",
+ "main_item_ingr": "[M040634]침강탄산칼슘|[M261464]디아스타제·프로테아제·셀룰라제1000|[M099577]스코폴리아엑스10배산|[M040631]탄산수소나트륨|[M040629]탄산마그네슘|[M040308]건조수산화알루미늄겔",
  "main_item_ingr_eng": "Diastase·Protease·Cellulase 1000/Dried Aluminium Hydroxide Gel/Magnesium Carbonate/Precipitated Calcium Carbonate/Scopolia Extract Powder 10%/Sodium Bicarbonate",
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201404601",
- "history_fetched_at": "2026-08-28T13:24:38Z",
  "revisions": [
   {
    "revision_id": "201404601-e42d23d3",
    "content_sha256": "e42d23d3170bc940cc2d38d627f733fb385b80f8f0a60dbf01cc80614656915f",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, (소화 불량으로 인한)위부팽만감, 체함, 구역, 구토, 위통, 신트림, 식욕감퇴(식욕부진), 소화불량, 과식, 소화촉진",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404601/EE",
    "first_observed_at": "2026-08-28T13:24:38Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:56Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404601-9aa80048",
+   "content_sha256": "9aa80048e723ed394dd2ce6d99441dcd4954838f0e356b6091f769941c2462dd",
+   "text": "만15세이상:1회 1.6g 만11세 이상~만15세 미만: 1회 1.1g 만8세 이상~만11세 미만: 1회 0.8g 만5세 이상~만8세 미만: 1회 0.5g 만3세 이상~만5세 미만: 1회 0.4g 만1세 이상~만3세 미만: 1회 0.3g 1일 3회 식후에 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404601/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:56Z",
+   "last_observed_at": "2026-12-13T05:25:56Z"
   }
  ]
 }

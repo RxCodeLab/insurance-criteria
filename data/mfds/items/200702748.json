@@ -7,22 +7,31 @@
  "permit_date": "20070306",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040350]아선약|[M040548]창출|[M040486]육두구|[M040007]건강|[M040527]정향|[M040016]계피|[M040775]현호색|[M070048]고추틴크|[M219244]엘 멘톨",
+ "main_item_ingr": "[M040548]창출|[M040486]육두구|[M040007]건강|[M040527]정향|[M040016]계피|[M040775]현호색|[M070048]고추틴크|[M219244]엘 멘톨|[M040350]아선약",
  "main_item_ingr_eng": "Atractylodes Rhizome/Capsicum Tincture/Cinnamon Bark/Clove/Corydalis Tuber/Gambir/Ginger/L-Menthol/Nutmeg",
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200702748",
- "history_fetched_at": "2026-08-28T13:24:11Z",
  "revisions": [
   {
    "revision_id": "200702748-aecee3ec",
    "content_sha256": "aecee3ec009da46c8a3688f83095bada2ade930c5b6af9b095c4231477ca09f4",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 식체(위체), 구역, 구토",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702748/EE",
    "first_observed_at": "2026-08-28T13:24:11Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:29Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200702748-9b5db6f3",
+   "content_sha256": "9b5db6f3c10757306c5dac573668840d5d6677d96b95bfd4e44f4787972b6e84",
+   "text": "다음 용량을 1일 3회 식후에 복용한다. 성인 : 1회 1병 (75㎖) 소아 : 11-14세 2/3병 (50㎖) 8 -10세 1/2병 (37.5㎖) 5 - 7세 1/3병 (25㎖) 3 - 4세 1/4병 (18.75㎖) 1 - 3세 1/5병 (15㎖)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702748/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:29Z",
+   "last_observed_at": "2026-12-13T05:25:29Z"
   }
  ]
 }

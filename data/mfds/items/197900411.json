@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900411",
- "history_fetched_at": "2026-12-06T14:53:15Z",
  "revisions": [
   {
    "revision_id": "197900411-a4260215",
    "content_sha256": "a4260215860e7b72ec826a1563498220da6744aa9c5207e8f9a3357cc855878f",
    "ee_text": "다음 질환에서 경련 완화 : 위·십이지장궤양, 위염, 대장염, 게실(곁주머니)염, 경련성 변비",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900411/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:35Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a4260215860e7b72ec826a1563498220da6744aa9c5207e8f9a3357cc855878f",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "197900411-e81d8814",
+   "content_sha256": "e81d8814dde3032839b7b16eecb9d1f84320f0255e61edf1ffcdd0a570b81e7a",
+   "text": "성인 : 디시클로민염산염으로서 1회 10 ∼ 20 mg 1일 3 ∼ 4회 복용한다. 2주 이내 증상이 개선되지 않거나 1일 80mg 미만의 용량에서 부작용이 나타나는 경우 복용을 중단해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900411/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

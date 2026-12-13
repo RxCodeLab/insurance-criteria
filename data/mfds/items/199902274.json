@@ -7,22 +7,31 @@
  "permit_date": "19990104",
  "cancel_date": "20241001",
  "status": "유효기간만료",
- "main_item_ingr": "[M040202]반하|[M051378]천남성|[M040048]길경|[M051351]지각|[M050535]백강잠|[M040216]백지|[M040550]천궁|[M051153]오약|[M040538]진피|[M040225]복령|[M040007]건강|[M040006]감초|[M040071]대추|[M050752]생강|[M219019]이상 건조엑스로서",
+ "main_item_ingr": "[M040550]천궁|[M040216]백지|[M050535]백강잠|[M051351]지각|[M040048]길경|[M051378]천남성|[M051153]오약|[M040538]진피|[M219019]이상 건조엑스로서|[M040202]반하|[M040225]복령|[M040007]건강|[M040006]감초|[M040071]대추|[M050752]생강",
  "main_item_ingr_eng": "Angelica Dahurica Root/Arisaema Rhizome/As Dried Extract/Aurantii Fructus Immaturus/Batryticatus Bombyx/Citrus Unshiu Peel/Cnidium Rhizome/Ginger/Jujube/Licorice/Lindera Root/Pinellia Tuber/Platycodon Root/Poria/Raw Ginger",
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199902274",
- "history_fetched_at": "2026-08-28T13:23:51Z",
  "revisions": [
   {
    "revision_id": "199902274-496799c9",
    "content_sha256": "496799c9cc384f2e5e9fe9bace255c8e8d48341f567d6c329caa12ef3768bc26",
    "ee_text": "풍질, 중풍, 역절풍(류마티스관절염 등), 특히 기허로 가래가 많을 때",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902274/EE",
    "first_observed_at": "2026-08-28T13:23:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902274-3e518c4f",
+   "content_sha256": "3e518c4f459339afff8cc74d6e67958d3ea429216e8b0b7398b8cda3dca46195",
+   "text": "보통 성인 1회 20환을 1일 3회 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902274/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

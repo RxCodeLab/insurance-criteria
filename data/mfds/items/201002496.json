@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201002496",
- "history_fetched_at": "2026-09-08T08:43:55Z",
  "revisions": [
   {
    "revision_id": "201002496-1296d974",
    "content_sha256": "1296d9748f2347dc07629cf778a52ea4c504794445546bb3f7bdecd4d8691580",
    "ee_text": "상처, 피부궤양의 보조적 국소치료",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002496/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:55Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201002496-fd76087d",
+   "content_sha256": "fd76087dda1d6b51bda9620d16d5219a551588624df3b826ad2da2204d1a5ed0",
+   "text": "1일 수회(여러 차례) 환부(질환 부위)에 도포",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002496/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

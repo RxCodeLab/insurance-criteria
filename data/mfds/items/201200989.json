@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "D08AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201200989",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201200989-f859d10d",
    "content_sha256": "f859d10db90c08aead3b6973ae6fd355d48ff0c19a06a449b8e94c2032318143",
    "ee_text": "- 손 및 피부의 소독(보건위생종사자 및 수술 시 수술자의 손 소독, 수술부위 피부의 소독은 제외) - 의료용구의 소독 - 가구, 기구 등의 소독 - 피부의 창상부위 소독",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200989/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2019-10-18",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:27Z",
    "last_observed_at": "2026-08-28T13:24:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201200989-7352c11f",
+   "content_sha256": "7352c11fda729c4c011fad734e06d7aa90a22f45b93a6d92efc889d96ac7d69c",
+   "text": "글루콘산클로르헥시딘으로서 용도에 따라 원액 및 다음의 농도로 희석하여 사용한다. 손 및 피부 소독(보건위생종사자 및 수술 시 수술자의 손 소독, 수술부위 피부의 소독은 제외) : 0.1 ~ 0.5% 수용액 의료용구의 소독 : 0.1 ~ 0.5% 수용액 가구, 기구 등의 소독, 피부의 창상부위 소독 : 0.05% 수용액",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200989/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

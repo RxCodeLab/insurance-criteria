@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R03CC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601982",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199601982-854841f4",
    "content_sha256": "854841f4448d7837eb6f6d91d7fb75ebccb8593c137e164e8abf4e9733f84641",
    "ee_text": "(경구 : 정제) 1. 주효능 효과 다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 급·만성기관지염, 폐기종, 천식성기관지염 (경구 : 건조시럽제) 1. 주효능 효과 다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 급성기관지염, 천식성기관지염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601982/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199601982-6a82c145",
+   "content_sha256": "6a82c14542f2ee4ec95435e5042cbeef2f4cc74bf5f6bb8e5ecb4e96edbca942",
+   "text": "(경구 : 정제) 성인 : 푸마르산포르모테롤로서 1일 160μg을 2회 분할 경구투여한다. 소아 : 1일 체중 kg당 4μg을 2-3회 분할 투여한다. <소아의 1일 표준투여량> 연령, 증상에 따라 적절히 증감한다. (경구 : 건조시럽제) 소아 : 푸마르산포르모테롤로서 1일 체중 kg당 4μg(건조시럽으로서 0.1g)을 2-3회 분할하여 사용시 녹여 경구투여한다. <소아의 1일 표준투여량> 1일량 1일량 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601982/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

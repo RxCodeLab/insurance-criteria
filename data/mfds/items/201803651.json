@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "D08AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803651",
- "history_fetched_at": "2026-09-08T08:53:35Z",
  "revisions": [
   {
    "revision_id": "201803651-474b6261",
    "content_sha256": "474b626165385b416070c5e0ce02b14fe800b7f13e7d2cc7ec381d32085d260c",
    "ee_text": "항균 피부 세정제로서, 일반 피부 및 상처부위 세정, 수술 시 손 소독, 개인의 손 소독, 수술 전 수술부위 피부소독",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803651/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:35Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2023-11-29"
+   "last_observed_at": "2026-12-13T05:26:27Z"
   },
   {
    "revision_id": "201803651-7d1d43b8",
@@ -43,6 +41,17 @@
    "official_revision_date": "2018-09-08",
    "first_observed_at": "2026-09-08T08:53:35Z",
    "last_observed_at": "2026-09-08T08:53:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803651-08c87701",
+   "content_sha256": "08c87701a5e3bad2d324de834bdf0cb810395aa27223857825aad713a4762222",
+   "text": "1. 일반 피부 및 상처부위 세정 : 세정할 부위를 물로 닦고, 피부나 상처에 적용하는데 필요한 최소량만을 덜어 적용한 뒤, 부드럽게 닦아낸다. 물로 충분히 헹군다. 2. 수술시의 손 소독 : 손과 팔뚝을 물로 적신다. 본 제품 5 mL를 손과 팔꿈치까지 적용하고 약 3분간 솔(brush) 또는 스폰지를 사용하여 문지른다. 흐르는 물에 충분히 헹구고 위 과정을 한번 더 반복한 후 완전히 말린다. 3. 개인의 손 소독 : 손을 물로 적신다. 본 제품 5 mL를 손에 바른 뒤, 양손을 15초간 강하게 문지른다. 물로 헹구고 완전히 말린다. 4. 수술 전 피부소독 : 본 제품을 충분한 양 만큼 수술부위에 적용하고, 2분 이상 문지른다. 멸균수건으로 말린다. 위 과정을 한번 더 반복한 후 멸균수건으로 말린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803651/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

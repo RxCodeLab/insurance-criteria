@@ -12,16 +12,34 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199400125",
- "history_fetched_at": "2026-08-27T13:52:31Z",
+ "history_fetched_at": "2026-12-13T05:35:18Z",
  "revisions": [
   {
    "revision_id": "199400125-7a81d9e4",
    "content_sha256": "7a81d9e4927ebd0b63380e00dddf3749afe1cf4dfee3b5f787bb1e039ff13ea0",
    "ee_text": "만성 간부전 중의 비경구 아미노산 공급",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400125/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-27T13:52:31Z",
    "last_observed_at": "2026-11-28T21:15:09Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400125/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199400125-7dca2cb3",
+   "content_sha256": "7dca2cb3019a4a1f9d02dd08a52d8cc719370dc9f903ce17eeec8428ba7ced9f",
+   "text": "○성인(70 kg 환자 기준) : 1일 1000～1500 mL를 정맥 내 점적주사한다. ○투여속도 : 60분간에 체중 kg 당 2 mL(분당 45적)를 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400125/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7a81d9e4927ebd0b63380e00dddf3749afe1cf4dfee3b5f787bb1e039ff13ea0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400125/EE"
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "653404681",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004701",
- "history_fetched_at": "2026-09-08T08:59:11Z",
  "revisions": [
   {
    "revision_id": "202004701-460499c5",
    "content_sha256": "460499c5d0f05ad1e5bdc9856a9856cda5de2193d33dba2ecea70923bcf5544d",
    "ee_text": "급ㆍ만성 장염, 급ㆍ만성 설사, 급성 이질, 각종 원인에 기인한 장내 이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004701/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:11Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-06-26"
+   "last_observed_at": "2026-12-13T05:26:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004701-999b5f1e",
+   "content_sha256": "999b5f1ed0c506719b0f23bbca2baba59b422658a13e3013426823943b5e4304",
+   "text": "성인 : 1회 2g, 1일 3회 복용(첫회에는 4g복용) 유소아 : 1회 1g, 1일 3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004701/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:59Z",
+   "last_observed_at": "2026-12-13T05:26:59Z"
   }
  ]
 }

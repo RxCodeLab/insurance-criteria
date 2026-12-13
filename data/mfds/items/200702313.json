@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:41:08Z",
    "last_observed_at": "2026-09-08T08:41:08Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200702313-3c878f5c",
+   "content_sha256": "3c878f5c0bed14ff35a801eb30aaae8545eb658acaf2913f08548af562af2362",
+   "text": "성인: 모사프리드시트르산염무수물로서 1일 15mg을 3회로 나누어 식전 또는 식후에 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702313/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:29Z",
+   "last_observed_at": "2026-12-13T05:25:29Z"
+  }
  ]
 }

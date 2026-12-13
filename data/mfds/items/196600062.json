@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=196600062",
- "history_fetched_at": "2026-12-06T13:52:35Z",
  "revisions": [
   {
    "revision_id": "196600062-bd417dca",
    "content_sha256": "bd417dcaf635bbe1be2aa938cf4a4d51b2190ae059bd245f6dc6441be51d9260",
    "ee_text": "기침, 가래, 인후[목구멍]의 염증에 의한 인후[목구멍]의 통증·부기·불쾌감, 목쉼",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196600062/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "bd417dcaf635bbe1be2aa938cf4a4d51b2190ae059bd245f6dc6441be51d9260",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "196600062-b078df28",
+   "content_sha256": "b078df28d3beae05e4db452757dc597feb9e43d6e052569b0d9f884aa007ef3a",
+   "text": "성인 : 1회 0.3g 소아 : 1회 8-14세 0.2g, 5-7세 0.1g 1일 3-6회 물없이 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196600062/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

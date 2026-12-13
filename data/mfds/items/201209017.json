@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201209017",
- "history_fetched_at": "2026-09-08T08:45:38Z",
  "revisions": [
   {
    "revision_id": "201209017-7893f8e6",
    "content_sha256": "7893f8e674fa5deb4e35830fb334294cae0acf9d1a1d27b6e3b9386462327498",
    "ee_text": "성인남성(만18~41세)의 남성형 탈모 (androgenetic alopecia)치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201209017/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:38Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-21"
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201209017-ead2a78e",
+   "content_sha256": "ead2a78ee3a6a3175363b38bddde3eee0717296131342c4731f8bf034b5597dd",
+   "text": "일반적으로 1일 1회 1정(1mg)을 투여하며, 식사와 관계없이 투여할 수 있다. 일반적으로 3개월 이상 복용해야 치료효과를 볼 수 있으며, 치료효과 유지를 위해 지속적으로 복용할 것을 권장한다. 복용을 중단하면 12개월 내에 치료효과는 사라지게 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201209017/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

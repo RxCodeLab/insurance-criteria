@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103219",
- "history_fetched_at": "2026-09-08T09:00:07Z",
  "revisions": [
   {
    "revision_id": "202103219-dd5d1c4b",
    "content_sha256": "dd5d1c4bd8574682fcbc52bf6c58a6b1826209e6a1b3d759db5f091ac59e5ffa",
    "ee_text": "1. [마취] 경막외마취, 전달마취, 침윤마취, 표면마취 2. [내과적 사용] 심실성 부정맥",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103219/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:07Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-04-20"
+   "last_observed_at": "2026-12-13T05:27:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103219-59492822",
+   "content_sha256": "5949282295d8ce04a14bdb337e3522eac6be36e47d6629c2ef1a8631e97414ad",
+   "text": "[마취] ○ 성인 1. 경막외마취(기준최고용량 : 리도카인염산염수화물로서 1회 200㎎) : 100～200㎎ 2. 전달마취(기준최고용량 : 리도카인염산염수화물로서 1회 200㎎) : 30～200㎎, 지지신경차단에는 30～100㎎, 근간신경차단에는 50㎎까지 3. 침윤마취(기준최고용량 : 리도카인염산염수화물로서 1회 200㎎) : 20～200㎎ 4. 표면마취 : 적당량 도포 또는 분무 연령, 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다. [내과적 사용] ○ 성인 1. 정맥내 1회 투여법 : 리도카인염산염수화물로서 1회 50～100㎎(1～2㎎/㎏)을 1～2분간 천천히 정맥주사한다. 효과가 나타나지 않는 경우에는 5분후에 동량을 투여한다. 또한, 효과의 지속을 기대하는 경우에는 10～20분 간격으로 동량을 추가투여할 수 있으나 1시간내 기준최고투여량은 300㎎이다. 2. 점적정맥내투여법 : 정맥내 1회 투여가 유효하여 효과의 지속을 기대하는 경우에는 심전도의 연속감시하에 점적정맥주사한다. 리도카인염산염수화물로서 1분간에 1～2㎎의 속도로 정맥주사한다. 필요한 경우에 투여속도를 증강시킬 수 있으나 최대속도는 1분간 4㎎이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103219/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:10Z",
+   "last_observed_at": "2026-12-13T05:27:10Z"
   }
  ]
 }

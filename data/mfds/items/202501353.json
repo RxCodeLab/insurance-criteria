@@ -12,17 +12,26 @@
  "edi_code": "072400610",
  "atc_code": "A11EB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501353",
- "history_fetched_at": "2026-09-08T09:03:57Z",
  "revisions": [
   {
    "revision_id": "202501353-d22fb056",
    "content_sha256": "d22fb056d93063e2290dfaf88b299234325e6e9914a52e6d12bb9f1b6736ec2d",
    "ee_text": "○ 다음 경우의 B1, B2, B6, C 의 보급 - 육체피로 - 임신 수유기 - 병증 병후(병을 앓는 동안이나 회복후)의 체력 저하 시",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501353/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:57Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-05-30"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501353-af2b0878",
+   "content_sha256": "af2b0878799e6dd4c627f685faf6379eb87adde087770aaa5e6d590bdfdd439a",
+   "text": "성인 1일 1회 1정 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501353/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

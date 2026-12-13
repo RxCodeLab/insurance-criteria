@@ -12,17 +12,26 @@
  "edi_code": "659600051,659600061",
  "atc_code": "C01CA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199806705",
- "history_fetched_at": "2026-09-08T08:32:25Z",
  "revisions": [
   {
    "revision_id": "199806705-3f36e9f3",
    "content_sha256": "3f36e9f3cd37ac7d66d42ee11d6402ec2ac525bfdb8f42d5716dfc8cd10f20bb",
    "ee_text": "1. 각종 질환에 따르는 급성 저혈압 또는 쇽의 보조치료(심근경색에 의한 쇽, 패혈증에 인 한 쇽, 아나필락시성 쇽, 순환 혈액량 저하에 따르는 급성 저혈압 또는 쇽, 전신마취시의 급성 저혈압 등) 2. 심정지의 보조치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806705/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:25Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199806705-536030e5",
+   "content_sha256": "536030e570aa92108713eaadae52d9d8b384f6184f4dc223d1925a588584583c",
+   "text": "1. 급성 저혈압 또는 쇽 : 노르에피네프린타르타르산염수화물으로서 1회 8mg (노르에피네프린으로서 4mg)을 5% 포도당 주사액 또는 5% 포도당 생리식염주사액 1,000mL에 희석하여 분당 2-3mL의 비율로 점적정맥주사하여 반응을 관찰하면서 적절히 증감한다. 개인차는 있으나 유지량은 분당 0.5-1.0mL이다. 2. 심정지 : 심소생 수술 중에 다른 방법에 의한 유효한 심박동과 환기를 확보한 후 급성 저혈압 또는 쇽의 경우와 같이 정맥주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806705/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

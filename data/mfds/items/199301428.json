@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "L03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199301428",
- "history_fetched_at": "2026-12-12T06:09:54Z",
  "revisions": [
   {
    "revision_id": "199301428-7628e477",
    "content_sha256": "7628e47771e8f919d9371c09a5238cc51419ea78dcbe7c5b966f292103df4a55",
    "ee_text": "간염, 호흡기 질환 등 세균 및 바이러스성 감염질환의 보조치료",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301428/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:49Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2018-08-07"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   },
   {
    "revision_id": "199301428-2628aa49",
@@ -45,9 +43,15 @@
    "last_observed_at": "2026-09-08T08:28:49Z"
   }
  ],
- "history_revision": [
-  "7628e47771e8f919d9371c09a5238cc51419ea78dcbe7c5b966f292103df4a55",
-  "8"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199301428-27b88257",
+   "content_sha256": "27b88257823fd48e5a91d0ee11b487a6c575ad6dfe85677e9744efba8bd86736",
+   "text": "(캡슐제) 보통 성인 1회 1캡슐(치모모둘린으로서 80 mg)을 1일 1 ～ 2회 복용한다. (시럽제) 보통 성인 1회 1병(치모모둘린으로서 60 mg)을 1일 1 ～ 2회 복용한다. 어린이는 체중 및 연령에 따라 적정 감량하며 보통 3 ～ 6세는 1회 1병(15 mL)을 1일 1회, 3세 이하는 1/2병(7.5 mL)을 1일 1회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301428/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ]
 }

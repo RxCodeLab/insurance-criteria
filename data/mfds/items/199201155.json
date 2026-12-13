@@ -13,6 +13,11 @@
  "atc_code": "J01DC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199201155",
  "history_fetched_at": "2026-12-11T08:32:06Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a14634212e4e5769978703ca26b8c261cca1226c13b1a837ef113d2910438278",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201155/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199201155-a1463421",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a14634212e4e5769978703ca26b8c261cca1226c13b1a837ef113d2910438278",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201155/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199201155-15ca135d",
+   "content_sha256": "15ca135dd50fd1ea739a77a75fd060d317ceffa818a2b535f4c0b902893026eb",
+   "text": "○ 성인 : 세파클러수화물로서 1회 250mg(역가)을 8시간마다 경구 투여한다. 중증감염증(폐렴 등)과 감수성이 낮은 감염증의 경우 2배로 증량 투여할 수 있다. 급성 임균성 요도염의 경우 이 약 3g과 프로베네시드 1g을 단회 병용 투약한다. ○ 소아 : 1일 체중 Kg당 20mg(역가)을 8시간마다 분할 투여한다. 중증감염증, 중이염 및 감수성이 낮은 감염의 경우에는 1일 체중 Kg당 40mg(역가)을 투여할 수 있으며 최대용량은 1일 1g(역가)이다. ○ 신기능 손상 환자 : 용량 변화 없이 투여할 수 있다. 베타용혈성 연쇄구균감염의 치료는 적어도 10일간 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201155/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

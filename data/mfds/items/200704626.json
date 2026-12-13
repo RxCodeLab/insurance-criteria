@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "N04BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200704626",
- "history_fetched_at": "2026-09-08T08:41:25Z",
  "revisions": [
   {
    "revision_id": "200704626-09aa5507",
    "content_sha256": "09aa55075263cec036c57c2cfe9d1712380db44ff733da933595f18c49e98035",
    "ee_text": "파킨슨증후군",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704626/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:25Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2018-12-13"
+   "last_observed_at": "2026-12-13T05:25:30Z"
   },
   {
    "revision_id": "200704626-99f968be",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:41:25Z",
    "last_observed_at": "2026-09-08T08:41:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200704626-3951d6cb",
+   "content_sha256": "3951d6cbbbe66f8aac7ba053e26bdd33c2d2849896c47f88a5ab54ac42796735",
+   "text": "○ 성인 아만타딘황산염으로서 1회 100㎎ 1일 2회 경구투여한다. 중증의 내과질환 환자 또는 다른 항파킨슨제를 투여하는 환자는 초기량으로 1일 1회 100㎎을 투여하고 1 - 수 주후에 유지량으로 1회 100㎎ 1일 2회 투여한다. 의사의 지시하에 증량하여 투여할 수 있으나 1일 400㎎을 초과하지 않는다. ○ 고령자 1일 1회 100㎎을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704626/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

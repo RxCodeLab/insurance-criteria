@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401670",
- "history_fetched_at": "2026-09-08T09:03:09Z",
  "revisions": [
   {
    "revision_id": "202401670-85177778",
    "content_sha256": "851777782bf82cafb7293d47af43d2a2703f3aa34273a0171393bea8dbfc8419",
    "ee_text": "피부사상균에 의한 조갑(손발톱)진균증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401670/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:09Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-07-08"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401670-5721b57f",
+   "content_sha256": "5721b57f919bdc1b3e21af95d05d1bace26842e8a8945646ee24c8f045e407d5",
+   "text": "1 일 1 회 감염된 손발톱 전체에 바른다. 이 약은 외용이므로 눈, 경구, 질 내에 사용해서는 안 된다. 손발톱 및 인접한 피부에만 사용한다. 이 약을 바르기 전에 손발톱을 깨끗이 씻은 후 완전히 건조시킨다. 뚜껑을 열고 병을 아래로 기울여 브러시(팁) 전체에 용액이 스며들게 한다. 손발톱과 피부가 맞닿아 있는 부분 등 손발톱 전체를 브러시(팁)를 사용해 바른다. 이 때 병의 측면을 세게 누르거나 손발톱에 대고 브러시(팁)를 강하게 누르거나 문지르지 않는다. 바른 후에는 완전히 건조시킨다. 사용 후에는 뚜껑을 끝까지 돌려 닫는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401670/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

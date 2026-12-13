@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201205642",
- "history_fetched_at": "2026-09-08T08:45:20Z",
  "revisions": [
   {
    "revision_id": "201205642-0f63c6f4",
    "content_sha256": "0f63c6f4d2e07bb4244092178ebc49b6d74f1d259ae8928cfc1fc7d4337d1e5b",
    "ee_text": "경증에서 중등도의 골관절염(퇴행성관절염)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201205642/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:20Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201205642-eadb2fa0",
+   "content_sha256": "eadb2fa0eb4e63e65183cf89770ba05df3e6f234742cafe1959c0d517ffe434a",
+   "text": "성인 : 글루코사민황산염으로서 1회 500mg을 1일 3회 6주간 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201205642/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

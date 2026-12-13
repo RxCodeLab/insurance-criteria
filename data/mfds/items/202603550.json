@@ -17,12 +17,21 @@
    "revision_id": "202603550-26ced2ff",
    "content_sha256": "26ced2ffebe19384812380a5f6fca7e3df551088dabd8264bebf31fdd7d984ea",
    "ee_text": "표재성 피부 미란(짓무름)과 욕창 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603550/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-28T21:16:16Z",
-   "last_observed_at": "2026-11-28T21:16:16Z",
-   "official_revision_date": "2026-11-19"
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ],
- "history_fetched_at": "2026-11-28T21:16:16Z"
+ "usage_revisions": [
+  {
+   "revision_id": "202603550-f9b9b2e9",
+   "content_sha256": "f9b9b2e9c779212b400686c02ecf22b3bda2f136c3c9bfda9e0e2481c55048fc",
+   "text": "1일 2회 겔을 도포한 후 멸균 거즈로 덮는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603550/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
 }

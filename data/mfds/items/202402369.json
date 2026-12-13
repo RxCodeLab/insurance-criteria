@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402369",
- "history_fetched_at": "2026-09-08T09:03:22Z",
  "revisions": [
   {
    "revision_id": "202402369-62ab3664",
    "content_sha256": "62ab36641eb31cb84f93d897c2ae1d179b7ebcee21132815fda0acebda121750",
    "ee_text": "다음 질환에 대한 보조 요법: 뇌혈관 질환, 심혈관 질환",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402369/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:22Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-10-04"
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402369-46f4d37e",
+   "content_sha256": "46f4d37ed5c4d589726a6f80ddd8b3da2f156348ccbc54e052c0d784523ce489",
+   "text": "성인 1일 1회, 식전 또는 식간에 2캡슐을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402369/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

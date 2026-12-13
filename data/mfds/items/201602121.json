@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201602121",
- "history_fetched_at": "2026-09-08T08:50:27Z",
  "revisions": [
   {
    "revision_id": "201602121-0aee01eb",
    "content_sha256": "0aee01eb2e9d6bcf80e4b7c69b323b50efee19db1e80d0199e9d7f8ad2c29fd6",
    "ee_text": "경정맥 영양공급을 실시하는 환자(경구 혹은 위장관 영양공급이 불가능, 불충분 또는 제한되는 경우)에게 오메가-3 지방산, 특히 DHA와 EPA의 보충",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602121/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:27Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201602121-946fe872",
+   "content_sha256": "946fe872489a18270918d03f3599b3b99daff058db4a1f211353bf7c1d6f9df8",
+   "text": "1일 투여용량: 오메가벤으로서 1 mL에서 최대 2 mL/체중 kg =정제어유로서 0.1 g에서 최대 0.2 g/체중 kg =체중 70 kg인 환자의 경우 70 – 140 mL의 오메가벤을 투여한다. 오메가벤은 다른 지방유제와 함께 투여가 되어야 한다. 이 경우 오메가벤의 비율은 총 지방섭취량의 10 - 20%이어야 하며 총 지방 투여량은 2 g/체중 kg/day를 초과하여서는 안 된다. 최대 투여 속도: 오메가벤으로서 0.5 mL/체중 kg/시간 =정제어유로서 0.05 g/체중 kg/시간 최대 투여속도를 초과해서는 안 되며 초과할 경우에는 혈청 트리글리세라이드수치의 급격한 상승을 일으키게 된다. 투여경로: 중심정맥 또는 말초정맥으로 점적 정주한다. 사용전에 잘 흔들어준다. 만약 다른 주사액(예, 아미노산 용액, 탄수화물 용액)과 함께 동일한 라인으로(by-Pass, Y-stick) 함께 투여할 때에는 각 용액과 배합시의 적합성이 보장되어야 한다. 투여기간: 투여기간은 4주를 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602121/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
   }
  ]
 }

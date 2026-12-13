@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V04CL",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199704510",
- "history_fetched_at": "2026-09-08T08:31:32Z",
  "revisions": [
   {
    "revision_id": "199704510-755df466",
    "content_sha256": "755df466f70e081f5372e3076e02adff4771372504465d0550184a15939ac9cd",
    "ee_text": "알레르기성천식,알레르기성비염등 알레르기성 질환의 치료제(원인 치료제)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704510/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:32Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199704510-6ca49eb5",
+   "content_sha256": "6ca49eb57b22a04097a19a72c406a657301f08e5f2fd8d134d29ec922ff2888f",
+   "text": "피부반응이 양성인 경우 반응이 나타난 양성 알레르겐의 치료용 추출물, 통상 집먼지 추출물은 1:1000배액, 화분류는 1:100,000배액, 진균류는 1:1,000,000 배액, 기타는 1:10,000배액 0.02 미리리터를 초회량으로 하여 피하에 주사한다. 1 주 2 회 약 50% 씩 주사량을 증량하여 0.5 미리리터에 달하면 (집먼지 추출물은 1:100배액, 화분류는 1:1 만배액, 진균류는 1:1 십만배액, 기타는 1:1천배액) 0.05 미리리터로 바꾸어 같은 방법으로 증량하면서 주사를 계속하여, 차제에 고농도액(집먼지는 1:10배액, 화분류는 1:20배액,진균류는 1:100배액, 기타는 1:10배액) 0.5 미리리터의 유지량까지 도달하게끔 한다. 단, 피부반응에 따라 초회 투여액의 농도 및 용량 또는 증량, 투여간격 및 유지량을 적절히 정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704510/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "649804410",
  "atc_code": "A05AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199201988",
- "history_fetched_at": "2026-12-11T08:32:35Z",
  "revisions": [
   {
    "revision_id": "199201988-c69d38a7",
    "content_sha256": "c69d38a712198901858f3a3a09f5c4aaaa56d49ea0bd386dff6df2534c6957df",
    "ee_text": "1. 콜레스테롤담석증(방사선 투과성 담석증) : 특히 담낭기능이 정상인 환자의 담석, 담도수술 후 잔류 또는 재발하는 담석 2. 담즙성 소화불량 ☆ 국내임상시험결과 추가제출(의약품 재평가 진행 중)",
-   "ee_doc_id": "30",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201988/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:30Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2023-07-30"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   },
   {
    "revision_id": "199201988-12f97646",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:28:30Z"
   }
  ],
- "history_revision": [
-  "c69d38a712198901858f3a3a09f5c4aaaa56d49ea0bd386dff6df2534c6957df",
-  "30"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199201988-f513b268",
+   "content_sha256": "f513b268d4fe36661e6ecd0eb5c92e666fb290376a8ab01a007ce4519a56a7f6",
+   "text": "1. 담석증 : 케노데옥시콜산-우르소데옥시콜산삼수화물마그네슘염으로서 1일 500 ∼ 750 mg을 식사와 함께 또는 식후에 경구투여한다. 2. 담즙성 소화불량 : 이 약으로서 1일 250 ∼ 500 mg을 식사와 함께 또는 식후에 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201988/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

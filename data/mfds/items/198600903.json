@@ -12,22 +12,26 @@
  "edi_code": "642201020",
  "atc_code": "C07AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198600903",
- "history_fetched_at": "2026-12-07T18:52:53Z",
  "revisions": [
   {
    "revision_id": "198600903-01de180f",
    "content_sha256": "01de180f8c879f88cba3b6f0407e52b94fa1aa68017d928fc6ac552f6ec83136",
    "ee_text": "본태성고혈압, 협심증",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600903/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:13Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "01de180f8c879f88cba3b6f0407e52b94fa1aa68017d928fc6ac552f6ec83136",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "198600903-4465efac",
+   "content_sha256": "4465eface93b90b9bfef42ef5d9753d54f633b3c5d43cd9f2bffdfd39219a75e",
+   "text": "성인 : 베탁솔롤염산염으로서 1일 1회 10mg을 경구투여하며 1일 최대 20mg까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600903/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

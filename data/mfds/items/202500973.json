@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500973",
- "history_fetched_at": "2026-08-28T13:25:37Z",
  "revisions": [
   {
    "revision_id": "202500973-52147312",
    "content_sha256": "521473122c5918cf890c7a909fabd2a69af8b0dfb39a05221a6e00df3b487b06",
    "ee_text": "1. 주효능효과 다음 질환에 의한 염증의 완화 : 보철(의치)에 의한 염증, 아구창 등의 구강내 칸디다감염증, 치은염, 인두염, 아프타성 구내염 2. 다음 질환에도 사용할 수 있다. 치근막 수술 후 살균소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500973/EE",
    "first_observed_at": "2026-08-28T13:25:37Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-04-23",
+   "last_observed_at": "2026-12-13T05:27:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500973-bde7f5ab",
+   "content_sha256": "bde7f5ab8d4839338c79496c159e67578c2568eafc7337086d97e449986da4b6",
+   "text": "1회 15mL 1일 2회 약 1분동안 양치질하며, 의치로 인한 구내염의 경우에는 의치를 1일 2회 15분간 담가 세척한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500973/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602604",
- "history_fetched_at": "2026-09-08T09:05:43Z",
  "revisions": [
   {
    "revision_id": "202602604-0b7862e9",
    "content_sha256": "0b7862e95915f85e028f5c69a5b12debfc978c9f0a8bba718584b7c609aa67bb",
    "ee_text": "다음과 같은 과도한 색소 침착 피부의 점차적인 표백 : 간반, 흑피증(기미), 주근깨, 노인성 검은반점, 기타 불필요한 부위의 과도한 멜라닌 색소 침착",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602604/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:43Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-09-01"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602604-1aa72932",
+   "content_sha256": "1aa72932ce482347f9d0945d3d8d9bb8b785c93144171a4601d914497afd59c5",
+   "text": "히드로퀴논으로서 2%로 1일 1~2회(아침, 취침 전) 환부(질환 부위)에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602604/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

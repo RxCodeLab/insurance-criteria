@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:14Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200702738-ee77a33b",
+   "content_sha256": "ee77a33ba8ba26124006c9a3269c4190aa5817c692ce69dfea8de24c6bcb3aa7",
+   "text": "1. 황체형성호르몬분비호르몬(LHRH) 유사약물과 병용 혹은 거세수술과 병용시 성인 남자 및 고령자 : 비칼루타미드로서 1일 1회 50 mg을 경구투여한다. 이 약은 황체형성호르몬분비호르몬(LHRH) 유사약물을 투여하기 최소한 3일 전 혹은 거세 수술과 동시에 복용을 시작한다. 2. 질병의 진행 위험성이 높은 국소 진행성, 비전이성 전립샘암 환자에서 단독 투여 또는 전립샘 근치절제술이나 방사선 요법의 보조요법 : 성인 남자 및 고령자 : 비칼루타미드로서 1일 1회 150 mg을 경구투여한다. 이 약 150 mg 용법은 최소 2년간, 또는 질환이 진행되기 전까지 지속적으로 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702738/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:29Z",
+   "last_observed_at": "2026-12-13T05:25:29Z"
+  }
  ]
 }

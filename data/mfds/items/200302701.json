@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200302701",
- "history_fetched_at": "2026-09-08T08:37:15Z",
  "revisions": [
   {
    "revision_id": "200302701-e936cc28",
    "content_sha256": "e936cc28dc22dc077bb8f17d5b92607c190ff62897d9355626c97931f5d76c72",
    "ee_text": "비교적 체력이 있고 하복부통, 변비 경향이 있는 사람의 다음 증상 : 월경불순, 월경곤란, 변비, 치핵",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302701/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:15Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302701-b540194a",
+   "content_sha256": "b540194af6762374388171cfc4069c793bf078ab7f7dbcacbd4f0c0fcaf8930f",
+   "text": "보통 성인 1회 1포(1회 용량(2그램))를 1일 3회 식전 또는 식간(식사때와 식사때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302701/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

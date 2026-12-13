@@ -7,7 +7,7 @@
  "permit_date": "20061212",
  "cancel_date": "20240101",
  "status": "유효기간만료",
- "main_item_ingr": "[M050059]구아야콜설폰산칼륨|[M222957]덱스트로메토르판브롬화수소산염수화물|[M040353]아세트아미노펜|[M252443]소청룡탕연조엑스[2.77→1]",
+ "main_item_ingr": "[M252443]소청룡탕연조엑스[2.77→1]|[M040353]아세트아미노펜|[M222957]덱스트로메토르판브롬화수소산염수화물|[M050059]구아야콜설폰산칼륨",
  "main_item_ingr_eng": "Acetaminophen/Dextromethorphan Hydrobromide Hydrate/Potassium Guaiacolsulfonate/Socheongryongtang Soft Extract (2.77→1)",
  "edi_code": "",
  "atc_code": "R05X",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상 (인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200612388/EE",
    "first_observed_at": "2026-08-27T12:57:48Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
+   "last_observed_at": "2026-12-13T05:25:28Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200612388-76d1b7ff",
+   "content_sha256": "76d1b7ff0370994760addaee6d6eb719c9a4ddf6863d4a565f4161379979b65e",
+   "text": "성인 1일 3회, 1회 1팩(100㎖)씩 식후 30분에 복용한다. 어린이 1회 11세 이상 - 15세 미만 2/3팩(66.7㎖) 7세 이상 - 11세 미만 1/2팩(50㎖) 3세 이상 - 7세 미만 1/3팩(33.3㎖) 2세 이상 - 3세 미만 1/4팩(25㎖) 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200612388/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

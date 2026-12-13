@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J07AJ52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200904360",
- "history_fetched_at": "2026-09-08T08:43:20Z",
  "revisions": [
   {
    "revision_id": "200904360-2cd7543b",
    "content_sha256": "2cd7543b1f4cf63eec5b276919f9b7c66b544717aa47b4721c87c19ee61d548c",
    "ee_text": "10~64세의 청소년 및 성인에서 디프테리아, 파상풍 및 백일해의 예방 임부의 임신 3기 예방접종(maternal immunization)을 통한 영아 초기의 백일해에 대한 수동 면역",
-   "ee_doc_id": "41",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904360/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2026-06-05"
+   "last_observed_at": "2026-12-13T05:25:37Z"
   },
   {
    "revision_id": "200904360-08c29041",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:43:20Z",
    "last_observed_at": "2026-09-08T08:43:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904360-8250a663",
+   "content_sha256": "8250a663067764e1ee20a93c999a3bfa2f4e444c60a219e85e7a4485104352d4",
+   "text": "영유아 시기에 소아용 DTP 기초접종을 일정대로 모두 마친 만10~64세의 청소년 및 성인을 대상으로 추가 접종하며 10년 간격으로 재접종할 수 있다. 단, 디프테리아-파상풍 톡소이드가 함유된 백신을 추가 접종받은 사람의 경우, 부작용 감소를 위해 접종 후 5년 이내에는 본 백신의 접종을 피한다. 1회 투여용량은 0.5mL로, 근육주사하며 혈관 내 직접 투여하지 않는다. 사용 전 충분히 흔들어서 사용한다. (주의: 본 백신은 영·유아에 대한 기초접종에 사용할 수 없습니다. 즉, 영·유아시기의 표준예방접종은 소아용 DTaP를 접종하여야 합니다.)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904360/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "M03AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500753",
- "history_fetched_at": "2026-09-06T21:47:54Z",
  "revisions": [
   {
    "revision_id": "202500753-fa236fa6",
    "content_sha256": "fa236fa6a99512a615b27e695ddb32624f3fdfc6a45e1c4c9808eca7e066f7cd",
    "ee_text": "19세 이상 65세 이하의 성인에 있어서 눈썹주름근(Corrugator Muscle) 그리고/또는 눈살근(Procerus Muscle) 활동과 관련된 중등증 내지 중증의 심한 미간 주름의 일시적 개선",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500753/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:54Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2026-04-23"
+   "last_observed_at": "2026-12-13T05:27:38Z"
   },
   {
    "revision_id": "202500753-62a6cf46",
@@ -33,6 +31,17 @@
    "official_revision_date": "2025-03-31",
    "first_observed_at": "2026-09-06T21:47:54Z",
    "last_observed_at": "2026-09-06T21:47:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500753-f6278e1c",
+   "content_sha256": "f6278e1c8acfc07fdf7c92f90f6768d358a077c1f59d9bce5b646f579301df56",
+   "text": "0.9% 무방부제 멸균 식염수로 100 U/2.5 mL (4 U/0.1 mL)가 되도록 희석한다. 30 또는 31 게이지 주사바늘을 사용하여 각 눈썹주름근(Corrugator Muscle)의 두 곳과 눈살근(Procerus Muscle)의 한 곳 총 5개 부위에 0.1 mL씩 주사하여 총 20 U을 주사한다. 눈꺼풀처짐의 합병증을 줄이기 위해 특히 큰 눈썹 억제근을 가진 환자에서는 위눈꺼풀올림근(Levator Palpebrae Superioris) 근처의 주사는 피한다. 안쪽 눈썹주름근과 눈썹중앙에 주사할때는 안와 상연으로부터 최소 1 cm 떨어진 곳에 주사하여야 한다. 이 약 투여 시 혈관에 투여하지 않도록 주의하여야 하며, 안와 가장자리 밑의 삼출을 막기 위해서 주사 전 엄지 또는 검지를 안와 가장자리 아래에 단단하게 놓는다. 주사하는 동안 바늘은 위쪽 중간을 향해야 하며, 주입 용량을 정확하게 해야 한다. 눈썹주름근(Corrugator Muscle)과 눈둘레근(Orbicularis Oculi Muscle)이 이마 중간을 움직이며 미간안면주름을 만든다. 눈살근(Procerus Muscle)과 눈썹내림근(Depressor Supercilii Muscle)이 이마를 아래로 당긴다. 이러한 근육들에 의해 찡그림 또는 미간 주름이 생성된다. 근육의 위치, 크기, 사용은 개인별로 다양하므로 유효한 용량은 주입된 표면 근육을 작동시키는 환자 능력에 대한 전체 관찰에 의해 결정된다. 미간주름 개선에 대한 안전성 및 유효성은 단회 투여 후 16주 동안 평가되었다. 잦은 빈도의 이 약의 투여에 대한 안전성 및 유효성은 임상적으로 평가되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500753/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:38Z",
+   "last_observed_at": "2026-12-13T05:27:38Z"
   }
  ]
 }

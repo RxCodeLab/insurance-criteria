@@ -7,22 +7,31 @@
  "permit_date": "20110811",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M233843]암브록솔염산염|[M222889]클렌부테롤염산염",
+ "main_item_ingr": "[M222889]클렌부테롤염산염|[M233843]암브록솔염산염",
  "main_item_ingr_eng": "Ambroxol Hydrochloride/Clenbuterol Hydrochloride",
  "edi_code": "658202461",
  "atc_code": "R03CC63",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201105224",
- "history_fetched_at": "2026-09-08T08:44:49Z",
  "revisions": [
   {
    "revision_id": "201105224-66bffb5a",
    "content_sha256": "66bffb5a2d06e8c2abbeca3a0e0e9f0ca210ae60079f82ad80dae46be04b8ea6",
    "ee_text": "다음 질환에서의 기관지경련 및 점액과다분비 : 기관지 천식, 폐기종, 기관지염",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105224/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:49Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201105224-d35732d1",
+   "content_sha256": "d35732d1919aa453f66dd4270ec76af78e4b18e2d80cacab9c1b13f6e9343521",
+   "text": "1) 성인 및 소아(12세 이상) : 1회 20ml 1일 2회 복용한다. 증세가 뚜렷이 호전된 후에는 1회 10ml 1일 2-3회로 감량할 수 있다. 심한 호흡곤란 환자는 처음 2-3일간 1회 20ml 1일 3회 복용할 수 있다. 2) 소아(12세 미만) : 연령 및 체중에 따라 1회 2.5-15ml 1일 2회 복용한다. (추천용량) 연 령 체 중 1회 복용량 6-12세 22-35kg 15.0ml 4-5세 16-22kg 10.0ml 2-3세 12-16kg 7.5ml 8개월-1세 8-12kg 5.0ml 8개월 미만 4-8kg 2.5ml",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105224/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

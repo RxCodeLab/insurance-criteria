@@ -12,17 +12,26 @@
  "edi_code": "650200660",
  "atc_code": "J01CR02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200703161",
- "history_fetched_at": "2026-08-28T13:24:12Z",
  "revisions": [
   {
    "revision_id": "200703161-8ff65839",
    "content_sha256": "8ff65839f61a793c5f3ff758349428a1e74883feebce25cbcdee87c3022b1810",
    "ee_text": "1. 유효균종 황색포도구균, 표피포도구균, 부생포도구균, 화농성연쇄구균, 폐렴연쇄구균, 헤모필루스 인플루엔자, 대장균, 클레브시엘라속, 프로테우스 미라빌리스, 임균, 박테로이드속(박테로이디즈 프라질리스 포함). 모락셀라 카타라리스(암피실린 및 아목시실린에 내성이 있는: β-락타마제 생성균주 포함) 2. 적응증 상기도 감염증 : 중이염, 부비강염, 편도선염, 인두엽, 후두염 하기도 감염증 : 기관지염, 폐렴 상하부 요로 감염증 피부 및 상처 감염증 산부인과 감염증 복부 감염증",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200703161/EE",
    "first_observed_at": "2026-08-28T13:24:12Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:29Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200703161-62f42279",
+   "content_sha256": "62f4227984e3822c5e013451e07315b83643174d755b5722a6cb5a561a056f5e",
+   "text": "성인 및 12세 이상의 어린이 : 1회 아목시실린, 설박탐피복실로서 500 ~ 1000mg(역가), 1일 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200703161/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:29Z",
+   "last_observed_at": "2026-12-13T05:25:29Z"
   }
  ]
 }

@@ -13,6 +13,11 @@
  "atc_code": "C08CA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100164",
  "history_fetched_at": "2026-12-10T03:29:59Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "649b8fd39db8367492fd8fb5e17598864759a9904394b195b1ec342f1f9e9072",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100164/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199100164-649b8fd3",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "649b8fd39db8367492fd8fb5e17598864759a9904394b195b1ec342f1f9e9072",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100164/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199100164-a73a6f34",
+   "content_sha256": "a73a6f34ff5f5fa7f9a0fde01d3da10418b6dad9f7f8778c6323de4d0e66409d",
+   "text": "- 성인- 식사와 관계없이 소량의 음료와 함께 씹지 않고 삼킨다. 1. 뇌혈관 경련에 의한 허혈성 신경장애 : 출혈 후 5-14일간 니모디핀주사제를 투여한 후 니모디핀으로서 1회 60밀리그람을 4시간 간격으로 1일 6회 7일간 경구투여한다. 2. 뇌기능장애 : 이 약으로서 1회 30밀리그람 1일 3회 투여한다. 투여간격은 4시간 이상을 유지한다. 경구제와 주사제는 병용투여하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100164/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

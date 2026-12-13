@@ -12,22 +12,26 @@
  "edi_code": "645302371",
  "atc_code": "H01BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198401223",
- "history_fetched_at": "2026-12-06T22:24:18Z",
  "revisions": [
   {
    "revision_id": "198401223-bcc9e85e",
    "content_sha256": "bcc9e85e1b6dbdde12f56dce49ddfb1bbd1aa9bbf4ea8dcd06d35c87fa310fe6",
    "ee_text": "뇌하수체성 요붕증, 뇌하수체성 또는 신성 요붕증의 감별진단, 장내가스제거(복부팽만감, 담낭 촬영의 전처리, 신우 촬영의 전처리), 식도정맥류출혈의 긴급 처치",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401223/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:59Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "bcc9e85e1b6dbdde12f56dce49ddfb1bbd1aa9bbf4ea8dcd06d35c87fa310fe6",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198401223-80c9f4f9",
+   "content_sha256": "80c9f4f98b7367122a77bd03d1ba36fc2d4cc9e3c7bf7b365fc4d6ef220aa72e",
+   "text": "1. 뇌하수체성 요붕증 : 성인에는 바소프레신으로서 1회 2-10단위를 필요에 따라 1일 2-3회 피하 또는 근육주사한다. 2. 뇌하수체성 또는 신성 요붕증의 감별진단 : 성인에는 이 약으로서 5-10단위를 피하 또는 근육주사하거나 0.1단위를 정맥주사한다. 그 후, 요량의 감소가 현저하고 요의 비중이 1.010 이상으로 상승되면 바소프레신 반응성 요붕증이라 생각된다. 3. 장내가스제거(복부 팽만감, 담낭 촬영의 전처리, 신우 촬영의 전처리) : 성인에는 이 약으로서 5-10단위를 피하 또는 근육주사한다. 4. 식도정맥류출혈의 긴급처치 : 보통 성인에는 이 약으로서 20단위를 5% 포도당주사액 100-200mL에 용해하여 0.1-0.4단위/분의 주입속도로 지속적으로 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401223/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

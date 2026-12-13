@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:37:23Z",
    "last_observed_at": "2026-09-08T08:37:23Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200308344-dc5eb13b",
+   "content_sha256": "dc5eb13b3dcd903c8f79bf82dc7691121f977bc3e99e144bb36dc2b4b436c52e",
+   "text": "성인 : 이소소르비드이질산염으로서 1일 1회 120㎎을 아침식사 후 경구투여 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200308344/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
  ]
 }

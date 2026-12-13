@@ -12,17 +12,26 @@
  "edi_code": "656900813",
  "atc_code": "V09CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008908",
- "history_fetched_at": "2026-09-08T08:34:32Z",
  "revisions": [
   {
    "revision_id": "200008908-29bb1d3e",
    "content_sha256": "29bb1d3e31294710feb135deb8d2ebef4c6f4ef4732008e58acfde275f335ba8",
    "ee_text": "1. 진단용 방사성의약품인 메르캅토아세틸글리실글리실글리신테크네튬(99mTc)주사액의 조제용 2. 메르캅토아세틸글리실글리실글리신테크네튬(99mTc)주사액의 효능ㆍ효과 : 신티그래피 및 레노그래피에 의한 신장 및 요로 질환의 진단",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008908/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:32Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008908-ef9a3724",
+   "content_sha256": "ef9a3724b577e0715be368aa100adbd3417192f5834d52e29dc8bbd319f04977",
+   "text": "1. 메르캅토아세틸글리실글리실글리신테크네튬(99mTc)주사액의 조제 바이알에 과테크네튬산나트륨(99mTc)주사액 제너레이터의 용출액 200 ∼ 400 MBq(1 ∼ 2 mL)를 첨가하여 흔들어 섞은 다음, 95 ～ 99 ℃에서 10분간 가열후 실온에서 15분간 방냉하여 메르캅토아세틸글리실글리실글리신테크네튬(99mTc)주사액을 조제한다. 2. 신티그래피 및 레노그래피 성인 : 메르캅토아세틸글리실글리실글리신테크네튬(99mTc)주사액으로서 37 ～ 185 MBq(1 ～ 5 mCi)를 정맥주사한다. 피검부에 검출기를 향하게 하고 투여직후부터 동태화상을 얻으면서, 데이터처리장치에서 데이터를 수집하여 화상위에 관심영역을 설정함으로써 레노그램을 얻는다. 또한, 필요에 따라 유효 신장 혈류량 또는 유효 신장 혈장유량(血漿流量)을 측정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008908/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

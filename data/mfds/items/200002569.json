@@ -7,22 +7,31 @@
  "permit_date": "20000426",
  "cancel_date": "20240229",
  "status": "취하",
- "main_item_ingr": "[M081950]도큐세이트나트륨|[M085003]카산드라놀|[M050687]비사코딜|[M040078]데히드로콜린산",
+ "main_item_ingr": "[M040078]데히드로콜린산|[M050687]비사코딜|[M085003]카산드라놀|[M081950]도큐세이트나트륨",
  "main_item_ingr_eng": "Bisacodyl/Casanthranol/Dehydrocholic Acid/Docusate Sodium",
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200002569",
- "history_fetched_at": "2026-09-08T08:33:59Z",
  "revisions": [
   {
    "revision_id": "200002569-692e79f3",
    "content_sha256": "692e79f316469ccbf60552577320c2a878d68531f3480f0a50684bea244e0488",
    "ee_text": "변비 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴),복부팽만,장내이상발효, 치질",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002569/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200002569-fbc4f949",
+   "content_sha256": "fbc4f9496171fef5f2b4618d90b4c26915bccfedc50237dbe97be389418348ce",
+   "text": "성인(15세 이상) : 1일 1회,1회1-3정 취침전에 복용한다. 소아(11-14세) : 1일 1회,1회 1-2정 취침전에 복용한다. 다만, 초회는 초소량을 복용하고,변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002569/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

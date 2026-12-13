@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701352",
- "history_fetched_at": "2026-12-07T20:07:14Z",
  "revisions": [
   {
    "revision_id": "198701352-8b1ea231",
    "content_sha256": "8b1ea2314175fc5f56dfff4df0b2086973b1df586f4120a481ec941fbf686392",
    "ee_text": "(정제)(저작정)(캡슐제) 식욕부진",
-   "ee_doc_id": "32",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701352/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2020-09-30",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   },
   {
@@ -43,9 +41,15 @@
    "last_observed_at": "2026-08-28T13:23:41Z"
   }
  ],
- "history_revision": [
-  "8b1ea2314175fc5f56dfff4df0b2086973b1df586f4120a481ec941fbf686392",
-  "32"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198701352-c21fa898",
+   "content_sha256": "c21fa898030ca602795a0a74831f73148c90fca23484dde26d18fb6f073f114e",
+   "text": "ㆍ 성인 : 1일 2회, 1회 2정을 아침ㆍ저녁 식전에 8일간 복용, 이후부터는 1일 2회, 1회 4정을 아침ㆍ저녁 식전에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701352/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

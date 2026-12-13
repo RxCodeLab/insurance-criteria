@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000366",
- "history_fetched_at": "2026-09-08T08:33:31Z",
  "revisions": [
   {
    "revision_id": "200000366-4c4eb345",
    "content_sha256": "4c4eb345db4f1e4b50b5da1a1a4523dfcde9a0399d414a2eba2ca397a6732e4c",
    "ee_text": "소화불량, 위장관 경련, 가스 제거, 복부(배부분)팽만감",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000366/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:31Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200000366-9e33dc47",
+   "content_sha256": "9e33dc47a46956b6e762eabf36581f9903b0a79fec681136a72dd1e483458b6a",
+   "text": "성인 : 1회 1캡슐. 1일 3회. 식전에 씹지 말고 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000366/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L04AA60",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601085",
- "history_fetched_at": "2026-08-27T12:27:00Z",
  "revisions": [
   {
    "revision_id": "202601085-710dd230",
    "content_sha256": "710dd2300794fe50118f0071d70f30ece81a74f5d51b4a77745b2885e016e391",
    "ee_text": "H1 항히스타민제 치료에 적절히 조절되지 않는 18세 이상의 성인 환자에서 만성 자발성 두드러기의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601085/EE",
    "first_observed_at": "2026-08-27T12:27:00Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-14",
+   "last_observed_at": "2026-12-13T05:27:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601085-ba2d1e7a",
+   "content_sha256": "ba2d1e7a326186507e5882f65ab8f5e31e99d6fcaf47a735ae33c1f8491ef0ec",
+   "text": "이 약의 권장 용량은 25mg 1일 2회이며 경구 복용한다. 환자가 이 약의 복용을 잊은 경우, 정기적으로 예정된 시간에 다음 약을 복용하도록 안내해야 한다. 누락된 용량을 보충하기 위해 이 약을 추가로 복용해서는 안 된다. ① 투여 일시중지 수술 유형 및 출혈 위험에 따라 수술 전 3~7일 동안과 수술 후 3~7일 동안 이 약의 중단을 고려해야 한다. (사용상의 주의사항 2. 이상반응, 3. 일반적 주의 및 4. 상호작용 참조) ② 투여 방법 이 약은 경구로 투여하며 음식과 관계없이 복용할 수 있다. 이 약은 물과 함께 통째로 삼켜야 한다. 이 약을 쪼개거나 부수거나 씹어서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601085/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

@@ -13,6 +13,11 @@
  "atc_code": "M01AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198901915",
  "history_fetched_at": "2026-12-08T23:46:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ecdec47b10429c20d79a44dc2e5e81bbb31153ba32531f5f4a9d8f2238e6d800",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901915/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198901915-ecdec47b",
@@ -35,9 +40,15 @@
    "last_observed_at": "2026-08-28T13:23:42Z"
   }
  ],
- "history_revision": [
-  "ecdec47b10429c20d79a44dc2e5e81bbb31153ba32531f5f4a9d8f2238e6d800",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901915/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198901915-f301dc5f",
+   "content_sha256": "f301dc5f4ac81f9bd8d91918256c50d628162985a8a6ff2a6e5f1e4359f84a4f",
+   "text": "o 류마티양 관절염, 골관절염, 강직성 척추염, 연조직손상, 비관절 류마티스질환, 급성통풍, 건선성(마른비늘증) 관절염 : 성인 이부프로펜으로서 1회 200-600mg 1일 3-4회 복용한다. 1일 최고 3200mg까지 복용할 수 있다. o 연소성(어리거나 젊은 나이에 나타나는) 류마티양 관절염 : 1일 체중 kg당 30-40mg을 3-4회 분할 복용한다. o 경증(경증상, 가벼운 증상) 및 중등도의 동통(통증), 감기: 성인 1회 200-400mg 1일 3-4회 복용한다. 연령(나이), 증상에 따라 적절히 증감한다. o 어린이는 다음 1회 용량을 1일 3-4회 복용한다. 체중이 30kg미만인 어린이는 1일량이 500mg을 초과해서는 안 되며 공복(빈 속)시 투여는 피하는 것이 바람직하다. 어린이 1회 용량 : 11~14세 : 200-250mg 7~10세 : 150-200mg 3~ 6세 : 100-150mg 1~ 2세 : 50-100mg",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901915/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

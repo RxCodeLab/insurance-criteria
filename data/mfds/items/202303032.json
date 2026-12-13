@@ -12,17 +12,26 @@
  "edi_code": "643508750",
  "atc_code": "B01AC56",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303032",
- "history_fetched_at": "2026-09-08T09:02:28Z",
  "revisions": [
   {
    "revision_id": "202303032-e5d63458",
    "content_sha256": "e5d6345819a242f528915f0b896fa6b8d19f1c76d0b4abae36aff4f09b3b9e89",
    "ee_text": "위·십이지장 궤양 과거력이 있으면서 다음과 같이 아스피린을 투여해야 하는 환자 ○ 아스피린 1. 다음 질환에서 혈전 생성 억제 · 심근경색 · 뇌경색 · 불안정형 협심증 2. 관상동맥 우회술(CABG) 또는 경피경관 관상동맥 성형술(PTCA) 후 혈전 생성 억제 3. 고위험군환자(허혈성 심장질환의 가족력, 고혈압, 고콜레스테롤혈증, 비만, 당뇨 등 복합적 위험인자를 가진 환자)에서 심혈관계 위험성 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303032/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:28Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-10-30"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303032-2994a6fa",
+   "content_sha256": "2994a6fa3ec651c20288fe11eec93a259afb1e60b0b026019bf8a89e4ac9a193",
+   "text": "성인 1일 1회 1캡슐(아스피린/라베프라졸나트륨 100/5mg)을 복용한다. 이 약은 씹거나 부수어 복용하지 않도록 하며, 통째로 한번에 삼켜 복용한다. 아스피린을 함유하는 제제는 위장관 출혈의 이상반응으로 인하여 공복에 투여하지 않는 것이 일반적이나, 이 제제는 장용성캡슐이므로 충분한 물과 함께 식전에 복용할 수 있다. 출혈의 위험이 있으므로 수술(치과수술 포함)을 하는 경우에는 담당의사에게 아스피린 제제를 복용하고 있음을 알리고 상담을 실시하여야 한다. 아스피린과 라베프라졸을 병용으로 복용하고 있는 환자인 경우, 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환할 수 있다. · 간장애 환자 간경변 환자에서 간성뇌증의 이상반응이 보고되었다. 따라서 신중히 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303032/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

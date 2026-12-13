@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "V06B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502498",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200502498-9d0231fb",
    "content_sha256": "9d0231fb8d1209614d96066aea5e72fe9f5aac0052859bb3b47037aea14572fc",
    "ee_text": "식사 섭취량이 많음에도 불구하고 저알부민 혈증을 나타내는 대상부전성 간경변환자의 저알부민 혈증의 개선",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502498/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2006-02-05",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:08Z",
    "last_observed_at": "2026-08-28T13:24:08Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502498-b7d18e3a",
+   "content_sha256": "b7d18e3a6cba1d029a3f90d908502949d530c6078352fe75e2f1774fcd728f6a",
+   "text": "통상, 성인에 1회 1포를 1일 3회 식후 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502498/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

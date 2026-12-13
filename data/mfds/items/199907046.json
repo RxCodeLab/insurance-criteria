@@ -13,6 +13,10 @@
  "atc_code": "N02CC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199907046",
  "history_fetched_at": "2026-12-04T22:09:38Z",
+ "history_revision": [
+  "703bddfebf264df16d8f7a342f8ffd015c4882d0ac2f0fae726a698cc6428b9e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907046/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199907046-703bddfe",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:33:17Z"
   }
  ],
- "history_revision": [
-  "703bddfebf264df16d8f7a342f8ffd015c4882d0ac2f0fae726a698cc6428b9e",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907046/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199907046-1bede7d3",
+   "content_sha256": "1bede7d3a788b5c5e24a288e592ce85b48073036376e6c2166f18ef125cbbf42",
+   "text": "(정제) 이 약은 편두통 예방의 목적으로 복용하지 않는다. ○ 성인 : 졸미트립탄으로서 2. 5 mg을 편두통 발작시 1회 경구투여한다. 증상이 지속되거나 24시간 이내에 재발 할 경우 1회 더 투여하는 것이 효과적이다. 두번째 투여는 초기 투여 2시간 후로 한다. 졸미트립탄으로서 2.5 mg으로 편두통이 치료되지 않을 경우, 차후의 편두통 발작시에는 5 mg을 복용한다. 편두통이 재발하는 경우, 총 졸미트립탄으로서 24시간 이내에 10 mg을 초과 하지 않도록 한다. 약효는 이 약 복용 1시간 이내에 발현된다. 가능한 편두통 발작 초기에 복용하는 것이 효과적이나, 약물 복용 시간은 편두통 발작 도중에라도 복용하면 동등한 약효를 나타낸다. ○ 간장애 환자 : 간장애 환자에서 대사가 감소하므로, 중등도 및 중증의 간장애 환자는 감량하여 신중히 투여하며 복용량이 24시간동안 최대 5 mg을 초과하지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907046/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
  ]
 }

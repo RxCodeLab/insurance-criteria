@@ -7,12 +7,17 @@
  "permit_date": "19900627",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M090847]비타민E|[M258994]아스코르브산",
+ "main_item_ingr": "[M258994]아스코르브산|[M090847]비타민E",
  "main_item_ingr_eng": "Ascorbic Acid/Tocopherol",
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000708",
  "history_fetched_at": "2026-12-08T23:47:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "36f6f80ee155f0cb434f75e3710c38ea75c4458e93eea4fe1ebcd36ae57f0c1c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000708/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199000708-36f6f80e",
@@ -20,7 +25,7 @@
    "ee_text": "◦ 다음 경우의 비타민 C, E 의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 ◦ 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ비타민 C (아스코르브산) 햇빛ㆍ피부병 등에 의한 색소침착(기미, 주근깨)의 완화, 잇몸출혈ㆍ비출혈(코피) 예방 ㆍ비타민 E (d-α-토코페롤) 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨ㆍ목결림, 수족저림ㆍ수족냉증(손발이 차가움)",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000708/EE",
    "first_observed_at": "2026-08-28T13:23:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +39,15 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "36f6f80ee155f0cb434f75e3710c38ea75c4458e93eea4fe1ebcd36ae57f0c1c",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000708/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199000708-077ca3c7",
+   "content_sha256": "077ca3c77d2e4a07d070261bb205ed6b9833ce59de756cf955ce30778bdf4cd8",
+   "text": "성인 및 13세 이상 : 1회 1캡슐, 1일 2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000708/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

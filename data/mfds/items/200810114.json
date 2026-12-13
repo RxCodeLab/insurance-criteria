@@ -12,17 +12,26 @@
  "edi_code": "648901330",
  "atc_code": "G04BD11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810114",
- "history_fetched_at": "2026-09-08T08:42:52Z",
  "revisions": [
   {
    "revision_id": "200810114-335c4b57",
    "content_sha256": "335c4b578081cf937eff15b6eb0aab207782d0800f9593c930ca0280782b79c9",
    "ee_text": "절박뇨, 빈뇨, 절박성 요실금과 같은 과민성방광 증상의 치료",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810114/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:52Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810114-f6dc6a17",
+   "content_sha256": "f6dc6a17b56fba8c8c5c050a82717ef63ac7b76dda1951b3966a0559f61feaca",
+   "text": "통상 성인(고령자 포함)에서는 권장용량으로서 4 mg을 1일 1회 투여한다. 환자의 상태에 따라 용량을 1일 1회 8 mg까지 증량할 수 있다. 1일 최대투여용량은 8 mg이다. 이 약은 식사와 무관하게 복용할 수 있으며 물과 함께 씹지말고 삼키도록 한다. 치료효과가 2주 내지 8주 이내에 나타나므로 8주 투여 이후에 환자에 대한 효과를 재평가하는 것이 권장되어진다. 다음의 환자에서는 용량조절이 필요하다. 1. 중등도 및 강력한 cytochrome P450 3A4(CYP3A4) 저해제를 투약하고 있는 환자: 케토코나졸 또는 다른 강력한 CYP3A4 저해제(예: 리토나비어, 넬피나비어, 이트라코나졸)를 투약하고 있는 환자의 경우 1일 최대용량을 4mg으로 제한한다. 중등도 CYP3A4 저해제를 투약하고 있는 환자는 1일 8mg으로 증량시 환자의 반응 및 내약성을 평가한 이후에 신중하게 증량한다. 2. 신장애 및 간장애 환자 : 신장애 및 간장애 환자에 대해 중등도 및 강력한 CYP3A4 저해제와의 병용투여와 관계없이 아래의 표와 같이 1일 권장용량을 투여한다. 1일 1회 8mg까지 용량 증량이 필요한 환자의 경우 환자의 반응성과 내약성을 평가한 이후에 신중하게 증량하여야 한다. 중등도 또는 강력한 CYP3A4 저해제 병용투여 없음 중등도 저해제와 병용투여 강력한 저해제와 병용투여 신장애(1) 경증 4→8 mg 4 mg 피해야함 중등도 4→8 mg 4 mg 투여금기 중증 4 mg 피해야함 투여금기 간장애 경증 4→8 mg 4 mg 피해야함 중등도 4 mg 피해야함 투여금기 (1) 크레아티닌 클리어런스 (CLcr), 경증 ≥50 ~ <80 mL/min; 중등도 ≥30 ~ <50 mL/min; 중증 <30 mL/min.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810114/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

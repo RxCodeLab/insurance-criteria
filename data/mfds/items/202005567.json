@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202005567",
- "history_fetched_at": "2026-08-28T13:25:21Z",
  "revisions": [
   {
    "revision_id": "202005567-9b00b6e8",
    "content_sha256": "9b00b6e82edd3368691bb4f1368a0f9a704cce12a7fce99c2b0b1108b7c634fa",
    "ee_text": "보건위생자의 손 소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005567/EE",
    "first_observed_at": "2026-08-28T13:25:21Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-07-31",
+   "last_observed_at": "2026-12-13T05:27:01Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202005567-30a06b89",
+   "content_sha256": "30a06b89a02cf87a1f0cefdab04c60ba71091aa6e84a0fb9c3f26c8a969e17ad",
+   "text": "이 약 1매를 젖은 손에 30초간 잘 문지른 후 물로 깨끗이 세척하고 완전히 말린다. 한 번 사용 후 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005567/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:01Z",
+   "last_observed_at": "2026-12-13T05:27:01Z"
   }
  ]
 }

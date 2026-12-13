@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R03CC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900232",
- "history_fetched_at": "2026-12-06T14:52:33Z",
  "revisions": [
   {
    "revision_id": "197900232-431535a6",
    "content_sha256": "431535a6580d81aea818a2d690c243685c604a17c9da719732a6dfe6716172e7",
    "ee_text": "1. 주효능 효과 다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 만성기관지염, 진폐증",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900232/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:34Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "431535a6580d81aea818a2d690c243685c604a17c9da719732a6dfe6716172e7",
-  "3"
+ "usage_revisions": [
+  {
+   "revision_id": "197900232-bf2dea4f",
+   "content_sha256": "bf2dea4f836e5d3979c4b332eaf7ea7b051c96dcd46ce5787fdb939b3f0918b7",
+   "text": "(경구 : 정제 1mg) 성인 : 황산헥소프레날린으로서 초회량 1일 1.5mg 그 후 증량하여 1일 3mg을 3회 분할 경구투여한다. 소아 : 6-10세 1회 0.25-0.5mg, 3-5세 1회 0.25mg 1일 1-3회 투여한다. 연령, 증상에 따라 적절히 증감한다. (경구 : 정제 0.5mg) o 성인 : 황산헥소프레날린으로서 초회량 1일 1.5mg 그 후 증량하여 1일 3mg을 3회 분할 경구투여한다. o 소아 1) 6-10세 1회 0.25-0.5mg, 3-5세 1회 0.25mg, 1-2세 1회 0.125-0.25mg, 6개월-1세 미만 1회 0.125mg 1일 1-3회 투여한다. 2) 3-5개월 : 1회 0.125mg 1일 1-2회 투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) o 성인 : 황산헥소프레날린으로서 급성 발작시 1회 5μg(2ml), 심한 호흡곤란시 1회7.5-10μg(3-4ml)을 3-5분에 걸쳐 천천히 정맥주사한다. o 소아 : 3-10세 1회 3-4μg(1.2-1.6ml), 1-2세 1회 2-3μg(0.8-1.2ml), 6개월-1세 미만 2μg(0.8ml), 3-5개월 1회 1μg(0.4ml) 1일 1-3회 주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900232/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

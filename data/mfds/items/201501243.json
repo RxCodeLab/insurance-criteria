@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501243",
- "history_fetched_at": "2026-09-08T08:48:35Z",
  "revisions": [
   {
    "revision_id": "201501243-4a1925d4",
    "content_sha256": "4a1925d45270e2ce29f4560a056b356d36413ab79bc6a73ed7c28d46e440ad44",
    "ee_text": "복부팽만감이 있는 다음 증상 : 대변이 조금 나올 뿐 배변이 끝난 느낌이 없는 상태, 복통",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501243/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:35Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501243-f53ae0f0",
+   "content_sha256": "f53ae0f069beb504fd1796d8bc20958c93f94ddd8d70915cb66e210f1118f6ba",
+   "text": "보통 성인 1일 6.0g을 2∼3회 나누어 식전 또는 식간(식사 때와 식사 때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501243/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

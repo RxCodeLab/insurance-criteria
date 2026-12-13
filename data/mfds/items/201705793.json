@@ -7,7 +7,7 @@
  "permit_date": "20170720",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M247470]시트르산칼슘수화물|[M110553]콜레칼시페롤 과립",
+ "main_item_ingr": "[M110553]콜레칼시페롤 과립|[M247470]시트르산칼슘수화물",
  "main_item_ingr_eng": "Calcium Citrate Hydrate/Cholecalciferol Granules",
  "edi_code": "664602210",
  "atc_code": "A12AX",
@@ -20,8 +20,19 @@
    "ee_text": "1. 다음 경우의 비타민 D의 보급 - 임신·수유기, 발육기, 노년기 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. · 뼈, 이의 발육불량 · 구루병의 예방 2. 칼슘 결핍 및 기타 칼슘의 보급",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705793/EE",
    "first_observed_at": "2026-08-27T10:37:25Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
+   "last_observed_at": "2026-12-13T05:26:19Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201705793-48894af6",
+   "content_sha256": "48894af69645114605600683ff81c7206c7091207cc44e2e200d26e05ea2bdd9",
+   "text": "만 8세 이상 및 성인 : 1일 2회, 1회 1정을 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705793/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:19Z",
+   "last_observed_at": "2026-12-13T05:26:19Z"
   }
  ]
 }

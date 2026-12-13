@@ -7,22 +7,20 @@
  "permit_date": "20000127",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M095125]수용성아줄렌|[M083069]글루타민|[M051022]히드로탈시트",
+ "main_item_ingr": "[M051022]히드로탈시트|[M083069]글루타민|[M095125]수용성아줄렌",
  "main_item_ingr_eng": "Glutamine/Hydrotalcite/Soluble Azulene",
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200001305",
- "history_fetched_at": "2026-09-08T08:33:41Z",
  "revisions": [
   {
    "revision_id": "200001305-1a3d3b20",
    "content_sha256": "1a3d3b20ed0cd3da2ab572f7c8fd5fd3834f606deb738e13462f742b4331130c",
    "ee_text": "속쓰림, 위부불쾌감, 위통, 위산과다, 구역, 구토, 위부팽만감, 체함, 신트림",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001305/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:41Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2025-05-27"
+   "last_observed_at": "2026-12-13T05:25:14Z"
   },
   {
    "revision_id": "200001305-ccccc371",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:33:41Z",
    "last_observed_at": "2026-09-08T08:33:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200001305-e8ce8b21",
+   "content_sha256": "e8ce8b21286f297a8e1b5db69c4336be545b862357f72abc8269abb57ecb484d",
+   "text": "만 15세 이상 소아 및 성인: 1회 1정, 1일 3회 식전 또는 식간의 공복시에 씹어서 복용하거나 입안에서녹여서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001305/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

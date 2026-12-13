@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202009092",
- "history_fetched_at": "2026-09-08T08:59:46Z",
  "revisions": [
   {
    "revision_id": "202009092-5d1804e8",
    "content_sha256": "5d1804e8e1247444fd91cc2de0bf3df1b23e56b5bdf0b845111efabfefcb5efe",
    "ee_text": "위산과다, 속쓰림, 위통, 신트림, 위부불쾌감, 위부팽만감, 식욕감퇴(식욕부진), 소화불량, 과식, 체함, 구역, 구토",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009092/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:46Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-12-22"
+   "last_observed_at": "2026-12-13T05:27:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202009092-f7e95a28",
+   "content_sha256": "f7e95a28e4cea05010931ce6a24f6bf19fb3eb789bc3fa97db41d6dac2dacb0c",
+   "text": "(만15세 이상) 1회 1포(20환) (만11세 이상~만15세 미만) 1회 2/3포(13환) (만8세 이상~만11세 미만) 1회 1/2포(10환) 1일 3회 복용하며 복용간격을 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009092/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

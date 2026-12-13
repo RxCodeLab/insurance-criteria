@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05XA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503115",
- "history_fetched_at": "2026-09-08T09:04:28Z",
  "revisions": [
   {
    "revision_id": "202503115-baf7d16a",
    "content_sha256": "baf7d16aa13d6f5bb155207b0baf161982314c35d55cbba9e2fc47667fab2df6",
    "ee_text": "1. 경구 섭취가 제한적이거나 불가능한 환자의 저나트륨혈증 예방 및 보정 2. 표준 전해질 및 영양 수액에 보충하여 전해질 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503115/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:28Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-11-28"
+   "last_observed_at": "2026-12-13T05:27:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503115-ae29d059",
+   "content_sha256": "ae29d05943e7f0d8d652b9b685a764dd1e5c5c229690d3fc08bb8ea5c24e9933",
+   "text": "1. 다량의 주사액에 희석한 후에 정맥투여해야 한다. 2. 투여량, 투여속도는 연령, 체중, 증상에 따라 적절히 증감한다. 투여하는 동안 체액 및 전해질 평형을 모니터링해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503115/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

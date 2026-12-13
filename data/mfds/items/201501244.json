@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501244",
- "history_fetched_at": "2026-09-08T08:48:35Z",
  "revisions": [
   {
    "revision_id": "201501244-0d5d8ca1",
    "content_sha256": "0d5d8ca109f96e34724566a0db9f073af36e5f3ba9cf799e2c29e127f4206aa1",
    "ee_text": "구역, 식욕부진, 위염, 위장허약, 피로 및 감기 후기 증상",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501244/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:35Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501244-f53ae0f0",
+   "content_sha256": "f53ae0f069beb504fd1796d8bc20958c93f94ddd8d70915cb66e210f1118f6ba",
+   "text": "보통 성인 1일 6.0g을 2∼3회 나누어 식전 또는 식간(식사 때와 식사 때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501244/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

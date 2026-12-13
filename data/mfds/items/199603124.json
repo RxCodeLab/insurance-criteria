@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AX17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199603124",
- "history_fetched_at": "2026-09-08T08:30:27Z",
  "revisions": [
   {
    "revision_id": "199603124-4ee4a92a",
    "content_sha256": "4ee4a92a573cdc2f704023117e00b72080ff75e95daaa9aa513463733b17c1f7",
    "ee_text": "다음 뇌혈관질환의 예방 및 치료 : 뇌순환부전에 의한 기질적·기능적 증상(기억력·주의력장애 등), 충격사고·두부외상후유증, 노년기 뇌경화 및 동맥경화에 의한 정신장애, 고혈압성망막병증",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603124/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:27Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199603124-1949855c",
+   "content_sha256": "1949855c18b5759f09264c9d34f0144f2091cb188f24878d15f29f723586bce3",
+   "text": "(경구 : 캅셀제) 성인 : 에버나모닌으로서 1회 20㎎ 1일 3회 경구투여한다. 필요할 경우에는 80-120㎎까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 치료 초기 20일 동안 1회 15㎎ 1일 2회(아침, 저녁) 근육주사한다. 연령, 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603124/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

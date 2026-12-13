@@ -12,22 +12,26 @@
  "edi_code": "644500700",
  "atc_code": "M03BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198600123",
- "history_fetched_at": "2026-12-06T22:33:36Z",
  "revisions": [
   {
    "revision_id": "198600123-de3a2107",
    "content_sha256": "de3a2107e61e3f5c3c6ea0df5fbeb2608e52428460edc3ae3837b9cd54f6851a",
    "ee_text": "근골격계 질환에 수반하는 동통성 연축 : 요배통증, 변형성척추증, 추간판헤르니아, 척추분리ㆍ전위증, 척추골다공증, 경견완증후군",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600123/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:09Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "de3a2107e61e3f5c3c6ea0df5fbeb2608e52428460edc3ae3837b9cd54f6851a",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "198600123-ef378f4f",
+   "content_sha256": "ef378f4f052ecdb74a109e31650560e45dacc06d9b239dc48b37b674696091aa",
+   "text": "성인 : 클로르페네신카르바메이트로서 1회 250㎎ 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600123/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

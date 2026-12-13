@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03AE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502339",
- "history_fetched_at": "2026-09-08T09:04:15Z",
  "revisions": [
   {
    "revision_id": "202502339-9d00a7a1",
    "content_sha256": "9d00a7a1debe824bab03461999a75d756def72458728b4f3d67d5228d888b39b",
    "ee_text": "1. 다음 경우의 비타민 E의 보급 - 노년기 2. 철 결핍성 빈혈의 예방 및 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502339/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:15Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-09-05"
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502339-8c7b1758",
+   "content_sha256": "8c7b1758a355911007ed6704556eb32c63371eb571f92c42cf83c9bc1b4e132a",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 1캡슐 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502339/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

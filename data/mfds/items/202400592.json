@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400592",
- "history_fetched_at": "2026-09-08T09:02:49Z",
  "revisions": [
   {
    "revision_id": "202400592-e425e994",
    "content_sha256": "e425e9946db4c93a8b7b2f7be23d7465cdd29db06e08b3c32346d26b245888f7",
    "ee_text": "눈의 피로, 눈물의 보조(눈의 건조), 하드콘택트렌즈 착용시 불쾌감, 눈의 침침함.(눈곱이 많을 때 등)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400592/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:49Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-03-21"
+   "last_observed_at": "2026-12-13T05:27:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400592-3c5171aa",
+   "content_sha256": "3c5171aa2c3aca71e370e0d46d7d185ada75f0e43df35bc179e373c97209539a",
+   "text": "1회 1~2방울, 1일 4~5회 점안한다. 점안 후 남은액과 용기는 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400592/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:34Z",
+   "last_observed_at": "2026-12-13T05:27:34Z"
   }
  ]
 }

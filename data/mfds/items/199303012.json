@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "R01AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199303012",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199303012-657874ad",
@@ -20,9 +19,27 @@
    "ee_text": "비점막 건조 증상의 완화",
    "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199303012/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199303012-8efb1ff0",
+   "content_sha256": "8efb1ff02385725ab0e7b993853e34a3b2ee5c840ead773eda9f18e5b37a8ce1",
+   "text": "성인 : 증상에 따라 필요시 각 비강에 2방울씩 점적한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199303012/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:32:09Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "657874ad569b63c5774db99b8b9d5032599701446effe33013c08b2c74ea84d3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199303012/EE"
  ]
 }

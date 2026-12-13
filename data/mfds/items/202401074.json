@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401074",
- "history_fetched_at": "2026-09-08T09:02:57Z",
  "revisions": [
   {
    "revision_id": "202401074-82afa3d6",
    "content_sha256": "82afa3d655f4fed9c4030faa056f9372361379b62747b424a4903cac7c71080b",
    "ee_text": "1. 다음경우의 비타민 D, B1의 보급 - 육체피로 - 임신․수유기 - 병중․병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 발육기 - 노년기 2. 이 약에 함유된 비타민 등의 효능․효과는 다음과 같다. ￭ 비타민 D(콜레칼시페롤과립) - 뼈, 이의 발육불량 - 구루병의 예방 ￭ 비타민B1(티아민질산염) - 다음 증상의 완화 : 신경통, 근육통, 관절통(요통(허리), 어깨결림 등) - 각기 - 눈의피로",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401074/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:57Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-05-01"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401074-9917529e",
+   "content_sha256": "9917529e8d90dbef8c2006ce949c897f56c8c35d8f369ab9b7adbd6fc36f1bd3",
+   "text": "만 19세 이상의 성인 : 1일 1회, 1회 1정",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401074/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

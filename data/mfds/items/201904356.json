@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904356",
- "history_fetched_at": "2026-08-28T13:25:09Z",
  "revisions": [
   {
    "revision_id": "201904356-1ab7e29c",
    "content_sha256": "1ab7e29ce180d8911656d2f14f06bfecfd76ebf44560ffaba32c7c989c2ba62f",
    "ee_text": "○ 다음 경우의 비타민 B 1 , B 6 , D의 보급 - 육체피로, 임신∙수유기, 병중∙병후(병을 앓는 동안이나 회복 후)의 체력저하시, 발육기, 노년기 - 이 약에 함유된 비타민 등의 효능∙효과는 다음과 같습니다. • 비타민B 1 (벤포티아민) - 다음 증상의 완화 : 신경통, 근육통, 관절통(요(허리)통, 어깨결림 등) - 각기 - 눈의피로 • 비타민D(농축콜레칼시페롤 산) - 뼈, 이의 발육불량 - 구루병의 예방 ○ 칼슘결핍 및 기타 칼슘의 보급 ○ 마그네슘결핍으로 인한 근육경련",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904356/EE",
    "first_observed_at": "2026-08-28T13:25:09Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-07-26",
+   "last_observed_at": "2026-12-13T05:26:39Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2019-06-25",
    "first_observed_at": "2026-08-28T13:25:09Z",
    "last_observed_at": "2026-08-28T13:25:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904356-6cfd91c5",
+   "content_sha256": "6cfd91c5a71e7130036b4b4f52d9f2a110c6e6f75482cbe8435090cb14bc9c8e",
+   "text": "만 12세 이상 및 성인 : 1일 2회, 1회 1정",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904356/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

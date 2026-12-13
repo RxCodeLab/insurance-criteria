@@ -41,5 +41,16 @@
    "first_observed_at": "2026-08-27T12:15:13Z",
    "last_observed_at": "2026-08-27T12:15:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201602322-aa617001",
+   "content_sha256": "aa617001efa2658106658ec15a9c5070c03a0f64f6a0239c07761a68a1ec9f17",
+   "text": "1일 1회 1매 환부(질환 부위)에 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602322/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
+  }
  ]
 }

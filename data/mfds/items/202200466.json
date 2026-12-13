@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202200466",
- "history_fetched_at": "2026-09-08T09:01:01Z",
  "revisions": [
   {
    "revision_id": "202200466-d7617ae5",
    "content_sha256": "d7617ae5d8a17ba4347a5e618dcd807b653a15c3252568f3d120484af3f37f7c",
    "ee_text": "흉복부가 무겁고 괴로움이 있는 경우의 다음 증상 : 위염, 위통, 복통(배아픔)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200466/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:01Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-01-27"
+   "last_observed_at": "2026-12-13T05:27:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202200466-1a47e393",
+   "content_sha256": "1a47e39376f75f2730b02bcd4280cd8d7aef2fd68b96b9a13398a359de264b49",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200466/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:17Z",
+   "last_observed_at": "2026-12-13T05:27:17Z"
   }
  ]
 }

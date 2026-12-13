@@ -12,17 +12,26 @@
  "edi_code": "664600720",
  "atc_code": "D11AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201181",
- "history_fetched_at": "2026-09-08T08:36:10Z",
  "revisions": [
   {
    "revision_id": "200201181-b50c1a4d",
    "content_sha256": "b50c1a4dc31b2aaab4d4ecc28c4102a294e0203e1401a581d0283e57c85fa49b",
    "ee_text": "1. 아토피습진으로 인한 가려움 완화 2. 당뇨신경병증",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201181/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:10Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201181-16ec5719",
+   "content_sha256": "16ec57193576c3c140137dcaa6465e4478e11b264e9ad9969a7dcb73f12dbacc",
+   "text": "1. 아토피습진으로 인한 가려움 완화 성인 및 13세 이상 : 달맞이꽃종자유로서 1회 1,800～2,700 mg(감마리놀렌산으로서 160～240 mg)을 1일 2회 경구 투여한다. 1～12세 : 이 약으로서 1회 900～1,800 mg(감마리놀렌산으로서 80～160 mg)을 1일 2회 경구 투여한다. 1세 미만의 영아는 투여하지 않는다. 2. 당뇨신경병증 성인 : 이 약으로서 1회 1,800～2,700 mg(감마리놀렌산으로서 160～240 mg)을 1일 2회 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201181/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

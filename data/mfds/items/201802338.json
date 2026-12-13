@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R03DA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201802338",
- "history_fetched_at": "2026-09-08T08:53:13Z",
  "revisions": [
   {
    "revision_id": "201802338-97a84abb",
    "content_sha256": "97a84abb5c02e815b57c99cc2fc77dc0f30cabd61e01641a06ddaa28121b20e1",
    "ee_text": "하기 질환으로 인한 기침의 완화 1) 비염, 부비동염 또는 비인후염에 의한 후비루 2) 급·만성기관지염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802338/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:13Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-06-05"
+   "last_observed_at": "2026-12-13T05:26:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201802338-7304e7f0",
+   "content_sha256": "7304e7f0ef6cc2bc785074113d503ad3822359fe0694a5f88cde0d48445bad90",
+   "text": "성인 : 1회 1캡슐씩, 1일 2회 경구투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802338/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:25Z",
+   "last_observed_at": "2026-12-13T05:26:25Z"
   }
  ]
 }

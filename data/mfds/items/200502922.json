@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502922",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200502922-aa62fac2",
    "content_sha256": "aa62fac20f57b0cb464c6e9972c2c66b19d9899c9efb4831ff2cc948ed9dca31",
    "ee_text": "- 감염위험이 있는 다음과 같은 형태의 상처 : 찰과상 (긁힌 상처), 베인 상처, 찢긴 상처, 화상, 피부염 - 만성상처 : 다리궤양, 욕창 - 이차감염된 습진, 만성단순태선(신경피부염)과 같은 피부감염증 - 수유기 동안의 유두균열(갈라짐) - 소수술 : 피부손상, 수술상처",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502922/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502922-41f8cb37",
+   "content_sha256": "41f8cb37f9468bb1e26671b0797a8aba4a30401b7ee27852561c55a636ccc6b9",
+   "text": "상처 또는 감염된 피부부위를 청결히 한 후 필요에 따라 1일 1～수회(여러차례) 얇게 바른다. 상처를 통상의 방법, 즉 바른 후 드레싱하거나 드레싱하지 않은 상태로 치료할 수 있다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502922/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

@@ -7,27 +7,31 @@
  "permit_date": "19921210",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040264]살리실산|[M040740]플루오로우라실",
+ "main_item_ingr": "[M040740]플루오로우라실|[M040264]살리실산",
  "main_item_ingr_eng": "Fluorouracil/Salicylic Acid",
  "edi_code": "",
  "atc_code": "D11AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199203404",
- "history_fetched_at": "2026-12-12T06:02:55Z",
  "revisions": [
   {
    "revision_id": "199203404-d03dc1f7",
    "content_sha256": "d03dc1f72f3a14b2547543b62fb1b3b480e1b468af8332e19950cc80bf534cf8",
    "ee_text": "사마귀",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199203404/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:38Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d03dc1f72f3a14b2547543b62fb1b3b480e1b468af8332e19950cc80bf534cf8",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "199203404-6226c6c0",
+   "content_sha256": "6226c6c0190693575a6afd3e0815256b32dfc8f5dc87cfbf2d73be5ff10d2daa",
+   "text": "1일 2～3회 사마귀 위에 직접 바르며 매번 각화 부위를 벗겨 낸 후 새로 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199203404/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

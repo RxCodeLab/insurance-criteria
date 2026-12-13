@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503036",
- "history_fetched_at": "2026-08-28T13:25:38Z",
  "revisions": [
   {
    "revision_id": "202503036-e8047adf",
    "content_sha256": "e8047adf50f312a2db3b48448f78ef152a7e4fa0128224b89725f51e34aabef1",
    "ee_text": "○ 다음 경우의 비타민 C 및 B2 의 보급 : 육체피로, 임신, 수유기, 병증·병후(병을 앓는 동안이나 회복 후)의 체력저하 시 ○ 이 약에 함유된 비타민 등의 효능.효과는 다음과 같다. : 햇빛‧피부병 등에 의한 색소침착(기미, 주근깨)의 완화, 잇몸출혈‧비출혈(코피) 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503036/EE",
    "first_observed_at": "2026-08-28T13:25:38Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-11-20",
+   "last_observed_at": "2026-12-13T05:27:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503036-59addedf",
+   "content_sha256": "59addedfa2f6934a4ff49defe28babb8a3f37f5987025dc40921d203608be06b",
+   "text": "다음의 1회 용량을 1일 1회 복용한다. 연령 1회 복용량 만 8세 이상 1포 만 24개월 이상 ~ 만 8세 미만 1/2포 만 12 개월 이상 ~ 만 24개월 미만 1/4포 만 3개월이상 ~ 만 12개월 미만 1/6포",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503036/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

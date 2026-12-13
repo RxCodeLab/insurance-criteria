@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "D01AE22",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801484",
- "history_fetched_at": "2026-09-08T08:53:01Z",
  "revisions": [
   {
    "revision_id": "201801484-86be362d",
    "content_sha256": "86be362dc08fd02091e25e6096192c164b64e4cdbd414986d16cd005e1eceb0d",
    "ee_text": "다음의 피부진균(곰팡이)증 1) 백선 : 족부백선(무좀), 수부백선, 고부백선(대퇴부백선)(완선(사타구니백선)), 체부백선 2) 피부칸디다증 3) 어루러기 4) 조갑(손ㆍ발톱) 진균증(곰팡이)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801484/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:01Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2022-09-19"
+   "last_observed_at": "2026-12-13T05:26:24Z"
   },
   {
    "revision_id": "201801484-e816ae97",
@@ -33,6 +31,17 @@
    "official_revision_date": "2018-04-03",
    "first_observed_at": "2026-09-08T08:53:01Z",
    "last_observed_at": "2026-09-08T08:53:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801484-e9f96e54",
+   "content_sha256": "e9f96e54786300d93b803807d42c3f51bf4e1bfefec2e3a1094535690d246786",
+   "text": "1. 피부진균증 : 1일 1회(가능하면 취침시) 환부를 깨끗이 닦고 완전히 건조시킨 후 환부 및 그 주위의 피부에 얇게 바르고 부드럽게 문지른다. 2. 조갑(손ㆍ발톱) 진균(곰팡이)증 : 손ㆍ발톱을 짧게 깎고, 1일 1회(가능하면 취침시) 또는 필요에 따라 1일 2회(아침, 저녁) 얇게 바른다. ㆍ재발 방지를 위해 모든 증상이 소실(없어짐)된 후에도 약 2주간 더 사용한다. ㆍ치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801484/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

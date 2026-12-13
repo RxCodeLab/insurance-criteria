@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202005018",
- "history_fetched_at": "2026-09-08T08:59:14Z",
  "revisions": [
   {
    "revision_id": "202005018-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005018/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:14Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-07-13"
+   "last_observed_at": "2026-12-13T05:27:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202005018-79e8aff7",
+   "content_sha256": "79e8aff7201653dba80ad5ea4566969fbfd3c3376f5f729f8b6a9dbf6f7f2f5b",
+   "text": "성인 : 1회 20 mL 소아 : 1회 11세 이상 〜 15세 미만 13 mL 8세 이상 〜 11세 미만 10 mL 5세 이상 〜 8세 미만 7 mL 3세 이상 〜 5세 미만 5 mL 2세 이상 〜 3세 미만 4 mL 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다. 1일 3 〜 4회 식후 및 취침 시에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005018/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:00Z",
+   "last_observed_at": "2026-12-13T05:27:00Z"
   }
  ]
 }

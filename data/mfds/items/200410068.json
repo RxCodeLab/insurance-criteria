@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:06Z",
    "last_observed_at": "2026-08-28T13:24:06Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200410068-0b7f8eb7",
+   "content_sha256": "0b7f8eb7723a9c6551268817fa5e3f60a9b5e231b546f455281e95771e9cd73d",
+   "text": "2세 미만의 소아 : 각각의 콧구멍에 1회 분무(뿌림) 2세 이상의 소아 : 하루에 2-4회 또는 필요할 때마다 각각의 콧구멍에 1-2회 분무(뿌림) 다른 코 관련 제품을 사용하기 전 코를 깨끗이 하기 위해 이 약을 사용하도록 권고된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410068/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
  ]
 }

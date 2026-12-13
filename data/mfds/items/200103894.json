@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "B01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200103894",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200103894-219b9402",
    "content_sha256": "219b9402702db7bcef10c3056b6f6d079bb0d8cea6479587f2496bcc6f4a141e",
    "ee_text": "비교적 체력이 허약하고 냉증으로 빈혈의 경향이 있으며 피로하기 쉽고 특히 하복부통, 머리 무거움, 어지러움, 어깨결림, 귀울림, 두근거림 등을 호소하는 다음 증상 : 월경불순, 월경이상, 월경통, 갱년기장애, 산전산후 또는 유산에 의한 장애(빈혈, 피로권태, 어지러움, 부종(부기)), 어지러움, 머리 무거움, 어깨결림, 요통, 하지(다리)의 냉증, 동창(언상처), 부종(부기), 기미",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103894/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2025-01-03",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-08-28T13:23:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200103894-40a486c1",
+   "content_sha256": "40a486c11211e5526dc24345809989d2e36e7c58516737d94c5a59d2efd34b0d",
+   "text": "보통 성인 1회 1회 용량(3.0g)을 1일 3회 식전 또는 식간(식사 때와 식사 때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103894/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

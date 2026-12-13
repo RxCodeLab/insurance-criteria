@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202909",
- "history_fetched_at": "2026-09-08T09:01:26Z",
  "revisions": [
   {
    "revision_id": "202202909-cdbaf20b",
    "content_sha256": "cdbaf20bb90e02c0f348a103899cb9265e24db6e1c66093bfe69fd233e6f2d9e",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림, 소화불량, 식욕감퇴(식욕부진), 과식, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202909/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:26Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-07-15"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202909-cb6f4f2f",
+   "content_sha256": "cb6f4f2f0794090dc61fafa6f8a5f4c7d657a4f220c5ebc5b5f0eed90c729227",
+   "text": "만 15세 이상 소아 및 성인 : 1일 3회, 1회 3정 복용 만 8세 이상~ 만 15세 미만 : 1일 3회, 1회 2정 복용 식후 또는 식간(식사때와 식사때 사이에)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202909/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

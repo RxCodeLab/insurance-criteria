@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200402464",
- "history_fetched_at": "2026-09-08T08:38:05Z",
  "revisions": [
   {
    "revision_id": "200402464-da3f76b8",
    "content_sha256": "da3f76b8178fc6349600f4c6412e3e00aafaca0b9c94c0f4b7e39baf70e3cfa0",
    "ee_text": "급 만성 방광염, 신장염, 방광 및 신장 결석의 치료보조",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402464/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:05Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200402464-49defd8f",
+   "content_sha256": "49defd8f5f768fceeeadba8ab55f67252fdaebf9f02a2fac05303becc490594e",
+   "text": "성인: 증상이 개선될 때가지 1회 1-2정을 다량의 물과 함께 하루 3회 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402464/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

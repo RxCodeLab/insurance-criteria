@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900913",
- "history_fetched_at": "2026-08-28T13:25:04Z",
  "revisions": [
   {
    "revision_id": "201900913-52ee33d5",
    "content_sha256": "52ee33d531e554850b5efa6cd967478e9fcd8efd32b7b391ef13c357227ba7aa",
    "ee_text": "체력저하로 인한 감기, 몸살, 발열, 두통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900913/EE",
    "first_observed_at": "2026-08-28T13:25:04Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-02-14",
+   "last_observed_at": "2026-12-13T05:26:31Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900913-d018c345",
+   "content_sha256": "d018c345f527641e6507daf02c1a8101d2c70efb7f540f6395ea86159f22b580",
+   "text": "보통 성인 1회 1포(100밀리리터)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900913/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:31Z",
+   "last_observed_at": "2026-12-13T05:26:31Z"
   }
  ]
 }

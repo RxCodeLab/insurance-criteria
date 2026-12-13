@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803231",
- "history_fetched_at": "2026-09-08T08:53:30Z",
  "revisions": [
   {
    "revision_id": "201803231-4f8bba2e",
    "content_sha256": "4f8bba2e9357b55b8dd59e1ade5600bdf3fe49faca42942e6e14d6bb7921e2c6",
    "ee_text": "근골격계 질환에 수반하는 동통성 연축 : 요배통증, 경견완증후군, 견관절주위염, 변형성척추증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803231/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:30Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-08-07"
+   "last_observed_at": "2026-12-13T05:26:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803231-a2633ec4",
+   "content_sha256": "a2633ec4ffb84979b676a77200ec27b83fe6772241a66fa77c837c83899249d7",
+   "text": "(경구 : 정제) 성인 : 메토카르바몰로서 1일 1.5-2.25g을 3회에 분할 경구투여한다. 소아에는 1일 체중 ㎏당 60㎎을 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803231/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

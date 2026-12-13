@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403766",
- "history_fetched_at": "2026-09-08T08:47:30Z",
  "revisions": [
   {
    "revision_id": "201403766-1cf8e9e1",
    "content_sha256": "1cf8e9e19a1cc598398ed3ba85f4f058b1df9ee9cf75ade32eeb7f22dc1c9e10",
    "ee_text": "의료 기구의 살균 소독 : 렌즈 부착의 장치류, 내시경류, 마취장비류, 인공호흡장치류, 메스, 카테-터 등의 외과수술용 기구, 산부인과, 비뇨기과용 기구, 치과용 기구 또는 보조 기구, 주사기, 체온기",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403766/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:30Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403766-315ccba8",
+   "content_sha256": "315ccba8161ee863b3710e4fa48bac3b4d3ccd4fdc8539789034874d7c524b19",
+   "text": "1. 장비나 의료기기를 세척제를 사용하여 미리 잘 세척한 후 헹군다. 2. 헹군 후 희석하지 않은 약액을 붓고 멸균시에는 35℃에서 7시간 40분 동안, 고도의 살균 시에는 35℃에서 5분 동안 또는 25℃에서 20분 동안 충분히 담근다. (움푹 파인 부분이나 바늘은 잘 닦은 후에 약액을 채운다.) 3. 기구의 5배의 물로 기구를 담구어 헹군다. (이렇게 하는 것은 글루타르알데히드의 잔재로부터 환자에게 노출을 방지한다.) - 살균된 장비는 살균된 물을 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403766/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:55Z",
+   "last_observed_at": "2026-12-13T05:25:55Z"
   }
  ]
 }

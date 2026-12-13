@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:11Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008568-dd24ae12",
+   "content_sha256": "dd24ae12fe2b21257945131ca4a91d3f1ca156174814973b0c96ba175b122982",
+   "text": "성인 : 톨터로딘-L-타르타르산염으로서 1일 1회 4 mg을 경구투여한다. 신기능장애 환자, 간기능장애 환자 또는 케토코나졸이나 다른 강력한 CYP3A4 억제제를 투약하고 있는 환자 : 이 약으로서 1일 1회 2 mg을 투여한다. 이상반응 발현 시에는 1회 용량을 4 mg에서 2 mg으로 감량하여 1일 1회 투여할 수 있다. 이 약은 식사와 무관하게 복용할 수 있으며 부수거나 쪼개지 말고 반드시 온전한 제형으로 삼키도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008568/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
  ]
 }

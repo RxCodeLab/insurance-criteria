@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907264",
- "history_fetched_at": "2026-08-28T13:25:12Z",
  "revisions": [
   {
    "revision_id": "201907264-48b9baa6",
    "content_sha256": "48b9baa6f8d838cdfd89ea4282c2d2a3ce4f203258e8f0376763cc5b4df2bb0f",
    "ee_text": "치은염, 치조 농루에 의한 여러 증상(잇몸의 출혈, 발적, 부기, 통증, 가려움, 고름, 구취)의 완화, 구내염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907264/EE",
    "first_observed_at": "2026-08-28T13:25:12Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-10-15",
+   "last_observed_at": "2026-12-13T05:26:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907264-0d7e2005",
+   "content_sha256": "0d7e2005ac0c003d65923c9538f83d2aa48bddd84fd48e503575c82fee779a0a",
+   "text": "치주염, 치조 농루: 1 일 2 회(아침, 저녁) 칫솔질한 후 적당량(약 0.3g(약 3cm))을 잇몸에 바른다. 구내염: 1 일 2 ~ 4 회 적당량을 환부에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907264/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:45Z",
+   "last_observed_at": "2026-12-13T05:26:45Z"
   }
  ]
 }

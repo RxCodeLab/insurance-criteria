@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199800646",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199800646-a9d71234",
    "content_sha256": "a9d71234ad9c332dd7bd0c41c4e0d5a1c1ee7ad5ed04be000de819a0818158c6",
    "ee_text": "불면, 불안, 초조, 목마름, 두근거림, 숨참, 신경쇠약, 건망, 번열(가슴이 답답하고 열이 나는 증상 등)",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800646/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199800646-81a79ab7",
+   "content_sha256": "81a79ab736eb971a251963abc5ce6c8e0ceaf28633b476fcffc0f7b51d785931",
+   "text": "보통 성인 1포(15mL) 또는 1병(15mL)을 1일 1회 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800646/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

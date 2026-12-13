@@ -7,22 +7,31 @@
  "permit_date": "20200122",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M278021]염화세틸피리디늄수화물|[M223240]토코페롤아세테이트|[M215133]에녹솔론|[M204304]피리독신염산염|[M051015]알란토인|[M278021]염화세틸피리디늄수화물|[M223240]토코페롤아세테이트|[M215133]에녹솔론|[M204304]피리독신염산염|[M051015]알란토인|[M278021]염화세틸피리디늄수화물|[M051015]알란토인|[M204304]피리독신염산염|[M215133]에녹솔론|[M215133]에녹솔론|[M204304]피리독신염산염|[M051015]알란토인|[M278021]염화세틸피리디늄수화물|[M223240]토코페롤아세테이트|[M215133]에녹솔론|[M204304]피리독신염산염|[M051015]알란토인|[M278021]염화세틸피리디늄수화물|[M223240]토코페롤아세테이트|[M223240]토코페롤아세테이트",
+ "main_item_ingr": "[M278021]염화세틸피리디늄수화물|[M223240]토코페롤아세테이트|[M215133]에녹솔론|[M204304]피리독신염산염|[M051015]알란토인|[M278021]염화세틸피리디늄수화물|[M223240]토코페롤아세테이트|[M215133]에녹솔론|[M204304]피리독신염산염|[M051015]알란토인|[M278021]염화세틸피리디늄수화물|[M051015]알란토인|[M204304]피리독신염산염|[M215133]에녹솔론|[M223240]토코페롤아세테이트|[M215133]에녹솔론|[M204304]피리독신염산염|[M051015]알란토인|[M278021]염화세틸피리디늄수화물|[M223240]토코페롤아세테이트|[M215133]에녹솔론|[M204304]피리독신염산염|[M051015]알란토인|[M278021]염화세틸피리디늄수화물|[M223240]토코페롤아세테이트",
  "main_item_ingr_eng": "Allantoin/Cetylpyridinium Chloride Hydrate/Enoxolone/Pyridoxine Hydrochloride/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000372",
- "history_fetched_at": "2026-08-28T13:25:14Z",
  "revisions": [
   {
    "revision_id": "202000372-108f6e07",
    "content_sha256": "108f6e07014ae439838c8470baaea9c323949d3b0577e344fb0b23ca651eaf0f",
    "ee_text": "입술 갈라짐, 입술 짓무름, 입술염(구순염), 입술꼬리염(구각염)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000372/EE",
    "first_observed_at": "2026-08-28T13:25:14Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-01-22",
+   "last_observed_at": "2026-12-13T05:26:49Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000372-240a5dcd",
+   "content_sha256": "240a5dcd397ba87ade68110c3f68975e1214fb7ffdc69dc4eea95b6cc232efad",
+   "text": "1일 수회(여러 차례) 적당량을 질환 부위에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000372/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

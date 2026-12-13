@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J05AP01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200410983",
- "history_fetched_at": "2026-09-08T08:38:45Z",
  "revisions": [
   {
    "revision_id": "200410983-4f7dd063",
    "content_sha256": "4f7dd0633bf9105effeb66a268ca2dc6af909a4225ba8ed5fb98856dd5e58f27",
    "ee_text": "1) 바이러스에 의한 다음의 감염증: A형간염, 대상포진, 단순포진, 바이러스성 호흡기질환, 바이러스성 소아과 질환 2) 만성 C형 간염시 인터페론 알과 2b주사와 병용투여",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410983/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:45Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200410983-b070e9df",
+   "content_sha256": "b070e9df7fb26c147bce88d9247a247aa40397245114133058b1d244fa72d879",
+   "text": "1) A형간염, 대상포진, 단순포진, 바이러스성 호흡기질환, 바이러스성 소아과 질환 : 보통 성인 1회 1~2캡슐을 6~8시간마다 경구투여한다. 소아는 1일 10mg/kg를 3~4회 분할 경구투여한다. 간염은 10~14일간, 포진은 7~10일간, 호흡기 및 소아과 질환은 5~7일간 투여한다. 2) 만성 C형 간염(인터페론 알과 2b주사와 병용투여 시) - 성인 1일 2회, 1회 5~6캡슐을 경구투여한다. - 헤모글로빈수치가 10g/dL 미만인 환자는 1일 600mg으로 감량하고, 8,5g/dL미만인 환자는 치료를 중단한다. - 안정된 심혈관계질환 병력이 있는 환자에서 치료기간의 4주내 헤모글로빈 2g/dL이상 감소하는 경우 1일 600mg으로 감량하고, 감량치료 후 4주내에 12g/dL미만으로 감소하면 치료를 중단한다. - 크레아티닌 클리어런스가 50ml/분 미만인 환자에는 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410983/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

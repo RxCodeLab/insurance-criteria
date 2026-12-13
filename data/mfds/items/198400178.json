@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400178",
- "history_fetched_at": "2026-12-06T21:15:26Z",
  "revisions": [
   {
    "revision_id": "198400178-ceec1cab",
    "content_sha256": "ceec1cab7970035ef14bd4e8e9e7cd97290cc2e657a12fd90eba075dff91c5cf",
    "ee_text": "다음 상태시의 아미노산 보급 : 저단백혈증, 저영양상태, 수술전후",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400178/EE",
    "first_observed_at": "2026-08-28T13:23:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ceec1cab7970035ef14bd4e8e9e7cd97290cc2e657a12fd90eba075dff91c5cf",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198400178-c0f9332a",
+   "content_sha256": "c0f9332a99d4beb1209995d78dec60f2d86e60e80c5943ab84af86c3aa7fb447",
+   "text": "○말초정맥 투여 시 : -성인 : 1회 200～400 mL를 천천히 정맥 내 점적주사한다. -투여속도 : 120분에 200 mL(1분간 약 25적)를 기준으로 아미노산의 양으로서 1시간에 10 g 전후가 체내이용에 바람직하고, 소아, 고령자, 중증환자에는 천천히 주입한다. ○중심정맥 투여 시 : 1일 400～800 mL을 고칼로리수액법에 따라 중심정맥 내에 지속 점적 주입한다. 생체의 아미노산 이용 효율상 당류수액제와 동시투여하는 것이 바람직하다. 소아, 고령자, 단백요구량이 많은 화상환자 등의 경우는 용량 및 주입 속도를 적절히 조절하여 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400178/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

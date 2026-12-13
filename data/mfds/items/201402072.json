@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402072",
- "history_fetched_at": "2026-08-28T13:24:35Z",
  "revisions": [
   {
    "revision_id": "201402072-b644176a",
    "content_sha256": "b644176a8f089e5a1fd6e3582a35cadedef71db2a120e46f0e651de35d898ab3",
    "ee_text": "안구건조증(눈마름증)이나 바람ㆍ태양에 노출되어 생기는 화끈거리는 증상, 자극감, 불쾌감을 일시적으로 완화시킴, 안구 자극감을 예방하기 위하여 사용할 수 있다.",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402072/EE",
    "first_observed_at": "2026-08-28T13:24:35Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:53Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402072-c0a77cec",
+   "content_sha256": "c0a77cec48440dff57e702f8d86455834ff16cc348a1294cc361ded08cf5debb",
+   "text": "용기의 끝 부분을 앞뒤로 완전히 구부린 다음 당겨서 개봉한다. 필요시 증상이 있는 눈에 1～2방울씩 점안(눈에 넣음)하고 점안(눈에 넣음) 후 남은 액과 용기는 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402072/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

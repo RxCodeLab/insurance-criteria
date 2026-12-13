@@ -12,17 +12,26 @@
  "edi_code": "653005541",
  "atc_code": "D07AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500112",
- "history_fetched_at": "2026-09-08T08:48:17Z",
  "revisions": [
   {
    "revision_id": "201500112-339998b1",
    "content_sha256": "339998b18c9655b594bcea9613357e3314f6a326a516aa88831ed0cda092e1bf",
    "ee_text": "주로 두부의 피부질환(습진ㆍ피부염군, 건선)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500112/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:17Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500112-a37a9f4d",
+   "content_sha256": "a37a9f4dc5451b11bbce9555226f5fe65ed8591e1b19f8b8a5bf7d2e0ce2dd8d",
+   "text": "1일 1-2회 적당량을 환부에 바르고 증상에 따라 적절히 증감한다. 이 약은 활성이 강한 코르티코이드이므로 2주이상의 연속적인 치료 또는 1주에 50g(액제 50mL) 이상을 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500112/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

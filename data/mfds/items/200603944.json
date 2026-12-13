@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "S01BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200603944",
- "history_fetched_at": "2026-09-06T21:44:31Z",
  "revisions": [
   {
    "revision_id": "200603944-0bd410ec",
    "content_sha256": "0bd410ecd8794ec23fc2f7150e1ec785f1796a94f2589fe0be063eec9cde2c31",
    "ee_text": "외안부 및 전안부의 스테로이드 민감성 염증 : 안검염, 결막염, 홍채염",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200603944/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:31Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2018-01-16"
+   "last_observed_at": "2026-12-13T05:25:26Z"
   },
   {
    "revision_id": "200603944-0298a820",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-06T21:44:31Z",
    "last_observed_at": "2026-09-06T21:44:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200603944-5addd46e",
+   "content_sha256": "5addd46e504ba04553bd41d7f61677458b94bddea587ebac3a168edaad1b3c38",
+   "text": "초기에는 1회 1방울을 매 4시간마다 하부 결막낭에 점적하며, 이후에는 1회 1방울 1일 3~4회로 충분하다. 치료기간은 2주를 초과해서는 안된다. 전신 흡수를 줄이기 위해, 환자는 이 약을 점안할 때와 점안 후 1분 동안 눈 안쪽의 눈물주머니를 눌러주어야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200603944/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

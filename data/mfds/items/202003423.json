@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003423",
- "history_fetched_at": "2026-09-08T08:58:45Z",
  "revisions": [
   {
    "revision_id": "202003423-f0f5247b",
    "content_sha256": "f0f5247bfc3da3fb01293f006735c67e6abd63fff1068932cb0933830db6ac7f",
    "ee_text": "1. 위궤양, 십이지장 궤양 2. 급성위염 및 만성위염의 위점막병변의 개선 3. Helicobacter pylori에 감염된 소화성 궤양 환자에 대한 항생제 병용요법 4. 마취전 투약 5. 역류성 식도염 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003423/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:45Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-05-12"
+   "last_observed_at": "2026-12-13T05:26:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003423-dad8001a",
+   "content_sha256": "dad8001a265e88916aefdd9c5e671ed64e468687bf5a7cf571edfa58a19e7fee",
+   "text": "1. 위궤양의 단기치료: 통상 라푸티딘으로 1회 10mg을 1일 2회 오전 및 취침전에 경구 투여한다. 최대 8주간 투여한 임상시험 결과 대부분 8주 이내에 치유되나 간혹 환자에 따라 치유기간이 달라질 수 있다. 2. 십이지장궤양의 단기치료: 통상 라푸티딘으로 1회 10mg을 1일 2회 오전 및 취침전에 경구 투여한다. 최대 6주간 투여한 임상시험 결과 대부분 6주 이내에 치유되나 간혹 환자에 따라 치유기간이 달라질 수 있다. 3. 급성위염 및 만성위염의 위점막 병변의 개선: 통상 라푸티딘으로 1일 1회 10mg을 취침전 경구 투여한다. 최대 2주간 투여한 임상시험 결과 대부분 2주 이내에 치유되나 간혹 환자에 따라 치유기간이 달라질 수 있다. 4. Helicobacter pylori에 감염된 소화성 궤양 환자에 대한 항생제 병용요법: 라푸티딘 20mg, 클래리스로마이신 500mg, 아목시실린 1000mg을 1일2회 7일간 또는 14일간 투여한다. 5. 마취전투약: 통상 라푸티딘으로서 1회 10mg을 2회(수술전날 취침전, 수술당일 마취투여 2시간전) 경구투여한다. 6. 역류성 식도염 치료: 라푸티딘으로서 1회 10mg을 2회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003423/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:56Z",
+   "last_observed_at": "2026-12-13T05:26:56Z"
   }
  ]
 }

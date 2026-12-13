@@ -10,19 +10,28 @@
  "main_item_ingr": "[M020020]니스타틴|[M200243]니푸라텔",
  "main_item_ingr_eng": "Nifuratel/Nystatin",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "G01AA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600111",
- "history_fetched_at": "2026-09-08T09:04:39Z",
  "revisions": [
   {
    "revision_id": "202600111-c96d2118",
    "content_sha256": "c96d21188e7fb481970918695d3f140e6b040c0d7e6a561100db73dea18e2e20",
    "ee_text": "○ 유효균종 칸디다균, 트리코모나스, 세균 ○ 적응증 외음부 질염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600111/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:39Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-01-13"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600111-45f74181",
+   "content_sha256": "45f74181c219b58eabba6afb5dc24238a0bcea19537e7403d09e5eecad1fa5d6",
+   "text": "성인 1회 1캡슐, 1일 1회 질내에 깊숙이 삽입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600111/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

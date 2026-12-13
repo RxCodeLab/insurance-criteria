@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501080",
- "history_fetched_at": "2026-09-08T08:48:34Z",
  "revisions": [
   {
    "revision_id": "201501080-7bb6a880",
    "content_sha256": "7bb6a880294f533157cd0c30d6be4279dec0ea54c206ff8cb0897a3fe1ab2aa4",
    "ee_text": "1) 위궤양 2) 다음 질환의 위점막 병변(미란, 출혈, 발적, 부종)의 개선 : 급성 위염, 만성 위염의 급성악화기",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501080/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:34Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501080-0ef77f85",
+   "content_sha256": "0ef77f857c66208f00d9c5f2986f7becc068b4e146e4191398c5585a52ad4fc8",
+   "text": "성인 : 1회 2정(에카베트나트륨수화물로서 1 g)을 1일 2회(아침 식사후, 취침전) 경구 투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501080/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

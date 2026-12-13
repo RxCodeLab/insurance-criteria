@@ -12,17 +12,26 @@
  "edi_code": "644100211",
  "atc_code": "D07AC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199902754",
- "history_fetched_at": "2026-09-08T08:32:56Z",
  "revisions": [
   {
    "revision_id": "199902754-da87a97e",
    "content_sha256": "da87a97efc1036882cb3b2059e5ede8bb0264d66d74f08f8549073ff3a037ef6",
    "ee_text": "다음의 코르티코이드 반응성 피부질환 : 접촉피부염, 화폐상피부염, 만성단순태선(신경피부염), 원형홍반성루푸스, 아토피피부염, 지루피부염, 건선, 벌레물린데, 한포진, 양진, 간찰진",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902754/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:56Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902754-c1bac2ae",
+   "content_sha256": "c1bac2ae2c57c114435251d5ec4fa395345f0af753b7aa41a75c599106a122d8",
+   "text": "1일 1-3회 적당량을 환부에 바른다. 증상이 완화되면 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902754/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

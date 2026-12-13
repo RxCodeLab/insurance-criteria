@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:09:21Z",
    "last_observed_at": "2026-08-27T13:09:21Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302331-576232be",
+   "content_sha256": "576232be946e41d2b153839b9418cb8308f90c96f9f227966416d39ada6db931",
+   "text": "1. 권장 용량 이 약의 권장 용량은 음식물 섭취와 상관없이 이 약 6 mg을 1일 1회 경구 투여하는 것이다. 2. 신장애 환자 경증, 중등도 또는 중증의 신장애 환자 또는 투석 중인 말기 신장 질환 환자에서 용량 조절은 필요하지 않다. [12. 전문가를 위한 정보, 2) 약동학적 정보, (5) 특수 집단 참조] 3. 간장애 환자 경증(Child Pugh A) 또는 중등도(Child Pugh B) 간장애 환자에서 용량 조절은 필요하지 않다. 이 약은 중증 간장애 환자(Child Pugh C)에게 사용하는 것은 권장되지 않는다. [12. 전문가를 위한 정보, 2) 약동학적 정보, (5) 특수 집단 참조]",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302331/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:30Z",
+   "last_observed_at": "2026-12-13T05:27:30Z"
+  }
  ]
 }

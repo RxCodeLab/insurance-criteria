@@ -10,19 +10,28 @@
  "main_item_ingr": "[M286852]이오딕사놀",
  "main_item_ingr_eng": "Iodixanol",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "V08AB09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603198",
- "history_fetched_at": "2026-11-07T18:54:52Z",
  "revisions": [
   {
    "revision_id": "202603198-5e1cae4f",
    "content_sha256": "5e1cae4f9712e38128dcd74496250806236d9fcc46e9fd95b23c77c6171a5b2c",
    "ee_text": "1. 성인에 있어서 다음의 조영술에 X선 조영제로 투여한다. 심혈관조영, 뇌혈관조영(종래의 조영술), 말초동맥조영(종래의 조영술), 복부혈관조영(동맥 DSA), 정맥요로조영(IVP), 정맥조영, CT 조영증강, 척수조영(요추, 흉추, 경추), 관절조영, 자궁난관조영, 소화관조영 2. 소아에 있어서 다음의 조영술에 X선 조영제로 투여한다. 심혈관조영, 정맥요로조영, CT 조영증강, 소화관조영",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603198/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:54:52Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-20"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603198-0f1298e2",
+   "content_sha256": "0f1298e24a69ca23a5f4109c6d73d597676b29d1b0f8525dee3b021c780f7471",
+   "text": "용량은 검사 형태, 환자 연령, 체중, 심박출량, 전반적인 환자상태 및 이용할 기법 등에 따라 정한다. 대개 다른 요오드계 X선 조영제와 비슷한 요오드 농도를 사용하지만, 어떤 경우는 다소 낮은 요오드 농도로도 적절한 진단 정보를 얻을 수 있었다. 다른 조영제와 마찬가지로 투여 전후에 수분 보급을 충분히 해야 한다. 이 약은 동맥, 정맥, 척수강, 체강내로 투여할 수 있다. ◆ 체중 70 kg의 성인과 소아에 대한 평균 추천용량은 다음과 같다. 아래의 동맥 투여용량은 1회 주사용량이며 반복투여도 가능하다. 적응증 농도 용량 1. 동맥투여 1) 동맥조영 선택적 뇌동맥조영 270/320 mgI/mL(1) 5-10 mL/inj 대동맥조영 270/320 mgI/mL 40-60 mL/inj 말초동맥조영 270/320 mgI/mL 30-60 mL/inj 선택적 장기동맥 DSA 270 mgI/mL 10-40 mL/inj 2) 심장혈관조영 · 성인 좌심실 및 대동맥근조영 320 mgI/mL 30-60 mL/inj 선택적 관상동맥조영 320 mgI/mL 4-8 mL/inj · 소아 270/320 mgI/mL 나이, 체중, 질병에 따라 용량 결정(최대 추천용량은 10mL/kg) 2. 정맥투여 1) 정맥요로조영 · 성인 270/320 mgI/mL 40-80 mL/inj(2) · 소아 소아 < 7kg 270/320 mgI/mL 2-4 mL/inj 소아 > 7kg 270/320 mgI/mL 2-3 mL/inj 나이, 체중, 질병에 따라 용량결정(최대 50mL) 2) 정맥조영 270 mgl/mL 50-150 mL/leg 3) CT 조영증강 · 성인 두부 270/320 mgI/mL 50-150 mL/inj 체부 270/320 mgI/mL 75-150 mL/inj · 소아 두부, 체부 270/320 mgI/mL 2-3 mL/kg에서 50mL까지(드물게 150mL까지 투여) 3. 척수조영 1) 요추 및 흉추조영 270 mgI/mL 10-12 mL(3) (요추주입) 또는 320 mgI/mL 10 mL(3) 2) 경추조영 270 mgI/mL 10-12 m(3)L (경추 또는 요추주입) 또는 320 mgI/mL 10 mL(3) 4. 체강조영 최적의 영상이 가능하도록 개별적으로 용량 조절 1) 관절조영 270 mgI/mL 1-15 mL 2) 자궁난관조영 270 mgI/mL 5-10mL 경우에 따라(예: 질안으로 역류된 경우) 추천용량을 수 배 초과 할 수 있다.(최대 40mL까지 투여) 3) 소화관조영 (1) 경구투여 · 성인 Follow through 320 mgI/mL 80-200 mL 식도 320 mgI/mL 10-200 mL 위장 320 mgI/mL 20-200 mL · 소아 270/320 mgI/mL 5mL/kg(10-240 mL까지 투여) (2) 직장내 투여 · 소아 270/320 mgI/mL 30-400 mL (1) 2가지 농도를 모두 투여할 수 있으나 270 mgI/mL가 더 추천된다. (2) 고용량 요로조영에서는 더 높은 용량을 투여할 수도 있다. (3) 이상반응을 최소화하기 위해 요오드로서 총 용량이 3.2 g을 초과하지 않도록 한다. ◆고령자 : 성인과 같다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603198/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

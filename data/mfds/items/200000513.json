@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V03AB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000513",
- "history_fetched_at": "2026-09-08T08:33:32Z",
  "revisions": [
   {
    "revision_id": "200000513-963e68d6",
    "content_sha256": "963e68d6d0caae5f70bd605a46c55aef68bd4e2e7e6ee2f546aa413878421357",
    "ee_text": "- 시안 및 시안화합물에 의한 중독 - 시스플라틴 유발 신독성 예방",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000513/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:32Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200000513-98e2321c",
+   "content_sha256": "98e2321c78b3e905d13cda51b03604a6e522d2aab21e3e8d37752d25f2040574",
+   "text": "○ 성인 - 시안 및 시안화합물에 의한 중독 : 티오황산나트륨수화물로서 12.5 g (25 % 용액 50 mL)을 분당 0.625 ∼ 1.25 g의 속도로 최소한 10분 이상 정맥내 투여한다. - 니트로푸루시드나트륨 유발 시아나이드 중독 : 니트로푸루시드나트륨 주입속도의 5 ∼ 10배의 속도로 병용정맥투여한다. - 시스플라틴 유발 신독성 예방 : 표준용량이 설정되어 있지는 않으나 초회투여량으로 체표면적 m2당 티오황산나트륨 4 g을 시스플라틴 투여 바로전에 정맥주사하고 그 후에 시스플라틴 초기투여와 동시에 체표면적 m2당 12 g을 정맥내로 주입하기 시작해서 6시간에 걸쳐 투여한다. ○ 소아 - 시안 및 시안화합물에 의한 중독 : 체중 kg당 412.5 mg 또는 체표면적 m2당 7 g을 분당 0.625 ∼ 1.25 g의 속도로 정맥투여한다. - 소아에 대한 제한량 : 12.5 g ○ 시아나이드 중독이 심할 경우 특별한 해독제 조합으로 생존율이 증가할 수 있다. 성인은 아질산나트륨 300 mg(3 % 용액 10 mL), 소아는 체표면적당 180 ∼ 240 mg(6 ∼ 8 mL) 또는 체중 kg당 약 6 mg(0.2 mL)을 분당 75 ∼ 150 mg(2.5 ∼ 5 mL)/min의 속도로 주입한다. 소아용량은 300 mg(10 mL)을 초과하지 않는다. 아질산나트륨 주입 후, 즉시 티오황산나트륨을 투여한다. 투여 후 2시간이 지나도 중독증상이 나타나는 경우에는 아질산나트륨과 이 약을 초기용량의 절반으로 반복투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000513/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

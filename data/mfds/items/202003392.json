@@ -7,22 +7,31 @@
  "permit_date": "20200511",
  "cancel_date": "20240329",
  "status": "취하",
- "main_item_ingr": "[M250452]독시라민숙신산염|[M204304]피리독신염산염",
+ "main_item_ingr": "[M204304]피리독신염산염|[M250452]독시라민숙신산염",
  "main_item_ingr_eng": "Doxylamine Succinate/Pyridoxine Hydrochloride",
  "edi_code": "",
  "atc_code": "R06AA59",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003392",
- "history_fetched_at": "2026-09-06T21:46:35Z",
  "revisions": [
   {
    "revision_id": "202003392-e5b97458",
    "content_sha256": "e5b974580bf658969afec19fc63e8b03ae4e126303a5a2d0872db7cc935111b1",
    "ee_text": "보존적 요법에 반응하지 않는 임부의 구역 및 구토 조절",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003392/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:46:35Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-05-11"
+   "last_observed_at": "2026-12-13T05:26:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003392-f4b25800",
+   "content_sha256": "f4b258002a59be84cbc6559cd5bec7cde3a18008c3fa077c318a996629587091",
+   "text": "이 약은 물과 함께 공복에 복용한다. 이 약은 통째로 삼켜야 한다. 이 약은 부수거나, 자르거나 또는 씹어서는 안된다. 성인 : 초회용량으로 1일 1회 2정을 취침 전에 복용한다 (첫째날). 다음날 증상이 적절하게 조절되는 경우 1일 1회 2정을 취침전에 계속 복용한다. 그러나 둘째 날 오후까지 증상이 지속되는 경우 둘째 날 취침 전에 2정을 복용하고, 셋째 날 3정을 복용한다(아침에 1정, 취침 전에 2정). 증상이 적절하게 조절되는 경우 1일 3정을 계속 복용한다. 증상이 적절하게 조절되지 않는 경우 넷째 날 1일 4정을 복용한다(아침에 1정, 오후 중반에 1정, 취침 전에 2정). 1일 최대권장용량은 4정이다(아침에 1정, 오후 중반에 1정, 취침 전에 2정). 의사의 지시에 따라 복용한다. 임신이 진행됨에 따라 이 약의 지속적인 필요성에 대하여 평가되어야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003392/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:56Z",
+   "last_observed_at": "2026-12-13T05:26:56Z"
   }
  ]
 }

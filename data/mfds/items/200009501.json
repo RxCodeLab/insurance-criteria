@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200009501",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200009501-0af612aa",
    "content_sha256": "0af612aab9a245135fd5aa14c9b9344043c0c127e6dced8a5d0c155e7fd59abd",
    "ee_text": "1. 식욕부진, 자양 강장, 허약체질, 만성 알코올 중독시 2. 육체피로, 병중·병후, 발열성 소모성 질환, 임신·수유기 등의 영양 보급",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009501/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200009501-c8adf629",
+   "content_sha256": "c8adf629c8ef5053ea324a6955426fc5a7a006ed3eb5deb5b21a76fdac47dd13",
+   "text": "1회 1-2캅셀, 1일 2-3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009501/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

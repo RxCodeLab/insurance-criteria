@@ -12,17 +12,26 @@
  "edi_code": "670303250",
  "atc_code": "A07EA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201006784",
- "history_fetched_at": "2026-09-08T08:44:17Z",
  "revisions": [
   {
    "revision_id": "201006784-1b3537b9",
    "content_sha256": "1b3537b9a3c0fb8ff3c88e9ba19afe2b45c1b488c7e7b808dfccb7da6dbe5008",
    "ee_text": "경증 또는 중등증의 활동성 궤양성대장염의 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201006784/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:17Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201006784-5ec2896c",
+   "content_sha256": "5ec2896c6243e00e0ecb7711662950401f88ade6eeb854270c2b6788d88b35e8",
+   "text": "성인 : 1일 1회 1정을 아침에 복용한다. 이 약은 부수거나 씹지 않고 소량의 물과 함께 삼킨다. 4주 이상의 투여는 추천되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201006784/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

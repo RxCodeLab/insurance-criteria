@@ -7,22 +7,31 @@
  "permit_date": "20041217",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051324]젖산마그네슘|[M240075]염산피리독신",
+ "main_item_ingr": "[M240075]염산피리독신|[M051324]젖산마그네슘",
  "main_item_ingr_eng": "Magnesium Lactate/Pyridoxine Hydrochloride",
  "edi_code": "",
  "atc_code": "A12CC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403927",
- "history_fetched_at": "2026-09-08T08:38:27Z",
  "revisions": [
   {
    "revision_id": "200403927-2a3e7d94",
    "content_sha256": "2a3e7d946919beb116bdabeee2357752469785031e278c9411919eb4f3ee5c6c",
    "ee_text": "○ 마그네슘 결핍으로 인한 근육 경련 ○ 불안에 의한 경련 증상",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403927/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:27Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403927-c6ff3ee1",
+   "content_sha256": "c6ff3ee12695fcc69c510413c921eba11f16eb37c08d2e0c5f71f13afc2fb316",
+   "text": "○ 마그네슘결핍 : 1회 2정, 1일 3회 ○ 불안에 의한 경련증상 : 1회 2정, 1일 2회, 식사 중 다량의 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403927/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

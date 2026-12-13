@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:07Z",
    "last_observed_at": "2026-08-28T13:24:07Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500623-abfa6d29",
+   "content_sha256": "abfa6d29b5e721e9e6eaf8806c5c511fc86762f04193ac068ef2c68dd3f9d052",
+   "text": "경구복용이 어려울 경우 ○ 성인 : 피리독신염산염으로서 1일 10～100 mg을 1～2회 분할하여 근육, 피하 또는 정맥주사 한다. - 비타민 B6 의존증인 경우에는 고용량을 투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500623/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
  ]
 }

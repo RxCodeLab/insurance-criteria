@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202200138",
- "history_fetched_at": "2026-08-28T13:25:27Z",
  "revisions": [
   {
    "revision_id": "202200138-1f1c22fa",
    "content_sha256": "1f1c22faabc0ad6792c48548eb7e56d76103b55ebfd5835669293de99742793f",
    "ee_text": "다음 증상의 진통ㆍ소염 : 삠, 타박상, 근육통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200138/EE",
    "first_observed_at": "2026-08-28T13:25:27Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-01-07",
+   "last_observed_at": "2026-12-13T05:27:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202200138-56aafcbb",
+   "content_sha256": "56aafcbb7ef93f9152b41c93d32dd3973f8661c0d45fdd1e97a557eead74b7fe",
+   "text": "1일 3회, 1회 약 1~4 cm를 환부에 얇게 바르고 잘 스며들도록 가볍게 문지른다. 의사의 지시가 없는 경우 치료기간은 5일을 넘지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200138/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:16Z",
+   "last_observed_at": "2026-12-13T05:27:16Z"
   }
  ]
 }

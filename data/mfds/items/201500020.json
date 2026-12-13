@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:20Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500020-fbb89075",
+   "content_sha256": "fbb89075b1146ee2e76d37bf17aa95d79cf130841eeabdee8cb34f436cbfc0a7",
+   "text": "적용 전에 환부(질환부위)를 깨끗이 씻고, 완전히 건조시킨 후 1일 1회 적당량 뿌린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500020/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
  ]
 }

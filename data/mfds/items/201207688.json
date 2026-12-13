@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07CA52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201207688",
- "history_fetched_at": "2026-09-08T08:45:35Z",
  "revisions": [
   {
    "revision_id": "201207688-179994a4",
    "content_sha256": "179994a474bcb3f33d4f2031ec32bd7223c9d83dd521f636b35528d7077ef7fa",
    "ee_text": "메니에르 질환, 척추기저 부전에 의한 어지러움을 포함한 중추성/말초성 원인의 어지러움증 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201207688/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:35Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201207688-4d6b1731",
+   "content_sha256": "4d6b173143ca8818f1af3648f6617c7a12511a21d3083e50304e1d8e2836ba15",
+   "text": "1. 성인 및 12세 이상의 소아 ; 1일 3회, 1회 1정을 식후에 복용한다. 2. 치료 초기 또는 중증의 경우에는 하루 최대 5정까지 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201207688/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:45Z",
+   "last_observed_at": "2026-12-13T05:25:45Z"
   }
  ]
 }

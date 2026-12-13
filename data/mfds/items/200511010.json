@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511010",
- "history_fetched_at": "2026-09-08T08:39:35Z",
  "revisions": [
   {
    "revision_id": "200511010-b72b58d0",
    "content_sha256": "b72b58d031a77f758da6b457615474ff5c71278197eee8e88f558024c5ea830c",
    "ee_text": "효모균(pityrosporum)에 의한 비듬",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511010/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:35Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511010-15660ce6",
+   "content_sha256": "15660ce6adadfde51979a2bcf749fedab33f620e34cb1e346fbcf183fa2bdce7",
+   "text": "두피와 머리카락에 이 약을 균일하게 바르고, 일반 샴푸처럼 3 ∼ 5분간 적용한 후에 헹구어 낸다. 매주 2회씩, 2 ∼ 4주간 사용한다. 4주간 사용 후에도 효과가 없을 경우에는 의사, 약사와 상의한다. 코르티코스테로이드 외용제를 사용한 환자는 코르티코스테로이드 유도성 감작을 방지하기 위해 2주간 휴약한 후 이 약을 사용한다. 소아에 대한 안전성 및 유효성은 확립되어 있지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511010/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

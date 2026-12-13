@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401470",
- "history_fetched_at": "2026-09-06T21:47:49Z",
  "revisions": [
   {
    "revision_id": "202401470-029e0fa3",
    "content_sha256": "029e0fa30924ba8ffac89437fb9e33ba1d5c6b5edaadb889edd8aa6f7c84cc2d",
    "ee_text": "의치 자극이나 입안의 궤양으로 인한 통증 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401470/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:49Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-19"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401470-59fd98d8",
+   "content_sha256": "59fd98d8cd0b80d56f7b74d873709df9799bdbe373957cb613ced7b67808b7c5",
+   "text": "면봉이나 깨끗한 손으로 소량을 덜어 통증 부위에 바른다. 20분 이상 기다려도 통증이 계속되는 경우에는 추가로 이 약을 바를 수 있으며, 그 후에는 3시간 이상 간격을 두고 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401470/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201505097",
- "history_fetched_at": "2026-08-28T13:24:44Z",
  "revisions": [
   {
    "revision_id": "201505097-c4af558f",
    "content_sha256": "c4af558f9163c2d1ae7e67dadb31ec75b36341d836438c4e031c7667f4aa6fa2",
    "ee_text": "수술전 환자의 피부소독, 주사기 바늘, 카테타 삽입 전 환자의 피부소독",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505097/EE",
    "first_observed_at": "2026-08-28T13:24:44Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:03Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201505097-9278666a",
+   "content_sha256": "9278666a4b478e0ea011544a3f098cee9cd824b0ab30c594bb9f360d263fa4c4",
+   "text": "희석하지 않고 바로 사용한다. 1회용 제품의 경우, 수술부위의 면적에 따라 제품을 선택한다. ● 26mL 제제 : 넓은 수술부위(예 : 목부위부터 서혜부까지)의 준비 ● 3mL, 10.5mL 제제 : 작은 수술부위 어플리케이터는 일회 사용 후 처치 부위 도포에 사용하지 않은 남은 약액과 함께 폐기한다. [어플리케이터 사용방법] 어플리케이터에 잠금장치를 분리한다. 스폰지가 위로 향하게 한 상태에서 약액이 들어있는 폴리에틸렌 용기 부위를 위로 밀어올려 결합시킨다. 스펀지를 아래로 향하게 한 후 처치부위에 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505097/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

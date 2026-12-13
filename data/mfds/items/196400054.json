@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A03BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=196400054",
- "history_fetched_at": "2026-12-06T13:52:05Z",
  "revisions": [
   {
    "revision_id": "196400054-fd4c6907",
    "content_sha256": "fd4c69078c0dd51b6ad74cc7ff67c87c0eab82b0c7f4143c75a0ca19337c759b",
    "ee_text": "위장관의 경련성 동통, 담관·요관의 산통, 경련성 변비, 위ㆍ십이지장궤양에서의 분비 및 운동 항진, 방실전도장애, 미주신경성 서맥, 마취전투약, 유기인 살충제ㆍ부교감신경흥분제 중독",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196400054/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:15Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "fd4c69078c0dd51b6ad74cc7ff67c87c0eab82b0c7f4143c75a0ca19337c759b",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "196400054-a8eade14",
+   "content_sha256": "a8eade14258d7094fd8fcb8b24230161de35674f5a46ec761646901ea8b6363b",
+   "text": "○ 성인 1. 아트로핀황산염수화물으로서 1회 0.5㎎을 피하 또는 근육주사한다. 경우에 따라 정맥주사할 수 있다. 2. 유기인 살충제 중독 1) 경증 : 아트로핀황산염수화물으로서 0.5-1㎎을 피하주사한다. 2) 중등증 : 이 약으로서 1-2㎎을 피하 또는 근육주사하고 필요시 20-30분 간격으로 반복주사한다. 3) 중증 : 이 약으로서 2-4㎎을 정맥주사하고 증상에 따라 아트로핀의 포화 징후가 나타날 때까지 반복주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196400054/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

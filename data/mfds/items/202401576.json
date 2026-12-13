@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03CA57",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401576",
- "history_fetched_at": "2026-09-08T09:03:06Z",
  "revisions": [
   {
    "revision_id": "202401576-121bb369",
    "content_sha256": "121bb369da57570c5391f9d0c03555d42aa2bdef114800afc741749e0da504ab",
    "ee_text": "위축성질염, 외음위축증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401576/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:06Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-28"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401576-daac0e46",
+   "content_sha256": "daac0e46bcc80e85946ba390ba49d3532796e13245121347e5c0bfd2a23e31ae",
+   "text": "1. 용법 1) 일반적으로 단기간 동안 주기적으로 적용한다. 위축성질염, 외음위축증 치료에 증상을 조절할 수 있는 최소용량을 투여해야 하며 가능한 한 신속하게 투여를 중지한다. 2) 주기적으로 투여한다(예: 3주 투약, 1주 휴약). 3) 3 - 6개월 간격으로 투여를 중지하거나 감량을 시도한다. 4) 월경이 있는 환자는 월경 제 5일부터 사용하고, 폐경 이후에는 임의적으로 시작한다. 2. 용량 증상의 정도에 따라 1일 0.5 - 2g을 질내 국소적용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401576/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

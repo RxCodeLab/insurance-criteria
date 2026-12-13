@@ -12,17 +12,15 @@
  "edi_code": "650203651,650203654,650203656",
  "atc_code": "R05CA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201101306",
- "history_fetched_at": "2026-09-08T08:44:31Z",
  "revisions": [
   {
    "revision_id": "201101306-582529a7",
    "content_sha256": "582529a78e912dc0d78c0026889be4e5ac434f1b4330d75f8e24286e2c686c57",
    "ee_text": "1. 다음 질병으로 인한 기침, 가래 : 급성 상기도 감염, 만성 염증성 기관지염 2. 급성 기관지염",
-   "ee_doc_id": "72",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101306/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:31Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2021-04-29"
+   "last_observed_at": "2026-12-13T05:25:41Z"
   },
   {
    "revision_id": "201101306-a4776d39",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:44:31Z",
    "last_observed_at": "2026-09-08T08:44:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101306-f760adb9",
+   "content_sha256": "f760adb932a4778930f9c9cd9a448a09a034419dd02a55a25ec6d619ea25f7c0",
+   "text": "1. 다음 질병으로 인한 기침, 가래: 급성 상기도 감염, 만성 염증성 기관지염 - 연령에 따라 아래의 용량으로 1일 3회 경구투여 만 2 – 6세 : 1회 5ml 만 7 – 14세 : 1회 10ml 만 15세 이상 : 1회 15ml 2. 급성 기관지염 - 만 19세 이상 성인: 1회 15 mL, 1일 3회 경구투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101306/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

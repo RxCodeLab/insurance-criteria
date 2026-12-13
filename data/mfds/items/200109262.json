@@ -12,17 +12,26 @@
  "edi_code": "658300050",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200109262",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200109262-2dac3e5c",
    "content_sha256": "2dac3e5c85fb430849650c4280f9a8b0aba6e2574ca834389b443784fac3dfec",
    "ee_text": "다음과 같은 구강점막의 국소마취 -침윤마취 -치관 및 가공의치의 절단 및 설치 -잇몸근처 및 잇몸하 스켈링",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109262/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200109262-8f2690d2",
+   "content_sha256": "8f2690d286090f6e03055c50769c3318ec34a8ee1eb711c8b4e58c272086eb10",
+   "text": "이 약은 치과의사 등 전문가에 의해 투여되어야 한다. 이 약은 건조시킨 점막에 적용해야 하며, 겔은 면봉을 사용하여 도포한다. 효과적인 마취를 유도하는 최소 용량을 사용해야 한다. 필요한 용량은 개별 환자에 따라 결정되어야 한다. 성인 권장 용량은 겔 0.10에서 0.20g(약 1㎠에서 2㎠ 면적)으로 리도카인 5mg에서 10㎎에 해당한다. 하루 최대 투여량은 5% 겔 기준으로 4g를 초과해서는 안 되며, 이는 리도카인 200㎎에 해당한다. 소아(4세 이상) 권장 용량은 겔 0.10에서 0.20g(약 1㎠에서 2㎠ 면적)으로 리도카인 5mg에서 10㎎에 해당한다. 소아에 대한 하루 최대 투여량은 리도카인 기준 체중(kg)당 4㎎을 초과해서는 안 된다. 고령자 또는 간장애 환자 간 기능이 저하된 경우, 마취 주사 전에 적용 시 최소 유효 마취 용량을 사용해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109262/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

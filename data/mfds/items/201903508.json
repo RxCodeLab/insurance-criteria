@@ -12,17 +12,26 @@
  "edi_code": "693202100",
  "atc_code": "B01AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903508",
- "history_fetched_at": "2026-09-08T08:55:26Z",
  "revisions": [
   {
    "revision_id": "201903508-381085c5",
    "content_sha256": "381085c5783491fe07ccd49d5825461d69393c0a6d6997f581036b4d93b0492f",
    "ee_text": "만성 동맥폐색증(버거씨병, 폐색성동맥경화증, 당뇨병성말초혈관병증 등)에 의한 궤양, 통증 및 냉감 등의 허혈성 증상 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903508/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:26Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-05-28"
+   "last_observed_at": "2026-12-13T05:26:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903508-b3a630e4",
+   "content_sha256": "b3a630e44e94772bbafcf6aa2843f0ad0092b47355a73b2085a5665a29033f11",
+   "text": "성인: 사르포그렐레이트염산염 서방정 300mg을 1일 1회 식후 경구 투여한다. 이 약은 씹거나 부수지 말고 그대로 복용하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903508/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:38Z",
+   "last_observed_at": "2026-12-13T05:26:38Z"
   }
  ]
 }

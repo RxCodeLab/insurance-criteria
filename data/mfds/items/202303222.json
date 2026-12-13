@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303222",
- "history_fetched_at": "2026-09-08T09:02:32Z",
  "revisions": [
   {
    "revision_id": "202303222-8ff00411",
    "content_sha256": "8ff00411e105f07b7dfcee63f3cbc142be0532eb0e36e59eb1e7bae65cec8d1c",
    "ee_text": "변비",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303222/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:32Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-11-27"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303222-fd516a4c",
+   "content_sha256": "fd516a4cfa6b21611d84957dccc112ce4027b4aaf38ba7fc88e3b2dadae52b49",
+   "text": "보통 성인 1회 (2그램)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303222/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

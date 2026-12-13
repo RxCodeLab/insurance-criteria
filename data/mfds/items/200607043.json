@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J05AP01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200607043",
- "history_fetched_at": "2026-09-08T08:40:29Z",
  "revisions": [
   {
    "revision_id": "200607043-6755c43c",
    "content_sha256": "6755c43cdf98a0dd265ae40ab3a1815bcf0605d495cdf32e259f7af6a0ead1b1",
    "ee_text": "만성 C형 간염에서 인터페론 알파-2b 또는 페그인터페론 알파-2a,-2b 주사와 병용투여",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607043/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:29Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200607043-7a15e331",
+   "content_sha256": "7a15e3312ff735738580eb8f6c1637256b0ba2f59ae6d70f4b9226ad4b789ef5",
+   "text": "1. 성인 : 1일 2회, 체중에 따라 용량을 조절하여 경구투여 한다. 1) 65 kg 미만 : 하루 800 mg(아침 400 mg, 저녁 400 mg) 2) 65∼85 kg : 하루 1000 mg(아침 400 mg, 저녁 600 mg) 3) 85 kg 초과 : 하루 1200 mg(아침 600 mg, 저녁 600 mg) 2. 혈색소수치가 10 g/dL 미만인 환자는 1일 600 mg으로 감량하고, 8.5 g/dL 미만인 환자는 치료를 중단한다. 3. 안정형 심혈관질환 병력이 있는 환자에서 치료기간 중 어떤 때라도 4주 이내에 혈색소수치가 2 g/dL 이상 감소하는 경우 1일 600 mg으로 감량하고, 감량복용 4주 이후에도 12 g/dL 미만이면 치료를 중단한다. 4. 크레아티닌 청소율이 분당 50 mL 미만인 환자는 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607043/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

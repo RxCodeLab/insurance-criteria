@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=196400089",
- "history_fetched_at": "2026-12-06T13:52:05Z",
  "revisions": [
   {
    "revision_id": "196400089-5c988f87",
    "content_sha256": "5c988f878a90ba2cd8594143f1c258e36afdc3787bbedc6931c7027eb76d1842",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196400089/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5c988f878a90ba2cd8594143f1c258e36afdc3787bbedc6931c7027eb76d1842",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "196400089-996abb6d",
+   "content_sha256": "996abb6dc64740edc2d3209b005153b379053016c8c29354a7c519911112c3c7",
+   "text": "대환 : 1회 1 ∼ 2환을 1일 3회 식후에 소량의 물과 함께 복용한다. 소환 : 1회 8 ∼ 16환을 1일 3회 식후에 소량의 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196400089/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

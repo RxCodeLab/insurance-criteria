@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:39:18Z",
    "last_observed_at": "2026-09-08T08:39:18Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502213-865800d1",
+   "content_sha256": "865800d1bca6f3e510e5cde796758f4cbd9815034ead09832b807977daa3ecbd",
+   "text": "* 180 mg ○ 성인 및 12세 이상 청소년 : 펙소페나딘염산염으로서 1일 1회 180 mg을 식사전 물과 함께 경구 투여한다. ○ 신부전 환자는 시작용량으로서 1일 1회 60 mg을 식사전 물과 함께 경구 투여한다. ○ 12세 미만 어린이 환자 : 이 약에 대한 안전성 및 유효성이 확보되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502213/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
  ]
 }

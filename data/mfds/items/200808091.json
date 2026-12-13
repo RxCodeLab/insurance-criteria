@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:16Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200808091-228e85ff",
+   "content_sha256": "228e85ff644f8fd511efed081d7a4f57128b16a79c665cd030ccd7b63d2c50db",
+   "text": "성인 및 고령자의 권장용량은 1일 1회 25mg 1정으로 식후에 복용하는 것이 좋다. 종양의 진행이 분명하게 나타날 때까지 투여를 계속한다. 신장애 또는 간장애 환자에서의 장기 투여에 대한 임상연구는 없으나, 최대200mg 임상시험에서 투여한 결과 중등도의 치명적이지 않은 이상반응이 보고된 것으로 보아 용량을 조절하지 않으나, 신중히 투여한다. 2-3년간의 타목시펜을 투여받았던 폐경기 이후의 조기 유방암 환자는 암 재발 시까지 또는 반대쪽 유방에 암이 발생할 때까지 투여하며, 타목시펜 투여기간을 포함하여 총 5년간 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200808091/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:35Z",
+   "last_observed_at": "2026-12-13T05:25:35Z"
+  }
  ]
 }

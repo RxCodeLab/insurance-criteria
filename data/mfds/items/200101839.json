@@ -12,17 +12,26 @@
  "edi_code": "642104061",
  "atc_code": "A06AD12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101839",
- "history_fetched_at": "2026-09-08T08:35:18Z",
  "revisions": [
   {
    "revision_id": "200101839-80920594",
    "content_sha256": "809205943d481411124ee60dbc3700a69f6ed76d53bf51759cfed3aba48a3fa0",
    "ee_text": "급성 및 만성 문맥계 뇌병증(간성혼수)",
-   "ee_doc_id": "25",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101839/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:18Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200101839-2d2a760d",
+   "content_sha256": "2d2a760d32543cfac71aaebd287bdd935bac4baa03fa11eddb629902a0cec24e",
+   "text": "이 약은 온음료 또는 냉음료, 시리얼, 그리고 푸딩 등과 함께 섞을 수 있다. 환자의 반응이 개인별로 각양각색이므로, 문맥계 전신 뇌병증 환자에는 1일 2회 장운동에 필요한 양으로 용량조절을 필요로 한다. 묽은 변이나 설사 증상이 나타날 경우에 감량 또는 투여를 중지한다. 성인 : 용량은 환자의 증세와 환자반응에 따라 조정되어야 한다. 초기권고량은 체중 kg당 0.75 ∼ 1.05 mL(0.5 ∼ 0.7 g)을 식사와 함께 세 번에 나누어 경구투여한다. 그리고 용량은 매일 2회의 부드러운 장운동을 일으킬 수 있도록 조정되어야 한다. 필요할 경우 비위(鼻胃)튜브를 이용한 투여용 40 % 용액을 얻기 위해, 급성 문맥계 전신 뇌병증 환자에서 다음과 같이 조제한다. 이 약 300 mL(200 g)에 뜨거운 증류수 200 mL를 첨가하고, 계속해서 젓는다. 용해되었을 때, 차가운 증류수를 부어 최종적으로 500 mL의 용액을 준비한다. 이 용액은 1일 체중당 1 ∼ 2 mL의 용량(0.6 ∼ 1.2 mL/kg(0.4 ∼ 0.8 g/kg)에 해당됨)으로 비위튜브로 공급할 수 있다. 사용되지 않은 용액은 정상적인 방식으로 폐기하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101839/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

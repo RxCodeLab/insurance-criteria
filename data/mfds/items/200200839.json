@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200839",
- "history_fetched_at": "2026-09-08T08:36:06Z",
  "revisions": [
   {
    "revision_id": "200200839-5b759cd3",
    "content_sha256": "5b759cd3fde721a1b499aec942dea4d400455ca01552e528b394abfd3c8498dc",
    "ee_text": "다음과 같은 경우에 사용합니다. 육체피로, 임신 수유기, 병중ㆍ병후의 체력저하시, 발육기, 노년기",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200839/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:06Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200839-d466fd9c",
+   "content_sha256": "d466fd9cac9f56f273e3edddeff29bb177a0bceb662d933fd19b1ad7b36d9c90",
+   "text": "성인 : 1회 1캅셀, 1일 1회 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200839/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197200167",
- "history_fetched_at": "2026-12-06T13:55:25Z",
  "revisions": [
   {
    "revision_id": "197200167-b4ab7c7a",
    "content_sha256": "b4ab7c7a22be0c59414a52ade62756b82d3a9f47e94de3b94375b3be649ded84",
    "ee_text": "진통·소염 : 염좌, 타박, 근육통, 관절통, 골절통, 요통, 견통, 신경통, 류마티통",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197200167/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "b4ab7c7a22be0c59414a52ade62756b82d3a9f47e94de3b94375b3be649ded84",
-  "17"
+ "usage_revisions": [
+  {
+   "revision_id": "197200167-3114379b",
+   "content_sha256": "3114379b75597017381b1d8d73c87763bd344cd801e18cd35b42978aca2d20a0",
+   "text": "1일 1-2회 환부에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197200167/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

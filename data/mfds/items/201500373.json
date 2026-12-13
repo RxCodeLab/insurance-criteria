@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500373",
- "history_fetched_at": "2026-09-08T08:48:22Z",
  "revisions": [
   {
    "revision_id": "201500373-0562ef4c",
    "content_sha256": "0562ef4cb207730189d5198eac864eeaf07680fd329d39d5851ca2b32a598bab",
    "ee_text": "여드름 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500373/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:22Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500373-86670923",
+   "content_sha256": "866709235dfdfa5ffbc7dd656e8dd2a1b991e35c350694a6ac4617032a798ad9",
+   "text": "1일 수회, 비누 등으로 세안 후 적당량을 환부에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500373/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

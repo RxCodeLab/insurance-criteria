@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "R03CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=195800018",
- "history_fetched_at": "2026-12-06T13:50:55Z",
  "revisions": [
   {
    "revision_id": "195800018-ad07044c",
    "content_sha256": "ad07044ca154cc50cc608bf8ffa46958ceea9893cd9305710a7c6bea78ef0af6",
    "ee_text": "1. 다음 질환에서의 기침 : 기관지천식, 감기, 급ㆍ만성기관지염, 상기도염 2. 비점막의 충혈·종창",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195800018/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   },
   {
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-12-06T13:50:55Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ad07044ca154cc50cc608bf8ffa46958ceea9893cd9305710a7c6bea78ef0af6",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "195800018-cea45a93",
+   "content_sha256": "cea45a93d591501aabc42015220aae0eb1f7183519d71aea4f1022f9ad26fefb",
+   "text": "성인 : 에페드린염산염으로서 1회 25 ～ 40 mg 1일 1 ～ 2회 피하주사한다. 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195800018/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

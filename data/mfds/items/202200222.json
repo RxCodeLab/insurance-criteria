@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202200222",
- "history_fetched_at": "2026-09-08T09:00:58Z",
  "revisions": [
   {
    "revision_id": "202200222-24d3d70c",
    "content_sha256": "24d3d70c659c03602619cc99e7858dcb0c147571924d7150c5e41afa150f9c40",
    "ee_text": "1. 주 효능효과 1) 다음 질환에 의한 염증의 완화 : 인두염, 구내염 2) 구강 내 살균소독, 발치창 및 구강창상의 감염예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200222/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:58Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-01-12"
+   "last_observed_at": "2026-12-13T05:27:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202200222-b647109b",
+   "content_sha256": "b647109bcb041ea9ec8aff409b1eefafca49c8effa8e1ed6b2e0562ba9110d8f",
+   "text": "1일 수회 원액을 15~30배로 희석하여 적당량으로 양치질한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200222/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:16Z",
+   "last_observed_at": "2026-12-13T05:27:16Z"
   }
  ]
 }

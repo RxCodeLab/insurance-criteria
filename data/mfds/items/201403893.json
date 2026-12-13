@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403893",
- "history_fetched_at": "2026-09-08T08:47:32Z",
  "revisions": [
   {
    "revision_id": "201403893-d20f69ce",
    "content_sha256": "d20f69ceb74682a61d14db868b52f72135de9d231f3b45695f1d265c7eea94a4",
    "ee_text": "궤양, 화상, 베인 상처, 찰과상(긁힌 상처) 및 기타 가벼운 상처의 살균소독",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403893/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:32Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403893-2d7ca90b",
+   "content_sha256": "2d7ca90ba803f740ffb61a6af3c766dc4f287af7260c2974bab99f99512ac456",
+   "text": "외용으로만 사용한다. 국소용으로만 사용한다. 사용 전 잘 흔든다. 치료부위에서 15-26cm 정도 떨어진 거리에서 하루에 수 회(매 3-4시간 마다) 분사한다. 분사 시 얇은 가루막이 형성되며, 필요한 경우 붕대로 덮는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403893/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:55Z",
+   "last_observed_at": "2026-12-13T05:25:55Z"
   }
  ]
 }

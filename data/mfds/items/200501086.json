@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501086",
- "history_fetched_at": "2026-09-08T08:39:03Z",
  "revisions": [
   {
    "revision_id": "200501086-4132b33e",
    "content_sha256": "4132b33eb26d22c29bd79e528f28f232f1016b4b26c2d34cf02222eb70a4a8ae",
    "ee_text": "가벼운 절상, 찰과상, 화상으로 인한 통증완화 및 감염증 예방",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501086/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:03Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501086-cf1970af",
+   "content_sha256": "cf1970af94d28784763180237625ae9ef6babdceaf561ea82513a4da685e4488",
+   "text": "환부를 깨끗이 하고 이 약 소량(손가락 끝의 표면적 정도의 양)을 1일 1～3회 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501086/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

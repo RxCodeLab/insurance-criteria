@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "L03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304570",
- "history_fetched_at": "2026-09-08T08:28:59Z",
  "revisions": [
   {
    "revision_id": "199304570-3306e2e2",
@@ -21,8 +20,26 @@
    "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:59Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304570/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304570-ebb319a5",
+   "content_sha256": "ebb319a5516dbc4ef449b1de3f5accd579e36ff221d700ba431c4e4575f7c446",
+   "text": "(캡슐제) 보통 성인 1회 1캡슐(치모모둘린으로서 80 mg)을 1일 1～2회 복용한다. (시럽제) 보통 성인 1회 1병(치모모둘린으로서 60 mg)을 1일 1～2회 복용한다. 어린이는 체중 및 연령에 따라 적정 감량하며 보통 3～6세는 1회 1병(15 mL)을 1일 1회, 3세 이하는 1/2병(7.5 mL)을 1일 1회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304570/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:33:40Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3306e2e2652ffc3dd5dc253f77fb2fcca0eedeaa9361738d104375ce2552cadc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304570/EE"
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20150608",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M050590]벤조카인|[M223048]벤잘코늄염화물",
+ "main_item_ingr": "[M223048]벤잘코늄염화물|[M050590]벤조카인",
  "main_item_ingr_eng": "Benzalkonium Chloride/Ethyl Aminobenzoate",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201503638",
- "history_fetched_at": "2026-09-08T08:49:10Z",
  "revisions": [
   {
    "revision_id": "201503638-a8d99484",
    "content_sha256": "a8d99484b6a878c9555d561647eece30dcfd10a81ea1f07dfe05cb917b9982ad",
    "ee_text": "1. 치통, 구내염, 구강발진, 단순포진, 틀니(의치)또는 치아교정 장치에 의한 입안과 잇몸의 경미한 작열감 등에 대한 일시적인 경감 2. 경미한 구강 자극의 감염에 대한 예방",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503638/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:10Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201503638-d036d012",
+   "content_sha256": "d036d012ad8fb6a3029d09bd3fef8d4fc2476f78cac86c2afb59b4cc0be7e5cd",
+   "text": "- 성인 및 2세이상 어린이 : 이약을 치아주변의 잇몸과 치아구멍에 소량 사용한다. 1일 4회까지 사용한다. 의사 및 치과의사에 상의한다. - 12세 미만 어린이 : 이약을 사용할 때 보호자의 감독하에 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503638/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:02Z",
+   "last_observed_at": "2026-12-13T05:26:02Z"
   }
  ]
 }

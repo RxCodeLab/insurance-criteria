@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901874",
- "history_fetched_at": "2026-08-28T13:23:51Z",
  "revisions": [
   {
    "revision_id": "199901874-d6c7f2c4",
    "content_sha256": "d6c7f2c4d9a8a8321f0ee24b692a9c1f4b404bbc374c2a042e0d978bd1599db5",
    "ee_text": "급·만성장염, 설사, 궤양성 대장염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901874/EE",
    "first_observed_at": "2026-08-28T13:23:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901874-4c5cb920",
+   "content_sha256": "4c5cb920964bd1a9d1bf19eca691370dbe932498cf4dfdb2569ec2a2fba36002",
+   "text": "보통 성인 1회 20환 1회 11～14세 13환, 8～10세 10환을 1일 3회 식전 또는 식간에 복용한다. 7세 이하는 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901874/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

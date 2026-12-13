@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V03AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002718",
- "history_fetched_at": "2026-09-08T08:58:24Z",
  "revisions": [
   {
    "revision_id": "202002718-6a45fe70",
    "content_sha256": "6a45fe702e51072910b144754359a3fecf4a3dd13897f7f01b88ecd6ea113167",
    "ee_text": "고칼륨혈증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002718/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:24Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-17"
+   "last_observed_at": "2026-12-13T05:26:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002718-dac63423",
+   "content_sha256": "dac634235186a4480b3201f0103f02729efaf9654b6aeb3810dca549507de30c",
+   "text": "1. 경구투여 성인 : 폴리스티렌설폰산칼슘으로서 1일 15-30g을 2-3회로 분할하고 1회량을 물 30-50㎖에 현탁하여 경구투여한다. 2. 직장투여 성인 : 1회 30.15g을 물 또는 2% 메칠셀룰로오스용액 100㎖에 현탁하여 직장에 투여한다. 현탁액을 체온정도로 가온하고 30분-1시간 장관내 방치한다. 액이 누출되는 경우에는 베개로 둔부를 올려주거나 잠시동안 슬흉위 사이를 잡아준다. 물 또는 2% 메칠셀룰로오스 대신 5% 포도당용액을 사용할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002718/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:54Z",
+   "last_observed_at": "2026-12-13T05:26:54Z"
   }
  ]
 }

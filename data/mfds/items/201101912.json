@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DD16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201101912",
- "history_fetched_at": "2026-09-08T08:44:34Z",
  "revisions": [
   {
    "revision_id": "201101912-78caac7e",
    "content_sha256": "78caac7e8d774d358bde83fadedfacfd93e03611017d1408e8bae2e4cafdbf21",
    "ee_text": "<적응균종> 세프디토렌에 감수성이 있는 포도상구균속, 연쇄상구균속, 폐렴구균, 모락셀라 (브란하멜라)ㆍ카타라리스, 대장균, 시톨박터속, 크레브시엘라속, 엔테로박터속, 세라티아속, 프로테우스속, 몰가넬라, 몰가니, 프로비덴시아속, 인플루엔자속, 백일해균, 페스트스트렙트코커스속, 박테로이데스속, 프레보테라속, 아크네균 <적응증> 표재성피부감염증, 심재성피부감염증, 림프관ㆍ림프절염, 만성농피증, 외상ㆍ열상 및 수술창 등의 2차 감염, 항문주위농양, 인두ㆍ후두염, 편도염(편도주위염, 편도주위 농양을 포함), 급성기관지염, 폐렴, 폐농양, 만성호흡기병변의 2차 감염, 방광염, 신우신염, 중이염, 부비강염, 치주조직염, 악염, 성홍열, 백일해",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101912/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:34Z",
-   "last_observed_at": "2026-12-02T10:59:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101912-004f03d0",
+   "content_sha256": "004f03d0d31e4afd49a7fb16e2b05a45191256c6cd0e46a7436f470b58c41439",
+   "text": "통상 소아에 세프디토렌피복실로서 1회 3mg(역가)/kg을 1일 3회 식후에 경구투여 한다. 또한, 연령 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101912/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

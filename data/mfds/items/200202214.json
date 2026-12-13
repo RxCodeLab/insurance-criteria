@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:36:19Z",
    "last_observed_at": "2026-09-08T08:36:19Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202214-6ce26c86",
+   "content_sha256": "6ce26c86a08cd0e576f999fea39e634bc58d0a8bae0d372704e6e58321c91448",
+   "text": "성인 : 1회 6-10방울 1일 2회 점이한다. 점이후 약 10분간 이욕을 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202214/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
  ]
 }

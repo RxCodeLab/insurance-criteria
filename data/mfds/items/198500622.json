@@ -12,22 +12,26 @@
  "edi_code": "651900920",
  "atc_code": "N05AB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500622",
- "history_fetched_at": "2026-12-06T22:28:22Z",
  "revisions": [
   {
    "revision_id": "198500622-2e357a03",
    "content_sha256": "2e357a0313c9fd713338387cbea8e332f424d5b540cb922c9d46eea62116afff",
    "ee_text": "정신분열병, 수술전·후의 구토, 메니에르증후군에 의한 어지러움, 이명",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500622/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:03Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "2e357a0313c9fd713338387cbea8e332f424d5b540cb922c9d46eea62116afff",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "198500622-da6a0e19",
+   "content_sha256": "da6a0e196878773050957dbb15d488f65849c2d77564a642a0a5584f42ab5cf9",
+   "text": "○ 성인 : 페르페나진으로서 1일 6～24 mg을 3회 분할 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500622/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

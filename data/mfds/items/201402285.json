@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402285",
- "history_fetched_at": "2026-09-08T08:47:03Z",
  "revisions": [
   {
    "revision_id": "201402285-082218ec",
    "content_sha256": "082218ec745fe17d99b3e5638dad32e172aad54ea5b9f0067caa0994637e0295",
    "ee_text": "간경변에 의한 간성 혼수의 보조제",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402285/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:03Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402285-8e581662",
+   "content_sha256": "8e5816621506fbf86342eb069246f98b54b50c22725fbab19642bbd9bbfee29e",
+   "text": "1회 4바이알(20mL), 1일 2회, 천천히 정맥주사",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402285/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

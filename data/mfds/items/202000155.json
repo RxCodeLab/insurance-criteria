@@ -7,22 +7,20 @@
  "permit_date": "20200109",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M262152]정제불활화 인플루엔자바이러스 표면항원 B형[B/Phuket/3073/2013]|[M283910]정제불활화인플루엔자바이러스표면항원B형[B/Michigan/01/2021]|[M286172]정제불활화인플루엔자바이러스표면항원A형[A/Singapore/GP20238/2024(IVR-277)(H3N2)]|[M286171]정제불활화인플루엔자바이러스표면항원A형[A/Switzerland/6849/2025(IVR-278)(H1N1)]",
- "main_item_ingr_eng": "Purified Inactivated Influenza Virus Antigen B [B/Phuket/3073/2013]/Purified Inactivated Influenza Virus Surface Antigen A [A/Singapore/GP20238/2024(IVR-277)(H3N2)]/Purified Inactivated Influenza Virus Surface Antigen A [A/Switzerland/6849/2025(IVR-278)(H1N1)]/Purified influenza virus antigen(Split virion, Inactivated) B [B/Michigan/01/2021]",
+ "main_item_ingr": "[M286607]정제불활화인플루엔자바이러스표면항원A형[A/Tasmania/318/2025(CVR-359)(H1N1)]|[M286608]정제불활화인플루엔자바이러스표면항원A형[A/Darwin/1415/2025(CVR-400)(H3N2)]|[M286609]정제불활화인플루엔자바이러스표면항원B형[B/Tokyo/EIS13-175/2025]|[M262152]정제불활화 인플루엔자바이러스 표면항원 B형[B/Phuket/3073/2013]",
+ "main_item_ingr_eng": "Purified Inactivated Influenza Virus Antigen A[A/Darwin/1415/2025(CVR-400)(H3N2)]/Purified Inactivated Influenza Virus Antigen A[A/Tasmania/318/2025(CVR-359)(H1N1)]/Purified Inactivated Influenza Virus Antigen B [B/Phuket/3073/2013]/Purified Inactivated Influenza Virus Antigen B[B/Tokyo/EIS13-175/2025]",
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000155",
- "history_fetched_at": "2026-09-08T08:57:26Z",
  "revisions": [
   {
    "revision_id": "202000155-9e6d0d55",
    "content_sha256": "9e6d0d55a0738c53ade1fe41c38c0b117aeec02adf9eee4415c1dc0363d22993",
    "ee_text": "생후 6개월 이상의 소아ㆍ청소년 및 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스들에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000155/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:26Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-11-05"
+   "last_observed_at": "2026-12-13T05:26:49Z"
   },
   {
    "revision_id": "202000155-8debf6ac",
@@ -33,6 +31,17 @@
    "official_revision_date": "2020-01-09",
    "first_observed_at": "2026-09-08T08:57:26Z",
    "last_observed_at": "2026-09-08T08:57:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000155-ea5c9107",
+   "content_sha256": "ea5c9107d0e8d661e4f81c9812ba7588b90c95de0217ca6c4b60bbc1ccb52759",
+   "text": "1. 투여일정 및 용량 - 아래 용량을 근육주사하고, 같은 용량으로 매년 1회 접종한다. 1) 생후 6개월 이상 소아 및 성인 : 0.5mL을 1회 주사한다. 2) 단, 이전에 인플루엔자 백신을 접종하지 않은 9세 미만의 경우 백신 접종 첫해 4주 이상의 간격을 두고 2회 접종한다. 2. 투여방법 - 프리필드시린지에 부착된 주사기로 상완 삼각근에 근육주사한다. 생후 6개월 이상 ~ 3세 미만의 소아의 경우 대퇴부 전외측(또는 근육량이 충분한 경우 상완 삼각근)에 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000155/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

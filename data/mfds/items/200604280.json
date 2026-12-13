@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:40:20Z",
    "last_observed_at": "2026-09-08T08:40:20Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200604280-f1e26e09",
+   "content_sha256": "f1e26e0917fe7590c6c60d6d0cc4fcd0db624531f807cf0e0d92c28215d95fc3",
+   "text": "(경구 : 정제40mg, 80mg, 120mg, 캅셀제 40mg, 액제) 성인 1) 말초동맥순환장애, 어지러움, 이명: 은행엽엑스로서 1회 40밀리그람 1일 3회 또는 1회 80밀리그람, 1일 2회 경구투여한다. 2) 기질성 뇌기능장애 : 은행엽엑스로서 1회 40~80밀리그람 1일 3회 또는 1회 120밀리그람 1일 2회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604280/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
  ]
 }

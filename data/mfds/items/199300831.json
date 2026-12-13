@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BA16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300831",
- "history_fetched_at": "2026-12-12T06:07:39Z",
  "revisions": [
   {
    "revision_id": "199300831-9e73984e",
    "content_sha256": "9e73984e868cacd82e601c51360de2400492eace01b25eaf7b108136ab250a67",
    "ee_text": "1. 호흡기계 및 이비인후계의 염증성질환 2. 발열",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300831/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "9e73984e868cacd82e601c51360de2400492eace01b25eaf7b108136ab250a67",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "199300831-c3627c45",
+   "content_sha256": "c3627c459dde3de563b43cd9a623913dcae26ae0916901f3d70fadc61210bcd3",
+   "text": "○ 성인 : 살리실산이미다졸으로서 1회 750 mg을 1일 2～3회 식후에 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300831/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

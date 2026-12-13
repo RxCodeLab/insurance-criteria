@@ -12,22 +12,26 @@
  "edi_code": "648201961",
  "atc_code": "N02AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198902354",
- "history_fetched_at": "2026-12-08T23:46:40Z",
  "revisions": [
   {
    "revision_id": "198902354-e3b351c1",
    "content_sha256": "e3b351c13d0747254561d422b63716031ab5bfc7bcf340aa287a5db764c90874",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 중증 및 중등도의 급만성 동통(각종 암 등), 진단 및 수술후 동통",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902354/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e3b351c13d0747254561d422b63716031ab5bfc7bcf340aa287a5db764c90874",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198902354-88e2e61c",
+   "content_sha256": "88e2e61c7dd2062a4b570cd76d6fa0b263e7eb7990b4e50af78311706e84bb32",
+   "text": "이 약의 투여량은 환자의 통증 강도와 임상반응에 따라 조정되어야 한다. 일반적으로 통증을 해소할 수 있는 최소 용량을 투여한다. 성인 염산트라마돌로서 1회 50-100mg을 정맥주사 또는 근육주사한 후 필요에 따라 4-5시간마다 반복주사한다. 1일 최고 400mg까지 투여할 수 있다. 노인 임상적으로 간기능 장애 또는 신기능 장애가 확인되지 않은 75세 이하의 환자에는 용량조절이 필요하지 않다. 75세를 초과하는 환자에서는 이 약의 배설이 지연될 수 있으므로 필요시 투여간격을 조절한다. 신기능 장애/투석 환자 또는 간기능 장애 환자 신기능 또는 간기능 장애 환자에서는 이 약의 배설이 지연될 수 있으므로, 이러한 환자에는 투여간격의 연장을 고려하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902354/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "057200070",
  "atc_code": "A04AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108800",
- "history_fetched_at": "2026-09-08T08:35:48Z",
  "revisions": [
   {
    "revision_id": "200108800-a676099b",
    "content_sha256": "a676099b0e05c3658d9f85884ba9cf8c50290bb7b2db18cbc9236f8c2ce3a3b4",
    "ee_text": "화학요법, 방사선요법으로 인한 구역 및 구토",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108800/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:48Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200108800-17133266",
+   "content_sha256": "17133266c8845fa61b66cfd9a3571a4f748daa7fccd88b597258a11b5f0ddd19",
+   "text": "1. 성인 1) 화학요법 화학요법을 받는 동안(화학요법 치료 후 최대 일주일까지) 그라니세트론으로서 1회 1 mg, 1일 2회 투여하거나, 또는 2 mg을 1일 1회 투여한다. 초회용량은 화학요법을 시작하기 전 1시간 이내에 투여하며, 1일 최대용량은 9 mg을 초과하지 말아야 한다. 2) 방사선요법 방사선요법을 받는동안 이 약 2 mg을 1일 1회 투여한다. 초회용량은 방사선요법을 시작하기 전 1시간 이내에 투여하며, 1일 최대용량은 9 mg을 초과하지 말아야 한다. 2. 고령자 특별한 용법·용량의 변경은 필요치 않다. 3. 신장애 및 간장애 환자 특별한 용법·용량의 변경은 필요치 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108800/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

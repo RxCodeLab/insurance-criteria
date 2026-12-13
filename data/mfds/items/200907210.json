@@ -12,17 +12,26 @@
  "edi_code": "670800453",
  "atc_code": "A10AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200907210",
- "history_fetched_at": "2026-09-08T08:43:34Z",
  "revisions": [
   {
    "revision_id": "200907210-5c5895aa",
    "content_sha256": "5c5895aac756ba20ce448b0ff167acec684dcfdc1ad463802aaeccb1ec7639a0",
    "ee_text": "인슐린요법이 요구되는 당뇨병",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907210/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:34Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200907210-1509fef5",
+   "content_sha256": "1509fef5862d71b00968067e64ced9d508d10a34adda862f99e438ab497304e0",
+   "text": "이 약의 용량은 환자의 상태에 따라 의사가 결정한다. 이 약은 피하주사로만 투여되어야 하며, 정맥으로 투여되어서는 안 된다. 팔 상부, 대퇴부, 엉덩이, 혹은 복부에 피하주사한다. 지방 이상증(lipodystrophy) 및 피부 아밀로이드증의 위험을 줄이기 위해 주사위치는 같은 위치에 약 한 달에 한 번 이상 주사 되지 않도록 돌아가면서 주사해야 한다. 인슐린을 주사할 때, 주사 바늘이 혈관으로 들어가지 않도록 주의한다. 주사 후 주사 위치를 마사지하면 안 된다. 환자들은 적절한 주사 기술을 사용하기 위하여 교육받아야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907210/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "057000101,057000103",
  "atc_code": "D06BX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201905935",
- "history_fetched_at": "2026-09-08T08:56:10Z",
  "revisions": [
   {
    "revision_id": "201905935-8cdc7287",
    "content_sha256": "8cdc7287974a3bf11ea6431db4ec826b530df640ef01e6f6572b5953547dc740",
    "ee_text": "세균질염(헤모필루스균, 가드네렐라균, 비특이적균, 코리네박테륨 또는 혐기성균에 의한 질염)",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905935/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:10Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2023-01-18"
+   "last_observed_at": "2026-12-13T05:26:42Z"
   },
   {
    "revision_id": "201905935-dfe1ce8a",
@@ -33,6 +31,17 @@
    "official_revision_date": "2019-08-22",
    "first_observed_at": "2026-09-08T08:56:10Z",
    "last_observed_at": "2026-09-08T08:56:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905935-2534c577",
+   "content_sha256": "2534c57718065d645c513c02024dc000dc9ba9344e65def785d26721234c987f",
+   "text": "1일 1-2회 5일간 5g 정도를 주입기에 넣어 질내에 적용한다. 1일 1회 사용할 경우 취침시에 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905935/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:42Z",
+   "last_observed_at": "2026-12-13T05:26:42Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V04CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201006503",
- "history_fetched_at": "2026-08-28T13:24:24Z",
  "revisions": [
   {
    "revision_id": "201006503-d3d8b647",
    "content_sha256": "d3d8b647ac56cfaaafeba71742d6706e6a6d28f348124a75747a25c42755b68f",
    "ee_text": "위장내 H. pylori 감염 진단의 보조수단으로 위의 요소분해효소(gastric urease) 검사",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201006503/EE",
    "first_observed_at": "2026-08-28T13:24:24Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:40Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201006503-e39e8998",
+   "content_sha256": "e39e899831d005a84bb31796a319e7bbf2175f66c9d13aeb650d8a6259bb1b63",
+   "text": "1. 성인용량 : 1 회 1 캡슐을 손으로 직접 만지지 말고 다른 용기를 이용하여 복용하고, 씹거나 깨물지 않고 그대로 삼킨다. (제조 시 방사선량 37 KBq(1 μCi)) 2. 검사법 1) 이 약은 분석방법이 입증되고 인증된 호기테스트 시스템(호흡검체를 채취하고 분헉하는 장비 포함)과 함께 사용되어야 한다. 2) 환자는 6시간 이상 금식 후, 물과 함께 이 약 1 캡슐을 복용한다. 3) 날숨을 포집한다. 4) 적당한 분석기를 이용하여 측정한다. 3. 반응의 원리 헬리코박터 파이로리(Helicobacter pylori; H.pylori)는 위점막에 존재하는 G(-) 세균으로 요소분해(urease) 효소를 생성하며, 이 효소는 요소를 NH3와 CO2로 가수분해한다. 요소호흡검사(Urea Breath Test; UBT)는 14C으로 표지된 요소를 이용하여, 헬리코박터 파이로리에 의해 분해된 14CO2를 측정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201006503/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507771",
- "history_fetched_at": "2026-08-28T13:24:46Z",
  "revisions": [
   {
    "revision_id": "201507771-e8ab1960",
    "content_sha256": "e8ab1960b630830fc1ce5922aeb4978a7681126e452adb21f01d03b90f433db6",
    "ee_text": "- 눈의 세정 - 수영 후 눈의 불쾌감 또는 먼지나 땀이 눈에 들어갔을 때",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507771/EE",
    "first_observed_at": "2026-08-28T13:24:46Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:06Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507771-f80c9ede",
+   "content_sha256": "f80c9edea9221dc87a1bba0044b4b80f3fabd5102caf144949ff7fac564761a7",
+   "text": "1일 3-6회, 1회 5 밀리리터를 이용하여 세안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507771/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BK02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201707343",
- "history_fetched_at": "2026-09-08T08:52:27Z",
  "revisions": [
   {
    "revision_id": "201707343-f1cdceb1",
    "content_sha256": "f1cdceb1587f3a44d13a4d7f485cf3e72be31d68a9f709cc202f772a9cde0e16",
    "ee_text": "만 50세 이상 성인에서의 대상포진의 예방",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707343/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:27Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-10-10"
+   "last_observed_at": "2026-12-13T05:26:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707343-4f1740a6",
+   "content_sha256": "4f1740a693d9c20da60f510599a433e3166c92171944e1b6e55406360a5b479e",
+   "text": "이 백신은 상완 외측에 1회 전량 (약 0.5 mL) 피하주사하며, 혈관 내 또는 근육 주사를 하여서는 안 된다. [조제 및 투여방법] 이 백신을 용해하기 위하여 첨부용제 전량을 동결건조된 백신이 들어있는 바이알에 가하여(23G 주사침 사용) 완전히 혼화되도록 흔든다. 이 용해액 전량(약 0.5 mL)을 피하주사(25G 주사침 사용)한다. 역가손실을 최소화하기 위하여 조제 후 즉시 백신을 투여하여야 하며, 조제 후 30분 이내 사용하지 않은 백신은 폐기하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707343/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:21Z",
+   "last_observed_at": "2026-12-13T05:26:21Z"
   }
  ]
 }

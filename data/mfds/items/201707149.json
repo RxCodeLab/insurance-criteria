@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201707149",
- "history_fetched_at": "2026-08-27T11:04:56Z",
  "revisions": [
   {
    "revision_id": "201707149-5a56bc0b",
    "content_sha256": "5a56bc0b8cf3043a47e35d20c62bf38b837c24f1266bedfa870ca38b9c1a0b41",
    "ee_text": "치육점막이 상승된 히알루론산 농도를 필요로 하는 치은염, 잇몸출혈과 같은 염증상태와 스케일링, 박리, 발치, 외과적 처치후와 같은 외상성 상태의 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707149/EE",
    "first_observed_at": "2026-08-27T11:04:56Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707149-5b613aa6",
+   "content_sha256": "5b613aa65c731a968991c0206b734f8a0cfb2be878027cfa3e0520246370889c",
+   "text": "1. 히알루론산나트륨으로서 양치 후 1일 3 〜 4회(식사 후), 3 〜 4주간, 모든 증상이 소실될 때까지 지속적으로 사용한다. 2. 1 〜 2분간 10 mL 정도로 입안을 헹구되, 희석하여 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707149/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

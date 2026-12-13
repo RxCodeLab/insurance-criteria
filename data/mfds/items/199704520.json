@@ -12,17 +12,26 @@
  "edi_code": "652500240",
  "atc_code": "A07EC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199704520",
- "history_fetched_at": "2026-09-08T08:31:33Z",
  "revisions": [
   {
    "revision_id": "199704520-686696a5",
    "content_sha256": "686696a586c2c1458d8b8946129c6fdd46cc87b053d1e4adaa0748823eec3069",
    "ee_text": "궤양성 대장염",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704520/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:33Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199704520-34b3bf3d",
+   "content_sha256": "34b3bf3d72de79e26bd78a21ccf82d5fba349c48c43a62c1e512571f93bc3c4f",
+   "text": "보통 성인의 경우 1일 1회, 1회 1개씩 직장내 삽입합니다. 이 약은 좌약이므로 투여전에 배변하는 것이 좋습니다. 좌약을 저항감이 느껴졌다가 사라질때까지 항문에 깊숙이 삽입합니다. 삽입이 용이하도록 물로 적셔 넣을 수 있습니다. 만일 이 약 삽입 후 처음 10분 이내에 약이 빠져나와 버렸다면 새로운 좌약을 넣어도 됩니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704520/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

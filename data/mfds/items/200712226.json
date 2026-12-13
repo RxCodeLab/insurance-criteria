@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200712226",
- "history_fetched_at": "2026-09-08T08:42:01Z",
  "revisions": [
   {
    "revision_id": "200712226-bbc16353",
    "content_sha256": "bbc16353adf014895a4847bd365d354c752acec1277988d2011a2b62e28a724e",
    "ee_text": "치은염, 치조농루에 의한 잇몸의 발적, 부기, 출혈, 고름 등의 완화",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712226/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:01Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200712226-6fb81761",
+   "content_sha256": "6fb81761b4b141eaedffb5e3872ea9c932a247b6b5803805bcfd4c9318e5f3d4",
+   "text": "성인 1회 1캡슐, 1일 3회 식후복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712226/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

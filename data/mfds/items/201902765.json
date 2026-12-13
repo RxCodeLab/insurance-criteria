@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:25Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902765-0fd195cb",
+   "content_sha256": "0fd195cbe8cdd393e26939fd59865215f0ba11ac8a4969837de27901e991d6c1",
+   "text": "성인 : 탐스로신염산염으로서 1일 1회 0.2mg을 식후에 경구투여한다. 이 약을 통째로 삼켜야 하며 부수거나 씹으면 안된다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902765/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:36Z",
+   "last_observed_at": "2026-12-13T05:26:36Z"
+  }
  ]
 }

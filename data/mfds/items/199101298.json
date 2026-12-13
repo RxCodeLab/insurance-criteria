@@ -12,22 +12,26 @@
  "edi_code": "640000310",
  "atc_code": "C08CA11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101298",
- "history_fetched_at": "2026-12-11T06:06:39Z",
  "revisions": [
   {
    "revision_id": "199101298-f5de4319",
    "content_sha256": "f5de43194093da461a59c6b7b7985e7ba1927c86ac648c5766f5eeea5afba976",
    "ee_text": "고혈압",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101298/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:12Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f5de43194093da461a59c6b7b7985e7ba1927c86ac648c5766f5eeea5afba976",
-  "17"
+ "usage_revisions": [
+  {
+   "revision_id": "199101298-bb845063",
+   "content_sha256": "bb84506378dd42807d23faba37c18be8f8425927232aeae0857f44d18c291ce2",
+   "text": "성인 : 염산마니디핀으로서 초회량으로 1일 1회 5㎎을 경구투여하고 필요에 따라 천천히 증량하여 유지량으로 1일 1회 10-20㎎을 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101298/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

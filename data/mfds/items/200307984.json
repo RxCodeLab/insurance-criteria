@@ -10,18 +10,16 @@
  "main_item_ingr": "[M247682]클로르헥시딘아세트산염",
  "main_item_ingr_eng": "Chlorhexidine Acetate",
  "edi_code": "",
- "atc_code": "D08AC02",
+ "atc_code": "D09AA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200307984",
- "history_fetched_at": "2026-08-28T13:24:03Z",
  "revisions": [
   {
    "revision_id": "200307984-c0491c1c",
    "content_sha256": "c0491c1c7b69fbc4c81bdd81fb83a4b499a0a24366b321a13ce2e420badc3255",
    "ee_text": "경도화상 및 증기에 의한 화상, 열상(찢긴 상처) 및 찰과상(긁힌 상처), 피부이식부위",
-   "ee_doc_id": "32",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200307984/EE",
    "first_observed_at": "2026-08-28T13:24:03Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2026-06-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
   },
   {
@@ -41,6 +39,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:03Z",
    "last_observed_at": "2026-08-28T13:24:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200307984-9f3090f0",
+   "content_sha256": "9f3090f0643f3192f5df24aa4729cbc9e343da2eca97ac9c174ec885aa876c76",
+   "text": "상처부위를 깨끗이 한 후에 한 겹을 도포하며(바르며), 필요시에는 다른 드레싱으로 덮어준다. 매일 드레싱을 교환하는 것이 적당하나 임상적 상황에 따라서 사용 횟수를 정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200307984/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

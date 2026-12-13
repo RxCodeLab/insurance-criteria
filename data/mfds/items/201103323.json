@@ -12,17 +12,26 @@
  "edi_code": "664602031",
  "atc_code": "H01AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201103323",
- "history_fetched_at": "2026-09-08T08:44:37Z",
  "revisions": [
   {
    "revision_id": "201103323-f0a7f470",
    "content_sha256": "f0a7f470dd51bb328c87b0ac8a8a2f7636c56e55f6841871592891441b555cf3",
    "ee_text": "부신피질 기능부전증의 진단",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103323/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:37Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201103323-a51693b4",
+   "content_sha256": "a51693b4eadc9d5435355cbb5509ce18b9b932d69e1ed61ef40c8b369900ab89",
+   "text": "1. 부신피질 기능부전증의 진단목적으로 본제 1앰플(250㎍/ml)을 1회 근육주사 또는 정맥주사 (치료목적으로 반복주사하지 말 것) 2. 성인 : 시낙텐(ACTH) 30분 진단시험 - 주사직전 및 주사 후 정확히 30분이 경과한 후 코르티솔의 혈장 농도를 측정하였을 때 주사후의 코르티솔 혈장농도가 200nmol/liter (70micrograms/liter)이상이면 부신피질의 기능을 정상으로 진단할 수 있음 30분 시낙텐 진단시험으로 부신피질 기능부전증을 확진하기 어려운 경우 또는 남아있는 부신피질기능 정도를 알아보기 위해서는 추가로 시낙텐 데포를 사용하여 5시간 시낙텐 데포 테스트를 실시한다. 또한 3일 시낙텐 데포 테스트를 실시하여 일차성 부신피질 기능부전증과 이차성 부신피질 기능부전증을 감별진단 할 수 있다. 3. 노인에 투여 : 성인의 경우와 동일한 용법 용량으로 투여 4. 소아에 투여 : 정맥주사시 250㎍/1.73㎡ 체표면적의 용량으로 투여 5-7세의 경우 보통 성인 용량의 1/2을 투여 5-7세 외에는 위의 체표면적 기준 표준용량표에 따라 용량을 결정할 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103323/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BF03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004660",
- "history_fetched_at": "2026-09-08T08:44:09Z",
  "revisions": [
   {
    "revision_id": "201004660-86a7d3cb",
    "content_sha256": "86a7d3cbbb157583bf329fdc7c55bd11966214414620adcc9d3e6aa6753e6b3d",
    "ee_text": "폴리오 (소아마비)의 예방",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004660/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:09Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004660-2a776bb6",
+   "content_sha256": "2a776bb64507ed1688994b566538c702b6e96e4971592e10c124510637cc3a5f",
+   "text": "1) 기초 접종 1회 용량 0.5 mL을 생후 2, 3~4, 6~12개월에 각 1회 근육 또는 피하접종한다. 2) 추가 접종 1회 용량 0.5 mL을 4~6세에 1회 근육 또는 피하접종한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004660/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "650000330",
  "atc_code": "P01BB51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200209639",
- "history_fetched_at": "2026-09-08T08:36:32Z",
  "revisions": [
   {
    "revision_id": "200209639-66537089",
    "content_sha256": "665370895230e46a748cafc96c3e4fa22c866b12a4efd6cc93d39a7a573f6a75",
    "ee_text": "- Plasmodium falciparum 말라리아의 예방 - 급성, 비복합성 Plasmodium falciparum 말라리아의 치료",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209639/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:32Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209639-ae3552e9",
+   "content_sha256": "ae3552e988fac8296e9ad4243b7a9ce680c9ea68d3689eecbaf32217797c1433",
+   "text": "음식 또는 우유와 함께 매일 동일 시간에 이 약을 복용하도록 한다. 투약 후 1시간 이내에 구토를 했을 경우에는 다시 투여하도록 한다. 1. 예방요법 말라리아의 발병 가능 지역으로 출발하기 1일 내지 2일 전에 복용을 시작하여 매일 이 약을 복용하고 돌아온 후에도 7일간 더 복용한다. (1) 성인 : 1일 1회 1정씩 복용한다. (2) 소아 : 체중에 따라 투여한다. 11-20kg : 1일 1회 1/4정씩 21-30kg : 1일 1회 1/2정씩 31-40kg : 1일 1회 3/4정씩 >40kg : 성인과 동일 2. 치료요법 (1) 성인 : 1일 1회 4정씩 3일간 연속적으로 투여한다. (2) 소아 : 체중에 따라 투여한다. 11-20kg : 1일 1회 1정씩 3일간 21-30kg : 1일 1회 2정씩 3일간 31-40kg : 1일 1회 3정씩 3일간 >40kg : 성인과 동일 3. 신장애 환자 중증 신장애 환자(크레아티닌 클리어런스<30mL/min)에게 이 약을 예방요법으로 투여해서는 안되며 급성 P. falciparum 말라리아의 치료시에도 다른 대체 약물을 권고하도록 한다(‘2. 다음 환자에는 투여하지 말 것’ 및 ‘5. 일반적 주의’ 참고). 또한 이 약과 염산 프로구아닐을 포함하는 다른 약제와는 병용하지 않도록 한다. 경미하거나 중등증의 신장애 환자는 용량 조절이 필요치 않다. 4. 간장애 환자 간장애 환자에 대한 이 약의 약력학은 시험된 바가 없다. 프로구아닐에서 사이클로구아닐로 전환하는데 있어서 간기능부전의 영향은 알려져 있지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209639/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

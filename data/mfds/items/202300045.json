@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AD15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202300045",
- "history_fetched_at": "2026-09-08T09:01:48Z",
  "revisions": [
   {
    "revision_id": "202300045-8ff00411",
    "content_sha256": "8ff00411e105f07b7dfcee63f3cbc142be0532eb0e36e59eb1e7bae65cec8d1c",
    "ee_text": "변비",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300045/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:48Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-01-04"
+   "last_observed_at": "2026-12-13T05:27:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202300045-5f7a144e",
+   "content_sha256": "5f7a144e3824dc4000a4a33dd8bf968c344a1876c4c2ecedf68c4e98173bad8d",
+   "text": "성인 및 8세 이상의 소아(포장단위 1포(20ml)를 복용하도록 한다.) : - 복용량 복용량은 1일 20~40ml(1포~2포)를 오전에 복용할 것을 권장한다. 증상에 따라 특히 소아는 이틀마다 20ml(1포)를 복용할 수 있다. 이 약 1포(20ml)를 물에 녹여 50ml가 되도록 하여 복용한다. 이 약의 효과는 복용후 1~2일(24 ~ 48시간)내에 분명하게 나타난다. - 소아 이 약을 3개월 이상 투여하지 않도록 한다. - 치료에 의해 유도된 장운동의 회복은 생활습관 및 식이요법으로 유지되어야 하며, 이 약의 투여 전에 기질적인 장애가 있는지를 분명히 확인해야 한다. 이 약의 투여로도 증상이 개선되지 않으면 다른 원인을 의심해야 한다. 6개월에서 7세의 소아 (포장단위 1포(8ml)를 복용하도록 한다.) : - 복용량 6개월~1세: 하루 8ml (1포) 1~4세: 하루 8~16ml (1포~2포) 4~7세: 하루 16~32ml (2포~4포) 일일 복용량은 임상 반응에 따라 조정가능하다. 이 약의 효과는 복용 후 1~2일(24~48시간)내에 나타난다. 이 약 1포(8ml)를 물에 녹여 50ml가 되도록 하여 복용한다. 하루 1포(8ml)를 복용할 경우 아침에 복용하며, 하루 1포(8ml)보다 초과하여 복용할 경우 아침과 저녁에 나누어서 복용한다. - 소아 이 약을 3개월 이상 투여하지 않도록 한다. - 치료에 의해 유도된 장운동의 회복은 생활습관 및 식이요법으로 유지되어야 하며, 이 약의 투여 전에 기질적인 장애가 있는지를 분명히 확인해야 한다. 이 약의 투여로도 증상이 개선되지 않으면 다른 원인을 의심해야 한다. 2세 미만 소아에 대한 자료는 제한적이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300045/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:25Z",
+   "last_observed_at": "2026-12-13T05:27:25Z"
   }
  ]
 }

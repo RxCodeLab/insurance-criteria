@@ -12,17 +12,26 @@
  "edi_code": "643903781",
  "atc_code": "S01GX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003228",
- "history_fetched_at": "2026-09-08T08:58:40Z",
  "revisions": [
   {
    "revision_id": "202003228-978c0b90",
    "content_sha256": "978c0b90873a9a05e5413f26dc4503fcaf59cf5d9dc135f3ab356a270815df23",
    "ee_text": "알레르기성 결막염과 관련된 안구 가려움증의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003228/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:40Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-29"
+   "last_observed_at": "2026-12-13T05:26:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003228-666e8972",
+   "content_sha256": "666e8972375f2a2339bea752478965947dfdcc27d9e79d452817dcbc43038887",
+   "text": "1회 1방울, 1일 1회 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003228/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:55Z",
+   "last_observed_at": "2026-12-13T05:26:55Z"
   }
  ]
 }

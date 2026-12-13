@@ -10,19 +10,28 @@
  "main_item_ingr": "[M051259]이부프로펜|[M223211]클로르페니라민말레산염|[M203364]슈도에페드린염산염|[M050058]구아이페네신",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/Guaifenesin/Ibuprofen/Pseudoephedrine Hydrochloride",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502953",
- "history_fetched_at": "2026-08-28T13:25:38Z",
  "revisions": [
   {
    "revision_id": "202502953-ee92a594",
    "content_sha256": "ee92a59406358c553b31e6321a3dced646fa9dc8c468213cf48b843ae4161c85",
    "ee_text": "감기의 제증상(여러증상)(콧물, 코막힘, 재채기, 인후(목구멍)통, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502953/EE",
    "first_observed_at": "2026-08-28T13:25:38Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-11-14",
+   "last_observed_at": "2026-12-13T05:27:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502953-7b151a74",
+   "content_sha256": "7b151a74b39f7dfc4637fb2f3e202517d95a39c535b4d6e3712a70c683c65169",
+   "text": "- 만 15세 이상 및 성인: 1일 3회, 1회 2캡슐 식후30분에 복용 - 만 7세 초과-만 15세 미만: 1일 3회, 1회 1 캡슐 식후 30분에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502953/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

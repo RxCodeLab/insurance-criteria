@@ -12,17 +12,26 @@
  "edi_code": "650901430,650901440",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200712668",
- "history_fetched_at": "2026-09-08T08:42:03Z",
  "revisions": [
   {
    "revision_id": "200712668-b6ac9f81",
    "content_sha256": "b6ac9f81f15a8eb00bccf3743c58ff5a50800df9fca18db05956dc70ae1c4499",
    "ee_text": "경구 또는 위장관 영양공급이 불가능 또는 불충분하거나 금기인 환자들에게 특히 중등도 내지 심각한 이화상태의 환자들에게 아미노산을 보급",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712668/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:03Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200712668-ee0de689",
+   "content_sha256": "ee0de68932131b20b1d9b0b19acec557a867a2827209fce24dcfe236d59af99a",
+   "text": "-투여량 : 1일 체중 kg 당 총 아미노산/디펩티드로서 1~2g (질소로서 0.17~0.34g)을 점적정주한다. 이는 이 약으로서 1일 체중 kg 당 7~14mL에 해당하며, 체중 70kg 인 환자의 경우 1일 500~1000 mL를 투여한다. -투여속도 : 체중 kg 당 1시간 동안 0.6~0.7 mL(총 아미노산/디펩티드로서 0.08~0.09g)가 바람직하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712668/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

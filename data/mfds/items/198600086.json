@@ -13,6 +13,11 @@
  "atc_code": "M03BX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198600086",
  "history_fetched_at": "2026-12-06T22:33:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b566f8c2793c5f139041f87c2c72b4c27e26dac38f803e6cdf9a4c49ce20bacd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600086/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198600086-b566f8c2",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:27:08Z"
   }
  ],
- "history_revision": [
-  "b566f8c2793c5f139041f87c2c72b4c27e26dac38f803e6cdf9a4c49ce20bacd",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600086/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198600086-dfc6c7c6",
+   "content_sha256": "dfc6c7c6c41a65224252736f154395cb2dce02e69c6b278bc63e376ed60b9f81",
+   "text": "성인 : 프리디놀메실산염으로서 1회 2㎎ 1일 1회 근육 또는 정맥주사한다. 연령 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600086/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

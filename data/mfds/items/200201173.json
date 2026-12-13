@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201173",
- "history_fetched_at": "2026-09-08T08:36:09Z",
  "revisions": [
   {
    "revision_id": "200201173-30ea1eb6",
    "content_sha256": "30ea1eb64012abd1343d9a5b93bfc0ae36ef9460f2a6578c5837c409225a05d2",
    "ee_text": "근골격계 질환에 수반하는 근이완, 진통 및 소염작용 : 근염, 골절, 좌상, 염좌(특히 외상성 또는 염증성 부종이 있을 때)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201173/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:09Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201173-3692014c",
+   "content_sha256": "3692014cffff8db0aaf000a88e50b45fa8dec80275bc5e47e2eefa555c299626",
+   "text": "1회 2정을 1일 2회 경구투여한다. 최대 연속 투여일은 7일이며 권장용량을 초과한 용량이나 장기간 사용은 피해야 한다. 16세 미만 소아에게는 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201173/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

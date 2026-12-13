@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500931",
- "history_fetched_at": "2026-09-08T09:03:51Z",
  "revisions": [
   {
    "revision_id": "202500931-0ed1e4aa",
    "content_sha256": "0ed1e4aad081f6b3169f8c75ea3b553a205f5128f6dcb92b9c923e3c21d63a36",
    "ee_text": "〇 다음경우의 비타민 B2, B6의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. • 비타민B2(리보플라빈포스페이트나트륨), 비타민B6(피리독신염산염) : ･ 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 〇 마그네슘결핍으로 인한 근육경련",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500931/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:51Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-04-18"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500931-f9659598",
+   "content_sha256": "f9659598dc06ad3deebd7148bc897c4f3bb9b5dfe85809580aab79a36734d41b",
+   "text": "만 12세 이상 및 성인 : 1일 1회, 1회 20mL 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500931/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

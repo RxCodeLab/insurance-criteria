@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601069",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199601069-5994f4c1",
    "content_sha256": "5994f4c18fd348c52ed64bce0d3b444683ac09393aef76efaca0479b2736f68f",
    "ee_text": "무좀, 완선(사타구니백선(증)), 체부백선",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601069/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199601069-4547388e",
+   "content_sha256": "4547388e6ab2ce46dd03f58fba45b9ddd85354f80d3a38af650b4892dc17548f",
+   "text": "1일 1회 적당량을 환부(질환 부위)에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601069/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

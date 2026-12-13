@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203583",
- "history_fetched_at": "2026-08-27T13:41:21Z",
  "revisions": [
   {
    "revision_id": "202203583-45db9883",
    "content_sha256": "45db9883e827bb47d1e43ded3b58a77b9ccc46edaec484590806a905363a311e",
    "ee_text": "1. 식도역류 및 열공헤르니아, 위 십이지장염, 위 십이지장궤양에 있어서의 소화기능이상 (복통, 소화불량,구역, 구토) 2. 과민성대장증후군 및 경련성 결장 3. 소아 질환 : 습관성 구토, 비감염성 장관통과장애 (변비, 설사), 동요자극, 수면장애",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203583/EE",
    "first_observed_at": "2026-08-27T13:41:21Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-09-16",
+   "last_observed_at": "2026-12-13T05:27:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203583-9b577423",
+   "content_sha256": "9b5774231b6ce37e1a15f5d5c67bc90830bac268058e1fc5d360ea8d38a33f8d",
+   "text": "성인 : 말레인산트리메부틴으로서 1회 100 ~ 200 mg 1일 3회 식전에 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203583/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

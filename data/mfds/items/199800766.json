@@ -7,22 +7,31 @@
  "permit_date": "19981017",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223211]클로르페니라민말레산염|[M222724]페닐레프린염산염|[M223211]클로르페니라민말레산염|[M222724]페닐레프린염산염|[M223211]클로르페니라민말레산염|[M222724]페닐레프린염산염",
+ "main_item_ingr": "[M222724]페닐레프린염산염|[M223211]클로르페니라민말레산염|[M222724]페닐레프린염산염|[M223211]클로르페니라민말레산염|[M222724]페닐레프린염산염|[M223211]클로르페니라민말레산염",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/Phenylephrine Hydrochloride",
  "edi_code": "670301364",
  "atc_code": "R01BA53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199800766",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199800766-7b5e9e90",
    "content_sha256": "7b5e9e90eaf76bf41a459a1f5a1fe65afe4c094f44bdf5c4d9e1d20808a41133",
    "ee_text": "1. 감기 또는 알레르기성 및 혈관운동성 비염(코염)에 의한 다음증상의 완화 ; 재채기, 콧물, 코막힘, 눈물 2. 부비동염에 의한 비충혈(코막힘)의 일시적 완화",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800766/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199800766-25ac3058",
+   "content_sha256": "25ac3058adec24780e074be96942285ed406f1520015e8a695572219a706ee9e",
+   "text": "- 만 12세 이상 소아 및 성인 : 4시간마다 10ml씩 복용한다. 24시간 동안 60ml을 초과하지 않으며, 의사의 지시에 따른다. - 만 6세 이상 ~ 12세 미만 소아 : 4시간마다 5ml씩 복용한다. 24시간동안 30ml을 초과하지 않으며, 의사의 지시에 따른다. - 만 2세 이상 ~ 6세 미만 소아 : 의사의 지시에 따른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800766/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

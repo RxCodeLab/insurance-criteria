@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502089",
- "history_fetched_at": "2026-09-08T09:04:11Z",
  "revisions": [
   {
    "revision_id": "202502089-19d191e2",
    "content_sha256": "19d191e24d219850f8d50596218bc1c815f006688706836519ded1b0d47b4319",
    "ee_text": "비듬",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502089/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:11Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-08-13"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502089-f6c5681f",
+   "content_sha256": "f6c5681fe891f4f59bb3d03cb80ada3aabb6cd6b04be8b1289ab480589f42681",
+   "text": "두피와 머리카락에 이 약을 바르고 일반 샴푸처럼 3-5분간 작용한 후에 헹구어 낸다. 치료 : 보통 1주 2회, 2-4주간 적용 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502089/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

@@ -13,6 +13,11 @@
  "atc_code": "C03DA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197500541",
  "history_fetched_at": "2026-12-06T13:59:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6ef72c6e27deb1ab3133ef43c52e8f1dde7d1a934b726ad70a34053fd81c31d4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197500541/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197500541-6ef72c6e",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "6ef72c6e27deb1ab3133ef43c52e8f1dde7d1a934b726ad70a34053fd81c31d4",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197500541/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "197500541-fdb83478",
+   "content_sha256": "fdb83478cd6ccb3c2944a4562cfb4be5f760cb4116c3a93b65a184cfd2a61ab5",
+   "text": "성인 : 스피로노락톤으로서 1일 50-100㎎을 분할 경구투여한다. 이뇨제로 투여할 때는 다른 이뇨제와 병용하는 것이 좋으며, 이 약의 투여를 중지할 경우에는 2-3일간에 걸쳐 감량하고 중단한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197500541/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

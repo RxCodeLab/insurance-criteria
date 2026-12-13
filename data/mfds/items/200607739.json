@@ -5,24 +5,33 @@
  "item_name": "암피캡슐500밀리그람(수출용)(수출명:암피500)",
  "entp_name": "(주)유한양행",
  "permit_date": "20060906",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261201",
+ "status": "취하",
  "main_item_ingr": "[M020089]암피실린|[M020089]암피실린",
  "main_item_ingr_eng": "Ampicillin",
  "edi_code": "",
  "atc_code": "J01CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200607739",
- "history_fetched_at": "2026-08-28T13:24:10Z",
  "revisions": [
   {
    "revision_id": "200607739-9a19ca1c",
    "content_sha256": "9a19ca1ca984ccf2ae7e88844322caed52d9252d313424320a6b0807a21accd2",
    "ee_text": "○ 유효균종 스트렙토콕쿠스 피오게네스(그룹A-베타용혈성), 폐렴연쇄구균, 프로테우스(특히, 프로테우스 미라빌리스), 인플루엔자균, 장티푸스균, 장내구균, 시겔라, 대장균, 포도구균, 임균 ○ 적응증 - 부스럼, 옹종, 연조직염, 농가진, 농피증, 단독 - 편도염, 인후두염, 부비동염, 중이염, 림프절염 - 폐렴, 폐농양, 농흉, 기관지염 - 패혈증, 세균성심내막염, - 임질, 신우신염, 방광염, 요도염 - 발치후 감염, 외상 및 수술후 2차감염 - 복막염, 간농양, 세균성이질 - 골수염, 자궁내감염 - 방선균증, 탄저, 장티푸스",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607739/EE",
    "first_observed_at": "2026-08-28T13:24:10Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:27Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200607739-0ed0c386",
+   "content_sha256": "0ed0c386ef44b656f52164bbfe419c7d9a7d7bfd08ea3fcd77b6ce9aa93a3c23",
+   "text": "(캡슐제)(건조시럽제) ○ 성인 : 암피실린으로서 1회 250～500mg(역가) 1일 4～6회 경구 투여한다. ○ 소아 : 1일 체중 kg당 25～50mg(역가)을 4회 분할 경구 투여한다(건조시럽제에 한함.). ○ 패혈증, 세균성 심내막염의 경우 보통 용량보다 대량을 사용한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 1. 근육주사 ○ 성인 : 암피실린으로서 1회 250～1000mg(역가) 1일 2～4회 근육주사한다. 2. 정맥주사 ○ 성인 : 암피실린으로서 중증감염에 1일 1～2g(역가)을 5% 포도당 주사액 또는 생리식염주사액 20mL에 녹여 1～2회 분할 정맥주사하고, 점적 정맥주사의 경우에는 1일 1～2g(역가)을 염류 보액 또는 5% 포도당 주사액 500mL에 녹여 1～2회 분할 주사한다. 패혈증, 세균성심내막염의 경우에는 보통 용량보다 대량을 사용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607739/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

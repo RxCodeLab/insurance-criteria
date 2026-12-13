@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BX13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201707087",
- "history_fetched_at": "2026-08-27T12:06:57Z",
  "revisions": [
   {
    "revision_id": "201707087-d522f629",
    "content_sha256": "d522f62978a739b547fe5f3923eb49e10cdd859d42e2d42891dc13e9887372aa",
    "ee_text": "1. 다음 질환의 지혈 및 자각증상의 개선 : 위·십이지장궤양, 미란성위염 2. 역류성식도염의 자각증상 개선",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707087/EE",
    "first_observed_at": "2026-08-27T12:06:57Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707087-ba941540",
+   "content_sha256": "ba941540cb29fd93e8ea8a73b6c9e240be4f91dc720edbe4034e01c8d759580f",
+   "text": "위·십이지장궤양 및 미란성 위염의 지혈 및 자각증상 개선과 역류성 식도염의 자각증상 개선 성인 및 만 3세 이상의 소아: 알긴산나트륨으로서 보통 1회 1～3g(이 약 4정~12정)을 1일 3～4회 공복에 경구투여한다. 복용 시 삼키기 전 충분히 씹어 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707087/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

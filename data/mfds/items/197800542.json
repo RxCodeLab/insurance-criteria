@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "D07AC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197800542",
- "history_fetched_at": "2026-12-06T14:50:25Z",
  "revisions": [
   {
    "revision_id": "197800542-0302cf23",
    "content_sha256": "0302cf23067ca6d7f28ae17c0745848c30761079bdeebf52c79364d092687e85",
    "ee_text": "1. 알레르기피부염, 접촉피부염, 만성단순태선(신경피부염), 아토피피부염, 원판상홍반성루푸스, 지루피부염, 건선, 벌레물린데, 방사선피부염, 양진 2. 원형탈모증의 치료",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800542/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:30Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0302cf23067ca6d7f28ae17c0745848c30761079bdeebf52c79364d092687e85",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "197800542-a16161a5",
+   "content_sha256": "a16161a5b8ab9ff8019a9a087b459dd632579089bf36c8fbf43d5e3f68717797",
+   "text": "1일 3 ∼ 4회 적당량을 환부에 잘 문질러 바른다. 증상이 개선되면 1 ∼ 2회로 투여횟수를 줄인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800542/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

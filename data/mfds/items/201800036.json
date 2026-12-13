@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201800036",
- "history_fetched_at": "2026-08-27T12:41:38Z",
  "revisions": [
   {
    "revision_id": "201800036-24d313dc",
    "content_sha256": "24d313dcec1662ce912c821356be6014ae8ab0e3648911e32798ea3a151f636e",
    "ee_text": "다음 질환 및 증상의 진통, 소염(항염) 1) 퇴행성 관절염(골관절염) 2) 어깨관절 주위염 3) 힘줄 및 힘줄윤활막염 4) 힘줄주위염 5) 위팔뼈상과염(테니스엘보 등) 6) 근육통(근, 근막성 요(허리)통증 등) 7) 외상(상처) 후 부기 및 통증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800036/EE",
    "first_observed_at": "2026-08-27T12:41:38Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2018-01-03",
+   "last_observed_at": "2026-12-13T05:26:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800036-a492c398",
+   "content_sha256": "a492c3985027fcc4538397840adb152151959bba0c2349d4b8a8347184540479",
+   "text": "성인(15세 이상) 1일 1회 1매를 환부(질환부위)에 붙인다. 단, 15세 미만은 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800036/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

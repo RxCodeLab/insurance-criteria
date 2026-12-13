@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603360",
- "history_fetched_at": "2026-11-07T18:57:06Z",
  "revisions": [
   {
    "revision_id": "202603360-bf5d9bdf",
    "content_sha256": "bf5d9bdf211fee21cdea2f65ab9c69879238c7fd276dacef9a9705c8e7cbf711",
    "ee_text": "안구건조증과 관련한 증상(각결막 상피 장애)의 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603360/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:57:06Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-11-03"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603360-ac7a5374",
+   "content_sha256": "ac7a53748d03067c95c1eae1bdfde24deb6a16dc25ca038838ef4c6b0f9b9fda",
+   "text": "1회 1방울, 1일 3회 점안한다. 이 약과 다른 점안제를 병용투여하는 경우에는 최소 5분 이상의 간격을 두고 투여한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603360/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

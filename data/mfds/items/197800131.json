@@ -5,29 +5,33 @@
  "item_name": "유한피라진아미드정250밀리그램 (피라진아미드)",
  "entp_name": "(주)유한양행",
  "permit_date": "19780128",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261130",
+ "status": "취하",
  "main_item_ingr": "[M040746]피라진아미드",
  "main_item_ingr_eng": "Pyrazinamide",
  "edi_code": "642102000",
  "atc_code": "J04AK01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197800131",
- "history_fetched_at": "2026-12-06T14:49:17Z",
  "revisions": [
   {
    "revision_id": "197800131-9e947e34",
    "content_sha256": "9e947e345967c839ab69a096d402f8bb2b9bf0a6c98c8312c89278a8b5dde7c2",
    "ee_text": "○ 유효균종 결핵균 ○ 적응증 폐결핵 및 기타 결핵증",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800131/EE",
    "first_observed_at": "2026-08-28T13:23:38Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "9e947e345967c839ab69a096d402f8bb2b9bf0a6c98c8312c89278a8b5dde7c2",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "197800131-45c4a1c4",
+   "content_sha256": "45c4a1c4a3b2fe43bd1be537dfc871de39840a2613001a42e1eeb3431e03a66c",
+   "text": "성인 : 피라진아미드로서 1일 1.5～2.0 g(1일 최대 3 g)을 1～3회 분할 경구투여한다. 원칙적으로 다른 항결핵제와 병용투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800131/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

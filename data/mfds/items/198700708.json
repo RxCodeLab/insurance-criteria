@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700708",
- "history_fetched_at": "2026-12-07T18:59:55Z",
  "revisions": [
   {
    "revision_id": "198700708-f4eca62c",
    "content_sha256": "f4eca62c457e85b72fc89597df29a41a081bc4c8012a83e1e5b6196ef4f4f315",
    "ee_text": "간기능 보조 및 개선, 허약체질 보조 및 개선, 피로 회복",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700708/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f4eca62c457e85b72fc89597df29a41a081bc4c8012a83e1e5b6196ef4f4f315",
-  "3"
+ "usage_revisions": [
+  {
+   "revision_id": "198700708-9a60ff21",
+   "content_sha256": "9a60ff216811f163832c5e97f052632fd592e5337721851ddc6c0d5d72d3274c",
+   "text": "성인 1회 1병, 1일 1-2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700708/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

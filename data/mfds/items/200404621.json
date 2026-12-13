@@ -12,17 +12,26 @@
  "edi_code": "658900131",
  "atc_code": "D07AB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200404621",
- "history_fetched_at": "2026-09-08T08:38:31Z",
  "revisions": [
   {
    "revision_id": "200404621-dc1a2363",
    "content_sha256": "dc1a2363f7bcbd4ada4eb267d9d4e703702555005874afe9a857b69eeec9ddc0",
    "ee_text": "코르티코스테로이드제에 반응하는 피부질환의 가려움 및 염증의 경감",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404621/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:31Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200404621-f240a636",
+   "content_sha256": "f240a636a917c7e4cd8f8a899af83cba975ae288f5b68490e1bf5c8072195d4c",
+   "text": "환부의 상태에 따라 1일 2 ∼ 3회 얇게 바른다. 다른 코르티코스테로이드제와 마찬가지로 상태가 호전될 경우 치료를 중단해야 한다. 만약 2주 이내에 증상의 개선이 보이지 않을 경우 진단의 재평가가 필요하다. 이 약은 밀봉붕대요법으로 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404621/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

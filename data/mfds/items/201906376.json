@@ -7,22 +7,31 @@
  "permit_date": "20190909",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040096]디멘히드리네이트|[M223183]카페인무수물|[M204304]피리독신염산염",
+ "main_item_ingr": "[M204304]피리독신염산염|[M223183]카페인무수물|[M040096]디멘히드리네이트",
  "main_item_ingr_eng": "Anhydrous Caffeine/Dimenhydrinate/Pyridoxine Hydrochloride",
  "edi_code": "",
- "atc_code": "A04AD",
+ "atc_code": "R06AA61",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906376",
- "history_fetched_at": "2026-08-28T13:25:11Z",
  "revisions": [
   {
    "revision_id": "201906376-9e10f901",
    "content_sha256": "9e10f901d2b9184459e96c8289a126a62981700e95a89f9abfb8d8d54c113b30",
    "ee_text": "멀미에 의한 어지러움·구토·두통의 예방 및 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906376/EE",
    "first_observed_at": "2026-08-28T13:25:11Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-09-09",
+   "last_observed_at": "2026-12-13T05:26:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906376-536d2d5f",
+   "content_sha256": "536d2d5f699fd9513e91bcb5bbd58a5eda86acae5e9621e36f46ef6c8abda527",
+   "text": "만 15세 이상: 1회 2포 (12mL) 만 11세 이상 ～ 만 15세 미만: 1회 11/3포 (8mL) 만 7세 이상 ～ 만 11세 미만: 1회 1포 (6 mL) 만 3세 이상 ～ 만 7세 미만: 1회 2/3포 (4 mL) 멀미의 예방에는 승차(선) 30분 전에 복용한다. 또 필요시 추가복용할 경우에는 1회 복용량을 4시간 이상의 간격을 두고 복용한다. 1일 복용횟수는 3회를 한도로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906376/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
   }
  ]
 }

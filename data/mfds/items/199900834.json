@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199900834-7f59bfa1",
+   "content_sha256": "7f59bfa1b0a484e5b3ebdc1661a7cdad12d159b0ee5b47f30ed6508fe67be36d",
+   "text": "성인 및 12세 이상의 소아는 1회 2정을 물과 함께 복용한다. 필요시 6시간 간격으로 복용한다. 1일 총 용량은 8정을 초과하지 않는다. 12세 미만의 소아는 의사 또는 약사의 지시에 따른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900834/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

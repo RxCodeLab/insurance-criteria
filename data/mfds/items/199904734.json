@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199904734",
- "history_fetched_at": "2026-09-08T08:33:08Z",
  "revisions": [
   {
    "revision_id": "199904734-99adb796",
    "content_sha256": "99adb7962e245eba74043e06ac059b51c72ecb78e246436ae6cc08b2e4db0bbf",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염, 고관절증, 목관절증, 무릎관절증, 견관절주위염, 강직성 척추염, 좌상, 염좌, 탈구, 근좌상",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904734/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:08Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199904734-20b49c08",
+   "content_sha256": "20b49c083634f4390717f7a28ed4f635d588f338b0a51343b7076ec97067cb73",
+   "text": "(경구) 성인 : 케토프로펜리진으로서 1회 80mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사) 성인 : 케토프로펜리진으로서 1회 80mg 1일 2회 근육주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904734/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200905903",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "200905903-0e812b17",
    "content_sha256": "0e812b17d9cbe64ce9161fadede641097f5b3379b8a9fdc89441f2bebe4a15cf",
    "ee_text": "식욕부진",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905903/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2020-09-30",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
   },
   {
@@ -41,6 +39,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:22Z",
    "last_observed_at": "2026-08-28T13:24:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200905903-3da1608b",
+   "content_sha256": "3da1608b812cc7b26c36ead913fc5739735191539efa03fe8ff3a44414853d2e",
+   "text": "성인 1회 2정 1일 2회 8일간 식전에 씹어서 복용하고 이후부터는 1회 4정 1일 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905903/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

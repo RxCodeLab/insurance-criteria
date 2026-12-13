@@ -12,7 +12,6 @@
  "edi_code": "626700011",
  "atc_code": "D05AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304102",
- "history_fetched_at": "2026-12-04T21:03:00Z",
  "revisions": [
   {
    "revision_id": "199304102-f599a4c1",
@@ -21,7 +20,8 @@
    "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:56Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304102/EE",
    "official_revision_date": "2020-04-06"
   },
   {
@@ -35,8 +35,21 @@
    "last_observed_at": "2026-09-08T08:28:56Z"
   }
  ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304102-0338b4c7",
+   "content_sha256": "0338b4c7cc53320861d00d89650bc9fad6927c78eaa056ab1530f6f25e559b8c",
+   "text": "성인 환부에 1일 1-2회(아침, 저녁) 바른다. 최대 효과를 위해서는 1일 2회 사용해야 한다. 1주에 100g(1일 약 15g이상)을 초과하여 사용하지 않는다. 칼시포트리올을 함유하는 다른 약과 함께 사용할 경우, 이 약을 포함해서 모든 칼시포트리올 함유 제제의 1주일 총투여량이 칼시포트리올 5mg을 초과해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304102/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:32:14Z",
+ "history_fetched_at_verified": true,
  "history_revision": [
   "f599a4c1a7aa28db64c54436da30de09e5d0b6223664ad0cab4126d9f08a4c2b",
-  "12"
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304102/EE"
  ]
 }

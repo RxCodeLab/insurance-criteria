@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201701117",
- "history_fetched_at": "2026-09-08T08:51:36Z",
  "revisions": [
   {
    "revision_id": "201701117-12241ae8",
    "content_sha256": "12241ae8efa55cee4e6ebd02f155ab12b7d0f9c6fc38da3e7b4bcd1f81be9cd0",
    "ee_text": "의료기구의 화학적 멸균 및 살균소독",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701117/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:36Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701117-e39e3a51",
+   "content_sha256": "e39e3a51a4b0f2a6021b130138d764aba2fe8940b6cb240ad27bc7a5273dc3e5",
+   "text": "원액으로 사용한다. 1) 의료기구를 소독액에 1분 가량(5분 이내) 완전히 완전히 담근다. 내시경 등 미세구멍이 있는 기구류는 주의하여 충분히 접촉시킨다 2) 다량의 멸균정제수로 헹군다. 사용목적에 따라서 물을 사용할 수도 있다. 미세 구멍이 있는 기구류나 구조가 복잡한 기구류는 안쪽 소독액이 잔류하기 쉬우므로 멸균정제수 또는 물을 가압주입하거나 헹굼 시간을 늘려 충분히 헹군다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701117/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

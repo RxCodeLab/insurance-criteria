@@ -7,7 +7,7 @@
  "permit_date": "20090611",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040353]아세트아미노펜|[M050657]말레인산브롬페니라민|[M050833]염산슈도에페드린",
+ "main_item_ingr": "[M050833]염산슈도에페드린|[M050657]말레인산브롬페니라민|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/Brompheniramine Maleate/Pseudoephedrine Hydrochloride",
  "edi_code": "",
  "atc_code": "R05X",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904115/EE",
    "first_observed_at": "2026-08-27T12:59:11Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904115-e1e00076",
+   "content_sha256": "e1e00076e0ad01988c9150d9350211a684aabe3ac994e393a798291817ce5628",
+   "text": "성인 및 12세 이상의 어린이 : 매 6시간 마다 2정 복용, 최대 하루 8정을 초과할 수 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904115/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

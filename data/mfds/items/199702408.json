@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03BX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702408",
- "history_fetched_at": "2026-09-08T08:31:19Z",
  "revisions": [
   {
    "revision_id": "199702408-b566f8c2",
    "content_sha256": "b566f8c2793c5f139041f87c2c72b4c27e26dac38f803e6cdf9a4c49ce20bacd",
    "ee_text": "근골격계 질환에 수반하는 동통성 연축 : 요배통증, 경견완 증후군, 견관절 주위염, 변형성 척추증",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702408/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:19Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199702408-5db1cfa0",
+   "content_sha256": "5db1cfa0ec1bce3d39c4f79c708bd1f130eed38ac42b89f649e75f1e6e3a3d87",
+   "text": "(경구:정제) 성인 : 메실산프리디놀로서 1회 4mg, 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 메실산프리디놀로서 1회 2mg, 1일 1회 근육 또는 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702408/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01DA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199703578",
- "history_fetched_at": "2026-09-08T08:31:30Z",
  "revisions": [
   {
    "revision_id": "199703578-e992e107",
    "content_sha256": "e992e107f54ee1c9811c98b00177763d3b71b4e91a303dce2a8d05067ed8a8ba",
    "ee_text": "협심증.",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703578/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:30Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199703578-c5972aa9",
+   "content_sha256": "c5972aa9fa74d8b9b5b541ffdb94062cf1d782f133575fb492f7c7ad421eaf8b",
+   "text": "1. 성인: 1회 1매(니트로글리세린으로서 5-10mg/24시간)의 패취를 사용한다. 2. 흉부, 상복부, 배부, 상완부, 대퇴부 등 털이 없는 피부 표면에 직접 사용하며털이 있는 부분은 면도 후 부착한다. 3. 인체의 말초부위나 사지 등 과도하게 움직이는 곳에는 부착하지 않는다. 4. 피부 자극을 줄이기 위해 부착 장소를 매번 바꿔준다. 5. 느슨하게 부착되었거나 떨어진 경우 새것으로 바꿔 부착한다. 6. 임상효과, 부작용, 혈압및 심박수 등에 따라 최적용량을 결정한다. 7. 방출량 5mg/24시간 소형 패취로 시작하고 고용량이 필요한 경우 방출량 10mg/24시간 대형 패취를 사용하는 것이 바람직하다. 8. 니트로글리세린의 효과적인 사용을 고려하여, 사용도중 휴약기(8~12시간)를 고려한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703578/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

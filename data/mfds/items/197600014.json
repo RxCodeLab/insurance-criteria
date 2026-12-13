@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197600014",
- "history_fetched_at": "2026-12-06T14:46:32Z",
  "revisions": [
   {
    "revision_id": "197600014-1dbc33e1",
    "content_sha256": "1dbc33e1bf172050845bb3f0e75eaa8f1a2fbf8701ddc3e1111667ecc8d8b707",
    "ee_text": "대부분 복통을 수반한 위장염, 미열·추위·두통·구역이 있는 감기, 감기 후기 증상",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600014/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:23Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "1dbc33e1bf172050845bb3f0e75eaa8f1a2fbf8701ddc3e1111667ecc8d8b707",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "197600014-28fabe2d",
+   "content_sha256": "28fabe2d3b52bd414cf11ca59cc752bcf19bcfe1eebb790d8c2a2fad67e61b96",
+   "text": "보통 성인 1회 1포(4 그램)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600014/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

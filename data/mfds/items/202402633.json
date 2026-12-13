@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:33Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402633-d46520ea",
+   "content_sha256": "d46520ea0e49ea2e8b85ae6737e154782d134dbdecc74132adc98fdadc8a7f7b",
+   "text": "성인 : 프란루카스트수화물로서 1회 50mg을 1일 2회 아침, 저녁 식후 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402633/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
  ]
 }

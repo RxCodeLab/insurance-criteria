@@ -12,22 +12,26 @@
  "edi_code": "642500584",
  "atc_code": "J01DD08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900222",
- "history_fetched_at": "2026-12-08T02:29:31Z",
  "revisions": [
   {
    "revision_id": "198900222-b26fbfe9",
    "content_sha256": "b26fbfe92db869383335060814b3fcb3524aecfe915cc81582a2159cffa971b9",
    "ee_text": "○ 유효균종 연쇄구균(장내구균제외), 폐렴연쇄구균, 임균, 모락셀라 카타랄리스, 대장균, 클레브시엘라, 세라티아, 프로테우스, 인플루엔자균 ○ 적응증 - 기관지염, 기관지확장증(감염 시), 만성호흡기질환의 2차 감염, 폐렴 - 신우신염, 방광염, 임균성요도염 - 담낭염, 담관염 - 성홍열 - 중이염, 부비동염",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900222/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:48Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "b26fbfe92db869383335060814b3fcb3524aecfe915cc81582a2159cffa971b9",
-  "17"
+ "usage_revisions": [
+  {
+   "revision_id": "198900222-d2a45f45",
+   "content_sha256": "d2a45f456f749716e4f668364810a3a7c9a5e7e66df6410ef8bdf7b94f1dd67b",
+   "text": "(캡슐제) ○ 성인 및 체중 30 Kg 이상의 소아 : 세픽심으로서 1회 50～100mg(역가) 1일 2회 경구투여한다. 중증 또는 효과가 불충분한 경우에는 1회 200mg(역가) 1일 2회 투여한다. 연령, 증상에 따라 적절히 증감한다. (산제) ○ 소아 : 세픽심으로서 1회 체중 Kg 당 1.5～3mg(역가) 1일 2회 경구투여한다. 중증 또는 효과가 불충분한 경우에는 1회 체중 Kg당 6mg(역가) 1일 2회 투여 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900222/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

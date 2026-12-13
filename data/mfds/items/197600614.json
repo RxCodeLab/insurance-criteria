@@ -12,22 +12,26 @@
  "edi_code": "642000011",
  "atc_code": "A09AA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197600614",
- "history_fetched_at": "2026-12-06T14:46:58Z",
  "revisions": [
   {
    "revision_id": "197600614-6ae7a89c",
    "content_sha256": "6ae7a89c7481b61978448f08498596dd91615e050d34a8eb1619455a9dee8f25",
    "ee_text": "유아의 유당불내에 의한 소화불량의 개선 1. 1차성 유당불내증 2. 2차성 유당불내증 단일증후성 설사, 급성소화불량증, 감기성설사, 백색변성 설사, 만성설사, 미숙아·신생아의 설사 경관영양식, 경구유동식등의 섭취시 유당불내에 의한 설사의 개선",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600614/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:26Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "6ae7a89c7481b61978448f08498596dd91615e050d34a8eb1619455a9dee8f25",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "197600614-27ec9798",
+   "content_sha256": "27ec979849a8b1450b93e36fce0a69ac268df6000904676da86e2fb73b170a08",
+   "text": "o 유아의 유당불내에 의한 소화불량의 개선 : 베타갈락토시다제로서 1회 1250 ~ 2500 ONPG 단위를 수유시 함께 경구 투여한다. 모유영양의 경우에는 소량의 물에 녹여 수유도중에 투여하고, 인공영양의 경우에는 분 유에 타서 투여한다. 이때 조유온도는 50℃를 넘지 않도록 주의한다. o 경관영양식, 경구유동식 등의 섭취시 유당불내에 의한 설사의 개선 : 섭취유당량 10g에 대하여 5000 ONPG단위를 식사와 함께 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600614/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

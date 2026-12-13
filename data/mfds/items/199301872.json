@@ -7,27 +7,31 @@
  "permit_date": "19930529",
  "cancel_date": "20250401",
  "status": "유효기간만료",
- "main_item_ingr": "[M040006]감초|[M095529]괄루근|[M040535]지모|[M040793]황백|[M040550]천궁|[M040070]당귀|[M051364]숙지황|[M040523]작약|[M051932]현삼",
+ "main_item_ingr": "[M051932]현삼|[M040006]감초|[M095529]괄루근|[M040535]지모|[M040793]황백|[M040550]천궁|[M040070]당귀|[M051364]숙지황|[M040523]작약",
  "main_item_ingr_eng": "Anemarrhena Rhizome/Angelica Gigas Root/Cnidium Rhizome/Licorice/Peony Root/Phellodendron Bark/Prepared Rehmannia Root/Scrophularia Root/Trichosanthes Root",
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199301872",
- "history_fetched_at": "2026-12-12T06:11:42Z",
  "revisions": [
   {
    "revision_id": "199301872-c13a8521",
    "content_sha256": "c13a85213ece51ba13275a219b896877583b95ccb523e6d69c21312cae844aa1",
    "ee_text": "인후통, 인후염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301872/EE",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:10Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c13a85213ece51ba13275a219b896877583b95ccb523e6d69c21312cae844aa1",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "199301872-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301872/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

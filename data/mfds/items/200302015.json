@@ -12,17 +12,15 @@
  "edi_code": "661901830",
  "atc_code": "C04AX28",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200302015",
- "history_fetched_at": "2026-09-08T08:37:08Z",
  "revisions": [
   {
    "revision_id": "200302015-bba34ae4",
    "content_sha256": "bba34ae4692524567b681e539feac93f1e5ba7aac9c80c3ced42e43fd3ee1698",
    "ee_text": "뇌경색 후유증, 뇌출혈 후유증에 따른 어지럼 개선",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302015/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:08Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2020-02-08"
+   "last_observed_at": "2026-12-13T05:25:18Z"
   },
   {
    "revision_id": "200302015-4ec8c7d7",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:37:08Z",
    "last_observed_at": "2026-09-08T08:37:08Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302015-96a2e9f5",
+   "content_sha256": "96a2e9f508e58da144a7724ff4b028e9136a17a9318e84b6df90018ee6aec3bc",
+   "text": "성인 : 이펜프로딜타르타르산염으로서 1회 20 mg을 1일 3회 식후에 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302015/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

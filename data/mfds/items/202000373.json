@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000373",
- "history_fetched_at": "2026-08-28T13:25:14Z",
  "revisions": [
   {
    "revision_id": "202000373-0039d593",
    "content_sha256": "0039d593e3eef33caae90e85594a121bba65d831b8388ee7e43733dd257271cb",
    "ee_text": "상처, 화상, 찢긴 상처(수유기 중의 유두균열(갈라짐) 등), 욕창, 급ㆍ만성 피부염, 습진, 피부 궤양, 기저귀 발진, 햇볕에 탄 곳(일광피부염)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000373/EE",
    "first_observed_at": "2026-08-28T13:25:14Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-01-22",
+   "last_observed_at": "2026-12-13T05:26:49Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000373-df448f41",
+   "content_sha256": "df448f41a5cf44d421784febca8e875a86a05d459b30692fef6fbc4629b01677",
+   "text": "1) 상처를 청결히 한 후 환부에 1일 1-수회 바른다. 2) 수유기 중의 유두균열에는 매 수유 직후 유두에 바른다. 3) 기저귀 발진에는 기저귀 교체 후 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000373/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

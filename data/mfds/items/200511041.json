@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05CX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511041",
- "history_fetched_at": "2026-09-08T08:39:35Z",
  "revisions": [
   {
    "revision_id": "200511041-eeb33905",
    "content_sha256": "eeb33905323f331e2a452ad70d69e396eaf7a84810d552c4eb0db76d624688ef",
    "ee_text": "1. 정맥부전에 의한 증상(다리중압감, 통증, 부종, 야간 종아리 경련)의 개선 2. 통증 정맥류의 개선",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511041/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:35Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511041-294a7bfd",
+   "content_sha256": "294a7bfdcbe0361d96368969610bf4858c33f7ef569b9760d32700d971f287d3",
+   "text": "성인 : 나프타존으로서 1회 10 mg을 1일 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511041/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

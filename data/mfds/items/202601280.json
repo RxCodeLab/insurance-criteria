@@ -7,22 +7,31 @@
  "permit_date": "20260429",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051280]인다파미드|[M090403]발사르탄|[M263840]S-암로디핀베실산염2.5수화물",
+ "main_item_ingr": "[M263840]S-암로디핀베실산염2.5수화물|[M090403]발사르탄|[M051280]인다파미드",
  "main_item_ingr_eng": "Indapamide/S-Amlodipine Besylate 2.5 Hydrate/Valsartan",
  "edi_code": "645606120",
  "atc_code": "C09DX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601280",
- "history_fetched_at": "2026-08-27T12:27:01Z",
  "revisions": [
   {
    "revision_id": "202601280-c49dc3b2",
    "content_sha256": "c49dc3b294cdad5aeed8b9c141d487c282e2afb79efcb528938c25fe721d9664",
    "ee_text": "에스암로디핀(암로디핀)과 발사르탄의 복합요법으로 혈압이 적절하게 조절되지 않는 본태성 고혈압",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601280/EE",
    "first_observed_at": "2026-08-27T12:27:01Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-29",
+   "last_observed_at": "2026-12-13T05:27:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601280-07d648ed",
+   "content_sha256": "07d648ed7b16a6f228731f31a2caa91895f53313f4c51ea157a44c9c7e6ee3aa",
+   "text": "이 약은 1일 1회 1정을 아침 식후에 경구투여한다. 이 약을 투여하기 전에 개개의 성분(에스암로디핀(암로디핀)과 발사르탄의 단독요법 또는 복합요법)으로 용량을 조절할 것이 권장된다. 에스암로디핀(암로디핀)/발사르탄의 복합요법으로 혈압이 조절되지 않는 환자에게 이 약 2.5/80/1.25밀리그램을 투여하며, 환자의 혈압 반응을 고려하여 4주 이상의 간격을 두고 용량을 조절한다. 이 약의 최대투여용량은 2.5/160/2.5밀리그램이다. 에스암로디핀(암로디핀)/발사르탄 복합제와 인다파미드 단일제를 병용하고 있는 환자의 경우, 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601280/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

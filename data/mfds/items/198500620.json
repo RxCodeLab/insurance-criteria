@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N05AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500620",
- "history_fetched_at": "2026-12-06T22:28:21Z",
  "revisions": [
   {
    "revision_id": "198500620-e45afba9",
    "content_sha256": "e45afba9eeff03fc063b96fa9551a40137b73ec2ef22018af7433bf5ea4b4949",
    "ee_text": "정신분열증",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500620/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:03Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e45afba9eeff03fc063b96fa9551a40137b73ec2ef22018af7433bf5ea4b4949",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "198500620-d644f78d",
+   "content_sha256": "d644f78d69e55f75ed680cf7b5a284baa55d87299f99abca8ac4a66242c0a0cf",
+   "text": "성인 : 초회량으로 피모짓으로서 1일 1회 1-3㎎을 경구투여한다. 증상에 따라 1일 4-6㎎까지 점차적으로 증량하며 필요하면 2-3회 분할투여한다. 유지량은 6㎎ 이하이며 1일 최대투여량은 9㎎이다. 1일 1회 투여하는 경우에는 아침에 투여하는 것이 바람직하다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500620/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201666",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200201666-4e7b8e95",
    "content_sha256": "4e7b8e95451ff100ecb8f30e1f1a844ff487cc98c29670de39d6e9f02c6ed098",
    "ee_text": "비교적 체력이 있고, 하복부 근육이 긴장하는 경향이 있는 사람의 다음 증상 : 배뇨통, 잔뇨감, 혼탁뇨, 대하",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201666/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201666-917be930",
+   "content_sha256": "917be93005c8801f8f57743036298796e9c040f66f36d2b03bc8030d572d6b39",
+   "text": "보통 성인 1회 1포(3.5그램)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201666/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

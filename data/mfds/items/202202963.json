@@ -12,17 +12,26 @@
  "edi_code": "643309140",
  "atc_code": "A02X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202963",
- "history_fetched_at": "2026-09-08T09:01:27Z",
  "revisions": [
   {
    "revision_id": "202202963-0a59de07",
    "content_sha256": "0a59de07440b5f3465e3c3eacc2839e162162553a114dab442256d9d33fe6070",
    "ee_text": "급성위염 및 만성위염의 위점막 병변 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202963/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:27Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-07-18"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202963-4ae5f158",
+   "content_sha256": "4ae5f158274a65833c75f6c17ec72a94cc8be567cc9aaf4806075179e50558f1",
+   "text": "성인 : 1회 1정, 1일 3회 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202963/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

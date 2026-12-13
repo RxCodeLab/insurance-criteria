@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200704799",
- "history_fetched_at": "2026-09-08T08:41:25Z",
  "revisions": [
   {
    "revision_id": "200704799-6c235af0",
    "content_sha256": "6c235af0fbaecfd5943fbb9f7cb9a4642d80a5783b5cfd7b38efecec0de09226",
    "ee_text": "당뇨병성 신경증, 대상포진에 의한 신경통, 류마치스성 관절염, 골관절염에 수반하는 동통의 완화",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704799/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:25Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200704799-9b8cf4ff",
+   "content_sha256": "9b8cf4ffaf3a0bce62e7f9c59691e845b663f76a30fed7c8e774e8cfe1ecc688",
+   "text": "성인, 2세 이상 소아 : 1일 3-4회 동통부위에 적당량을 바른다. 초기에는 일시적인 피부작열감이 발생할 수 있으나 며칠안에 대개 사라진다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704799/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05CH01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201219",
- "history_fetched_at": "2026-08-27T13:25:10Z",
  "revisions": [
   {
    "revision_id": "202201219-7d0674a4",
    "content_sha256": "7d0674a4db42a3c7099a95a0d565a922a07b69932d084a6111cd327f73d1b7a6",
    "ee_text": "밤에 깊은 잠을 잘 수 있도록 도움을 줌, 시차 증상을 줄일 수 있음",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201219/EE",
    "first_observed_at": "2026-08-27T13:25:10Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-03-28",
+   "last_observed_at": "2026-12-13T05:27:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201219-7d495560",
+   "content_sha256": "7d495560dd2d3df117641074acbf15752e391c67baa36ead517b9b6f2ed7441b",
+   "text": "1일 1회 1매를 식사 후 취침 전에 개별 포장에서 꺼낸 직후에 바로 혀 위에 놓고, 녹여서 물 없이 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201219/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:18Z",
+   "last_observed_at": "2026-12-13T05:27:18Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200607687",
- "history_fetched_at": "2026-09-08T08:40:30Z",
  "revisions": [
   {
    "revision_id": "200607687-9816e9d4",
    "content_sha256": "9816e9d4fb6859df23f75e5487d5699fcdb0cf0d7509d735e96e06a78c6d75a3",
    "ee_text": "완전비경구영양법(Total parenteral nutrition, TPN)의 정맥주사용 용액에 추가로 사용하여 체내 망간의 혈청치를 유지하고 체내고갈 및 그에 따른 결핍증세를 막는다.",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607687/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:30Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200607687-ab36e1e3",
+   "content_sha256": "ab36e1e3aeef7504127218506a6a7795626348a38841f362cf02cd05bf167219",
+   "text": "이 약은 1 mL 당 망간 0.1 mg을 함유하며, 100 mL 이상의 주사액에 첨가하여 희석한 후 정맥주사한다. 의사의 처방에 따라 사용하되 혈장 내 미량 원소량을 확인하여 용량조절의 지침으로 삼는다. -허용 용량 범위 (정맥주사용)- 구 분 망 간 대사적으로 안정한 TPN 환자 0.15 ∼ 0.8 mg/day (1.5 ∼ 8 mL/day) 소아 환자 2 ∼ 10 μg/kg/day (0.02 ∼ 0.1 mL/kg/day)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607687/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

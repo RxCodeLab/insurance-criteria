@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R07AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507727",
- "history_fetched_at": "2026-09-08T08:49:52Z",
  "revisions": [
   {
    "revision_id": "201507727-0dca3912",
    "content_sha256": "0dca39126cadde7ceb81c4232c1810762f8b7a8239d0da80a41dac4c26c1045e",
    "ee_text": "악성 흉막삼출의 재발방지",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507727/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:52Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507727-a52246c9",
+   "content_sha256": "a52246c9c60502107b9584fcfadb580963cdd61b5be30f8291b0795fac8263be",
+   "text": "이 약 5g을 0.9% 염화나트륨 주사액 50∼100 mL에 현탁하여 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507727/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12CC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202104004",
- "history_fetched_at": "2026-09-08T09:00:12Z",
  "revisions": [
   {
    "revision_id": "202104004-8f0700cf",
    "content_sha256": "8f0700cf94fa1e2566f7ef8cf26699c7c82081272caf7fc4b347b75820e780cf",
    "ee_text": "경련, 자간증의 발작, 자궁경직 방지, 전해질보급(저마그네슘혈증)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104004/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:12Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-05-20"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202104004-be65912c",
+   "content_sha256": "be65912c02aa34edf0466a057295ffa6f694ba757bbbd97b6a721a5c2870f40f",
+   "text": "○ 저마그네슘혈증에 의한 경련 : 마그네슘황산염으로서 1 ∼ 2 g을 정맥주사한다(4.05 ∼ 8.1 mmol). ○ 자간증의 발작 : 이 약으로서 4 ∼ 5 g을 10분간 정맥주사 한다(16.2 ∼ 20.25 mmol) ○ 자궁경직 방지 : 이 약으로서 초기 4 g을 정맥주사한다(16.2 mmol). 이후 1 g을 투여할 수 있다. ○ 전해질보급(저마그네슘혈증) : 이 약으로서 1 g을 6시간마다 4회 근육주사한다. 또는 이 약 5 g을 5 % 포도당주사액이나 0.9 % 생리식염 주사액에 첨가하여 3시간동안 정맥내투여를 할 수 있다. 결핍증 치료시 환자의 신장배출기능을 잘 살펴야 한다. ○ 소아 : 이 약의 안전성은 시험된 바 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104004/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

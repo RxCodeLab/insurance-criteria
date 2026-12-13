@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100906",
- "history_fetched_at": "2026-09-08T08:35:01Z",
  "revisions": [
   {
    "revision_id": "200100906-180c8194",
    "content_sha256": "180c8194b1ceb88c01bc6137a28fcef198cf3529fd51ec276b4c975676d4f5f8",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내 이상발효",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100906/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:01Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100906-6d7a79d4",
+   "content_sha256": "6d7a79d45e550e80f20daadac26b1e978c2267a45221fd5bc9c93930a5361d27",
+   "text": "*150 mg 1. 성인 및 12세 이상의 소아 : 락토바실루스아시도필루스균으로서 1회 150 mg ∼ 300 mg(생균수로서 5 × 107개 ∼ 1 × 108개)을 1일 1 ∼ 3회 복용한다. 2. 8세 이상 12세 미만의 소아 : 이 약으로서 1회 150 mg ∼ 300 mg(생균수로서 5 × 107개 ∼ 1 × 108개)을 1일 1 ∼ 2회 복용한다. *300 mg 1. 성인 및 12세 이상의 소아 : 락토바실루스아시도필루스균으로서 1회 300 mg(생균수로서 1 × 108개)을 1일 1 ∼ 3회 복용한다. 2. 8세이상 12세 미만의 소아 : 이 약으로서 1회 300 mg(생균수로서 1 × 108개)을 1일 1 ∼ 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100906/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

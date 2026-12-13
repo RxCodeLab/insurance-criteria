@@ -7,22 +7,31 @@
  "permit_date": "20111215",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M086537]마늘유|[M080879]은행엽엑스|[M050778]멜리사엽건조엑스|[M095863]서양산사자60%에탄올엑스",
+ "main_item_ingr": "[M095863]서양산사자60%에탄올엑스|[M050778]멜리사엽건조엑스|[M080879]은행엽엑스|[M086537]마늘유",
  "main_item_ingr_eng": "Allium Sativum Oil/Ginkgo Leaf Extract/Hawthorn Berry 60% Ethanol Extract/Mellisa Folium Dry Extract",
  "edi_code": "",
  "atc_code": "C04AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201110831",
- "history_fetched_at": "2026-09-08T08:45:05Z",
  "revisions": [
   {
    "revision_id": "201110831-0f05338c",
    "content_sha256": "0f05338c6e60ef0c08c383ddee28cc02c79ce4fabb568e41b2e36f2b912e2e57",
    "ee_text": "혈액순환장애(동맥경화)에 의한 제증상 : 기억력 감퇴, 무기력증, 집중력약화, 현기증, 만성피로",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110831/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:05Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201110831-02a8986a",
+   "content_sha256": "02a8986adc541ba0a34a88b605b73e23dc9017d3e4289947bcee66e8dff9c22a",
+   "text": "성인 1일 3회, 1회 1 ~ 2 캅셀을 식전 또는 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110831/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

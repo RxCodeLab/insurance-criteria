@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J04AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201401107",
- "history_fetched_at": "2026-08-27T12:48:00Z",
  "revisions": [
   {
    "revision_id": "201401107-7d7d5ae4",
    "content_sha256": "7d7d5ae4a8966571681f6fe26c04b4a2aad9e10eac90f1ab838359713bf34fd0",
    "ee_text": "1. 유효균종 : 결핵균 2. 적응증 주효능효과: 폐결핵, 기타결핵증",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401107/EE",
    "first_observed_at": "2026-08-27T12:48:00Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:52Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201401107-0878a326",
+   "content_sha256": "0878a326b4257a8d7c76bdf4e97b1e0aca91523fdb4a7861c9bb5fc19ed2a35a",
+   "text": "보통 성인 1일 1-2정(프로티온아미드로서 0.5-1그램)을 1-3회 분할 경구투여 한다. 소아는 1일 체중 킬로그램당 10밀리그램을 1-3회 분할 경구투여 한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401107/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
   }
  ]
 }

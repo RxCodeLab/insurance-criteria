@@ -12,17 +12,26 @@
  "edi_code": "643505741",
  "atc_code": "S01FA56",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201007519",
- "history_fetched_at": "2026-08-28T13:24:24Z",
  "revisions": [
   {
    "revision_id": "201007519-17deea6e",
    "content_sha256": "17deea6ee3f4bdd5660a6d4d55b69024fccc07b7a284c19bc63bedf6487e82e7",
    "ee_text": "진단 또는 치료를 목적으로 하는 산동 또는 조절 마비",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007519/EE",
    "first_observed_at": "2026-08-28T13:24:24Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:40Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201007519-16d1299e",
+   "content_sha256": "16d1299e25d488e92b1f81cbe1b6c749d3ec8586304a15b7756682ac8ee3e2fa",
+   "text": "산동에는 1회 1-2방울을 점안한다. 또는 1회 1방울을 3-5분 간격으로 2회 점안한다. 조절마비에는 1회 1방울을 3-5분 간격으로 2-3회 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007519/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

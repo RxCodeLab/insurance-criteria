@@ -7,22 +7,31 @@
  "permit_date": "20190724",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223237]테트라히드로졸린염산염|[M051832]플루오로메톨론",
+ "main_item_ingr": "[M051832]플루오로메톨론|[M223237]테트라히드로졸린염산염",
  "main_item_ingr_eng": "Fluorometholone/Tetrahydrozoline Hydrochloride",
  "edi_code": "657807061",
  "atc_code": "S01B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201905267",
- "history_fetched_at": "2026-09-08T08:55:54Z",
  "revisions": [
   {
    "revision_id": "201905267-b98433ed",
    "content_sha256": "b98433ede8f3067ba8a21e2f4a3fbbf4a35e0e2eaf5de671281071b0485aba13",
    "ee_text": "1. 심한 부종과 충혈이 있는 급성 비감염성 결막염ㆍ알레르기성 각막염 2. 전안부의 비감염성 염증(전포도막염, 상공막염, 공막염) 3. 사시절개술ㆍ백내장ㆍ녹내장 수술 후 염증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905267/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:54Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-07-24"
+   "last_observed_at": "2026-12-13T05:26:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905267-960ffd44",
+   "content_sha256": "960ffd44e58019cf3d4f8686eb6f7fbaa8dbd2a5cfa33b09e9514e6b072fe7cf",
+   "text": "1회 1방울 1일 2-3회 결막낭내에 점안한다. 성인의 경우 처음 24-48시간 동안은 1시간마다 1방울씩 점안할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905267/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:40Z",
+   "last_observed_at": "2026-12-13T05:26:40Z"
   }
  ]
 }

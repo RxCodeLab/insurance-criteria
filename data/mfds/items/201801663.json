@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801663",
- "history_fetched_at": "2026-08-28T13:24:59Z",
  "revisions": [
   {
    "revision_id": "201801663-8b5337db",
    "content_sha256": "8b5337db23d680dd6dc6770fff0e153cc7ac8b6d4328cfffbce56555f53e3163",
    "ee_text": "상처 조직의 치료 후 처치(비대성 • 켈로이드성 흉터, 여드름 흉터, 수술 흉터)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801663/EE",
    "first_observed_at": "2026-08-28T13:24:59Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-04-17",
+   "last_observed_at": "2026-12-13T05:26:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801663-9696af29",
+   "content_sha256": "9696af292af8aa9b4a8c5e948f88e9a75ae7b1ad393802d8b737f8afed2c1bb8",
+   "text": "성인 및 2세 이상의 소아 : 상처 및 주변 피부에 1일 수회 적용하여 가볍게 마사지한다. 성인의 경우 비후성 흉터에 대해서는 전날 두껍게 바르고 붕대로 고정하여, 하루 저녁동안 적용할 수도 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801663/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "H03BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200004631",
- "history_fetched_at": "2026-09-08T08:34:16Z",
  "revisions": [
   {
    "revision_id": "200004631-8076b5ca",
    "content_sha256": "8076b5cae92fc2e78f732a93ffbf28e7ae805bd0ebb4676108cce2e9970236a7",
    "ee_text": "갑상선기능 감소를 요하는 다음의 제질환 : 갑상선기능 항진증, 갑상선기능 항진증에서의 갑상선절제술 전처치, 방사선 요오드법의처치 및 병용요법",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004631/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:16Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200004631-63921ab5",
+   "content_sha256": "63921ab5f624c1bd1e807f46d7dc5746551938c11a40199323d40ff24bf797a4",
+   "text": "1. 성인 초기요법 : 초회량으로 1일20-60밀리그람을 2-3회 분복하며, 갑상선기능 정상이 될 때까지 계속 투여한다. 후속 요법 : 1) 유지요법 : 갑상선기능 정상상태가 유지됨에 따라 용량을 점차 감량하며 최후 용량은 1일 5-15밀리그람 치료를 최소 6개월에서 18개월까지 계속한다. 2) 치환요법 : 초회량 1일 20-60밀리그람을 유지하면서, 갑상선 기능저하를 방지하기 위해 병용요법으로서 엘-티록신을 50-150마이크로그람 투여치로는 최소 6-18개월까지 계속한다. 2. 어린이 : 보통 초회량은 1일 15밀리그람 3. 노인 : 특별한 용량요법은 불필요하나 사용상의 주의사항을 고려한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004631/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

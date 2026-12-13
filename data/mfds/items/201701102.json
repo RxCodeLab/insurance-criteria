@@ -12,17 +12,26 @@
  "edi_code": "665600221",
  "atc_code": "S01GX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201701102",
- "history_fetched_at": "2026-09-08T08:51:35Z",
  "revisions": [
   {
    "revision_id": "201701102-0c518888",
    "content_sha256": "0c518888d5fd533803a13ba5417537a6bda768a749580daa1963fc327a0c6550",
    "ee_text": "알레르기결막염, 봄철 각막염이나 결막염",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701102/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:35Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701102-6ac59b3e",
+   "content_sha256": "6ac59b3eff8317964fac92a364c0d24242cb1932571ff37dd7342094c707c890",
+   "text": "1회 1방울 1일 2회(아침, 저녁) 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701102/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

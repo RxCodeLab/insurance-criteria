@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501870",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200501870-85305fdc",
    "content_sha256": "85305fdc52e06fedc8089cb445fd86b121d9f730c558fbc42fa3b864eaeaeb0d",
    "ee_text": "1. 주효능 효과 변비",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501870/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501870-8a30da3e",
+   "content_sha256": "8a30da3eb686bf5d45ee8859961051f4030c0f00bab535611e828dc839264449",
+   "text": "(경구) o 캅셀제 ㆍ성인 : 피코황산나트륨으로서 1일 1회 5-7.5mg을 취침시에 경구투여한다. ㆍ소아(7-15세) : 1일 1회 5mg을 취침시에 투여한다. ㆍ연령, 증상에 따라 적절히 증감한다. o 액제 ㆍ성인 : 피코황산나트륨으로서 1일 1회 5-7.5mg(10-15방울)을 취침시에 경구투여한다. ㆍ소아 : 7-15세 1회 5mg, 4-6세 1회 3.5mg, 1-3세 1회 3mg, 7-12개월 1회 1.5mg, 6개월 미만 1회 1mg 1일 1회 취침시에 투여한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501870/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

@@ -7,7 +7,7 @@
  "permit_date": "20210830",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M246943]이부프로펜나트륨이수화물|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M246943]이부프로펜나트륨이수화물",
  "main_item_ingr_eng": "Acetaminophen/Ibuprofen Sodium Dihydrate",
  "edi_code": "",
  "atc_code": "N02BE51",
@@ -20,8 +20,27 @@
    "ee_text": "성인에서 통증으로 인하여 신속하게 정맥 투여할 필요가 있거나 다른 경로로 투여할 수 없는 경우 - 중등도 ~ 중증의 통증(특히 수술 후)의 단기간 치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106243/EE",
    "first_observed_at": "2026-08-27T13:03:43Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106243-252da598",
+   "content_sha256": "252da598edc8392ad692fd8a2f42dde17cf8525e5d1cc6fca703bfecb95f862c",
+   "text": "성인 이 약은 1바이알(100mL, 아세트아미노펜/이부프로펜으로서 1000mg/300mg)을 필요에 따라 매 6시간 간격으로 정맥내 주입으로 투여한다. 1일 최대 투여량은 아세트아미노펜으로서 4 g을 초과하지 않는다. 이 약은 15분 동안 정맥내 주입으로 투여한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106243/UD",
+   "official_revision_date": "20210830"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:41:20Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "252da598edc8392ad692fd8a2f42dde17cf8525e5d1cc6fca703bfecb95f862c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106243/UD"
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C08CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604159",
- "history_fetched_at": "2026-09-08T08:50:58Z",
  "revisions": [
   {
    "revision_id": "201604159-b360e542",
    "content_sha256": "b360e5422266e28a39878d87a7edc4cde1c4b2708b8bf2ef2b3c74e33e4cb5db",
    "ee_text": "고혈압, 관상동맥의 고정폐쇄(안정협심증) 또는 관상혈관계의 혈관경련수축(이형협심증)에 의한 심근성허혈증",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604159/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:58Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604159-d2f30813",
+   "content_sha256": "d2f30813498593f3eea06bf742c1c7012270b41565c92649592529dfad394218",
+   "text": "이 약은 충분한 양의 물과 함께 복용한다. 성인 : 에스암로디핀으로서 1일 1회 2.5 mg을 경구투여하며 환자의 반응에 따라 1일 최대 5 mg까지 증량할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604159/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

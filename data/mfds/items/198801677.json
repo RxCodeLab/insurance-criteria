@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198801677",
- "history_fetched_at": "2026-12-08T02:25:09Z",
  "revisions": [
   {
    "revision_id": "198801677-8a1078ef",
    "content_sha256": "8a1078ef25ace107b04c61ebd0dd7748fb8c2e0a88db50b75349c653274110ae",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염, 근육통, 신경통, 외상후 . 수술후 동통, 두통, 치통, 이통, 월경통",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801677/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8a1078ef25ace107b04c61ebd0dd7748fb8c2e0a88db50b75349c653274110ae",
-  "2"
+ "usage_revisions": [
+  {
+   "revision_id": "198801677-5e30621b",
+   "content_sha256": "5e30621bab9a9a2121bf0c3dcb4686260d57b138193d16b591afa7d5a002f22b",
+   "text": "성인 : 클로닉신리진으로서 1회 125-250mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801677/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

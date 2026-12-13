@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507212",
- "history_fetched_at": "2026-09-08T08:49:42Z",
  "revisions": [
   {
    "revision_id": "201507212-3b9a4827",
    "content_sha256": "3b9a4827f24dce384579f780962b0459c0843014d6515ec9923e7bd06c09fab2",
    "ee_text": "원기가 없고 위장 기능이 쇠약해져 피로하기 쉬운 다음 증상 : 허약체질, 피로권태, 병후쇠약, 식욕감퇴(식욕부진), 도한(盜汗, 야간에 자는 동안 땀이 나지만 느끼지 못하고 깨어나면 땀이 그치는 증상)",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507212/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:42Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507212-382a8cda",
+   "content_sha256": "382a8cdad95d1057beaf44588b546d67afcd5f677b67f7d8163d23a00419afda",
+   "text": "보통 성인 1일 7.5g을 2∼3회 나누어 식전 또는 식간(식사 때와 식사 때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507212/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
   }
  ]
 }

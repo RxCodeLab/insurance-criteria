@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L01BC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199802572",
- "history_fetched_at": "2026-09-08T08:32:06Z",
  "revisions": [
   {
    "revision_id": "199802572-7ae76610",
    "content_sha256": "7ae766101193eb790b074ff38666e658c568dd9b71fedd3f9ce4bc09a786f8d7",
    "ee_text": "위암, 결장·직장암, 유방암",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802572/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:06Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199802572-da16ea4e",
+   "content_sha256": "da16ea4e823d4fd425fa9887aa1051c12ec621d28555a398407f025316227f26",
+   "text": "보통 독시플루리딘으로서 1일 800～1,200 mg을 3～4회로 분할하여 경구투여한다. 연령, 증상에 따라 적절히 증감한다. 다른 항암제와 병용 시에도 상기 용법·용량에 준하여 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802572/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

@@ -7,12 +7,11 @@
  "permit_date": "19930309",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M218567]L-메티오닌|[M204442]L-페닐알라닌|[M103060]L-트레오닌|[M218015]L-트립토판|[M209360]L-발린|[M209366]L-알라닌|[M244189]L-리신아세트산염|[M222531]L-류신|[M088656]글리신|[M204435]L-세린|[M214861]L-프롤린|[M215288]L-히스티딘|[M103077]L-아르기닌|[M222530]L-이소류신",
+ "main_item_ingr": "[M218567]L-메티오닌|[M204442]L-페닐알라닌|[M103060]L-트레오닌|[M218015]L-트립토판|[M209360]L-발린|[M209366]L-알라닌|[M244189]L-리신아세트산염|[M222531]L-류신|[M222530]L-이소류신|[M103077]L-아르기닌|[M215288]L-히스티딘|[M214861]L-프롤린|[M204435]L-세린|[M088656]글리신",
  "main_item_ingr_eng": "Glycine/L-Alanine/L-Arginine/L-Histidine/L-Isoleucine/L-Leucine/L-Lysine Acetate/L-Methionine/L-Phenylalanine/L-Proline/L-Serine/L-Threonine/L-Tryptophan/L-Valine",
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304469",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199304469-ceec1cab",
@@ -20,9 +19,27 @@
    "ee_text": "다음 상태시의 아미노산 보급 : 저단백혈증, 저영양상태, 수술전후",
    "ee_doc_id": "13",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304469/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304469-a3c3cb8f",
+   "content_sha256": "a3c3cb8f954c15bb62bc78b7293f6ced278d5c5c567ea0a6af63d53182ed28cc",
+   "text": "○성인 : 총 아미노산으로서 체중 kg 당 1일 1～1.5 g을 최대용량으로 정맥 내 점적주사한다. ○투여속도 : 60분간에 총 아미노산으로서 10 g 정도의 농도가 바람직하며, 1분간 30～40적을 점적주사함으로 원칙으로 한다. 소아, 고령자, 단백요구량이 많은 화상환자 등의 경우는 용량 및 주입속도를 조절하여 투여하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304469/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:33:22Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ceec1cab7970035ef14bd4e8e9e7cd97290cc2e657a12fd90eba075dff91c5cf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304469/EE"
  ]
 }

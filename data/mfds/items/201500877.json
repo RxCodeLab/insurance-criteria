@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500877",
- "history_fetched_at": "2026-09-08T08:48:29Z",
  "revisions": [
   {
    "revision_id": "201500877-25ef650c",
    "content_sha256": "25ef650cd9f026b20fe77e37089fe17675cbe014c35e808174a53ca28cdd5bc6",
    "ee_text": "다음 증상의 진통 · 소염(항염) : 어깨결림, 요(허리)통, 신경통, 류마티스, 타박상, 염좌(삠), 근육통, 관절통",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500877/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:29Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500877-9a7affa5",
+   "content_sha256": "9a7affa554e5f338db8c86b1cf946efd9a46bdb7ddf9fe199afe94084a34beda",
+   "text": "1일 1~2회 환부(질환 부위)에 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500877/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

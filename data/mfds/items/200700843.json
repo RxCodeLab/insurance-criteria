@@ -41,5 +41,16 @@
    "first_observed_at": "2026-08-28T13:24:11Z",
    "last_observed_at": "2026-08-28T13:24:11Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200700843-c46bfbcb",
+   "content_sha256": "c46bfbcbbb8aa231ac83e70d6b7d1906d3b1616b2c77536519c0e45cd433eb4d",
+   "text": "보통 성인 1일 1회 1캡슐을 아침 식사 전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200700843/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
  ]
 }

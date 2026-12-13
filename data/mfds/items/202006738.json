@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05CM",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202006738",
- "history_fetched_at": "2026-09-08T08:59:27Z",
  "revisions": [
   {
    "revision_id": "202006738-411199cf",
    "content_sha256": "411199cf5fdf40c21796b8460c41e18fdde472ee2ea4a8ecc0790fb12622bf23",
    "ee_text": "심신이 피로하고 허약하여 잠을 자지 못하는 경우",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006738/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:27Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-05"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202006738-c4453d4c",
+   "content_sha256": "c4453d4c16e63143dba7c6c164dd7f1009be3249722b3aa22101d8a0367ad712",
+   "text": "보통 성인 1회 2정(1회 용량)을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006738/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

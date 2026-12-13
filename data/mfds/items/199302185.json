@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "D06AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302185",
- "history_fetched_at": "2026-09-08T08:28:51Z",
  "revisions": [
   {
    "revision_id": "199302185-eed7711b",
@@ -21,8 +20,26 @@
    "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:51Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302185/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302185-bd2da982",
+   "content_sha256": "bd2da98246630f30146c0a830d9dcbf6823ea4fc30939b64bd80bf10a0a25cc1",
+   "text": "환부(질환부위)를 깨끗이 하고 1일 1~2회 적당량을 환부(질환부위)에 직접 바르거나 무균거즈에 넓게 펴발라 붙인다. 두꺼운 층에는 적용을 피하며 보통 1주 정도로 투여기간을 제한한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302185/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:28:30Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "eed7711b7589b179abf5ff5c0c3a26079de1b3c20a0ff9b0479f646cda3ea530",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302185/EE"
  ]
 }

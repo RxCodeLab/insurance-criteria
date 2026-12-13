@@ -7,22 +7,31 @@
  "permit_date": "20041203",
  "cancel_date": "20251016",
  "status": "취하",
- "main_item_ingr": "[M081416]초산아연|[M040110]염산디펜히드라민",
+ "main_item_ingr": "[M040110]염산디펜히드라민|[M081416]초산아연",
  "main_item_ingr_eng": "Diphenhydramine Hydrochloride/Zinc Acetate Hydrate",
  "edi_code": "",
  "atc_code": "D04AA32",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400283",
- "history_fetched_at": "2026-09-08T08:37:32Z",
  "revisions": [
   {
    "revision_id": "200400283-1a6a5e34",
    "content_sha256": "1a6a5e3409d9ff6cefffb671f60795822a3dcf4dce90516df3a7db48a7ee7866",
    "ee_text": "가려움증과 통증의 일시적인 경감 : 벌레 물림, 옻 등으로 인한 경미한 피부자극과 발진",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400283/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:32Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400283-59545a37",
+   "content_sha256": "59545a3769ec1fa65a1ef66fd8711ee69df48145d465e147871208d1e5303330",
+   "text": "12세 이상 어린이 및 성인 : 1일 3～4회 또는 의사의 지시대로 사용한다. 12세 이하의 어린이 : 의사와 상의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400283/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

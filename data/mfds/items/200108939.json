@@ -12,17 +12,26 @@
  "edi_code": "641000080",
  "atc_code": "N01BB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108939",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200108939-d0549904",
    "content_sha256": "d0549904f9c20dd62af2c6d3117988d0fbd4322135d4f6cddd4546d04f8a8280",
    "ee_text": "치과영역에 대한 전달마취, 침윤마취",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108939/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200108939-65a575fc",
+   "content_sha256": "65a575fc77d86870b3c6a547fda6758f2aaef75523d479a1188245a15bb274f2",
+   "text": "주사속도는 15초에 0.5 mL를 초과하여 투여하지 않는다. 혈관주사를 피하기 위하여 흡출점검을 반드시 한다. ○ 성인 신경 폐쇄 및 침윤마취 : 일반적으로 이 약 1 ∼ 4 mL(리도카인염산염으로서 20 ∼ 80 mg)로 충분하다. 2시간 이내 6 mL(리도카인염산염으로서 120 mg)를 초과하지 않으며 24시간 이내 10 mL(리도카인염산염으로서 200 mg)를 초과하지 않는다. ○ 소아 일반적으로 리도카인염산염으로서 20 ∼ 30 mg을 사용하며, 통상 체중(kg) x 1.33의 계산법을 사용한다. 체중(kg) 권장용량 리도카인염산염(mg) 주사액(mL) 20< ≤30 5 ∼ 20 0.25 ∼ 1 30< ≤40 10 ∼ 40 0.5 ∼ 2 40< ≤50 10 ∼ 40 0.5 ∼ 2 50< ≤60 10 ∼ 60 0.5 ∼ 3 60< ≤70 20 ∼ 80 1 ∼ 4 70< ≤80 20 ∼ 80 1 ∼ 4 * 20 ∼ 30 kg의 소아 : 2시간 이내 1.5 mL(리도카인염산염으로서 30 mg)를 초과하지 않으며 24시간 이내 2.5 mL(리도카인염산염으로서 50 mg)를 초과하지 않는다. * 30 ∼ 40 kg의 소아 : 2시간 이내 2 mL(리도카인염산염으로서 40 mg)를 초과하지 않으며 24시간 이내 5 mL(리도카인염산염으로서 100 mg)를 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108939/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

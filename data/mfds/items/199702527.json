@@ -13,6 +13,10 @@
  "atc_code": "A11HA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702527",
  "history_fetched_at": "2026-12-04T22:00:42Z",
+ "history_revision": [
+  "8bf30357cfa962df32155bc6c852bf7a9b08994a53fa8f2e13f0f9a68f8bd0bc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702527/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199702527-8bf30357",
@@ -34,8 +38,15 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "8bf30357cfa962df32155bc6c852bf7a9b08994a53fa8f2e13f0f9a68f8bd0bc",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702527/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199702527-8a284f65",
+   "content_sha256": "8a284f651ce7fb8680b47246aec1ea542d63db0b0f4531cb45dba65a1e84e257",
+   "text": "○ 성인 : 염산피리독신으로서 성인 1일 10～100 mg을 복용한다. - 비타민 B6 의존증인 경우에는 고용량을 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702527/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

@@ -7,7 +7,7 @@
  "permit_date": "20010319",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040353]아세트아미노펜|[M223057]부틸스코폴라민브롬화물",
+ "main_item_ingr": "[M223057]부틸스코폴라민브롬화물|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/Scopolamine Butylbromide",
  "edi_code": "",
  "atc_code": "A03DB04",
@@ -20,8 +20,19 @@
    "ee_text": "위장관계 질환의 발작성 동통 또는 담도계, 비뇨기계, 월경곤란증 등 여성 생식기계의 기능장애 및 경련성 동통",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102653/EE",
    "first_observed_at": "2026-08-27T11:01:47Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102653-2f96a08f",
+   "content_sha256": "2f96a08f376c8d2ae91ff6c2e07a95ccaf55bbb5db84a6960528ee5eb658010d",
+   "text": "성인 1회 1-2정 1일 3회 경구투여한다. 1일 최대용량은 6정을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102653/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

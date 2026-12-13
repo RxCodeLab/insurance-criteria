@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:46:08Z",
    "last_observed_at": "2026-09-08T08:46:08Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307906-104e88d7",
+   "content_sha256": "104e88d78638ae44fd787ada90f4be3f331e253c55a156dd7790fd65b3fea35e",
+   "text": "경증에서 중등도의 감염의 경우, 4시간마다 감염부위에 1～2방울씩 점안한다. 중증 감염의 경우, 증상이 개선될 때까지 매 시간 2방울씩 점적하고, 점차 감량 중단한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307906/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
+  }
  ]
 }

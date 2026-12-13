@@ -7,7 +7,7 @@
  "permit_date": "20090302",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M070865]알긴산|[M244062]카르복시메틸셀룰로오스나트륨",
+ "main_item_ingr": "[M244062]카르복시메틸셀룰로오스나트륨|[M070865]알긴산",
  "main_item_ingr_eng": "Alginic Acid/Carboxymethylcellulose Sodium",
  "edi_code": "",
  "atc_code": "A08AX",
@@ -20,7 +20,7 @@
    "ee_text": "음식물 섭취 감소를 통한 체중감량의 보조요법 ☆ 국내임상시험결과 추가제출(의약품 재평가 진행 중)",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901620/EE",
    "first_observed_at": "2026-08-27T12:06:42Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-27T12:06:42Z",
    "last_observed_at": "2026-08-27T12:06:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200901620-64554f4b",
+   "content_sha256": "64554f4bde256a7c8b09a59071c0695e8448d06ed547796db16cc43ad1323bd6",
+   "text": "1일 3회 2정씩 식전에 복용하고 필요에 따라서는 취침전에 추가로 2정 복용가능하다. 충분한 양의 물과 함께 복용하는 것이 좋다. 권장량을 최소 3-4주간 복용할 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901620/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

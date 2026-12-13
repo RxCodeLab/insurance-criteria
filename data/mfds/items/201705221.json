@@ -7,7 +7,7 @@
  "permit_date": "20170704",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M203364]슈도에페드린염산염|[M247022]브롬페니라민말레산염|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M247022]브롬페니라민말레산염|[M203364]슈도에페드린염산염",
  "main_item_ingr_eng": "Acetaminophen/Brompheniramine Maleate/Pseudoephedrine Hydrochloride",
  "edi_code": "",
  "atc_code": "R05X",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705221/EE",
    "first_observed_at": "2026-08-27T13:01:14Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
+   "last_observed_at": "2026-12-13T05:26:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201705221-ffb24cce",
+   "content_sha256": "ffb24ccea53f5e31d1e6a7eccd259006bda2caf4e57cde40712cd9e60335b6c3",
+   "text": "만 15세 이상 및 성인 : 1회 2캡슐을 1일 3회, 식후 30분에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705221/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

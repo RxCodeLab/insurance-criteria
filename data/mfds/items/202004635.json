@@ -12,17 +12,26 @@
  "edi_code": "621100260",
  "atc_code": "N04BD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004635",
- "history_fetched_at": "2026-09-08T08:59:10Z",
  "revisions": [
   {
    "revision_id": "202004635-2f9ddf56",
    "content_sha256": "2f9ddf56c3c9ab92aee2bb779bfae8465215e4a27585f1e3eb2024f99cc16bb2",
    "ee_text": "운동 동요 증상(end of dose motor fluctuations)이 있는 특발성 파킨슨병 환자에서 레보도파 함유 제제의 보조요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004635/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:10Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-06-24"
+   "last_observed_at": "2026-12-13T05:26:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004635-b1ac6c27",
+   "content_sha256": "b1ac6c27f49209bb5dfd1ce3aefbb9b545ead919064069d9ad9daa054d523816",
+   "text": "1. 이 약은 레보도파 함유 제제와 병용으로 투여한다. 이 약은 1일 1회 50 mg으로 투여를 시작하며, 개개 환자의 반응과 내약성에 근거하여 1일 1회 100 mg(50 mg 2정)으로 증량할 수 있다. 이 약은 식사와 관계없이 복용할 수 있다. 2. 간장애 환자 경증의 간장애(Child-Pugh A) 환자에서의 용량 조절은 필요하지 않다. 중등증의 간장애(Child-Pugh B) 환자에서 이 약의 용량은 1일 50 mg을 초과해서는 안된다. 중증의 간장애 환자(Child-Pugh C)에서 이 약의 투여는 권장되지 않는다[사용상의 주의사항 4. 일반적 주의 참조].",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004635/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:59Z",
+   "last_observed_at": "2026-12-13T05:26:59Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "P02CA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199400833",
- "history_fetched_at": "2026-09-08T08:29:12Z",
  "revisions": [
   {
    "revision_id": "199400833-fde38b74",
    "content_sha256": "fde38b74a741521c6aecdafdd8894160fd681f324d52a294df2416ec9ade237f",
    "ee_text": "회충, 요충, 편충, 십이지장충의 감염 및 이들 혼합감염의 치료",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400833/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:12Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199400833-ccd95d32",
+   "content_sha256": "ccd95d3252081464be372c6f8e57f28c93b0496b4a4b2c5e490b4a547448a40c",
+   "text": "(정제) 성인 및 소아 구별없이 500mg을 단회 복용한다. (현탁액) 성인 및 소아 구별없이 500mg(15mL)를 단회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400833/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

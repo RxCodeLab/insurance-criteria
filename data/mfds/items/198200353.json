@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198200353",
- "history_fetched_at": "2026-12-06T18:05:27Z",
  "revisions": [
   {
    "revision_id": "198200353-56441a4e",
    "content_sha256": "56441a4ec742981c93dd14fb252569ceb78582eb0d11c19d95b61b5d5bf34d53",
    "ee_text": "신경통, 류마치스, 견통, 좌골신경통, 흉통, 타박통, 근육통, 동상 등",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200353/EE",
    "first_observed_at": "2026-08-28T13:23:38Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "56441a4ec742981c93dd14fb252569ceb78582eb0d11c19d95b61b5d5bf34d53",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "198200353-efda58cb",
+   "content_sha256": "efda58cbf5482f747ce510351b226eefeae438fd378798f34b693dcf7db2d290",
+   "text": "1일 1-2회 환부에 붙임",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200353/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

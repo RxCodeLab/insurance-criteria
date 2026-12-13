@@ -12,22 +12,26 @@
  "edi_code": "652100530",
  "atc_code": "N05BA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198100711",
- "history_fetched_at": "2026-12-06T18:03:57Z",
  "revisions": [
   {
    "revision_id": "198100711-c51476ae",
    "content_sha256": "c51476ae7aeb179470a9a6e09b988e45f0e182dbac2f6422fc58e8a086e569db",
    "ee_text": "1. 불안, 긴장 2. 다음 경우에서의 불안, 긴장: 정신신체장애, 자율신경장애, 수면장애, 기질성 장애 3. 항경련제 단독요법으로 충분히 안정화되지 않는 간질환자에 있어서의 보조치료",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198100711/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:46Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c51476ae7aeb179470a9a6e09b988e45f0e182dbac2f6422fc58e8a086e569db",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198100711-a6efd800",
+   "content_sha256": "a6efd8003d222447ae1545b8bbad5b13eb3f4968d3111f36dc4a0f2166c6044b",
+   "text": "용량 및 치료기간은 적응증, 질환의 심각성 및 개인의 임상증상에 따라 조정되어야 하며, 가능한 저용량을 유지하도록 한다. * 성인 1) 초회량으로 클로바잠으로서 1회 10mg 1일 2회(아침, 저녁)경구투여한다. 필요하면 1일 30mg을 투여하고 증상이 개선되면 유지량으로 1일 10‐20mg을 투여한다. 수면장애가 주증상일 경우에는 취침 1‐2시간전에 20mg을 투여한다. 2) 간질의 보조치료 : 초회량으로 1일 20‐30mg을 투여한다. 필요하면 1일 60mg까지 투여할 수 있다. 증상이 개선되면 유지량을 투여한다. * 소아(3세 이상), 고령자, 쇠약 환자 성인용량의 1/2을 투여한다. 연령, 증상에 따라 적절히 증감한다. 소아 및 고령자는 이상반응에 대한 감수성 및 반응이 증가될 수 있으므로 저용량으로 치료를 시작해야 하며, 주의 깊은 관찰 하에 서서히 증량해야 한다. 증상이 개선됨에 따라 용량을 감소시킬 수 있다. 장기간 이 약으로 치료받은 이후 갑자기 치료가 중단되어서는 안되며, 의료적 감시하에 서서히 감량해야 한다. 그렇지 않을 경우 금단증상이 발생할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198100711/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200908953",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "200908953-ff02ce14",
    "content_sha256": "ff02ce14529e54a12843e8c478cc250b9a8464589d16b4d271baad9248845511",
    "ee_text": "1. 다음 경우의 비타민 A, E, B1, B2, B6, C의 보급 - 육체피로 - 임신·수유기 - 병중·병후의 체력저하시 - 노년기 2. 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다 - 눈의 건조감의 완화, 야맹증(밤에 잘 못보는 증상) - 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨·목결림, 수족저림·수족냉증(손발이 차가움) - 햇빛·피부병 등에 의한 색소 침착(기미, 주근깨)의 완화, 잇몸 출혈·비출혈(코피) 예방",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200908953/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2021-06-24",
+   "last_observed_at": "2026-12-13T05:25:38Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:22Z",
    "last_observed_at": "2026-08-28T13:24:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200908953-4aa5d0f3",
+   "content_sha256": "4aa5d0f3eedb4dfe6db57da3411f616f2e1cdeb5c3ea884eab7b5f5ffa8ca9d8",
+   "text": "성인 1일 1회, 1회 1캡슐 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200908953/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
   }
  ]
 }

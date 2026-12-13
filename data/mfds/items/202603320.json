@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603320",
- "history_fetched_at": "2026-11-07T18:56:36Z",
  "revisions": [
   {
    "revision_id": "202603320-8e3a4f0c",
    "content_sha256": "8e3a4f0c17b487412823f2a37886f98d56d27967828f331473a4173284f385d6",
    "ee_text": "본태성 고혈압",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603320/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:56:36Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-30"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603320-95d0dc38",
+   "content_sha256": "95d0dc389264eb08ebcf449964f9eb4d2e3d39a3fa49a4471113bf3fa8fe7665",
+   "text": "이 약(텔미사르탄/암로디핀 20/2.5mg)은 본태성 고혈압 환자의 초기요법으로 사용하며 1일 1회, 1회 1정을 식사와 관계없이 물과 함께 복용한다. 가능하면 매일 같은 시간(예 : 아침)에 복용하는 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603320/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

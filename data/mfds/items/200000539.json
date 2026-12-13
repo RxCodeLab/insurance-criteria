@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DC12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000539",
- "history_fetched_at": "2026-09-08T08:33:33Z",
  "revisions": [
   {
    "revision_id": "200000539-9209bdc7",
    "content_sha256": "9209bdc70a01edbf851e4e1a372ccf070f89ed52984d6c3b6accae93e83c5f2d",
    "ee_text": "○ 유효균종 연쇄구균(장내구균 제외), 대장균, 폐렴간균, 프로테우스, 인플루엔자균, 박테로이드 ○ 적응증 - 패혈증 - 편도염, 편도주위농양, 기관지염, 세기관지염, 기관지확장증(감염 시), 만성 호흡기 질환의 2차감염, 폐렴, 폐농양 - 신우신염, 방광염 - 담낭염, 담관염 - 복막염, 골반복막염 - 자궁부속기염, 자궁내감염, 골반사강염, 자궁주위조직염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000539/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:33Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200000539-b4887d21",
+   "content_sha256": "b4887d219b1e4e7bce83456a9e683fad35d02e10bc12691e6dbb4747ec1bca70",
+   "text": "○ 성인 : 세프미녹스로서 1일 2g(역가)을 2회 분할 정맥 또는 점적 정맥주사한다. ○ 소아 : 1회 체중 Kg당 20mg(역가) 1일 3～4회 정맥 또는 점적 정맥주사한다. ○ 패혈증, 난치성 또는 중증감염증 : 성인은 1일 6g(역가)까지 증량하여 3～4회 분할 주사한다. 연령, 증상에 따라 적절히 증감한다. <이 약의 조제법> 정맥주사 시는 1g(역가)당 20mL의 주사용수, 생리식염주사액, 5% 포도당 주사액에 용해하여 천천히 주사한다. 점적 정맥주사 시는 1g(역가)당 100～500mL의 당액, 전해질용액에 용해하여 1～2시간에 걸쳐 주사하되 녹일 때 주사용수는 사용하지 않는다(등장액 아님.).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000539/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

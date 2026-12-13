@@ -12,17 +12,26 @@
  "edi_code": "645204251",
  "atc_code": "D06BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700479",
- "history_fetched_at": "2026-09-08T08:30:43Z",
  "revisions": [
   {
    "revision_id": "199700479-e79b1565",
    "content_sha256": "e79b15652e795be5df4af050b2d2ab03e4467ab316fb135873aa446d6322af21",
    "ee_text": "단순포진 바이러스 감염증(초기 및 재발성 생식기 포진과 구순포진 포함)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700479/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:43Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700479-0efc2ce8",
+   "content_sha256": "0efc2ce8fcdd788b446f7752d35c9626296965cf00f6e2bd725ed36743828ccb",
+   "text": "1) 이 약은 4시간 간격으로 1일 2-5회 1주일간 환부에 바른다. 2) 1주일간 사용하여 효과가 없거나 증상이 악화된 경우에는 다른 치료방법으로 대체한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700479/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

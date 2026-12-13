@@ -12,17 +12,26 @@
  "edi_code": "657900041",
  "atc_code": "N01BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199403147",
- "history_fetched_at": "2026-09-08T08:29:21Z",
  "revisions": [
   {
    "revision_id": "199403147-4f2b3afb",
    "content_sha256": "4f2b3afbb4e359c755cf473420365c16fea603a17d634572173f37b0d801beb9",
    "ee_text": "구강 및 턱부위의 침윤마취 또는 전달마취",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403147/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:21Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199403147-7bbf08f8",
+   "content_sha256": "7bbf08f8064be244f43e436b73424bcbca3eea461ec8099735c48eb9542d6ef2",
+   "text": ". 성인 및 4세 이상의 어린이에게 1회 투여시 염산메피마카인으로서 180mg을 초과하여서는 안된다. 통상의 수술시 이 약 1.7ml를 투여하며, 치간격막(septum interdental)에는 0.3ml로 충분하다. . 이 약의 적용은 점막주사를 이용해야 하며, 정맥투여하지 말아야 한다.[흡출(aspiration)시험으로 혈관내 유입여부를 확인할 것]. 주사속도는 0.5ml/15초를 초과하지 말아야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403147/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

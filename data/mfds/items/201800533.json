@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201800533",
- "history_fetched_at": "2026-09-08T08:52:49Z",
  "revisions": [
   {
    "revision_id": "201800533-fe56b713",
    "content_sha256": "fe56b7138f68a140d8d4de07db13f1cc7a6d31d8e24586ac74a355a17f32dc58",
    "ee_text": "암 또는 AIDS 환자의 식욕부진, 악액질 또는 원인불명의 현저한 체중감소의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800533/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:49Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-01-29"
+   "last_observed_at": "2026-12-13T05:26:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800533-04e5802a",
+   "content_sha256": "04e5802ae62e892a2978678af2859a819344117d4e1bd810d251221974284635",
+   "text": "초산메게스트롤로서 1일 800 mg(20 mL)을 잘 흔들어 복용한다. 임상시험에서 이 약으로서 1일 400～800 mg(10∼20 mL) 복용으로 임상적 효과를 나타내었다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800533/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

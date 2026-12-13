@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400293",
- "history_fetched_at": "2026-09-08T09:02:42Z",
  "revisions": [
   {
    "revision_id": "202400293-8d34a0a7",
    "content_sha256": "8d34a0a70ef5aa5ae4117683506c37756300157286868b4b32d5d2da3da67ad2",
    "ee_text": "불안, 초조한 상태의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400293/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:42Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2024-02-07"
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400293-f95c3cae",
+   "content_sha256": "f95c3cae80ab11cb0d99277125988c1fef1f005303d5da2647588c60d3b8031e",
+   "text": "만 18세 이상 또는 성인 : 1일 1회, 1회 1캡슐(라벤더꽃유 80밀리그램)을 복용한다. 이 약은 충분한 양의 물과 함께 씹지 말고 삼켜서 복용하고, 누운 자세로 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400293/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

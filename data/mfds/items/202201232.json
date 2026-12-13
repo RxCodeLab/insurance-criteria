@@ -7,22 +7,31 @@
  "permit_date": "20220329",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M102050]콜레칼시페롤농축분말|[M040805]건조황산제일철",
+ "main_item_ingr": "[M040805]건조황산제일철|[M102050]콜레칼시페롤농축분말",
  "main_item_ingr_eng": "Cholecalciferol Concentrate Powder/Dried Ferrous Sulfate",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201232",
- "history_fetched_at": "2026-09-08T09:01:13Z",
  "revisions": [
   {
    "revision_id": "202201232-2ff5372e",
    "content_sha256": "2ff5372e48d76bdbd91e093bdd89d4699aa4893eaae978fec4b14dcff8146f57",
    "ee_text": "1. 철 결핍성 빈혈의 예방 및 치료 2. 다음경우의 비타민 D의 보급 - 임신 · 수유기 - 발육기, 노년기 - 뼈, 이의 발육불량 - 구루병의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201232/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:13Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-03-29"
+   "last_observed_at": "2026-12-13T05:27:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201232-0bd26222",
+   "content_sha256": "0bd2622279b8517990e2211697fbd577e208d078ffbd94a632019c0dfadc225b",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 1정을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201232/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:18Z",
+   "last_observed_at": "2026-12-13T05:27:18Z"
   }
  ]
 }

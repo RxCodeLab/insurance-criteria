@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201802106",
- "history_fetched_at": "2026-09-08T08:53:08Z",
  "revisions": [
   {
    "revision_id": "201802106-78586f8f",
    "content_sha256": "78586f8f5625ed88b7b884120da961e23c96fa763915729015a9e72273a960e6",
    "ee_text": "기능 무기력증의 보조치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802106/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:08Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-05-18"
+   "last_observed_at": "2026-12-13T05:26:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201802106-d557dd5e",
+   "content_sha256": "d557dd5e5aca47b841fdc4456dd1246b5148d344b84532cb09a7a51343317b8b",
+   "text": "성인 : 말산시트룰린으로서 1회 1g, 1일 3회 물에 희석(묽게 함)하여 복용한다. 소아 (6세이상) : 이 약으로서 1회 1g, 1일 2회 물에 희석(묽게 함)하여 복용한다. 단, 4주 이상 투여하지 않는다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802106/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:25Z",
+   "last_observed_at": "2026-12-13T05:26:25Z"
   }
  ]
 }

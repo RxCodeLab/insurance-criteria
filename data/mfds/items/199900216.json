@@ -13,6 +13,10 @@
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900216",
  "history_fetched_at": "2026-12-04T22:06:22Z",
+ "history_revision": [
+  "936b3c4a275b19fce555f89724648c9cb997f8f808199da0c3a5f6949b8a2dcd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900216/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199900216-936b3c4a",
@@ -33,8 +37,15 @@
    "last_observed_at": "2026-08-28T13:23:50Z"
   }
  ],
- "history_revision": [
-  "936b3c4a275b19fce555f89724648c9cb997f8f808199da0c3a5f6949b8a2dcd",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900216/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199900216-3e6349b6",
+   "content_sha256": "3e6349b6547db00dfa96d1407c281de0d4860eaae31f5416511d169462b8d6c8",
+   "text": "다음용량을 1일 3회 식후에 복용한다. 만 15세 이상 및 성인 : 1회 1병(75밀리리터) 만 11세 이상 - 만 15세미만 : 2/3병(50밀리리터) 만 8세 이상 - 만 11세 미만 : 1/2병(37.5밀리리터) 만 5세 이상 - 만 8세 미만 : 1/3병(25밀리리터) 만 3세 이상 - 만 5세 미만 : 1/4병(18.75밀리리터) 만 1세 이상 - 만 3세 미만 : 1/5병(15밀리리터)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900216/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

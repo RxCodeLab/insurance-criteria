@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L01XX11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199906840",
- "history_fetched_at": "2026-09-08T08:33:10Z",
  "revisions": [
   {
    "revision_id": "199906840-eca2e902",
    "content_sha256": "eca2e902af0ff718356ac39cccf1297b1a6f637530e6274d2fe873d04c6d1643",
    "ee_text": "진행성전립선암종",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906840/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:10Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199906840-52635c62",
+   "content_sha256": "52635c6213454338b82f2800ad6d9127dc101a09c826b35a45fa110577d54d77",
+   "text": "에스트라머스틴인산으로서 280～420 mg을 1일 2회 경구투여한다. 이 약은 지속적으로 투여해야 하나 투여한지 3～4주 이내에 효과가 나타나지 않으면 투여를 중지하고, 효과가 나타나면 유지용량으로 1일 560 mg을 투여한다. 최소 식사 1시간 전 또는 식사 2시간 후에 물과 함께 복용하여야 하며, 우유나 유제품과 함께 복용해서는 안된다. 칼슘제제 및 제산제와 동시에 복용해서는 안되며, 이와같은 제제를 복용할 때에는 최소 이 약 복용 1시간 전 또는 복용 2시간 후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906840/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

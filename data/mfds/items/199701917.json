@@ -12,17 +12,26 @@
  "edi_code": "642801470",
  "atc_code": "N05BA23",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701917",
- "history_fetched_at": "2026-09-08T08:31:09Z",
  "revisions": [
   {
    "revision_id": "199701917-52dfdce2",
    "content_sha256": "52dfdce2cb0b42fa8b1fbf583e89f102a96d4354d848195055c1111b018d7ba0",
    "ee_text": "다음 질환에 의한 두통, 두중감, 권태감, 심계항진, 발한 등의 자율신경 증상 : 자율신경불균형, 두부·경부 손상, 갱년기장애·난소기능상실 증상",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701917/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:09Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701917-7f634ef6",
+   "content_sha256": "7f634ef61cba530177d9f9afa856642531f77c8e6d9fd3a63118e3d4e36f8c38",
+   "text": "성인 : 토피소팜으로서 1회 50 mg을 1일 3회 경구 투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701917/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000026",
- "history_fetched_at": "2026-12-06T14:53:51Z",
  "revisions": [
   {
    "revision_id": "198000026-72a4fe08",
    "content_sha256": "72a4fe080598ccfebf55d0fe172d402e59b5d866b7646c9cd3f230c1bb8bed59",
    "ee_text": "신경통, 관절통",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000026/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "72a4fe080598ccfebf55d0fe172d402e59b5d866b7646c9cd3f230c1bb8bed59",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198000026-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000026/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

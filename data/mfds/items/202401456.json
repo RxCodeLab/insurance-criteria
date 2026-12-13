@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401456",
- "history_fetched_at": "2026-08-27T12:15:35Z",
  "revisions": [
   {
    "revision_id": "202401456-35802d12",
    "content_sha256": "35802d12f7c81d4f252fba51c9691d29e4e23375fb0fd09a732a781a20ac05cd",
    "ee_text": "요통, 어깨 결림에 따른 어깨 통증, 관절통, 근육통, 건초염(손∙ 손목 통증), 팔꿈치 통증(테니스 엘보우 등), 타박상, 염좌(삠)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401456/EE",
    "first_observed_at": "2026-08-27T12:15:35Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-17",
+   "last_observed_at": "2026-12-13T05:27:35Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401456-0902c93b",
+   "content_sha256": "0902c93b91efc1778db7dd525ecabd3aebbbe2a96c8839b6efbf71efaafa0257",
+   "text": "증상에 따라 적당량을 1일 3~4회 환부(질환부위)에 바르고 잘 스며들도록 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401456/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

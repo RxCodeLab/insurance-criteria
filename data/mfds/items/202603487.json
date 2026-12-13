@@ -7,22 +7,31 @@
  "permit_date": "20261113",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223167]우르소데옥시콜산|[M090094]락토바실루스아시도필루스균",
+ "main_item_ingr": "[M090094]락토바실루스아시도필루스균|[M223167]우르소데옥시콜산",
  "main_item_ingr_eng": "Lactobacillus Acidophilus/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603487",
- "history_fetched_at": "2026-11-14T19:20:39Z",
  "revisions": [
   {
    "revision_id": "202603487-7f51627a",
    "content_sha256": "7f51627a0ae4e823724f719beb933d3e59f1329f543a122355af38ccdf2a619d",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효, 소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603487/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-14T19:20:39Z",
-   "last_observed_at": "2026-11-28T21:15:40Z",
-   "official_revision_date": "2026-11-13"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603487-4df3462b",
+   "content_sha256": "4df3462b8f1786fb02bfb71062984732b3148ec8a341febc776e915d160cc608",
+   "text": "8세 이상 및 성인: 1회 1캡슐, 1일 3회 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603487/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

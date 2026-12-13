@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01CC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201209546",
- "history_fetched_at": "2026-08-28T13:24:29Z",
  "revisions": [
   {
    "revision_id": "201209546-ffbe0497",
    "content_sha256": "ffbe049706b4dec2718747ad0f0fb7542429ca1cd7d8a5a5e7a32d5e9e3d7d53",
    "ee_text": "결막염(유행성결막염), 다래끼, 눈꺼풀의 짓무름, 눈의 가려움",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201209546/EE",
    "first_observed_at": "2026-08-28T13:24:29Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201209546-41f7f6c8",
+   "content_sha256": "41f7f6c899d638fd022d7852af3517cc1bb3d52c24845249aa72f8294deedef1",
+   "text": "1일 3-6회, 1회 1-3방울 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201209546/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

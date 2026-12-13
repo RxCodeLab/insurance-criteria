@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:18Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201301622-901cb55e",
+   "content_sha256": "901cb55edc1fe9898fd21542492f1facda03fb7f330bc52dd1239c53f8e1ef6d",
+   "text": "보통 성인 1주 1회, 1관을 3주간 연속하여 슬관절강내 또는 견관절(견관절강, 견봉하활액포 또는 상완이두근장두건건초) 내에 투여하나, 증상에 따라 투여회수를 적절히 증감한다. 이 약은 관절내에 투여하므로 엄격한 무균 조작 하에서 실시한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201301622/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
  ]
 }

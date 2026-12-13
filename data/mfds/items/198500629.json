@@ -13,6 +13,11 @@
  "atc_code": "N04AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500629",
  "history_fetched_at": "2026-12-06T22:29:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f8bb8f740ef7f6c4fcde187e9766319081228fc245c23a0f350ca2f48515ada6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500629/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198500629-f8bb8f74",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f8bb8f740ef7f6c4fcde187e9766319081228fc245c23a0f350ca2f48515ada6",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500629/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198500629-6fd97295",
+   "content_sha256": "6fd97295a23a07095313510cf5b520e216829c53250230d99d6fc2fb98a1f81b",
+   "text": "(경구 : 정제) 성인 : 초기량은 메실산벤즈트로핀으로서 1일 0.5-1㎎을 경구투여한다. 그 후 5-6일 간격으로 1일 0.5㎎씩 점차 증량하여 유지량으로 한다. 이 때 유지량은 증상의 개선과 부작용 발현 등을 고려하여 결정하며 1일 6㎎을 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다. (주사제) ○ 성인 1. 초기량은 메실산벤즈트로핀으로서 1일 0.5-1㎎을 근육 또는 정맥주사한다. 그 후 5-6일 간격으로 1일 0.5㎎씩 점차 증량하여 유지량으로 한다. 이 때 유지량은 증상의 개선과 부작용 발현 등을 고려하여 결정하며 1일 6㎎을 초과하지 않는다. 2. 응급시에는 이 약으로서 1-2㎎을 주사하여 증상을 완화시킨 후 재발방지를 위해 1회 1-2㎎을 1일 2회 경구투여한다. 주사제는 응급시 또는 경구투여가 불가능한 경우에 근육 또는 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500629/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

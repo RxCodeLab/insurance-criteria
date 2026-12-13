@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200104078",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200104078-d6c7f2c4",
    "content_sha256": "d6c7f2c4d9a8a8321f0ee24b692a9c1f4b404bbc374c2a042e0d978bd1599db5",
    "ee_text": "급·만성장염, 설사, 궤양성 대장염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104078/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200104078-d60e29c6",
+   "content_sha256": "d60e29c6d19b15a3add99b708f311a88d5c1e04bcaba5191b54b8f09a20bd7b7",
+   "text": "보통 성인 1회 1포(1회 용량) 1회 11~14세 2/3포(성인 용량의 2/3), 8~10세 1/2포 (성인 용량의 1/2)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다. 7세 이하는 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104078/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907572",
- "history_fetched_at": "2026-09-08T08:56:53Z",
  "revisions": [
   {
    "revision_id": "201907572-77704a4d",
    "content_sha256": "77704a4d1b7caf55732db297ca22da6318ac005b0b1abec38b4535341b6899d9",
    "ee_text": "○ 다음경우의 비타민 C, D의 보급 - 육체피로, 임신∙수유기, 병중∙병후(병을 앓는 동안이나 회복 후)의 체력저하시, 발육기, 노년기 - 이 약에 함유된 비타민 등의 효능∙효과는 다음과 같다. • 비타민C(아스코르브산과립97%) : 햇빛∙피부병 등에 의한 색소침착(기미, 주근깨)의 완화, 잇몸출혈∙비출혈(코피) 예방 • 비타민D(농축콜레칼시페롤산) : 뼈, 이의 발육불량, 구루병의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907572/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:53Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-10-30"
+   "last_observed_at": "2026-12-13T05:26:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907572-5660b856",
+   "content_sha256": "5660b856d8c6d3da1a379170577b49c09dbda9f46176cb6a61dbfadac6baf370",
+   "text": "만 8세 이상 및 성인: 1회 1정, 1일 1~2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907572/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:46Z",
+   "last_observed_at": "2026-12-13T05:26:46Z"
   }
  ]
 }

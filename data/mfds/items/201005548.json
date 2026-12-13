@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V01AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201005548",
- "history_fetched_at": "2026-09-08T08:44:14Z",
  "revisions": [
   {
    "revision_id": "201005548-9bb0a729",
    "content_sha256": "9bb0a729c17d2703f684408fce36a11b946eeddc4b994e046e6107354ea22795",
    "ee_text": "IgE 매개 알러젠에 대한 특이면역요법-집먼지진드기에 의한 알레르기성 비염, 결막염, 천식의 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005548/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:14Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201005548-82f2a91c",
+   "content_sha256": "82f2a91cc3249a8f4db504d14330afb6b7deb4b37be0c2b0bcde6cddd66187b5",
+   "text": "식전 설하투여로 1일 1회 투여하며, 완전히 녹을 때까지 약 2분간 삼키지 말고 유지 시킨다. *개시요법 다음 스케쥴표에 따라 4일간 지속적으로 복용량을 늘리도록한다. 투여일 해당제품 1회 투여시 1일 300 AU 1 정 2일 2 정 3일 3 정 4일 4 정 *유지요법 : 개시요법 후 의사의 지시에 따라 조절하도록 하며 1회1정(1000AU)을 복용한다. 일 주일에 2회 복용을 권장한다.(예, 월요일/금요일)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005548/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V04CX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201110672",
- "history_fetched_at": "2026-09-08T08:45:04Z",
  "revisions": [
   {
    "revision_id": "201110672-d39d682d",
    "content_sha256": "d39d682d1f6b1c3df92578590ff98c812f12f8fe35be3cab23bea868079c30ef",
    "ee_text": "헬리코박터 파이로리의 감염 진단",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110672/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:04Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201110672-8b43a796",
+   "content_sha256": "8b43a796813d700261d4d8fe8d93889b21918c98029126d50b5843a4aaf8c3a4",
+   "text": "1) 동봉된 튜브에 4초간 평상시의 호흡으로 날숨을 불어 넣고 즉시 마개를 한다. 2) 1분 동안 분말이 든 용기에 물 75 ml를 가하여 잘 녹인 후 용액을 완전히 마신다. 3) 30분 동안 조용히 앉아 있는다. 4) 채취한 검체를 질량분석기로 측정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110672/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

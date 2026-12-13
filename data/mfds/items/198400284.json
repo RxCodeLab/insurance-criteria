@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "H02AB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400284",
- "history_fetched_at": "2026-12-06T21:16:57Z",
  "revisions": [
   {
    "revision_id": "198400284-d34631ba",
    "content_sha256": "d34631bad7dc7885a06aa62beea5f9ccd9a3293dde1b59dc72350d7dd43b34c3",
    "ee_text": "1. 내분비 장애 : 원발성 및 속발성 부신피질기능부전증, 급성 부신피질기능부전증, 부신성기증후군 2. 류마티스성 장애 : 만성 류마티스양 관절염 3. 교원성 질환 : 홍반성 루푸스, 류마티스성 심염, 류마티스열, 다발성 근염(피부근염) 4. 피부 질환 : 천포창, 건선, 신경성 피부염, 태선 5. 알레르기성 질환 : 기관지 천식, 접촉성 피부염, 아토피성 피부염, 혈청병, 알레르기성 비염, 약물과민반응, 중증 두드러기, 고초열 6. 안과 질환 : 홍채모양체염, 맥락망막염, 각막염 7. 위장관 질환 : 궤양성 대장염 8. 혈액 질환 : 후천성 용혈성 빈혈, 혈소판감소증 9. 부종성 질환 : 신증후군 10. 신경계 질환 : 호지킨병(일시조치) 11. 기타 : 중증감염증의 위급시",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400284/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:56Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d34631bad7dc7885a06aa62beea5f9ccd9a3293dde1b59dc72350d7dd43b34c3",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "198400284-0c77a509",
+   "content_sha256": "0c77a5095627c52a54e6dc2889e5cb788f1c7444d446ed74a5c2cd1e53f4db25",
+   "text": "성인 : 프레드니솔론으로서 1일 5 ～ 60 mg을 근육주사한다. 최대 투여량은 1주일에 2회 100 mg을 초과하지 않는다. 고령자 : 이상반응이 심해질 수 있으므로 투여 시 주의가 필요하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400284/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

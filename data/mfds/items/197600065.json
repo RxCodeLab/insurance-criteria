@@ -12,22 +12,26 @@
  "edi_code": "644901400",
  "atc_code": "L01AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197600065",
- "history_fetched_at": "2026-12-06T14:46:52Z",
  "revisions": [
   {
    "revision_id": "197600065-f833698d",
    "content_sha256": "f833698d59ad68f4adaa2e2703c9bc98efaecddb725718a681d3a5248540d89e",
    "ee_text": "단독 또는 다른 항암제와 병용요법 1. 악성림프종, 호지킨병, 림프구림프종(nodular, diffuse), 혼합세포형 림프종, 조직구성림프종, 버킷림프종 2. 다발성골수종 3. 백혈병-만성림프성백혈병, 만성과립구성백혈병, 급성골수성백혈병, 단핵구백혈병, 소아 급성간세포성백혈병 4. 균상식육증 5. 신경모세포종 6. 난소암 7. 망막아종 8. 유방암",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600065/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:06Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f833698d59ad68f4adaa2e2703c9bc98efaecddb725718a681d3a5248540d89e",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "197600065-bc585ba1",
+   "content_sha256": "bc585ba1ebaad65f0ab9dbb3d2bd7d4cd8bb2cb074a0e4e1b57c75cf46e6a723",
+   "text": "성인 및 소아 - 초회량 및 유지량은 시클로포스파미드 무수물로서 1일 체중 kg당 1～5 mg의 범위에서 투여한다. - 용량은 항암효과와 백혈구 감소에 의해 조정된다. - 일반적으로 총 백혈구수 또는 과립구수는 용량 조절시 객관적 지침이 되는데, 백혈구수가 2,000/㎣ 이하가 되거나 과립구수가 1,000/㎣ 이하가 되면 감염의 위험이 높아지므로 백혈구수 또는 과립구수가 이 이상으로 회복될 때까지 일시 투여를 중지할 것을 권장한다. - 이 약을 다른 약물과 병용투여 시, 다른 약물의 양만큼 이 약의 양을 감소시킨다. - 이 약과 그 대사물은 투석법에 따라 양적인 차이는 있지만 투석된다. - 신부전 환자는 약물 동력학에 변화를 주지만 용량을 증감할 필요는 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600065/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

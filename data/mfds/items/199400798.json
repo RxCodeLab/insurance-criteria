@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:09Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199400798-15ca135d",
+   "content_sha256": "15ca135dd50fd1ea739a77a75fd060d317ceffa818a2b535f4c0b902893026eb",
+   "text": "○ 성인 : 세파클러수화물로서 1회 250mg(역가)을 8시간마다 경구 투여한다. 중증감염증(폐렴 등)과 감수성이 낮은 감염증의 경우 2배로 증량 투여할 수 있다. 급성 임균성 요도염의 경우 이 약 3g과 프로베네시드 1g을 단회 병용 투약한다. ○ 소아 : 1일 체중 Kg당 20mg(역가)을 8시간마다 분할 투여한다. 중증감염증, 중이염 및 감수성이 낮은 감염의 경우에는 1일 체중 Kg당 40mg(역가)을 투여할 수 있으며 최대용량은 1일 1g(역가)이다. ○ 신기능 손상 환자 : 용량 변화 없이 투여할 수 있다. 베타용혈성 연쇄구균감염의 치료는 적어도 10일간 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400798/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

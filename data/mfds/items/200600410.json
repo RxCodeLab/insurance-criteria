@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600410",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200600410-60667c60",
    "content_sha256": "60667c6063a4cbcb438031fef60504111a535a7099a589206bbfb8e1676ad5cf",
    "ee_text": "고도근시, 야맹증, 중심 및 주변 망막변성에 의한 약시, 시력감퇴, 안정피로",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600410/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:25Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600410-cfdd2c7f",
+   "content_sha256": "cfdd2c7fbc768e4ea8c842769d07b3a45f3b3d1b438074a34171b296bcb46378",
+   "text": "보통 성인 1일 1회 1캅셀을 아침 식사전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600410/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

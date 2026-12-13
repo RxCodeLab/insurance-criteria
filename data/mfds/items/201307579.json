@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:46:03Z",
    "last_observed_at": "2026-08-27T12:46:03Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307579-2c73d1d0",
+   "content_sha256": "2c73d1d06b5f1353a73398ae45bdd0f27bc33bfef059c43854541bf25ed0c71e",
+   "text": "이 약의 권장 용량은 1일 1회 25mg 이다. 식사에 관계없이 투여할 수 있다. 신장애환자 : - 경증의 신장애 환자(크레아티닌 청소율 ≥50mL/min) : 용량 조절이 필요하지 않다. - 중등도의 신장애 환자(크레아티닌 청소율 30≤ ~ <50mL/min) : 이 약 12.5mg을 1일 1회 투여한다. - 중증의 신장애 환자(크레아티닌 청소율 <30mL/min) 또는 혈액투석이 필요한 말기 신장애 환자(ESRD) : 이 약 6.25mg을 1일 1회 투여한다. 이 약은 투석 시점과 관계없이 투여할 수 있다. 신기능에 따라 용량 조절이 필요하기 때문에 이 약 투여 전 및 투여 후 주기적으로 신장기능의 평가가 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307579/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
+  }
  ]
 }

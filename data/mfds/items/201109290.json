@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "H01BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201109290",
- "history_fetched_at": "2026-09-08T08:44:56Z",
  "revisions": [
   {
    "revision_id": "201109290-269ac4da",
    "content_sha256": "269ac4da724a57e068ddb8ac85603e4bc6e4c03552f9f5e4aa4153bdd25f85c5",
    "ee_text": "경막외 또는 척수 마취하에 실시하는 선택적 제왕절개술에 따르는 자궁 무력증 및 출산 후 출혈의 방지",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201109290/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:56Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201109290-f58e5b14",
+   "content_sha256": "f58e5b14a6dbdc7781d7989d190f3bba617b5cf47dacf007a1191611f6484a58",
+   "text": "카르베토신으로서 100 μg(1 mL)을 제왕절개술로 태아 만출 후 1분에 걸쳐 1회 정맥주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201109290/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

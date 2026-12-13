@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202001351",
- "history_fetched_at": "2026-08-28T13:25:15Z",
  "revisions": [
   {
    "revision_id": "202001351-b66e2d6c",
    "content_sha256": "b66e2d6c41241ef2ca7bef23baa756deb3318ad6647ac3f537ccdec4d74fea22",
    "ee_text": "사마귀, 티눈, 못(굳은살)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001351/EE",
    "first_observed_at": "2026-08-28T13:25:15Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-02-26",
+   "last_observed_at": "2026-12-13T05:26:51Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001351-a28f0128",
+   "content_sha256": "a28f01284098775461677ead9a9cb4c6fc318d934b2652ffd37b22020fe38d10",
+   "text": "하루에 한번 환부(질환 부위)에 바른다. 해당 부위를 따뜻한 물에 담근 뒤 완전히 말린다. 부석이나 손톱 다듬는 줄로 사마귀, 티눈 또는 굳은살의 표면을 부드럽게 문질러 단단한 피부를 제거한다. 제공된 도포용 도구를 사용하여 환부에 이 약을 몇 방울을 조심스럽게 바르고, 다음 방울을 바르기 전에 말린다. 도포용 도구로 환부에만 바르도록 주의한다. 발바닥의 사마귀는 반창고로 덮어야 한다. 24 시간 동안 그대로 둔다. 반창고를 먼저 제거한 후 매일 절차를 반복한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001351/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:51Z",
+   "last_observed_at": "2026-12-13T05:26:51Z"
   }
  ]
 }

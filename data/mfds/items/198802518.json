@@ -7,27 +7,31 @@
  "permit_date": "19881012",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M204304]피리독신염산염|[M040096]디멘히드리네이트",
+ "main_item_ingr": "[M040096]디멘히드리네이트|[M204304]피리독신염산염",
  "main_item_ingr_eng": "Dimenhydrinate/Pyridoxine Hydrochloride",
  "edi_code": "",
  "atc_code": "A04A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802518",
- "history_fetched_at": "2026-12-08T02:26:46Z",
  "revisions": [
   {
    "revision_id": "198802518-9e10f901",
    "content_sha256": "9e10f901d2b9184459e96c8289a126a62981700e95a89f9abfb8d8d54c113b30",
    "ee_text": "멀미에 의한 어지러움·구토·두통의 예방 및 완화",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802518/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "9e10f901d2b9184459e96c8289a126a62981700e95a89f9abfb8d8d54c113b30",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "198802518-8be0e768",
+   "content_sha256": "8be0e768ad803835d6e20b386a7e2225e49d9744c7de554d47d7c5b0a5f16b0d",
+   "text": "성인 : 상기 증상으로 인한 불쾌감을 느끼면 이 약 2정을 씹는다. 4이상-12세이하 소아 : 상기 증상으로 인한 불쾌감을 느끼면 이 약 1정을 씹는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802518/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

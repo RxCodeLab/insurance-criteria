@@ -12,17 +12,26 @@
  "edi_code": "055800042",
  "atc_code": "V09DA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200611345",
- "history_fetched_at": "2026-09-08T08:40:46Z",
  "revisions": [
   {
    "revision_id": "200611345-c2c2ca91",
    "content_sha256": "c2c2ca911b5602d891cb8716b83c6ce9735c31f4cecd67c260b1992607959de6",
    "ee_text": "- 진단용 방사성의약품인 메브로페닌테크네튬(99mTc) 주사액의 조제용 - 메브로페닌테크네튬(99mTc) 주사액의 효능·효과 : 간담도 신티그래피에 의한 간담도 영상진단",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611345/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:46Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200611345-61cf4345",
+   "content_sha256": "61cf4345f41ef4d208a302c22cfe703b41d453df8d67f9a74e4a02c2389b0f59",
+   "text": "1. 메브로페닌테크네튬(99mTc) 주사액의 조제 이 약을 냉장고에서 꺼내 5분간 방치하여 실온으로 한 후, 과테크네튬산나트륨(99mTc) 주사액 1～5 mL을 가하고 잘 흔들어서 실온에서 15분간 방치하여 메브로페닌테크네튬(99mTc) 주사액을 조제한다. 조제시에는 질소를 가하여, 공기와의 접촉에 의한 산화를 방지하도록 한다. 2. 간담도 신티그래피 성인 : 메브로페닌테크네튬(99mTc) 주사액을 다음과 같이 정맥주사한다. - 비황달환자 : 74 ～ 185 MBq (2 ～ 5mCi) - 혈청 빌리루빈 수치가 1.5mg/dL 이상인 환자 : 111 ～ 370 MBq (3 ～ 10mCi) 환자는 검사하기 전 4시간동안 공복상태여야 하며, 투여 직후 간담도에 대한 신티그램을 얻는다. 각 용량에 대한 방사능은 투여직전 적절한 방사능 칼리브레이션 시스템에 의해서 측정해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611345/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

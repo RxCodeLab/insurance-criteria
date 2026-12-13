@@ -12,17 +12,15 @@
  "edi_code": "643507210",
  "atc_code": "L01EB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201503147",
- "history_fetched_at": "2026-09-08T08:49:05Z",
  "revisions": [
   {
    "revision_id": "201503147-09997652",
    "content_sha256": "099976529ca75d8d9a9be994bcafbdd34fe751cd06604ba1baed0107676504d4",
    "ee_text": "EGFR TK 활성 변이가 있는 국소 진행성 또는 전이성 비소세포폐암의 치료",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503147/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:05Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2019-02-21"
+   "last_observed_at": "2026-12-13T05:26:02Z"
   },
   {
    "revision_id": "201503147-986d04e7",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:49:05Z",
    "last_observed_at": "2026-09-08T08:49:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201503147-ca486fca",
+   "content_sha256": "ca486fca213105f9982d64bab8d00e86c3f09ecb54cc9b9ee500d7b1db4e4e53",
+   "text": "성인 1일 1회 1정을 경구투여한다. 복용 방법 - 이 약은 매일 거의 같은 시간에 음식과 함께 또는 무관하게 복용할 수 있다. - 이 약은 물과 함께 전체를 삼키거나, 전체 정제를 삼킬 수 없는 경우에는 물(비탄산수)에 분산시켜 투여할 수 있다. 다른 음료는 사용하지 않도록 한다. 정제를 부수지 않고 식수 반컵에 넣고, 정제가 분산될 때까지 (최대 20분) 때때로 저어준 후, 분산이 완료되면 즉시 마시도록 한다. 컵을 물 반컵으로 헹구어 마신다. 분산액은 비-위장관 또는 위루관(gastrostomy tube)을 통해서도 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503147/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:02Z",
+   "last_observed_at": "2026-12-13T05:26:02Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000466",
- "history_fetched_at": "2026-09-08T08:57:37Z",
  "revisions": [
   {
    "revision_id": "202000466-dedc0149",
    "content_sha256": "dedc014956be01b25cc8765619392b2d9834d4d54ba170fe36ba5234e6664598",
    "ee_text": "급성·만성통증, 위염, 십이지장궤양, 식도염, 방사선요법시 소화장애에 의한 위통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000466/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:37Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-01-29"
+   "last_observed_at": "2026-12-13T05:26:50Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000466-7b9642cf",
+   "content_sha256": "7b9642cfc42e8c247a1c567ba4e8e6eaab5a6924090eada48a6f216de75d6341",
+   "text": "성인 1일 4회, 1회 1/2 - 1포 (1포:10밀리리터)씩 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000466/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:50Z",
+   "last_observed_at": "2026-12-13T05:26:50Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M05BX04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502128",
- "history_fetched_at": "2026-09-06T21:47:57Z",
  "revisions": [
   {
    "revision_id": "202502128-e839726b",
    "content_sha256": "e839726bd024d2b7cab9d55579eec5a49dcaeedd1aadb22d8fe44565f19fecf3",
    "ee_text": "1. 폐경 후 여성 골다공증 환자의 치료 2. 남성 골다공증 환자의 골밀도 증가를 위한 치료 3. 글루코코르티코이드 유발성 골다공증의 치료 4. 안드로겐 차단요법을 받고 있는 비전이성 전립선암 환자의 골 소실 치료 5. 아로마타제 저해제 보조요법을 받고 있는 여성 유방암 환자의 골 소실 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502128/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:57Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-08-14"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502128-26b6e07d",
+   "content_sha256": "26b6e07d3b75a846b2686b8053a1f481d6285b76e7d81bb3b28dac16d840acf1",
+   "text": "이 약은 보건의료 전문가에 의해 투여되어야 한다. 이 약 1 시린지(데노수맙 60 mg)를 매 6개월마다 상완, 허벅지 위쪽 또는 복부에 피하 주사한다. 모든 환자는 칼슘 1000 mg과 비타민D 400 IU 이상을 매일 복용해야 한다. 정기 투여일에 이 약을 투여하지 못했을 경우, 가능한 빨리 투여한다. 그 후, 마지막 투여일자로부터 매 6개월마다 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502128/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

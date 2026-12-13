@@ -12,17 +12,15 @@
  "edi_code": "656900771",
  "atc_code": "V09CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008913",
- "history_fetched_at": "2026-09-08T08:34:33Z",
  "revisions": [
   {
    "revision_id": "200008913-79801517",
    "content_sha256": "79801517b06863f383f41596e7b9045d0867fe66b7d04ddd111e8137c0432200",
    "ee_text": "1. 진단용 방사성의약품인 펜테트산테크네튬(99mTc) 주 사액의 조제용 2. 펜테트산테크네튬(99mTc) 주사액의 효능ㆍ효과 : 신 장 신티그래피에 의한 신장 질환의 진단",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008913/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:33Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2022-05-09"
+   "last_observed_at": "2026-12-13T05:25:15Z"
   },
   {
    "revision_id": "200008913-ad3180c2",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:34:33Z",
    "last_observed_at": "2026-09-08T08:34:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008913-8ef2c000",
+   "content_sha256": "8ef2c0008c1606b38108a488ee8fb7595c19a521f5ec5ab40619eff56f765b79",
+   "text": "1. 펜테트산테크네튬(99mTc) 주사액의 조제 1) 냉장고에서 본 바이알을 꺼내 약 5분간 방치하여 실온으로 한다. 2) 본 바이알에 과테크네튬산나트륨(99mTc) 주사액 2～9 mL를 가한다. 3) 잘 흔들어서 용해시킨 후, 실온에 2～5분간 방치함으로써 펜테트산테크네튬(99mTc) 주사액이 조제된다. 2. 신장 신티그래피 및 레노그래피(renography) 펜테트산테크네튬(99mTc) 주사액 74～555 MBq (2～15 mCi)을 정맥주사한 직후 감마카메라를 이용해서 촬영을 시작하여 혈관상 이미지, 기능상 이미지 및 레노그램(renogram)을 얻는다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008913/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

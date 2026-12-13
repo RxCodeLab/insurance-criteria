@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A09AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511325",
- "history_fetched_at": "2026-09-08T08:39:38Z",
  "revisions": [
   {
    "revision_id": "200511325-b65593b6",
    "content_sha256": "b65593b69aba239485bdc90f4451edc11063f928f0565a2fbc0a74ee507c5eda",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 외분비췌장효소장애(소화불량, 위부팽만감), 만성췌장염, 낭성섬유증, 위장관수술 후ㆍ췌장절제술 후 소화장애",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511325/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:38Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2021-09-11"
+   "last_observed_at": "2026-12-13T05:25:25Z"
   },
   {
    "revision_id": "200511325-c8d024cd",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:39:38Z",
    "last_observed_at": "2026-09-08T08:39:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511325-cbbb22b8",
+   "content_sha256": "cbbb22b8199f4b942b337f85ba43a8ef17d2530588c3ac73c222f14b342539e9",
+   "text": "1일 3회, 1회 1~2캡슐(지방소화력단위 25,000~50,000EP단위)을 식사 중 충분한 물과 함께 씹지 않고 복용한다. 환자 개개인의 필요량, 질병의 경중도, 음식물 조성에 따라 적절히 증감한다. 1일 체중 kg당 지방소화력단위 15,000 - 20,000EP 단위의 용량을 초과하지 않는다. 필요에 따라 복용의 편의를 위해 캡슐을 열어 내용물을 복용하되 씹지 않고 삼킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511325/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

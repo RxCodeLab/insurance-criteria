@@ -12,17 +12,26 @@
  "edi_code": "653000890",
  "atc_code": "D08AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200001761",
- "history_fetched_at": "2026-09-08T08:33:47Z",
  "revisions": [
   {
    "revision_id": "200001761-8c25dd76",
    "content_sha256": "8c25dd76c1f60a0b3fd75c88ad1db225de9e6d0e0bf1e6feb5e72a95b8203c8a",
    "ee_text": "- 수술자의 손 및 팔의 살균소독 - 손의 살균소독 - 수술부위의 살균소독",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001761/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:47Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200001761-c1dcb66d",
+   "content_sha256": "c1dcb66d0b746d3006e92fbbe5e8298a1a3ca001a627f54dc8463bf9dbc4f357",
+   "text": "- 수술자의 손 및 팔의 살균소독 :이 약 5mL를 취하여 손과 팔에 약 2분 30초간 잘 문질러 거품을 충분히 낸 후 흐르는 물로 철저히 씻어낸다. - 손의 살균소독 : 이 약 5mL를 취하여 손에 약 1분간 문지르고 흐르는 물에 철저히 씻어낸다. - 수술부위의 살균소독 : 이 약을 직접 바르거나 또는 적당량을 사용하여 잘 문질러 거품을 충분히 낸 후 멸균거즈로 닦아낸다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001761/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

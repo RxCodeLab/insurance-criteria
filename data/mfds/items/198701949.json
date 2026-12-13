@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701949",
- "history_fetched_at": "2026-12-07T20:09:48Z",
  "revisions": [
   {
    "revision_id": "198701949-0b54af0d",
    "content_sha256": "0b54af0dd240a2234eeeedc688f5a6430ccd7325497d7b0008b7b8bcdb220e6b",
    "ee_text": "다음 의료용 기계 기구의 소독및 멸균 --주사기, 수술용기구, 유리.프라스틱.고무.섬유를 원료로한 의료용 기계기구.",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701949/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:28Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0b54af0dd240a2234eeeedc688f5a6430ccd7325497d7b0008b7b8bcdb220e6b",
-  "2"
+ "usage_revisions": [
+  {
+   "revision_id": "198701949-e97d8eb2",
+   "content_sha256": "e97d8eb20b7d9257ff0200c5f03fe2ce199a7d53c5c0ea9bcbc0f96718b89bed",
+   "text": "밀폐할 수 있는 구조로 된 챔버에 피멸균물을 수납하여 밀폐한 후, 진공펌프에 의하여 챔버내 -720mmHg까지 감압한다. 이어서 이 약을 챔버내의 가스압이 1kg/㎠(G)가 될때 까지 도입한다. 챔버내의 온도를 40℃정도로 가온하고, 멸균시간은 4시간을 표준으로 하지만, 피멸균물의 성상 또는 부착하고 있는 세균의 종류 및 정도에 따라 이 약의 사용량, 온도 및 멸균시간을 조절한다. 멸균이 끝난후 진공펌프를 작동시켜 챔버내를 -720mmHg로 하고 탄산가스를 상압까지 도입한 후 피멸균물을 집어낸다. 또한 배기가스의 처리는 파이프로 배기가스를 물속으로 도출 산화에틸렌을 흡수시켜 제거한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701949/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

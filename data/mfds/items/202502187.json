@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502187",
- "history_fetched_at": "2026-08-28T13:25:38Z",
  "revisions": [
   {
    "revision_id": "202502187-fbb03ed9",
    "content_sha256": "fbb03ed9a65955aeccf579a85dcb1a05906dec9d9369dff9c8fe181bf4534f32",
    "ee_text": "○ 다음 경우의 비타민 A, E, B 2 , B 6 , C의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. ․ 눈의 건조감의 완화 ․ 야맹증(밤에 잘 못보는 증상) ․ 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 ․ 햇빛·피부병 등에 의한 색소침착(기미, 주근깨)의 완화 ․ 잇몸출혈·비출혈(코피) 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502187/EE",
    "first_observed_at": "2026-08-28T13:25:38Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-08-22",
+   "last_observed_at": "2026-12-13T05:27:41Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502187-d8297e62",
+   "content_sha256": "d8297e62a52bb3b489201f481efd913d2e2fe389cb642887322f3252048bb837",
+   "text": "만 15세 이상 및 성인: 1회 1정, 1일 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502187/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

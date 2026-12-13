@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801844",
- "history_fetched_at": "2026-09-08T08:53:06Z",
  "revisions": [
   {
    "revision_id": "201801844-e576958c",
    "content_sha256": "e576958c55bf0ecd64746de8da50f8a1a52634851592e4bdc8a14a2f23cea345",
    "ee_text": "하절기의 다음 증상 : 전신권태, 목마름, 땀과다",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801844/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:06Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-04-30"
+   "last_observed_at": "2026-12-13T05:26:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801844-bd81684a",
+   "content_sha256": "bd81684a6c11b7a7689aab4cf403de1d70d2fe8b9c672211fae225bac2d0bf79",
+   "text": "보통 성인 1회 1포(1병)를 1일 3회 식전 또는 식간(식사 때와 식사 때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801844/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

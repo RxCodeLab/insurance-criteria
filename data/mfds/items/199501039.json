@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03GB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199501039",
- "history_fetched_at": "2026-09-08T08:29:33Z",
  "revisions": [
   {
    "revision_id": "199501039-f38962d5",
    "content_sha256": "f38962d5cdcd244e09c2e852fe3e1fa4d9d9e92e0c72f79fae625d01ae583c64",
    "ee_text": "1. 갱년기장애 2. 제 1도 무월경, 무배란성 월경, 희발월경의 배란 유발",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501039/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:33Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199501039-b04c9ab2",
+   "content_sha256": "b04c9ab27e047c99d56de9822a5ed1c44a693b441088193215047138117bad47",
+   "text": "1. 갱년기장애 시클로페닐로서 1일 200-400mg을 아침 또는 저녁에 경구투여한다. 2. 제 1도 무월경, 무배란성 월경, 희발월경의 배란 유발 이 약으로서 1일 400-600mg을 2-3회 분할하여 5-10일간 투여하되, 증상에 따라 3-4주기 반복 투여한다. 임신하는 즉시 투여를 중지한다. 1) 무월경의 경우(자연적인 출혈이 없는 경우) : 투여 전에 프로게스테론 테스트를 실시하고 소퇴성 출혈 시작일을 제 1일로 하여 제 5일부터 투여를 시작한다. 2) 무배란성 월경의 경우(자연적인 출혈의 경우) : 자연 출혈 후 제 5일부터 투여를 시작한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501039/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

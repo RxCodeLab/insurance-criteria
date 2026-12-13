@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199906930",
- "history_fetched_at": "2026-09-08T08:33:16Z",
  "revisions": [
   {
    "revision_id": "199906930-a0fbf7b7",
    "content_sha256": "a0fbf7b7b7540a0a182a07d376170faa23d98f108a539cbfb3e9023ec8987cb5",
    "ee_text": "의료기구의 멸균 및 살균소독(열에 민감한 내시경 포함)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906930/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:16Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199906930-cd49fb89",
+   "content_sha256": "cd49fb89b57fc402759557335f37928aa806945e9c4cf0157c8d31830f742075",
+   "text": "5℃로 보온된 물 1리터에 이 약 16.2g(계량컵의 표시선까지 채운 양)을 넣어 잘 섞어서 용해시켜 실온에서 15분 정도 방치하여 맑은 청색의 페라세이프 활성액을 조제한다. 멸균하고자 하는 기구를 먼저 세척한 후 이 활성액에 10분간 담가둔다. 사용 전에 기구를 멸균수로 행군다. 내시경의 겨우 멸균을 요하는 경우에는 10분간 담가두고, 소독은 5분간 담가둔다. 기구를 장시간 이 액에 담가둘 필요는 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906930/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

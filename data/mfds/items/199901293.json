@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901293",
- "history_fetched_at": "2026-08-28T13:23:51Z",
  "revisions": [
   {
    "revision_id": "199901293-681a2e62",
    "content_sha256": "681a2e62aac144f94bc7e5295fdef73f3da806d934b79778f6b42e6018ce5786",
    "ee_text": "(에어로솔제ㆍ액제 : 9.6%) 남성 성기 촉각의 예민성 감소",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901293/EE",
    "first_observed_at": "2026-08-28T13:23:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901293-64a86bb8",
+   "content_sha256": "64a86bb896b734f28ec38b3a7b25f603a7139b4886d9da3302729e94ac74971c",
+   "text": "성교 5-15분 전에 리도카인으로서 23-62㎎ 분무한다(뿌린다). 용량과 적용 시간은 개인에 따라 다르며 최저유효량을 사용한다. 24시간 이내에 리도카인으로서 최대 184㎎을 초과하여 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901293/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

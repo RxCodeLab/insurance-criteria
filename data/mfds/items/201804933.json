@@ -12,17 +12,26 @@
  "edi_code": "629701490",
  "atc_code": "A02AD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201804933",
- "history_fetched_at": "2026-09-08T08:53:54Z",
  "revisions": [
   {
    "revision_id": "201804933-8b84e5ad",
    "content_sha256": "8b84e5ad26d29f42dbf43aedc07d9a24f6fb5fe6b7ab1139a633929b6a71805d",
    "ee_text": "(현탁액)(정제) 다음 질환의 제산작용 및 증상의 개선 : 위·십이지장궤양, 위염, 위산과다, 속쓰림, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804933/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:54Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-12-06"
+   "last_observed_at": "2026-12-13T05:26:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201804933-3e49f12e",
+   "content_sha256": "3e49f12e4e5e44a354183c617a6f897e31853d464020a8742b104b41c1acbc2b",
+   "text": "(정제) 성인 및 12세 이상의 소아 : 알마게이트로서 1회 1 g을 1일 3회, 식후 30분 ∼ 1시간에 씹어서 경구 복용한다. 필요시 취침 전에 1회 더 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804933/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:28Z",
+   "last_observed_at": "2026-12-13T05:26:28Z"
   }
  ]
 }

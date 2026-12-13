@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004236",
- "history_fetched_at": "2026-09-08T08:59:05Z",
  "revisions": [
   {
    "revision_id": "202004236-1ce1fff7",
    "content_sha256": "1ce1fff75898d853575aa80f6a13e97c91eeb6e9c9429691a51ba789af373f03",
    "ee_text": "만 19세 이상 65세 이하의 성인에 있어서 눈썹주름근(Corrugator Muscle) 그리고/또는 눈살근(Procerus Muscle) 활동과 관련된 중등도 내지 중증의 심한 미간 주름의 일시적 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004236/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:05Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-06-04"
+   "last_observed_at": "2026-12-13T05:26:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004236-e72df7cf",
+   "content_sha256": "e72df7cf644012cf0deb770543e237fd1371f0f714e6f8d1ff09a7d2caf4c7e7",
+   "text": "<준비 및 희석 방법> 0.9% 무보존제 멸균 식염수로 100U/2.5mL(4U/0.1mL)가 되도록 희석한다. [희석방법] 이 약을 용해시키기 위해서는 무보존제 멸균 생리식염수를 사용한다. 0.9% 염화나트륨 주사가 권고되는 희석액이다. 적당한 크기의 주사기에 적당량의 희석액을 넣는다. 이 약에 거품이 일거나 유사한 세찬 동요가 발생하면 변성되므로 바이알에 희석액을 서서히 넣는다. 진공 상태에서 희석액이 바이알 속으로 넣어지지 않았을 경우 이 바이알은 폐기해야 한다. 라벨에 용해시킨 날짜와 시간을 기록하고, 용해 후 24시간 내에 투여하도록 한다. 희석된 액은 냉장상태(2~8℃)에서 보관한다. 이 약을 용해시켰을 때 무색 투명하고 이물질이 보이지 않아야 한다. 비경구 적용제제는 투여 전 이물질 혼입 및 변색 여부를 주의하여 검사해야 한다. 이 약과 희석액에 보존제가 함유되어 있지 않으므로 1바이알을 1명 이상의 환자에서 사용하는 것은 권장되지 않는다. [희석표] 첨가된 희석액 (0.9% 염화나트륨 주사) 용해상태의 농도 (U/0.1mL) 1.0mL 10.0 units 2.0mL 5.0 units 4.0mL 2.5 units 8.0mL 1.25 units 주의: 이 희석액은 0.1mL 주사용량을 기준으로 계산한다. 또한 투여량의 증감은 주사 용량 증감에 의해 가능하다. 0.05mL(투여량에서 50% 감소)~0.15mL(투여량에서 50%증가) <투여방법> 1) 30 게이지 주사바늘을 사용하여 각 눈썹주름근(corrugator muscle)의 두 곳과 눈살근(procerus muscle)의 한 곳 총 5개 부위에 0.1mL씩 주사하여 총 20U을 주사한다. (아래 그림 참고)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004236/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:58Z",
+   "last_observed_at": "2026-12-13T05:26:58Z"
   }
  ]
 }

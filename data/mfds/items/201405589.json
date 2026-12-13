@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:39Z",
    "last_observed_at": "2026-08-28T13:24:39Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405589-9539620d",
+   "content_sha256": "9539620dee843e530782ef829731169026d1e23ad5c61b83d67ada1ee6a62a54",
+   "text": "성교 5-15분전에 연고로서 0.25-0.66그람(리도카인으로서 23-62밀리그람)을 도포한다. 용량과 적용시간은 개인에 따라 따르며 최저유효량을 사용한다. 24시간 이내에 최대 2그람 (리도카인으로서 184밀리그람)을 초과하여 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405589/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:57Z",
+   "last_observed_at": "2026-12-13T05:25:57Z"
+  }
  ]
 }

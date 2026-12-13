@@ -13,6 +13,11 @@
  "atc_code": "B01AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500306",
  "history_fetched_at": "2026-12-06T22:26:50Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e094633e93381e612d1a87633735efc4445a4321c278bcd22f7b575fe620a258",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500306/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198500306-e094633e",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e094633e93381e612d1a87633735efc4445a4321c278bcd22f7b575fe620a258",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500306/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198500306-a5a4fd78",
+   "content_sha256": "a5a4fd786bc8136b112e61071ed5104c8e8c0e0c483723f5a4e3363e9a95b851",
+   "text": "PT/INR 및 CYP2C9, VKORC1 유전자의 특정 유전형(사용상의 주의사항 중 4. 일반적 주의 참조)에 따라 개인별로 차이가 있으나 보통 초기용량은 와파린나트륨으로서 1일 2～5 mg, 유지용량은 1일 2～10 mg이다. 고령자나 쇠약환자는 적은 용량이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500306/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

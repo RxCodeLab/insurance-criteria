@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201605441",
- "history_fetched_at": "2026-08-28T13:24:51Z",
  "revisions": [
   {
    "revision_id": "201605441-549c98d2",
    "content_sha256": "549c98d2aa330faf560b9f0eb61994fa38ce564e6efc0e5f69ebaf6890876b18",
    "ee_text": "식욕감퇴로 나타나는 정신적 피로, 무력증, 소모성 질환",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605441/EE",
    "first_observed_at": "2026-08-28T13:24:51Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605441-c2a33c88",
+   "content_sha256": "c2a33c8844f5859df0b33c284c5bbc60ab8f860414d384b3f0282a2cf083e67f",
+   "text": "성인 : 1일 1병, 아침 공복시 복용한다. ※ 상부 캡 돌출 부위를 끝까지 꾹 누르고 산제와 액제가 잘 섞이도록 충분히 흔들어준 후 상부캡을 좌측으로 돌려 개봉하여 복용한다,",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605441/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
   }
  ]
 }

@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "M03AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304542",
- "history_fetched_at": "2026-09-08T08:28:59Z",
  "revisions": [
   {
    "revision_id": "199304542-fb39c815",
@@ -21,8 +20,26 @@
    "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:59Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304542/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304542-6beb64d4",
+   "content_sha256": "6beb64d4300e1b72b9f5394dd0b6d6642595b1487bec72697339ae3cfe7c05e3",
+   "text": "○ 성인 1. 간헐적 투여법 : 염화석사메토늄으로서 1회 10-60㎎을 정맥주사한다. 이 용량에서 근이완이 얻어지지 않는 경우에는 근이완이 얻어질 때까지 적절히 증량한다. 2. 지속점적법 : 지속적인 효과를 얻고자 할 경우에는 0.1-0.2%가 되도록 생리식염주사액 또는 5% 포도당주사액에 용해하여 2.5㎎/분의 속도로 지속주입한다. ○ 유·소아 이 약으로서 체중㎏당 1㎎을 정맥주사하고, 정맥주사가 불가능한 경우에는 체중㎏당 2-3㎎을 근육주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304542/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:33:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fb39c81592d3d8fb4b82c18409901e2bc2a79b465d81cd306040bd49b95cafc1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304542/EE"
  ]
 }

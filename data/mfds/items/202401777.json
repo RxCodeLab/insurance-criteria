@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401777",
- "history_fetched_at": "2026-09-08T09:03:10Z",
  "revisions": [
   {
    "revision_id": "202401777-e1c5bbe6",
    "content_sha256": "e1c5bbe6b517465ec043472b8e07228b97f1bbca23eade729f514c5d8ed867a4",
    "ee_text": "남성형 탈모증(안드로젠탈모증) 및 여성형 탈모증(안드로젠탈모증)의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401777/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:10Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-07-23"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401777-fbdf34d7",
+   "content_sha256": "fbdf34d7ad3d03b01144eea98dcca910b4a3e71a7e367e58f997119abda54ce7",
+   "text": "1) 남성 - 모발과 두피를 완전히 건조시킨 후, 이 약 1g(이 약 뚜껑의 반정도에 해당)을 1일 2회(아침, 저녁), 최소 2~4개월 동안, 환부(질환 부위)에만 바른다. - 1일 총 투여량이 2g을 초과하지 않는다. 2) 여성 - 모발과 두피를 완전히 건조시킨 후, 이 약 1g(이 약 뚜껑의 반정도에 해당)을 1일 1회, 최소 3~6개월 동안, 환부(질환 부위)에만 바른다. - 1일 총 투여량이 1g을 초과하지 않는다. 3) 이 약의 사용 중단 후에는 탈모가 재발될 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401777/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

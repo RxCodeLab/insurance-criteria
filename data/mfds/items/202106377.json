@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106377",
- "history_fetched_at": "2026-08-28T13:25:25Z",
  "revisions": [
   {
    "revision_id": "202106377-7f046bff",
    "content_sha256": "7f046bff9a28af077188faa8495901fecd3bfab5b7523163f36095c7589f8bcb",
    "ee_text": "과음으로 인한 소화기능장애, 음주로 인한 구토, 목마름, 두통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106377/EE",
    "first_observed_at": "2026-08-28T13:25:25Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-09-06",
+   "last_observed_at": "2026-12-13T05:27:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106377-69e9b8d5",
+   "content_sha256": "69e9b8d5ed06cc2cd64ba7cee125015fb9a1020262c813b79e8b2599dab9847b",
+   "text": "보통 성인 1회 1병을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106377/UD",
+   "official_revision_date": "20210906"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:43:05Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "69e9b8d5ed06cc2cd64ba7cee125015fb9a1020262c813b79e8b2599dab9847b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106377/UD"
  ]
 }

@@ -7,21 +7,19 @@
  "permit_date": "20090703",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M225044]판토텐산 칼슘|[M227509]아스코르브산97%과립|[M204437]L-시스테인",
+ "main_item_ingr": "[M204437]L-시스테인|[M227509]아스코르브산97%과립|[M225044]판토텐산 칼슘",
  "main_item_ingr_eng": "Ascorbic Acid Granules 97%/Calcium Pantothenate/L-Cysteine",
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200904880",
- "history_fetched_at": "2026-08-28T13:24:21Z",
  "revisions": [
   {
    "revision_id": "200904880-f4528fb8",
    "content_sha256": "f4528fb80224c37c1cfab89f44b0c550f4a2c56cfe7d7017ff3279bf0007e078",
    "ee_text": "○ 다음 경우의 비타민 C의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력 저하시 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ햇빛ㆍ피부병 등에 의한 색소침착(기미, 주근깨)의 완화 ㆍ잇몸출혈ㆍ비출혈(코피) 예방",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904880/EE",
    "first_observed_at": "2026-08-28T13:24:21Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2021-12-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
   },
   {
@@ -41,6 +39,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:21Z",
    "last_observed_at": "2026-08-28T13:24:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904880-ad953c52",
+   "content_sha256": "ad953c52ada74e10ae3dde6ce3227bcdc41bd5f21fe564ae24a6b2066c9bb566",
+   "text": "만 8세 이상 어린이 및 성인 : 1회 1정, 1일 1회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904880/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

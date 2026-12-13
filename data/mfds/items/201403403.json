@@ -12,17 +12,15 @@
  "edi_code": "645304940",
  "atc_code": "S01EC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403403",
- "history_fetched_at": "2026-09-08T08:47:22Z",
  "revisions": [
   {
    "revision_id": "201403403-dda669b0",
    "content_sha256": "dda669b0998c97846f644b506da247c5ebef3d60eae970e8b005bd70451c8811",
    "ee_text": "울혈심부전에 의한 부종, 녹내장의 완화, 뇌전증, 폐기종에서의 호흡성 산증의 개선",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403403/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:22Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2023-09-25"
+   "last_observed_at": "2026-12-13T05:25:54Z"
   },
   {
    "revision_id": "201403403-2d22fa28",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:47:22Z",
    "last_observed_at": "2026-09-08T08:47:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403403-f5529f4c",
+   "content_sha256": "f5529f4cb8cc709f7a88003e522cdaf4129c02b117783fe0f9740aad8e49b543",
+   "text": "<성인> 1. 울혈심부전에 의한 부종 : 아세타졸아미드로서 250 ∼ 375 mg을 매일 아침 1회 투여한다. 2. 녹내장의 완화 이 약으로서 1일 250 ∼ 1,000 mg을 분할 경구투여한다. 보통 24시간 안에 1 g 이상의 용량은 효과를 증가시키지 않는다. 3. 뇌전증 : 이 약으로서 1일 125 ∼ 1,000 mg을 분할투여한다. 보통 24시간 안에 1 g 이상의 용량은 효과를 증가시키지 않는다. 4. 폐기종에서 호흡성 산증의 개선 : 이 약으로서 1일 250 ∼ 500 mg을 1 ∼ 2회 분할투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403403/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

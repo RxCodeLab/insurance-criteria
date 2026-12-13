@@ -7,22 +7,31 @@
  "permit_date": "20090703",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222957]덱스트로메토르판브롬화수소산염수화물|[M050058]구아이페네신",
+ "main_item_ingr": "[M050058]구아이페네신|[M222957]덱스트로메토르판브롬화수소산염수화물",
  "main_item_ingr_eng": "Dextromethorphan Hydrobromide Hydrate/Guaifenesin",
  "edi_code": "",
  "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200904781",
- "history_fetched_at": "2026-08-28T13:24:21Z",
  "revisions": [
   {
    "revision_id": "200904781-ce255bde",
    "content_sha256": "ce255bde91910cf39b5f1e3e72377af19f7726c908c4bfb8d41e645bccf39288",
    "ee_text": "기침, 가래, 콧물, 코막힘, 재채기 완화",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904781/EE",
    "first_observed_at": "2026-08-28T13:24:21Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904781-8aaf4fce",
+   "content_sha256": "8aaf4fce2f8a975f9022d39a3e24785a7df6bb9ab57cab941fb15485c2c91ea1",
+   "text": "1일 최대 6회를 넘지 않는다. 이 약 1회 용량은 나이에 따라 다음과 같다. 연령 1회용량 만 12세 이상 및 어른 4시간 마다 투여 티스픈 2(10ml) 만 6 - 12세 4 사간 마다 투여 티스픈 1(5ml) 만 2 - 6세 4시간 마다 투여 티스픈 1/2(2.5ml) 만 2세 이하 의사와 상의 후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904781/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

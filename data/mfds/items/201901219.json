@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901219",
- "history_fetched_at": "2026-09-08T08:54:22Z",
  "revisions": [
   {
    "revision_id": "201901219-ea5568b6",
    "content_sha256": "ea5568b690cb6cb950330ca4acd716ff402db49d2f6c525f6c1650519b6b59e3",
    "ee_text": "감기나 기침의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901219/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:22Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-02-27"
+   "last_observed_at": "2026-12-13T05:26:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201901219-c65a6420",
+   "content_sha256": "c65a64201406cd89e0b7e3747867327ed0172c9dee5bdc77e26129043944f3c1",
+   "text": "·식전에 경구 복용 성인 및 12세 이상 : 1회 7.5mL, 1일 3회 6세 ~ 12세 : 1회 5mL, 1일 3회 1세 ~ 5세 : 1회 2.5mL, 1일 3회 증상완화 이후, 재발방지를 위해 수일동안 복용을 지속한다. 총 투여기간은 3주를 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901219/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:32Z",
+   "last_observed_at": "2026-12-13T05:26:32Z"
   }
  ]
 }

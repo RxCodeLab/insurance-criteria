@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107357",
- "history_fetched_at": "2026-09-08T09:00:46Z",
  "revisions": [
   {
    "revision_id": "202107357-3e6842a2",
    "content_sha256": "3e6842a27e81b3905db203588aa761cb1b4abbf6c064b0408d059c17e2f50539",
    "ee_text": "(동의보감 외형편 구설문) 스트레스 과다로 입에서 쓴 맛이 느껴지는 증상(구고(口苦)증)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107357/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:46Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-11-08"
+   "last_observed_at": "2026-12-13T05:27:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107357-b5855d69",
+   "content_sha256": "b5855d6928fc8b355f3bdf8bb87ec5cd3958318c73403b9c7847c3253a21dcf3",
+   "text": "보통 성인 1회 3정(1정, 800 mg)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107357/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

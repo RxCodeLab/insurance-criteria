@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J06BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403353",
- "history_fetched_at": "2026-09-06T21:44:23Z",
  "revisions": [
   {
    "revision_id": "200403353-df67b7d6",
    "content_sha256": "df67b7d6603305d6fc65a01ce68165300282a10c152f373777f68bf566fc0dc9",
    "ee_text": "1. 저 및 무감마글로불린혈증 2. 다음 바이러스성 질환의 예방 및 증상 경감 : 홍역, A형 간염, 폴리오",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403353/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:23Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403353-0a440117",
+   "content_sha256": "0a4401175ff14a54b617906897569cb40cff748a281e82e42bec62cda1bf0ae5",
+   "text": "1. 저 및 무감마글로불린혈증 : 1회 사람 면역글로불린-지로서 100-300mg/Kg, 1개월에 1회 근육주사한다. 2. 기타 : 1회 15-50mg/Kg, 근육주사한다. 체중, 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403353/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

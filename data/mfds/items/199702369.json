@@ -12,17 +12,26 @@
  "edi_code": "657802261",
  "atc_code": "N07AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702369",
- "history_fetched_at": "2026-09-08T08:31:17Z",
  "revisions": [
   {
    "revision_id": "199702369-6f67bc5c",
    "content_sha256": "6f67bc5c61e0d71aa408f6ba86e61a24a8253693e8b87c510055dd19e88ee6a3",
    "ee_text": "(경구 : 정제) 중증 근무력증 (주사제) 1. 비탈분극성 근이완제의 역전제 또는 길항제 2. 중증 근무력증",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702369/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:17Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199702369-c826a25f",
+   "content_sha256": "c826a25fb8a3c4141de2ae23ef322e5ef9539d903cdf2d62030d9bbf7f2061e9",
+   "text": "(경구 : 정제) 성인 : 피리도스티그민브롬화물으로서 1일 60-180㎎을 3회 분할하여 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 1. 수술전후의 비탈분극성 근이완제의 역전제 또는 길항제 : 피리도스티그민브롬화물으로서 보통 10-20㎎(체중 ㎏당 0.1-0.25㎎)을 주사한다. 이 약을 정맥주사하는 경우에는 아트로핀황산염수화물 0.6-1.2㎎ 또는 글리코피롤레이트(아트로핀과 같은 효과를 나타낼 수 있는 양)를 이 약의 투여직전 또는 이 약과 동시에 투여하여 서맥 또는 과다분비 등의 부작용을 줄이는 것이 바람직하다. 2. 1) 수술전후 및 분만시ㆍ분만후 근무력증 위기시 사용하는 경우 : 경구투여량의 1/30에 해당하는 양(2-6㎎)을 근육주사 또는 천천히 정맥주사한다. 2) 근무력증 증상을 가진 어머니로부터 태어난 신생아가 호흡곤란, 연하운동곤란, 수유를 받는 능력이 일시적으로 곤란한 경우 : 체중 ㎏당 0.05-0.15㎎에 해당하는 양을 근육주사한다. 3) 분만시 임부에게 적당한 근긴장도를 유지해주기 위하여 또는 출산 직후의 상태에서 신생아를 보호해주기 위하여 사용하는 경우 : 분만 제2기 1시간 전에 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702369/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

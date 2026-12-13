@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202001451",
- "history_fetched_at": "2026-09-08T08:57:57Z",
  "revisions": [
   {
    "revision_id": "202001451-a7b21308",
    "content_sha256": "a7b213084dc9f506f654ffaa2632fd21d752fb76d6b89a1a5460c7cc779ea280",
    "ee_text": "눈의 건조로 인한 자극감과 작열감(화끈거림)의 일시적 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001451/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:57Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-03-02"
+   "last_observed_at": "2026-12-13T05:26:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001451-a113ffa4",
+   "content_sha256": "a113ffa41609f407f017d9db50436eb7b44e9b5d8aa766115d3d0f8183fccff4",
+   "text": "필요할 때마다 증상이 있는 눈에 1~2방울 점안(눈에넣음)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001451/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:51Z",
+   "last_observed_at": "2026-12-13T05:26:51Z"
   }
  ]
 }

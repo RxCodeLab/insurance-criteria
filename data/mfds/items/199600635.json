@@ -12,16 +12,14 @@
  "edi_code": "643901511",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600635",
- "history_fetched_at": "2026-12-04T21:06:34Z",
  "revisions": [
   {
    "revision_id": "199600635-78e6ce1c",
    "content_sha256": "78e6ce1c70321b5c3556c149920c82e7ad9b66aab2fbb714f086329ca44a642c",
    "ee_text": "노인성 백내장 초기증상으로서의 렌즈혼탁",
-   "ee_doc_id": "26",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600635/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2023-08-24",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
   },
   {
@@ -34,8 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:47Z"
   }
  ],
- "history_revision": [
-  "78e6ce1c70321b5c3556c149920c82e7ad9b66aab2fbb714f086329ca44a642c",
-  "26"
+ "usage_revisions": [
+  {
+   "revision_id": "199600635-5495b5b6",
+   "content_sha256": "5495b5b6b1095f3b0306909c98d7627640501447a1e7837582989e30df193691",
+   "text": "성인 : 1회 1방울 1일 1-3회 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600635/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

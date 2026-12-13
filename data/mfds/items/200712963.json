@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05DA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200712963",
- "history_fetched_at": "2026-08-28T13:24:15Z",
  "revisions": [
   {
    "revision_id": "200712963-991cc6d0",
    "content_sha256": "991cc6d0c60f4823d64087542d9d1f45a4a8294459afeac955c60e6d895393cd",
    "ee_text": "감기의 제증상(기침, 재채기, 콧물, 코막힘)의 완화",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712963/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200712963-9e655de3",
+   "content_sha256": "9e655de3879f277ccf51a310d703a3052431ff2ff60f46d0fce8767c1ee3baac",
+   "text": "성인 및 12세 이상 어린이 - 1회 30밀리리터 (15ml 컵) × 2 매 6 시간 간격 12세 이하 어린이 - 의사 또는 약사와 상담 후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712963/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

@@ -13,6 +13,11 @@
  "atc_code": "N05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198501811",
  "history_fetched_at": "2026-12-06T22:31:57Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b5686cbafd19a4ef545deb23e43781b5eac2aa1a952cca7117f82cf075c8a071",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501811/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198501811-b5686cba",
@@ -36,9 +41,15 @@
    "last_observed_at": "2026-12-06T22:31:57Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "b5686cbafd19a4ef545deb23e43781b5eac2aa1a952cca7117f82cf075c8a071",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501811/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198501811-d3491a00",
+   "content_sha256": "d3491a00a822fe61e9edbef0f950ca38115440cbaf3f1623dbc0bbfcdfd884df",
+   "text": "○ 성인 1. 디아제팜으로서 1회 2-10㎎을 1일 2-4회 경구투여하고, 골격근경련의 경우 1일 3-4회 투여한다. 2. 마취전투약 : 이 약으로서 1일 5-10㎎을 취침전 또는 수술전 경구투여한다. 3. 알코올 금단증상 : 이 약으로서 초회량 10㎎을 3-4회 투여하고 이후 필요할 때까지 1회 5㎎으로 감량하여 1일 3-4회 투여한다. 4. 고령자 및 쇠약 환자 : 이 약으로서 초회량 2-2.5㎎을 1일 1-2회 투여하고 필요시 점차 증량한다. 고령자에게는 가능한 가장 적은 용량을 투여해야 한다. 5. 간장애 환자: 중증의 간장애 환자에게는 이 약을 투여하지 않아야 한다. 경증 또는 중등도의 간장애 환자에게는 가능한 가장 적은 용량을 투여해야 한다. ○ 소아 최저유효량으로 치료를 시작해서 필요에 따라 증가시킬 수 있으나 투여기간은 최소화한다. 이 약으로서 초회량 1-2.5㎎을 1일 3-4회 투여한다. 투여범위는 1일 체중 ㎏당 0.1-0.3㎎을 3-4회 분할 경구투여한다. 6개월 이하의 영아에는 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501811/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

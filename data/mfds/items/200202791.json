@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T11:56:58Z",
    "last_observed_at": "2026-08-27T11:56:58Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202791-c1a4252b",
+   "content_sha256": "c1a4252b1ec8233a4a4b877a9dea68b23e16f7dcdcf4afbf6d7c5d92a56bfef5",
+   "text": "성인 : 비스무트시트르산염칼륨으로서 1회 300mg 1일 4회 경구 투여 합니다. 이 약 투여 전후 30분 동안은 음식물이나 음료수를 섭취해서는 안됩니다. 연령, 증상에 따라 적절히 증감합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202791/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
  ]
 }

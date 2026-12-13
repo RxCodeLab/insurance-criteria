@@ -12,17 +12,15 @@
  "edi_code": "645406450",
  "atc_code": "A02BC12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400968",
- "history_fetched_at": "2026-09-06T21:47:48Z",
  "revisions": [
   {
    "revision_id": "202400968-7dad54f5",
    "content_sha256": "7dad54f5b220a04d6daf1cd0eb273b9926d017155fca96e245a1513d52269497",
    "ee_text": "1. 미란성 위식도역류질환의 치료 2. 위궤양의 치료",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400968/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:48Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-06-17"
+   "last_observed_at": "2026-12-13T05:27:34Z"
   },
   {
    "revision_id": "202400968-22ba6489",
@@ -33,6 +31,17 @@
    "official_revision_date": "2024-04-25",
    "first_observed_at": "2026-09-06T21:47:48Z",
    "last_observed_at": "2026-09-06T21:47:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400968-4c9424bf",
+   "content_sha256": "4c9424bf3bee219366bcfd37d5052b4f07f2859ac136cb2aeca8f63fef0a5e09",
+   "text": "이 약은 성인에게 다음과 같이 투여한다. 이 약은 식사와 관계없이 투여할 수 있다. 1. 미란성 위식도역류질환의 치료 - 1일 1회, 20 mg을 4주간 경구투여한다. 치료되지 않는 경우 4주 더 투여한다. 2. 위궤양의 치료 - 1일 1회, 20 mg을 최대 8주간 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400968/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:34Z",
+   "last_observed_at": "2026-12-13T05:27:34Z"
   }
  ]
 }

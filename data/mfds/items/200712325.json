@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200712325",
- "history_fetched_at": "2026-08-28T13:24:15Z",
  "revisions": [
   {
    "revision_id": "200712325-1743d506",
    "content_sha256": "1743d50602c8480549b15b19ebd03429f74e3c76727267fc218f930d53603dff",
    "ee_text": "1. 다음 증상의 완화: 눈의 건조감 2. 치골의 발육불량 3. 야맹증 4. 구루병 예방 5. 다음 경우의 비타민A,D의 보급: 임신 수유기, 병중·병후 체력저하 때, 발육기, 노년기",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712325/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200712325-5ef9b517",
+   "content_sha256": "5ef9b517fa8cba79cb167829a11cdb5e373256797b94bd3f99955abd90fc123c",
+   "text": "15세 이상의 성인: 1일 1회, 1회 2캡슐 7세 이상∼15세 미만: 1일 1회 1캡슐씩 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712325/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004549",
- "history_fetched_at": "2026-09-08T08:59:09Z",
  "revisions": [
   {
    "revision_id": "202004549-ba1a5eee",
    "content_sha256": "ba1a5eee11eaff452681a1e34ce8cb4aeb1722be2ab474fa67f2962353ed3d0c",
    "ee_text": "지주막하 차단(척추마취)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004549/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:09Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-06-23"
+   "last_observed_at": "2026-12-13T05:26:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004549-cbd7a3de",
+   "content_sha256": "cbd7a3de3e8ef481eb37cec8d50e33ad3b03ca43e39a8579b6752a105f2c0810",
+   "text": "○ 성인 이 약은 아래 권장 투약방법에 따라 수술 전 척추 경막 내에 주사하며, 구체적인 투약량과 방법은 교과서 또는 가이드라인을 참조 한다. 1. 방광경요도절제술(TURP) 및 질자궁적출술을 포함한 하지 및 회음부 수술 : 이 약으로서 1mL (부피바카인염산염으로서 7.5 mg)을 척추 경막내 투여한다. 2. 복부자궁적출술, 난관 결찰술 및 충수 절제술과 같은 하복부 수술 : 이 약으로서 1.6 mL (부피바카인염산염으로서 12 mg) 3. 산과 마취 : 부피바카인염산염으로서 6mg (제왕 절개 수술 시에는 부피바카인염산염 7.5 mg 내지 10.5 mg 를 사용한다.) 연령, 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004549/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:59Z",
+   "last_observed_at": "2026-12-13T05:26:59Z"
   }
  ]
 }

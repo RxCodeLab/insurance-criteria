@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05DB13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199400693",
- "history_fetched_at": "2026-09-08T08:29:08Z",
  "revisions": [
   {
    "revision_id": "199400693-2fb14210",
    "content_sha256": "2fb142104650ae49e02d9b1feaf33aef3b3eca063a9c242dc05a717d67a43f50",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 급성기침, 경련성기침, 흡연성기침, 기관지경 검사 전·후의 기침 억제",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400693/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:08Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199400693-7e6e7241",
+   "content_sha256": "7e6e72417c6029e256f0fbe2b7245afc3590c77edce00114cb6af2dead5bd78f",
+   "text": "(경구 : 정제) 성인 : 구연산부타미레이트로서 1회 5-10mg 1일 4-6회 경구투여한다. 소아(6-14세) : 1회 5-10mg 1일 2-3회 투여한다. 연령, 증상에 따라 적절히 증감한다. (경구 : 시럽제) 성인 : 구연산부타미레이트로서 1회 22.5mg(15ml) 1일 4회 경구투여한다. 소아 : 12-14세 1회 22.5mg(15ml), 6-11세 1회 15mg(10ml), 3-5세 1회 7.5mg(5ml) 1일 3회 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400693/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

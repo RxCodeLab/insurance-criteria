@@ -13,6 +13,11 @@
  "atc_code": "J01CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198301333",
  "history_fetched_at": "2026-12-06T21:14:18Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d2596e161d7a8e03e0b61d95711280f56180103da95fc115cba3d598b0ca8da7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301333/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198301333-d2596e16",
@@ -33,9 +38,15 @@
    "last_observed_at": "2026-08-28T13:23:39Z"
   }
  ],
- "history_revision": [
-  "d2596e161d7a8e03e0b61d95711280f56180103da95fc115cba3d598b0ca8da7",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301333/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198301333-77ffc699",
+   "content_sha256": "77ffc6991ef4961e3cece6ff013e909797b6c01ee75df542fc4b86e31cab3d75",
+   "text": "○ 성인 : 아목시실린으로서 1회 500 mg(역가)을 8시간마다 근육 또는 3 ～ 4분 동안 정맥주사한다. 중증감염에는 1회 1,000 mg(역가)을 6시간마다 정맥주사한다. ○ 소아(10세 이하) : 1일 체중 kg당 50 ～ 100 mg(역가)을 분할 정맥 또는 근육주사 한다. 연령, 증상에 따라 적절히 증감한다. <이 약의 조제법> 1. 주사액은 조제 후 즉시 투여한다. 2. 근육주사, 정맥주사 시에는 주사용수를 용매로 사용하고 주사용매의 양을 결정한다. 아목시실린나트륨 근육주사 정맥주사 주사용수 총용적 주사용수 총용적 250 mg 1.5 mL 1.7 mL 5.0 mL 5.2 mL 500 mg 2.5 mL 2.9 mL 10.0 mL 10.4 mL 1000 mg 2.5 mL 3.3 mL 20.0 mL 20.8 mL 3. 주사용수에 용해시킨 후 일시적으로 색의 변화가 일어날 수 있다. 근육주사용 주사액은 투명하지 않아도 별 지장 없이 사용될 수 있다. 근육주사 시 통증을 줄이기 위해 1 % 리도카인염산염주사액을 주사용수 대신 사용할 수 있다. 4. 정맥주사 시 아미노산용액, 지질유탁액 및 혈액제제와 혼합주사 하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301333/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

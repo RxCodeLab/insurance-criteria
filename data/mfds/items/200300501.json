@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01CA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300501",
- "history_fetched_at": "2026-08-28T13:24:02Z",
  "revisions": [
   {
    "revision_id": "200300501-88d04290",
    "content_sha256": "88d04290e76af9f04f8c9bdf7cbcb82378870e2b7ca3f7641050a2bea76793fe",
    "ee_text": "ㆍ겐타마이신에 감수성균에 의한 전안부 감염(예 : 세균성결막염) ㆍ세균감염의 위험성이 있는 전안부 염증(예 : 눈 수술 후 치료시)",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300501/EE",
    "first_observed_at": "2026-08-28T13:24:02Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300501-d6320bb4",
+   "content_sha256": "d6320bb4628068c7282108bfcc773a0814d6303a6ec23fc6755c04c24404a7a4",
+   "text": "ㆍ세균성 감염(예 : 세균성 결막염) : 감염의 정도에 따라 조절한다. 감염된 눈에 1회 1방울 1일 5회 점안한다. 중증인 경우에는 1-2일간, 1시간마다 1방울씩 증량할 수 있다. ㆍ눈 수술 후 치료시 : 수술한 눈에 1회 1방울 1일 4회 1주일간 점안한다. 그 후로는 적용 횟수를 줄이는 것이 바람직하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300501/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601073",
- "history_fetched_at": "2026-09-08T09:05:01Z",
  "revisions": [
   {
    "revision_id": "202601073-c95fb60c",
    "content_sha256": "c95fb60c28050c6ca9024ad721ed1282f3f961ddbdeebf90c36c5269bba9561a",
    "ee_text": "감기의 제증상(여러증상)(인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601073/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:01Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-14"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601073-0bc07c7a",
+   "content_sha256": "0bc07c7a19eaf35e02ef790c4fce38184d2ee53e752bb38b828a58201eaf6ee0",
+   "text": "1. 만 15세 이상 및 성인: 1일 3회, 1회 2캡슐 식후30분에 복용 2. 만 7세 초과-만 15세 미만: 1일 3회, 1회 1 캡슐 식후 30분에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601073/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "670700270",
  "atc_code": "N04BD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199602706",
- "history_fetched_at": "2026-09-08T08:30:23Z",
  "revisions": [
   {
    "revision_id": "199602706-249b6c88",
    "content_sha256": "249b6c88ca8dfe088f43ed6769abb1121aff788df9edbfca1a21322e7adb2b86",
    "ee_text": "1. 초기 파킨슨증후군의 단독요법(레보도파 치료시작 시기 연장) 2. 레보도파 제제와 병용투여 시 레보도파의 효과를 증가, 지속(레보도파 감량 가능)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602706/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:23Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199602706-fcbdf0f8",
+   "content_sha256": "fcbdf0f8eda7ff2793ebbc36ce067290a7415b3c1b0c33f19f7137b5746e1f14",
+   "text": "셀레길린염산염으로서 1일 5～10 mg을 아침과 점심에 나누어 경구투여한다. 이 약을 레보도파 제제와 병용투여시 초기 레보도파의 용량을 감량할 수 있다. 이 약은 다른 항파킨슨 약물의 용량에는 영향을 주지 않는다. 증상에 따라 적절히 증감하나, 1일 최대 10 mg을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602706/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "R06AE07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199803889",
- "history_fetched_at": "2026-12-04T22:04:49Z",
  "revisions": [
   {
    "revision_id": "199803889-165f816b",
    "content_sha256": "165f816b813cd7d2951c7a627cc76ece1dfc7123a023ddbb99c8f6ab3d27407d",
    "ee_text": "1. 계절성 및 다년성 알레르기성 비염, 알레르기성 결막염, 만성 특발성 두드러기, 피부소양증 2. 습진, 피부염(히드로코르티손 외용제와 병용)",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803889/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:16Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2021-02-12"
+   "last_observed_at": "2026-12-13T05:25:13Z"
   },
   {
    "revision_id": "199803889-7d524682",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:32:16Z"
   }
  ],
- "history_revision": [
-  "165f816b813cd7d2951c7a627cc76ece1dfc7123a023ddbb99c8f6ab3d27407d",
-  "19"
+ "usage_revisions": [
+  {
+   "revision_id": "199803889-f5d1afa2",
+   "content_sha256": "f5d1afa28ce167d7410609116d0510883d6d30d5528b06f3ba74c55e8f275d15",
+   "text": "1. 성인 및 6세 이상의 소아 : 세티리진염산염으로서 1일 1회 10mg 취침 전에 경구 투여한다. 2. 이상반응에 민감한 환자의 경우는 5mg씩을 아침, 저녁에 분할 투여한다. 3. 연령, 증상에 따라 적절히 증감한다. 4. 신장애 환자 : 투여 간격은 환자의 신기능에 따라 조절되어야 한다. 다음 표를 참조하여 용량을 조절한다. 이 용량 표를 사용하기 위해서는 mL/min 단위의 크레아티닌 청소율 (CLcr)이 필요하다. CLcr (mL/min)은 다음 공식을 이용하여 혈청 크레아티닌 (mg/dL) 측정치로부터 계산된다 : 신기능이 손상된 성인 환자에 대한 용량 조절 구분 크레아티닌 청소율 (mL/min) 용량 및 빈도 정상 ≥80 1일 1회, 10 mg 경증 50 - 79 1일 1회, 10 mg 중등도 30 - 49 1일 1회, 5 mg 중증 < 30 매 2일마다 1회, 5 mg 말기 단계의 신 질환을 가진 투석중인 환자 <10 금기 신장애를 가진 소아 환자는 환자의 신 청소율과 체중을 고려하여 개별적으로 용량을 조절해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803889/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

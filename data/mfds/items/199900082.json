@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900082",
- "history_fetched_at": "2026-09-08T08:32:28Z",
  "revisions": [
   {
    "revision_id": "199900082-0e31fc14",
    "content_sha256": "0e31fc14a52624ff6ab58b81a082d78665961f508221801f73ca35ce4ae65c95",
    "ee_text": "감기로 인한 몸살, 발열, 두통",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900082/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:28Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199900082-1d837622",
+   "content_sha256": "1d837622ef31d7f2ed40acbe5104ac90930f18ed478df5dca5f5e0cce1e486a3",
+   "text": "보통 성인 1회 1포(4그램)을 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900082/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

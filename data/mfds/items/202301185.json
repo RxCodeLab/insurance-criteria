@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301185",
- "history_fetched_at": "2026-09-08T09:01:59Z",
  "revisions": [
   {
    "revision_id": "202301185-84f1c81e",
    "content_sha256": "84f1c81e3243e9d3d0a136daf4d2a661b0a160080bd3950ee0b091f997b940af",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감, 구역, 구토",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301185/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:59Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-04-11"
+   "last_observed_at": "2026-12-13T05:27:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301185-a6011138",
+   "content_sha256": "a6011138403f006048b7e3a095a58dbcbaf47318f18e9c38454ce6d4449afe4d",
+   "text": "만 15세 이상 : 1회 2정 1일 3회 식후 30분에 복용(사용)한다. 단, 복용시간은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301185/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:28Z",
+   "last_observed_at": "2026-12-13T05:27:28Z"
   }
  ]
 }

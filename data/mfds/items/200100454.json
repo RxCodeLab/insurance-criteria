@@ -12,17 +12,26 @@
  "edi_code": "657400204",
  "atc_code": "R02AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100454",
- "history_fetched_at": "2026-09-08T08:34:53Z",
  "revisions": [
   {
    "revision_id": "200100454-613fd8b2",
    "content_sha256": "613fd8b200d513a9e7e1f72b88ee6b1dc65ddada20b7eaad1caa08ad8d5cfc8e",
    "ee_text": "1. 주효능 효과 다음 질환에 의한 염증의 완화 : 보철(의치)에 의한 염증, 아구창 등의 구강내 칸디다감염증, 치은염, 인두염, 아프타성 구내염 2. 다음 질환에도 사용할 수 있다. 치근막 수술 후 살균소독",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100454/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:53Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100454-e8e09676",
+   "content_sha256": "e8e0967601603fd87d4181d6844768c579260e391b8c8be0d2a0be822b0ea5d6",
+   "text": "(경구 : 0.1% 함수제) ㆍ1회 15ml 1일 2회 약 1분동안 양치질하며, 의치로 인한 구내염의 경우에는 의치를 1일 2회 15분간 담가 세척한다. ㆍ연령, 증상에 따라 적절히 증감한다. (경구 : 0.2% 함수제) ㆍ1회 10ml 1일 2회 약 1분동안 양치질하며, 의치로 인한 구내염의 경우에는 의치를 1일 ㆍ2회 15분간 담가 세척한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100454/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

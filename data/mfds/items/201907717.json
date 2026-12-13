@@ -12,17 +12,26 @@
  "edi_code": "057600340",
  "atc_code": "B01AC23",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907717",
- "history_fetched_at": "2026-08-28T13:25:13Z",
  "revisions": [
   {
    "revision_id": "201907717-01dd6081",
    "content_sha256": "01dd6081a2db071008dbeb22971c8c43b643f7d02ee482e929502373726d85bd",
    "ee_text": "1. 만성동맥폐색증(버거씨병, 폐색성 동맥경화증. 당뇨병성 말초혈관병증 등)에 따른 궤양, 동통 및 냉감 등 허혈성 제증상의 개선 2. 뇌경색(심인성뇌색전증 제외) 발증 후 재발억제",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907717/EE",
    "first_observed_at": "2026-08-28T13:25:13Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-11-05",
+   "last_observed_at": "2026-12-13T05:26:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907717-196a7f1c",
+   "content_sha256": "196a7f1cc05b1a5a71f41d1c0c1242aa234a6b636a7719202442764820272789",
+   "text": "실로스타졸로서 보통 성인 1회 200mg을 1일 1회 경구투여한다. 이 약은 식사를 피하여 공복 상태에서 복용한다. (사용상 주의사항 중 ‘5. 일반적 주의 6)항’ 참조)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907717/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:46Z",
+   "last_observed_at": "2026-12-13T05:26:46Z"
   }
  ]
 }

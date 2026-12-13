@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200611549",
- "history_fetched_at": "2026-08-28T13:24:11Z",
  "revisions": [
   {
    "revision_id": "200611549-c233c226",
    "content_sha256": "c233c2265f90b60230e38ec7290be362eea6540d2671fb9543f61b6cc02cd06c",
    "ee_text": "뇌졸중의 회복기 및 후유증 환자의 다음 증상 개선 : 반신불수, 구련마목, 안면신경마비, 언어장애",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611549/EE",
    "first_observed_at": "2026-08-28T13:24:11Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-21",
+   "last_observed_at": "2026-12-13T05:25:28Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200611549-56ec048a",
+   "content_sha256": "56ec048a61af3d1608648f51593849691a544b8a66720adf7d26ac824acab618",
+   "text": "1회 25 ∼ 50환을 1일 2 ∼ 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611549/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

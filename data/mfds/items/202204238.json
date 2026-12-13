@@ -7,21 +7,19 @@
  "permit_date": "20221124",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M210377]아셀렌산나트륨오수화물|[M099907]콜레칼시페롤과립|[M243785]산화아연",
+ "main_item_ingr": "[M243785]산화아연|[M099907]콜레칼시페롤과립|[M210377]아셀렌산나트륨오수화물",
  "main_item_ingr_eng": "Cholecalciferol Granules/Sodium Selenite Pentahydrate/Zinc Oxide",
  "edi_code": "",
  "atc_code": "A11CC55",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202204238",
- "history_fetched_at": "2026-08-28T13:25:31Z",
  "revisions": [
   {
    "revision_id": "202204238-005e92c4",
    "content_sha256": "005e92c4f7691866244b92fbf51b390e4cbe8ff386b85158875d41329943afb1",
    "ee_text": "1. 다음 경우의 비타민 D의 보급 - 임신ㆍ수유기, 발육기, 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ 뼈, 이의 발육불량 ㆍ 구루병의 예방 2. 셀레늄의 보급",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204238/EE",
    "first_observed_at": "2026-08-28T13:25:31Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2025-06-13",
+   "last_observed_at": "2026-12-13T05:27:24Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2022-11-24",
    "first_observed_at": "2026-08-28T13:25:31Z",
    "last_observed_at": "2026-08-28T13:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202204238-6f8c9bbc",
+   "content_sha256": "6f8c9bbcea2cdf9e4d24481e0ef37711c7b97591b5890c95fd826a2eec7f932d",
+   "text": "만 12세 이상 및 성인 : 1일 1회, 1회 1정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204238/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
   }
  ]
 }

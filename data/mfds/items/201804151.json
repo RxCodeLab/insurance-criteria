@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AT",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201804151",
- "history_fetched_at": "2026-09-08T08:53:44Z",
  "revisions": [
   {
    "revision_id": "201804151-3d60fe97",
    "content_sha256": "3d60fe97248dc2e499641263802bd80011bdcfad034710c458c9a586c1555d18",
    "ee_text": "치아의 미백",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804151/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:44Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-10-22"
+   "last_observed_at": "2026-12-13T05:26:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201804151-2b383886",
+   "content_sha256": "2b383886488b84b396c37a8181648f11004a32029948e36c4b4dec5ffca7eb4c",
+   "text": "1. 구강상태가 건강한지를 확인한다. 2. 구강내를 깨끗이 양치질하여 깨끗한 상태를 유지한다. 3. 트레이에 본 겔 15%를 1/2정도 채운다. 4. 환자 치아에 장착하고 잇몸 밖으로 나온 일부 겔을 칫솔로 닦아내고 양치질을 한다. 5. 매일 1회 약 4시간 정도 장착, 약 10일간 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804151/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

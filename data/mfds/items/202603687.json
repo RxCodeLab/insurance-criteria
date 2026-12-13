@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603687",
+ "item_name": "씨엠하이2.5%점안액(카르복시메틸셀룰로오스나트륨)(1회용)",
+ "entp_name": "(주)휴온스",
+ "permit_date": "20261203",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M244062]카르복시메틸셀룰로오스나트륨",
+ "main_item_ingr_eng": "Carboxymethylcellulose Sodium",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603687",
+ "revisions": [
+  {
+   "revision_id": "202603687-8a0216c7",
+   "content_sha256": "8a0216c780916b3709ba3522a8eef758dc7957176b5af21bd6c372f6cc82d07a",
+   "ee_text": "눈의 건조 또는 바람·태양에 의한 화끈거리는 증상, 자극감, 불쾌감의 일시적 완화, 눈의 자극감 예방",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603687/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603687-ef4c562f",
+   "content_sha256": "ef4c562f518dff2dade1458facc9024ff12e15bf5a95d354e35a2030501b23a0",
+   "text": "필요시 증상이 있는 눈에 1-2방울씩 점안하고, 점안 후 남은 액과 용기는 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603687/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

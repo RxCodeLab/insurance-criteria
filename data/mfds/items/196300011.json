@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=196300011",
- "history_fetched_at": "2026-12-06T13:51:33Z",
  "revisions": [
   {
    "revision_id": "196300011-d18c7b75",
    "content_sha256": "d18c7b759e9a60d618ad6c0b24c4d2a4a99b5027bc15907c8e603c8b9f60622b",
    "ee_text": "위통, 위산과다, 과식과음, 식욕감퇴, 위약증상, 위팽만감, 식체만성위카탈, 구토, 숙취, 위하수, 위활장, 급만성위카탈, 소화불량으로 인한 설사 변과 부정 장내이상발효, 자가중독, 장통, 위경련, 위괴양 및 십이지장궤양으로 인한 동통, 소화불량으로 인한 위장질환.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196300011/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d18c7b759e9a60d618ad6c0b24c4d2a4a99b5027bc15907c8e603c8b9f60622b",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "196300011-ffd8f660",
+   "content_sha256": "ffd8f660c0670ea93c68e98408313a5be65cf9908fe41bb341f7209ed94846ca",
+   "text": "1일 3회, 1회 2-3정 식후에 복용함. 증상에 따라 적의 가감하여도 무방.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196300011/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

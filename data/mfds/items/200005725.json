@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "R03DX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005725",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200005725-fae4cc40",
    "content_sha256": "fae4cc401c3c1d8a1c9f6d7d4107e5ba23c99ca1eacc2d6eca1571d3eee966ec",
    "ee_text": "기관지천식, 소아천식",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005725/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-08-28T13:23:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005725-bd990541",
+   "content_sha256": "bd990541edd2e37bbe763cb01e0790fb6f0826ad1f72fa38a620807fea4771a6",
+   "text": "보통 성인 1회 1포(1회 용량) 1회 7∼14세 2/3포(성인 용량의 2/3), 4∼6세 1/2포(성인 용량의 1/2), 2∼3세 1/3포(성인 용량의 1/3)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005725/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

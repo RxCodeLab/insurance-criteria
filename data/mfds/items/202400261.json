@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400261",
- "history_fetched_at": "2026-08-27T13:39:24Z",
  "revisions": [
   {
    "revision_id": "202400261-e7446eb2",
    "content_sha256": "e7446eb22896effc62760f767863d0f8ab88591b2e5d76a5aad5c0e928686f4b",
    "ee_text": "심방성부정맥, 심실성부정맥, 기타 다른 부정맥용제로 치료되지 않는 재발성중증부정맥 신속한 반응이 요구되거나 경구투여가 불가능한 경우에 투여한다",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400261/EE",
    "first_observed_at": "2026-08-27T13:39:24Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2024-02-05",
+   "last_observed_at": "2026-12-13T05:27:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400261-c430df55",
+   "content_sha256": "c430df5573a994706fbc52da48a1650d4577a786b09025959a82b87d0258e784",
+   "text": "1. 포화요법 : 성인 아미오다론염산염으로서 체중 ㎏당 5㎎을 포도당주사액 250㎖에 희석하여 20분-2시간에 걸쳐 천천히 투여한다. 24시간내 동일 용량을 2-3회 반복하여 투여할 수 있다. 2. 유지요법 : 체중 ㎏당 10-20㎎을 포도당주사액 250㎖에 희석하여 2-3일간 투여한다(1일 평균 투여량은 600-800㎎이며, 1일 최대 투여량은 1200㎎이다.) 3. 정맥주사 개시 1일째, 경구요법(1일 600㎎)으로 치환시키며, 1일 800-1000㎎까지 증량할 수 있다. 4. 포도당주사액 500㎖에 이 약 2앰플(300㎎) 미만의 농도로 혼합한 용액은 불안정하므로 사용하지 않으며 포도당주사액 이외의 다른 약과 혼합하여 투여하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400261/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

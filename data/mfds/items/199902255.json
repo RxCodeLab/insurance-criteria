@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199902255",
- "history_fetched_at": "2026-09-08T08:32:49Z",
  "revisions": [
   {
    "revision_id": "199902255-264ab233",
    "content_sha256": "264ab233470516d4ca7a5650654625426841414c307e853140bc57f7a8b2ed3a",
    "ee_text": "1. 심근 경색 2. 급성 기저정맥 혈전증, 급성폐색전증, 급성동맥폐색증 3. 동정맥 단락의 응괴",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902255/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902255-24889fbc",
+   "content_sha256": "24889fbc69b4fba03cc5d941ba9c7f9f7f027b54dba2c7da5261abec457b99fa",
+   "text": "1. 급성 심근 경색 1) 정맥 투여 스트렙토키나제로서 150만 I.U.를 100ml의 생리식염주사액 또는 포도당 주사액에 녹여 30~60분에 걸쳐 투여한다. 2) 관동맥내 투여 이 약은 25~50만 I.U.를 100-300ml의 생리식염주사액 또는 포도당 주사액에 녹여 30-60분에 걸쳐 투여한다. 2. 급성 기저정맥혈천증, 급성 폐색전증, 급성 동맥 폐색증 1) 초회량 이 약은 25만 IU를 100-300ml의 생리 식염 주사액 또는 포도당 주사에 녹여 30분에 걸쳐 투여한다. 2) 유지량 초회량 투여 후 즉시 투여를 시작하여 이 약 120만 I.U.를 500ml의 생리 식염 주사액 또는 포도당 주사액에 녹여 시간당 10만 I.U.를 1일 12시간에 걸쳐 3일 동안 투여한다. 3일 후에도 임상적 효과가 나타나지 않으면 투여를 중지한다. (필요하면 1-3일 더 투여할 수 있다.) 일정한 주입 속도를 유지하는 것이 중요하며 가능하면 정맥조영술을 실시한다. 3) 동정맥 단락의 응괴 이 약은 10만 I.U.를 100ml의 생리 식염 주사액에 녹인 후 10,000~25,000I.U.(10-25ml)정도를 단락의 응집된 부분에 주입한다. 그런 후 겸자로 정맥 쪽을 묶고 동맥이 맥박치는 것을 대비해 에어쿠션을 제공하기 위해 동맥쪽을 일회용 멸균 주사로 막는다. 필요하면 이 처치를 30~45분 후에 반복한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902255/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

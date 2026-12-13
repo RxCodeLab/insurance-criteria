@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201401147",
- "history_fetched_at": "2026-09-08T08:46:50Z",
  "revisions": [
   {
    "revision_id": "201401147-5f542c25",
    "content_sha256": "5f542c251b9614a9030448bb32abf8d018b87be49f95a49e6dc3a33ab133353f",
    "ee_text": "만성 C형 간염에서 페그인터페론 알파 2b 주사와 병용투여",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401147/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:50Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:52Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201401147-dcf6a509",
+   "content_sha256": "dcf6a509112d880ac453f7aa35bc00ec84f9f6943043b9523db2835dde8938a3",
+   "text": "• 성인 : 1일 2회, 체중에 따라 경구투여한다. 65kg 미만 : 800mg/일 (아침 400mg, 저녁 400mg) 65-85kg : 1000mg/일 (아침 400mg, 저녁 600mg) 85kg 초과 : 1200mg/일 (아침 600mg, 저녁 600mg) • 헤모글로빈수치가 10 g/dL 미만인 환자는 1일 600 mg으로 감량하고, 8.5 g/dL 미만인 환자는 치료를 중단한다. • 안정형 심혈관질환 병력이 있는 환자에서 치료기간 중 4주 이내에 헤모글로빈수치가 2 g/dL 이상 감소하는 경우 1일 600 mg으로 감량하고, 감량복용 4주 이후에도 12 g/dL 미만이면 치료를 중단한다. • 크레아티닌 청소율이 분당 50 mL 미만인 환자는 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401147/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
   }
  ]
 }

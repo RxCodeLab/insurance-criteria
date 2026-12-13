@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L04AJ06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402746",
- "history_fetched_at": "2026-09-08T09:03:29Z",
  "revisions": [
   {
    "revision_id": "202402746-2cff21e4",
    "content_sha256": "2cff21e4a3b8d7bfc225f9e4e06d7d056fdb040700fecfabaa0456cbefc2b4b6",
    "ee_text": "성인에서 항아세틸콜린 수용체 항체 양성인 전신 중증근무력증 치료를 위한 표준 요법에 부가요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402746/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:29Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-11-21"
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402746-3337a4d5",
+   "content_sha256": "3337a4d588fc6ad5d5d7313be802e031479146408a5bfe199a03f7cb5847c44b",
+   "text": "이 약으로 치료를 시작하기 전에 나이세리아 수막구균 (Neisseria meningitidis) 백신을 접종해야 한다. 수막구균 백신 접종 후 2주 이내에 이 약의 투여를 시작해야 하는 경우, 환자는 첫 번째 수막구균 백신 접종 이후 2주 동안 적절한 예방적 항생요법으로 치료를 받아야 한다. 이 약은 1일 1회 피하주사로 투여하며, 체중 범위에 따른 권장 용량은 표 1에 제시되어 있다. 표 1: 체중 범위에 따른 1일 총 투여량 환자의 체중 투여 용량 프리필드시린지 수 (색상) 56 kg 미만 16.6 mg 1개(짙은 빨간색) 56 kg 이상 ~ 77 kg 미만 23.0 mg 1개(주황색) 77 kg 이상 32.4 mg 1개(짙은 파란색) 1일 용량을 매일 대략 같은 시간에 투여해야 한다. 투여를 잊은 경우, 해당일에 가능한 한 빨리 투여하고 다음 날에 예정된 용량으로 투여를 계속한다. 주사의 적절한 부위는 허벅지 앞쪽, 배(복부) 부위와 팔 윗부분 바깥쪽이다. 팔 윗부분 바깥쪽은 보호자가 실시해야 한다. 주사할 때마다 다른 부위에 주사해야 한다. 압통, 홍반, 멍, 딱딱한 피부, 상처 또는 튼살이 있는 부위에 주사하지 않는다. 환자는 피하주사 방법에 대해서 적절히 교육을 받은 후 이 약을 스스로 주사할 수 있다. ‘14. 적용상의 주의사항’에 자세히 기재된 방법에 따라 환자 및/또는 보호자에게 적절한 교육을 제공해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402746/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

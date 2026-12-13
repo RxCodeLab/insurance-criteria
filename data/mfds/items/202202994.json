@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N06BC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202994",
- "history_fetched_at": "2026-09-08T09:01:27Z",
  "revisions": [
   {
    "revision_id": "202202994-6cd67daa",
    "content_sha256": "6cd67daad4601281ec43dc79a3997d0f3f9946ecafd2522d735a99fcbaa26dd9",
    "ee_text": "졸음",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202994/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:27Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-07-20"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202994-d6087657",
+   "content_sha256": "d6087657f47f316bf667024907ffff59b2b3e996609f9175c74a8807a835697a",
+   "text": "성인 : 카페인무수물로서 1회 100~300mg을 1일 1~3회 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202994/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

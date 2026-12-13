@@ -12,17 +12,26 @@
  "edi_code": "075800030",
  "atc_code": "A02BC10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501244",
- "history_fetched_at": "2026-09-06T21:47:55Z",
  "revisions": [
   {
    "revision_id": "202501244-a0412d33",
    "content_sha256": "a0412d3383663f10a6abe3af38a6ffba4995bb88fb30ada61982ea180eb555a4",
    "ee_text": "비스테로이드소염진통제(NSAIDs) 유도성 소화성궤양(위궤양 및 십이지장궤양)의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501244/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:55Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-05-20"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501244-91230a62",
+   "content_sha256": "91230a62579479d09d39870ad5cbdb1705dd2325cb890886a5cf9aa26501ea85",
+   "text": "비스테로이드소염진통제(NSAIDs)유도성소화성궤양(위궤양및십이지장궤양)의예방 - 1일 1회, 1회 20mg을 24주 동안 경구투여한다. 비교임상시험기간은 24주를 초과하지 않았다. 이 약은 식사와 관계없이 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501244/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

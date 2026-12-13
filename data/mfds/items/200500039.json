@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "P02CF01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500039",
- "history_fetched_at": "2026-09-08T08:38:47Z",
  "revisions": [
   {
    "revision_id": "200500039-3d57b703",
    "content_sha256": "3d57b7033e52dddb3b85a467c96f68b04c54309d93046a104a421c3265b98daa",
    "ee_text": "1. 분선충에 의한 장관계의 분선충증(즉, 비전염성)의 치료 2. 회선사상충에 의한 회선사상충증의 치료(회선사상충 성충 치료에는 효과없음.)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500039/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:47Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500039-45ac1e24",
+   "content_sha256": "45ac1e2438879f3cca542d3f74506fd0f06e1d1728c660e4971f9ad175e61d9a",
+   "text": "1. 분선충증 : 통상 kg당 약 200㎍을 1회 물과 함께 복용한다. 일반적으로 추가복용은 필요치 않으나, 감염충이 완전히 제거되었는지는 검사해야 한다. 몸무게(kg) 3mg정 개수 6mg정 개수 15-24 25-35 36-50 51-65 66-79 ≥80 1정 2정 3정 4정 5정 200㎍/kg ½정 1정 1½정 2정 2½정 200㎍/kg 2. 회선사상충증 : 통상 kg당 약 150㎍을 1회 물과 함께 복용한다. International Treatment Programs에 있는 mass distribution campaigns에서 제시하는 일반적인 복용간격은 12달이다. 개개환자의 치료를 위해 최소 3개월의 간격으로 재복용하는 것이 고려된다. 몸무게(kg) 3mg정 개수 6mg정 개수 15-25 26-44 45-64 65-84 ≥85 1정 2정 3정 4정 150㎍/kg ½정 1정 1½정 2정 150㎍/kg",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500039/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

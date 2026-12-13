@@ -12,17 +12,26 @@
  "edi_code": "653603111",
  "atc_code": "S01GX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710852",
- "history_fetched_at": "2026-09-08T08:41:55Z",
  "revisions": [
   {
    "revision_id": "200710852-7342a066",
    "content_sha256": "7342a06647e4fca1811156469ee3a28cbf2cfa584c7635fa03386ea624660eaa",
    "ee_text": "알러지성 결막염으로 인한 증상 치료",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710852/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:55Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710852-666e8972",
+   "content_sha256": "666e8972375f2a2339bea752478965947dfdcc27d9e79d452817dcbc43038887",
+   "text": "1회 1방울, 1일 1회 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710852/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

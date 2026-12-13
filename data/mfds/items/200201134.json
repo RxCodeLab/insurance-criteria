@@ -7,11 +7,16 @@
  "permit_date": "20020801",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222724]페닐레프린염산염|[M223211]클로르페니라민말레산염",
+ "main_item_ingr": "[M223211]클로르페니라민말레산염|[M222724]페닐레프린염산염",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/Phenylephrine Hydrochloride",
  "edi_code": "657301791",
  "atc_code": "R01BA53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201134",
+ "history_fetched_at": "2026-12-04T21:02:25Z",
+ "history_revision": [
+  "7b5e9e90eaf76bf41a459a1f5a1fe65afe4c094f44bdf5c4d9e1d20808a41133",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201134/EE"
+ ],
  "revisions": [
   {
    "revision_id": "200201134-7b5e9e90",
@@ -20,7 +25,7 @@
    "ee_doc_id": "27",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-04T21:02:25Z",
-   "last_observed_at": "2026-12-04T21:02:25Z",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201134/EE",
    "official_revision_date": "2026-12-04"
   },
@@ -34,6 +39,12 @@
    "official_revision_date": "2017-09-23",
    "normalizer_version": 3
   }
+ ],
+ "usage_history_fetched_at": "2026-12-06T14:00:29Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "25ac3058adec24780e074be96942285ed406f1520015e8a695572219a706ee9e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201134/UD"
  ],
  "usage_revisions": [
   {
@@ -57,16 +68,5 @@
    "first_observed_at": "2026-12-04T21:09:57Z",
    "last_observed_at": "2026-12-04T21:09:57Z"
   }
- ],
- "history_fetched_at": "2026-12-04T21:02:25Z",
- "history_revision": [
-  "7b5e9e90eaf76bf41a459a1f5a1fe65afe4c094f44bdf5c4d9e1d20808a41133",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201134/EE"
- ],
- "usage_history_fetched_at": "2026-12-06T14:00:29Z",
- "usage_history_revision": [
-  "25ac3058adec24780e074be96942285ed406f1520015e8a695572219a706ee9e",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201134/UD"
- ],
- "usage_history_fetched_at_verified": true
+ ]
 }

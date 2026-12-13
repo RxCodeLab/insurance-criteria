@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200907385",
- "history_fetched_at": "2026-09-08T08:43:35Z",
  "revisions": [
   {
    "revision_id": "200907385-c3bf7142",
    "content_sha256": "c3bf7142e7d76b2deb283b4b24610fb98945c392a6731c16facd5c9df2682d43",
    "ee_text": "기침, 콧물, 인후염, 두통, 발열, 근육통과 같은 일반적인 감기 증상의 치료.",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907385/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:35Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200907385-73330cdf",
+   "content_sha256": "73330cdf58a4978e3eb550abed2b5d9e92abca88d2d99504007b8a67fe7ab071",
+   "text": "-성인(12세 이상) : 1일 2~3회, 1회 1정씩 식전에 물과 함께 복용하거나 입안에서 녹여서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907385/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

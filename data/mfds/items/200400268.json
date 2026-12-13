@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:41:28Z",
    "last_observed_at": "2026-08-27T12:41:28Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400268-0a3747a7",
+   "content_sha256": "0a3747a75b65afd153431fed246209bded32ec2d025fcfb1f3fbdf79cc4fd206",
+   "text": "통증 부위의 면적에 따라 2 - 4g을 1일 3 - 4회 환부에 바르고 잘 스며들도록 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400268/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
  ]
 }

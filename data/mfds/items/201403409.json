@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AD65",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403409",
- "history_fetched_at": "2026-08-28T13:24:36Z",
  "revisions": [
   {
    "revision_id": "201403409-96c57701",
    "content_sha256": "96c57701c578c6eaebaa6164fdf94122529a65fc7ce669852834e9da3ba1f752",
    "ee_text": "대장(X선, 내시경)검사 시의 전처치용 장세척",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403409/EE",
    "first_observed_at": "2026-08-28T13:24:36Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:54Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403409-00730e28",
+   "content_sha256": "00730e28f99b9bff6f8d0bb349549937fb9549165f14508dfd6729b3ac89a92e",
+   "text": "18세 이상 성인의 경우 아래와 같이 분할 또는 분할하지 않고 복용한다. (A제(파우치포장), B제(파우치포장)) [용액 500mL 조제방법] 파우치A제 1포와 파우치B제 1포를 일회용 용기(500mL)에 넣고 적당량의 물에 녹인 다음, 추가로 물을 500mL 표시선까지 채운 후 잘 흔들어 용액을 균질하게 조제한다. 조제용액은 500mL 씩 총 4회 조제한다. 필요 시 이 용액을 마시기 전에 냉장할 수 있다. 조제된 용액은 냉장에서 보관하고 24시간 이내에 사용해야 한다. [복용 방법] 1) 분할 복용 방법 : 대장내시경 검사 전날 저녁 조제 용액 1L(용액 500mL * 2회 조제)를 1시간 동안 복용하고(15분마다 250mL 1컵씩), 물 500mL를 추가로 마신다. 그 다음날 아침 조제 용액 1L(용액 500mL * 2회 조제)를 1시간동안 복용하고, 물 500mL를 추가로 마신다. 이 과정은 대장내시경 검사를 시작하기 최소한 1시간 전에 완료되어야 한다. 2) 비분할 복용(저녁) 방법 : 대장내시경 검사 전날 저녁 6시경, 조제 용액 1L(용액 500mL * 2회 조제)를 1시간 동안 복용하고(15분마다 250mL 1컵씩), 1.5시간 후 조제 용액 1L(용액 500mL * 2회 조제)를 1시간 동안 복용 후 물 1L를 추가로 마신다. [포장형태]=> 자재에 기입하기 크린콜씨산은 박스 안에 조제를 위한 일회용 용기(500mL)와 파우치 8개(파우치A제 4개, 파우치 B제 4개)가 들어있습니다. 크린콜씨산은 산제로 물에 녹여 조제한 후 총 2리터를 복용합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403409/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

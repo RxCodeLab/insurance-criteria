@@ -12,17 +12,15 @@
  "edi_code": "648500340",
  "atc_code": "P02BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300002",
- "history_fetched_at": "2026-12-06T18:06:25Z",
  "revisions": [
   {
    "revision_id": "198300002-365b3b42",
    "content_sha256": "365b3b42dd9a7762b10d4c4b220270b23e829894672668f873c24d8042896d0b",
    "ee_text": "간흡충, 폐흡충 및 주혈흡충 감염의 치료",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300002/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:49Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2023-05-14"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   },
   {
    "revision_id": "198300002-bbe6af3a",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:26:49Z"
   }
  ],
- "history_revision": [
-  "365b3b42dd9a7762b10d4c4b220270b23e829894672668f873c24d8042896d0b",
-  "16"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198300002-cf5bde3b",
+   "content_sha256": "cf5bde3b337e5ad4686874007194ff5444b4919d7dcab79143ec4834e575a176",
+   "text": "1. 용법 1) 조성물질의 맛이 약간 쓰기 때문에 정제를 씹지 않고 신속하게 물과 함께 복용하는 것이 좋다. 특별히 용량조절을 위하여 정제를 분할하여 복용할 경우에는 식후에 복용하는 것이 좋다. 하루 수회 반복 복용시에는 각각의 투약 간격이 4시간이하 및 6시간 이상이 되지 않도록 해야 한다. 2) 환자의 체중에 따라 정확하게 용량이 조절될 수 있도록 세개의 분할선을 가진 장원형으로 되어 있으며 분할선에 의한 4개의 조각들 속에는 각각 150밀리 그람의 활성물질이 함유되어 있다. 정제의 1/4이 필요한 경우에는 정제의 끝쪽에서부터 엄지손가락의 손톱으로 분할선을 눌러 절단시켜 쉽게 사용할 수 있다.(단, 600mg 제형에 한함) 2. 용량 용량은 의사의 지시에 따라 각각의 경우에 맞게 결정해야 하며, 치료할 기생충 종류에 따라 체중 kg당 20-40mg씩 1일 1회에서 3회까지 투여하도록 한다. 1) 간흡충 치료 : 1회 체중 kg당 25mg을 1일 3회 1일간 투여한다. 2) 폐흡충 치료 : 1회 체중 kg당 25mg을 1일 3회 2일간 투여한다. 3) 아프리카 주혈흡충 치료 : 1회 체중 kg당 40mg을 단회 투여 또는 20mg씩 나누어 2회 투여한다. 각 경우에 필요한 정제의 수량(600mg 제형 기준)은 아래 도표로 계산할 수 있다. 체중(kg) 정제수 (1x25mg / kg 경우) 체중(kg) 정제수 (1x20mg / kg 경우) 22-26 1 20-25/26 3/4 27-33 1 1/4 26/27-33 1 34-38 1 1/2 34-41 1 1/4 39-44 1 3/4 42-48 1 1/2 45-50 2 49-56 1 3/4 51-56 2 1/4 57-63 2 57-62 2 1/2 64-70 2 1/4 63-68 2 3/4 71-78 2 1/2 69-75 3 79-81 2 3/4",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300002/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

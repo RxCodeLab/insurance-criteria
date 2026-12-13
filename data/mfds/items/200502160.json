@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502160-86baa342",
+   "content_sha256": "86baa342a89f02f272a7243d49fe6e86342c3ea466ff3ce0fbb6c806540d83b5",
+   "text": "16세 이상 1회 1정(75mg), 1일 2정(150mg)까지 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502160/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
  ]
 }

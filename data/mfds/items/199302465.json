@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "V06DD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302465",
- "history_fetched_at": "2026-09-08T08:28:52Z",
  "revisions": [
   {
    "revision_id": "199302465-921b9c72",
@@ -21,8 +20,26 @@
    "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:52Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302465/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302465-8ddc0e8c",
+   "content_sha256": "8ddc0e8cfd5b1712dd871d41d81a79e2facd9fe68445ce2b4220e1f7eca164cb",
+   "text": "L-시스틴으로서 1일 1000～2000 ㎎을 1개월 중 10～20일간 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302465/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:29:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "921b9c72a58686d0aff305bb718bc3bf186498b5b67b1d40756643202c26bd09",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302465/EE"
  ]
 }

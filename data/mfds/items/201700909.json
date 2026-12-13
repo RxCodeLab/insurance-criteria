@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201700909",
- "history_fetched_at": "2026-09-08T08:51:33Z",
  "revisions": [
   {
    "revision_id": "201700909-9db36f22",
    "content_sha256": "9db36f22a16614557b6bd237a7cec1c4194d7273e6bc8beda217048bc8da1cbf",
    "ee_text": "치주치료 후 치은염, 경·중등도 치주염의 보조치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700909/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:33Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201700909-a32a66bf",
+   "content_sha256": "a32a66bf11ff1538567eb12690210189a88fcc9c1f2a9d80df69c55b65ad2a03",
+   "text": "성인 1회 1캡슐을 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700909/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

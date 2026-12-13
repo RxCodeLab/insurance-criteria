@@ -7,22 +7,31 @@
  "permit_date": "20240501",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040614]클로르족사존|[M040417]에텐자미드|[M223184]카페인수화물",
+ "main_item_ingr": "[M223184]카페인수화물|[M040417]에텐자미드|[M040614]클로르족사존",
  "main_item_ingr_eng": "Caffeine Hydrate/Chlorzoxazone/Ethenzamide",
  "edi_code": "",
  "atc_code": "M03BB53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401075",
- "history_fetched_at": "2026-09-08T09:02:57Z",
  "revisions": [
   {
    "revision_id": "202401075-4f42b31a",
    "content_sha256": "4f42b31ae86dbe88f20f6dcdb9a42d6c3bb425c0c3f7eab93425b24ca5b49415",
    "ee_text": "신경통, 요통(허리통), 어깨결림",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401075/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:57Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-05-01"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401075-54381a46",
+   "content_sha256": "54381a46276e52fd92b33a2255aca65e68458ec8c57fb594807448ba8e87728e",
+   "text": "성인 1회 1-2정 1일 2회 동통(통증) 또는 발작시에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401075/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L04AG13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601304",
- "history_fetched_at": "2026-09-08T09:05:09Z",
  "revisions": [
   {
    "revision_id": "202601304-adcfe49f",
    "content_sha256": "adcfe49f1381413a56aba2251ec196a5f08a29237f56c31d45b633c90e909209",
    "ee_text": "중등도에서 중증의 갑상선안병증 성인 환자(18세 이상)의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601304/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:09Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-30"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601304-96581534",
+   "content_sha256": "96581534739016177c7b8dce4d4cd2ac024a7016407fa81f8ca7aef941dd0e94",
+   "text": "이 약은 갑상선안병증의 진단 또는 관리에 경험이 있는 의사의 감독하에 투여해야 한다. 이 약 투여 시 발생할 수 있는 주입 관련 반응을 관리하기 위하여 자격을 갖춘 의료전문가와 적절한 의료 장비 사용이 가능한 의료기관에서 투여되어야 한다. 용량은 환자의 실제 체중(kg)을 기준으로 한다. 권장 용량은 초기 용량으로 10 mg/kg이며, 이후 3주마다 1회 20 mg/kg씩 7회 추가 투여한다(총 8회 투여). 이 약은 정맥 점적 주입한다. 급속 정맥 주입(IV push 또는 bolus)으로 투여해서는 안 된다. 처음 두 번의 주입은 희석된 용액을 최소 90분에 걸쳐 정맥 주입한다. 내약성이 양호한 경우 세 번째 투여부터는 60분에 걸쳐 투여할 수 있으며, 그렇지 않은 경우에는 주입 시간을 이전과 동일하게 최소 90분으로 유지한다. 투여 전에 이 약의 재구성 및 희석에 대한 지침은 사용상의 주의사항 중 ‘12. 적용상의 주의사항’을 참조한다. 이 약을 처음 두 번 투여하는 동안 즉각적인 과민반응 또는 주입 관련 반응을 경험한 환자는 항히스타민제, 해열제, 코르티코스테로이드로 전처치한 후 이 약을 투여하는 것을 권장한다(‘4. 일반적 주의사항’ 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601304/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

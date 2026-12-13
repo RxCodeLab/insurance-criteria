@@ -12,17 +12,26 @@
  "edi_code": "671805322",
  "atc_code": "L02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201207558",
- "history_fetched_at": "2026-09-08T08:45:34Z",
  "revisions": [
   {
    "revision_id": "201207558-fe56b713",
    "content_sha256": "fe56b7138f68a140d8d4de07db13f1cc7a6d31d8e24586ac74a355a17f32dc58",
    "ee_text": "암 또는 AIDS 환자의 식욕부진, 악액질 또는 원인불명의 현저한 체중감소의 치료",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201207558/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:34Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201207558-ea62398c",
+   "content_sha256": "ea62398c24f57cc94762f1d6777c76f5248a2f06672eff6d4f0f3b89185a7472",
+   "text": "메게스트롤아세테이트로서 1일 625mg(5mL)을 잘 흔들어 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201207558/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:45Z",
+   "last_observed_at": "2026-12-13T05:25:45Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "660300030,660300040",
  "atc_code": "B05XA16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511666",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200511666-64af6cd6",
    "content_sha256": "64af6cd6aaa446d127fbc61159b31224ec3f4ea91853c377193d3b2f4aa690c2",
    "ee_text": "- 개심술시 심정지 - 심장, 간, 신장을 장기 제공자에게1서 수혜자에게로 운반할 경우 및 심장, 간, 신장의 in situ 수술시 장기(臟器) 보호 및 표면 냉각 - 혈관이식편 보호 목적(관상혈관치환술, 주로 대형복제혈관인 경우)",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511666/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:25Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511666-6e59c3db",
+   "content_sha256": "6e59c3db1fbfdc24f419a7f5ef59d0d7e93177924bfbef9268286f35b7fe963c",
+   "text": "1) 심장 성인의 경우, 이 약물을 5 ～ 8 ℃로 냉각시켜 정수압으로(처음 수액병 높이를 심장으로부터 140 cm 위로 배치하여야 한다. - 100 mmHg) 투여하거나 관상동맥내로 일정량씩 주입되는 펌프로 투여한다. 심정지 후(약액주입개시 후 처음 1분 이내에) 수액병을 심장에서 50 ～ 70 cm 상단의 높이로 낮추어 40 ～ 50 mmHg가 되도록 하여야 한다. 뚜렷한 관상동맥협착증세가 있는 경우에는 관류압을 더 높일 필요가 있다(50 mmHg). 총 주입시간은 균질 평형상태에 도달하게 하기 위해 6 ～ 8분으로 한다. 소형심장인 경우라도 관류압이 40 ～ 50 mmHg이고 관류시간을 6 ～ 8분으로 한 조건에서 관류속도는 1 mL/분/g(심장중량추정치)로 한다. 주치의의 판단에 따라 추가관류시술은 최초관류와 동일한 방법으로 실시하여야 한다. 2) 신장 신장관류는 최대압 90 ～ 110 mmHg로 하여 실시하는 것을 원칙으로 한다. 3) 간 체중 kg당 150 ～ 200 mL 정도가 권장된다. 최소내경이 5 mm(Charriere 15)인 관류용 케뉼라를 사용할 경우 이를 관류 하는데 약 10분이 소요된다. 4) 혈관이식편 혈관이식편(통상 대형복제혈관부)을 5 ～ 8 ℃로 냉각시킨 이 약물(50 ～ 100 mL) 중에 옮겨 보관한다. 이후 용액에서 꺼내어 혈관을 이식한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511666/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

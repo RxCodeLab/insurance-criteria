@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602696",
- "history_fetched_at": "2026-09-12T16:33:07Z",
  "revisions": [
   {
    "revision_id": "202602696-f2775ee6",
    "content_sha256": "f2775ee68d477de6b7b465721d7c2fd6d9c57842e42d6b3f4c793282e9ec0dbe",
    "ee_text": "과음으로 인한 소화기능장애, 소화불량, 식체(위체), 식욕부진(식욕감퇴), 위내정수(배에서 물소리가 남 등), 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602696/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-12T16:33:07Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-09-09"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602696-7d4a5da0",
+   "content_sha256": "7d4a5da0285a16371c9ad6a1fc1a04121396fa9d7dad40c1bcb49d0bd8b4701c",
+   "text": "보통 성인 1회 1병(75 mL)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602696/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

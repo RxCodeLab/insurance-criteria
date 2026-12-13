@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11CC06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301717",
- "history_fetched_at": "2026-09-08T09:02:07Z",
  "revisions": [
   {
    "revision_id": "202301717-c94a89e9",
    "content_sha256": "c94a89e90147569a0b25317f7f9be36ff853304b16600d6b98622a05c99b76a3",
    "ee_text": "신장 투석 환자에 있어서 만성 신부전증과 관련된 다음 증상의 개선 : 저칼슘혈증, 대사성 골질환",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301717/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:07Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-05-31"
+   "last_observed_at": "2026-12-13T05:27:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301717-30677e05",
+   "content_sha256": "30677e057a07a15a096a262bd47c4d1c7eb12d70183225e77c7e7ecf359479e4",
+   "text": "이 약의 최적 1일 용량은 혈청 칼슘 수치를 근거로 환자별로 신중히 결정되어야 한다. 초기용량은 칼시페디올로서 1주 300~350μg으로 매일 또는 격일 투여한다. 생화학적 검사치 및 임상증상에 충분한 반응이 나타나지 않을 경우, 4주 간격으로 용량을 증량한다. 용량 결정을 위한 적정기간 중 혈청 칼슘 수치는 매주 측정되어야 하고, 고칼슘혈증이 발생되면 혈청 칼슘 수치가 정상으로 돌아올 때까지 투여를 중지해야 한다. 정상 혈청 칼슘 수치로 측정된 일부의 환자는 이 약으로서 20μg을 격일로, 대부분의 환자는 50~100μg을 매일, 또는 100~200μg을 격일로 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301717/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:29Z",
+   "last_observed_at": "2026-12-13T05:27:29Z"
   }
  ]
 }

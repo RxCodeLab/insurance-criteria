@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05AH03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201600804",
- "history_fetched_at": "2026-09-08T08:50:13Z",
  "revisions": [
   {
    "revision_id": "201600804-b825dd31",
    "content_sha256": "b825dd317e318535a91354f762250625d37ac5f7be56ed7dc56c80edd1a96687",
    "ee_text": "정신분열병",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600804/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:13Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:07Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201600804-f372e797",
+   "content_sha256": "f372e79732952b2f5dc4d59251cda7170aacc5423989d081562ed397db6ddb84",
+   "text": "통상, 성인은 올란자핀으로 5∼10mg을 1일 1회 경구 투여로 시작한다. 유지량으로써 1일 1회 10mg경구 투여한다. 연령 증상에 따라 적절히 증감한다. 그러나 1일 용량은 20mg을 초과해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600804/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:07Z",
+   "last_observed_at": "2026-12-13T05:26:07Z"
   }
  ]
 }

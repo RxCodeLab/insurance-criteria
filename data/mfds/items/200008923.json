@@ -12,17 +12,26 @@
  "edi_code": "656900823",
  "atc_code": "V09BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008923",
- "history_fetched_at": "2026-09-08T08:34:35Z",
  "revisions": [
   {
    "revision_id": "200008923-27599148",
    "content_sha256": "275991488c32f8485d88c5bc9f7b040ec4d07a01bdc9d27a8ac72f6f0c3c0768",
    "ee_text": "1. 진단용 방사성의약품인 옥시드론산테크네튬(99mTc) 주사액의 조제용 2. 옥시드론산테크네튬(99mTc) 주사액의 효능ㆍ효과 : 뼈 신티그래피에 의한 골격 질환의 진단",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008923/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:35Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008923-0a0e90d0",
+   "content_sha256": "0a0e90d0c14a2b9c869b122c70953930938f1ed1defa8b0a4085770d6d94cc36",
+   "text": "1. 옥시드론산테크네튬(99mTc) 주사액의 조제 ○ 단위용량(unit dose)의 조제법 1명의 소아 혹은 성인환자에 대한 단위용량 조제는 다음과 같이 한다. 최적의 농도에 최소의 주사액량으로 준비하기 위해서는 보존제를 함유치 않는 3～6 mL의 생리식염수로 용해시켜 30초간 잘 흔들어 녹인후, 1 mL만 남기고 나머지는 버린다. 1회 성인용량 또는 1회 이상의 소아용량에 해당하는 과테크네튬산나트륨(99mTc) 주사액을 적정량 가하고 잘 흔든다. 소아에 대한 단위 용량을 여러개 조제시 1,480 MBq(40 mCi)이상을 바이알에 넣지 말아야 한다. 2. 옥시드론산테크네튬(99mTc)주사액의 용법ㆍ용량 1) 용량 ① 성인 옥시드론산테크네튬(99mTc) 주사액으로서 보통 555 MBq(15 mCi)이며, 370～740 MBq(10～20 mCi)의 용량범위를 갖는다. ② 소아 다) 옥시드론산테크네튬(99mTc) 주사액으로서 보통 체중 kg당 7.4 MBq(0.2 mCi)이며, 체중 kg당 7.4～13 MBq(0.2～0.35 mCi)의 용량범위를 갖는다. 소아에 대한 최소 용량은 총 37 MBq(1.0 mCi)이다. 2) 용법 ① 과테크네튬산나트륨(99mTc) 주사액으로 재구성한 다음, 정맥주사에 의해 서서히 투여하며, 주사 후 1～4시간에 이미징을 실시하는 것이 가장 좋다. ② 성인 또는 소아에게 투여할 수 있는 최대 용량은 총 740 MBq(20 mCi)이다. ③ 옥시드론산나트륨의 최대용량은 2 mg을 초과해서는 안된다. ④ 각 용량에 대한 방사능은 투여직전 적절한 방사능 칼리브레이션 시스템에 의해서 측정해야 한다. ⑤ 단위용량(unit dose) 조제법의 지시사항은 소아환자의 경우 준수하여야 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008923/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

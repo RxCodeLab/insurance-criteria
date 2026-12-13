@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906607",
- "history_fetched_at": "2026-09-08T08:43:30Z",
  "revisions": [
   {
    "revision_id": "200906607-610d617c",
    "content_sha256": "610d617c36b611d1246ce7cf27f055bd35415afd92a513301c8384b33028cca1",
    "ee_text": "남성 : 성선기능저하증",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906607/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:30Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906607-831dfa7c",
+   "content_sha256": "831dfa7ca722918b8d6e693465f986bc6cd704e6b17af6b9fb6207f92ea991d0",
+   "text": "치료 시작은 테스토스테론에난테이트로서 250 mg을 2 ～ 3주 간격으로 천천히 근육주사 한다. 투여 간격은 임상반응과 테스토스테론 결핍의 중증도에 따라 개인화 되어야 한다. 혈청 테스토스테론 레벨은 치료 시작 전 및 주사 기간 끝에 치료 동안에 측정하여 정상치 보다 높은 혈청 레벨일 경우 주사 간격을 연장하고 정상보다 낮은 레벨일 경우 투여 간격을 짧게 할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906607/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

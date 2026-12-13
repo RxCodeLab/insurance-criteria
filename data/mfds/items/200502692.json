@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "P01BA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502692",
- "history_fetched_at": "2026-09-08T08:39:23Z",
  "revisions": [
   {
    "revision_id": "200502692-473a8d34",
    "content_sha256": "473a8d340c0082052d1567368f52dbd47db2e6055864fdeba188cbad67cd7f65",
    "ee_text": "클로로퀸 저항성 Plasmodium falciparum 말라리아의 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502692/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:23Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502692-3a58a787",
+   "content_sha256": "3a58a7871bd8f237c66d61547008fd8a1876092fc6c62613379e42af28a0b908",
+   "text": "1) 1일 : 12시간 간격으로 15mg/kg 2회 복용 2~3일 : 12시간 간격으로 10mg/kg 2회 복용 예를 들어 : ① 70kg 성인 : 3일간 16정 복용 - 1일 : 오전에 4정, 저녁에 4정을 복용 - 2~3일 : 오전에 2정, 저녁에 2정을 복용 ② 20kg(대략 6세) 이상 어린이 : 3일간 4정을 복용 - 1일 : 오전에 1정, 저녁에 1정을 복용 - 2~3일 : 오전에 1/2정, 저녁에 1/2정을 복용 2) 20kg(대략 6세) 미만의 어린이는 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502692/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

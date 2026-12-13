@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07BC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200701471",
- "history_fetched_at": "2026-09-08T08:41:00Z",
  "revisions": [
   {
    "revision_id": "200701471-9ab40017",
    "content_sha256": "9ab4001783b40dc44984de5daf51dcec05c6549831861f93637f4c612551d6a8",
    "ee_text": "설사 및 설사에 기인한 복통의 완화",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701471/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:00Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200701471-1b3ecfbd",
+   "content_sha256": "1b3ecfbd7b40f677995ed7341aeff9d5abc856af97cee5fdc820e6d5cbff784e",
+   "text": "성인 : 1일 2~3포(식전에 복용하는 것이 좋다). 24시간이내에 9g을 초과하여 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701471/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N06BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200904278",
- "history_fetched_at": "2026-09-08T08:43:20Z",
  "revisions": [
   {
    "revision_id": "200904278-a9da335c",
    "content_sha256": "a9da335ce50ae1f3d282202174fb926dd2e3713f56067177a802ed6f816e7c50",
    "ee_text": "알츠하이머형 노인성치매, 뇌졸중 후 뇌기능장애, 두개골의 외상(뇌진탕, 뇌좌상, 수술 후 외상)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904278/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904278-d0851c83",
+   "content_sha256": "d0851c835440046d15f31eb552b3b190fe0dd081cfade03a005c8c9e724fd47d",
+   "text": "일반적으로 하기 환자의 1일 투여용량은 다음과 같다. ○ 알츠하이머형 노인성치매, 뇌졸중 후 뇌기능장애 : 5∼20mL ○ 두개골의 외상(뇌진탕, 뇌좌상, 수술 후 외상) : 10∼50mL ○ 소아 : 1∼2mL 투여기간은 매일 투여로 10∼20일이나, 통상 계속 투여해도 더 이상 진전이 없을 때까지 투여하며, 투여 횟수를 매일 투여에서 주 2∼3회 투여로 변경할 수 있다. 각 치료주기 사이에 치료기간만큼의 휴약기를 갖는다. 단, 투여량, 투여횟수, 투여기간은 연령 및 증상에 따라 적절히 증감할 수 있다. 5mL까지는 근육주사, 10mL까지는 정맥주사하고, 10mL에서 최고 30mL까지는 0.9% 생리식염주사액, 링겔액, 5%포도당 주사액, 또는 덱스트란 40에 무균적으로 혼화하여 약 60분간에 걸쳐서 천천히 정맥 주입하며 필요할 경우 심혈관계 작용약 또는 비타민제와 동시투여할 수 있으나 용액에 직접 혼합해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904278/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

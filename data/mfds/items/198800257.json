@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R03DA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800257",
- "history_fetched_at": "2026-12-07T20:16:46Z",
  "revisions": [
   {
    "revision_id": "198800257-54ad4c26",
    "content_sha256": "54ad4c2674e1f7d2ef01770257ec3e08963d7954910d3f7ee9aaa2887d84731e",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 만성기관지염",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800257/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:35Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "54ad4c2674e1f7d2ef01770257ec3e08963d7954910d3f7ee9aaa2887d84731e",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "198800257-3fe68ef4",
+   "content_sha256": "3fe68ef46c486d32ba9ecfd914bd5f5c94d88c3177514a8568c032e177f04562",
+   "text": "성인 : 염산바미필린으로서 1회 600-900mg 1일 2회(아침, 저녁) 식전에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800257/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

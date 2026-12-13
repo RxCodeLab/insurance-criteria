@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501647",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200501647-e22b0b64",
    "content_sha256": "e22b0b64f8a70b41583066b0d7c430f7348129ba30475060261a0bc8e9c06ac2",
    "ee_text": "·비타민과 무기질의 보급 ·다음 제 증상의 보조요법 : 정신적, 육체적 기능향상, 집중력 장애 및 기억력감퇴, 무기력증, 자양강장, 동맥경화",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501647/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501647-abc16542",
+   "content_sha256": "abc16542f2a0382c4896a8d75d7b889f5df18df0cd1be9eff73c2fcf74f13f12",
+   "text": "성인 : 1일 1회, 1회 2캡슐을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501647/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

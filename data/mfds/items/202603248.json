@@ -10,19 +10,28 @@
  "main_item_ingr": "[M110023]아트로핀황산염",
  "main_item_ingr_eng": "Atropine Sulfate",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "S01FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603248",
- "history_fetched_at": "2026-11-07T18:55:13Z",
  "revisions": [
   {
    "revision_id": "202603248-cf605ba5",
    "content_sha256": "cf605ba5f6e27a7df4b9de8f30019a70285f0d8687e99b32070904edbe72318f",
    "ee_text": "소아 근시 진행 억제",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603248/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:55:13Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-23"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603248-f5ebd989",
+   "content_sha256": "f5ebd989f1efba3b46889e1c3cbf4afe2eb52474f5dd054f737af71d9ff85b07",
+   "text": "5세~12세 소아에서 1일 1회, 양안 1회 1방울을 취침 전에 점안한다. <투약 개시> 치료는 연간 근시 진행 속도가 0.5D 이상인 경우에 투약을 개시한다. <정기 검사 및 효과 평가> 투여 개시 후 정기적으로(최소 6개월 간격) 조절마비하 굴절검사를 시행하여 근시 진행 상황을 확인한다. 이 약 사용으로 효과가 인정되지 않는 경우 무분별하게 투여를 계속하지 않는다. <투약 중단 시 주의> 이 약의 투여를 중단하는 경우 반동효과(근시의 진행이 일시적으로 빨라질 수 있음)가 나타날 수 있다. 투여 중단 시에는 단계적으로 감량한 후 중단하는 것을 고려하고, 중단 후에도 정기적으로 근시 진행을 모니터링한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603248/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

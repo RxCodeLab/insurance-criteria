@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BE11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201309741",
- "history_fetched_at": "2026-09-08T08:46:26Z",
  "revisions": [
   {
    "revision_id": "201309741-6fd9b14e",
    "content_sha256": "6fd9b14ee727a0985caca7c0488c1a773a97b94635a6b43506389075ef777a3c",
    "ee_text": "발기부전의 치료",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309741/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:26Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:50Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201309741-c9782857",
+   "content_sha256": "c978285742e520aad0d6a6273385a203056c79650f14d0dc75c7f7e2bf86299b",
+   "text": "유데나필의 빈번한 사용(일주일에 적어도 3회)이 필요한 성인 남성 환자에 한하여 1일 1회 50mg으로, 하루의 같은 시간대에 복용하기를 권장합니다. 유효성과 내약성에 따라, 용량을 75mg으로 증량 할 수 있습니다. 지속적으로 매일 투약하는 용법의 적합성은 주기적으로 재평가 되어야 합니다. 고령자(65세 이상) : 고령 남성 환자에서 용량조절을 필요로 하지 않습니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309741/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:50Z",
+   "last_observed_at": "2026-12-13T05:25:50Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "658600051,658600053",
  "atc_code": "L02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500243",
- "history_fetched_at": "2026-09-08T08:38:50Z",
  "revisions": [
   {
    "revision_id": "200500243-5d87d572",
    "content_sha256": "5d87d57248259b803139930168d525a59ce1598e61b96ba2464829189f1c83a1",
    "ee_text": "(정제) 재발성, 전이성, 수술이 불가능한 유방암 및 자궁내막암의 완화 단, 외과수술, 방사선요법 대신으로 사용되어서는 안된다. (현탁제) 암 또는 AIDS 환자의 식욕부진, 악액질 또는 원인불명의 현저한 체중감소의 치료",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500243/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:50Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500243-5bd946d7",
+   "content_sha256": "5bd946d75bcd88dded61d02efe83436ec2687c1bb931a80c178036501bf1fdc7",
+   "text": "(정제) 1. 유방암 : 초산메게스트롤로서 1일 160 mg을 4회(40 mg을 1회 1정씩, 1일 4회)로 분할하여 경구투여한다. 2. 자궁내막암 : 이 약으로서 1일 40～320 mg을 분할하여 경구투여한다. 최소 2개월간은 투여를 계속함으로써 이 약의 효과를 측정하는데 적절한 기간이 고려되어야 한다. (현탁제) 초산메게스트롤로서 1일 800 mg(20 mL)을 잘 흔들어 복용한다. 임상시험에서 이 약으로서 1일 400～800 mg(10∼20 mL) 복용으로 임상적 효과를 나타내었다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500243/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

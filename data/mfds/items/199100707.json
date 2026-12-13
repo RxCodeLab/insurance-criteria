@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100707",
- "history_fetched_at": "2026-12-11T06:05:06Z",
  "revisions": [
   {
    "revision_id": "199100707-d48d8afc",
    "content_sha256": "d48d8afcc4f34153515c7fd8f67b65e27b83d10d5b0defafaaeec412e97e050f",
    "ee_text": "1. 주효능 효과 1) 기관지천식, 알레르기성 기관지염 및 고초열과 관련된 천식증상의 장기예방 2) 알레르기성 비염, 알레르기성 피부질환(습진, 아토피성 피부염, 두드러기, 피부가려움증) 및 전신다발성 알레르기질환의 예방 및 치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100707/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:09Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d48d8afcc4f34153515c7fd8f67b65e27b83d10d5b0defafaaeec412e97e050f",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "199100707-afde7875",
+   "content_sha256": "afde787580c8c2a4ea54d33f1198ea991c3da6a183ad1fdb49f6d3e5e5c7e90c",
+   "text": "(경구 : 정제, 캅셀제) 성인 및 소아(3세 이상) : 케토티펜으로서 1회 1mg 1일 2회(아침, 저녁식사시) 경구투여한다. 필요시 1회 2mg까지 투여할 수 있으며 진정작용과 같은 감수성이 나타나는 경우에는 치료 첫째 주에 1회 0.5mg 1일 2회 또는 취침시 1mg에서 시작해서 1일 2mg으로 천천히 증량한다. 연령, 증상에 따라 적절히 증감한다. (경구 : 시럽제) o 성인 및 소아(3세 이상) : 케토티펜으로서 1회 1mg(5ml) 1일 2회(아침, 저녁식사시) 경구투여한다. 필요시 1회 2mg까지 투여할 수 있으며 진정작용과 같은 감수성이 나타나는 경우에는 치료 첫째 주에 1회 0.5mg 1일 2회 또는 취침시 1mg에서 시작해서 1일 2mg으로 천천히 증량한다. o 소아(6개월-3세 미만) : 1회 0.5mg 1일 2회(아침, 저녁식사시) 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100707/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

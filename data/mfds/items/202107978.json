@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07FA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107978",
- "history_fetched_at": "2026-09-08T09:00:53Z",
  "revisions": [
   {
    "revision_id": "202107978-a13348c6",
    "content_sha256": "a13348c67da4a18444153ab8c9733e07afe65541e01ad2ff82c2ede164e9c386",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107978/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:53Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2021-12-15"
+   "last_observed_at": "2026-12-13T05:27:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107978-08ce4ff4",
+   "content_sha256": "08ce4ff47137bc9228ca1a38d2da1959ded282f0173d06c7d2ca45d854a0e474",
+   "text": "다음과 같이 연령에 따라 1일 3회 복용한다. 만 15세 이상 : 1회 1g (1포) 만 11세 이상 - 만 15세미만 : 1회 0.66g (2/3포) 만 8세 이상 - 만 11세 미만 : 1회 0.5g (1/2포) 만 5세 이상 - 만 8세 미만 : 1회 0.33g (1/3포) 만 3세 이상 - 만 5세 미만 : 1회 0.25g (1/4포) 만 1세 이상 - 만 3세 미만 : 1회 0.2g (1/5포)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107978/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

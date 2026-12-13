@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503165",
- "history_fetched_at": "2026-08-27T12:41:55Z",
  "revisions": [
   {
    "revision_id": "202503165-37d09c36",
    "content_sha256": "37d09c367dea886d2e04ffac17d9da75792aba396c37de8a64eb55cf1b3d9eac",
    "ee_text": "골관절염, 어깨관절 주위염, 힘줄 및 힘줄윤활막염, 힘줄주위염, 팔꿈치 통증(테니스엘보), 근육통, 외상후 부기 및 통증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503165/EE",
    "first_observed_at": "2026-08-27T12:41:55Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-12-04",
+   "last_observed_at": "2026-12-13T05:27:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503165-d032c26f",
+   "content_sha256": "d032c26f0ff7c4a05474387522de0b5cd9fbfda10d15202846637dad723d939f",
+   "text": "환부(질환 부위)에 1일 1회 1매를 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503165/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

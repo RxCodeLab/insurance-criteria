@@ -12,17 +12,26 @@
  "edi_code": "641606680",
  "atc_code": "A10BD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803338",
- "history_fetched_at": "2026-08-28T13:25:01Z",
  "revisions": [
   {
    "revision_id": "201803338-889fc9fa",
    "content_sha256": "889fc9fa702c22975786709697706530ca62a4d652545904965e9e33a0b4801d",
    "ee_text": "이 약은 두 약물(메트포르민염산염, 아토르바스타틴칼슘수화물)을 동시에 투여하여야 하는 환자에만 병용대체요법으로 사용한다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803338/EE",
    "first_observed_at": "2026-08-28T13:25:01Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-08-14",
+   "last_observed_at": "2026-12-13T05:26:26Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803338-89d465d9",
+   "content_sha256": "89d465d92b6c23bc4fb5aa0cd1b496bdc4138e7b7a6a55b8fea8a33083eb2b6d",
+   "text": "이 약은 성인에 한하여 1일 1회, 저녁식사와 함께 투여한다. 메트포르민염산염과 아토르바스타틴칼슘수화물 단일제를 병용으로 복용하고 있는 환자에게 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환하여 투여한다. 이 약의 안전성·유효성은 메트포르민염산염 1500mg과 아토르바스타틴 40mg 용량에서 확인되었다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803338/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

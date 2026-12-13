@@ -7,21 +7,19 @@
  "permit_date": "20101201",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223369]인산수소칼슘수화물|[M222935]글루콘산칼슘수화물|[M255993]농축콜레칼시페롤(유상)",
+ "main_item_ingr": "[M255993]농축콜레칼시페롤(유상)|[M222935]글루콘산칼슘수화물|[M223369]인산수소칼슘수화물",
  "main_item_ingr_eng": "Calcium Gluconate Hydrate/Cholecalciferol Concentrate Oil/Dibasic Calcium Phosphate Hydrate",
  "edi_code": "",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201007309",
- "history_fetched_at": "2026-08-28T13:24:24Z",
  "revisions": [
   {
    "revision_id": "201007309-177d518a",
    "content_sha256": "177d518ad091dbb768a91da30e739a13eb2eedfce8a98428fbe9ab17c0dae5f2",
    "ee_text": "〇 다음 경우의 비타민 D의 보급 - 임신∙수유기 - 발육기 - 노년기 - 이 약에 함유된 비타민 등의 효능∙효과는 다음과 같다. ∙ 뼈, 이의 발육불량 ∙ 구루병의 예방",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007309/EE",
    "first_observed_at": "2026-08-28T13:24:24Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2021-08-02",
+   "last_observed_at": "2026-12-13T05:25:40Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:24Z",
    "last_observed_at": "2026-08-28T13:24:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201007309-564f818d",
+   "content_sha256": "564f818d9db7c17d116640516ebbb58c299781982b9e7be0af16cdccada1be1f",
+   "text": "12세 이상 및 성인 1일 1회, 1회 1캡슐 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007309/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

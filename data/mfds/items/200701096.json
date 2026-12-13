@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200701096",
- "history_fetched_at": "2026-08-28T13:24:11Z",
  "revisions": [
   {
    "revision_id": "200701096-b0541347",
    "content_sha256": "b054134727d562a8bf56b50e8788d0e6fcb41407a241bad4baded1251c999243",
    "ee_text": "소포형성, 치은염, 구순의 빙상홍반을 포함하는 구강점막과 구순의 통증성 염증, 치과교정장치에 의한 통증, 과민반응, 점막자극의 완화, 유치, 지치의 맹충과 관련된 통증과 불쾌감의 예방, 치과교정 처치와 관련된 통증과 불쾌감의 완화",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701096/EE",
    "first_observed_at": "2026-08-28T13:24:11Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:28Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200701096-2a008c42",
+   "content_sha256": "2a008c4261a2555b4497c8773c26076e779d1c98686ccca7df8c978d02af3038",
+   "text": "1일 3회, 1회 약 0.5cm정도의 양으로 통증이나 염증이 있는 부위를 맛사지한다. 치과교정 장치에 의한 증상에는 완두크기 정도의 양을 암통이 있는 부위에 도포한다. 유아의 생치증상의 완화목적으로 1회 0.5cm정도, 1일 3회 이상을 투여해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701096/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200903671",
- "history_fetched_at": "2026-09-08T08:43:16Z",
  "revisions": [
   {
    "revision_id": "200903671-e9ad77cf",
    "content_sha256": "e9ad77cf72be67286c70107aa49b42b8c9f858fceb759e47d91990f47e029057",
    "ee_text": "상한(傷寒) 이증(裏症)에 고열, 변비, 복부팽만감",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903671/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:16Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200903671-e6b8f5f7",
+   "content_sha256": "e6b8f5f7b4e8eaf6d3fe6efb7b5a3984e0b1281b4175635895a035db3a7b2dc0",
+   "text": "보통 성인 1회 1회용량(3.0g)을 1일 3회 식전 또는 식간(식사때와 식사때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903671/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

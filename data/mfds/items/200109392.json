@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200109392",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200109392-d133b20f",
    "content_sha256": "d133b20ff19743d16dbcba7c30e043509fd85a763a6a33c183dbb67f06e9bb10",
    "ee_text": "다음 증상에 대한 진통·소염(항염): 타박상, 어깨결림, 류마티스 통증",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109392/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200109392-eda9dc35",
+   "content_sha256": "eda9dc35e14dec495acebfc1b3456e99e729be622bfc8e740b15ace9095ce9f0",
+   "text": "환부(질환 부위)를 깨끗이 닦고 건조시킨 후 1일 1회 1매씩 붙인다. 필요에 따라 포대, 반창고 등으로 고정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109392/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

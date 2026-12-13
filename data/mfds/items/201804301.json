@@ -7,22 +7,31 @@
  "permit_date": "20181031",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M244311]도르졸라미드염산염|[M256384]티몰롤말레산염",
+ "main_item_ingr": "[M256384]티몰롤말레산염|[M244311]도르졸라미드염산염",
  "main_item_ingr_eng": "Dorzolamide Hydrochloride/Timolol Maleate",
  "edi_code": "643903652",
  "atc_code": "S01ED51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201804301",
- "history_fetched_at": "2026-09-08T08:53:46Z",
  "revisions": [
   {
    "revision_id": "201804301-12a08797",
    "content_sha256": "12a087972c9b47d1b98af2ca6b370fe1d8c724ab21dc8825eaa27ab2fda08eeb",
    "ee_text": "개방각 녹내장 환자 또는 베타차단제에 불충분하게 반응하는 고안압 환자의 증가된 안압 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804301/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:46Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-10-31"
+   "last_observed_at": "2026-12-13T05:26:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201804301-fcb7590e",
+   "content_sha256": "fcb7590e2e1f8d5198d9141dbfec3409165e0c75e6f35c5c435af42d66741c0e",
+   "text": "성인: 1회 1방울, 1일 2회 질환이 있는 결막낭에 점안한다. 다른 점안제를 사용하는 경우, 각 점안제를 최소 10분 이상 간격을 두고 투여한다. 약 2분간 비루관을 막거나 눈을 감고 있으면 이 약의 전신 흡수가 줄어들어 투여부위에서의 국소적 효과를 높일 수 있다. 사용 전 환자는 손을 씻고 안약의 끝이 눈에 직접 닿지 않도록 주의한다. 사용법을 따르지 않을 경우 감염의 위험이 있으며 감염된 안약을 사용할 경우에는 눈에 심각한 이상증세가 생기거나 시력을 잃을 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804301/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

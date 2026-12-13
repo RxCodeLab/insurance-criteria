@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "J01XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005886",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200005886-91727f28",
    "content_sha256": "91727f28641ac01c16806b2ace7bc7d44496b81f4d1d3b9eb488142274dd3da1",
    "ee_text": "발적(충혈되어 붉어짐), 부기, 단단해지고 통증을 수반하는 화농(곪음)성질환",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005886/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2020-05-07",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-08-28T13:23:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005886-139cdb00",
+   "content_sha256": "139cdb00829a4fbeac9ff1722c475ac4f1c467f27886ca307e5ed5c0fee5fcc5",
+   "text": "보통 성인 1회 2캡슐를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005886/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

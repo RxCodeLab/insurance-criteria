@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C10AX06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203838",
- "history_fetched_at": "2026-09-08T09:01:36Z",
  "revisions": [
   {
    "revision_id": "202203838-48ddd05c",
    "content_sha256": "48ddd05cc739cf93f6ff09bc15274d96f7090004c1cf982a4a0ca5d8fb59d31f",
    "ee_text": "1. 폐쇄성 동맥경화증에 의한 궤양, 통증 및 냉감의 개선 2. 고지혈증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203838/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:36Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-10-14"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203838-db57fe2b",
+   "content_sha256": "db57fe2b62a68d0de3906819e6c27314c2b8cbd03f824c57044a199717462e27",
+   "text": "1. 폐쇄성 동맥경화증에 의한 궤양, 통증 및 냉감의 개선 성인 : 이코사펜트산에틸로서 1회 600mg(2캡슐), 1일 3회 식사 직후 경구투여한다. 2. 고지혈증 이코사펜트산에틸로서 1회 900mg(3캡슐), 1일 2회 또는 1회 600mg(2캡슐), 1일 3회 식사 직후 경구투여한다. 중성지방 수치의 이상이 나타나는 경우, 필요시 1회 900mg(3캡슐), 1일 3회까지 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203838/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

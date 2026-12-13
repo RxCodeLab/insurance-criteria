@@ -7,22 +7,31 @@
  "permit_date": "20130501",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M246028]황산망간수화물|[M040262]산화마그네슘|[M243785]산화아연|[M249996]무수황산제이구리|[M218189]농축콜레칼시페롤(분말형)|[M254208]탄산칼슘 95%과립",
+ "main_item_ingr": "[M254208]탄산칼슘 95%과립|[M218189]농축콜레칼시페롤(분말형)|[M249996]무수황산제이구리|[M243785]산화아연|[M040262]산화마그네슘|[M246028]황산망간수화물",
  "main_item_ingr_eng": "Anhydrous Cupric Sulfate/Calcium Carbonate Granules 95%/Cholecalciferol Concentrate Powder/Magnesium Oxide/Manganese Sulfate Hydrate/Zinc Oxide",
  "edi_code": "",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201307158",
- "history_fetched_at": "2026-08-28T13:24:30Z",
  "revisions": [
   {
    "revision_id": "201307158-e150860a",
    "content_sha256": "e150860a0f3ba0ca6f40a006ef1b969e145850a70a71c28694d0ffa14642f952",
    "ee_text": "1) 칼슘 결핍 및 기타 칼슘의 보급 2) 다음 경우의 비타민 D의 보급: 임신·수유기, 발육기, 노년기 3) 이 약에 함유된 비타민 D(콜레칼시페롤)의 효능·효과는 다음과 같다.: 뼈, 이의 발육불량, 구루병의 예방",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307158/EE",
    "first_observed_at": "2026-08-28T13:24:30Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:47Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307158-a2966015",
+   "content_sha256": "a2966015b4830c081b9d26932ca54a1a19de13457a60185a6304836353658022",
+   "text": "성인 1회 1정씩 1일 1~2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307158/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

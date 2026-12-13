@@ -12,17 +12,26 @@
  "edi_code": "671807340",
  "atc_code": "M01AE20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202104003",
- "history_fetched_at": "2026-09-08T09:00:12Z",
  "revisions": [
   {
    "revision_id": "202104003-a1e0cee8",
    "content_sha256": "a1e0cee87c6f6182226ecbfe835d992f450961df6cbc245f1438971699b71e2a",
    "ee_text": "1. 다음 질환의 증상이나 징후의 완화 : 골관절염, 류마티스관절염, 요통(허리통증) 2. 다음 질환의 해열 : 급성 상기도염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104003/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:12Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-05-20"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202104003-96701e36",
+   "content_sha256": "96701e36a312c38035a174d7d769bf4ffe4be856f67d02dd2a06c02ea1fb0796",
+   "text": "성인 : 1회 1정(펠루비프로펜으로서 25mg), 1일 3회 식후 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104003/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

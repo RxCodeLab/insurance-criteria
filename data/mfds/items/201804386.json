@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:24Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201804386-643947d2",
+   "content_sha256": "643947d2d3cac90bd1ea3e301078ea294b8977ce3e3c5b716096e3f89e0edc3c",
+   "text": "(정제) 성인 : 클로닉신리시네이트로서 1회 125∼250 mg을 1일 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804386/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:28Z",
+   "last_observed_at": "2026-12-13T05:26:28Z"
+  }
  ]
 }

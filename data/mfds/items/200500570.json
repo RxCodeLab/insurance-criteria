@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:57:36Z",
    "last_observed_at": "2026-08-27T12:57:36Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500570-9be49ef6",
+   "content_sha256": "9be49ef60f86c87700b1d23ebe99bed38787ea6418c44be762761b4f9bcd92a1",
+   "text": "성인 : 6시간마다 2정씩, 1일 최대 8정을 초과하지 않습니다. 연령(나이), 질환, 증상에 따라 적절히 증감합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500570/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
  ]
 }

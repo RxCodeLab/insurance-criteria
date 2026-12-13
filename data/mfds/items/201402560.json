@@ -12,17 +12,26 @@
  "edi_code": "661904370",
  "atc_code": "R06AX19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402560",
- "history_fetched_at": "2026-08-28T13:24:36Z",
  "revisions": [
   {
    "revision_id": "201402560-cd938c87",
    "content_sha256": "cd938c87d7058a0d6c163a404fbf65e84c1859058630fc967daae4956b01f41e",
    "ee_text": "*기관지 천식, 알레르기성비염, 두드러기, 습진, 피부염, 아토피성 피부염, 피부소양증, 가려움",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402560/EE",
    "first_observed_at": "2026-08-28T13:24:36Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:53Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402560-b62e752f",
+   "content_sha256": "b62e752f1704d6d50dfedd6087f4c3a6d528f55ed0b54cfbf839684086ca0a8d",
+   "text": "* 아젤라스틴염산염 으로서 1회 1mg, 기관지 천식인 경우에는 1회 2mg을 1일 2회 아침식사 및 취침 전에 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402560/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

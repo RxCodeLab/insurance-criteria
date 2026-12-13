@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:14Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200612634-96794dc7",
+   "content_sha256": "96794dc734cf24472eba8f59f81109929b4259a1072ca71fc176a87d95b7a4e7",
+   "text": "○ 성인 : 염산클린다마이신으로서 중증감염에 1회 150mg(역가)을 6시간마다 경구투여한다. 심한 중증감염에는 1회 300～450mg(역가)을 6시간마다 투여한다. ○ 소아 : 중증감염에는 1일 체중 Kg당 8～16mg(역가), 심한 중증감염에는 1일 체중 Kg당 16～20mg(역가)을 3～4회 분할 경구투여한다. 베타-용혈성연쇄구균 감염증에는 치료 후에 속발될지도 모르는 류마티스성 열이나 사구체신염을 예방하기 위하여 최소한 10일 이상 계속 투여하는 것이 바람직하다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200612634/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
  ]
 }

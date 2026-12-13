@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R03CC12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200327",
- "history_fetched_at": "2026-09-08T08:36:02Z",
  "revisions": [
   {
    "revision_id": "200200327-c99a2389",
    "content_sha256": "c99a2389eaf6fb7e3e8e772a3298315ecd83d534309468966fa5e4d1cd83d442",
    "ee_text": "기관지천식, 기관지연축을 수반하는 만성기관지염, 폐기종 및 기타 폐질환",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200327/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:02Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200327-49bacc30",
+   "content_sha256": "49bacc30b1ff059a34820aeb14e8e9523aedcf687064551be245809b2211eebd",
+   "text": "성인 : 밤부테롤염산염으로서 보통 1일 1회 10 mg을 취침 시 경구투여한다. 1～2주 후에 20 mg으로 증량할 수 있다. 신장장애 환자(GFR≤50 mL/min)에서 초기 권장용량은 5 mg으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200327/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

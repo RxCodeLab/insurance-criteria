@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201001174",
- "history_fetched_at": "2026-09-08T08:43:48Z",
  "revisions": [
   {
    "revision_id": "201001174-f27633b0",
    "content_sha256": "f27633b0cfcae5db1bce5fd894dc379f73a8c1558ee035ed59144dd354c7787a",
    "ee_text": "다음 질환에 의한 각결막상피장해 치료보조제 쇼그렌증후군, 스티븐스-존슨증후군, 안구건조증후군 등의 내인성 질환, 수술후 약제성, 외상, 하드콘택트렌즈착용 등에 의한 외인성 질환",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201001174/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:48Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201001174-ef9b8ef5",
+   "content_sha256": "ef9b8ef5e14c349dec07dfafeb230c4bf5e9b838270260cc79886ccee4ff7514",
+   "text": "1회 1적, 1일 5-6회 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201001174/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
   }
  ]
 }

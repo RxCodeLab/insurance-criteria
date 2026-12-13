@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:29:49Z",
    "last_observed_at": "2026-08-27T12:29:49Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201206323-3a592cb3",
+   "content_sha256": "3a592cb30d67a3759ee7d399efb14dca5427e4f345720418d6591ba50cb1bddb",
+   "text": "1일 수회 환부에 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206323/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
  ]
 }

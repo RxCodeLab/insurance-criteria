@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01AA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201007716",
- "history_fetched_at": "2026-09-08T08:44:21Z",
  "revisions": [
   {
    "revision_id": "201007716-f1076a40",
    "content_sha256": "f1076a4030b33c4e085423e60abe234e354473344bfa5e20a6edca36591f4851",
    "ee_text": "1. 감기, 고초열 또는 상기도 알레르기(알레르기성 비염)에 의한 비충혈(코막힘)의 일시적 완화 2. 코막힘의 일시적 완화 3. 비강(코안) 막힘 완화 : 코 통로 부종(부기) 감소 4. 코를 통한 자유로운 호흡의 일시적 회복 5. 부비강 구멍 및 관의 충혈 완화 ; 부비강 충혈 및 압력의 일시적 완화",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007716/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:21Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201007716-d5074446",
+   "content_sha256": "d50744466ea0a00fc5bad906b68839660f233c99d1d9e3d19589444dc58b5de1",
+   "text": "- 지시된 대로만 사용한다. - 스퀴즈병(눌러 짜내는 플라스틱 병)을 꽉 짜내어 재빨리 뿌린다. - 성인 및 12세 이상 어린이 : 매 4시간 이상의 간격으로 각 콧구멍 내에 2~3번씩 뿌린다. - 12세 미만 어린이 : 의사와 상담한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007716/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

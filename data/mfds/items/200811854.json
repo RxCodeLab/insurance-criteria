@@ -12,17 +12,26 @@
  "edi_code": "668901550",
  "atc_code": "A04AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200811854",
- "history_fetched_at": "2026-09-08T08:42:59Z",
  "revisions": [
   {
    "revision_id": "200811854-7470a54e",
    "content_sha256": "7470a54ea73140f4e71d169d9a840ac1e802bdd695994ff8c6d8447d1a751890",
    "ee_text": "중등도 내지 중증의 구토를 유발하는 화학요법제를 연속 5일까지 투여하는 환자의 구역 및 구토 예방",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811854/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:59Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200811854-1e498378",
+   "content_sha256": "1e498378ebe87f567f3e783c63fb61b6e8df31dd565a6db16e85ec69adaefa3d",
+   "text": "화학요법제 투여 최소 24시간 전에 상완부 바깥쪽에 1매를 적용한다. 적절한 경우에 화학요법제 투여 최대 48시간 전에 적용할 수 있다. 치료 종료 후 최소 24시간 경과 시에 패취를 제거한다. 화학요법 기간에 따라 최대 7일까지 적용할 수 있다. 1일 그라니세트론 전달용량은 3.1mg이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811854/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

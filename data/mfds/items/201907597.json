@@ -12,17 +12,26 @@
  "edi_code": "660703690",
  "atc_code": "C10AX06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907597",
- "history_fetched_at": "2026-09-08T08:56:54Z",
  "revisions": [
   {
    "revision_id": "201907597-ba22dd6c",
    "content_sha256": "ba22dd6c808c7bc6f241064fa9538fbc2ed6e113bb7511428718ca669546ed4e",
    "ee_text": "다음의 내인성 고트리글리세라이드혈증 환자의 상승된 트리글리세라이드 수치를 감소시키기 위한 식이요법의 보조제 1) 고트리글리세라이드혈증(Ⅳ형)에 대한 단독투여요법 2) 고콜레스테롤혈증과 고트리글리세라이드혈증의 복합형(Ⅱb형)에 대한 스타틴계 약물과의 병용요법 3) 트리글리세라이드 수치가 조절되지 않는 고콜레스테롤혈증과 고트리글리세라이드혈증의 복합형(Ⅱb형) 환자에서 스타틴계 약물과의 병용요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907597/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:54Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-10-31"
+   "last_observed_at": "2026-12-13T05:26:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907597-25c7389e",
+   "content_sha256": "25c7389edd91f8e4640203fa048f17950818df42843774b4431b6768d1cefeab",
+   "text": "이 약은 투여하기 전에 적절한 지질저하 식이요법을 반드시 실시해야 하며 치료기간 중에도 계속되어야 한다. 이 약은 위장장해를 피하기 위하여 식사와 함께 복용한다. 고트리글리세라이드혈증 통상 초회용량은 1일 2g(2캡슐)이며, 필요시 1일 4g까지 증량할 수 있다. 1일 1회 또는 2회 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907597/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:46Z",
+   "last_observed_at": "2026-12-13T05:26:46Z"
   }
  ]
 }

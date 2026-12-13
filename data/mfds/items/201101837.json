@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01GX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201101837",
- "history_fetched_at": "2026-08-28T13:24:25Z",
  "revisions": [
   {
    "revision_id": "201101837-61f7171b",
    "content_sha256": "61f7171b36268b3894987dac8bceb7a2c635a34a0208b3839efbb87429b2ef80",
    "ee_text": "눈의 피로, 결막충혈, 수영 후 눈의 불쾌감 또는 먼지나 땀이 눈에 들어갔을 때, 자외선 및 기타광선에 의한 눈의 염증, 눈꺼풀의 짓무름, 하드콘택트렌즈를 착용시 불쾌감, 눈의 가려움, 눈의 침침함.(눈곱이 많을 때 등)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101837/EE",
    "first_observed_at": "2026-08-28T13:24:25Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:41Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101837-30dbb0a1",
+   "content_sha256": "30dbb0a192ad4c82ebedcd2e34980f59a1ab72ca0ea5d7c5d63d567ea2997a6b",
+   "text": "1회 1~3방울, 1일 3~6회 점안한다(눈에 넣는다).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101837/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

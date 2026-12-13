@@ -7,12 +7,17 @@
  "permit_date": "19910801",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040353]아세트아미노펜|[M051415]푸르설티아민",
+ "main_item_ingr": "[M051415]푸르설티아민|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/Fursultiamine",
  "edi_code": "",
  "atc_code": "N02BE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101135",
  "history_fetched_at": "2026-12-11T06:06:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "48afd6f6ba577c9922e1cf329370e0ea5eaffe55479d5f288d38a6a8a8415d81",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101135/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199101135-48afd6f6",
@@ -20,7 +25,7 @@
    "ee_text": "1. 두통, 치통, 발치후 동통(통증), 인후통, 귀의 통증, 관절통, 신경통, 요통, 근육통, 견통(어깨결림), 타박통, 골절통, 염좌통(삠통증), 월경통(생리통), 외상통의 진통 2. 오한, 발열시의 해열",
    "ee_doc_id": "23",
    "first_observed_at": "2026-08-27T12:56:41Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101135/EE",
    "official_revision_date": "2023-12-05"
@@ -36,9 +41,15 @@
    "last_observed_at": "2026-12-11T06:06:35Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "48afd6f6ba577c9922e1cf329370e0ea5eaffe55479d5f288d38a6a8a8415d81",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101135/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199101135-a66bafd3",
+   "content_sha256": "a66bafd3d748965487f074051a89f6ea0aee9358387f0b0a400f8d0e9800ecce",
+   "text": "만 15세 이상 및 성인 : 1회 1정, 1일 1회까지로 하고 공복(빈 속)시를 피하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101135/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

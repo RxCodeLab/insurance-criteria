@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501594",
- "history_fetched_at": "2026-09-08T08:48:41Z",
  "revisions": [
   {
    "revision_id": "201501594-610e3447",
    "content_sha256": "610e34470bed5f99f25d9304b6320858b2b8567c3ee5553e8d9d6eb2d7d150c4",
    "ee_text": "위통, 복통(배아픔), 산통, 위산과다, 속쓰림",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501594/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:41Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501594-8a0b77f6",
+   "content_sha256": "8a0b77f6bc0105bb95464a2326ce13d1624f90b27a3464c96f66137a110967ac",
+   "text": "성 인(만15세이상): 1회 2정, 1일 2~3회 만8세이상 ~ 만15세미만: 1회 1정, 1일 2~3회 식후 또는 식간에 복용한다. 다만, 1일 2회 이상 복용시에는 4시간 이상의 간격을 두고 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501594/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:00Z",
+   "last_observed_at": "2026-12-13T05:26:00Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "052900110",
  "atc_code": "G04BX15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201305404",
- "history_fetched_at": "2026-09-08T08:45:51Z",
  "revisions": [
   {
    "revision_id": "201305404-2dfa1ec6",
    "content_sha256": "2dfa1ec61544b58521df5277e1a66b5ef3ebbfb08821aa19038893ce9af94904",
    "ee_text": "간질성 방광염으로 인한 방광통, 배뇨곤란",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201305404/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:51Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201305404-6489e45d",
+   "content_sha256": "6489e45d85bc548766274ca32ac79a112022332d08f86d1ef020910962bcb94f",
+   "text": "1일 3회, 1회 100mg씩 식사 1시간 전 또는 식사 2시간 후에 복용한다. 복용 3개월 후에 검사를 받아 상태의 개선이 없고 중증의 부작용이 없는 경우 다음 3개월간 다시 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201305404/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

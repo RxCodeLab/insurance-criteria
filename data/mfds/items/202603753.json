@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603753",
+ "item_name": "펠비고쿨이플러스플라스타",
+ "entp_name": "(주)티디에스팜",
+ "permit_date": "20261209",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M279284]L-멘톨|[M223240]토코페롤아세테이트|[M092408]펠비낙|[M279284]L-멘톨|[M223240]토코페롤아세테이트|[M092408]펠비낙|[M223240]토코페롤아세테이트|[M279284]L-멘톨|[M092408]펠비낙|[M223240]토코페롤아세테이트|[M279284]L-멘톨|[M092408]펠비낙",
+ "main_item_ingr_eng": "Felbinac/L-Menthol/Tocopherol Acetate",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603753",
+ "revisions": [
+  {
+   "revision_id": "202603753-e8a31fe0",
+   "content_sha256": "e8a31fe003d033da7d4331bc4f00392b11b4b98931b174439c759d17a439c873",
+   "ee_text": "- 다음 증상의 진통·소염(항염) : 삠, 타박상, 근육통, 관절통, 골(뼈)절통, 요(허리)통, 어깨결림, 신경통, 류마티스통증 - 피부가려움, 벌레물린데 - 동창",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603753/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603753-8c2a50b1",
+   "content_sha256": "8c2a50b18f0a6799e3aef682bde3a25394b9145183dad37e9ed024d5eb0a2868",
+   "text": "1일 1~2회 환부(질환 부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603753/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

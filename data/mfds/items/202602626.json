@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602626",
- "history_fetched_at": "2026-09-08T09:05:43Z",
  "revisions": [
   {
    "revision_id": "202602626-b7279c1a",
    "content_sha256": "b7279c1a7c9b3e59856f6c544fa4bc9fce7e020946fe4ffc22aebd8ce14b7ac9",
    "ee_text": "의료용 기재등의 소독멸균",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602626/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:43Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-09-03"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602626-bfbe3221",
+   "content_sha256": "bfbe3221a795141e84b04adbac95b4dabfd16e5e8662d7518fc34570ab33008b",
+   "text": "본품을 멸균기에 장착하고 밀폐구조의 실내에 피멸균물을 넣는다. 밀폐 후에 진공펌프로서 실내를 설정된 진공상태까지 감압하면 본품의 가스가 도입된다. 실내의 온도를 40도까지 가온하고 멸균시간은 4시간을 표준으로 하나 피멸균물의 성질, 형상 또는 부착세균의 종류, 정도에 따라 본품의 사용량, 온도 및 멸균시간을 조절한다. 멸균시간 종료 후 진공펌프로 실내를 설정된 진공상태까지 감압한 후 상압까지 올리는 것을 반복하여 충분한 정화과정을 통해 가스를 제거한 후 피멸균물을 꺼낸다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602626/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

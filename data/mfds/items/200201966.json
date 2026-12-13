@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:11Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201966-eb748df7",
+   "content_sha256": "eb748df72dbdf31cc06daf0ea7cadf009def3aba1ae359ddcc88c9d85e1904ae",
+   "text": "성인 및 12세 이상의 어린이 : 매 6시간마다 2정 복용, 최대 하루 8정을 초과할 수 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201966/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
  ]
 }

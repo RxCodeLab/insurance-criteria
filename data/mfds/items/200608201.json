@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200608201",
- "history_fetched_at": "2026-09-08T08:40:36Z",
  "revisions": [
   {
    "revision_id": "200608201-c78fe2cf",
    "content_sha256": "c78fe2cff207298c36e9b926e80004852069bd169c62b9c8daa857d6849411a5",
    "ee_text": "1. 주효능 효과 위.십이지장궤양",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200608201/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:36Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200608201-ac5d40fe",
+   "content_sha256": "ac5d40fec7dbe99427bfb18060271af1e91c87e6adf01994ccb2c1a4b6ead24c",
+   "text": "성인 : 설피리드로서 1회 50mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200608201/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

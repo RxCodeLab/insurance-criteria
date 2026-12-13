@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202101271",
- "history_fetched_at": "2026-09-08T08:59:57Z",
  "revisions": [
   {
    "revision_id": "202101271-6cf333f8",
    "content_sha256": "6cf333f8f1a4a6c0246d6af6cb5e9641c19c646e578d72afdf5773fadf702b47",
    "ee_text": "퇴행성관절염(골관절염), 건초염(힘줄윤활막염), 근육통, 골관절통, 외상후 동통(통증) 및 골절 치유후의 동통(통증)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101271/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:57Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-02-10"
+   "last_observed_at": "2026-12-13T05:27:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202101271-a1db7d96",
+   "content_sha256": "a1db7d9687c9a3144f3cfaafcf406c1d3fd5159b1e38d0c6b33124d3fb5bd950",
+   "text": "환부(질환 부위)에 1일마다 1매씩 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101271/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
   }
  ]
 }

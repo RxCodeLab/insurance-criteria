@@ -12,17 +12,26 @@
  "edi_code": "650204770",
  "atc_code": "R06AX28",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201702246",
- "history_fetched_at": "2026-09-08T08:51:48Z",
  "revisions": [
   {
    "revision_id": "201702246-aa1244ff",
    "content_sha256": "aa1244ffb26fa71845667e7179232b3dbf6db337ffc321bfbe9a64451b3898f4",
    "ee_text": "알레르기성 비염 및 두드러기 증상 치료 (소양증, 발적 등)",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702246/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:48Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702246-158943cc",
+   "content_sha256": "158943cc435738368445398992849095f80bd93bb6bfed5e9c65669457fa8288",
+   "text": "만12세 이상 청소년 및 성인 : 식사와 상관없이 1일 1정 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702246/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
   }
  ]
 }

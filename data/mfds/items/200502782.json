@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502782",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200502782-099e49b8",
    "content_sha256": "099e49b8b36bebea9f6aceccd623cfb2d707351d1f1c8b23197150b12d0d17a0",
    "ee_text": "1. 주효능ㆍ효과 감기로 인한 발열 및 동통[통증], 류마티양 관절염, 연소성 류마티양 관절염, 골관절염 (퇴행성 관절질환), 요[허리]통, 월경 곤란증, 수술 후 동통[통증] 2. 다음 질환에도 사용할 수 있습니다. 두통, 치통, 근육통, 신경통, 강직성 척추염, 급성통풍, 건선[마른비늘증]성 관절염, 연조직 손상(염좌[삠], 좌상[타박상]), 비관절 류마티스 질환 (건[힘줄]염, 건초염[힘줄윤활막염], 활액[윤활]낭염)",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502782/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502782-88aa6a6b",
+   "content_sha256": "88aa6a6b4eff30674653b428e70760b4f80076313a756a2d7677fa14588d1b5a",
+   "text": "1. 류마티양 관절염, 골관절염, 강직성 척추염, 연조식손상, 비관절 류마티스 질환, 급성 통풍, 건선[마른비늘증]성 관절염 : 성인 이부프로펜으로서 1 회 200~600 mg, 1 일 3~4 회 경구투여합니다.[복용합니다.] 1일 최고 3,200 mg 까지 투여할 수 있습니다. 2. 연소성 류마티양 관절염 : 1 일 체중 kg 당 30~40 mg 을 3~4 회 분할 경구투여합니다. [복용합니다.] 3. 경증[가벼운 증상] 및 중등도의 동통[통증], 감기 : 성인 1회 200~400mg 1일 3~4회 경구투여합니다.[복용합니다.] 연령[나이], 증상에 따라 적절히 증감합니다. 4. 어린이는 다음 1 회 용량을 1 일 3 ~ 4 회 경구투여합니다.[복용합니다.] 체중이 30 kg 미만인 어린이는 1 일량이 500 mg (25 mL) 을 초과해서는 안되며 공복[빈속]시 투여는 피하는 것이 바람직합니다. 어린이 1 회 용량 : 11 ~ 14 세 : 200 ~ 250 mg (10 ~ 13 mL) 7 ~ 10 세 : 150 ~ 200 mg (8 ~ 10 mL) 3 ~ 6 세 : 100 ~ 150 mg (5 ~ 8 mL) 1 ~ 2 세 : 50 ~ 100 mg (3 ~ 5 mL)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502782/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

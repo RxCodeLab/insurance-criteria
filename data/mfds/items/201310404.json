@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11CC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201310404",
- "history_fetched_at": "2026-09-08T08:46:34Z",
  "revisions": [
   {
    "revision_id": "201310404-204a687b",
    "content_sha256": "204a687b4305ad2f3f20aa1ca218ffc040570135852a364f10c8615156b0419b",
    "ee_text": "비타민 D 결핍의 예방 및 치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201310404/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:34Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:50Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201310404-6b760b0a",
+   "content_sha256": "6b760b0a94d7227876b9ddb0531954a218b914b9e26885f5fc8796a3db2401bd",
+   "text": "경구 복용 바이알의 내용물은 희석하지 않고 복용 가능하며 물 또는 반유동식에 섞어 복용 가능하다. 1) 어린이의 비타민 결핍 ● 예방 - 미숙아: 일일 용법을 권장한다. - 0~5세 ● 비타민 D 강화 우유 섭취 시: 6개월 마다 1바이알 복용 ● 비타민 D 강화 우유 미섭취 시: 2~3개월 마다 1바이알 복용 - 어린이~청소년 ● 소화기 질환이 없을 경우: 겨울에 2~3개월마다 1바이알 복용 ● 소화기 질환이 있을 경우: 3개월 마다 1~2 바이알 복용 ● 항경련제 복용시: 3개월 마다 1~2 바이알 복용 ● ● 치료 2 바이알 복용, 6개월 후 1회 반복 투여 가능 2) 임산부의 비타민 결핍 6~7개월까지 1회 1 바이알 복용 3) 성인 및 노약자의 비타민 결핍 ● 예방 - 노인: 2~3개월마다 1 바이알 복용 - 소화기 질환이 있는 성인: 2~3개월마다 1 바이알 복용 ● 치료 2~3개월마다 1 바이알 복용. 총 투여량으로 1년에 600,000 IU를 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201310404/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:50Z",
+   "last_observed_at": "2026-12-13T05:25:50Z"
   }
  ]
 }

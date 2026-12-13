@@ -7,7 +7,7 @@
  "permit_date": "20140718",
  "cancel_date": "20240718",
  "status": "유효기간만료",
- "main_item_ingr": "[M051564]탄산칼슘|[M040631]탄산수소나트륨|[M040385]알긴산나트륨",
+ "main_item_ingr": "[M040385]알긴산나트륨|[M040631]탄산수소나트륨|[M051564]탄산칼슘",
  "main_item_ingr_eng": "Calcium Carbonate/Sodium Alginate/Sodium Bicarbonate",
  "edi_code": "",
  "atc_code": "A02BX",
@@ -20,7 +20,7 @@
    "ee_text": "다음의 위식도 역류의 증상 개선 : ○ 산 역류 ○ 속쓰림 ○ 위 내용물의 역류로 인한 소화불량 (예를 들어 식사 후, 임신 중, 역류성 식도염과 동반하는 경우의)",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403254/EE",
    "first_observed_at": "2026-08-27T12:06:49Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
+   "last_observed_at": "2026-12-13T05:25:54Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-27T12:06:49Z",
    "last_observed_at": "2026-08-27T12:06:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403254-5989ee8a",
+   "content_sha256": "5989ee8ae5ec98237a4a87c5e698cc1504c1f97daf9a4a53393767f020104d09",
+   "text": "ㅇ 성인 및 12세 이상 소아 : 1회 10 ～ 20 mL을 1일 4회(식후 및 취침전) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403254/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

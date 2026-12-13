@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V06DD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199501042",
- "history_fetched_at": "2026-09-08T08:29:33Z",
  "revisions": [
   {
    "revision_id": "199501042-0065a287",
    "content_sha256": "0065a287110ea7eccb5f71ec79e6cb5b7e6041bc23b51c50283eb0e4f8a9f290",
    "ee_text": "1. 습진, 여드름의 보조치료 2. 손톱, 발톱이나 머리카락이 쉽게 갈라지는 등의 각질부위 질환의 보조치료",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501042/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:33Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199501042-5d0cbc89",
+   "content_sha256": "5d0cbc899a7fca7c1af0cc0e8068caaac86d1173c2c971aff73d0264ecf753e2",
+   "text": "L-시스틴으로서 1일 1,000 ～ 2,000 mg을 1개월 중 10 ～ 20일간 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501042/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

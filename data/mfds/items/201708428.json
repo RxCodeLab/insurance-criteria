@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05XA30",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201708428",
- "history_fetched_at": "2026-09-06T21:45:54Z",
  "revisions": [
   {
    "revision_id": "201708428-a3af1293",
    "content_sha256": "a3af129393baf4db8ca2f57652b6421d94207f1d93e0458df0bf639a5c9790dc",
    "ee_text": "정맥 영양 공급시 미량원소 보급",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708428/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:54Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-12-20"
+   "last_observed_at": "2026-12-13T05:26:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201708428-4f25df32",
+   "content_sha256": "4f25df326f70f8f0c8c99b2b3c4c3d7740839e52964556a4794a07be296bb12b",
+   "text": "성인 : 미량원소의 일일 기초량이 필요하거나 일일필요량이 중등도로 증가된 경우 1일 10mL를 투여한다. 소아(체중 15kg 이상) : 1일 체중 kg당 0.1mL를 투여한다. 이 약은 정맥영양 용액에 희석하여 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708428/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

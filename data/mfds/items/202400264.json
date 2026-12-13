@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400264",
- "history_fetched_at": "2026-09-08T09:02:41Z",
  "revisions": [
   {
    "revision_id": "202400264-b5ff72ef",
    "content_sha256": "b5ff72efc20d31396864b554d7150e10670920063847cf346fa0d777fb87b9c9",
    "ee_text": "대상포진 후 신경통증 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400264/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:41Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2024-02-05"
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400264-8487b03d",
+   "content_sha256": "8487b03d38ed487ae38bdc8e98c4eb5c7d821d121ab9ad632afe6249ddfc2ce0",
+   "text": "성인 : 이 약은 1일 1회 1 ~ 3매 최대 12시간동안 상처나 손상이 없는 피부에서 가장 통증이 심한 부위에 부착한다. 부착방법 : 이 약은 밀봉한 파우치에서 꺼낸 후 즉시 부착하도록 한다. 가위로 작은 크기로 자른 후 박리필름을 제거하여 사용할 수 있다. 이 약을 기력이 쇠하거나 약물 소실에 장애가 있는 환자에게 사용할 경우, 좁은 부위에만 붙이는 것이 권장된다. 피부 자극이나 작열감이 나타날 경우, 이 약을 제거하고 자극이 없어질 때까지 재부착하지 않는다. 이 약을 국소마취제를 함유하고 있는 다른 약제와 함께 사용할 경우, 모든 약제로부터 흡수되는 국소마취제의 총량을 고려하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400264/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

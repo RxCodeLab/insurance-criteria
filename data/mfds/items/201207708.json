@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:18Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201207708-06699a6f",
+   "content_sha256": "06699a6f64b6c5de0f729e62b4be85329ee2970535050d219dbba90243c2d5d5",
+   "text": "성인 및 12세 이상 어린이 - 1회 30밀리리터 (15ml컵 X 2), 매 6시간 간격으로 일일 최대 4번 12세 이하 어린이 - 의사 또는 약사와 상담 후 복용 4세 이하 어린이에게는 복용금지",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201207708/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:45Z",
+   "last_observed_at": "2026-12-13T05:25:45Z"
+  }
  ]
 }

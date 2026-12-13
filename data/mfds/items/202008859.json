@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202008859",
- "history_fetched_at": "2026-09-08T08:59:45Z",
  "revisions": [
   {
    "revision_id": "202008859-001846b9",
    "content_sha256": "001846b9b978afd05b4c3d446475cc6655091962f13eb6bdd6ddca4930647abd",
    "ee_text": "1. 주 효능효과 구강 내 살균 소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008859/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:45Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-12-16"
+   "last_observed_at": "2026-12-13T05:27:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202008859-b3bb082b",
+   "content_sha256": "b3bb082be39c062354873b2df63b2b00426ba594c199ab8153ed03b1815c4814",
+   "text": "1일 2~3회 원액을 3배 희석하여 적당량으로 가글한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008859/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

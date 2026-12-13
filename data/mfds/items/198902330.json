@@ -13,6 +13,11 @@
  "atc_code": "M03BX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198902330",
  "history_fetched_at": "2026-12-08T23:46:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0d0d23b4b723a3f64a7098b6d68461e3f4f9f2a0be7e61ced7126b25287649ba",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902330/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198902330-0d0d23b4",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0d0d23b4b723a3f64a7098b6d68461e3f4f9f2a0be7e61ced7126b25287649ba",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902330/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198902330-eaf843b8",
+   "content_sha256": "eaf843b8915c0911d7021981fb7095f77646751f80bdc5aed6e99b74bf3bec77",
+   "text": "성인 : 염산에페리손으로서 1회 50㎎ 1일 3회 식후에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902330/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

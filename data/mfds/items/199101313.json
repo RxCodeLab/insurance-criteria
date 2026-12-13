@@ -13,6 +13,11 @@
  "atc_code": "B05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101313",
  "history_fetched_at": "2026-12-11T06:07:08Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1b6e3ce8e5c9519ac7cfa5daa613916d8770cd06f6af1285af0c5caa233a3910",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101313/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199101313-1b6e3ce8",
@@ -34,9 +39,15 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "1b6e3ce8e5c9519ac7cfa5daa613916d8770cd06f6af1285af0c5caa233a3910",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101313/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199101313-ff220f70",
+   "content_sha256": "ff220f701b42c81ce7c9a6654054b2155cd870e81500e8c2e77de7c61b7e2bb0",
+   "text": "• 성인:1회 20~500mL 정맥주사한다. • 점적정맥주사 속도는 포도당으로서 시간당 0.5g/kg이하로 한다. • 주사제의 용해희석에는 적당량을 사용한다. 연령, 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101313/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

@@ -12,17 +12,34 @@
  "edi_code": "074300011",
  "atc_code": "L01AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106448",
- "history_fetched_at": "2026-09-08T09:00:34Z",
  "revisions": [
   {
    "revision_id": "202106448-93c1e82e",
    "content_sha256": "93c1e82ec56bed9b40dd260368c5346fe502655b6157445ca3e5f6a4ee3eded0",
    "ee_text": "다발성골수종",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106448/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:34Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-09-09"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106448-66d5f02b",
+   "content_sha256": "66d5f02b566b0c00044b2d357b074f6905e67419489332b636b203d80ae0b714",
+   "text": "○ 성인 보통 멜팔란으로서 체중 kg 당 0.4 mg(16 mg/㎡)을 15~20 분에 걸쳐 정맥주사한다. 2주 간격으로 4 회 투여한 후 독성으로부터 적절히 회복되면 4주 간격으로 투여한다. 치료효과는 수개월에 거쳐 천천히 나타날 수 있으므로 반복투여할 필요가 있다. 이 약의 장기투여 시 혈구수 측정 결과에 따른 용량조절이 요구된다. ○ 신장애 환자(BUN>30 mg/dL) 1/2 용량으로 감량투여한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106448/UD",
+   "official_revision_date": "20210909"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:43:56Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "66d5f02b566b0c00044b2d357b074f6905e67419489332b636b203d80ae0b714",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106448/UD"
  ]
 }

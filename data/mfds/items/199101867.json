@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101867",
- "history_fetched_at": "2026-12-11T06:09:50Z",
  "revisions": [
   {
    "revision_id": "199101867-da874186",
    "content_sha256": "da87418611d39e65fcaaa76e3d519e9d3ac79a4738d432f8792205283a34c7f9",
    "ee_text": "비교적 건강하나 역상기(기혈이 머리쪽으로 치밀어 오름)가 있어 안색이 붉으며 불안한 사람의 다음 증상 : 코피, 불면증, 신경과민, 위염, 숙취, 어지러움, 두근거림",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101867/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:15Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "da87418611d39e65fcaaa76e3d519e9d3ac79a4738d432f8792205283a34c7f9",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "199101867-55c9f870",
+   "content_sha256": "55c9f87056ab3fbaeca2c58f5c566610bf9fe5c6b6388f273b8bb50048d9224a",
+   "text": "보통 성인 1회 1회 용량(2.5g)를 1일 3회 식전 또는 식간(식사때와 식사때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101867/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

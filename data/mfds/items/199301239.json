@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199301239",
- "history_fetched_at": "2026-12-12T06:09:52Z",
  "revisions": [
   {
    "revision_id": "199301239-59f77828",
    "content_sha256": "59f7782800112510d23037449daf05b628551254ed620f82d6be37da561dd951",
    "ee_text": "1. 만성변비 2. 과민성대장증후군 및 게실(곁주머니)질환시 변비의 보조요법 3. 치질환자의 장관(창자)관리 4. 임신ㆍ병후회복기ㆍ고령자(노인)의 변비",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301239/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:48Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "1996-04-10"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "59f7782800112510d23037449daf05b628551254ed620f82d6be37da561dd951",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "199301239-97b3a400",
+   "content_sha256": "97b3a400b1e7d3c35c6dba3b3d7a08f5f726a6d95a51466a7b576ec76c33a02b",
+   "text": "성인 : 차전자피로서 1회 1포(3~3.25그람), 1일 1~3회 식전 또는 식간(공복(빈속)시)에(식사때와 식사때 사이에) 경구투여 한다(먹는다). 소아(6~12세) : 성인용량의 1/2을 투여한다. 연령, 증상에 따라 적절히 증감한다. <복용법> 1. 1포를 적당한 물그릇에 넣는다. 2. 물그릇을 냉수로 천천히 채운다. 3. 내용물을 잘 저은 후 전량을 즉시 마신다. 복용법의 지시사항과 달리 물 없이 이 약을 복용했다면 반드시 적당량의 수분을 섭취해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301239/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

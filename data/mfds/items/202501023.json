@@ -7,22 +7,31 @@
  "permit_date": "20250428",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M286566]약독인플루엔자생바이러스B형[B/Perth/115/2025(Victoria)]|[M286564]약독인플루엔자생바이러스A형[A/Darwin/1369/2025(H3N2)]|[M286565]약독인플루엔자생바이러스A형[A/Switzerland/6849/2025(H1N1)]",
+ "main_item_ingr": "[M286565]약독인플루엔자생바이러스A형[A/Switzerland/6849/2025(H1N1)]|[M286564]약독인플루엔자생바이러스A형[A/Darwin/1369/2025(H3N2)]|[M286566]약독인플루엔자생바이러스B형[B/Perth/115/2025(Victoria)]",
  "main_item_ingr_eng": "Live Attenuated Influenza Virus Type A [A/Darwin/1369/2025(H3N2)]/Live Attenuated Influenza Virus Type A [A/Switzerland/6849/2025(H1N1)]/Live Attenuated Influenza Virus Type B [B/Perth/115/2025(Victoria)]",
  "edi_code": "",
  "atc_code": "J07BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501023",
- "history_fetched_at": "2026-09-08T09:03:52Z",
  "revisions": [
   {
    "revision_id": "202501023-9b03c2d5",
    "content_sha256": "9b03c2d561501d33e2d026daeb1f958197cdf1346f410ed5ef44937cde35041e",
    "ee_text": "24개월 이상 49세 이하의 소아 및 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501023/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:52Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-04-28"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501023-6707407f",
+   "content_sha256": "6707407f6e687637c6f07149395ecba6b5df5b4369d02f31a7b13daecbed1e77",
+   "text": "1. 투여일정 및 용량 1) 이전에 인플루엔자 백신을 투여 받은 적이 없는 24개월-8세의 건강한 소아 1회 0.2mL(각 비공당 0.1mL)를 접종하며 최소 1개월의 간격을 두고 두번째 0.2mL(각 비공당 0.1mL)를 접종한다. 2) 이전에 인플루엔자 백신을 투여 받은 적이 있는 24개월-8세 소아 및 9-49세까지 소아 및 성인 1회 0.2mL(각 비공당 0.1mL)를 접종한다. 이 백신은 인플루엔자에 노출되기 이전에 접종하여야 한다. 또한 인플루엔자백신은 매년 재접종 한다. 연령 접종상태 투약일정 24개월-8세의 소아 전에 인플루엔자 백신을 투여받은 적이 없는 자 2회 투약 (0.2mL*씩, 적어도 1개월 간격으로 투여한다) 전에 인플루엔자 백신을 투여받은 적이 있는 자 매년 1회(0.2mL*) 9-49세의 소아 및 성인 매년 1회(0.2mL*) *각 비공당 0.1mL씩 투여한다. 2. 투여방법 이 백신은 비강 투여해야 하며, 다음 그림과 같이 용량을 나누어 투여한다. 이 백신이 손상된 경우(예: 플런저가 느슨하거나 스프레이에서 빠진 경우, 혹은 누출 흔적이 있는 경우)에는 이 백신을 사용하지 않는다. 유효기간을 확인한다. 유효기간이 지난 제품은 사용하지 않는다. 스프레이 끝의 고무마개를 제거한다. 반대 쪽 끝에 있는 용량 분할끼우개는 제거하지 않는다. 환자를 똑바로 세운 상태에서 이 백신이 비강 내에 잘 분사되도록 스프레이 팁을 비공 안에 넣는다. 용량 분할끼우개에 의해 플런저가 멈출 때까지 플런저를 한 번에 빠르게 누른다. 용량 분할끼우개를 플런저로부터 제거한다. 다른 쪽 비공에 스프레이 팁을 집어넣고, 스프레이에 남아있는 약이 분사되도록 플런저를 한 번에 빠르게 누른다. 주사하지 말 것. 주사바늘을 사용하지 말 것. 주의: 본 약제를 비공 투여 시 접종대상자는 분무액을 직접 흡입할 필요는 없다. 사용하지 않은 제품이나 폐기물은 의료 폐기물 관련 지침에 따라 폐기한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501023/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "644304520",
  "atc_code": "L01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198801226",
- "history_fetched_at": "2026-12-08T02:23:58Z",
  "revisions": [
   {
    "revision_id": "198801226-74e56020",
    "content_sha256": "74e56020ef21626955f8f82c6568218096b713971d746bc6c6eddd4081f50cec",
    "ee_text": "1. 급성백혈병 특히, 급성림프모구백혈병과 급성골수성백혈병의 유지요법 2. 만성골수성백혈병",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801226/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:38Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "74e56020ef21626955f8f82c6568218096b713971d746bc6c6eddd4081f50cec",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "198801226-440c31a9",
+   "content_sha256": "440c31a95a4411211109810783e70e99f2b468e756169666f4788f2de9c131eb",
+   "text": "○ 성인 및 소아 초기용량은 메르캅토푸린으로서 1일 체중 kg당 2.5 mg이다. 이 약은 급성백혈병의 치료에 다양한 병용요법으로 사용된다. 투여용량 및 기간은 이 약과 병용투여하는 다른 세포독성제의 종류 및 용량에 따르며, 용량은 개별 환자에 적합하도록 주의 깊게 조절한다. ○ 간·신기능장애 환자 감량이 고려되어야 하고, 알로푸리놀과 병용 시 이 약 용량의 1/4만 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801226/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

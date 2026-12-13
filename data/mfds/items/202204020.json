@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202204020",
- "history_fetched_at": "2026-09-08T09:01:39Z",
  "revisions": [
   {
    "revision_id": "202204020-c88199f4",
    "content_sha256": "c88199f43c93e084bf6172644e5315679788a836a632455cd8053b9824716228",
    "ee_text": "피로하기 쉽고 요량감소, 다뇨(소변량 과다) 또는 목마름이 있는 다음 증상 : 배뇨(소변을 눔)곤란, 빈뇨, 부종(부기), 가려움",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204020/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:39Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-11-08"
+   "last_observed_at": "2026-12-13T05:27:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202204020-1a47e393",
+   "content_sha256": "1a47e39376f75f2730b02bcd4280cd8d7aef2fd68b96b9a13398a359de264b49",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204020/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
   }
  ]
 }

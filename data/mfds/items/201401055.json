@@ -12,16 +12,14 @@
  "edi_code": "656004890",
  "atc_code": "A05AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201401055",
- "history_fetched_at": "2026-08-28T13:24:35Z",
  "revisions": [
   {
    "revision_id": "201401055-1282b48b",
    "content_sha256": "1282b48b4ad82d722a73af74e12f059a6a74b67cb752bc8b74fd22929e16afc7",
    "ee_text": "○ 원발 쓸개관 간경화증(Primary Billary Cirrhosis : PBC)의 간기능 개선 ○ 급격한 체중 감소를 겪은 비만 환자에서의 담석예방 ○ 위 절제술을 시행한 위암 환자에서의 담석예방",
-   "ee_doc_id": "25",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401055/EE",
    "first_observed_at": "2026-08-28T13:24:35Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2025-06-25",
+   "last_observed_at": "2026-12-13T05:25:52Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:35Z",
    "last_observed_at": "2026-08-28T13:24:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201401055-31b798e9",
+   "content_sha256": "31b798e990ad6905a84697ecf71c6680294292cc923fcbb49ad83345bb272107",
+   "text": "○ 원발 쓸개관 간경화증(Primary Biliary Cirrhosis: PBC) 의 간기능 개선 성인 우르소데옥시콜산으로서 1회 300mg 1일 3회 식사와 함께 경구투여한다. ○ 담석예방 1) 급격한 체중을 감량한 환자에서 담석 예방을 위한 권장 용량으로 1일 2회, 1회 300mg을 복용한다. 2) 위 절제술을 시행한 위암 환자에서 담석 예방을 위한 권장 용량으로 1일 1회, 1회 300mg을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401055/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
   }
  ]
 }

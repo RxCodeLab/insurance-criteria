@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197100095",
- "history_fetched_at": "2026-12-06T13:55:06Z",
  "revisions": [
   {
    "revision_id": "197100095-71ce3cde",
    "content_sha256": "71ce3cde49bc2cdf4dddb9d1182176cc6f2fd27059ec3cd1b0cf6edffef9410f",
    "ee_text": "위산과다(위염, 위ㆍ십이지장궤양에 관련된 것도 포함), 속쓰림, 위부불쾌감, 위부팽만감, 식체(위체), 구역, 구토, 위통, 신트림, 소화불량, 식욕감퇴(식욕부진), 과식, 소화촉진",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197100095/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "71ce3cde49bc2cdf4dddb9d1182176cc6f2fd27059ec3cd1b0cf6edffef9410f",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "197100095-c1b086ee",
+   "content_sha256": "c1b086ee4ef9947b4547ba48c1244df8872ebaa27b8e151bb3c6615b62f46c39",
+   "text": "성인 : 1회 1포(1.6g) 소아 : 1회 11-14세 2/3포(1.1g), 8-10세 1/2포(0.8g), 5- 7세 1/3포(0.5g), 3- 4세 1/4포(0.4g), 1- 2세 1/5포(0.3g) 1일 3회 식간 및 취침시에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197100095/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

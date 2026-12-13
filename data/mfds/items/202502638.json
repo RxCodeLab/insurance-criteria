@@ -7,22 +7,31 @@
  "permit_date": "20251013",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M249960]사카로마이세스보울라르디균|[M088551]바실루스리케니포르미스균",
+ "main_item_ingr": "[M088551]바실루스리케니포르미스균|[M249960]사카로마이세스보울라르디균",
  "main_item_ingr_eng": "Bacillus Licheniformis/Saccharomyces Boulardii",
  "edi_code": "",
  "atc_code": "A07FA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502638",
- "history_fetched_at": "2026-09-08T09:04:19Z",
  "revisions": [
   {
    "revision_id": "202502638-a13348c6",
    "content_sha256": "a13348c67da4a18444153ab8c9733e07afe65541e01ad2ff82c2ede164e9c386",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502638/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:19Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-10-13"
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502638-4093da62",
+   "content_sha256": "4093da6247858df0a5f3e887b3d34589ff0601b58236c41fefcc14bf7bfc515e",
+   "text": "성인 및 만 15세 이상 : 1회 2캡슐, 1일 3회 식사 전 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502638/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

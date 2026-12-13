@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C07AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101039",
- "history_fetched_at": "2026-09-08T08:35:03Z",
  "revisions": [
   {
    "revision_id": "200101039-fc09aeca",
    "content_sha256": "fc09aeca6baca9dbb0b3934ebb4d4aad9aec7d7daae77310d1d7d48c21c077d7",
    "ee_text": "고혈압, 협심증",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101039/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:03Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200101039-d3f2f49a",
+   "content_sha256": "d3f2f49adeff44a5ffa9445b9482c1153ec674d27649dd639784bee22bc6b0fe",
+   "text": "1. 고혈압 : 메토프롤롤숙신산염으로서 47.5 ∼ 95 mg을 1일 1회 경구 투여한다. 용량은 최적의 혈압이 조절될 때까지 일주일 이상의 간격으로 증량한다. 필요한 경우 이 약으로서 1일 380 mg까지 증량할 수 있다. 다른 이뇨제나 혈압강하제와 병용할 수 있다. 2. 협심증 : 이 약으로서 1일 1회 95 mg을 투여한다. 용량은 최적 임상반응이 나타나거나 심박동이 뚜렷하게 느려질 때까지 일주일 간격으로 증량한다. - 전체 또는 1/2 정을 복용시 씹거나 부수지 말고 그대로 삼켜야 한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101039/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

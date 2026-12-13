@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908717",
- "history_fetched_at": "2026-09-08T08:57:23Z",
  "revisions": [
   {
    "revision_id": "201908717-20fafc77",
    "content_sha256": "20fafc77e5d06bd683bdd338a3d8d1eb82edd6905daca4879d3f682cbd30789e",
    "ee_text": "1. 다음 질환의 위점막 병변(미란(짓무름), 출혈, 발적, 부종) 개선 : 급성위염, 만성위염 2. 비스테로이드소염진통제(NSAID) 투여로 인한 위염의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908717/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:23Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-31"
+   "last_observed_at": "2026-12-13T05:26:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908717-7b19fb24",
+   "content_sha256": "7b19fb24544524424c2bd8ca95b8276aca96cc4b654829b409fafa5a64dd9ba2",
+   "text": "애엽95%에탄올연조엑스로서 1회 60 mg을 1일 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908717/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20260225",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M110317]판크레아틴 장용과립|[M267745]디아스타제·프로테아제·셀룰라제|[M223167]우르소데옥시콜산|[M223083]시메티콘",
+ "main_item_ingr": "[M223083]시메티콘|[M223167]우르소데옥시콜산|[M267745]디아스타제·프로테아제·셀룰라제|[M110317]판크레아틴 장용과립",
  "main_item_ingr_eng": "Diastase·Protease·Cellulase/Pancreatin Enteric Coated Granules/Simethicone/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600571",
- "history_fetched_at": "2026-09-08T09:04:49Z",
  "revisions": [
   {
    "revision_id": "202600571-286238c3",
    "content_sha256": "286238c3b12d46d86e2ad405992ae10e43fd39d2ee3a5cf7ad3fca20120802ff",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600571/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:49Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-25"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600571-2af4d718",
+   "content_sha256": "2af4d7188ce699b0fe0fe8b93042438231a0ec9ea384ead9fb384b845bfa1d97",
+   "text": "만 15세 이상 : 1회 2정, 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600571/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

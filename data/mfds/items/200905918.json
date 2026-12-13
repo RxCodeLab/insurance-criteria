@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200905918",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "200905918-40e80b44",
    "content_sha256": "40e80b444ddf872dc53c84ef1bc85d47b6a4a4edfdb3f4b8a7b4cd902f29061c",
    "ee_text": "식욕부진, 성장부진",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905918/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200905918-93215c7f",
+   "content_sha256": "93215c7f39450a322bc9f54eab312443c19c00ce688a81817a48f0734bdd14b1",
+   "text": "○ 성인 : 1일 2회, 1회 1캡슐을 아침ㆍ저녁 식전에 8일간 복용, 이후부터는 1일 2회, 1회 2캡슐을 아침ㆍ저녁 식전에 복용 ○ 소아(7～12세) : 1일 1회, 1캡슐을 저녁식전에 8일간 복용, 이후부터는 1일 2회, 1회 1캡슐을 아침ㆍ저녁 식전에 복용 ○ 소아(3-6세) : 1일 1회 1/2캡슐을 저녁식전에 8일간 복용, 이후부터는 1일 2회 1회 1/2캡슐을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905918/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BN04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202677",
- "history_fetched_at": "2026-09-08T09:01:24Z",
  "revisions": [
   {
    "revision_id": "202202677-5fa720b9",
    "content_sha256": "5fa720b96e8a7a4e0ee21dbbef8f7659741732afa7e4bea543d0ecee53945dd6",
    "ee_text": "18세 이상에서 SARS-CoV-2 바이러스에 의한 코로나19의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202677/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:24Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-06-29"
+   "last_observed_at": "2026-12-13T05:27:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202677-b0f7e769",
+   "content_sha256": "b0f7e76991b6dc0d335ba63d74ccd97e5810b6d6f0b5d480069c1341a351028a",
+   "text": "1. 투여 일정 및 용량 18세 이상 이 약은 0.5 mL씩 4주 간격으로 2회 투여한다. 이 약과 다른 COVID-19 백신과의 호환성에 대한 자료는 없다. 이 약으로 1회 투여를 받은 사람은 백신투여 일정을 완료하기 위해 이 약으로 2회 투여를 받아야 한다. 2. 투여 방법 이 약은 바이알의 항원 현탁액과 면역증강제를 혼합한 후, 근육주사로 투여하며, 가급적 위팔 삼각근에 투여한다. 여러 바이알에 남아있는 백신을 모아서 사용해서는 안 된다. 혈관 내, 피하 또는 피내 주사해서는 안 된다. 동일한 주사기로 다른 백신 또는 약물과 혼합해서 사용해서는 안 된다. 투여 관련 주의사항은 사용상의 주의사항, ‘10. 적용상의 주의’를 참조한다. .",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202677/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:22Z",
+   "last_observed_at": "2026-12-13T05:27:22Z"
   }
  ]
 }

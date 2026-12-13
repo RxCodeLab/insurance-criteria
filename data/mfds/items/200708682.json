@@ -7,7 +7,7 @@
  "permit_date": "20070726",
  "cancel_date": "20240503",
  "status": "취하",
- "main_item_ingr": "[M223183]카페인무수물|[M223262]티아민질산염|[M040133]리보플라빈|[M082730]감초건조엑스|[M050058]구아이페네신|[M223211]클로르페니라민말레산염|[M222957]덱스트로메토르판브롬화수소산염수화물|[M204422]dl-메틸에페드린염산염|[M236913]제피아스코르브산|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M082730]감초건조엑스|[M040133]리보플라빈|[M223262]티아민질산염|[M223183]카페인무수물|[M050058]구아이페네신|[M223211]클로르페니라민말레산염|[M222957]덱스트로메토르판브롬화수소산염수화물|[M204422]dl-메틸에페드린염산염|[M236913]제피아스코르브산|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine/Ascorbic Acid Coated/Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Dextromethorphan Hydrobromide Hydrate/Glycyrrhiza Dried Extract/Guaifenesin/Riboflavin/Thiamine Nitrate",
  "edi_code": "",
  "atc_code": "R05FA",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상(여러 증상)(콧물, 코막힘, 재채기, 인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708682/EE",
    "first_observed_at": "2026-08-27T12:58:05Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
+   "last_observed_at": "2026-12-13T05:25:31Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200708682-13bd624b",
+   "content_sha256": "13bd624b759a3200fdc1862eddb4abd66cc3ddc033b2269a371c249c7851504c",
+   "text": "성인 : 1회 2캡슐, 1일 3회 식후 30분에 복용한다. 어린이(8세 이상~15세 미만) : 1회 1캡슐, 1일 3회 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708682/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

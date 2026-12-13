@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:15Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200708426-2a4f5959",
+   "content_sha256": "2a4f595908c051d9ef4e44905cd01e344c6f8e07d1404d42b814ed8a6d9d3602",
+   "text": "통상 성인은 1회 1정 (0.2밀리그람)을 1일 3회 매 식전에 경구투여 한다. 또 효과가 불충분한 경우에는 경과를 충분히 관찰하면서 1회량을 0.3밀리그람까지 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708426/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
  ]
 }

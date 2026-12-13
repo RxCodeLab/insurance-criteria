@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "R02AA15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201605095",
- "history_fetched_at": "2026-09-08T08:51:10Z",
  "revisions": [
   {
    "revision_id": "201605095-8f2eb4ff",
    "content_sha256": "8f2eb4ff452c6e4a97964c2646d37788e736a59394ac6ca6c8ebbf3cce8749d2",
    "ee_text": "구강내(입안) 살균소독, 인두염, 후두염, 구내염(입안염), 발치(이를 뽑음) 후 및 구내(입안) 수술 후 살균소독, 구취(입냄새)증",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605095/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:10Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2021-09-17"
+   "last_observed_at": "2026-12-13T05:26:13Z"
   },
   {
    "revision_id": "201605095-af4966b8",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:51:10Z",
    "last_observed_at": "2026-09-08T08:51:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605095-64f6a527",
+   "content_sha256": "64f6a52727871ada0cfbf98e46d50846dd2873754ddc4bc4fd745dd308f4689f",
+   "text": "1일 수회 적당량을 분사 도포한다(바른다).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605095/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
   }
  ]
 }

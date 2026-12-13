@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AD04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199902267",
- "history_fetched_at": "2026-09-08T08:32:49Z",
  "revisions": [
   {
    "revision_id": "199902267-f947c876",
    "content_sha256": "f947c8767f8b312986c493a4fbd45ba31ea225fa94767cd9af8029c965cc639b",
    "ee_text": "1. 뇌혈전증·뇌경색(증상 발현후 5일 이내로서 컴퓨터단층촬영 결과 출혈이 나타나지 않을 때) 2. 말초동·정맥폐색증 3. 급성심근경색 4. 폐색전증",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902267/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902267-f2084e6b",
+   "content_sha256": "f2084e6bce7ed412f551292647e2b1386c42107938182cd4f029320a6f149fae",
+   "text": "○ 성인 이 약은 생리식염주사액에 용해하여 정맥주사하거나 생리식염주사액 또는 포도당주사액으로 점적 정맥주사한다. 1. 뇌혈전증·뇌경색 : 유로키나제로서 1일 6천-30만단위를 투여한다. 2. 말초동·정맥폐색증 : 초기 1일량 5만-25만단위를 투여한 후 천천히 감소하여 약 7일간 투여한다. 3. 급성심근경색 : 50-100만단위를 관상동맥내에 주입 또는 약 30분간 점적 정맥주사한다. 4. 폐색전증 : 초회량으로 체중 ㎏당 4,400단위를 10분동안 투여하고 유지량으로 체중 ㎏당 4,400단위/시간을 12시간 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902267/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

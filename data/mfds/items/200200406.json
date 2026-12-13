@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200406",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200200406-2d056f0d",
    "content_sha256": "2d056f0d92b50b9f86dff993eafc9c4f949f0d92b649888c3e60ed7cdae27e65",
    "ee_text": "1. 다음 경우의 비타민 B2, B6, C 보급 - 육체피로, - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 이 약에 함유된 비타민 등의 효능 · 효과는 다음과 같다. · 다음증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200406/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2021-11-03",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-08-28T13:24:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200406-e1fa0e76",
+   "content_sha256": "e1fa0e76dc9f1f019d19552f798e815580c08a4d4debdc1e19ad6e376ecb0337",
+   "text": "만 8세 이상 어린이 및 성인 : 1회 2정을 1일 1회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200406/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

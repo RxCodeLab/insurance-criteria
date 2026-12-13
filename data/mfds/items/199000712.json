@@ -13,6 +13,11 @@
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000712",
  "history_fetched_at": "2026-12-08T23:47:28Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ff9e97e188e23d7e7789e1a6c680cfd5678d9c281cb7b80002e161c2acdcd2fe",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000712/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199000712-ff9e97e1",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:28:00Z"
   }
  ],
- "history_revision": [
-  "ff9e97e188e23d7e7789e1a6c680cfd5678d9c281cb7b80002e161c2acdcd2fe",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000712/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199000712-641ecc83",
+   "content_sha256": "641ecc83c20d96a7785d48f9b25d15b7d490730d46cc572592272bbe33e6ab1c",
+   "text": "보통 성인 1회 1병(100ml) 1일 3회 식전 또는 식간에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000712/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

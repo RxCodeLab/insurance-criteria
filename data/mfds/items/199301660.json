@@ -7,27 +7,31 @@
  "permit_date": "19930512",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051380]천문동|[M040139]맥문동|[M050550]백자인|[M040259]산조인|[M040792]황련|[M040213]인삼|[M051932]현삼|[M050176]단삼|[M040482]원지|[M040048]길경|[M040225]복령|[M040445]오미자|[M040070]당귀|[M051363]생지황|[M040070]당귀|[M051363]생지황|[M051380]천문동|[M040139]맥문동|[M050550]백자인|[M040259]산조인|[M040792]황련|[M040213]인삼|[M051932]현삼|[M050176]단삼|[M040482]원지|[M040048]길경|[M040225]복령|[M040445]오미자",
+ "main_item_ingr": "[M051380]천문동|[M040139]맥문동|[M050550]백자인|[M040259]산조인|[M040792]황련|[M040213]인삼|[M051932]현삼|[M050176]단삼|[M040482]원지|[M040048]길경|[M040225]복령|[M040445]오미자|[M040070]당귀|[M051363]생지황|[M040070]당귀|[M051363]생지황|[M051380]천문동|[M040139]맥문동|[M050550]백자인|[M040259]산조인|[M040792]황련|[M040213]인삼|[M051932]현삼|[M040445]오미자|[M040225]복령|[M040048]길경|[M040482]원지|[M050176]단삼",
  "main_item_ingr_eng": "Angelica Gigas Root/Asparagus Tuber/Coptis Rhizome/Ginseng/Liriope Tuber/Platycodon Root/Polygala Root/Poria/Rehmanniae Radix Recens/Salvia Miltiorrhiza Root/Schisandra Fruit/Scrophularia Root/Thuja Seed/Zizyphus Seed",
  "edi_code": "",
  "atc_code": "C01EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199301660",
- "history_fetched_at": "2026-12-12T06:11:01Z",
  "revisions": [
   {
    "revision_id": "199301660-a9d71234",
    "content_sha256": "a9d71234ad9c332dd7bd0c41c4e0d5a1c1ee7ad5ed04be000de819a0818158c6",
    "ee_text": "불면, 불안, 초조, 목마름, 두근거림, 숨참, 신경쇠약, 건망, 번열(가슴이 답답하고 열이 나는 증상 등)",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301660/EE",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:10Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a9d71234ad9c332dd7bd0c41c4e0d5a1c1ee7ad5ed04be000de819a0818158c6",
-  "18"
+ "usage_revisions": [
+  {
+   "revision_id": "199301660-b75774f2",
+   "content_sha256": "b75774f2ca3cec7f2f4f549e3a5f836161b3404ea6be2c95eea1251ae9c9df17",
+   "text": "보통 성인 1병(50mL) 또는 1포(50mL)을 1일 1회 식간(식사때와 식사때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301660/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "651600771",
  "atc_code": "N04BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200510972",
- "history_fetched_at": "2026-09-08T08:39:34Z",
  "revisions": [
   {
    "revision_id": "200510972-2913b345",
    "content_sha256": "2913b3459779ca699ac55fc6aba6a6f6c59da6d8021d900fe8a6342cca4155da",
    "ee_text": "파킨슨 증후군의 급성 악화 시 무운동성 발작의 초기 및 단기 치료",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200510972/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:34Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200510972-305d7722",
+   "content_sha256": "305d7722aeb3a64bedd71d10395f2f6b96fdc36e86e379e699858ee329d06d47",
+   "text": "1. 성인 : 1일 1 ∼ 2회 1회 500 mL (아만타딘황산염으로서 200 mg)을 정맥내 점적 주입한다. 정맥내 주입속도는 3 시간에 걸쳐서 투여한다 (55 방울/분을 초과하지 않는다.) 갑작스럽게 투여를 중단할 경우 무운동성 발작에 이르는 추체외로계 증상의 악화 및 섬망에 이르는 투여 중단 효과를 발생 시킬 수 있다. 2. 신장애환자 신기능이 저하된 환자에게서의 용량감소는 크레아티닌 클리어런스에 근거하여 개별화되어야 한다. [표]. 신기능에 근거한 아만타딘황산염의 용량 적용 크레아티닌 클리어런스 (Clcr), mL/min 아만타딘황산염의 용량 투여 간격 80 ∼ 60 100 mg 매 12시간 60 ∼ 50 200 mg 및 100 mg 격일 50 ∼ 30 100 mg 1일 1회 30 ∼ 20 200 mg 1주에 2회 20 ∼ 10 100 mg 1주에 3회 < 10 및 혈액투석 200 mg 및 100 mg 1주에 1회 또는 격주 * : 여성의 경우 위의 계산식에서 구해진 결과에 0.85를 곱한다. 이 약이 혈액투석에 의해 제거되는 양은 적다. (약 5%)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200510972/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

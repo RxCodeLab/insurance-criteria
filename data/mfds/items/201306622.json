@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03GA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201306622",
- "history_fetched_at": "2026-09-08T08:45:58Z",
  "revisions": [
   {
    "revision_id": "201306622-4a1c1354",
    "content_sha256": "4a1c1354dde1ce3502e1fb1553191068b8efdcfdc4eca63944c7bf81554c8e32",
    "ee_text": "체외수정(in vitro fertilization, IVF)과 같은 보조생식술에 앞서 과배란을 유도하는 여성에서 난포성장을 자극한 후 최후의 난포성숙 및 황체화 유발",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306622/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:58Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201306622-dec42238",
+   "content_sha256": "dec422382f98115bf75437078ba4f5e21921c68b15042306d77256a506eb9361",
+   "text": "이 약은 피하주사한다. 이 약은 불임 치료분야에 경험있는 의사의 감독하에 시작되어야 한다. 이 약은 사용법에 대해 교육받은 환자에 의해서만 자가 투여될 수 있으며, 환자는 전문가의 상담을 받을 수 있어야 한다. 체외수정과 같은 보조생식술에 앞서 과배란을 유도하는 여성에서는 이 약 250㎍을 FSH 또는 hMG 제제를 마지막으로 투여한 후, 즉 난포성장을 위한 최적의 자극에 도달된 후 24～48시간 후에 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306622/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

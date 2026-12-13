@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300225",
- "history_fetched_at": "2026-12-12T06:05:03Z",
  "revisions": [
   {
    "revision_id": "199300225-fa4cbb7c",
    "content_sha256": "fa4cbb7c574bb113201d485539cce8430b7fd378905fc299fa469a3d1cb4d4f1",
    "ee_text": "(경구 : 정제 40mg, 캡슐제 40mg, 액제 ) 1. 주효능 효과 1) 말초동맥 순환장애(간헐성 파행증(이따금 절뚝거림))의 치료 2) 어지러움, 혈관성 및 퇴행성 이명(귀울림) 3) 이명(귀울림), 두통, 기억력감퇴, 집중력장애, 우울감, 어지러움 등의 치매성 증상을 수반하는 기질성 뇌기능장애의 치료 (경구 : 정제 7mg) 1. 주효능 효과 말초 및 뇌동맥 순환장애",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300225/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:42Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "fa4cbb7c574bb113201d485539cce8430b7fd378905fc299fa469a3d1cb4d4f1",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "199300225-dfbbc483",
+   "content_sha256": "dfbbc483e01a51698a8f5c68c230c2b1f36f9ebd5fa9a6c5a6edb4997327906c",
+   "text": "- 성인 1) 말초동맥 순환장애, 어지러움, 이명(귀울림) : 은행엽엑스로서 1회 40밀리그램 1일 3회 또는 1회 80밀리그램 1일 2회 경구투여(복용)한다. 2) 기질성 뇌기능장애 : 은행엽엑스로서 1회 40-80밀리그램 1일 3회 또는 1회 120밀리그램 1일 2회 경구투여(복용)한다. ㆍ연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300225/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

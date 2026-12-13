@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603322",
- "history_fetched_at": "2026-11-07T18:56:37Z",
  "revisions": [
   {
    "revision_id": "202603322-4e24e9d2",
    "content_sha256": "4e24e9d2a0ff182d7b1c8fbd0f6c1a98d11f92b511fe1376907f3caa9df54cd0",
    "ee_text": "다음 질환의 위점막 병변(미란(짓무름), 출혈, 발적, 부종) 개선 : 급성위염, 만성위염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603322/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:56:37Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-30"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603322-aa28d8fd",
+   "content_sha256": "aa28d8fdf37cbc2d3af1cb2db646022302f19dea9dd4e69d7e4b53de075ae1b4",
+   "text": "성인 : 애엽95%에탄올연조엑스로서 1회 180mg을 1일 1회 식후 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603322/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02AA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201805184",
- "history_fetched_at": "2026-09-08T08:53:56Z",
  "revisions": [
   {
    "revision_id": "201805184-dbe6efe1",
    "content_sha256": "dbe6efe136e737581fd76c257636fc456ef931e3ae8f87e4fb2299e3b0503bf6",
    "ee_text": "다음 질환에 의한 염증의 완화 : 인두염, 편도염, 구내염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805184/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:56Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-12-20"
+   "last_observed_at": "2026-12-13T05:26:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201805184-dd15ae03",
+   "content_sha256": "dd15ae03a67dabe65d42e64e1989c351a03178629ab5ed48ca1e2950bb6d6abf",
+   "text": "성인 : 세틸피리디늄염화물으로서 1회 1.5mg(1매) 1일 4~5회 씹거나 삼키지말고 입안 에서 천천히 녹여 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805184/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:29Z",
+   "last_observed_at": "2026-12-13T05:26:29Z"
   }
  ]
 }

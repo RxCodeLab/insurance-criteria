@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01DA14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500286",
- "history_fetched_at": "2026-09-08T08:38:51Z",
  "revisions": [
   {
    "revision_id": "200500286-64c2c99f",
    "content_sha256": "64c2c99fbd2c61ed101e7993676384cfba344f29407a2544a5cca217d162348c",
    "ee_text": "1. 관상동맥질환(협심증, 심근경색 등) 2. 울혈성심부전의 보조요법(강심배당체 또는 이뇨제와 병용)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500286/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:51Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500286-1a81dce2",
+   "content_sha256": "1a81dce2bae4a163848d1c45d0b323487f779eed54c28d02d9877c6545011f6d",
+   "text": "성인 : 이소소르비드-5-모노니트레이트로서 1일 1회 50mg(1정)을 아침에 경구투여한다. 질산염 제제를 사용한 경험이 없거나 순환이 불안정한 환자의 경우에는 용량을 점진적으로 증가시키는 것이 바람직하다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500286/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

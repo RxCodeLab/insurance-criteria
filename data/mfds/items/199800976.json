@@ -13,6 +13,10 @@
  "atc_code": "R03DA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199800976",
  "history_fetched_at": "2026-12-04T22:02:53Z",
+ "history_revision": [
+  "ea766beaa7cc35c2267c107d7b5e42a2bd24b8407b54e8c810108ec47a29ea6b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800976/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199800976-ea766bea",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:31:45Z"
   }
  ],
- "history_revision": [
-  "ea766beaa7cc35c2267c107d7b5e42a2bd24b8407b54e8c810108ec47a29ea6b",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800976/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199800976-5a6b46ea",
+   "content_sha256": "5a6b46ea6fa60998032542122540b14da4b36a038f47cf8cfeca4a984b66241c",
+   "text": "성 인 : 테오필린으로서 1회 200mg, 1일 2회 12시간 간격으로 경구투여한다. 연령, 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800976/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202001977",
- "history_fetched_at": "2026-09-08T08:58:09Z",
  "revisions": [
   {
    "revision_id": "202001977-ff194fae",
    "content_sha256": "ff194faed4b0ba7942e29642a41b68da05201d3296aa5a60d1352d7b6f6629a5",
    "ee_text": "정맥질환 : 정맥, 림프 부전과 관련된 증상의 개선(하지둔중감, 통증, 하지불온증상)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001977/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:09Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-03-20"
+   "last_observed_at": "2026-12-13T05:26:52Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001977-2b4683ce",
+   "content_sha256": "2b4683ce714331537509afd8765c79ec6fb706b7a90dff9c6273c78aca807489",
+   "text": "성인 : 1일 1~2정, 식사와 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001977/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:52Z",
+   "last_observed_at": "2026-12-13T05:26:52Z"
   }
  ]
 }

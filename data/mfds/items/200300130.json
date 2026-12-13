@@ -12,17 +12,26 @@
  "edi_code": "658600320",
  "atc_code": "M01AC06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300130",
- "history_fetched_at": "2026-09-08T08:36:42Z",
  "revisions": [
   {
    "revision_id": "200300130-6a8e0cb4",
    "content_sha256": "6a8e0cb4b9f17d12a7495fb2260f8880aaa24f88e177e2eb6d8a16aa461df634",
    "ee_text": "1. 통증과 운동실조를 수반하는 골관절염(퇴행관절염)의 급성악화시 단기간의 증상치료 2. 류마티스관절염의 증상치료 3. 강직척추염의 증상치료",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300130/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:42Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300130-d8708632",
+   "content_sha256": "d8708632020170ace6d3537eea4d71012ed7e80190261e64bc033ac2e335fa73",
+   "text": "1. 골관절염(퇴행관절염)의 급성악화시 : ○ 성인 : 멜록시캄으로서 7.5 mg을 1일 1회 경구투여한다. 증상이 개선되지 않을 경우 필요에 따라 1일 15 mg까지 증량할 수 있다. 2. 류마티스관절염, 강직척추염 : ○ 성인 : 이 약으로서 15 mg을 1일 1회 경구투여한다. 치료에 대한 반응에 따라 1일 7.5 mg로 감량할 수 있다. 이 약은 1일 15 mg을 초과하여 투여해서는 안되며, 식사 중 물 또는 다른 음료와 복용해야 한다. ○ 고령자 또는 이상반응이 증대될 위험이 높은 자에게는 보통 1일 7.5 mg의 용량으로 치료를 시작한다. ○ 혈액투석을 받은 중증의 신부전증 환자는 1일 7.5 mg 이상 투약하여서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300130/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

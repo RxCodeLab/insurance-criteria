@@ -12,17 +12,15 @@
  "edi_code": "642903910",
  "atc_code": "C04AX21",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004086",
- "history_fetched_at": "2026-09-08T08:44:07Z",
  "revisions": [
   {
    "revision_id": "201004086-e367e212",
    "content_sha256": "e367e21205da7ea5d42a472e986c6a41358f7552a174ab1c204868079da90629",
    "ee_text": "말초혈관 장애",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004086/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:07Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2020-05-02"
+   "last_observed_at": "2026-12-13T05:25:39Z"
   },
   {
    "revision_id": "201004086-eac4376d",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:44:07Z",
    "last_observed_at": "2026-09-08T08:44:07Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004086-7c802c9e",
+   "content_sha256": "7c802c9ecd3cb662d37c88dee51aae0b486b1451ace842d5282fc1f9f9a9ebe4",
+   "text": "성인 : 나프로닐옥살산염으로서 1회 100 mg을 1일 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004086/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

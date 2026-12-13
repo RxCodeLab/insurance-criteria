@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:48:17Z",
    "last_observed_at": "2026-09-08T08:48:17Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500113-8cea0a4f",
+   "content_sha256": "8cea0a4f7bdac597a9bb43a80418d0edf166c4bb99fd0f128294062019388728",
+   "text": "○ 성인 : 세프포독심으로서 1회 100mg(역가)을 1일 2회 식후 경구 투여한다. 중증 또는 효과가 불충분하다고 판단되는 경우에는 1회 200mg(역가)을 1일 2회 식후 경구 투여한다. 연령, 증상 등에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500113/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
  ]
 }

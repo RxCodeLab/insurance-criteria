@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:42:19Z",
    "last_observed_at": "2026-09-08T08:42:19Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200802337-d24ed438",
+   "content_sha256": "d24ed4380c90d4553df7251dbe397980fe5b7b09c1cf1f976307f0684bf095f3",
+   "text": "초기에 1회 1정, 1일 3회 복용한다. 증상이 개선되면 1일 복용횟수를 줄일 수 있다. 식전 30분 이전 또는 식후 30분 이후에 복용한다. 입에서 천천히 녹여서 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802337/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
  ]
 }

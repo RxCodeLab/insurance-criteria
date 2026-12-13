@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05AX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308908",
- "history_fetched_at": "2026-09-08T08:46:15Z",
  "revisions": [
   {
    "revision_id": "201308908-759f4a9f",
    "content_sha256": "759f4a9fe147c0c934f1ea2525b2752f6b722802e337e7b506d5d7bb5afc0cda",
    "ee_text": "- 치핵으로 인한 가려움, 가벼운 통증 완화 - 일시적인 치핵 조직의 수축, 작열감 완화 - 항문통증 완화를 위한 일시적인 보호막 형성 - 항문의 피부 자극, 염증으로 인한 배변통의 일시적인 완화",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308908/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:15Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308908-fe32bf78",
+   "content_sha256": "fe32bf781ec2eb79d73ebc41829530a92beb0dccc437b689805e16d2267bca71",
+   "text": "성인 : 사용 전, 부드러운 천 또는 티슈를 사용하여 건조 시킨 후, 환부를 깨끗한 티슈로 닦아 내고 사용한다. 튜브를 개봉할 때, 캡 끝에 밀봉된 알루미늄 호일을 제거하시오. 1일 4회 환부에 도포하고, 특히 아침과 저녁, 배변 후 사용하시오. 직장 내 사용 : · 주입기의 커버를 제거하고, 튜브에 끼운 뒤 부드럽게 직장 내에 삽입한다. · 사용 후 교체를 마친 뒤, 반드시 주입기를 깨끗하게 세척하시오. 또한, 외부 표면에 도포하시오 주기적인 사용은 증상완화를 위한 지속적인 치료가 됩니다. 12세 미만의 어린이는 의사와 상담하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308908/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:49Z",
+   "last_observed_at": "2026-12-13T05:25:49Z"
   }
  ]
 }

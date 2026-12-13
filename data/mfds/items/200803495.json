@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AX21",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200803495",
- "history_fetched_at": "2026-09-08T08:42:24Z",
  "revisions": [
   {
    "revision_id": "200803495-1c61492b",
    "content_sha256": "1c61492bb0c8fda6f731477a10460f8255f319052b9b1b0e5a3b17e234290f3f",
    "ee_text": "1. 뇌혈행 및 뇌영양장애에 의한 증상 2. 말초, 내이, 눈의 망막·맥락막 혈행 및 영양장애",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803495/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:24Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200803495-299d1ce7",
+   "content_sha256": "299d1ce79d3b8af6b2c0d617e997535214f7b070506800bfadfe3d4e9d56c74d",
+   "text": "성인 : 수산나프로닐로서 1회 100㎎ 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803495/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

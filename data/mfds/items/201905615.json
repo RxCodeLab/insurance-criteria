@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:26Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905615-8f858f76",
+   "content_sha256": "8f858f7616c6b0c6e393fe8fed11958f91d36ba40f1bac356d6269b2949190d5",
+   "text": "이 약은 서방성 정제이므로 분쇄하거나 분할 또는 씹지 않고 전체를 복용한다. 성인 : 1일 2회, 1회 1정(에페리손염산염으로서 75mg) 식후 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905615/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:41Z",
+   "last_observed_at": "2026-12-13T05:26:41Z"
+  }
  ]
 }

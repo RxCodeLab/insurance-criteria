@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B02BD16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402250",
- "history_fetched_at": "2026-09-08T09:03:20Z",
  "revisions": [
   {
    "revision_id": "202402250-84b55e27",
    "content_sha256": "84b55e27ff1081a6398408e0295dd67bf1322bf22fc00f9556ca745b4838ed46",
    "ee_text": "혈액응고 제9인자 억제인자가 없는 성인의 중증에 가까운 중등증 및 중증 B형 혈우병(선천성 혈액응고 제9인자 결핍) 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402250/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:20Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-09-13"
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402250-4eda5b2e",
+   "content_sha256": "4eda5b2ef444f291eca9d9ba162699d8b98d0d12d2d127f7d5b071141ed3af21",
+   "text": "치료는 혈우병 및/또는 출혈 장애 치료 경험이 있는 의사의 감독 하에 시작 한다. 주입 관련 반응의 치료를 위해 인력 및 장비가 즉시 이용 가능한 장소에서 이 약을 투여한다. 이 약은 혈액응고 제9인자 억제인자가 없는 것이 확인된 환자에게만 투여한다. 혈액응고 제9인자 억제인자에 대한 시험 결과가 양성인 경우, 약 2주 이내에 재시험을 실시한다. 최초 검사 및 재검사 결과가 모두 양성인 경우에는 이 약을 투여하지 않는다. 이 약을 투여하기 전에 간 건강에 대한 기준선 검사 및 기존 항-AAV5 중화항체 역가 평가를 수행한다. 투여 용량 이 약의 권장 용량은 체중 kg 당 2 x 1013 genome copies (gc)(2 mL)이며 1회만 투여할 수 있다. 투여 방법 이 약은 주사용 염화나트륨 9 mg/mL(0.9%) 용액으로 필요한 투여량을 희석한 후 단회 정맥 점적 주입 한다. 이 약은 급속 정맥 주입(intravenous push 또는 bolus)해서는 안 된다. 투여 전 제품 희석에 대한 방법은 ‘8. 적용상의 주의’를 참조한다. 주입 속도 희석액은 일정한 주입 속도로 투여한다(시간당 500 mL(분당 8 mL)). - 투여 중 주입 반응이 발생할 경우, 환자의 내약성을 확보하기 위해 주입 속도를 늦추거나 중단한다. 주입을 중단한 경우, 주입 반응이 해결되면 더 느린 속도로 주입을 다시 시작할 수 있다. - 주입 속도를 줄였거나 주입을 중단했다가 다시 시작하는 경우, 조제 후 24시간 이내에 주입한다(‘8. 적용상의 주의’ 참조). 이 약의 조제, 취급, 사고 노출 시 취해야 할 조치 및 폐기에 대한 자세한 지침은 ‘8. 적용상의 주의’ 및 ‘9. 보관 및 취급상의 주의사항’을 참조한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402250/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

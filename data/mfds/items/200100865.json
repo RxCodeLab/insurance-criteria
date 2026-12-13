@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:35:00Z",
    "last_observed_at": "2026-09-08T08:35:00Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100865-5a6e31c2",
+   "content_sha256": "5a6e31c2efd64ad9ec9640996cdb9954c0ab769479458e9e8ff028aaec6dab07",
+   "text": "* 30 mg ○ 6～11세 어린이 : 펙소페나딘염산염으로서 1회 30 mg을 1일 2회 식사전 물과 함께 경구 투여한다. ○ 신부전 소아 환자는 시작용량으로서 1일 1회 30 mg을 식사전 물과 함께 경구 투여한다. ○ 6세 미만의 어린이 환자의 경우 이 약에 대한 안전성 및 유효성이 확보되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100865/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
  ]
 }

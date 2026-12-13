@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201404806",
- "history_fetched_at": "2026-08-28T13:24:38Z",
  "revisions": [
   {
    "revision_id": "201404806-5f18bbb7",
    "content_sha256": "5f18bbb719707f57f134489831d89da773c2691daf50e9a8ec470dc01aaced3f",
    "ee_text": "다음 증상의 진통·소염 : 정맥류상 부종, 표재성 정맥염, 사고시 외상, 운동시 부상(타박상), 건초염",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404806/EE",
    "first_observed_at": "2026-08-28T13:24:38Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:56Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404806-77ad0203",
+   "content_sha256": "77ad0203b60e9e9be80d6a6081d2cd499c430bc3e3fd493373b183c0043f2412",
+   "text": "상처나 감염된 부위에 1일 수회 엷게 바른후 피부를 가볍게 문질러 준다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404806/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:56Z",
+   "last_observed_at": "2026-12-13T05:25:56Z"
   }
  ]
 }

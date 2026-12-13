@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403463",
- "history_fetched_at": "2026-09-08T08:47:24Z",
  "revisions": [
   {
    "revision_id": "201403463-7111bc0d",
    "content_sha256": "7111bc0d2ac98bf23212869646b3b1cc99d3ae2a47552a44561a49d32a45b8e7",
    "ee_text": "무방비한 성교 또는 피임방법의 실패로 인한 경우, 성교 후 72시간 이내에 즉시 사용하는 긴급피임제",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403463/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:24Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403463-48b0dff4",
+   "content_sha256": "48b0dff458eb9dff55d07e1df185d0123b22b1ef596ab22ed17950bc994f4230",
+   "text": "레보노르게스트렐로서 1회 1.5 mg을 경구투여한다. 성교 후 최대한 빨리 복용할수록 효력이 높아진다. 따라서, 피임하지 않은 상태에서 성교한 후에는 이 약(레보노르게스트렐로서 1.5 mg)을 가능한 한 빨리(12시간 이내 권장), 늦어도 72시간(3일) 이내에 복용한다. 이 약은 생리주기동안 어느 때라도 사용할 수 있다. 만약 복용 후 3시간 이내에 토했을 경우에는 즉시 다른 레보노르게스트렐로서 1.5 mg을 복용한다. 이 약을 이용하여 긴급피임을 한 이후 뒤이은 성교 시에는, 다음 생리주기가 시작되기 전까지 비호르몬적 국소 피임법(콘돔, 살정제, 자궁내 피임장치, 피임용 캡 등)을 이용할 것이 권장된다. 이 약을 복용한 후 다음 생리주기가 시작된 이후부터는 일반적인 호르몬 피임제 복용이 가능하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403463/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

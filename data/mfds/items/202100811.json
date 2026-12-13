@@ -7,7 +7,7 @@
  "permit_date": "20210127",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M093569]과테크네튬산나트륨(99mTc)주사액|[M093129]몰리브덴산나트륨(99Mo)액",
+ "main_item_ingr": "[M093129]몰리브덴산나트륨(99Mo)액|[M093569]과테크네튬산나트륨(99mTc)주사액",
  "main_item_ingr_eng": "Sodium Molybdate (99Mo) Solution/Sodium Pertechnetate (99mTc) Injection",
  "edi_code": "",
  "atc_code": "",
@@ -21,7 +21,7 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100811/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:53Z",
-   "last_observed_at": "2026-11-28T21:15:29Z"
+   "last_observed_at": "2026-12-13T05:27:05Z"
   },
   {
    "revision_id": "202100811-6510fe06",
@@ -32,6 +32,17 @@
    "official_revision_date": "2021-01-27",
    "first_observed_at": "2026-09-08T08:59:53Z",
    "last_observed_at": "2026-09-08T08:59:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202100811-9279c313",
+   "content_sha256": "9279c31303b90485a5b3ff88a175fcd3be0d529d44c3526ace48f96e534d48a9",
+   "text": "과테크네튬산나트륨(99mTc) 주사액을 조제하기 전에 차폐용기(제너레이터)의 안전밸브를 열어둔다. 한쪽 끝이 알루미나 컬럼과 연결된 용출부는 바늘을 보호하는 보호용기가 장착되어 있으며, 이 보호용기를 용출용 바이알로 교체해 넣으면 과테크네튬산나트륨(99mTc) 주사액이 용출되기 시작한다. 용출과정은 약 2분간 이루어지고, 차폐용기의 납유리창을 통해 용출의 종료를 확인하면 용출용 바이알을 꺼내고 다시 보호용기를 장착시킨다. ※ 과테크네튬산나트륨(99mTc) 주사액의 용법‧용량 1) 뇌 신티그래피 : 74~740 MBq(2~20 mCi)을 정맥주사한다. 10~30분까지(부득이하여 내복할 경우에는 1~2시간 후) 피검부의 신티그램을 얻는다. 2) 갑상선 신티그래피, 갑상선 섭취율 측정 : 74~370 MBq(2~10 mCi)을 정맥주사하여 피검부의 신티그램을 얻는다. 동시에 갑상선 섭취율을 측정할 경우에는 투여량에 대한 계수율(count)과 피검부에 대한 계수율(count)을 비교하여 측정한다. 7.4~74 MBq(0.2~2 mCi)을 정맥주사하여 갑상선섭취율을 측정한다. 3) 타액선 신티그래피 : 185~555 MBq(5~15 mCi)을 정맥주사하여 피검부의 신티그램을 얻는다. 필요시, 타액분비자극물로 부하를 행하고, 부하후의 신티그램을 얻는다. 4) 이소성 위점막 신티그래피 : 185~370 MBq(5~10 mCi)을 정맥주사하여 피검부의 신티그램을 얻는다. 연령, 체중에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100811/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
   }
  ]
 }

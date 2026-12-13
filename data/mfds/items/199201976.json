@@ -12,22 +12,26 @@
  "edi_code": "670100954",
  "atc_code": "D06BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199201976",
- "history_fetched_at": "2026-12-11T08:32:35Z",
  "revisions": [
   {
    "revision_id": "199201976-e79b1565",
    "content_sha256": "e79b15652e795be5df4af050b2d2ab03e4467ab316fb135873aa446d6322af21",
    "ee_text": "단순포진 바이러스 감염증(초기 및 재발성 생식기 포진과 구순포진 포함)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201976/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:30Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e79b15652e795be5df4af050b2d2ab03e4467ab316fb135873aa446d6322af21",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "199201976-0b7dc39f",
+   "content_sha256": "0b7dc39f2667f92f2be4e3b40b025da2550101934e37eef378eeca03c6ac1453",
+   "text": "(연고제) 1) 이 약은 4시간 간격으로 1일 2-5회 1주일간 환부에 바른다. 2) 1주일간 사용하여 효과가 없거나 증상이 악화된 경우에는 다른 치료방법으로 대체한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201976/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

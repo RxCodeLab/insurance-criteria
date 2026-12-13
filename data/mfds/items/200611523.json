@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:40:47Z",
    "last_observed_at": "2026-09-08T08:40:47Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200611523-72008d69",
+   "content_sha256": "72008d69a135a7754fedd87ba43562ba0730536a538cfea4fa3e4fa8874957e9",
+   "text": "* 2.5 mg 아침식사 또는 다른 식사시에 약간의 물과 함께 복용한다. ○ 성인 경증 내지 중등도 본태고혈압 토르세미드로서 초기용량 및 평균유지용량은 1일 1회 2.5 mg을 경구투여한다. 이 용량으로 적절한 혈압강하효과가 얻어지지 않으면 1일 용량을 5 mg으로 증량시킬 수 있다. 그 이상의 용량으로 증가시켜도 일반적으로 효과가 증가되지 않는다. ○ 간부전 환자 중증 간부전 환자에는 이 약을 투여하지 않는다. ○ 고령자 고령자에게 특별한 용량조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611523/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100638",
- "history_fetched_at": "2026-09-08T08:34:56Z",
  "revisions": [
   {
    "revision_id": "200100638-d3b37f35",
    "content_sha256": "d3b37f3537ab321247f2e2d4b142f872d352cef8988cdf45924ed8ede02ba6f0",
    "ee_text": "(경구 : 정제) 다음의 경우 출혈의 방지 및 치료: 태반만출 후, 분만 후, 유산 후 출혈, 자궁퇴축부전 (주사제) 다음의 경우 출혈의 방지 및 치료: 태반만출 후, 분만 후, 제왕절개술 후, 유산 후 출혈, 자궁퇴축부전",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100638/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:56Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100638-c31ac3ee",
+   "content_sha256": "c31ac3eecdaa982c22b907e1a53be11c5f8e1636d5a5a294a51e5f53b62f8057",
+   "text": "성인 : 보통 메틸에르고메트린말레산염으로서 1회 0.1～0.2㎎을 정맥주사 또는 1회 0.2㎎을 피하 또는 근육주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100638/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

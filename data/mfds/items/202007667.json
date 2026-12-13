@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007667",
- "history_fetched_at": "2026-09-08T08:59:36Z",
  "revisions": [
   {
    "revision_id": "202007667-7e636ad2",
    "content_sha256": "7e636ad2eb88ae64034b130b187974b7b4c821f5214da39ce5796b43507affc8",
    "ee_text": "피부이식으로 인한 상처의 치료 및 조직 수복",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007667/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:36Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-11-09"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007667-70bbe93a",
+   "content_sha256": "70bbe93a09f310d349bd8d12c2d6b37041ba5b4ba32c4027833e2da3d49b69a4",
+   "text": "1일 1바이알을 근육 또는 피하주사로 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007667/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

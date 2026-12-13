@@ -7,22 +7,31 @@
  "permit_date": "20040510",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M088252]아스코르빈산|[M040442]엽산|[M040064]니코틴산아미드|[M040594]콜레칼시페롤|[M050704]비오틴|[M082390]덱스판테놀|[M095773]비타민A|[M089299]알파토코페롤|[M240075]염산피리독신|[M100480]인산리보플라빈나트륨이수화물|[M100479]코카르복실라제사수화물|[M096429]시아노코발라민",
+ "main_item_ingr": "[M050704]비오틴|[M040594]콜레칼시페롤|[M040064]니코틴산아미드|[M040442]엽산|[M088252]아스코르빈산|[M082390]덱스판테놀|[M095773]비타민A|[M089299]알파토코페롤|[M240075]염산피리독신|[M100480]인산리보플라빈나트륨이수화물|[M100479]코카르복실라제사수화물|[M096429]시아노코발라민",
  "main_item_ingr_eng": "Alpha-Tocopherol/Ascorbic Acid/Biotin/Cholecalciferol/Cocarboxylase Tetrahydrate/Cyanocobalamin/Dexpanthenol/Folic Acid/Nicotinamide/Pyridoxine Hydrochloride/Riboflavin Sodium Phosphate Dihydrate/Vitamin A",
  "edi_code": "",
  "atc_code": "B05XC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200410157",
- "history_fetched_at": "2026-08-28T13:24:06Z",
  "revisions": [
   {
    "revision_id": "200410157-f3bf7913",
    "content_sha256": "f3bf79132e3773ab2afbc424abbf8dd820d76e3a477a3d9172e6aadb54d55702",
    "ee_text": "경정맥 영양공급(parenteral nutrition) 중인 11세 이상 소아 및 성인의 비타민 공급",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410157/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:21Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200410157-dcdb4280",
+   "content_sha256": "dcdb4280cc3aa85bc0b7596ae4942cf2dece8e4c6e0749c80a5ad1635b362daa",
+   "text": "11세 이상 소아 및 성인 : 1일 1바이알을 별도의 경로로 투여한다. 주사기를 이용하여 5 mL의 주사용수나 5% 포도당 주사액 혹은 생리식염 주사액을 바이알에 가하여 분말을 천천히 녹인다. 용해 후 용액은 옅은 주황색을 나타낸다. 용해 후 천천히 정맥주사하거나, 5% 포도당 주사액 혹은 생리식염 주사액에 혼합하여 최소 10분에 걸쳐 점적정맥주사 한다. 이 약은 경정맥 영양공급 기간 동안 투여할 수 있다. 배합성과 안정성이 확보된 경우라면 탄수화물, 지질, 아미노산 및 전해질로 구성된 복합 영양수액와 혼합하여 투여할 수도 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410157/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

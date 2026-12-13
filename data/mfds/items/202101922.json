@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B06AC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202101922",
- "history_fetched_at": "2026-08-27T13:53:30Z",
  "revisions": [
   {
    "revision_id": "202101922-c9cca3a8",
    "content_sha256": "c9cca3a8df2874e8b1da802c9d2600e699f586c35b683b65ce450aafab1627ca",
    "ee_text": "성인 및 청소년(12세 이상)에서 유전성 혈관부종 발작의 일상적인 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101922/EE",
    "first_observed_at": "2026-08-27T13:53:30Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-02-26",
+   "last_observed_at": "2026-12-13T05:27:08Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202101922-01ab9624",
+   "content_sha256": "01ab962469e994e148a781b963658fb811c3a10ae64f11fc97e294d27d1ec0be",
+   "text": "이 약은 1회 300 mg을 2주 간격으로 피하투여한다. 치료 중 6개월 이상 발작 없이 안정적인 환자는 1회 300 mg씩 4주 간격 투여로 감량할 수 있다. 이 약은 급성 유전성 혈관부종 발작 치료에 사용해서는 안 된다. 이 약의 투여를 놓친 경우, 환자는 가능한 한 빨리 투여하고 차후 투여 시점까지의 투여 간격이 최소 10일 이상이 되어야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101922/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:08Z",
+   "last_observed_at": "2026-12-13T05:27:08Z"
   }
  ]
 }

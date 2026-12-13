@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601438",
- "history_fetched_at": "2026-12-07T18:54:44Z",
  "revisions": [
   {
    "revision_id": "198601438-2b967634",
    "content_sha256": "2b9676344dad503eeb903b37a578a32d083076735b8df25a5c04ff2b1114ec1a",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염, 골관절염(퇴행성 관절질환), 요통, 수술후 . 발치후 . 외상후 염증 및 동통",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601438/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:17Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "2b9676344dad503eeb903b37a578a32d083076735b8df25a5c04ff2b1114ec1a",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "198601438-f8bbdcfb",
+   "content_sha256": "f8bbdcfbab2a6b1e29996e63035e964f2c83b454073034b4e35f6aa3e97cbb44",
+   "text": "성인 : 톨페남산으로서 1회 200mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601438/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

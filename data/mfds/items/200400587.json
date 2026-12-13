@@ -43,5 +43,16 @@
    "first_observed_at": "2026-09-06T21:44:21Z",
    "last_observed_at": "2026-09-06T21:44:21Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400587-3d6adb77",
+   "content_sha256": "3d6adb77a3440544669411d39d0452122997e864c8df426a27317f00d98ebd7c",
+   "text": "<삭제> ※ 제출된 임상시험 결과가 유효성을 입증하지 못함",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400587/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
  ]
 }

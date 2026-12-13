@@ -5,24 +5,33 @@
  "item_name": "기가에이연질캡슐",
  "entp_name": "(주)알피바이오",
  "permit_date": "20001024",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261201",
+ "status": "취하",
  "main_item_ingr": "[M223212]d-클로르페니라민말레산염|[M050058]구아이페네신|[M223249]트리메토퀴놀염산염수화물|[M223470]노스카핀염산염수화물|[M222957]덱스트로메토르판브롬화수소산염수화물",
  "main_item_ingr_eng": "D-Chlorpheniramine Maleate/Dextromethorphan Hydrobromide Hydrate/Guaifenesin/Noscapine Hydrochloride Hydrate/Trimetoquinol Hydrochloride Hydrate",
  "edi_code": "",
  "atc_code": "R05FA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200004264",
- "history_fetched_at": "2026-08-28T13:23:56Z",
  "revisions": [
   {
    "revision_id": "200004264-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004264/EE",
    "first_observed_at": "2026-08-28T13:23:56Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200004264-5a91b96a",
+   "content_sha256": "5a91b96a1a83993facbff9af2f1c12595a1345c3b5674714bde3e46895115aa2",
+   "text": "만 15세 이상 및 성인 : 1일 3회, 1회 1캡슐씩 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004264/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

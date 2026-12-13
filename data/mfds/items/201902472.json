@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902472",
- "history_fetched_at": "2026-09-08T08:54:55Z",
  "revisions": [
   {
    "revision_id": "201902472-267deb98",
    "content_sha256": "267deb98f21e6db40836262d7070bb2f6672a1706b24fd30a1b3eb104d362e27",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902472/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:55Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-04-22"
+   "last_observed_at": "2026-12-13T05:26:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902472-a32a66bf",
+   "content_sha256": "a32a66bf11ff1538567eb12690210189a88fcc9c1f2a9d80df69c55b65ad2a03",
+   "text": "성인 1회 1캡슐을 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902472/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:35Z",
+   "last_observed_at": "2026-12-13T05:26:35Z"
   }
  ]
 }

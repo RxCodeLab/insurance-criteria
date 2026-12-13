@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N06BX06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201704836",
- "history_fetched_at": "2026-09-08T08:52:00Z",
  "revisions": [
   {
    "revision_id": "201704836-223b1670",
    "content_sha256": "223b1670efaf9867218883bbfaad8e397f438e6ec98602dbaa0a759feea49d8d",
    "ee_text": "중등도 - 중증의 급성 허혈성 뇌졸중",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201704836/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:00Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201704836-0d2f9c2b",
+   "content_sha256": "0d2f9c2b9a9c8c396f547e2b6582dea8cb7931df84a8e4d25c11262845f1d5e4",
+   "text": "증상 발현 후 24시간 이내에 1일 용량(5~20밀리리터, 시티콜린으로서 500-2000밀리그램)을 1일 1-2회 나누어 복용한다. 1일 용량은 환자의 증상에 따라 조절한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201704836/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

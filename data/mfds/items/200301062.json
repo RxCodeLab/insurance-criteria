@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301062",
- "history_fetched_at": "2026-09-08T08:36:55Z",
  "revisions": [
   {
    "revision_id": "200301062-4ae9306b",
    "content_sha256": "4ae9306bc4a4e97701337348f85043d8a5dcda756dfbe3705b3763d4379481a5",
    "ee_text": "1. 기관지 천식 예방 2. 알레르기성 비염, 아토피성 피부염",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301062/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:55Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301062-d0251ecc",
+   "content_sha256": "d0251ecc0514be60b5d3a0a191b650f7f9156af863c16de8fe03f52efc2c8853",
+   "text": "소아 : 트라닐라스트로서 1일 체중 kg당 5mg을 3회 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301062/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

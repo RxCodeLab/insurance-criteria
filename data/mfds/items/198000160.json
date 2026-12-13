@@ -13,6 +13,11 @@
  "atc_code": "N03AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000160",
  "history_fetched_at": "2026-12-06T17:59:12Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3e87849e84b0b976aeb6ecc936038c27bcd6d0945f3507bbb1da50e08546ec36",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000160/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198000160-3e87849e",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "3e87849e84b0b976aeb6ecc936038c27bcd6d0945f3507bbb1da50e08546ec36",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000160/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198000160-2d053c9d",
+   "content_sha256": "2d053c9db5a8574d2946b7971d299aaf2832fba301b3ad0976081198eeb03bae",
+   "text": "1. 성인 : 프리미돈으로서 치료초기 3일간 1일 250㎎을 취침전에 경구투여한다. 증상에 따라 발작의 정도를 고려하여 3일 간격으로 250㎎씩 증량하고 1일 1.5g까지 점차로 증량할 수 있다. 유지량에 이르면 2-3회 분할투여한다. 필요시 1일 2g까지 증량할 수 있으나 이를 초과하지 않는다. 2. 소아 : 이 약으로서 치료초 3-4일간 1일 125㎎을 취침 전에 투여한다. 3일 간격으로 125㎎씩 증량하고 유지량에 이르면 2-3회에 분할투여한다. 유지량은 6-15세의 경우 1일 0.75-1g, 3-5세 1일 0.5-0.75g, 2세 이하 1일 0.25-0.5g이다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000160/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -41,5 +41,16 @@
    "first_observed_at": "2026-08-27T13:40:59Z",
    "last_observed_at": "2026-08-27T13:40:59Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904777-03c333c3",
+   "content_sha256": "03c333c30c36cbea57849d2ef32f588bdd0df2c440ae11dd65f302ae040cf5cc",
+   "text": "성인 : 트리메부틴말레산염으로서 1회 100-200mg 1일 3회 식전에 경구투여한다(복용한다). 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904777/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "651900760",
  "atc_code": "N05AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500616",
- "history_fetched_at": "2026-12-06T22:27:48Z",
  "revisions": [
   {
    "revision_id": "198500616-522047f9",
    "content_sha256": "522047f9978b1d35ac54145a3a369befc6a25663c704ab60da3b48c947cc6990",
    "ee_text": "정신분열증, 기타의 정신병, 조증, 구역·구토, 딸꾹질, 인공동면, 정신병적 장애에서의 증상으로 나타나는 불안·긴장·흥분",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500616/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:03Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "522047f9978b1d35ac54145a3a369befc6a25663c704ab60da3b48c947cc6990",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198500616-1a12b9e9",
+   "content_sha256": "1a12b9e90c3e0178b3e678b39443c9c4011bc4c0fd4919140ffca0c298fa1b6b",
+   "text": "(경구 : 정제) 1. 성인 : 염산클로르프로마진으로서 1일 30㎎-100㎎, 정신과영역에서는 50-450㎎을 분할 경구투여한다(최대 1g까지 투여할 수 있다.). 2. 소아 : 1일 체중 ㎏당 0.5㎎을 3-4회 투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 염산클로르프로마진으로서 1회 10-50㎎을 천천히 근육 또는 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500616/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

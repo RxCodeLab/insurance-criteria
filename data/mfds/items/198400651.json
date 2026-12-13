@@ -12,22 +12,26 @@
  "edi_code": "671802221",
  "atc_code": "G02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400651",
- "history_fetched_at": "2026-12-06T21:17:51Z",
  "revisions": [
   {
    "revision_id": "198400651-d3b37f35",
    "content_sha256": "d3b37f3537ab321247f2e2d4b142f872d352cef8988cdf45924ed8ede02ba6f0",
    "ee_text": "(경구 : 정제) 다음의 경우 출혈의 방지 및 치료: 태반만출 후, 분만 후, 유산 후 출혈, 자궁퇴축부전 (주사제) 다음의 경우 출혈의 방지 및 치료: 태반만출 후, 분만 후, 제왕절개술 후, 유산 후 출혈, 자궁퇴축부전",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400651/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:57Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d3b37f3537ab321247f2e2d4b142f872d352cef8988cdf45924ed8ede02ba6f0",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "198400651-5b65bbc5",
+   "content_sha256": "5b65bbc5d3ddfa26f88776e5f0a978a64b16828696a2cc0da2e24909c3292175",
+   "text": "(경구 : 정제) 성인 : 보통 메틸에르고메트린말레산염으로서 1회 0.125-0.25mg을 1일 2-4회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 보통 메틸에르고메트린말레산염으로서 1회 0.1-0.2mg을 정맥주사 또는 1회 0.2mg을 피하 또는 근육주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400651/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

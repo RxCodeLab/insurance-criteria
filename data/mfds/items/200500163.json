@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DD18",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500163",
- "history_fetched_at": "2026-09-08T08:38:49Z",
  "revisions": [
   {
    "revision_id": "200500163-d4de77f8",
    "content_sha256": "d4de77f8cb6b153574ed07ba6d60f3b7f819d43e291e7c766d2194c799df9d0b",
    "ee_text": "○ 유효균종 연쇄구균(장내구균제외), 폐렴연쇄구균, 대장균, 클레브시엘라, 프로테우스(프로테우스 미라빌리스, 프로테우스 불가리스, 모르가네라 모르가니, 프로비덴시아 레트게리, 프로비덴시아 인콘스탄스), 인플루엔자균 ○ 적응증 - 인후두염(인두염, 후두염), 편도염(편도주위염, 편도주위농양), 중이염, 부비동염 - 급성기관지염, 폐렴 - 요로감염증(신우신염, 방광염) - 성홍열",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500163/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:49Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500163-c6f30056",
+   "content_sha256": "c6f30056921b47bd78f80bf31dd1d0ed40231618c1fcd8edc0c6dd23bfccfd9a",
+   "text": "소아 : 세프테람으로서 1일 체중 Kg당 9～18mg을 3회 분할하여 경구투여 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500163/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

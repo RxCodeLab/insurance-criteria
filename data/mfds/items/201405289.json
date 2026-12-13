@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405289",
- "history_fetched_at": "2026-09-08T08:47:58Z",
  "revisions": [
   {
    "revision_id": "201405289-cca9561a",
    "content_sha256": "cca9561aa965e103a4daeee750d1f5bb6f6dc66fab84237941d33d922bc18c1f",
    "ee_text": "약품의 용제, 시약, 시약의 조제에 사용",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405289/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:58Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405289-2730a000",
+   "content_sha256": "2730a00053c2b06c0ab27c12888cc04e1a9ac68fb5ab76a40c85cc8314086f85",
+   "text": "필요에 따라 적량 사용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405289/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:57Z",
+   "last_observed_at": "2026-12-13T05:25:57Z"
   }
  ]
 }

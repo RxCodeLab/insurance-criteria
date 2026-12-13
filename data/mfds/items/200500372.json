@@ -7,22 +7,31 @@
  "permit_date": "20050930",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040426]염화나트륨|[M217500]염화칼슘수화물|[M040438]염화칼륨|[M051111]염화마그네슘|[M212447]아세트산 무수물",
+ "main_item_ingr": "[M212447]아세트산 무수물|[M051111]염화마그네슘|[M040438]염화칼륨|[M217500]염화칼슘수화물|[M040426]염화나트륨",
  "main_item_ingr_eng": "Calcium Chloride Hydrate/Glacial Acetic Acid/Magnesium Chloride/Potassium Chloride/Sodium Chloride",
  "edi_code": "645102520",
  "atc_code": "B05Z",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500372",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200500372-3f8c7ff4",
    "content_sha256": "3f8c7ff4c973ac966d056431de032692c71389cc12e5586a4321b9c8c52bbb48",
    "ee_text": "급ㆍ만성신부전, 급성 약물중독환자에 사용되는 인공신장투석의 관류액",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500372/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500372-578b6f6c",
+   "content_sha256": "578b6f6cd26543c9ec17065322562e8debb7d486154177f303ca65ba0ae9137b",
+   "text": "1. (이 액 1 : 프레졸(B) 1.225 : 정제수 32.775)의 희석조제 비율로 탄산수소형 투석액의 공급장치를 이용하여 혈액투석을 하는 경우의 관류액으로 사용한다. 1회 5L를 사용한다. 인공신장 혈액투석 공급장치에서 이 약과 정제수와 프레졸(B)액을 정해진 희석조제 비율에 따라 혼합하여 탄산수소염 형태의 투석액으로 조제하여 평균 소요시간 4~6시간에 걸쳐 투석한다. 2. 투석시간, 빈도, 관류량 등에 대해서는 환자의 상태 및 인공신장기의 기종에 따르도록 한다. Na+ K+ Ca2+ Mg2+ Cl- Ac- HCO3- 140 2.0 3.0 1.0 111.0 4.0 31.0 * 희석후 액의 전해질 농도 (단위: mEq/L)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500372/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

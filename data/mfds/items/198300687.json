@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300687",
- "history_fetched_at": "2026-12-06T21:13:14Z",
  "revisions": [
   {
    "revision_id": "198300687-f650350a",
    "content_sha256": "f650350aed548cdc0070815bd61187be23d34c4358220e1548df031d82df597f",
    "ee_text": "풍질, 중풍, 역절풍(류마티스관절염 등)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300687/EE",
    "first_observed_at": "2026-08-28T13:23:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:39Z"
   }
  ],
- "history_revision": [
-  "f650350aed548cdc0070815bd61187be23d34c4358220e1548df031d82df597f",
-  "7"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198300687-80fb38ae",
+   "content_sha256": "80fb38ae5ad8757a1af96c203a3da855635bd33d2eb41960e64b244aef85c3f1",
+   "text": "(과립제) 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다. (환제) 보통 성인 1회 20환을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300687/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

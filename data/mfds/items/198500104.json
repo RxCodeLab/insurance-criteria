@@ -12,22 +12,26 @@
  "edi_code": "644500341",
  "atc_code": "D07AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500104",
- "history_fetched_at": "2026-12-06T22:25:42Z",
  "revisions": [
   {
    "revision_id": "198500104-c9727112",
    "content_sha256": "c9727112a0cb7a674029e1659b442c41df5a8515f54afe8ea8f116eefd104325",
    "ee_text": "습진ㆍ피부염군(진행성 지장각피증, 여성안면흑피증, 만성단순태선, 방사선피부염, 광피부염을 포함), 건선, 손ㆍ발바닥농포증, 양진군(구진두드러기를 포함), 벌레물린데, 편평홍색태선, 만성원판상홍반성루푸스",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500104/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:00Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c9727112a0cb7a674029e1659b442c41df5a8515f54afe8ea8f116eefd104325",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198500104-efac3032",
+   "content_sha256": "efac3032376260f7d0930fb8733fb45d62793b1af52fc63cc5e52e4ab9ca54cc",
+   "text": "1일 1-3회 적당량을 환부에 바르고 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500104/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603723",
+ "item_name": "제이더블유은행엽건조엑스정240밀리그램",
+ "entp_name": "제이더블유중외제약(주)",
+ "permit_date": "20261207",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M273892]은행엽 건조엑스",
+ "main_item_ingr_eng": "Ginkgo Biloba Leaf Dried Extract",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603723",
+ "revisions": [
+  {
+   "revision_id": "202603723-9c7cff94",
+   "content_sha256": "9c7cff9486dce30d20ada1f75124983421a589c30515cc104fe10e7bfe83435f",
+   "ee_text": "집중력 저하, 기억력 감퇴, 현기증(동맥 경화 증상)과 같은 증상이 동반되는 정신 기능 저하",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603723/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603723-367322d2",
+   "content_sha256": "367322d2b022e10221ca075370fac552ffb194c44dfa2074ba61af797ed3a6cf",
+   "text": "성인 은행엽건조엑스로서 1회 240mg, 1일 1회 1정 복용한다. 식사와 관계없이 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603723/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

@@ -12,22 +12,26 @@
  "edi_code": "657301550",
  "atc_code": "N07CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197700201",
- "history_fetched_at": "2026-12-06T14:48:05Z",
  "revisions": [
   {
    "revision_id": "197700201-0bc4a6c0",
    "content_sha256": "0bc4a6c0e349b32bef7e849c8c7dda4d273a6c432a2d568bf89aac759dc34b2b",
    "ee_text": "메니에르병에 의한 어지러움",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197700201/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:27Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0bc4a6c0e349b32bef7e849c8c7dda4d273a6c432a2d568bf89aac759dc34b2b",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "197700201-809f0f62",
+   "content_sha256": "809f0f62dbfd3b6f9af99d4f7320ef0c4051453fc38b45c16b68a52d878254b2",
+   "text": "ㆍ성인 : 베타히스틴메실산염으로서 1회 6-12㎎ 1일 3회 식후에 경구투여한다. ㆍ연령 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197700201/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AD15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908015",
- "history_fetched_at": "2026-09-08T08:57:05Z",
  "revisions": [
   {
    "revision_id": "201908015-86e3b795",
    "content_sha256": "86e3b7952b862a3e6fd5e676f3281d6638ba01245e8e582ccc85c29e475935c9",
    "ee_text": "소아의 변비 증상 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908015/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:05Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-11-20"
+   "last_observed_at": "2026-12-13T05:26:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908015-59ee2e86",
+   "content_sha256": "59ee2e86a15fa364fff48595353135a6d51562e78f8aa957576363cd0dc9426a",
+   "text": "6개월에서 만 8세의 소아 : 폴리에틸렌글리콜4000으로서 나이에 따라 다음과 같이 복용한다. (일일 복용량은 임상 반응에 따라 적절히 조정가능하다.) 연령 일일 복용량 6개월 ~ 만1세 1포(4g) 만 1 ~ 4세 1 ~ 2포(4~8g) 만 4 ~８세 2 ~ 4포(8~16g) 이 약을 한 포당 50ml의 물에 녹여서 복용한다. 하루 1포를 복용할 경우 아침에 복용하며, 하루 1포보다 초과하여 복용할 경우 아침과 저녁에 나누어서 복용한다. 이 약의 효과는 복용 후 1~2일(24~48시간)내에 나타난다. 소아에게는 이 약을 3개월 이상 투여하지 않도록 하며, 치료에 의해 유도된 장운동의 회복은 생활습관 및 식이요법으로 유지되어야한다. 이 약의 투여 전에 기질적인 장애가 있는지를 확인해야 한다. 이 약의 투여로도 증상이 개선되지 않으면 다른 원인을 의심해야 한다. 만 2세 미만 소아에 대한 자료는 제한적이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908015/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:47Z",
+   "last_observed_at": "2026-12-13T05:26:47Z"
   }
  ]
 }

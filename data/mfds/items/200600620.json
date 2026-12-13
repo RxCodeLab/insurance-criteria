@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600620",
- "history_fetched_at": "2026-09-08T08:39:53Z",
  "revisions": [
   {
    "revision_id": "200600620-a81b8583",
    "content_sha256": "a81b858366935c1ffae2fc8c46c8fa2babc89a07bb70eeb08d8e29f016dc7b65",
    "ee_text": "다음 질환에 사용할 수 있다. 치주질환(치아주위조직질환) : 치아지지조직질환, 치은염(잇몸염), 치주(치아주위조직)증(유년형 치주(치아주위조직)염)",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600620/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:53Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600620-ffc0ee1f",
+   "content_sha256": "ffc0ee1fbf4ec23a3edd8ad0a2237195c2b2b2cb214ad5d18d62bb076fd7b351",
+   "text": "성인 - 초기량으로는 옥수수의 불검화정량추출물로서 1회 70mg, 1일 3회 식전에 경구투여한다(복용한다). - 유지량으로는 1회 35mg, 1일 3회 식전에 투여한다. - 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600620/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

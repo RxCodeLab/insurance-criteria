@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A07XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200902161",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200902161-1d914b41",
    "content_sha256": "1d914b4143613a0c9c4ae07070e163524f6fb085b4b522ee9b9d72fcc1fae60e",
    "ee_text": "설사, 체함, 묽은 변, 토사",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200902161/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2019-05-22",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:20Z",
    "last_observed_at": "2026-08-28T13:24:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200902161-01a4120b",
+   "content_sha256": "01a4120b4c096a196878df9fa9c081b8281eaa2b5e6efda45883a9cf779feb2f",
+   "text": "성인(만 15세 이상) 1회 1포(20환) 소아(만 11세 이상- 만 15세 미만) 1회 13환 (만 8세 이상- 만 11세 미만) 1회 10환 1일 3회 복용하며 복용간격을 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200902161/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

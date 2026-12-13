@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:02:15Z",
    "last_observed_at": "2026-08-27T12:02:15Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907542-35174e28",
+   "content_sha256": "35174e28eb162949f036cf39afe7685e0cf5ca08bee8df1ab942e649d878bcb7",
+   "text": "권장용량은 1일 1회 이 약 20㎍을 대퇴부 또는 복부에 피하주사 한다. 환자들은 올바른 주사방법에 대하여 교육을 받아야 한다. 환자에게 펜의 정확한 사용을 지도하기 위한 사용자 안내서(user manual)도 있다. 이 약의 투약기간은 최대 24개월이다. 한 환자의 일생에서 이 약의 24개월 과정을 반복해서는 안 된다. 만일 음식섭취가 불충분한 경우에는, 환자들은 칼슘과 비타민D 보조제를 추가적으로 섭취하여야 한다. 이 약의 치료가 끝난 후에는, 환자들은 다른 골다공증 치료를 계속할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907542/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:46Z",
+   "last_observed_at": "2026-12-13T05:26:46Z"
+  }
  ]
 }

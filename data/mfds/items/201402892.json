@@ -7,22 +7,31 @@
  "permit_date": "20140630",
  "cancel_date": "20240630",
  "status": "유효기간만료",
- "main_item_ingr": "[M040789]황금|[M040638]택사|[M040545]차전자|[M040006]감초|[M040564]치자|[M040474]용담|[M040186]목통|[M040070]당귀|[M051105]연교|[M040135]마황|[M040073]대황|[M050752]생강|[M050036]육계|[M040537]지황",
+ "main_item_ingr": "[M040474]용담|[M040564]치자|[M040006]감초|[M040545]차전자|[M040638]택사|[M040789]황금|[M040186]목통|[M040070]당귀|[M051105]연교|[M040135]마황|[M040073]대황|[M050752]생강|[M050036]육계|[M040537]지황",
  "main_item_ingr_eng": "Akebia Stem/Alisma Rhizome/Angelica Gigas Root/Cinnamon Bark/Ephedra Herb/Forsythia Fruit/Gardenia Fruit/Gentian Root and Rhizome/Licorice/Plantago Seed/Raw Ginger/Rehmannia Root/Rhubarb/Scutellaria Root",
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402892",
- "history_fetched_at": "2026-09-08T08:47:13Z",
  "revisions": [
   {
    "revision_id": "201402892-4388d26b",
    "content_sha256": "4388d26b9f7468474333a7882bab98136bb9895b8b0187d99dd68f26f6b446b5",
    "ee_text": "방광염, 요도염, 신장(콩팥)병, 신증후군, 부종(부기)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402892/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:13Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402892-5bb51932",
+   "content_sha256": "5bb51932b7b7d055c13cd1e808257c6e45a0082bedc3af1a7605e0a9c49d5bc1",
+   "text": "성인 1회 3~6정 만 8세~15세 1회 2~3정 1일 2회, 아침 저녁으로 공복(빈 속)시에 복용해 주십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402892/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

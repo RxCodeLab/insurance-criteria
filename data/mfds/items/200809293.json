@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200809293",
- "history_fetched_at": "2026-09-08T08:42:48Z",
  "revisions": [
   {
    "revision_id": "200809293-550a8a06",
    "content_sha256": "550a8a065c7d83e6879836c31e5ad4e88bb019bac2e7b6903d55907d28c91f63",
    "ee_text": "유효균종 - 포도구균 적응증 - 농피증(고름피부증)(농가진(고름딱지증), 모낭염, 종기), 화상ㆍ외상(상처)ㆍ봉합창ㆍ식피창(피부 이식 후 생긴 상처)에 의한 2차 감염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200809293/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:48Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200809293-b1ee62e3",
+   "content_sha256": "b1ee62e344fb3bdbee818d2127971d8a90fe805643adb2500d3fc95e7916ea19",
+   "text": "환부(질환 부위)를 깨끗이 하고 종이를 떼어낸 후 1일 1매 환부(질환 부위)에 직접 부착시킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200809293/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

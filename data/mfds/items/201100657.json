@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201100657",
- "history_fetched_at": "2026-08-28T13:24:24Z",
  "revisions": [
   {
    "revision_id": "201100657-ab9deca0",
    "content_sha256": "ab9deca0ce000f6a04ec22c9a620b8409a2acbbc36135e5abcae2924a48aeb5f",
    "ee_text": "간기능장애에 의한 소화불량의 보조 치료",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100657/EE",
    "first_observed_at": "2026-08-28T13:24:24Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:41Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201100657-649f18c6",
+   "content_sha256": "649f18c6f36475605a10c8cfc2f04f7722d4f7a343cf817f1b27cdea24a28831",
+   "text": "○ 성인 : L-아르기닌염산염으로서 1일 3-6g(15-30mL)을 물 한 컵과 함께 식전에 복용한다. ○ 소아 : L-아르기닌염산염으로서 1일 2-3g(10-15mL)을 물 한 컵과 함께 식전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100657/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

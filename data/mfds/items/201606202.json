@@ -7,7 +7,7 @@
  "permit_date": "20161020",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M095435]타다라필|[M243979]탐스로신염산염",
+ "main_item_ingr": "[M243979]탐스로신염산염|[M095435]타다라필",
  "main_item_ingr_eng": "Tadalafil/Tamsulosin Hydrochloride",
  "edi_code": "",
  "atc_code": "G04CA54",
@@ -20,8 +20,19 @@
    "ee_text": "양성 전립선 비대증과 발기부전 치료를 위해 탐스로신염산염과 타다라필의 병용투여를 대체하는 경우에 사용한다.",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606202/EE",
    "first_observed_at": "2026-08-27T13:23:11Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
+   "last_observed_at": "2026-12-13T05:26:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606202-b593246e",
+   "content_sha256": "b593246ea0201343c9334834f072a1d5265fbd68d1a0a146b4f8b50bf413821e",
+   "text": "탐스로신염산염 0.4mg과 타다라필 5mg을 병용으로 복용하는 성인 남성 환자에서 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환하여, 식후에 1일 1회 투여 한다. 성행위 시간과 무관하게, 매일 거의 같은 시간에 경구 투여 한다. 이 약 투여의 적합성은 주기적으로 재평가되어야 한다. 이 약을 통째로 삼켜야 하며 부수거나 씹으면 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606202/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:14Z",
+   "last_observed_at": "2026-12-13T05:26:14Z"
   }
  ]
 }

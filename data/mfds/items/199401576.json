@@ -12,17 +12,26 @@
  "edi_code": "644702220",
  "atc_code": "M02AA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199401576",
- "history_fetched_at": "2026-09-08T08:29:15Z",
  "revisions": [
   {
    "revision_id": "199401576-6cf333f8",
    "content_sha256": "6cf333f8f1a4a6c0246d6af6cb5e9641c19c646e578d72afdf5773fadf702b47",
    "ee_text": "퇴행성관절염(골관절염), 건초염(힘줄윤활막염), 근육통, 골관절통, 외상후 동통(통증) 및 골절 치유후의 동통(통증)",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401576/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:15Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199401576-e8827796",
+   "content_sha256": "e8827796c9ef2bce393e5a31c2dfcd944142c11ee8a1aae888a4403f26538470",
+   "text": "환부(질환부위)에 2일마다 1매씩 부착한다. 단, 목욕이나 샤워 후 또는 땀이 날 경우에는 1일 1매씩 부착할 수 있다. 환부(질환부위)를 깨끗이 하고 건조시킨다. 약면의 박리지를 떼어낸 후 피부에 견고하게 부착시키고 손바닥으로 잘 눌러 준다. 특히 패취 가장자리 부분이 잘 붙었는지 확인한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401576/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

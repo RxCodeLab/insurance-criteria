@@ -7,7 +7,7 @@
  "permit_date": "20020430",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223090]시트르산수화물|[M241790]베타인염산염|[M050571]베타인|[M103077]L-아르기닌",
+ "main_item_ingr": "[M103077]L-아르기닌|[M050571]베타인|[M241790]베타인염산염|[M223090]시트르산수화물",
  "main_item_ingr_eng": "Betaine/Betaine Hydrochloride/Citric Acid Hydrate/L-Arginine",
  "edi_code": "",
  "atc_code": "A05BA",
@@ -20,8 +20,19 @@
    "ee_text": "간질환의 보조 치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200614/EE",
    "first_observed_at": "2026-08-27T10:36:58Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200614-d02a46e9",
+   "content_sha256": "d02a46e93842c5d86638f1dc791b6819a3ad261aa0c4232f68a0a8f160845b78",
+   "text": "성인 : 1일 10-30mL를 식간(식사때와 식사때 사이)에 분할 복용한다. 이 약 10mL를 약 반 컵의 물에 희석(묽게 함)하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200614/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

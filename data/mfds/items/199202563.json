@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "H05BA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199202563",
- "history_fetched_at": "2026-12-11T08:32:53Z",
  "revisions": [
   {
    "revision_id": "199202563-92d773f3",
    "content_sha256": "92d773f3740e049651c76931f73062439dd4eb602329fab2630c50e40a7c6c9c",
    "ee_text": "(주사제)-40단위 : 고칼슘혈증, 파제트병 (주사제)-10단위 : 골다공증에서의 동통",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199202563/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:32Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "92d773f3740e049651c76931f73062439dd4eb602329fab2630c50e40a7c6c9c",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "199202563-183c142a",
+   "content_sha256": "183c142a3ff8d00396b280b585810f7377ea5a227f0905f864c97d850d6302b4",
+   "text": "(주사제)-40단위 1. 고칼슘혈증 : 엘카토닌으로서 보통 성인 1회 40엘카토닌 단위를 1일 2회 아침, 저녁에 근육주사한다. 2. 파제트병 : 이 약으로서 보통 성인 1회 40엘카토닌 단위를 1일 1회 근육주사함을 원칙으로 한다. (주사제)-10단위 엘카토닌으로서 보통 성인 1회 10엘카토닌 단위를 1주 2회 근육주사한다. 또한, 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199202563/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

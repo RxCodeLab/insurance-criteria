@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202468",
- "history_fetched_at": "2026-08-28T13:25:29Z",
  "revisions": [
   {
    "revision_id": "202202468-5c988f87",
    "content_sha256": "5c988f878a90ba2cd8594143f1c258e36afdc3787bbedc6931c7027eb76d1842",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202468/EE",
    "first_observed_at": "2026-08-28T13:25:29Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-06-13",
+   "last_observed_at": "2026-12-13T05:27:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202468-c6fe209d",
+   "content_sha256": "c6fe209db7a2dbc1fb42c5f92b5cc5916a8b4890adaac436ca1b335fea17eb77",
+   "text": "1일 3회 복용하되, 복용간격을 4시간 이상으로 한다. - 만 15세 이상 : 1회 1환",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202468/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:22Z",
+   "last_observed_at": "2026-12-13T05:27:22Z"
   }
  ]
 }

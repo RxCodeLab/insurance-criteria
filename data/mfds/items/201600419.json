@@ -12,17 +12,15 @@
  "edi_code": "621100230",
  "atc_code": "L04AX07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201600419",
- "history_fetched_at": "2026-09-06T21:45:31Z",
  "revisions": [
   {
    "revision_id": "201600419-53a781be",
    "content_sha256": "53a781be1078057c304cdff13cc8a2132c725e4eedbf4e5a9318d6c16c865ac4",
    "ee_text": "만 13세 이상의 소아 및 성인 환자에 대한 재발 이장성 다발성경화증의 치료",
-   "ee_doc_id": "34",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600419/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:31Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2023-05-25"
+   "last_observed_at": "2026-12-13T05:26:07Z"
   },
   {
    "revision_id": "201600419-9f1643ae",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-06T21:45:31Z",
    "last_observed_at": "2026-09-06T21:45:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201600419-a19df50a",
+   "content_sha256": "a19df50a52b76f7bfe9716388b49e1b06e1415c5653500efb1cc3d7b1fec8428",
+   "text": "다발성경화증 치료에 경험이 있는 의사 지도하에 치료를 시작해야 한다. 이 약의 치료 시작 전에 림프구수를 포함한 전혈구수를 확인해야 한다(‘1. 경고’항 참조). 초기용량으로 1일 2회, 1회 120mg을 7일간 투여하고, 이후 권장유지용량인 1일 2회, 1회 240mg으로 증량한다. 이 약은 음식물과 함께 복용하도록 하며, 이를 통하여 홍조 또는 위장관계 이상반응을 보이는 환자에서 내약성을 향상시킬 수 있다. 홍조와 위장관계 이상반응을 줄이기 위하여 일시적으로 1일 2회, 1회 120mg으로 용량을 감소시킬 수 있으나, 1개월 이내에 권장유지용량인 1일 2회, 1회 240mg으로 투여를 재개해야 한다. 캡슐 또는 그 내용물을 부수거나 녹이지 않으며, 빨거나 씹지 않고 한 번에 삼킨다. 복용을 잊은 경우, 두 배로 복용하지 않는다. 성인과 만 13세 이상 소아 환자에서 이 약의 용법용량은 동일하다. 만 10세에서 12세의 소아 환자에 관한 데이터는 제한적이며, 만 10세 미만의 소아 환자에서 이 약의 안전성 및 유효성은 아직 확립되지 않았다.(사용상의 주의사항 ‘4. 이상반응’ 및 ‘8. 소아에 대한 투여항’ 참조)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600419/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:07Z",
+   "last_observed_at": "2026-12-13T05:26:07Z"
   }
  ]
 }

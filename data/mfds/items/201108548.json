@@ -12,17 +12,26 @@
  "edi_code": "658602611",
  "atc_code": "S01GX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201108548",
- "history_fetched_at": "2026-09-08T08:44:54Z",
  "revisions": [
   {
    "revision_id": "201108548-50267db1",
    "content_sha256": "50267db165b8023ba9787ced7cdc75c23f27eff82e2d140b6058c957df155c21",
    "ee_text": "알레르기성 결막염으로 인한 증상 치료",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201108548/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:54Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201108548-be790ea4",
+   "content_sha256": "be790ea4929872fa48a137d0e6b9a931e6bad3844a794f6bfcaa11a97d0d7477",
+   "text": "1회 1방울 1일 2회(6~8시간 간격) 점안한다. 필요한 경우 최대 4개월 동안 치료할 수 있다. 점안 후 남은 액과 용기는 바로 버린다.(일회용에 한함)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201108548/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

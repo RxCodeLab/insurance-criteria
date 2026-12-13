@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07CA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201804243",
- "history_fetched_at": "2026-09-08T08:53:45Z",
  "revisions": [
   {
    "revision_id": "201804243-8c905966",
    "content_sha256": "8c905966e76c82671d662e979a2bea8ca7f9995d0a17eacb414590fb083fd27d",
    "ee_text": "생후 2개월 이상의 소아에서 디프테리아, 파상풍, 백일해, 폴리오(소아마비)의 예방 및 헤모필루스 인플루엔자 b형에 의한 침습성 질환의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804243/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:45Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-10-26"
+   "last_observed_at": "2026-12-13T05:26:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201804243-d1bfa2e3",
+   "content_sha256": "d1bfa2e304da8549f8b0f9fc4dd3a008e73e480c8d9fbc4bd6d57b9f46fa565d",
+   "text": "1. 투여 일정 및 용량 - 기초접종 : 1회 용량 0.5 mL를 생후 2, 4, 6개월에 3회 접종한다. 2. 투여 방법 - 프리필드시린지에 들어있는 현탁액 전량을 동결건조물이 들어있는 바이알에 가하여 용해한 후, 대퇴부 전외측에 근육주사한다. 절대로 정맥주사하여서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804243/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

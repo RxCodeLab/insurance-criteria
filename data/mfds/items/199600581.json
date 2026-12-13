@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600581",
- "history_fetched_at": "2026-12-04T21:06:33Z",
  "revisions": [
   {
    "revision_id": "199600581-84f48f38",
    "content_sha256": "84f48f38166cc853864eb790596a225c439cb2dec1da7c92365d38aba1de6ed7",
    "ee_text": "-다음 경우의 비타민 B2, B6, C, E의 보급: 육체피로, 임신, 수유기, 병중병후(병을 앓는 동안이나 회복 후)의 체력저하 시, 노년기 -다음 증상의 완화: 햇볕 피부병 등에 의한 색소침착(기미, 주근깨) -잇몸출혈, 비출혈(코피) 예방",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600581/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2019-12-02",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
   },
   {
@@ -34,8 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:47Z"
   }
  ],
- "history_revision": [
-  "84f48f38166cc853864eb790596a225c439cb2dec1da7c92365d38aba1de6ed7",
-  "16"
+ "usage_revisions": [
+  {
+   "revision_id": "199600581-cea3272f",
+   "content_sha256": "cea3272f27f3728fe4e0f96c43d96fde0b915d4c8fb190ad1e9a3ec595099df7",
+   "text": "만 8세 이상의 어린이 및 성인 : 1회 1정, 1일 2회 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600581/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

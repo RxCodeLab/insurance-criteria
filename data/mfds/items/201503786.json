@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03AE10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201503786",
- "history_fetched_at": "2026-09-08T08:49:12Z",
  "revisions": [
   {
    "revision_id": "201503786-4a80c7a8",
    "content_sha256": "4a80c7a87282f21cc035b399dd21b9d097785020ba7cd89ff9d123472d9a6c7a",
    "ee_text": "1. 철 결핍성 빈혈 2. 철분 결핍의 예방 및 치료 : 임산부, 미숙아, 쌍둥이, 철 결핍모 신생아",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503786/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:12Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201503786-51da0485",
+   "content_sha256": "51da0485abd1a44db8778313725706cd99478fce6d28798deee4bc874fba113c",
+   "text": "본 제품 10mL를 물(감미가 있거나 없는) 또는 기타 비알코올성 음료에 희석하여 복용한다. 치료적 복용 : - 성인 : 1일 철로서 100~200mg - 1개월 이상의 유아 및 어린이 : 1일 Kg당 철로서 5~10mg 예방적 복용 : - 임산부 : 임신 중기 (임신 4개월차 부터) 1일 철로서 50mg 식전 복용이 좋으나, 복용시간과 복용량은 소화기관의 능력(상태)에 따라 조절하여 복용한다. 복용기간 : - 빈혈을 치료하고, 성인 여성의 경우 600mg, 성인 남성의 경우 1,200mg의 철을 저장할 수 있게 될 때까지 충분한 기간 동안 복용한다. - 철 결핍성 빈혈 : 저장량 소실에 따라 3~6개월 복용하고, 빈혈이 호전되지 않으면, 복용기간을 연장한다. - 효과를 위해서는 최소 3개월은 복용해야 한다 : 빈혈(Hb, VGM) 치료와 철분 저장량(혈청철분 트랜스페린 포화도) 회복 기준으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503786/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:02Z",
+   "last_observed_at": "2026-12-13T05:26:02Z"
   }
  ]
 }

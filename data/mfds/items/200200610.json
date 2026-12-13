@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05BB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200610",
- "history_fetched_at": "2026-09-08T08:36:04Z",
  "revisions": [
   {
    "revision_id": "200200610-26c2eb7c",
    "content_sha256": "26c2eb7c391350b9d47ffa6c9e113595951a9025cf188eed348192bd836235b1",
    "ee_text": "내치핵",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200610/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:04Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200610-33fbebd9",
+   "content_sha256": "33fbebd9405c0698da8c16b224f3dbd8cab3ee4dadabe626871e8e00c9879a6d",
+   "text": "통산 성인 1회 5밀리리터를 점막하에 주사한다. 1부위당 1회 주사량은 1~3밀리리터 한다. 증상에 따라 적의 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200610/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

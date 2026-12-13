@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603752",
+ "item_name": "아이포에이연질캡슐",
+ "entp_name": "(주)서흥",
+ "permit_date": "20261209",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M061119]인삼30%에탄올건조엑스|[M243785]산화아연|[M040133]리보플라빈|[M117064]베타-카로틴 현탁액30%|[M223262]티아민질산염|[M113747]레티놀팔미테이트 유|[M256191]콘드로이틴설페이트나트륨|[M040003]간유",
+ "main_item_ingr_eng": "Beta-Carotene Suspension 30%/Cod Liver Oil/Retinol Palmitate Oil/Riboflavin/Sodium Chondroitin Sulfate/Thiamine Nitrate/White Ginseng 30% Ethanol Dried Extract/Zinc Oxide",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603752",
+ "revisions": [
+  {
+   "revision_id": "202603752-febd7afa",
+   "content_sha256": "febd7afa4f099e636ac60d81124f649951353f4416e1b4840f73721486deafab",
+   "ee_text": "○ 다음경우의 비타민 A, B1, B2의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ눈의 건조감의 완화 ㆍ야맹증(밤에 잘 못보는 증상) ○ 아연의 보급",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603752/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603752-efef40cf",
+   "content_sha256": "efef40cff4969eb056a2701f1058c647f2e670da3cc3ee8b428a304fafb0e98c",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603752/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

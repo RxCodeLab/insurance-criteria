@@ -12,16 +12,14 @@
  "edi_code": "668903190",
  "atc_code": "A10BH52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201706396",
- "history_fetched_at": "2026-08-28T13:24:57Z",
  "revisions": [
   {
    "revision_id": "201706396-9bf2f895",
    "content_sha256": "9bf2f895e415ff24fda402accd5fb085c15e9e786519a62dd7b0170a5a664d7c",
    "ee_text": "이 약은 두 약물(제미글립틴타르타르산염1.5수화물과 로수바스타틴칼슘)을 동시에 투여하여야 하는 환자에만 병용대체요법으로 사용한다.",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706396/EE",
    "first_observed_at": "2026-08-28T13:24:57Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2023-02-14",
+   "last_observed_at": "2026-12-13T05:26:19Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:57Z",
    "last_observed_at": "2026-08-28T13:24:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201706396-b071be5a",
+   "content_sha256": "b071be5abea0b6d451775c39ed8d8fc90c70defb8190d3b5c9dfae12d52c01b6",
+   "text": "이 약은 성인에 한하여 투여하며, 제미글립틴과 로수바스타틴을 병용으로 복용하고 있는 환자에 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환하여 1일 1회 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706396/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:19Z",
+   "last_observed_at": "2026-12-13T05:26:19Z"
   }
  ]
 }

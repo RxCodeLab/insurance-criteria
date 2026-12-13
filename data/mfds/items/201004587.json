@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004587",
- "history_fetched_at": "2026-08-28T13:24:23Z",
  "revisions": [
   {
    "revision_id": "201004587-b26e90f3",
    "content_sha256": "b26e90f386882c2c25cd4dafd12b71f8833261ba574475b966cf2df96d1da6d6",
    "ee_text": "1. 다음 경우의 비타민 D, C의 보급 - 육체피로 - 임신･수유기 - 병중･병후(병을 앓는 동안이나 회복 후)의 체력저하 시 - 발육기 - 노년기 2. 뼈, 이의 발육불량 3. 구루병의 예방",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004587/EE",
    "first_observed_at": "2026-08-28T13:24:23Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2021-06-08",
+   "last_observed_at": "2026-12-13T05:25:39Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:23Z",
    "last_observed_at": "2026-08-28T13:24:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004587-e02310ee",
+   "content_sha256": "e02310ee726d723e63b310e34ec6b7f7ff01472f2f6d44bcc7312206dc8217f9",
+   "text": "만 8세 이상의 어린이 및 성인 : 1회 1정, 1일 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004587/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

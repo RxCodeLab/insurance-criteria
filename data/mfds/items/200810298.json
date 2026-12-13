@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AX20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810298",
- "history_fetched_at": "2026-09-08T08:42:52Z",
  "revisions": [
   {
    "revision_id": "200810298-f59e5da3",
    "content_sha256": "f59e5da308a2acbce5faf341b73d006ec40601e86b129e020df305fd20ac1f01",
    "ee_text": "1. 다음 질환 및 증상의 치료 1) 뇌혈관장애로 인한 다음의 증상 정서장애, 기억력장애, 야간수면장애, 현훈, 이명, 두통 2) 말초혈관장애로 인한 다음의 증상 지각이상, 경련, 수족냉증, 간헐성 파행증, 휴식시 동통",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810298/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:52Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810298-0de23439",
+   "content_sha256": "0de234397f8b4770cd49af5e9b230e39356404fcfc55e85af994389f072132e8",
+   "text": "통상 성인 1일 2～3캡슐 (부플로메딜인산피리독살로서 400～600mg)을 분할 경구투여한다. 단, 연령ㆍ증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810298/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

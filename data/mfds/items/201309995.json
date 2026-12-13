@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T11:04:06Z",
    "last_observed_at": "2026-08-27T11:04:06Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201309995-6cc32ce3",
+   "content_sha256": "6cc32ce3762e3589e8f1b274d13bd733ce89c5d98cc08be57028cd4b730129cb",
+   "text": "0.1%, 0.3% : 1회 1방울 1일 5～6회 점안한다. 증상에 따라 적절히 증감한다. 보통 0.1% 제제를 투여하고 중증 질환 등에서 효과가 불충분한 경우에는 0.3%제제를 투여한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309995/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:50Z",
+   "last_observed_at": "2026-12-13T05:25:50Z"
+  }
  ]
 }

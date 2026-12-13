@@ -10,9 +10,14 @@
  "main_item_ingr": "[M246643]에코나졸질산염|[M040662]트리암시놀론아세토니드",
  "main_item_ingr_eng": "Econazole Nitrate/Triamcinolone Acetonide",
  "edi_code": "648601334",
- "atc_code": "D01A",
+ "atc_code": "D01AC20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000484",
  "history_fetched_at": "2026-12-06T18:00:37Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f9e4f894233c09966926d8b0e9ed6bff7c00871188e310bbab59aed16adacd0b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000484/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198000484-f9e4f894",
@@ -20,15 +25,21 @@
    "ee_text": "- 염증상 피부사상균증 : 무좀, 완선, 두부백선 - 어루러기, 피부칸디다증 - 알레르기성 또는 염증성 피부질환",
    "ee_doc_id": "16",
    "first_observed_at": "2026-08-27T12:07:18Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000484/EE",
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f9e4f894233c09966926d8b0e9ed6bff7c00871188e310bbab59aed16adacd0b",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000484/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198000484-ae55a7f4",
+   "content_sha256": "ae55a7f4d586b6cc2966415178b1d84c07c4e4b0e8d7465fd94d3d7e4161635d",
+   "text": "1일 1～2회 적당량을 환부에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000484/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

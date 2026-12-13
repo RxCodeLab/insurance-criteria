@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201002132",
- "history_fetched_at": "2026-09-08T08:43:52Z",
  "revisions": [
   {
    "revision_id": "201002132-68b52eb6",
    "content_sha256": "68b52eb698fa8b1e2a183fe9b12866aa69dbdf403c2077bc8b9e4d46b143f33d",
    "ee_text": "다음 통증의 완화 : 근육통, 관절통, 어깨결림, 신경통, 류마티스통증, 요통",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002132/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:52Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201002132-fde6177a",
+   "content_sha256": "fde6177a7b5fa2c9ebac3cbc7cf5fee4362977f79a762902c905ee447a11c721",
+   "text": "1일 1～2회 환부에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002132/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

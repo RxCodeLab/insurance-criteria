@@ -12,17 +12,26 @@
  "edi_code": "643604861",
  "atc_code": "B02BD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403372",
- "history_fetched_at": "2026-09-06T21:44:23Z",
  "revisions": [
   {
    "revision_id": "200403372-e53be1ef",
    "content_sha256": "e53be1ef21d5a44745b8bedc982c6c952bdf77996d0d2fd2f0f51f98ce574d47",
    "ee_text": "혈액응고 제Ⅷ인자 결핍환자에 대해 혈장중의 혈액응고 제Ⅷ인자를 보충하여 출혈을 억제",
-   "ee_doc_id": "23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403372/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:23Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403372-9fd2249b",
+   "content_sha256": "9fd2249b5bc0d41e4797e744c15c75533db0be4f4740af00064bb6801b0f552f",
+   "text": "(250단위) 보통 1회에 250~2,000단위를 첨부된 용제(주사용수) 10mL로 용해하여 1분당 5mL의 주사속도로 천천히 정맥 또는 점적 정맥주사 한다. 체중, 연령, 증상에 따라 적절히 증감한다. (500단위) 보통 1회에 250~2,000단위를 첨부된 용제(주사용수) 20mL로 용해하여 1분당 5mL의 주사속도로 천천히 정맥 또는 점적 정맥주사 한다. 체중, 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403372/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

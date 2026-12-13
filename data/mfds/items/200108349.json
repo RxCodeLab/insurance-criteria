@@ -12,17 +12,26 @@
  "edi_code": "642001381",
  "atc_code": "S01ED",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108349",
- "history_fetched_at": "2026-09-08T08:35:43Z",
  "revisions": [
   {
    "revision_id": "200108349-598622ab",
    "content_sha256": "598622abd18d56fff8b3c263c53c6ad15aa901dd4c7f5623d6bef5fcad38118b",
    "ee_text": "녹내장, 고안압증",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108349/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:43Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200108349-12d2cff6",
+   "content_sha256": "12d2cff615d0f2315de709e8a8768f035bb18e8511f2224b725e4e7079964dcb",
+   "text": "통상, 성인 1일 2회, 1회 1적씩 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108349/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

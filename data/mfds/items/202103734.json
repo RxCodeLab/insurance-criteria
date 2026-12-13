@@ -7,7 +7,7 @@
  "permit_date": "20210507",
  "cancel_date": "20260507",
  "status": "유효기간만료",
- "main_item_ingr": "[M223279]페닐레프린염산염|[M204422]dl-메틸에페드린염산염|[M050058]구아이페네신|[M223211]클로르페니라민말레산염|[M223183]카페인무수물|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M223183]카페인무수물|[M223211]클로르페니라민말레산염|[M050058]구아이페네신|[M204422]dl-메틸에페드린염산염|[M223279]페닐레프린염산염",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine/Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Guaifenesin/Phenylephrine Hydrochloride",
  "edi_code": "",
  "atc_code": "R05X",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103734/EE",
    "first_observed_at": "2026-08-27T13:03:31Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
+   "last_observed_at": "2026-12-13T05:27:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103734-3fc3d961",
+   "content_sha256": "3fc3d9618b6599ffb800b72edf298f2481ffee655cf7e55d4b972e7ae10942ff",
+   "text": "성인 1회 20mL를 1일 3회 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103734/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200102669",
- "history_fetched_at": "2026-08-28T13:23:58Z",
  "revisions": [
   {
    "revision_id": "200102669-a9e6f7dd",
    "content_sha256": "a9e6f7ddea0d348ba543148690afd455c6f69ea46925b3be1484c2068a28903e",
    "ee_text": "위통, 속쓰림, 소화불량, 구역",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102669/EE",
    "first_observed_at": "2026-08-28T13:23:58Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102669-a1f56343",
+   "content_sha256": "a1f5634320a988171d2e785c287133244efda8eaa1c06f4912b832941b5fb4f3",
+   "text": "성인(15세이상 80세미만) 1회 2정복용 복용후 4시간이상 경과 후 증상의 개선이 없으면 2정을 다시 복용한다. 2회째 복용후 4시간 이상 경과 후에도 증상의 개선이 없으면 2정을 다시 복용한다 1일 3회(6정) 이상을 복용하지 않는다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102669/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

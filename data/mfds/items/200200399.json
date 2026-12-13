@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200399",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200200399-b006db8e",
    "content_sha256": "b006db8e1181d4edf8f2261ad01e7efa6202fb3e050c96f66367c2ac3aa5d02d",
    "ee_text": "방광카타르, 요도염, 신장(콩팥)병, 신증(콩팥증)후군, 부종(부기)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200399/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2020-04-09",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-08-28T13:24:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200399-b01b9167",
+   "content_sha256": "b01b91677e3c4b607766181db0137db6d92777a03f865ce64f96073ae996ef12",
+   "text": "보통 성인 1회 3~6정, 7~14세 2~3정을 1일 2회(아침, 저녁)복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200399/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

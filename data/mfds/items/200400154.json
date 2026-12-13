@@ -12,17 +12,26 @@
  "edi_code": "658601461",
  "atc_code": "A03AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400154",
- "history_fetched_at": "2026-09-08T08:37:29Z",
  "revisions": [
   {
    "revision_id": "200400154-ed3fb639",
    "content_sha256": "ed3fb6391c4bf2ae02286806becc118d7be4c1bbfa6239e11acc766d728dcbf2",
    "ee_text": "(경구 : 정제) 1. 다음 질환에서의 내장평활근의 경련 : 위염, 담석증 2. 말초순환장애, 급성 동맥색전 (주사제) 1. 다음 질환에서의 내장평활근의 경련 : 위염, 담석증 2. 말초순환장애, 급성 동맥색전, 급성 폐색전",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400154/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:29Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400154-3bea8d2d",
+   "content_sha256": "3bea8d2dba00a660ed028e01099018b384e0e04c5bdffd710e1ac230d060a783",
+   "text": "(경구 : 정제) 성인 : 파파베린염산염으로서 1일 200㎎을 1일 3-4회 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 파파베린염산염으로서 1회 30-50㎎, 1일 100-200㎎을 피하주사한다. 급성 동맥색전에는 1회 50㎎을 동맥내 주사, 급성 폐색전에는 1회 50㎎을 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400154/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

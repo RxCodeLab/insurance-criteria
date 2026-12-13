@@ -7,22 +7,31 @@
  "permit_date": "20090831",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M244697]불활화 폴리오바이러스 제3형(바이러스주: Saukett주)|[M244695]불활화 폴리오바이러스 제2형(바이러스주: MEF-1주)|[M253648]불활화폴리오바이러스 제1형 (바이러스주명: Mahoney주)|[M247159]필라멘트 헤마글루티닌(균주명:1591주)|[M247158]백일해톡소이드(균주명:1591주)|[M247157]파상풍톡소이드(균주명:1472-C주)|[M247156]디프테리아 톡소이드(균주명:1514-N-3S주)",
+ "main_item_ingr": "[M247156]디프테리아 톡소이드(균주명:1514-N-3S주)|[M247157]파상풍톡소이드(균주명:1472-C주)|[M247158]백일해톡소이드(균주명:1591주)|[M247159]필라멘트 헤마글루티닌(균주명:1591주)|[M253648]불활화폴리오바이러스 제1형 (바이러스주명: Mahoney주)|[M244695]불활화 폴리오바이러스 제2형(바이러스주: MEF-1주)|[M244697]불활화 폴리오바이러스 제3형(바이러스주: Saukett주)",
  "main_item_ingr_eng": "B. Pertussis Toxoid (Strain: 1591)/Diphtheria Toxoid (Strain: 1514-N-3S)/Filament Hemagglutinin (Strain: 1591)/Inactivated Polio Virus Type I (Stain: Mahoney)/Inactivated Polio Virus Type II (Stain: MEF-1)/Inactivated Polio Virus Type III (Stain: Saukett)/Tetanus Toxoid (Strain: 1472-C)",
  "edi_code": "",
  "atc_code": "J07CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906600",
- "history_fetched_at": "2026-09-08T08:43:30Z",
  "revisions": [
   {
    "revision_id": "200906600-1fff7129",
    "content_sha256": "1fff7129dccc9fe039bbd84059ad409903ea245a0b36bd2b331a37d4ad71d3d6",
    "ee_text": "디프테리아, 파상풍, 백일해 및 폴리오(소아마비) 예방",
-   "ee_doc_id": "41",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906600/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:30Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906600-c7bb319b",
+   "content_sha256": "c7bb319b2b8c826f019e6fd0b6606c767057e922051ea54a7cdf60d8fe114397",
+   "text": "1. 기초접종 : 1회 용량 0.5mL씩 생후 2, 4, 6 개월에 3회 접종한다. 2. 추가접종 : 4∼6세에 1회 0.5mL을 접종한다 . 이 약은 근육주사하며, 절대로 정맥 주사하여서는 안된다. 2세 미만의 경우 대퇴부의 전외부에 주사하고, 5세 이상의 경우 삼각근에 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906600/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

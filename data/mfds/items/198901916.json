@@ -13,6 +13,11 @@
  "atc_code": "R05CB07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198901916",
  "history_fetched_at": "2026-12-08T23:46:14Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7778b9a880fd5f419e5e86a92d1a27d02c4af05884ec77d8980f997f2d59f4cc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901916/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198901916-7778b9a8",
@@ -33,9 +38,15 @@
    "last_observed_at": "2026-08-28T13:23:42Z"
   }
  ],
- "history_revision": [
-  "7778b9a880fd5f419e5e86a92d1a27d02c4af05884ec77d8980f997f2d59f4cc",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901916/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198901916-fa024fbf",
+   "content_sha256": "fa024fbf08de5706ab66054799af78066ff6e713a0732891ec8c1c298364afc5",
+   "text": "성인 : 소브레롤로서 1회 200 mg 1일 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901916/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

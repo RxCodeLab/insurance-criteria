@@ -7,22 +7,31 @@
  "permit_date": "20190315",
  "cancel_date": "20240315",
  "status": "유효기간만료",
- "main_item_ingr": "[M050058]구아이페네신|[M089573]마황엑스산|[M084832]길경엑스산|[M089575]행인엑스산|[M089617]육계엑스산|[M089623]자소엽엑스산",
+ "main_item_ingr": "[M089623]자소엽엑스산|[M089617]육계엑스산|[M089575]행인엑스산|[M084832]길경엑스산|[M089573]마황엑스산|[M050058]구아이페네신",
  "main_item_ingr_eng": "Apricot Kernel Extract Powder/Cinnamon Bark Extract Powder/Ephedra Herb Extract Powder/Guaifenesin/Perilla Leaf Extract Powder/Platycodon Root Extract Powder",
  "edi_code": "",
  "atc_code": "R05FB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901586",
- "history_fetched_at": "2026-08-28T13:25:05Z",
  "revisions": [
   {
    "revision_id": "201901586-78dd308e",
    "content_sha256": "78dd308e0cabff9495a553cd7e6646318532bf70f886bda2821e2f6252f7b915",
    "ee_text": "기침, 가래, 천식",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901586/EE",
    "first_observed_at": "2026-08-28T13:25:05Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-03-15",
+   "last_observed_at": "2026-12-13T05:26:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201901586-e522b1b1",
+   "content_sha256": "e522b1b12540b83acece6c7d438a66fd69d45e57bb28d5c9c56f1874a7837334",
+   "text": "다음 1회 용량을 1일 3회 식후 30분에 복용한다. 단, 1일 5~6회 복용할 경우에는 원칙적으로 약 4시간 간격을 두고 복용하는 것으로 한다. - 만 15세 이상 : 1회 1포(20ml) - 만 11세 이상 ~ 만 15세 미만 : 1회 2/3포(13.3ml) - 만 8세 이상 ~ 만 11세 미만 : 1회 1/2포(10ml) - 만 5세 이상 ~ 만 8세 미만 : 1회 1/3포(6.7ml) - 만 3세 이상 ~ 만 5세 미만 : 1회 1/4포(5ml) - 만 2세 이상 ~ 만 3세 미만 : 1회 1/5포(4ml) 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901586/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:32Z",
+   "last_observed_at": "2026-12-13T05:26:32Z"
   }
  ]
 }

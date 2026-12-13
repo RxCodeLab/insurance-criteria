@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:42:32Z",
    "last_observed_at": "2026-08-27T13:42:32Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200001939-86878568",
+   "content_sha256": "868785680f8166913d1c0159ac06394160ed7d508a4e27baecbd4e1b04e6e1fa",
+   "text": "성인 : 발프로산나트륨으로서 초회량으로 체중 ㎏당 5-10㎎을 경구투여하며 4-7일마다 5㎎씩 증량한다. 유지량으로 성인 1일 용량은 체중 ㎏당 20㎎, 소아 1일 용량은 체중 ㎏당 20-30㎎으로 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001939/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
  ]
 }

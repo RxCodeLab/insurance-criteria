@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500329",
- "history_fetched_at": "2026-08-28T13:23:46Z",
  "revisions": [
   {
    "revision_id": "199500329-6df893a8",
    "content_sha256": "6df893a868ab8482e6bbbea7e697ff8608299c362dd0b8d12aba19efa0c6ecdd",
    "ee_text": "칼슘결핍 및 기타 칼슘보급을 필요로 하는 경우 비타민 및 무기질의 보급.",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500329/EE",
    "first_observed_at": "2026-08-28T13:23:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500329-254bd8f3",
+   "content_sha256": "254bd8f3cbd4abc56c52564e429f6ecf33970c2bfec0c6f59e0a94aa3a48a2bf",
+   "text": "성인 및 12세 이상 어린이 1회 1정, 1일 3회 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500329/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

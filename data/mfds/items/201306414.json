@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201306414",
- "history_fetched_at": "2026-09-08T08:45:56Z",
  "revisions": [
   {
    "revision_id": "201306414-3e89cfd0",
    "content_sha256": "3e89cfd07dcf7b69fecde779385be8943b2b46b8f7b97a0583bc2445c2484708",
    "ee_text": "다년성 알레르기성 비염, 만성 두드러기, 피부질환에 수반된 소양증(습진.피부염, 피부소양증, 양진)",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306414/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:56Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201306414-fed57258",
+   "content_sha256": "fed57258691f154f8d0fce79efd0c6922c2d4ce14efa85c670e8a4053ed75d9b",
+   "text": "통상, 성인에게 1회 1정(베포타스틴으로서 7.11mg을 포함)을 1일 2회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306414/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

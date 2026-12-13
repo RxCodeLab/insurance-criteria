@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201506663",
- "history_fetched_at": "2026-08-28T13:24:45Z",
  "revisions": [
   {
    "revision_id": "201506663-e9a22d0e",
    "content_sha256": "e9a22d0e92e90c797dd78b6143655398af9118fc51e1475cd38282e7d57a58a4",
    "ee_text": "위산과다(위염, 위ㆍ십이지장궤양에 관련된 것도 포함), 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506663/EE",
    "first_observed_at": "2026-08-28T13:24:45Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:04Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201506663-a886a20a",
+   "content_sha256": "a886a20a278c6630560875c5ad8593ad1a6a08a38e20833b889dc3959a7009c8",
+   "text": "성인 1회 10 ∼ 20 mL을 1일 3회 식간 에 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506663/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:04Z",
+   "last_observed_at": "2026-12-13T05:26:04Z"
   }
  ]
 }

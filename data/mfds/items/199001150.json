@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "J01FF02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199001150",
- "history_fetched_at": "2026-12-10T03:23:35Z",
  "revisions": [
   {
    "revision_id": "199001150-2a322c38",
    "content_sha256": "2a322c3871ba6d3a683a21dbf0054291b27d82c17bbed3029c4b8af7ee48e679",
    "ee_text": "○ 유효균종 포도구균, 연쇄구균(장내구균 제외), 폐렴연쇄구균, 시겔라 ○ 적응증 - 종기, 연조직염, 생인손, 단독, 림프절염 - 기관지염, 농가진, 폐렴, 편도염, 인두염 - 골수염, 관절염, 유선염 - 세균성심내막염, 패혈증 - 성홍열 - 세균성이질 - 중이염, 부비동염",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001150/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:02Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "2a322c3871ba6d3a683a21dbf0054291b27d82c17bbed3029c4b8af7ee48e679",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "199001150-399da35a",
+   "content_sha256": "399da35ae7755c307f6fa4bc15c6a6ccdeb3e3d15d5ec565461eb60cfa97d056",
+   "text": "(캡슐제) ○ 성인 : 린코마이신으로서 중증감염에 1회 500mg(역가)을 8시간마다 경구투여하며, 심한 중증감염에는 1회 500mg(역가)을 6시간마다 투여한다. ○ 소아(1개월 이상) : 중증감염에 1일 체중 Kg당 30mg(역가)을 3～4회 분할 투여하며, 심한 중증감염에는 체중 Kg당 60mg(역가)을 3～4회 분할 투여한다. 베타-용혈성연쇄구균 감염증에는 치료 후에 속발될지도 모르는 류마티스성 열이나 사구체신염을 예방하기 위하여 최소한 10일 이상 계속 투여하는 것이 바람직하다. 연령, 증상에 따라 적절히 증감한다. (주사제) 1. 근육주사 ○ 성인 : 린코마이신으로서 중증감염에 1회 300mg(역가)을 1일 2회 근육주사하며 심한 중증감염에는 1회 600mg(역가)을 1일 2회 근육주사한다. ○ 소아(1개월 이상) : 중증감염에 1일 체중 Kg당 10mg(역가)을 1～2회 분할하여 근육주사한다. 2. 정맥주사 ○ 성인 : 중증감염에 1일 600～1000mg(역가)을 2～3회 분할 점적 정맥주사하며 심한 중증감염에는 증량하여 주사할 수 있다. ○ 소아(1개월 이상) : 중증감염에 1일 체중 Kg당 10～20 mg(역가)을 2～3회 분할 점적 정맥주사한다. 연령, 증상에 따라 적절히 증감한다. 3. 투여방법 이 약은 정맥 내에 투여하기 전에 반드시 희석되어야 한다. 희석용액으로는 생리식염주사액이나 5% 포도당 주사액이 사용된다. 희석 비율 및 주입속도는 아래와 같다. 용량(mg) 희석용량(mL) 주입시간(hr) 600 100 1 1000 100 1 2000 200 2 3000 300 3 4000 400 4",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001150/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

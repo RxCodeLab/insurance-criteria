@@ -7,27 +7,31 @@
  "permit_date": "19700128",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040060]염산노스카핀|[M040616]말레인산클로르페니라민|[M207450]디엘 염산메칠에페드린|[M050059]구아야콜설폰산칼륨",
+ "main_item_ingr": "[M050059]구아야콜설폰산칼륨|[M207450]디엘 염산메칠에페드린|[M040616]말레인산클로르페니라민|[M040060]염산노스카핀",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Noscapine Hydrochloride/Potassium Guaiacolsulfonate",
  "edi_code": "",
  "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197000073",
- "history_fetched_at": "2026-12-06T13:53:58Z",
  "revisions": [
   {
    "revision_id": "197000073-d3a30710",
    "content_sha256": "d3a30710a1adf8074bce775148ec64b35ca5555bb932ad97e8e7a51e9a59c216",
    "ee_text": "기침,천식,가래",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000073/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d3a30710a1adf8074bce775148ec64b35ca5555bb932ad97e8e7a51e9a59c216",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "197000073-a178a264",
+   "content_sha256": "a178a26452fa7a0da56f68f78ad25e7c359fb86b79be41096e5583eead829816",
+   "text": "성인 1회 10㎖ 1일 3-4회 식후 및 취침 시에 복용한다. 소아 1회 11세 이상 - 15세 미만 7㎖ 8세 이상 - 11세 미만 5㎖ 5세 이상 - 8세 미만 4㎖ 3세 이상 - 5세 미만 3㎖ 2세 이상 - 3세 미만 2㎖ 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000073/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

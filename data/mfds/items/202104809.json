@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05AA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202104809",
- "history_fetched_at": "2026-09-06T21:47:21Z",
  "revisions": [
   {
    "revision_id": "202104809-09f57f5f",
    "content_sha256": "09f57f5f32264c84ed33845dd2fe978748463d4dec82f280c304fa84f7f19db5",
    "ee_text": "치열ㆍ치핵의 아픔ㆍ가려움ㆍ부종(부기)ㆍ출혈의 일시적 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104809/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:21Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-06-23"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202104809-709d337d",
+   "content_sha256": "709d337d00a0694738fbaf0f15936e255f4fafc8245afe41a4ce738806a8925b",
+   "text": "○ 도포하는 경우 : 1일 3회의 범위 내에서 환부에 직접 바른다 ○ 주입하는 경우 : 성인 및 15세 이상 청소년 : 1회 2g, 1일 3회의 범위 내에서 직장내 삽입하여 주입한다. 7세 이상 15세 미만의 소아 및 청소년 : 1회 1g, 1일 3회의 범위 내에서 직장내 삽입하여 주입한다. 7세 미만의 소아 : 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104809/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

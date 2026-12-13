@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:32Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400281-1866406b",
+   "content_sha256": "1866406b0858a6bafd0a00cef53bfb7e1d315c5c3fe79808bd732cba09f05431",
+   "text": "보통 성인 1회 1포(병)(1회 용량)를 1일 3회, 식후 30분에 복용한다. 복용간격은 4시간으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400281/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
  ]
 }

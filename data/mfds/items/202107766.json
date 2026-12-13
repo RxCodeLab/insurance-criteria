@@ -5,24 +5,33 @@
  "item_name": "씨씨케이니트로푸라존연고",
  "entp_name": "시믹씨엠오코리아주식회사",
  "permit_date": "20211202",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261202",
+ "status": "유효기간만료",
  "main_item_ingr": "[M040066]니트로푸라존",
  "main_item_ingr_eng": "Nitrofurazone",
  "edi_code": "",
  "atc_code": "D08AF01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107766",
- "history_fetched_at": "2026-09-08T09:00:51Z",
  "revisions": [
   {
    "revision_id": "202107766-56878e21",
    "content_sha256": "56878e2168bcfe10a06cdc77a9c0443a0fd5f9673a1a7c82aae7128a8f8d882d",
    "ee_text": "화상 또는 외상에 의한 2차 세균감염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107766/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:51Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2021-12-02"
+   "last_observed_at": "2026-12-13T05:27:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107766-efac3032",
+   "content_sha256": "efac3032376260f7d0930fb8733fb45d62793b1af52fc63cc5e52e4ab9ca54cc",
+   "text": "1일 1-3회 적당량을 환부에 바르고 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107766/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

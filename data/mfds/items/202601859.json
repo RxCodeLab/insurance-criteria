@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601859",
- "history_fetched_at": "2026-09-08T09:05:23Z",
  "revisions": [
   {
    "revision_id": "202601859-c36523fd",
    "content_sha256": "c36523fde17ea91217a8173b9954bf8af77182cef0f94cb6eeb1908149a56c2b",
    "ee_text": "위궤양 치료, 미란성 위식도역류질환 치료, 미란성 위식도역류질환 치료후 유지요법, 비스테로이드성소염진통제(NSAIDs) 투여 시 위궤양 또는 십이지장궤양 재발 방지",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601859/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:23Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-06-30"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601859-1f54c158",
+   "content_sha256": "1f54c158fe0ba01a483408c541e23fc5f38355b51c2345ce540ba4301c64bca8",
+   "text": "● 위궤양 치료 성인에게 보노프라잔으로서 1회 20 mg을 1일 1회 경구투여한다. 통상 최대 8주까지 투여한다. ● 미란성 위식도역류질환의 치료 및 치료후 유지요법 치료: 성인에게 보노프라잔으로서 1회 20 mg을 1일 1회 경구투여한다. 통상 최대 4주까지 투여한다. 효과가 충분하지 않은 경우 8주까지 투여할 수 있다. 유지요법: 1회 10 mg을 1일 1회 경구투여하며, 효과가 충분하지 않은 경우 1회 20 mg을 1일 1회 경구투여할 수 있다. ● 비스테로이드성소염진통제(NSAIDs) 투여 시 위궤양 또는 십이지장궤양 재발 방지 성인에게 보노프라잔으로서 1회 10 mg을 1일 1회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601859/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201805241",
- "history_fetched_at": "2026-08-27T13:01:44Z",
  "revisions": [
   {
    "revision_id": "201805241-aaf8e34d",
    "content_sha256": "aaf8e34dc51fcc8cb9c0ead716699f4933810b8012785fdc95b5d6883149dc42",
    "ee_text": "해열 및 감기에 의한 동통(통증)과 두통, 치통, 근육통, 허리동통(통증), 생리통, 관절통의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805241/EE",
    "first_observed_at": "2026-08-27T13:01:44Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-12-24",
+   "last_observed_at": "2026-12-13T05:26:29Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201805241-623a732c",
+   "content_sha256": "623a732cc22cd3a24dde8054149bbf88cdf38f7a0f15e84bca438b2ead21db30",
+   "text": "12세 이상의 소아 및 성인 : 매 8시간마다 2정씩 복용. 24시간 동안 6정을 초과하지 말 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805241/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:29Z",
+   "last_observed_at": "2026-12-13T05:26:29Z"
   }
  ]
 }

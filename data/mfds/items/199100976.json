@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100976",
- "history_fetched_at": "2026-12-11T06:05:43Z",
  "revisions": [
   {
    "revision_id": "199100976-098ad18a",
    "content_sha256": "098ad18acce0f1075dcc1efb2c117df14f25cfee26b5b92cae429bcf847b74e6",
    "ee_text": "○ 유효균종 연쇄구균(A군 α, β-용혈성), 포도구균(페니실리나제 생성균 포함), 녹농균, 아에로박터 아에로게네스균, 대장균, 변형균, 폐렴간균 ○ 적응증 - 1차 피부감염증 : 전염성농가진, 표재성모낭염, 농창, 종기, 모창 - 2차 피부감염증 • 전염성 습진양피부염, 농포성건선 • 화농성세균에 의하여 2차 감염된 지루피부염, 접촉피부염, 창상 및 농포성여드름 • 진균 또는 바이러스의 감염에 의한 중복 감염",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100976/EE",
    "first_observed_at": "2026-08-28T13:23:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "098ad18acce0f1075dcc1efb2c117df14f25cfee26b5b92cae429bcf847b74e6",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "199100976-6e93f05a",
+   "content_sha256": "6e93f05ad1cce3c083879294014c3094be692f94ce8f7fe9d52bc7a621d076da",
+   "text": "1일 1～4회 환부에 바르고 부드럽게 문지른다. 필요시 거즈를 덮을 수 있다. 전염성 농가진인 경우에는 이 약과 감염부위와의 접촉을 최대한으로 하기 위하여 가피(부스럼, 딱지)를 제거한 후 바르는 것이 바람직하다. 이 때 다른 정상피부가 오염되지 않도록 주의하면서 제거한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100976/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

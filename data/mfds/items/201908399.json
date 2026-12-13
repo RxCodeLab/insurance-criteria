@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908399",
- "history_fetched_at": "2026-09-08T08:57:16Z",
  "revisions": [
   {
    "revision_id": "201908399-78f8714d",
    "content_sha256": "78f8714dd50c400aa226cc507f08dd245f8861ac0fa52971545e8513fa703868",
    "ee_text": "눈물 분비 부족 및 점액부족에 의한 눈의 건조",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908399/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:16Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-13"
+   "last_observed_at": "2026-12-13T05:26:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908399-a4ec5254",
+   "content_sha256": "a4ec5254e90c1fa3587d42272b894000a8eb1c9e7a0cae87d2b08a22b603e415",
+   "text": "눈의 자극 증상에 따라 1회 1-2방울을 1일 수회 점안(눈에 넣음)한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908399/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:48Z",
+   "last_observed_at": "2026-12-13T05:26:48Z"
   }
  ]
 }

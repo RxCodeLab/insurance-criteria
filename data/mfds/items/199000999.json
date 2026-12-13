@@ -12,22 +12,26 @@
  "edi_code": "641903341",
  "atc_code": "L01CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000999",
- "history_fetched_at": "2026-12-10T03:22:07Z",
  "revisions": [
   {
    "revision_id": "199000999-69351c0a",
    "content_sha256": "69351c0a79ffc33766278801d28eea2cf20a1679193fd11c8017f1ff2dc48688",
    "ee_text": "소세포폐암, 악성림프종, 급성백혈병, 고환종양, 방광암, 융모성질환",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000999/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:02Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "69351c0a79ffc33766278801d28eea2cf20a1679193fd11c8017f1ff2dc48688",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "199000999-1ae10397",
+   "content_sha256": "1ae103976192affaa12e8bfbe4a988a5aedb7a18ba6ea41ab771cc87de49d8c4",
+   "text": "1. 에토포시드로서 보통 성인 1일 60～100 mg/㎡을 5일간 연속 점적 정맥주사하고, 3주간 휴약한다. 이를 1주기로 하여 투여를 반복한다. 투여량은 질환, 증상에 따라 적절히 증감한다. 2. 투여 시 100 mg당 250 mL 이상의 생리식염 주사액 등 수액에 혼합하여 30분 이상에 걸쳐 점적 정맥주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000999/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

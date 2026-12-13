@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01AA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200102942",
- "history_fetched_at": "2026-09-08T08:35:31Z",
  "revisions": [
   {
    "revision_id": "200102942-9a0cec8b",
    "content_sha256": "9a0cec8b639159ad6bb2aa913fdf3a04f3e6fd6d0a06cbe1764d39c6a90f0d1e",
    "ee_text": "○ 유효균종 포도구균(황색포도구균, 표피포도구균, 페니실린 내성균 포함), 연쇄구균(일부 그룹 A-베타용혈성 연쇄구균, 비용혈성 연쇄구균, 폐렴구균 포함), 녹농균, 대장균, 폐렴간균, 엔테로박터 에로제니스, 프로테우스 미라빌리스, 프로테우스 불가리스, 모르가넬라 모르가니, 인플루엔자균, 코흐-위크스균, 결막염 호혈균, 아시네토박터 칼코아세티쿠스, 일부 나이세리아 ○ 적응증 안검염, 누낭염, 다래끼, 결막염, 각막염, 각막궤양",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102942/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:31Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102942-7058c12c",
+   "content_sha256": "7058c12c86eec05845362959ca206889e31cb97e6a604b6754826a81d88fd578",
+   "text": "경증에서 중등도의 감염의 경우, 1일 2～3회 약 1cm를 감염부위에 짜 넣는다. 중증 감염의 경우, 증상이 개선될 때까지 3～4시간마다 1cm를 감염부위에 적용하고, 점차 감량 중단한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102942/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

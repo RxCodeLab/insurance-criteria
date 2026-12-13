@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600862",
- "history_fetched_at": "2026-09-08T08:39:54Z",
  "revisions": [
   {
    "revision_id": "200600862-4cc5e0cc",
    "content_sha256": "4cc5e0cc8ef4fa2fc6134f81c5ffce97e6016747bc6f602cafc797127611ffe0",
    "ee_text": "산소운반능과 혈액량보충이 동시에 요구될 때 사용한다. 급성실혈 환자와 지속된 실혈에 의하여 총 혈액량의 25% 이상의 출혈이 있어 출혈쇽에 빠질 우려가 있는 환자의 우선적인 적응증이 된다.",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600862/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:54Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2021-12-27"
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600862-a23204ec",
+   "content_sha256": "a23204ec5b9dedc19d7ec2231d83d23a506e89c0a0ef7e35ec7f73dc84bc6b43",
+   "text": "1. 수혈세트를 사용하여 정맥으로 투여한다. 2. 사용량은 임상소견과 원인에 따라 결정된다. 3. 수혈 속도는 환자의 임상적 상태에 따라 조절하되 1 단위를 수혈하는데 4시간을 초과하지 않도록 해야 한다. 4. 성인의 경우 전혈 1 단위를 수혈하면 혈색소치가 약 1 g/dL 증가하고 적혈구용적률(Hct)은 3~4%가량 증가한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600862/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20260623",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M249960]사카로마이세스보울라르디균|[M227778]디메티콘",
+ "main_item_ingr": "[M227778]디메티콘|[M249960]사카로마이세스보울라르디균",
  "main_item_ingr_eng": "Dimethicone/Saccharomyces Boulardii",
  "edi_code": "",
  "atc_code": "A07FA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601775",
- "history_fetched_at": "2026-09-08T09:05:20Z",
  "revisions": [
   {
    "revision_id": "202601775-835677b4",
    "content_sha256": "835677b4cd84c66fd4009b64e04eb09017cd3c507edfc53110843f2de0f1b1c0",
    "ee_text": "정장, 변비, 묽은 변, 복부 팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601775/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:20Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-06-23"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601775-acf34841",
+   "content_sha256": "acf348415a2e9607744295904f8d21cfed8f27ead0a37ffa398700f0a392b33d",
+   "text": "만 15세 이상 및 성인 : 1일 3회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601775/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

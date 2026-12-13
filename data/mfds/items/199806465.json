@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199806465-80ce9d6c",
+   "content_sha256": "80ce9d6cf43e327b05d8c2ca6c8a5f8a3ac7c961a71837cb9b0e7a3a3ad97acd",
+   "text": "1. 사용방법 : 이 약은 1일 1회 적용한다. 적용 전에 환부(질환 부위)를 깨끗하게 씻고 말린 후 환부(질환 부위) 및 그 주위에 얇게 바른다. 피부가 겹치는 부위의 감염(유방 밑, 손, 발가락 사이, 둔부(엉덩이,볼기)사이, 서혜부)의 경우, 특히 야간에는 거즈를 덮어 사용할 수도 있다. 2. 치료기간 : 1일 1회 1주 증상의 경감은 통상 2~3일 이내에 나타난다. 불규칙한 사용 또는 조기투약 중지시 재발의 위험성이 있다. 1주일 투약 후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806465/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

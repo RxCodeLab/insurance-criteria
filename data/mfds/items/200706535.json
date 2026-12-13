@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200706535",
- "history_fetched_at": "2026-09-08T08:41:34Z",
  "revisions": [
   {
    "revision_id": "200706535-c9d36999",
    "content_sha256": "c9d3699918f91fa5c1825e8ab07b791e26b89190ebdb75889875152273ec11cf",
    "ee_text": "소화불량, 구역, 구토 등의 증상치료",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706535/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:34Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200706535-2da8a024",
+   "content_sha256": "2da8a02495f9dd85f5f9e91fa9a4eab249290892264be5d5483c81848ee661a5",
+   "text": "성인 : 디메크로틴산마그네슘으로서 1회 50 mg을 1일 3회 식전에 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706535/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

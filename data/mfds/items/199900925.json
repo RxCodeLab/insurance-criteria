@@ -12,17 +12,26 @@
  "edi_code": "652100050",
  "atc_code": "A10BF01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900925",
- "history_fetched_at": "2026-09-08T08:32:38Z",
  "revisions": [
   {
    "revision_id": "199900925-a78f879a",
    "content_sha256": "a78f879a174f81d25118b083d5bee2899d5dcbbc6ced4597a0fa70c083f7ccbb",
    "ee_text": "당뇨병의 식후 고혈당개선(단, 식사요법, 운동요법을 행하고 있는 환자에서 충분한 효과를 얻을 수 없는 경우, 또는 식사요법, 운동요법에 추가하여 경구혈당강하제 또는 인슐린 제제를 사용하고 있는 환자에서 충분한 효과를 얻을 수 없는 경우에 한함.)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900925/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:38Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199900925-4fbaab7e",
+   "content_sha256": "4fbaab7e1bdfd334291339b1f93dc07cf008d4d31c3679c7a7a9aeafa7b1a001",
+   "text": "환자에 따라서 효과와 내약성이 다르므로 반드시 의사가 환자의 상황에 맞게 용량을 결정한다. 보통 다음과 같이 투여한다. 초기 : 성인-아카보즈로서 1회 50mg 1일 3회 식전에 경구투여 한다. 다음 단계 : 이 약으로서 1회 100mg 1일 3회 식전에 투여하고 용량은 4-8주 후 증량할 수 있으며, 더 이후 단계에서도 환자의 임상적 반응이 불충분하다면 증량할 수 있다. 만일 식사요법을 충실히 지킴에도 불구하고 부작용이 심해지면 용량을 증량해서는 안되며 필요시에는 감량해야 한다. 성인 1일 평균용량은 300mg이다. 필요하다고 판단되는 경우에는 이 약으로서 1회 200mg 최대 1일 3회까지 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900925/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

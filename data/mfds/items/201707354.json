@@ -7,22 +7,31 @@
  "permit_date": "20170929",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M102050]콜레칼시페롤농축분말|[M243360]라록시펜염산염",
+ "main_item_ingr": "[M243360]라록시펜염산염|[M102050]콜레칼시페롤농축분말",
  "main_item_ingr_eng": "Cholecalciferol Concentrate Powder/Raloxifene Hydrochloride",
  "edi_code": "",
  "atc_code": "G03XC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201707354",
- "history_fetched_at": "2026-08-28T13:24:58Z",
  "revisions": [
   {
    "revision_id": "201707354-af73c3e0",
    "content_sha256": "af73c3e0ae3ae54714a9a6431181576e96eba375fa8a04a91b5e334233fa3f59",
    "ee_text": "폐경 후 여성의 골다공증 치료 및 예방",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707354/EE",
    "first_observed_at": "2026-08-28T13:24:58Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-10-10",
+   "last_observed_at": "2026-12-13T05:26:21Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707354-c9d12235",
+   "content_sha256": "c9d12235516cdb120f5e28bf833a2685da0a3fc76433b04234cdbbe0636dd86e",
+   "text": "라록시펜 투여가 필요한 환자로서 비타민D 섭취가 불충분한 경우에 복용한다. 1일 1회, 1회 1정 씩 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707354/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:21Z",
+   "last_observed_at": "2026-12-13T05:26:21Z"
   }
  ]
 }

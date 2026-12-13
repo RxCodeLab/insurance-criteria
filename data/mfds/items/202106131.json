@@ -7,22 +7,39 @@
  "permit_date": "20210824",
  "cancel_date": "20260824",
  "status": "유효기간만료",
- "main_item_ingr": "[M040306]수산화마그네슘|[M113486]노회 건조엑스|[M223167]우르소데옥시콜산",
+ "main_item_ingr": "[M223167]우르소데옥시콜산|[M113486]노회 건조엑스|[M040306]수산화마그네슘",
  "main_item_ingr_eng": "Aloe Dried Extract/Magnesium Hydroxide/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A06AB20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106131",
- "history_fetched_at": "2026-09-08T09:00:29Z",
  "revisions": [
   {
    "revision_id": "202106131-ef2fae9a",
    "content_sha256": "ef2fae9af8c8ed8abf2d812edcd885491f897df724559a1536c8970eb9941eaa",
    "ee_text": "ㆍ변비 ㆍ변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106131/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:29Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-24"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106131-3c3ac90f",
+   "content_sha256": "3c3ac90f7e6e71d094db4bba8e3be0be4d249d7a6d95543404ef03c99a95edba",
+   "text": "1회 2정 성인(15세이상), 1일 3회 식전(식간(식사때와 식사때 사이) 또는 식후)에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106131/UD",
+   "official_revision_date": "20210824"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:38:26Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3c3ac90f7e6e71d094db4bba8e3be0be4d249d7a6d95543404ef03c99a95edba",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106131/UD"
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D04AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200605381",
- "history_fetched_at": "2026-08-28T13:24:10Z",
  "revisions": [
   {
    "revision_id": "200605381-e3d0d9dc",
    "content_sha256": "e3d0d9dc7925df8c2b5014c4302880164ac53be1540573c6baa22c9e194d4f2c",
    "ee_text": "두드러기, 습진, 가려움",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200605381/EE",
    "first_observed_at": "2026-08-28T13:24:10Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:26Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200605381-58bcc0e5",
+   "content_sha256": "58bcc0e52b90835b293da7d10dd4efe08907879a164b13f1bcbd76f34fcd78f6",
+   "text": "성인 및 15세 이상 : 1회 2정씩, 1일 3회 복용 8 〜 14세 : 1회 1정씩, 1일 3회 복용 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200605381/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

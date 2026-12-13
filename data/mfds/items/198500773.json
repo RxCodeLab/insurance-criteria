@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500773",
- "history_fetched_at": "2026-12-06T22:29:38Z",
  "revisions": [
   {
    "revision_id": "198500773-37c4ae67",
    "content_sha256": "37c4ae67f77e827bc11dfa03388fbefc6cb4790bfdc3343bc9105fcd5218e90a",
    "ee_text": "기관지염, 기관지천식, 콧물, 묽은 가래를 수반하는 기침, 비(코)염",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500773/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "37c4ae67f77e827bc11dfa03388fbefc6cb4790bfdc3343bc9105fcd5218e90a",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "198500773-216cb654",
+   "content_sha256": "216cb6540736760ac2c9cea58740f0557d786a1c1417caef049841a84f0ef0aa",
+   "text": "보통 성인 1일 3회, 1회 1포(1회용량)를 식전 또는 식간(식사때와 식사때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500773/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

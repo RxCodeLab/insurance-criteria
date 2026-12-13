@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:04Z",
    "last_observed_at": "2026-08-28T13:24:04Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401008-719330c7",
+   "content_sha256": "719330c7f5318ca850fc1945925ee465435096e615c35dcf73b1b7eef02d9a95",
+   "text": "○ 성인 : 아세클로페낙으로서 1회 100 mg을 12시간마다 1일 2회 복용한다. ○ 간장애 환자 : 초기 용량으로 1일 100 mg을 투여한다. 이 약은 씹거나 부수지 말고 그대로 복용한다. 증상에 따라 적절히 증감한다. 이 약의 심혈관계 이상반응을 최소화하기 위해 최저 유효 용량으로 최단 기간 동안 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401008/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
  ]
 }

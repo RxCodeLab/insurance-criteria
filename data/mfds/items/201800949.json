@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AE20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201800949",
- "history_fetched_at": "2026-08-27T12:30:05Z",
  "revisions": [
   {
    "revision_id": "201800949-ab78ebc5",
    "content_sha256": "ab78ebc5a77f25b964892230d6700a7c027880e9035bea18553b5d399f4d0dbe",
    "ee_text": "무좀, 완선(사타구니백선), 백선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800949/EE",
    "first_observed_at": "2026-08-27T12:30:05Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-02-27",
+   "last_observed_at": "2026-12-13T05:26:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800949-69e25162",
+   "content_sha256": "69e2516269e08bb05e404f102f7e1e1b0dbbeeec5a66a9aed3a9adc10c657507",
+   "text": "1일 1회 적량을 환부(질환 부위)에 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800949/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:23Z",
+   "last_observed_at": "2026-12-13T05:26:23Z"
   }
  ]
 }

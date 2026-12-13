@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05DB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199603112",
- "history_fetched_at": "2026-09-08T08:30:26Z",
  "revisions": [
   {
    "revision_id": "199603112-85da19cc",
    "content_sha256": "85da19cc00544c082d94a9308fc1fc03409faec64b088a452e9f93bc390c41c5",
    "ee_text": "1. 주효능 효과 다음 질환에서의 기침 : 감기, 상기도염, 급·만성기관지염, 천식성기관지염, 폐결핵, 기관지천식",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603112/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:26Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199603112-4c03506d",
+   "content_sha256": "4c03506dde6fc950c670df7f6c9641d782fdb81715a1fd895379c12c5d2d11bb",
+   "text": "성인 : 구연산카르베타펜탄으로서 1일 15-120mg을 2-3회 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603112/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

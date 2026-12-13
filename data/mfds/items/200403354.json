@@ -12,17 +12,26 @@
  "edi_code": "643600821",
  "atc_code": "B02BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403354",
- "history_fetched_at": "2026-09-08T08:38:20Z",
  "revisions": [
   {
    "revision_id": "200403354-c735ffe3",
    "content_sha256": "c735ffe3726c951c257190f0b802cbd53e42ca5783f01edfce4456ab57cebfca",
    "ee_text": "선천성 저·무 피브리노겐혈증, 후천성 저피브노겐혈증",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403354/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:20Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403354-b8c75851",
+   "content_sha256": "b8c75851620c71b2b507f38058c149999a11fec57aa185a4eab44398014c4ae6",
+   "text": "1회 3 g을 주사용수로 용해하여 정맥주사 한다. 증상에 따라 혈장 피브리노겐 양이 될 때까지 반복한다. 체중, 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403354/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

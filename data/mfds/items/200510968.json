@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:28:52Z",
    "last_observed_at": "2026-08-27T12:28:52Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200510968-7f10f6df",
+   "content_sha256": "7f10f6dfa88f7034ca8efc98db6b98a6a1ca9987460c3976c4ba702c57b295f7",
+   "text": "이 약을 1회 1방울 씩, 1일 2회 약 12시간 간격을 두고 각 눈에 점안한다. 사용 전 균일한 흰색의 불투명한 유탁액이 되도록 상하로 뒤집어서 섞어준다. 이 약을 인공누액과 동시에 사용할 경우에는 15분의 시간 차이를 두고 투여할 수 있다. 점안 후 남은 액과 용기는 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200510968/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
  ]
 }

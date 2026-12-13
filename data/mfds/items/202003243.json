@@ -12,17 +12,26 @@
  "edi_code": "658604371",
  "atc_code": "J01DD13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003243",
- "history_fetched_at": "2026-09-08T08:58:40Z",
  "revisions": [
   {
    "revision_id": "202003243-a22cdf16",
    "content_sha256": "a22cdf16db4c9d772675a8b18d2988f5ab135e95738e4a09b20f2163f1ab71b4",
    "ee_text": "○ 유효균종 포도상구균, 연쇄구균, 폐렴연쇄구균, 모락셀라카타랄리스, 대장균, 시트로박터, 클레브시엘라, 엔테로박터, 프로테우스(프로테우스 미라빌리스, 프로테우스 불가리스, 프로비덴시아 레트게리, 프로비덴시아 인콘스탄스), 인플루엔자균 ○ 적응증 - 종기, 종기증, 옹종, 전염성농가진, 연조직염, 림프관(절)염, 피하농양 - 인후두염(인후농양), 급성기관지염, 편도염(편도주위염, 편도주위농양), 폐렴 - 신우신염, 방광염 - 중이염, 부비동염 - 성홍열",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003243/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:40Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-29"
+   "last_observed_at": "2026-12-13T05:26:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003243-d26233b4",
+   "content_sha256": "d26233b4422edeba3a555128b3e005bf4ff3931ae966a9de08ac85ab6039d971",
+   "text": "(건조시럽제) ○ 유 ㆍ 소아 : 세프포독심으로서 1회 체중 kg당 3mg(역가), 1일 2~3회, 사용시 현탁하여 경구투여한다. 중증 또는 효과가 불충분하다고 사료되는 증례에 대해서는 1회 체중 kg당 4.5mg(역가)을 1일 3회 경구투여한다. 연령, 증상 등에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003243/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:56Z",
+   "last_observed_at": "2026-12-13T05:26:56Z"
   }
  ]
 }

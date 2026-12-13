@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G02CC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201705165",
- "history_fetched_at": "2026-09-08T08:52:02Z",
  "revisions": [
   {
    "revision_id": "201705165-883f4de2",
    "content_sha256": "883f4de2041fb7188f9ce7431cb0961a20f3204df2b6c2e9b9eea55cc1c43392",
    "ee_text": "질분비물, 가려움증, 자극감, 작열감, 외음부 통증을 특징으로 하는 외음부 질염의 치료.",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705165/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:02Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201705165-f729a33f",
+   "content_sha256": "f729a33f5598b16b1f4f8fd708b5c5c772543a2f3eadb417de69a25a0891a4b1",
+   "text": "1일 1-2회, 1회 1병을 질내에 주입한다 (7일간 연속 투여한다). 가능하면 누워서 주입하고, 최대한의 치료효과를 위해, 용액이 수분간 질내에 남아 있도록 한다. <사용방법> 1) 제품의 뚜껑을 개봉한다. 2) 반드시 누워 캐뉼라 부분을 최대한 질 내로 삽입한다. 3) 삽입 후, 배 모양의 병을 지그시 눌러 약제를 질 내로 투입한다. 4) 투입 후, 기구를 조심스럽게 빼낸다. 5) 빼낸 기구는 덮개를 씌워 폐기한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705165/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

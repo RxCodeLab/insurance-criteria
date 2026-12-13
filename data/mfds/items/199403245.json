@@ -7,21 +7,19 @@
  "permit_date": "19940601",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040080]덱사메타손|[M202893]네오마이신황산염|[M233313]폴리믹신B황산염",
+ "main_item_ingr": "[M233313]폴리믹신B황산염|[M202893]네오마이신황산염|[M040080]덱사메타손",
  "main_item_ingr_eng": "Dexamethasone/Neomycin Sulfate/Polymyxin B Sulfate",
  "edi_code": "653602991",
  "atc_code": "S01CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199403245",
- "history_fetched_at": "2026-12-04T21:04:51Z",
  "revisions": [
   {
    "revision_id": "199403245-f60b6752",
    "content_sha256": "f60b6752e959edc430d9cee9f004f52fb10179bfc2282e9c263d0b9993cc23dd",
    "ee_text": "폴리믹신B황산염 및 네오마이신황산염에 감수성균에 의한 결막염, 안검염, 각막염",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403245/EE",
    "first_observed_at": "2026-08-28T13:23:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2018-03-28",
+   "last_observed_at": "2026-12-13T05:25:10Z",
    "normalizer_version": 3
   },
   {
@@ -34,8 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:46Z"
   }
  ],
- "history_revision": [
-  "f60b6752e959edc430d9cee9f004f52fb10179bfc2282e9c263d0b9993cc23dd",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "199403245-7d7f83e7",
+   "content_sha256": "7d7f83e7b278937e76d93b6dbbb6cce80a3b307755f64803c092b830e2c29b00",
+   "text": "결막낭내에 1회 1～2방울 1일 4～6회 점안한다. 중증인 경우에는 염증이 소실될 때까지 매시간 점안하여 점차 감량 중지한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403245/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

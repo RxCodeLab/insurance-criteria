@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600131",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200600131-73a3c6f2",
    "content_sha256": "73a3c6f20a8587b2d78a137b442a39f0ddc12677d87d6280122dd3ddcf42f24b",
    "ee_text": "다음 질환에 사용할 수 있다. 1. 염증성 및 퇴행성 류마티스성 질병(류마티스성 관절염, 관절증, 강직성 척추염)과 연관된 급성통증의 초기 2. 수술후의 통증",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600131/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:25Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600131-c4623346",
+   "content_sha256": "c4623346619df99b016612063b017c8b4b80d6e4afecd6d9120fe8a1aee3e39d",
+   "text": "일반용량 : 초기 치료시에는 나프록센나트륨으로서 1일 550㎎～1100㎎을 투여한다. 주사시 둔부 깊숙히 투여하며 장기간에 걸쳐 투여할 경우에는 주사부위를 바꿔야 한다. 치료 기간은 3일 이상 지속되어서는 안되며 가능한 빨리 정제나 좌제로 전환하여 투여하여야 한다. 특별용량ㆍ지침 : 뇌전증 환자 또는 고령의 환자는 최소유효농도로 치료해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600131/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

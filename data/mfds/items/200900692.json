@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200900692",
- "history_fetched_at": "2026-09-08T08:43:02Z",
  "revisions": [
   {
    "revision_id": "200900692-48577ff5",
    "content_sha256": "48577ff528404dcf06feb9eb9a469c49f562aaec304dbacb8cc5fb5c2cb9e8cb",
    "ee_text": "일본뇌염의 예방",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900692/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:02Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200900692-449853a1",
+   "content_sha256": "449853a176a52232492855ed0394f84b80c7349e89be8077dafec7e173efcb9b",
+   "text": "기초접종 : 1mL씩 1~2주 간격으로 2회, 그리고 1년 후 1회 1mL를 피하주사한다. 다만, 3세 미만인 자는 0.5mL씩 같은 방법으로 주사한다. 추가접종 : 기초접종 후 만 6세, 만 12세에 1회 1mL를 피하주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900692/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

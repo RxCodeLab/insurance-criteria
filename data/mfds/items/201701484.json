@@ -7,22 +7,31 @@
  "permit_date": "20170329",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040657]트로픽아미드|[M222724]페닐레프린염산염",
+ "main_item_ingr": "[M222724]페닐레프린염산염|[M040657]트로픽아미드",
  "main_item_ingr_eng": "Phenylephrine Hydrochloride/Tropicamide",
  "edi_code": "665600241",
  "atc_code": "S01FA56",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201701484",
- "history_fetched_at": "2026-09-08T08:51:41Z",
  "revisions": [
   {
    "revision_id": "201701484-17deea6e",
    "content_sha256": "17deea6ee3f4bdd5660a6d4d55b69024fccc07b7a284c19bc63bedf6487e82e7",
    "ee_text": "진단 또는 치료를 목적으로 하는 산동 또는 조절 마비",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701484/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:41Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701484-873ef28c",
+   "content_sha256": "873ef28ccd2d315f24b1d625fe21a6c80860ae601cccbc0b29d49530a044ea62",
+   "text": "ㆍ산동에는 1회 1-2방울을 점안한다. 또는 1회 1방울을 3-5분 간격으로 2회 점안한다. ㆍ조절마비에는 1회 1방울을 3-5분 간격으로 2-3회 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701484/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

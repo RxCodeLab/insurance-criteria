@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BD52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108707",
- "history_fetched_at": "2026-09-08T08:35:46Z",
  "revisions": [
   {
    "revision_id": "200108707-2ffc2944",
    "content_sha256": "2ffc2944f52100ae5fc61cee940343783905144bf5c5a228f1beff43dcc5fa5f",
    "ee_text": "홍역, 유행성 이하선염 및 풍진의 동시 예방",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108707/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:46Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200108707-f3b19292",
+   "content_sha256": "f3b19292a5c59435be3be2fe83147e83f1c0192841bdc442be632d321569ea2f",
+   "text": "첨부용제 전량으로 용해 후 전량(약 0.5mL)을 피하주사한다. 이 백신은 삼각근 부위 또는 대퇴부 전외측에 근육주사할 수도 있다. 출혈성 질환 (예를 들어, 혈소판 감소증 또는 응고 장애)이 있는 자는 피하주사해야 한다. 1. 소아 : 생후 12∼15개월, 4∼6세에 본 백신을 접종한다. 2. 여성 : 풍진 백신을 접종하면 후에 임신시 태아의 풍진바이러스 감염 및 풍진에 의한 장애를 예방할 수 있다. 예방 접종 후 3개월 동안은 피임을 하여야 한다. 가임여성은 접종 전에 혈청검사에 의한 풍진 감수성을 알아보는 것이 바람직하다. 비풍진 항체역가가 1.8 이상이면 접종이 불필요하다. 접종 2-4주 후에 일시적인 관절통, 관절염이 생길 수도 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108707/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

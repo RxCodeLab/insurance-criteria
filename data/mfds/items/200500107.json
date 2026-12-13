@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500107",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200500107-8f2b8a0f",
    "content_sha256": "8f2b8a0f45f34b2a3d03401152e056372187fe81a1fca560a002291f42043a0e",
    "ee_text": "치핵, 항문열상, 치출혈",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500107/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500107-abc77570",
+   "content_sha256": "abc77570e7a227f5515aaf717621456013a8f9dbdbbc0cb3ee5f15537dc0523d",
+   "text": "성인(15세 이상): 1회 1포(1.5g), 1일 2회, 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500107/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301243",
- "history_fetched_at": "2026-08-28T13:25:33Z",
  "revisions": [
   {
    "revision_id": "202301243-4316f380",
    "content_sha256": "4316f380a28c09f42f0adefb98f9ed831820cbb1c1c6e78a16eb1425d61a5049",
    "ee_text": "○ 다음경우의 비타민 A, E, B1, B2, B6, C의 보급 - 육체피로 - 임신∙수유기 - 병중∙병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능․효과는 다음과 같다. · 비타민A(레티놀아세테이트 과립) - 눈의 건조감의 완화 - 야맹증(밤에 잘 못보는 증상) ○ 철 결핍성 빈혈의 예방 및 치료 ○ 아연의 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301243/EE",
    "first_observed_at": "2026-08-28T13:25:33Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-04-14",
+   "last_observed_at": "2026-12-13T05:27:28Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301243-5661b406",
+   "content_sha256": "5661b4069912e232eb6de942350f41388453a7829a5d9015d3d5314db09504b2",
+   "text": "만 8세 이상 및 성인: 1회 1정, 1일 1회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301243/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:28Z",
+   "last_observed_at": "2026-12-13T05:27:28Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05CJ02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601781",
- "history_fetched_at": "2026-09-08T09:05:20Z",
  "revisions": [
   {
    "revision_id": "202601781-5783c10c",
    "content_sha256": "5783c10c071956704f6de5a476145f09c3eb880ca9dae0a92a0dc5735980f99a",
    "ee_text": "수면 개시 또는 수면 유지가 어려운 성인 불면증 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601781/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:20Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-06-23"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601781-d077f02c",
+   "content_sha256": "d077f02c0bc2d5cc42e25699cb1c6a45c3b1921780abc42b2381b300c8faf7cc",
+   "text": "성인 : 이 약의 권장 용량은 1일 1회 5mg이며, 취침 직전에 복용한다(기상하고자 하는 시간보다 최소 7시간 전에 복용). 환자의 임상적 반응 및 내약성에 따라 10mg까지 증량할 수 있다. 수면 중 일시적으로 깨어나 업무와 같은 활동을 할 가능성이 있는 환자는 이 약을 복용하면 안 된다. - 식사와 함께 혹은 식사 직후 복용하는 경우 수면 개시까지의 시간이 지연될 수 있다[사용상의 주의사항 중, 전문가를 위한 정보 참조]. - 간장애 환자 : 중등증 간장애 환자에서 이 약의 최대 권장 용량은 취침 전 1일 1회 5mg이다. 중증 간장애 환자에게 이 약 투여는 권장되지 않는다[사용상의 주의사항 중, 4. 일반적 주의 및 전문가를 위한 정보 참조]. - 이 약과 강력한 또는 중등도의 CYP3A 저해제/유도제는 병용하지 않도록 한다. 이 약과 약한 CYP3A 저해제와 병용 시 이 약의 최대 권장용량은 취침 전 1일 1회 5mg이다[사용상의 주의사항 중, 5. 상호작용 및 전문가를 위한 정보 참조].",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601781/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

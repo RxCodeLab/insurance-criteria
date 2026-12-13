@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "D09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100535",
- "history_fetched_at": "2026-12-11T06:03:52Z",
  "revisions": [
   {
    "revision_id": "199100535-433e4955",
    "content_sha256": "433e4955ea998e146494abd352ee7d7220186b921124cca935bc2e790a8b2251",
    "ee_text": "외상, 화상, 창상면의 살균소독, 피복, 화농성 피부질환",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100535/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:10Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "433e4955ea998e146494abd352ee7d7220186b921124cca935bc2e790a8b2251",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "199100535-884db7ce",
+   "content_sha256": "884db7ce9f523d2dee560413dcbb555e343b6c0093a4d8aac4d55425539ee6e0",
+   "text": "1일 1-수회 환부에 적당한 크기로 잘라 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100535/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

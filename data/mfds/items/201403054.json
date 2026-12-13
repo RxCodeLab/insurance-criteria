@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AD04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403054",
- "history_fetched_at": "2026-09-08T08:47:17Z",
  "revisions": [
   {
    "revision_id": "201403054-1d0b1c87",
    "content_sha256": "1d0b1c872d982af3319348ce1796dbad1358f95bb3fa9b31a398443e71bd0dce",
    "ee_text": "경증 또는 중등도의 심상성여드름(보통여드름)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403054/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:17Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403054-e04f234d",
+   "content_sha256": "e04f234d4a4177fa609f5131c68169e7e371a36cb231c83a63791bcacd4827fd",
+   "text": "1일 1～2회 적당량을 환부에 엷게 바른다. 치료효과는 6～8주 후에 나타난다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403054/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

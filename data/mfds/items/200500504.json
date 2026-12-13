@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AD15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500504",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200500504-8ff00411",
    "content_sha256": "8ff00411e105f07b7dfcee63f3cbc142be0532eb0e36e59eb1e7bae65cec8d1c",
    "ee_text": "변비",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500504/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500504-15ec3f47",
+   "content_sha256": "15ec3f47ff81593a851add0460a4fc6f29342a805eaa96d4bd6a6175ab597303",
+   "text": "* 마이락스산 ○ 성인 : 폴리에틸렌글리콜3350으로서 1일 17 g을 약 240 mL의 물, 주스, 소다, 커피, 차 등에 녹여서 가능한 한 아침에 복용한다. 장 운동을 일으키는데 1 ∼ 4일(24시간에서 96시간)정도 소요된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500504/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

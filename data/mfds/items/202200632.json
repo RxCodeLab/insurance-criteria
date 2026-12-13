@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202200632",
- "history_fetched_at": "2026-09-08T09:01:04Z",
  "revisions": [
   {
    "revision_id": "202200632-1bd8dc67",
    "content_sha256": "1bd8dc674192a5a163eb3a5c921af057821afbb886d6bde05047f4ba34d3a653",
    "ee_text": "신경통, 관절통, 근육통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200632/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:04Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-02-09"
+   "last_observed_at": "2026-12-13T05:27:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202200632-fbc12e85",
+   "content_sha256": "fbc12e85aa9d2885cb83ed49a0cb6da603dd42593aaf30913b5a288070c5ebf2",
+   "text": "보통 성인 1회 1포(1환)(1회 용량)를 1일 2회(아침·저녁) 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200632/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:17Z",
+   "last_observed_at": "2026-12-13T05:27:17Z"
   }
  ]
 }

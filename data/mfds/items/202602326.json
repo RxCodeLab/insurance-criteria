@@ -7,22 +7,31 @@
  "permit_date": "20260810",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040064]니코틴산아미드|[M223183]카페인무수물|[M040096]디멘히드리네이트",
+ "main_item_ingr": "[M040096]디멘히드리네이트|[M223183]카페인무수물|[M040064]니코틴산아미드",
  "main_item_ingr_eng": "Anhydrous Caffeine/Dimenhydrinate/Nicotinamide",
  "edi_code": "",
  "atc_code": "A04AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602326",
- "history_fetched_at": "2026-09-08T09:05:36Z",
  "revisions": [
   {
    "revision_id": "202602326-9e10f901",
    "content_sha256": "9e10f901d2b9184459e96c8289a126a62981700e95a89f9abfb8d8d54c113b30",
    "ee_text": "멀미에 의한 어지러움·구토·두통의 예방 및 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602326/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:36Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-08-10"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602326-d9ea970f",
+   "content_sha256": "d9ea970f61ebe120338bf68aca3de72fa7fce5554501c49b0dbfee80b745c204",
+   "text": "< 1회 복용량 > 연령 1회 복용량 만 15세 이상 만 11세 이상 ~ 만 15세 미만 만 7세 이상 ~ 만 11세 미만 만 3세 이상 ~ 만 7세 미만 1병 (30 mL) 2/3병 (20 mL) 1/2병 (15 mL) 1/3병 (10 mL) 멀미의 예방에는 승차 30분 전에 1회 복용량을 복용한다. 또 필요시 추가 복용할 경우에는 1회 복용량을 4시간 이상 간격을 두고 복용한다. 1일 복용횟수는 3회를 한도로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602326/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

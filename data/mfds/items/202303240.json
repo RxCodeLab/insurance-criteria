@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303240",
- "history_fetched_at": "2026-09-08T09:02:32Z",
  "revisions": [
   {
    "revision_id": "202303240-0b596e4e",
    "content_sha256": "0b596e4e92106f28d8716b199ca49fce6e68ea0d0400eaed1873005f57524c1f",
    "ee_text": "65세 이상의 고령자에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스들에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303240/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:32Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-11-29"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303240-5fe79639",
+   "content_sha256": "5fe7963937964ea8e6b5b540c6f2e38ba7ed114235b7b4ca18a56fa25c65a493",
+   "text": "1. 투여 일정 및 용량 65세 이상의 고령자에게 0.7mL를 1회 접종하며, 같은 용량으로 매년 1회 접종한다. 2. 투여 방법 이 백신은 상완 삼각근에 근육 주사한다. 둔부 또는 신경이 많은 부위에는 주사하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303240/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

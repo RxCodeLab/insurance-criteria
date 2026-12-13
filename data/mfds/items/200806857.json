@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200806857",
- "history_fetched_at": "2026-08-28T13:24:17Z",
  "revisions": [
   {
    "revision_id": "200806857-504af20e",
    "content_sha256": "504af20ec71ee09cfe0281ff2ce71612ed2a27adee0af95f687ffd93b9b07f0d",
    "ee_text": "1. 다음경우의 비타민 E, B1, B2, B6의 보급 - 육체피로 - 임신․수유기 - 병중․병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 2. 이 약에 함유된 비타민 등의 효능․효과는 다음과 같다. • 비타민E(토코페롤아세테이트) - 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨 ㆍ 목결림, 수족저림, 수족냉증 (손발이 차가움) • 비타민B1(푸르설티아민) - 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) - 각기 - 눈의 피로 • 비타민B2(리보플라빈부티레이트) - 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(허염), 습진, 피부염",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806857/EE",
    "first_observed_at": "2026-08-28T13:24:17Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2021-09-06",
+   "last_observed_at": "2026-12-13T05:25:34Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:17Z",
    "last_observed_at": "2026-08-28T13:24:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200806857-cccd36ce",
+   "content_sha256": "cccd36ce4f3db46105c5d2afaee42ad94e857128cac5ed66d0931441026343bd",
+   "text": "만 8세 이상 및 성인: 1일 2회, 1회 1캡슐씩 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806857/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

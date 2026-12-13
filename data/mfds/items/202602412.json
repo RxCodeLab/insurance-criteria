@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602412",
- "history_fetched_at": "2026-09-08T09:05:38Z",
  "revisions": [
   {
    "revision_id": "202602412-4c76eba6",
    "content_sha256": "4c76eba62cff4b08cc4b0f48e33f521e337f78a7f2245e35d218203e8aaa0e1c",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감, 정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602412/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:38Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-08-19"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602412-91a16e87",
+   "content_sha256": "91a16e876c144d74532ebd56159ea2d6fa58b6c29f2dd2c975d9463549a09fc3",
+   "text": "ㆍ 만 15세 이상 : 1회 12정 ㆍ 만 11세 이상 ～ 만 15세 미만 : 1회 8정 ㆍ 만 8세 이상 ～ 만 11세 미만 : 1회 6정 ㆍ 만 5세 이상 ~ 만 8세 미만 : 1회 4정 ㆍ 만 3세 이상 ~ 만 5세 미만 : 1회 3정 1일 3회 입안에서 녹이거나 씹어서 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602412/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

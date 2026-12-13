@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01BA53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906587",
- "history_fetched_at": "2026-08-28T13:25:11Z",
  "revisions": [
   {
    "revision_id": "201906587-6b0526c0",
    "content_sha256": "6b0526c093cc559a8ed2f5f4b48b8dc55e7d6874407dd75ea358c9d16100afee",
    "ee_text": "- 감기 또는 알레르기성 및 혈관운동성 비염에 의한 다음 증상의 완화 : 재채기, 콧물, 코막힘, 눈물 - 부비동염에 의한 비충혈의 일시적 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906587/EE",
    "first_observed_at": "2026-08-28T13:25:11Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-09-20",
+   "last_observed_at": "2026-12-13T05:26:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906587-d71f25ab",
+   "content_sha256": "d71f25ab95cd76502849a3fdbd1c58ca7948606ba57c93f2cf5dd9b4d2f1bf6a",
+   "text": "- 만 12세 이상 소아 및 성인 : 4시간마다 1정씩 복용한다. 24시간 동안 6정을 초과하지 않으며, 의사의 지시에 따른다. - 만 6 세 이상 ~ 12세 미만 소아 : 4시간마다 1/2정씩 복용한다. 24시간동안 3정을 초과하지 않으며, 의사의 지시에 따른다. - 만 6세 미만 소아 : 의사의 지시에 따른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906587/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
   }
  ]
 }

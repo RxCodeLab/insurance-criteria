@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503396",
- "history_fetched_at": "2026-09-08T09:04:35Z",
  "revisions": [
   {
    "revision_id": "202503396-e2c709d8",
    "content_sha256": "e2c709d82270214573542d99f83f4b7ddce54f5d5704525cbb8158279b423814",
    "ee_text": "° 선천성 허약체질, 무력감, 만성병에 의한 체력저하 ° 간기능저하로 인한 어지러움, 두통, 만성피로, 월경이상",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503396/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:35Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-12-26"
+   "last_observed_at": "2026-12-13T05:27:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503396-f4a21c01",
+   "content_sha256": "f4a21c01291e8b33c71f6e9346f0a88acdad6604b738442f903061c5ccd339bf",
+   "text": "성인 1일 3회, 1회 3환씩 식전 또는 식간에(식사때와 식사때 사이에) 씹어서 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503396/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

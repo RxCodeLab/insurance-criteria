@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:41:38Z",
    "last_observed_at": "2026-08-27T12:41:38Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201708500-a492c398",
+   "content_sha256": "a492c3985027fcc4538397840adb152151959bba0c2349d4b8a8347184540479",
+   "text": "성인(15세 이상) 1일 1회 1매를 환부(질환부위)에 붙인다. 단, 15세 미만은 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708500/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
+  }
  ]
 }

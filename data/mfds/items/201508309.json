@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201508309",
- "history_fetched_at": "2026-09-06T21:45:30Z",
  "revisions": [
   {
    "revision_id": "201508309-ed6ac68a",
    "content_sha256": "ed6ac68a9509c49ecf70bed8fe4f4e4ab7b99d49faedd84350929fe7e694aef9",
    "ee_text": "남성의 일차성 및 이차성 성선기능저하증에 테스토스테론 대치치료",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508309/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:30Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201508309-6180cbb2",
+   "content_sha256": "6180cbb2d1601ef64db8476ffa3b4bfd8871016b4b66d2411d65f3644171ad59",
+   "text": "이 약은 체내 축적없이 충분한 테스토스테론 농도를 유지하기 위해 테스토스테론운데카노에이트로서 1,000 mg을 매 10 ～ 14 주마다 주사한다. 주사는 매우 천천히 그리고 근육 내로만 투여하여야 한다. 혈관 내 투여를 피하기 위해 특별한 주의를 기울여야 한다. 치료시작 : 치료를 시작하기 전에 혈중 테스토스테론 농도를 측정해야 한다. 처음 주사 시에는 최소 6주까지 간격을 줄일 수 있다. 이런 방법으로 치료를 시작하는 것은 정상상태(steady state) 약물 수준에 빨리 도달하도록 해 준다. 치료유지 : 추가로 주사하기 전에 때때로 혈중 테스토스테론 농도를 측정하는 것이 권장된다. 농도가 정상 수준보다 낮으면 주사 간격을 줄여야 한다. 혈중 농도가 높은 경우, 간격을 연장하는 것이 고려될 수 있다. 그러나, 주사 간격은 권장 범위(10 ～ 14 주)내에 있어야 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508309/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

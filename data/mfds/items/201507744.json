@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507744",
- "history_fetched_at": "2026-09-06T21:45:28Z",
  "revisions": [
   {
    "revision_id": "201507744-9078d1a4",
    "content_sha256": "9078d1a4d90a94c9f629c302b8c3cca42cdebc0f30afdb3eac6ea3bd18a89fd8",
    "ee_text": "다음 질환에 의한 염증의 완화 : 경증의 구내염(입안염) 및 잇몸염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507744/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:28Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507744-95421641",
+   "content_sha256": "954216416ecb667ca4da29e2cfd5e3bc2737f6b3306153da57ef9f2d87a3a17e",
+   "text": "12세 이상 청소년 및 성인 : 1일 3회, 1회 약 0.5cm를 염증이 있는 부위에 바르고 부드럽게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507744/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

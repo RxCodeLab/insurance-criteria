@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400805",
- "history_fetched_at": "2026-08-28T13:24:35Z",
  "revisions": [
   {
    "revision_id": "201400805-fa3ad115",
    "content_sha256": "fa3ad11512616f6f97f744df91ed38c03a4ebc0ac8a0104c15e13600d0cacf5a",
    "ee_text": "치질 또는 다른 항문직장부위에 원인이 되는 통증, 가려움을 일시적으로 경감",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400805/EE",
    "first_observed_at": "2026-08-28T13:24:35Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:52Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400805-1ec8b07a",
+   "content_sha256": "1ec8b07a3eea2f6a3411b3e20083a136022a97b6ffb07f292658d012f3ce4362",
+   "text": "1) 12세 이상 어린이와 성인 : 가능한 이 약을 바르는 환부를 부드러운 비누와 따뜻한 물로 깨끗이 씻는다. 이 약을 바르기 전에 환부를 부드러운 천이나 티슈로 건조시킨다. 1일 3 ~ 4회까지 환부에 바른다. 2) 12세 미만 어린이 : 의사와 상의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400805/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
   }
  ]
 }

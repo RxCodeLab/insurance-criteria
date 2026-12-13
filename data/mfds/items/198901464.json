@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198901464",
- "history_fetched_at": "2026-12-08T23:45:59Z",
  "revisions": [
   {
    "revision_id": "198901464-cf22bb6e",
    "content_sha256": "cf22bb6eccb05c7ca5c2e7b0b7b93f872c964bf8cafcebab8f252f0317e18df4",
    "ee_text": "야윈형으로 복부근육이 이완하는 경향이 있고, 위통 또는 복통이 있으며, 때때로 속쓰림, 트림, 식욕감퇴(식욕부진), 구역 등을 수반하는 다음 증상 : 신경성 위염, 만성 위염, 위무력",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901464/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "cf22bb6eccb05c7ca5c2e7b0b7b93f872c964bf8cafcebab8f252f0317e18df4",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198901464-9ed74bff",
+   "content_sha256": "9ed74bff07c24b6737d00d7234bab0f2ae3e46e69a8490c760371f9a1b18cf8b",
+   "text": "1. 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198901464/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

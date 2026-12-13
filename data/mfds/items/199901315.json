@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901315",
- "history_fetched_at": "2026-09-08T08:32:42Z",
  "revisions": [
   {
    "revision_id": "199901315-74790799",
    "content_sha256": "747907990768495b7759c05a48b430b44e035c063cecf663754f4a8074ec9f9e",
    "ee_text": "이 약은 다른 비스테로이드 소염제에 불응성이거나 효과가 불충분한 다음의 경우에만 투여한다. 1. 류마티스 관절염, 골관절염, 강직성척추염 2. 만성에 한함 : 허리통증, 어깨관절주위염, 경견완증후군",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901315/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:42Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901315-e96e2f0d",
+   "content_sha256": "e96e2f0df65932848c8470c584c1cf0f6e0b8add9d2d7097de0ba548cf6dc9c8",
+   "text": "(경구) 성인 : 피록시캄으로서 1회 20 mg 1일 1회 경구 투여한다. 하루 최대 권장용량은 피록시캄으로서 20 mg이며, 이상반응의 발생위험을 줄이기 위해 최소 유효용량으로 최단 기간동안 사용해야 한다. 이 약 투여 후 14일 내에 치료효과와 내약성(tolerability)이 검토되어야 하며, 만약 지속적인 치료가 필요하다고 판단되는 경우에는 보다 빈번한 검토가 이루어져야 한다. (주사) 성인 : 피록시캄으로서 1회 20 mg 1일 1회 근육주사한다. 하루 최대 권장용량은 피록시캄으로서 20 mg이며, 이상반응의 발생위험을 줄이기 위해 최소 유효용량으로 최단 기간동안 사용해야 한다. 이 약 투여 후 14일 내에 치료효과와 내약성(tolerability)이 검토되어야 하며, 만약 지속적인 치료가 필요하다고 판단되는 경우에는 보다 빈번한 검토가 이루어져야 한다. 이 약의 경구제나 좌제를 병용 투여할 수 있으나, 두 경로의 투여총량이 1일 최대 권장용량을 초과해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901315/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

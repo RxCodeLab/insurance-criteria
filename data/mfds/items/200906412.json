@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AX20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906412",
- "history_fetched_at": "2026-08-27T13:38:09Z",
  "revisions": [
   {
    "revision_id": "200906412-8be56b37",
    "content_sha256": "8be56b371796e36ac689472b66c5edc0f263a12aa280889f38b6b5c198d8e5e4",
    "ee_text": "1. 다음 질환에 의한 말초순환장애 : 레이노병 및 레이노증후군, 간헐성파행, 폐색성혈전혈관염(버거병), 홍청색증, 맥관저의 경련 2. 뇌순환부전 : 어지러움, 이명, 치매성증상, 성격변화, 기억력·집중력 저하, 시간과 공간에 대한 지남력상실, 뇌졸중휴우증 다음 질환에 의한 말초순환장애 : 레이노병 및 레이노증후군, 간헐성파행, 폐색성혈전혈관염(버거병), 홍청색증, 맥관저의 경련",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906412/EE",
    "first_observed_at": "2026-08-27T13:38:09Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906412-d53ae499",
+   "content_sha256": "d53ae49991297a1cc70cf77e0aeeadc9636311e78c75db41a103667c19b38a76",
+   "text": "(경구 : 정제) 성인 : 부플로메딜염산염으로서 1일 300-600㎎을 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 부플로메딜염산염으로서 1회 50㎎ 1일 2회(아침, 저녁) 정맥 또는 근육주사하거나 1일 100-400㎎을 포도당주사액 또는 생리식염주사액으로 점적 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906412/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

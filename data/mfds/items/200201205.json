@@ -12,17 +12,26 @@
  "edi_code": "640001500",
  "atc_code": "C01CA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201205",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200201205-d585419d",
    "content_sha256": "d585419d073449814c64eb2cecfbcb7135a046f4c58c43b1e77fa67c9f087b3a",
    "ee_text": "심장질환이나 심장수술로 인해 수축력이 저하된 심부전증의 단기치료시 심박출력 증가.",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201205/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201205-95b4cb75",
+   "content_sha256": "95b4cb75e4f93091997d8b0e752c831a0beafdd73e7129a65133e08b9b14100d",
+   "text": "1. 용량 성인 : 도부타민으로서 체중 kg당 2.5-10㎍/분을 정맥주사한다(표 참조). 만족할만한 효과를 얻기 위하여 드물게 체중 kg당 40㎍/분의 주입속도가 필요한 경우가 있다. 심박출속도가 빠른 심방세동 환자에는 이 약 치료전에 디기탈리스제제를 사용한다. 투여 비율과 치료기간은 심박도, 운동변위(ecotopic activity)의 존재, 혈압, 요량, 가능할 때마다 중심 정맥압 또는 폐쇄기압의 측정 및 심박출등에 의해 결정되어진 환자의 반응에 따라 조정한다. 인체에 5,000㎍/ml(250mg/50ml)농도까지 투여한 예가 있다. 최종 투여용량은 환자의 수액요구량에 의해 결정한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201205/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

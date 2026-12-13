@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201003939",
- "history_fetched_at": "2026-09-08T08:44:06Z",
  "revisions": [
   {
    "revision_id": "201003939-88ea25ad",
    "content_sha256": "88ea25add4cbbbab7cb85dbb75b39eb88a62414f6ca50eb895992d66633097ba",
    "ee_text": "생후 2개월부터의 영아 및 어린이에서 디프테리아, 파상풍, 백일해 및 소아마비(폴리오)의 예방.",
-   "ee_doc_id": "36",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003939/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:06Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201003939-e30f5b55",
+   "content_sha256": "e30f5b551ecd1d6bc6698cc0f1696a7ca1899fbed47a6ba308fc5eaa2a1b32c3",
+   "text": "1. 기초접종 1회 용량 0.5mL씩 생후 2, 4, 6개월에 3회 근육주사한다. 2. 추가접종: 4~6세에 1회 0.5mL을 접종한다. 이 약은 근육주사하며, 절대로 정맥주사하여서는 안된다. 2세 미만의 경우 대퇴부의 전외부에 주사하고, 4세 이상의 경우 삼각근에 주사한다. ※ 디프테리아, 파상풍, 백일해의 예방을 위해, 생후 15 ~ 18개월에 DTaP를 1회 0.5mL 별도로 추가 접종한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003939/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

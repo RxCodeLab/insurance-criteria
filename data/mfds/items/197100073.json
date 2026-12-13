@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197100073",
- "history_fetched_at": "2026-12-06T13:55:05Z",
  "revisions": [
   {
    "revision_id": "197100073-71b4e25f",
    "content_sha256": "71b4e25fb261ec2644dac359147967cc17a5d796e50164e72664e868f831f03c",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 약한 염증성 반응으로 인한 발열 및 동통",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197100073/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:17Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "71b4e25fb261ec2644dac359147967cc17a5d796e50164e72664e868f831f03c",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "197100073-090516a8",
+   "content_sha256": "090516a8832e60f65eb4b7d92060a4e0d3c8a90a58f3690ee4ee4d5abd292be6",
+   "text": "성인 : 염산벤지다민으로서 1회 25-50mg 1일 2-3회 다량의 물과 함께 경구투여 한다. 감염성 질환에는 화학요법제를 병용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197100073/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA25",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900088",
- "history_fetched_at": "2026-09-08T08:54:02Z",
  "revisions": [
   {
    "revision_id": "201900088-2b909af3",
    "content_sha256": "2b909af31cc954704b8ae316887629b6a4244810bd44577b7830e4ea55940999",
    "ee_text": "성인 안구건조증의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900088/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:02Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2019-01-09"
+   "last_observed_at": "2026-12-13T05:26:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900088-9055f78d",
+   "content_sha256": "9055f78d3954f8127a3a2b598d9d8eec3bbc4885fc52e945fd5c8beabff6d57c",
+   "text": "이 약을 1회 1방울, 1일 2회 각 눈에 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900088/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:30Z",
+   "last_observed_at": "2026-12-13T05:26:30Z"
   }
  ]
 }

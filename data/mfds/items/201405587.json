@@ -12,17 +12,26 @@
  "edi_code": "694000760",
  "atc_code": "B01AC28",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405587",
- "history_fetched_at": "2026-09-08T08:48:03Z",
  "revisions": [
   {
    "revision_id": "201405587-389c31a1",
    "content_sha256": "389c31a1e7ee2bdb73957e7a0abc08a96fc42f8a030e9d6e8364002a08489cb0",
    "ee_text": "1. 폐색성혈전혈관염(버거병)에 의한 궤양, 동통, 냉감 등의 허혈성 증상의 개선 2. 후천성 요부척추관협착증(SLR시험에서 정상이고, 양측성의 간헐파행을 보이는 환 자)에 의한 자각증상(하지동통, 하지저림) 및 보행능력의 개선",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405587/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:03Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405587-36258b24",
+   "content_sha256": "36258b24ef204893d094d191f7748ae1aec0b021cb7c2aa3e9403d790b4625d1",
+   "text": "1. 폐색성혈전혈관염(버거병)에 의한 궤양, 동통, 냉감 등의 허혈성 증상의 개선에는 통상 성인 1일 3회, 1회 2정을 경구투여한다. 2. 후천성 요부척추관협착증(SLR시험에서 정상이고, 양측성의 간헐파행을 보이는 환 자)에 의한 자각증상(하지동통, 하지저림) 및 보행능력의 개선에는 통상 성인 1일 3회, 1회 1정을 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405587/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:57Z",
+   "last_observed_at": "2026-12-13T05:25:57Z"
   }
  ]
 }

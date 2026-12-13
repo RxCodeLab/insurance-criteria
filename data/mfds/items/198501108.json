@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R03DA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198501108",
- "history_fetched_at": "2026-12-06T22:30:48Z",
  "revisions": [
   {
    "revision_id": "198501108-85be6d7f",
    "content_sha256": "85be6d7fbc35cb7ffc8da4bdd6d6e0c72731e457e64336c7af29c0ba452d4c86",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 만성기관지염, 기관지천식",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501108/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:06Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "85be6d7fbc35cb7ffc8da4bdd6d6e0c72731e457e64336c7af29c0ba452d4c86",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "198501108-11e6d93f",
+   "content_sha256": "11e6d93f9a0a6edd4c96639a790eeaed5663147be3f3d84956b25c0a2ce5a568",
+   "text": "(경구 : 정제) 성인 : 아세피필린으로서 1회 250-500mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (경구 : 엘릭실제) 성인 : 아세피필린으로서 1회 250-500mg(10-20ml) 1일 3회 경구투여한다. 소아 : 6-14세 1회 250mg(10ml), 1-5세 1회 125mg(5ml), 1세 미만 1회 62.5mg(2.5ml) 1일 3회 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501108/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

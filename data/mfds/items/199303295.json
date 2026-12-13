@@ -12,7 +12,6 @@
  "edi_code": "649501931",
  "atc_code": "S01AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199303295",
- "history_fetched_at": "2026-09-08T08:28:55Z",
  "revisions": [
   {
    "revision_id": "199303295-3bdce563",
@@ -21,8 +20,26 @@
    "ee_doc_id": "23",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:55Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199303295/EE",
    "official_revision_date": "2000-01-31"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199303295-d4dff17e",
+   "content_sha256": "d4dff17e0d53a755d46b647d46d02582240dd9fa7e75f7e4d8e2092aacee95d4",
+   "text": "1회 1방울 1일 3회 점안(도포)한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199303295/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:32:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3bdce5630b4641f22afea2eb2db123eb48f18d5055167637baf666fecd3e29da",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199303295/EE"
  ]
 }

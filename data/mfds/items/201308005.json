@@ -12,16 +12,14 @@
  "edi_code": "643306610",
  "atc_code": "A10BG04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308005",
- "history_fetched_at": "2026-08-28T13:24:30Z",
  "revisions": [
   {
    "revision_id": "201308005-77960c27",
    "content_sha256": "77960c2752cdaf39caaf2ebed21d34f998ab16a18432b006d18f8f3e845c2a87",
    "ee_text": "이 약은 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법 보조제로 투여한다. - 단독요법 - 병용요법",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308005/EE",
    "first_observed_at": "2026-08-28T13:24:30Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2021-02-02",
+   "last_observed_at": "2026-12-13T05:25:48Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:30Z",
    "last_observed_at": "2026-08-28T13:24:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308005-cabbcf68",
+   "content_sha256": "cabbcf68e053164f03d987a1e430f9d26b977af7fa52921c606acbca608a1de4",
+   "text": "이 약은 단독요법 또는 병용요법 시 1일 1회 0.5 mg을 투여한다. 이 약은 식사와 관계없이 투여할 수 있다. 간장애환자 : 치료법 시작시점에서 환자가 활동성 간질환이나 혈청 트란스아미나제 수치 증가(ALT나 AST 정상 상한치의 2.5배 이상)의 임상적 증거를 보일 경우 이 약 요법을 시작하면 안된다.(사용상의 주의사항 참조). 이 약 요법을 시작하기 전과 그 후 정기적으로 모든 환자에서 간 효소 모니터링이 권장된다. 신장애환자: 경증~중등도 신장애 환자에 대한 용량조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308005/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

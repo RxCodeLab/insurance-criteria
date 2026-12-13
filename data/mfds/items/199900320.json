@@ -13,6 +13,10 @@
  "atc_code": "B05XA19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900320",
  "history_fetched_at": "2026-12-04T22:06:23Z",
+ "history_revision": [
+  "dcaf3c941ea2fd24219a08336b74c5fda05b9c15fdf14e2f23353fbcb4a61e71",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900320/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199900320-dcaf3c94",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:32:31Z"
   }
  ],
- "history_revision": [
-  "dcaf3c941ea2fd24219a08336b74c5fda05b9c15fdf14e2f23353fbcb4a61e71",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900320/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199900320-9d7b5ab4",
+   "content_sha256": "9d7b5ab4e416c9f4afdaba80aa19639bcc9314d9ee8d7e8bac20e5778c84f633",
+   "text": "성인 : 글루콘산칼슘으로서 0.4∼2 g을 분당 0.68∼1.36mEq의 속도로 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900320/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

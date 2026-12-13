@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200302732",
- "history_fetched_at": "2026-08-28T13:24:03Z",
  "revisions": [
   {
    "revision_id": "200302732-fe869c5c",
    "content_sha256": "fe869c5c70312d54092aff7ebf0127cd315fce1859d851051806ad97cfb92601",
    "ee_text": "근골격계 질환에 수반하는 동통성 연축 : 요배통증, 경견완증후군, 견관절주위염, 변행성 척추증",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302732/EE",
    "first_observed_at": "2026-08-28T13:24:03Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302732-1f2b3d72",
+   "content_sha256": "1f2b3d7270649790c2f8796d8a09bb9ca5f473bee45b1160b8ff6f52f84d2ce1",
+   "text": "(경구 :정제) 성인:메토카르몰로서 1일 1.5-2.25g을 3회에 분할 경구 투여한다. 소아에는 1일 체중 Kg당 60mg을 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인: 메트카르바몰로서 1회 500mg을 근육 또는 정맥주사한다. 1회 1g, 1일 총투여량 3g을 초과하지 않으며 연속적으로 3일을 초과하여 투여하지 않는다. 단 동통이 지속시 경우에 따라서 48시간후 주의하여 동일과정을 반복 할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302732/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

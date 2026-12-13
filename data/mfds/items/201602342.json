@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201602342",
- "history_fetched_at": "2026-09-08T08:50:30Z",
  "revisions": [
   {
    "revision_id": "201602342-82361ba9",
    "content_sha256": "82361ba95a3bb9a85dc5b8c7bd6332d45b8bd7f81d92b13afc9b61b1dfeefd3e",
    "ee_text": "설사, 묽은 변, 체함, 토사",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602342/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:30Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201602342-d502e5ee",
+   "content_sha256": "d502e5ee28d5c103bde20ac716f9c8fc2fac11a4c9d986186335f932e6218efb",
+   "text": "성인 및 15세 이상: 1회 2캡슐, 1일 2회 복용한다. 설사가 멈추면 복용하지 말 것. 복용간격은 4시간 이상으로 할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602342/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901322",
- "history_fetched_at": "2026-08-28T13:23:51Z",
  "revisions": [
   {
    "revision_id": "199901322-ec5f0280",
    "content_sha256": "ec5f0280834a4f8d4d192aa26dc5e444bca9cd06b1fc0200878cf6dcd73c1813",
    "ee_text": "운동기 질환에 따르는 통증을 수반하는 경축(요배통증, 경견완증후군, 변형성척추증, 견관절주위염 등)",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901322/EE",
    "first_observed_at": "2026-08-28T13:23:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901322-e4da6aec",
+   "content_sha256": "e4da6aec11e7e5cdf74b9d67dca3db280fb52cda8c86486dd28cf027d9dde173",
+   "text": "통상 성인 1회 메토카르바몰 500밀리그램을 근육주사 또는 정맥주사한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901322/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

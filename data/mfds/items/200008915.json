@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:34:34Z",
    "last_observed_at": "2026-09-08T08:34:34Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008915-2a158b0f",
+   "content_sha256": "2a158b0f1edf3c71b1861096e068d4f20a09186505eead32dd7fd6dff7cd044d",
+   "text": "1. 피틴산테크네튬(99mTc) 주사액의 조제 본 바이알에 과테크네튬산나트륨(99mTc) 주사액 2-8mL을 가하여, 잘 흔들어서 피틴산테 크네튬(99mTc) 주사액을 조제한다. 2. 간비(肝脾) 신티그래피 피틴산테크네튬(99mTc) 주사액 18.5-111MBq(0.5-3mCi)을 정맥주사하고, 20-30분 후에 적당한 위치에 환자를 고정시켜, 신틸레이션 스캐너 혹은 신틸레이션 카메라를 사용해서 신티그램을 얻는다. 연령, 체중에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008915/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
  ]
 }

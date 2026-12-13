@@ -7,22 +7,31 @@
  "permit_date": "20031028",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M207089] 말레인산트리메부틴|[M040078]데히드로콜린산|[M040678]판크레아틴|[M050855]시메치콘|[M095415]브로멜라인",
+ "main_item_ingr": "[M095415]브로멜라인|[M050855]시메치콘|[M040678]판크레아틴|[M040078]데히드로콜린산|[M207089] 말레인산트리메부틴",
  "main_item_ingr_eng": "Bromelain/Dehydrocholic Acid/Pancreatin/Simethicone/Trimebutine Maleate",
  "edi_code": "",
  "atc_code": "A03A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301091",
- "history_fetched_at": "2026-08-28T13:24:02Z",
  "revisions": [
   {
    "revision_id": "200301091-f70cd420",
    "content_sha256": "f70cd42036ebefb7a35d1a69f4abee257ee661532812b9346dda4fa5b1c57065",
    "ee_text": "위·십이지장성 소화불량, 담즙과 췌액의 분비기능 이상, 위절제 및 담낭절제 후의 소화불량, 과민성 대장증후군, 이완성, 과연동성 변비, 소화관 운동 저하에 의한 위장관 전이 항진성 설사",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301091/EE",
    "first_observed_at": "2026-08-28T13:24:02Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301091-1e6b6b56",
+   "content_sha256": "1e6b6b562dc693037a3f19b800b359c94986f47b80e7d4a2aa53cdac56e70353",
+   "text": "성인 1회 2캅셀 1일 3회 식전 30분에 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301091/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504875",
- "history_fetched_at": "2026-09-08T08:49:21Z",
  "revisions": [
   {
    "revision_id": "201504875-a0dd165c",
    "content_sha256": "a0dd165c7ba2d8f90673efcd6ce1cf5a0a015fbd5526df6dc2b9d3104e732cfd",
    "ee_text": "코감기(급성비염), 알레르기성 비염 또는 부비동염에 의한 다음 증상의 완화: 코막힘, 콧물, 재채기, 머리무거움",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504875/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:21Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504875-5257c7a6",
+   "content_sha256": "5257c7a692409d4e9bf87625e74d7036198c6e58362be45098109e45f0ea3a60",
+   "text": "성인 및 만 7세 이상의 유아: 1회 2~4방울을 1일 6회의 범위 내에서 양쪽 비강(코안)에 투여 만 2세 이상~만 7세 미만: 1회 1~2방울을 1일 6회의 범위 내에서 양쪽 비강(코안)에 투여 단, 적용 간격을 3시간 이상으로 하여 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504875/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:12Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302623-ff232f97",
+   "content_sha256": "ff232f9732044197a086087f375a4682978f67aa79b32e6bc08aba0b94a52acc",
+   "text": "성인(15 ∼ 79세) : 니자티딘으로서 1일 1회 75 mg을 경구투여한다. 8시간 경과후에도 증상의 개선이 없을 경우 75 mg을 추가로 투여한다. 1일 150 mg을 초과할 수 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302623/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
  ]
 }

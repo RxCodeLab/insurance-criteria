@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202204102",
- "history_fetched_at": "2026-08-28T13:25:31Z",
  "revisions": [
   {
    "revision_id": "202204102-5079c5a5",
    "content_sha256": "5079c5a5943e09b00297bc1c5fc5127511e9debd6a153bc31ad32563633a98be",
    "ee_text": "각종 변비",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204102/EE",
    "first_observed_at": "2026-08-28T13:25:31Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-11-15",
+   "last_observed_at": "2026-12-13T05:27:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202204102-01b82dc2",
+   "content_sha256": "01b82dc27a4a0655704ca798f3f846e5eb3aa1a72f5345c16138ea1943ee7fc4",
+   "text": "성인 및 15세 이상의 소아 : 피코황산나트륨으로서 1일 1회 7.5mg을 취침시에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204102/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
   }
  ]
 }

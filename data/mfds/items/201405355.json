@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V09IX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405355",
- "history_fetched_at": "2026-09-08T08:47:58Z",
  "revisions": [
   {
    "revision_id": "201405355-3c87f9a2",
    "content_sha256": "3c87f9a2b23c12478b1a8d1dfca3161e281b73398554770300f63d2b07d613da",
    "ee_text": "이 약은 다른 검사방법에 의해 이상소견이 밝혀졌거나 혹은 이상소견이 의심되는 파킨슨병 환자에서 뇌의 선조체의 도파민운반체 밀도 상태를 평가하기 위해 양전자방출단층촬영을 적용할 때 사용한다.",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405355/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:58Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405355-bfa3b410",
+   "content_sha256": "bfa3b410d227ef44ab9677678743d861d62a322ed33ce553c967936134775546",
+   "text": "파킨슨씨병이 의심되는 성인 환자 1 인당 185 MBq (5 mCi)에 해당하는 양을 정맥 주사한다. 주사 후 배뇨한 다음 90분 후에 선조체가 있는 두부에 대해 양전자방출단층촬영(PET)한다. 이 약은 일반적으로 환자에게 약 4-6시간 금식시킨 후 투여하여야 한다. 이 약은 대한 최적 투여 속도와 안전한 상한 투여량 및 반복투여에 대한 안전성은 확립되어 있지 않다. 최종 투여환자(제조시간으로부터 장시간 경과한 약을 투여 받는)에 투여량은 적절한 감쇠상수를 사용하여 합성 후 시간(End of synthesis, EOS)으로부터 계산되어야하며 투여 전에 적당한 방사능 검정 시스템을 이용하여 측정되어야 한다. 플루오린(18F)의 반감기 : 110분 분(minutes) 잔존분율 0 1.00 15 0.909 30 0.826 60 0.683 110 0.500 220 0.250 440 0.060",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405355/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:57Z",
+   "last_observed_at": "2026-12-13T05:25:57Z"
   }
  ]
 }

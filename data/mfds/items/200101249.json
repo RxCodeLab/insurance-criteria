@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101249",
- "history_fetched_at": "2026-09-08T08:35:06Z",
  "revisions": [
   {
    "revision_id": "200101249-38289dc3",
    "content_sha256": "38289dc3515be4f358992f7094cc219ce29a4cac0d99fec59f574f4a639941ea",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 장내균총 이상(항생물질, 화학요법제 투여 등)에 의한 여러 증상의 개선 : 정장, 변비, 묽 은 변, 복부 팽만감, 장내이상발효",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101249/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:06Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200101249-c1317342",
+   "content_sha256": "c13173429c2b872da588a75061c3d8be2aeff9ea7d08ae299ec9484f34f7a973",
+   "text": "성인 및 12세 이상의 어린이 : 1회 1~2캅셀씩 1일 2회 경구투여 3세~12세 : 1회 1캅셀씩 1일 3회 경구투여 3세 미만 : 1회 1캅셀씩 1일 2회 경구투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101249/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

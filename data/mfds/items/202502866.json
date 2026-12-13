@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502866",
- "history_fetched_at": "2026-09-08T09:04:23Z",
  "revisions": [
   {
    "revision_id": "202502866-b7cbdec0",
    "content_sha256": "b7cbdec0294ec9983c3ab3fe16f51cb50587088f3ab630a8fd30b5a7f9bbad34",
    "ee_text": "혈액투석장치의 세척 및 멸균",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502866/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:23Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-11-05"
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502866-9d885324",
+   "content_sha256": "9d8853242751fb9f4e13910a277a5d24b3a6474ea0b6c04618252f0b61a8c35c",
+   "text": "1. 이 약은 과아세트산을 사용하여 세척이 가능하도록 희석농도와 세척시간이 규정된 인공신장투석기에 한하여 사용한다. 2. 이 약의 희석농도과 세척시간은 장비의 매뉴얼에 따른다(최대 희석농도: 과아세트산으로써 0.05% 이상). 3. 기기의 소독이 완료된 후 장비를 사용하기 전에 과산화수소 잔류검사 스트립 등을 이용하여 반드시 이 약의 잔류성을 확인하여 과산화수소로서 0.5ppm미만임을 확인한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502866/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

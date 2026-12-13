@@ -12,17 +12,26 @@
  "edi_code": "648603461",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201702422",
- "history_fetched_at": "2026-08-27T11:04:54Z",
  "revisions": [
   {
    "revision_id": "201702422-9d47a272",
    "content_sha256": "9d47a2722eb59ea30fc27cc289796f47f92bd318849725501841097b7fb4b355",
    "ee_text": "다음 질환에 의한 각결막 상피장애 - 쇼그렌증후군, 피부점막안증후군(스티븐스-존슨증후군), 건성안증후군과 같은 내인성 질환 - 수술후, 약제성, 외상, 콘택트렌즈 착용 등에 의한 외인성 질환",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702422/EE",
    "first_observed_at": "2026-08-27T11:04:54Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702422-c26b5e55",
+   "content_sha256": "c26b5e55f62fa5b5a994213f588bd81106108a9b511d336c0196fb5a84003b7e",
+   "text": "1회 1방울 1일 5~6회 점안한다. 증상에 따라 적절히 증감한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702422/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
   }
  ]
 }

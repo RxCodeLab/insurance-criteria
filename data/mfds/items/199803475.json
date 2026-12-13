@@ -12,17 +12,26 @@
  "edi_code": "645300461",
  "atc_code": "R01AX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199803475",
- "history_fetched_at": "2026-09-08T08:32:14Z",
  "revisions": [
   {
    "revision_id": "199803475-cd863b9d",
    "content_sha256": "cd863b9d1a615055ced3087a495a1345ee6e19b6a5ea7623b4600b33ef7e429b",
    "ee_text": "알레르기비염 및 비알레르기비염의 다음 증상 완화 : 콧물",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803475/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:14Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199803475-288fe4b2",
+   "content_sha256": "288fe4b2f7ba7d8e8df23c345191be8b2c4cf17b24d6ce0e94b6aeb9ef26a97d",
+   "text": "성인 및 12세 이상의 청소년 : 1일 2～3회 각 비공에 한번씩(42 ㎍) 분무한다. 7～12세 어린이 : 1일 2회 각 비공에 한 번씩(42 ㎍) 분무한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803475/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

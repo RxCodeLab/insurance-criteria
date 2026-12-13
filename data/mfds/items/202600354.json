@@ -7,22 +7,31 @@
  "permit_date": "20260209",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223081]스코폴라민브롬화수소산염수화물|[M223211]클로르페니라민말레산염",
+ "main_item_ingr": "[M223211]클로르페니라민말레산염|[M223081]스코폴라민브롬화수소산염수화물",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/Scopolamine Hydrobromide Hydrate",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600354",
- "history_fetched_at": "2026-09-08T09:04:45Z",
  "revisions": [
   {
    "revision_id": "202600354-9e10f901",
    "content_sha256": "9e10f901d2b9184459e96c8289a126a62981700e95a89f9abfb8d8d54c113b30",
    "ee_text": "멀미에 의한 어지러움·구토·두통의 예방 및 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600354/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:45Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-09"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600354-1333e105",
+   "content_sha256": "1333e10590b4d21ae9b8c3a04dfe59197edf00d1704e9bdefdb58e5a8a8f648f",
+   "text": "멀미의 예방에는 승차 30분 전에 복용하며, 또 필요시 추가복용할 경우에는 4시간 이상 간격을 두고 복용한다. 1일 복용회수는 3회를 한도로 한다. 연령별 1회 복용량 (1) 만 15세 이상: 1회 12mL(1포) (2) 만 11세 이상–만 15세 미만: 1회 8mL(2/3포) (3) 만 7세 이상–만 11세 미만: 1회 6mL(1/2포) (4) 만 3세 이상–만 7세 미만: 1회 4mL(1/3포)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600354/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

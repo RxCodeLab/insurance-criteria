@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007392",
- "history_fetched_at": "2026-09-08T08:59:33Z",
  "revisions": [
   {
    "revision_id": "202007392-407bd4e3",
    "content_sha256": "407bd4e3f772a7fb4fc0985b94fdf7f90c6e9204be9b872068de5437a9dab4e6",
    "ee_text": "만 5세 이상의 소아, 청소년 및 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스들에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007392/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:33Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-29"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007392-338d96f7",
+   "content_sha256": "338d96f716ab01295f41f93e825251a6dc738f459f5ba3837aabdf2e5a57933a",
+   "text": "1. 투여일정 및 용량 - 아래 용량을 근육주사하고, 같은 용량으로 매년 1회 접종한다. 만 5세 이상 소아 및 성인 : 0.5 mL를 1회 주사한다. - 단, 이전에 인플루엔자 백신을 접종하지 않은 만 9세 미만 소아의 경우, 백신 접종 첫해에 4주 이상의 간격을 두고 2차 접종한다. 2. 투여방법 - 프리필드시린지에 부착된 주사기로 상완 삼각근에 근육 주사 한다. 신경이 많은 둔부에는 주사하지 않는다. 정맥 주사, 혈관 내, 피내, 피하에는 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007392/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

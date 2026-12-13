@@ -12,17 +12,26 @@
  "edi_code": "643201501,643201502",
  "atc_code": "R06AE09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200806733",
- "history_fetched_at": "2026-08-28T13:24:17Z",
  "revisions": [
   {
    "revision_id": "200806733-8bcb7a10",
    "content_sha256": "8bcb7a106abdaaea423c37f06325bd11aabfa403030d6c4b6cd7179b9c4677c0",
    "ee_text": "다음질환의 증상 완화 1.계절성 알레르기 비염 또는 다년성 알레르기 비염(지속적 알레르기성 비염 포함) 2.만성 특발성 두드러기 3.가려움증을 동반한 피부염 및 습진(하이드로코티손 외용제와 병용):성인 및 6세이상의 소아에 한함",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806733/EE",
    "first_observed_at": "2026-08-28T13:24:17Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:34Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200806733-c181213b",
+   "content_sha256": "c181213b11459fb1259e8bd7b5d50329086292eaa1ef726259fe5efa91f503a3",
+   "text": "성인 및 6세 이상의 소아: 식사와 관계없이 1회 레보세티리진염산염으로서 5mg(액제로서 10mL), 1일 1회 경구투여한다. 6세 미만 2세 이상의 소아: 1회 1.25mg(액제로서 2.5mL), 1일 2회 경구투여한다. 2세 미만 1세 이상의 소아: 1회 1.25mg(액제로서 2.5mL), 1일 1회 경구투여한다. 1세 미만의 영아에 대한 사용경험이 적어 투여하지 않는다. 신장애 성인환자는 신장기능(사구체 여과율(eGFR))에 따라 용량을 조절한다. 구분 eGFR (mL/min) 용량 및 빈도 신기능 정상 ≥ 90 1회 5mg, 1일 1회 경증 신기능 저하 60 -< 90 1회 5mg, 1일 1회 중등도 신기능 저하 30 -< 60 1회 5mg, 2일 1회 중증 신기능 저하 15 -< 30 투석을 요하지 않음. 1회 5mg, 3일 1회 말기 신질환 < 15 투석 치료를 요함 금기 신장애 소아환자는 신장기능 및 체중에 따라 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806733/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

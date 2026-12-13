@@ -7,22 +7,31 @@
  "permit_date": "20120328",
  "cancel_date": "20260701",
  "status": "유효기간만료",
- "main_item_ingr": "[M040508]인도메타신|[M279284]L-멘톨",
+ "main_item_ingr": "[M279284]L-멘톨|[M040508]인도메타신",
  "main_item_ingr_eng": "Indometacin/L-Menthol",
  "edi_code": "",
  "atc_code": "M02AA23",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201202208",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201202208-cd8f387f",
    "content_sha256": "cd8f387f42ea12d33589ea899bf4fa373674557d4eb53263b4324a0729426578",
    "ee_text": "다음 질환 및 증상의 진통ㆍ소염 : 퇴행성관절염(골관절염), 어깨관절주위염, 건(힘줄)ㆍ건초염(힘줄윤활막염), 건주위염, 상완골상과염(테니스 엘보우 등), 근육통, 외상후 종창(부기)ㆍ동통(통증)",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202208/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201202208-363819f3",
+   "content_sha256": "363819f3a64844a2dc5c94d1974bae4432930088549df7257da331f821597d47",
+   "text": "1일 1~4회 적당량을 환부에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202208/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

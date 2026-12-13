@@ -12,17 +12,26 @@
  "edi_code": "643301771",
  "atc_code": "A03AC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100119",
- "history_fetched_at": "2026-09-08T08:34:48Z",
  "revisions": [
   {
    "revision_id": "200100119-770d2012",
    "content_sha256": "770d2012a1f10cd306dd20ec6c66ef345873542e72dd6a4cadbb99870903e4f4",
    "ee_text": "1. 다음 질환에서의 급성 경련성 복통 간담도산통, 여러 원인에 의한 복부산통, 신장ㆍ요관 산통 2. 다음 질환에서의 복부경련 및 동통 위장관 이상운동증, 담석증, 담낭염, 수술후 유착",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100119/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:48Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100119-248c6d13",
+   "content_sha256": "248c6d136d532297e9f6c5b81d1b338a1e4ccd5810d4a39e4fde544213619525",
+   "text": "성인 : 염산티로프라미드로서 1회 50mg (3ml)을 근육 또는 정맥 주사한다. 필요에 따라 1시간 후에 반복 투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100119/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

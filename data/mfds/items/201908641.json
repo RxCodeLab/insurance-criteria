@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908641",
- "history_fetched_at": "2026-09-08T08:57:21Z",
  "revisions": [
   {
    "revision_id": "201908641-d08e926a",
    "content_sha256": "d08e926a4e8684c9bbf1eb736d9ac3f36ce4dd525dcf6143477b736b4781719b",
    "ee_text": "1. 다음 질환 및 증상의 소염·진통 : 만성 류마티스관절염, 골관절염(퇴행관절염), 요통, 견관절주위염, 경견완증후군 2. 수술후, 외상후 및 발치 후의 소염·진통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908641/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:21Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-26"
+   "last_observed_at": "2026-12-13T05:26:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908641-079c1ab0",
+   "content_sha256": "079c1ab0ae5a30f4dd6fc420dee140c274fdccb33c0134a918e7511ab42ec71b",
+   "text": "○ 성인 : 잘토프로펜으로서 1회 80 mg을 1일 3회 경구투여한다. 단회투여의 경우 1회 80∼160 mg을 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908641/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

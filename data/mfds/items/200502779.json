@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:08Z",
    "last_observed_at": "2026-08-28T13:24:08Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502779-a938bdc8",
+   "content_sha256": "a938bdc8ceffcb5980e428898aba4368404c51859c7fdb65beae9675b4f3811f",
+   "text": "1 일 1 ~ 2 회 약면의 필름을 떼어버리고 나서 환부[질환 부위]에 부착하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502779/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
  ]
 }

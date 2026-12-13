@@ -12,17 +12,26 @@
  "edi_code": "652904610",
  "atc_code": "M03BX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107857",
- "history_fetched_at": "2026-08-27T12:06:29Z",
  "revisions": [
   {
    "revision_id": "202107857-d5d199a0",
    "content_sha256": "d5d199a041080c5263dcea5fe220b94ad17a366482bf48528df37868e8528ec6",
    "ee_text": "근골격계질환에 수반하는 동통성 근육연축 : 경견완증후군, 견관절주위염, 요통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107857/EE",
    "first_observed_at": "2026-08-27T12:06:29Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2021-12-09",
+   "last_observed_at": "2026-12-13T05:27:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107857-8f858f76",
+   "content_sha256": "8f858f7616c6b0c6e393fe8fed11958f91d36ba40f1bac356d6269b2949190d5",
+   "text": "이 약은 서방성 정제이므로 분쇄하거나 분할 또는 씹지 않고 전체를 복용한다. 성인 : 1일 2회, 1회 1정(에페리손염산염으로서 75mg) 식후 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107857/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

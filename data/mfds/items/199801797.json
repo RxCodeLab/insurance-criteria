@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801797",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199801797-8b945aec",
    "content_sha256": "8b945aec20590cdc1f475b8243071c21bb7c67cbbe14f2fe5fadcf8ba2faa49d",
    "ee_text": "보혈, 진통, 진경(복통)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801797/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199801797-9961dda6",
+   "content_sha256": "9961dda6bab3ab39c19a8ef337cbedb3b9fe9d3c445459cd20eca3ba65f02683",
+   "text": "1일 0.73 ~ 1.84 g을 3회 식전 또는 식간에 분할 복용한다. 연령 중상에 따라 적의 증감하여 사용하고 조제용에 배합할 경우 적의 감량하여 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801797/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

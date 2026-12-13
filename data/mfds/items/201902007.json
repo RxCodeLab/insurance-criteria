@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "V03AB32",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902007",
- "history_fetched_at": "2026-09-08T08:54:42Z",
  "revisions": [
   {
    "revision_id": "201902007-e9694517",
    "content_sha256": "e96945173eb120c64166c2f38981a2a0f2b8f423895263e6bc35652d3a164288",
    "ee_text": "약물중독, 자가중독",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902007/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:42Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2021-03-15"
+   "last_observed_at": "2026-12-13T05:26:34Z"
   },
   {
    "revision_id": "201902007-7996c777",
@@ -33,6 +31,17 @@
    "official_revision_date": "2019-04-02",
    "first_observed_at": "2026-09-08T08:54:42Z",
    "last_observed_at": "2026-09-08T08:54:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902007-1a247613",
+   "content_sha256": "1a247613e5d2ec437e8b568007affe402aed6d97afcf36d22803f4db8ca3fb8e",
+   "text": "성인 : 글루타치온으로서 1회 50~100mg, 1일 1~3회 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902007/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:34Z",
+   "last_observed_at": "2026-12-13T05:26:34Z"
   }
  ]
 }

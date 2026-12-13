@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600443",
- "history_fetched_at": "2026-09-08T08:30:05Z",
  "revisions": [
   {
    "revision_id": "199600443-0c5a2373",
    "content_sha256": "0c5a2373dc2e7aca826e549a6d39214ef9e5b956fefc1b5a442ffcc08bdeb264",
    "ee_text": "경미한 화상 및 상처",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600443/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:05Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199600443-0610ded0",
+   "content_sha256": "0610ded0ec6821c443a736f407799e492f84ee95d99df992a627df1f3b9716ef",
+   "text": "환부의 크기에 따라 적당히 절단하여 1일 1 - 2회 환부에 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600443/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

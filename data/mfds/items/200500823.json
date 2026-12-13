@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500823-9dfac963",
+   "content_sha256": "9dfac963de107558231fb367cd851f455672fbd456522ee79affd4e07933d52f",
+   "text": "성인 : 오르페나드린시트르산염으로서 1회 100㎎ 1일 2회(아침, 저녁) 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500823/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
  ]
 }

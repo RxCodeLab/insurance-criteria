@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201000090",
- "history_fetched_at": "2026-09-08T08:43:43Z",
  "revisions": [
   {
    "revision_id": "201000090-ae2b32c7",
    "content_sha256": "ae2b32c7eed4694b7c76ab822bd06eaa0369e4812dca135df7144dc183fced99",
    "ee_text": "신종인플루엔자 A(H1N1)의 예방",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201000090/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:43Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201000090-073f59b6",
+   "content_sha256": "073f59b6e8b0765e0fcbcddf8daddb137fdec9b2d4d68301f7f61dacc6a0aeb7",
+   "text": "만 18세 이상 성인에 0.25mL 1회 근육주사한다. ○ 이 백신은 다음의 두 개의 바이알로 구성되어 있다. 항원바이알(바이알1, 군청색마개 바이알) : 무색 또는 약간의 백탁의 액이 담긴 바이알 어쥬번트바이알(바이알2, 백색마개 바이알) : 균등한 백탁액이 담긴 바이알 ○ 접종하기 전, 아래와 같이 혼합하여 사용한다. 1. 어쥬번트바이알(백색마개 바이알)에서 주사기로 정확히 1.5mL를 뽑은 다음 항원바이알(군청색마개 바이알)에 옮겨 담는다. 사용한 어쥬번트바이알(백색마개 바이알)은 폐기한다. 2. 두 용액이 완전히 혼합되도록 항원바이알(군청색마개 바이알)을 거품이 생기지 않도록 5회 이상 부드럽게 섞는다. 3. 혼합 후에는 백탁액이고, 용액 상층부에 거품이 생긴 경우 거품이 소거될 때까지 용액을 그대로 둔다. 4. 혼합 후 이상이 있는 경우에는 사용하지 않는다. 5. 투여하기 전까지 2~8℃에 보관한다. ※ 한번 조제된 것은 당일 중에 사용한다. ※ 주사침 및 주사기는 피접종자마다 반드시 바꾸어 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201000090/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
   }
  ]
 }

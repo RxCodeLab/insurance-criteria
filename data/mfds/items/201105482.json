@@ -12,17 +12,26 @@
  "edi_code": "643903661",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201105482",
- "history_fetched_at": "2026-08-28T13:24:26Z",
  "revisions": [
   {
    "revision_id": "201105482-747bc8f6",
    "content_sha256": "747bc8f64b263e685285f2846444fd2550abaa8c99ca773512e6ba7a39471567",
    "ee_text": "안구건조증이나 바람· 태양에 노출되어 생기는 화끈거리는 증상, 자극감, 불쾌감을 일시적으로 완화시킴, 자극감을 예방하기 위하여 사용할 수 있다.",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105482/EE",
    "first_observed_at": "2026-08-28T13:24:26Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:42Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201105482-f49ac36b",
+   "content_sha256": "f49ac36b2cce6a96cb3294e55dd8628adedeacf2d5b41245fac20e51b57d403b",
+   "text": "필요시 증상이 있는 눈에 1~2방울씩 점안하고 점안 후 남은 액과 용기는 버린다. 다른 점안제와 동시에 사용할 경우, 희석 효과를 피하기 위해 적어도 15분의 간격을 두고 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105482/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

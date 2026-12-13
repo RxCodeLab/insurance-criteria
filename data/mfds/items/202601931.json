@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX26",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601931",
- "history_fetched_at": "2026-09-08T09:05:28Z",
  "revisions": [
   {
    "revision_id": "202601931-8e58fec2",
    "content_sha256": "8e58fec28ce8bb52cb77e3cda0d6d9d0488fc26290fc7bbd355e2ace40aebd4e",
    "ee_text": "꽃가루, 집 먼지 (실내 먼지) 등에 의한 다음과 같은 코의 알레르기 증상의 완화 : 재채기, 콧물, 코 막힘",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601931/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:28Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-07-02"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601931-ee66f2e6",
+   "content_sha256": "ee66f2e6bacde6573214624cb9421dcdd70de709997d0d830d696b3913f47046",
+   "text": "성인 및 만 15세 이상 청소년 : 1회 1캡슐, 1일 2회 아침, 저녁에 복용한다. 만 15세 미만 소아: 이 약에 대한 안전성 및 유효성이 확립되지 않았다. 신장애 환자 : 사용상의 주의사항 “4. 다음과 같은 사람은 이 약을 복용(사용)하기 전에 의사, 치과의사, 약사와 상의할 것 9) 신장애 환자”항 참조.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601931/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

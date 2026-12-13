@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202422",
- "history_fetched_at": "2026-09-08T08:36:22Z",
  "revisions": [
   {
    "revision_id": "200202422-863e5659",
    "content_sha256": "863e5659371fbabef37538eb2702bb0239b914ae1c800ec4870723b8f9192207",
    "ee_text": "정신적-신체적 기능무력 증상(피로, 집중력 장애)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202422/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:22Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202422-5cf403e8",
+   "content_sha256": "5cf403e802db3a7ea43e922f8b3ff818a26cb04f4dfb360b2b9e10956c3c298e",
+   "text": "성인 : 1회 5밀리리터씩 1일 2-3회 식전에 소량의 물에 희석하여 복용한다. 3세이상의 소아 : 1회 2.5ml씩 1일 1-4회 식전에 소량의 물에 희석하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202422/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200001128",
- "history_fetched_at": "2026-09-08T08:33:39Z",
  "revisions": [
   {
    "revision_id": "200001128-e4e67cd1",
    "content_sha256": "e4e67cd1bf175cb35ee8a0d85ff5d37e86ee32892ceebea0ebf5e5b7134b1046",
    "ee_text": "자양강장, 허약체질, 육체피로, 병중ㆍ병후, 발육기",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001128/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:39Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200001128-33d65356",
+   "content_sha256": "33d653563f3d53065df146ffb34f6ceabe86f29ad8d12d7accf36dcc4e5c3730",
+   "text": "성인 : 홍삼분말로서 1회 900∼1200 mg, 1일 1회 아침 공복 시에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001128/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

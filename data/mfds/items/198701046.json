@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701046",
- "history_fetched_at": "2026-12-07T19:00:31Z",
  "revisions": [
   {
    "revision_id": "198701046-d771c3cc",
    "content_sha256": "d771c3cc4345f0cda635f3159d5a0d58c49c5ae0398775528e024dc86c0a201e",
    "ee_text": "진통, 진경",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701046/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:24Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d771c3cc4345f0cda635f3159d5a0d58c49c5ae0398775528e024dc86c0a201e",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "198701046-bf99cebe",
+   "content_sha256": "bf99cebe18a9811ee562fb1f780dbe2de7cfc9d8a8c8cb494fdd54d60f25468f",
+   "text": ": 1일 1.34-2.02그람을 3회 식전 또는 식간에 분할 복용한다. 연령, 증상에 따라 적의 증감하여 사용하고, 조제용에 배합할 경우 적의 감량하여 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701046/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

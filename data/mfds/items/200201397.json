@@ -12,17 +12,26 @@
  "edi_code": "671803511,671803514,671803521",
  "atc_code": "R05DB21",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201397",
- "history_fetched_at": "2026-09-08T08:36:12Z",
  "revisions": [
   {
    "revision_id": "200201397-0414c643",
    "content_sha256": "0414c643b5e383ae87299682faa10a5b46d6ea512eb066aab4dccf9d781a634a",
    "ee_text": "기침의 완화",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201397/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:12Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201397-6152e058",
+   "content_sha256": "6152e058e89761980ffbfecf8b628cacda4960f51646d0eaedd2f2fd705620e8",
+   "text": "성인 : 1일 3회 1회 5㎖ 복용 2-4세 : 1일 2회 1회 2㎖ 복용 4-7세 : 1일 2회 1회 3㎖ 복용 7-15세 : 1일 2회 1회 5㎖ 복용 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201397/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N07AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000591",
- "history_fetched_at": "2026-12-08T23:47:23Z",
  "revisions": [
   {
    "revision_id": "199000591-8c029c2a",
    "content_sha256": "8c029c2adb5b7a5144f43d5fadc5a971c7c7a50e111447c0efc2250451af289f",
    "ee_text": "1. 중증 근무력증 2. 비탈분극성 근이완제(투보쿠라린 등)의 해독제 3. 수술후ㆍ분만후 배뇨곤란",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000591/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:59Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8c029c2adb5b7a5144f43d5fadc5a971c7c7a50e111447c0efc2250451af289f",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "199000591-b80c614a",
+   "content_sha256": "b80c614af673731c399559903e24e3a48116ff544f7607ca8584fe482d782aa0",
+   "text": "성인 : 네오스티그민메틸황산염으로서 1회 0.25～0.5㎎ 1일 1～3회 근육 또는 피하주사한다. 1일 5㎎을 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000591/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

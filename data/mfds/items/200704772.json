@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200704772",
- "history_fetched_at": "2026-09-08T08:41:25Z",
  "revisions": [
   {
    "revision_id": "200704772-7b4edf9c",
    "content_sha256": "7b4edf9c172393aee67dcd725358b3a7c69fd46061bcb404205e9312a886dfa9",
    "ee_text": "1. 거미막밑출혈 수술 후의 뇌혈관 연축 및 이에 수반하는 뇌허혈 증상의 개선 2. 뇌혈전증(급성기)에 수반하는 운동장애의 개선",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704772/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:25Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200704772-2003a274",
+   "content_sha256": "2003a274448a0365c108549da8ba0104b6a827d35c82b7113ecf7934a099f756",
+   "text": "1. 거미막밑출혈 수술 후의 뇌혈관 경련 및 이에 따른 뇌허혈 증상의 개선 1) 성인 : 오자그렐나트륨으로서 1 일 80 mg을 적당량의 전해질액 또는 당류수액에 녹여서 24 시간에 걸쳐 정맥 내로 지속 투여한다. 2) 투여는 거미막밑출혈 수술 후 조기에 시작하여 2 주간 지속 투여하는 것이 바람직하다. 2. 뇌혈전증 질환(급성기)에 따른 운동장애의 개선 성인 : 이 약으로서 1 회 80 mg을 적당량의 전해질수액 또는 당류수액에 희석하여 2 시간에 걸쳐 1 일 2 회(아침, 저녁) 지속 정맥주사를 약 2 주간 한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704772/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

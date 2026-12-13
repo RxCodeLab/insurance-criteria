@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301501",
- "history_fetched_at": "2026-09-08T08:37:01Z",
  "revisions": [
   {
    "revision_id": "200301501-ec5f2d04",
    "content_sha256": "ec5f2d042729e7b3ed971596a47118be2e28708d4b2b92bfe5993e1783c3167b",
    "ee_text": "다음 질환 및 증상의 진통, 소염 - 퇴행성관절염(골관절염), 어깨관절주위염, 건 ㆍ건초염, 상완골상과염 (테니스엘보우 등), 근육통, 외상후의 종창 ㆍ동통",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301501/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:01Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301501-4c30d3e2",
+   "content_sha256": "4c30d3e24610bfd777e37cf1a2542cc070f1f4079ad705885ce0e41f4be9e4b0",
+   "text": "S-Type : 약면의 박리지를 떼어낸 후 1일 2회 환부에 부착한다. R-Type : 적당한 길이로 자르고 약면의 박리지를 떼어낸 후 1일 2회 환부에 부착한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301501/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:34Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601536-4fdc7356",
+   "content_sha256": "4fdc73569a5720d3088a069ad778cbb0fcc095cb52a83fed71497c82faf63fa1",
+   "text": "성인: 1일 1회, 1회 1~2정 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601536/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
  ]
 }

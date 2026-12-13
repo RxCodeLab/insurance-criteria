@@ -5,29 +5,33 @@
  "item_name": "헬민200연질캡슐(아르기닌티디아시케이트)",
  "entp_name": "동화약품(주)",
  "permit_date": "19870729",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261209",
+ "status": "취하",
  "main_item_ingr": "[M080276]아르기닌티디아시케이트",
  "main_item_ingr_eng": "Arginine Tidiacicate",
  "edi_code": "",
  "atc_code": "A05BA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700511",
- "history_fetched_at": "2026-12-07T18:58:45Z",
  "revisions": [
   {
    "revision_id": "198700511-7105fe15",
    "content_sha256": "7105fe15dc32363ff1308a1e9b5d65e8799c1372c1a9f3446e45395c4ea91438",
    "ee_text": "간기능장애의 보조치료",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700511/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:22Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "7105fe15dc32363ff1308a1e9b5d65e8799c1372c1a9f3446e45395c4ea91438",
-  "18"
+ "usage_revisions": [
+  {
+   "revision_id": "198700511-cf7fad43",
+   "content_sha256": "cf7fad439df8fb2d56ce76ee5c4bb45d633bd50adf0f4c18dd91f8868a998e8e",
+   "text": "성인 : 아르기닌티디아시케이트로서 1회 100 ∼ 200 mg, 1일 2회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700511/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "645403400",
  "atc_code": "J05AF08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201003199",
- "history_fetched_at": "2026-09-08T08:44:01Z",
  "revisions": [
   {
    "revision_id": "201003199-6bd63ec0",
    "content_sha256": "6bd63ec01e4bb074b7c66fe61657e4e6ca22175e980ff2c112f050ffdea39fde",
    "ee_text": "(정제) 활동성 바이러스 복제가 확인되고, 혈청 아미노전달효소(ALT 또는 AST) 가 지속적으로 상승되거나 조직학적으로 활동성 질환이 확인된 만성 B형 간염 바이러스 감염증 환자의 치료 (조직학적, 바이러스학적, 생화학적, 혈청학적 반응을 근거로 대상성 간기능을 나타내는 HBeAg+ 및 HBeAg- 만성 B형 간염 환자 및 대상성 혹은 비대상성 간기능을 나타내는 라미부딘 내성 B형 간염 환자)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003199/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:01Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201003199-38a165c7",
+   "content_sha256": "38a165c742e47e1ff91cccf484701d3614c593d402e11aa6e7cb7d13e482c00a",
+   "text": "1. 성인 아데포비어피복실로서 1일 1회 10 mg을 식사와 상관없이 경구투여한다. 2. 신장애 환자 신장애 환자에게 이 약을 투여하였을 때 약물의 유의성 있는 노출 증가가 관찰되었다. 그러므로 크레아티닌청소율이 50 mL/min 미만인 환자에서는 투여 간격을 아래 표와 같이 조절해야 한다. 이 투여 간격 조절 지침에 대한 안전성 및 유효성은 임상적으로 평가되지 않았으며, 치료 시작시에 이미 신장애가 있었던 환자의 자료로부터 얻은 것이므로, 이 약으로의 치료 도중에 신장애가 발생한 환자에게 이 지침을 적용하는 것은 적절하지 않다. 그러므로 이들 환자에 대한 임상반응 및 신기능을 세심하게 모니터링 하도록 한다. <표> 신장애 환자 투여간격 조절 지침 * 크레아티닌청소율은 제지방 체중 또는 이상 체중을 이용한 Cockcroft-Gault method로 계산한 것이다. 크레아티닌청소율이 10 mL/min 미만으로 혈액투석을 하지 않는 환자에서는 아데포비어의 약동학은 평가된 바가 없으므로 이 환자들에 대한 투여 지침은 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003199/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500301",
- "history_fetched_at": "2026-12-06T22:26:49Z",
  "revisions": [
   {
    "revision_id": "198500301-5dddd40b",
    "content_sha256": "5dddd40b38bd924355ab03095975c8e924a1996f3b4fb82902310a28cc040948",
    "ee_text": "전신권태, 신경통, 신경쇠약, 식욕감퇴(식욕부진), 손발이 참",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500301/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5dddd40b38bd924355ab03095975c8e924a1996f3b4fb82902310a28cc040948",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "198500301-32825ecc",
+   "content_sha256": "32825ecc72e93a2800eac521badc07c315401ae753e04cd0c20ffe9b0861827e",
+   "text": "보통 성인 1회 30환을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500301/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

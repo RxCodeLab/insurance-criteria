@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400296",
- "history_fetched_at": "2026-09-08T08:37:32Z",
  "revisions": [
   {
    "revision_id": "200400296-fccc6c5a",
    "content_sha256": "fccc6c5a1d690d47b64fecad389ff0dd3ba38dcca9065d5b2d87bb26f3389157",
    "ee_text": "(주사제)☆ 수술 후 사지의 유연부 부종 및 종창 ☆ 국내임상시험 결과 추가 제출",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400296/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:32Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2020-01-06"
+   "last_observed_at": "2026-12-13T05:25:19Z"
   },
   {
    "revision_id": "200400296-635c1e90",
@@ -43,6 +41,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:37:32Z",
    "last_observed_at": "2026-09-08T08:37:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400296-3664c285",
+   "content_sha256": "3664c2856088c05df77be6b4ad3d041af2ab8acdf516a1f69c59056b430275ba",
+   "text": "(주사제)☆ 초기에는 1회 1앰플, 1일 3회 주사한다. 어느 정도 증상이 완화되면 1회 1앰플을 1주 1～2회 2～3주간 정맥, 근육, 피하, 활액낭 주위 또는 관절주위에 주사한다. ☆ 국내임상시험 결과 추가 제출",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400296/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

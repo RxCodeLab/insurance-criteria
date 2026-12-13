@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603375",
- "history_fetched_at": "2026-11-07T18:57:10Z",
  "revisions": [
   {
    "revision_id": "202603375-219acf69",
    "content_sha256": "219acf69558563c6df66dd94cacedaa075c48af5bd969506a64245bd35c25c71",
    "ee_text": "1. 적응증 이 약은 성인 환자에서 다음 감염의 치료에 사용된다: • 복잡성 복강내 감염 (cIAI)(메트로니다졸과 병용 투여) • 인공호흡기 관련 폐렴(VAP)을 포함한 원내감염 폐렴(HAP) 2. 유효균종 복잡성 복강내 감염 (cIAI): 그람-음성균 Escherichia coli, Klebsiella pneumoniae, Klebsiella oxytoca, Enterobacter cloacae complex, Citrobacter freundii complex, Proteus mirabilis. 인공호흡기 관련 폐렴(VAP)을 포함한 원내감염 폐렴(HAP): 그람-음성균 Klebsiella pneumoniae, Enterobacter cloacae complex, Serratia marcescens, Escherichia coli, Klebsiella oxytoca, Stenotrophomonas maltophilia, Proteus mirabilis, Morganella morganii. 약물 내성균의 발현을 줄이고 이 약 및 다른 항생제의 효과를 유지하기 위해, 이 약은 유효 균종에 의한 감염임이 확인되거나 또는 유효 균종에 의한 것이라고 의심되는 감염 시에만 사용한다. 배양 및 감수성 정보가 있는 경우, 항균 요법의 선택 또는 변경 시 이를 우선적으로 고려해야 하며, 이러한 정보가 없는 경우에는 지역 역학 자료 및 감수성 패턴이 경험적 치료 선택에 참고될 수 있다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603375/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:57:10Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-11-04"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603375-527f9e35",
+   "content_sha256": "527f9e350ead9d07ac652e93a69278a062312653143456f8aee6a51bcac64492",
+   "text": "이 약은 감염성 질환 관리에 적절한 경험이 있는 의사와 상의한 후에, 치료 옵션이 제한적인 성인 환자의 호기성 그람음성균으로 인한 감염 치료에 사용하는 것을 권장한다. 1. 투여 방법 정맥투여용. 이 약은 3시간에 걸쳐 정맥내주입으로 투여한다. 이 약 투여 전, 약의 재구성과 희석은 ‘10. 적용상의 주의’를 참조한다. 2. 투여용량 추정 크레아티닌 청소율(CrCL)이 50 mL/min을 초과하는 성인에 대한 용량 표 1은 크레아티닌 청소율이 50 mL/min 을 초과하는 환자에서의 정맥투여 권장 용량이다. 1회 부하용량을 투여한 후 다음 투여 간격부터 유지용량을 투여한다. [표 1] 크레아티닌 청소율a이 50mL/min을 초과하는 성인 환자에서의 감염 종류별 정맥투여 권장 용량 감염 종류 아즈트레오남/아비박탐 용량 주입시간 투여간격 치료기간 부하 유지 복잡성 복강내 감염 (cIAI)b,c 2 g/0.67 g 1.5 g/0.5 g 3시간 매 6시간마다 5-14일 인공호흡기 관련 폐렴(VAP)을 포함한 원내감염 폐렴(HAP)c,d 2 g/0.67 g 1.5 g/0.5 g 3시간 매 6시간마다 7-14일 a Cockcroft-Gault 공식을 이용하여 계산. b 메트로니다졸과 병용하여 사용. c 그람-양성균이 감염 과정의 원인이거나 원인으로 의심되는 경우, 그람-양성균에 활성인 항생제와 병용하여 사용. d 녹농균이 감염 과정의 원인이거나 원인으로 의심되는 경우, 녹농균에 활성인 항생제와 병용하여 사용. 3. 신장애 경증 신장애 환자(추정 크레아티닌 청소율: 50 mL/min 초과 - 80 mL/min 이하)에서 용량 조절은 필요하지 않다. 표 2는 추정 크레아티닌 청소율이 50 mL/min이하인 환자에 대한 권장 용량조절을 보여준다. 1회 부하용량을 투여한 후 다음 투여 간격부터 유지용량을 투여한다. [표 2] 추정 크레아티닌 청소율이 50 mL/min 이하인 환자에서의 권장용량 추정 크레아티닌 청소율(mL/min)a 아즈트레오남/아비박탐 용량 주입시간 투여간격 부하 유지 30 초과 - 50 이하 2 g/0.67 g 0.75 g/0.25 g 3시간 매 6시간마다 15 초과 - 30 이하 1.35 g/0.45 g 0.675 g/0.225 g 3시간 매 8시간마다 15 mL/min 이하(간헐적 혈액 투석 중인 환자) b,c 1 g/0.33 g 0.675 g/0.225 g 3시간 매 12시간마다 a Cockcroft-Gault 공식을 이용하여 계산. b 아즈트레오남과 아비박탐은 혈액 투석으로 제거된다. 혈액 투석일에는 혈액투석을 완료한 후 이 약을 투여해야 한다. c 혈액 투석을 시작하지 않는 한, 크레아티닌 청소율 ≤ 15 mL/min인 환자에게 아즈트레오남/아비박탐을 사용해서는 안 된다. 신장애 환자에서 추정 크레아티닌 청소율을 면밀하게 모니터링하는 것을 권장한다. 4. 간장애 간장애 환자에서 용량 조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603375/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

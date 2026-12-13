@@ -7,7 +7,7 @@
  "permit_date": "20120103",
  "cancel_date": "20250101",
  "status": "유효기간만료",
- "main_item_ingr": "[M040353]아세트아미노펜|[M050058]구아이페네신|[M223470]노스카핀염산염수화물",
+ "main_item_ingr": "[M223470]노스카핀염산염수화물|[M050058]구아이페네신|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/Guaifenesin/Noscapine Hydrochloride Hydrate",
  "edi_code": "",
  "atc_code": "R05X",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상(기침, 가래, 인후통, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200076/EE",
    "first_observed_at": "2026-08-27T12:59:24Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201200076-29822a84",
+   "content_sha256": "29822a84df3fc93f19b7b8b85d008cd072c8852a18fe503feaa37bf1a62b686c",
+   "text": "* 성인 : 1회 15mL를 1일 3회 식후 30분에 복용하되, 증상에 따라 취침 전 1회 추가복용한다. * 만 15세 미만의 어린이 : 아래 표에 따라 1일 3회 식후 30분에 복용하되, 증상에 따라 취침 전 1회 추가복용 한다. 연령 1회 복용량 만 11세 이상 ~ 만 15세 미만 10mL 만 7세 이상 ~ 만 11세 미만 7.5mL 만 3세 이상 ~ 만 7세 미만 5mL 만 2세 이상 ~ 만 3세 미만 3.75mL 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200076/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

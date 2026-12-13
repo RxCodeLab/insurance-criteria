@@ -13,6 +13,10 @@
  "atc_code": "V06DD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199602559",
  "history_fetched_at": "2026-12-04T21:07:40Z",
+ "history_revision": [
+  "4d00f243e5ab4b0a82ae59e6a71f5e8bafaf6ed7b8f103a3c629de9ae5aae8ea",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602559/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199602559-4d00f243",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:30:23Z"
   }
  ],
- "history_revision": [
-  "4d00f243e5ab4b0a82ae59e6a71f5e8bafaf6ed7b8f103a3c629de9ae5aae8ea",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602559/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199602559-4ce68a4b",
+   "content_sha256": "4ce68a4b6159f1120c12a50cf7fc4eebf7c4b3ac13109a4a848260600fac5d37",
+   "text": "19세 이상의 성인 : L-아스파르트산-L-아르기닌으로서 1회 1.0 g씩 1일 2 ∼ 3회 식전에 복용할 것. 12 ∼ 18세 : 이 약으로서 1회 1.0 g씩 1일 1 ∼ 2회 식전에 복용할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602559/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

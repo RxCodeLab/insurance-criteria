@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602501",
- "history_fetched_at": "2026-09-08T09:05:41Z",
  "revisions": [
   {
    "revision_id": "202602501-acdb17bd",
    "content_sha256": "acdb17bd87a80739e792f02a68074312933eb1b5877b83d235996897fd07a885",
    "ee_text": "심상성여드름(보통여드름)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602501/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:41Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-08-26"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602501-95e16a5a",
+   "content_sha256": "95e16a5af392cb089949f6a8fbeafa42f200237f14fed6a8f785082c5a50aa69",
+   "text": "이 약을 바르기 전에 질환 부위를 깨끗한 물 또는 순한 세안제로 깨끗이 씻고 건조한다. 의사 또는 약사의 별도의 지시가 없는 한 질환 부위에 1일 2회(아침, 저녁) 충분히 바른 후에 잘 문질러 준다. 이 약의 치료 기간은 개인에 따라 또는 여드름의 정도에 따라 다르나 일반적으로 약 4주 후부터 뚜렷한 치료 효과가 나타난다. 그러나 최적의 치료 효과를 얻기 위해서는 수개월간 규칙적으로 꾸준히 사용한다. 이 약은 1년 이상의 임상 사용경험이 없다. 피부 자극이 매우 심한 경우에는 자극이 사라질 때까지 사용횟수를 1일 1회로 줄이거나 치료를 일시적으로 중단한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602501/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

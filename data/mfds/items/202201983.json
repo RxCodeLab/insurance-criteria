@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07AP03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201983",
- "history_fetched_at": "2026-09-08T09:01:19Z",
  "revisions": [
   {
    "revision_id": "202201983-6ba2eb05",
    "content_sha256": "6ba2eb0524413a4899dcefb591deaa295b6c8413581afc7888ad4c92c80c9b0e",
    "ee_text": "생후 6 개월 이상 소아부터 만45세 이하 성인에서 살모넬라 장티푸스균(Salmonella Typhi)에 의한 질병의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201983/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:19Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-05-12"
+   "last_observed_at": "2026-12-13T05:27:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201983-ad2e910e",
+   "content_sha256": "ad2e910ecb39b9726811b4adf1c01643937b7ee7a1960c672bc6bfa79921daf2",
+   "text": "1회 용량 0.5mL을 1회 상완 삼각근에 근육주사한다. 생후 6개월 이상~만 2세 미만 소아의 경우 대퇴부 전외측에 근육주사 할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201983/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:21Z",
+   "last_observed_at": "2026-12-13T05:27:21Z"
   }
  ]
 }

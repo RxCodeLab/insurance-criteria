@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:25:01Z",
    "last_observed_at": "2026-08-28T13:25:01Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803967-613612f6",
+   "content_sha256": "613612f64e93f0581361357b66af0f44116b8c206b93358750a7d9ac03ce288d",
+   "text": "이 약은 성인에 한하여 1일 1회, 저녁식사와 함께 투여한다. 메트포르민염산염과 로수바스타틴칼슘을 병용으로 복용하고 있는 환자에게 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환하여 투여한다. 이 약의 안전성·유효성은 메트포르민염산염 1500 mg 용량에서 확인되었다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803967/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
+  }
  ]
 }

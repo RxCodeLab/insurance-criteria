@@ -7,22 +7,31 @@
  "permit_date": "20080509",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M100596]비마토프로스트|[M222894]티몰롤말레산염|[M100596]비마토프로스트|[M222894]티몰롤말레산염",
+ "main_item_ingr": "[M222894]티몰롤말레산염|[M100596]비마토프로스트|[M222894]티몰롤말레산염|[M100596]비마토프로스트",
  "main_item_ingr_eng": "Bimatoprost/Timolol Maleate",
  "edi_code": "624900451,624900461",
  "atc_code": "S01ED51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200805356",
- "history_fetched_at": "2026-09-08T08:42:30Z",
  "revisions": [
   {
    "revision_id": "200805356-d1ca52b0",
    "content_sha256": "d1ca52b06b9120b425de86b144fd589d71731b877df015fee19f798aa4611274",
    "ee_text": "국소베타차단제 또는 프로스타글란딘유도체에 불충분하게 반응하는 개방각 녹내장환자ㆍ고안압환자에서의 안압감소",
-   "ee_doc_id": "29",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805356/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:30Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200805356-86e20ed8",
+   "content_sha256": "86e20ed8639a60651d763f66c80217c0ceb276d71b10cc5c60a7c8bdbe2ba8ab",
+   "text": "성인(18세 이상, 고령자 포함) : 1일 1회 1방울 아침 또는 저녁에 질환이 있는 눈에 점안한다. 매일 같은 시간대에 투여하여야한다. 관련문헌정보에 따르면 아침보다 저녁에 투여하는 것이 안압감소에 더 효과적일 수 있다. 그러나 아침이나 저녁투여를 고려할 때 환자의 투약 순응도를 고려해야 한다. 1회 용량을 빠뜨렸더라도 계획된 대로 다음 회 투약을 하여 치료를 지속하여야 한다. 용량은 매일 1방울을 초과하여서는 안 된다. (1회용 제품에 한함) 한 개의 용기에 들어있는 약액의 양은 양쪽 눈에 적용하기에 충분하다. 1회 사용 후 재사용하지 말고 남은 용액은 즉시 폐기한다. 1가지 이상의 점안제를 사용하고 있다면, 각각 5분 이상의 시간 간격을 두고 약물을 투여하여야 한다. 어린이 및 청소년에 대한 안전성 및 유효성은 확립되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805356/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

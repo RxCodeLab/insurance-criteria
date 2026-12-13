@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AH",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202200972",
- "history_fetched_at": "2026-09-08T09:01:10Z",
  "revisions": [
   {
    "revision_id": "202200972-c6f3df48",
    "content_sha256": "c6f3df485be29a2b0ccff3a1be82df7abb7f4197eb3e8c7c0aedf181dc160ecd",
    "ee_text": "1. 주효능 효과 1) 다음 질환의 제산작용 및 증상의 개선 : 위ㆍ십이지장궤양, 위염, 위산과다 2) 산증의 개선 2. 다음 질환에도 사용할 수 있다. 요산배설의 촉진과 통풍발작의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200972/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:10Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-03-07"
+   "last_observed_at": "2026-12-13T05:27:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202200972-5ffa971d",
+   "content_sha256": "5ffa971dfdec744ad96616cd58e351d15eeee4beba83730fd6125709f6d1f5e7",
+   "text": "성인 : 탄산수소나트륨으로서 1회 0.5-1g, 1일 3-5g을 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200972/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:18Z",
+   "last_observed_at": "2026-12-13T05:27:18Z"
   }
  ]
 }

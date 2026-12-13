@@ -7,22 +7,31 @@
  "permit_date": "20200217",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222842]리도카인염산염수화물|[M278021]염화세틸피리디늄수화물",
+ "main_item_ingr": "[M278021]염화세틸피리디늄수화물|[M222842]리도카인염산염수화물",
  "main_item_ingr_eng": "Cetylpyridinium Chloride Hydrate/Lidocaine Hydrochloride Hydrate",
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202001085",
- "history_fetched_at": "2026-08-28T13:25:15Z",
  "revisions": [
   {
    "revision_id": "202001085-029e0fa3",
    "content_sha256": "029e0fa30924ba8ffac89437fb9e33ba1d5c6b5edaadb889edd8aa6f7c84cc2d",
    "ee_text": "의치 자극이나 입안의 궤양으로 인한 통증 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001085/EE",
    "first_observed_at": "2026-08-28T13:25:15Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-02-17",
+   "last_observed_at": "2026-12-13T05:26:51Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001085-59fd98d8",
+   "content_sha256": "59fd98d8cd0b80d56f7b74d873709df9799bdbe373957cb613ced7b67808b7c5",
+   "text": "면봉이나 깨끗한 손으로 소량을 덜어 통증 부위에 바른다. 20분 이상 기다려도 통증이 계속되는 경우에는 추가로 이 약을 바를 수 있으며, 그 후에는 3시간 이상 간격을 두고 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001085/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:51Z",
+   "last_observed_at": "2026-12-13T05:26:51Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "651903820",
  "atc_code": "N05AL05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201301616",
- "history_fetched_at": "2026-09-08T08:45:45Z",
  "revisions": [
   {
    "revision_id": "201301616-b825dd31",
    "content_sha256": "b825dd317e318535a91354f762250625d37ac5f7be56ed7dc56c80edd1a96687",
    "ee_text": "정신분열병",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201301616/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:45Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201301616-a8125bb0",
+   "content_sha256": "a8125bb09e8695ef99034bd06cf3e019f13afe99602c404a7525bf1901feb974",
+   "text": "○ 성인 1) 급성 정신병 삽화(acute psychotic episode)의 경우 1일 400 ~ 800mg이 권장되며 1일 최대 1,200mg까지 투여할 수 있다. 1일 1,200mg을 초과하는 용량은 안전성이 확립되지 않았으므로 사용하지 않는다. 양성 증상과 음성 증상이 혼합되어 나타나는 경우 양성 증상이 최적으로 조절될 수 있도록 용량을 조절해야 한다. 음성증상이 우세한 경우 1일 권장량은 50∼300 mg이다. 용량은 각 개인에 따라 조절되어야 한다. 최적 용량은 1일 약 100mg 정도이다. 일반적으로, 1일 용량이 400 mg 이하인 경우, 1일 1회 경구 투여하고, 1일 용량이 400 mg을 초과하는 경우에는 1일 2회 분할 투여한다. 이 약으로 치료를 시작할 때 용량 적정은 필요하지 않으며 용량은 개인의 반응에 따라 조절되어야 한다, 이 약의 유지 용량은 환자의 임상 상태에 따라 조절되어야 하며, 가능한 최소 유효량을 투여해야 한다. 2) 신장애 환자 이 약은 신장으로 배설되므로, 신장애 환자의 용량은 크레아티닌청소율이 30∼60 mL/min 인 경우에는 절반으로 용량을 감량시키고, 크레아티닌 청소율이 10∼30 mL/min인 경우에는 1/3로 감량 투여하도록 한다. 특별한 자료가 없으므로, 중증의 신장애(크레아티닌 청소율 ＜ 10 mL/min)가 있는 환자의 경우, 이 약을 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201301616/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

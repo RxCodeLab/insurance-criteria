@@ -13,6 +13,11 @@
  "atc_code": "J01FA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800718",
  "history_fetched_at": "2026-12-08T02:21:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "153ad1c08b1b8f0647da189c6f5463e980e116307a9e3d76de8be932243c71b5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800718/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198800718-153ad1c0",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "153ad1c08b1b8f0647da189c6f5463e980e116307a9e3d76de8be932243c71b5",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800718/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198800718-a9ca5b71",
+   "content_sha256": "a9ca5b71c58326a8c45e07ac369d6fd5b1c7380349db552dda8210e8d1745fcf",
+   "text": "성인 : 록시트로마이신으로서 1회 150㎎(역가)을 1일 2회 (아침, 저녁) 식전에 경구투여한다. 폐렴의 경우 1일 1회 300mg(역가)을 아침 식전에 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800718/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

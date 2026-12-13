@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200001497",
- "history_fetched_at": "2026-09-08T08:33:43Z",
  "revisions": [
   {
    "revision_id": "200001497-29afdd28",
    "content_sha256": "29afdd287195606fcc89beb10e2d9b711a24608016349fdf697630e82819fd93",
    "ee_text": "1. 다음 질환에 의한 여러 증상의 개선 : 뇌경색후유증, 뇌출혈후유증, 뇌동맥경화증 2. 다음 질환에 의한 말초순환장애 : 사지의 폐색성동맥질환, 레이노병 및 레이노증후군, 기타 말초순환장애에 의한 여러 증후군 3. 노인성 동맥경화성두통 4. 고혈압의 보조요법",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001497/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:43Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200001497-aa5051b0",
+   "content_sha256": "aa5051b0ec8fa52e5e3c6ae6a7d2a9480cdbc02deb3990663f52254acdd5c25d",
+   "text": "(경구 : 정제) 성인 : 니세르골린으로서 1회 5-10㎎ 1일 2-3회 식전에 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 니세르골린으로서 1회 2-4㎎ 1일 2회 근육주사 또는 4-8㎎을 100㎖의 생리식염주사액에 넣어 점적 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001497/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AD53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201800996",
- "history_fetched_at": "2026-09-08T08:52:54Z",
  "revisions": [
   {
    "revision_id": "201800996-7a648e7e",
    "content_sha256": "7a648e7e54e343a9c12e8aeb77c8619c0b2deba9dc884e2260f26f4f7db48e3a",
    "ee_text": "12세 이상에서 면포, 구진, 농포가 나타나는 중등증에서 중증의 여드름의 국소치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800996/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:54Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-02-27"
+   "last_observed_at": "2026-12-13T05:26:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800996-91118f82",
+   "content_sha256": "91118f82daad235557841792dbd6e389e1c2a729b5fed8b38443f6008ad54f6a",
+   "text": "(겔제) 환부를 깨끗이 씻은 후 1일 1회 저녁에 여드름이 있는 부위에 얇게 펴바른다. 바를 때에는 손가락 끝을 이용해 눈, 입술, 그리고 점막을 피해 얇게 펴바른다. 피부 자극이 나타나면 비자극적 보습제를 사용하거나, 도포횟수를 줄이거나(예, 2일에 한번) 일시적 또는 영구적으로 치료를 중단한다. 치료기간은 의사의 진단에 근거하여 정해지며, 보통 치료시작 1~4주후에 초기 임상적 개선이 나타난다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800996/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:23Z",
+   "last_observed_at": "2026-12-13T05:26:23Z"
   }
  ]
 }

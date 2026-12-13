@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "R06AE07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400028",
- "history_fetched_at": "2026-09-08T09:02:36Z",
  "revisions": [
   {
    "revision_id": "202400028-c7a32456",
    "content_sha256": "c7a32456242445e9bb331bba6863b9c0bb7c29f742f3ae7eb8f6fcce6379a511",
    "ee_text": "계절성 및 다년성 알레르기성 비염[코염], 알레르기성 결막염, 만성 특발성[원인 불명의] 두드러기, 피부소양증[가려움증]",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400028/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:36Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2024-04-01"
+   "last_observed_at": "2026-12-13T05:27:33Z"
   },
   {
    "revision_id": "202400028-37212e7c",
@@ -33,6 +31,17 @@
    "official_revision_date": "2024-01-04",
    "first_observed_at": "2026-09-08T09:02:36Z",
    "last_observed_at": "2026-09-08T09:02:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400028-6082ec56",
+   "content_sha256": "6082ec56faebc69a87b665496b2d941cd61f56fca88d4640adea00819146b3fd",
+   "text": "1. 성인 및 12세 이상의 소아 : 세티리진염산염으로서 1일 1회 10mg 경구 투여한다[복용한다]. 2. 2-12세 미만의 소아 - 체중이 30kg이상인 경우 : 이 약으로서 1일 10mg 투여한다. - 체중이 30kg미만인 경우 : 이 약으로서 1일 5mg 투여한다. 3. 이상반응에 민감한 환자의 경우에는 아침, 저녁으로 분할 투여한다. 4. 연령[나이], 증상에 따라 적절히 증감한다. 5. 신장애[신장장애] 환자 : 투여 간격은 환자의 신기능에 따라 조절되어야 한다. 다음 표를 참조하여 용량을 조절한다. 이 용량 표를 사용하기 위해서는 mL/min 단위의 크레아티닌 청소율 (CLcr)이 필요하다. CLcr (mL/min)은 다음 공식을 이용하여 혈청 크레아티닌 (mg/dL) 측정치로부터 계산된다 : CLcr = [140 – 연령 (세)] × 체중 (kg) (여성인 경우 × 0.85) 72 × 혈청 크레아티닌 (mg/dL) 신기능이 손상된 성인 환자에 대한 용량 조절 구분 크레아티닌 청소율 (mL/min) 용량 및 빈도 정상 ≥80 1일 1회, 10 mg 경증 50 – 79 1일 1회, 10 mg 중등도 30 – 49 1일 1회, 5 mg 중증 < 30 매 2일마다 1회, 5 mg 말기 단계의 신 질환을 가진 투석중인 환자 <10 금기 신장애[신장장애]를 가진 소아 환자는 환자의 신청소율과 체중을 고려하여 개별적으로 용량을 조절해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400028/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

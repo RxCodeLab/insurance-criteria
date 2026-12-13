@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "N06BX12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200706934",
- "history_fetched_at": "2026-09-08T08:41:36Z",
  "revisions": [
   {
    "revision_id": "200706934-3d6adb77",
    "content_sha256": "3d6adb77a3440544669411d39d0452122997e864c8df426a27317f00d98ebd7c",
    "ee_text": "<삭제> ※ 제출된 임상시험 결과가 유효성을 입증하지 못함",
-   "ee_doc_id": "23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706934/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:36Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2022-10-06"
+   "last_observed_at": "2026-12-13T05:25:31Z"
   },
   {
    "revision_id": "200706934-8017b8e5",
@@ -43,6 +41,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:41:36Z",
    "last_observed_at": "2026-09-08T08:41:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200706934-3d6adb77",
+   "content_sha256": "3d6adb77a3440544669411d39d0452122997e864c8df426a27317f00d98ebd7c",
+   "text": "<삭제> ※ 제출된 임상시험 결과가 유효성을 입증하지 못함",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706934/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

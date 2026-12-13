@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "B05XA18",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106167",
- "history_fetched_at": "2026-08-28T13:25:25Z",
  "revisions": [
   {
    "revision_id": "202106167-4d6c37cd",
    "content_sha256": "4d6c37cddbfa55378d8ed5a10e955b2e1ad3c1b55a0fef1129575be745e2ce69",
    "ee_text": "비경구영양요법(TPN)시 아연 보충",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106167/EE",
    "first_observed_at": "2026-08-28T13:25:25Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-25",
+   "last_observed_at": "2026-12-13T05:27:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106167-80421835",
+   "content_sha256": "80421835ff16a0b2aec07dad8c24f57c3802ab841359f875d33019168cbd0bc2",
+   "text": "구분 아연허용 용량범위 대사적으로 안정한 TPN 환자 2.5 ∼ 4 mg/일 소아 환자 5세이하: 100 ug/kg/일 체중 3 kg 이하의 미숙아 : 300 ug/kg/일 소장의 체액손실이 있는 성인 환자 추가로 12.2 mg/L(체액손실량) 또는 추가로 17.1 mg/kg(배설량) 급성이화상태 4.5 ∼ 6 mg/일 의사의 처방에 따라 사용하되 혈장내 미량원소량을 확인하여 용량조절의 지침으로 삼는다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106167/UD",
+   "official_revision_date": "20210825"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:38:49Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "80421835ff16a0b2aec07dad8c24f57c3802ab841359f875d33019168cbd0bc2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106167/UD"
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802731",
- "history_fetched_at": "2026-12-08T02:26:51Z",
  "revisions": [
   {
    "revision_id": "198802731-3ba5c019",
    "content_sha256": "3ba5c0199913e4490906d1d65fbaabf0cb4aa9cb0a6b9d9da62d42cb924a2fd7",
    "ee_text": "허약체질,육체피로,병중병후,위장허약,식욕부진,혈색불량,냉증",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802731/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:45Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "3ba5c0199913e4490906d1d65fbaabf0cb4aa9cb0a6b9d9da62d42cb924a2fd7",
-  "3"
+ "usage_revisions": [
+  {
+   "revision_id": "198802731-3ed609d7",
+   "content_sha256": "3ed609d7f4d4f8454f5e8608cfbd8aebe25af7b0c4434d4210e142564f69b12d",
+   "text": "성인 1일 2.0-3.0그람을 3회 식간에 분출복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802731/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

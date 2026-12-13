@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01ED05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201102794",
- "history_fetched_at": "2026-09-08T08:44:37Z",
  "revisions": [
   {
    "revision_id": "201102794-69335b11",
    "content_sha256": "69335b11408ca680a86d0bc489ed7a21c107b0ad1a60483b2efd993fec6a3bfc",
    "ee_text": "녹내장 및 고안압증",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201102794/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:37Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201102794-2f08b387",
+   "content_sha256": "2f08b38701f0a9c6a885978421db38435c5a98a5e4ff94f9af46d8503f5ec993",
+   "text": "보통 1% 제제를 1회 1적, 1일 1회 점안한다. 또는 충분한 효과가 나타나지 않는 경우에는 2% 제제를 이용하여 1회 1적, 1일 1회 점안한다. 다른 점안제와 병용할 경우에는 이 약 투여 전 적어도 10분간의 간격을 두고 이 약을 최후에 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201102794/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

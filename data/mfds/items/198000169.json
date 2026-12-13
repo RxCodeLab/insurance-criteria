@@ -13,6 +13,11 @@
  "atc_code": "A03AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000169",
  "history_fetched_at": "2026-12-06T17:59:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f1bcd30f2ac6eabd4383301bc184c886731b02c4c3def8376c1e895a7afe1f7b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000169/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198000169-f1bcd30f",
@@ -36,9 +41,15 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "f1bcd30f2ac6eabd4383301bc184c886731b02c4c3def8376c1e895a7afe1f7b",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000169/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198000169-049337d3",
+   "content_sha256": "049337d32212cb8c7d581e5fb360b95dab4be635ff25693a7c976a42030fe050",
+   "text": "o 성인 : 1회 15ml (트리메부틴으로서 72mg, 분말로서 9.15g) 1일 3회 식전에 경구투여한다. o 소아 6개월미만 : 1회 2.5ml(트리메부틴으로서 12mg, 분말로서 1.52g) 1일 2-3회 6개월이상 - 1세미만 : 1회 5ml(트리메부틴으로서 24mg, 분말로서 3.05g)1일2회 1세이상 - 5세미만 : 1회 5ml(트리메부틴으로서 24mg, 분말로서 3.05g) 1일 3회 5세이상 : 1회 10ml(트리메부틴으로서 48mg, 분말로서 6.1g) 1일 3회 식전에 경구투여한다. 연령, 증상에 따라 적절히 증감한다. 이 약 100g당 164ml의 현탁액이 되도록 표선까지 물을 가하여 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000169/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

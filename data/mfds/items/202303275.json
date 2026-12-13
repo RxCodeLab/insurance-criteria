@@ -7,22 +7,31 @@
  "permit_date": "20231204",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M256386]글리시리진산이칼륨|[M223211]클로르페니라민말레산염|[M223162]옥시메타졸린염산염",
+ "main_item_ingr": "[M223162]옥시메타졸린염산염|[M223211]클로르페니라민말레산염|[M256386]글리시리진산이칼륨",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/Dipotassium Glycyrrhizinate/Oxymetazoline Hydrochloride",
  "edi_code": "",
  "atc_code": "R01AB07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303275",
- "history_fetched_at": "2026-09-08T09:02:33Z",
  "revisions": [
   {
    "revision_id": "202303275-37e02323",
    "content_sha256": "37e02323438a58b9b9d8b3e639d8805034dfb1e1d7fde275ab2ac2dddbd1e5ee",
    "ee_text": "코감기(급성비염(코염)), 알레르기성 비염(코염) 또는 부비동염에 의한 다음 증상의 완화 : 코막힘, 콧물, 재채기, 머리무거움",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303275/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:33Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-12-04"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303275-cc793670",
+   "content_sha256": "cc793670c360a3fd95e710aa652645653a6fd3ad1b1b522fff5847b1702965d9",
+   "text": "만 7세 이상 및 성인에게 1일 3회, 1회 1번씩 양쪽 비강(코안)에 분무한다. 매회 최소 3시간 이상의 간격을 두고 적용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303275/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

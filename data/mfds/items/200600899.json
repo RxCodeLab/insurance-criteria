@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600899",
- "history_fetched_at": "2026-09-08T08:39:59Z",
  "revisions": [
   {
    "revision_id": "200600899-bf051671",
    "content_sha256": "bf0516715f6790d0ea8e9e8aa8661f9e8c463b28aba51d68d5c2acaca084c26f",
    "ee_text": "산소운반능과 적혈구의 보충이 요구되는 정상혈액량을 가진 빈혈환자의 치료에 사용한다.",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600899/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:59Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2020-08-21"
+   "last_observed_at": "2026-12-13T05:25:26Z"
   },
   {
    "revision_id": "200600899-51f0efca",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:39:59Z",
    "last_observed_at": "2026-09-08T08:39:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600899-3d3691c6",
+   "content_sha256": "3d3691c65689e707f0b2540a9b1139058294ca4f86ec764bcd2815cbe6bfb725",
+   "text": "1. 수혈세트를 사용하여 정맥으로 투여한다. 2. 사용량은 임상소견과 원인에 따라 결정된다. 3. 수혈량은 혈색소(Hb)나 적혈구용적률(Hct) 보다는 환자의 임상 상태를 평가하여 예측되는 출혈량 및 혈관 내 용적의 보충 등을 고려하여 결정해야 한다. 4. 산소운반능과 혈액량 보충이 동시에 요구되는 경우에는 생리식염수 등 결정질(crystalloid)을 농축적혈구와 함께 수혈함으로써 전혈 수혈에 대치할 수 있다. 5. 일반적인 수술 시 600mL 이하의 출혈에 대해서는 농축적혈구 수혈이 불필요하며 1,200mL 이상의 출혈에 대해서는 농축적혈구와 결정질 용액의 수혈이 필요하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600899/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

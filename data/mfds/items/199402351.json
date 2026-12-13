@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J04AK01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199402351",
- "history_fetched_at": "2026-08-28T13:23:46Z",
  "revisions": [
   {
    "revision_id": "199402351-fb9d5445",
    "content_sha256": "fb9d5445f0159466b5ad7794495931347bab7ba403ee0d07c4140accc3b6c578",
    "ee_text": "1. 유효군종 결핵군 2. 주 효능 효과 폐결핵. 기타 결핵증",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402351/EE",
    "first_observed_at": "2026-08-28T13:23:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:10Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199402351-929ac0f1",
+   "content_sha256": "929ac0f1b28d27e97cba30f35e7d34e5b361b7b8d958f488ad2bf549d5ccb91d",
+   "text": "타항결핵제와 병용할 것. 성 인 : 피라진아미드로서 1일량 1.5∼2.0g (1일 최고3g)을 1∼3회 분할 경 구 투여. 소 아 : 아직 용량이 확립되지 않음. 연령증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402351/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007082",
- "history_fetched_at": "2026-09-08T08:59:31Z",
  "revisions": [
   {
    "revision_id": "202007082-10d3242a",
    "content_sha256": "10d3242a5e13410c329e1dae140b838be978a66e61ab0322b904cf4fe44ed68b",
    "ee_text": "다음 질환에 의한 염증의 완화 ㆍ구내염(입안염), 치은염(잇몸염), 인두염 등의 구강인두의 염증 ㆍ치과 보존치료 또는 발치 후",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007082/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:31Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-15"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007082-1595ad0c",
+   "content_sha256": "1595ad0c0a316c205c5998f7c5f668e8c636e9ebb1d93454af576e621b4eee02",
+   "text": "ㆍ1회 용량은 이 약 10 mL 또는 이를 물로 희석한 용액이며, 1일 2～3회 입안을 헹구거나 가글한 후 뱉는다. ㆍ이 약은 최대 3일간 사용하도록 권장된다. ㆍ소아 환자에서는 충분히 연구되지 않았으므로 이 약의 사용은 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007082/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

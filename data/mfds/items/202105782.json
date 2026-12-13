@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03XC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202105782",
- "history_fetched_at": "2026-09-08T09:00:27Z",
  "revisions": [
   {
    "revision_id": "202105782-af73c3e0",
    "content_sha256": "af73c3e0ae3ae54714a9a6431181576e96eba375fa8a04a91b5e334233fa3f59",
    "ee_text": "폐경 후 여성의 골다공증 치료 및 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105782/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:27Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-06"
+   "last_observed_at": "2026-12-13T05:27:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202105782-8280d0a3",
+   "content_sha256": "8280d0a3edd39884d49e62742ddd132cdd14a8cc17c05e99ad477d901c827b60",
+   "text": "라록시펜염산염으로서 1일 1회 45mg을 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105782/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
  ]
 }

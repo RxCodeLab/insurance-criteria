@@ -7,22 +7,20 @@
  "permit_date": "20200622",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M264264]모메타손푸로에이트일수화물|[M233188]올로파타딘염산염",
+ "main_item_ingr": "[M233188]올로파타딘염산염|[M264264]모메타손푸로에이트일수화물",
  "main_item_ingr_eng": "Mometasone Furoate Monohydrate/Olopatadine Hydrochloride",
  "edi_code": "642105621,642105622",
  "atc_code": "R01AD59",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004522",
- "history_fetched_at": "2026-09-06T21:46:38Z",
  "revisions": [
   {
    "revision_id": "202004522-4c2fdfca",
    "content_sha256": "4c2fdfca1dcc3f9690b2ac8c22365051dffe311e6020b02160ad09fa02bc1b73",
    "ee_text": "6세 이상 소아 및 성인에서의 계절 알레르기비염 증상의 치료",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004522/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:46:38Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2025-02-12"
+   "last_observed_at": "2026-12-13T05:26:59Z"
   },
   {
    "revision_id": "202004522-763a4644",
@@ -33,6 +31,17 @@
    "official_revision_date": "2020-06-22",
    "first_observed_at": "2026-09-06T21:46:38Z",
    "last_observed_at": "2026-09-06T21:46:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004522-3ab1fd54",
+   "content_sha256": "3ab1fd544993221ed0cc7db2616c40e2aeaa6a9a9e3d469588fb16ce493550ff",
+   "text": "12세 이상 청소년 및 성인에서의 계절 알레르기 비염: 하루 2회 각 비공에 2번씩 분무한다. 6세 이상 12세 미만 소아에서의 계절 알레르기 비염: 하루 2회 각 비공에 1번씩 분무한다. (2주를 초과한 사용경험은 없다) 비강 내 투여로만 사용한다. 사용하기 전 용기를 잘 흔들어 준다. 처음 사용 시 6번 분무하고, 14일 이상 사용되지 않은 경우 2번 분무하거나 미세한 약액이 분무 될 때까지 분무한다. 눈이나 구강으로는 분무하지 않아야 한다. 이 약은 비강 내 적용하는 점비현탁제이다. 펌프를 1회 누를 때마다 0.1mL 현탁액이 분무되며, 올로파타딘염산염 0.665mg(올로파타딘으로서 0.6mg)과 모메타손푸로에이트 0.025mg을 포함하고 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004522/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:59Z",
+   "last_observed_at": "2026-12-13T05:26:59Z"
   }
  ]
 }

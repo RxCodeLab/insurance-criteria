@@ -12,17 +12,15 @@
  "edi_code": "645700121,645700122",
  "atc_code": "A07BC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300583",
- "history_fetched_at": "2026-09-08T08:36:49Z",
  "revisions": [
   {
    "revision_id": "200300583-2d8319a0",
    "content_sha256": "2d8319a0245974a86b63420be74d2ae3867edf6e497147f64a42af37d7340ed1",
    "ee_text": "1. 성인의 식도, 위·십이지장과 관련된 통증의 완화 2. 성인의 급·만성 설사",
-   "ee_doc_id": "40",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300583/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:49Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2026-07-06"
+   "last_observed_at": "2026-12-13T05:25:17Z"
   },
   {
    "revision_id": "200300583-cea0003d",
@@ -43,6 +41,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:36:49Z",
    "last_observed_at": "2026-09-08T08:36:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300583-0d7002e6",
+   "content_sha256": "0d7002e61fc7e91b894fb23aa39d7147f284236bc592d37e58a824f5c23036ad",
+   "text": "성인 : 디옥타헤드랄스멕타이트로서 1회 3 g을 1일 3회 경구 복용한다. 급성설사시의 초기 3일은 1일 용량을 2배로 증량할 수 있다. 식도염에는 식후에, 다른 적응증에는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300583/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

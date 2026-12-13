@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802326",
- "history_fetched_at": "2026-12-08T02:25:56Z",
  "revisions": [
   {
    "revision_id": "198802326-6c68a16c",
    "content_sha256": "6c68a16c1c8e38481f5e3634a41590b1b6923d6a6dcf3d55f6bfcad14e2e7329",
    "ee_text": "소화불량증상(복부팽만감, 소화의 지연, 트림, 구역)의 개선",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802326/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "6c68a16c1c8e38481f5e3634a41590b1b6923d6a6dcf3d55f6bfcad14e2e7329",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "198802326-21b60999",
+   "content_sha256": "21b60999ea894ed1dd3cc917ce3b678be07a22b893c2d4b5569b4d0412ebdbe6",
+   "text": "성인: 디히드록시디부틸에테르로서 1회 0.5g을 1일 3회 식전에 복용한다. 씹지 말고 삼킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802326/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

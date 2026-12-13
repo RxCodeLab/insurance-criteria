@@ -7,22 +7,20 @@
  "permit_date": "20010406",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M249378]헤파린나트륨|[M267385]세파연조엑스(1.8→1)|[M051015]알란토인",
+ "main_item_ingr": "[M051015]알란토인|[M267385]세파연조엑스(1.8→1)|[M249378]헤파린나트륨",
  "main_item_ingr_eng": "Allantoin/Cepae Soft Extract (1.8→1)/Heparin Sodium",
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200109572",
- "history_fetched_at": "2026-11-05T18:33:19Z",
  "revisions": [
   {
    "revision_id": "200109572-5fb3371c",
    "content_sha256": "5fb3371c069be1e294838fb149e6bbb1e06f725eb11f90cf4826ef7ef928b98b",
    "ee_text": "수술, 절단, 화상, 사고후의 비대성ㆍ켈로이드성, 운동제한성 또는 미용적 피부손상시의 상처 및 흉터, 외상(상처)성 경축(경련과 수축이 일어나 수축상태가 지속되는 현상), 상흔성 협착(좁아짐)",
-   "ee_doc_id": "28",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109572/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-05T18:33:19Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2026-11-03"
+   "last_observed_at": "2026-12-13T05:25:16Z"
   },
   {
    "revision_id": "200109572-8a0061c1",
@@ -33,6 +31,17 @@
    "last_observed_at": "2026-10-03T17:22:27Z",
    "official_revision_date": "2017-09-23",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200109572-62bc6f23",
+   "content_sha256": "62bc6f23617a1d9cb923bbd95b4f004c67752dc985174178280a2c6758a43f3c",
+   "text": "상처 부위에 충분히 침투할 때까지 하루 수 회 가볍게 마사지한다. 상처가 심하거나 오래된 상흔일 경우 고정하여 하루 저녁을 지낸다. 갓 생긴 상처의 경우, 극도의 추위, 자외선, 강한 마사지등 신체적 자극을 피한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109572/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

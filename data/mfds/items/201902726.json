@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902726",
- "history_fetched_at": "2026-08-27T12:46:01Z",
  "revisions": [
   {
    "revision_id": "201902726-15eb0d4b",
    "content_sha256": "15eb0d4b728cd6680bdde16144526237e42d73e52b93d384f8ec8897214c5d41",
    "ee_text": "다음의 경증 또는 중등도 통증의 완화 : 근육통, 신경통, 외상후 및 수술후 통증, 두통, 치통, 귀통증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902726/EE",
    "first_observed_at": "2026-08-27T12:46:01Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-04-29",
+   "last_observed_at": "2026-12-13T05:26:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902726-9a2c880b",
+   "content_sha256": "9a2c880b2caeda5c907322c86c036234f891e90cb4cfe05843720ccaedc772ac",
+   "text": "○ 성인 : 클로닉신리시네이트로서 1회 125 ∼ 250 mg을 1일 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902726/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:36Z",
+   "last_observed_at": "2026-12-13T05:26:36Z"
   }
  ]
 }

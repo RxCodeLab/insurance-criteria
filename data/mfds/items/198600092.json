@@ -12,22 +12,26 @@
  "edi_code": "658600811",
  "atc_code": "N01BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198600092",
- "history_fetched_at": "2026-12-06T22:33:33Z",
  "revisions": [
   {
    "revision_id": "198600092-f904909a",
    "content_sha256": "f904909a8650feea0cdbf2b22d7f8fed85700df51448c69dd6596162aadc9493",
    "ee_text": "경막외마취, 전달마취, 침윤마취",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600092/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:09Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f904909a8650feea0cdbf2b22d7f8fed85700df51448c69dd6596162aadc9493",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "198600092-e255e89b",
+   "content_sha256": "e255e89bacff62e1adeae645ef98d9b1c5f7c575f01ec365c649de7b56fa3a7e",
+   "text": "1. 경막외마취(기준최고용량 : 1회 500㎎) : 메피바카인염산염으로서 200-400㎎ 2. 전달마취(기준최고용량 : 1회 500㎎) : 메피바카인염산염으로서 40-400㎎ 손가락, 발가락 신경 차단 : 메피바카인염산염으로서 80-160㎎ 3. 침윤마취(기준최고용량 : 1회 500㎎) : 메피바카인염산염으로서 40-400㎎ 연령, 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600092/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

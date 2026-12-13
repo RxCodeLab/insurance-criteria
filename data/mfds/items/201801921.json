@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AE20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801921",
- "history_fetched_at": "2026-08-27T12:30:07Z",
  "revisions": [
   {
    "revision_id": "201801921-ab78ebc5",
    "content_sha256": "ab78ebc5a77f25b964892230d6700a7c027880e9035bea18553b5d399f4d0dbe",
    "ee_text": "무좀, 완선(사타구니백선), 백선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801921/EE",
    "first_observed_at": "2026-08-27T12:30:07Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-05-04",
+   "last_observed_at": "2026-12-13T05:26:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801921-fbb89075",
+   "content_sha256": "fbb89075b1146ee2e76d37bf17aa95d79cf130841eeabdee8cb34f436cbfc0a7",
+   "text": "적용 전에 환부(질환부위)를 깨끗이 씻고, 완전히 건조시킨 후 1일 1회 적당량 뿌린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801921/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

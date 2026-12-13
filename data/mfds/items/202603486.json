@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603486",
- "history_fetched_at": "2026-11-14T19:20:38Z",
  "revisions": [
   {
    "revision_id": "202603486-ab74eac2",
    "content_sha256": "ab74eac201ac2c415c6e48ed162a4a82b91f517c3b641feda708d96d07266678",
    "ee_text": "피부 및 결합조직의 영양부족 또는 영양부족으로 인한 궤양이 생기기 쉬운 질환: 상처, 영양보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603486/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-14T19:20:38Z",
-   "last_observed_at": "2026-11-28T21:15:37Z",
-   "official_revision_date": "2026-11-13"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603486-c3c49378",
+   "content_sha256": "c3c49378722f65588f47257ac05d0ba798ddd3f27e8261d89971cf324e5bdc18",
+   "text": "환부(질환 부위)에 1일 1~2회 적량 도포(바르다)하거나, 의사의 지시에 따라 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603486/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

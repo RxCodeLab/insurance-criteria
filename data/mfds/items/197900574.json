@@ -13,6 +13,11 @@
  "atc_code": "J01CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900574",
  "history_fetched_at": "2026-12-06T14:53:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d8d0ebf91b493e534e034142b2ab691b430e16c28d63d6eb31e1bed782e3d90b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900574/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197900574-d8d0ebf9",
@@ -43,9 +48,15 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "d8d0ebf91b493e534e034142b2ab691b430e16c28d63d6eb31e1bed782e3d90b",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900574/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "197900574-859f92cb",
+   "content_sha256": "859f92cbbef4bc45ff6c708a8a650d60d0265e2528a8577c1dd02bde687f1e3c",
+   "text": "○ 성인 및 체중 20 Kg 이상인 소아 : 아목시실린으로서 1회 250～500mg(역가) 1일 3회 경구 투여한다. ○ 체중 20 Kg 미만인 소아 : 1일 체중 Kg당 20～40mg(역가)을 3회 분할 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900574/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

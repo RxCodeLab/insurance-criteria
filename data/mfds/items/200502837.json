@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502837-d7ce433d",
+   "content_sha256": "d7ce433df7e0f8bcc8431d58be9e631d4c9ea4f9ea706c8b679a3ffa34e2b5cc",
+   "text": "만 15세 이상 : 1회 1포 (6mL) 만 13세 이상 ～ 만 15세 미만 : 1회 ⅔포 (4mL) 멀미의 예방에는 승차 30분 전에 1회 복용량을 복용한다. 또 필요시 추가복용 할 경우에는 1회 복용량을 4시간 이상의 간격을 두고 복용한다. 1일 복용횟수는 3회를 한도로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502837/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
  ]
 }

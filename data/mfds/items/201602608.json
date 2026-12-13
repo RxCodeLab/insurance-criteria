@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201602608",
- "history_fetched_at": "2026-09-08T08:50:35Z",
  "revisions": [
   {
    "revision_id": "201602608-e371ccf4",
    "content_sha256": "e371ccf4244e2e044e29164bbf23c4a747c9ac15fe22f163eb819bb743f0b0c5",
    "ee_text": "1. 소화기관내 과잉의 가스존재로 인한 통증이나 중압감의 개선 : 고장(복부팽만), 팽창감, 충만감, 중압감, 통증, 경련 또는 과잉의 방귀의 치료 2. 다음의 목적으로도 사용할 수 있다. 1) 위장관 수술등으로 발생되는 가스의 제거 2) 위내시경 검사나 장엑스선 촬영시 가스의 제거",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602608/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:35Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201602608-31914dd1",
+   "content_sha256": "31914dd137cab1ce9a22eec46977d3017311c67ef8f425c38f8904b9d8609484",
+   "text": "성인 및 12세 이상의 소아 : 1회 1-2캡슐을 식후 또는 취침시에 경구 투여한다(복용한다). 1일 4캡슐 이상(500밀리그램)을 복용하지 않도록 한다. 단, 연령(나이) 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602608/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
   }
  ]
 }

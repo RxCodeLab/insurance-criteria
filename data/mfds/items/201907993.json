@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907993",
- "history_fetched_at": "2026-08-27T13:02:36Z",
  "revisions": [
   {
    "revision_id": "201907993-0e330e72",
    "content_sha256": "0e330e72aba79ff980bb8643a8b58880cf57ce18beb5fe8b9125686244784311",
    "ee_text": "감기의 제증상(여러 증상)(인후(목구멍)통, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907993/EE",
    "first_observed_at": "2026-08-27T13:02:36Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-11-19",
+   "last_observed_at": "2026-12-13T05:26:47Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907993-b61e0846",
+   "content_sha256": "b61e084662c7bd163f693cfee296900313330466f6d8779830b5689803f0da9e",
+   "text": "만 15세 이상 및 성인 : 1회 1포를 1일 3회, 식후 30분에 복용한다. 복용간격은 4시간으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907993/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:47Z",
+   "last_observed_at": "2026-12-13T05:26:47Z"
   }
  ]
 }

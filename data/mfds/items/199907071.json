@@ -12,17 +12,26 @@
  "edi_code": "685800141",
  "atc_code": "C01DA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199907071",
- "history_fetched_at": "2026-09-06T21:44:15Z",
  "revisions": [
   {
    "revision_id": "199907071-a56b61b9",
    "content_sha256": "a56b61b9814614312c8fae2e651bcb27192532760c7e20f13f1d5b68f724f5c2",
    "ee_text": "관상동맥질환으로 인한 협심증 발작시 응급치료 및 협심증 발작예방",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907071/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:15Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199907071-9daba0e1",
+   "content_sha256": "9daba0e13058d9f5ae8d594e5d32ba33971cd49250c92c8360537d195ac8d4f7",
+   "text": "협심증 발작시 이약을 1회 또는 2회 혀밑 혹은 혀위에 분사한다.(밸브를 한 번 누르면 니트로글리세린 0.4밀리그람이 분무된다.) 증세 시작후 15분 이내에 3회 이상 사용하지 말 것. 협심증 유발이 예상되는 운동개시 5-10분전에 투여하면 협심증을 예방할 수 있음. * 흡입하지 말 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907071/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

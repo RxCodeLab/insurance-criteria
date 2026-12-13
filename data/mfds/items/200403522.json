@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403522",
- "history_fetched_at": "2026-08-28T13:24:06Z",
  "revisions": [
   {
    "revision_id": "200403522-7e7d1f29",
    "content_sha256": "7e7d1f2929431c091e53d84ab4487c3fffbaf04b74b65ad0ee17aa286b288d34",
    "ee_text": "1. 주효능 효과 위산과다, 위,십이지장궤양,다음 질환의 위점막 병변 (미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기 2. 다음 질환에도 사용할 수 있다. 역류성 식도염",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403522/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:21Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403522-d7903498",
+   "content_sha256": "d790349822b08f22b4c5fe4961b39f27443210669640d0a8bd281481086f0039",
+   "text": "성인 : 수크랄페이트수화물로서 1회 1g(15ml)1일 3회 식전 1시간에 경구투여한다. 역류성 식도염에는 1회 1g 1일 4회 식전 1시간 및 취침시에 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403522/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

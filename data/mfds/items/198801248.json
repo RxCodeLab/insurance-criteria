@@ -12,22 +12,26 @@
  "edi_code": "642202300",
  "atc_code": "A03AX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198801248",
- "history_fetched_at": "2026-12-08T02:24:00Z",
  "revisions": [
   {
    "revision_id": "198801248-849d1ce9",
    "content_sha256": "849d1ce9b95eebe1aadd503635c4a9ffda591cb5962c0716a83ccf9c185a81cf",
    "ee_text": "과민성대장염, 월경통",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801248/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:38Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "849d1ce9b95eebe1aadd503635c4a9ffda591cb5962c0716a83ccf9c185a81cf",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198801248-0510fbfa",
+   "content_sha256": "0510fbfa314e27a89e9c88eacd63e1b4ebb88f18fba7c749523e5b14179f578c",
+   "text": "성인 : 페노베린으로서 1회 100 mg을 1일 3회 식간에 경구투여한다. 환자의 상태에 따라 1회 200 mg까지 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801248/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

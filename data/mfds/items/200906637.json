@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L01AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906637",
- "history_fetched_at": "2026-09-08T08:43:31Z",
  "revisions": [
   {
    "revision_id": "200906637-b805b959",
    "content_sha256": "b805b959a2d2d4bb5f963d760986d4d89733834275f97ecb0eefefafe6163bfd",
    "ee_text": "1. 악성림프종 2. 다발성골수종 3. 백혈병 4. 신경모세포종 5. 난소암 6. 망막아종 7. 유방암",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906637/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:31Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906637-31f4c4f7",
+   "content_sha256": "31f4c4f7a901a2b7cd89cb4f272e52e9c61f991cc36ae921a4af46fceb52d1a2",
+   "text": "이 약은 병의 지속적인 경감 또는 경감유도를 목적으로 다음과 같이 투여한다. 1. 유도요법 1) 혈액학적인 결함이 없는 환자에 적용하는 최초 정맥 투여량은 시클로포스파미드 무수물로서 1,600～2,000 mg/㎡으로 투여하거나 환자의 내약성에 따라 2～5일 동안 1일 400～800 mg/㎡으로 투여한다. 2) 이전에 X선 치료 또는 세포독성 약물과 같이 골수의 기능을 감소시킬 수 있는 항암제 투여 환자와 골수에 종양이 침윤된 환자는 최초 투여량을 1/2～1/3로 감량하여 투여한다. 3) 투여량과 관련하여 백혈구감소증이 나타나지만 일반적으로 이 약 투여 후 7～10일 경과 후부터 회복된다. 백혈구 수는 유도기간 중 세심히 관찰하여야 한다. 2. 유지요법 1) 종양발육을 지연 또는 억압하기 위한 유지량은 아래와 같다. (1) 1일 400～600 mg/㎡을 7～10일마다 정맥투여 (2) 1일 120～200 mg/㎡을 주 2회 정맥투여 2) 질환이 이 약에 의해 비정상적으로 민감한 것이 아니라면 환자가 타당성 있게 견딜 수 있는 최대 유지량으로 투여할 수 있다. 3) 일반적으로 총 백혈구수 또는 과립구수는 용량 조절시 객관적 지침이 되는데, 백혈구수가 2,000/㎣ 이하가 되거나 과립구수가 1,000/㎣ 이하가 되면 감염의 위험이 높아지므로 백혈구수 또는 과립구수가 이 이상으로 회복될 때까지 일시 투여를 중지할 것을 권장한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906637/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

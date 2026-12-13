@@ -12,17 +12,26 @@
  "edi_code": "641601830",
  "atc_code": "A07EC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400465",
- "history_fetched_at": "2026-09-08T08:37:34Z",
  "revisions": [
   {
    "revision_id": "200400465-f28ef5aa",
    "content_sha256": "f28ef5aad6a071c8a1da9878076ec9501d6e32d117e0e4e88af8e7d4b97d9489",
    "ee_text": "경증 및 중등증의 활동성 궤양성 대장염의 치료 및 치료유지, 경증의 크론병(특히 회장염) 및 수술후 재발하는 크론병의 치료유지",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400465/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:34Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400465-7bed1c8f",
+   "content_sha256": "7bed1c8f027b7eaec3ceac48a4e48cda2811de7bb8503fc1f51284e2550090ec",
+   "text": "경증의 활동성 궤양성 대장염의 치료: 통상 성인에게 1회 800mg을 1일 3회 6주간 투여한다. 중등증의 활동성 궤양성 대장염의 치료: 통상 성인에게 1회 800mg을 1일 3회 6주간 투여한다. 증상에 따라 일일 최대 1회 1600mg을 1일 3회 6주간 투여한다. 경증 및 중등증의 활동성 궤양성 대장염의 치료유지: 통상 성인에게 1회 400mg을 1일 3회 투여한다. 증상에 따라 일일 최대 2.4g까지 (1회 800mg을 1일 3회 또는 1회 2400mg을 1일 1회)투여할 수 있다. 경증의 크론병 및 수술 후 재발하는 크론병의 치료유지: 1회 800mg을 1일 3회 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400465/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

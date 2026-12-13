@@ -7,22 +7,31 @@
  "permit_date": "20201217",
  "cancel_date": "20251217",
  "status": "유효기간만료",
- "main_item_ingr": "[M259618]후박75%에탄올연조엑스(5→1)|[M237099]옥수수불검화정량추출물",
+ "main_item_ingr": "[M237099]옥수수불검화정량추출물|[M259618]후박75%에탄올연조엑스(5→1)",
  "main_item_ingr_eng": "Magnolia Bark 75％ Ethanol Soft Extract (5→1)/Titrated Extract of Zea Mays L. Unsaponifiable Fraction",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202008962",
- "history_fetched_at": "2026-09-08T08:59:46Z",
  "revisions": [
   {
    "revision_id": "202008962-15b8f90c",
    "content_sha256": "15b8f90cd4e49abde167bd87c7103aa549c74254c8b278ead473c2d51a099aab",
    "ee_text": "치주치료 후 치은염, 경ㆍ중등도 치주염의 보조치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008962/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:46Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-12-17"
+   "last_observed_at": "2026-12-13T05:27:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202008962-e5b8b7c6",
+   "content_sha256": "e5b8b7c6eebc6555abf6a4be87f1ae66ed4ace342555513da5dc305ddb071b96",
+   "text": "초기량: 1회 2정 1일 3회 식전에 경구투여 유지량: 1회 1정 1일 3회 식전에 경구투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008962/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201104878",
- "history_fetched_at": "2026-09-08T08:44:48Z",
  "revisions": [
   {
    "revision_id": "201104878-61d94a22",
    "content_sha256": "61d94a2210a12a2942cf7f4b10ca2551b5bfaac7dc04d533845bf0000b77b5f3",
    "ee_text": "1. 주효능 효과 류마티양 관절염, 골관절염(퇴행성 관절질환), 급성통풍성 관절염 2. 다음 질환에도 사용할 수 있다. 강직성 척추염, 수술후 . 외상후 동통",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201104878/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:48Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201104878-8dc34888",
+   "content_sha256": "8dc348889ecb80b0c9144629ee6f45993153842111bae638f8961595300ea6c0",
+   "text": "o 류마티양 관절염, 골관절염, 강직성 척추염, 수술후 . 외상후 동통 : 성인 인도메타신으로서 1회 25mg 1일 2-3회 음식물과 함께 경구투여한다. 1일 최고 200mg까지 투여할 수 있다. o 급성통풍성 관절염 : 1회 50mg 1일 3회 음식물과 함께 경구투여한다. 증세가 호전되면 빨리 감량한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201104878/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

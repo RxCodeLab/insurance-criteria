@@ -12,17 +12,26 @@
  "edi_code": "655603301,655605261",
  "atc_code": "R02AD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500466",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200500466-cc5d28ab",
    "content_sha256": "cc5d28ab9c1b992e3757d7fceee5c98a78b30b6dc8d66b6fbd035e19a8980567",
    "ee_text": "1. 이비인후과 영역 : 구강ㆍ인두 점막의 자극, 염증시 국소마취 2. 치과 영역 : X-선 촬영 또는 치과 인상(dental impressions)시의 구역 억제",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500466/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500466-fb8d97a9",
+   "content_sha256": "fb8d97a96616d24938bbff6248ea92e2af9f4b85ecf98f20f17ec5e927e9ee37",
+   "text": "ㆍ성인 : 건강한 성인에 대한 추천 1회 최대용량은 리도카인염산염으로서 체중 ㎏당 4.5㎎을 초과하지 않으며 어떠한 경우에도 총 투여량은 리도카인염산염으로서 300㎎(이 약으로서 15㎖)을 초과하지 않는다. 구강ㆍ인두 점막의 자극, 염증시의 대증요법으로는 리도카인염산염으로서 300㎎(이 약으로서 15㎖)을 투여한다. 구강 사용시에는 이 약을 머금은 후 뱉으며 인후 사용시에는 이 약을 머금은 후 연하시킬 수 있다. 3시간 이내에 재사용하지 않으며 24시간 이내에 8회 이상 사용하지 않는다. ㆍ연령, 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500466/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

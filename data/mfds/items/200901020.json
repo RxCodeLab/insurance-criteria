@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07FA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200901020",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200901020-df6be4f6",
    "content_sha256": "df6be4f6729f3252df6920bdee76746305f41d1a8670a9fd7a762c0ba742fbe6",
    "ee_text": "정장, 변비, 묽은변, 복부(배부분)팽만감, 장내이상발효",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901020/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200901020-deda0735",
+   "content_sha256": "deda0735817205c1dbefdd9eeffe53ef468b2b913e2654d9783e5cf26337bddb",
+   "text": "만 15세 이상 : 1회 2g 만 11세 이상 - 만 15세 미만 : 1.34g 만 8세 이상 - 만 11세 미만 : 1g 만 5세 이상 - 만 8세 미만 : 0.67g 만 3세 이상 - 만 5세 미만 : 0.5g 만 1세 이상 - 만 3세 미만 : 0.4g 1일 3회 식후 또는 식간에(식사때와 식사때 사이에) 물, 우유, 이유식 등에 타서 또는 그대로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901020/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

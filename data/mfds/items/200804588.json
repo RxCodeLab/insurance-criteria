@@ -12,17 +12,26 @@
  "edi_code": "642202521",
  "atc_code": "L01AA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200804588",
- "history_fetched_at": "2026-09-08T08:42:27Z",
  "revisions": [
   {
    "revision_id": "200804588-f250f7f7",
    "content_sha256": "f250f7f7f74bf3da6a50fa0cfb4e09413b637b8db0df00f5c77906a2d65d24e9",
    "ee_text": "기관지암, 소세포기관지암, 난소암, 유방암, 고환종, 췌장암, 악성림프종, 골육종, 연조직 육종(평활근종, 횡문근종, 연골육종), 자궁경부암, 두경부암, 유잉육종",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200804588/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:27Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200804588-edacac65",
+   "content_sha256": "edacac65046b7c92a4cd077ba554197ef7af75e06af62fcf7e2279a02c454ac3",
+   "text": "1. 보통 이 약 단독 치료 표준용량으로서 1일 이포스파마이드로서 1.2～2.4 g/㎡씩 5일간 (1주기당 총 용량으로서 6～12 g/㎡) 정맥투여한다. 2. 1일 용량을 낮출 필요가 있거나 총 용량을 보다 장기간에 걸쳐 나누어 투여할 필요가 있을 때에는 1일 체중 kg당 20～30 mg씩 10일간 계속 정맥투여한다. 3. 치료를 반복할 필요가 있을 경우에는 최소 4주간의 휴약기간을 둔 다음 치료를 계속한다. 이 휴약기간은 혈액소견의 정상회복 및 이 약 투여로 수반된 이상반응의 소실여부에 따라 결정된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200804588/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

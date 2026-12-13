@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BN01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501638",
- "history_fetched_at": "2026-09-08T09:04:02Z",
  "revisions": [
   {
    "revision_id": "202501638-6f73364b",
    "content_sha256": "6f73364b97012319717048daff3d7678e7a3fcf444e0e59d1f9ff5ff5349a77b",
    "ee_text": "12세 이상에서 SARS-CoV-2 바이러스에 의한 코로나19의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501638/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:02Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-07-01"
+   "last_observed_at": "2026-12-13T05:27:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501638-58e01bff",
+   "content_sha256": "58e01bff655904c6dcee4e90bdcda6253655d51d2f707fc11edcd04b557b7570",
+   "text": "1. 용법 및 용량 이 약은 12세 이상에서 이전 코로나 19 백신접종과 상관없이 근육주사로 0.3 mL을 1회 투여한다. 이전에 코로나 19 백신을 접종 받은 경우, 가장 최근 코로나 19 백신 접종 후 최소 3개월 이후에 이 약을 투여해야 한다. 2. 투여방법 이 약은 근육주사로 투여해야 한다. 희석하지 않고 사용한다. 가급적 위팔 삼각근에 투여한다. - 이 약의 각 단회용 프리필드시린지에는 1회 용량인 0.3 mL가 들어있다. - 근육 주사에 적합한 바늘을 부착하고 전체 용량을 투여한다. 이 약은 혈관내, 피하 또는 피내 주사해서는 안 된다. 동일한 주사기로 다른 백신 또는 약물과 혼합해서 사용해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501638/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:40Z",
+   "last_observed_at": "2026-12-13T05:27:40Z"
   }
  ]
 }

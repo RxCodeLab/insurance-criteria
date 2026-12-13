@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AD10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501393",
- "history_fetched_at": "2026-08-28T13:25:37Z",
  "revisions": [
   {
    "revision_id": "202501393-b125b022",
    "content_sha256": "b125b02210f25411239aed92ad9bebd1df1555b6d15aedec40115bbce107136c",
    "ee_text": "대장(X선, 내시경) 검사 시의 전처치용 장세척",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501393/EE",
    "first_observed_at": "2026-08-28T13:25:37Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-06-09",
+   "last_observed_at": "2026-12-13T05:27:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501393-9a135868",
+   "content_sha256": "9a1358688bc65abfc9c6c53f63c76ef30764b3c381d10ae525a09bc8fc0def4b",
+   "text": "성인에서 아래와 같이 분할 투여방법으로 복용한다. 1) 검사 전날 : 검사 전날 이른 저녁에 이 약 총 12정을 제공받은 컵을 이용하여 10분마다 2정씩 물 159mL와 함께 복용하고, 그후 물 318mL를 더 복용한다. 2) 검사 당일 : 검사 전날 저녁에 약을 복용 후 10~12시간이 지난 검사 당일 오전에 추가로 이 약 총 12정을 제공받은 컵을 이용하여 10분마다 2정씩 물 159mL와 함께 복용하고, 그후 물 318mL를 더 복용한다. 적어도 검사 2시간 전 또는 의사가 지시한 시간까지 이 약 복용 및 추가 물 섭취를 완료한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501393/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

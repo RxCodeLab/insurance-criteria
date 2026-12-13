@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L02BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200402432",
- "history_fetched_at": "2026-09-08T08:38:03Z",
  "revisions": [
   {
    "revision_id": "200402432-854e8339",
    "content_sha256": "854e8339296efbfcf098d0ee13dac61aa2e1e5aecfd1dc59c949b1d069e7121f",
    "ee_text": "유방암의 치료",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402432/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:03Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200402432-9b3a2a1a",
+   "content_sha256": "9b3a2a1a6194a1b265905861a37e4b6ee82894c25fb0d2cf3ca2d78973f6eb0a",
+   "text": "타목시펜으로서 1일 20-40㎎을 아침 저녁으로 2회 분복",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402432/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

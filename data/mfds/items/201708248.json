@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201708248",
- "history_fetched_at": "2026-09-08T08:52:38Z",
  "revisions": [
   {
    "revision_id": "201708248-970431f8",
    "content_sha256": "970431f8b55f75e171f3e6e0ed078535fceeb0db94dc809be0034562fb6b9ae0",
    "ee_text": "의료기구 (내시경 등)의 살균소독",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708248/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:38Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2022-11-04"
+   "last_observed_at": "2026-12-13T05:26:22Z"
   },
   {
    "revision_id": "201708248-2a4c96f9",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-12-06",
    "first_observed_at": "2026-09-08T08:52:38Z",
    "last_observed_at": "2026-09-08T08:52:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201708248-3a8523d1",
+   "content_sha256": "3a8523d1ab39515be1ec4842810925387c8cc9c6c11906fd0b4de0c2adba28e8",
+   "text": "1. 조제법 원액으로 사용한다. 2. 용도 미생물 또는 유기물에 의하여 고도로 오염된 기구 또는 피하조직, 점막에 직접 적용한 기구 또는 B형 간염바이러스의 오염이 예상되는 기구의 소독. 3. 대상기구 내시경류, 렌즈장착기구류, 마취장치류, 인공호흡장치류, 인공투석장치류, 산과 · 비뇨기과용기구, 치과용기구 또는 그 보조기구, 체온계 또는 가열멸균 할 수 없는 고무 · 플라스틱제 기구류 등 4. 사용방법 1) 피소독물을 액에 완전히 담근다. 세공이 있는 기구류는 주의하여 액과 충분히 접촉시킨다. 2) 통상, 기구의 소독에는 5 분이상 담근다. 3) 침적후, 꺼낸 기구류는, 부착물을 제거하고 다량의 멸균물로서 충분히 세정한다. 역시, 사용목적에 따라서 물을 사용할 수도 있다. 또 세공이 있는 기구류는, 내공을 주의하여 씻는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708248/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

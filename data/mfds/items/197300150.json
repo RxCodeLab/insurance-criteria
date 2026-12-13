@@ -13,6 +13,11 @@
  "atc_code": "N06AA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197300150",
  "history_fetched_at": "2026-12-06T13:56:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0d11a2f35cb8b88f4fe66a942a5628e8f9e39e92203b68c8b00c272bd53788a3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300150/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197300150-0d11a2f3",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0d11a2f35cb8b88f4fe66a942a5628e8f9e39e92203b68c8b00c272bd53788a3",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300150/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "197300150-82875e29",
+   "content_sha256": "82875e29cbc73149d47da433c8814672cfb53c3ccaa58977af6fd25eb8dc1f9e",
+   "text": "성인 : 초기량으로 노르트리프틸린으로서 1회 10-25㎎ 1일 3회 경구투여한다. 그 후 증상 및 부작용을 관찰하면서 필요한 경우에 점차 증량한다. 1일 최대 150㎎을 2-3회 분할하여 투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300150/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

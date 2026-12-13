@@ -7,22 +7,31 @@
  "permit_date": "20200316",
  "cancel_date": "20240126",
  "status": "취하",
- "main_item_ingr": "[M117749]정제불활화인플루엔자바이러스항원A형[A/Singapore/GP1908/2015 IVR-180(H1N1)]|[M278294]정제불활화인플루엔자바이러스항원A형[A/Hong Kong/4801/2014/NYMC X-263B(H3N2)]|[M117750]정제불활화인플루엔자바이러스항원B형(B/Phuket/3073/2013)|[M278295]정제불활화인플루엔자바이러스항원B형[B/Brisbane/46/2015]",
+ "main_item_ingr": "[M278295]정제불활화인플루엔자바이러스항원B형[B/Brisbane/46/2015]|[M117750]정제불활화인플루엔자바이러스항원B형(B/Phuket/3073/2013)|[M278294]정제불활화인플루엔자바이러스항원A형[A/Hong Kong/4801/2014/NYMC X-263B(H3N2)]|[M117749]정제불활화인플루엔자바이러스항원A형[A/Singapore/GP1908/2015 IVR-180(H1N1)]",
  "main_item_ingr_eng": "Purified Inactivated Influenza Virus Antigen A [A/Hong Kong/4801/2014, NYMC X-263B(H3N2)]/Purified Inactivated Influenza Virus Antigen A [A/Singapore/GP1908/2015 IVR-180(H1N1)]/Purified Inactivated Influenza Virus Antigen B [B/Brisbane/46/2015]/Purified Inactivated Influenza Virus Antigen B [B/Phuket/3073/2013]",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202001826",
- "history_fetched_at": "2026-09-08T08:58:05Z",
  "revisions": [
   {
    "revision_id": "202001826-407bd4e3",
    "content_sha256": "407bd4e3f772a7fb4fc0985b94fdf7f90c6e9204be9b872068de5437a9dab4e6",
    "ee_text": "만 5세 이상의 소아, 청소년 및 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스들에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001826/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:05Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-03-16"
+   "last_observed_at": "2026-12-13T05:26:52Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001826-f4769acc",
+   "content_sha256": "f4769acc2bb831ae9c6430e212845033ccadd3837871933324a0aae2084e19b7",
+   "text": "1. 투여일정 및 용량 - 아래 용량을 근육주사하고, 같은 용량으로 매년 1회 접종한다. 만 5세 이상 소아 및 성인 : 0.5 mL를 1회 주사한다. - 단, 이전에 인플루엔자 백신을 접종하지 않은 만 9세 미만 소아의 경우, 백신 접종 첫해에 4주 이상의 간격을 두고 2차 접종한다. 2. 투여방법 - 프리필드시린지에 부착된 주사기로 상완 삼각근에 근육주사한다. 신경이 많은 둔부에는 주사하지 않는다. 정맥 주사, 혈관 내, 피내, 피하에는 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001826/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:52Z",
+   "last_observed_at": "2026-12-13T05:26:52Z"
   }
  ]
 }

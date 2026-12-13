@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906330",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "200906330-fd02c6e4",
    "content_sha256": "fd02c6e4bc0d2803b05d57682a482e930f57f7c0e5681c7e5513549134383bde",
    "ee_text": "1. 두통, 치통, 발치(이를 뽑음)후 동통(통증), 인후(목구멍)통, 귀의 통증, 관절통, 신경통, 요(허리)통, 근육통, 어깨통증, 타박통, 골절통, 염좌통(삔 통증), 생리통, 외상(상처)통의 진통 2. 오한, 발열 시 해열",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906330/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906330-497b30be",
+   "content_sha256": "497b30be0fa27cc5ad62a3005a1d2f3d82f99cd33f736823539b4d90fe774f16",
+   "text": "성인(15세 이상) 1회 2정, 1일 3회 복용한다. 공복(빈 속)을 피하여 복용하고 복용간격은 4시간 이상이 되도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906330/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

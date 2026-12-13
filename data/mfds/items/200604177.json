@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L02AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200604177",
- "history_fetched_at": "2026-08-28T13:24:10Z",
  "revisions": [
   {
    "revision_id": "200604177-a7e1beeb",
    "content_sha256": "a7e1beebdc70bc1f8110fe8ca97f5e5e21361ba3c785b5479ebec5e80b4f3da7",
    "ee_text": "자궁내막증, 자궁근종, 진행성 전립선암",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604177/EE",
    "first_observed_at": "2026-08-28T13:24:10Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:26Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200604177-af834ce5",
+   "content_sha256": "af834ce57e9f4796ba680502939415760da2cb4576cd699225aa783cdfd458d7",
+   "text": "1. 자궁내막증의 경우 : 통상, 성인에는 12주에 1회 초산류프롤리드로서 11.25mg을 피하에 투여한다. 또, 초회투여는 월경주기 1∼5일째에 행한다. 2. 자궁근종의 경우 : 통상, 성인에는 12주에 1회 초산류프롤리드로서 5.63mg을 피하에 투여한다. 단, 체중이 무거운 환자, 자궁종대가 고도인 환자에는 11.25mg을 투여한다. 또, 초회투여는 월경주기 1∼5일째에 행한다. 3. 진행성 전립선암의 경우 : 통상, 성인에는 12주에 1회 초산류프롤리드로서 11.25mg을 피하에 투여한다. 조제법 1) 무균기법으로 23게이지 이상의 주사바늘이 있는 주사기를 사용하여 앰플에서 현탁용액 2mL를 취해 초산류프롤리드 주사제의 바이알에 주입한다. 2) 균일한 현탁액을 생성하기 위해 입자가 완전히 분산되도록 거품이 나지 않을 정도로 흔들어서 잘 혼합한다. 현탁액은 우유빛을 띤다. 3) 주사기로 바이알의 내용물 전량을 취하고 이를 주사한다. 주: 이 약에 포장된 현탁용액 이외의 용액으로 현탁해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604177/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

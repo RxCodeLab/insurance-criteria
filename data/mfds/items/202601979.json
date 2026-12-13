@@ -10,19 +10,28 @@
  "main_item_ingr": "[M051259]이부프로펜|[M050448]메타규산알루민산마그네슘",
  "main_item_ingr_eng": "Ibuprofen/Magnesium Aluminometasilicate",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "M01AE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601979",
- "history_fetched_at": "2026-09-08T09:05:29Z",
  "revisions": [
   {
    "revision_id": "202601979-9b133390",
    "content_sha256": "9b1333907ce96c9fd3a7eec6c48b16ec1c0fcaf33b0efe6b699ef5421185352a",
    "ee_text": "1. 두통, 치통, 발치후 동통(통증), 인후(목구멍)통, 귀의 통증, 관절통, 신경통, 요통, 근육통, 견통(어깨결림), 타박통, 골절통, 염좌통(삠통증), 월경통(생리통), 외상통의 진통 2. 오한, 발열시의 해열(춥고 떨리는 증상)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601979/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:29Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-07-08"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601979-188eceff",
+   "content_sha256": "188eceffdaa7676cfbca9b30e33ee76a0457bbd344e059a2e634f458f27b4c87",
+   "text": "- 만 15세 이상 및 성인: 1일 1~3회, 1회 1~2캡슐 4시간 이상 간격 - 만 11세 이상 ~ 만15세 미만: 1일 1~3회, 1회 1캡슐 4시간 이상 간격 - 만 8세 이상 ~ 만 11세 미만: 1일 1~2회, 1회 1캡슐 6시간 이상 간격 공복(빈 속)시를 피하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601979/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

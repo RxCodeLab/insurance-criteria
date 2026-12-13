@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01FF02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002164",
- "history_fetched_at": "2026-09-08T08:58:13Z",
  "revisions": [
   {
    "revision_id": "202002164-876668a1",
    "content_sha256": "876668a1d77ad3b3ddfa71832254803403c68ab6d9f4fef16fc6e985c4c70985",
    "ee_text": "○ 유효균종 린코마이신에 감수성인 포도구균, 연쇄구균(장내구균 제외), 폐렴연쇄구균 ○ 적응증 - 종기, 연조직염, 생인손, 단독, 림프절염 - 기관지염, 농가진, 폐렴, 편도염, 인두염 - 골수염, 관절염, 유선염 - 세균성심내막염, 패혈증 - 성홍열 - 중이염, 부비동염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002164/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:13Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-03-27"
+   "last_observed_at": "2026-12-13T05:26:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002164-cf360e2c",
+   "content_sha256": "cf360e2ce6ddd4de5248ed4b5bee75e7ee3be21f56526bfced402b686e04c503",
+   "text": "1. 근육주사 ○ 성인 : 린코마이신으로서 중증감염에 1회 300 mg(역가)을 1일 2회 근육주사하며 심한 중증감염에는 1회 600 mg(역가)을 1일 2회 근육주사한다. ○ 소아(28일 이상) : 이 약으로서 중증감염에 1일 체중 kg당 10 mg(역가)을 1 ∼ 2회 분할하여 근육 주사한다. 2. 정맥주사 ○ 성인 : 이 약으로서 중증감염에 1일 600 ∼ 1,000 mg(역가)을 2 ∼ 3회 분할 점적 정맥주사하며 심한 중증감염에는 증량하여 주사할 수 있다. ○ 소아(28일 이상) : 이 약으로서 중증감염에 1일 체중 kg당 10 ∼ 20 mg(역가)을 2 ∼ 3회 분할 점적 정맥주사한다. 연령, 증상에 따라 적절히 증감한다. 3. 투여방법 이 약은 정맥 내에 투여하기 전에 반드시 희석되어야 한다. 희석용액으로는 생리식염 주사액이나 5 % 포도당 주사액이 사용된다. 희석 비율 및 주입속도는 아래와 같다. 용량(mg) 희석용량(mL) 주입시간(hr) 600 100 1 1000 100 1 2000 200 2 3000 300 3 4000 400 4",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002164/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:53Z",
+   "last_observed_at": "2026-12-13T05:26:53Z"
   }
  ]
 }

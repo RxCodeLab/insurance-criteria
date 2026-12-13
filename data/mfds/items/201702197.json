@@ -12,17 +12,26 @@
  "edi_code": "665600261",
  "atc_code": "S01BA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201702197",
- "history_fetched_at": "2026-09-08T08:51:47Z",
  "revisions": [
   {
    "revision_id": "201702197-fc40a79e",
    "content_sha256": "fc40a79ed58a5227b3cf95801601cbf1ff245335679d78ba6707a851a28e14c7",
    "ee_text": "외안부의 염증성 질환(안검염, 결막염, 각막염, 공막염, 상공막염 등)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702197/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:47Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702197-0d312068",
+   "content_sha256": "0d312068ef259de001e3a55c06f28cd45c83adf1fa114de6aa168a5cbc006746",
+   "text": "1회 1-2방울 1일 2-4회 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702197/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
   }
  ]
 }

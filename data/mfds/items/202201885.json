@@ -12,17 +12,26 @@
  "edi_code": "668903410",
  "atc_code": "V03AE08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201885",
- "history_fetched_at": "2026-09-06T21:47:34Z",
  "revisions": [
   {
    "revision_id": "202201885-e410f29e",
    "content_sha256": "e410f29e4ff98f003c2bc4c38c13884d0487d8a9c48e2ecfeab490604c597d8a",
    "ee_text": "혈액투석을 받고 있는 만성 신장질환 환자의 고인산혈증 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201885/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:34Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-05-09"
+   "last_observed_at": "2026-12-13T05:27:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201885-a4bf5859",
+   "content_sha256": "a4bf585974605d2400181773033d48660c8e5d5c01546cd302e7df86f7b27427",
+   "text": "성인 이 약은 1일 3회 식사와 함께 또는 식사 직후 복용하여야 한다. 이 약의 초기 권장 용량은 1일 4 g이다. 목표 혈청 인산 농도에 도달할 때까지 혈청 인산 농도에 따라 용량을 1 g(2캡슐)씩 용량을 조절하고, 그 이후 정기적으로 모니터링해야 한다. 1주 또는 그 이상의 간격으로 투여량을 조절한다. 이 약의 최대 투여량은 1일 6 g이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201885/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:21Z",
+   "last_observed_at": "2026-12-13T05:27:21Z"
   }
  ]
 }

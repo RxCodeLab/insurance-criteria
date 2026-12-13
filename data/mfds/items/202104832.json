@@ -7,22 +7,31 @@
  "permit_date": "20210624",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040004]갈근|[M040792]황련|[M040789]황금|[M040006]감초",
+ "main_item_ingr": "[M040006]감초|[M040789]황금|[M040792]황련|[M040004]갈근",
  "main_item_ingr_eng": "Coptis Rhizome/Licorice/Pueraria Root/Scutellaria Root",
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202104832",
- "history_fetched_at": "2026-09-08T09:00:18Z",
  "revisions": [
   {
    "revision_id": "202104832-95bf1e6f",
    "content_sha256": "95bf1e6f0a0b204826ec1020ef484a05514404c0014fadc1dd7a2dbf8407321e",
    "ee_text": "입안염, 혀염, 어깨결림, 불면증의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104832/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:18Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-06-24"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202104832-1a47e393",
+   "content_sha256": "1a47e39376f75f2730b02bcd4280cd8d7aef2fd68b96b9a13398a359de264b49",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104832/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

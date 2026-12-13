@@ -12,17 +12,44 @@
  "edi_code": "673600090,673600110,673600120",
  "atc_code": "D03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106210",
- "history_fetched_at": "2026-09-08T09:00:31Z",
  "revisions": [
   {
    "revision_id": "202106210-23743b84",
    "content_sha256": "23743b84d44b4143cb2b90b76d4280606f871968cc254f6865804cb0878ef257",
    "ee_text": "1. 심부이도화상의 재상피화 촉진 2. 혈액공급이 원활하고 감염증 소견이 없는 당뇨성 족부궤양의 상처치유 촉진",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106210/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:31Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-27"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106210-34d09c0d",
+   "content_sha256": "34d09c0d27e9650eddeac06834b274c55980dbff61dc0c66e794968cbe659b0a",
+   "text": "이 약 1개당 규격별로 세포가 2X107 개(56cm2), 9X106 개(25cm2), 6X106 개(16cm2) 또는 3X106 개(9cm2) 들어있다. 상처부위를 식염수를 사용하여 깨끗이 정리한 후 이 약을 적용한다. 사용 5-10분 전 냉동고에서 꺼내어 상온에서 해동한 후 상처부위에 표피 기저층이 접촉하도록 적용한다. 이 약은 드레싱만으로 고정시키거나 스테이플(staple) 또는 봉합사(suture)로 고정시킨 후 드레싱을 할 수 있는데 시술자의 판단에 따라 습윤, 또는 건조 드레싱을 할 수 있다. 사용량은 상처의 크기와 상태를 고려하여 시술자가 판단한다. 필요할 경우, 상처부위에 대해 변연절제술 및 항생제 치료를 시행할 수 있다.",
+   "doc_id": "2",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106210/UD",
+   "official_revision_date": "20230616"
+  },
+  {
+   "revision_id": "202106210-2e7e62de",
+   "content_sha256": "2e7e62ded6df1299f3238cbfb8d6cac2b5b8c200d75acb02f4b68cba010ee161",
+   "text": "이 약 1개당 규격별로 세포가 2X107 개(56cm2), 9X106 개(25cm2), 6X106 개(16cm2) 또는 3X106 개(9cm2) 들어있다. 상처부위를 식염수를 사용하여 깨끗이 정리한 후 이 약을 을 적용한다. 사용 5-10분 전 냉동고에서 꺼내어 상온에서 해동한 후 상처부위에 표피 기저층이 접촉하도록 적용한다. 이 약은 드레싱만으로 고정시키거나 스테이플(staple) 또는 봉합사(suture)로 고정시킨 후 드레싱을 할 수 있는데 시술자의 판단에 따라 습윤, 또는 건조 드레싱을 할 수 있다. 사용량은 상처의 크기와 상태를 고려하여 시술자가 판단한다. 필요할 경우, 상처부위에 대해 변연절제술 및 항생제 치료를 시행할 수 있다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20210827",
+   "first_observed_at": "2026-12-13T05:39:29Z",
+   "last_observed_at": "2026-12-13T05:39:29Z"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:39:29Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "34d09c0d27e9650eddeac06834b274c55980dbff61dc0c66e794968cbe659b0a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106210/UD"
  ]
 }

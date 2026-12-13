@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501268",
- "history_fetched_at": "2026-08-27T12:31:10Z",
  "revisions": [
   {
    "revision_id": "201501268-43f13d20",
    "content_sha256": "43f13d20c1cbe999d01eafc8133cfbe3c6002efbf369bcdda4b2add5092175c6",
    "ee_text": "티옥트산의 수요가 증대되는 경우의 보급(격심한 육체노동시), Leigh증후군(아급성괴사성뇌척수염), 중독성(스트렙토마이신, 가나마이신에 의한) 및 소음성(직업성)의 내이성 난청 1개월 정도의 투여로도 효과가 나타나지 않을 경우에는 지속적으로 사용하지 않는다.",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501268/EE",
    "first_observed_at": "2026-08-27T12:31:10Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501268-3418c309",
+   "content_sha256": "3418c3091d3f5d9de7da629b70b58e7350a7154bf7bc103cb49110216794294b",
+   "text": "티옥트산으로서 통상 성인 1일 1회 10~25mg을 정맥내 주사한다. 단, 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501268/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

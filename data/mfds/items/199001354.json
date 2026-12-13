@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "C01DX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199001354",
- "history_fetched_at": "2026-12-10T03:24:13Z",
  "revisions": [
   {
    "revision_id": "199001354-228a9938",
    "content_sha256": "228a9938a2c32979932fbaae6f82f2a1fb28698bdfe7f144b8473e6601643d34",
    "ee_text": "1. 협심증, 무통성허혈성심질환 2. 다음 질환에 의한 요단백감소 : 신기능장애, 경도-중등도의 IgA 신증",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001354/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:03Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "228a9938a2c32979932fbaae6f82f2a1fb28698bdfe7f144b8473e6601643d34",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "199001354-833c8c91",
+   "content_sha256": "833c8c91c42b54610f6a12a37c1f7f035fa9caed9c8df7dc0044c4cb8a86ad1d",
+   "text": "○ 성인 1. 협심증, 무통성허혈성심질환 : 딜라제프염산염수화물로서 1회 50㎎ 1일 3회 경구투여한다. 2. 신질환 : 이 약으로서 1회 100㎎ 1일 3회 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001354/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

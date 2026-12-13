@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03FA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604152",
- "history_fetched_at": "2026-09-08T08:50:58Z",
  "revisions": [
   {
    "revision_id": "201604152-d13eeea8",
    "content_sha256": "d13eeea83094dd39ada0ecd626f7e19f489ed6b75108345073979f6b8ee77928",
    "ee_text": "기능성소화불량으로 인한 소화기증상 (복부팽만, 상복부통, 식욕부진, 속쓰림, 구역, 구토)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604152/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:58Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604152-22415ead",
+   "content_sha256": "22415ead044e295cd6d546a3ff9a2d60ba8d33faef48c4ada9aec2d48215e695",
+   "text": "○ 성인 : 이토프리드염산염으로서 1회 50 mg을 1일 3회 식전에 경구투여한다. 증상에 따라 적절히 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604152/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

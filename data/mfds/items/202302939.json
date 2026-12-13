@@ -12,17 +12,26 @@
  "edi_code": "698400610",
  "atc_code": "A02BC54",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302939",
- "history_fetched_at": "2026-09-08T09:02:26Z",
  "revisions": [
   {
    "revision_id": "202302939-965d3ae0",
    "content_sha256": "965d3ae094cf4b3618fab7426667a2ff0bf32fa06d33cd9daf12ff98b07e6d0d",
    "ee_text": "- 위궤양, 십이지장궤양 - 미란성 또는 궤양성 위식도역류질환 - 위식도역류질환의 장기간 유지요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302939/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:26Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-10-18"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302939-1170c18b",
+   "content_sha256": "1170c18bedc9776ee69181e8430734207aee604f285514599593bcae7d198338",
+   "text": "이 약은 라베프라졸 10밀리그램, 탄산수소나트륨 400밀리그램을 함유하고 있다. 이 약은 2정으로 복용해야 하며 라베프라졸 10밀리그램과 허가사항이 다르므로 주의한다. 위궤양, 십이지장궤양 : 증상에 따라 1일 1회 20/800mg(이 약 2정)을 경구 투여할 수 있다. 통상 위궤양에는 8주까지, 십이지장궤양에는 6주까지 투여한다. 미란성 또는 궤양성 위식도역류질환 : 1일 1회 20/800mg(이 약 2정)을 4 ∼ 8주간 투여한다. 프로톤펌프억제제(PPI, proton pump inhibitor)를 8주간 투여 후에도 치료되지 않은 경우, 추가로 8주간 20/800mg(이 약 2정)을 1일 2회 경구 투여할 수 있다. 단, 20/800mg(이 약 2정) 1일 2회 투여는 중증의 점막 손상이 확인된 환자에 한한다. 위식도역류질환의 장기간 유지요법 : 환자에 따라 1일 20/800mg(이 약 2정)을 경구 투여한다. ◯ 간장애 환자 간경변 환자에서 간성뇌증의 이상반응이 보고되었다. 따라서 신중히 투여하여야 한다. ◯ 소아 소아에 대한 안전성이 확립되어 있지 않다. ◯ 고령자 간기능이 저하되어 있는 경우가 많으므로 신중히 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302939/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

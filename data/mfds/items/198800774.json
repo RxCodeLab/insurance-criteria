@@ -12,22 +12,26 @@
  "edi_code": "644801732",
  "atc_code": "M02AA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800774",
- "history_fetched_at": "2026-12-08T02:21:14Z",
  "revisions": [
   {
    "revision_id": "198800774-6440f171",
    "content_sha256": "6440f171e873dc663b7d43c4339d63d8c7fb3dd465456ec312486688ec6da93d",
    "ee_text": "다음 질환 및 증상의 진통ㆍ소염 : 퇴행성관절염(골관절염), 어깨관절주위염, 건ㆍ건초염, 건주위염, 상완골상과염(테니스 엘보우 등), 근육통, 외상후의 종창ㆍ동통",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800774/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:35Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "6440f171e873dc663b7d43c4339d63d8c7fb3dd465456ec312486688ec6da93d",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198800774-81a2e4e1",
+   "content_sha256": "81a2e4e1a0e275a80df65e07cf7302e7e539f907016385255b064e1e65b17dd3",
+   "text": "(겔제3%) 증상에 따라 적당량을 1일 1 - 4회 환부(질환 부위)에 바르고 잘 스며들도록 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800774/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

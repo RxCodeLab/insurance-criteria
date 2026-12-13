@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201607223",
- "history_fetched_at": "2026-08-28T13:24:54Z",
  "revisions": [
   {
    "revision_id": "201607223-fe94a854",
    "content_sha256": "fe94a8542b6771ea2539267db1299034dc898bb8512c7b55aebcb43417280212",
    "ee_text": "폴산의 경구 투여가 불가능하거나 폴산의 현저한 결핍상태를 신속하게 교정할 필요가 있는 경우 폴산결핍의 예방 및 치료",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607223/EE",
    "first_observed_at": "2026-08-28T13:24:54Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201607223-258e03c8",
+   "content_sha256": "258e03c860835007e6508402d759a6d856dd9456ad0e3195e82c90f5cd6390b4",
+   "text": "중증의 폴산결핍의 치료 : 1일 1앰플(폴산으로서 5mg) 투여 폴산결핍의 예방 : 매주 1-3회 1앰플(폴산으로서 5mg) 투여 정맥 또는 근육 내 투여 폴산 결핍 정도, 임상상태 및 실험실적 진단검사에 따라 치료기간을 결정해야 한다. 항경련제를 함께 투여하는 경우 항경련제의 농도를 철저하게 모니터링해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607223/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

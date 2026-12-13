@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400390",
- "history_fetched_at": "2026-09-08T09:02:44Z",
  "revisions": [
   {
    "revision_id": "202400390-1d4df04d",
    "content_sha256": "1d4df04d09dadcb34d91c9233a3abbfbfd91283125a3ba9a86b39d006851209f",
    "ee_text": "- 뇌혈관 결손에 의한 2차 증상 및 변성 또는 퇴행성 뇌기질성 정신증후군 : 기억력저하와 착란, 의욕 및 자발성저하로 인한 방향감각장애, 의욕 및 자발성 저하, 집중력감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400390/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:44Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-02-23"
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400390-bcd51331",
+   "content_sha256": "bcd513312945e1ec88549709cb1dec4420abad3d1fd596c95c4360c0a63fc6cc",
+   "text": "콜린알포세레이트로서 1회 400 mg을 1일 2～3회 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400390/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

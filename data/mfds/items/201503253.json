@@ -12,17 +12,26 @@
  "edi_code": "671805920",
  "atc_code": "V03AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201503253",
- "history_fetched_at": "2026-09-08T08:49:07Z",
  "revisions": [
   {
    "revision_id": "201503253-e140661f",
    "content_sha256": "e140661f06e5e852c1e1828c74fc345acd1b3df631ca7cad79c27816d1c84913",
    "ee_text": "만성신부전증(진행성)에 대한 요독증 증상의 개선 및 투석도입의 지연",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503253/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:07Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201503253-d2543885",
+   "content_sha256": "d25438854082c192bed6f9abe30ce587f2ef6271e8d6f495cffedaf2b16ff916",
+   "text": "성인 1일 3회, 1회 구형흡착탄 2g(7캡슐) 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503253/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:02Z",
+   "last_observed_at": "2026-12-13T05:26:02Z"
   }
  ]
 }

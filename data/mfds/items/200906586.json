@@ -7,22 +7,31 @@
  "permit_date": "20090828",
  "cancel_date": "20250701",
  "status": "유효기간만료",
- "main_item_ingr": "[M060580]후박가루|[M082563]노회가루|[M082565]대황가루|[M081393]센나열매가루|[M097831]차전자피가루",
+ "main_item_ingr": "[M097831]차전자피가루|[M081393]센나열매가루|[M082565]대황가루|[M082563]노회가루|[M060580]후박가루",
  "main_item_ingr_eng": "Aloe Powder/Magnolia Bark Powder/Psyllium Husk Powder/Rhubarb Powder/Sennae Fructus Powder",
  "edi_code": "",
  "atc_code": "A06A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906586",
- "history_fetched_at": "2026-09-08T08:43:30Z",
  "revisions": [
   {
    "revision_id": "200906586-ac62d426",
    "content_sha256": "ac62d42631393334aa4536f3046f4de85da995597ca6dc6a99ab2a722d89c63c",
    "ee_text": "ㆍ 변비 ㆍ 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내 이상발효, 치질",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906586/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:30Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906586-bb599d59",
+   "content_sha256": "bb599d59cd9fb2064619f1ee5fef8cff081e5accd0edadd7f8b572171cdef0b2",
+   "text": "15세 이상 성인 : 1회 1포(4.0g) 11세 이상 ~ 15세 미만 : 1회 2/3포 7세 이상 ~ 11세 미만 : 1회 1/2포 3세 이상 ~ 7세 미만 : 1회 1/3포 상기량을 1일 2회 한도로 하여 보통성인 1회 1포(4g) 1일 1-2회 아침, 저녁 공복(빈 속)시에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906586/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "052300111",
  "atc_code": "M05BX06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903599",
- "history_fetched_at": "2026-09-06T21:46:15Z",
  "revisions": [
   {
    "revision_id": "201903599-dc7dd87a",
    "content_sha256": "dc7dd87ac900f1fc777106a021ed7013a2936f3405690050d3f90dea2e26ff0c",
    "ee_text": "1) 골절의 위험성이 높은 폐경 후 여성 골다공증 환자의 치료 2) 골절의 위험성이 높은 남성 골다공증 환자의 골밀도 증가",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903599/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:46:15Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-05-31"
+   "last_observed_at": "2026-12-13T05:26:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903599-2836ff06",
+   "content_sha256": "2836ff0668ac351dca452d60c4d10331b62ce2df82d7b82f479ec102224558c6",
+   "text": "이 약은 보건의료 전문가에 의해 투여되어야 한다. 이 약의 권장 용량은 1회 210 mg(105 mg을 다른 투여부위로 연속 2번)을 한 달에 한 번, 총 12회 피하 주사하는 것이다. 모든 환자는 칼슘과 비타민 D 보조제를 추가적으로 복용해야 한다. 정해진 투여일에 이 약을 투여하지 못했을 경우, 가능한 빨리 투여한다. 그 후, 마지막 투여일자로부터 매달 투여한다. 이 약의 치료를 완료한 후, 골흡수 억제제로의 골다공증 치료 전환이 필요하다. 이 약의 보관, 취급, 투여에 대한 상세 사항은 사용상의 주의사항의 '13. 적용상의 주의' 항을 따른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903599/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:38Z",
+   "last_observed_at": "2026-12-13T05:26:38Z"
   }
  ]
 }

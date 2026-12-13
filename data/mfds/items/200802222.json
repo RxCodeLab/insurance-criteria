@@ -12,17 +12,15 @@
  "edi_code": "642002540",
  "atc_code": "R05DB27",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200802222",
- "history_fetched_at": "2026-09-08T08:42:19Z",
  "revisions": [
   {
    "revision_id": "200802222-928a7ab3",
    "content_sha256": "928a7ab3b2a70aa72cd9e7800740d8500c5f6f6776aa221807d21e0683782176",
    "ee_text": "다음 질환에서의 기침 : 급 ㆍ 만성 기관지염",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802222/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:19Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2021-01-25"
+   "last_observed_at": "2026-12-13T05:25:33Z"
   },
   {
    "revision_id": "200802222-d219e2ad",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:42:19Z",
    "last_observed_at": "2026-09-08T08:42:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200802222-9b4e0bbb",
+   "content_sha256": "9b4e0bbbe37e6bd5e149ce515df35419bf2d4c7d89dfdccb6e43bb8e472c4789",
+   "text": "성인 : 레보드로프로피진으로서 1회 60 mg을 1일 3회 적어도 6시간 간격을 두고 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802222/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V06DD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202102418",
- "history_fetched_at": "2026-09-08T09:00:03Z",
  "revisions": [
   {
    "revision_id": "202102418-24d38299",
    "content_sha256": "24d38299c8b0e34cd703123061d68b1f8110e06d49ef083769dbda8178d8f1a2",
    "ee_text": "- 정신적·신체적 기능무력 증상의 보조요법 - 회복기간(아미노산 결핍상태) 동안의 보조요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102418/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:03Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-03-17"
+   "last_observed_at": "2026-12-13T05:27:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202102418-a2a40017",
+   "content_sha256": "a2a40017f25d78d03f9c9ca5f2043624f00ccd69aaae06e60893e654bc711ed0",
+   "text": "12세 이상의 청소년 및 성인 : L-아스파르트산-L-아르기닌으로서 1일 1회 5g을 복용할 것. 아침에 복용하는 것이 좋지만 취침전에도 복용 가능하다. 적은양의 물과 함께 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102418/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:09Z",
+   "last_observed_at": "2026-12-13T05:27:09Z"
   }
  ]
 }

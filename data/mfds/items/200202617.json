@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A08AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202617",
- "history_fetched_at": "2026-09-08T08:36:22Z",
  "revisions": [
   {
    "revision_id": "200202617-f655f491",
    "content_sha256": "f655f491a9f401674ad7ec2c793427c5b92b426471ca89017745218842ce5647",
    "ee_text": "비만 또는 과체중시 체중감소를 위한 보조요법",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202617/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:22Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202617-93fb5510",
+   "content_sha256": "93fb55105b0303b79c9870b34f19dd4d794f7ae172390daf0d757dfa460282d4",
+   "text": "12세이상 소아 및 성인 : 아침식사중 2캅셀, 점심식사중 2캅셀을 다량의 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202617/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

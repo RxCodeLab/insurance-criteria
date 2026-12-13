@@ -12,17 +12,26 @@
  "edi_code": "643903440",
  "atc_code": "H02AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199907231",
- "history_fetched_at": "2026-09-08T08:33:23Z",
  "revisions": [
   {
    "revision_id": "199907231-306a5879",
    "content_sha256": "306a5879b1018e544f572e6182eb8bf8f8f3e58a3a30c2967353b3cc6572e46e",
    "ee_text": "애디슨 질환에 있어서 원발성ㆍ속발성 부신피질부전증 및 염손실성 부신성기증후군의 치료를 위한 부분적 대체요법",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907231/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:23Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199907231-9b4b0a08",
+   "content_sha256": "9b4b0a087c058d970a5490de9799154d7b1d3da48bfa76eb7f87fafee903de3a",
+   "text": "질병의 정도 및 환자의 반응에 따라 용량을 결정한다. 질병의 완화나 악화, 스트레스(수술, 감염, 외상)와 같은 징후가 있으면 용량조절은 필수적이므로, 환자를 지속적으로 관찰해야 한다. 1. 애디슨 질환 : 이 약과 히드로코르티손이나 코르티손과 같은 당질코르티코이드를 병용해야 대체요법으로서 부작용의 위험을 최소화하여 부신의 기능을 정상화할 수 있다. 보통 플루드로코르티손 아세테이트로서 1일 0.1mg을 투여하며, 0.1mg씩 1주 3회에서 1일 0.2mg까지 용량을 조절할 수 있다. 치료를 받는 도중 일시적으로 고혈압이 발생하면, 1일 0.05mg 까지 용량을 줄인다. 이 약은 코르티손(분할 용량으로 1일 10-37.5mg) 또는 히드로코르티손(분할 용량으로 1일 10-30mg)과 병용투여하는 것이 바람직하다. 2. 염손실성 부신성기증후군 : 권장용량은 이 약으로서 1일 0.1-0.2mg이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907231/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

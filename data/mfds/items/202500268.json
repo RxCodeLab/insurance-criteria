@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX26",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500268",
- "history_fetched_at": "2026-09-08T09:03:40Z",
  "revisions": [
   {
    "revision_id": "202500268-20fc57ac",
    "content_sha256": "20fc57ac45e1ca14f8a40766296bda97e917e0f1b495b58bbe20f0537dacab9a",
    "ee_text": "알레르기비염 증상 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500268/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:40Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-02-07"
+   "last_observed_at": "2026-12-13T05:27:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500268-cb2c2667",
+   "content_sha256": "cb2c266773467eb184eab66e5b1492a03198fc75307c4757a8691c36f3499818",
+   "text": "○ 성인 및 12세 이상 청소년 : 펙소페나딘염산염으로서 1일 1회 120 mg을 식사전 물과 함께 경구 투여(복용)한다. ○ 고령자(노인), 간부전(간기능상실) 환자는 용법ㆍ용량 조정이 필요 없다. ○ 신부전 환자는 시작용량으로서 1일 1회 60 mg을 식사전 물과 함께 경구 투여(복용)한다. ○ 12세 미만 어린이 환자 : 이 약에 대한 안전성 및 유효성이 확보되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500268/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:38Z",
+   "last_observed_at": "2026-12-13T05:27:38Z"
   }
  ]
 }

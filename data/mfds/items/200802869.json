@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01MB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200802869",
- "history_fetched_at": "2026-09-08T08:42:21Z",
  "revisions": [
   {
    "revision_id": "200802869-6ac0a873",
    "content_sha256": "6ac0a87372812ff5cf4757c9c9e9f0aabbb70ed3d34da2bc250621cf1f4f91a8",
    "ee_text": "1. 유효균종 1) 대장균, 이질균, 장염비브리오균 2) 감성 프로테우스속, 폐염간균, 살모넬라균속(파라티프스 A균, 티프스균파라티프스 B균 제외), 콜레브시엘라, 엔테로박테르속, 균종(명칭변경) : 그람음성균, 간균 2. 적응증 1) 주 효능효과 신우신염, 신우염, 방광염, 요도염 2) 다음 질환에도 사용할 수 있다. 임질, 세균성이질, 장염, 담낭담관염",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802869/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:21Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200802869-239a63f5",
+   "content_sha256": "239a63f5ed541f16296aec2d981adb1e2907af67447762d2410c69b54d4135c1",
+   "text": "날리딕스산으로서 보통 성인은 1회 1g을 1일 4회 1~2주간 투여한다. 다만 장기요법시는 1일 2g으로 감량한다. 소아는 처음 1일 kg당 55mg을 4분하여 투여한다. 다만 장기요법시는 1일 kg당 33mg을 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802869/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

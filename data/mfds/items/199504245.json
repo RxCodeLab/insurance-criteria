@@ -12,17 +12,26 @@
  "edi_code": "641606380",
  "atc_code": "A07EA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199504245",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199504245-4e08878f",
    "content_sha256": "4e08878fdeb9e2e52c5b72aa974eb5d9bd64521102c416e5817abaab9fd3a179",
    "ee_text": "궤양성 대장염(직장 및 S상 결장)",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504245/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199504245-2e8da586",
+   "content_sha256": "2e8da586a0e04332133a7921f90ed5f99d9b1a09b9863b462296e93eab65d8b6",
+   "text": "1일 1회, 아래와 같은 방법으로 조제하여 4주동안 취침시 항문을 통해 직장내에 투여한다. 환자는 왼편으로 누운 자세에서 항문을 통해 직장내에 이 약을 투여해야 하며 투여후 5분간 엎드려 있어야 한다. 가능한 한 오랫동안 이 약이 투여부위에 유지되도록 하여야 하는데 하룻밤동안 유지시키는 것이 바람직하다. 조제방법 가용성 정제 1개를 첨부용해액 1병에 넣고 최소 10초간 또는 정제가 완전히 녹을 때까지 세게 흔든다. 이때 정제는 신속히 용해도며 조제된 액은 미황색을 띈다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504245/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

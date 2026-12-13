@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:16Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201001343-11b33cf9",
+   "content_sha256": "11b33cf939b67f36025d9a9fc4b702469bb65afb1e68521c2bccd619a23086e8",
+   "text": "성인성장호르몬 결핍증 : 치료 시작시 체중 ㎏당 0.125 IU(0.04㎎)/주 6∼7회 분할하여 피하주사한다. 이 투여량은 환자 필요에 따라 최대 체중 ㎏당 0.25 IU(0.08㎎)/주까지 점차적으로 증량할 수 있다. 부작용의 발생 및 혈청 중 insulin-like growth factor(IGF-1)의 측정치를 투여량 증가의 지침으로 하여 연령과 성별에 맞게 투여용량을 적정화한다. 최소 효과 용량(minimum effective dose)이 사용되어야 한다. 지속적인 부종 또는 중증의 이상감각의 경우에는 수근터널증후군(carpal tunnel syndrome)을 피하기 위하여 감량해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201001343/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
+  }
  ]
 }

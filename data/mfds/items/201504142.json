@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01AA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504142",
- "history_fetched_at": "2026-09-08T08:49:14Z",
  "revisions": [
   {
    "revision_id": "201504142-37e02323",
    "content_sha256": "37e02323438a58b9b9d8b3e639d8805034dfb1e1d7fde275ab2ac2dddbd1e5ee",
    "ee_text": "코감기(급성비염(코염)), 알레르기성 비염(코염) 또는 부비동염에 의한 다음 증상의 완화 : 코막힘, 콧물, 재채기, 머리무거움",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504142/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:14Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504142-687326b8",
+   "content_sha256": "687326b885a740d67b42246ea6129a04dcfe2030300ab6fdcc441122778fea70",
+   "text": "만 12세 이상의 청소년 또는 성인에게 1일 3회의 범위 내에서, 1회 1번 각 비강(코안)에 분무한다(뿌린다). 적용간격은 8시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504142/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

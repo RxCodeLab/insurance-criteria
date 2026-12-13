@@ -12,17 +12,26 @@
  "edi_code": "677200350",
  "atc_code": "G04CA53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502343",
- "history_fetched_at": "2026-08-27T13:23:46Z",
  "revisions": [
   {
    "revision_id": "202502343-379af14b",
    "content_sha256": "379af14b64dfa7eda32ce19b192da820a5791baec8b10446677191e8477d406a",
    "ee_text": "성인 남성에서 탐스로신 단독요법에 적절히 반응하지 않는 양성 전립샘비대증에 따른 중등도 내지 중증 저장증상(빈뇨, 요절박) 및 배뇨증상의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502343/EE",
    "first_observed_at": "2026-08-27T13:23:46Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-09-05",
+   "last_observed_at": "2026-12-13T05:27:42Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502343-a4406df8",
+   "content_sha256": "a4406df8bf63632079fac31e72abe3215e42232db9ef67fec89a3b9112c6f88a",
+   "text": "성인 남성(고령자 포함) 권장 용량은 1일 1회 1정(6 mg/0.4 mg) 이다. 1일 최대용량은 1정(6 mg/0.4 mg)이다. 이 약은 식사와 무관하게 복용할 수 있으며, 물과 함께 한 번에 삼키도록 한다. 이 약은 깨물거나 씹지 말고 그대로 통째로 삼켜야 한다. 이 약은 부수지 않고 복용해야 한다. Cytochrome P450(CYP) 3A4의 중등도 및 강력한 억제제 이 약의 1일 최대용량은 1정(6 mg/0.4 mg)으로 제한되어야 한다. 이 약은 중등도 CYP3A4 억제제(예: 베라파밀)로 동시에 치료하는 환자에게는 주의해서 사용해야 한다. 이 약은 강력한 CYP3A4 억제제(예: 케토코나졸, 리토나비르, 넬피나비르, 이트라코나졸)와 병용 투여해서는 안 된다(사용상의 주의사항 5. 상호작용 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502343/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

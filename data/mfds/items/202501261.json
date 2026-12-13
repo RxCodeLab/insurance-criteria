@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C10AX06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501261",
- "history_fetched_at": "2026-09-08T09:03:56Z",
  "revisions": [
   {
    "revision_id": "202501261-1e7d2936",
    "content_sha256": "1e7d2936ddbfbccf6e2d4ae0dbe4efc3f425e518db4de458d3db66003c4f62bd",
    "ee_text": "다음의 심혈관 고위험이 있고, 트리글리세리드(TG) 수치가 높고 (≥150 mg/dL), 스타틴으로 치료 중인 성인 환자에서 심혈관계 사건(심혈관 질환으로 인한 사망, 심근경색, 뇌졸중, 관상동맥 혈관재형성술, 또는 불안정 협심증으로 인한 입원)에 대한 위험성 감소 - 심혈관계 질환 병력 환자 또는 - 당뇨병과 1개 이상의 심혈관계 위험인자가 있는 환자",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501261/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:56Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-05-22"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501261-ab72f97f",
+   "content_sha256": "ab72f97fe1196f1707ade840bb630afcb8b2f76eb1edd61844ce1e34686f3d33",
+   "text": "성인에서 이 약의 권장 용량은 1회 2캡슐(캡슐 당 998mg), 1일 2회(1일 총 4캡슐) 식사와 함께 또는 식사 후 경구 투여한다. 이 약의 복용을 잊은 경우 기억난 즉시 이 약을 복용한다. 단, 복용하지 못한 약을 보충하기 위해 한 번에 두 배의 용량을 복용하지 않는다. 이 약은 씹거나 녹이거나 부수어서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501261/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

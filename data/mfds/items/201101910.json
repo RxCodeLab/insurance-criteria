@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DD15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201101910",
- "history_fetched_at": "2026-09-08T08:44:33Z",
  "revisions": [
   {
    "revision_id": "201101910-1d62d9e5",
    "content_sha256": "1d62d9e5e576638b608d50506043fb34611951f3997531c424552c66aa65fed8",
    "ee_text": "<적응균종> 본제 감수성의 포도상구균속, 연쇄상구균속, 폐렴구균, 모락셀라(브란하멜라)ㆍ카타라리스, 대장균, 크레브시엘라속, 프로테우스ㆍ미라빌리스, 인플루엔자균, <적응증> 표재성피부감염증, 심재성피부감염증, 림프관ㆍ림프절염, 만성농피증, 인두ㆍ후두염, 편도염, 급성기관지염, 폐렴, 방광염, 신우신염, 중이염, 부비강염, 성홍열",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101910/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:33Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101910-dede2891",
+   "content_sha256": "dede289107800c56932ba1a3903094a486ad47e9b5019f5825055b1df2d34cdd",
+   "text": "통상 소아에 대해서 세프디니르로써 1회9~18mg(역가)/kg을 1일 3회 경구투여한다. 또한, 연령 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101910/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J07AH08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400487",
- "history_fetched_at": "2026-09-08T09:02:48Z",
  "revisions": [
   {
    "revision_id": "202400487-db03a91f",
    "content_sha256": "db03a91f4b8d1aa290902d502575001c5d7d656027ce00a55e21b9de3ee28ef0",
    "ee_text": "생후 6주 이상 ~ 55세에서 Neisseria meningitidis A, C, W 및 Y 군에 의한 침습성 수막구균 질환의 예방",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400487/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:48Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-08-26"
+   "last_observed_at": "2026-12-13T05:27:33Z"
   },
   {
    "revision_id": "202400487-2af93c26",
@@ -33,6 +31,17 @@
    "official_revision_date": "2024-03-06",
    "first_observed_at": "2026-09-08T09:02:48Z",
    "last_observed_at": "2026-09-08T09:02:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400487-74177e97",
+   "content_sha256": "74177e978fb131eba9cf480ed8743db1e1189c2d9feb8bbe25143b519a7a80d3",
+   "text": "1. 접종방법 이 백신은 1회 0.5ml를 근육주사하며, 접종자의 나이 및 근육량에 따라 삼각근 부위나 대퇴부 전외측에 투여해야 한다. 이 백신은 피내주사 또는 피하주사 해서는 안 된다. 2. 접종연령 및 횟수 첫 접종 시 연령 접종 일정 생후 6주부터 6개월 미만의 영아 4 회 접종: 처음 접종을 시작하는 3 회 접종은 최소 8 주 간격으로 접종하며, 4 차 접종은 3 차 접종 후 적어도 6 개월 지난 시점이자 생후 12 개월 이상일 때 실시한다. 수막구균 백신 접종 이력이 없는 생후 6 개월부터 24 개월 미만의 영아 2 회 접종: 2 회 접종은 최소 3 개월 간격으로 접종하며, 2 차 접종은 생후 12 개월 이상일 때 실시한다. 2 세 ~ 55 세 1회 접종",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400487/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

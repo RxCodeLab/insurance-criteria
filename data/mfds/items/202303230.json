@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01XX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303230",
- "history_fetched_at": "2026-09-08T09:02:32Z",
  "revisions": [
   {
    "revision_id": "202303230-e806ec90",
    "content_sha256": "e806ec904e74b328bc0f01d6df7235d929c00eb3759a2588d4a1fe98e6ebb142",
    "ee_text": "재발성 요로 감염의 예방 - 이 약은 원인균 및 항생제 감수성 정보를 이용할 수 없거나, 사용 가능한 적절한 항생제가 없는 환자에서 사용한다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303230/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:32Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-11-28"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303230-f2d6cc4a",
+   "content_sha256": "f2d6cc4a5a895ed25088c3589000fed9ecc748b787aced681025b8ea30d69126",
+   "text": "성인 : 1회 1정, 1일 2회 경구투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303230/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

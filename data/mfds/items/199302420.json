@@ -7,12 +7,11 @@
  "permit_date": "19930430",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040538]진피|[M051363]생지황|[M040550]천궁|[M040139]맥문동|[M064512]산조인초|[M081401]복신|[M090789]작약초|[M051291]인삼|[M085737]치자초|[M236652]감초초|[M040445]오미자|[M040070]당귀",
+ "main_item_ingr": "[M064512]산조인초|[M040139]맥문동|[M040550]천궁|[M051363]생지황|[M040538]진피|[M081401]복신|[M090789]작약초|[M051291]인삼|[M085737]치자초|[M236652]감초초|[M040445]오미자|[M040070]당귀",
  "main_item_ingr_eng": "Angelica Gigas Root/Citrus Unshiu Peel/Cnidium Rhizome/Gardenia Fruit/Ginseng/Glycyrrhiza Radix Preparata/Liriope Tuber/Poria Sclertum Cum Pini Radix/Rehmanniae Radix Recens/Schisandra Fruit",
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302420",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199302420-97b78f1c",
@@ -20,9 +19,27 @@
    "ee_text": "신경과민과 사려(思慮)과다에 의한 다음 증상의 개선 : 머리가 어지럽고, 눈이 어두우며, 숨이 차고, 놀라서 가슴이 두근거리며, 가슴에 열이 차 있는 것을 느끼는 증상",
    "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2009-04-30",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302420/EE",
+   "official_revision_date": "2009-04-30"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302420-739ee986",
+   "content_sha256": "739ee98628be57296c464b92d698a5ee198186081b6425f946ca26accc36a46b",
+   "text": "보통 성인 1회 1병(1회 용량)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302420/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:29:22Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "97b78f1c5503f650c3d5b244b2d20792cdd294f2d2b834cb2cc3772cbc27e62d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302420/EE"
  ]
 }

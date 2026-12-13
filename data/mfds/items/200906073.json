@@ -7,22 +7,31 @@
  "permit_date": "20090731",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M243439]판토텐산칼슘|[M204304]피리독신염산염|[M258994]아스코르브산|[M204437]L-시스테인|[M051614]트라넥삼산",
+ "main_item_ingr": "[M051614]트라넥삼산|[M204437]L-시스테인|[M258994]아스코르브산|[M204304]피리독신염산염|[M243439]판토텐산칼슘",
  "main_item_ingr_eng": "Ascorbic Acid/Calcium Pantothenate/L-Cysteine/Pyridoxine Hydrochloride/Tranexamic Acid",
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906073",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "200906073-6fc790dc",
    "content_sha256": "6fc790dc5620df38b03787fbaf542e8f29beb2168808f22b193b228c58b277d0",
    "ee_text": "기미",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906073/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906073-06d3840a",
+   "content_sha256": "06d3840ab586b561da823af6a9b134af652cfc470b504da2b65f53053a2f2be9",
+   "text": "15세 이상 1회 2정, 1일 3회 식후에 복용한다. 15세 미만은 복용하지 마십시오. 용법 용량을 엄수하여 주시기 바랍니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906073/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

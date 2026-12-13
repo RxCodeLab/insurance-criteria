@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AD07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199401516",
- "history_fetched_at": "2026-09-08T08:29:15Z",
  "revisions": [
   {
    "revision_id": "199401516-5ad2efc1",
    "content_sha256": "5ad2efc1f06a2e89c477dd3aa4e3bb40dfaa702b26e4fbecb504e221e79827c4",
    "ee_text": "두드러기, 고초열, 알레르기성 비염, 습진, 소양증, 맥관부종, 결막염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401516/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:15Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199401516-7ceb5327",
+   "content_sha256": "7ceb53277d1095f7183175bf891d4b4a990684fdb4e450ab0aa9eac5f273b6ce",
+   "text": "(경구 : 정제) 성인 : 메퀴타진으로서 1회 5mg 1일 2회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (경구 : 시럽제) 소아 : 메퀴타진으로서 1일 체중 5kg당 1.25mg을 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401516/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

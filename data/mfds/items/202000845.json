@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000845",
- "history_fetched_at": "2026-09-08T08:57:46Z",
  "revisions": [
   {
    "revision_id": "202000845-fda0fc7e",
    "content_sha256": "fda0fc7e5a1f84841d9ca32f8686e03f622d164dcb920a1ef3af6426d6f2eee1",
    "ee_text": "다음 질환에 의한 염증의 완화 : 치은염, 구내염, 아구창, 발치 전/후, 인두염, 편도염, 방사선요법 또는 기타 신체적 이유로 인한 구강궤양",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000845/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:46Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-02-12"
+   "last_observed_at": "2026-12-13T05:26:50Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000845-5630fd57",
+   "content_sha256": "5630fd57ae907fc4744e824c01de2dde4fda325f39d06aefb5672b236819e4ed",
+   "text": "∙ 올람마우스워시가글액은 일반적으로 희석되지 않은 상태로 사용하거나, 물로 약간 희석시켜 사용해야 합니다. ∙ 연속되는 치료는 의료 감독 하에 7 일을 초과하지 않아야합니다. ∙ 연령과 증상에 따라 사용량을 증가 또는 감소하여 사용합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000845/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:50Z",
+   "last_observed_at": "2026-12-13T05:26:50Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "644913501,644913503",
  "atc_code": "A06AD11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201211097",
- "history_fetched_at": "2026-09-08T08:45:42Z",
  "revisions": [
   {
    "revision_id": "201211097-6659cb9b",
    "content_sha256": "6659cb9b43ba017714884d16d99756ea06d4aba96bae032472f131f99db2c644",
    "ee_text": "변비 - 만성변비 - 영·유아 및 소아의 변비 - 분만 후의 변비",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201211097/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:42Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201211097-e1743f8a",
+   "content_sha256": "e1743f8abba9334f53f3f9255a1516529b62c812e0e285f90ce0743c5a83c58a",
+   "text": "○ 만성변비 : 아침식사 전에 투여 - 성인 : 보통의 경우 처음 2～3일간 1일 15～30mL를 아침식전에 경구투여하고 그 후 계속 1일 10～15mL를 투여한다. 심할 경우 45mL까지 투여할 수 있다. - 소아(7∼14세) : 처음 2～3일간 1일 15mL를 투여하고 그 후 계속 1일 10mL를 투여한다. - 유아(1∼6세) : 1일 5～10mL를 투여한다. - 영아(12개월 미만) : 1일 5mL를 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201211097/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

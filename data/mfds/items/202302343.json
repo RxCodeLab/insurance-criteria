@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07AA11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302343",
- "history_fetched_at": "2026-09-08T09:02:17Z",
  "revisions": [
   {
    "revision_id": "202302343-d55c34f4",
    "content_sha256": "d55c34f4d746669778c18b77e454917d9a007e0f8fc57ccb88a8033eff7f2f62",
    "ee_text": "18세 이상 환자에서 현성 간성뇌증 재발감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302343/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:17Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-08-07"
+   "last_observed_at": "2026-12-13T05:27:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302343-f95274a3",
+   "content_sha256": "f95274a34feb20894d9d827246f66822951e2015e7e92f7355e6317c3cc7249d",
+   "text": "이 약 1정을 1일 2회 경구 투여한다. 현성 간성뇌증의 재발 감소를 위한 장기 치료로 사용한다.(사용상의 주의사항 ‘9. 전문가를 위한 정보 3) 임상시험 정보’ 참조) 이 약은 음식물의 유무와 상관없이 투여할 수 있다. 간장애 환자: 간장애 환자에게 이 약의 용량 조절은 필요하지 않다. 중증의 간장애 환자에게 투여시 주의해야 한다. (사용상의 주의사항 ‘2. 신중투여 및 10. 간장애 환자에 대한 투여’ 참조)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302343/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:30Z",
+   "last_observed_at": "2026-12-13T05:27:30Z"
   }
  ]
 }

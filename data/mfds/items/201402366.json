@@ -12,17 +12,26 @@
  "edi_code": "653602492",
  "atc_code": "R03AL04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402366",
- "history_fetched_at": "2026-09-08T08:47:04Z",
  "revisions": [
   {
    "revision_id": "201402366-22a99e88",
    "content_sha256": "22a99e88b93c20faed915a30f3ceb078fb9706c1a63d8255ff2ff59e9e18960d",
    "ee_text": "기관지확장제로 만성폐쇄성폐질환의 증상 경감을 위한 유지요법제",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402366/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:04Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402366-21037483",
+   "content_sha256": "21037483fa03df077c4fb1aae3721aee62fb124d09f7b59c8c966167164efa3d",
+   "text": "성인 권장용량: 1일 1회, 이 약 1캡슐을 브리즈헬러(흡입기)에 장착하여 흡입한다. 이 약은 매일 같은 시간에 흡입하여야 하며, 투여를 놓친 경우 같은 날에 최대한 빨리 투여한다. 이 약은 1일 1회를 초과하여 투여해서는 안 된다. 신장애 환자 경증 및 중등증 신장애 환자에게 투여 시 용량 조절은 필요하지 않다. 중증 신장애 또는 투석이 필요한 말기 신장 질환 환자의 경우, 글리코피로니움의 전신노출이 2.2배까지 증가하였으므로 예측되는 유익성이 잠재적 위험성을 상회할 경우에만 투여하고, 발생 가능한 이상반응에 대해 면밀히 모니터링해야 한다(5. 일반적주의 6) 항 참조). 간장애 환자 경증 및 중등증 간장애 환자에게 투여 시 용량조절은 필요하지 않다. 중증 간장애 환자에 대한 안전성·유효성은 확립된 바 없다(5. 일반적주의 7) 항 참조). 소아 환자 이 약은 18세 미만의 소아 환자에게 투여하지 않는다. 고령자 75세 이상 고령자에게 투여 시 용량 조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402366/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

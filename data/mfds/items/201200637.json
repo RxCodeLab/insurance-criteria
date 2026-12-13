@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V03AE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201200637",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201200637-3e7e9bb8",
    "content_sha256": "3e7e9bb846fa5fe82e33b896e4d2ea3c06b801c0097d3b9303de62cc1ae6976a",
    "ee_text": "말기 신부전환자의 고인산혈증",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200637/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201200637-149aca8f",
+   "content_sha256": "149aca8f902e9a704a5f8fa68fb938bf5d0d41c7bbbaaed31f086c0583f560f3",
+   "text": "1) 초기용량: 매 식사 중 2정씩 경구로 복용한다. 2) 유지용량: 고칼슘혈증을 유발하지 않는 상태에서 혈중 인산의 농도가 6mg/dl 이하가 될 때까지 용량을 점차 증가시킨다. 통상 식사중 3-4정을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200637/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

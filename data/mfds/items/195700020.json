@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=195700020",
- "history_fetched_at": "2026-12-06T13:50:54Z",
  "revisions": [
   {
    "revision_id": "195700020-5c988f87",
    "content_sha256": "5c988f878a90ba2cd8594143f1c258e36afdc3787bbedc6931c7027eb76d1842",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195700020/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5c988f878a90ba2cd8594143f1c258e36afdc3787bbedc6931c7027eb76d1842",
-  "21"
+ "usage_revisions": [
+  {
+   "revision_id": "195700020-d4b96161",
+   "content_sha256": "d4b9616181961bae39b7d0d9b916212120fea50cbd0ced25cc1a62701f9be7b7",
+   "text": "다음 용량을 1일 3회 식후에 복용한다. 복용간격은 4시간 이상으로 한다. 만15세이상 : 1회 1병 (75ml) 만11세이상 - 만15세미만 : 1회 2/3병 (50ml) 만8세 이상-만11세 미만 : 1회 1/2병 (37.5ml) 만5세 이상-만8세 미만 : 1회 1/3병 (25ml) 만3세 이상-만5세 미만 : 1회 1/4병 (18.75ml) 만1세 이상-만3세 미만 : 1회 1/5병 (15ml)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195700020/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501677",
- "history_fetched_at": "2026-09-08T08:48:44Z",
  "revisions": [
   {
    "revision_id": "201501677-5a8733b4",
    "content_sha256": "5a8733b4f7bce3790819770bfe49250050bd19615b297cde87ab1f9ce4dcfccc",
    "ee_text": "갱년기의 다음 증상의 개선 : 홍조, 야한증, 감정기복으로 인한 화, 초조, 흥분, 불면증",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501677/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:44Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501677-570cb49c",
+   "content_sha256": "570cb49cabb5b630536f79d0af08f1b08218173e8281516fff36c57b077df8e5",
+   "text": "1회 1/2 - 1 정, 1일 1회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501677/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:00Z",
+   "last_observed_at": "2026-12-13T05:26:00Z"
   }
  ]
 }

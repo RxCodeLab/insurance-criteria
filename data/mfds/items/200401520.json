@@ -12,17 +12,26 @@
  "edi_code": "664601030",
  "atc_code": "B03BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401520",
- "history_fetched_at": "2026-08-28T13:24:04Z",
  "revisions": [
   {
    "revision_id": "200401520-360c1f8c",
    "content_sha256": "360c1f8c9ecf1182465c47994b2c58c0a5f5b7a885de0c5e22a91a41f4aad046",
    "ee_text": "1. 폴산결핍증의 예방 및 치료 2. 폴산의 수요가 증대하여 식사로부터 섭취가 불충분한 경우의 보급 소모성 질환, 임부ㆍ수유부 3. 흡수부전증후군(스프루 등) 4. 악성빈혈의 보조요법(비타민 B12 결핍으로 인한 빈혈 제외) 5. 다음 질환 중 폴산의 결핍 또는 대사장애가 관여한다고 추정되는 경우 1) 영양결핍성빈혈, 임신성빈혈, 소아빈혈 2) 항전간제, 항말라리아제 투여로 인한 빈혈 6. 알콜중독 및 간질환에 관련된 거대적아구성빈혈 7. 재생불량성빈혈 8. 과립구감소증",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401520/EE",
    "first_observed_at": "2026-08-28T13:24:04Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401520-fd437a23",
+   "content_sha256": "fd437a23194d92c4966b00d0066e9ae5d49d03df9ab736880282b3900380c5b0",
+   "text": "○ 성인 : 폴산으로서 1일 5～20 mg, ○ 소아 : 이 약으로서 1일 5～10 mg을 2～3회 분할하여 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401520/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

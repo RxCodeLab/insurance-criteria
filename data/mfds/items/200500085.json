@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V08CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500085",
- "history_fetched_at": "2026-09-08T08:38:47Z",
  "revisions": [
   {
    "revision_id": "200500085-0f3e19d3",
    "content_sha256": "0f3e19d34d884e5bc5196226bd67e722f46ecd21c297e06584a33d36baac307a",
    "ee_text": "1. 뇌신경계 및 척추의 자기공명영상(MRI) 조영제 2. 체부의 자기공명영상(MRI) 조영제",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500085/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:47Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500085-029e07e7",
+   "content_sha256": "029e07e71a3e95bae2e7a791763735a25979c0e50ee14905cca0dc968638b7f0",
+   "text": "1. 뇌신경계 및 척추의 자기공명영상 성인 및 소아(영ㆍ유아 포함)는 일반적으로 체중 kg당 이 약 0.2 mL를 투여하면, 진단에 적절한 조영상을 얻기에 충분하다. 예를 들어 체중이 70 kg인 환자는 이 약 14 mL를 투여한다. 이러한 조영검사에서도 진단이 의심스러운 부위가 있는 경우에는 소아는 30분 내에 체중 kg당 0.2 mL를, 성인은 체중 kg당 0.2～0.4 mL를 2차로 주사한 후 다시 MRI를 실시하면 진단효과를 높일 수 있다. 성인의 경우 전이나 재발성 종양 검사에는 처음부터 체중 kg당 0.6 mL를 사용하여 진단효과를 높일 수 있다. 2. 전신의 자기공명영상 성인 및 2세 이상의 유ㆍ소아는 일반적으로 체중 kg당 0.2 mL를 투여하면, 진단에 적절한 조영상을 얻기에 충분하다. 2세 미만 영아에 대한 MRI 조영증강의 임상경험은 충분하지 않다. 약이 잘 확산되지 않는 혈관이 부족한 부위나 작은 세포외강과 같은 특별한 부위를 조영하고자 할 때에는 체중 kg당 0.4 mL를 사용하는 것이 필요하며, 특히 비교적 약한 T1강조 영상을 촬영할 때 그러하다. 성인의 암 전이나 재발성 종양 검사에는 처음부터 체중 kg당 0.6 mL를 사용하여 진단효과를 높일 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500085/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

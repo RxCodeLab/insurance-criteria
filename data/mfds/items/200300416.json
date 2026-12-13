@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300416",
- "history_fetched_at": "2026-08-28T13:24:01Z",
  "revisions": [
   {
    "revision_id": "200300416-1a2ad3d4",
    "content_sha256": "1a2ad3d46de3b421e96d141c4ee934b209d07468b948b0c0c77d2c475fa227d2",
    "ee_text": "1. 다음의 경우의 비타민 A, D, E, B1, B2, B6, C의 보급 - 육체피로 - 임신수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 발육기 - 노년기 2. 철결핍성 빈혈의 예방 및 치료 3. 아연의 보급",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300416/EE",
    "first_observed_at": "2026-08-28T13:24:01Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300416-b06c64f6",
+   "content_sha256": "b06c64f6c28131c3cbd8d5c0b64e1c671281569fe5ecc969023ad396f6ae12f7",
+   "text": "만 12세 이상 및 성인: 1일 1회 1정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300416/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

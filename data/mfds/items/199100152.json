@@ -13,6 +13,11 @@
  "atc_code": "A05BA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100152",
  "history_fetched_at": "2026-12-10T03:29:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "acca38daa7a545cbd16dc547a40ac8509db1af9b65d16aa2a48ca91354ef4e7d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100152/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199100152-acca38da",
@@ -33,9 +38,15 @@
    "last_observed_at": "2026-08-27T13:52:29Z"
   }
  ],
- "history_revision": [
-  "acca38daa7a545cbd16dc547a40ac8509db1af9b65d16aa2a48ca91354ef4e7d",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100152/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199100152-c00dfa5f",
+   "content_sha256": "c00dfa5fc5e8134da4497047d96887577751f6638d5c274713bc43cf13cbd196",
+   "text": "* 100 mg/mL 치료초기 1주일간은 L-아스파르트산-L-오르니틴으로서 1일 1 g(2앰플)씩 정맥주사하는 것이 바람직하며 이 용량은 3 ～ 4주 계속 할 수 있으며, 또는 주사와 경구요법을 격주로 사용할 수 있다. 중증에는 1일 2 g(4앰플)으로 증량할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100152/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

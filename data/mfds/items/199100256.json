@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "B05XA30",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100256",
- "history_fetched_at": "2026-12-10T03:30:01Z",
  "revisions": [
   {
    "revision_id": "199100256-25b5a160",
    "content_sha256": "25b5a1604f4f643867466d2dd75a82fb98f5af427ff6bbfbbcab7b2d2ccaeb0b",
    "ee_text": "포도당 영양수액 또는 아미노산 수액을 보급받는 성인환자의 전해질 균형 유지를 위한 전해질 보급",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100256/EE",
    "first_observed_at": "2026-08-28T13:23:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "25b5a1604f4f643867466d2dd75a82fb98f5af427ff6bbfbbcab7b2d2ccaeb0b",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "199100256-a7da0331",
+   "content_sha256": "a7da03315470ac30b83b72899e6672569c763af91d38d7fc05c46a259d420428",
+   "text": "1. 포도당 영양수액 또는 아미노산 수액 1L당 이 약 20mL를 첨가해, 1일 2～3L를 시간당 83～125mL의 속도로 중심정맥 카테터를 통해 24시간 동안 계속 주입한다. 2. 인과 칼슘의 배합금기를 피하기 위해 필요한 인산염을 인산칼륨으로 첨가할 수 있는데, 비경구 영양수액 1L당 칼륨 10～30mEq에 해당하는 양을 첨가한다. 용액 주입시 오염 유무를 육안으로 확인해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100256/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

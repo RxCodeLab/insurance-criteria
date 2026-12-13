@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:22Z",
    "last_observed_at": "2026-08-28T13:24:22Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906244-cb52405a",
+   "content_sha256": "cb52405ad9b1b2eda0fa929a32953bba2321b21366edefeb903e7e986f443c29",
+   "text": "성인 및 15세 이상 : 1회 10 mL 소아 : 1회 11 ∼ 14세 6.5 mL, 8 ∼ 10세 5.0 mL, 5 ∼ 7세 3.5 mL, 3 ∼ 4세 2.5 mL, 1 ∼ 2세 2.0 mL 1일 3회 식후에 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906244/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
  ]
 }

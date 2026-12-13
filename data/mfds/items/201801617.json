@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S02D",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801617",
- "history_fetched_at": "2026-08-28T13:24:59Z",
  "revisions": [
   {
    "revision_id": "201801617-b328e791",
    "content_sha256": "b328e791b0059e243e4123a951d1c5c24d61dc67ad8567992fe571c897d03cfd",
    "ee_text": "이명증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801617/EE",
    "first_observed_at": "2026-08-28T13:24:59Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-04-13",
+   "last_observed_at": "2026-12-13T05:26:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801617-2f55d521",
+   "content_sha256": "2f55d5214186a35cdc328322526de091e790ddf6e4635dfcbaa2e673134322ef",
+   "text": "성인 및 만 15세 이상 청소년: 1회 2-3정, 1일 3회 식사 후 물과 함께 복용한다. 만 15세 미만 소아는 이 약을 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801617/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

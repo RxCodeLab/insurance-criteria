@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L03AX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502351",
- "history_fetched_at": "2026-09-08T09:04:15Z",
  "revisions": [
   {
    "revision_id": "202502351-120fc2b7",
    "content_sha256": "120fc2b76ffb0272626dc78cd1a81ab6045ff73664e6a49ab294662affb5198a",
    "ee_text": "호흡기 감염시 세포매개성 면역능 저하에 대한 면역증강요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502351/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:15Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-09-05"
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502351-0b000e98",
+   "content_sha256": "0b000e98464be638fc50c0369d1d66ed3e8ddbef59b590f87fdaa9960f7d3d11",
+   "text": "성인: 피도티모드로서 1회 800 mg을 1일 2회 2주 동안 경구투여한다. 이후 60일 동안 유지용량으로서 1회 800 mg을 1일 1회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502351/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

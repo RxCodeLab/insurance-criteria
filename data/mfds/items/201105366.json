@@ -7,22 +7,31 @@
  "permit_date": "20110817",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M256524]피로나리딘인산염|[M250630]알테수네이트",
+ "main_item_ingr": "[M250630]알테수네이트|[M256524]피로나리딘인산염",
  "main_item_ingr_eng": "Artesunate/Pyronaridine Phosphate",
  "edi_code": "648506600",
  "atc_code": "P01BF06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201105366",
- "history_fetched_at": "2026-09-08T08:44:50Z",
  "revisions": [
   {
    "revision_id": "201105366-43698095",
    "content_sha256": "43698095b7f371391e09144dc7325a5d5fe509a9fb0fbf3b8369dfdf2b2db985",
    "ee_text": "열대열원충(Plasmodium falciparum)이나 삼일열원충(Plasmodium vivax)로 인한 합병증이 수반되지 않은, 급성 말라리아 감염의 치료(단, 20kg이상 체중인 환자)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105366/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:50Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201105366-c6a2789d",
+   "content_sha256": "c6a2789daffccb23b6d681c35e5170fce9d58eaad4ba98af6449bcc05d895ac8",
+   "text": "용법용량 이 약은 1일 1회 연속 3일간 경구투여하며, 음식물과 관계없이 투여가능하다. 첫 용량 복용 후 30분 이내 구토한 경우에는 같은 용량을 다시 복용한다. 만약 다시 복용한 이후에도 구토를 하였다면, 다른 항말라리아제를 투여받아야 한다. 경증~중등도의 설사가 나타나는 경우에는 정상용량을 지속한다. 체중별 용량은 아래표와 같다. 체중 복용정제수 투약기간 20- <24kg 1정 3일 24- <45kg 2정 45- <65kg 3정 ≥65kg 4정 - 소아에서의 용량 이 약은 체중에 따라 투약하며, 위에 나타난 표에 해당하는 체중의 소아인 경우 적용가능하다. 이 약은 20kg 미만의 소아에 대한 안정성 및 유효성이 확립되어 있지 않다. - 삼일열원충(P.vivax)말라리아의 근본적치료(간의 기생충을 사멸하여 재발을 방지하는것)를 위해 프리마퀸(Primaquine) 등과 같은 수면소체를 사멸하는 약물을 연이어 투여하는 것이 필요하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105366/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
   }
  ]
 }

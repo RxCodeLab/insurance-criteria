@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07CA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002632",
- "history_fetched_at": "2026-09-08T08:58:23Z",
  "revisions": [
   {
    "revision_id": "202002632-337b3f0d",
    "content_sha256": "337b3f0dc0b58dfbcb41706d348e2830fb5a900627298d042e2beb0991b48a6b",
    "ee_text": "생후 2개월 이상의 영아에서 디프테리아, 파상풍, 백일해, B형 간염, 폴리오(소아마비) 예방 및 b형 헤모필루스 인플루엔자(Hib)에 의해 발생되는 침습성 질환의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002632/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:23Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-04-14"
+   "last_observed_at": "2026-12-13T05:26:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002632-7f97d8a6",
+   "content_sha256": "7f97d8a6a929ecfb1ffe5483e48778220aa3aa39a67dd7e7fe7b5d0ea31a90da",
+   "text": "용량 기초접종: 출생 시 B형간염백신을 접종 받은 영아를 대상으로 1회 용량 0.5mL씩 생후 2, 4, 6개월에 3회 주사한다. 용법 근육주사(IM) 한다. 권장되는 주사부위는 대퇴부 전외측이다. 혈관내, 피내 또는 피하 주사로 투여해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002632/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:54Z",
+   "last_observed_at": "2026-12-13T05:26:54Z"
   }
  ]
 }

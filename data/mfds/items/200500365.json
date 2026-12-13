@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V06DE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500365",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200500365-3a3df8a7",
    "content_sha256": "3a3df8a724d538450b638e10a5ff8d747875d053c6754ead21ebcdff04a41b51",
    "ee_text": "자양강장, 허약체질, 육체피로·병중병후·발열성소모성 질환·임신·수유기등의 영양보급",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500365/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500365-d34088d5",
+   "content_sha256": "d34088d5b3b8a91d61cf75753f8e721364f8a8b3494845e8bf25e1b0d898569a",
+   "text": "성인 : 1회 2정, 1일 2-3회 8-14세 : 1회 2정, 1일 1-2회 3- 7세 : 1회 1정, 1일 2-3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500365/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

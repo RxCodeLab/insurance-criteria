@@ -12,17 +12,26 @@
  "edi_code": "659901951",
  "atc_code": "A07EC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401325",
- "history_fetched_at": "2026-09-08T09:03:00Z",
  "revisions": [
   {
    "revision_id": "202401325-e8e2cb3d",
    "content_sha256": "e8e2cb3d3a137dcfffe2040ba16cd92eca4b6fddb26ea681e2239896d31d04b7",
    "ee_text": "경증 및 중등증의 궤양성 대장염의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401325/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:00Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-05-29"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401325-f1b44659",
+   "content_sha256": "f1b44659ce1ab45e4ddefd217d4d7bf32905b802794acd669c00249dc72e3542",
+   "text": "성 인 : 궤양성 대장염의 급성 발병 치료 시 메살라진으로서 1일 3g 1일 1회 경구 투여한다. 이 약은 씹어서 복용해서는 안된다. 이 약은 충분한 물과 함께 씹지 말고 삼켜야 한다. 급성 치료 및 장기 치료 모두에서 이 약은 원하는 치료 효과를 얻기 위해 지속적으로 사용하고, 사용 기간은 의사의 지시에 따른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401325/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

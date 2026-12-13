@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202105330",
- "history_fetched_at": "2026-09-08T09:00:23Z",
  "revisions": [
   {
    "revision_id": "202105330-8483c7ee",
    "content_sha256": "8483c7ee553ee770526cde30968450840f954cf10d61605237680f2ae017c8d9",
    "ee_text": "다음 증상의 진통ㆍ소염(항염) : 타박상, 삠, 요통, 어깨결림, 근육통, 관절통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105330/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:23Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-07-13"
+   "last_observed_at": "2026-12-13T05:27:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202105330-0c3c14ec",
+   "content_sha256": "0c3c14ec97eab69ca8dc2d39be2f678363d8f66d9fef2dd6e5551fe7dde7605d",
+   "text": "약면의 박리지를 벗기고 1일 1~3회 환부(질환 부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105330/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:12Z",
+   "last_observed_at": "2026-12-13T05:27:12Z"
   }
  ]
 }

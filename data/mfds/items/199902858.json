@@ -7,7 +7,7 @@
  "permit_date": "19991008",
  "cancel_date": "20250701",
  "status": "유효기간만료",
- "main_item_ingr": "[M088538]수산화알루민산마그네슘|[M216095]규산알루민산마그네슘|[M040262]산화마그네슘|[M222983]라니티딘염산염",
+ "main_item_ingr": "[M222983]라니티딘염산염|[M040262]산화마그네슘|[M216095]규산알루민산마그네슘|[M088538]수산화알루민산마그네슘",
  "main_item_ingr_eng": "Magnesium Aluminium Hydrate/Magnesium Aluminosilicate/Magnesium Oxide/Ranitidine Hydrochloride",
  "edi_code": "",
  "atc_code": "A02AX",
@@ -20,8 +20,19 @@
    "ee_text": "위통, 속쓰림, 소화불량, 구역",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902858/EE",
    "first_observed_at": "2026-08-27T13:42:55Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902858-e7bc437e",
+   "content_sha256": "e7bc437e61b41ffd569ce668c37bea9ec4e3ee264527ccef8875844f847ce540",
+   "text": "성인(15세이상,80세미만) : 1회 2정씩 복용하되 복용 후 5시간 이상 지나도 증상이 완화되지 않으면 다시 2정을 복용하십시오. 단, 1일 2회(4정)을 넘지 않도록 하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902858/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

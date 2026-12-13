@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202102967",
- "history_fetched_at": "2026-09-08T09:00:06Z",
  "revisions": [
   {
    "revision_id": "202102967-1ac6a467",
    "content_sha256": "1ac6a467a5c730cafa8e420c9241af9c8b70c859c0f72587ee2968fb6fbe14a6",
    "ee_text": "18세 이상에서 SARS-CoV-2 바이러스에 의해 발생하는 코로나19의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102967/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:06Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-04-07"
+   "last_observed_at": "2026-12-13T05:27:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202102967-6fafbcf5",
+   "content_sha256": "6fafbcf5f0c978b90c300d1e891fa26f47712fbd62a0be6bcc33759bab083ec7",
+   "text": "1. 투여용량 1) 기초접종 이 약은 18세 이상에서 0.5mL을 1회 근육주사로 투여한다. 2) 추가접종 이 약은 18세 이상에서 기초접종을 완료하고 최소 2개월 이후에 0.5mL를 1회 근육주사로 투여한다. 2. 투여방법 이 약은 근육주사로 투여하며, 가급적 위팔 삼각근에 투여한다. 혈관내, 피하 또는 피내 주사해서는 안 된다. 동일한 주사기로 다른 백신 또는 약물과 혼합해서 사용해서는 안된다. 투여 관련 주의사항은 사용상의 주의사항 ‘10. 적용상의 주의’를 참조한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102967/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:10Z",
+   "last_observed_at": "2026-12-13T05:27:10Z"
   }
  ]
 }

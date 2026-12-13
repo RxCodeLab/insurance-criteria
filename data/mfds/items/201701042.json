@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R03DA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201701042",
- "history_fetched_at": "2026-09-08T08:51:33Z",
  "revisions": [
   {
    "revision_id": "201701042-b65fe168",
    "content_sha256": "b65fe1689c0e02aec453a7e33b6b8cac9b99aa1fb588689f6531acd2f441deec",
    "ee_text": "기도폐쇄 장애 및 점액분비 장애로 인한 급성 호흡기질환: 급성기관지염",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701042/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:33Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701042-954182f9",
+   "content_sha256": "954182f924dedae119e5d970f72474c3a7ced099920fff57170ee6e373656ab0",
+   "text": "성인: 아세브로필린으로서 1회 200mg(1정)을, 1일 1회 일정한 시간에 경구투여한다. 이 약은 서방형제제이므로 쪼개거나 부수어 먹지 않고 그대로 삼킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701042/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

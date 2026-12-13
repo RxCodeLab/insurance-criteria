@@ -12,17 +12,26 @@
  "edi_code": "673400200",
  "atc_code": "C07AA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604248",
- "history_fetched_at": "2026-09-08T08:50:59Z",
  "revisions": [
   {
    "revision_id": "201604248-c4f44071",
    "content_sha256": "c4f4407156f331475ca2a06f06122eb58f785e37c5a34ac6753a9491ac1e4add",
    "ee_text": "고혈압, 협심증, 빈맥성부정맥, 편두통의 예방, 갑상선중독증(갑상선기능항진증의 완화 및 갑상선 수술전 처치제)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604248/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:59Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604248-4d34a215",
+   "content_sha256": "4d34a2159a7ecc71648f8030e8df42b1cf9415a8aff92af35a69f8bba1474bf0",
+   "text": "1. 고혈압 성인 나도롤로서 1일 40㎎으로 경구투여하여 최적반응이 나타날 때까지 1주일 간격으로 점차 증량한다. 환자의 상태에 따라 1일 최대 240㎎까지 투여할 수 있다. 2. 협심증 이 약으로서 1일 40㎎으로 시작하여 최적반응이나 과도의 서맥이 나타날 때까지 1주일 간격으로 점차 증량한다. 환자의 상태에 따라 1일 최대 160㎎까지 투여할 수 있다. 3. 빈맥성부정맥 이 약으로서 1일 40㎎으로 시작하여 1주일 간격으로 점차 증량하여 1일 최대 160㎎까지 증량할 수 있다. 서맥이 나타나면 1일 40㎎으로 감량한다. 4. 편두통의 예방 이 약으로서 1일 40㎎으로 시작하여 최적반응이 나타날 때까지 점차 40㎎씩 증량한다. 보통 유지용량은 1일 80-160㎎이다. 최대용량에서 4-6주 후에도 만족할 만한 반응이 얻어지지 않으면 이 치료법은 점차 중지한다. 5. 갑상선중독증 이 약으로서 1일 80-160㎎을 투여하며 대부분의 환자는 1일 160㎎을 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604248/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

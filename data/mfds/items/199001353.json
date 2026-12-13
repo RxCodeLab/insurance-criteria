@@ -12,22 +12,26 @@
  "edi_code": "642200800",
  "atc_code": "R06AX19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199001353",
- "history_fetched_at": "2026-12-10T03:24:13Z",
  "revisions": [
   {
    "revision_id": "199001353-0d46cc68",
    "content_sha256": "0d46cc6846a12a8b1098669558c659415c3e27bb5e72f90e882188084990b0ab",
    "ee_text": "기관지 천식, 알레르기성비염, 두드러기, 습진, 피부염, 아토피성 피부염, 피부소양증, 가려움",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001353/EE",
    "first_observed_at": "2026-08-28T13:23:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0d46cc6846a12a8b1098669558c659415c3e27bb5e72f90e882188084990b0ab",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "199001353-4acb4cc9",
+   "content_sha256": "4acb4cc9ae27d893c59834387bc30bd4b4f261b039b4e4fabf00d1741d376be4",
+   "text": "염산아젤라스틴으로서 1회 1mg, 기관지 천식인 경우에는 1회 2mg을 1일 2회 아침식사후 및 취침 전에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001353/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

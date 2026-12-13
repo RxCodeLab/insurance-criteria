@@ -12,22 +12,26 @@
  "edi_code": "645902341",
  "atc_code": "M02AA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900182",
- "history_fetched_at": "2026-12-08T02:28:57Z",
  "revisions": [
   {
    "revision_id": "198900182-62d021a2",
    "content_sha256": "62d021a2044d3fbb6e767c99c7f00c52eb3fc604785b9db191a63f5c3654262f",
    "ee_text": "다음 질환 및 증상의 진통·소염(항염) : 퇴행성관절염(골관절염), 어깨관절주위염, 건염(힘줄염)·건초염(힘줄윤활막염), 건주위염, 상완골(위팔뼈)상과염(테니스 엘보우 등), 근육통, 외상(상처)후의 종창(부기)·동통(통증)",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900182/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:47Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "62d021a2044d3fbb6e767c99c7f00c52eb3fc604785b9db191a63f5c3654262f",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "198900182-294c1c14",
+   "content_sha256": "294c1c14953e8bb831a7d86d03a68068c1a9324f57c65e3ae8de466fc6545eeb",
+   "text": "증상에 따라 적당량을 1일 1 ~ 4회 환부(질환 부위)에 바르고 잘 스며들도록 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900182/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

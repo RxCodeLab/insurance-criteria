@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J04BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601341",
- "history_fetched_at": "2026-12-07T18:53:43Z",
  "revisions": [
   {
    "revision_id": "198601341-e090d6c8",
    "content_sha256": "e090d6c8ee5ed6e14a4490e0c7eee02b20c21be35355f9c614a0f67b63008acd",
    "ee_text": "1. 한센병 1) 나병종나병과 중간나병 2) 나병결절홍반과 같은 나병반응",
-   "ee_doc_id": "26",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601341/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:15Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2023-05-01"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   },
   {
    "revision_id": "198601341-391f15ef",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:27:15Z"
   }
  ],
- "history_revision": [
-  "e090d6c8ee5ed6e14a4490e0c7eee02b20c21be35355f9c614a0f67b63008acd",
-  "26"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198601341-3231038e",
+   "content_sha256": "3231038e91c91f83717ebd1fced80df2920bdc64ae4e7cb5261a2b4e87d18c71",
+   "text": "1. 나병종나병과 중간나병 클로파지민으로서 1회 50 mg을 매일 투여하거나 1회 100 mg을 주 3회 투여한다. 2. 나병결절홍반과 같은 나병반응 이 약으로서 1일 1회 300 mg을 보통 3개월간 투여한다. 투여기간 중 나병반응이 나타나면 즉시 나병반응 억제효과가 적절히 유지되는 수준까지 점차적으로 감량한다. 1일 용량 300 mg 이상을 3개월 이상 투여해서는 안된다. 원칙적으로 다른 항한센병약과 병용투여한다. 음식 또는 우유와 함께 복용한다. 체중, 질병의 진행 정도에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601341/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

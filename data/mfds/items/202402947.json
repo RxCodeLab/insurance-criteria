@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402947",
- "history_fetched_at": "2026-09-08T09:03:32Z",
  "revisions": [
   {
    "revision_id": "202402947-9a14ccbe",
    "content_sha256": "9a14ccbebc3ea536403e47da42cd75936ddeaa543056747da814447c2b958c72",
    "ee_text": "성인에서 수술 후 중등도에서 중증의 급성통증 조절을 위한 단기요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402947/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:32Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-12-12"
+   "last_observed_at": "2026-12-13T05:27:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402947-fa2a5979",
+   "content_sha256": "fa2a597905c37ea4e00fc17f3e989c0d9cff97dc1f41027683343f1424559824",
+   "text": "이 약은 성인에서 수술 후 중등도에서 중증의 급성통증 조절을 위해 단회투여한다. 필요시, 수술 후 초기 통증 조절을 위해 통증자가조절법(patient-controlled analgesia: PCA)을 사용할 수 있다. 부하용량으로 160 mg을 30분간 정맥 점적투여하고, 유지용량으로 840 mg을 9시간 30분간 정맥 점적투여한다. 최대 1,000 mg을 초과해서는 안 된다. 이 약 1,000 mg에 해당하는 100 mL을 생리식염주사액 400 mL에 희석하여 총 500 mL을 10시간 동안 말초 정맥을 통해 점적주입한다. 조제된 정맥주입용액은 48시간 이내에 사용해야 한다. 경막외 및 척수투여는 하지 않으며, 재투여에 대한 안전성․유효성은 평가된 바 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402947/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:37Z",
+   "last_observed_at": "2026-12-13T05:27:37Z"
   }
  ]
 }

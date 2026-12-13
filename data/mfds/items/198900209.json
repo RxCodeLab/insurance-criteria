@@ -7,27 +7,31 @@
  "permit_date": "19890904",
  "cancel_date": "20240701",
  "status": "유효기간만료",
- "main_item_ingr": "[M228652]니카르디핀염산염장용성과립|[M228651]니카르디핀염산염위용성과립",
+ "main_item_ingr": "[M228651]니카르디핀염산염위용성과립|[M228652]니카르디핀염산염장용성과립",
  "main_item_ingr_eng": "Nicardipine Hydrochloride Enteric Granules/Nicardipine Hydrochloride Gastric Granules",
  "edi_code": "",
  "atc_code": "C08CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900209",
- "history_fetched_at": "2026-12-08T02:29:01Z",
  "revisions": [
   {
    "revision_id": "198900209-348b1a22",
    "content_sha256": "348b1a22128c0adb6f0eceec71599e9f43874cf6a860b29dbed4ca8171015829",
    "ee_text": "(경구 :정제) 1. 본태성고혈압 2. 다음 질환에 의한 여러 증상의 개선 : 뇌경색후유증, 뇌출혈후유증, 뇌동맥경화증 (경구 : 서방형 캅셀제) 본태성고혈압",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900209/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:48Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "348b1a22128c0adb6f0eceec71599e9f43874cf6a860b29dbed4ca8171015829",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "198900209-dbf3fbfd",
+   "content_sha256": "dbf3fbfd4d1794531505b934b23d1df0071fbb1d0c9372d2c3bf8c1fd4f60d3f",
+   "text": "(경구 : 정제) ○ 성인 1. 본태성고혈압 : 염산니카르디핀으로서 1회 10-20㎎ 1일 3회 경구투여한다. 2. 뇌경색후유증, 뇌출혈후유증, 뇌동맥경화증 : 이 약으로서 1회 20㎎ 1일 3회 투여한다. 연령, 증상에 따라 적절히 증감한다. (경구 : 서방형 캅셀제) 성인 : 염산니카르디핀으로서 1회 20-40㎎ 1일 2회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900209/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07AP03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200004042",
- "history_fetched_at": "2026-09-08T08:34:13Z",
  "revisions": [
   {
    "revision_id": "200004042-0973f8a2",
    "content_sha256": "0973f8a2b640a1acaec857fc7acae31d311654fedbffaa6719d997525e34157b",
    "ee_text": "장티푸스의 예방",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004042/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:13Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200004042-e8675d72",
+   "content_sha256": "e8675d72ec377dee37410045c19ef31978a7d420de38aeb687867e8e18dc0501",
+   "text": "성인 및 5세 이상의 유ㆍ소아 : 보통 0.5mL를 1회 근육 또는 피하주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004042/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202005784",
- "history_fetched_at": "2026-09-08T08:59:20Z",
  "revisions": [
   {
    "revision_id": "202005784-629c62a6",
    "content_sha256": "629c62a68ced677382c6de09c3ebf6c8fdc465fd1a83d72f9acdd43f2d4adcda",
    "ee_text": "만 18세 이상 만 65세 이하의 성인에 있어서 눈썹주름근(Corrugator Muscle) 그리고/또는 눈살근(Procerus Muscle) 활동과 관련된 중등증 내지 중증의 심한 미간주름의 일시적 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005784/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:20Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-08-13"
+   "last_observed_at": "2026-12-13T05:27:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202005784-0945b767",
+   "content_sha256": "0945b767cca6898d6ba9a3d8468f946c59fe10c33b80ddb0cb8eb79933e38529",
+   "text": "미간주름 0.9% 무방부제 멸균 식염수로 100U/2.5mL (4U/0.1mL)가 되도록 희석한다. 30게이지 주사바늘을 사용하여 각 눈썹주름근(Corrugator Muscle)의 두 곳과 눈살근(Procerus Muscle)의 한 곳 총 5개 부위에 0.1mL씩 주사하여 총 20U을 주사한다. 눈꺼풀처짐의 합병증을 줄이기 위해 특히 큰 눈썹 억제근을 가진 환자에서는 안검 거근(Levator Palpebrae Superioris) 근처의 주사는 피한다. 안쪽 눈썹주름근과 눈썹중앙에 주사할때는 눈주변 상연으로부터 최소 1cm 떨어진 곳에 주사하여야 한다. 이 약 투여 시 혈관에 투여하지 않도록 주의하여야 하며, 안와 가장자리 밑의 삼출을 막기 위해서 주사 전 엄지 또는 검지를 안와 가장자리 아래에 단단하게 놓는다. 주사하는 동안 바늘은 위쪽 중간을 향해야 하며, 주입 용량을 정확하게 해야 한다. 눈썹주름근(Corrugator Muscle)과 눈둘레근(Orbicularis Oculi Muscle)이 이마 중간을 움직이며 미간얼굴주름을 만든다. 눈살근(Procerus Muscle)과 눈썹내림근육(Depressor Supercilii Muscle)이 이마를 아래로 당긴다. 이러한 근육들에 의해 찡그림 또는 미간 주름이 생성된다. 근육의 위치, 크기, 사용은 개인별로 다양하므로 유효한 용량은 주입된 표면 근육을 작동시키는 환자 능력에 대한 전체 관찰에 의해 결정된다. 미간주름에 대한 이 약의 치료효과는 약 3~4개월간 지속된다. 잦은 빈도의 이 약의 투여에 대한 안전성 및 유효성은 임상적으로 평가되지 않았으며 권장되지 않는다. <희석방법> 감압 건조된 이 약을 용해시키기 위해서는 근육주사 전에 방부제 사용 없이 멸균 생리식염수를 사용한다. 0.9% 염화나트륨이 추천되는 희석액이다. 적당한 크기의 주사기에 적당량의 희석액을 넣는다. 이 약에 거품이 일거나 유사한 세찬 동요가 발생하면 변성되므로 바이알에 희석액을 서서히 넣는다. 진공 상태에서 희석액이 바이알 속으로 넣어지지 않았을 경우 이 바이알은 폐기해야 한다. 라벨에 용해시킨 날짜와 시간을 기록하고, 용해 후 24시간 내에 투여하도록 한다. 희석된 액은 냉장상태(2~8℃)에서 보관한다. 이 약을 용해시켰을 때 무색 투명하고 이물질이 보이지 않아야 한다. 이 약과 희석액에 방부제가 함유되어 있지 않으므로 1 바이알을 1명의 환자에게만 사용하도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005784/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:01Z",
+   "last_observed_at": "2026-12-13T05:27:01Z"
   }
  ]
 }

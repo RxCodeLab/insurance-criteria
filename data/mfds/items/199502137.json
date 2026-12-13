@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:09Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199502137-03dbd69f",
+   "content_sha256": "03dbd69fc8e6f01b2269abffaf4cafdbc0d11ed6998f5ba2848d910bceea8398",
+   "text": "성인 : 식사와 관계없이 소량의 음료와 함께 씹지 않고 삼킨다. 1. 뇌혈관 경련에 의한 허혈성 신경장애 : 출혈 후 5-14일간 니모디핀주사제를 투여한 후 니모디핀으로서 1회 60mg을 4시간 간격으로 1일 6회 7일간 경구투여한다.(먹는다, 복용한다.) 2. 뇌기능장애 : 이 약으로서 1회 30mg 1일 3회 투여한다. 투여간격은 4시간 이상을 유지한다. 경구제와 주사제는 병용(함께 복용)투여하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502137/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

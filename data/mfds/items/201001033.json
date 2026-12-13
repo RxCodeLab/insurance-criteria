@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:16Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201001033-805cead4",
+   "content_sha256": "805cead40a9de139ab36fb4a20c2810b4fbaeb4d4f7e85dcbac7b9d38264ae98",
+   "text": "1. 성인 1일 1회, 100밀리그람을 투여한다. 2. 신장애 환자 신 클리어런스가 감소된 중등중에서 중증 신장애 환자에서는 라미부딘의 혈중 농도가 증가하므로, 크레아티닌클리어런스가 50mL/min 미만인 환자에는 투여하지 않는다. 3. 간장애 환자 라미부딘은 간에서 거의 대사되지 않으므로, 중등증 또는 중증 간장애 환자의 경우 용량 조절은 필요치 않다. 4. 임상적 내성 HBeAg 양성 또는 음성인 만성 B형 간염 환자에서, YMDD 돌연변이 HBV의 발생은 라미부딘에 대한 치료 반응 감소(이전보다 HBV DNA, ALT의 상승)를 유발할 수 있다. 라미부딘 단독요법으로 치료를 받은 환자에서 내성 위험을 줄이기 위하여 24주간 치료 이후에도 혈청 HBV DNA가 검출될 경우, 치료 가이드라인에 근거하여 라미부딘에 교차내성이 없는 대체 약물로 변경하거나 대체 약물의 추가를 고려해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201001033/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
+  }
  ]
 }

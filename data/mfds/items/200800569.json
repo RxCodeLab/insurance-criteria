@@ -12,17 +12,26 @@
  "edi_code": "648102470",
  "atc_code": "R06AE09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200800569",
- "history_fetched_at": "2026-08-28T13:24:15Z",
  "revisions": [
   {
    "revision_id": "200800569-3bd80402",
    "content_sha256": "3bd80402071fe194bdba710f31b9902c259a60f109459e4b4831683774a5b79c",
    "ee_text": "다음 질환의 증상 완화 1. 계절성 알레르기성 비염 또는 다년성 알레르기성 비염(지속적 알레르기성 비염 포함) 2. 만성 특발성 두드러기 3. 가려움증을 동반한 피부염 및 습진(하이드로코티손 외용제와 병용)",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800569/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200800569-921df3f4",
+   "content_sha256": "921df3f4c68fed5c57cc557d17753c6473e8d69a0bfa1e5e9867a6ce1a58f226",
+   "text": "성인 및 6세 이상의소아: 식사에 상관없이 1회 1정(레보세티리진염산염으로써 5mg), 1일 1회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. 신장애 환자는 신장기능(사구체 여과율(eGFR))에 따라 용량을 조절한다. 구분 eGFR (mL/min) 용량 및 횟수 신기능 정상 ≥ 90 1회 1정, 1일 1회 경증 신기능 저하 60 -< 90 1회 1정, 1일 1회 중등도 신기능 저하 30 -< 60 1회 1정, 2일 1회 중증 신기능 저하 15 -< 30 투석을 요하지 않음. 1회 1정, 3일 1회 말기 신질환 < 15 투석 치료를 요함. 금기",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800569/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

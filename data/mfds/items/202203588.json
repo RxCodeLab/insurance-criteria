@@ -7,22 +7,31 @@
  "permit_date": "20220916",
  "cancel_date": "20260106",
  "status": "취하",
- "main_item_ingr": "[M264046]DL-메틸에페드린염산염|[M050058]구아이페네신",
+ "main_item_ingr": "[M050058]구아이페네신|[M264046]DL-메틸에페드린염산염",
  "main_item_ingr_eng": "DL-Methylephedrine Hydrochloride/Guaifenesin",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203588",
- "history_fetched_at": "2026-08-28T13:25:31Z",
  "revisions": [
   {
    "revision_id": "202203588-78dd308e",
    "content_sha256": "78dd308e0cabff9495a553cd7e6646318532bf70f886bda2821e2f6252f7b915",
    "ee_text": "기침, 가래, 천식",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203588/EE",
    "first_observed_at": "2026-08-28T13:25:31Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-09-16",
+   "last_observed_at": "2026-12-13T05:27:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203588-afb2da7d",
+   "content_sha256": "afb2da7d73b67da18069362cb6390b95110029ed066ccdd48f83be4561b9bcdb",
+   "text": "만 15세 이상 및 성인: 1일 3회, 1회 2~4캡슐 식후 30분에 복용한다, 만 11세 이상 ~ 만 15세 미만: 1일 3회, 1회 2캡슐 식후 30분에 복용한다. 만 8세 이상 ~ 만 11세 미만: 1일 3회, 1회 1~2캡슐 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203588/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

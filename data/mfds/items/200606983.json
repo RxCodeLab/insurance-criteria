@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05CB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200606983",
- "history_fetched_at": "2026-09-08T08:40:28Z",
  "revisions": [
   {
    "revision_id": "200606983-6845e4ed",
    "content_sha256": "6845e4ed78c7e24769d9675a5e23f666d9982f4fa84e075c29ef6441e12760f0",
    "ee_text": "1. 다음 질환에서의 객담(가래)배출곤란 : 급·만성기관지염, 기관지천식, 기관지확장증, 인두염 2. 만성부비동염의 배농, 삼출성중이(가운데귀)염의 배액",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606983/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:28Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200606983-759295b9",
+   "content_sha256": "759295b9d89a231a7c2b707788b9fffdfab754719442a3758a9b461798304211",
+   "text": "6세 이상 ～ 12세 이하 : 카르보시스테인으로서 1회 250 mg 1일 3회 복용한다. 2세 이상 ～ 5세 이하 : 이 약으로서 1일 250 ～ 500 mg을 4회로 분할 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606983/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

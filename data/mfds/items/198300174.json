@@ -12,22 +12,26 @@
  "edi_code": "693900180",
  "atc_code": "A14AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300174",
- "history_fetched_at": "2026-12-06T18:07:48Z",
  "revisions": [
   {
    "revision_id": "198300174-a08a674d",
    "content_sha256": "a08a674d7f34eb3a7432b8ed48369616491a0a96816d8a96fb557e8c4f32b9a4",
    "ee_text": "재생불량성 빈혈, 골수섬유증에 의한 골수의 소모상태",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300174/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:51Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a08a674d7f34eb3a7432b8ed48369616491a0a96816d8a96fb557e8c4f32b9a4",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "198300174-1789ffac",
+   "content_sha256": "1789ffac050d695e79cfe3e6b6cdcf83a55d81b6a7fcc006b56fa48bc669b532",
+   "text": "권장용량은 옥시메톨론으로서 보통 성인 1일 체중 kg당 1 ～ 5 mg을 경구투여한다. 보통 유효용량은 1일 체중 kg당 1 ～ 2 mg이다. 증상에 따라 적절히 증감한다. 이 약은 철, 엽산, 비타민B12 또는 피리독신 결핍의 교정, 수혈, 항균제 치료 및 적절한 코르티코스테로이드 사용과 같은 다른 지지치료(supportive measures)를 대체해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300174/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

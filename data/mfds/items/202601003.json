@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601003",
- "history_fetched_at": "2026-09-08T09:04:59Z",
  "revisions": [
   {
    "revision_id": "202601003-f1ff95e1",
    "content_sha256": "f1ff95e11af13782f1ed67d9b501d80e79c4072768d3b958c3ecc23a1f297c27",
    "ee_text": "○ 다음 질환의 보조 치료 : 담즙(쓸개즙)분비 부전으로 오는 간질환, 담도(쓸개길)(담관(쓸개관), 담낭(쓸개))계 질환 ○ 만성 간 질환의 간 기능 개선 ○ 소장절제 후유증 및 염증성 소장 질환의 소화불량",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601003/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:59Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-09"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601003-e75b8918",
+   "content_sha256": "e75b89182abb0bbff1eb4b7c49ca79c2916fcb62a830958a14e6fbf658ca41e3",
+   "text": "성인 : 우르소데옥시콜산으로서 1회 50-100mg, 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601003/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

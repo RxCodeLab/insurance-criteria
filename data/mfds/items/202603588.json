@@ -17,12 +17,21 @@
    "revision_id": "202603588-e94d0d17",
    "content_sha256": "e94d0d174a2681e0de6603dea1cf2cb1441ba85c602ec49cf046f97b35e362ca",
    "ee_text": "불면증의 보조치료 및 진정",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603588/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-28T21:16:52Z",
-   "last_observed_at": "2026-11-28T21:16:52Z",
-   "official_revision_date": "2026-11-24"
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ],
- "history_fetched_at": "2026-11-28T21:16:52Z"
+ "usage_revisions": [
+  {
+   "revision_id": "202603588-f6dac59c",
+   "content_sha256": "f6dac59cc7149e73a91a56446fac71a8fbd61722ed6cb5dfadd55eb4b05032d1",
+   "text": "성인 : 독시라민숙신산염으로서 1일 1회 25㎎을 반드시 수면 30분전에 경구투여한다(먹는다, 복용한다). 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603588/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
 }

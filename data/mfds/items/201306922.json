@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:18Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201306922-ccb48c82",
+   "content_sha256": "ccb48c82e6d77a87541adec4a4192489f51441ea6e02f47df78ed4386375c454",
+   "text": "성인 1일 1회 티옥트산으로서 600밀리그람을 충분한 물과 함께 아침식사 약 30분 전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306922/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
+  }
  ]
 }

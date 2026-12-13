@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202102406",
- "history_fetched_at": "2026-08-27T13:03:27Z",
  "revisions": [
   {
    "revision_id": "202102406-15d1fde2",
    "content_sha256": "15d1fde27fbc72b2a3233625b28ad534890a1f5adcd971c75bc41b1de32f8bbf",
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102406/EE",
    "first_observed_at": "2026-08-27T13:03:27Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-03-17",
+   "last_observed_at": "2026-12-13T05:27:09Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202102406-79405f5c",
+   "content_sha256": "79405f5c7b65ae516bf2c654a7c902b0d43185186ad6bb005b0d7923907d3f70",
+   "text": "용법은 1일 3회 식후 30분에 복용하는 것으로 한다. 다만, 매 식후 및 필요한 경우는 취침시에 복용하는 것으로 하고 원칙적으로 복용간격은 4시간으로 한다. 만 15세 이상 30 mL 만 11세 이상 – 만 15세 미만 20 mL 만 7세 이상 – 만 11세 미만 15 mL 만 3세 이상 – 만 7세 미만 10 mL 만 2세 이상 – 만 3세 미만 7.5 mL 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102406/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:09Z",
+   "last_observed_at": "2026-12-13T05:27:09Z"
   }
  ]
 }

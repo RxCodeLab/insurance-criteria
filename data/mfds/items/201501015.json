@@ -7,22 +7,31 @@
  "permit_date": "20150226",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M260951]졸라제팜염산염|[M260950]틸레타민염산염",
+ "main_item_ingr": "[M260950]틸레타민염산염|[M260951]졸라제팜염산염",
  "main_item_ingr_eng": "Tiletamine Hydrochloride/Zolazepam Hydrochloride",
  "edi_code": "",
  "atc_code": "N01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501015",
- "history_fetched_at": "2026-09-08T08:48:32Z",
  "revisions": [
   {
    "revision_id": "201501015-ea404931",
    "content_sha256": "ea40493156464fe46c2a0b375dee5680a487910c6c287173ad92b4f46d927c0a",
    "ee_text": "대상 동물 효능ㆍ효과 적 응 증 개, 고양이, 야생동물 (1) 개, 고양이와 야생동물의 마취 보정, 검진 및 소수술, 대수술 (2) 사용량에 따라 20~60분간 마취됨.",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501015/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:32Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501015-ea8da4d6",
+   "content_sha256": "ea8da4d6159579c21f7322beb79ee4b109455c0bf0e35146157deb0d8542ad5c",
+   "text": "대상동물 용 법 용량 및 투약기간 개, 고양이, 야생동물 근육 또는 정맥주사 하단의 표 참조 본제는 분말제 1병과 희석액 1병으로 되어있으며 사용 전 혼합하여 아래 용량을 주사한다(희석 후 최종용액은 5ml임). 가. 절식 : 마취하기 전 12시간 동안 절식한다. 나. 전마취 : 과도한 침흘림 방지를 위해 Atropine sulfate를 마취 15분 전에 피하주사한다. - 개 : 체중 kg당 0.1mg - 고양이 : 체중 kg당 0.05mg 다. 마취 : 다음과 같이 근육 또는 정맥주사한다. 대상동물 근육주사(체중 kg당) 정맥주사(체중 kg당) 보정, 검진 소수술 대수술 보정, 검진 소수술 대수술 개 7∼10mg (0.15ml) 10∼15mg (0.2ml) 15∼20mg (0.3ml) 5mg (0.1ml) 7.5mg (0.15ml) 10mg (0.2ml) 고양이 10mg (0.2ml) 15mg (0.3ml) 5mg (0.1ml) 7.5mg (0.15ml) 야생동물 여우를 포함한 육식동물 보통 8∼10mg/kg (0.16∼0.2ml/kg) 야생고양이, 호랑이, 사자 등 고양이과 동물 보통 4∼6mg/kg (0.08∼0.12ml/kg) 라. 마취 전과 마취 후에는 환축에게 조용하고 따뜻한 환경을 만들어 준다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501015/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502457",
- "history_fetched_at": "2026-09-08T08:39:20Z",
  "revisions": [
   {
    "revision_id": "200502457-616146aa",
    "content_sha256": "616146aa40da62fff863783163f0ae0d79b3eed3a28932b497df5e961ac1a764",
    "ee_text": "1. 뇌혈관 및 말초순환장애 2. 외상(염좌, 골절, 타박, 좌상 등), 수술후의 연부 종창으로 인한 염증의 완화",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502457/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:20Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502457-33c361b2",
+   "content_sha256": "33c361b230dd8bf5f322a3721a799699c6df95f9450a2ecda4e936c3acd94e0e",
+   "text": "1. 뇌혈관 및 말초순환장애 : 성인 1회 1-2앰플(2-4㎖) 1일 3회 근육 또는 천천히 정맥주사한다. 2. 외상(염좌, 골절, 타박, 좌상 등), 수술후의 연부 종창으로 인한 염증의 완화 : 성인 1회 1-2앰플(2-4㎖) 1일 3회 근육주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502457/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

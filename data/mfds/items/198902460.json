@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198902460",
- "history_fetched_at": "2026-12-08T23:46:42Z",
  "revisions": [
   {
    "revision_id": "198902460-f72e2dae",
    "content_sha256": "f72e2dae3649c209b043c6ad1388d64a5b24810a553eec08d3b25e62e99faaf7",
    "ee_text": "다음 질환에 의한 염증의 완화 : 미란[짓무름] 또는 궤양을 수반하는 난치성 구내염[입안염] 및 설염[혀염]",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902460/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f72e2dae3649c209b043c6ad1388d64a5b24810a553eec08d3b25e62e99faaf7",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198902460-279c1402",
+   "content_sha256": "279c1402e7c7a9962275eb1d8a509911b39d95239913e655c9e28c191f7b2f05",
+   "text": "1일 1~수회 환부[질환 부위]에 적당량을 바르십시오. 연령[나이], 증상에 따라 적절히 증감하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902460/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -5,24 +5,33 @@
  "item_name": "페인카타플라스마96(L-멘톨)(수출용)(수출명:PainReliefTherapypatch,Cold&HotPainReliefTherapyPatch)",
  "entp_name": "제일헬스사이언스(주)",
  "permit_date": "20020228",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261208",
+ "status": "취하",
  "main_item_ingr": "[M279284]L-멘톨|[M279284]L-멘톨|[M279284]L-멘톨",
  "main_item_ingr_eng": "L-Menthol",
  "edi_code": "",
  "atc_code": "M02AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200210723",
- "history_fetched_at": "2026-08-28T13:24:01Z",
  "revisions": [
   {
    "revision_id": "200210723-a45726d9",
    "content_sha256": "a45726d97590fcb53ea0327e6cbe77b7839ac63a89263bb7efd23941d71a1458",
    "ee_text": "다음 질환 및 증상의 진통·소염:염좌, 타박, 근육통, 관절통, 골절통, 요통, 견통, 동상",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200210723/EE",
    "first_observed_at": "2026-08-28T13:24:01Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200210723-92bfbf2c",
+   "content_sha256": "92bfbf2c2e5029a9058fcef71845b79e5d0d9bee8e83c8f4f2ab7c8c7eb0241a",
+   "text": "1일 1~2회, 1회 1매씩 환부에 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200210723/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

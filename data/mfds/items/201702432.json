@@ -7,7 +7,7 @@
  "permit_date": "20170517",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M050305]디피리다몰|[M040355]아스피린",
+ "main_item_ingr": "[M040355]아스피린|[M050305]디피리다몰",
  "main_item_ingr_eng": "Aspirin/Dipyridamole",
  "edi_code": "",
  "atc_code": "B01AC30",
@@ -20,8 +20,19 @@
    "ee_text": "뇌의 일과성 허혈 또는 혈전에 의한 허혈성 뇌졸중을 경험한 환자의 뇌졸중 재발에 대한 위험성 감소",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702432/EE",
    "first_observed_at": "2026-08-27T07:54:42Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
+   "last_observed_at": "2026-12-13T05:26:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702432-57b4a192",
+   "content_sha256": "57b4a192c476e12e3fb768a9345fcefe4bf0fa33a7d74cc101f977b151e95a80",
+   "text": "1. 성인 이 약의 권장용량은 1회 1캡슐, 1일 2회이다. 일반적으로 아침에 1캡슐, 저녁에 1캡슐을 식사와 함께 또는 식사 후에 한번에 통째로 삼켜야 하며, 씹어서 복용하지 않는다. 이 약을 개개의 성분(디피리다몰 및 아스피린)을 함유한 단일제제로 대체하여 복용해서는 안 된다. 2. 소아 이 약은 소아에 대한 사용경험이 적으므로, 16세 이하의 소아에게 투여하지 않을 것을 권장한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702432/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
   }
  ]
 }

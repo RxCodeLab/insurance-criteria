@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:20Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404981-d3676ef8",
+   "content_sha256": "d3676ef8b90aadd81cfe1e8ae859c61a3585982b2b040edbfbcf6e4f3cf0391d",
+   "text": "성인 : 염산에페리손으로서 1회 50mg 1일 3회 식후에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404981/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:56Z",
+   "last_observed_at": "2026-12-13T05:25:56Z"
+  }
  ]
 }

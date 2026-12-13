@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11CC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007637",
- "history_fetched_at": "2026-09-08T08:59:36Z",
  "revisions": [
   {
    "revision_id": "202007637-46e73c6c",
    "content_sha256": "46e73c6c963b803ffca5182e5e7a6504c9a7e22e1399c7e48a0eae7a6dfb4d26",
    "ee_text": "1. 비타민 D가 결핍된 고령자 및 청소년에서의 비타민D 결핍의 예방과 치료 2. 비타민 D가 결핍된 성인에서의 비타민D 결핍의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007637/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:36Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-11-06"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007637-646b6ea5",
+   "content_sha256": "646b6ea514b7096a950b95064b6933e99cf45a3e4377349af022d82066dbbf82",
+   "text": "의사의 처방에 따라 사용하되, 혈액 중 25-히드록시 비타민D량을 확인하여 용량을 조절한다. 이 약 투여 후 성인의 경우 3개월, 청소년은 6개월 내에 치료효과와 내약성이 검토되어야 하며, 이를 바탕으로 재 투여 여부를 결정한다. 과량 투여에 따라 이상반응이 증가하므로 필요량 이상으로 투여되지 않도록 한다. - 성인 : 콜레칼시페롤로서 200,000IU을 근육주사한다. - 청소년 : 콜레칼시페롤로서 200,000IU을 근육주사한다. - 고령자 : 콜레칼시페롤로서 100,000IU을 근육주사한다. 연간 투여량이 콜레칼시페롤로서 600,000IU가 넘지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007637/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

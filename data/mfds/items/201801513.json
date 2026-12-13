@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R03DC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801513",
- "history_fetched_at": "2026-08-27T12:10:01Z",
  "revisions": [
   {
    "revision_id": "201801513-b10eec71",
    "content_sha256": "b10eec711f6006e86d106f10b2663aab0751a4f3f1902c7eea10504121036ca1",
    "ee_text": "알레르기성 비염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801513/EE",
    "first_observed_at": "2026-08-27T12:10:01Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-04-05",
+   "last_observed_at": "2026-12-13T05:26:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801513-5520fcc5",
+   "content_sha256": "5520fcc57f9d0a00b753cf878df7a22df5e09ebe0170c05bc31a7563fa64e0e4",
+   "text": "통상, 성인에게는 몬테루카스트로서 5~10mg을 1일1회 취침 전에 경구투여 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801513/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:24Z",
+   "last_observed_at": "2026-12-13T05:26:24Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "650304630",
  "atc_code": "A10BH05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900179",
- "history_fetched_at": "2026-08-28T13:25:03Z",
  "revisions": [
   {
    "revision_id": "201900179-cadc400e",
    "content_sha256": "cadc400e48890316fda282772e3fa5c0eb95b7264c466e238b52e756363f88d3",
    "ee_text": "이 약은 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다. 1. 단독요법 2. 병용요법",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900179/EE",
    "first_observed_at": "2026-08-28T13:25:03Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2024-12-05",
+   "last_observed_at": "2026-12-13T05:26:30Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900179-2533c209",
+   "content_sha256": "2533c209fb86449cce3edb984dd1074186a56b5369f3f5aa8ffa5fd38879fb53",
+   "text": "이 약의 권장 용량은 1일 1회 5mg 이다. 식사에 관계없이 투여할 수 있다. 인슐린 혹은 인슐린 분비촉진제(설포닐우레아 등)와 병용투여되는 경우 저혈당의 위험을 최소화시키기 위하여 더 낮은 용량의 인슐린 및 인슐린 분비촉진제 투여가 필요할 수도 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900179/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:30Z",
+   "last_observed_at": "2026-12-13T05:26:30Z"
   }
  ]
 }

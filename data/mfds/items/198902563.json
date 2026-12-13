@@ -12,22 +12,26 @@
  "edi_code": "649900100",
  "atc_code": "C07AA15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198902563",
- "history_fetched_at": "2026-12-08T23:46:46Z",
  "revisions": [
   {
    "revision_id": "198902563-a8f6e0c7",
    "content_sha256": "a8f6e0c72406a57accfe1858a374eea64b9abe1cd497058901942554173dc0d1",
    "ee_text": "협심증, 과운동성심장증후군, 부정맥(동빈맥, 빈맥성부정맥, 상실성기외수축, 심실성기외수축), 본태성고혈압(경증-중등도)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902563/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:56Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a8f6e0c72406a57accfe1858a374eea64b9abe1cd497058901942554173dc0d1",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "198902563-d251f3fa",
+   "content_sha256": "d251f3facd7b4b635463dd78281d7b31cc2e164b5b7bc8e0ec57fbc8a5d39dbd",
+   "text": "성인 : 염산카르테올롤로서 1일 10-15㎎을 2-3회 분할 경구투여한다. 효과가 불충분한 경우에는 1일 30㎎까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902563/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

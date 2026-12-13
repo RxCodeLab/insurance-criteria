@@ -12,17 +12,26 @@
  "edi_code": "644800361,644800363,644800364",
  "atc_code": "D07AC10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500819",
- "history_fetched_at": "2026-09-08T08:29:30Z",
  "revisions": [
   {
    "revision_id": "199500819-6003cdef",
    "content_sha256": "6003cdef6cbf12f934245df7e414fa52d5a0afcb2b865358dc9a00023d6b65d4",
    "ee_text": "습진ㆍ피부염군(만성단순태선, 지루피부염, 진행성 지장각피증), 건선, 양진군(구진두드러기)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500819/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:30Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500819-e876e519",
+   "content_sha256": "e876e519aa45cdf8b564ee8bf39f0f2990617e48a558cca3d2cc700afb8543fa",
+   "text": "1일 1-3회 소량을 환부에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500819/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20231116",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M088948]은행엽건조엑스|[M269209]인삼40%에탄올건조엑스",
+ "main_item_ingr": "[M269209]인삼40%에탄올건조엑스|[M088948]은행엽건조엑스",
  "main_item_ingr_eng": "Ginkgo Biloba Leaf Dried Extract/Ginseng 40% Ethanol Dried Extract",
  "edi_code": "",
  "atc_code": "N06DX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303156",
- "history_fetched_at": "2026-09-06T21:47:46Z",
  "revisions": [
   {
    "revision_id": "202303156-c5ecca3a",
    "content_sha256": "c5ecca3aa4a7ebb14884a37bd6d840dcfe00f15f0668b2d4ffd72e720a27ed21",
    "ee_text": "- 집중력 및 주의력 저하, 기억력감퇴 - 다음과 같은 말초 동맥 순환장애 증상의 개선 : 현기증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303156/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:46Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-11-16"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303156-91cf193e",
+   "content_sha256": "91cf193eba4a331bdbaef1106db6ce52d92893e75d819fc5b3354434de3c33b2",
+   "text": "1일 2회(아침, 점심 식사후), 1회 1캡슐을 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303156/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

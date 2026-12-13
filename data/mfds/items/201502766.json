@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502766",
- "history_fetched_at": "2026-09-08T08:49:00Z",
  "revisions": [
   {
    "revision_id": "201502766-6b735292",
    "content_sha256": "6b735292d99a075a80d742647995c6f4b33a78be6e326e424dfdc7cd80614c19",
    "ee_text": "습진, 여드름, 두드러기, 피부발진, 기미, 주근깨, 햇볕에 탄 부위 등의 색소침착증, 약물에 의한 피부염, 전신권태",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502766/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:00Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502766-94b0032d",
+   "content_sha256": "94b0032d25d98b3387d0628245e44a19c427aec0e331acc8c43e8b2c017359e4",
+   "text": "성인(15세 이상) : 1회 2정 7세 이상～15세 미만 : 1회 1정 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502766/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:01Z",
+   "last_observed_at": "2026-12-13T05:26:01Z"
   }
  ]
 }

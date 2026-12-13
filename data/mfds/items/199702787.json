@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702787",
- "history_fetched_at": "2026-09-06T21:44:13Z",
  "revisions": [
   {
    "revision_id": "199702787-68cca303",
    "content_sha256": "68cca303994d74400f19911c839590467410d9f9c5d471a69003d981028acc32",
    "ee_text": "1. 1차성, 2차성 카르니틴결핍증 2. 허혈성심질환에 의한 심근대사장애 : 협심증, 급성심근경색",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702787/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:13Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199702787-945eace1",
+   "content_sha256": "945eace1cf49ae1620b0613461c41bd1830b5a6af43f26d59e0cd0e5a9dec548",
+   "text": "성인 : L-카르니틴으로서 1일 2~3g을 2~3회 분할 경구투여한다.(복용한다.) 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702787/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

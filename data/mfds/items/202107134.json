@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03AE",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107134",
- "history_fetched_at": "2026-09-08T09:00:43Z",
  "revisions": [
   {
    "revision_id": "202107134-5f1f3c01",
    "content_sha256": "5f1f3c0111ff98a5e7d5f2889064548baa5e90a6888ddfe9137ad23d6234c47f",
    "ee_text": "○ 다음 경우의 비타민 B6, C의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하 시 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. ‧ 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 ○ 철 결핍성 빈혈의 예방 및 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107134/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:43Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-10-26"
+   "last_observed_at": "2026-12-13T05:27:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107134-6b89fa07",
+   "content_sha256": "6b89fa07de1533ef643947a31820d4d22d4171ecc9cf6ecdc70f0f2625571a8b",
+   "text": "만 8세 이상의 어린이 및 성인 : 1일 1회 1포 식후 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107134/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:14Z",
+   "last_observed_at": "2026-12-13T05:27:14Z"
   }
  ]
 }

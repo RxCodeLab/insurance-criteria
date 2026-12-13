@@ -12,17 +12,26 @@
  "edi_code": "657802161",
  "atc_code": "M03BX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702410",
- "history_fetched_at": "2026-09-08T08:31:19Z",
  "revisions": [
   {
    "revision_id": "199702410-b9bce55c",
    "content_sha256": "b9bce55c6d47ec9d0ef125b69e1417ff419b6ef6fa005151eb244369f2572542",
    "ee_text": "근골격계 질환에 수반하는 동통성 연축 : 요배통증 경견완 증후군 견관절 주위염 변형성 척추증",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702410/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:19Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199702410-dfc6c7c6",
+   "content_sha256": "dfc6c7c6c41a65224252736f154395cb2dce02e69c6b278bc63e376ed60b9f81",
+   "text": "성인 : 프리디놀메실산염으로서 1회 2㎎ 1일 1회 근육 또는 정맥주사한다. 연령 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702410/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

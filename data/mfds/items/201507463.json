@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:49:48Z",
    "last_observed_at": "2026-09-08T08:49:48Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507463-835ea762",
+   "content_sha256": "835ea762656f475c6a0527edd9f23567c2a09ab6e2118d017e945e3366199729",
+   "text": "1. 초기치료 염산에탐부톨로서 1일 체중 kg당 15 mg을 24시간마다 1회 경구투여한다. 2. 재치료 이 약으로서 1일 체중 kg당 25 mg을 24시간마다 1회 투여한다. 60일 투여 후에는 1일 체중 kg당 15 mg을 24시간마다 1회 투여한다. 25 mg씩 투여할 때는 월 1회 안과검사를 받는다. 원칙적으로 다른 항결핵제와 병용투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507463/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906412",
- "history_fetched_at": "2026-09-08T08:56:21Z",
  "revisions": [
   {
    "revision_id": "201906412-9dbad0f6",
    "content_sha256": "9dbad0f6c08e4597ab7c58d2c1e81e157b1d50d585138c09fee0e4e4af205975",
    "ee_text": "만성 동맥폐색증(버거씨병, 폐색성동맥경화증, 당뇨병말초혈관병증 등)에 의한 궤양, 통증 및 냉감 등의 허혈성 증상 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906412/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:21Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-09-11"
+   "last_observed_at": "2026-12-13T05:26:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906412-35806302",
+   "content_sha256": "3580630249214d3240d179895bbcad8063a33d35076b1586768213e6530c8778",
+   "text": "성인 : 사르포그렐레이트염산염으로서 1회 100mg을 1일 3회 식후 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906412/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
   }
  ]
 }

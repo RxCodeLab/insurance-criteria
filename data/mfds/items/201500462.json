@@ -7,22 +7,31 @@
  "permit_date": "20150128",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M261482]불활화 콜레라균(V.cholerae O1 Inaba Cairo 48 classical biotype, Heat inactivated)|[M261483]불활화 콜레라균(V.cholerae O1 Inaba Phil 6973 El Tor biotype, Formalin inactivated|[M261484]불활화 콜레라균(V.cholerae O1 Ogawa Cairo 50  classical biotype, Formalin inactivated)|[M261485]불활화 콜레라균(V.cholerae O1 Ogawa Cairo 50  classical biotype, Heat inactivated)|[M261486]불활화 콜레라균(V.cholerae O139 4260B, Formalin inactivated)",
+ "main_item_ingr": "[M261486]불활화 콜레라균(V.cholerae O139 4260B, Formalin inactivated)|[M261485]불활화 콜레라균(V.cholerae O1 Ogawa Cairo 50  classical biotype, Heat inactivated)|[M261484]불활화 콜레라균(V.cholerae O1 Ogawa Cairo 50  classical biotype, Formalin inactivated)|[M261483]불활화 콜레라균(V.cholerae O1 Inaba Phil 6973 El Tor biotype, Formalin inactivated|[M261482]불활화 콜레라균(V.cholerae O1 Inaba Cairo 48 classical biotype, Heat inactivated)",
  "main_item_ingr_eng": "V.Cholerae O1 Inaba Cairo 48 Classical Biotype, Heat Inactivated/V.Cholerae O1 Inaba Phil 6973 El Tor Biotype, Formalin Inactivated/V.Cholerae O1 Ogawa Cairo 50 Classical Biotype, Formalin Inactivated/V.Cholerae O1 Ogawa Cairo 50 Classical Biotype, Heat Inactivated/V.Cholerae O139 4260B, Formalin Inactivated",
  "edi_code": "",
  "atc_code": "J07AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500462",
- "history_fetched_at": "2026-09-08T08:48:25Z",
  "revisions": [
   {
    "revision_id": "201500462-a01df1d1",
    "content_sha256": "a01df1d10c2ed2675edcb63928bdd04e0ca94cafa89c8f63d46c2a5916a468d0",
    "ee_text": "1세 이상의 소아, 청소년 및 성인에서 Vibrio cholerae 의해 발병되는 콜레라의 예방. 단, Vibrio cholerae serogroup O139에 대한 효능은 확인되지 않았음",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500462/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:25Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500462-c282489a",
+   "content_sha256": "c282489a503b08b2f4723a4c46bf494b626533d22f8795fcad4c038122927738",
+   "text": "투여방법 : 1세 이상의 소아, 청소년 및 성인에게 한 바이알(1.5mL) 전량을 경구 투여한다. 필요시 물 한 모금 정도 섭취할 수 있다. 투여일정 : 2주 간격으로 2회 경구로 투여한다. 유비콜은 비경구적(근육내, 피하, 정맥내)으로 투여해서는 안된다. * 단, 41세 이상에서는 허가 전 임상연구가 실시되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500462/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V03AB21",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201102783",
- "history_fetched_at": "2026-08-28T13:24:25Z",
  "revisions": [
   {
    "revision_id": "201102783-8b9d6934",
    "content_sha256": "8b9d6934eaceddc799c8b8cff50b7409e83a5ffbe3f634e705b38f5917663434",
    "ee_text": "방사선 위급시의 갑상선 보호",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201102783/EE",
    "first_observed_at": "2026-08-28T13:24:25Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:41Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201102783-64337de8",
+   "content_sha256": "64337de8f6df2820813e0eaa9c4e6320957389889deef62a861bdd6e285bb312",
+   "text": "충분한 효과를 위해서, 방사선 위급시 즉시 이 약을 복용해야 하며, 적어도 방사성 구름의 확산이 있기 전에 복용하는 것이 좋다. 방사성 요오드에 노출된 후 시간이 지날수록 이 약의 효과는 감소한다. ○ 성인 및 청소년(만 12세 이상) : 요오드화칼륨으로서 1일 1회 130 ㎎ ○ 소아(만 3세 이상～만 12세 미만) : 1일 1회 65 ㎎ ○ 유아 및 영아(1달 이상～만 3세 미만) : 1일 1회 32.5 ㎎ ○ 신생아(출생～1달 미만) : 1일 1회 16.25 mg 이 약은 24시간이내에 1회 용량을 초과하여 복용하지 않는다. 이 약은 부수거나 음료수(물, 우유, 쥬스)에 섞어서 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201102783/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

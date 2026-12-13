@@ -7,22 +7,31 @@
  "permit_date": "20200630",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M267319]황련건조엑스(8.93→1)|[M278323]펠라고니움시도이데스11%에탄올추출물(1→8~10)",
+ "main_item_ingr": "[M278323]펠라고니움시도이데스11%에탄올추출물(1→8~10)|[M267319]황련건조엑스(8.93→1)",
  "main_item_ingr_eng": "Coptis Rhizome Dried Extract (8.93→1)/Pelargonium Sidoides 11% Ethanol Extract (1→8~10)",
  "edi_code": "643508281",
  "atc_code": "R07AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004765",
- "history_fetched_at": "2026-08-28T13:25:20Z",
  "revisions": [
   {
    "revision_id": "202004765-81c1667c",
    "content_sha256": "81c1667c477816e5773a67e1284e76e00fef54252db20ae19af6b515cce2639d",
    "ee_text": "급성기관지염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004765/EE",
    "first_observed_at": "2026-08-28T13:25:20Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-06-30",
+   "last_observed_at": "2026-12-13T05:26:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004765-c348f798",
+   "content_sha256": "c348f798b52b84969a6b5989d8e9f5e10757ca14a6bcf2a917877aeb37c5db98",
+   "text": "성인 : 1회 9mL, 1일 3회, 식전 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004765/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:59Z",
+   "last_observed_at": "2026-12-13T05:26:59Z"
   }
  ]
 }

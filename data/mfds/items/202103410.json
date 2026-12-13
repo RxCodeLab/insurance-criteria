@@ -12,17 +12,26 @@
  "edi_code": "698504570",
  "atc_code": "M01AH05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103410",
- "history_fetched_at": "2026-09-06T21:47:15Z",
  "revisions": [
   {
    "revision_id": "202103410-6e33f4eb",
    "content_sha256": "6e33f4eb4878123cc676a091d98b18c89cb2c95513b808992eccfbfbc3048dc9",
    "ee_text": "골관절염(퇴행관절염)의 증상이나 징후의 완화 선택성 COX-2 억제제인 이 약을 투여하는 경우, 개개 환자의 전반적인 위험성을 평가해야 한다. (사용상의 주의사항 5. 일반적 주의 참고)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103410/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:15Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-04-27"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103410-e9ff798a",
+   "content_sha256": "e9ff798a983aabbde63f9b932e8ca9824872b80ac510cd216bd1996d3431963d",
+   "text": "이 약을 투여하기 전에 이 약 및 다른 대체 치료법의 잠재적인 위험성과 유익성을 고려해야 한다. 이 약의 복용량과 노출기간이 증가할수록 심혈관계 위험도가 커지므로 가능한 최단 기간동안 투여한다. 이 약 투여 시 고혈압, 울혈성심부전, 부종 등의 이상반응이 나타날 수 있으므로, 최소한 매달 정기적으로 환자의 증상경감에 대한 투여 지속 여부 및 치료에 대한 반응을 재평가하여야 한다. 이 약은 식사와 관계없이 투여할 수 있다. 성인 : 권장용량은 1일 1회 30 mg이며, 1일 30mg을 초과해서는 안된다. 권장용량에서 치료적 유익성이 없는 경우 이 약의 투여를 중단하고, 적절한 대체치료법을 고려하여야 한다. 간장애 환자 : 경증 및 중등도 간장애(Child-Pugh score 5-9) 환자에서 용량조절은 필요하지 않다. 다만, 중등도 간장애 환자에 대한 이 약의 투여경험이 제한적이므로 이 약 투여 시 주의해야 한다. 중증의 간장애(Child-Pugh score >9) 환자에서의 투여경험이 없으므로 이 약을 투여해서는 안된다. 신장애 환자 : 경증 및 중등도 신장애 환자(크레아티닌청소율 30 mL/min 이상)에서 용량조절은 필요하지 않다. 중증의 신장애 환자(크레아티닌청소율 30 mL/min 미만)에게 이 약을 투여해서는 안된다. 고령자 : 고령자에서 이 약의 용량조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103410/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

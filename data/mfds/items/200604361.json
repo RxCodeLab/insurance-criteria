@@ -7,22 +7,31 @@
  "permit_date": "20060517",
  "cancel_date": "20240426",
  "status": "취하",
- "main_item_ingr": "[M203450]아스코르브산|[M082909]크롬함유건조효모|[M089702]셀레늄함유건조효모",
+ "main_item_ingr": "[M089702]셀레늄함유건조효모|[M082909]크롬함유건조효모|[M203450]아스코르브산",
  "main_item_ingr_eng": "Ascorbic Acid/Chromium in Dried Yeast/Selenium In Dried Yeast",
  "edi_code": "",
  "atc_code": "A11GB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200604361",
- "history_fetched_at": "2026-08-28T13:24:10Z",
  "revisions": [
   {
    "revision_id": "200604361-950830af",
    "content_sha256": "950830afca206bde7207937382ae0dec1845b54d0e2047490779f23880bcc205",
    "ee_text": "고혈압의 저하 및 예방",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604361/EE",
    "first_observed_at": "2026-08-28T13:24:10Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:26Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200604361-fba0e257",
+   "content_sha256": "fba0e257be59212a17f054a7eda16c99e397dcc5c2c435e4d5739bdc3d093a84",
+   "text": "성인 1일 1회 1캅셀을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604361/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

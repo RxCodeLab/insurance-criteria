@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:52:43Z",
    "last_observed_at": "2026-08-27T13:52:43Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201201124-3662bfd3",
+   "content_sha256": "3662bfd33295364096ef34f98d699565223a4f7d90f7d943bce4428f4621d7ea",
+   "text": "치료초기 1주일간은 L-아스파르트산-L-오르니틴으로서 1일 1g(2앰플)씩 주사하는 것이 바람직하며 본 용량은 3-4주 계속 할 수 있으며, 또는 주사와 경구요법을 격주로 사용할 수 있다. 중증에는 1일 2g(4앰플)으로 증량할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201124/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
  ]
 }

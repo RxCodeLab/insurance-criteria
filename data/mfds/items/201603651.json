@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201603651",
- "history_fetched_at": "2026-08-27T13:01:01Z",
  "revisions": [
   {
    "revision_id": "201603651-dace01c3",
    "content_sha256": "dace01c38e0478652ee77772cb20b1ba091e71d68ba4d5624e6c3985aa1e393f",
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201603651/EE",
    "first_observed_at": "2026-08-27T13:01:01Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201603651-3fc3d961",
+   "content_sha256": "3fc3d9618b6599ffb800b72edf298f2481ffee655cf7e55d4b972e7ae10942ff",
+   "text": "성인 1회 20mL를 1일 3회 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201603651/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:11Z",
+   "last_observed_at": "2026-12-13T05:26:11Z"
   }
  ]
 }

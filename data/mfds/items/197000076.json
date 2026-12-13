@@ -10,24 +10,28 @@
  "main_item_ingr": "[M040096]디멘히드리네이트",
  "main_item_ingr_eng": "Dimenhydrinate",
  "edi_code": "641700560",
- "atc_code": "A04AD",
+ "atc_code": "R06AA11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197000076",
- "history_fetched_at": "2026-12-06T13:54:27Z",
  "revisions": [
   {
    "revision_id": "197000076-0c08cf33",
    "content_sha256": "0c08cf33c0d01a6c747ae0607947cd93d31d9ea0121f23af02d7b62a89311b18",
    "ee_text": "(경구 : 정제, 시럽제) 1. 주효능·효과 1) 멀미·메니에르증후군·방사선숙취에 의한 구역·구토·어지러움 2) 수술후 구역·구토 (경구 : 껌정) 멀미에 의한 어지러움·구토·두통의 예방 및 완화",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000076/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:16Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0c08cf33c0d01a6c747ae0607947cd93d31d9ea0121f23af02d7b62a89311b18",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "197000076-fdddb9d3",
+   "content_sha256": "fdddb9d39ed192c9ab0029822ba58bd9cba2658dbefe9bba8d15e23e93b51f76",
+   "text": "(경구 : 정제, 시럽제) 성인 : 디멘히드리네이트로서 1회 50㎎ 1일 3-4회 경구투여 한다. 예방목적으로는 30분-1시간전에 50-100㎎을 투여한다. 윈칙적으로 1일 200㎎을 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다. (경구 : 껌정) 1. 성인 : 디멘히드리네이트로서 상기증상으로 인한 불쾌감을 느끼자마자 20㎎을 씹는다. 2. 4세이상 - 12세이하 : 이 약으로서 상기증상으로 인한 불쾌감을 느끼자마자 10㎎을 씹는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000076/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

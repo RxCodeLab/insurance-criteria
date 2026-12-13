@@ -12,16 +12,14 @@
  "edi_code": "641804501",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200904427",
- "history_fetched_at": "2026-08-28T13:24:21Z",
  "revisions": [
   {
    "revision_id": "200904427-27129f32",
    "content_sha256": "27129f32aeb9e1bf27529038c813e62d0c406365cba9542f9cd6b566ed32510d",
    "ee_text": "안구건조증이나 바람 ㆍ 태양에 노출되어 생기는 화끈거리는 증상, 자극감, 불쾌감을 일시적으로 완화시킴, 안구 자극감을 예방하기 위하여 사용할 수 있다.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904427/EE",
    "first_observed_at": "2026-08-28T13:24:21Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2018-11-29",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:21Z",
    "last_observed_at": "2026-08-28T13:24:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904427-e365cd94",
+   "content_sha256": "e365cd9484215fe5a4ce7f85438dd3e2722bf84a433d95ec46b11ebed358f37c",
+   "text": "필요시 증상이 있는 눈에 1-2방울을 점안하고 점안후 남은 액과 용기는 버린다. 다른 점안제와 동시에 사용할 경우, 희석 효과를 피하기 위해 적어도 15분의 간격을 두고 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904427/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

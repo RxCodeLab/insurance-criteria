@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201705471",
- "history_fetched_at": "2026-09-08T08:52:04Z",
  "revisions": [
   {
    "revision_id": "201705471-0f17433b",
    "content_sha256": "0f17433b9658a846d22e3345c5a0aa8dbec304160573c883e00ff65d04dd9385",
    "ee_text": "조제용",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705471/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:04Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201705471-1dd252d0",
+   "content_sha256": "1dd252d0a42d4b206826ef67d871bf053364a2144eec3d62b81f42f475f3e230",
+   "text": "처방 시 적의(적절히) 사용 (이 약 1 정은 감초로서 2.0 g에 해당한다.)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705471/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

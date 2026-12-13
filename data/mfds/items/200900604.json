@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200900604",
- "history_fetched_at": "2026-09-08T08:43:02Z",
  "revisions": [
   {
    "revision_id": "200900604-640f3675",
    "content_sha256": "640f36757d7459e809679b7160c1a545b11decd2c160e53600ab6308300d39dc",
    "ee_text": "1.뇌순환장애(허혈 및 뇌졸중후증상, 어지러움, 두통, 건망증 등 뇌동맥경화증 증상) 2.눈의 혈류순환장애 3.말초동맥순환장애(간혈성 파행, 휴식시 동통, 당뇨병성혈관병증, 위촉증, 혈관신경병증)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900604/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:02Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200900604-11576aba",
+   "content_sha256": "11576abae14eef858c83ddc5d682e4ebf75a68e84ed1caa84feb42da319418ca",
+   "text": "성인 : 펜톡시필린으로서 1회 400mg 1일 2-3회 식후에 소량의 음료와 함께 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900604/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

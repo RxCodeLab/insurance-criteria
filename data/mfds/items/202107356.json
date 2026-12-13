@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107356",
- "history_fetched_at": "2026-09-08T09:00:46Z",
  "revisions": [
   {
    "revision_id": "202107356-0a0fa3a6",
    "content_sha256": "0a0fa3a692c600c8c1e35b9368337e86a907410910f4aff304af315ea96b655a",
    "ee_text": "(방약합편 상통98) 스트레스와 우울로 인한 월경불순",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107356/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:46Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-11-08"
+   "last_observed_at": "2026-12-13T05:27:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107356-ded0045d",
+   "content_sha256": "ded0045d70d356c4f747481bae21aa5ca08a0d3153e70eed8c06e08f40b131c2",
+   "text": "보통 성인 1회 1포(12.00 g)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107356/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

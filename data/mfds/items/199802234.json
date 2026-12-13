@@ -13,6 +13,10 @@
  "atc_code": "J01MA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199802234",
  "history_fetched_at": "2026-12-04T22:04:16Z",
+ "history_revision": [
+  "4c4687dd36115d74abe12f9b56b37d303e6e07d284c3561d64c9b2445a0fd89a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802234/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199802234-4c4687dd",
@@ -35,8 +39,15 @@
    "last_observed_at": "2026-08-27T11:59:26Z"
   }
  ],
- "history_revision": [
-  "4c4687dd36115d74abe12f9b56b37d303e6e07d284c3561d64c9b2445a0fd89a",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802234/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199802234-a04310b7",
+   "content_sha256": "a04310b7e4d4aa7b52441617bae867d02b77659409b50944815060245d2fd208",
+   "text": "○ 보통 성인 레보플록사신으로서 1회 100 mg을 1일 2~3회 경구투여한다. 중증 또는 효과가 불충분한 환자는 이 약으로서 1회 200 mg, 1일 3회 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802234/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

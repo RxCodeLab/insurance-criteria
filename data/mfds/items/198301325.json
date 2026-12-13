@@ -12,17 +12,15 @@
  "edi_code": "657200921",
  "atc_code": "N05AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198301325",
- "history_fetched_at": "2026-12-06T21:14:17Z",
  "revisions": [
   {
    "revision_id": "198301325-c121500b",
    "content_sha256": "c121500b1d89f0b2b21e3cb06a59d9bf7535fa8850aec7cfdde9b087780c349c",
    "ee_text": "정신분열증(조현병), 제1형 양극성 장애와 관련된 조증삽화, 정신병적 장애의 증상, 투렛증후군(Gilles de la Tourette's syndrome), 다른 약물이 효과가 없거나 내약성이 없는 경우 수술 후 구역 및 구토의 병용 치료",
-   "ee_doc_id": "34",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301325/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:54Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2023-11-13"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   },
   {
    "revision_id": "198301325-14706b03",
@@ -45,9 +43,15 @@
    "last_observed_at": "2026-09-08T08:26:54Z"
   }
  ],
- "history_revision": [
-  "c121500b1d89f0b2b21e3cb06a59d9bf7535fa8850aec7cfdde9b087780c349c",
-  "34"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198301325-b0cae228",
+   "content_sha256": "b0cae2287eece47371a74c17ac37475818fa83047e32999cb721a8037dde1939",
+   "text": "○ 성인 1. 정신분열증(조현병), 제1형 양극성 장애와 관련된 조증삽화, 정신병적 장애의 증상, 투렛증후군(Gilles de la Tourette's syndrome) : 이 약으로서 1일 6-15㎎을 분할 근육주사하며 가능한 빨리 경구 투여로 대치한다. 연령, 증상에 따라 적절히 증감한다 2. 다른 약물이 효과가 없거나 내약성이 없는 경우 수술 후 구역 및 구토의 병용 치료 : 할로페리돌로서 1회 1-2mg을 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301325/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

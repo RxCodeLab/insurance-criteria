@@ -7,22 +7,31 @@
  "permit_date": "20230904",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223183]카페인무수물|[M256386]글리시리진산이칼륨|[M204422]dl-메틸에페드린염산염|[M223211]클로르페니라민말레산염",
+ "main_item_ingr": "[M223211]클로르페니라민말레산염|[M204422]dl-메틸에페드린염산염|[M256386]글리시리진산이칼륨|[M223183]카페인무수물",
  "main_item_ingr_eng": "Anhydrous Caffeine/Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Dipotassium Glycyrrhizinate",
  "edi_code": "",
  "atc_code": "R06AB54",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302626",
- "history_fetched_at": "2026-09-08T09:02:22Z",
  "revisions": [
   {
    "revision_id": "202302626-f3c91fc8",
    "content_sha256": "f3c91fc81318a6b93f17140ebbcb50f26f504d0932f00df00a23d72ba044ae07",
    "ee_text": "코감기(급성비염), 알레르기성 비염 또는 부비동염에 의한 다음 증상의 완화 - 코막힘, 콧물, 재채기, 눈물, 인후통, 머리 무거움",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302626/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:22Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-09-04"
+   "last_observed_at": "2026-12-13T05:27:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302626-46290312",
+   "content_sha256": "46290312b2ac8f7d9efad61ee22a2960005c9157ecf1ef1ee60887d9ae1e1520",
+   "text": "1일 4회, 매 식후 및 취침전에 복용한다. 또한, 필요에 따라 1일 6회까지 복용할 수 있으나, 이러한 경우에는 약 4시간의 간격을 둔다. 만 15세 이상 : 10mL",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302626/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:31Z",
+   "last_observed_at": "2026-12-13T05:27:31Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201805433",
- "history_fetched_at": "2026-09-08T08:53:59Z",
  "revisions": [
   {
    "revision_id": "201805433-7c45c9bc",
    "content_sha256": "7c45c9bc948d1ad4a1ae8cb139c6c80ce76bb638135a0a0ca403bee3c3059b79",
    "ee_text": "캡슐제 제제용",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805433/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:59Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-12-31"
+   "last_observed_at": "2026-12-13T05:26:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201805433-10344ebd",
+   "content_sha256": "10344ebd9f38965776d7f19bbcd6f8b9b3495a96d060f2eb499150c5083329ef",
+   "text": "캡슐제 제조시 의약품의 충진에 사용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805433/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:30Z",
+   "last_observed_at": "2026-12-13T05:26:30Z"
   }
  ]
 }

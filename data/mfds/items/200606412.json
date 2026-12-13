@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200606412",
- "history_fetched_at": "2026-09-08T08:40:25Z",
  "revisions": [
   {
    "revision_id": "200606412-8bcb55eb",
    "content_sha256": "8bcb55eb9f85a59f1a304bd734aa1ad213f1e7761d6962a7d5cfb02951a42d00",
    "ee_text": "종기, 고름집",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606412/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:25Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200606412-d0374eac",
+   "content_sha256": "d0374eac1f509e46e0e4091494c38c947fe5a40599f4c1b63f961c2ae3c51a67",
+   "text": "매일 1회 환부(질환 부위)의 크기에 따라 고약을 적당히 붙이되 곪기 전에는 고약을 환부(질환 부위)의 2배 정도로 늘려서 매일 1회 갈아 붙이고, 곪은 후에는 먼저 발근고를 녹두알 크기로 떼어 환부(질환 부위)중심에 붙이고, 그 위에 고약을 환부(질환 부위)의 2배로 늘려서 매일 1회 갈아 붙임.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606412/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

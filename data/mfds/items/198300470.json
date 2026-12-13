@@ -12,22 +12,26 @@
  "edi_code": "644801990",
  "atc_code": "J04BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300470",
- "history_fetched_at": "2026-12-06T21:11:36Z",
  "revisions": [
   {
    "revision_id": "198300470-5152182f",
    "content_sha256": "5152182fcbbc009400a268b53e94d62e9c4f8a5963f9c5ccecd8cab109b1bdcd",
    "ee_text": "1. 한센병 2. 포진피부염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300470/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:52Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5152182fcbbc009400a268b53e94d62e9c4f8a5963f9c5ccecd8cab109b1bdcd",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198300470-fab55d7c",
+   "content_sha256": "fab55d7c8c2b17122ddda1d4593aba0eea48c01196b246a0ba0eedc93a9a45c2",
+   "text": "1. 한센병 1) 성인 : 답손으로서 1일 100 mg을 경구투여한다. 2) 소아 : 이 약으로서 1일 체중 kg당 1.4 mg을 경구투여한다. 원칙적으로 다른 항한센병약과 병용투여한다. 2. 포진피부염 이 약으로서 보통 성인 1회 50 mg을 1일 3～4회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300470/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

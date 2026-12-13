@@ -7,22 +7,31 @@
  "permit_date": "20150226",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M258126]포르모테롤푸마르산염수화물(미분화)|[M259809]아클리디니움브롬화물(미분화)",
+ "main_item_ingr": "[M259809]아클리디니움브롬화물(미분화)|[M258126]포르모테롤푸마르산염수화물(미분화)",
  "main_item_ingr_eng": "Aclidinium Bromide Micronized/Formoterol Fumarate Hydrate Micronized",
  "edi_code": "056800041",
  "atc_code": "R03AL05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501019",
- "history_fetched_at": "2026-08-28T13:24:41Z",
  "revisions": [
   {
    "revision_id": "201501019-74c6163f",
    "content_sha256": "74c6163fff7dd8e09d82cc8c0aa71dd76df664cfc62450fafb27997ed140aa45",
    "ee_text": "기관지 확장제로 만성폐쇄성 폐질환의 유지요법제",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501019/EE",
    "first_observed_at": "2026-08-28T13:24:41Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501019-aa0793ba",
+   "content_sha256": "aa0793baf69b0fcfcb18a020dc3e8d10c80ad811fe0f80247bc938a8d3dff70f",
+   "text": "성인 권장용량: 1회 분무량을 1일 2회 흡입한다. 이 약의 투여를 놓친 경우 가능한 한 신속히 투여하고, 이후 항상 같은 시간에 흡입한다. 투여하지 못한 용량을 보충하기 위해 2배 용량을 한 번에 흡입하지 않는다. 신장애 또는 간장애 환자 신장애 또는 간장애 환자에서 이 약의 사용에 대한 자료는 없다. 그러나, 포르모테롤푸마르산염수화물은 주로 간 대사를 받으므로 중증의 간경화 환자에게 투약할 경우에는 약물의 노출이 증가될 수 있다. 소아 환자 이 약의 소아에 대한 안전성·유효성은 아직 확립되어 있지 않으므로 18세 미만의 소아에게는 투여하지 않는다. 고령자 65세 이상 고령자에게 투여 시 용량 조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501019/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

@@ -7,21 +7,19 @@
  "permit_date": "19881112",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M082579]비오디아스타제1000|[M082712]리파제AP6|[M070122]뉴라제",
+ "main_item_ingr": "[M070122]뉴라제|[M082712]리파제AP6|[M082579]비오디아스타제1000",
  "main_item_ingr_eng": "Biodiastase 1000/Lipase AP6/Newlase",
  "edi_code": "",
  "atc_code": "A09AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800190",
- "history_fetched_at": "2026-12-07T20:16:42Z",
  "revisions": [
   {
    "revision_id": "198800190-286238c3",
    "content_sha256": "286238c3b12d46d86e2ad405992ae10e43fd39d2ee3a5cf7ad3fca20120802ff",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800190/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2024-12-06",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:41Z"
   }
  ],
- "history_revision": [
-  "286238c3b12d46d86e2ad405992ae10e43fd39d2ee3a5cf7ad3fca20120802ff",
-  "19"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198800190-ef9c59b6",
+   "content_sha256": "ef9c59b6ad2fdc6708ac8c4f9b5759030fe58fd85669eb12e3e336b6cc6d51c6",
+   "text": "성인(만 15세 이상) 1회 1정, 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800190/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

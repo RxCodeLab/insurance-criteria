@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "L01AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008737",
- "history_fetched_at": "2026-09-08T08:34:30Z",
  "revisions": [
   {
    "revision_id": "200008737-de697a45",
    "content_sha256": "de697a45a95b218fc40d6c5da58543200a3d5ffb52b5dc0e22583dc2780b7cb4",
    "ee_text": "1. 호지킨병 2. 특이형의 비호지킨림프종 3. 만성림프모구백혈병 4. Waldenstrom´s 거대글로불린혈증",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008737/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:30Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2023-01-30"
+   "last_observed_at": "2026-12-13T05:25:14Z"
   },
   {
    "revision_id": "200008737-8a1d2c27",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:34:30Z",
    "last_observed_at": "2026-09-08T08:34:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008737-c75ad062",
+   "content_sha256": "c75ad062df6ac88099e28cde6710c44580bdcd41cb39095afc312cc11f3973cf",
+   "text": "1. 호지킨병 단독요법 시 클로람부실로서 1일 체중 kg당 0.2 mg을 4～8주간 경구투여한다. 보통 병용요법으로 투여한다. 2. 특이형의 비호지킨림프종 단독요법 시 초기용량은 이 약으로서 1일 체중 kg당 0.1～0.2 mg으로 4～8주간 경구투여한다. 유지치료는 1일 투여량을 감량하거나 간헐주기로 투여한다. 3. 만성림프모구백혈병 이 약의 치료는 증상이 진행된 후 또는 말초혈구수로 지시되는 골수기능부전의 증거가 있을 때 시작한다. 치료의 시작은 총 백혈구수가 10,000/㎣로 감소될 때까지 이 약으로서 1일 체중 kg당 0.15 mg으로 경구투여한다. 첫번째 코스가 끝나면 4주 후에 다시 시작하여 1일 체중 kg당 0.1 mg으로 계속 투여한다. 골수부전 환자에 대해서는 우선 프레드니솔론으로 치료하여 골수재생이 확인된 후 이 약으로 치료한다. 4. Waldenstrom´s 거대글로불린혈증 초기용량으로 백혈구감소증이 나타날 때까지 이 약으로서 1일 6～12 mg을 경구투여하고 그 후에는 1일 2～8 mg으로 감량한다. ○ 소아 호지킨병과 비호지킨림프종 치료에 사용되며 용량은 성인과 비슷하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008737/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

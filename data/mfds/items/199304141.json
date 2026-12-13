@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304141",
- "history_fetched_at": "2026-09-08T08:28:57Z",
  "revisions": [
   {
    "revision_id": "199304141-8644e07f",
@@ -21,8 +20,26 @@
    "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:57Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304141/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304141-31b8a3ad",
+   "content_sha256": "31b8a3ad2168a4d6180d7125983b9d39cc1b560addfba6d27d7d5115407f03f5",
+   "text": "15세이상 1회 1개, 11세이상 15세미만 1회 2/3개를 1일 3회 식간에 물로 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304141/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:32:42Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8644e07f0ee711bca0d2d864b332ddf1ba5dac3cad6a88cf655bf4c9a306b8f9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304141/EE"
  ]
 }

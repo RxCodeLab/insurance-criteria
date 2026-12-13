@@ -12,17 +12,15 @@
  "edi_code": "645601772",
  "atc_code": "D01AC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199201802",
- "history_fetched_at": "2026-12-11T08:32:28Z",
  "revisions": [
   {
    "revision_id": "199201802-934860e4",
    "content_sha256": "934860e4001a5683ee09e33f748d16ff5367097e59d111c178a46a49a66ef758",
    "ee_text": "다음의 피부진균증 : 1) 백선 : 체부백선, 완선(사타구니 백선), 족부백선(무좀) 2) 피부칸디다증 3) 어루러기 4) 지루피부염",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201802/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:29Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2026-07-21"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   },
   {
    "revision_id": "199201802-7da92b44",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:28:29Z"
   }
  ],
- "history_revision": [
-  "934860e4001a5683ee09e33f748d16ff5367097e59d111c178a46a49a66ef758",
-  "27"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199201802-a5482081",
+   "content_sha256": "a548208127f186be2a75adf33a6b4c01fbdf78cb58d11c9aa1a4765438e23cf1",
+   "text": "보통 1일 1회 바른다. 감염의 심한 정도에 따라 1일 2회 바를 수 있다. 증상이 소실(없어짐)된 후에도 수일간 계속 바른다. 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201802/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

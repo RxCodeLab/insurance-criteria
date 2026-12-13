@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201206423",
- "history_fetched_at": "2026-09-08T08:45:25Z",
  "revisions": [
   {
    "revision_id": "201206423-254098cc",
    "content_sha256": "254098ccf275ecc03d0bfc9b12a55a8cb188aee52a0d790f3483f41b7e6ed7b1",
    "ee_text": "인후, 구강, 잇몸, 발치전후의 염증치료 및 진통",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206423/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:25Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201206423-bee3ef56",
+   "content_sha256": "bee3ef56b936ec51c6bae98f10f90205942dd71a6647b4cdcc5cbe9ba5e7229b",
+   "text": "1일 2회에서 6회까지, 각 회마다 사용자에 해당하는 분무 횟수만큼 분무한다. - 성인 및 12세 이상 : 1일 2회에서 6회까지, 각 횟수마다 2~4번 분무한다. - 6세이상 12세미만 : 1일 2회에서 6회까지, 각 횟수마다 2번 분무한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206423/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

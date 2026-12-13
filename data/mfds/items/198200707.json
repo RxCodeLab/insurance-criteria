@@ -13,6 +13,11 @@
  "atc_code": "M03BC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198200707",
  "history_fetched_at": "2026-12-06T18:05:52Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a41862a68a20dc85fd3424657934b4c031dbb264547a0982689ae99df5e74d20",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200707/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198200707-a41862a6",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a41862a68a20dc85fd3424657934b4c031dbb264547a0982689ae99df5e74d20",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200707/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198200707-b51942ba",
+   "content_sha256": "b51942bafdd27375dc36f02573d3e7569febf21a2a964804b7240bd485658ae3",
+   "text": "(경구 : 서방형 정제) 성인 : 오르페나드린시트르산염으로서 1회 100㎎ 1일 2회(아침, 저녁) 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 오르페나드린시트르산염으로서 1회 60㎎을 정맥 또는 근육주사한다. 12시간마다 반복투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200707/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

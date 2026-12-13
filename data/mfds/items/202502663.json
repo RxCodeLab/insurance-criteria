@@ -12,17 +12,26 @@
  "edi_code": "651206280",
  "atc_code": "A02BX14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502663",
- "history_fetched_at": "2026-08-27T13:39:33Z",
  "revisions": [
   {
    "revision_id": "202502663-62660dad",
    "content_sha256": "62660dad2ee55eb6d0a6c2ec8bd5a0007f85542ce2fbea34b28178c5d8430e18",
    "ee_text": "다음 질환의 위점막병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502663/EE",
    "first_observed_at": "2026-08-27T13:39:33Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-10-15",
+   "last_observed_at": "2026-12-13T05:27:42Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502663-eeffd678",
+   "content_sha256": "eeffd6789067d2860acab856217c585681ae17b8921d626322178f32eb2180cd",
+   "text": "성인 1 일 2 회, 아침 저녁으로 1 회 1 정씩 복용 이 약을 통째로 삼켜야 하며, 나누어 복용하거나 씹으면 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502663/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

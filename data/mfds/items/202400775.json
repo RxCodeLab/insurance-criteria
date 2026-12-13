@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400775",
- "history_fetched_at": "2026-09-08T09:02:52Z",
  "revisions": [
   {
    "revision_id": "202400775-ff11fb0c",
    "content_sha256": "ff11fb0c63d0a6044509cd32000f95d1732d00fb0033eec5d9300b24f54543c8",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림, 식욕감퇴(식욕부진), 소화불량, 과식, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400775/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:52Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-04-05"
+   "last_observed_at": "2026-12-13T05:27:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400775-3a9d367b",
+   "content_sha256": "3a9d367b5b045deaab3b846b3b732be23c14d2ad3227bee0b167e28c96e8f3ac",
+   "text": "대인(15세 이상) : 1회 1포 1일 3회, 식후 또는 식간에(식사때와 식사때 사이에) 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400775/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:34Z",
+   "last_observed_at": "2026-12-13T05:27:34Z"
   }
  ]
 }

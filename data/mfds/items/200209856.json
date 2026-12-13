@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200209856",
- "history_fetched_at": "2026-08-28T13:24:01Z",
  "revisions": [
   {
    "revision_id": "200209856-6926f9a8",
    "content_sha256": "6926f9a850776afc24a9f9cc1611be09de4688241b3dd3903711867c03c406e1",
    "ee_text": "경구 또는 장관내 영양섭취가 불가능, 불충분 또는 금기인 경우의 유아, 소아 및 정상 또는 저체중의 신생아 또는 조산아에서의 비경구 영양보급",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209856/EE",
    "first_observed_at": "2026-08-28T13:24:01Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209856-f0c7e0fa",
+   "content_sha256": "f0c7e0fa8e58fb702d339f5cc6e4d6b8b1d99073401e28b8da303e583bebfee9",
+   "text": "이 약 이외 추가로 공급되는 영양을 고려, 비경구 영양요법인 이 약의 시작, 기간, 용량 (1일 투여량 및 투여속도)을 결정한다. ○용량 환자의 체중, 연령, 임상적 상태를 고려한 질소요구량 및 아미노산 대사 능력에 따라 -아미노산으로는 1일 체중 kg 당 1.5～3.5 g -질소로는 1일 체중 kg 당 0.23～0.53 g -이 약으로는 1일 체중 kg 당 15～35 mL ○용법 -신생아 및 유아 : 24시간 연속주입 -소아 : 24시간 연속 주입 또는 하루 8～12시간 순환 주입(cyclical infusion) -주입속도 : 0.05 mL/kg/분을 초과하지 않는다. 유속은 1일 단백 투여량, 1일 투여 용적 및 주입기간에 따라 조정하여야 하며, 투여시작 후 첫 1시간 동안 점차적으로 증가시켜야 한다. 이 약은 보통 병용 또는 혼합의 방법으로 소아의 필요에 적합한 에너지 공급원과 투여된다. 이 약은 혼합적합성과 혼합 후 안정성이 확인된 경우에만 탄수화물, 지질, 전해질, 비타민, 미량원소와 혼합할 수 있다. 영양혼합제의 조성에 포함될 수 있다. ○투여경로 -단독투여 시 : 중심정맥 투여 -병용투여 또는 다른 약물과 혼합 투여 시 : 주입하는 용액의 최종 삼투압에 따라 말초 또는 중심정맥으로 투여 - 삼투압이 900 mOsm/L을 초과하는 고장성 비경구 영양수액은 큰 중심정맥에 카테터의 팁이 위치하는 중심정맥카테터를 통해 투여해야 한다. - 전문의료인이 적절하다고 인정하는 경우, 삼투압이 900 mOsm/L 이하인 비경구 영양수액제는 모든 연령의 환자에게 말초정맥으로 투여될 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209856/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

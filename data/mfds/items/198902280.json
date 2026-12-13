@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198902280",
- "history_fetched_at": "2026-12-08T23:46:38Z",
  "revisions": [
   {
    "revision_id": "198902280-c31917d7",
    "content_sha256": "c31917d79b9ef6787e3c3a30354ae89526cde74614b4584ed1ce54f5f8541a57",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염 외상후 . 수술후 염증 및 동통, 급성통풍, 신 및 간산통",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902280/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:55Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c31917d79b9ef6787e3c3a30354ae89526cde74614b4584ed1ce54f5f8541a57",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198902280-175235af",
+   "content_sha256": "175235afd027735c30a2d1bb213779400979db631cfa48b81944818dc33a864a",
+   "text": "성인 : 디클로페낙 베타-디메틸아미노에탄올로서 1일 90mg을 둔부의 상부 한쪽편에 깊숙이 주사한다. 중증의 경우에는 90mg씩 1일 2회 투여할 수 있으며 이때에는 둔부 양쪽에 번갈아 한번씩 주사한다. 치료 초기 이후에는 정제 또는 좌제로 바꾸어 투여한다. 연령, 질환, 증상에 따라 적절히 증감한다. 이 약의 심혈관계 이상반응을 최소화하기위해 최단기간동안 최소유효용량을 사용하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902280/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200422",
- "history_fetched_at": "2026-09-08T08:36:02Z",
  "revisions": [
   {
    "revision_id": "200200422-705f1282",
    "content_sha256": "705f128295a86809cb8155e48d970af752bc96b201d237701e3568ff2de647a2",
    "ee_text": "부비동염, 비(鼻)카타르, 코막힘, 취비증(코에서 냄새가 나는 증상)",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200422/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:02Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2010-04-09"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200422-d4033ffe",
+   "content_sha256": "d4033ffe422b4971739a17a1f1cdd8c1a97799be52b271dcb5dba45f32f4875d",
+   "text": "보통 성인 1회 3～6정, 15～8세 2～3정을 1일 2회 아침, 저녁 공복에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200422/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20211222",
  "cancel_date": "20260211",
  "status": "취하",
- "main_item_ingr": "[M249960]사카로마이세스보울라르디균|[M080610]바실루스서브틸리스균|[M253700]클로스트리듐부티리쿰토아균",
+ "main_item_ingr": "[M253700]클로스트리듐부티리쿰토아균|[M080610]바실루스서브틸리스균|[M249960]사카로마이세스보울라르디균",
  "main_item_ingr_eng": "Bacillus Subtilis/Clostridium Butyricum Toa/Saccharomyces Boulardii",
  "edi_code": "",
  "atc_code": "A07FA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202108075",
- "history_fetched_at": "2026-09-08T09:00:54Z",
  "revisions": [
   {
    "revision_id": "202108075-a13348c6",
    "content_sha256": "a13348c67da4a18444153ab8c9733e07afe65541e01ad2ff82c2ede164e9c386",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108075/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:54Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2021-12-22"
+   "last_observed_at": "2026-12-13T05:27:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202108075-6fcf96cc",
+   "content_sha256": "6fcf96cc8682f76ba968861242e2412fb31d7ce74fb3716a22788a72f25c3989",
+   "text": "다음과 같이 연령에 따라 1일 3회 복용한다. 만 15세 이상 : 1회 2g (2포) 만 11세 이상 - 만 15세미만 : 1회 1.33g (4/3포) 만 8세 이상 - 만 11세 미만 : 1회 1g (1포) 만 5세 이상 - 만 8세 미만 : 1회 0.66g (2/3포) 만 3세 이상 - 만 5세 미만 : 1회 0.5g (1/2포) 만 1세 이상 - 만 3세 미만 : 1회 0.4g (2/5포)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108075/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

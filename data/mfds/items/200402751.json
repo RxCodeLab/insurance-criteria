@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200402751-e2ca9ab5",
+   "content_sha256": "e2ca9ab53506cfb3208fa4625e391db15fdb1afc6705397563834669cf11f63d",
+   "text": "1일 트리암시놀론 8-16mg을 3-4회 분복 (증상호전에 따라 2-3일 간격으로 2mg씩 감량하여 최소유효유지량으로 한다)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402751/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
  ]
 }

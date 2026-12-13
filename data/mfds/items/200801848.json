@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C03X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200801848",
- "history_fetched_at": "2026-09-08T08:42:17Z",
  "revisions": [
   {
    "revision_id": "200801848-bbaff4a8",
    "content_sha256": "bbaff4a802867cf2498a6359ef72421b9292cc04cf2a046b88776ed81c3191c6",
    "ee_text": "1. 뇌종양시의 뇌압저하, 두부외상에 기인하는 뇌압항진시의 뇌압강하 2. 메니에르병",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801848/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:17Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200801848-9d337e4a",
+   "content_sha256": "9d337e4a65a9fc14d671a95c3f1656f47c74ea190d81ad206ae226e839605609",
+   "text": "1. 뇌압강하 성인 1일량 70~140mL를 2~3회로 나누어 경구 투여한다 2. 메니에르병 1일 체중당 1.5~2.0mL/Kg을 표준용량으로 하고, 성인 1일 90~120mL를 식사후 3회로 나 누어 경구 투여한다. 필요에 따라 냉수로 2배 정도로 희석해서 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801848/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

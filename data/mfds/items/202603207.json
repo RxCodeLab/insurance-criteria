@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603207",
- "history_fetched_at": "2026-11-07T18:54:53Z",
  "revisions": [
   {
    "revision_id": "202603207-5f9d3e93",
    "content_sha256": "5f9d3e9386d586d84846c7bce70a7215ad2f6e2182e08659c5df86ec4b9e8bf1",
    "ee_text": "원발성 담즙성 담관염(PBC) 성인 환자의 치료 - 우르소데옥시콜산(UDCA)에 반응이 불충분한 환자에서 UDCA와 병용요법 - UDCA에 내약성이 없는 환자에서 이 약의 단독요법 비대상성 간경화 (예, 복수, 정맥류 출혈 및 간성 뇌병증)가 있거나 치료 중 비대상성 간경화가 발생한 환자에서 이 약의 투여는 권장되지 않는다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603207/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:54:53Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-20"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603207-65474ba6",
+   "content_sha256": "65474ba60f43e83a5190f6cdce6c113303c9b6deb15d9cf543a1a98a9aec6dd8",
+   "text": "이 약은 1일 1회 10 mg을 식사와 관계없이 경구 투여한다. 복용을 놓친 경우, 다음 예정된 시간에 처방된 용량을 복용한다. 누락된 용량을 보충하기 위해 추가로 복용해서는 안 된다. 담즙산 결합 수지를 복용하는 경우, 이 약과 최소 4시간 이상의 간격을 두고 복용한다(‘6. 상호작용’ 항 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603207/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

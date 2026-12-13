@@ -12,22 +12,26 @@
  "edi_code": "645301701",
  "atc_code": "S01ED05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802669",
- "history_fetched_at": "2026-12-08T02:26:50Z",
  "revisions": [
   {
    "revision_id": "198802669-69335b11",
    "content_sha256": "69335b11408ca680a86d0bc489ed7a21c107b0ad1a60483b2efd993fec6a3bfc",
    "ee_text": "녹내장 및 고안압증",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802669/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:44Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "69335b11408ca680a86d0bc489ed7a21c107b0ad1a60483b2efd993fec6a3bfc",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "198802669-87d98c55",
+   "content_sha256": "87d98c556579150f4f2f9c3f5f9ccc293347a8132e553eea37e92e30da152a2f",
+   "text": "보통 1%제제를 1회 1방울 1일 2회 점안한다. 또 충분한 효과가 나타나지 않는 경우에는 2% 용액을 1회 1방울 1일 2회 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802669/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

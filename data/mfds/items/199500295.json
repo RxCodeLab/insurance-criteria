@@ -7,22 +7,31 @@
  "permit_date": "19950826",
  "cancel_date": "20251216",
  "status": "취하",
- "main_item_ingr": "[M051845]프록시필린|[M082512]멜릴로투스엑스",
+ "main_item_ingr": "[M082512]멜릴로투스엑스|[M051845]프록시필린",
  "main_item_ingr_eng": "Melilotus Extract/Proxyphylline",
  "edi_code": "",
  "atc_code": "C04AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500295",
- "history_fetched_at": "2026-09-08T08:29:26Z",
  "revisions": [
   {
    "revision_id": "199500295-6899fc78",
    "content_sha256": "6899fc78562fa062d71741c3d0310febd5318c72495de732373b3cf87b512071",
    "ee_text": "외상(염좌, 골절, 타박, 좌상 등), 수술후의 연부 종창으로 인한 염증의 완화",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500295/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:26Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500295-76ef5c60",
+   "content_sha256": "76ef5c60ccc0fdf5d681108a114f0bfcdc4f85900aab92d39097d563b32d526b",
+   "text": "성인 : 1회 2 ∼ 4 mL를 1일 3회 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500295/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

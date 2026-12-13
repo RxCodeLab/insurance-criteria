@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07BC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202006327",
- "history_fetched_at": "2026-09-08T08:59:24Z",
  "revisions": [
   {
    "revision_id": "202006327-cea0003d",
    "content_sha256": "cea0003de6eb1a3a239b628b38a893857fa4aa1806686718affb316e006e2c13",
    "ee_text": "1. 성인의 식도, 위·십이지장과 관련된 통증의 완화 2. 성인의 급·만성 설사 3. 24개월 이상 소아의 급성 설사",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006327/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:24Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-09-14"
+   "last_observed_at": "2026-12-13T05:27:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202006327-2090e34d",
+   "content_sha256": "2090e34df902368a975b69624cc50b68fb5fd94fb5059a532b9b3d9bea0f3a60",
+   "text": "성인 : 디옥타헤드랄스멕타이트로서 1회 3 g을 1일 3회 경구 복용한다. 급성설사시의 초기 3일은 1일 용량을 2배로 증량할 수 있다. 식도염에는 식후에, 다른 적응증에는 식간에 복용한다. 소아(24개월 이상) : 3일 동안 이 약으로서 1일 6 ∼ 9 g을 3회 분할 복용하고 이후 4일 동안 1일 6g을 3회 분할 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006327/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:01Z",
+   "last_observed_at": "2026-12-13T05:27:01Z"
   }
  ]
 }

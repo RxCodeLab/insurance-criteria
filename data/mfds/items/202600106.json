@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600106",
- "history_fetched_at": "2026-09-08T09:04:39Z",
  "revisions": [
   {
    "revision_id": "202600106-b648e748",
    "content_sha256": "b648e74836f9f5863b9b03a0e8a30da8eee71386387b072787321688d2ea5f2a",
    "ee_text": "진단 및 치료를 목적으로 하는 산동",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600106/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:39Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-01-12"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600106-0272cf3b",
+   "content_sha256": "0272cf3b4691d2e6981a18117642a0a487b092dd37519abeebd6668d4e2037c1",
+   "text": "만 4~15세 소아 및 청소년 1일 1회 1방울을 5분 간격으로 총 3회 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600106/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

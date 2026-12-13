@@ -7,7 +7,7 @@
  "permit_date": "20180913",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M103222]노회건조엑스|[M223167]우르소데옥시콜산|[M040306]수산화마그네슘",
+ "main_item_ingr": "[M040306]수산화마그네슘|[M223167]우르소데옥시콜산|[M103222]노회건조엑스",
  "main_item_ingr_eng": "Aloe Dried Extract/Magnesium Hydroxide/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A06AB20",
@@ -20,8 +20,19 @@
    "ee_text": "· 변비 · 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803704/EE",
    "first_observed_at": "2026-08-28T13:25:01Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
+   "last_observed_at": "2026-12-13T05:26:27Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803704-b47182ad",
+   "content_sha256": "b47182adb42e46ccdd2982246182aba99374472852286afc165d98af4beb4289",
+   "text": "만 15세 이상 및 성인: 1회 1~2정, 1일 2회 아침, 저녁 공복시(식전 또는 식간(식사때와 식사때 사이))에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803704/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

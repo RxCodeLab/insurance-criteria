@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12CE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202009404",
- "history_fetched_at": "2026-09-08T08:59:49Z",
  "revisions": [
   {
    "revision_id": "202009404-a7228b0e",
    "content_sha256": "a7228b0ecde22c5742dcf1a08cb06fb837f35f9adff5c98e2e062b194a5e7358",
    "ee_text": "영양공급으로 보충될 수 없는 셀레늄 결핍 환자에서 셀레늄 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009404/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:49Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-12-31"
+   "last_observed_at": "2026-12-13T05:27:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202009404-75137026",
+   "content_sha256": "751370262cf0de9942d1fd159df627143174872a9920d15775d971c25bbc60a6",
+   "text": "1일 1회 1매(셀레늄으로서 100μg), 1일 최대 2매(셀레늄으로서 200μg)까지 증량할 수 있다. 이 약을 씹거나 삼키지 말고 입안에서 천천히 녹여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009404/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

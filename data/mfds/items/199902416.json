@@ -7,22 +7,31 @@
  "permit_date": "19990309",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040059]노스카핀|[M207450]디엘 염산메칠에페드린|[M040346]아미노필린|[M040616]말레인산클로르페니라민",
+ "main_item_ingr": "[M040616]말레인산클로르페니라민|[M040346]아미노필린|[M207450]디엘 염산메칠에페드린|[M040059]노스카핀",
  "main_item_ingr_eng": "Aminophylline/Chlorpheniramine Maleate/DL-Methylephedrine Hydrochloride/Noscapine",
  "edi_code": "",
  "atc_code": "R03CK",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199902416",
- "history_fetched_at": "2026-08-28T13:23:51Z",
  "revisions": [
   {
    "revision_id": "199902416-78dd308e",
    "content_sha256": "78dd308e0cabff9495a553cd7e6646318532bf70f886bda2821e2f6252f7b915",
    "ee_text": "기침, 가래, 천식",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902416/EE",
    "first_observed_at": "2026-08-28T13:23:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902416-3e97e740",
+   "content_sha256": "3e97e740c6e29e2227d6cbc0859e21372980cbc91b14a06776a7fd05fe8c54ce",
+   "text": "성인 1회 1정, 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902416/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

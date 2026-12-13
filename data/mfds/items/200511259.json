@@ -12,17 +12,26 @@
  "edi_code": "652400731",
  "atc_code": "S01JA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511259",
- "history_fetched_at": "2026-09-08T08:39:37Z",
  "revisions": [
   {
    "revision_id": "200511259-2bc97d9f",
    "content_sha256": "2bc97d9f3c141c567cb4918fb1e7d941ee344804b605270568e34d0d6d91837a",
    "ee_text": "혈관조영, 혈관검사 등의 진단용",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511259/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:37Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511259-f2a73688",
+   "content_sha256": "f2a7368871a47b351cf8d08c7ec92d1933974fc7167778ba8bb0d6e0f626c680",
+   "text": "바이알에 든 용액을 주전혈관에 신속히 주입한다. 9-14초 내에 망막, 맥락막의 혈관의 발광을 일반검안경으로 관찰할 수 있다. 잠복성의 알러지가 의심되면 주사전에 피부반응 검사를 행한다. 즉, 피하에 0.05밀리리터를 주사한 후에 30-60분 동안의 반응을 평가한다. 응급처치를 위하여 0.1%에피네프린 주사액이나 항히스타민제, 산소를 상비해야 한다. 어린이의 용량은 체중 10파운드 당 35밀리그람 기준으로 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511259/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200811818",
- "history_fetched_at": "2026-09-08T08:42:59Z",
  "revisions": [
   {
    "revision_id": "200811818-2758ac31",
    "content_sha256": "2758ac311efaf874680317ce5611ecf0647348348622c4c127ab42905e84dcce",
    "ee_text": "자양강장, 허약체질, 육체피로, 병후의 체력저하, 식욕부진, 영양장애, 발열성·소모성질환, 임신수유기일 때의 영양보급",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811818/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:59Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-21"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200811818-20149d6d",
+   "content_sha256": "20149d6d055b0966029e90ef3eb8a69b7b0c934d05c9131de9812e5ae6f0e6d5",
+   "text": "성인 1일 1회, 1회 1병 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811818/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

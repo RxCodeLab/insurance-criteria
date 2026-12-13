@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05DB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701234",
- "history_fetched_at": "2026-09-08T08:30:56Z",
  "revisions": [
   {
    "revision_id": "199701234-7f40038e",
    "content_sha256": "7f40038ee007dde2a38bc18830c539bc0432e372e6207626c8a6982fa6198bb4",
    "ee_text": "1. 주효능 효과 다음 질환에서의 기침 : 감기, 급·만성기관지염, 상기도염(인·후두염), 폐결핵",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701234/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:56Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701234-e9fe1116",
+   "content_sha256": "e9fe1116bffe1ae74c7a8cad7d1e6c3306ff9379c2a87ad9ba71003ab13fbbc6",
+   "text": "성인 : 벤프로페린으로서 1회 20-40mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701234/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

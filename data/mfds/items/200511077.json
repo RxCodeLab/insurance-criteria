@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "V08DA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511077",
- "history_fetched_at": "2026-09-08T08:39:36Z",
  "revisions": [
   {
    "revision_id": "200511077-c632ee80",
    "content_sha256": "c632ee8077780101edf146281acfee03fae81b4a6321f588cc9fc2f545a421b3",
    "ee_text": "심장초음파, 거대(대뇌동맥, 두개외 경동맥(extracranial carotid), 말초동맥) 및 미세혈관계(간, 유방 혈관) 도플러 검사시, 도플러 신호강도가 충분치 않은 환자 혈류의 신호증강(신호/잡음비의 향상) 소아의 방광요관역류의 확인을 위한 요로초음파",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511077/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:36Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2018-08-30"
+   "last_observed_at": "2026-12-13T05:25:25Z"
   },
   {
    "revision_id": "200511077-e8670ad8",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:39:36Z",
    "last_observed_at": "2026-09-08T08:39:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511077-af3c141a",
+   "content_sha256": "af3c141a9c7e1da72114043e7080e6b9bbb4bbaeee9d74dd746a6c527ad5aa63",
+   "text": "이 약은 진단용 초음파 검사가 가능한 의사에 의해서만 사용되어져야 한다. 사용하기 전에 프리필드시린지의 염화나트륨 0.9%w/v 용액 5mL를 주입기(미니스파이크 트랜스퍼시스템)를 통해 바이알의 내용물에 투입하여 미세기포 분산액을 조제한다. 그 다음 동결건조물이 완전히 녹을 때까지 20초 동안 격렬하게 흔든다. 희석 후 6시간까지 적당한 양을 실린지로 취해 사용할 수 있다. 실린지로 취하기 직전 미세기포를 재분산시키기 위해 흔들어야 한다. 이 약은 실린지로 취한 즉시 말초정맥 또는 방광 내(소아 요로초음파에 해당)로 주사하여야 한다. 모든 주사기는 0.9%w/v 염화나트륨액 5mL로 세척하여야 한다. (자세한 사용방법은 사용상의 주의사항 7. 적용상의 주의 3)과 4)의 그림 및 설명 참조) 이 약의 권장 투여량 : 1. 안정 시 또는 부하시의 심장 심실의 B-mode 영상 : 2 mL 2. 혈관 도플러 영상 : 2.4 mL 1회 검사기간 동안 의사가 필요하다고 생각할 때 권장 투여량의 2번째 투여가 가능하다. 3. 고령자 : 고령자에게도 권장 투여량이 그대로 적용되어진다. 4. 소아 : 소아의 요로초음파를 제외하고 18세 미만의 환자에 대한 이 약의 안전성 및 유효성이 확립되어 있지 않다. 1) 방광요관역류의 확인을 위한 요로초음파 검사: 1mL, 방광은 이 약의 두 번째 투여 없이, 2차 배뇨(voiding)와 영상촬영을 위하여 식염수로 다시 채울 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511077/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

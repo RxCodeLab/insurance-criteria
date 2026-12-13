@@ -12,17 +12,26 @@
  "edi_code": "643901611",
  "atc_code": "S01CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700846",
- "history_fetched_at": "2026-08-28T13:23:48Z",
  "revisions": [
   {
    "revision_id": "199700846-f60b6752",
    "content_sha256": "f60b6752e959edc430d9cee9f004f52fb10179bfc2282e9c263d0b9993cc23dd",
    "ee_text": "폴리믹신B황산염 및 네오마이신황산염에 감수성균에 의한 결막염, 안검염, 각막염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700846/EE",
    "first_observed_at": "2026-08-28T13:23:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700846-15f6008b",
+   "content_sha256": "15f6008bca7be0c4b70810429eb4a3a2cfbbc04d5c7a480d8c1bff8e9d600c1f",
+   "text": "(점안액) 결막낭내에 1회 1-2방울 1일 4-6회 점안한다. 중증인 경우에는 염증이 소실될 때까지 매시간 점안하여 점차 감량 중지한다. (안연고) 1일 3-4회 결막낭내에 소량 도포하거나 취침시 점안액과 같이 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700846/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

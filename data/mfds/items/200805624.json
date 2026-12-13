@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "B03BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200805624",
- "history_fetched_at": "2026-08-28T13:24:17Z",
  "revisions": [
   {
    "revision_id": "200805624-c99c9c98",
    "content_sha256": "c99c9c98c0ae12bc21316481bfaad81ae79aa99f828e9de69dbaff4b3be58e39",
    "ee_text": "비타민 B12 결핍으로 인한 거대적아구성 빈혈과 관련된 다발성신경염의 치료",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805624/EE",
    "first_observed_at": "2026-08-28T13:24:17Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2020-05-02",
+   "last_observed_at": "2026-12-13T05:25:34Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:17Z",
    "last_observed_at": "2026-08-28T13:24:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200805624-365a0889",
+   "content_sha256": "365a08891930b8133773993bf5288afad41aeeea11fc363510cebd31a998bd03",
+   "text": "성인 : 히드록소코발라민으로서 1일 1회 5,000ug을 근육주사 또는 정맥주사한다. 임상적 반응에 따라 저용량으로 치료를 지속한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805624/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

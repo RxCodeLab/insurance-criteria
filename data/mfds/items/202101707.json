@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05XA11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202101707",
- "history_fetched_at": "2026-09-08T08:59:57Z",
  "revisions": [
   {
    "revision_id": "202101707-563f61f0",
    "content_sha256": "563f61f0e74b463d274c0265fa9b0f67da634d1aef44cac1a95431734bdae641",
    "ee_text": "- 토르사드 드 포인트(Torsade de pointe) 치료 - 저마그네슘혈증을 동반한 급성 저칼륨혈증 치료 - 전해질 불균형시 마그네슘 보충 - 비 경구영양 공급 시 마그네슘 보충 - 자간전증(임신중독증) 위험의 예방 및 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101707/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:57Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-02-19"
+   "last_observed_at": "2026-12-13T05:27:08Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202101707-41b20953",
+   "content_sha256": "41b2095313309671e15d50147847854ceb36ce924f931d896cf80118a96b4251",
+   "text": "○ 토르사드 드 포인트(Torsade de pointe) 치료 - 마그네슘 8mmol(염화마그네슘 1.6g)을 천천히 정맥 볼루스(IV Bolus)로 주사한다. 이후에 마그네슘 분당 0.012∼0.08mmol(염화마그네슘 2.5∼16.5mg)을 지속적으로 점적 주사한다. ○ 저마그네슘혈증을 동반한 급성 저칼륨혈증 치료 - 매일 24시간 칼륨 보충과 함께 마그네슘 24∼32mmol(염화마그네슘 5∼6.5g) 점적 정맥 주사한다. (칼륨 보충시 본 용제와 다른 용기에서 조제되어야 한다.) 마그네슘 수치가 정상으로 돌아가면 치료를 중단한다. ○ 전해질 불균형시 마그네슘 보충 및 비 경구영양 공급 시 마그네슘 보충 - 24시간에 걸쳐 마그네슘 6∼8mmol(염화마그네슘 1.2∼1.6g)을 점적 정맥 주사한다. - 어린이의 일반적인 용법은, 24시간에 걸쳐 kg당 마그네슘 0.1∼0.3 mmol (염화마그네슘 20∼60mg)을 투여한다 ○ 자간전증(임신중독증) 위험의 예방 및 치료 - 천천히 정맥 주사한다. 자간전증이 발생하거나 혹은 예방하기 위하여 20∼30분 동안 마그네슘 16mmol(염화마그네슘 3.25g)을 점적 정맥 주사한다. 만약, 자간전증이 계속될 때, 치료의 처음 한 시간 동안 최대 축적된 양이 마그네슘 32mmol(염화마그네슘 6.5g)을 초과하지 않게 하여, 마그네슘 16mmol(염화마그네슘 3.25g)을 다시 점적 정맥 주사한다. 마지막 대처 이후 24시간동안 시간당 마그네슘 8∼12mmol(염화마그네슘 1.5∼2.0g)을 계속 점적 정맥 주사한다. ○ 보통 성인의 경우, 생명에 지장을 줄 수 있는 고마그네슘혈증을 피하기 위해 점적 정맥 주사는 분당 120mg(분당 0.6mmol)을 절대 넘지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101707/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:08Z",
+   "last_observed_at": "2026-12-13T05:27:08Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007611",
- "history_fetched_at": "2026-08-28T13:25:21Z",
  "revisions": [
   {
    "revision_id": "202007611-623e53eb",
    "content_sha256": "623e53ebe6091f49b2cdf02ce8fc17d1fb6921d4ea598e7ae0771b810afa0596",
    "ee_text": "다음 원인으로 인한 타액(침)분비 감소 -약물치료,구강(입안) 또는 인후(목구멍)부근의 방사선치료,타액(침)선감염,구강(입안)또는 인후(목구 멍)감염,치아 또는 구강(입안)수술,발열,정서적요인",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007611/EE",
    "first_observed_at": "2026-08-28T13:25:21Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-11-05",
+   "last_observed_at": "2026-12-13T05:27:02Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007611-1289c5bb",
+   "content_sha256": "1289c5bb9187bd4c96a451db9e4a5cb3932b9df9c64b1d27414c017281cfbb73",
+   "text": "구강(입안)내 습기를 유지하는데 필요한 만큼 또는 의사의 지시에 따라 이 약을 구강(입안)이나 인후(목구멍) 에 1∼2회 동안 직접 분무한다(뿌린다).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007611/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200003116",
- "history_fetched_at": "2026-09-08T08:34:07Z",
  "revisions": [
   {
    "revision_id": "200003116-e46a3f9e",
    "content_sha256": "e46a3f9ec579685e9977abc61e2afa22c1fcf3ba649fc0ce5b070598b0e8f1d0",
    "ee_text": "(정제)(액제)(현탁액) 다음 질환의 보조 치료 : 독성 간질환, 간세포 보호, 만성 간염, 간경변 (캡슐제) 다음 질환의 보조 치료 : 독성 간질환 , 만성 간염, 간경변",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003116/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:07Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2004-05-11"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200003116-45859c7b",
+   "content_sha256": "45859c7b223a7e23983994bac915c47bb1a8faec09107daffc13a24b95791a1a",
+   "text": "성인 : 초기용량 1일 3회, 1회 1캡슐, 유지용량 1일 2회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003116/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "655300150,655300230,655300240,655300400",
  "atc_code": "B02BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199906994",
- "history_fetched_at": "2026-09-08T08:33:16Z",
  "revisions": [
   {
    "revision_id": "199906994-228f2137",
    "content_sha256": "228f2137b68a5fa94d9f7760eea193048cbea3abb5b23f3c2d316a48944422cf",
    "ee_text": "1. 기존 치료법으로 조절할 수 없는 경우 또는 기존 치료법으로 불충분하다고 예상되는 경우의 출혈 또는 담즙, 림프, 액, 공기누출 2. 간, 비장, 췌장, 신장, 폐, 부신, 갑상선, 림프절과 같은 실질적 기관 수술시의 지혈 및 조직접착, 또한 이비인후과, 부인과, 비뇨기과, 혈관계, 뼈(예를 들면 해면골)수술, 외상 관련 수술시의 지혈",
-   "ee_doc_id": "32",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906994/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:16Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199906994-4bef2aac",
+   "content_sha256": "4bef2aac53061c2c19c658e306aa7857af8abd0f6bcff0e7d336ac5bd426f048",
+   "text": "이 약의 사용은 경험이 충분한 의사로 한정되어야 한다. 1. 용량 : 이 약 그대로 사용하거나, 또는 상처크기에 맞게 적당한 크기(상처 부위보다 1 ～ 2 cm 더 크게)가 되도록 멸균 가위로 잘라서 사용한다. 2. 용법 1) 적용 전에 상처면을 깨끗이 한다(즉, 혈액이나, 살균제, 기타 체액을 말끔히 제거한다). 2) 약물이 도포되어 있는 면(황색면)을 상처부위에 적용하고, 3 ～ 5분간 생리식염수에 적신 글러브 또는 적신 탐폰(거즈 등)등으로 압착한다. 3) 1개 이상 적용 시에는, 각각의 부착포가 겹쳐지도록 적용해야 한다. 4) 충분한 수분이 있는 상처 면에 적용할 때는 이 약을 따로 적실 필요가 없지만, 건조한 면에 적용 시는 흡착을 위해 적용 전에 생리식염수로 처리해야 한다. 5) 이 약을 적신 후에는 즉시 사용해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906994/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

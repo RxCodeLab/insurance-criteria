@@ -12,17 +12,26 @@
  "edi_code": "664400301,664400302",
  "atc_code": "S01EE06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202101149",
- "history_fetched_at": "2026-09-08T08:59:55Z",
  "revisions": [
   {
    "revision_id": "202101149-82518bd4",
    "content_sha256": "82518bd417ce68b34eb6d9fd56ac123606e582e810e4aaa415cfc7d14be951a7",
    "ee_text": "다음 질환의 안압하강 : 개방각 녹내장, 고안압증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101149/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:55Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-02-05"
+   "last_observed_at": "2026-12-13T05:27:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202101149-b4b2955b",
+   "content_sha256": "b4b2955b4cc61a5c28d43a42601b978e14dbeb34ed42d314451d8b3a82364ea1",
+   "text": "권장 용량은 질환이 있는 눈의 결막낭에 1일 1회 저녁에 1방울이다. 투약횟수를 늘리면 안압 하강 효과가 감소할 수 있으므로 이 약은 1일 1회를 초과하여 투여하지 않는다. 이 약을 다른 국소 점안제와 병용 투여하는 경우에는 적어도 5분 이상 간격을 두고 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101149/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
   }
  ]
 }

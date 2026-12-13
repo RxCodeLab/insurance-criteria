@@ -12,17 +12,26 @@
  "edi_code": "645306530",
  "atc_code": "R07AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103034",
- "history_fetched_at": "2026-09-08T09:00:06Z",
  "revisions": [
   {
    "revision_id": "202103034-0f39c233",
    "content_sha256": "0f39c233b51587a229d1a75b90ca9b1e5e159e1fb38df83ed10c651a54476e3e",
    "ee_text": "급성 기관지염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103034/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:06Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-04-09"
+   "last_observed_at": "2026-12-13T05:27:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103034-2c3c32cc",
+   "content_sha256": "2c3c32cc0f128446e12f59e35f1cf73937020d9758a391ffe9d2521d76b03e0b",
+   "text": "성인: 1회 1정, 1일 2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103034/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:10Z",
+   "last_observed_at": "2026-12-13T05:27:10Z"
   }
  ]
 }

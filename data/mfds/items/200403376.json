@@ -12,17 +12,26 @@
  "edi_code": "643600411",
  "atc_code": "J06BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403376",
- "history_fetched_at": "2026-09-08T08:38:20Z",
  "revisions": [
   {
    "revision_id": "200403376-77e83f9b",
    "content_sha256": "77e83f9b1db5514966d9814c4fbec2d1f446a29859af630eecfc7c8098733ead",
    "ee_text": "수두에 노출된 감수성 높은 면역결핍 소아의 수동면역 1. 선천성 면역결핍질환 또는 종양을 앓고 있는 소아 2. 면역 억제를 위하여 스테로이드제나 대사억제 또는 기타의 면역억제 요법을 투여중인 소아 3. 분만 5일 이전 또는 분만 후 48시간 이내에 수두에 감염된 산모로부터 태어난 신생아",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403376/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:20Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403376-dc6cf592",
+   "content_sha256": "dc6cf5924a72309d23776a01f646703324505115ce7776563d4c6f0e2cf56ed0",
+   "text": "1. 용법 1) 수두에 감염된 후 72시간 이내에 주사부위를 알코올로 닦아내고 근육 주사한다(혈관주사하거나 산모에게 직접 투여하지 말 것). 2) 10 kg 이하의 환자는 1.25 mL씩, 10 kg 이상의 환자는 2.5 mL씩 근육 주사한다(단, 동일부위에 반복주사하지 말 것). 2. 용량 환자의 체중(kg) 투여용량 단위 ≤ 2.0 62.5 2.1 ～ 10.0 125 10.1 ～ 20.0 250 20.1 ～ 30.0 375 30.1 ～ 40.0 500 ≥ 40.1 625",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403376/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "650700491",
  "atc_code": "L02AE03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199907049",
- "history_fetched_at": "2026-12-04T22:09:38Z",
  "revisions": [
   {
    "revision_id": "199907049-532eaa69",
    "content_sha256": "532eaa6915f0f33f674c2628916f9c3d26411cbc30d6390954ce96ea4bbe80e3",
    "ee_text": "1. 호르몬 요법이 적합한 전립선암 2. 호르몬요법이 적합한 폐경기전 및 주폐경기 여성의 유방암",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907049/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:18Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2019-01-04"
+   "last_observed_at": "2026-12-13T05:25:14Z"
   },
   {
    "revision_id": "199907049-eef278c3",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:33:18Z"
   }
  ],
- "history_revision": [
-  "532eaa6915f0f33f674c2628916f9c3d26411cbc30d6390954ce96ea4bbe80e3",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "199907049-0041480a",
+   "content_sha256": "0041480a125e39353dcdae536c0ba8581f73abacf0e7662a991ca5da063a137e",
+   "text": "성인: 고세렐린으로서 10.8 mg 1데포를 12주 간격으로 전방복벽에 피하주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907049/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
  ]
 }

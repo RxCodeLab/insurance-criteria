@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203091",
- "history_fetched_at": "2026-09-08T09:01:28Z",
  "revisions": [
   {
    "revision_id": "202203091-930e6d27",
    "content_sha256": "930e6d27747b81852fb71165f67373d021b5a8be6183a83f7910f8bca9b220ed",
    "ee_text": "티눈, 못(굳은살), 사마귀",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203091/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:28Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-07-26"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203091-d7932cd1",
+   "content_sha256": "d7932cd162cfe3959efc7a6c9f72ac3919403852dd70cb45f9941994a8acb9d3",
+   "text": "이 약의 중앙부가 환부(질환부위)를 덮도록 부착하여 보통 2~5일마다 교체하여 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203091/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

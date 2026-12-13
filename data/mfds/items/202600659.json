@@ -12,17 +12,26 @@
  "edi_code": "642106480",
  "atc_code": "C09DA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600659",
- "history_fetched_at": "2026-08-27T12:26:58Z",
  "revisions": [
   {
    "revision_id": "202600659-a097b775",
    "content_sha256": "a097b7751c1f6061ee8d284086cd9558e0aad1d392de774e51bd7a0d1678ec1b",
    "ee_text": "텔미사르탄 단일요법으로 혈압이 적절히 조절되지 않는 본태성 고혈압",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600659/EE",
    "first_observed_at": "2026-08-27T12:26:58Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-03-05",
+   "last_observed_at": "2026-12-13T05:27:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600659-0431ff6d",
+   "content_sha256": "0431ff6d67f530b7d885fef9ad99d03b57bcd9cfa967e10baa9eb2f0cfcf8def",
+   "text": "◯ 성인: 이 약은 1일 1회 1정을 식사와 관계없이 물과 함께 복용한다. 가능하면 매일 같은 시간(예 : 아침)에 복용하는 것이 권장된다. 이 약을 투여하기 전에 텔미사르탄으로 용량을 조절할 것이 권장된다. - 40/6.25밀리그램, 40/12.5 밀리그램: 텔미사르탄 40밀리그램 단독요법으로 혈압이 적절하게 조절되지 않는 환자에 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600659/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

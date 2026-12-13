@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AB15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201100186",
- "history_fetched_at": "2026-09-08T08:44:23Z",
  "revisions": [
   {
    "revision_id": "201100186-a2fa0a93",
    "content_sha256": "a2fa0a937788c9c804e0effb7bd1fa9c63070f65e763195d9e05c7af9129566e",
    "ee_text": "1. 주효능·효과 중등도 및 중증의 통증에 대한 단기요법 2. 다음의 수술 후 통증에도 사용할 수 있다. 일반외과, 정형외과, 부인과, 치과수술 등 3. 2세 이상의 소아 마약성 진통제가 금기시되는 중증의 수술후 통증",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100186/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:23Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201100186-9d7c54cc",
+   "content_sha256": "9d7c54cc546829463f7984a5f2e5010756c5085ce6c44a62bfcc363d9b61ee56",
+   "text": "* 성인 근육주사 및 정맥주사시 초회용량은 10mg을 투여하고 유지용량으로 10～30mg을 4～6시간마다 투여하고 최저유효량을 투여한다. 투여기간은 2일을 초과해서는 안되며 1일 용량으로는 90mg, 고령자, 신장애 및 체중 50kg이하 환자인 경우에는 60mg을 초과하지 말 것 경막외 및 척수투여는 하지말 것. 증상 및 통증발현 정도에 따라 투여량 또는 투여간격을 조정할 수 있다 필요에 따라 몰핀류를 병용투여할 수 있다. * 2세 이상 소아 소아 수술 후 단회 정맥주사로 투여한다. 이후 필요에 따라 정맥 bolus로 수회 투여할 수 있다. 근육주사는 통증이 있으므로 소아에게는 정맥주사가 권장된다. 0.5～1.0mg/kg단회 투여 후 필요시 6시간 마다 0.5mg/kg씩 투여한다. 투여기간은 2일을 초과해서는 안된다. 증상 및 통증발현 정도에 따라 투여량 또는 투여간격을 조정할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100186/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

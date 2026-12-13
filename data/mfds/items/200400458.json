@@ -12,17 +12,26 @@
  "edi_code": "641601192",
  "atc_code": "L02AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400458",
- "history_fetched_at": "2026-08-28T13:24:04Z",
  "revisions": [
   {
    "revision_id": "200400458-15534a59",
    "content_sha256": "15534a59e4e67b4e69d8b60d917d19ee969f2fd5a29959eb5ab14c465731cb31",
    "ee_text": "1. 전립선암 2. 자궁내막증 3. 폐경전 유방암 4. 과다월경,하복통,요통 및 빈혈 등을 수반한 자궁근종에서 근종핵의 축소 및 증상의 개선 5. 중추성사춘기조발증",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400458/EE",
    "first_observed_at": "2026-08-28T13:24:04Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:19Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400458-f96c6966",
+   "content_sha256": "f96c6966c2c9ffcaa50a7dde502ea2638fd325acdde8d70f94924475b2578e54",
+   "text": "1. 자궁내막증 보통 성인에는 4주 1회 류프로렐린아세트산염으로서 3.75 mg을 피하주사한다. 단, 체중이 50 kg 미만의 환자에게는 1.88 mg을 투여한다. 또한 초회 투여는 월경주기 1∼5일째에 한다. 2. 자궁근종 보통 성인에는 4주 1회 류프로렐린아세트산염으로서 1.88 mg을 피하주사한다. 단, 체중과다 환자, 자궁종대가 고도인 환자에는 3.75 mg을 투여한다. 또한 초회투여는 월경주기 1∼5일째에 한다. 3. 전립선암, 폐경전 유방암 보통 성인에는 4주 1회 류프로렐린아세트산염으로서 3.75 mg을 피하주사한다. 4. 중추성 사춘기조발증 보통 4주 1회 류프로렐린아세트산염으로서 체중 kg당 30 μg을 피하주사한다. 또한 증상에 따라 체중 kg당 90 μg까지 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400458/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

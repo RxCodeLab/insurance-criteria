@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX21",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903118",
- "history_fetched_at": "2026-08-27T12:37:13Z",
  "revisions": [
   {
    "revision_id": "201903118-8b4fc8a4",
    "content_sha256": "8b4fc8a413ac3601b97022fe45cfe6ecf8ecf3346ffc9faa2e671971476c78a6",
    "ee_text": "골(고관절, 슬관절) 관절염(관절증, 퇴행성 관절질환)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903118/EE",
    "first_observed_at": "2026-08-27T12:37:13Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-05-14",
+   "last_observed_at": "2026-12-13T05:26:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903118-67ddd00a",
+   "content_sha256": "67ddd00ad54019d49fea3c1eb0aaa1cfe5edbbaa4e1324cbb3cd2117afacce6c",
+   "text": "성인 : 디아세레인으로서 1일 50~100mg을 1~2회 분할하여 식후 경구투여 한다. 증상에 따라 적절히 증감한다. 묽은 변 또는 설사 경험이 있는 환자에게는 첫 2~4주간은 1일 1회 50mg이 초기 용량으로 권장되며, 그후 1일 2회 50mg을 투여하는 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903118/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:37Z",
+   "last_observed_at": "2026-12-13T05:26:37Z"
   }
  ]
 }

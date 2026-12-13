@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201111",
- "history_fetched_at": "2026-09-08T08:36:09Z",
  "revisions": [
   {
    "revision_id": "200201111-88e1b086",
    "content_sha256": "88e1b086d9718817ee8e94566a71473d1f4a7ecf5b378ad193932cbec0e0eb51",
    "ee_text": "1. 다음의 피부진균증 1) 백선 : 수부백선, 족부백선, 체부백선, 서혜부백선 2) 피부칸디다증 3) 어루러기 2. 홍색음선",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201111/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:09Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201111-ed759e64",
+   "content_sha256": "ed759e6498f7e4678987cb2f99c3d9ed236c10752474a66f9f26ac4d10837482",
+   "text": "이 약을 1일 1회(가능한 한 취침전) 환부에 얇게 바르고, 피부속으로 침투되도록 잘 문지른다. 손바닥 크기의 환부를 치료하기 위해서는 보통 소량의 양으로 충분하다. 위생적인 치료를 위해서 환부를 씻고 완전히 건조시킨 후 이 약을 바른다. 이 약으로 완전치료를 하기 위해서는 급성 염증 증상이 사라졌다고 해서 중단하지 않고 질환의 형태에 따라 다음의 기간동안 치료를 계속한다. 1) 백선 : 2-3주 2) 피부칸디다증 : 2-3주 3) 어루러기 : 2주 4) 홍색음선 : 2주 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201111/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

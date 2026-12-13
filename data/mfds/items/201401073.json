@@ -7,7 +7,7 @@
  "permit_date": "20140310",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040662]트리암시놀론아세토니드|[M246643]에코나졸질산염",
+ "main_item_ingr": "[M246643]에코나졸질산염|[M040662]트리암시놀론아세토니드",
  "main_item_ingr_eng": "Econazole Nitrate/Triamcinolone Acetonide",
  "edi_code": "",
  "atc_code": "D01A",
@@ -20,8 +20,19 @@
    "ee_text": "- 염증상 피부사상균증 : 무좀, 완선, 두부백선 - 어루러기, 피부칸디다증 - 알레르기성 또는 염증성 피부질환",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401073/EE",
    "first_observed_at": "2026-08-27T12:07:28Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
+   "last_observed_at": "2026-12-13T05:25:52Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201401073-bc746ea9",
+   "content_sha256": "bc746ea993ed9f9407867d524ac4a946854016c809f1982c7341e61feabf5f11",
+   "text": "1일 1∼2회 적당량을 환부에 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401073/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
   }
  ]
 }

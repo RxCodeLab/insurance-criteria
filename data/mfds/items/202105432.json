@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202105432",
- "history_fetched_at": "2026-08-28T13:25:25Z",
  "revisions": [
   {
    "revision_id": "202105432-60ae8646",
    "content_sha256": "60ae86464d25dd448a9cfddca7d1a16687de747f0c01a8bf94ddbdf4f22d4022",
    "ee_text": "1. 다음 경우의 비타민 E의 보급 - 노년기 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨ㆍ목결림, 수족저림ㆍ수족냉증(손발이 차가움) 2. 마그네슘결핍으로 인한 근육경련",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105432/EE",
    "first_observed_at": "2026-08-28T13:25:25Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-07-19",
+   "last_observed_at": "2026-12-13T05:27:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202105432-a2b48e5a",
+   "content_sha256": "a2b48e5a00170b8df1c567cc9a6f17bf5466ae48e7bf41c584db39bfa82f0fae",
+   "text": "만 12세 이상 및 성인 : 1일 2회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105432/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:12Z",
+   "last_observed_at": "2026-12-13T05:27:12Z"
   }
  ]
 }

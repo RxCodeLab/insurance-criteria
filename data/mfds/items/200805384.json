@@ -12,17 +12,26 @@
  "edi_code": "641904700",
  "atc_code": "L02BG03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200805384",
- "history_fetched_at": "2026-09-08T08:42:30Z",
  "revisions": [
   {
    "revision_id": "200805384-308ff117",
    "content_sha256": "308ff117ba21c13158a61504fb86013de02792781b1cbf1dd12b1d4976a007a4",
    "ee_text": "1. 폐경기 이후 여성의 진행성 유방암의 치료(이 요법 이전의 타목시펜 치료시 임상반응을 나타내지 않는 에스트로겐 수용체 음성인 환자에서, 이 약의 유효성은 입증되지 않았다.) 2. 호르몬 수용체 양성인 폐경기 이후 여성의 조기 유방암의 보조 치료 조기 유방암의 보조 요법으로 2 ～ 3년간 타목시펜을 투여 받아온 호르몬 수용체 양성인 폐경기 이후 여성 환자의 조기 유방암의 보조 치료",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805384/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:30Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200805384-fed87836",
+   "content_sha256": "fed878364aa1074f2b2fae049d605845e4bc45ecd9ffad7280e6d5a54073b10e",
+   "text": "○ 성인 : 아나스트로졸로서 1일 1회 1 mg을 경구투여한다. ○ 소아 : 18세 이하 소아에게는 투여하지 않는다. ○ 신장애 환자 : 경증 또는 중등도의 신장애 환자는 용량을 변경할 필요가 없다. 중증 신기능장애 환자(크레아티닌청소율이 30 mL/min 이하인 환자)에서는 이 약을 투여하지 않는다. ○ 간장애 환자 : 경증의 간장애 환자는 용량을 변경할 필요가 없다. 중등도 이상의 간장 질환자에서는 이 약을 투여하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805384/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

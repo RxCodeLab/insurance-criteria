@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201616",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200201616-b1d919d7",
    "content_sha256": "b1d919d704f1c6745fe2c54b754c51bf881fe986de843d41bb14ce789ed964ab",
    "ee_text": "간실증(肝實證 : 옆구리 밑과 아랫배가 아프며 화를 잘 내는 증상)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201616/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201616-173db21f",
+   "content_sha256": "173db21f4bf387f9471cfba59d6e67470b7aded1fb0e36458df7d627b44acf72",
+   "text": "보통 성인 1회 1캡슐을 1일 1회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201616/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

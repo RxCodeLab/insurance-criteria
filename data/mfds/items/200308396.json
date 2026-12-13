@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AD15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200308396",
- "history_fetched_at": "2026-09-08T08:37:24Z",
  "revisions": [
   {
    "revision_id": "200308396-8ff00411",
    "content_sha256": "8ff00411e105f07b7dfcee63f3cbc142be0532eb0e36e59eb1e7bae65cec8d1c",
    "ee_text": "변비",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200308396/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:24Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200308396-253a4712",
+   "content_sha256": "253a47127bed2ce01900fb91739331db5701278ba2296ea468c317af64723679",
+   "text": "성인 및 8세 이상의 어린이 : 폴리에틸렌글리콜4000으로서 1일 10 ∼ 20 g(1 ∼ 2포)을 복용한다. 증상에 따라 특히 어린이는 이틀마다 10 g(1포)을 복용할 수 있다. 한 컵의 물에 이 약 10 g(1포)을 녹여서 복용한다. 오전에 복용할 것을 권장하며, 이 약의 효과는 복용 후 1 ∼ 2일(24 ∼ 48시간)내에 분명하게 나타난다. 어린이에게는 이 약을 3개월 이상 투여하지 않도록 한다. 치료에 의해 유도된 장운동의 회복은 생활습관 및 식이요법으로 유지되어야 하며, 이 약의 투여 전에 기질적인 장애가 있는지를 분명히 확인해야 한다. 이 약의 투여로도 증상이 개선되지 않으면 다른 원인을 의심해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200308396/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

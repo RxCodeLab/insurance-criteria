@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07BB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600604",
- "history_fetched_at": "2026-09-06T21:48:02Z",
  "revisions": [
   {
    "revision_id": "202600604-d59142a7",
    "content_sha256": "d59142a748fa046ed69d6d9a224b6984245f55651b28920d28c8ba43ba0264d5",
    "ee_text": "설사, 복통(배아픔)을 수반하는 설사, 체함, 묽은 변, 토사",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600604/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:48:02Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-27"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600604-b78e9e23",
+   "content_sha256": "b78e9e2385c994a45969739ec60ccca3fac3df1ad5c687f4edbcc49b72c56c29",
+   "text": "만 15세 이상 및 성인 : 1회 2정, 1일 3회 복용 만 11세 이상 ~ 만 15세 미만 : 1회 2정, 1일 2회 복용 만 8세 이상 ~ 만 11세 미만 : 1회 1정, 1일 3회 복용 만 5세 이상 ~ 만 8세 미만 : 1회 1정, 1일 2회 복용 만 3세 이상 ~ 만 5세 미만 : 1회 1/2정, 1일 3회 복용 복용간격을 4시간 이상으로 하며, 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600604/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

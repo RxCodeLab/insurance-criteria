@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200802700",
- "history_fetched_at": "2026-09-08T08:42:20Z",
  "revisions": [
   {
    "revision_id": "200802700-fe56b713",
    "content_sha256": "fe56b7138f68a140d8d4de07db13f1cc7a6d31d8e24586ac74a355a17f32dc58",
    "ee_text": "암 또는 AIDS 환자의 식욕부진, 악액질 또는 원인불명의 현저한 체중감소의 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802700/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:20Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200802700-cf22c880",
+   "content_sha256": "cf22c8804c0bd55747f012c1b0d4563db30faf9fdccaa4e4ba55146c24595654",
+   "text": "초기용량으로 성인 1일 20㎖(메게스트롤아세테이트로서 800㎎)을 잘 흔들어서 복용할 것 임상시험에서 1일 10∼20㎖(메게스트롤아세테이트로서 400∼800㎎)복용으로 임상적 효과를 나타내었다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200802700/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

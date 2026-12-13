@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201101060",
- "history_fetched_at": "2026-09-08T08:44:30Z",
  "revisions": [
   {
    "revision_id": "201101060-a9b4e8b7",
    "content_sha256": "a9b4e8b7b69e2bd1900c2566bd9b35a9f15a77404432470965e11e954f6cedb0",
    "ee_text": "다음 질환의 보조 치료 : 독성 간질환, 간세포 보호, 만성 간염, 간경변",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101060/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:30Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101060-93aeda1d",
+   "content_sha256": "93aeda1d1190299d4e47737405640b4b54e024d20e317ed615553c44d0d9017a",
+   "text": "성인 : 실리마린으로서 1회 35-140mg(또는 실리빈으로서 1회 15-60 mg), 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101060/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

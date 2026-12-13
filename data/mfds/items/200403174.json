@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:05Z",
    "last_observed_at": "2026-08-28T13:24:05Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403174-722eeb20",
+   "content_sha256": "722eeb200d6a24c3097a7511751226a7c0fba4020cf398b5a3e53df37272278b",
+   "text": "-1일 5 ~ 10mL를 근육주사 또는 정맥주사하거나 2일마다 15mL를 정맥 주사한다. -급성치료시: 1일 25밀리리터를 정맥주사 또는 점적정주한다 -중증치료시: 1일 25-50밀리리터를 정맥주사 또는 점적정주 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403174/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
  ]
 }

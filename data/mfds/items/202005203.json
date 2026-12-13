@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202005203",
- "history_fetched_at": "2026-08-27T11:05:53Z",
  "revisions": [
   {
    "revision_id": "202005203-62c237a2",
    "content_sha256": "62c237a2b6744609991170a3ec8fc056949e101b1b1f3b4f01e3b8521c4a214b",
    "ee_text": "다음 증상에서 눈의 습윤 ․ 먼지, 바람, 건조한 공기, 장기간의 컴퓨터사용에 의한 눈의 건조감, 이물감, 피로감 ․ 콘택트렌즈 착용에 의한 불쾌감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005203/EE",
    "first_observed_at": "2026-08-27T11:05:53Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-07-21",
+   "last_observed_at": "2026-12-13T05:27:00Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202005203-093ee2b9",
+   "content_sha256": "093ee2b942e332ffc35ff8cf4a8918bee56c69dc86c75cee3c009a0b2f107751",
+   "text": "성인 : 필요시 1회 1 방울 점안한다. 최대 1일 6회까지 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005203/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:00Z",
+   "last_observed_at": "2026-12-13T05:27:00Z"
   }
  ]
 }

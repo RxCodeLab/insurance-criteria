@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200711401",
- "history_fetched_at": "2026-08-28T13:24:14Z",
  "revisions": [
   {
    "revision_id": "200711401-96a871da",
    "content_sha256": "96a871daf870acd16d931b0fca94f613ac4a13d869298f08baeca8bec572345d",
    "ee_text": "주사바늘 삽입(정맥삽관,혈액시료채취등)시 피부의 표면마취에 의한 통증완화",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711401/EE",
    "first_observed_at": "2026-08-28T13:24:14Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711401-0f57dbd3",
+   "content_sha256": "0f57dbd381df8cac20e53013bab8fe2fc2ebcaab98da117a8cc7c807f9496387",
+   "text": "이 약(테이프)을 1회1매, 주사예정부위에 약 30분간 부착하고, 제거 즉시 주사침을 삽입(주사)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711401/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

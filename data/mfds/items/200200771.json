@@ -12,17 +12,26 @@
  "edi_code": "652101330",
  "atc_code": "C09CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200771",
- "history_fetched_at": "2026-09-08T08:36:05Z",
  "revisions": [
   {
    "revision_id": "200200771-ba95b825",
    "content_sha256": "ba95b82578042e9f1c3444fda44427a520be97e420eea9cefe2ee394c7a93bc6",
    "ee_text": "본태고혈압",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200771/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:05Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200771-f9c8800c",
+   "content_sha256": "f9c8800cbd0d226d48136055667b12af450ef95ec8588ac1752d346c255f00d2",
+   "text": "이 약은 식사와 관계없이 투여할 수 있다. 성인 : 에프로사르탄으로서 1일 600 mg을 1일 1회 경구 투여하는 것이 권장된다. 일반적으로 2 ∼ 3주간의 투여 후 최대 혈압강하효과가 나타난다. 이 약은 단독으로 사용하거나 또는 티아지드계 이뇨제, 칼슘채널차단제 등 다른 혈압강하제와 병용하여 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200771/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

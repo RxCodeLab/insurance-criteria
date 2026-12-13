@@ -12,17 +12,26 @@
  "edi_code": "657805840",
  "atc_code": "M03BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201603611",
- "history_fetched_at": "2026-09-08T08:50:49Z",
  "revisions": [
   {
    "revision_id": "201603611-43291b3c",
    "content_sha256": "43291b3ca15c7a2cef08e16bdcf0e0cee5691842ba1fff37c72d59f834f5ac5a",
    "ee_text": "1. 다음 질환으로 인한 근긴장상태의 개선 : 경견완증후군, 요통증 2. 다음 질환으로 인한 경성(痙性)마비 : 뇌혈관장애, 뇌성마비, 경성척수마비, 척수혈관장애, 경부척추증, 후종인대(後從靭帶)골화증, 다발성 경화증, 근위축성 측색경화증, 척수소뇌변성증, 외상후유증(척수손상, 두부외상), 수술후 후유증(뇌ㆍ척수종양을 포함), 기타 뇌척수질환",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201603611/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:49Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201603611-d1d44afd",
+   "content_sha256": "d1d44afd3236944b4f407a9817b09359ba98abb72f0c7025647df8ae1f7883eb",
+   "text": "성인 : 아플로쿠알론으로서 1회 20㎎ 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201603611/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:11Z",
+   "last_observed_at": "2026-12-13T05:26:11Z"
   }
  ]
 }

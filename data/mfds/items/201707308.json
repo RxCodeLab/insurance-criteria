@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201707308",
- "history_fetched_at": "2026-09-08T08:52:26Z",
  "revisions": [
   {
    "revision_id": "201707308-cb11424e",
    "content_sha256": "cb11424e6a0dbbc3967e79ec9b39e36c1a9975688507df9052d632175089f3fd",
    "ee_text": "- 치질 부위의 통증, 쓰림, 작열감의 일시적인 경감 - 치질과 관련된 국소적인 가려움증과 불쾌감 감소 - 치질 부위의 일시적인 수축 - 항문직장의 불쾌감의 경감을 위한 일시적인 코팅 - 배변 시 고통경감을 위해 염증과 자극이 있는 항문직장의 일시적인 보호",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707308/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:26Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-29"
+   "last_observed_at": "2026-12-13T05:26:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707308-8796a007",
+   "content_sha256": "8796a00765ffcb5881e2ec840d0ee4858bcaef9024be408e9891820aa3ede80b",
+   "text": "- 성인 : 이 약을 사용하기 전 환부를 세정제로 씻은 후 부드러운 천이나 티슈로 건조한다. 1일 4회, 배변 후 아침 또는 저녁에 환부에 적용한다. 직장에만 사용하며 사용 시 주입기의 커버를 제거한 후 항문에 삽입한다. - 12세 미만의 소아 : 의사와 상의할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707308/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:21Z",
+   "last_observed_at": "2026-12-13T05:26:21Z"
   }
  ]
 }

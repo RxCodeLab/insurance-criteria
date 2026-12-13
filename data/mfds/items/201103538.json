@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201103538",
- "history_fetched_at": "2026-09-08T08:44:39Z",
  "revisions": [
   {
    "revision_id": "201103538-8806f32d",
    "content_sha256": "8806f32d41b828b8d1473d8ef3b6b73b6c7930e21c68a64027a806be3228e103",
    "ee_text": "뇌혈관 결손에 의한 2차 증상 및 변성 또는 퇴행성 뇌기질성 정신증후군: - 노인성 인식장애: 기억력저하, 착란, 방향감각상실, 의욕 및 자발성저하, 집중력감소. - 감정 및 행동변화: 정서불안, 자극과민성, 관심부족. - 노인성 가성우울증",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103538/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:39Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201103538-f58a0507",
+   "content_sha256": "f58a050703183d545c7d4c156172bbf1ad40a27f92904069d0a6ef6365045696",
+   "text": "1 일 1 회 1 앰플 근육주사 또는 정맥주사 (의사의 지시에 따라 증량할 수 있다.)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103538/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

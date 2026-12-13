@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501301",
- "history_fetched_at": "2026-09-08T08:48:36Z",
  "revisions": [
   {
    "revision_id": "201501301-597ebc07",
    "content_sha256": "597ebc077d3af4c1cad50d4b1cae57d0916f77cb3270b2d0cbf887e251f125d1",
    "ee_text": "설사, 식체(체함), 묽은변, 토사",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501301/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:36Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501301-6115390c",
+   "content_sha256": "6115390cdda5366bd9c78c0e2e8265720eca6760fa337595183e332f9191213b",
+   "text": "1. 성인 1회 3환 2. 소아 1) 11 ~ 14세 1회 2환 2) 8 ~ 10세 1회 1환 3. 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501301/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

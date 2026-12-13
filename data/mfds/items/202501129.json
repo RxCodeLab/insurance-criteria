@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501129",
- "history_fetched_at": "2026-09-08T09:03:54Z",
  "revisions": [
   {
    "revision_id": "202501129-33247637",
    "content_sha256": "3324763745d9945354ebe1456ee46f5a4dc6d6b8b0981f66b003cf3079c87e9b",
    "ee_text": "건망증, 기억력감퇴, 신경안정",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501129/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:54Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-05-08"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501129-d65b4710",
+   "content_sha256": "d65b471045e88a48bc92b589fc336a820519516d6b28491ed4c750f87c6db87f",
+   "text": "보통 성인 1회 1정을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501129/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

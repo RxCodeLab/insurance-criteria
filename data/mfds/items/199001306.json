@@ -12,22 +12,26 @@
  "edi_code": "647801920",
  "atc_code": "C03CA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199001306",
- "history_fetched_at": "2026-12-10T03:23:40Z",
  "revisions": [
   {
    "revision_id": "199001306-118f9dd3",
    "content_sha256": "118f9dd3235c3f274e2e09e2ba6f3ee52ff0a1b97bd02b425fb85504131c1191",
    "ee_text": "심성부종(울혈성심부전), 신성부종, 간성부종",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001306/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:03Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "118f9dd3235c3f274e2e09e2ba6f3ee52ff0a1b97bd02b425fb85504131c1191",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "199001306-da24e768",
+   "content_sha256": "da24e768bb530b5cac7bb546329bb897c5564c0aca37a817ce8514d05af66f53",
+   "text": "성인 : 아조세미드로서 1일 1회 60㎎을 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001306/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

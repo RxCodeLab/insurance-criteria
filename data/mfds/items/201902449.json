@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902449",
- "history_fetched_at": "2026-08-28T13:25:06Z",
  "revisions": [
   {
    "revision_id": "201902449-a1242df6",
    "content_sha256": "a1242df60796a2aa95d0253b7f93428bfcbecd421f7c913be8978eefa6511372",
    "ee_text": "항균 피부 세정제로서, 일반 피부 및 피부 표면층보다 깊지 않은 상처부위 세정, 개인의 손소독, 수술 전 수술부위 피부소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902449/EE",
    "first_observed_at": "2026-08-28T13:25:06Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-04-19",
+   "last_observed_at": "2026-12-13T05:26:35Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902449-4a98bdcb",
+   "content_sha256": "4a98bdcbbdaa89600a987f77d2f549e0127c67c48e90b912b53b0c39ac5e530f",
+   "text": "성인: 일반 피부 및 피부 표면층보다 깊지 않은 상처부위 세정 – 세정할 부위를 물로 닦고, 피부나 상처에 적용하는데 필요한 최소한으로 적용하여 부드럽게 닦아낸다. 물로 충분히 헹군다. 한 번 사용 후 버린다. 개인의 손소독 - 손을 물로 적신다. 본 제품 1매를 가지고 15초간 강하게 문지른다. 물로 헹구고 완전히 말린다. 한 번 사용 후 버린다. 수술 전 피부소독 - 본 제품 충분한 개수를 사용하여 수술부위에 2분 이상 문지른다. 멸균수건으로 말린다. 위 과정을 한 번 더 반복한 후 멸균수건으로 말린다. 한 번 사용 후 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902449/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:35Z",
+   "last_observed_at": "2026-12-13T05:26:35Z"
   }
  ]
 }

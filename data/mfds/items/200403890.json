@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AD04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403890",
- "history_fetched_at": "2026-09-08T08:38:27Z",
  "revisions": [
   {
    "revision_id": "200403890-892c1573",
    "content_sha256": "892c157394172818948d9567348bdd58160e10c3be8f70847c46b0734cda5c92",
    "ee_text": "뇌혈관장애, 관동맥경화증, 기관지천식",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403890/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:27Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403890-8c9da614",
+   "content_sha256": "8c9da61477b5551784e1e6f5f66bcb1ae41a50e7219b978b9f8fbe19be519f2e",
+   "text": "성인 : 니코틴산에토필린으로서 1일 125~100mg을 근육주사한다. 필요한 경우에는 천천히 정맥주사(3~5분)할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403890/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

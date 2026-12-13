@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200701194",
- "history_fetched_at": "2026-09-08T08:40:58Z",
  "revisions": [
   {
    "revision_id": "200701194-5f213bd5",
    "content_sha256": "5f213bd5b969e84648e217bd689f7b30e3b905d7779698281432420c9dd742c4",
    "ee_text": "다음의 감수성균에 의한 표재성 피부 진균증의 국소적 치료 - 피부사상균에 의한 피부 진균 감염증 : 무좀, 완선, 체부백선, 안부백선, 간찰진 - 어루러기",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701194/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:58Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200701194-0e28c63d",
+   "content_sha256": "0e28c63dc7264cbfce767c7d6300a34bfabe8c1531665a10e7a4d3f783ddd8e7",
+   "text": "성인 및 10세 이상의 소아에게 1일 1회 도포한다. 피부사상균에 의한 피부 진균 감염증 환자는 환부 및 주위부분에 충분히 바르고, 어루러기로 진단받은 환자는 전신에 바른 다음 부드럽게 문질러 약의 침투가 잘 되도록 한다. 손, 발가락 사이와 유방아래 내지 서혜부에 감염이 되었을 때에는 피부의 침윤을 방지하기 위하여 되도록 취침시에 적은 양을 바르는 게 좋다. 환자는 감염원 및 재감염을 방지하기 위하여 위생상의 주의를 요한다. 치료기간은 감염부위의 형태, 병원체의 유형 및 병변의 위치에 따라 다르다. 재발을 줄이기 위해 권장되는 치료기간은 다음과 같다. - 무좀 : 4주 - 체부백선 : 2 ∼ 3주 - 어루러기 : 1 ∼ 2주 치료 초기 며칠동안 뚜렷한 증상의 개선이 나타난다고 해서 치료를 중단하지 말고 치료기간동안 지속적으로 치료를 한다. 4주 동안 투여하여도 뚜렷한 증상의 개선이 나타나지 않을 경우에는 진단을 재고해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701194/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

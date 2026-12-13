@@ -12,17 +12,26 @@
  "edi_code": "640006550",
  "atc_code": "C02AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201302802",
- "history_fetched_at": "2026-09-06T21:45:01Z",
  "revisions": [
   {
    "revision_id": "201302802-31cb9dea",
    "content_sha256": "31cb9deaf93d3321dc593784ed50b4f0d74e8d47ab9f2fea9be681838cea4548",
    "ee_text": "6 ~ 17 세 소아 및 청소년의 주의력결핍과잉행동장애 (ADHD) 치료 진단은 DSM-IV 기준 또는 ICD-10 가이드라인에 따라 실시해야 한다.",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201302802/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:01Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201302802-67375a0f",
+   "content_sha256": "67375a0f67631d8e3016e64563fe3cde613b22cdd7b59fdda158110e1c883a57",
+   "text": "이 약은 서방성 정제이므로 분쇄하거나 분할 또는 씹지 않고 전체를 복용한다. 이 약은 음식과 함께 또는 음식 없이 복용할 수 있다. 이 약의 용량은 환자의 반응 및 치료 요구도에 따라 개별적으로 조정되어야 한다. 투여는 취침 시 0.1 mg으로 시작해야 하며, 1일 용량은 원하는 반응을 얻을 때까지 매주 0.1 mg/일씩 증가시켜 조정해야 한다. 이 약은 1일 2회 복용해야 하며, 오전 투여량과 취침 시 투여량이 각각 동일하거나, 취침 시 보다 높은 용량으로 투여해야 한다(표 1 참조). 표 1. 이 약 투여 지침 일일 총 투여량 오전 투여량 취침 시 투여량 0.1 mg/일 0.1 mg 0.2 mg/일 0.1 mg 0.1 mg 0.3 mg/일 0.1 mg 0.2 mg 0.4 mg/일 0.2 mg 0.2 mg 0.4 mg/일(0.2 mg씩 1일 2회) 초과 용량은 ADHD 임상시험에서 평가되지 않았으므로 권장되지 않는다. 이 약의 투여를 중지할 때에는 3 ~ 7 일마다 최대 0.1 mg씩 감소시켜 1일 총 투여량을 점진적으로 감량해야 한다. 이 약의 장기 사용(5주 초과)에 대한 유효성은 체계적으로 평가되지 않았다. 그러므로 장기 사용의 유용성에 대해 주기적으로 재평가해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201302802/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

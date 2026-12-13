@@ -12,22 +12,26 @@
  "edi_code": "670101023",
  "atc_code": "R05CB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199102030",
- "history_fetched_at": "2026-12-11T06:10:53Z",
  "revisions": [
   {
    "revision_id": "199102030-5e81edc3",
    "content_sha256": "5e81edc363e1d6a134b03b4018fa340e6cd5cb3874edcd5e0f95dd7bebb8b268",
    "ee_text": "점액분비장애로 인한 다음의 급·만성 호흡기질환 : 급·만성기관지염, 천식성기관지염",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199102030/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:16Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5e81edc363e1d6a134b03b4018fa340e6cd5cb3874edcd5e0f95dd7bebb8b268",
-  "19"
+ "usage_revisions": [
+  {
+   "revision_id": "199102030-448789f6",
+   "content_sha256": "448789f6477b32cceb93b579248fb38e5f3b112746613c1d6cf36d70d2e37b98",
+   "text": "성인 : 암브록솔염산염으로서 치료초기에 1회 30 mg 1일 3회 복용하고 계속 치료 시 1회 15 mg 1일 3회 복용한다. 소아 5세 이상 : 1회 15 mg 1일 2 ～ 3회 복용한다. 2 ～ 4세 : 1회 7.5 mg 1일 3회 복용한다. 이 약은 식사와 관계없이 복용할 수 있다. 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199102030/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:23Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707570-a156bb49",
+   "content_sha256": "a156bb49002963bfaa7d5ee1e1f9899ab5fb047174c24a90e98365bfd514a7f3",
+   "text": "남성 : 1일 1회 취침 1시간 전 50마이크로그램을 물 없이 설하 투여한다. 여성 : 1일 1회 취침 1시간 전 25마이크로그램을 물 없이 설하 투여한다. 65세 이상의 고령 환자에서는 데스모프레신의 증량이 권장되지 않는다. 만일 65세 미만의 환자에서 이 약이 충분한 반응을 보이지 않을 경우 다른 데스모프레신 경구제제를 사용하여 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707570/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:21Z",
+   "last_observed_at": "2026-12-13T05:26:21Z"
+  }
  ]
 }

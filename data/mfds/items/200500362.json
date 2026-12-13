@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D02AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500362",
- "history_fetched_at": "2026-09-08T08:38:52Z",
  "revisions": [
   {
    "revision_id": "200500362-197b1ec4",
    "content_sha256": "197b1ec479158ef8c3a3dd413a89a6525a47160ade6e8c5c52d0586503ad31ac",
    "ee_text": "피부질환의 수렴·소염, 창상보호",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500362/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:52Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500362-4f1f2cf4",
+   "content_sha256": "4f1f2cf41aa99c6a640b9dab5660738e6a42b68d806093816c006b2414bc1900",
+   "text": "1일 1 - 수회 환부에 직접 또는 거즈에 묻혀 바른다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500362/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AT",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201003486",
- "history_fetched_at": "2026-09-08T08:44:03Z",
  "revisions": [
   {
    "revision_id": "201003486-3c4d5f50",
    "content_sha256": "3c4d5f50645d0fbe67c4ff7b7928882494596123957478f4dd80e78bc04b24e0",
    "ee_text": "치아미백",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003486/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:03Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201003486-49b77e6b",
+   "content_sha256": "49b77e6b2bbb25d397dda3ffa636b7d65aef12f5afaf9282be2b896177074c66",
+   "text": "박리지(치아부착면에 붙은 필름)를 제거하고 치아에 부착한다. 1일 1회, 1회 1시간 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003486/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

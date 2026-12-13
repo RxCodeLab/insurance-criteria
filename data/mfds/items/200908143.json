@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200908143",
- "history_fetched_at": "2026-09-08T08:43:36Z",
  "revisions": [
   {
    "revision_id": "200908143-f8d88dc7",
    "content_sha256": "f8d88dc76df347bf30d5ee87f5c251bc92a1d629dae60f10a68dcc84de0d5215",
    "ee_text": "1. 건조한 눈의 윤활 및 여러 증상(자극감 등)의 완화 2. 일상생활에서 또는 콘택트렌즈 착용으로 인한 눈의 피로의 완화",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200908143/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:36Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200908143-22adc101",
+   "content_sha256": "22adc10196c253c01cf237dec69fbcc12bfe86cd4c588a99070e9d245c2b7516",
+   "text": "필요시 1방울 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200908143/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:26Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906259-61e55a3c",
+   "content_sha256": "61e55a3c5614ea014e90af819e89e62d2075ad1c0b1ba95ae5083da7428461b0",
+   "text": "성인 1일 1회 알티옥트산트로메타민염으로서 480밀리그램을 충분한 물과 함께 아침식사 약 30분 전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906259/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
+  }
  ]
 }

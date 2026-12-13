@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903110",
- "history_fetched_at": "2026-09-08T08:55:09Z",
  "revisions": [
   {
    "revision_id": "201903110-5b5989f1",
    "content_sha256": "5b5989f19b34caab2d68136f071dfb6a950b5aadf22a04a9bb9fb2c276648ba5",
    "ee_text": "습진, 열상(화상), 그 외의 질환에 따른 미란 및 궤양",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903110/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:09Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-05-14"
+   "last_observed_at": "2026-12-13T05:26:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903110-77ac9400",
+   "content_sha256": "77ac940018e4fcc7624074d3c1da20ec746e7a9df2231211adbfe086df88a1c1",
+   "text": "1일 수회 환부에 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903110/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:37Z",
+   "last_observed_at": "2026-12-13T05:26:37Z"
   }
  ]
 }

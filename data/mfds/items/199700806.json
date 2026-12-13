@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05CA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700806",
- "history_fetched_at": "2026-08-28T13:23:48Z",
  "revisions": [
   {
    "revision_id": "199700806-78dd308e",
    "content_sha256": "78dd308e0cabff9495a553cd7e6646318532bf70f886bda2821e2f6252f7b915",
    "ee_text": "기침, 가래, 천식",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700806/EE",
    "first_observed_at": "2026-08-28T13:23:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700806-67f12bc2",
+   "content_sha256": "67f12bc219e5ef72fd7d3388870b6b7898d2fe9006833e48b71474ff7f46256a",
+   "text": "다음의 1회 용량을 1일 4회 최대 6회까지 식후 및 취침 시에 복용한다. 복용간격은 4시간 이상으로 한다. 성인(15세 이상) 10㎖ 11세 이상 - 15세 미만 6.7㎖ 8세 이상 - 11세 미만 5.0㎖ 5세 이상 - 8세 미만 3.3㎖ 3세 이상 - 5세 미만 2.5㎖ 2세 이상 - 3세 미만 2.0㎖ 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700806/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "649606571",
  "atc_code": "S01ED05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600811",
- "history_fetched_at": "2026-09-08T09:04:55Z",
  "revisions": [
   {
    "revision_id": "202600811-69335b11",
    "content_sha256": "69335b11408ca680a86d0bc489ed7a21c107b0ad1a60483b2efd993fec6a3bfc",
    "ee_text": "녹내장 및 고안압증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600811/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:55Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-03-23"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600811-cf422222",
+   "content_sha256": "cf4222229d0cea44027b13c22241831ccbced45d627ae5e0d860821df9a87584",
+   "text": "보통 1%제제를 1회 1방울 1일 2회 점안한다. 또 충분한 효과가 나타나지 않는 경우에는 2% 용액을 1회 1방울 1일 2회 점안한다. 증상에 따라 적절히 증감한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600811/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

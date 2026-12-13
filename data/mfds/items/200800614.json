@@ -7,7 +7,7 @@
  "permit_date": "20080115",
  "cancel_date": "20240101",
  "status": "유효기간만료",
- "main_item_ingr": "[M040614]클로르족사존|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M040614]클로르족사존",
  "main_item_ingr_eng": "Acetaminophen/Chlorzoxazone",
  "edi_code": "",
  "atc_code": "M03BB53",
@@ -20,8 +20,19 @@
    "ee_text": "신경통, 근육통, 관절통, 요통, 염좌통(삔 통증), 견통(어깨결림), 근경련(근육경련), 근경직등 근육의 이상 긴장을 수반하는 제질환",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800614/EE",
    "first_observed_at": "2026-08-27T12:58:25Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
+   "last_observed_at": "2026-12-13T05:25:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200800614-a33eb801",
+   "content_sha256": "a33eb801b120e8102217cb486b4f999114f0d74c17880105127d40a67fc29381",
+   "text": "성인 : 1회 2정, 1일 4회까지 공복시를 피하여 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800614/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

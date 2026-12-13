@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AX20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004082",
- "history_fetched_at": "2026-08-27T13:41:58Z",
  "revisions": [
   {
    "revision_id": "201004082-92b3e8ed",
    "content_sha256": "92b3e8ed49df9ed9b4495aaefcfac82215a1f4ee5f3893fa54f07cd75c0847bb",
    "ee_text": "1. 다음 질환에 의한 말초순환장애 : 레이노병 및 레이노증후군, 간헐성 파행, 폐색성 혈전혈관염(버거병), 홍청색증, 맥관저의 경련 2. 뇌순환부전 : 어지러움, 이명, 치매성 증상, 성격변화, 기억력ㆍ집중력 저하, 시간과 공간에 대한 지남력 상실, 뇌졸중 후유증",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004082/EE",
    "first_observed_at": "2026-08-27T13:41:58Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004082-5298b3c4",
+   "content_sha256": "5298b3c4095ef5e3fb5971508d9650ef3e3afe9ff534133b243888c895cfb9fa",
+   "text": "성인 : 염산부플로메딜로서 1일 300~600mg을 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004082/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

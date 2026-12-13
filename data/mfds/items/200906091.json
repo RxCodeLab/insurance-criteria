@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "C05AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906091",
- "history_fetched_at": "2026-09-06T21:44:44Z",
  "revisions": [
   {
    "revision_id": "200906091-03b40f97",
    "content_sha256": "03b40f97858803582d54da8e276bc2e265f3d9876ce2aea70917f0b50654e160",
    "ee_text": "- 의사에 의해 진단된 항문열창의 치료 및 완화 - 치질수술 후의 상처치유 보조 및 통증 완화",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906091/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:44Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2022-02-04"
+   "last_observed_at": "2026-12-13T05:25:37Z"
   },
   {
    "revision_id": "200906091-7ac381f5",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-06T21:44:44Z",
    "last_observed_at": "2026-09-06T21:44:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906091-6c65b381",
+   "content_sha256": "6c65b3817cbf6bce4d34f4de8f973d459f75ffd550e43c354ec47ee35b43b296",
+   "text": "(성인) 의사의 지시에 따라 1일 3회 다음 방법에 따라 사용한다. 연고를 손가락에 1~1.5cm로 짜서 항문 내에 넣는다. 연고는 항문에서 최소한 1cm 깊이로 넣어야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906091/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

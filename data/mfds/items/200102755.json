@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200102755",
- "history_fetched_at": "2026-09-08T08:35:29Z",
  "revisions": [
   {
    "revision_id": "200102755-fd3fd0e8",
    "content_sha256": "fd3fd0e836fbcdffafcee925db73a31afcc39680b82c409ca559a41894f52b17",
    "ee_text": "알러지성 비염(재채기, 코막힘, 가려움증, 눈의 작열감), 알러지성 피부질환(만성 담마진)",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102755/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:29Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102755-e80adfe9",
+   "content_sha256": "e80adfe9eb17adfdbbf08bc482cf03b0e29cd5a2d3028bfa616e9bf8949461ab",
+   "text": "·- 성인 및 12세 이상 소아 : 1일 1회 1정 - 2~12세 이하 소아 체중 30kg 이상 : 1일 1회 1정 - 2~12세 이하 소아 체중 30kg 이하 : 1일 1회 1/2정",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102755/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

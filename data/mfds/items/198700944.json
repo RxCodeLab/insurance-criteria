@@ -12,22 +12,26 @@
  "edi_code": "642201371",
  "atc_code": "A06AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700944",
- "history_fetched_at": "2026-12-07T19:00:30Z",
  "revisions": [
   {
    "revision_id": "198700944-13cb00ac",
    "content_sha256": "13cb00ac32a5ce1051456e03cde829ff33874c96a61f46f85012e2904edb96aa",
    "ee_text": "1. 변비 2. 변비로 인한 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700944/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:24Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "1996-04-10"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "13cb00ac32a5ce1051456e03cde829ff33874c96a61f46f85012e2904edb96aa",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "198700944-a3db3533",
+   "content_sha256": "a3db3533a273e1656e6fabdb2d6dff80ef2db4be9f7198075fda6ad70a1106e6",
+   "text": "성인 및 15세 이상의 소아 : 1회 1 ∼ 2 포를 1일 1회 저녁 식후에 복용한다. 이 약은 씹지 말고 물 1 ∼ 2컵과 함께 복용한다. 이 약은 취침 직전이나 누워있는 동안 복용해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700944/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

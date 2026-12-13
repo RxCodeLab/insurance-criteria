@@ -7,21 +7,19 @@
  "permit_date": "20060228",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040702]포도당|[M040438]염화칼륨|[M040426]염화나트륨|[M040702]포도당|[M040438]염화칼륨|[M040426]염화나트륨|[M040702]포도당|[M040426]염화나트륨|[M040438]염화칼륨|[M040702]포도당|[M040426]염화나트륨|[M040438]염화칼륨",
+ "main_item_ingr": "[M040438]염화칼륨|[M040702]포도당|[M040426]염화나트륨|[M040438]염화칼륨|[M040426]염화나트륨|[M040702]포도당|[M040438]염화칼륨|[M040426]염화나트륨|[M040702]포도당|[M040438]염화칼륨|[M040426]염화나트륨|[M040702]포도당",
  "main_item_ingr_eng": "Glucose/Potassium Chloride/Sodium Chloride",
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600050",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200600050-7cd588d4",
    "content_sha256": "7cd588d43de97eeb1b4cd123d909e160f609743c75fc31c95e19e77aa4decb20",
    "ee_text": "소프트콘택트렌즈 또는 하드콘택트렌즈를 착용하고 있을 때의 불쾌감, 눈물 보충 (눈의 건조), 눈의 피로, 눈의 흐림 (눈곱이 많을 때)",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600050/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2018-03-19",
+   "last_observed_at": "2026-12-13T05:25:25Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:09Z",
    "last_observed_at": "2026-08-28T13:24:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600050-f81e6266",
+   "content_sha256": "f81e6266b343ff6aefbacaec80eb470ecbbea2e55f72af60ab6d534bb721263f",
+   "text": "1회 2~3적, 1일 5~6회 점안(눈에 넣음)한다. 점안 후 남은 액과 용기는 바로 버린다.(1회용에 한함)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600050/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601949",
- "history_fetched_at": "2026-09-08T08:30:18Z",
  "revisions": [
   {
    "revision_id": "199601949-c6c4d0c2",
    "content_sha256": "c6c4d0c2b6e3369cc61c3a824a2224607b069209500c109a921cca0e29551ec9",
    "ee_text": "치은염 ∙ 치조농루에 의한 여러 증상(잇몸의 발적 ∙ 부기 ∙ 출혈 ∙ 고름 등)의 완화",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601949/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:18Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199601949-18c0a0ba",
+   "content_sha256": "18c0a0ba1236d03fad7e359978528c9cb2a0e9fd81b7add80cbd1b7133857379",
+   "text": "성인 1회 1캅셀 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601949/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

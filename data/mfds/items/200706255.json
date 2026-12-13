@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "M02AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200706255",
- "history_fetched_at": "2026-08-28T13:24:13Z",
  "revisions": [
   {
    "revision_id": "200706255-0add3e0a",
    "content_sha256": "0add3e0a7cfd4f8bd404c5b687d6ea971a7624f390e5288a17075b28fbfde9e3",
    "ee_text": "다음의 일시적이고 가벼운 통증의 완화 : 관절염, 근육통, 요통, 활액낭염, 근육경련, 건염, 염좌, 타박상",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706255/EE",
    "first_observed_at": "2026-08-28T13:24:13Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2021-01-08",
+   "last_observed_at": "2026-12-13T05:25:31Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:13Z",
    "last_observed_at": "2026-08-28T13:24:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200706255-4b3cc15d",
+   "content_sha256": "4b3cc15d92a509dd2a2b8d993f1e6427775ce807bb428c5d39b26aaae6426b9c",
+   "text": "- 성인 혹은 12세 이상 : 파스 앞면의 피복체를 제거한 후 1일 1∼2회 1회 1매씩 환부에 붙이십시오. - 12세 이하:의사에게 상의 후 사용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706255/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

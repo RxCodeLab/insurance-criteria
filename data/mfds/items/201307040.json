@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201307040",
- "history_fetched_at": "2026-09-08T08:46:00Z",
  "revisions": [
   {
    "revision_id": "201307040-185b81d7",
    "content_sha256": "185b81d7b76deeb3109fbdcf5328e4367074caab398af95a40888cb765bad791",
    "ee_text": "원발 쓸개관 간경화증(Primary Biliary Cirrhosis : PBC)의 간기능 개선",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307040/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:00Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307040-ec2585dd",
+   "content_sha256": "ec2585dd4daf5679ab6627597dbc1e0b4302c59c81a0e18bf8796dba920a24d1",
+   "text": "성인 우르소데옥시콜산으로서 1회 300mg 1일 3회 식사와 함께 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307040/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

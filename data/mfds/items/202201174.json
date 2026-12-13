@@ -7,12 +7,17 @@
  "permit_date": "20220324",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040353]아세트아미노펜|[M040353]아세트아미노펜|[M222893]트라마돌염산염|[M222893]트라마돌염산염",
+ "main_item_ingr": "[M222893]트라마돌염산염|[M040353]아세트아미노펜|[M222893]트라마돌염산염|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/Tramadol Hydrochloride",
  "edi_code": "646902660",
  "atc_code": "N02AJ13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201174",
  "history_fetched_at": "2026-12-12T06:01:25Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fda9882e601454f402abc62314783531ed6529d6a0c79813b94ed1b68fd0c7ea",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201174/EE"
+ ],
  "revisions": [
   {
    "revision_id": "202201174-fda9882e",
@@ -20,11 +25,17 @@
    "ee_text": "중등도-중증의 만성 통증",
    "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T13:03:59Z",
-   "last_observed_at": "2026-12-12T06:01:25Z",
+   "last_observed_at": "2026-12-13T05:27:18Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201174/EE",
    "official_revision_date": "2022-03-24"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-12T06:12:19Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "e4ee5675f090e51ff007e2b4170f45be4515c5c603aa60d6d34e111c90b67246",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201174/UD"
  ],
  "usage_revisions": [
   {
@@ -38,16 +49,5 @@
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201174/UD",
    "official_revision_date": "20220324"
   }
- ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "fda9882e601454f402abc62314783531ed6529d6a0c79813b94ed1b68fd0c7ea",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201174/EE"
- ],
- "usage_history_fetched_at": "2026-12-12T06:12:19Z",
- "usage_history_fetched_at_verified": true,
- "usage_history_revision": [
-  "e4ee5675f090e51ff007e2b4170f45be4515c5c603aa60d6d34e111c90b67246",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201174/UD"
  ]
 }

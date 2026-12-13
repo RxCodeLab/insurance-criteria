@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V01AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201206202",
- "history_fetched_at": "2026-09-08T08:45:24Z",
  "revisions": [
   {
    "revision_id": "201206202-8d497677",
    "content_sha256": "8d4976774ee3f9d50265ecd19c75d8e90f327234d3e0d6c807e1f5ebb5f9f134",
    "ee_text": "알레르기성 접촉성피부질환의 알레르겐의 확인",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206202/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:24Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201206202-df0c0bae",
+   "content_sha256": "df0c0baef7eb783e3da73304a5a77713769c406c6544985c843d59ac88a3b686",
+   "text": "반드시 의사 이외의 사용은 금함. 팻치테스트용 프라스터(알루미늄쳄버-FINN CHAMBER 또는 IQ쳄버)를 취하여 본품을 쳄버에 넣기 전에 쳄버가 위로 향하게 한다. 본품이 연고일 때는 연고 적량(쳄버의 종류에 따라 15-30 마이크로리터)을 취하여 쳄버에 넣는다. 이 양은 대략 쳄버의 반을 채울 수 있는 양에 해당한다. 본품이 액체일 때는 쳄버용 필터페이퍼 디스크를 적실 수 있는 량의 본품을 취하던가 또는 본품 15-25 마이크로리터를 피펫으로 취하여 쳄버용 필터페이퍼 디스크에 적하하고 이 필터페이퍼 디스크를 쳄버에 넣는다. 본품을 넣은 쳄버용 프라스터를 환자의 건강한 등(척추를 피한 견갑간부)이나 팔의 위쪽(상지굴측)에 48시간 동안 피부에 첩포 한 후 플라스터를 피부에서 떼어 내고서부터 20분 후에 나타나는 피부반응을 기록한다. 또한 24시간 후에 나타나는 피부반응을 기록한다. 어떤 의사들은 4일, 5일 또는 7일후에 나타나는 피부반응을 기록하기도 한다. 시험결과의 판정은 다음과 같다. - 반응 없음 · 의심스러운 반응 + 약한 반응, 경미한 홍반 ++ 강한 반응, 홍반, 구진, 부종 +++ 아주 강한 반응, 홍반, 구진, 수포, 부종 IR(Irritant Reaction) 자격반응",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206202/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

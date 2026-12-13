@@ -12,17 +12,26 @@
  "edi_code": "644913990",
  "atc_code": "G04CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502717",
- "history_fetched_at": "2026-09-08T08:48:59Z",
  "revisions": [
   {
    "revision_id": "201502717-515cdeac",
    "content_sha256": "515cdeacd0ccbec89d227e83a129af66baaff97e4c2acfae4a467955ac27d9d9",
    "ee_text": "전립선 비대증에 수반하는 배뇨장애",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502717/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:59Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502717-3c592fa1",
+   "content_sha256": "3c592fa141a40a4031cb4e342e9b91e22a63a9f69c4c5144b67b20f2501f3d8e",
+   "text": "○ 이 약은 개별 포장에서 꺼낸 직후에 바로 그 자체로 혀에 놓고 완전히 녹인 후 물없이 복용한다. ○ 성인에게 1회 4mg을 1일 2회 아침 저녁 식후 또는 1회 8mg을 1일 1회 식사와 함께 경구투여한다. 단, 신기능 장애 환자에서 실로도신의 혈장 중 농도가 상승하는 것이 보고되었고, 간기능 장애 환자도 혈장 중 농도가 상승할 가능성이 있기 때문에, 환자 상태를 관찰하면서 저용량 (1회 2mg, 1일 2회)부터 투여를 개시하는 등 증상에 따라 적당히 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502717/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:01Z",
+   "last_observed_at": "2026-12-13T05:26:01Z"
   }
  ]
 }

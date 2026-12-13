@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197600483",
- "history_fetched_at": "2026-12-06T14:46:57Z",
  "revisions": [
   {
    "revision_id": "197600483-298fa504",
    "content_sha256": "298fa50427e13dedd3be18122fbaabf353dd0a4e0795e23198e82d015aa2bbf9",
    "ee_text": "급만성 변비, 수술전후, 장내분변제거, X-선 촬영시 장내분변 제거",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600483/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:25Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "298fa50427e13dedd3be18122fbaabf353dd0a4e0795e23198e82d015aa2bbf9",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "197600483-e7af6ff5",
+   "content_sha256": "e7af6ff56d5008972a599cad1d4211b0c423dc8ef54a19e93aa7d610d3fa2d6f",
+   "text": "성인 : 비사코딜로서 1일 1회 10 mg을 취침시에 복용한다. 증상에 따라 1회량을 15 mg까지 증량(양을 늘림)할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197600483/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

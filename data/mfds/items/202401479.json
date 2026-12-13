@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401479",
- "history_fetched_at": "2026-08-27T12:35:13Z",
  "revisions": [
   {
    "revision_id": "202401479-6fd9b14e",
    "content_sha256": "6fd9b14ee727a0985caca7c0488c1a773a97b94635a6b43506389075ef777a3c",
    "ee_text": "발기부전의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401479/EE",
    "first_observed_at": "2026-08-27T12:35:13Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-06-19",
+   "last_observed_at": "2026-12-13T05:27:35Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401479-08eb4d7d",
+   "content_sha256": "08eb4d7dee59d7e8129cef7026e6cd2e36413a24b0586a9eaef02e91733e78db",
+   "text": "실데나필로서, 1일 1회 성행위 약 1시간 전에 권장용량 25 ∼ 50 mg을 경구투여하며, 경우에 따라서는 성행 위 4시간 전에서 30분 전에 투여하여도 된다. 유효성과 내약성에 따라 용량을 증감할 수 있다. 이 약은 개별 포장에서 꺼낸 직후에 바로 혀 위에 놓고, 녹여서 물과 함께 복용하거나 물 없이 복용할 수 있다. 다음의 환자는 실데나필의 혈장농도를 상승시킬 수 있으므로 초회용량을 25 mg으로 조절 하여야 한다. - 65세 이상(AUC 40 % 증가) - 간부전(간경화 : 80 %) - 중증의 신부전(크레아티닌청소율이 30 mL/min 이하 : 100 %) - CYP3A4 억제제(케토코나졸, 이트라코나졸, 에리트로마이신(182 %) 등, 사퀴나비르(210 %))와 병용하는 경우 혈중농도가 높아지면 효과 및 이상반응 발현율을 증가시킬 수 있다. - 리토나비르를 병용투여하는 환자의 경우 48시간동안 최대단일투여용량으로 25 mg을 초과하지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401479/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

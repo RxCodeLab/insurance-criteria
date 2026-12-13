@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199806330-e10e58eb",
+   "content_sha256": "e10e58eb7ea4b3c79f2e638525093a197d9a8c9310147e26e514dc818179d221",
+   "text": "각막 상피조직이 완전히 재생될 때까지 1회 1방울 1일 5회 감염 안구의 결막내부에 점안한다. 치료 후에도 7일간 1회 1방울 1일 3회 점안한다. 총 투여기간은 21일을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806330/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301096",
- "history_fetched_at": "2026-08-28T13:25:33Z",
  "revisions": [
   {
    "revision_id": "202301096-20a4afa0",
    "content_sha256": "20a4afa089de92acdc7641ddf42bda6702c5502811c35d9e1206220032665f31",
    "ee_text": "다음의 경우의 자양강장 : 병중병후, 허약체질, 육체피로, 권태, 갱년기 장애",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301096/EE",
    "first_observed_at": "2026-08-28T13:25:33Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-03-31",
+   "last_observed_at": "2026-12-13T05:27:28Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301096-fd9ca6f8",
+   "content_sha256": "fd9ca6f8fdc84fabc23dc49277b7fc99f0e8063b4901dd958c7c449f2d8047a3",
+   "text": "보통 성인 1회 23 g 1회 7~14세 15.3 g(성인 용량의 2/3), 4~6세 11.5 g(성인 용량의 1/2), 2~3세 7.7 g(성인 용량의 1/3), 1세 이하 5.8 g(성인 용량의 1/4)을 1일 2회 아침, 저녁 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301096/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:28Z",
+   "last_observed_at": "2026-12-13T05:27:28Z"
   }
  ]
 }

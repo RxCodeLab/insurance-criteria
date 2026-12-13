@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:43:02Z",
    "last_observed_at": "2026-09-08T08:43:02Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200900740-6d8ee8f9",
+   "content_sha256": "6d8ee8f98101bcabc22d78288ff9bb55479e005e6319b731f95ad610cc7ec007",
+   "text": "성인 : 암브록솔염산염으로서 1회 30 mg 1일 3회 복용한다. 계속 치료시 1회 30 mg 1일 2회 복용한다. 이 약은 식사와 관계없이 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900740/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
  ]
 }

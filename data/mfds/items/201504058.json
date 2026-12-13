@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504058",
- "history_fetched_at": "2026-08-28T13:24:44Z",
  "revisions": [
   {
    "revision_id": "201504058-061d79c7",
    "content_sha256": "061d79c76041cbd16756765c078566f491dac3a7bfffefa93e3f3da6dc5ea895",
    "ee_text": "경미한 근육통증의 일시적 완화",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504058/EE",
    "first_observed_at": "2026-08-28T13:24:44Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:03Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504058-ed527a4c",
+   "content_sha256": "ed527a4c274680b9677244a4d82f6c4802b62fe27bc0559fd1a51dcc4727b031",
+   "text": "1일 3~4회 환부에 적당량을 바른다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504058/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "657201040",
  "atc_code": "N07BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501241",
- "history_fetched_at": "2026-09-08T08:39:06Z",
  "revisions": [
   {
    "revision_id": "200501241-de4f0362",
    "content_sha256": "de4f0362fdf532211fb844afbb933367b67048b26e65bdf0afb98e8bd6bf9ba7",
    "ee_text": "심리적 상담과 병행하여 알코올 의존성 환자의 해독후 금주유지요법",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501241/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501241-9fa03268",
+   "content_sha256": "9fa0326837e73afee6c4b2d492333832b28583a6e6109d800942b55b6b124176",
+   "text": "○ 성인 : 1. 60 kg 이상 : 아캄프로세이트칼슘으로서 1회 666 mg을 1일 3회 씹지 않고 경구 투여한다. 2. 60 kg 미만 : 이 약으로서 아침 666 mg, 점심·저녁 각 333 mg을 씹지 않고 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501241/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

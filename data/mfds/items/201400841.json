@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400841",
- "history_fetched_at": "2026-08-28T13:24:35Z",
  "revisions": [
   {
    "revision_id": "201400841-3ba523b3",
    "content_sha256": "3ba523b3cb5b3be91a0973ddd654e556cf2c3a12293214adae3b52fd64d88a43",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400841/EE",
    "first_observed_at": "2026-08-28T13:24:35Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:52Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400841-91856cfe",
+   "content_sha256": "91856cfea33d6a86da33f1e8da90fd40e0cb41667b0c5a3171ce424ce91272d5",
+   "text": "만 15세 이상 : 1회 2정, 1일 3회 만 11세 이상 ~ 만 15세 미만 : 1회 11/3정, 1일 3회 만 8세 이상 ~ 만 11세 미만 : 1회 1정, 1일 3회 만 5세 이상 ~ 만 8세 미만 : 1회 2/3정, 1일 3회 만 3세 이상 ~ 만 5세 미만 : 1회 1/3정, 1일 3회 식후 또는 식간(식사때와 식사때 사이)에 입안에서 녹이거나 씹어서 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400841/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
   }
  ]
 }

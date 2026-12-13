@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A08AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810981",
- "history_fetched_at": "2026-09-08T08:42:55Z",
  "revisions": [
   {
    "revision_id": "200810981-36ddce6f",
    "content_sha256": "36ddce6f44676d8e6bbbd130aa37bd78af0c9911e49a04b89d87111a8ea46365",
    "ee_text": "배에 피하지방이 많고 변비기가 있는 환자의 다음 증상 : 고혈압의 동반증상(두근거림, 어깨결림, 홍조), 비만, 부기, 변비",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810981/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:55Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2009-04-30"
+   "last_observed_at": "2026-12-13T05:25:36Z"
   },
   {
    "revision_id": "200810981-3266cd34",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:42:55Z",
    "last_observed_at": "2026-09-08T08:42:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810981-93f20953",
+   "content_sha256": "93f20953b195187381cca5f62855ced57bf36c8d332dbe53eb9d3e9f5a51ed9a",
+   "text": "보통 성인 1회 4정을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810981/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

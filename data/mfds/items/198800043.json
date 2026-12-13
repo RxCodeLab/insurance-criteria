@@ -12,22 +12,26 @@
  "edi_code": "648500501,648500502,648500503",
  "atc_code": "M02AA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800043",
- "history_fetched_at": "2026-12-07T20:10:22Z",
  "revisions": [
   {
    "revision_id": "198800043-6c686391",
    "content_sha256": "6c686391a85bbcb15596082a9e92001962f46aa34bf2391cd7438d2aa23f3b60",
    "ee_text": "(겔제)(연고제)(크림제) 다음 질환 및 증상의 진통ㆍ소염 : 퇴행성관절염(골관절염), 어깨관절주위염, 건ㆍ건초염, 건주위염, 상완골상과염(테니스 엘보우 등), 근육통(근염, 근막염 등), 외상후의 종창ㆍ동통 (패취제) 퇴행성관절염(골관절염), 건초염, 근육통, 골관절통, 외상후 동통 및 골절치유후의 동통",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800043/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:28Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "6c686391a85bbcb15596082a9e92001962f46aa34bf2391cd7438d2aa23f3b60",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198800043-7981ca41",
+   "content_sha256": "7981ca417e18d89c1d95ec80b52b4ef85586a1d8cddbd6450d8c1639dad709f2",
+   "text": "(겔제)(연고제)(크림제) 성인 1회 1g(약 3cm), 1일 3-4회 환부에 바르고 잘 스며들도록 가볍게 문지른다. (패취제) 환부에 2일마다 1매씩 부착한다. 단 목욕이나 샤워 후 또는 땀이 날 경우에는 1일 1매씩 부착할 수 있다. 환부를 깨끗이 하고 건조시킨다. 약면의 박리지를 떼어낸 후 피부에 견고하게 부착시키고 손바닥으로 잘 눌러준다. 특히 패취 가장자리 부분이 잘 붙었는지 확인한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800043/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

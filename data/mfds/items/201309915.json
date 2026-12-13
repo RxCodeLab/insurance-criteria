@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201309915",
- "history_fetched_at": "2026-09-08T08:46:27Z",
  "revisions": [
   {
    "revision_id": "201309915-48577ff5",
    "content_sha256": "48577ff528404dcf06feb9eb9a469c49f562aaec304dbacb8cc5fb5c2cb9e8cb",
    "ee_text": "일본뇌염의 예방",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309915/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:27Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:50Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201309915-eaee042c",
+   "content_sha256": "eaee042c20e452ee03e8ec26881a3d7f6f2150dd37b55e2b0aa3f4b0689ac610",
+   "text": "접종 방법 - 기초접종: 0.5 mL씩 1~4주 간격으로 2회, 그리고 1년 후 0.5 mL을 1회 피하주사한다. 다만, 3세 미만인 자는 0.25 mL씩 같은 방법으로 주사한다. - 추가접종: 기초접종 후, 만 6세, 만 12세에 0.5 mL을 1회 피하주사한다. 첨부용제로 용해 방법 포장단위 (동결건조 함량/바이알) 첨부용제 용해량 접종량 0.7 mL 첨부용제 0.7 mL로 용해 0.5 mL 또는 0.25 mL 접종 0.4 mL 첨부용제 0.4 mL로 용해 0.25 mL 접종",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309915/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:50Z",
+   "last_observed_at": "2026-12-13T05:25:50Z"
   }
  ]
 }

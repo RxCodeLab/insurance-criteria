@@ -12,17 +12,26 @@
  "edi_code": "681400041",
  "atc_code": "L02AE04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200410350",
- "history_fetched_at": "2026-09-08T08:38:41Z",
  "revisions": [
   {
    "revision_id": "200410350-cc6bed91",
    "content_sha256": "cc6bed91e42724d82f4d88ce48ea15702b21b52e4b10043eda88e6eeff2a7bb4",
    "ee_text": "1. 호르몬의존성 국소진행성 또는 전이성 전립선암 2. 생식기 및 외부 생식기의 자궁내막증(1～4단계) 3. 중추성 성 조숙증",
-   "ee_doc_id": "28",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410350/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:41Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200410350-7179d6ca",
+   "content_sha256": "7179d6ca2bd437f3f29c61f2bf4d0dab82b3e235408249653147f14c827c6e9d",
+   "text": "1. 호르몬의존성 국소진행성 또는 전이성 전립선암 트립토렐린으로서 11.25 mg을 3개월마다 1회 근육주사한다. 2. 자궁내막증 트립토렐린으로서 11.25 mg을 3개월마다 1회 근육주사한다. 생리주기 5일째에 시작해야 한다. 치료기간은 자궁내막증의 정도와 치료기간 중 관찰되는 기능적 및 해부학적 임상증상의 변화에 따라 달라질 수 있다. 원칙적으로 자궁내막증은 최소 3개월 이상 최대 6개월 동안 치료되어야 한다. 이 약 또는 다른 GnRH 유사약물 치료의 2차 치료과정으로 투여하는 것은 바람직하지 않다. 3. 중추성 성 조숙증 트립토렐린에 의한 소아 치료는 중추성 성 조숙증 치료 경험이 있는 소아 내분비 전문가, 소아과 의사 또는 내분비 전문가의 전반적인 감독하에 이루어져야 한다. 체중이 20 kg 을 초과한 소아: 이 약을 매 3 개월마다 1 회 근육주사한다. 여아 8세 이전, 남아 10세 이전에 투약을 시작하는 것을 권고하며 신체적인 사춘기 연령 시기에서는 치료를 중단해야 하고, 골성숙이 12 세 이상인 여아의 경우, 치료를 지속하지 않는 것이 권장된다. 골나이를 근거로 중단할 최적의 시간과 관련하여 남아의 경우, 사용 가능한 자료가 제한적이나, 골성숙이 13-14 세인 남아의 경우, 치료를 중단하는 것이 권장된다. 이 약은 혈관 내로 주입되어서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410350/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

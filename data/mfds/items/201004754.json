@@ -12,17 +12,26 @@
  "edi_code": "680900220",
  "atc_code": "B01AC22",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004754",
- "history_fetched_at": "2026-09-08T08:44:10Z",
  "revisions": [
   {
    "revision_id": "201004754-cbf3ded0",
    "content_sha256": "cbf3ded0d9b4a3364ce50abb6f23878705d407da722d8a7fea3ebaba9072d385",
    "ee_text": "관상동맥중재술(percutaneous coronary intervention PCI)을 실시하였거나 실시할 다음의 급성관상동맥증후군 환자에서 스텐트 혈전증을 포함한 혈전성 심혈관 사건(심혈관 질환으로 인한 사망, 치명적이지 않은 심근경색 또는 치명적이지 않은 뇌졸중)의 발생율 감소 - 불안정형 협심증(UA) 또는 비-ST 분절 상승 심근경색(NSTEMI) 환자 - 일차적 또는 지연 관상동맥중재술(primary or delayed PCI)을 받는 ST 분절 상승 심근경색(STEMI) 환자",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004754/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:10Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004754-efe7ea1c",
+   "content_sha256": "efe7ea1c596c2d2488c29d67cdc0a661b3357ef1c860de92dc9b1486845fb49c",
+   "text": "∘성인 이 약은 체중이 60 킬로그램 이상이고 연령이 75세 미만(체중 ≥ 60 kg, 연령 < 75세)인 성인에 한하여, 부하용량으로 프라수그렐로서 60밀리그램을 단회 경구투여한 후, 유지용량으로 1일 1회 10밀리그램을 투여한다. 다만, 출혈경향성이 높은 환자인 경우 유지용량으로 1일 1회 5밀리그램을 투여한다.(사용상의 주의사항 중 1. 경고 및 3.다음 환자에는 신중히 투여할 것. 중 출혈 위험 요인 참조) 불안정형 협심증/비-ST 분절 상승 심근경색 환자는 입원 후 48시간 이내에 관상동맥조영술이 시행되는 경우, 반드시 관상동맥중재술(PCI)을 실시하는 시점에 부하용량을 투여해야 한다. 식사와 관계없이 이 약을 투여하며, 아스피린(1일 75~325 밀리그램)과 병용투여 하여야 한다. ∘신장애 환자 신장애 환자에 대한 용량 조절은 필요하지 않으나, 이 약의 사용 경험이 제한적이므로 신중하게 투여하여야 한다. ∘간장애 환자 경증 내지 중등증의 간장애(Child Pugh Class A 및 B) 환자에 대한 용량 조절은 필요하지 않으나, 이 약의 사용 경험이 제한적이므로 신중하게 투여하여야 한다. ∘소아 및 청소년 18세 이하의 소아 및 청소년 환자에 대한 안전성·유효성이 확립되어 있지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004754/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

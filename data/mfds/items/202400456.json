@@ -12,17 +12,26 @@
  "edi_code": "653405591",
  "atc_code": "M09AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400456",
- "history_fetched_at": "2026-09-08T09:02:47Z",
  "revisions": [
   {
    "revision_id": "202400456-4926996d",
    "content_sha256": "4926996dd8ea7a5a460c17f631543c830d72cc3822b255f65cabccccc9ac2400",
    "ee_text": "슬관절의 골관절염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400456/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:47Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-03-05"
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400456-528b79e9",
+   "content_sha256": "528b79e94ffdee55c3854a220c4b26b9e6751444977386c60aa0483893373926",
+   "text": "성인: 1회, 1관을 슬관절강 내에 투여하나, 증상에 따라 투여 간격(6개월 이상)을 고려하여 적절히 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400456/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

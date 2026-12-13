@@ -7,22 +7,31 @@
  "permit_date": "20151028",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040131]리도카인|[M223240]토코페롤아세테이트|[M243499]레티놀팔미테이트유|[M051015]알란토인|[M203915]클로르헥시딘염산염|[M222724]페닐레프린염산염",
+ "main_item_ingr": "[M040131]리도카인|[M222724]페닐레프린염산염|[M203915]클로르헥시딘염산염|[M051015]알란토인|[M243499]레티놀팔미테이트유|[M223240]토코페롤아세테이트",
  "main_item_ingr_eng": "Allantoin/Chlorhexidine Hydrochloride/Lidocaine/Phenylephrine Hydrochloride/Retinol Palmitate Oil/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "C05AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507422",
- "history_fetched_at": "2026-08-28T13:24:46Z",
  "revisions": [
   {
    "revision_id": "201507422-62af61c2",
    "content_sha256": "62af61c25ba82b92b02f98eb7f32950a078b8bb5c98ed2f372d04fe94abb567d",
    "ee_text": "치열ㆍ치핵의 아픔ㆍ가려움ㆍ부종(부기)ㆍ출혈의 일시적 완화 및 소독",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507422/EE",
    "first_observed_at": "2026-08-28T13:24:46Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:05Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507422-fe9c8e3b",
+   "content_sha256": "fe9c8e3beee54bd9547ba219cfbd8045e8e962f206f59630731a38128e40b1fc",
+   "text": "만 15세 이상 : 1일 3회의 범위 내에서 환부에 직접 바르거나, 직장내에 주입해서 사용한다. 주입해서 사용할 경우, 주입기를 튜브에 끼우고 직장내에 삽입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507422/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
   }
  ]
 }

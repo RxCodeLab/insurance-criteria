@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108686",
- "history_fetched_at": "2026-09-08T08:35:46Z",
  "revisions": [
   {
    "revision_id": "200108686-2ee64b9a",
    "content_sha256": "2ee64b9a5331e1eb1a33de8b70e6657b35482945682b6774eda9bb071016edf1",
    "ee_text": "부비동염, 알레르기 비염, 코감기(급성 비염)으로 인한 코막힘 증상의 완화",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108686/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:46Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200108686-85777825",
+   "content_sha256": "85777825b060cef84c53d70cef2f025f1694beeaeac2c505bcab766616c7bd01",
+   "text": "성인 및 10세 이상의 소아: 각 비강에 12시간마다 1회 2 ∼ 3 방울을 1 ∼ 2회 분무한다. 6세이상 ∼ 10세미만의 소아 : 각 비강에 12시간마다 2 ∼ 3 방울을 1회 분무한다. 일주일 이상의 사용은 권장하지 않는다. 이 약을 다시 사용하기 전에는 몇 일간 휴약기를 둔다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108686/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

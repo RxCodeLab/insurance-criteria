@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07CA11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402394",
- "history_fetched_at": "2026-09-08T08:47:04Z",
  "revisions": [
   {
    "revision_id": "201402394-a152d940",
    "content_sha256": "a152d94047b166adc5621e16cd74d1664cd5e063353149e03bdb97132e131a6b",
    "ee_text": "디프테리아, 파상풍, 백일해, B형 간염 및 헤모필루스 인플루엔자 비형 감염의 예방",
-   "ee_doc_id": "26",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402394/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:04Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402394-870a34e9",
+   "content_sha256": "870a34e976682add5b2741fb67d38337ee3c904abf669844da992aaff5b71158",
+   "text": "1회 0.5ml 씩 생후 6, 10, 14주에 3회 근육주사이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402394/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

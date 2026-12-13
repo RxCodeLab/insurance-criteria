@@ -7,7 +7,7 @@
  "permit_date": "20250423",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222995]리보플라빈부티레이트|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M222995]리보플라빈부티레이트",
  "main_item_ingr_eng": "Acetaminophen/Riboflavin Butyrate",
  "edi_code": "",
  "atc_code": "N02BE51",
@@ -20,8 +20,19 @@
    "ee_text": "1) 두통, 치통, 발치(이를 뽑음)후 동통(통증), 인후(목구멍)통, 귀의 통증, 관절통, 신경통, 요(허리)통, 근육통, 견통(어깨결림), 타박통, 골절통, 염좌통(삠통증), 월경통(생리통), 외상(상처)통의 진통 2) 오한(춥고 떨리는 증상), 발열시의 해열",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500975/EE",
    "first_observed_at": "2026-08-27T13:05:37Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
+   "last_observed_at": "2026-12-13T05:27:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500975-96bd1e79",
+   "content_sha256": "96bd1e798ec3942dd31e8ea18f1dbe72f5ead011489019d6c77627625ab06b87",
+   "text": "만 15세 이상 및 성인 : 1일 3회, 1회 1캡슐 복용 간격은 4시간 이상으로 한다. 공복(빈 속)시를 피하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500975/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

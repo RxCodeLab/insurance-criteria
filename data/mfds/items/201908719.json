@@ -12,17 +12,26 @@
  "edi_code": "642803270",
  "atc_code": "N04BD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908719",
- "history_fetched_at": "2026-09-08T08:57:23Z",
  "revisions": [
   {
    "revision_id": "201908719-0309fe80",
    "content_sha256": "0309fe80100324d809bf3eb73bf71001686acedd00c30c7ad2b8364f3e6b0f3f",
    "ee_text": "특발성 파킨슨병의 치료 : 1) 초기 단독요법 또는 도파민 효능제의 보조요법 2) 운동 동요 증상(end of dose fluctuations)이 있는 환자에서 레보도파의 보조요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908719/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:23Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-31"
+   "last_observed_at": "2026-12-13T05:26:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908719-5dd6bb3f",
+   "content_sha256": "5dd6bb3fb093b5da9d6b0a42ed74922bdde9945b0bab1e5fba2c679b004d963f",
+   "text": "이 약은 성인에게 단독요법 또는 보조요법으로 1일 1회 경구 투여한다. 1) 단독요법 또는 도파민 효능제의 보조요법: 1일 1회 1mg을 경구 투여한다. 2) 레보도파의 보조요법 : 레보도파를 복용 중인 환자에게서 권장되는 초기 용량은 1일 1회 0.5mg이다. 내약성이 양호하며 충분한 임상적 반응을 보이지 않을 경우 1일 1회 1mg으로 증량할 수 있다. 이 약은 식사와 관계없이 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908719/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

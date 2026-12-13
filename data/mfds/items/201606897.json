@@ -5,24 +5,33 @@
  "item_name": "이부쎈에프정(이부프로펜아르기닌)",
  "entp_name": "(주)마더스제약",
  "permit_date": "20161202",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261202",
+ "status": "유효기간만료",
  "main_item_ingr": "[M209277]이부프로펜아르기닌",
  "main_item_ingr_eng": "Ibuprofen Arginine",
  "edi_code": "",
  "atc_code": "M01AE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201606897",
- "history_fetched_at": "2026-09-08T08:51:21Z",
  "revisions": [
   {
    "revision_id": "201606897-10eae66c",
    "content_sha256": "10eae66c22faca538a47789e72795b1cf23d3c7b249ebc0f6941e7ed5ea03ee5",
    "ee_text": "류마티스 관절염, 골관절염, 배통, 두통, 월경통, 외상후 소염ㆍ진통, 유행성 감기로 인한 발열 및 통증",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606897/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:21Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606897-019952e1",
+   "content_sha256": "019952e17e9664f4bce0533e13e308b7ebb056c7b4920c376e184b02906c8a09",
+   "text": "성인 및 12세 이상의 소아 : 1회 1～2정을 4～6시간마다 물과 함께 복용한다. 1일 최대 6정(이부프로펜으로서 1,200mg)까지 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606897/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

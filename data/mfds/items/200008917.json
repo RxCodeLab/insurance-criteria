@@ -12,17 +12,26 @@
  "edi_code": "656900020",
  "atc_code": "V09GX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008917",
- "history_fetched_at": "2026-09-08T08:34:34Z",
  "revisions": [
   {
    "revision_id": "200008917-6b2156f1",
    "content_sha256": "6b2156f153dccf777b20b79e0fd7d70b685e48d28cfdec8d1a0139c858e7bae1",
    "ee_text": "1. 심근 신티그래피에 의한 심장질환의 진단 2. 종양 신티그래피에 의한 뇌종양, 갑상선종양, 폐종양, 골ㆍ연조직종양 및 종격종양의 진단 3. 부갑상선 신티그래피에 의한 부갑상선 질환의 진단",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008917/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:34Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008917-f774d41b",
+   "content_sha256": "f774d41bccb3e19b353d456a3e1b2c06015c2a3d37ba40e555a8416b5c327421",
+   "text": "탈륨( 201Tl)으로서 다음의 용량을 투여하고, 5-10분 후부터 신틸레이 션 카메라로 촬영하여 신티그램을 얻는다. 1. 심근 신티그래피 : 74 MBq(2 mCi)을 주정맥(elbow vein)에 주사한다. 정면상(正面像), 좌전사위상(左前斜位像), 좌측면상(左側面像)을 포함한 여러 방향에서의 신티그램을 얻는다. 2. 종양 신티그래피 1) 뇌종양 : 55.5～111 MBq(1.5～3.0 mCi) 2) 갑상선종양, 폐종양, 골ㆍ연조직종양 및 종격종양 : 55.5～74 MBq(1.5～2.0 mCi)을 정맥주사한다. 필요에 따라, 투여 후 약 3시간에 촬영을 한다. 3. 부갑상선 신티그래피 : 74 MBq(2.0 mCi)을 정맥주사한다. 필요에 따라, 갑상선 신티그래피에 의한 공제(subtraction)를 한다. 연령, 체중에 따라 적절히 증감한다. <별 표> 염화탈륨(201Tl)의 반감기: 73.1시간 ○ 별 표 염화탈륨(201Tl)의 반감기: 73.1시간 시간 (Hours) 잔존분률 시간 (Hours) 잔존분률 0 1.00 66 0.54 6 0.95 72 0.51 12 0.89 78 0.48 18 0.84 84 0.45 24 0.80 90 0.43 30 0.75 96 0.40 36 0.71 108 0.36 42 0.67 120 0.32 48 0.63 132 0.29 54 0.60 144 0.26 60 0.57",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008917/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902617",
- "history_fetched_at": "2026-09-08T08:54:58Z",
  "revisions": [
   {
    "revision_id": "201902617-1d914b41",
    "content_sha256": "1d914b4143613a0c9c4ae07070e163524f6fb085b4b522ee9b9d72fcc1fae60e",
    "ee_text": "설사, 체함, 묽은 변, 토사",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902617/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:58Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-04-25"
+   "last_observed_at": "2026-12-13T05:26:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902617-f10581b5",
+   "content_sha256": "f10581b5383e9c1cdbeb3f5fed5602ff69cd9961aedcf510af5177f705136fa3",
+   "text": "다음 1회 용량을 1일 1-3회의 범위에서 복용하며 1일 2회이상 복용하는 경우는 안전성을 고려하여 복용간격을 4시간 이상으로 한다. - 만 15세 이상: 1회 10환 (1포) - 만 11세 이상 ~ 만 15세 미만: 1회 7환 - 만 8세 이상 ~ 만 11세 미만: 1회 5환",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902617/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:35Z",
+   "last_observed_at": "2026-12-13T05:26:35Z"
   }
  ]
 }

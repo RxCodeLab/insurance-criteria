@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "B03XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005812",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200005812-b2e37eb4",
    "content_sha256": "b2e37eb4ee9e771d901972f7ec637b8aab29719e47c719d5d656f8cae06b128b",
    "ee_text": "피부가 건조하고 안색이 좋지 않은 체질로 위장장애가 없는 사람의 다음 증상 : 산후 또는 유산 후의 피로회복, 월경불순, 냉증, 동창(언 상처), 기미",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005812/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2021-07-22",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-08-28T13:23:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005812-c6eaea8a",
+   "content_sha256": "c6eaea8a313577981f79e82442bdbeea00cad3f3975c7a4e78161f1196c0659c",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식간 또는 식전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005812/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

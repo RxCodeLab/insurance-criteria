@@ -17,12 +17,21 @@
    "revision_id": "202603621-342298dc",
    "content_sha256": "342298dca7afedc557fb4b9453c8ed0ad75380ea1b2ce6ba23f1845c45be3e16",
    "ee_text": "성인 안구건조증 환자의 각결막 상피 장애의 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603621/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-28T21:17:47Z",
-   "last_observed_at": "2026-11-28T21:17:47Z",
-   "official_revision_date": "2026-11-27"
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ],
- "history_fetched_at": "2026-11-28T21:17:47Z"
+ "usage_revisions": [
+  {
+   "revision_id": "202603621-0edf917b",
+   "content_sha256": "0edf917be90438fc87bb2843120fb23b251aafccde4fa12d1aa30a4f8a1e2139",
+   "text": "이 약을 1회 1방울, 1일 4회 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603621/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20110121",
  "cancel_date": "20260824",
  "status": "취하",
- "main_item_ingr": "[M204423]dl-캄파|[M203279]살리실산메틸|[M279284]L-멘톨|[M204423]dl-캄파|[M203279]살리실산메틸|[M279284]L-멘톨|[M203279]살리실산메틸|[M204423]dl-캄파|[M279284]L-멘톨|[M203279]살리실산메틸|[M204423]dl-캄파|[M279284]L-멘톨",
+ "main_item_ingr": "[M203279]살리실산메틸|[M204423]dl-캄파|[M279284]L-멘톨|[M203279]살리실산메틸|[M204423]dl-캄파|[M279284]L-멘톨|[M203279]살리실산메틸|[M204423]dl-캄파|[M279284]L-멘톨|[M203279]살리실산메틸|[M204423]dl-캄파|[M279284]L-멘톨",
  "main_item_ingr_eng": "DL-Camphor/L-Menthol/Methyl Salicylate",
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201100321",
- "history_fetched_at": "2026-09-08T08:44:25Z",
  "revisions": [
   {
    "revision_id": "201100321-9fc1eaee",
    "content_sha256": "9fc1eaee129f2f853728846be167c5d1fbd5c8d47a8912a570f9e628617856ce",
    "ee_text": "다음 증상의 일시적 통증 완화 : 근육통, 관절통, 요통, 타박상, 긴장으로 인한 통증, 염좌(삠)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100321/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:25Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201100321-f1272b6b",
+   "content_sha256": "f1272b6b424c2e30d52be84cd4e10bc2d85ead7e02b6d6ca056e8ef45b375b73",
+   "text": "폴리에틸렌필름을 제거하고 적용부위 위로 밀착포를 붙인다. 하루에 1~2회 교환하여 주고 4세 미만의 어린이에는 적용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100321/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

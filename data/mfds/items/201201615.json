@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07EC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201201615",
- "history_fetched_at": "2026-09-08T08:45:13Z",
  "revisions": [
   {
    "revision_id": "201201615-ba859ca1",
    "content_sha256": "ba859ca1e1903069a992eeccf9d84c9255f1c8fe065dda7f317c42ff2986c93f",
    "ee_text": "1. 주효능 효과 궤양성 대장염의 급성발병치료 및 재발방지, 크론병의 급성발병치료",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201615/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:13Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201201615-01ad2538",
+   "content_sha256": "01ad2538d71f4747a86e745296167d5725d703e70dc474e9b1b9b4edd649df03",
+   "text": "성인 : 메살리진으로서 1회 500mg 1일 3회 경구투여한다. 연령, 증상에 따라 크론병의 급성발병 치료시는 1.5g~4.5g까지, 궤양성대장염 급성발병 치료시는 1.5g~3.0g까지 적절히 증감한다. 만약 하루 복용량이 메살리진 1.5g을 넘으면 가능한 500mg 정제를 복용하도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201615/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

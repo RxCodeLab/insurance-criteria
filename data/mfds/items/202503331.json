@@ -7,22 +7,31 @@
  "permit_date": "20251219",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M255021]로베글리타존황산염|[M281639]엠파글리플로진 L-프롤린",
+ "main_item_ingr": "[M281639]엠파글리플로진 L-프롤린|[M255021]로베글리타존황산염",
  "main_item_ingr_eng": "Empagliflozin L-Proline/Lobeglitazone Sulfate",
  "edi_code": "643310250",
  "atc_code": "A10BD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503331",
- "history_fetched_at": "2026-08-27T12:33:07Z",
  "revisions": [
   {
    "revision_id": "202503331-76055ac5",
    "content_sha256": "76055ac56c8af21fa8154c207e67ed916a7d967d0ec2ce4cdd303ae049648ffb",
    "ee_text": "이 약은 로베글리타존과 엠파글리플로진의 병용투여가 적합한 성인 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503331/EE",
    "first_observed_at": "2026-08-27T12:33:07Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-12-19",
+   "last_observed_at": "2026-12-13T05:27:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503331-c3a7afa9",
+   "content_sha256": "c3a7afa9e7e4fe4b783deec7a4278a478e3a1a8495da2f4b85e9d46e9c818539",
+   "text": "이 약은 로베글리타존황산염 0.5mg과 엠파글리플로진 10mg 또는 로베글리타존황산염 0.5mg과 엠파글리플로진 25mg을 투여하는 제2형 당뇨병 환자에게 식사와 관계없이 1일 1회 1정 투여할 수 있다. 정제는 분할하지 않는다. 신장애 환자 이 약 투여 전 및 투여 후 주기적으로 신장기능의 평가가 권장된다. 추정 사구체 여과율(eGFR)이 45 mL/min/1.73m2 미만인 환자에게 이 약은 권장되지 않는다. 추정 사구체 여과율(eGFR)이 45 mL/min/1.73m2 이상인 환자에게 용량 조절은 필요하지 않다. 말기 신장병(ESRD) 또는 투석 중인 환자에서는 이 약의 유효성이 기대되지 않으므로 이 약을 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503331/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

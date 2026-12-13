@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200303274",
- "history_fetched_at": "2026-09-08T08:37:16Z",
  "revisions": [
   {
    "revision_id": "200303274-a8664617",
    "content_sha256": "a866461786a2206c30fa164c52e071aa789d644715a076b954ef6e3ebb2a63a2",
    "ee_text": "효모균(Pityrosporum)에 의한 다음의 피부질환 : 비듬, 지루피부염, 어루러기",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200303274/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:16Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200303274-d3c51868",
+   "content_sha256": "d3c51868bbc4812c137196dc9898a9287ac8d587b30eda6946b6ab02e75a72f3",
+   "text": "감염부위(몸통, 얼굴, 두피, 머리카락)에 이 약을 바르고 일반샴푸처럼 3 - 5분간 적용한 후에 헹구어 낸다. 1. 비듬 및 지루피부염 1) 치료 : 1주 2회, 2-4주간 적용 2) 재발방지 : 1-2주마다 1회 적용 2. 어루러기 1) 치료 : 1일 1회, 최대 5일간 적용 2) 재발방지 : 어루러기 반점은 일광에 노출되면 더욱 선명해지므로 일광에 노출시키 기 전에 단일 요법으로 1일 1회, 최대 3일간 적용 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200303274/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

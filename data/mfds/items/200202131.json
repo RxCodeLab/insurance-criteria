@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:11Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202131-0dcf2965",
+   "content_sha256": "0dcf2965072f6c3443ad0c54f5b3edaef6d52ed0dfae4e7e7fa416b5c4e78c2f",
+   "text": "성인 1일 1회 1정을 경구투여한다. 신장애 환자의 경우 용량을 줄이거나 투여간격을 늘린다. 크레아티닌청소율(㎖/분/1.73㎡) 아테놀롤 용량 15-35 <15 1일 50㎎ 격일로 50㎎ 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202131/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
  ]
 }

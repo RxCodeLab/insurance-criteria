@@ -12,17 +12,26 @@
  "edi_code": "670100320",
  "atc_code": "A02BA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301683",
- "history_fetched_at": "2026-09-08T08:37:04Z",
  "revisions": [
   {
    "revision_id": "200301683-40976ed9",
    "content_sha256": "40976ed9468ad99570f970231cf38b79df0c5d977a10975b70673c68d423238a",
    "ee_text": "위ㆍ십이지장궤양 역류성식도염 졸링거엘리슨 증후군 위산이 흡인될 위험(Mendelson's syndrome)이 있는 환자의 마취전 투여, 특히 분만중인 환자의 마취전 투여 다음 질환의 위점막병변(미란, 출현, 발적, 부종)의 개선, 급성위염, 만성위염의 급성악화기.",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301683/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:04Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301683-de0cd573",
+   "content_sha256": "de0cd573f7d78a946833995b5aeae6708822e7d19d27bc0be416136e920113ee",
+   "text": "- 성인: 1) 위ㆍ십이지장궤양, 역류성식도염, 졸링거엘리슨 증후군 : 염산록사티딘아세테이트로서 1회 75mg 1일 2회 아침 저녁 식후에 경구투여한다. 위ㆍ십이지장궤양의 경우 1회 150mg 1일 1회 저녁에 투여할 수도 있다. 위ㆍ십이지장궤양의 경우 대개 4주이내에 치료가 되지만 증상소실은수일내에 나타난다. 치료를 시작한지 4주후에도 완치되지 않는 환자의 경우에는 동일용량을 2주간 더 투여해야 한다. 크레아티닌 청소율이 20-50mL/분 정도로 신기능이 손상된 환자의 경우에는 1회 75mg 1일 1회 저녁에 투여한다. 크레아티닌 청소율이 20mL/분 이하의 경우에는 1회 75mg 2일 1회 저녁에 투여한다. 2) 급성위염 만성위염의 급성 악화기 : 1회 75mg 1일 1회 저녁식후 또는 취침시에 투여한다. 3) 마취전 투여 : 1회 75mg을 2회(수술전일 취침시 및 수술당일 마취도입 2시간전) 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301683/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

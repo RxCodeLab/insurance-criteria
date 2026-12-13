@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600913",
- "history_fetched_at": "2026-09-08T08:40:01Z",
  "revisions": [
   {
    "revision_id": "200600913-8c585be2",
    "content_sha256": "8c585be2d58e242967a84f157175423396e3ffa21f8afaaa2c191661502b0c4d",
    "ee_text": "A형 혈우병, 폰빌레브란트(vWD), 선천성 혹은 후천성 섬유소원 결핍증, 혈액응고 제Ⅷ인자 결핍증, 그리고 산과적 합병증 또는 파종혈관내응고증 등 섬유소원의 소모와 관계된 질환들에 사용된다.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600913/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:01Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2021-12-21"
+   "last_observed_at": "2026-12-13T05:25:26Z"
   },
   {
    "revision_id": "200600913-c86fda27",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:40:01Z",
    "last_observed_at": "2026-09-08T08:40:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600913-fd2d7c36",
+   "content_sha256": "fd2d7c36a0c19ee1b1708b16860a1860a78a467a6ec4b54effadc24f39480dc0",
+   "text": "1. 수혈세트를 사용하여 정맥으로 투여한다. 2. 사용량은 임상소견과 원인에 따라 결정된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600913/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

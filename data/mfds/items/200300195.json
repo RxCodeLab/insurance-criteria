@@ -12,17 +12,26 @@
  "edi_code": "644902101",
  "atc_code": "B05XA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300195",
- "history_fetched_at": "2026-08-28T13:24:01Z",
  "revisions": [
   {
    "revision_id": "200300195-e7a6c0e2",
    "content_sha256": "e7a6c0e27da3c1a90dcf04c373246fd93c103e860ba98ca5eb63c596e107c252",
    "ee_text": "○ 저 칼슘혈증에 의한 테타니 또는 그 관련 증상 ○ 마그네슘중독",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300195/EE",
    "first_observed_at": "2026-08-28T13:24:01Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300195-7df8dcf1",
+   "content_sha256": "7df8dcf1103ac6d917041045d67dbe84f57604af78618c900077db82bc421ad6",
+   "text": "성인 : 염화칼슘으로서 0.4∼1 g을 1일 1회, 매우 천천히(칼슘으로서 0.68∼1.36mEq/분) 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300195/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "644703310",
  "atc_code": "N02CC07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200903830",
- "history_fetched_at": "2026-09-08T08:43:17Z",
  "revisions": [
   {
    "revision_id": "200903830-cc10ec36",
    "content_sha256": "cc10ec36071024cf275d560a64cdf5f575dedbcf63f8281813898a7b6cd42ac6",
    "ee_text": "전조증상을 수반하거나 수반하지 않는 편두통의 급성치료",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903830/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:17Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200903830-1ddd9b5b",
+   "content_sha256": "1ddd9b5bf798564c75358a8a0825ae6d0cc80b4138b59e00bbd6c7ec3589fd30",
+   "text": "이 약은 편두통 예방 목적으로는 복용하지 않는다. 만약 프로바트립탄의 일차 투여 후에 치료반응이 없다면, 같은 증상 발현시 이 약을 재투여해서는 안된다. ○ 성인(18~65세) 이 약의 권장 투여용량은 프로바트립탄으로서 2.5밀리그램(1정)이다. 만약 편두통이 초기 진정 후 재발한다면, 2시간 이상의 간격을 두고 재투여할 수 있다. 1일 총 투여량으로 5밀리그램(2정)을 초과해서는 안된다. ○ 신장애환자 신장애 환자들에게 용량을 조절할 필요가 없다. ○ 간장애환자 경증 또는 중등증의 간장애 환자들에게는 용량을 조절할 필요가 없다. 중증의 간장애 환자에게는 투여하지 않는다(사용상의 주의사항 1. 다음환자에게는 투여하지 말 것 항 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903830/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

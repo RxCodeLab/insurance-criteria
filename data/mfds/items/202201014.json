@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201014",
- "history_fetched_at": "2026-09-08T09:01:10Z",
  "revisions": [
   {
    "revision_id": "202201014-9a0592b8",
    "content_sha256": "9a0592b86cf651764109212af7a365af783380cae975308aa88444de42251efa",
    "ee_text": "- 비뇨기계의 경련 및 통증 : 신염성 산통 - 소화관 및 담도계의 기능장애에 의한 통증 - 부인과의 경련성 통증 - 임신중 수축의 보조치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201014/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:10Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-03-11"
+   "last_observed_at": "2026-12-13T05:27:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201014-04a529ff",
+   "content_sha256": "04a529ffee6d0e4341efa694e023d1295e2dd354dd5bfd9b575d843023b4145d",
+   "text": "○ 성인 : 플로로글루신으로서 1회 160㎎을 물한컵에 녹이거나 설하에 넣어 증상발현시에 경구투여한다. ○ 소아 : 1회 80㎎을 물한컵에 녹여 1일 2회 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201014/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:18Z",
+   "last_observed_at": "2026-12-13T05:27:18Z"
   }
  ]
 }

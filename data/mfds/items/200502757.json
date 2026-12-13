@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A08AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502757",
- "history_fetched_at": "2026-09-08T08:39:24Z",
  "revisions": [
   {
    "revision_id": "200502757-990db5fc",
    "content_sha256": "990db5fc26c657b27727249f7a1a5d93fb54b41cb9cda9dccb372600db4ac369",
    "ee_text": "살색이 희고, 피로하기 쉬우며, 땀이 잘 나는 경향이 있는 다음 증상 : 비만(근육에 긴장감이 없고 물살찐), 관절통, 부종",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502757/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:24Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502757-928051a1",
+   "content_sha256": "928051a12e4880912a326a277ab881b03efdb4275d2bc87bcbf736bc30afd7f3",
+   "text": "보통 성인 1회 4정을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502757/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

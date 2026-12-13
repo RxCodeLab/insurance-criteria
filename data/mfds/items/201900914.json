@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D06AX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900914",
- "history_fetched_at": "2026-09-08T08:54:15Z",
  "revisions": [
   {
    "revision_id": "201900914-4291e278",
    "content_sha256": "4291e278b1de7f07e5300c5445a76ceb38152168bf62b11a2066bb027981ef73",
    "ee_text": "1. 유효균종 황색포도상구균, 스트렙토코쿠스 피오게네스 2. 적응증 외상성 피부 병변의 2차 감염 (길이 10cm 또는 면적 100cm2 이하에 한함)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900914/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:15Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-02-14"
+   "last_observed_at": "2026-12-13T05:26:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900914-c37fb507",
+   "content_sha256": "c37fb507e2128f6d796eda83d2552d7741d721f18cbe982299b0bd62cac87af6",
+   "text": "감염부위에 1일 3회 10일간 소량 도포한다. 필요한 경우 바른 부위를 멸균 거즈 드레싱으로 덮을 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900914/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:31Z",
+   "last_observed_at": "2026-12-13T05:26:31Z"
   }
  ]
 }

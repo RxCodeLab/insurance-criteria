@@ -7,22 +7,31 @@
  "permit_date": "20240105",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M050058]구아이페네신|[M204422]dl-메틸에페드린염산염|[M254445]티페피딘시트르산염",
+ "main_item_ingr": "[M254445]티페피딘시트르산염|[M204422]dl-메틸에페드린염산염|[M050058]구아이페네신",
  "main_item_ingr_eng": "DL-Methylephedrine Hydrochloride/Guaifenesin/Tipepidine Citrate",
  "edi_code": "",
  "atc_code": "R05FB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400039",
- "history_fetched_at": "2026-09-08T09:02:37Z",
  "revisions": [
   {
    "revision_id": "202400039-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400039/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:37Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2024-01-05"
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400039-d4a014c3",
+   "content_sha256": "d4a014c3f7139ca9aff86be10bd5c854d1954efe69834254f9b2bcad830173fa",
+   "text": "다음의 1회 용량을 1일 5-6회 복용한다. 약 4시간 간격을 두고 복용한다. 만 15세 이상 : 1회 20.0 mL (4포) 만 11세 이상 - 만 15세 미만 : 1회 13.3 mL (2 ⅔포) 만 8세 이상 - 만 11세 미만 1회 10.0 mL (2포) 만 5세 이상 - 만 8세 미만 1회 6.7 mL (1 ⅓포) 만 3세 이상 - 만 5세 미만 1회 5.0 mL (1포) 만 2세 이상 - 만 3세 미만 1회 4.0 mL (4/5포) 만2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400039/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03DA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600902",
- "history_fetched_at": "2026-08-27T12:26:59Z",
  "revisions": [
   {
    "revision_id": "202600902-8d0ccae9",
    "content_sha256": "8d0ccae9a517d7c0d85f126e7f6528c5e42e3faf4b3e2e7695e46c4afd01159c",
    "ee_text": "질적용 제제 사용이 불가능하거나 내약하기 어려운 불임여성의 ART(Assisted Reproductive Technique)의 한 부분으로서 황체기 보조 요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600902/EE",
    "first_observed_at": "2026-08-27T12:26:59Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-03-31",
+   "last_observed_at": "2026-12-13T05:27:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600902-63d4e666",
+   "content_sha256": "63d4e6663116b1f69b34fc4dc5dbf0afd36661b6710a26d8879c26306f0bd077",
+   "text": "난자 채취일로부터 임신 12주까지 1일 1회 25mg을 피하 주사한다. 피하의 적절한 부위(허벅지 또는 복부)에 투여하며 국소 피부조직 손상의 위험을 최소화하기 위하여 45°에서 90° 각도로 천천히 피하주사 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600902/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198801409",
- "history_fetched_at": "2026-12-08T02:24:32Z",
  "revisions": [
   {
    "revision_id": "198801409-8b945aec",
    "content_sha256": "8b945aec20590cdc1f475b8243071c21bb7c67cbbe14f2fe5fadcf8ba2faa49d",
    "ee_text": "보혈, 진통, 진경(복통)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801409/EE",
    "first_observed_at": "2026-08-28T13:23:42Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8b945aec20590cdc1f475b8243071c21bb7c67cbbe14f2fe5fadcf8ba2faa49d",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198801409-711face7",
+   "content_sha256": "711face72795869ce6fc38fc80f72ae2850da18a810fa51d95ba908e7470b3e8",
+   "text": "1일 0.73~1.84 그램을 3회 식전 또는 식간에 분할 복용한다. 연령, 증상에 따라 적의 증감하여 사용하고 조제용에 배합할 경우 적의 감량하여 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801409/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

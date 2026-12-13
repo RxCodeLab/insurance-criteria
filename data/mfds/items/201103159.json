@@ -12,17 +12,26 @@
  "edi_code": "642506570",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201103159",
- "history_fetched_at": "2026-09-08T08:44:37Z",
  "revisions": [
   {
    "revision_id": "201103159-624f4cf3",
    "content_sha256": "624f4cf3d413a8923f18d8f5bbc6c4a1969040d637cadec4542a5e6538a91615",
    "ee_text": "기능성 소화불량증",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103159/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:37Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-20"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201103159-2d8b9f13",
+   "content_sha256": "2d8b9f138bb7c9e1b30602f9ff0dfd182f596bf99ad5c7b2cbf52f6bfc97415e",
+   "text": "보통 성인은 1일 3회 1회 1정을 식전에 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103159/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

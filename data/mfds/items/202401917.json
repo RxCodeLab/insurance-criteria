@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401917",
- "history_fetched_at": "2026-09-08T09:03:12Z",
  "revisions": [
   {
    "revision_id": "202401917-d74fdda5",
    "content_sha256": "d74fdda572f504fe5fd0685d09a05f3bab2e81da242f9dd64149b82bc58c5ffb",
    "ee_text": "6개월 이상 소아 및 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스들에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401917/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:12Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-07-04"
+   "last_observed_at": "2026-12-13T05:27:36Z"
   },
   {
    "revision_id": "202401917-e7475c6f",
@@ -33,6 +31,17 @@
    "official_revision_date": "2024-08-06",
    "first_observed_at": "2026-09-08T09:03:12Z",
    "last_observed_at": "2026-09-08T09:03:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401917-4a8ac418",
+   "content_sha256": "4a8ac418e471832858e9dacdacb49dd9c6e12ed9e002300030f2c7d46a5f8cb5",
+   "text": "1. 투여일정 및 용량 연령 용량 투여 일정 6개월부터 8 세까지 0.5 mL씩 1 회 또는 2 회* 용량 2 회 용량인 경우, 최소 4 주 간격을 두고 투여 9 세 이상 1 회 용량, 0.5 mL 해당 없음 *이전에 인플루엔자 백신을 접종하지 않은 9세 미만의 소아의 경우, 2회 접종한다. 2. 투여방법 프리필드시린지에 부착된 주사기로 상완삼각근의 발달이 덜 된 소아의 경우 대퇴부 전외측, 그 외의 소아 및 성인의 경우 상완삼각근에 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401917/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

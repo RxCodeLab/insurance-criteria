@@ -12,17 +12,15 @@
  "edi_code": "657201120",
  "atc_code": "N03AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197500285",
- "history_fetched_at": "2026-12-06T13:59:26Z",
  "revisions": [
   {
    "revision_id": "197500285-0f8f250b",
    "content_sha256": "0f8f250b4964c60d97c72491cd01c72f02905fec066423885d72d73a404a858e",
    "ee_text": "(정제)(캡슐제) 뇌전증 : 강직간대발작(대발작), 부분발작(초점발작), 정신운동성발작 (주사제) 1. 뇌전증중첩상태 2. 경구투여로 발작의 억제가 불가능한 경우(특히 의식장애, 수술중·수술후) 3. 1차라인 치료가 효과적이지 않은 디기탈리스로 유도된 심부정맥",
-   "ee_doc_id": "30",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197500285/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:22Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2024-04-25"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   },
   {
    "revision_id": "197500285-61847cdd",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:26:22Z"
   }
  ],
- "history_revision": [
-  "0f8f250b4964c60d97c72491cd01c72f02905fec066423885d72d73a404a858e",
-  "30"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "197500285-c3247573",
+   "content_sha256": "c324757301aa1ddc0a91f26d0b6d70397be27228cf1c10b2307f53845a4a9aab",
+   "text": "(정제)(캡슐제) 용량은 발작의 정도, 환자의 내약성에 따라 조절해야 하며, 필요한 경우 혈중농도를 측정한다. 이 약은 1일 1회 용법으로 투여해서는 안되며 반드시 분할 투여한다. 1. 성인 : 페니토인으로서 1회 100 mg을 1일 3회 경구투여하고 유지량으로는 이 약으로서 300 ～ 400 mg을 분할투여 한다. 1일 이 약으로서 600 mg까지 증량할 수 있다. 2. 소아 : 페니토인으로서 체중 kg당 5 mg을 2 ～ 3회 분할 투여하고 유지량으로는 이 약으로서 1일 체중 kg당 4 ～ 8 mg을 분할 투여한다. 1일 이 약으로서 300 mg까지 투여 할 수 있다. 연령, 증상에 따라 적절히 증감한다. (주사제) 1. 뇌전증중첩상태, 경구투여로 발작의 억제가 곤란한 경우 성인 : 페니토인나트륨으로서 125 ～ 250 mg을 50 mg/min을 넘지 않는 속도로 천천히 정맥주사한다. 이상의 용량으로 발작을 억제할 수 없을 때에는 30분 후에 이 약으로서 100 ～ 150 mg을 추가로 투여하거나 다른 치료를 고려한다. 이 약의 투여에 의해 경련이 소실해 의식이 회복되면 경구투여로 전환한다. 2. 1차라인 치료가 효과적이 않은 디기탈리스로 유도된 심부정맥 성인 : 시작용량으로 페니토인나트륨으로서 체중 kg당 3.5 ～ 5 mg을 정맥주사한다. 필요시 1회 반복한다. 이 약은 50 mg/min을 넘지 않는 일정한 속도로 천천히 정맥주사 해야 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197500285/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

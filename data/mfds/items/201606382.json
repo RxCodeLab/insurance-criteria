@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "D08AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201606382",
- "history_fetched_at": "2026-09-08T08:51:18Z",
  "revisions": [
   {
    "revision_id": "201606382-b419cda6",
    "content_sha256": "b419cda63e88430a91bb1b8d963c09eb70a9648fc3610096a53c8e6ed84dd613",
    "ee_text": "1. 질 세균 감염 2. 구내염 및 치육염 (잇몸염)",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606382/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:18Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-10-20"
+   "last_observed_at": "2026-12-13T05:26:14Z"
   },
   {
    "revision_id": "201606382-de115d3a",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:51:18Z",
    "last_observed_at": "2026-09-08T08:51:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606382-c656c0fc",
+   "content_sha256": "c656c0fc4b4a23983f56db11e4a5d1c1d85e25914e805fb628437fdb4919faac",
+   "text": "1. 질 세균 감염 : 용액을 적신 거즈를 질 안에 넣고 가벼운 압력으로 해당부위를 1 〜 3분간 누른다. 3 〜 4일 간격으로 두 번 사용하고, 증상이 사라지지 않으면 의사와 상담한다. 2. 구내염 및 치육염 (잇몸염) : 이 약을 적신 면봉 등을 이용해 여러번 반복하여 발라준다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606382/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:14Z",
+   "last_observed_at": "2026-12-13T05:26:14Z"
   }
  ]
 }

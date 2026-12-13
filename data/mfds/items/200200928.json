@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-08-28T13:24:00Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200928-d73166cd",
+   "content_sha256": "d73166cd0a30f0167ac8bef66f14594a730558141720b2f5c3703afc18c4d049",
+   "text": "히드로코르티손으로서 1일 10-120밀리그람, 1-4회 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200928/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
  ]
 }

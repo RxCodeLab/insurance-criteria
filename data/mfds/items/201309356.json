@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201309356",
- "history_fetched_at": "2026-09-08T08:46:21Z",
  "revisions": [
   {
    "revision_id": "201309356-edf7e895",
    "content_sha256": "edf7e89503298cda8996d79f0e9d3cb0b173548dba2524243ad4fcf4a6d74ec1",
    "ee_text": "다음 질환 및 증상의 진통ㆍ소염 : 퇴행성관절염(골관절염), 어깨관절주위염, 건ㆍ건초염, 건주위염, 상완골상과염(테니스 엘보우 등), 근육통(근염, 근막염 등), 외상후의 종창ㆍ동통",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309356/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:21Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201309356-a5fc230f",
+   "content_sha256": "a5fc230f9c1e183989d4a3d8005d55c600318ac7d3437ea30930e086a6417f99",
+   "text": "성인 1회 1g(약 3cm), 1일 3-4회 환부에 바르고 잘 스며들도록 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201309356/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:49Z",
+   "last_observed_at": "2026-12-13T05:25:49Z"
   }
  ]
 }

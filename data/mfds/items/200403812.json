@@ -7,22 +7,31 @@
  "permit_date": "20040914",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M211346]폴리에틸렌글리콜400|[M102967]히프로멜로오스|[M040043]글리세린",
+ "main_item_ingr": "[M040043]글리세린|[M102967]히프로멜로오스|[M211346]폴리에틸렌글리콜400",
  "main_item_ingr_eng": "Glycerin/Hypromellose/Polyethylene Glycol 400",
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403812",
- "history_fetched_at": "2026-09-08T08:38:25Z",
  "revisions": [
   {
    "revision_id": "200403812-37946687",
    "content_sha256": "3794668789ae58a0658b991fde6f09ec0d6c18173c0eca91bd3cc39447155a40",
    "ee_text": "눈의 건조로 인한 자극감과 작열감의 일시적 완화 및 자극감의 예방",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403812/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:25Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403812-c690611a",
+   "content_sha256": "c690611a051b2afa0ad0d17e916f716435a8e142c0449279b78c6423d7f49290",
+   "text": "필요할 때마다 증상이 있는 눈에 1～2방울씩 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403812/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

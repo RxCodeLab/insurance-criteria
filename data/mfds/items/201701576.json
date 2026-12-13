@@ -12,16 +12,14 @@
  "edi_code": "650701050",
  "atc_code": "A10BD21",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201701576",
- "history_fetched_at": "2026-08-28T13:24:55Z",
  "revisions": [
   {
    "revision_id": "201701576-5d806527",
    "content_sha256": "5d80652760356d27dbd28be341ab92408018debdd9b513c8a2999159281d8b10",
    "ee_text": "이 약은 다파글리플로진과 삭사글립틴의 병용투여가 적합한 제 2형 당뇨병 환자의 혈당 조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다.",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701576/EE",
    "first_observed_at": "2026-08-28T13:24:55Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2022-03-14",
+   "last_observed_at": "2026-12-13T05:26:16Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:55Z",
    "last_observed_at": "2026-08-28T13:24:55Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701576-dcab0ee7",
+   "content_sha256": "dcab0ee71f1f4965d24849fbeee026b478a506566582f76c9efde7b0706b1bb2",
+   "text": "이 약은 음식 섭취와 관계없이, 1일 1회 1정 (삭사글립틴 5mg / 다파글리플로진 10mg)을 하루 중 언제라도 경구 투여할 수 있다. 정제는 통째로 삼켜야 한다. 특수 집단 신장애 추정 사구체 여과율[estimated glomerular filtration(eGFR)]이 45 mL/min/1.73m2 이상인 경우 용량 조절은 필요하지 않다. eGFR이 45 mL/min/1.73m2미만인 환자에서 이 약을 투여하는 것은 권장되지 않는다. 간장애 이 약은 경증 또는 중등증의 간장애 환자에게 사용될 수 있다. 중증 간장애 환자를 대상으로는 이 약의 안전성과 유효성이 연구된 적이 없다. 고령자 (≥ 65 세) 일반적으로 연령에만 근거한 용량 제한은 권장되지 않는다 ('사용상의주의사항, ４. 일반적 주의, 7) 고령 환자 (65세 이상)'항 참조). 소아 (<18세) 18세 미만의 소아 및 청소년에 대해 이 약의 안전성과 유효성이 확인되지 않았다. 이와 관련한 자료는 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701576/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

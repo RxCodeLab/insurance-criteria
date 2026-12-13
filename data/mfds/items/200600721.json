@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:14Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600721-d3f42574",
+   "content_sha256": "d3f4257498fc5f6201743a6a83a02ac9ee72431c7887a09625bdc265b9065efe",
+   "text": "성인 1회 1-2정 1일 3-4회까지 공복시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다. 어린이(7-14세) : 1회 1/2정",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600721/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
  ]
 }

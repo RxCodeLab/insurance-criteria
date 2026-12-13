@@ -12,17 +12,26 @@
  "edi_code": "645401310",
  "atc_code": "G04CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200708598",
- "history_fetched_at": "2026-09-08T08:41:43Z",
  "revisions": [
   {
    "revision_id": "200708598-a4b5d033",
    "content_sha256": "a4b5d033e220cda025ad3fb5d9b824db801dabe698608e3bf6465fb53c884fe9",
    "ee_text": "1) 양성 전립선 비대증의 기능적 증상의 치료 2) 양성 전립선 비대증과 관련된 급성 요폐에서 카테터에 대한 보조 요법",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708598/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:43Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200708598-55b4f87c",
+   "content_sha256": "55b4f87c75ada461a5a1b38c63dfe9ff5eb963b8c5963c0da38ea4bcc5f1758f",
+   "text": "권장용량은 1일 1회 10mg으로 저녁식사 직후 복용하며 깨물어먹지 말고 반드시 한번에 삼켜야 한다. 양성 전립선 비대증과 관련된 급성 요폐에서 카테터에 대한 보조 요법으로 투여시, 권장용량은 1일 1회 10mg으로 카테터 삽입 첫날부터 식사후 복용한다. 카테터를 삽입한 동안 2-3일간 복용하고, 카테터 제거후 1일에 복용하여, 총 3-4일간 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708598/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

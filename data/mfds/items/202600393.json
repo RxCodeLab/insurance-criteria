@@ -5,24 +5,33 @@
  "item_name": "라비캡캡슐",
  "entp_name": "(주)종근당바이오",
  "permit_date": "20260211",
- "cancel_date": "",
- "status": "정상",
- "main_item_ingr": "[M090094]락토바실루스아시도필루스균|[M040133]리보플라빈",
+ "cancel_date": "20261207",
+ "status": "취하",
+ "main_item_ingr": "[M040133]리보플라빈|[M090094]락토바실루스아시도필루스균",
  "main_item_ingr_eng": "Lactobacillus Acidophilus/Riboflavin",
  "edi_code": "",
  "atc_code": "A07FA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600393",
- "history_fetched_at": "2026-09-08T09:04:46Z",
  "revisions": [
   {
    "revision_id": "202600393-a13348c6",
    "content_sha256": "a13348c67da4a18444153ab8c9733e07afe65541e01ad2ff82c2ede164e9c386",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600393/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:46Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-11"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600393-827ef208",
+   "content_sha256": "827ef208e201c1dbb6473657adb605e9ffcc09dde3853c946ca2dafefff308e9",
+   "text": "8세 이상 및 성인 : 1회 1캡슐, 1일 3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600393/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

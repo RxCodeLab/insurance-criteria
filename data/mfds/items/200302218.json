@@ -7,22 +7,31 @@
  "permit_date": "20030123",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M070611]살리실산글리콜|[M279284]L-멘톨|[M223240]토코페롤아세테이트|[M213350]황백연조엑스(3.3→1)",
+ "main_item_ingr": "[M213350]황백연조엑스(3.3→1)|[M223240]토코페롤아세테이트|[M279284]L-멘톨|[M070611]살리실산글리콜",
  "main_item_ingr_eng": "Glycol Salicylate/L-Menthol/Phellodendron Bark Soft Extract (3.3→1)/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200302218",
- "history_fetched_at": "2026-08-28T13:24:03Z",
  "revisions": [
   {
    "revision_id": "200302218-103854fc",
    "content_sha256": "103854fce389cbdbccffac7a1af9b8d58642c778df212497bc6e0856226161ee",
    "ee_text": "다음 질환 및 증상의 진통, 소염[항염] : 요[허리]통, 타박, 염좌[삠], 견통[어깨결림], 관절통, 근육통, 근육피로, 동상, 골절통",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302218/EE",
    "first_observed_at": "2026-08-28T13:24:03Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302218-5c80ff9e",
+   "content_sha256": "5c80ff9e2a33f5cd1624927e6967fba18b8c8479d4b2f081702767043401fbe2",
+   "text": "1 일 1 ~ 2 회, 1 회 1 매씩 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302218/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

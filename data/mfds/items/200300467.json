@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:36:47Z",
    "last_observed_at": "2026-09-08T08:36:47Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300467-8e4a0eaf",
+   "content_sha256": "8e4a0eaf83bb8c097b16b902fdb58e1421dc29adbaa44cc026767557e9ccb7f7",
+   "text": "덱사메타손포스페이트으로서 보통 성인에 대하여 투여방법에 따라 아래와 같다. 1) 정맥 또는 근육주사 : 1회 2〜8mg을 3〜6시간마다 2) 점적 주사 : 1회 2〜10mg을 1일 1〜2회 3) 관절내 주사, 점액낭내 주입 : 1회 0.8〜5mg, 원칙적으로 투여간격 2주 이상 4) 연조직내 주사 : 1회 2〜6mg, 원칙적으로 투여간격 2주 이상 5) 건초내 주사 : 1회 0.8〜2.5mg, 원칙적으로 투여간격 2주 이상 6) 국소피내 주사 : 1회 0.05〜0.1mg씩 1mg까지 주 1회 7) 결막하 주사 : 1회 0.4〜2.5mg 8) 구후 주사 : 1회 1〜5mg 단, 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300467/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
  ]
 }

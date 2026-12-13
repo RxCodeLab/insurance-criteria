@@ -7,22 +7,31 @@
  "permit_date": "20220519",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M282728]수막구균B군NZ98/254균주외막소포(OMV, 균주:N.meningitidis NZ98/254)|[M282727]재조합수막구균B군fHBP융합단백질(rp936-741, 숙주:E.coli BL21(DE3), 벡터:936-741-K)|[M282726]재조합수막구균B군NadA단백질(rp961c, 숙주:E.coli BL21(DE3), 벡터:961cL-K)|[M282725]재조합수막구균B군NHBA융합단백질(rp287-953,숙주:E.coli BL21(DE3), 벡터:ΔG287NZ-953-K)",
+ "main_item_ingr": "[M282725]재조합수막구균B군NHBA융합단백질(rp287-953,숙주:E.coli BL21(DE3), 벡터:ΔG287NZ-953-K)|[M282726]재조합수막구균B군NadA단백질(rp961c, 숙주:E.coli BL21(DE3), 벡터:961cL-K)|[M282727]재조합수막구균B군fHBP융합단백질(rp936-741, 숙주:E.coli BL21(DE3), 벡터:936-741-K)|[M282728]수막구균B군NZ98/254균주외막소포(OMV, 균주:N.meningitidis NZ98/254)",
  "main_item_ingr_eng": "Outer membrane vesicles(OMV) from Neisseria meningitidis group B strain NZ98/254/Recombinant Neisseria meningitidis group B NHBA fusion protein(rp287-953)/Recombinant Neisseria meningitidis group B NadA protein(rp961c)/Recombinant Neisseria meningitidis group B fHBP fusion protein(rp936-741)",
  "edi_code": "",
  "atc_code": "J07AH09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202108",
- "history_fetched_at": "2026-09-08T09:01:20Z",
  "revisions": [
   {
    "revision_id": "202202108-5084e077",
    "content_sha256": "5084e0770bdea2231a9803136b5140c8123ab613f0e6825aa1f9fc1d7c5a1738",
    "ee_text": "생후 2개월 이상에서 Neisseria meningitidis B군에 의한 침습성 수막구균 질환의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202108/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:20Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-05-19"
+   "last_observed_at": "2026-12-13T05:27:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202108-4be0de73",
+   "content_sha256": "4be0de73385669556d4f66308bcc2fe78989c031afe39c5ce41a6d935d5fe804",
+   "text": "1. 투여 일정 및 용량 첫 접종 시 연령 기초접종 기초접종 간격 추가접종 생후 2개월 ~ 5개월의 영아a 1회 0.5mL씩 총 3회 접종 최소 1개월 필요. 생후 12개월 ~ 15개월 연령에서 마지막 기초접종 시점과 최소 6개월의 간격을 두고 1회 추가접종b 1회 0.5mL씩 총 2회 접종 최소 2개월 생후 6개월 ~ 11개월의 영아 1회 0.5mL씩 총 2회 접종 최소 2개월 필요. 생후 12개월 ~ 24개월 연령에서 마지막 기초접종 시점과 최소 2개월의 간격을 두고 1회 추가접종b 생후 12개월 ~ 23개월의 영아 1회 0.5mL씩 총 2회 접종 최소 2개월 필요. 마지막 기초접종 시점과 12개월 ~ 23개월의 간격을 두고 1회 추가접종b 만 2세 이상의 소아 및 성인* 1회 0.5mL씩 총 2회 접종 최소 1개월 - a 생후 2개월 이상의 연령에서 접종을 시작한다. 생후 8주 미만의 영아에서 이 백신의 안전성과 유효성은 확립되지 않았다. b 이 외의 추가접종 필요성 및 그 시점은 확립되지 않았다. * 만 50세 이상 성인에서의 자료는 없다. 2. 투여 방법 이 백신은 근육 내 깊게 주사한다. 생후 12개월 미만의 영아의 경우 대퇴부 전외측에, 그 이상의 연령의 경우 상완 삼각근 부위에 접종하는 것이 권장된다. 다른 백신과 동시에 접종할 경우, 주사부위를 다르게 한다. 이 백신은 정맥주사, 피하주사, 또는 피내주사 해서는 안 되며, 다른 백신과 동일한 주사기에서 혼합되어서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202108/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:21Z",
+   "last_observed_at": "2026-12-13T05:27:21Z"
   }
  ]
 }

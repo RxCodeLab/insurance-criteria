@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J04AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201305401",
- "history_fetched_at": "2026-09-08T08:45:51Z",
  "revisions": [
   {
    "revision_id": "201305401-a7ffbff3",
    "content_sha256": "a7ffbff33d7bc7bae4f60d99094a3e3fc93362ae99d56a9d101ee0ccd080aeb4",
    "ee_text": "○ 유효균종 결핵균 ○ 적응증 결핵",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201305401/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:51Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201305401-7c8992e7",
+   "content_sha256": "7c8992e76654fbf75afa2b498d8690b99f286a53f1154be680541c2b35795132",
+   "text": "○ 성인 : 시클로세린으로서 1회 250mg(역가)을 1일 2회 경구투여한다. 1일 용량이 1g(역가)을 초과해서는 안 된다. 원칙적으로 다른 항결핵제와 병용투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201305401/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

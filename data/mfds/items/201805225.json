@@ -12,17 +12,26 @@
  "edi_code": "683101241",
  "atc_code": "S01B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201805225",
- "history_fetched_at": "2026-09-08T08:53:57Z",
  "revisions": [
   {
    "revision_id": "201805225-70d6583f",
    "content_sha256": "70d6583ff3faad4f7b7767da6bd446fdb0afcee6c647e3bab6b014bbb6f16499",
    "ee_text": "1.심한 종창과 혈관내 충혈이 있는 급성 비감염성 결막염.알레르기성 각막염 2.전안부의 비감염성 염증(전포도막염, 상공막염, 공막염) 3.사시절개술 및 백내장, 녹내장 수술후 염증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805225/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:57Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-12-21"
+   "last_observed_at": "2026-12-13T05:26:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201805225-dc54a9cf",
+   "content_sha256": "dc54a9cf4777153ccc81b220a8240a18eb7218ec29438ba4786c31c755e50160",
+   "text": "1회 1방울 1일 2―3회 결막낭 내에 점안한다. 성인의 경우 처음24-48시간 동안은 1시간마다 1방울씩 점안할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805225/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:29Z",
+   "last_observed_at": "2026-12-13T05:26:29Z"
   }
  ]
 }

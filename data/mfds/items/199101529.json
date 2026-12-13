@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101529",
- "history_fetched_at": "2026-12-11T06:08:51Z",
  "revisions": [
   {
    "revision_id": "199101529-75bd6865",
    "content_sha256": "75bd68651591f08b6292a163f3b25505c39cb6e9b35c65975bb4cf7e368bda69",
    "ee_text": "이 약은 다른 비스테로이드 소염제에 불응성이거나 효과가 불충분한 다음의 경우에만 투여한다. 류마티스관절염, 골관절염(퇴행관절염), 강직척추염",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101529/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:14Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "75bd68651591f08b6292a163f3b25505c39cb6e9b35c65975bb4cf7e368bda69",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "199101529-e018a157",
+   "content_sha256": "e018a157541a89c55d1a1a55236265b87c1b5ba08673be88db06ed64fbd41a8b",
+   "text": "○ 성인: 시녹시캄으로서 1회 15 mg 1일 1회 경구투여한다. 중증인 경우: 초기에는 1일 30 mg(1회 15 mg씩, 12시간 간격으로)을 매일 경구투여한다. 하루 최대 권장용량은 이 약으로서 30 mg이며, 이상반응의 발생위험을 줄이기 위해 최소 유효용량으로 최단 기간동안 사용해야 한다. 이 약 투여 후 14일 내에 치료효과와 내약성(tolerability)이 검토되어야 하며, 만약 지속적인 치료가 필요하다고 판단되는 경우에는 보다 빈번한 검토가 이루어져야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101529/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

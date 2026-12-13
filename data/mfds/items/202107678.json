@@ -5,24 +5,33 @@
  "item_name": "징코짱정120밀리그램(은행엽건조엑스)",
  "entp_name": "미래바이오제약(주)",
  "permit_date": "20211129",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261129",
+ "status": "유효기간만료",
  "main_item_ingr": "[M273892]은행엽 건조엑스",
  "main_item_ingr_eng": "Ginkgo Biloba Leaf Dried Extract",
  "edi_code": "657503940",
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107678",
- "history_fetched_at": "2026-08-27T13:34:54Z",
  "revisions": [
   {
    "revision_id": "202107678-a10d9f64",
    "content_sha256": "a10d9f6460ac1c7e3b1652b10532c28498d390c8bf6d316679b9c3d934beb4ee",
    "ee_text": "1) 말초동맥 순환장애(간혈성 파행증)의 치료 2) 어지러움, 혈관성 및 퇴행성 이명 3) 이명, 두통, 기억력 감퇴, 집중력 장애, 우울감, 어지러움 등의 치매성 증상을 수반하는 기질성 뇌기능 장애의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107678/EE",
    "first_observed_at": "2026-08-27T13:34:54Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2021-11-29",
+   "last_observed_at": "2026-12-13T05:27:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107678-3437bc2a",
+   "content_sha256": "3437bc2a0b4e7cedb67450902cc6677ee0a60f31bc3c8d16316a2141273bd5b3",
+   "text": "1.성인 1) 말초동맥 순환장애, 어지러움, 이명: 은행엽 건조엑스로서 1회 40mg, 1일 3회 또는 1회 80mg,1일 2회 경구투여한다. 2) 기질성 뇌기능 장애: 은행엽 건조엑스로서 1회 40 ~ 80mg, 1일 3회 또는 1회 120mg, 1일 2회 경구투여한다. 2. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107678/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

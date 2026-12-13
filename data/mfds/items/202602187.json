@@ -7,22 +7,31 @@
  "permit_date": "20260728",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M207094]탄산수소나트륨|[M040634]침강탄산칼슘",
+ "main_item_ingr": "[M040634]침강탄산칼슘|[M207094]탄산수소나트륨",
  "main_item_ingr_eng": "Precipitated Calcium Carbonate/Sodium Bicarbonate",
  "edi_code": "",
  "atc_code": "A02AH",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602187",
- "history_fetched_at": "2026-09-08T09:05:34Z",
  "revisions": [
   {
    "revision_id": "202602187-3ba523b3",
    "content_sha256": "3ba523b3cb5b3be91a0973ddd654e556cf2c3a12293214adae3b52fd64d88a43",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602187/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:34Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-07-28"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602187-38c22838",
+   "content_sha256": "38c22838eefd58f3bec0daa1431cea2b0838f77e0aa05505ac0934065693168d",
+   "text": "만 15세 이상 및 성인: 1회 2정, 1일 3회 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602187/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

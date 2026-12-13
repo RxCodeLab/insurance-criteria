@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403844",
- "history_fetched_at": "2026-09-08T08:38:25Z",
  "revisions": [
   {
    "revision_id": "200403844-2009c5e0",
    "content_sha256": "2009c5e08bbeae914c113fff37d6b66dd74595a11d8e751f51f9d7250f9dc0d3",
    "ee_text": "○ 다음 경우의 비타민 E, B 1 , B 2 , B 6 , C 의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 포함된 비타민 등의 효능·효과는 다음과 같다. ㆍ비타민E(토코페롤아세테이트) 말초혈행장애 및 갱년기 시 다음 증상의 완화 : 어깨ㆍ목결림, 수족저림ㆍ수족냉증(손발이 차가움)",
-   "ee_doc_id": "31",
-   "official_revision_date": "2017-09-23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403844/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
+   "last_observed_at": "2026-12-13T05:25:21Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +29,17 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403844/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
    "last_observed_at": "2026-08-28T13:24:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403844-91863c65",
+   "content_sha256": "91863c6549184e1263d2e91110e3c56578c00cc1452c3e9c740daba9952b0f04",
+   "text": "만 8세 이상 어린이 및 성인: 1회 1캡슐, 1일 3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403844/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

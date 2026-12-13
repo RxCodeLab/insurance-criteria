@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601088",
- "history_fetched_at": "2026-09-08T09:05:01Z",
  "revisions": [
   {
    "revision_id": "202601088-23c66616",
    "content_sha256": "23c66616cff2bf2abecc2edaa029791a8c335c6b0c03b6e7579d2df4128999bf",
    "ee_text": "코감기(급성 비염(코염)), 알레르기성 비염(코염) 또는 부비동염에 의한 다음 증상의 완화 : 코막힘, 콧물, 재채기, 눈물, 인후(목구멍)통, 머리 무거움",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601088/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:01Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-15"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601088-84f7dc77",
+   "content_sha256": "84f7dc77936162f522cd882c7b26a3b50c0494dd82b6b8415097561621d3277e",
+   "text": "만 15세 이상 및 성인: 1일 3회, 1회 1캡슐, 매 식후에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601088/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

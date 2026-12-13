@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L03AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007433",
- "history_fetched_at": "2026-09-08T08:59:35Z",
  "revisions": [
   {
    "revision_id": "202007433-a2ede4f3",
    "content_sha256": "a2ede4f35b8b13d241b0f80b1058b80c909d323213f62eebefa904567594222a",
    "ee_text": "1. 중증 만성 호중구감소증 환자 2. 골수억제 화학 요법을 받은 암 환자 3. 골수 이식을 받는 암 환자 4. 암 환자의 말초혈액생성세포의 수집 및 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007433/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:35Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-30"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007433-ffb4837a",
+   "content_sha256": "ffb4837a432a763ef332a6f186fe922ed6d199745a935412b797d90ebd62151e",
+   "text": "1. 중증 만성 호중구감소증 환자 선천성, 주기적 또는 특발성 호중구감소증의 진단이 확정된 환자에게 투여하여야 한다. 호중구 감소증과 관련된 다른 질병에는 투여하여서는 안된다. 선천성 호중구 감소증 환자는 권장 일일 투여량은 6µg/Kg 하루 2회 피하에 투여한다. 복용량은 임상 적 이점을 유지하려면 장기간 일일 투여가 필요하다. 호중성 백혈구의 절대적 수를 효능의 유일한 징후로 생각해서는 안된다. 복용량은 환자의 임상 과정 및 ANC(호중성 백혈구의 절대적 수 Absolute Neutrophil Count)를 개별적으로 조절해야 한다. 2. 골수억제 화학 요법을 받은 암 환자 권장 시작 용량은 5µg/Kg/1일이며, SC 한 회 주사, 짧은 IV주입 (15~30분) 또는 연속 SC또는 연속 IV 주입으로 매일 1회 주사 투여한다. 이 제품의 사용전, CBC와 혈소판 수를 취해야 하며 사용 중 매주 2회 모니터링 해야한다. ANC nadir의 지속 기간 및 중증도에 따라, 각 화학 요법주기마다 5µg/Kg 단위로 용량을 증가 시킬 수 있다. 3. 골수 이식을 받은 암 환자 BMT후 이 제품의 권장 도즈는 4시간 또는 24시간의 IV주입 또는 연속 24시간 SC주입으로 10µg/Kg/1일이다. BMT를 받는 환자의 경우, 이 제품의 첫 번째 용량은 세포 독성 화학 요법(Cytotoxic Chemotheraphy) 후 24시간 이후, 골수 주입 후 적어도 24시간 이후에 투여해야 한다. 4. 암 환자의 말초혈액생성세포의 수집 및 치료 PBPC의 동원을 위한 G-CSF 제품의 권장 도즈는 한 회분 또는 연속 주입으로 10µg/Kg/1일 SC이다. 이제품은 첫 백혈구 성분 채집술 전 최소 4일 동안 투여하고 마지막 백혈구 성분 채집술까지 계속 할것을 권장한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007433/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

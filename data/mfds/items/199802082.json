@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199802082",
- "history_fetched_at": "2026-09-08T08:32:00Z",
  "revisions": [
   {
    "revision_id": "199802082-95014276",
    "content_sha256": "950142767a6a4531aaf56df1eb0341f9e86692ef4ebe7ce44d653af2c44ee5a8",
    "ee_text": "- 유효균종 대장균, 시트로박터속, 클레브시엘라속, 엔테로박터속, 세라티아속, 프로테 우스속, 인플루엔자균, 박테로이드속 - 적응증 1. 패혈증, 화상, 수술창 등의 표제성 2차감염, 급만성기관지염, 편도염 (편도주위염, 편도주위농양), 기관지확장증(감염시), 만성호흡기질환의 2차 감염, 폐렴, 폐화농증, 농흉, 신우신염, 방광염, 담낭염, 담관염, 복만염, 자궁내감염, 골반사강염, 바토린선염",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802082/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:00Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199802082-62f10b9d",
+   "content_sha256": "62f10b9d8afd6fa1740b334c32c05acfd410f477806cb6f80b92d70ff3f9bd45",
+   "text": "1. 정맥주사 성 인 : 새포탄으로서 1일 1-2g(역가)을 2회 분할 정맥 또는 점적정맥 주사한다. 어린이 : 1일 체중 kg당 40-60mg(역가)을 2-3회 분할 정맥 또는 점적정맥 주사한다. 중증 또는 난치성 감염증 : 증상에 따라 1일 성인은 4g(역가), 어린이는 체중 kg당 100mg(역가)까지 증량하여 2-3회 분할주사한다. 연령, 증상에 따라 적절히 증감한다. 주사액의 조제 : 정맥주사시는 주사용수, 생리식염주사액 또는 0.5%포도 당주사액에 녹여 천천히 주사한다. 또한 점적 정맥주사시는 당액, 전해질 액, 아미노산제제 등의 보액에 녹여 주사하되 녹일 때 주사용수는 사용하지 않는다.(등장액이 아님) 2. 근육주사 성 인 : 세포테탄나트륨으로서 1일 1-2g(역가)을 2회 분할 근육주사한다. 연령, 증상에 따라 적절히 증감한다. 주사액의 조제는 0.5g(역가)당 0.5% 리도카인 주사액 2ml에 녹여 주사한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802082/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

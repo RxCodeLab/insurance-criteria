@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601486",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199601486-8053313e",
    "content_sha256": "8053313e19cbce59e2119c967c2ee2647a3f95d306623c7d5624e1713fd75679",
    "ee_text": "1. 다음의 경우의 비타민 및 무기질 보급 허약체질, 식욕부진, 영양불량, 소모성질환, 육체피로, 임신ㆍ수유기, 발육기 및 노년기 2. 병중, 병후의 체력 저하시 자양강장, 피로회복",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601486/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199601486-b39ea687",
+   "content_sha256": "b39ea68793a6f96603799eae0ff4c5f5ccab0fd45f6a26a7739f8ef671e4311f",
+   "text": "성인 1일 1캅셀, 1일 1회 복용.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601486/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

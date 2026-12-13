@@ -13,6 +13,11 @@
  "atc_code": "M01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800901",
  "history_fetched_at": "2026-12-08T02:21:48Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "05a48ba1f78f39f73c3e27751b36d9c2e795dadc78604f168c375487f23f398e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800901/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198800901-05a48ba1",
@@ -35,9 +40,15 @@
    "last_observed_at": "2026-08-27T12:45:47Z"
   }
  ],
- "history_revision": [
-  "05a48ba1f78f39f73c3e27751b36d9c2e795dadc78604f168c375487f23f398e",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800901/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198800901-8f359e5b",
+   "content_sha256": "8f359e5b35d6f9c4f45c91e1c95e3bf7c0d2614c181e18da6e0912631a4de671",
+   "text": "○ 성인 : 클로닉신리시네이트로서 1회 125∼250 mg을 1일 3회 경구투여한다(먹는다, 복용한다).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800901/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

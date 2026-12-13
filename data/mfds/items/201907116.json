@@ -7,7 +7,7 @@
  "permit_date": "20191007",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040133]리보플라빈|[M223211]클로르페니라민말레산염|[M258994]아스코르브산|[M040353]아세트아미노펜|[M223183]카페인무수물|[M050058]구아이페네신|[M267754]갈근탕건조엑스(4→1)",
+ "main_item_ingr": "[M267754]갈근탕건조엑스(4→1)|[M050058]구아이페네신|[M223183]카페인무수물|[M040353]아세트아미노펜|[M258994]아스코르브산|[M223211]클로르페니라민말레산염|[M040133]리보플라빈",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine/Ascorbic Acid/Chlorpheniramine Maleate/Galgeuntang Dried Extract (4→1)/Guaifenesin/Riboflavin",
  "edi_code": "",
  "atc_code": "R05X",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907116/EE",
    "first_observed_at": "2026-08-27T13:02:30Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
+   "last_observed_at": "2026-12-13T05:26:45Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907116-3f812daa",
+   "content_sha256": "3f812daaaafe00fa5f344ff75668a0df8ccaa076166a5343bdb23d07cb8132c4",
+   "text": "보통 성인(만 15세 이상) 1회 1포(3g), 만 11세 이상-만 15세 미만 1회 2/3 포(2g), 만 7세 이상-만 11세 미만 1회 1/2포(1.5g)을 1일 3회 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907116/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:45Z",
+   "last_observed_at": "2026-12-13T05:26:45Z"
   }
  ]
 }

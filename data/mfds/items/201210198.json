@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201210198",
- "history_fetched_at": "2026-09-08T08:45:40Z",
  "revisions": [
   {
    "revision_id": "201210198-46255737",
    "content_sha256": "46255737baba04fa9431ce80385bfeb94377a2418e48787b7e168d7779664072",
    "ee_text": "(점비액 : 0.05%, 0.025%) 부비동염, 알레르기성 비염, 급ㆍ만성 비염, 혈관운동성 비염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201210198/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:40Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201210198-9c48f154",
+   "content_sha256": "9c48f1546a1c5a38358de62edb3255c434ca03589bc32cc08a9c8f5619bbfb82",
+   "text": "(점비액 : 0.05%) 성인 및 6세 이상의 소아 : 1회 2-3방울 1일 2회 양쪽 비강에 투여한다. (점비액 : 0.025%) 성인 및 6세 이상의 소아 : 1회 4-6방울 1일 2회 양쪽 비강에 투여한다. 연령, 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201210198/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

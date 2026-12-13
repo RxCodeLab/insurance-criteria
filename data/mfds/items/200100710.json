@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AB15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100710",
- "history_fetched_at": "2026-09-08T08:34:58Z",
  "revisions": [
   {
    "revision_id": "200100710-0c62c6d0",
    "content_sha256": "0c62c6d0a45b4243bc0b255114056da72dbec92da165d449c063e79d6dd35b76",
    "ee_text": "1. 중등도 및 중증의 급성통증(수술후 통증 포함)에 대한 단기요법 2. 2세 이상의 소아 마약성 진통제가 금기인 중증의 수술후 통증",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100710/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:58Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200100710-8594750c",
+   "content_sha256": "8594750c62a327d371b38e1b9f4734cb8e6f0ec28a52d8841b13ac2fa6996937",
+   "text": "○ 성인 : 케토롤락트로메타민염으로서 근육주사 및 정맥주사시 초회용량으로 10 mg을 투여하고 유지용량으로 10∼30 mg을 4∼6시간마다 투여한다. 최저유효량을 투여한다. 투여기간은 2일을 초과하지 않는다. 1일 용량은 90 mg(고령자, 신장애환자 및 체중 50 kg 이하 환자는 60 mg)을 초과해서는 안된다. 경막외 및 척수투여는 하지 않는다. 증상 및 통증발현 정도에 따라 투여량 또는 투여간격을 조정할 수 있다 필요에 따라 모르핀류를 병용투여할 수 있다. ○ 2세 이상 소아 : 소아 수술 후 단회 정맥주사로 투여한다. 이후 필요에 따라 정맥 bolus로 수회 투여할 수 있다. 근육주사는 통증이 있으므로 소아에게는 정맥주사가 권장된다. 체중kg당 0.5∼1.0 mg 단회 투여 후 필요시 6시간 마다 체중kg당 0.5 mg씩 투여한다. 투여기간은 2일을 초과해서는 안된다. 증상 및 통증발현 정도에 따라 투여량 또는 투여간격을 조정할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100710/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

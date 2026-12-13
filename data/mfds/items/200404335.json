@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200404335",
- "history_fetched_at": "2026-08-28T13:24:06Z",
  "revisions": [
   {
    "revision_id": "200404335-77c1901a",
    "content_sha256": "77c1901aa6abe6b26c75ef5c73161374b28b5ed87c4ea7cf5842d1c18d8790fb",
    "ee_text": "전신권태감이 있고 입과 혀가 마르고 소변이 잘 나오지 않는 사람의 다음 증상 : 잔뇨감(소변을 누고난 후에도 다 눈 것 같지 않은 느낌), 빈뇨, 배뇨(소변을 눔)통",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404335/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2023-05-22",
+   "last_observed_at": "2026-12-13T05:25:21Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:06Z",
    "last_observed_at": "2026-08-28T13:24:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200404335-249908c2",
+   "content_sha256": "249908c2a8beea2d1444bc4742271b7dfa5e99bb3b438e97492ae239865f5204",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) (물과 함께) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404335/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

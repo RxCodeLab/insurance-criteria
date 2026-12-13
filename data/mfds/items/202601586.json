@@ -7,22 +7,31 @@
  "permit_date": "20260601",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M280913]글리코피로니움브롬화물(미분화)|[M258126]포르모테롤푸마르산염수화물(미분화)|[M280472]베클로메타손디프로피오네이트(미분화)",
+ "main_item_ingr": "[M280472]베클로메타손디프로피오네이트(미분화)|[M258126]포르모테롤푸마르산염수화물(미분화)|[M280913]글리코피로니움브롬화물(미분화)",
  "main_item_ingr_eng": "Anhydrous Beclomethasone Dipropionate Micronized/Formoterol Fumarate Hydrate Micronized/Glycopyrronium Bromide(Micronised)",
  "edi_code": "",
  "atc_code": "R03AL09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601586",
- "history_fetched_at": "2026-09-08T09:05:15Z",
  "revisions": [
   {
    "revision_id": "202601586-2a3f0885",
    "content_sha256": "2a3f08850fc5f6a5c9999638a92d625bfb3aa811de43604624e950880da7f195",
    "ee_text": "성인에서 지속성 베타2-효능약과 흡입용 코르티코스테로이드 병용요법 또는 지속성 베타2-효능약과 지속성 무스카린 수용체 길항제 병용요법으로 적절히 조절되지 않는 중증의 만성폐쇄성폐질환(COPD)의 유지요법 (증상 조절 및 악화 감소)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601586/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:15Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-06-01"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601586-a070b4ab",
+   "content_sha256": "a070b4ab29b7a1430b6873e1ed5c22b0796f4fcd8151fe6ff724f7d02be24834",
+   "text": "이 약은 경구 흡입용으로만 사용하여야 한다. ○ 성인 : 1회 2번을 1일 2회 경구 흡입한다. 1일 최대 흡입횟수는 1회 2번, 1일 2회이다. ○ 소아 18세 미만의 소아환자에 대한 이 약의 안전성 및 유효성은 확립되지 않았다. ○ 고령자 고령자에서 투여량을 조절할 필요가 없다. ○ 신장애 환자 경도에서 중등도의 신장애 환자에게 권장 용량으로 사용할 수 있다. 그러나, 중증 신장애 환자 또는 특히 유의한 체중 감소가 있는 경우의 투석을 요하는 말기 신장병 환자에게는 신중히 투여해야 한다(잠재적인 위험보다 이득이 큰 경우에만 투여). ○ 간장애 환자 간장애환자에서 이 약의 사용에 대한 자료는 없다. 이러한 환자에게 주의하여 사용해야 한다. 중증의 간장애 환자에게 투약할 경우에는 약물의 노출이 증가될 수 있으므로 주의하여 사용해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601586/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "674900371,674900372",
  "atc_code": "D11AH02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200209697",
- "history_fetched_at": "2026-09-08T08:36:33Z",
  "revisions": [
   {
    "revision_id": "200209697-0c3f9d0f",
    "content_sha256": "0c3f9d0fa93e99abe895202cb1ccea36aca942036ae70a01e6defc7b864c8ca3",
    "ee_text": "다음 환자의 경증 ∼ 중등도 아토피 피부염의 2차치료제로서 단기 치료 또는 간헐적 장기치료 - 면역기능이 정상인 2세 이상의 소아 및 성인 환자 - 대체요법이나 기존치료법에 효과가 없거나 내약성이 있는 환자",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209697/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:33Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209697-989a7c43",
+   "content_sha256": "989a7c4391d40000f7af295fe4ac586a87f418f008b01769f4bf39498a6f56bd",
+   "text": "1일 2회 환부에 얇게 도포하며 모든 피부(점막을 제외한 머리, 얼굴, 목, 간찰성 부위 등)에 사용가능하다. 단, 환부를 밀폐시 안전성, 유효성은 조사되지 않았으므로 밀폐시키지 말아야 한다. 아토피 피부염의 장기간 치료 시 증상이 보이기 시작할 때 바로 치료를 시작해야 증상의 악화를 막을 수 있다. 증상이 지속되는 한 하루 2번씩 바른다. 6주 내에 증후와 증상이 개선되지 않거나 악화되는 경우 아토피 피부염이 맞는지 다시 검사해봐야 한다. 만약 중단 시 증후가 다시 보이면 악화를 막기 위한 치료를 다시 시작한다. 소아(2 ∼ 11세), 청소년(12 ∼ 17세)의 용법용량은 성인과 같으며, 2세 미만의 환자는 추가자료가 더 제공되지 않는 한 적용이 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209697/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

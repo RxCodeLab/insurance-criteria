@@ -13,6 +13,11 @@
  "atc_code": "N06AA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500626",
  "history_fetched_at": "2026-12-06T22:29:02Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "449cf59bcdc802e107ab78bacc2c86cfa4b045adf8d3af0a50a74f34d1bb2764",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500626/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198500626-449cf59b",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "449cf59bcdc802e107ab78bacc2c86cfa4b045adf8d3af0a50a74f34d1bb2764",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500626/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198500626-30ab41bb",
+   "content_sha256": "30ab41bbf50a2744ede6d1332ceade95ec911f33ce0b0ca8d2b5951b0185cff0",
+   "text": "○ 성인 : 염산아미트리프틸린으로서 1일 30-75㎎을 2-3회 분할 경구투여하고 필요시 1일 150㎎까지 점차적으로 증량한다. 드물게 1일 300㎎까지 증량할 수 있다. ○ 야뇨증에는 1일 10-30㎎을 취침전에 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500626/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

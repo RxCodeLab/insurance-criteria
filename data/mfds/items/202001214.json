@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:28Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202001214-46184245",
+   "content_sha256": "46184245eca33ea822f30da6b15ae2c46ce5ee9d382d3a662c5cbd4637759585",
+   "text": "- 만 12세 이상 소아 및 성인 : 1회 2캡슐씩 1일 3~4회 (4~6시간마다) 필요시 복용한다. 1일 최대 4그램 (12캡슐)을 초과하여 복용하지 않는다. 이 약은 가능한 최단기간동안 최소 유효용량으로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001214/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:51Z",
+   "last_observed_at": "2026-12-13T05:26:51Z"
+  }
  ]
 }

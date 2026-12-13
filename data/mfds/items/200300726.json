@@ -7,7 +7,7 @@
  "permit_date": "20030710",
  "cancel_date": "20251016",
  "status": "취하",
- "main_item_ingr": "[M051415]푸르설티아민|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M051415]푸르설티아민",
  "main_item_ingr_eng": "Acetaminophen/Fursultiamine",
  "edi_code": "",
  "atc_code": "N02BE51",
@@ -20,8 +20,19 @@
    "ee_text": "1. 주효능, 효과 : 감기로 인한 발열 및 동통, 치통 2. 다음 질환에도 사용할 수 있다. : 두통, 신경통, 근육통, 월경통, 관절통, 류마티스성 동통",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300726/EE",
    "first_observed_at": "2026-08-27T12:57:23Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
+   "last_observed_at": "2026-12-13T05:25:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300726-cdea1afb",
+   "content_sha256": "cdea1afb28a121e51e9ba6187512a4e5c409738f11cfbd72a82992b11fc8f36a",
+   "text": "성인 : 1일 3회, 1회 1-2정 복용 12세 이상 : 1일 3회, 1회 1정씩 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300726/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

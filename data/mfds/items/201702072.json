@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BD08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201702072",
- "history_fetched_at": "2026-08-28T13:24:55Z",
  "revisions": [
   {
    "revision_id": "201702072-351d7688",
    "content_sha256": "351d7688de3ac8829e675ec85e8db4ce888bf71082cdbfd8b708253bb3548e21",
    "ee_text": "절박성 뇨실금, 빈뇨, 요절박과 같은 과민성방광 증상의 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702072/EE",
    "first_observed_at": "2026-08-28T13:24:55Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702072-ec200348",
+   "content_sha256": "ec200348247a1105bd1de69b550ca9a6bb56f411f730723bb74316094f1da2b5",
+   "text": "통상 성인(고령자 포함)에서는 권장용량으로서 5mg을 1일 1회 투여한다. 필요한 경우 1일 1회 최대 10mg까지 증량할 수 있다. 이 약은 식사와 무관하게 복용할 수 있으며 물과 함께 한번에 삼키도록 한다. 다음의 환자에게는 용법·용량의 조절이 필요하다. 1. 신장애환자 경증 및 중등도 신장애환자(creatinine clearance>30ml/min)의 경우 용량을 조절할 필요가 없다. 중증의 신장애환자(creatinine clearance≤30ml/min)의 경우 신중한 투여가 필요하며 1일 1회 5mg을 초과하지 않도록 한다 2. 간장애환자 경증의 간장애환자의 경우 용량을 조절할 필요가 없다. 중등도 간장애환자(Child-Pugh 등급B)의 경우 신중한 투여가 필요하며 1일 1회 5mg을 초과하지 않도록 한다. 3. 강력한 cytochrome P450 3A4(CYP3A4) 저해제를 투약하고 있는 환자 케토코나졸 또는 다른 강력한 CYP3A4 저해제(예: 리토나비어, 넬피나비어, 이트라코나졸)를 투약하고 있는 환자의 경우 1일 최대용량을 5mg으로 제한한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702072/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
   }
  ]
 }

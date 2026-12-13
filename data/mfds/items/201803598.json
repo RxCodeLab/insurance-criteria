@@ -7,22 +7,31 @@
  "permit_date": "20180904",
  "cancel_date": "20240307",
  "status": "취하",
- "main_item_ingr": "[M040133]리보플라빈|[M223262]티아민질산염|[M223167]우르소데옥시콜산",
+ "main_item_ingr": "[M223167]우르소데옥시콜산|[M223262]티아민질산염|[M040133]리보플라빈",
  "main_item_ingr_eng": "Riboflavin/Thiamine Nitrate/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A05AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803598",
- "history_fetched_at": "2026-08-28T13:25:01Z",
  "revisions": [
   {
    "revision_id": "201803598-59a309ed",
    "content_sha256": "59a309edc518c68427bb20c20474dfdfd06ecfd8715bb8995cc19a674951eb83",
    "ee_text": "○ 만성 간질환의 간기능 개선 ○ 간기능 장애에 의한 다음 증상의 개선 : 육체피로, 전신권태",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803598/EE",
    "first_observed_at": "2026-08-28T13:25:01Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-09-04",
+   "last_observed_at": "2026-12-13T05:26:27Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803598-3f8c315b",
+   "content_sha256": "3f8c315b46059fc1e310171450b71c41eec47b2decf3d2c507b1845792d7812f",
+   "text": "성인 : 1회 1캡슐, 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803598/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:27Z",
+   "last_observed_at": "2026-12-13T05:26:27Z"
   }
  ]
 }

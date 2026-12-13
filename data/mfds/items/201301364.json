@@ -7,22 +7,31 @@
  "permit_date": "20130115",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M204410]D-소르비톨|[M040426]염화나트륨|[M040438]염화칼륨|[M217500]염화칼슘수화물|[M051111]염화마그네슘|[M051289]인산일수소칼륨|[M244062]카르복시메틸셀룰로오스나트륨|[M051289]인산일수소칼륨|[M244062]카르복시메틸셀룰로오스나트륨|[M204410]D-소르비톨|[M040426]염화나트륨|[M040438]염화칼륨|[M217500]염화칼슘수화물|[M051111]염화마그네슘",
+ "main_item_ingr": "[M051289]인산일수소칼륨|[M051111]염화마그네슘|[M217500]염화칼슘수화물|[M040438]염화칼륨|[M040426]염화나트륨|[M204410]D-소르비톨|[M244062]카르복시메틸셀룰로오스나트륨|[M051289]인산일수소칼륨|[M244062]카르복시메틸셀룰로오스나트륨|[M204410]D-소르비톨|[M040426]염화나트륨|[M040438]염화칼륨|[M217500]염화칼슘수화물|[M051111]염화마그네슘",
  "main_item_ingr_eng": "Calcium Chloride Hydrate/Carboxymethylcellulose Sodium/D-Sorbitol/Dibasic Potassium Phosphate/Magnesium Chloride/Potassium Chloride/Sodium Chloride",
  "edi_code": "",
  "atc_code": "A01AD11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201301364",
- "history_fetched_at": "2026-08-28T13:24:29Z",
  "revisions": [
   {
    "revision_id": "201301364-a6083731",
    "content_sha256": "a6083731f7bcd7e1c05e6d4258209f4c9f288a9f93c683de78a4664298825f96",
    "ee_text": "(분무제) 다음 원인으로 인한 타액분비감소 - 약물치료, 구강 또는 인후 부근의 방사선 치료, 타액선 감염, 구강 또는 인후감염, 치아 또는 구강수술, 발열, 정서적요인",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201301364/EE",
    "first_observed_at": "2026-08-28T13:24:29Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201301364-4d8813f6",
+   "content_sha256": "4d8813f63ac61a5eef291d1456d64293382bff9149876f1f0df26efe6b232b62",
+   "text": "(분무제) 구강내 습기를 유지하는데 필요한 만큼 또는 의사의 지시에 따라 이 약을 구강이나 인후에 1 ～ 2회 동안 직접 분무한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201301364/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

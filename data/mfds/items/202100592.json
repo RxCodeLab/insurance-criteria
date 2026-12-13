@@ -12,17 +12,26 @@
  "edi_code": "642204520",
  "atc_code": "H03BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202100592",
- "history_fetched_at": "2026-09-08T08:59:52Z",
  "revisions": [
   {
    "revision_id": "202100592-eb7c5c01",
    "content_sha256": "eb7c5c0164f53a190a7ab5491dde8714a98c05d0c0e1479b1b27acdacd43cbdb",
    "ee_text": "1. 갑상선기능항진증 2. 아전 갑상선 절제술과 방사선 요오드 요법을 시행하려고 하는 갑상선기능항진증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100592/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:52Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-01-20"
+   "last_observed_at": "2026-12-13T05:27:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202100592-c5d26aee",
+   "content_sha256": "c5d26aeefdef26b0b26ef3e54473b6e74093a5e2cd3a3fb8b6dcb7abd82de3a5",
+   "text": "1. 성인 : 메티마졸로서 1일 초기량을 경증인 경우에는 15mg, 중등도인 경우에는 30-40mg, 중증인 경우에는 60mg을 8시간 간격으로 1일 3회 분할 경구투여한다. 기능항진이 소실함에 따라 유지용량으로는 1일 5-15mg을 1-2회 분할 투여한다. 2. 소아 : 이 약으로서 1일 초기량은 체중 kg당 0.4mg을 8시간 간격으로 1일 3회 분할 투여하며, 기능항진이 소실함에 따라 유지량으로는 초기량의 1/2을 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100592/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
   }
  ]
 }

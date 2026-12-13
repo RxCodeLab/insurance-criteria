@@ -12,22 +12,26 @@
  "edi_code": "645100631,645100632,645100643",
  "atc_code": "V07AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=195700007",
- "history_fetched_at": "2026-12-06T13:50:24Z",
  "revisions": [
   {
    "revision_id": "195700007-91255810",
    "content_sha256": "912558102aca846389abb66c736992c074280c30e4caa9d480d2505f41ae9610",
    "ee_text": "점안제, 주입제, 시약등의 조제나 약품 제조에 사용함",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195700007/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:13Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "912558102aca846389abb66c736992c074280c30e4caa9d480d2505f41ae9610",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "195700007-7d714bb6",
+   "content_sha256": "7d714bb6a8155b6a3ce4c8c7a7db64988ace250186e622719aacaeb239f5c513",
+   "text": "용제로 적당량 사용함",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195700007/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -41,5 +41,16 @@
    "first_observed_at": "2026-08-27T11:58:02Z",
    "last_observed_at": "2026-08-27T11:58:02Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400032-06c979cc",
+   "content_sha256": "06c979cc36caf760f29a528abc0b9a0fbfd1c920596156930af6104e6793bbc9",
+   "text": "1. 우울증 ○ 성인 - 개시요법 : S-아데노실-L-메티오닌으로서 1회 400 mg, 1일 2 ∼ 3회, 15 ∼ 30일 간 경구투여 한다. - 유지요법 : 1회 200 mg, 1일 2 ∼ 3회 경구투여 한다. 이 약은 씹거나 분쇄하지 말고 그대로 삼켜서 복용해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400032/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
  ]
 }

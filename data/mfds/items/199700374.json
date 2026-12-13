@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05CA54",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700374",
- "history_fetched_at": "2026-08-28T13:23:48Z",
  "revisions": [
   {
    "revision_id": "199700374-1ffbf672",
    "content_sha256": "1ffbf672a7f16ed750ec3fb6e4ff9e9d9fb0818fbeb4d21df02051b5067a33cb",
    "ee_text": "1. 동맥경화증, 신경성 심장질환 2. 정신적, 신체적 스트레스에 기인한 활력감퇴 3. 동맥경화증에 기인한 무기력, 피로, 집중력 장애등의 개선",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700374/EE",
    "first_observed_at": "2026-08-28T13:23:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700374-f7245729",
+   "content_sha256": "f724572953bfd64b9f67a085a95d3e28748c52d75f9093ea1112b2ade7bd78d2",
+   "text": "성인 1회 1캅셀씩 2-3회 식전 또는 식사중에 복용할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700374/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

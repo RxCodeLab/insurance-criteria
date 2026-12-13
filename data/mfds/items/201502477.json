@@ -12,17 +12,26 @@
  "edi_code": "642203781,642203791",
  "atc_code": "A03BB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502477",
- "history_fetched_at": "2026-09-08T08:48:53Z",
  "revisions": [
   {
    "revision_id": "201502477-e269a117",
    "content_sha256": "e269a117f2174b5d11b2ca9f38debb737ba12ca24b6cfde3fecdca5d96b9d6af",
    "ee_text": "(정제) 위장관계의 경련 및 기능적 운동장애 (주사제) 1. 위장관계의 경련 및 기능적 운동장애 2. 소화관 내시경 검사 전 투약 : 십이지장의 무긴장증과 오디괄약근의 이완",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502477/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:53Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502477-8dfd8b0a",
+   "content_sha256": "8dfd8b0ae59b1bc6a9026d7d7143171063af82dcd372fae9ee1365b2f650d6ad",
+   "text": "(정제) 성인 : 시메트로퓸브롬화물로서 1회 50 mg을 1일 2 ∼ 3회 투여한다. (주사제) 1. 과민성 대장통증을 동반한 위장관경련 : 시메트로퓸브롬화물으로서 1회 5 mg을 근육 또는 정맥주사한다. 2. 검사 전 투약 : 이 약으로서 1회 10 mg을 40분 이상에 걸쳐 정맥주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502477/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:01Z",
+   "last_observed_at": "2026-12-13T05:26:01Z"
   }
  ]
 }

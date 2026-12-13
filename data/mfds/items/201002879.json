@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201002879",
- "history_fetched_at": "2026-09-08T08:43:58Z",
  "revisions": [
   {
    "revision_id": "201002879-0832f703",
    "content_sha256": "0832f7034c3b0a577a85fe2503375df520ef88dce9f572c2a0186e6d80482a56",
    "ee_text": "소염제 및 진통제의 투여를 요하는 골관절염, 류마티스관절염, 수술후 통증",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002879/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:58Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201002879-eb0a9ff3",
+   "content_sha256": "eb0a9ff38235e98c3bc4180cacb48a2eaaec26d330771d55afe1a772a94098f7",
+   "text": "본 제제는 경구용으로 씹지말고 삼켜서 복용한다. -성 인 : 1일 권장 투여량은 2정(1g)으로 1일 1회 취침전에 복용한다. 증상이 심하거나 지속적일 경우 또는 급속히 악화되는 동안에는 추가로 1-2정 (500mg~1g)을 아침에 복용한다. -고령자 : 다른 많은 약들과 마찬가지로 고령의 환자에서는 혈중농도가 더 높게 나타 날 수 있다. 고령자는 1일 권장용량인 (2정)1g을 초과하지 말아야 하며 경 우에 따라서는 1정(500mg)의 투여로도 만족할 만한 증상 경감 효과를 얻을 수 있다. -소 아 : 소아에 대한 본 제제의 사용에 관한 임상자료는 아직 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201002879/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403583",
- "history_fetched_at": "2026-09-08T08:47:27Z",
  "revisions": [
   {
    "revision_id": "201403583-cb6666b9",
    "content_sha256": "cb6666b956f082c37ae0b42222f23bb68c4ce849bb2f0a3168a2019758e9f0dc",
    "ee_text": "만성간질환에서 간기능 개선",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403583/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:27Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403583-05c59468",
+   "content_sha256": "05c59468cf0d3ea3a68929584a234defa89f0cf6596ab3fb56d0df28e0ea5726",
+   "text": "성인 1회 2정씩 하루 1~3회 복용 의사에 처방에 따라 보충제와 함께 복용가능하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403583/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

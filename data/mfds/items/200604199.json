@@ -12,17 +12,15 @@
  "edi_code": "642901260",
  "atc_code": "C08CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200604199",
- "history_fetched_at": "2026-09-08T08:40:11Z",
  "revisions": [
   {
    "revision_id": "200604199-67b02702",
    "content_sha256": "67b02702c3df8116479c135d3e2a52a9e0c2c8abc2f494ab293a85b3f70deba9",
    "ee_text": "1. 고혈압, 관상동맥의 고정폐쇄(안정형협심증) 또는 관상혈관계의 혈관경련과 혈관수축(이형협심증)에 의한 심근성허혈증 2. 최근 혈관조영술로 관상동맥심질환이 확인된 환자로 심부전이 없거나 심박출량이 40% 미만이 아닌 환자의 - 협심증으로 인한 입원의 위험성 감소 - 관상동맥 혈관재생술에 대한 위험성 감소",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604199/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:11Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2024-01-19"
+   "last_observed_at": "2026-12-13T05:25:26Z"
   },
   {
    "revision_id": "200604199-2b0ae065",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:40:11Z",
    "last_observed_at": "2026-09-08T08:40:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200604199-f2eb45ce",
+   "content_sha256": "f2eb45cead695111b744e54c38d103e3eb136ed5e95068ab504279537fe40764",
+   "text": "<성인> 암로디핀으로서 1일 1회 5mg을 경구투여하며 환자의 반응에 따라 1일 최고 10 mg까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다. <소아 (만 6-17세)> 효과적인 혈압강하를 위한 암로디핀의 경구투여 용량은 1일 1회 2.5 mg-5 mg이다. 소아환자에서 1일 5 mg을 초과하는 용량은 연구되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604199/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:28Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002298-e0b3ee60",
+   "content_sha256": "e0b3ee60e8e106ea342e721bf804369b10bf8a3e90824425be9b0682b2754c2a",
+   "text": "이 약은 레보도파 함유 제제와 병용 투여한다. ◌ 파킨슨병 성인에게 조니사미드로 1일 1회 25mg을 경구 투여한다. 1일 25mg을 상회하는 1일 50mg 투여 시에는 운동 기능 개선 효과가 관찰되지 않았다. 파킨슨병 증상의 wearing-off 현상(약효의 지속시간이 짧아지는 현상) 개선을 위해 1일 1회 50mg을 경구 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002298/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:53Z",
+   "last_observed_at": "2026-12-13T05:26:53Z"
+  }
  ]
 }

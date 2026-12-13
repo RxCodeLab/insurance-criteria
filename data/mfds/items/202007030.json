@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A08AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007030",
- "history_fetched_at": "2026-09-08T08:59:30Z",
  "revisions": [
   {
    "revision_id": "202007030-ce281beb",
    "content_sha256": "ce281beb882a25007451a016cc9046aea747191ec322e30f38a9c38a1d76b531",
    "ee_text": "비만 또는 과체중시 체중감량(줄임) 보조제",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007030/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:30Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-14"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007030-6e4a8c27",
+   "content_sha256": "6e4a8c275d95abc398f5ba7e34bb6701abd56f10d6a22ea354f4f658cb920113",
+   "text": "성인 : 1회 1~2캡슐, 1일 3회 식사 중 큰 컵으로 물 한 컵과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007030/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

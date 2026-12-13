@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07DA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004421",
- "history_fetched_at": "2026-09-08T08:59:08Z",
  "revisions": [
   {
    "revision_id": "202004421-5b7d7c49",
    "content_sha256": "5b7d7c493f3263e108000dca65523af7b41d39d3a0a5505b54e702299dde2565",
    "ee_text": "1. 주효능 효과 급성설사, 만성설사",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004421/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:08Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-06-16"
+   "last_observed_at": "2026-12-13T05:26:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004421-495e7131",
+   "content_sha256": "495e7131562fd5258d22ce5a439170087f2b7a624b798664c43057ecdb99c5b6",
+   "text": "ㆍ성인 1) 급성설사 : 초회량은 염산로페라미드로서 4mg을 경구투여하고, 유지량으로는 묽은 변이 있을 때마다 2mg씩을 투여한다. 1일 상용량은 6-8mg이며, 1일 최대투여량은 16mg이다. 2) 만성설사 : 초회량은 염산로페라미드로서 4mg을 경구투여하고, 설사가 치료될 때까지 묽은 변이 있을 때마다 2mg을 투여한다. 그 이후에는 환자 개별적으로 필요에 맞도록 용량을 감소시켜야 한다. 1일 최적투여량이 결정되면 이를 1일 1회 또는 1일 2회로 나누어 투여한다. 보통 유지용량은 1일 2-6mg이며, 1일 최대용량은 16mg이다. ㆍ소아(9-12세) - 급성설사 : 초회량은 염산로페라미드로서 2mg을 경구투여하고, 유지량으로는 묽은 변이 있을 때마다 2mg씩을 투여한다. 1일 최대용량은 6mg이다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004421/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:59Z",
+   "last_observed_at": "2026-12-13T05:26:59Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902001",
- "history_fetched_at": "2026-09-06T21:46:11Z",
  "revisions": [
   {
    "revision_id": "201902001-642e29a9",
    "content_sha256": "642e29a9061963dfc4e82adea5e3c223d3f35cff94373979435b10ccfe1bfbd6",
    "ee_text": "○ 다음경우의 비타민 B1, E의 보급 - 육체피로 - 임신․수유기 - 병중․병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 ○ 아연의 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902001/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:46:11Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-04-02"
+   "last_observed_at": "2026-12-13T05:26:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902001-57944e77",
+   "content_sha256": "57944e77ca73d57956f529cc2b5306e5e9557e43c256c12cb6f6feb3a2d9e977",
+   "text": "성인 1일 1회 1정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902001/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:34Z",
+   "last_observed_at": "2026-12-13T05:26:34Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700095",
- "history_fetched_at": "2026-12-07T18:56:58Z",
  "revisions": [
   {
    "revision_id": "198700095-ba65ef67",
    "content_sha256": "ba65ef679532db0b5fbd42ee1270373536a8634fa538f7be9faa9fe9e25a85bd",
    "ee_text": "체력증강, 병중병후, 회복촉진, 식욕증진, 간장보호, 피로회복, 어린이 발육촉진, 빈혈치료, 기타 함유 비타민 결핍증 치료",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700095/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:19Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ba65ef679532db0b5fbd42ee1270373536a8634fa538f7be9faa9fe9e25a85bd",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "198700095-88523f0a",
+   "content_sha256": "88523f0adcae49780f11ee20e0596e7fc8853a34132bebdd4da40fe540db26ea",
+   "text": "다음 용량을 1일 2-3회 식후에 복용한다. 성인 : 15밀리리터, 어린이 : 5-10밀리리터 소아 : 3-5밀리리터",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700095/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

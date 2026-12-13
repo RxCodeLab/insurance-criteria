@@ -7,22 +7,31 @@
  "permit_date": "20040302",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M204304]피리독신염산염|[M223240]토코페롤아세테이트|[M084179]홍화유",
+ "main_item_ingr": "[M084179]홍화유|[M223240]토코페롤아세테이트|[M204304]피리독신염산염",
  "main_item_ingr_eng": "Pyridoxine Hydrochloride/Safflower Oil/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "C10B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403873",
- "history_fetched_at": "2026-08-28T13:24:06Z",
  "revisions": [
   {
    "revision_id": "200403873-b9747139",
    "content_sha256": "b9747139b29a05f585435a8da54b22a61c77bd6cce166618bf24133081a7ec32",
    "ee_text": "비만증, 당뇨성ㆍ본태성 고콜레스테롤혈증에 의한 지질대사 개선",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403873/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:21Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403873-0d887d45",
+   "content_sha256": "0d887d45f50be90aebef5096e29c0a855342be5195303a82657afca233eb47c1",
+   "text": "1일 3회, 1회 3캡슐을 식전 30분 전에 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403873/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "C04AD03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199803060",
- "history_fetched_at": "2026-12-04T22:04:18Z",
  "revisions": [
   {
    "revision_id": "199803060-32d41c04",
    "content_sha256": "32d41c04bfba3b10dac0c1df6bf6cbf08f774b80bffc8b5af07ab4b9e10d8d8f",
    "ee_text": "말초동맥순환장애(간헐성파행) 초기 치료 및 경구치료 시 보조요법",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803060/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:09Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2022-09-26"
+   "last_observed_at": "2026-12-13T05:25:13Z"
   },
   {
    "revision_id": "199803060-ae9f93c9",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:32:09Z"
   }
  ],
- "history_revision": [
-  "32d41c04bfba3b10dac0c1df6bf6cbf08f774b80bffc8b5af07ab4b9e10d8d8f",
-  "24"
+ "usage_revisions": [
+  {
+   "revision_id": "199803060-d6dcdec0",
+   "content_sha256": "d6dcdec035bfaa7bf23246d4d62f6925a40d9f019f4ed4b70087c502ef3bcf5b",
+   "text": "1. 정맥주사 : 성인 펜톡시필린으로서 1일 100mg을 주사하며 환자를 눕히고 적어도 5분간 걸쳐서 천천히 정맥주사한다. 환자의 개별적인 반응을 시험하기 위해 처음에는 생리 식염주사액에 희석시켜투여하는 것이 바람직하다. 2. 점적 정맥주사 : 처음에는 1일 100mg을 250~500ml의 주입용액(생리식염주사액, 5%과당주사액 등)에 혼합하여 90~180분동안 점적 정맥주사한다. 그 다음날부터 1일 용량이 300mg이 될 때까지 매일 50mg씩 증량한다. 심한 순환장애시에는 1일 2회 주사한다. 3. 정맥주사나 점적 정맥주사의 보조요법으로 정제 100~200mg을 투여할 수 있다. 증상이 개선된 후에는 경구투여로 치료를 계속할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803060/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "658603320",
  "atc_code": "A06AC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201506591",
- "history_fetched_at": "2026-09-08T08:49:34Z",
  "revisions": [
   {
    "revision_id": "201506591-04e016f4",
    "content_sha256": "04e016f47cf83f05081f9320cb7a0694f1c2a22c227ff0e3c6a1d561a86ad6d2",
    "ee_text": "만성변비, 비특이성 설사, 과민대장증후군에서의 변비 보조요법 및 설사",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506591/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:34Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:04Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201506591-194b9407",
+   "content_sha256": "194b94072ab4be9c6dfb4e22f626d1f0aa1d3e30235407166de942b41609e375",
+   "text": "이 약은 적어도 250 mL의 물 또는 액체와 함께 경구투여한다. 이 약을 충분한 액체 없이 복용하면 질식의 원인이 된다(사용상의 주의사항 참조). ○ 성인 : 폴리카르보필칼슘으로서 1회 1,250 mg 1일 1 ~ 4회 경구투여한다. ○ 소아(6 ~ 12세) : 폴리카르보필칼슘으로서 1회 625 mg 1일 1 ~ 3회 경구투여한다. 6세 이하의 소아는 의사와 상담할 것. 용량은 식이요법, 운동, 이전의 하제 사용 또는 변비의 통증에 따라 다양할 수 있다. 추천되는 성인 초기 용량은 1일 1,250 ~ 2,500 mg이며 1일 5,000 mg까지 증량이 가능하다. 이 약은 12 ~ 72시간 이내에 결과가 나타난다. 취침 직전에는 복용하지 않으며, 최소 1시간은 소화를 시킨 후 잠자리에 들도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506591/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:04Z",
+   "last_observed_at": "2026-12-13T05:26:04Z"
   }
  ]
 }

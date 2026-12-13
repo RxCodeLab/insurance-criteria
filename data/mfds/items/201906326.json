@@ -12,17 +12,26 @@
  "edi_code": "664901840",
  "atc_code": "R05CB15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906326",
- "history_fetched_at": "2026-09-08T08:56:19Z",
  "revisions": [
   {
    "revision_id": "201906326-28e86e53",
    "content_sha256": "28e86e531daae7c5ef3135e81ab66f4dce431354ddaf286437ad2d1b343be01a",
    "ee_text": "급 만성 호흡기질환에서의 점액용해 및 거담",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906326/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:19Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-09-05"
+   "last_observed_at": "2026-12-13T05:26:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906326-896c2a2b",
+   "content_sha256": "896c2a2bda2ff3982f2fa549d5695cfda520ea553ef7c0746bef89e7f20a837f",
+   "text": "1일 2~3회, 1회 1캡슐씩 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906326/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:43Z",
+   "last_observed_at": "2026-12-13T05:26:43Z"
   }
  ]
 }

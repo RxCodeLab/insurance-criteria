@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D07CC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500950",
- "history_fetched_at": "2026-08-28T13:24:41Z",
  "revisions": [
   {
    "revision_id": "201500950-0c01ccc8",
    "content_sha256": "0c01ccc815fb5e58d385c8c534202f5220cebede8547e6a1fa671ae6d9c14517",
    "ee_text": "세균성 또는 진균성 감염 또는 감염이 우려되는 코르티코이드 반응성피부질환 : 알레르기피부염, 접촉피부염, 아토피피부염, 지루피부염, 습진, 간찰진, 박탈피부염, 만성단순태선(신경성피부염)",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500950/EE",
    "first_observed_at": "2026-08-28T13:24:41Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500950-631bfbff",
+   "content_sha256": "631bfbff4f1c91f425651095c80ce140a51b55f0d5c546b46b5cd9be356035c4",
+   "text": "1일 2회 아침, 저녁 적당량을 환부와 그 주위에 엷게 바른 후 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500950/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

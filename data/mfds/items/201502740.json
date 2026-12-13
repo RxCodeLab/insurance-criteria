@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502740",
- "history_fetched_at": "2026-09-08T08:48:59Z",
  "revisions": [
   {
    "revision_id": "201502740-63af0dab",
    "content_sha256": "63af0dabb5e75d67b7044a2c023e7e73e46825dfb0921e0b8dcf0945d506f7c9",
    "ee_text": "안구자극감의 예방, 안구건조증상의 완화",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502740/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:59Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502740-d7c4c5a0",
+   "content_sha256": "d7c4c5a0c8f9ef672ae56ad937a8b5a42cd27cae40933b6e61779776b52a361a",
+   "text": "1회 용기의 끝부분을 비틀어서 개봉한 후 한쪽 눈당 1~2방울을 떨어뜨린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502740/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:01Z",
+   "last_observed_at": "2026-12-13T05:26:01Z"
   }
  ]
 }

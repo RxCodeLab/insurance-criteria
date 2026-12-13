@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:17Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201101909-50fdac5a",
+   "content_sha256": "50fdac5a758dff22a6bf9af336a823a74b37889cfff7916244662a78b11b04c9",
+   "text": "통상 소아에 대해서 세파클러로써 20~40mg(역가)/kg을 1일 3회로 분할하여 경구투여한다. 또한, 연령, 체중 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201101909/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
  ]
 }

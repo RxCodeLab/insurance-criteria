@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L04AC22",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302374",
- "history_fetched_at": "2026-09-08T09:02:17Z",
  "revisions": [
   {
    "revision_id": "202302374-8db549c0",
    "content_sha256": "8db549c04373505be76e733bebd170673fd66adc71a3102e2620434aba7d5058",
    "ee_text": "전신 농포성 건선 성인 환자의 급격한 악화 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302374/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:17Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-08-09"
+   "last_observed_at": "2026-12-13T05:27:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302374-6384bff4",
+   "content_sha256": "6384bff46d14ec9624bddde6a087e7e9b15eb568d955fee14b2fd2332e0818a0",
+   "text": "이 약의 치료는 염증성 피부 질환 환자의 치료 경험이 풍부한 의사를 통해 시작되고 관리되어야 한다. 이 약 900mg (2개의 450mg/7.5mL 바이알)를 단회 정맥으로 점적주입 한다. 만약 악화 증상이 지속되는 경우, 최초 투여로부터 1주 후 이 약 900 mg(2개의 450mg/7.5mL 바이알)을 추가로 투여할 수 있다. 사용 방법 이 약은 사용 전 반드시 희석하며, 이 약의 투여시 ‘사용상의 주의사항 11. 적용상의 주의’항을 참조한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302374/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:30Z",
+   "last_observed_at": "2026-12-13T05:27:30Z"
   }
  ]
 }

@@ -7,22 +7,39 @@
  "permit_date": "20210913",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040438]염화칼륨|[M040426]염화나트륨|[M244445]히프로멜로오스2910|[M256191]콘드로이틴설페이트나트륨",
+ "main_item_ingr": "[M256191]콘드로이틴설페이트나트륨|[M244445]히프로멜로오스2910|[M040426]염화나트륨|[M040438]염화칼륨",
  "main_item_ingr_eng": "Hypromellose 2910/Potassium Chloride/Sodium Chloride/Sodium Chondroitin Sulfate",
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106502",
- "history_fetched_at": "2026-08-28T13:25:25Z",
  "revisions": [
   {
    "revision_id": "202106502-afd5402c",
    "content_sha256": "afd5402cec19272a13423e1b81d20b3016467fae3f4f2a1f806bfce5414b10d6",
    "ee_text": "눈의 피로, 눈물의 보조(눈의 건조), 하드콘택트렌즈 또는 소프트렌즈 착용시 불쾌감, 눈의 침침함.(눈곱이 많을 때 등)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106502/EE",
    "first_observed_at": "2026-08-28T13:25:25Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-09-13",
+   "last_observed_at": "2026-12-13T05:27:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106502-3c5171aa",
+   "content_sha256": "3c5171aa2c3aca71e370e0d46d7d185ada75f0e43df35bc179e373c97209539a",
+   "text": "1회 1~2방울, 1일 4~5회 점안한다. 점안 후 남은액과 용기는 버린다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106502/UD",
+   "official_revision_date": "20210913"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:44:42Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3c5171aa2c3aca71e370e0d46d7d185ada75f0e43df35bc179e373c97209539a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106502/UD"
  ]
 }

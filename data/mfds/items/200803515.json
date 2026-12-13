@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M03BX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200803515",
- "history_fetched_at": "2026-09-08T08:42:24Z",
  "revisions": [
   {
    "revision_id": "200803515-b8f871af",
    "content_sha256": "b8f871af88aa9ed5f186a0dcfe9f102cac8ed6ae91dd58d33a91edd14d11d824",
    "ee_text": "1. 근골격계 질환에 수반하는 근육연축 : 경견완증후군, 요통, 추간판헤르니아 2. 신경계 질환에 의한 경직성 마비 : 뇌혈관장애, 경직성 척수마비, 경부척추증, 뇌성마비, 외상후유증(척수손상, 두부외상), 척수소뇌변성증, 다발성 경화증, 근위축성 축색 경화증",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803515/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:24Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200803515-926b697c",
+   "content_sha256": "926b697cbdc95cfb2ce1259d376deb5e343aac5395ff8704e83a28813a2c90cb",
+   "text": "1. 근육연축 티자니딘으로서 1회 1-2㎎ 1일 3회 식후에 경구투여한다. 2. 경직성 마비 티자니딘으로서 초기에는 1회 1-2㎎ 1일 3회 식후에 경구투여하고 효과가 나타나면 1일 6-9㎎까지 점차 증량하여 1일 3회 식후에 분할 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803515/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

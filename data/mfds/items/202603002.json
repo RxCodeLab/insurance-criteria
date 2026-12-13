@@ -7,22 +7,31 @@
  "permit_date": "20261002",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040353]아세트아미노펜|[M223183]카페인무수물|[M051415]푸르설티아민",
+ "main_item_ingr": "[M051415]푸르설티아민|[M223183]카페인무수물|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine/Fursultiamine",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "N02BE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603002",
- "history_fetched_at": "2026-10-03T17:25:36Z",
  "revisions": [
   {
    "revision_id": "202603002-b745fa52",
    "content_sha256": "b745fa5269e4d9cd18e7a863a9190939578c1f84e3cf6f3c411e46762c525b83",
    "ee_text": "감기의 제증상(여러증상)(인후(목구멍)통, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603002/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-10-03T17:25:36Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-02"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603002-bb67bf1a",
+   "content_sha256": "bb67bf1af067dc4fc58ad2c6474a80c6bec07b15c19d3c903af668026fde06ea",
+   "text": "만 15세 이상 및 성인 : 1일 3회, 1회 1정 식후 30분에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603002/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

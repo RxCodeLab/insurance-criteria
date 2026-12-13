@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200900963",
- "history_fetched_at": "2026-09-08T08:43:04Z",
  "revisions": [
   {
    "revision_id": "200900963-1ef7f0f2",
    "content_sha256": "1ef7f0f236c78d364a1d0b8c16ad6d17aef3e51975e4853e002ec4297251f90d",
    "ee_text": "눈의 건조증상의 완화, 자극의 일시적 경감",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900963/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:04Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200900963-10946628",
+   "content_sha256": "10946628b11787405d2e74592feab4cf8ced3914f520d510dc032732f2bababd",
+   "text": "필요시 1~2방울 점안(눈에넣음)한다. 증상에 따라 적절히 증감한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200900963/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

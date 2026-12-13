@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007983",
- "history_fetched_at": "2026-08-28T13:25:22Z",
  "revisions": [
   {
    "revision_id": "202007983-4845cba6",
    "content_sha256": "4845cba6d39021875dfb00d74bcb011b4491ba8fd66cb9d7fac43210310488cf",
    "ee_text": "혈관성 뇌질환 후유증, 기억력 장해, 집중력 장해 등의 정신 신경쇠약",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007983/EE",
    "first_observed_at": "2026-08-28T13:25:22Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-11-18",
+   "last_observed_at": "2026-12-13T05:27:02Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007983-d3789da2",
+   "content_sha256": "d3789da25c306035fcf6e0756d53009bbb2e2276931281e4ba77ab25c47fe8c9",
+   "text": "성인 1회 1정, 1일 2 - 3회 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007983/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

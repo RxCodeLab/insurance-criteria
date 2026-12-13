@@ -12,17 +12,26 @@
  "edi_code": "674900451",
  "atc_code": "M01AE17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200706794",
- "history_fetched_at": "2026-09-08T08:41:35Z",
  "revisions": [
   {
    "revision_id": "200706794-7f055682",
    "content_sha256": "7f055682aa476df3e297a0df88789f533dcccbaccc7df0efdbd5893dfe2a5a06",
    "ee_text": "수술 후 통증, 급성 요통 완화",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706794/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:35Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200706794-b73b5f72",
+   "content_sha256": "b73b5f7281330b173cb08ed5216336820f0143a199c3bc222c3683ff34af8333",
+   "text": "1. 수술 후 통증 성인: 덱스케토프로펜으로서 1회 50mg을 8~12시간 간격으로 1일 2회 근육주사 또는 6~8시간 간격으로 1일 2~3회 정맥내 주입한다. 정맥내 주입시 덱스케토프로펜으로서 50mg을 100mL의 0.9% 생리식염수로 희석하여 천천히 30분간 주입한다. 일일 최대허용량은 150mg이다. 수술 후 강한 통증을 완화하기 위하여, 마약성 진통제 또는 아세트아미노펜과 병용투여가 가능하다. 장기간의 사용을 금하며, 증상이 나타나는 동안에만 투여한다. 2. 급성 요통 성인: 덱스케토프로펜으로서 1회 50mg을 1일 2회 근육주사한다. 이 약 투여 후 30분이 지나도 통증이 경감되지 않을 경우, 아세트아미노펜과 병용투여가 가능하다. 장기간의 사용을 금하며, 증상이 나타나는 동안에만 투여한다. 고령자: 일반적으로 고령자에게 용량 조절이 필요하지는 않다. 그러나 고령자는 신기능 저하가 있을 수 있으므로 경증의 신장애가 있는 경우 일일 총 투여량을 50mg으로 감량해야 한다. 신장애 환자 : 경증 신장애 환자(크레아티닌 청소율 60~89ml/min)는 일일 총 투여량을 50mg으로 감량해야 한다. 이 약은 중등증 및 중증 신장애 환자(크레아티닌 청소율 ≤ 59ml/min)에게는 투여하면 안 된다. 간장애 환자 : 경증 및 중등증 간장애 환자(Child-Pugh 점수 5-9)는 일일 총 투여량을 50mg으로 감량하고 간기능을 면밀히 관찰해야 한다. 이 약은 중증 간장애 환자(Child-Pugh 점수 10-15)에게는 투여하면 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706794/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

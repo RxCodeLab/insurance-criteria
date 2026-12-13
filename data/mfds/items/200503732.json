@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200503732",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200503732-22fb93f3",
    "content_sha256": "22fb93f336da1fada157c3144566cce4f7a675c895f340f12ac977d7965cbbe2",
    "ee_text": "경구 또는 위장관 영양보급이 불가능 또는 불충분하거나 또는 제한되어 경정맥 영양공급을 실시해야 하는 환자들에게 수분, 전해질, 아미노산 및 칼로리 보급",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503732/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503732-53170a92",
+   "content_sha256": "53170a92116698a2e6676841ecba868306f47d60674b75f87af78d69766487ca",
+   "text": "투여직전에 격벽을 개통하여 A액 및 B액을 혼합하여 사용한다. ○성인 : 총 아미노산으로서 체중 kg 당 1일 1～1.5 g을 최대용량으로 한다. ○투여속도 : 시간당 1. 0 mL (포도당 0.25 g/kg, 아미노산 0.04 g/kg에 해당)을 초과하지 않아야 한다. 12～24시간에 걸쳐서 경중심정맥 내로 점적주사하는 것이 바람직하다. 소아, 고령자, 단백요구량이 많은 화상환자 등의 경우는 용량 및 주입속도를 조절하여 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503732/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

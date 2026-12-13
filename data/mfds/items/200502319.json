@@ -12,17 +12,26 @@
  "edi_code": "641801140",
  "atc_code": "C08CA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502319",
- "history_fetched_at": "2026-09-06T21:44:28Z",
  "revisions": [
   {
    "revision_id": "200502319-a73dcc81",
    "content_sha256": "a73dcc81d2d088e04176c6a8d5f7695f8bff0f0933b18368fade72e2d884e887",
    "ee_text": "1. 관동맥심질환(만성안정형협심증) 2. 고혈압",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502319/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:28Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502319-c35621c7",
+   "content_sha256": "c35621c7250ef60327c6504955e677fa723fb27d1cfea63aad2af675ac5584d4",
+   "text": "처음에는 30밀리그람 또는 60밀리그람을 하루 한번씩 통상 7-14일간 투여하면서 환자의 상태를 충분히 살핀 다음 혈압을 조사하여 용량을 높인다. 약물의 혈중농도가 둘째날부터 안정상태에 도달하므로 환자의 상황을 자주 측정하여 적정기간을 단축할 수 있다. 최고 120밀리그람을 초과하지 않도록 한다. 반드시 환자의 증상에 따라서 조절되어야 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502319/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

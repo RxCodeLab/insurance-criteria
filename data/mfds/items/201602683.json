@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03AE04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201602683",
- "history_fetched_at": "2026-08-28T13:24:49Z",
  "revisions": [
   {
    "revision_id": "201602683-0052d07b",
    "content_sha256": "0052d07b402609cdd9b6f7704810f9cc40b77eccd15ad116190ce0a33dfb817f",
    "ee_text": "임신 전후 및 임신 중 여성을 위한 비타민 및 무기질 보급: 임신 전후 및 임신 중 요구량이 증가된 비타민, 무기질 및 미량원소의 보충 태아 신경관결손의 예방 임신 중 철결핍성 빈혈과 엽산결핍성 빈혈의 예방",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602683/EE",
    "first_observed_at": "2026-08-28T13:24:49Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:10Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201602683-eea43dd0",
+   "content_sha256": "eea43dd05f4ee423c3936e4ae46da7b4c9a29c9164b0a1914df9d5f7f72dbe1b",
+   "text": "성인: 1 일 1 회 1 정을 아침식사와 함께 복용하거나 또는 의사의 지시에 따른다. 입덧이 있는 경우, 정오나 저녁에 복용하는 것을 권장한다. 태아의 신경관결손예방을 위하여 이 약을 적어도 임신계획 1 달 전부터 복용한다. 만일 2~3 개월 후에도 임신되지 않으면, 용량을 반으로 줄여, 1 일 1 회 1/2 정 또는 2 일 1 회 1 정을 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602683/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:10Z",
+   "last_observed_at": "2026-12-13T05:26:10Z"
   }
  ]
 }

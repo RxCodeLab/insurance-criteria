@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AJ",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810810",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200810810-8712e1a9",
    "content_sha256": "8712e1a90784464bea58eb3e2c5c957f677e8f06f1ede1f56b1daebf0d61fec4",
    "ee_text": "베인 상처, 긁힌 상처, 찔린 상처, 긁어서 생긴 상처, 쓸린 상처, 창상(상처)면의 살균 · 소독",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810810/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810810-cccb7116",
+   "content_sha256": "cccb7116d28d7842a54ea3fe416b6abb3bdf523cd8ecf6d02a982e2a2689297a",
+   "text": "1일 수회(여러 차례), 환부(질환 부위)에 적당량을 분사.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810810/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

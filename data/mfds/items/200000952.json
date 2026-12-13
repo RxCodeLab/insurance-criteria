@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01KA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000952",
- "history_fetched_at": "2026-09-08T08:33:38Z",
  "revisions": [
   {
    "revision_id": "200000952-2c3a810d",
    "content_sha256": "2c3a810d43ab32bbd429c07e9854150f029e60f865323aa00b9b137e7136a739",
    "ee_text": "(멸균액 : 2%) 우각경 검사, 우각경 절개, 세극등을 이용한 안저 검사시 사용하는 콘택트 렌즈에 점적하여 검사를 용이하게 한다. (점안액 : 0.3%) 안구건조 증상의 완화 (점안액 : 2%) 백내장 적출술과 수정체 삽입술을 포함한 전안부수술 보조제",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000952/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:38Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200000952-0ff0586f",
+   "content_sha256": "0ff0586fa2cef45d8e6bd811c59324659047741912fd36810a79f562cfdc1c85",
+   "text": "(멸균액 : 2%) 콘택트렌즈의 오목한 부위에 1- 2방울 점적한다. 증상에 따라 적절히 증감한다. (점안액: 0.3%) 1일 1방울 3회 점안한다. 증상에 따라 적절히 증감한다. (점안액: 2%) 전안부 수술시 전안방에 조심스럽게 주입해야 한다. 이 약은 수정체 적출전이나 후에 모두 주입할 수 있다. 수정체 적출전에 주입하면, 백내장 수정체 제거시에 일어날 수 있는 손상으로부터 각막내피 및 기타 안조직을 보호할 수 있다. 이 약은 이식수술 전에 수술기구의 끝이나 수정체를 코팅시키는 데에도 사용할 수 있다. 안방을 유지하거나 수술 처치중에 손실된 이 약을 대치시키기 위해 수술도중에 더 주입할 수도 있다. 이 약은 수술 종결시 전안방으로부터 제거되어야 한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000952/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

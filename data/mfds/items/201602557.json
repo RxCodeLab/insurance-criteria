@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07CA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201602557",
- "history_fetched_at": "2026-09-08T08:50:33Z",
  "revisions": [
   {
    "revision_id": "201602557-057886e5",
    "content_sha256": "057886e5216bf75b3be064882afb29c7c26482c4aae377603c64982555b23c2e",
    "ee_text": "디프테리아, 파상풍, 백일해, 폴리오(소아마비) 및 헤모필루스 인플루엔자 비형균에 의한 침습성 감염증의 예방",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602557/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:33Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:09Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201602557-ac01fa69",
+   "content_sha256": "ac01fa694f4c709d077e860e906fa5ab77695d98d76decad93751b53d3e69d6c",
+   "text": "기초접종: 1회 용량 0.5mL 씩 생후 2, 4, 6개월에 3회 접종한다. 프리필드시린지에 충진된 현탁액을 동결건조 분말 바이알에 넣어 용해(재구성) 후 근육주사한다. 영아의 경우 대퇴부 전외측에 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201602557/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:09Z",
+   "last_observed_at": "2026-12-13T05:26:09Z"
   }
  ]
 }

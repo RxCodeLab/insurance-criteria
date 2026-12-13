@@ -12,22 +12,26 @@
  "edi_code": "642701320",
  "atc_code": "A03FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197200484",
- "history_fetched_at": "2026-12-06T13:55:28Z",
  "revisions": [
   {
    "revision_id": "197200484-aa142551",
    "content_sha256": "aa142551815f59351573890076ea190ba426ea6d5c31536b2b9342c386810c27",
    "ee_text": "(성인) ㆍ 항암화학요법 후 지연된 구역ㆍ구토 예방 ㆍ 방사선요법 유발 구역ㆍ구토 예방 ㆍ 구역ㆍ구토의 증상 치료 (1～18세 소아) ㆍ 2차 치료로써 항암화학요법 후 지연된 구역ㆍ구토 예방",
-   "ee_doc_id": "23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197200484/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:19Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "aa142551815f59351573890076ea190ba426ea6d5c31536b2b9342c386810c27",
-  "23"
+ "usage_revisions": [
+  {
+   "revision_id": "197200484-0644542a",
+   "content_sha256": "0644542a43fdff81629d6587409ed788c50387a673e1c7b13166b5dff3f88756",
+   "text": "비록 구토 또는 용량 거부가 있었더라도, 투여간격은 적어도 6시간 이상이 권장된다. (경구) 1. 성인 : 염산메토클로프라미드로서 1일 10-30mg(메토클로프라미드로서 7.7-25.4mg)을 2-3회 분할하여 식전에 경구투여한다. 일일최대권장용량은 30mg 또는 체중 kg 당 0.5mg이며, 최대 권장 치료기간은 5일이다. 2. 소아 : 권장용량은 체중 kg 당 0.1～0.15mg이며, 일일 3회까지 반복하여 투여한다. 24시간 내 최대용량은 체중 kg당 0.5mg이다. (용량표) 연령 체중 1회투여량 투여빈도 1-3세 10-14kg 1mg 일일 3회까지 3-5세 15-19kg 2mg 일일 3회까지 5-9세 20-29kg 2.5mg 일일 3회까지 9-18세 30-60kg 5mg 일일 3회까지 15-18세 60kg 초과 10mg 일일 3회까지 항암화학요법 후 지연된 구역ㆍ구토 예방에 대한 최대치료기간은 5일이다. 이 약은 1세 미만 소아에게 금기이다. 3. 노인 : 신장 및 간 기능, 전체적인 쇠약도에 근거하여 용량감소를 고려해야 한다. 4. 신장애 환자: 말기 신장질환자(크레아티닌 청소율 ≤ 15ml/min)는 일일 용량을 75%까지 감소해야 한다. 중등도에서 중증 신장애 환자(크레아티닌 청소율 15～60 ml/min)는 용량을 50%까지 감소해야 한다. 5. 간장애 환자 : 중증 간장애 환자는 용량을 50%까지 감소해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197200484/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

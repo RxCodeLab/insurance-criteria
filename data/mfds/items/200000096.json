@@ -13,6 +13,10 @@
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000096",
  "history_fetched_at": "2026-12-04T22:10:09Z",
+ "history_revision": [
+  "ff32c91bc79dd19d6be1ba9bfba303a869ab8c21ce52fd7a656edc0351197cd7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000096/EE"
+ ],
  "revisions": [
   {
    "revision_id": "200000096-ff32c91b",
@@ -33,8 +37,15 @@
    "last_observed_at": "2026-08-28T13:23:52Z"
   }
  ],
- "history_revision": [
-  "ff32c91bc79dd19d6be1ba9bfba303a869ab8c21ce52fd7a656edc0351197cd7",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000096/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "200000096-ff32c91b",
+   "content_sha256": "ff32c91bc79dd19d6be1ba9bfba303a869ab8c21ce52fd7a656edc0351197cd7",
+   "text": "한방의료보험용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000096/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
  ]
 }

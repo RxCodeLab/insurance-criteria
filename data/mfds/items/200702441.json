@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200702441",
- "history_fetched_at": "2026-09-08T08:41:09Z",
  "revisions": [
   {
    "revision_id": "200702441-badadcea",
    "content_sha256": "badadcea5904ad70e528c40c06735b00cd10492c0a90beaeeecd1006b0a6a958",
    "ee_text": "피로 및 권태감, 신경통, 류마티즘, 허약체질, 식욕부진, 신진대사 이상, 결핵성 환자의 체력증강, 유즙부족",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702441/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:09Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200702441-947990e1",
+   "content_sha256": "947990e1c9fa043af26e4b95c998abd0663baaca2e0cd529d26c9f1820a67cfa",
+   "text": "다음과 같이 1일 3회 식전 또는 식간에 경구투여 한다. 연령, 증상에 따라 적적히 증감할 수 있다. 성인(15세이상) : 1회 5 -10정 14 - 11 세 : 1회 3정 10 - 8세 : 1회 2정",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702441/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:29Z",
+   "last_observed_at": "2026-12-13T05:25:29Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M05BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202105792",
- "history_fetched_at": "2026-09-08T09:00:27Z",
  "revisions": [
   {
    "revision_id": "202105792-1b075dcc",
    "content_sha256": "1b075dcccc62ea79697c1e6a58fbab902ec38dad5c9f0f33e418ad668e3d6a11",
    "ee_text": "국소 골형성 촉진",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105792/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:27Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-06"
+   "last_observed_at": "2026-12-13T05:27:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202105792-d2314a94",
+   "content_sha256": "d2314a943c387bcdac5aa25cf8fb7c2c9d8e2a7e1cee30e6833071c1e060b3ee",
+   "text": "1. 용량 적용할 부위의 면적 또는 채워야 할 결손부위에 따라 결정하나 보통 주입이 필요한 조건에 따라 다음의 용법으로 사용한다. 2. 용법 1) 이 약은 자가세포치료제이므로 투여하기 전에 대상 환자가 맞는지 확인하도록 한다. 2) 필요 시 시술 전에 방사선기기 영상기구를 준비하여 수술을 시행한다. 3) 알엠에스 오스론은 필요에 따라 생체적합물질(피브린 글루)을 이용하여 외과적 처치와 병용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105792/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05DB27",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202104979",
- "history_fetched_at": "2026-09-08T09:00:20Z",
  "revisions": [
   {
    "revision_id": "202104979-2d59075b",
    "content_sha256": "2d59075b7ad0189bb7a1a4a18d5c398bac6a4898bc5736e132af7688550490f3",
    "ee_text": "다음 질환에서의 기침 : 급·만성기관지염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104979/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:20Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-06-30"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202104979-e17eef8b",
+   "content_sha256": "e17eef8b1d403b6bafe60b01862f2176a5876ca85c034ba247ad1e580871b781",
+   "text": "성인: 1 회 1 정(레보드로프로피진으로서 90mg), 1 일 2 회 경구투여한다. 이 약은 서방형제제이므로 쪼개거나 부수어 먹지 않고 그대로 삼킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104979/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

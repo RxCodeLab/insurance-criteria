@@ -12,17 +12,26 @@
  "edi_code": "652101340",
  "atc_code": "C09DA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401010",
- "history_fetched_at": "2026-08-28T13:24:04Z",
  "revisions": [
   {
    "revision_id": "200401010-2b2e9d93",
    "content_sha256": "2b2e9d932ab8246d55ca2345eaed9769fb6313764e4a1de6feeddab136a63ed9",
    "ee_text": "에프로사르탄 단독요법으로 치료가 잘되지 않는 본태성 고혈압",
-   "ee_doc_id": "23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401010/EE",
    "first_observed_at": "2026-08-28T13:24:04Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:19Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401010-91dee385",
+   "content_sha256": "91dee385299e9d722195e30409b24e3114784a161c79fd4bbcd856c87b3c9fa2",
+   "text": "1일 1회, 아침에 1정 투여한다. 이 약은 단독투여하거나 또는 다른 항고혈압약과 병용하여 투여할 수 있다. 이 약은 식사와 상관없이 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401010/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

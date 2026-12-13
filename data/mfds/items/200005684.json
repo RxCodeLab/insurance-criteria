@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005684",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200005684-a7ca55d6",
    "content_sha256": "a7ca55d6efca1caf1958cfe67e97f94fa06595fa306ec7ba7002c51cf86a1941",
    "ee_text": "허리 부위 부종(부기), 기침",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005684/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2019-03-26",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
   },
   {
@@ -41,6 +39,17 @@
    "official_revision_date": "2009-04-30",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-08-28T13:23:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005684-53987c5e",
+   "content_sha256": "53987c5e89dab8a76ee38a62c061e5e8f414e64863c758156dee12a4b8408f78",
+   "text": "보통 성인 1회 1포(1회용량)를 1일 3회 식전 또는 식간(식사때와 식사때 사이에)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005684/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

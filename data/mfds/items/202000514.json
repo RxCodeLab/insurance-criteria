@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000514",
- "history_fetched_at": "2026-08-28T13:25:14Z",
  "revisions": [
   {
    "revision_id": "202000514-4073688d",
    "content_sha256": "4073688d8b018448b4cd28cebf448b5688c139d11e10531d537a3b90b61846c3",
    "ee_text": "중증에서 중증도, 급성 혹은 만성 통증 (예 : 수술 후 또는 부상 후 통증)의 치료 및 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000514/EE",
    "first_observed_at": "2026-08-28T13:25:14Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-01-31",
+   "last_observed_at": "2026-12-13T05:26:50Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000514-b6346704",
+   "content_sha256": "b6346704a589f807d629b3fa1400eae1548bc6c1f5c3a3909e15a6f30587afbf",
+   "text": "이 약의 투여량은 환자의 통증 강도와 임상반응에 따라 조정되어야 한다. 일반적으로 통증을 해소할 수 있는 최소 용량을 투여한다. 트라마돌의 일반적인 복용량은 다음과 같다. 1. 성인과 12 세 이상의 청소년 : 일반적인 복용량은 1 정이다. 통증에 따라 효과는 약 4-8 시간 지속된다. 의사는 필요한 경우 다른 적절한 복용량의 트라마돌 정제를 처방할 수 있다. 최대 복용량은 일반적으로 1일 400mg이다. 2. 어린이(12 세 미만) : 트라마돌은 12 세 미만의 어린이에게는 적합하지 않으므로 복용해서는 안 된다. 3. 노인(75 세 이상) : 노인 환자는 이 약의 배설이 지연될 수 있다. 환자가 이에 해당하는 경우, 의사는 투여 간격 연장을 권고할 수 있다. 4. 중증 간기능 장애 또는 신기능 장애(부전)/투석 환자 중증의 간기능 또는 신기능 장애 환자는 트라마돌 정제를 복용해서는 안 된다. 기능부전의 정도가 경미하거나 중등도인 경우, 의사는 투여 간격 연장을 권고할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000514/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:50Z",
+   "last_observed_at": "2026-12-13T05:26:50Z"
   }
  ]
 }

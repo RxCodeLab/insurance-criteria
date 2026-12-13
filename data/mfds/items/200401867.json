@@ -7,22 +7,31 @@
  "permit_date": "20040830",
  "cancel_date": "20250625",
  "status": "취하",
- "main_item_ingr": "[M223258]티아민염산염|[M080276]아르기닌티디아시케이트|[M258994]아스코르브산|[M040133]리보플라빈",
+ "main_item_ingr": "[M040133]리보플라빈|[M258994]아스코르브산|[M080276]아르기닌티디아시케이트|[M223258]티아민염산염",
  "main_item_ingr_eng": "Arginine Tidiacicate/Ascorbic Acid/Riboflavin/Thiamine Hydrochloride",
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401867",
- "history_fetched_at": "2026-09-08T08:37:56Z",
  "revisions": [
   {
    "revision_id": "200401867-e9ec8b47",
    "content_sha256": "e9ec8b47fdd901da05cb61aa0094992b3c12707f7471e183872ebdbad9a399bd",
    "ee_text": "간기능 부전, 중독성 간장해, 초기 간경변증",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401867/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:56Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401867-977c8d19",
+   "content_sha256": "977c8d1972c28c6b604fc6b43c2497ca5671daa16dccd86d9ed9d6722e1f9f4a",
+   "text": "1일 1캡슐, 1일 2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401867/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

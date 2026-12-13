@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201802696",
- "history_fetched_at": "2026-08-28T13:25:00Z",
  "revisions": [
   {
    "revision_id": "201802696-11763752",
    "content_sha256": "1176375284112400fb67bccd1ca2ebdea1b13ff1f06a5c7be94f5a1b8d75692b",
    "ee_text": "기침·가래",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802696/EE",
    "first_observed_at": "2026-08-28T13:25:00Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-06-28",
+   "last_observed_at": "2026-12-13T05:26:26Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201802696-e3c9cccd",
+   "content_sha256": "e3c9cccdc08d8c184b69332075459b3a79f489618f19a61a65ce421d268abc6d",
+   "text": "만 15세 이상 및 성인 : 1일 3회, 1회 1캡슐 식후 30분에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802696/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

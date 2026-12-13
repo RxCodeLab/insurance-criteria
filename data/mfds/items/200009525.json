@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A05A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200009525",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200009525-ce1191e6",
    "content_sha256": "ce1191e674ea683f168e0235c46d93b41e04af024bf26e529fcd41328ca022ee",
    "ee_text": "담석증, 담석 수술 후 결석 재발방지",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009525/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2021-05-26",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-08-28T13:23:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200009525-f9d36d95",
+   "content_sha256": "f9d36d95cb3530b12aeaa87e7eb7a6a1774b0e0ecb91184e119d469f7e9969c6",
+   "text": "성인 : 1회 1-2캡슐, 1일 3회 식전 30분전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009525/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

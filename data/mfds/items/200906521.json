@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:43:30Z",
    "last_observed_at": "2026-09-08T08:43:30Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906521-66a48bff",
+   "content_sha256": "66a48bffebbdb0aab62ae37ff6540c737c927e5e3ab911439d117b74e2bfa759",
+   "text": "환부를 깨끗이 하고 1일 1회～ 수회 적당량을 환부에 직접 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906521/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
  ]
 }

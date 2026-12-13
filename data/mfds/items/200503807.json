@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503807-86e33c42",
+   "content_sha256": "86e33c422c7c30445cdb8f7a6a0e6390e3c20d94662cbad4b2c0c0ee2f6b7e0e",
+   "text": "1.위궤양 보통 성인에게는 1회 1정(레바미피드로서 100밀리그람)을 1일 3회 아침, 저녁 및 취침전에 경구투여한다. 2.다음 질환의 위점막병변(미란, 출혈, 발적, 부종)의 개선: 급성위염, 만성위염의 급성악화기 보통 성인에게는 1회 1정(레바미피드로서 100밀리그람)을 1일 3회 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503807/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
  ]
 }

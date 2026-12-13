@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199702798-11693ea5",
+   "content_sha256": "11693ea53fb341735211772497e10fbb83b61a888a420ad6ac7b3b5f7e8f9b7d",
+   "text": "성인 1) 말초동맥 순환장애, 어지러움, 이명(귀울림) : 은행엽건조엑스로서 1회 40 mg(1앰플) 1일 3회 또는 1회 80 mg(2앰플) 1일 2회 경구투여한다(복용한다). 2) 기질성 뇌기능장애 : 은행엽건조엑스로서 1회 40～80 mg(1~2앰플) 1일 3회 또는 1회 120 mg(3앰플) 1일 2회 경구투여한다(복용한다). 연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702798/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C03CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501169",
- "history_fetched_at": "2026-09-08T08:39:04Z",
  "revisions": [
   {
    "revision_id": "200501169-5c2c8ed0",
    "content_sha256": "5c2c8ed095b850501f0c282269cf1c05c7f2fefd33a6a6729e89b8f493874a58",
    "ee_text": "경증 내지 중등도 본태고혈압",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501169/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:04Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501169-449d1b21",
+   "content_sha256": "449d1b21e2eb4e2d537c8977a8e3571314f35bf01f480e18f1dfd4b3c3630d42",
+   "text": "아침식사 또는 다른 식사시에 약간의 물과 함께 복용한다. ○ 성인 경증 내지 중등도 본태고혈압 토르세미드로서 초기용량 및 평균유지용량은 1일 1회 2.5 mg을 경구투여한다. 이 용량으로 적절한 혈압강하효과가 얻어지지 않으면 1일 용량을 5 mg으로 증량시킬 수 있다. 그 이상의 용량으로 증가시켜도 일반적으로 효과가 증가되지 않는다. ○ 간부전 환자 중증 간부전 환자에는 이 약을 투여하지 않는다. ○ 고령자 고령자에게 특별한 용량조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501169/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

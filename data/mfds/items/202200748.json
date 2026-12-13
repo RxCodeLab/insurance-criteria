@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202200748",
- "history_fetched_at": "2026-08-28T13:25:27Z",
  "revisions": [
   {
    "revision_id": "202200748-b19f7b31",
    "content_sha256": "b19f7b31ddd8908deb705388d8ae45e3456d5afcc286c9f0c5277d52f575b6f3",
    "ee_text": "경구 또는 위장관 영양공급이 불가능 또는 불충분하거나 금기인 환자들에게 아미노산 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200748/EE",
    "first_observed_at": "2026-08-28T13:25:27Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-02-17",
+   "last_observed_at": "2026-12-13T05:27:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202200748-46d2ce01",
+   "content_sha256": "46d2ce014d53e52a72a6ec509dcefb1c53b3cf88d3e42390fadc572a04346e6b",
+   "text": "정맥 내 용량은 환자의 임상적 상태에 따른 아미노산, 전해질, 수분의 필요에 따른다(영양공급 상태와 (또는) 질병에 따른 질소 이화작용의 정도). ○ 1일 투여량 : 일반적으로 영아(infants)는 1일 체중 kg 당 아미노산으로서 2.2g(이 약으로서 40mL 해당), 성인은 1일 체중 kg당 아미노산으로서 0.8g(이 약으로서 15mL에 해당)을 기준으로 한다. 비단백 에너지 관련 공급원은 질소 1g 당 180kcal 이상의 양을 투여한다. 환자의 연령, 체중 및 임상적 상태에 따라 투여량 및 투여 속도를 적절히 증감한다. 용법 중심정맥으로 정맥내 주입한다. 이 약은 비경구 영양요법으로 칼로리를 적절하게 공급할 수 있는 포도당 등과 함께 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200748/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:17Z",
+   "last_observed_at": "2026-12-13T05:27:17Z"
   }
  ]
 }

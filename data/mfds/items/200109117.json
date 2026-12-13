@@ -12,17 +12,26 @@
  "edi_code": "653603071",
  "atc_code": "S01EE04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200109117",
- "history_fetched_at": "2026-09-08T08:35:51Z",
  "revisions": [
   {
    "revision_id": "200109117-0d09899b",
    "content_sha256": "0d09899b6ba31c7584989274531e75b01d28fe96f933ed05d2b57fb2dc6145d4",
    "ee_text": "다음 질환에서의 안압감소 : 개방각 녹내장, 고안압증",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109117/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:51Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200109117-26d44486",
+   "content_sha256": "26d444867a0f2216b9b66b37c70aed25ad8b4231d834e91c21bf49d9739e2009",
+   "text": "1회 1방울, 1일 1회 해당하는 눈에 투여한다. 자주 투여하면 오히려 효과가 저하될 수 있으므로 1일 1회씩만 투여한다. 투여 약 2시간후에 안내압의 감소가 나타나기 시작하여 12시간후에 최고효과가 나타난다. 이 약과 함께 다른 점안제를 병용투여할 경우에는 최소 5분 이상의 간격을 두고 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109117/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004679",
- "history_fetched_at": "2026-09-08T08:44:09Z",
  "revisions": [
   {
    "revision_id": "201004679-15343634",
    "content_sha256": "15343634025921235df30700cc7c0c86d166eee516c7e7cfcdd15e710c791165",
    "ee_text": "눈의 경미한 자극 및 눈건조에 의한 눈의 이상증상 방지 또는 일시적 경감",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004679/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:09Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004679-71d3ab56",
+   "content_sha256": "71d3ab56e94c2694dfb49223567ded685e6257c724459a836ccca54d8c582efd",
+   "text": "눈의 자극감을 느낄 때 1-2방울을 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004679/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

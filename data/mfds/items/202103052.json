@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AF01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103052",
- "history_fetched_at": "2026-09-08T09:00:06Z",
  "revisions": [
   {
    "revision_id": "202103052-41a90956",
    "content_sha256": "41a909565e86ca62e56c97e57bde46a70db9eb74644606f0e17a3dff857d514d",
    "ee_text": "○ 유효균종 : 프로피오니박테륨 아크네 ○ 적응증 : 심상성여드름(보통여드름)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103052/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:06Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-04-12"
+   "last_observed_at": "2026-12-13T05:27:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103052-77d5a1b2",
+   "content_sha256": "77d5a1b2f49bce46a968d8086f907aa32c8df5d1bba50bcf618082ddd5305554",
+   "text": "○ 성인 : 1일 2회 환부에 얇게 바른다. 약을 바르기 전에 환부를 깨끗이 씻는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103052/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:10Z",
+   "last_observed_at": "2026-12-13T05:27:10Z"
   }
  ]
 }

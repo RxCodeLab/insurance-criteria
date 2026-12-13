@@ -7,22 +7,31 @@
  "permit_date": "20211020",
  "cancel_date": "20250623",
  "status": "취하",
- "main_item_ingr": "[M051415]푸르설티아민|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M051415]푸르설티아민",
  "main_item_ingr_eng": "Acetaminophen/Fursultiamine",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107029",
- "history_fetched_at": "2026-08-27T13:03:47Z",
  "revisions": [
   {
    "revision_id": "202107029-0e733000",
    "content_sha256": "0e7330004462cece7eb3e77df140212510f0253992487500f14150f60650ddcc",
    "ee_text": "1. 두통, 치통, 발치후 동통(통증), 인후통, 귀의 통증, 관절통, 신경통, 요통, 근육통, 견통(어깨결림), 타박통, 골절통, 염좌통(삠통증), 월경통(생리통), 외상통의 진통 2. 오한(춥고 떨리는 증상), 발열시의 해열",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107029/EE",
    "first_observed_at": "2026-08-27T13:03:47Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-10-20",
+   "last_observed_at": "2026-12-13T05:27:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107029-2de45962",
+   "content_sha256": "2de459626a0e7b74dd251787e98fd48a82f8691fd99fdbb0a9a4eda14442b8cf",
+   "text": "- 만 15세 이상 및 성인 : 1회 1캡슐, 1일 3회까지로 하고 공복시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107029/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:14Z",
+   "last_observed_at": "2026-12-13T05:27:14Z"
   }
  ]
 }

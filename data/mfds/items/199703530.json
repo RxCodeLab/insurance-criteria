@@ -13,6 +13,10 @@
  "atc_code": "J01MA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199703530",
  "history_fetched_at": "2026-12-04T22:01:46Z",
+ "history_revision": [
+  "8b5896f40f8749a57bcfd8d403c2c3a9bc9e08d2410c785aa21bfb564be7d25e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703530/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199703530-8b5896f4",
@@ -36,8 +40,15 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "8b5896f40f8749a57bcfd8d403c2c3a9bc9e08d2410c785aa21bfb564be7d25e",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703530/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199703530-bd29b4da",
+   "content_sha256": "bd29b4da576a5c600d04e86ac3fe53558288064c8493173a12c1d6fc6bdf5600",
+   "text": "1. 통상 성인 1일 2회. 1회 250밀리그람∼500밀리그람을 식간에 복용합니다. 중증의 복합감염인 경우에는 1일 2회. 1일 750밀리그람까지 증량할 수 있습니다. 급성감염인 경우에는 보통 5-10일간 치료하며, 증세가 사라진 후에도 최소한 3 일간 더 투여합니다. 2. 중증의 신기능 장애환자의 경우에는 아래의 용법·용량에 따라 투여합니다. 크레아티닌 청소율(ml/min) 용 량 > 50 30 - 50 5 - 29 혈액투석중이거나 복막투석중인 환자 통상 용법·용량으로 투여. 1일 2회, 1일 250-500밀리그람 매 18시간마다 250-500밀리그람 1일 1회 250-500밀리그람(투석 후) 혈중 크레아티닌 농도만 알려져 있을 때는 다음 계산식으로 크레아티닌 청소율을 구할 수 있습니다. 남자 : 크레아티닌 청소율(ml/min) = 체중(kg) × (140-나이) ------------------------ 72 × 혈장 크레아티닌 (mg/dl) 여자 : 0.85×남자에 대해 구해진 값 심한 심부전과 심한 감염증이 함께 있는 환자는 1회 용량을 750밀리그람으로 할 수 있으나 조심스럽게 관찰해야 하며 혈중 시프로플록사신의 농도를 주기적으로 측정하여야 합니다. 이때 최고 혈중농도(투여 1시간 후)는 보통2-4mcg/ml이여야 합니다. 3. 감염증의 종류 및 증상에 따라 적절히 증감합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703530/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

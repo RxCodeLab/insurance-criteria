@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05CA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902646",
- "history_fetched_at": "2026-09-08T08:54:58Z",
  "revisions": [
   {
    "revision_id": "201902646-f99de2a3",
    "content_sha256": "f99de2a32a876fff2e18eae4d238f0fc0af197ef6b0f30699a93cbf152f10106",
    "ee_text": "1. 치질 2. 다음 질환에 의한 여러 증상 (하지(다리)중압감, 동통(통증), 부종(부기) 등)의 개선 : 정맥류, 정맥부전 (임신시 포함), 정맥염후증후군 3. 모세혈관취약증에 의한 출혈증상 : 자반(자주색 반점)증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902646/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:58Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-04-25"
+   "last_observed_at": "2026-12-13T05:26:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902646-0fe48bdf",
+   "content_sha256": "0fe48bdf4fc4fddad7eb8a512c6d57dc716eb814889288ea4ad4517891a48948",
+   "text": "성인 : 디오스민으로서 1회 300mg 1일 2회 (점심, 저녁 식사 시) 경구투여 한다(복용한다.). 치질의 재발이나 악화 시에는 1일 1,200~1,800mg까지 투여할 수 있다. 연령. 증상에 따라 적절히 증감 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902646/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:36Z",
+   "last_observed_at": "2026-12-13T05:26:36Z"
   }
  ]
 }

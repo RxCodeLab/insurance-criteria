@@ -7,22 +7,31 @@
  "permit_date": "20261026",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040634]침강탄산칼슘|[M207094]탄산수소나트륨|[M040018]고목|[M040010]겐티아나|[M040527]정향|[M040486]육두구|[M040811]회향|[M282715]진피(陳皮)|[M040629]탄산마그네슘|[M040040]합성규산알루미늄|[M267745]디아스타제·프로테아제·셀룰라제|[M050036]육계",
+ "main_item_ingr": "[M207094]탄산수소나트륨|[M040018]고목|[M040010]겐티아나|[M040527]정향|[M040486]육두구|[M040811]회향|[M050036]육계|[M267745]디아스타제·프로테아제·셀룰라제|[M040040]합성규산알루미늄|[M040629]탄산마그네슘|[M282715]진피(陳皮)|[M040634]침강탄산칼슘",
  "main_item_ingr_eng": "Cinnamon Bark/Citrus Unshiu Peel/Clove/Diastase·Protease·Cellulase/Fennel/Gentian/Magnesium Carbonate/Nutmeg/Picrasma Wood/Precipitated Calcium Carbonate/Sodium Bicarbonate/Synthetic Aluminium Silicate",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603249",
- "history_fetched_at": "2026-11-07T18:55:14Z",
  "revisions": [
   {
    "revision_id": "202603249-ff11fb0c",
    "content_sha256": "ff11fb0c63d0a6044509cd32000f95d1732d00fb0033eec5d9300b24f54543c8",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림, 식욕감퇴(식욕부진), 소화불량, 과식, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603249/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:55:14Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-26"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603249-a693fbc7",
+   "content_sha256": "a693fbc790fde0a8f1531177f047e9d8719e46e6ec7264f4d6f4947424674474",
+   "text": "만 15세 이상 : 1회 1포 1일 3회 식후 30분에 복용(사용)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603249/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

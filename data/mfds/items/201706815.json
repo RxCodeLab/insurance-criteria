@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201706815",
- "history_fetched_at": "2026-08-28T13:24:57Z",
  "revisions": [
   {
    "revision_id": "201706815-ccacdbbd",
    "content_sha256": "ccacdbbda404e7b4bf6c7086ed5ad4df5c3e69e2532ad488d78d8e21e6f40c1d",
    "ee_text": "가벼운 통증의 일시적인 완화",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706815/EE",
    "first_observed_at": "2026-08-28T13:24:57Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201706815-d3b1a3f8",
+   "content_sha256": "d3b1a3f8582bfe0722d44c2a04c32825967cca9c6943f715e35ae30193e8db3e",
+   "text": "성인과 12세 이상 : 12시간까지 1매 사용 12세 이하 : 의사와 상담 후 사용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706815/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

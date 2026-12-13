@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199603349",
- "history_fetched_at": "2026-09-08T08:30:29Z",
  "revisions": [
   {
    "revision_id": "199603349-f9361bca",
    "content_sha256": "f9361bca8c0462c652d1d9b7d02d839aab2d8b37af19fe5d1e038f1d6acafa78",
    "ee_text": "1. 주효능 효과 위궤양, 다음 질환의 위점막 병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603349/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:29Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199603349-76d5be55",
+   "content_sha256": "76d5be5538ce3b39d1c4583c70720af4cf7aa414db0cb0d3bf2265d089d1127c",
+   "text": "성인 : 테프레논으로서 1일 150mg을 3회 분할 식후에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603349/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

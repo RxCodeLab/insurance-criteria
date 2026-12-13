@@ -12,17 +12,15 @@
  "edi_code": "664600381",
  "atc_code": "M02AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201191",
- "history_fetched_at": "2026-09-08T08:36:10Z",
  "revisions": [
   {
    "revision_id": "200201191-d577ec39",
    "content_sha256": "d577ec39128b6ecb15842ab598678f768eb65af583efc64fd275fa63eb0399ae",
    "ee_text": "당뇨병성 신경증, 대상포진에 의한 신경통, 류마티스성 관절염, 골관절염에 수반하는 통증의 일시적인 완화",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201191/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:10Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2012-12-30"
+   "last_observed_at": "2026-12-13T05:25:16Z"
   },
   {
    "revision_id": "200201191-6c235af0",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:36:10Z",
    "last_observed_at": "2026-09-08T08:36:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201191-a21cf8c7",
+   "content_sha256": "a21cf8c7ce7710c69fbdb39a23d0d3090d00150194d320790466c76b0b5d3d03",
+   "text": "성인 : 1일 3 ∼ 4회(간격은 4시간 이상) 통증부위에 적당량을 바르고 완전히 흡수될 때까지 부드럽게 문지른다. 초기에는 일시적인 피부작열감이 발생할 수 있으나 며칠안에 대개 사라진다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201191/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

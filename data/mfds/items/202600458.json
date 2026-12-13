@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600458",
- "history_fetched_at": "2026-09-08T09:04:47Z",
  "revisions": [
   {
    "revision_id": "202600458-da4cc1f1",
    "content_sha256": "da4cc1f11280152e9ba0caff68e6a9cae53acfe3b7571e52cf3fcfe25aef8fa1",
    "ee_text": "○ 다음경우의 비타민 B6의 보급 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 ○ 아연의 보급 ○ 마그네슘결핍으로 인한 근육경련",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600458/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:47Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-19"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600458-32301ca8",
+   "content_sha256": "32301ca8d0ea0cb67853ffbc2e5c62ba5afa187e1815546ca4e7d3d096eb6d17",
+   "text": "만 12세 이상 및 성인 : 1일 1회, 1회 1포(20mL), 식간에(식사때와 식사때 사이에)복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600458/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

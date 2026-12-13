@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000207",
- "history_fetched_at": "2026-12-08T23:47:01Z",
  "revisions": [
   {
    "revision_id": "199000207-1a5927c7",
    "content_sha256": "1a5927c7039c75560c9c5be6b8a13e794c61a2310748eef227928ec0ff39f79a",
    "ee_text": "급만성 간 및 담질환, 간ㆍ담즙(쓸개즙)성 소화장애, 담관(쓸개관)장애, 담낭(쓸개)염, 담관(쓸개관)염",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000207/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:57Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2011-06-20"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "1a5927c7039c75560c9c5be6b8a13e794c61a2310748eef227928ec0ff39f79a",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "199000207-dadcf4f7",
+   "content_sha256": "dadcf4f71ced85ad3b8b9ab44e9ef3c753157af04a6f02b23cc61d399dc6bce1",
+   "text": "성인 1회 1캅셀 1일 1-3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000207/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

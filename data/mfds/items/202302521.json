@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:32Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302521-b4129789",
+   "content_sha256": "b412978976401f9c09ff7f585fffca443224d11753c257b7bffd9dd69a40c5c8",
+   "text": "이 약은 몬테루카스트의 투여가 필요한 천식환자로서 알레르기 비염을 동반한 환자에 투여한다. 성인 및 15세 이상의 청소년 : 1일 1회, 1회 1정을 저녁에 경구투여한다. 몬테루카스트와 레보세티리진을 병용으로 복용하고 있는 환자인 경우, 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302521/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:30Z",
+   "last_observed_at": "2026-12-13T05:27:30Z"
+  }
  ]
 }

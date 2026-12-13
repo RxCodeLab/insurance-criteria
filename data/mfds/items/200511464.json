@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511464",
- "history_fetched_at": "2026-09-08T08:39:38Z",
  "revisions": [
   {
    "revision_id": "200511464-12241ae8",
    "content_sha256": "12241ae8efa55cee4e6ebd02f155ab12b7d0f9c6fc38da3e7b4bcd1f81be9cd0",
    "ee_text": "의료기구의 화학적 멸균 및 살균소독",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511464/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:38Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511464-989b50e1",
+   "content_sha256": "989b50e1f0590c7432d05e10e5f4d11a8875a5695b7ae1480437c62484ec8b3c",
+   "text": "1. 조제법 본 제품의 소독액 조제는 다음 방법에 따른다. 제1제 50mL 제2제 50mL 및 정제수 900mL 비율로 혼합한다. 2. 사용방법 가. 미리, 물로 세척한 의료기구를 조제된 소독액에 완전히 적신다. 미세 구멍 있 거나 구조가 복잡한 기구 및 기계류는 가압주입 또는 흡인시켜 충분히 조제 된 소독액과 적신다. 나. 5분 이상 완전히 적신다. 포자 사멸을 원하는 경우에는 10분 이상 완전히 적신다. 다. 충분히 적신 후 꺼내 흐르는 멸균정제수로 15초 이상 헹군다. 사용목적에 따라 물을 사용할 수도 있다. 미세 구멍이 있는 기구류나 구조가 복잡한 기구류는 안쪽 소독액이 잔류하기 쉬우므로 멸균정제수 또는 물을 가압주입하거나 헹굼 시간을 늘려 충분히 헹군다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511464/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DD08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401355",
- "history_fetched_at": "2026-09-08T09:03:01Z",
  "revisions": [
   {
    "revision_id": "202401355-b26fbfe9",
    "content_sha256": "b26fbfe92db869383335060814b3fcb3524aecfe915cc81582a2159cffa971b9",
    "ee_text": "○ 유효균종 연쇄구균(장내구균제외), 폐렴연쇄구균, 임균, 모락셀라 카타랄리스, 대장균, 클레브시엘라, 세라티아, 프로테우스, 인플루엔자균 ○ 적응증 - 기관지염, 기관지확장증(감염 시), 만성호흡기질환의 2차 감염, 폐렴 - 신우신염, 방광염, 임균성요도염 - 담낭염, 담관염 - 성홍열 - 중이염, 부비동염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401355/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:01Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-05-31"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401355-f1dcdb60",
+   "content_sha256": "f1dcdb60026956013332030b624de572c02e04820a9b31c87ca3d95f6d56a1ca",
+   "text": "성인의 1일 권장용량은 감염의 정도에 따라 200mg～400mg이며, 단회 또는 2회 분할 투여합니다. 신장 장애: 크레아티닌 청소율 복용량 ≥ 20 mL/분 정상 복용량 〈20 mL / 분 ≥ 200 mg (매일) ※ 환자 : 지속적 외래 복막 투석 또는 혈액투석을 유지하고 있는 환자는 크레아티닌 청소율이 20mL/min 미만인 환자와 동일한 권고사항을 따라야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401355/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

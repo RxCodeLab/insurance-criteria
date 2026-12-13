@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "J01XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501468",
- "history_fetched_at": "2026-08-28T13:24:41Z",
  "revisions": [
   {
    "revision_id": "201501468-ff8fd06c",
    "content_sha256": "ff8fd06c0e346e57efc92b17fb8e0c438eac87bdce98a3092d60a8349ddc7c06",
    "ee_text": "림프절염, 항문주위염, 유선염 등의 화농(곪음)성질환",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501468/EE",
    "first_observed_at": "2026-08-28T13:24:41Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2019-08-09",
+   "last_observed_at": "2026-12-13T05:25:59Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:41Z",
    "last_observed_at": "2026-08-28T13:24:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501468-1a47e393",
+   "content_sha256": "1a47e39376f75f2730b02bcd4280cd8d7aef2fd68b96b9a13398a359de264b49",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501468/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

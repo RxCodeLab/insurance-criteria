@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A08AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601389",
- "history_fetched_at": "2026-08-27T12:07:07Z",
  "revisions": [
   {
    "revision_id": "202601389-f08e93f0",
    "content_sha256": "f08e93f025b88324b6b2fb028e52390744d03165a35ce553c7c57ac126a79d79",
    "ee_text": "음식물 섭취 감소를 통한 체중감량의 보조요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601389/EE",
    "first_observed_at": "2026-08-27T12:07:07Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-05-12",
+   "last_observed_at": "2026-12-13T05:27:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601389-64554f4b",
+   "content_sha256": "64554f4bde256a7c8b09a59071c0695e8448d06ed547796db16cc43ad1323bd6",
+   "text": "1일 3회 2정씩 식전에 복용하고 필요에 따라서는 취침전에 추가로 2정 복용가능하다. 충분한 양의 물과 함께 복용하는 것이 좋다. 권장량을 최소 3-4주간 복용할 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601389/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

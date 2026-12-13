@@ -12,17 +12,26 @@
  "edi_code": "647303020",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500638",
- "history_fetched_at": "2026-09-06T21:45:20Z",
  "revisions": [
   {
    "revision_id": "201500638-769dd7d2",
    "content_sha256": "769dd7d201cafe33f84641d82df01d84d4f033f5646755c4d4b5a00ad2d19c5f",
    "ee_text": "척수 소뇌 변성증에 의한 운동 실조의 개선 이 약은 운동실조를 보이는 다른 유사질환이 있으므로 병력 청취 및 전신의 물리적 소견에 따라 전문의의 정확한 진단 후에 투여한다.",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500638/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:20Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500638-9459cad8",
+   "content_sha256": "9459cad83fe31172800adc364b8087b3fe819aa0ca8472d496da3daf1f59a285",
+   "text": "통상, 성인은 탈티렐린수화물로서 1회 5mg을 1일 2회(아침/저녁) 식후에 경구 투여한다. 또한 연령, 증상에 따라 적절히 증감한다. 이 약은 구강 내에서 신속하게 붕해되므로 타액만으로(물 없이)도 복용이 가능하지만, 구강 점막의 흡수로 효과가 나타나는 제제가 아니므로 붕해 후에는 타액 또는 물로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500638/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

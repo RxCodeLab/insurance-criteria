@@ -7,22 +7,31 @@
  "permit_date": "20250730",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M088551]바실루스리케니포르미스균|[M244748]판토텐산칼슘",
+ "main_item_ingr": "[M244748]판토텐산칼슘|[M088551]바실루스리케니포르미스균",
  "main_item_ingr_eng": "Bacillus Licheniformis/Calcium Pantothenate",
  "edi_code": "",
  "atc_code": "A07FA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501989",
- "history_fetched_at": "2026-09-08T09:04:09Z",
  "revisions": [
   {
    "revision_id": "202501989-a13348c6",
    "content_sha256": "a13348c67da4a18444153ab8c9733e07afe65541e01ad2ff82c2ede164e9c386",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501989/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:09Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-07-30"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501989-c545993e",
+   "content_sha256": "c545993e280508ab394770d9e22e309c63491d3365a0e4d6498b18434366e8d2",
+   "text": "성인 및 15세 이상 : 1회 2캡슐, 1일 3회 복용 식후 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501989/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

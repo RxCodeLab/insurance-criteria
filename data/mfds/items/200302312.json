@@ -12,17 +12,26 @@
  "edi_code": "645300520",
  "atc_code": "M01AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200302312",
- "history_fetched_at": "2026-09-08T08:37:12Z",
  "revisions": [
   {
    "revision_id": "200302312-0f05e973",
    "content_sha256": "0f05e97358a196bc22b24661abebee479d92740774fedfefb65bc5408d89bd00",
    "ee_text": "다음 증상 및 질환의 소염·진통 : 골관절염(퇴행관절염), 류마티스 관절염",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302312/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:12Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302312-b9b9adec",
+   "content_sha256": "b9b9adec90684a71974a9b171e62919d054132c6e0e2509a1f3467fd8acabd24",
+   "text": "이 약은 경구용으로 씹지 말고 삼켜서 복용한다(정제에 한함.). ○ 성인 : 나부메톤으로서 1일 1회 1 g을 취침 전에 경구투여 한다. 증상이 심하거나 지속적일 경우 또는 급속히 악화되는 경우에는 이 약으로서 500 mg∼1 g을 추가로 아침에 경구투여한다. ○ 고령자 : 다른 많은 약들과 마찬가지로 고령의 환자에서는 혈중농도가 더 높게 나타날 수 있다. 1일 최대 1 g을 초과하지 말아야 하며 경우에 따라서는 500 mg의 투여로도 만족할 만한 증상 경감효과를 얻을 수 있다. ○ 소아 : 소아에 대한 본 제제의 사용에 관한 임상자료는 아직 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302312/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

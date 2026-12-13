@@ -7,7 +7,7 @@
  "permit_date": "20111128",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M083515]에르고칼시페롤과립|[M247470]시트르산칼슘수화물",
+ "main_item_ingr": "[M247470]시트르산칼슘수화물|[M083515]에르고칼시페롤과립",
  "main_item_ingr_eng": "Calcium Citrate Hydrate/Ergocalciferol Granules",
  "edi_code": "",
  "atc_code": "A12AX",
@@ -20,8 +20,19 @@
    "ee_text": "1. 칼슘결핍 및 기타 칼슘의 보급 2. 다음 경우의 비타민 D의 보급 - 임신ㆍ수유기, 발육기, 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. 뼈, 이의 발육불량, 구루병의 예방",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110424/EE",
    "first_observed_at": "2026-08-27T10:37:13Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201110424-dfd8fb03",
+   "content_sha256": "dfd8fb0330ca8a27766600798c469e033ad42407923189bd43948c0fdcea475b",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 2정 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110424/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

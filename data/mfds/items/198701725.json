@@ -13,6 +13,11 @@
  "atc_code": "H02AB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701725",
  "history_fetched_at": "2026-12-07T20:09:12Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "314aa486e0aa454355d774015a04c2287dea986e02c1de9b8040e7b5b2fc3c5d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701725/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198701725-314aa486",
@@ -33,9 +38,15 @@
    "last_observed_at": "2026-08-27T13:21:42Z"
   }
  ],
- "history_revision": [
-  "314aa486e0aa454355d774015a04c2287dea986e02c1de9b8040e7b5b2fc3c5d",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701725/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198701725-7885315a",
+   "content_sha256": "7885315ad39240bb11a5b80784541db5374b4c9e3ce1868fc8a3eee91df123be",
+   "text": "성인 : 트리암시놀론으로서 1일 8 ～ 16 mg을 3 ～ 4회로 분할하여 경구 투여한다(증상호전에 따라 2 ～ 3일 간격으로 2 mg씩 감량하여 최소 유효유지량으로 한다).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198701725/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

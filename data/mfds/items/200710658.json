@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710658",
- "history_fetched_at": "2026-09-08T08:41:55Z",
  "revisions": [
   {
    "revision_id": "200710658-b2ee0589",
    "content_sha256": "b2ee058915f4b29e022ecf9b2efd8de57c96d00cda5d6aca95f7c4bf9c736368",
    "ee_text": "1. 주효능 효과 류마티양 관절염, 골관절염(퇴행성 관절질환) 2. 다음 질환에도 사용할 수 있다. 류마트열, 결합직염, 견관절주위염, 증후성 신경통, 요통, 두통, 치통, 월경통, 감기로 인한 발열",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710658/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:55Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710658-a93e5248",
+   "content_sha256": "a93e52484e5240175ccdb69c420e29810c2a0c9e75bdefd59c0da3f3649d32f2",
+   "text": "성인 : 살살레이트로서 1일 0.9-3.6g을 2-3회 분할 경구투여한다. 연령, 질환, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710658/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

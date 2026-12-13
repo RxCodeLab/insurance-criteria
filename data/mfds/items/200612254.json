@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L01BC53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200612254",
- "history_fetched_at": "2026-09-08T08:40:48Z",
  "revisions": [
   {
    "revision_id": "200612254-752b15bb",
    "content_sha256": "752b15bbf3e255dc8ac2e3c6160c4742586149b6b390ba603f8d19b43a33e1db",
    "ee_text": "두경부암, 위암, 결장·직장암, 간장암, 담낭·담관암, 췌장암, 폐암, 유암, 방광암, 전립선암, 자궁경부암, 자각적·타각적 증상의 완화.",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200612254/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:48Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200612254-f0e2b947",
+   "content_sha256": "f0e2b9475c72bdf89e2d2a8d672d3b79cbfdac353d4a8c94e4801933fa1b4ec3",
+   "text": "통상 1일량으로서 3-6캡슐(테가푸르 300-600밀리그램 상당량)을 1일 2-3회로 분할 경구투여한다. 자궁경부암에는 통상 1일량으로서 6캡슐(테가푸르 600밀리그램 상당량)을 1일 2-3회로 분할 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200612254/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

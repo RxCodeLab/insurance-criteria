@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202300937",
- "history_fetched_at": "2026-09-08T09:01:55Z",
  "revisions": [
   {
    "revision_id": "202300937-b04d12e6",
    "content_sha256": "b04d12e692eb1c2d0327b573069d8c9baed6e8f994deb81f015293e6f1e1d505",
    "ee_text": "1. 다음 경우의 비타민 B1, B2, B6의 보급 1) 육체피로 2) 임신 · 수유기 3) 병중 · 병후(병을 앓는 동안이나 회복 후)의 체력저하시 4) 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. (1) 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등), 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 (2) 각기 (3) 눈의 피로 2. 칼슘결핍 및 기타 칼슘의 보급 3. 마그네슘결핍으로 인한 근육경련",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300937/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:55Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-03-16"
+   "last_observed_at": "2026-12-13T05:27:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202300937-186a1250",
+   "content_sha256": "186a12500ce5c4279ffcdbe9fcd9fe546f2ece58c3b4dd2f2b3d48a8795e2c18",
+   "text": "만 12세 이상의 어린이 또는 성인 : 1일 2회, 1회 1병",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300937/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:27Z",
+   "last_observed_at": "2026-12-13T05:27:27Z"
   }
  ]
 }

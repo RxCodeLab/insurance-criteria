@@ -12,17 +12,26 @@
  "edi_code": "641706570",
  "atc_code": "R06AX26",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502697",
- "history_fetched_at": "2026-09-08T09:04:20Z",
  "revisions": [
   {
    "revision_id": "202502697-2b63ceb0",
    "content_sha256": "2b63ceb026f230e1b7f3a66fb5741973608d1b1f2aec9f062183d7e20f9d3a89",
    "ee_text": "알레르기 피부질환(만성 특발두드러기)과 관련된 증상의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502697/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:20Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-10-17"
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502697-f0f1ac6d",
+   "content_sha256": "f0f1ac6db8678a22d4c4e56a754d8f5ac5530c95f003b4cdd66fe75cc81b798c",
+   "text": "○ 성인 및 12세 이상 청소년 : 펙소페나딘염산염으로서 1일 1회 180 mg을 식사전 물과 함께 경구 투여한다. ○ 신부전 환자는 시작용량으로서 1일 1회 60 mg을 식사전 물과 함께 경구 투여한다. ○ 12세 미만 어린이 환자 : 이 약에 대한 안전성 및 유효성이 확보되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502697/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "648902981,648903111",
  "atc_code": "L01CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200109317",
- "history_fetched_at": "2026-09-08T08:35:55Z",
  "revisions": [
   {
    "revision_id": "200109317-3e183440",
    "content_sha256": "3e1834402911cc171305d207309a5b135e5f19481f5f8b3d78a76133f44cc7e0",
    "ee_text": "급성백혈병, 호지킨병, 림프육종, 세망세포육종, 신경모세포종, 횡문근육종, 윌름즈종양(Wilms'tumor) 등의 치료 시 다른 항암제와 병용요법",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109317/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:55Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200109317-026ba9c1",
+   "content_sha256": "026ba9c193c1d35321ebc7ce95188bdd77b84ff5f54d413e52f0c5cabfd86e88",
+   "text": "○ 성인 : 상용량은 황산빈크리스틴으로서 1.4 mg/㎡이다. ○ 소아 : 이 약으로서 2 mg/㎡이며, 체중 10 kg 이하 소아의 경우 초회량은 체중 kg당 0.05 mg을 투여한다. 이 약의 주사는 1분 이내로 한다. 이 약은 정맥내에 직접 주입하거나, 정맥내에 주입하고 있는 수액에 넣어서 주사한다. 이 약은 1주 간격으로 정맥내로 주사한다.(최대 용량 2 mg) 이 약의 용량초과는 매우 중대하고 치사를 일으킬 수 있으므로 용량설정에 세심한 주의가 요구된다. 이 약의 농도는 1 mg/mL이다. 이 약의 용량을 빼내기 전에 바이알에 다른 액제를 추가시켜서는 안된다. 완전히 건조된 주사기속으로 이 약을 넣을 때 이 약의 양을 주의 깊게 측정해야 한다. 바이알에서 이 약 용량을 완전히 빼내기 위해서 다른 액제를 추가해서는 안된다. 간장애 환자 : 직접적인 혈청 빌리루빈 수치가 3 mg/100mL(3 ㎎/㎗, 51 μ㏖/L) 이상인 환자의 경우 황산 빈크리스틴 용량을 50% 줄이는 것이 권장된다. 부전마비(Paresis)와 같은 중증 신경독성이 발현되면 이 약을 투여를 하지 않는다. 신경독성이 감소하게 되면, 상용량의 50%로 투여를 재개한다. ○ 이 약의 조제법 이 약을 투여하기 전 생리식염 주사액에 용해하여 이 약의 농도가 0.01～1 mg/mL가 되도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109317/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

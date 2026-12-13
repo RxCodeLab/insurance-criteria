@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "D07CC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200001146",
- "history_fetched_at": "2026-08-28T13:23:53Z",
  "revisions": [
   {
    "revision_id": "200001146-d1b11b39",
    "content_sha256": "d1b11b39f9fc9fe48c9bb2d762405f25c5bad815e3b6e1d623964ce376b4c473",
    "ee_text": "- 2차 감염된 알레르기성 또는 염증성 피부질환 : 습진, 접촉피부염, 지루피부염, 아토피피부염, 광피부염, 만성단순태선, 간찰진(피부스침증), 박탈피부염, 가려움, 건선(마른비닐증) - 1도 화상",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001146/EE",
    "first_observed_at": "2026-08-28T13:23:53Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2021-05-21",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:53Z",
    "last_observed_at": "2026-08-28T13:23:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200001146-0fb7bbfa",
+   "content_sha256": "0fb7bbfa489d34a443b59e8912b93df4a5abfc313af6bd2e90d22ec9ff7287a2",
+   "text": "1일 1～3회 환부(질환 부위)에 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001146/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

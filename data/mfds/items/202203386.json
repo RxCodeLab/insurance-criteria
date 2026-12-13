@@ -12,17 +12,26 @@
  "edi_code": "655605510",
  "atc_code": "A02BC10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203386",
- "history_fetched_at": "2026-09-06T21:47:36Z",
  "revisions": [
   {
    "revision_id": "202203386-67210b28",
    "content_sha256": "67210b285b87002766c9bc0b2af3f0cdf6560ed698c03242e3a4e11c89409033",
    "ee_text": "1. 미란성 위식도역류질환의 치료 2. 급성위염 및 만성위염의 위점막 병변 개선<10mg에 한함>",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203386/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:36Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-08-25"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203386-c0b649c4",
+   "content_sha256": "c0b649c4c41107ea0fd3e83f99c54d71e8465f52a1154732d09b987aefccaf27",
+   "text": "이 약은 성인에게 다음과 같이 투여한다. 1. 미란성 위식도역류질환의 치료 - 1일 1회, 40mg을 4주간 경구투여한다. - 식도염이 치료되지 않거나 증상이 계속되는 환자의 경우 4주 더 투여한다. 2. 급성위염 및 만성위염의 위점막 병변 개선<10mg에 한함> - 1일 2회, 1회 10mg을 2주간 경구투여한다. 이 약은 식사와 관계없이 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203386/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

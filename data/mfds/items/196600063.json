@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=196600063",
- "history_fetched_at": "2026-12-06T13:52:36Z",
  "revisions": [
   {
    "revision_id": "196600063-c8c22015",
    "content_sha256": "c8c220159d64b69b60082f11ce325a1eebc9d67c7b17fbeafc12c9481629af04",
    "ee_text": "자양강장, 허약체질 보조 및 개선, 피로회복",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196600063/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c8c220159d64b69b60082f11ce325a1eebc9d67c7b17fbeafc12c9481629af04",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "196600063-fef39829",
+   "content_sha256": "fef39829526f2822e239a30c3ded32d955a1a9514f5affeaf77533d45e7279bc",
+   "text": "15세 이상 성인 : 1회 1병, 1일 1～2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/196600063/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

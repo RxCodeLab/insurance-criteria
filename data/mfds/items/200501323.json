@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501323",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200501323-71f38453",
    "content_sha256": "71f384534ae8765e05bbd37b4cd5905d1eaf908064d1b1d0051de26f54925ccf",
    "ee_text": "티눈, 못(굳은살)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501323/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501323-155b8a35",
+   "content_sha256": "155b8a35622ae04799bede79d88576753297bfba4050a042e296f5b97295ac41",
+   "text": "(액제) 1일 1 ～ 2회 적당량을 환부에 바른다. 이전에 생성된 피막을 제거한 후 바른다. (경고제) 중앙의 약고부분을 1～2일 간격으로 환부(질환 부위)에 붙이고 움직이지 않도록 고정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501323/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

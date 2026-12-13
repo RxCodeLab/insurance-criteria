@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400661",
- "history_fetched_at": "2026-12-06T21:17:51Z",
  "revisions": [
   {
    "revision_id": "198400661-8092f99e",
    "content_sha256": "8092f99eabbf1a01a945fdb731cc2b62cd1b10c754461093008e341ecc3c2b94",
    "ee_text": "· 변비 · 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400661/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:58Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8092f99eabbf1a01a945fdb731cc2b62cd1b10c754461093008e341ecc3c2b94",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198400661-8dd41224",
+   "content_sha256": "8dd4122474a5c402ed382c0436d023505bbda4ba8fad60d134f696f7244cd077",
+   "text": "성인 및 15세 이상의 소아 : 1회 4그램 ~ 8그램을 1일 1회(저녁) 또는 2회(아침 및 저녁) 복용하되, 씹지말고 통상 아침에는 냉수, 저녁에는 온수로 복용한다. 이 약은 취침 직전이나 누워있는 동안 복용해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400661/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

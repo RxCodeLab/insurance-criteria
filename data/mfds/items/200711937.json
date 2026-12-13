@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:15Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711937-75a95671",
+   "content_sha256": "75a95671deff36cbc568ff6ae7f80bb56ba1bad97e5fac8995a6624997eb34a0",
+   "text": "성인 : 염산부플로메딜로서 1일 300-600mg을 분할 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711937/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
  ]
 }

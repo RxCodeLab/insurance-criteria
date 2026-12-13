@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200605366",
- "history_fetched_at": "2026-09-08T08:40:20Z",
  "revisions": [
   {
    "revision_id": "200605366-43041db8",
    "content_sha256": "43041db8e92ffddb2c9cc9d0e71dbed7a16e9ef02369e3fa498af2c0086feb67",
    "ee_text": "경막외마취, 전달마취",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200605366/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:20Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200605366-91da316c",
+   "content_sha256": "91da316c87a73e64abb63c4493b6323746213c1a58a214d4347507f782740db9",
+   "text": "○ 성인 1. 경막외마취(기준 최고용량 1회 600㎎) : 염산프로카인으로서 보통 성인 300-400㎎을 투여한다. 2. 전달마취 : 염산프로카인으로서 보통 성인 10-400㎎을 투여한다. 필요에 따라 에피네프린(보통 농도 1 : 10-20만)을 첨가하여 사용한다. 연령, 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200605366/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

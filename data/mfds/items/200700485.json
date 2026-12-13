@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "H01AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200700485",
- "history_fetched_at": "2026-09-08T08:40:52Z",
  "revisions": [
   {
    "revision_id": "200700485-be785c51",
    "content_sha256": "be785c51c54842ebeca957f85ff9af1e12da5be40fe82420ebe8d3a43ec19d2e",
    "ee_text": "two dynamic test에 의해 확인된 성장호르몬 결핍증을 가진 성인의 성장호르몬 대체요법으로서 환자는 아래의 기준을 충족시켜야 한다: 1) 유년기 개시형 결핍증 (Childhood Onset): 유년기에 성장호르몬 결핍증으로 진단받은 환자는 성장호르몬 대체요법을 시작하기 전에 반드시 재평가를 받아 성장호르몬 결핍증임이 확인되어야 한다. 2) 성인기 개시형 결핍증 (Adult Onset): 성장호르몬 대체요법을 시작하기 전에 시상하부 또는 뇌하수체 질환 등에 의한 2차적 성장호르몬 결핍증과 적어도 한가지 이상의 다른 호르몬 결핍증(프롤락틴 제외)이 진단되어야 하며, 적절한 대체요법을 받고 있어야 한다.",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200700485/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:52Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200700485-7161b06b",
+   "content_sha256": "7161b06bb0c577c8e65cd2137c54b73fba59d39882053132f62b743b2c66b295",
+   "text": "권장 시작용량으로 1주 2 mg을 피하 주사한다. 연령, 성별, 경구용 에스트로젠제제 사용여부에 따라 초기 용량을 조절할 수 있다. 투여 용량은 환자 필요에 따라 최대 1주 4 mg까지 0.5～1 mg씩 점차적으로 증감할 수 있다. 부작용의 발생 및 혈청 중 인슐린양성장인자 (IGF-1)의 측정치를 투여량 증감의 지침으로 하여 연령과 성별에 맞게 투여용량을 적정화한다. 최소 효과 용량 (minimum effective dose) 이 사용되어야 하며 지속적인 부종 혹은 중증의 이상감각의 경우 팔목터널증후군 (carpal tunnel syndrome)을 피하기 위해 감량하여야 한다. 본 제품을 첨부된 용제로 현탁시 5mg/ml의 농도를 갖는 주사액이 되며, 조작 중 소실을 감안한 투여 가능한 최대량은 0.4ml로 2mg의 성장호르몬에 해당하는 양이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200700485/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

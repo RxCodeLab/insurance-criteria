@@ -12,17 +12,26 @@
  "edi_code": "674101721",
  "atc_code": "S01GX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904580",
- "history_fetched_at": "2026-09-08T08:55:45Z",
  "revisions": [
   {
    "revision_id": "201904580-50267db1",
    "content_sha256": "50267db165b8023ba9787ced7cdc75c23f27eff82e2d140b6058c957df155c21",
    "ee_text": "알레르기성 결막염으로 인한 증상 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904580/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:45Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-07-05"
+   "last_observed_at": "2026-12-13T05:26:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904580-ce5bb4a9",
+   "content_sha256": "ce5bb4a9a0347f2877493c44382ca6c0d37e13e40480abe959c239c68825c8ab",
+   "text": "1회 1방울, 1일 1회 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904580/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:40Z",
+   "last_observed_at": "2026-12-13T05:26:40Z"
   }
  ]
 }

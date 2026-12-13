@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300756",
- "history_fetched_at": "2026-12-06T21:13:17Z",
  "revisions": [
   {
    "revision_id": "198300756-4083b23d",
    "content_sha256": "4083b23dbffc65d9d9581ae77d60333e995d44c8f351e13fee404ca70fb8ed7b",
    "ee_text": "1. 주효능 효과 다음 질환에 관련된 증상의 개선 : 위.십이지장궤양, 위염",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300756/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:53Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4083b23dbffc65d9d9581ae77d60333e995d44c8f351e13fee404ca70fb8ed7b",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "198300756-2eda9f83",
+   "content_sha256": "2eda9f8362202c8236e4692677842c8d0c8a978b2804145c21704d3d7e36afd6",
+   "text": "성인: 알란토인산디히드록시알루미늄으로서 1회 100mg 1일 3회 식간에 경구투 여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300756/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

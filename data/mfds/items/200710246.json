@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710246",
- "history_fetched_at": "2026-08-28T13:24:14Z",
  "revisions": [
   {
    "revision_id": "200710246-3dc93f54",
    "content_sha256": "3dc93f54217687323399d176e982a16f4d746c16d64f4bc35a53ef2741240871",
    "ee_text": "1. 다음 경우의 비타민 A, D, B1, B2의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 발육기 - 노년기 2. 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. - 비타민A(레티놀팔미테이트) ㆍ 눈의 건조감 완화, 야맹증(밤에 잘 못보는 증상) - 비타민D(에르고칼시페롤과립) ㆍ 뼈, 이의 발육불량, 구루병의 예방 - 비타민B1(티아민질산염) ㆍ 다음 증상의 완화 : 신경통, 근육통, 관절통(요(허리)통, 어깨결림등) ㆍ 각기, 눈의 피로 - 비타민B2(리보플라빈) ㆍ 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710246/EE",
    "first_observed_at": "2026-08-28T13:24:14Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2021-05-28",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
   },
   {
@@ -41,6 +39,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:14Z",
    "last_observed_at": "2026-08-28T13:24:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710246-09041a45",
+   "content_sha256": "09041a45a5daf8205d7e367e43299d4c2be486f837c13041594a93549daafedf",
+   "text": "만 8세 이상의 어린이 및 청소년: 1회 1캡슐씩 1일 1회 복용 성인 : 1회 1캡슐씩 1일 2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710246/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

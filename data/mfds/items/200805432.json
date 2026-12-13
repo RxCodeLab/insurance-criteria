@@ -12,17 +12,26 @@
  "edi_code": "650001831",
  "atc_code": "R01AD12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200805432",
- "history_fetched_at": "2026-09-08T08:42:31Z",
  "revisions": [
   {
    "revision_id": "200805432-9beaf37b",
    "content_sha256": "9beaf37bf379c69fd53fb47ea9b6a96469cd46f5601443d5a47aa17f9f3d291b",
    "ee_text": "성인 및 2세 이상의 소아에서 계절성 또는 통년성 알레르기 비염 증상의 치료",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805432/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:31Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200805432-6fd4b1b8",
+   "content_sha256": "6fd4b1b82bc3a5c106514de038443d0764b1b002325063b7d1146a696764418d",
+   "text": "이 약은 비강내로만 투여해야 한다. 이 약을 최초로 사용할 때에는 사용 전에 내용물을 잘 흔들어 준 다음, 얼굴에서 멀리 떨어진 곳을 향하여 6회 시험 분무한다. 이 약을 30일 이상 사용하지 않았거나 5일 이상 뚜껑을 닫지 않고 보관했다면 미세 연무가 보일 때까지 수 회 시험 분무 후 사용한다. 매번 사용 전에 이 약을 잘 흔들어서 사용한다. 1. 성인 및 12세 이상의 청소년 초기 권장 용량은 1일 1회, 각 비강에 2번씩 분무한다(27.5㎍/분무, 총 110㎍/일). 이상 반응의 가능성을 줄이기 위해 각 환자에 맞도록 최소 유효 용량으로 조절한다. 최대 효과에 도달하고 비염의 증상이 조절된 후에는 조절을 유지하기 위해 1일 1회, 각 비강에 1번씩 분무로 감량할 수 있다(총 55㎍/일). 2. 2～11세의 소아 초기 권장 용량은 1일 1회, 각 비강에 1번씩 분무한다(27.5㎍/분무, 총 55㎍/일). 이 용량에 적절히 반응하지 않는 소아의 경우 1일 1회, 각 비강에 2번씩 분무로 증량할 수 있다(총 110㎍/일). 증상이 조절된 후에는 1일 1회, 각 비강에 1번씩 분무로 감량할 수 있다(55㎍/일).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805432/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

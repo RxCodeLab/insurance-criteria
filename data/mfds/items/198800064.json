@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800064",
- "history_fetched_at": "2026-12-07T20:10:39Z",
  "revisions": [
   {
    "revision_id": "198800064-6b821032",
    "content_sha256": "6b821032e285ca660aa83e139c82fc5c68b5f4885f4bf324a69ffb63ff15cfe8",
    "ee_text": "해독, 거담, 진경",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800064/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "6b821032e285ca660aa83e139c82fc5c68b5f4885f4bf324a69ffb63ff15cfe8",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198800064-5a0e5157",
+   "content_sha256": "5a0e5157919487843e86529b888b93a8372eee9874d1c4a93dd7ea85d633f695",
+   "text": "1일 0.37~0.91그람을 3회 식전 또는 식간에 분할복용한다. 연령, 증상에 따라 적의 증감하여 사용하고 조제용에 배합할 경우, 적의 감량하여 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800064/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BD04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201506765",
- "history_fetched_at": "2026-09-08T08:49:37Z",
  "revisions": [
   {
    "revision_id": "201506765-43054676",
    "content_sha256": "430546764519c0515a8006146df3b23fe4d5f7f4f77b8f501b854456d20e58e0",
    "ee_text": "비억제성 반사신경성 방광에 기인한 불안정한 방광상태의 빈뇨, 절박뇨, 요실금",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506765/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:37Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201506765-e81109f1",
+   "content_sha256": "e81109f15485d60e058f5569377836e11f6675d2c21056467d603480107fd622",
+   "text": "1. 성인 : 염산옥시부티닌으로서 1일 6-15㎎을 2-3회 분할 경구투여한다. 1일 20㎎을 넘지 않도록 한다. 2. 5세 이상의 소아 : 1회 2-5㎎ 1일 2회 식후에 투여한다. 1일 15㎎을 넘지 않도록 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506765/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
   }
  ]
 }

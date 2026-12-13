@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405772",
- "history_fetched_at": "2026-08-28T13:24:40Z",
  "revisions": [
   {
    "revision_id": "201405772-cd7b8714",
    "content_sha256": "cd7b87144cc06af2c3158787af19f3d31a2732bf9590e5530eea10236b61772d",
    "ee_text": "○ 다음경우의 비타민E, B1, B2, B6, C의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. • 비타민B1(티아민질산염) ㆍ다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) ㆍ각기 ㆍ눈의피로",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405772/EE",
    "first_observed_at": "2026-08-28T13:24:40Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2021-08-11",
+   "last_observed_at": "2026-12-13T05:25:57Z",
    "normalizer_version": 3
   },
   {
@@ -41,6 +39,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:40Z",
    "last_observed_at": "2026-08-28T13:24:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405772-d3cf4033",
+   "content_sha256": "d3cf40331573b7115c52a16d677cb4aec3dc205d572b9a7c9177688ac7e16b7f",
+   "text": "성인 1회 1정씩, 1일 2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405772/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:57Z",
+   "last_observed_at": "2026-12-13T05:25:57Z"
   }
  ]
 }

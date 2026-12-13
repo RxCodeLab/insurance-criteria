@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400253",
- "history_fetched_at": "2026-09-08T08:46:42Z",
  "revisions": [
   {
    "revision_id": "201400253-cddce361",
    "content_sha256": "cddce361dc17f52d370f23e822ffc2272bce4fa2435cb78dda51276fea94a20b",
    "ee_text": "화농성 또는 급성 피부질환의 초기, 두드러기, 급성 습진, 무좀",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400253/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:42Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400253-8b95db90",
+   "content_sha256": "8b95db9074a101d262b99adab7ea9d34a8870cf93b2ef2c47449048bc7e6bb58",
+   "text": "보통 성인 1일 6.0g을 2~3회 나누어 식전 또는 식간(식사 때와 식사 때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400253/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

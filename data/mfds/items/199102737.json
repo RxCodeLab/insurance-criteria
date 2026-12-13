@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199102737",
- "history_fetched_at": "2026-12-11T06:12:18Z",
  "revisions": [
   {
    "revision_id": "199102737-48577ff5",
    "content_sha256": "48577ff528404dcf06feb9eb9a469c49f562aaec304dbacb8cc5fb5c2cb9e8cb",
    "ee_text": "일본뇌염의 예방",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199102737/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:18Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "48577ff528404dcf06feb9eb9a469c49f562aaec304dbacb8cc5fb5c2cb9e8cb",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "199102737-cbd8055a",
+   "content_sha256": "cbd8055aacfe8dd642873d82e7e9c8ece31f701e142a90dc804fb1b4497a2b16",
+   "text": "기초접종 : 1mL씩 1～2주 간격으로 2회 그리고 1년후 1회 1mL를 피하주사한다. 다만, 3세 미만인 자는 0.5mL씩 같은 방법으로 주사한다. 추가접종 : 기초접종 후 만 6세, 만 12세에 1회 1mL를 피하주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199102737/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

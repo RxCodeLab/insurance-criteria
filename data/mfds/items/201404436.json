@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201404436",
- "history_fetched_at": "2026-08-28T13:24:38Z",
  "revisions": [
   {
    "revision_id": "201404436-e42d23d3",
    "content_sha256": "e42d23d3170bc940cc2d38d627f733fb385b80f8f0a60dbf01cc80614656915f",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, (소화 불량으로 인한)위부팽만감, 체함, 구역, 구토, 위통, 신트림, 식욕감퇴(식욕부진), 소화불량, 과식, 소화촉진",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404436/EE",
    "first_observed_at": "2026-08-28T13:24:38Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:55Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404436-00acc1b5",
+   "content_sha256": "00acc1b5333937fec1c88f969d105d1da30a6250ea3a93863c25039870bc2e4f",
+   "text": "만15세 이상 및 성인 : 1일3회, 1회 1포 만11세 이상 ~ 만15세 미만 : 1일3회, 1회 2/3포 만8세 이상 ~ 만11세 미만 : 1일3회, 1회 1/2포 만5세 이상 ~ 만8세 미만 : 1일3회, 1회 1/3포 만3세 이상 ~ 만5세 미만 : 1일3회, 1회 1/4포 만1세 이상 ~ 만3세 미만 : 1일3회, 1회 1/5포 1일 3회 식후에 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404436/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:55Z",
+   "last_observed_at": "2026-12-13T05:25:55Z"
   }
  ]
 }

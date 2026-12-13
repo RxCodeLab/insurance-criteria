@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AE14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501154",
- "history_fetched_at": "2026-09-08T08:48:35Z",
  "revisions": [
   {
    "revision_id": "201501154-24d35229",
    "content_sha256": "24d352299f4b89eca5e1be36d3a1b87d0c0dbcd4d12177cea775f2c33acf521d",
    "ee_text": "조갑진균증 (손, 발톱무좀)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501154/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:35Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501154-98b0120d",
+   "content_sha256": "98b0120da3dd83219cf77aa1a6a594fc732e60ce7bdcce11d005dec3da18c8c9",
+   "text": "손발을 씻고 건조시킨 후 하루에 한번 얇은 막이 형성되도록 환부에 바른다. 손발톱전체와 손발톱 주위 5mm의 피부, 가능하면 손발톱끝의 아래부분에 바른다. 30초 정도 건조 시킨 후 적어도 6시간 동안은 씻지 않아야 하므로 취침 전에 바르도록 한다. 이 약은 유기용매나 긁어내지 않고 물로도 충분히 제거된다. 만약 의도치 않게 물에 씻었다면 이 약을 다시 바른다. 정기적으로 자라난 손발톱끝 부분과 환부는 가위나 손톱깎이 등으로 잘라준다. 적용기간은 완전한 미생물학적 그리고 임상적 치료가 되고, 건강한 손발톱이 자랄 때까지 지속해야 하는데 일반적으로, 손톱의 경우는 대략 6개월 발톱의 경우는 9~12개월이 예상된다. 만약 효과가 없거나 환부가 광범위할 경우 의사와 상담하도록 한다. 남아 있는 활성성분이 배양결과에 영향을 주는 것을 피하기 위해 배양검사는 치료가 끝난 후 4주 후에 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501154/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

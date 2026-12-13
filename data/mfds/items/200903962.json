@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200903962",
- "history_fetched_at": "2026-09-08T08:43:18Z",
  "revisions": [
   {
    "revision_id": "200903962-930e6d27",
    "content_sha256": "930e6d27747b81852fb71165f67373d021b5a8be6183a83f7910f8bca9b220ed",
    "ee_text": "티눈, 못(굳은살), 사마귀",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903962/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:18Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200903962-2cc2eedb",
+   "content_sha256": "2cc2eedbe82dd66290bdcb2ccd0dd73f0507a68e1940185aa8d830e57ef77dbe",
+   "text": "중앙의 약고부분을 환부(질환 부위)에 붙여서 움직이지 않도록 고정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903962/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

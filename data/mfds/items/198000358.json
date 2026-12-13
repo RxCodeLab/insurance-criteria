@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R03DX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000358",
- "history_fetched_at": "2026-12-06T17:59:47Z",
  "revisions": [
   {
    "revision_id": "198000358-12af372f",
    "content_sha256": "12af372f8476a2e417d895e2dd6c577468226ba62ab8fb0dab136c411bb487b5",
    "ee_text": "소아천식, 기관지천식",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000358/EE",
    "first_observed_at": "2026-08-28T13:23:38Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "12af372f8476a2e417d895e2dd6c577468226ba62ab8fb0dab136c411bb487b5",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "198000358-2225eac8",
+   "content_sha256": "2225eac811e214e43f75ae016ac40ad0845ead7fd7465ec8371e115aacf4e1ec",
+   "text": "보통 성인 1회(5.0g) 1회 7~14세(3.33g), 4~6세(2.5g), 2~3세(1.67g)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000358/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

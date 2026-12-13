@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000083",
- "history_fetched_at": "2026-08-27T12:30:15Z",
  "revisions": [
   {
    "revision_id": "202000083-f31f8e9d",
    "content_sha256": "f31f8e9d5835a11bf9d566c9bd378b6185dc047e7cba562611338de0c8676100",
    "ee_text": "살갗이 튼 곳, 추위로 인한 손발의 살갗의 틈, 동상",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000083/EE",
    "first_observed_at": "2026-08-27T12:30:15Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-01-06",
+   "last_observed_at": "2026-12-13T05:26:49Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000083-9361bf6e",
+   "content_sha256": "9361bf6ed6ba84e37f4ebfc2d2f106d289d52579f4c45613c5171e99ebe9def6",
+   "text": "1일 1~수회(여러차례) 환부(질환부위)에 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000083/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:49Z",
+   "last_observed_at": "2026-12-13T05:26:49Z"
   }
  ]
 }

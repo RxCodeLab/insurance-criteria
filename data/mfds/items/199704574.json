@@ -12,17 +12,26 @@
  "edi_code": "664300021,664300051",
  "atc_code": "B05ZA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199704574",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199704574-f72ddc7e",
    "content_sha256": "f72ddc7e46f55bead538a82879eb44e8b9d73f223134de6544edb4a4a909539f",
    "ee_text": "1. 급ㆍ만성 신부전 환자의 탄산수소염형 혈액투석시 투석액 조제 2. 유독물 해독을 위한 혈액투석시 투석액 조제",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704574/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199704574-74211723",
+   "content_sha256": "74211723287d7ac8120139229500e1a4cb29aeb4942e8ee3ca8c56507ee421d2",
+   "text": "1. 정해진 초산함유 투석액(A액) 사용시 이 제제는 32mEq/L의 HCO3-를 함유한 탄산수소형 혈액투석용 투석액을 만들 수 있다. 2. 초산함유 투석액(A액) 1 : (이 약 + 정제수) 34의 희석조제 비율로 탄산수소형 투석액의 공급장치를 이용하여 혈액투석을 하는 경우의 투석액으로 사용한다. 3. 환자당 1회(6시간기준)용 투석액 조제시 혼합비율은 다음과 같다. A액 : (탄산수소나트륨 + 정제수) = 5L : (650g + 170L)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704574/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

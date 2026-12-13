@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX22",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201605345",
- "history_fetched_at": "2026-09-08T08:51:11Z",
  "revisions": [
   {
    "revision_id": "201605345-6ac5a8ce",
    "content_sha256": "6ac5a8ce6187498e5f585b1f740372dc670cf7ea6ce47d4e2fb17db549ee5e20",
    "ee_text": "성인의 주사(rosacea)로 인한 염증성 병변(papulopustular)의 국소 치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605345/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:11Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605345-9a3c6de7",
+   "content_sha256": "9a3c6de76fb1eaf698f350ca6c6b56959e5d3285c460f121bad43919b606822c",
+   "text": "1일 1회 완두콩 크기만한 양을 이마, 턱, 코, 양쪽 뺨에 도포한다. 눈과 눈꺼풀, 입술, 입과 코 안쪽 점막을 피하여 얼굴 전체에 부드럽고 얇게 펴바른다. 이 약 사용 후 손을 씻어야 한다. 3개월 동안 사용 후 개선되지 않는 경우 이 약의 사용을 중단한다. 경구 투여하거나, 눈 또는 질의 점막에 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605345/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
   }
  ]
 }

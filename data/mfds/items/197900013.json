@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "C01EB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900013",
- "history_fetched_at": "2026-12-06T14:50:55Z",
  "revisions": [
   {
    "revision_id": "197900013-f65bc20e",
    "content_sha256": "f65bc20ef98b11c201a07cc977328321719cbe4e3938aa3f6a29e0dbf61dd2d9",
    "ee_text": "진통, 강심, 이뇨",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900013/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:31Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2009-04-30"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f65bc20ef98b11c201a07cc977328321719cbe4e3938aa3f6a29e0dbf61dd2d9",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "197900013-a1365b79",
+   "content_sha256": "a1365b795d1c85ebe65598d42d3aa67d369267910f7cc28baef870726a464e8e",
+   "text": "정제부자로서 보통 성인 1회 500 mg(3정)을 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900013/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

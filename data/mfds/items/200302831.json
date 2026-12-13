@@ -41,5 +41,16 @@
    "first_observed_at": "2026-08-27T12:57:29Z",
    "last_observed_at": "2026-08-27T12:57:29Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302831-58ef0cd6",
+   "content_sha256": "58ef0cd60d849c5dd3f4483a530acdf627b23d882d9cd321bfc9269bf141cc4d",
+   "text": "1. 성인 1회 2정, 1일 2회까지로 하고 공복(빈 속)시를 피하여 복용한다. 복용간격은 6시간 이상으로 한다. 2. 어린이 : 만11세이상~만15세미만 1⅓정, 만7세이상~만11세미만 1정을 1일 2회까지로 하고 공복시를 피하여 복용한다. 복용간격은 6시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302831/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
  ]
 }

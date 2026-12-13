@@ -12,22 +12,26 @@
  "edi_code": "642201290",
  "atc_code": "G04BD09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199201630",
- "history_fetched_at": "2026-12-11T08:32:24Z",
  "revisions": [
   {
    "revision_id": "199201630-c5e194b5",
    "content_sha256": "c5e194b5ebb06096b41a4fdd196446d1e665d42b617846fb65b33594cdc8e087",
    "ee_text": "하부요로폐쇄에 의하지 않은 방광기능 이상에 의한 다음 질환 : 빈뇨, 야간다뇨, 과민성 방광, 절박 요실금",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201630/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:28Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "c5e194b5ebb06096b41a4fdd196446d1e665d42b617846fb65b33594cdc8e087",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "199201630-d980b79f",
+   "content_sha256": "d980b79f7fea30f37676512e6d40204e21046c6196216af1fc01f23c286c9e28",
+   "text": "성인 : 트로스퓸염화물으로서 1회 20mg 1일 2회 씹지 않고 물과 함께 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201630/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

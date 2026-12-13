@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200002233",
- "history_fetched_at": "2026-08-28T13:23:54Z",
  "revisions": [
   {
    "revision_id": "200002233-a63fb026",
    "content_sha256": "a63fb026d0ed8260766c0293f2fc678848778698eb07f2db8838b6d752bcfeb1",
    "ee_text": "류마티스관절염, 신경통",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002233/EE",
    "first_observed_at": "2026-08-28T13:23:54Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200002233-bcced17c",
+   "content_sha256": "bcced17cc148c49ff921cb087b9d930aff72faf689787c61f42f3dd456a62104",
+   "text": "보통 성인 1회 20환을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002233/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:59:48Z",
    "last_observed_at": "2026-09-08T08:59:48Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202009419-0beb98f4",
+   "content_sha256": "0beb98f415b1a24147359c7e505004ad2d28a8a8df2422f99a224464188efa52",
+   "text": "보통 성인 1회 2정을 1일 3회 식전 또는 식간(식사때와 식사때 사이에)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009419/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C10BA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203078",
- "history_fetched_at": "2026-08-28T13:25:30Z",
  "revisions": [
   {
    "revision_id": "202203078-ab40e61f",
    "content_sha256": "ab40e61f0f0cc5df7482264de81d1f3e6f516ba30bf9c3b1c3c6143c3952bc60",
    "ee_text": "관상동맥심질환(CHD) 고위험이 있는 성인 환자에서 아토르바스타틴 단일치료요법 시 LDL-콜레스테롤 수치는 적절히 조절되지만 트리글리세라이드 수치가 적절히 조절되지 않는 복합형(IIb) 이상지질혈증의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203078/EE",
    "first_observed_at": "2026-08-28T13:25:30Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-07-25",
+   "last_observed_at": "2026-12-13T05:27:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203078-2ba69ce0",
+   "content_sha256": "2ba69ce03003ca50ef3d5dde09a4943ec1d71eab80591387a01b158f23ec38ea",
+   "text": "이 약을 투여전 및 투여중인 환자는 표준 콜레스테롤 저하식을 하여야 하고 이를 치료기간동안 지속하여야 한다. 이 약은 성인에 한하여 투여하며, 위장장애를 피하기 위하여 식사와 함께 1일 1회 2~4캡슐을 투여한다. 오메가-3-산에틸에스테르와 아토르바스타틴을 병용투여 하는 환자의 경우, 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203078/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

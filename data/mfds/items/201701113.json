@@ -12,17 +12,26 @@
  "edi_code": "052400422",
  "atc_code": "A06AD10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201701113",
- "history_fetched_at": "2026-08-28T13:24:55Z",
  "revisions": [
   {
    "revision_id": "201701113-527f4018",
    "content_sha256": "527f401886872b5b7b406924d6ea8616ac52018eccf79f9e07571848e81eaedd",
    "ee_text": "대장(X선, 내시경)검사 시의 전처치용 장세척 (변비치료 목적으로 사용하지 않도록 한다.)",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701113/EE",
    "first_observed_at": "2026-08-28T13:24:55Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701113-266cbfb2",
+   "content_sha256": "266cbfb24e23b86b2f333837b66c505b5e4d64e7f4f2159a7cc8ee7ad7585e63",
+   "text": "1. 용액의 조제 용기에 이 약 1포를 넣고 적량의 물을 가하여 용해시킨 다음, 다시 물을 가하여 용기의 표시선(약 473mL)까지 채운 후 잘 흔들어 용액을 균질하게 조제한다. 2. 용법ㆍ용량 성인에서 아래와 같이 분할 투여 방법으로 복용한다. 1) 검사 전날 검사 전날 이른 저녁에 조제 용액 전부를 복용하고 1시간 동안 빈 용기에 물을 용기의 표시선(약 473mL)까지 채워 두 차례 복용한다. 2) 검사 당일 검사 전날 저녁에 약을 복용 후 10~12시간이 지난 검사 당일 오전에 두 번째 용액을 추가로 조제하여 전부 복용하고 1시간 동안 빈 용기에 물을 용기의 표시선(약 473mL)까지 채워 두 차례 복용한다. 적어도 검사 2시간 전 또는 의사가 지시한 시간까지 이 약 복용 및 추가 물 섭취를 완료한다. 검사 전날에는 가벼운 아침식사를 하거나, 맑은 액체만 복용한다. 검사 당일에는 검사 전까지 맑은 액체만 복용해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701113/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

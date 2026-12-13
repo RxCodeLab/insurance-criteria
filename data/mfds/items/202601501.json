@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601501",
- "history_fetched_at": "2026-09-08T09:05:13Z",
  "revisions": [
   {
    "revision_id": "202601501-c031cc46",
    "content_sha256": "c031cc46403a2b8ab29998a00a978cb922dbdedf5976c1cc364e2d9f2b92ee22",
    "ee_text": "- 다음 증상의 진통·소염: 삠, 타박상, 근육통, 관절통, 골절통, 요통, 어깨결림, 신경통, 류마티스통증 - 피부가려움, 벌레물린데 - 동창",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601501/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:13Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-05-26"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601501-164b158f",
+   "content_sha256": "164b158f6e2d6b7d0844cb5b9a8a142247a2afe4bd798b90ca86575e0d9a9cd6",
+   "text": "1일 1~수매를 환부에 적당히 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601501/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

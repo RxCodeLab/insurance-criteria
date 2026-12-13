@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200809246",
- "history_fetched_at": "2026-09-08T08:42:48Z",
  "revisions": [
   {
    "revision_id": "200809246-7e636ad2",
    "content_sha256": "7e636ad2eb88ae64034b130b187974b7b4c821f5214da39ce5796b43507affc8",
    "ee_text": "피부이식으로 인한 상처의 치료 및 조직 수복",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200809246/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:48Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200809246-d50c1fad",
+   "content_sha256": "d50c1fad1c3a12b3ecd136d5712d51bc05b1d2db8e0fa2d9950fbbf4582bead1",
+   "text": "1일 1앰플을 근육 또는 피하주사로 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200809246/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

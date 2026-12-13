@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11CA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201005178",
- "history_fetched_at": "2026-09-08T08:44:13Z",
  "revisions": [
   {
    "revision_id": "201005178-0c64e210",
    "content_sha256": "0c64e21008d60b2929a4f0dc55d5934847fa32ef39b695056b179cccf7380860",
    "ee_text": "비타민 A 결핍성 야맹증, 안구건조증, 급성결핍(급성 호흡기 감염, 급성설사, 홍역 등)의 위험이 높은 어린이",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005178/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:13Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201005178-227f4b23",
+   "content_sha256": "227f4b23d384396b88bae1a25504d731d3161d8de223461b2e3988cc12e70de6",
+   "text": "* 치료용량 - 모든 활성 비타민 A 결핍시: 성인과 1세 및 그 이상의 어린이 비타민 A 결핍진단시 비타민 A 200,000 IU 그 다음날 비타민 A 200,000 IU 2 주후 비타민 A 200,000 IU 6 개월 후 비타민 A 200,000 IU * 예방용량 - 모든 위험률이 높은 취학전 어린이: 12~83개월 위험률이 높은 상태로 진단시 비타민 A 200,000 IU 6개월 후 여전히 위험률이 높은 상태일때 비타민 A 200,000 IU * 예방용량: 수술 후 및 분만 후 1개월이내 수유부(유즙중의 비타민A 함량 증가목적으로) : 단회 요법으로 비타민 A 200,000 IU 또는 의사의 처방에 따라 투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005178/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

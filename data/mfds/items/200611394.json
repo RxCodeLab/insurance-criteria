@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:40:46Z",
    "last_observed_at": "2026-09-08T08:40:46Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200611394-fec0dcce",
+   "content_sha256": "fec0dcced40bac013d5712631ebd49285012f117bb62cbe7bef393d8ec1de593",
+   "text": "이 약은 PTCA 시술을 받는 환자에게 사용한다. 이 약의 안전성과 유효성은 임상시험에서 기술된 것처럼 헤파린과 아스피린의 병용투여에 대해서만 연구되었다. 실패한 PTCA 환자들의 경우, 이 상태에서 이 약의 유효성에 대한 근거가 없기 때문에 이 약의 계속적인 주입은 중지되어야 한다. 압박에 의해 제어되지 않는 심한 출혈이 있는 경우에, 이 약과 헤파린의 투여를 즉시 중지해야 한다. (PRECAUTION을 참조하시오 : 혈소판 기능의 회복) 성인 : 이 약의 권장량은 PTCA 시술 시작 60 ～ 10 분 전에 0.25 mg/kg 용량의 일시 정맥주입 (BOLUS)후에 12 시간동안 0.125 ㎍/kg/min (최대 10 ㎍/min) 용량의 연속 정맥주입이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611394/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
  ]
 }

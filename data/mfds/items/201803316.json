@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803316",
- "history_fetched_at": "2026-09-08T08:53:30Z",
  "revisions": [
   {
    "revision_id": "201803316-1ef010e8",
    "content_sha256": "1ef010e84009b24aa915b29f6a79ed31c5f56228ea1fd5b09662a369a698fdd2",
    "ee_text": "감기로 인한 목구멍 통증, 목마름, 기침, 두통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803316/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:30Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-08-14"
+   "last_observed_at": "2026-12-13T05:26:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803316-bf6128a8",
+   "content_sha256": "bf6128a85831482d5818a3af1ebf39729f97cf439c7e6a3a0172a48dcffdabbd",
+   "text": "보통 성인 1회 2캡슐(2정), 7~14세 1캡슐(1정)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803316/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

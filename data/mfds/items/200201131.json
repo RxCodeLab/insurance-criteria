@@ -12,17 +12,26 @@
  "edi_code": "657300391",
  "atc_code": "D07AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201131",
- "history_fetched_at": "2026-09-08T08:36:09Z",
  "revisions": [
   {
    "revision_id": "200201131-77660b30",
    "content_sha256": "77660b30d7fda5b7010eb562e571c8a7a0393ca3589dff012b7330f5eb99cf5f",
    "ee_text": "(연고제)(크림제) 습진ㆍ피부염군(진행성 지장각피증, 만성단순태선, 광피부염을 포함), 양진군(구진두드러기를 포함), 손ㆍ발바닥농포증, 건선 (액제) 주로 두부의 피부질환(습진ㆍ피부염군, 건선)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201131/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:09Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201131-a37a9f4d",
+   "content_sha256": "a37a9f4dc5451b11bbce9555226f5fe65ed8591e1b19f8b8a5bf7d2e0ce2dd8d",
+   "text": "1일 1-2회 적당량을 환부에 바르고 증상에 따라 적절히 증감한다. 이 약은 활성이 강한 코르티코이드이므로 2주이상의 연속적인 치료 또는 1주에 50g(액제 50mL) 이상을 사용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201131/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

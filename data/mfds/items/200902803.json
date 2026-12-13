@@ -7,22 +7,31 @@
  "permit_date": "20090421",
  "cancel_date": "20240429",
  "status": "취하",
- "main_item_ingr": "[M086692]시아노코발라민|[M246203]DL-카르니틴염산염|[M222998]L-리신염산염|[M254960]시프로헵타딘오로트산염수화물",
+ "main_item_ingr": "[M254960]시프로헵타딘오로트산염수화물|[M222998]L-리신염산염|[M246203]DL-카르니틴염산염|[M086692]시아노코발라민",
  "main_item_ingr_eng": "Cyanocobalamin/Cyproheptadine Orotate Hydrate/DL-Carnitine Hydrochloride/L-Lysine Hydrochloride",
  "edi_code": "",
  "atc_code": "A15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200902803",
- "history_fetched_at": "2026-08-28T13:24:21Z",
  "revisions": [
   {
    "revision_id": "200902803-a012de41",
    "content_sha256": "a012de41f1b06ae3f14df390edec0d1238e4ba2a2d707416967f29a225e2c3b5",
    "ee_text": ". 식욕부진, 성장부진",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200902803/EE",
    "first_observed_at": "2026-08-28T13:24:21Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200902803-15a09cd8",
+   "content_sha256": "15a09cd8be10df6b971cd41b3d77f23894c31d625d563860587a3662b459a425",
+   "text": "ㆍ 성인 : 1일 2회, 1회 2정을 아침ㆍ저녁 식전에 8일간 복용, 이후부터는 1일 2회, 1 1회 4정을 아침ㆍ저녁 식전에 복용 ㆍ 소아(7~12세) : 1일 1회, 2정을 저녁식전에 8일간 복용, 이후부터는 1일 2회, 1회 2정을 아침ㆍ저녁 식전에 복용 ㆍ 소아(3~6세) : 1일 1회 1정을 저녁식전에 8일간 복용, 이후부터는 1일 2회 1회 1정을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200902803/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

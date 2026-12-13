@@ -12,17 +12,26 @@
  "edi_code": "694004360",
  "atc_code": "R03DC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402628",
- "history_fetched_at": "2026-08-27T13:23:54Z",
  "revisions": [
   {
    "revision_id": "202402628-0f416b3a",
    "content_sha256": "0f416b3ae8dc6021f2436fb132fe72c081ccf620c0925f561b63f52fdba2a1e6",
    "ee_text": "1. 기관지 천식 2. 알레르기성 비염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402628/EE",
    "first_observed_at": "2026-08-27T13:23:54Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-11-06",
+   "last_observed_at": "2026-12-13T05:27:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402628-d46520ea",
+   "content_sha256": "d46520ea0e49ea2e8b85ae6737e154782d134dbdecc74132adc98fdadc8a7f7b",
+   "text": "성인 : 프란루카스트수화물로서 1회 50mg을 1일 2회 아침, 저녁 식후 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402628/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

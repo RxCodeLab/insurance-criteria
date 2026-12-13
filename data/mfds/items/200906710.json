@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M09AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906710",
- "history_fetched_at": "2026-09-08T08:43:32Z",
  "revisions": [
   {
    "revision_id": "200906710-8fb07948",
    "content_sha256": "8fb07948333da3a959cc9837aed773e0bc768570ed9496229af66513c4df5c53",
    "ee_text": "1. 다음 질환 및 증상의 염증성 부종의 완화 : 수술 및 외상후, 부비동염, 혈전정맥염 2. 호흡기 질환에 수반하는 담객출 곤란",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906710/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:32Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906710-db5a60cc",
+   "content_sha256": "db5a60cc0c0133141a996cebe876757e9ce9b0685f17b0586d1f9e26a633bd2e",
+   "text": "성인 : 1회 1~2정, 1일 4회 경구투여한다. 체내에서의 작용기전은 아직 해명되지 않은 점이 많고 용량, 효과관계도 밝혀진 것이 아니므로 목적 없이 투여하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906710/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

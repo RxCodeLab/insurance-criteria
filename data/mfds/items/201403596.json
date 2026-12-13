@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:37Z",
    "last_observed_at": "2026-08-28T13:24:37Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403596-851ee34d",
+   "content_sha256": "851ee34d0fcb5e07f1f7ba0bbbd06b5711cf97da4a6e6c944a1f12a0889ec029",
+   "text": "아세틸시스테인으로서 다음 용량을 식전에 소량의 물과 함께 경구투여한다. 1. 급성질환 ㆍ성인 : 1회 200mg 1일 3회 ㆍ소아 : 6-14세 1회 200mg 1일 2회, 2-5세 1회 100mg 1일 3회 2. 만성질환 ㆍ성인 : 1회 200mg 1일 2회 ㆍ소아 : 6-14세 1회 100mg 1일 3회 3. 낭성섬유증 ㆍ소아 : 6세 이상 1회 200mg 1일 3회, 2-5세 1회 100mg 1일 4회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403596/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
  ]
 }

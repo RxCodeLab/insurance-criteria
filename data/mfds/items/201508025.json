@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201508025",
- "history_fetched_at": "2026-09-08T08:49:57Z",
  "revisions": [
   {
    "revision_id": "201508025-5f4bc97a",
    "content_sha256": "5f4bc97a8616d2039606bded14d2581439efcd7c301209794e7e2d39a8fe3416",
    "ee_text": "치은염(잇몸염) · 치조(이틀)농루에 의한 여러 증상 (잇몸의 발적(충열되어 붉어짐)·부종·고름, 구취)의 완화",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508025/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:57Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201508025-e8e91c32",
+   "content_sha256": "e8e91c321c4e99368ef52d27fdee5c41d6e749d9c0f42e8ad0114361cf309cd0",
+   "text": "1회 이 약 적량(약 0.3g(약 0.5cm))을 칫솔에 묻혀 1일 2회(아침, 저녁) 잇몸을 마사지한다. 사용 후 물로 가볍게 헹굴 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508025/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199301237",
- "history_fetched_at": "2026-12-12T06:09:52Z",
  "revisions": [
   {
    "revision_id": "199301237-2ba34fe9",
    "content_sha256": "2ba34fe9fd94675fe812a992de0dbbb1dd42ae829044fd8f886f4ed19cdeee46",
    "ee_text": "위산과다(위염, 위ㆍ십이지장궤양에 관련된 것도 포함) 속쓰림, 위부불쾌감, 위부팽만감, 식체(위체) 구토, 구역, 위통, 신트림, 식욕감퇴(식욕부진) 소화불량, 과식, 소화촉진",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301237/EE",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:10Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "2ba34fe9fd94675fe812a992de0dbbb1dd42ae829044fd8f886f4ed19cdeee46",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "199301237-9f291418",
+   "content_sha256": "9f291418908f86f708d78cf9275424a40175d14540f9a5ecad9ab86e605c0454",
+   "text": "성인 : 1회 2정 소아 : 1회 11-14세 1-2정, 8-10세 1정 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301237/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

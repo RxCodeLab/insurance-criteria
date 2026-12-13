@@ -13,6 +13,10 @@
  "atc_code": "J01CR01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801270",
  "history_fetched_at": "2026-12-04T22:03:39Z",
+ "history_revision": [
+  "7a7d670a8bdf72e8cf737c80f5b3aa42fa813eb3d267fdf5d36668ff2a3ed0af",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801270/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199801270-7a7d670a",
@@ -43,8 +47,15 @@
    "api_doc_id": "12"
   }
  ],
- "history_revision": [
-  "7a7d670a8bdf72e8cf737c80f5b3aa42fa813eb3d267fdf5d36668ff2a3ed0af",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801270/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199801270-04dfaee8",
+   "content_sha256": "04dfaee8af9515faf41c1a63da6d32f48ada9b8b53ea0cdf7befaf505d06010b",
+   "text": "* 주사방법 ㆍ정주 : 적어도 10～15분이상 천천히 주사, 주입액으로서 50～100mL 이상의 희석액으로 15～30분이상 주입. ㆍ근육주사 시는 깊게 주사한다. 1. 성인 : 암피실린나트륨 및 설박탐나트륨의 혼합물로서 1회 0.5～3g(역가)을 1일 3～4회 정맥주사 또는 근육주사 한다. 1일 최대용량은 설박탐으로서 4g(역가)이다. 감염증의 정도 1일 용량(암피실린나트륨역가 + 설박탐나트륨역가) 경증 1.5 ～ 3g ( 1 + 0.5 ～ 2 + 1 ) 중등증 ～ 6g ( 4 + 2 ) 중증 ～ 12g ( 8 + 4 ) 2. 신생아, 유아, 소아 : 1일 Kg당 60～150mg(역가)을 3～4회 분할하여 투여한다. 신생아 특히 조산아의 경우 출생 후 1주 동안은 2회 분할(12시간 간격으로) 투여한다. 3. 신장애 환자(크레아티닌청소율이 30mL/min이하)는 투여횟수를 줄여야 한다. 4. 외과수술시 감염예방의 경우 마취유도할 때 1.5～3g(역가)을 정맥주사 또는 근육주사하며 필요하면 3～4회 더 투여한다. <이 약의 조제법> 정맥 또는 근육주사하기 위하여 주사용 증류수, 주사용 생리식염액 또는 포도당 주사액으로 용해하며 적어도 3분 이상에 걸쳐 천천히 주사한다. 역가(g) 최종농도(mg/mL) 총용량(g) (설박탐/암피실린) 희석액부피(mL) (설박탐/암피실린) ① 0.75 (0.25/0.5) 1.6 375(125/250) ② 1.5 (0.5/1.0) 3.2 375(125/250)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801270/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

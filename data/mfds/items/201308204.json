@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AD17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308204",
- "history_fetched_at": "2026-08-28T13:24:30Z",
  "revisions": [
   {
    "revision_id": "201308204-d7db2398",
    "content_sha256": "d7db239895a6e507ad437c25ea49cdd1db425c66b6a415e4da4252683e0fafe2",
    "ee_text": "18세 이상 성인에서 대장내시경 검사전 처치시 결장 세척",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308204/EE",
    "first_observed_at": "2026-08-28T13:24:30Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:48Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308204-828ff0d3",
+   "content_sha256": "828ff0d3cb63a632dff7e97ed5273e385df23ccd8d7a16566f7bede90351c3d6",
+   "text": "성인에서 결장 세정시 이 약의 권장 용량은 48정이며(인산나트륨으로서 48g) 다음과 같이 약 2 리터의 물과 함께 경구 복용한다: 1. 검사 전날 저녁 : 이 약 6정을 약 240mL의 물과 함께 15분 간격으로 총 30정을 복용한다. 2. 검사 당일 : 검사 3~5시간 전부터 시작하여 6정을 약 240mL의 물과 함께 15분 간격으로 총 18정을 복용한다. 이 약을 투여받은 환자는 이 약의 투여 전,후 및 투여 중에 적절히 수분을 섭취하도록 한다. 이전에 이 약을 결장 세정에 복용한 경우에는 7일 이내에 다시 복용하지 않도록 한다. 추가적인 관장액 또는 설사약은 필요하지 않으며 추가 약물, 특히 인산나트륨을 함유한 제제를 복용하지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308204/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

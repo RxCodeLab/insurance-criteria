@@ -13,6 +13,10 @@
  "atc_code": "A03AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601478",
  "history_fetched_at": "2026-12-04T09:21:43Z",
+ "history_revision": [
+  "464faa1094b2ce74fcd5b0b19092dbf1e19d97d7a4ca80c4d4dbd74be54077a7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601478/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198601478-464faa10",
@@ -36,8 +40,15 @@
    "normalizer_version": 3
   }
  ],
- "history_revision": [
-  "464faa1094b2ce74fcd5b0b19092dbf1e19d97d7a4ca80c4d4dbd74be54077a7",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601478/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198601478-b9464258",
+   "content_sha256": "b9464258f3265f65ce7b3515469a2c2a22ccf465e9cda27a98f4596a8570f8be",
+   "text": "성인 : 말레인산트리메부틴으로서 1회 100-200mg 1일 3회 식전에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601478/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

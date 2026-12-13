@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DD62",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200709846",
- "history_fetched_at": "2026-08-28T13:24:14Z",
  "revisions": [
   {
    "revision_id": "200709846-19f31814",
    "content_sha256": "19f31814c3ca193ee0258257000d38cb28f509b3fff8665a616b146b9e668d18",
    "ee_text": "1. 유효균종 포도구균속, 대장균, 시트로박테르속, 클레브시엘라속, 엔테로박테르속, 세라티아 속, 프로테우스 불가리스, 프로테우스 미라빌라스, 프로테아스 몰가니, 프로테우 스 레트게리, 녹농균, 헤모필루스 인플루엔자, 아시네토박테르속, 박테로이드속 2. 적응증 가. 급.만성 기관지염, 기관지확장증(감염시), 만성호흡기질환의 2차감염, 폐렴, 폐 화농증, 농흉, 인후두염, 편도염 나. 신우신염, 방광염 다. 담낭염, 담도염, 간농양, 복막염(골반복막염, 더글라스와 농양 포함) 라. 자궁부속기염, 자궁내감염, 골반사강염, 자궁방결합직염 마. 패혈증 바. 감염성 심내막염 사. 외상, 수술상처등의 표재성 2차 감염 아. 바르톨린선염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200709846/EE",
    "first_observed_at": "2026-08-28T13:24:14Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200709846-38f5f27f",
+   "content_sha256": "38f5f27ff337ab1d1b76781874fc278b0ebfe22c91d69621504793367fc1c800",
+   "text": "○ 성인 : 세포페라존나트륨 및 설박탐나트륨의 혼합물로서 1일 1～2 g(역가)을 2 회 분할 정맥주사한다. ○ 소아 : 1일 kg당 40～80 mg(역가)을 2～4회 분할 정맥주사한다. ○ 중증, 난치성 감염의 경우 성인은 1일 4 g(역가)까지 증량하여 2회 분할 투여하 고 어린이는 1일 kg당 160 mg(역가)까지 증량하여 2～4회 분할 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200709846/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

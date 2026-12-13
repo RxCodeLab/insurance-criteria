@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603398",
- "history_fetched_at": "2026-11-07T18:57:54Z",
  "revisions": [
   {
    "revision_id": "202603398-1d914b41",
    "content_sha256": "1d914b4143613a0c9c4ae07070e163524f6fb085b4b522ee9b9d72fcc1fae60e",
    "ee_text": "설사, 체함, 묽은 변, 토사",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603398/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:57:54Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-11-05"
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603398-e2017456",
+   "content_sha256": "e2017456c153147be1a008405a084adcb9036c9ead6517895fba5da35cd6467b",
+   "text": "아래와 같이 복용하되, 복용간격은 4시간 이상으로 한다. - 만 15세 이상 및 성인 : 1일 3회, 1회 1포(20mL) - 만 11세 이상 ~ 만 15세 미만 : 1일 3회, 1회 2/3포(13.33mL) - 만 8세 이상 ~ 만 11세 미만 : 1일 3회, 1회 1/2포(10mL) - 만 5세 이상 ~ 만 8세 미만 : 1일 3회, 1회 1/3포(6.67mL) - 만 3세 이상 ~ 만 5세 미만 : 1일 3회, 1회 1/4포(5mL) - 만 1세 이상 ~ 만 3세 미만 : 1일 3회, 1회 1/5포(4mL)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603398/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ]
 }

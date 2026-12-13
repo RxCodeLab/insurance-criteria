@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N03AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199403287",
- "history_fetched_at": "2026-09-08T08:29:22Z",
  "revisions": [
   {
    "revision_id": "199403287-b787c53e",
    "content_sha256": "b787c53e6a7e4294fbb9582bbb79a156dac19eab083f1afdc340c38863bd9d14",
    "ee_text": "진정(긴급을 요하는 경우), 간질, 간질중첩상태",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403287/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:22Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199403287-89d49c6a",
+   "content_sha256": "89d49c6a768a7ccbf5c8bed9539946cb1d8aabd477f01517d38041f37d66c513",
+   "text": "1. 진정·간질 : 페노바르비탈나트륨으로서 1일 50-200mg을 1-2회 피하 또는 근육주사한 다. 2. 간질중첩상태 : 이 약으로서 200-600mg을 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403287/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

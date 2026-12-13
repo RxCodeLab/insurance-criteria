@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197000037",
- "history_fetched_at": "2026-12-06T13:53:28Z",
  "revisions": [
   {
    "revision_id": "197000037-95640f75",
    "content_sha256": "95640f75ee3326f511bc4c60c638e0aa046edc6feeab4b3484b3afc07f2cb092",
    "ee_text": "○ 다음 경우의 비타민 B1, B2, B6, E, C의 보급 - 육체피로, 임신ㆍ수유기, 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시, 노년기(간유, 비타민 D, E 함유시) ○다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) ○각기 ○눈의피로",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000037/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "95640f75ee3326f511bc4c60c638e0aa046edc6feeab4b3484b3afc07f2cb092",
-  "22"
+ "usage_revisions": [
+  {
+   "revision_id": "197000037-2b9abc1d",
+   "content_sha256": "2b9abc1dab1131e24b464888f174f97965af667d06e19329b0fef7239b6df456",
+   "text": "성인 1회 1정씩, 1일 2회 복용합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000037/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

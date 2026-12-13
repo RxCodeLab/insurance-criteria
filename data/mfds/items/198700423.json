@@ -12,16 +12,14 @@
  "edi_code": "642100710",
  "atc_code": "A11EA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700423",
- "history_fetched_at": "2026-12-07T18:58:13Z",
  "revisions": [
   {
    "revision_id": "198700423-10355b88",
    "content_sha256": "10355b88fd63136b3adca9cfbc35364f54e8f88102ebbf448201b8171311906b",
    "ee_text": "다음과 같은 경우 이 약에 함유된 비타민의 보급 또는 결핍증의 예방 1) 육체피로 2) 임신ㆍ수유기 3) 병중ㆍ병후의 체력저하시 4) 영양불량, 체중감소 5) 위장관질환 6) 신경염, 피부염 7) 화학요법제 투여시",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700423/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2006-02-04",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:41Z"
   }
  ],
- "history_revision": [
-  "10355b88fd63136b3adca9cfbc35364f54e8f88102ebbf448201b8171311906b",
-  "20"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198700423-0d2f877e",
+   "content_sha256": "0d2f877ecf01b3cb2c82aa634e5c3d0d1223b73cbc5036e57a8a668cd1678019",
+   "text": "1회 1앰플(2 mL)을 근육 또는 정맥주사 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700423/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

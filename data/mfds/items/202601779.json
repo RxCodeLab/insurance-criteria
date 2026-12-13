@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A08AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601779",
- "history_fetched_at": "2026-09-08T09:05:20Z",
  "revisions": [
   {
    "revision_id": "202601779-dc02e548",
    "content_sha256": "dc02e548509c1a1ed178def604732434b28a7ec42e3496cdf2d2e7e6f69b902e",
    "ee_text": "지방과다증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601779/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:20Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-06-23"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601779-5e0d74f9",
+   "content_sha256": "5e0d74f9073729bd56305dc2b061d0e95c8e3709e8290c968fe28ea37382a448",
+   "text": "보통 성인 1일 3회, 1회용량(2.3 그램) 식간 복용 소아(15-7세) 1일 3회, 1회용량(1.15 그램) 식간 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601779/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

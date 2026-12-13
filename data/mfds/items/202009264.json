@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202009264",
- "history_fetched_at": "2026-09-08T08:59:47Z",
  "revisions": [
   {
    "revision_id": "202009264-c4423024",
    "content_sha256": "c44230244fe8d4d7914bff4210558c84c2347449237086b3af400a07948b0173",
    "ee_text": "면역기능이 저하된 고령 환자의 인플루엔자 백신접종시의 보조요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009264/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:47Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-12-28"
+   "last_observed_at": "2026-12-13T05:27:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202009264-33bc5d52",
+   "content_sha256": "33bc5d52145e3526f827e3b9d37c1ff5115abee81c50a2ac6e5d636ee451a6f2",
+   "text": "이 약 900ug/㎡(1바이알)을 백신접종 척 주부터 4주간 주 2회씩 피하 또는 근육 주사 한다. 투여 직전, 첨부된 용제에 녹여 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202009264/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

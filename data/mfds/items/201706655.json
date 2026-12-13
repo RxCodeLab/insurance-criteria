@@ -12,17 +12,15 @@
  "edi_code": "653103300",
  "atc_code": "G01AA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201706655",
- "history_fetched_at": "2026-09-08T08:52:14Z",
  "revisions": [
   {
    "revision_id": "201706655-176ac28a",
    "content_sha256": "176ac28a3eb5e6d28a29eb0aec96969c4ae201359bcccdc7c45311a27f7b6e06",
    "ee_text": "질칸디다증 및 비특이성 세균성 질염에 대한 국소 치료",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706655/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:14Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2018-01-22"
+   "last_observed_at": "2026-12-13T05:26:20Z"
   },
   {
    "revision_id": "201706655-02297359",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:52:14Z",
    "last_observed_at": "2026-09-08T08:52:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201706655-d8fa7609",
+   "content_sha256": "d8fa76095eea368338efc3f80e7410a52975673a6b49ae40edfdbcca1323856c",
+   "text": "성인 : 1일 1캡슐을 12일간 저녁에 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706655/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

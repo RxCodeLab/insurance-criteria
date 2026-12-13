@@ -7,22 +7,31 @@
  "permit_date": "20190131",
  "cancel_date": "20240131",
  "status": "유효기간만료",
- "main_item_ingr": "[M222531]L-류신|[M222530]L-이소류신|[M209360]L-발린",
+ "main_item_ingr": "[M209360]L-발린|[M222530]L-이소류신|[M222531]L-류신",
  "main_item_ingr_eng": "L-Isoleucine/L-Leucine/L-Valine",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900785",
- "history_fetched_at": "2026-09-08T08:54:12Z",
  "revisions": [
   {
    "revision_id": "201900785-db894e01",
    "content_sha256": "db894e01a81dc9d0852dc80f8db2e672bd73d56f0bf9f094fb158e6e312e1c73",
    "ee_text": "식사 섭취량이 많음에도 불구하고 저알부인 혈증을 나타내는 비대상성 간경변 환자의 저알부민 혈증을 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900785/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:12Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-01-31"
+   "last_observed_at": "2026-12-13T05:26:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900785-bc636eb3",
+   "content_sha256": "bc636eb33d4c9e90e6a94c0be160de6941ed0676a80f99a7aacd5f8f49999095",
+   "text": "통상 성인에 1회1포를 1일3회 식후 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900785/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:31Z",
+   "last_observed_at": "2026-12-13T05:26:31Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J05AF01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200308641",
- "history_fetched_at": "2026-08-28T13:24:03Z",
  "revisions": [
   {
    "revision_id": "200308641-c0811d29",
    "content_sha256": "c0811d29740135d3cd1a1b69dfbdc290572451bb348b37c4a564f3b65e32a263",
    "ee_text": "후천성 면역부전 증후군(AIDS), 중증의 AIDS 관련증후군(T₄ 림파구수 300/mm³이하에서 피부칸디다증, 체중감소, 림파절종양, 원인불명의 발열 등의 HIV감염의 증후가 있는 환자)",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200308641/EE",
    "first_observed_at": "2026-08-28T13:24:03Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:19Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200308641-f570f57b",
+   "content_sha256": "f570f57bdd1f88ad02ad2114684213d20805ba55c121676236066a59ead527c1",
+   "text": "지도부딘으로서 1회 200mg을 1일 6회 4시간마다 복용, 환자의 연령 및 증상에 따라 적의 증감할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200308641/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

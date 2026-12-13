@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202005180",
- "history_fetched_at": "2026-09-08T08:59:16Z",
  "revisions": [
   {
    "revision_id": "202005180-63f6634f",
    "content_sha256": "63f6634fbe99dab7cc0b72a19f95743b97060f208fd8973afc62968671ded710",
    "ee_text": "- 변비 - 장 검사 전 장 정결",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005180/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:16Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-07-20"
+   "last_observed_at": "2026-12-13T05:27:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202005180-cecc3bc7",
+   "content_sha256": "cecc3bc7417fa165a6139daa9baa50c6bcfdab2c9d073b2f2946f7169df6b46f",
+   "text": "성인 및 12세 이상: 1일 1회 이 약 30mL를 항문에 주입한다. 사용 전에 잘 흔들어 용기를 개봉하고 좌측으로 누운 상태나 슬흉위(무릎가슴자세)에서 항문에 주입한다. 12세 미만: 사용 불가",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005180/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:00Z",
+   "last_observed_at": "2026-12-13T05:27:00Z"
   }
  ]
 }

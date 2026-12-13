@@ -13,6 +13,11 @@
  "atc_code": "C01DX16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500125",
  "history_fetched_at": "2026-12-06T22:25:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "be199dc75e57c0bee0937f0e1ebab6d6b80ddee8fa8785fce5a19523f3604a82",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500125/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198500125-be199dc7",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "be199dc75e57c0bee0937f0e1ebab6d6b80ddee8fa8785fce5a19523f3604a82",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500125/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198500125-dff19405",
+   "content_sha256": "dff194059f1254c805377786b02ef0f2075d71e06bfece89fbb8064e98d8ce3a",
+   "text": "성인 : 니코란딜로서 1회 5㎎ 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500125/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

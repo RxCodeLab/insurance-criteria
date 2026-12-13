@@ -13,6 +13,11 @@
  "atc_code": "M03BC51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700658",
  "history_fetched_at": "2026-12-07T18:59:15Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d34bc2ce7d211fd09136a509efcd58aa83928f9432892abebc4036d439ff9c29",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700658/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198700658-d34bc2ce",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "d34bc2ce7d211fd09136a509efcd58aa83928f9432892abebc4036d439ff9c29",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700658/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198700658-20cdb408",
+   "content_sha256": "20cdb408949392b96c57211eb185f388fa15972911aa37270c300395e3c0be34",
+   "text": "성인의 경우 1일 3회, 1회 2정 12세 이하의 어린이에게는 복용시키지 말 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700658/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

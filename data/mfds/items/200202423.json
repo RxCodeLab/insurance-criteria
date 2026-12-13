@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07BB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202423",
- "history_fetched_at": "2026-08-28T13:24:00Z",
  "revisions": [
   {
    "revision_id": "200202423-dc03f3ab",
    "content_sha256": "dc03f3abf43415a9ed48df8a08df1d7de2f0b69181b76ae1e8c66e60cc623004",
    "ee_text": "설사, 복통을 수반하는 설사, 식체, 묽은 변, 토사",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202423/EE",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:16Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202423-5192c784",
+   "content_sha256": "5192c78406fa2f4031fa6303efd0cdb521b496f68769c3147a6070a85fb0f729",
+   "text": "만 15세이상: 1회 2캡슐, 1일 3회 복용 복용간격을 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202423/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

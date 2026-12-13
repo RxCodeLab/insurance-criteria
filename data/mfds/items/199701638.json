@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701638",
- "history_fetched_at": "2026-09-08T08:31:05Z",
  "revisions": [
   {
    "revision_id": "199701638-2f9d4b74",
    "content_sha256": "2f9d4b74c05a9788e44dae351ad34d86f302d359bcaed66e0fe2b82d2f0a1e6e",
    "ee_text": "지속적으로 SGTP가 상승되어있는 만성, 활동성B형간염, 간경화증, 약물로 인한 간염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701638/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:05Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701638-2cbcfb51",
+   "content_sha256": "2cbcfb51fa55bd930f023ff3fe3b0a9b60df898c2191a47046f6ec97b91985c5",
+   "text": "일반적으로 성인 1회 1정, 1일 3회 복용한다 1-2개월간 본제 투여 후에도 SGTP가 정상상태로 저하되지 않으면, 투여량을 1회 2정, 1일 3회로 증가시킨다. 투여기간은 6-12개월간 으로 한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701638/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

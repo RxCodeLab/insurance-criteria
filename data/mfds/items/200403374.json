@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J06BB30",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403374",
- "history_fetched_at": "2026-09-06T21:44:23Z",
  "revisions": [
   {
    "revision_id": "200403374-924e62ec",
    "content_sha256": "924e62eccfd14b90b9184913b56954cc598c28c4b317f5dd3bc8a94286757389",
    "ee_text": "기관지 천식, 만성 두드러기, 알레르기성 비염",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403374/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:23Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403374-b98dcfc6",
+   "content_sha256": "b98dcfc63f843f2b31b38caea09727b6f20747a525a66c6bc9b546f3f3967ca9",
+   "text": "1. 1회에 이 약 1바이알을 첨부한 주사용수 2mL에 용해하여 피하주사한다. 2. 보통 성인은 4～7일, 소아는 6～10일 간격으로 3회 주사하여 이를 1치료주기로 한다. 3. 1개월 이내에 충분한 효과가 나타나지 않을 때에는 위와 같은 방법으로 1～2 치료주기의 주사를 반복한다. 4. 효과의 지속을 위하여 3～4 개월마다 1 회의 주사를 반복한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403374/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

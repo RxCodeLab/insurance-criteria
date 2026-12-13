@@ -12,17 +12,15 @@
  "edi_code": "651205361,651206161",
  "atc_code": "S01BC11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907353",
- "history_fetched_at": "2026-09-08T08:56:44Z",
  "revisions": [
   {
    "revision_id": "201907353-f13b4f32",
    "content_sha256": "f13b4f32ab754c2a2560122e74c48144c7d9421685023656f3180b1f698816ab",
    "ee_text": "외안부 및 전안부의 염증성 질환의 대증치료(안검염, 결막염, 공막염(상공막염을 포함), 수술후 염증)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907353/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:44Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2024-05-29"
+   "last_observed_at": "2026-12-13T05:26:45Z"
   },
   {
    "revision_id": "201907353-70abf507",
@@ -33,6 +31,17 @@
    "official_revision_date": "2019-10-18",
    "first_observed_at": "2026-09-08T08:56:44Z",
    "last_observed_at": "2026-09-08T08:56:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907353-62a03a13",
+   "content_sha256": "62a03a134df0e7ed8fe2a96ea80363e6b75593f175d36ec24a646e32c441a824",
+   "text": "<다회용> 1회 1방울, 1일 2회 점안한다. <일회용> 1회 1방울, 1일 2회 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907353/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:45Z",
+   "last_observed_at": "2026-12-13T05:26:45Z"
   }
  ]
 }

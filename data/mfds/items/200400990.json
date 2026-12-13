@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:12Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400990-8aaf534f",
+   "content_sha256": "8aaf534fb43908904f6fc30a5bd6e399f879188061813994050839772d2cddf5",
+   "text": "1. 활동성 퇴행성 관절증 ○ 성인 : S-아데노실-L-메치오닌으로서 1회 200mg 1일 2회 식전 30분에 경구투여하며, 이 약으로서 1회 400mg 1일 3회까지 증량하여 투여할 수 있다. 2. 우울증 ○ 성인 - 개시요법: S-아데노실-L-메치오닌으로서 1회 400mg 1일 2~3회 15~30일 간 경구투여 한다. - 유지요법: 1회 200mg 1일 2~3회 경구투여 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400990/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
  ]
 }

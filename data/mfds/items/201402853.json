@@ -12,17 +12,15 @@
  "edi_code": "696300611",
  "atc_code": "B06AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402853",
- "history_fetched_at": "2026-09-06T21:45:11Z",
  "revisions": [
   {
    "revision_id": "201402853-8a305c7d",
    "content_sha256": "8a305c7d0d70bfe5b148090acf3c02cb7113c78b555f3c13e0dac85ffef99021",
    "ee_text": "만 2세 이상에서 C1-에스테라제 억제제 결핍으로 인한 유전성 혈관부종(HAE)의 급성발작증상의 치료",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402853/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:11Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2019-07-31"
+   "last_observed_at": "2026-12-13T05:25:53Z"
   },
   {
    "revision_id": "201402853-f909315a",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-06T21:45:11Z",
    "last_observed_at": "2026-09-06T21:45:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402853-37ff0b6a",
+   "content_sha256": "37ff0b6a96fff27b48698afd0aa359cb53eddbde3d78700498dd10cacea340d6",
+   "text": "이 약은 의료전문가의 지도하에 투여해야 한다. 성인에서 이 약의 권장용량은 이카티반트로서 30밀리그램을 복부에 1회 피하 주사하는 것이다. 대부분의 경우, 이 약의 1회 주사로 증상이 완화되었다. 증상이 개선되지 않거나 효과가 불충분할 경우 6시간 간격으로 투여할 수 있다. 24시간 이내에 3회를 초과하여 투여하지 않는다. 소아(만2-17세) 소아(만2-17세)에서 체중에 근거한 권장용량은 아래 표 1과 같다. 표 1. 소아 환자들에서의 용량 체중 용량(주사용량) 12kg-25kg 10mg(1.0mL) 26kg-40kg 15mg(1.5mL) 41kg-50kg 20mg(2.0mL) 51kg-65kg 25mg(2.5mL) >65kg 30mg(3.0mL) 임상시험에서, 이 약은 HAE 발작 당 1회 이하의 주사가 투여되었다. 만 2세 미만 또는 12kg 미만인 소아에 대한 시험은 실시되지 않았다. 이 환자군에 대해서는 안전성과 유효성이 입증되지 않았으므로 투약용량을 권장할 수 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402853/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

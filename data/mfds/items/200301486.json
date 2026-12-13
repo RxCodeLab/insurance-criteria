@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301486",
- "history_fetched_at": "2026-09-08T08:37:00Z",
  "revisions": [
   {
    "revision_id": "200301486-879ef2cc",
    "content_sha256": "879ef2cc933d457d78c755c17372dbca3a0c4385cf3af47d761a6de5be6dc890",
    "ee_text": "장내균총의 정상화에 의한 정장 및 설사증상의 개선",
-   "ee_doc_id": "30",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301486/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:00Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2023-10-01"
+   "last_observed_at": "2026-12-13T05:25:18Z"
   },
   {
    "revision_id": "200301486-4dfbfb51",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:37:00Z",
    "last_observed_at": "2026-09-08T08:37:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301486-5a3a2cfa",
+   "content_sha256": "5a3a2cfab2fd7e11ab6c6a5a4b9340259db851393a7ba0f85ec48fa664fc8cad",
+   "text": "성인 1일 2-8캡슐을 개봉하지 않고 물과 함께 삼킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301486/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

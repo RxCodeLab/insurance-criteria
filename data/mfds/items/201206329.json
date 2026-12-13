@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201206329",
- "history_fetched_at": "2026-08-28T13:24:28Z",
  "revisions": [
   {
    "revision_id": "201206329-7b4bd3ac",
    "content_sha256": "7b4bd3acc7accb8b7d97a7d10cbcc848bfd7638722ae22958ef45b184e476041",
    "ee_text": "아연이 결핍된 급성 설사에 경구수액제와 병용",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206329/EE",
    "first_observed_at": "2026-08-28T13:24:28Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:44Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201206329-39fbbe83",
+   "content_sha256": "39fbbe83e576ca8d5390b92349acf193b3ad934963745384d10dc0cf9d8fc3e2",
+   "text": "생후 6개월 ∼ 5세 유아 : 아연으로서 20 mg을 1일 3회로 나누어 10 ∼ 14일간 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206329/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

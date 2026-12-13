@@ -7,22 +7,31 @@
  "permit_date": "20040316",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M204423]dl-캄파|[M279284]L-멘톨",
+ "main_item_ingr": "[M279284]L-멘톨|[M204423]dl-캄파",
  "main_item_ingr_eng": "DL-Camphor/L-Menthol",
  "edi_code": "",
  "atc_code": "M02AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200404685",
- "history_fetched_at": "2026-08-28T13:24:06Z",
  "revisions": [
   {
    "revision_id": "200404685-30d4ea0e",
    "content_sha256": "30d4ea0ea47b0d330588aea4d4ce1083914641e063e6e381853766ee3af655e6",
    "ee_text": "경미한(가벼운) 근육통증의 일시적 완화",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404685/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:21Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200404685-e533dd70",
+   "content_sha256": "e533dd70bb00686bb07e22062c4831c5deb60b8e2207dc9f2e041dc9c6877067",
+   "text": "1일 3~4회 환부(질환 부위)에 적당량을 바른다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404685/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

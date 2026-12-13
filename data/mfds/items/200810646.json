@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810646",
- "history_fetched_at": "2026-08-28T13:24:19Z",
  "revisions": [
   {
    "revision_id": "200810646-53c57fde",
    "content_sha256": "53c57fded824cc1001e29529e2826fc45b0654678060ce1d14bdd117b8ada60d",
    "ee_text": "(과립제)(환제)(정제) 변비",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810646/EE",
    "first_observed_at": "2026-08-28T13:24:19Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810646-2cb8addc",
+   "content_sha256": "2cb8addc603fc79bcb74e47f775427575f888d0e87b67c7d7da69e41d159db45",
+   "text": "1. 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다. 2. 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다. 3. 보통 성인 1회 3정을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810646/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

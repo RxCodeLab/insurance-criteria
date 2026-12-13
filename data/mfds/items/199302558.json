@@ -12,7 +12,6 @@
  "edi_code": "661901291",
  "atc_code": "R06AX17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302558",
- "history_fetched_at": "2026-09-08T08:28:52Z",
  "revisions": [
   {
    "revision_id": "199302558-64e9116d",
@@ -21,8 +20,26 @@
    "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:52Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302558/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302558-2b3aca27",
+   "content_sha256": "2b3aca27433b20ebca08b7371b92c2defcd9daa26b3be35811bd60d7bd004e73",
+   "text": "성인 및 3세 이상 소아 : 케토티펜으로서 1회 1 mg 1일 2회(아침, 저녁식사시) 경구투여한다. 10세 이상의 경우 필요시 1회 2 mg까지 투여할 수 있다. 케토티펜 투여 시 진정작용과 같은 감수성이 나타나는 경우에는 치료 첫째 주에 1회 0.5 mg 1일 2회 또는 취침시 1 mg에서 시작해서 1일 2 mg으로 천천히 증량한다. 6개월 이상 3세 미만 소아 : 이 약으로서 1회 0.5 mg 1일 2회(아침, 저녁식사시) 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302558/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:30:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "64e9116d2427883d56fd3705a02aa2c91c6a3e86bd844790f91a2bd90190d745",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302558/EE"
  ]
 }

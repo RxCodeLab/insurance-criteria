@@ -7,7 +7,7 @@
  "permit_date": "20141223",
  "cancel_date": "20241223",
  "status": "유효기간만료",
- "main_item_ingr": "[M040353]아세트아미노펜|[M223015]DL-메티오닌",
+ "main_item_ingr": "[M223015]DL-메티오닌|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen/DL-Methionine",
  "edi_code": "",
  "atc_code": "N02BE51",
@@ -20,7 +20,7 @@
    "ee_text": "두통, 치통, 관절통, 신경통, 근육통, 염좌통(삔 통증), 월경통(생리통)",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201406034/EE",
    "first_observed_at": "2026-08-27T13:00:24Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
+   "last_observed_at": "2026-12-13T05:25:58Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +31,17 @@
    "official_revision_date": "2019-12-24",
    "first_observed_at": "2026-08-27T13:00:24Z",
    "last_observed_at": "2026-08-27T13:00:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201406034-c27c7c21",
+   "content_sha256": "c27c7c21a63f0d4944ed8a440c589088bd011dfa9a7820391e83926a16af8505",
+   "text": "성인 1회 1～2정 1일 3～4회까지 공복(빈 속)시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201406034/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G01AA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201607258",
- "history_fetched_at": "2026-09-08T08:51:23Z",
  "revisions": [
   {
    "revision_id": "201607258-02297359",
    "content_sha256": "02297359ec3703536f56f728840fba0ae12352d202f901a6ee5ba2cec009b2d3",
    "ee_text": "비특이성 세균성질염의 국소 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607258/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:23Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201607258-5c4636ed",
+   "content_sha256": "5c4636ed8c8bbbeb2f1a8b4aee171d5af350b0c55be7657ac02662c4dca4ceb7",
+   "text": "성인 : 1일 1캡슐을 6일간 저녁에 질내에 깊숙히 삽입한다. 중증 또는 만성 감염의 경우 1일 1~2캡슐을 6~12일간 아침, 저녁에 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607258/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

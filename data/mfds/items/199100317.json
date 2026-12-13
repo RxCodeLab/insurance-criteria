@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "B05CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199100317",
- "history_fetched_at": "2026-12-10T03:30:03Z",
  "revisions": [
   {
    "revision_id": "199100317-d554d367",
    "content_sha256": "d554d3672d0be78f3924d2dc3de8278128332071c3a3ffdff79786157380036f",
    "ee_text": "1) 피부, 창상면, 점막의 세정, 습포 2) 함수(양치질), 분무흡입제로서 점막세정, 객담배출 촉진 3) 의료용구의 세정",
-   "ee_doc_id": "28",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100317/EE",
    "first_observed_at": "2026-08-28T13:23:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2024-08-08",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:43Z"
   }
  ],
- "history_revision": [
-  "d554d3672d0be78f3924d2dc3de8278128332071c3a3ffdff79786157380036f",
-  "28"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199100317-e4321556",
+   "content_sha256": "e4321556cb5ddba60698e108f310d3f785f34fcfbd5e28335e4f6cfcd6ee3eac",
+   "text": "1) 피부, 창상면, 점막의 세정, 습포에 적량 사용한다. 2) 함수(양치질), 분무흡입에 적량 사용한다. 3) 의료용 기구의 세정에 쓴다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199100317/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

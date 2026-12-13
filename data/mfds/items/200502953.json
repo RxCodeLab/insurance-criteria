@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R01BA52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502953",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200502953-1bce0ec0",
    "content_sha256": "1bce0ec0b3117ad688047b964dd157f96779b306e56d4916d61b2d16dc0ae034",
    "ee_text": "다음 증상을 수반하는 계절성 및 다년성 알레르기 비염(코염)의 완화 : 코막힘, 재채기, 콧물, 눈 코의 소양증(가려움증)",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502953/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502953-cd24764d",
+   "content_sha256": "cd24764dc5f4c2fc2f1175b255ba1f1f4506d4e471dcf614e3be53506a0602e5",
+   "text": "12세 이상의 소아와 성인 : 식사에 관계없이 1일 2회, 1회 1캡슐씩 (아침,저녁)복용한다 본제의 투여는 2~3주를 넘지 않도록 할 것 신장기능이상 환자의 경우 상용량의 1/2를 투여할 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502953/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

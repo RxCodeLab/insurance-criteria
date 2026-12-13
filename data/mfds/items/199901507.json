@@ -12,17 +12,26 @@
  "edi_code": "647802150",
  "atc_code": "M01AX25",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901507",
- "history_fetched_at": "2026-08-28T13:23:51Z",
  "revisions": [
   {
    "revision_id": "199901507-5c6430a0",
    "content_sha256": "5c6430a0561bb7bc5569d74d1ffb644738bc08392a345365de2444bc57791e3d",
    "ee_text": "경증(가벼운 증상)에서 중등도의 골관절염(퇴행성관절염)",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901507/EE",
    "first_observed_at": "2026-08-28T13:23:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2010-01-19",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901507-02bf258f",
+   "content_sha256": "02bf258f0f9b6caa01696ce7e17c64de9e16269f4570a8c06037751ecffccf68",
+   "text": "성인: 콘드로이틴설페이트나트륨으로서 1회 400∼800mg을 1일 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901507/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

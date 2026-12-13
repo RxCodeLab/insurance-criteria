@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D02BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906062",
- "history_fetched_at": "2026-09-08T08:43:28Z",
  "revisions": [
   {
    "revision_id": "200906062-a6962eb2",
    "content_sha256": "a6962eb29077feba4931a5d7eeb487120f91c0091a4665a5f061de69558a9b59",
    "ee_text": "피부경화증, 페이로니씨병(음경만곡증)의 치료",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906062/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:28Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906062-a106510e",
+   "content_sha256": "a106510ec28587783b955f4542e9eee6f4a8fd9a447d2b832ecf68c7ce36352c",
+   "text": "성인: 1일 4회, 1회 6캡슐씩 복용한다. 식후 또는 가벼운 식사 후 위장장애를 방지하기 위하여 충분한 양의 음료와 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906062/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

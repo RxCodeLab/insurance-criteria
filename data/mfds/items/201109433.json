@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201109433",
- "history_fetched_at": "2026-09-08T08:44:57Z",
  "revisions": [
   {
    "revision_id": "201109433-4efb4f98",
    "content_sha256": "4efb4f9874d82b95b50c30ee20e98b67164109b2c94d4b0aa4525e81fa41d101",
    "ee_text": "1. 주효능 효과 1) 식도역류 및 열공헤르니아, 위 십이지장염, 위 십이지장궤양에 있어서의 소화기능이상 (복통, 소화불량,구역, 구토) 2) 과민성대장증후군 및 경련성 결장 3) 소아 질환 : 습관성 구토, 비감염성 장관통과장애 (변비, 설사), 동요자극, 수면장애",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201109433/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:57Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201109433-e821e794",
+   "content_sha256": "e821e794ad5636820b29485a1bd528d670d1e55fb27e5756c93a3fcd7af7564f",
+   "text": "성 인 : 말레인산트리메부틴으로서 1회 100-200mg 1일 3회 식전에 경구투여 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201109433/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

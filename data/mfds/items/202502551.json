@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502551",
- "history_fetched_at": "2026-09-08T09:04:18Z",
  "revisions": [
   {
    "revision_id": "202502551-191d2365",
    "content_sha256": "191d2365001f210472638a8366cd441cac83b3e81c66def0cfe296628dfbdc37",
    "ee_text": "급성 설사의 보조적 치료요법",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502551/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:18Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-09-26"
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502551-feb64b69",
+   "content_sha256": "feb64b6961cb41e43ed4e0fe2eeb70c555628a89e6911687828a8b27febb9325",
+   "text": "1회 3~4캡슐을 물과 함께 복용하며 1일 최대 12캡슐까지 복용할 수 있다. 소아에서 유효성 및 안전성에 대해 확인되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502551/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

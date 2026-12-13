@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:06:49Z",
    "last_observed_at": "2026-08-27T12:06:49Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403247-5989ee8a",
+   "content_sha256": "5989ee8ae5ec98237a4a87c5e698cc1504c1f97daf9a4a53393767f020104d09",
+   "text": "ㅇ 성인 및 12세 이상 소아 : 1회 10 ～ 20 mL을 1일 4회(식후 및 취침전) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403247/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
  ]
 }

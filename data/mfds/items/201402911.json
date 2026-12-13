@@ -12,17 +12,26 @@
  "edi_code": "056800031",
  "atc_code": "R03BB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402911",
- "history_fetched_at": "2026-09-08T08:47:13Z",
  "revisions": [
   {
    "revision_id": "201402911-9640c3a4",
    "content_sha256": "9640c3a45d55789899e46c233121751dd03945c4507836fb014f8b6d21b746ae",
    "ee_text": "기관지확장제로 만성폐쇄성 폐질환의 유지요법제",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402911/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:13Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402911-50e4bf5b",
+   "content_sha256": "50e4bf5ba057ab1d84199f982218817a4a74704222f54f9e84bc5efd3f2bd994",
+   "text": "아클리디니움브롬화물로서 400 μg (1회 분무량)을 1일 2회 흡입한다. 이 약의 소아에 대한 안전성·유효성은 아직 확립되어 있지 않으므로 18세 미만의 소아에게는 투여하지 않는다. 고령자, 신장애 환자, 간장애 환자에서의 용량 조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402911/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

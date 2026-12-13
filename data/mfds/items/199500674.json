@@ -12,17 +12,26 @@
  "edi_code": "642400161",
  "atc_code": "N02BE05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500674",
- "history_fetched_at": "2026-09-08T08:29:30Z",
  "revisions": [
   {
    "revision_id": "199500674-9c343c1f",
    "content_sha256": "9c343c1fb9b3d72b13af639293eaf569300c78c7819ff21b3e7e9393373c0632",
    "ee_text": "통증이나 고열로 인하여 신속하게 투여할 필요가 있거나 다른 경로로 투여할 수 없는 경우 1. 외과 수술 후 통증 2. 발열의 단기간 치료",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500674/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:30Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500674-6f1a17ef",
+   "content_sha256": "6f1a17ef9448cc9238f204985c0149e585887267e2a900f1e8ffb325cef4e0a7",
+   "text": "○ 성인 : 1회 1∼2 g을 4시간 간격으로 2∼4회 투여한다. 1일 8 g을 초과해서는 안된다. 사용 직전 용해액으로 용해시킨후 1∼2분내 근육주사, 정맥주사하거나 정맥 내 점적주입한다. 정맥내 주입의 경우 5% 포도당 주사액 또는 생리식염 주사액 125 mL를 이용하여 15분내에 점적주입한다. 일단 재구성한 제품은 2시간 이내에 사용해야 한다. 정맥내 주입시 불용의 파라세타몰로 가수분해될 수 있으므로 이때 점적주입병의 생성물은 투여하지 말아야 한다. ○ 중증 신장애 환자의 경우(크레아티닌청소율이 분당 10 mL이하), 투여간격을 적어도 8시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500674/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "654302980",
  "atc_code": "C03CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200604260",
- "history_fetched_at": "2026-09-08T08:40:14Z",
  "revisions": [
   {
    "revision_id": "200604260-c4b49e7c",
    "content_sha256": "c4b49e7c30c2bd01f2a07d396df81bbc95aab998fe68ea01027e2cf090f8b8cf",
    "ee_text": "경증 내지 중등도 본태고혈압, 부종(울혈심부전, 간경변, 신질환)",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604260/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:14Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200604260-e3c4a023",
+   "content_sha256": "e3c4a0232c1fae55baf1430e5027f32237c9a9dedf0904685b3d389925c64ee2",
+   "text": "아침식사 또는 다른 식사시에 약간의 물과 함께 복용한다. ○ 성인 1. 경증내지 중등도 본태고혈압 토르세미드로서 초기용량 및 평균유지용량은 1일 1회 2.5 mg을 경구투여한다. 이 용량으로 적절한 혈압강하효과가 얻어지지 않으면 1일 용량을 5 mg으로 증량시킬 수 있다. 그 이상의 용량으로 증가시켜도 일반적으로 효과가 증가되지 않는다. 2. 울혈심부전에 기인한 부종 초기용량 및 평균유지용량으로 1일 1회 5 mg을 경구투여한다. 치료효과가 적절하지 않으면 임상 증상에 따라 1일 1회 20 mg까지 투여할 수 있다. 3. 간경변(복수)에 기인한 부종 초기용량으로 1일 1회 5 mg을 경구투여한다. 임상증상에 따라 1일 용량을 40 mg까지 증량할 수 있다. 4. 신질환에 기인한 부종 초기용량으로 1일 5 ～ 20 mg을 경구투여한다. 임상증상에 따라 1일 100 mg까지 투여할 수 있다. ○ 간부전 환자 중증 간부전 환자에는 이 약을 투여하지 않는다. ○ 고령자 고령자에게 특별한 용량조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200604260/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

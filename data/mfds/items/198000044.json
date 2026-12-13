@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198000044",
- "history_fetched_at": "2026-12-06T14:54:23Z",
  "revisions": [
   {
    "revision_id": "198000044-0bee0000",
    "content_sha256": "0bee00009d289f5798065aab01f8dff94c508929d8203c9097690469aa1e6d93",
    "ee_text": "기분이 우울하고 인후, 식도부에 이물감이 있고 때로는 숨참, 어지러움, 구역 등을 동반하는 다음 증상 : 불안신경증, 신경성위염, 입덧, 기침, 쉰목소리",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000044/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0bee00009d289f5798065aab01f8dff94c508929d8203c9097690469aa1e6d93",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198000044-dd2cb1d2",
+   "content_sha256": "dd2cb1d2b2227d54721195c974f31bada93c89393aa5d13b48b570ef449d6a95",
+   "text": "보통 성인 1회 용량(4그램)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198000044/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

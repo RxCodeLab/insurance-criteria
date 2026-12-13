@@ -12,17 +12,26 @@
  "edi_code": "625400012,625400013",
  "atc_code": "V08BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200607516",
- "history_fetched_at": "2026-09-08T08:40:29Z",
  "revisions": [
   {
    "revision_id": "200607516-d4433245",
    "content_sha256": "d4433245c20753dc72c7511f79dd4f6c838e1e17fd1e2fa6187052628a1aaf60",
    "ee_text": "소화관조영",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607516/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:29Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200607516-a32abf25",
+   "content_sha256": "a32abf2594ed19946fa75ee5fa9d41edc87f62a3ebd79111314aefaf6b1fb437",
+   "text": "이 약 100 g에 물 18∼26 mL를 첨가해서 200∼240 % w/v의 농도의 현탁액으로 만들어 적정량을 경구투여한다. 보통 성인은 아래 양을 표준으로 한다. 식도 : 30∼50 mL 위, 십이지장 : 200∼230 mL",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607516/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

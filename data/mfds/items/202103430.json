@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05CD14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103430",
- "history_fetched_at": "2026-09-08T09:00:08Z",
  "revisions": [
   {
    "revision_id": "202103430-fa0e668b",
    "content_sha256": "fa0e668b531157f233425159a146759d1dd7f28c7f36e18b3d3b9ba6dde881ea",
    "ee_text": "성인에서 전신마취의 유도 및 유지",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103430/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:08Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-04-27"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103430-6f6f4d58",
+   "content_sha256": "6f6f4d5841cebb9117bd53c27d5f591ecd097e74db32db7b556c68b03bd4d43d",
+   "text": "이 약 사용 시 진통제, 근이완제 등을 적절히 병용한다(사용상의 주의사항 5.일반적 주의 참조). 1. 마취 유도 일반적으로 성인에서 레미마졸람으로서 6mg/kg/hr(0.1mg/kg/min) 또는 12mg/kg/hr(0.2mg/kg/min)의 속도로 시작하여 환자의 전신 상태를 관찰하면서 의식 소실 효과를 얻을 때 까지 점적정맥 주입한다. 환자의 전신 상태에 따라 투여 속도 및 투여량을 조절할 수 있다. 2. 마취 유지 일반적으로 성인에서 의식 소실 후, 1mg/kg/hr의 속도로 점적정맥 주입을 시작하고, 적절한 마취 심도가 유지될 수 있도록 환자의 전신 상태를 관찰하면서 투여속도를 적절히 조절한다(최대 허용 2mg/kg/hr). 환자의 전신 상태에 따라 투여 속도를 조절할 수 있다. 3. 고령자 고령자에 대한 용량조절은 필요하지 않으나 환자의 전신 상태를 고려하여 투여 속도 및 투여량을 조절하여 신중히 투여한다(사용상의 주의사항 9.고령자에 대한 투여 및 14.전문가를 위한 정보 참조). 4. 간 장애 환자 Child-Pugh 분류에 따른 경증 내지 중등도의 간장애 환자에서 용량 조절은 필요하지 않다. 그러나 중증의 간장애 환자는 전신 상태를 고려하여 투여 속도 및 투여량을 조절하여 신중히 투여한다(사용상의 주의사항 10.간장애 환자에 대한 투여 및 14.전문가를 위한 정보 참조). 5. 신장애 환자 신장애 환자에 대한 용량조절은 필요하지 않다. 6. 조제법 (1) 투약 이전에 필요농도(5mg/ml)를 제조하기 위하여 1바이알에 멸균 생리식염수(0.9%w/v) 10.0mL를 가하여 용해한다(사용상의 주의사항 13.적용상 주의 참조). (2) 필요시 1mg/ml의 농도로 추가 희석할 수 있다. (3) 이 약은 개봉 후 즉시 사용하며, 사용 후 즉시 폐기한다. 이 약의 조제후 안정성은 평가되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103430/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

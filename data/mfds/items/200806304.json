@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:15Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200806304-97030eca",
+   "content_sha256": "97030eca6c993bbe7416d8e6c9d8762db4a22f839fdd27530520c31446ab519c",
+   "text": "성인 : 부플로메딜염산염으로서 1일 300-600mg을 분할 경구 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200806304/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
  ]
 }

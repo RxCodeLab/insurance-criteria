@@ -12,17 +12,15 @@
  "edi_code": "621400091,621400092,621400093,621400094",
  "atc_code": "V08AB10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201202204",
- "history_fetched_at": "2026-09-08T08:45:13Z",
  "revisions": [
   {
    "revision_id": "201202204-6ce7aef0",
    "content_sha256": "6ce7aef0bd0cdf90951b632bb81f41bc3df0e3265df7fcd9368973f8b74b2cb8",
    "ee_text": "(주사제) * 300 mgI/mL 1. 혈관조영 : 사지정맥, 사지동맥, 복부혈관, 흉부혈관, 뇌혈관 2. 정맥요로조영(IVP) 3. CT 조영증강 : 두부, 체부 4. 관절조영",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202204/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:13Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2018-08-02"
+   "last_observed_at": "2026-12-13T05:25:43Z"
   },
   {
    "revision_id": "201202204-3c4798c0",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:45:13Z",
    "last_observed_at": "2026-09-08T08:45:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201202204-da2f6976",
+   "content_sha256": "da2f697681c79881bbf3a78399eb132fb8d2ca533c86e43efff8d861affd65d4",
+   "text": "(주사제) * 300 mgI/mL 환자의 상태 및 조영부위 등을 고려하며 다음 권장량 범위 이내에서 1회 주입량 및 총 주입량을 결정하고, 이를 정맥주사하거나 카테터 삽입 또는 천자에 의해 주입한다. 1. 혈관조영 1) 일반 혈관조영 사지정맥 : 10 ~ 100 mL 반복투여(상지 10 ~ 50 mL, 하지 50 ~ 100 mL), 총 주입량 250 mL 이하 사지동맥 : 10 ~ 80 mL, 총 주입량 250 mL 이하 복부혈관 : 1회 5 ~ 60 mL, 총 주입량 250 mL 이하 흉부혈관 : 하행성 대동맥 1회 5 ~ 50 mL, 총 주입량 250 mL 이하 폐동맥 : 1회 5 ~ 50 mL, 총 주입량 170 mL 이하 뇌혈관 : 1회 5 ~ 15 mL, 총 주입량 100 mL 이하 2) 동맥 디지털감산혈관조영(IADSA) 사지동맥 : 선택적 조영 시 1회 5 ~ 10 mL, 총 주입량 250 mL 이하 복부혈관 : 1회 3 ~ 40 mL, 총 주입량 250 mL 이하 흉부혈관 : 1회 3 ~ 40 mL, 총 주입량 250 mL 이하 뇌혈관 : 일반적인 검사 시 30 ~ 60 mL, 선택적 혈관조영 시 5 ~ 10 mL 3) 정맥 디지털감산혈관조영(IVDSA) 1회 10 ~ 50 mL, 총 주입량 100 ~ 250 mL 2. 정맥요로조영 : 40 ~ 100 mL 3. CT 조영증강 : 두부 촬영 시 50 ~ 100 mL, 체부 촬영 시 40 ~ 200 mL, 총 주입량 250 mL 이하 4. 관절조영 : 1회 주입량 10 mL 이하",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202204/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

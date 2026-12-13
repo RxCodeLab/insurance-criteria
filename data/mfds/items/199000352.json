@@ -12,22 +12,26 @@
  "edi_code": "642901800",
  "atc_code": "A02X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000352",
- "history_fetched_at": "2026-12-08T23:47:05Z",
  "revisions": [
   {
    "revision_id": "199000352-2b37cb92",
    "content_sha256": "2b37cb92dc4f1f4673d1fd0449c9891bd250783684e49106b7dd9ec2d8200a8b",
    "ee_text": "1. 주효능 효과 위궤양, 다음 질환의 위점막 병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염,만성위염의 급성악화기",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000352/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:58Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "2b37cb92dc4f1f4673d1fd0449c9891bd250783684e49106b7dd9ec2d8200a8b",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "199000352-1d7fa6a0",
+   "content_sha256": "1d7fa6a0ef851804775973ab451f8120cb64822ae79de6dcdfde0d3d0e1c269f",
+   "text": "성인 : 염산베넥세이트베타덱스로서 1회 400mg 1일 2회 아침식사후 및 취침시에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000352/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904255",
- "history_fetched_at": "2026-09-08T08:55:37Z",
  "revisions": [
   {
    "revision_id": "201904255-30a830a0",
    "content_sha256": "30a830a0cfb68624491ecdd8bfee3db076e1ef624198fbdda7026d51d562df3b",
    "ee_text": "1. 수액제로 영양을 공급받는 환자의 비타민 유지요법 2. 다음 환자의 비타민(비타민 K제외) 결핍 예방 - 외과수술시, 중증화상, 골절 및 기타 외상 - 중증감염증, 혼수상태",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904255/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:37Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-06-19"
+   "last_observed_at": "2026-12-13T05:26:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904255-2a370e90",
+   "content_sha256": "2a370e9055005e4d6c74c5f570d1d02e7d8f4a11780bc394122a4d26461d46eb",
+   "text": "11세 이상의 소아 및 성인 : 이 약에 주사용 증류수 5 mL를 가볍게 흔들어 녹인 다음, 5분 이내에 정맥주사용 포도당 주사액, 생리식염 주사액 또는 이와 유사한 수액제 500～1,000 mL에 혼합하여 1일 1회 점적정맥주사 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904255/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

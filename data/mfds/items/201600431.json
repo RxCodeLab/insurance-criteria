@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:21Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201600431-f40e2bc9",
+   "content_sha256": "f40e2bc98f914919422ae9a6718fb22ceec7f1270f79a9257b6bad2219220459",
+   "text": "1일 1회, 적당량을 환부(질환부위)에 도포하십시오(바르십시오).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600431/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:07Z",
+   "last_observed_at": "2026-12-13T05:26:07Z"
+  }
  ]
 }

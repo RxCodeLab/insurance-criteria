@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:00:20Z",
    "last_observed_at": "2026-08-27T12:00:20Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404998-a86d03fc",
+   "content_sha256": "a86d03fca7a01bb00609911783b7447f2182030f4f7ca2326fc84c1027fe3ac6",
+   "text": "1회 1방울, 1일 3회 점안",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404998/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:56Z",
+   "last_observed_at": "2026-12-13T05:25:56Z"
+  }
  ]
 }

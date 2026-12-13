@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901365",
- "history_fetched_at": "2026-09-08T08:54:26Z",
  "revisions": [
   {
    "revision_id": "201901365-7650ae2d",
    "content_sha256": "7650ae2d59daff1587f869e69c24569f13da204b7fef84d116c6bcbd15f7caf6",
    "ee_text": "1. 자궁출혈 및 대하, 월경불순, 장출혈, 오장 및 위장기능 활성화, 해독작용 2. 소화기암, 간암, 환자의 절제수술 후 화학요법 병용(함께 복용)에 의한 면역기능의 항진",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901365/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:26Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-03-06"
+   "last_observed_at": "2026-12-13T05:26:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201901365-05d15e41",
+   "content_sha256": "05d15e410cc7c004440c8c3769215746770e03c42a23217262aa84671a061334",
+   "text": "1. 자궁출혈 및 대하, 월경불순, 장출혈, 오장 및 위장기능 활성화, 해독작용 상황균사체엑스로서 550 (1/2포) ~ 1,100㎎ (1포)을 1일 2회, 식전에 경구투여한다(먹는다.). 2. 소화기암, 간암, 환자의 절제수술 후 화학요법 병용(함께 복용)에 의한 면역기능의 항진 상황균사체엑스로서 1,100㎎ (1포)을 1일 3회, 식후에 경구투여한다(먹는다.).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901365/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:32Z",
+   "last_observed_at": "2026-12-13T05:26:32Z"
   }
  ]
 }

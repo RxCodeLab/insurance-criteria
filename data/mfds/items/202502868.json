@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502868",
- "history_fetched_at": "2026-09-08T09:04:23Z",
  "revisions": [
   {
    "revision_id": "202502868-5fdd86a8",
    "content_sha256": "5fdd86a8c052f65320853239b3a19296779e5bb2544cc434e3c418277789ee8f",
    "ee_text": "성인에서 철 결핍증의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502868/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:23Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-11-05"
+   "last_observed_at": "2026-12-13T05:27:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502868-1fda2a90",
+   "content_sha256": "1fda2a9079946d0895cf717291d63d922f37cdabbdb8aeccf5c0a376eeeaf971",
+   "text": "이 약의 권장용량은 1회 1캡슐(30mg), 1일 2회이다. 이 약은 공복(식전 1시간 또는 식후 2시간)에 경구 복용하며, 캡슐을 열거나 부수거나 씹어서 복용하지 않는다. 치료기간은 철 결핍의 중증도에 따르며, 일반적으로 최소 12주 이상의 치료가 필요하다. 페리틴 수치가 정상범위에 들어올 때까지 치료를 지속하여야 한다. 신장애 환자 중 eGFR≥15 mL/min/1.73 m2인 경우는 용량 조절이 필요하지 않다. eGFR <15 ml/min/1.73 m2인 신장애 환자나 간장애 환자에 대한 용량 조절 필요성에 대한 임상 데이터는 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502868/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

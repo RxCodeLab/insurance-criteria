@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501524",
- "history_fetched_at": "2026-09-08T08:39:10Z",
  "revisions": [
   {
    "revision_id": "200501524-803ef7c0",
    "content_sha256": "803ef7c0725d03f381199c2f60f4bba28cc3ec31ad20300f24d6c69221b7cd81",
    "ee_text": "다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 견통등), 수족저림, 눈의 피로, 각기, 변비 다음 경우의 비타민 B 보급 : 육체피로, 임신수유기, 병중 병후의 체력저하시",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501524/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:10Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501524-157f9c6a",
+   "content_sha256": "157f9c6a066ec5112949fcc5b032f877474fe66f27a28fa08edc2880de1a3947",
+   "text": "성인 및 8세 이상 어린이 : 1일 2회, 1회 1캡슐씩 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501524/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

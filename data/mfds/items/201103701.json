@@ -12,17 +12,26 @@
  "edi_code": "653602260",
  "atc_code": "L04AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201103701",
- "history_fetched_at": "2026-09-08T08:44:40Z",
  "revisions": [
   {
    "revision_id": "201103701-3001ad80",
    "content_sha256": "3001ad80f4cd4708155f5db178945a11d8f3175bbf3bcf1831a3759b19b56f58",
    "ee_text": "재발 이장성 다발성 경화증의 치료",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103701/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:40Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201103701-e59e89e4",
+   "content_sha256": "e59e89e41638437aa2a552072834d6dcaa2ab887a3b3185f815c5f1bd4cd9811",
+   "text": "이 약의 권고용량 1일 1회 0.5mg 이며, 음식과 상관없이 투여 가능하다. 만약 복용을 놓쳤을 경우 다음 용량은 계획대로 투여한다. 이 약의 치료 개시와 관련하여, 모든 환자를 서맥의 증상 및 증후에 대해 첫 투여 후 6시간 동안 관찰하며, 그동안 1시간 간격으로 맥박과 혈압을 측정하는 것이 권고된다. 모든 환자는 첫 투여 전과 6시간의 관찰 기간이 끝난 후 심전도를 측정하여야 한다. 다른 질병 완화 치료를 받던 환자가 이 약으로 전환하는 경우, 주의하도록 한다. (사용상 주의사항 1.8항 참조) 신장애 다발성 경화증이 있는 신장애 환자에 대해 연구되지 않았으나, 임상약리 시험을 기초할 때 용량조정이 필요하지 않다. 간장애 경증 내지 중등도의 간장애 환자는 용량조정이 필요하지 않으나 주의가 요구된다. 중증 간장애(Child-Pugh class C) 환자에게는 투여하지 않는다. 고령자 안전성 및 유효성 자료가 불충분하므로 65세 이상의 환자에게 투여 시 주의가 요구된다. 당뇨 환자 이 약은 당뇨병이 있는 다발성 경화증 환자에서 연구되지 않았으나, 황반 부종 증가의 잠재적 위험 때문에 당뇨병 환자에 투여 시 주의가 요구된다. 당뇨 환자는 정기적인 안과검사를 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103701/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

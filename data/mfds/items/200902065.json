@@ -7,22 +7,31 @@
  "permit_date": "20090319",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040198]박하|[M040350]아선약|[M050005]가자|[M040550]천궁|[M095260]사인|[M040006]감초|[M040048]길경|[M051105]연교|[M040073]대황",
+ "main_item_ingr": "[M040073]대황|[M040198]박하|[M040350]아선약|[M050005]가자|[M040550]천궁|[M095260]사인|[M040006]감초|[M040048]길경|[M051105]연교",
  "main_item_ingr_eng": "Amomum Fruit/Cnidium Rhizome/Forsythia Fruit/Gambir/Licorice/Mentha Herb/Platycodon Root/Rhubarb/Terminalia Fruit",
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200902065",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200902065-e32130dc",
    "content_sha256": "e32130dc0a150f7f7019ac261927610a226cb5ea10dcf5c48ab2cb6165be22e6",
    "ee_text": "쉰 목소리, 인후불쾌감",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200902065/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200902065-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200902065/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

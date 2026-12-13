@@ -12,17 +12,15 @@
  "edi_code": "649900040",
  "atc_code": "R03CC08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198902559",
- "history_fetched_at": "2026-12-08T23:46:45Z",
  "revisions": [
   {
    "revision_id": "198902559-9228d6e5",
    "content_sha256": "9228d6e5e44f096d57f2576105ab980f4b698de37e52f10db8b09631f264d3e3",
    "ee_text": "다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 급·만성기관지염, 폐기종",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902559/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:56Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2021-07-12"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   },
   {
    "revision_id": "198902559-f5253b11",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:27:56Z"
   }
  ],
- "history_revision": [
-  "9228d6e5e44f096d57f2576105ab980f4b698de37e52f10db8b09631f264d3e3",
-  "14"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198902559-09a1236f",
+   "content_sha256": "09a1236f97521549f6bbde10a7433b3b5a75b73b7ddeecd1994276b393c1cddf",
+   "text": "(경구 : 정제) o 성인 : 프로카테롤염산염수화물로서 1회 50μg 1일 1회(취침시) 또는 1일 2회(아침, 취침시) 경구투여한다. o 소아(6세 이상) : 1회 25μg 1일 1회(취침시) 또는 1일 2회(아침, 취침시) 투여한다(25μg 제제에 한함). 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198902559/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

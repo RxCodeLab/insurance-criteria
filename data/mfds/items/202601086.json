@@ -12,17 +12,26 @@
  "edi_code": "643509111",
  "atc_code": "L03AA19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601086",
- "history_fetched_at": "2026-09-08T09:05:01Z",
  "revisions": [
   {
    "revision_id": "202601086-b729e9e5",
    "content_sha256": "b729e9e5c4aade19f021ee5bb9b2cc68d5a6b53f77f376466ebb93db725d1c1d",
    "ee_text": "고형암 및 악성 림프종에 대한 세포독성 화학요법을 투여 받는 환자의 중증 호중구 감소증의 기간 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601086/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:01Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-14"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601086-2e1bd6a1",
+   "content_sha256": "2e1bd6a1e3bc014e11902a8467e43bbfdb98e09ebba42c3d11afd66b2557c9f7",
+   "text": "이 약 13.2 mg(rh-GCSF 유사체로서 3.6 mg)을 항암화학요법 이후 약 24시간 후에 피하주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601086/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

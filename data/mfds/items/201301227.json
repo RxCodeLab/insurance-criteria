@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:18Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201301227-22bfcd8b",
+   "content_sha256": "22bfcd8bbfc9b2c1e6f822b32d9f4fffc6bf6bb58a7986ab210425f845b02bd0",
+   "text": "1. 위궤양 보통 성인에게는 1회 1정(레바미피드로서 100mg)을 1일 3회 아침, 저녁 및 취침전에 경구투여한다. 2. 다음 질환의 위점막병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기 보통 성인에게는 1회 1정(레바미피드로서 100mg)을 1일 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201301227/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
  ]
 }

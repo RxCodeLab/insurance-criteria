@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "B01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005657",
- "history_fetched_at": "2026-08-28T13:23:56Z",
  "revisions": [
   {
    "revision_id": "200005657-0ca15204",
    "content_sha256": "0ca15204edf84c3c70995377fa9952ad58e11a2239d39e6e3df924cbabd6e4af",
    "ee_text": "월경불순, 자궁허냉, 대하(질분비물), 적탁(赤濁, 소변이 혼탁한 적색을 띠는 증상), 백탁(白濁, 소변이 혼탁한 백색을 띠는 증상), 월경시 요통, 복통(배아픔), 두통, 어지러움, 손·발의 차가움, 소화불량, 혈액부족, 쇠약, 건망, 정충(炡沖, 심계항진(두근거림), 빈뇨, 구역, 구토, 히스테리, 냉적, 혈적, 생리기능 장애",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005657/EE",
    "first_observed_at": "2026-08-28T13:23:56Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2021-05-03",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
   },
   {
@@ -41,6 +39,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:56Z",
    "last_observed_at": "2026-08-28T13:23:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005657-b7f8683f",
+   "content_sha256": "b7f8683f0947753bc3c84f837ba084bb5247af60365a05ace98b0e9a922fc86f",
+   "text": "보통 성인 1회 25∼30환을 1일 2회 식전 또는 식간에(식사때와 식사때 사이에) 물 또는 따뜻한 물로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005657/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "625900120",
  "atc_code": "J05AF13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201702418",
- "history_fetched_at": "2026-09-08T08:51:51Z",
  "revisions": [
   {
    "revision_id": "201702418-758f6711",
    "content_sha256": "758f67114c6af545dd90c46423fb92312272c6cac4b34b9febebb9f5c1c5af55",
    "ee_text": "성인 및 6세 이상이고 체중이 25kg 이상인 소아의 만성 B형 간염바이러스(HBV) 감염의 치료",
-   "ee_doc_id": "32",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702418/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:51Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2025-06-23"
+   "last_observed_at": "2026-12-13T05:26:17Z"
   },
   {
    "revision_id": "201702418-5cf20eac",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:51:51Z",
    "last_observed_at": "2026-09-08T08:51:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702418-2f1fdcc9",
+   "content_sha256": "2f1fdcc9ab42d87c4faa7935590bdaad7337869700c4863beff3817d61ed2b10",
+   "text": "1. 성인 및 6세 이상이고 체중이 25kg 이상인 소아에서의 권장 용량 1일 1회 1정을 식사와 관계없이 투여한다. 2. 신장애 성인 환자 대상 용량 조절 경증, 중등증 또는 중증 신장애 성인 환자에게 이 약의 용량 조절은 필요하지 않다. 만성 혈액투석을 받는 환자의 경우 투석 당일에는 투석 완료 후에 이 약을 복용해야 한다. ['사용상의 주의 사항'의'9. 신장애 환자에 대한 투여' 참조]. 신장애가 있는 소아 환자에 대하여 이 약의 권장 용량은 확립되지 않았다. 3. 간장애 환자 대상 용량 조절 간장애 환자에게 이 약의 용량 조절은 필요하지 않다. ['사용상의 주의 사항'의 ‘3. 이상반응’ 및 '10. 간장애 환자에 대한 투여' 참조].",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702418/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:17Z",
+   "last_observed_at": "2026-12-13T05:26:17Z"
   }
  ]
 }

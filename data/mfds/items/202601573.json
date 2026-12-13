@@ -7,22 +7,31 @@
  "permit_date": "20260529",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M044300]포도당일수화물|[M040426]염화나트륨|[M240607]아세트산나트륨삼수화물|[M040438]염화칼륨|[M102093]염화마그네슘육수화물|[M090685]글루콘산나트륨",
+ "main_item_ingr": "[M090685]글루콘산나트륨|[M102093]염화마그네슘육수화물|[M040438]염화칼륨|[M240607]아세트산나트륨삼수화물|[M040426]염화나트륨|[M044300]포도당일수화물",
  "main_item_ingr_eng": "Glucose Monohydrate/Magnesium Chloride Hexahydrate/Potassium Chloride/Sodium Acetate Hydrate/Sodium Chloride/Sodium Gluconate",
- "edi_code": "678901391",
+ "edi_code": "678901391,678901401",
  "atc_code": "B05BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601573",
- "history_fetched_at": "2026-09-08T09:05:15Z",
  "revisions": [
   {
    "revision_id": "202601573-4f34bbb2",
    "content_sha256": "4f34bbb2678ed3fe2040ca7473c4d7daf5fc344a29658adc4945a6547a2cc3f7",
    "ee_text": "○ 순환혈액량 및 조직간액의 감소시 세포외액의 보급ㆍ보정 ○ 대사성 산증의 보정 ○ 에너지 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601573/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:15Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-05-29"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601573-5d840fa3",
+   "content_sha256": "5d840fa3e024fefed203d4af13179461a8be9aa7eba47d7f196ef19521da5945",
+   "text": "성인 1회 500～1,000mL를 점적 정맥주사한다. 투여속도는 포도당으로서 1시간에 체중 kg당 0.5g 이하로 한다. 투여량, 투여속도는 연령, 체중, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601573/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "641100611",
  "atc_code": "L03AB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200801090",
- "history_fetched_at": "2026-09-08T08:42:12Z",
  "revisions": [
   {
    "revision_id": "200801090-4bc58615",
    "content_sha256": "4bc586156c2df2e8b62d583a803a32ec54de38c44af4fd15d970ce3709e1d55e",
    "ee_text": "다발성경화증의 재발방지 및 진행억제 다발성 경화증 이외의 다른 질환으로 진단할 수 없고 다발성 경화증으로 예상되는 한 번의 임상 사건이 발생한 환자에서 다발성 경화증의 발병 억제",
-   "ee_doc_id": "23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801090/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:12Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200801090-25b71e11",
+   "content_sha256": "25b71e119044ef4f9855e01c5e44c74a859acd85a98f6cfefb94065f75bae6c2",
+   "text": "1. 다발성경화증의 재발방지 및 진행억제 : 성인에 투여시 800만 국제단위(IU)를 피하에 격일로 투여한다. 투여시 1바이알 당 첨부된 0.54% 염화나트륨액 1.2mL 를 취하여, 내용물을 용해하고, 용해액 1mL를 사용한다. 주사부 반응(괴사, 발적, 동통, 경결, 소양감, 종창, 발진 등)이 보고 되었기 때문에, 투 여시 주사부위를 바꾸어가며 투여한다. 2. 다발성 경화증 이외의 다른 질환으로 진단할 수 없고 다발성 경화증으로 예상되는 한 번의 임상 사건이 발생한 환자에서 다발성 경화증의 발병 억제 : 치료 초기에 점진적으로 용량을 증량하는 것이 추천된다. 시작은 용액 0.25mL 용량의 200만 IU(62.5μg)을 격일로 피하주사한 후 1.0mL용량의 800만 IU(250μg)를 격일로 피하주사 하는 것으로 천천히 증량한다. 다음의 표를 참고로 용량을 증량할 수 있으며, 증량기간은 개인차에 따라 다를 수 있다. 투여일 투여단위 투여용량 1, 3, 5 62.5μg (200만 IU) 0.25 mL 7, 9, 11 125μg (400만 IU) 0.5 mL 13, 15, 17 187.5μg (600만 IU) 0.75 mL > 19 250μg (800만 IU) 1.0 mL",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801090/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

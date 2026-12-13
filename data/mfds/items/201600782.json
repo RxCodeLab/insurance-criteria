@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201600782",
- "history_fetched_at": "2026-09-08T08:50:13Z",
  "revisions": [
   {
    "revision_id": "201600782-dcf5595b",
    "content_sha256": "dcf5595b11dd3da975a3c34004b7d5c0d26b645b5b4209351fe060423ed45762",
    "ee_text": "요로세척을 통한 다음 증상의 보조치료 : - 요로기계 세균감염 및 염증질환 - 요로결석, 신장결석의 예방 및 치료",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600782/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:13Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:07Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201600782-20b08b51",
+   "content_sha256": "20b08b51a640223ef88627e962e82b11e96c85ade18048dec13c73f6f59ac333",
+   "text": "성인(18세 이상) : 1회 2정을 다량의 물(1일 2L 이상)과 함께 하루 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600782/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:07Z",
+   "last_observed_at": "2026-12-13T05:26:07Z"
   }
  ]
 }

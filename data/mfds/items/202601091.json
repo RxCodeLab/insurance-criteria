@@ -7,22 +7,31 @@
  "permit_date": "20260415",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223167]우르소데옥시콜산|[M204304]피리독신염산염|[M222996]리보플라빈포스페이트나트륨|[M096428]벤포티아민",
+ "main_item_ingr": "[M096428]벤포티아민|[M222996]리보플라빈포스페이트나트륨|[M204304]피리독신염산염|[M223167]우르소데옥시콜산",
  "main_item_ingr_eng": "Benfotiamine/Pyridoxine Hydrochloride/Riboflavin Sodium Phosphate/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601091",
- "history_fetched_at": "2026-09-08T09:05:02Z",
  "revisions": [
   {
    "revision_id": "202601091-b974a359",
    "content_sha256": "b974a3594c9f982bc458ed05ef6c58ddb58c774daaad3e9e312aa8d8ac4e7355",
    "ee_text": "1. 다음 경우의 비타민 B1, B2, B6의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 2. 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. - 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601091/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:02Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-15"
+   "last_observed_at": "2026-12-13T05:27:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601091-e0153a37",
+   "content_sha256": "e0153a373ebf9b653f9d080c20aa13c1b3c0a5f97e115a99f742c06a81cfd0ac",
+   "text": "만 8세 이상 및 성인, 1회 1포, 1일 2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601091/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:45Z",
+   "last_observed_at": "2026-12-13T05:27:45Z"
   }
  ]
 }

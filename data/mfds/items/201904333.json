@@ -12,17 +12,26 @@
  "edi_code": "622803591",
  "atc_code": "S01BA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904333",
- "history_fetched_at": "2026-09-08T08:55:40Z",
  "revisions": [
   {
    "revision_id": "201904333-4094cdef",
    "content_sha256": "4094cdef9596c1f021c70143422741ea13ef3383482ea14c59da3c02c02d4fb5",
    "ee_text": "외안부 및 전안부의 염증성 질환 (안검염, 결막염, 각막염, 공막염, 상공막염, 홍채염, 홍채모양체염, 포도막염, 수술후 염증 등)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904333/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:40Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-06-25"
+   "last_observed_at": "2026-12-13T05:26:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904333-d968d663",
+   "content_sha256": "d968d6639050d57391657d5991d3cf0df5da491e9560319a227946c230b79f00",
+   "text": "1회 1~2방울, 1일 2~4회 점안한다. 증상에 따라 적절히 증감한다. 점안 후 남은 액과 용기는 바로 버린다. (1회용 제품에 한함)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904333/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

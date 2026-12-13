@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "D03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106171",
- "history_fetched_at": "2026-09-08T09:00:30Z",
  "revisions": [
   {
    "revision_id": "202106171-4864783b",
    "content_sha256": "4864783bef22b19f057dfc016e96b316aecacc5245975355db5a1cc80857a420",
    "ee_text": "다음과 같은 상처에 이식하여 기능적인 표피층이 생성되도록 한다. 1) 체표면적의 30% 이상을 차지하는 이도화상 2) 체표면적의 10% 이상을 차지하는 삼도화상",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106171/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:30Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-25"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106171-40ed0968",
+   "content_sha256": "40ed0968d9807e21321388a2eb237e17fa971c7d5dbba57232cea50740ed9715",
+   "text": "이 약은 화상 면적 100~400cm2 당 1개 바이알(3 x 107 개 세포/mL)를 이식한다. 공여조직 채취 1) 이 약은 자가세포치료제이므로 환자 자신의 정상피부에서 표준 수술지침에 따라 공여조직을 채취하여 제조한다. 이식 1) 가피절제술 및 동종피부이식 등을 통해 염증 유발 가능성이 제거된 건강한 육아조직을 준비한다. 2) 화상의 범위 및 중증도에 따라 그물피부이식편(1:5~6)과 함께 사용하거나 단독으로 사용할 수 있다. 필요할 경우 진피대체물(인공피부)을 그물이식편 밑에 먼저 이식한다. 3) 주사기를 이용하여 바이알에서 세포현탁액을 취한다. 4) 의약품 압력 분무기계 등을 사용하여 20~30psi 압력으로 세포현탁액을 환부에 조심스럽게 분무한다. 5) 세포현탁액이 환부에 고정되도록 세포현탁액 분무 후 그 위에 피브린글루를 분무한다. 6) 피브린글루가 건조되면 멸균 바셀린거즈 등으로 1차 드레싱하고, 그 위에 적절한 습윤 드레싱을 실시한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106171/UD",
+   "official_revision_date": "20210825"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:38:53Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "40ed0968d9807e21321388a2eb237e17fa971c7d5dbba57232cea50740ed9715",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106171/UD"
  ]
 }

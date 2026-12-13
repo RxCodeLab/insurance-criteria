@@ -12,17 +12,26 @@
  "edi_code": "641601821",
  "atc_code": "A07EC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200307868",
- "history_fetched_at": "2026-09-08T08:37:21Z",
  "revisions": [
   {
    "revision_id": "200307868-4343825b",
    "content_sha256": "4343825ba71e39aba8fea84575eef52960b84c997f53b936d90f87d877111600",
    "ee_text": "경증에서 중등도의 궤양성 대장염의 급성발작 치료 및 재발방지",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200307868/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:21Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200307868-c1455e09",
+   "content_sha256": "c1455e0952c65ff07a1c385504763a6274c609e37578fec1aef5ef12831c29be",
+   "text": "의사의 별도 지시가 없는 한, 1일 1회, 메살라진으로서 4 g을 취침 전 직장내에 주입한다(주입에 문제가 있을 시에는 취침전과 아침에 2회로 나누어 주입할 수 있다). 이 약은 적용하기 전에 소화관세척을 하면 보다 좋은 결과를 얻을 수 있으며, 적용 후에는 약 30분간 주입시의 자세, 즉, 왼쪽으로 누워 있는다. 이 관장액은 사용 전에 체온에 맞게 가온하고 현탁액의 전질을 고르게 만들기 위해 흔들어 섞는다. 일반적으로, 급성발작의 소실은 4 ∼ 6주 후이므로, 급성발작이 지나면 투약을 중지한다. 투여방법: 1. 이약은 관장약이므로 투여 전에 화장실에 다녀올 것이 권장된다. 2. 약병을 꺼내 사용 전에 잘 흔들어야한다. 3. 약병의 캡을 제거하고 팁을 끼운다. 4. 비닐장갑을 끼고 약병을 쥔다. 5. 그림과 같이 관장약을 투여하기 편하도록 왼쪽으로 누워 오른 무릎이 가슴 쪽으로 향하게 한다. 6. 팁을 항문으로 잘 밀어넣고 약액이 밀려나오도록 약병을 서서히 누른다. 약물을 다 투여하기 위하여는 여러 번 눌러야 한다. 7. 약병을 누른 채로 팁을 빼낸다. 8. 5 ∼ 10분간 혹은 변을 보고 싶은 강한 자극이 나타나는 경우는 그 자극이 사라질 때까지 움직이지 말고 누워있도록 한다. 9. 약병을 캡으로 막은 후 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200307868/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

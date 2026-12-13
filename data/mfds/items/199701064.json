@@ -12,17 +12,26 @@
  "edi_code": "642400250",
  "atc_code": "N05AX11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701064",
- "history_fetched_at": "2026-09-08T08:30:53Z",
  "revisions": [
   {
    "revision_id": "199701064-b825dd31",
    "content_sha256": "b825dd317e318535a91354f762250625d37ac5f7be56ed7dc56c80edd1a96687",
    "ee_text": "정신분열병",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701064/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:53Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701064-4fdb629b",
+   "content_sha256": "4fdb629be144d1c3dfdfc44e1c650d7dc44643ad853b7799f52aae2e016fd399",
+   "text": "이 약의 치료 용량은 환자의 임상 상태에 따라 조절되어져야 하며, 가능한 최소 유효량을 투여해야 한다. ○ 성인 : 죠테핀으로서 1일 75∼150 mg을 분할 경구투여 한다. 증상에 따라 1일 450 mg까지 증량할 수 있다. 1일 복용량이 300 mg 이상일 경우 적어도 4시간 이상의 간격을 두고 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701064/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

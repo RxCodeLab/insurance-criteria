@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V03AB32",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201401998",
- "history_fetched_at": "2026-09-08T08:46:59Z",
  "revisions": [
   {
    "revision_id": "201401998-50ff23fd",
    "content_sha256": "50ff23fd44391a1e90c83759233e15543d4217e5c45ae1bdd690909c0fff4750",
    "ee_text": "시스플라틴 또는 유사계열 화학요법에 의한 신경성질환의 예방",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401998/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:59Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201401998-c1a24539",
+   "content_sha256": "c1a245394380ca8b2b5036bcd3d7b5cfc68283b3f35a7b5e361716b24494f23f",
+   "text": "중증의 경우 1일 600∼1200 mg을 근육 주사 또는 점적 정맥 주사한다. 수일에 걸쳐 치료하는 경우 또는 경미한 경우에는 1일 300∼600 mg을 근육 주사 또는 점적 정맥 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201401998/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

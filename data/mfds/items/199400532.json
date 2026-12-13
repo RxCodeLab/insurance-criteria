@@ -7,12 +7,11 @@
  "permit_date": "19940706",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040481]울금|[M050543]백굴채|[M084964]알로에카펜시스|[M080745]노회엑스|[M050438]센나엽엑스|[M070153]대황엑스|[M257637]프랑굴랑피엑스|[M050687]비사코딜",
+ "main_item_ingr": "[M050687]비사코딜|[M257637]프랑굴랑피엑스|[M070153]대황엑스|[M050438]센나엽엑스|[M080745]노회엑스|[M084964]알로에카펜시스|[M050543]백굴채|[M040481]울금",
  "main_item_ingr_eng": "Aloe Capensis/Aloe Extract/Bisacodyl/Chelidonii Herba/Curcuma Root/Rhubarb Extract/Senna Leaf Extract",
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199400532",
- "history_fetched_at": "2026-09-08T08:29:05Z",
  "revisions": [
   {
    "revision_id": "199400532-8092f99e",
@@ -21,8 +20,26 @@
    "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:05Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400532/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199400532-ee83eb21",
+   "content_sha256": "ee83eb2194d2d723f2b83efe52910f3c62ad80a0e84c4550e039f3ac39f13400",
+   "text": "성인 1회 1정 1일 1회 취침시에 복용한다. 심한 경우 2정까지 증량 할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400532/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:37:37Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8092f99eabbf1a01a945fdb731cc2b62cd1b10c754461093008e341ecc3c2b94",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400532/EE"
  ]
 }

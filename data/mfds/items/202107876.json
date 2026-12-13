@@ -12,17 +12,26 @@
  "edi_code": "056900040",
  "atc_code": "V07AV",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107876",
- "history_fetched_at": "2026-09-08T09:00:52Z",
  "revisions": [
   {
    "revision_id": "202107876-c3aca561",
    "content_sha256": "c3aca56142ca52c177d7f89b3eb06830de6cbe262465008090d055e9cd647be8",
    "ee_text": "내시경류의 멸균",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107876/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:52Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2021-12-10"
+   "last_observed_at": "2026-12-13T05:27:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107876-2629ec5d",
+   "content_sha256": "2629ec5da2661532bc6a11395a489d580aea3572776a4ddd62dc8945e282ef87",
+   "text": "1. 조제법 이 약의 소독액 조제는 다음 방법에 따른다. 제1제 4750 mL(3800 mL)에 제2제 250 mL(200 mL)를 혼합한다. 2. 사용방법 가. 미리 전세척한 의료기구 및 내시경을 2분 이상 소독액에 완전히 적신다. 나. 멸균을 요하는 경우에는 5분간 적신다. 단, 장시간 담그지 않는 것이 좋다. 다. 사용 전이나 보관 전에 흐르는 멸균정제수로 헹군다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107876/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

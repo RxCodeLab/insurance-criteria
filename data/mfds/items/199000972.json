@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000972",
- "history_fetched_at": "2026-12-10T03:21:33Z",
  "revisions": [
   {
    "revision_id": "199000972-39a84dc9",
    "content_sha256": "39a84dc9921dee977a1503e465c6ee4a24e2598e57dfed410e7c0be841ad4295",
    "ee_text": "위산과다, 속쓰림, 신트림",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000972/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:01Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "39a84dc9921dee977a1503e465c6ee4a24e2598e57dfed410e7c0be841ad4295",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "199000972-d350825f",
+   "content_sha256": "d350825f523e277792ccf14ccf2bd8a5a81a55ea2afef0aea4c355e4040f0c78",
+   "text": "성인 1회 2-4정 1일 4회 식간(식사때와 식사때 사이) 및 취침시에 반드시 씹어서 복용한다. 복용후 반컵의 물이나 다른 음료를 마시면 더욱 좋다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000972/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

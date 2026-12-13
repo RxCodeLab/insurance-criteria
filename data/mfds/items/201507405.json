@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:46Z",
    "last_observed_at": "2026-08-28T13:24:46Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507405-2ff5a669",
+   "content_sha256": "2ff5a669d4ff4d71979ad94644200605282236dbafbc26af8bd3e91d8761535b",
+   "text": "12세 이상 및 성인 1일 ２회, 1회 1캡슐 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507405/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
+  }
  ]
 }

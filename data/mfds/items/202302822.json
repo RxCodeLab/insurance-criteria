@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302822",
- "history_fetched_at": "2026-09-08T09:02:24Z",
  "revisions": [
   {
    "revision_id": "202302822-538f34d1",
    "content_sha256": "538f34d12f2d7497a403e01756288f701c84b68f05c43b99e18a2bdd0503a087",
    "ee_text": "1. 설사, 소화기관내의 이상 발효에 의한 생성가스의 흡착 2. 약물 및 화학약품에 의한 중독시 흡착제로 응급해독에 사용한다. 그러나, 약용탄은 시안화물을 흡착하지 않으며, 알코올, 지방성 탄화수소, 리튬염, 부식성 염화나트륨, 중금속, 즉 철, 납, 시안화납, 붕산, 기타 무기산과 석유증류물의 흡착은 상대적으로 효과적이지 못합니다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302822/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:24Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-09-25"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302822-5bab648a",
+   "content_sha256": "5bab648a8c695a6f39f70a41d8bfe6a69f0ccd4adf547ed066bc3ced76e053ee",
+   "text": "1일 약용탄으로서 2 ∼20그람을 수회에 나누어 분복합니다. 약용탄은 급성중독시 중독물질 섭취 후 30분 이내에 투여할 것 (섭취된 중독물질의 양이 알려진 경우에는, 약용탄의 추천용량은 통상 섭취된 중독 물질의 5-10배입니다) 의사의 지시에 따라 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302822/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302243",
- "history_fetched_at": "2026-09-08T09:02:15Z",
  "revisions": [
   {
    "revision_id": "202302243-df22cf65",
    "content_sha256": "df22cf6547040a2ac0accf0045d5b947c5a7c8174f3e08f38b0c54d38b6ce63d",
    "ee_text": "- 좁은 범위 피부의 창상부위 소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302243/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:15Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-07-25"
+   "last_observed_at": "2026-12-13T05:27:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302243-6b26c2b1",
+   "content_sha256": "6b26c2b1aa70d19a7b97f57a18bdcda9ce45a2aeba72925a6889660e11edf547",
+   "text": "1일 수회 환부에 적당량 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302243/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:29Z",
+   "last_observed_at": "2026-12-13T05:27:29Z"
   }
  ]
 }

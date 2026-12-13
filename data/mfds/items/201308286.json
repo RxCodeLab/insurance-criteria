@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:18Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308286-7f7eaa33",
+   "content_sha256": "7f7eaa335ef463bc310e91c0359d10026436cd48e89b08187d4c37a8a1c6930b",
+   "text": "① 성인 검사 전날 오전 8시 전에 1병(170 mL)의 용액을 복용한다. 6～8시간 후 1병(170 mL)의 용액을 추가로 복용한다. ② 소아 만 1~2세: 검사 전날 오전에 1/4병(42.5mL), 오후에 1/4병(42.5mL) 만 2~4세: 검사 전날 오전에 1/2병(85mL), 오후에 1/2병(85mL) 만 4~9세: 검사 전날 오전에 1병(170 mL), 오후에 1/2병(85mL) 만 9세 이상: 성인 용량과 동일 검사 전날에는 저잔류성 식이가 권장된다. 이 약 투여 후 탈수를 피하기 위해 시간당 250mL의 물을 마시는 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308286/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
+  }
  ]
 }

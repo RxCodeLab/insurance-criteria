@@ -7,21 +7,19 @@
  "permit_date": "20010705",
  "cancel_date": "20250701",
  "status": "유효기간만료",
- "main_item_ingr": "[M115954]시메티콘 산|[M223167]우르소데옥시콜산|[M050379]리파제|[M267745]디아스타제·프로테아제·셀룰라제",
+ "main_item_ingr": "[M267745]디아스타제·프로테아제·셀룰라제|[M050379]리파제|[M223167]우르소데옥시콜산|[M115954]시메티콘 산",
  "main_item_ingr_eng": "Diastase·Protease·Cellulase/Lipase/Simethicone Powder/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101844",
- "history_fetched_at": "2026-08-28T13:23:58Z",
  "revisions": [
   {
    "revision_id": "200101844-286238c3",
    "content_sha256": "286238c3b12d46d86e2ad405992ae10e43fd39d2ee3a5cf7ad3fca20120802ff",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101844/EE",
    "first_observed_at": "2026-08-28T13:23:58Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2020-10-05",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:58Z",
    "last_observed_at": "2026-08-28T13:23:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200101844-397952e1",
+   "content_sha256": "397952e1eaf02c6222ce8fa2470735ae3b34f19f8c38c268965cc90ab938caaa",
+   "text": "성인 1회 1∼2정, 1일 3회 식후에 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101844/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

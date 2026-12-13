@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:27Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908561-9f4978c7",
+   "content_sha256": "9f4978c72c2cea3edf812628541d378cd5c8b563e4f01cf9fd39863e3d1992d8",
+   "text": "성인 : 비페닐디메틸디카르복실레이트로서 1회 25 ~ 50 mg, 1일 3회 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908561/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:48Z",
+   "last_observed_at": "2026-12-13T05:26:48Z"
+  }
  ]
 }

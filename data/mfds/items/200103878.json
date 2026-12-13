@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200103878",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200103878-bd6a9c37",
    "content_sha256": "bd6a9c3767fce975eedb119c1dbc31d891d227bea0dfbe37c869f6a1a3d996f6",
    "ee_text": "칼슘 결핍 및 기타 칼슘보급",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103878/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200103878-cd9f37b9",
+   "content_sha256": "cd9f37b99fa59ed36b43639457f2830eaf2a254b6dcbb7db5eec35d6212e77f7",
+   "text": "일반적으로 취침시 2정을 복용하고 부족시에는 오전 오후 1정씩 복용후취침시 2정을 복용합니다. 1일 4정을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103878/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

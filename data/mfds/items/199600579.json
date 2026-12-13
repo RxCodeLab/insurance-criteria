@@ -9,20 +9,29 @@
  "status": "취하",
  "main_item_ingr": "[M086634]소의폐추출물",
  "main_item_ingr_eng": "Lung Surfactan (Bovine)",
- "edi_code": "642100131",
+ "edi_code": "",
  "atc_code": "R07AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600579",
- "history_fetched_at": "2026-09-08T08:30:06Z",
  "revisions": [
   {
    "revision_id": "199600579-91e7e611",
    "content_sha256": "91e7e611fd6ab7c8e9ecbbe40452d7d74e84eee86f345a2369f1020f984dc240",
    "ee_text": "신생아 호흡곤란증후군",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600579/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:06Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199600579-fd84a33c",
+   "content_sha256": "fd84a33c97b299493db0342c6f02bc9d10977f29c90d9eb44dfb99c3208129e8",
+   "text": "생리식염 주사액(120 mg/4 mL)으로 잘 현탁시켜 체중 kg당 120 mg을 기관내에 주입한다. 폐에 골고루 분포되도록 4～5회로 나누어 매회 주입시 체위를 변화시킨다. 매회 주입시 100% 산소를 주입하면서 경피 산소분압을 모니터링 하여 80 mmHg 또는 그 이상인 것을 확인한다. 최초 투여 시기는 출생 후 8시간 이내가 바람직하며 추가투여는 환자의 상태에 따라 결정한다. 이때 투여 용량은 체중 kg당 60～120 mg이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600579/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

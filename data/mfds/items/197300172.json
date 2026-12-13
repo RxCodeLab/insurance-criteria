@@ -13,6 +13,11 @@
  "atc_code": "N05AN01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197300172",
  "history_fetched_at": "2026-12-06T13:56:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "54d7901937c74723e1e3ef373c4d86e19c650b7acfd723b13ccafbd2c2f6ee64",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300172/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197300172-54d79019",
@@ -35,9 +40,15 @@
    "last_observed_at": "2026-08-27T13:43:26Z"
   }
  ],
- "history_revision": [
-  "54d7901937c74723e1e3ef373c4d86e19c650b7acfd723b13ccafbd2c2f6ee64",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300172/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "197300172-8fcb599f",
+   "content_sha256": "8fcb599feb0b52bd72c83eba0e9a01b2abc9d1c761afa0ce98637213240d70c5",
+   "text": "성인 : 탄산리튬으로서 1일 0.6-1.8g을 1일 3회 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197300172/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

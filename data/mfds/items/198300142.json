@@ -13,6 +13,11 @@
  "atc_code": "M01CC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300142",
  "history_fetched_at": "2026-12-06T18:07:45Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4a3f0888d243b57d9ce2ff7e6932eccbe9f7aa42bacdf2f3b7b5dca69274e4fb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300142/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198300142-4a3f0888",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4a3f0888d243b57d9ce2ff7e6932eccbe9f7aa42bacdf2f3b7b5dca69274e4fb",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300142/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198300142-c464736b",
+   "content_sha256": "c464736bc96181e26774a9f4ac6acd71a614f92c6c850a8202cc5787916b5147",
+   "text": "1. 윌슨병 ○성인 : 디-페니실라민으로서 1일 1g을 1일 4회(식사 30분 전 또는 저녁식사 3시간 후) 분할 경구투여한다. ○소아 : 1일 체중kg당 20mg까지 점차 증량, 분할하여 식전에 투여한다. 2. 납 또는 수은 중독 ○성인 : 디-페니실라민으로서 1회 250mg, 1일 3-4회(식사 30분 전 또는 저녁식사 3시간 후) 경구투여한다. ○소아 : 1일 체중 kg당 20-30mg을 수회 분할 투여한다. 3. 시스틴뇨증, 시스틴 결석증 ○성인 : 디-페니실라민으로서 1일 1-4g을 4회 (식사 30분 전 또는 저녁식사 3시간 후) 분할 투여한다. 초회량은 1일 250mg부터 요구량까지 점차 증량한다. ○소아 : 1일 체중 kg당 30mg을 3-4회 분할 투여한다. 4. 류마티스관절염, 만성진행성간염, 피부경화증 1-4주 : 1회 150mg 1일 1회 경구투여한다(1일 최고 250mg). 5-8주 : 1회 250mg 1일 1회 경구투여한다(1일 최고 450mg). 9-12주 : 1회 150mg 1일 2회 경구투여한다(1일 최고 600mg). 13주 이후 : 4-12주 간격으로 1일 50-150mg씩 증량하여 1일 750mg까지 투여한다. 증상에 따라 1일 1g까지 투여할 수 있다. 임상적인 개선이 뚜렷할 때는 점차 50-150mg씩 감량하여 유효최소량을 유지한다. 일반적으로 유지용량은 1일 300-450mg이다. 증상이 개선되지 않는 경우 이 약 투여를 중단한다. 5. 소아 류마티스성 관절염 1일 체중 kg당 5-10mg용량으로 처치를 시작한다. 용량을 점차 증량하여 1일 체중 kg당 15-20mg까지 증량한다. 임상적인 개선이 뚜렷할 때는 유지용량인 체중 kg당 10-15mg으로 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300142/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

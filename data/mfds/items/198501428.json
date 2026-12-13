@@ -12,22 +12,26 @@
  "edi_code": "649800960",
  "atc_code": "M03BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198501428",
- "history_fetched_at": "2026-12-06T22:31:53Z",
  "revisions": [
   {
    "revision_id": "198501428-4f8bba2e",
    "content_sha256": "4f8bba2e9357b55b8dd59e1ade5600bdf3fe49faca42942e6e14d6bb7921e2c6",
    "ee_text": "근골격계 질환에 수반하는 동통성 연축 : 요배통증, 경견완증후군, 견관절주위염, 변형성척추증",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501428/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4f8bba2e9357b55b8dd59e1ade5600bdf3fe49faca42942e6e14d6bb7921e2c6",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "198501428-77ee767f",
+   "content_sha256": "77ee767f20f6b5749f68511c05bc2155e217b28d1c0ebf0f30a02cdff5e3db2f",
+   "text": "성인 : 메토카르바몰로서 보통 성인 1일 1.5-2.25g을 3회 분할 경구투여한다. 단, 소아는 1일 체중 kg당 60mg을 초과해서는 안된다. 연령 및 증상에 따라 적절히 증감한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198501428/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

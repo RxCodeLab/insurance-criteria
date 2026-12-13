@@ -7,22 +7,31 @@
  "permit_date": "20241106",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M081950]도큐세이트나트륨|[M110305]센나엽 가루|[M050687]비사코딜",
+ "main_item_ingr": "[M050687]비사코딜|[M110305]센나엽 가루|[M081950]도큐세이트나트륨",
  "main_item_ingr_eng": "Bisacodyl/Docusate Sodium/Senna Leaf Powder",
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402622",
- "history_fetched_at": "2026-09-08T09:03:26Z",
  "revisions": [
   {
    "revision_id": "202402622-74ba0d9d",
    "content_sha256": "74ba0d9d39a5ae8260a82e5fee8051ffe25ef918b38218fc14b58d6f78c8678c",
    "ee_text": "-변비 -변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402622/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:26Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-11-06"
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402622-d42b32e6",
+   "content_sha256": "d42b32e60e53a67d4a47b5058ff15096a110c286b929f12918654aed2876d390",
+   "text": "성인(15세이상) 1회 1~2정을 1일 1회 취침시 (공복시)에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402622/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

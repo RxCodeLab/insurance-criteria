@@ -12,16 +12,14 @@
  "edi_code": "641100070",
  "atc_code": "N02BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008591",
- "history_fetched_at": "2026-08-28T13:23:57Z",
  "revisions": [
   {
    "revision_id": "200008591-58307cfe",
    "content_sha256": "58307cfe5c5c4ec28f75df1a13aa11d7e57d2ff3fcfeb2315f8ec918d21c3023",
    "ee_text": "1. 두통, 치통, 인후통, 생리통, 근육 및 관절의 통증, 요통, 경미한 관절염 통증의 증상완화 2. 감기로 인한 통증 및 열 증상의 완화",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008591/EE",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2020-11-10",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-08-28T13:23:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008591-4d497126",
+   "content_sha256": "4d49712665b8811c7237a00b3571a84529a287a8fae4afbaa7e7edd55d9d1644",
+   "text": "성인 및 만 15세 이상의 소아: 아스피린으로서 1회 500mg~1000mg을 최소 4시간 이상 간격으로 경구투여한다. 1일 최대 용량으로서 8정(4.0g)을 초과하지 않도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008591/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

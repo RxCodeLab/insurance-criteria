@@ -12,17 +12,15 @@
  "edi_code": "643601351",
  "atc_code": "B01AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403375",
- "history_fetched_at": "2026-09-06T21:44:23Z",
  "revisions": [
   {
    "revision_id": "200403375-c4cd9cb3",
    "content_sha256": "c4cd9cb3a500b6cd9fb635a211a468c2d65b168796be23bad27f0e3945f71aef",
    "ee_text": "1. 선천성 항트롬빈 III 결핍에 기인하는 혈전색전합병증의 예방 및 치료 2. 후천성 항트롬빈 III 결핍의 예방 및 치료 - 중독, 간염, 대상부전 간경변증 등에 의한 급성 간부전증 - 패혈증, 다발성외상, 양수색전증 등에 있어서의 소모성 응혈이상증",
-   "ee_doc_id": "36",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403375/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:23Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2018-01-21"
+   "last_observed_at": "2026-12-13T05:25:21Z"
   },
   {
    "revision_id": "200403375-d5bdf495",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-06T21:44:23Z",
    "last_observed_at": "2026-09-06T21:44:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403375-c8f567d0",
+   "content_sha256": "c8f567d0b767787a6ee0772b2e51c336604328e5c851225f10238d3bfb9944ed",
+   "text": "1. 용량 용량은 항트롬빈 III 결핍정도 또는 항트롬빈 III의 소모정도에 따라 결정한다. 체중 kg당 항트롬빈 III 1단위를 투여할 경우, 항트롬빈 III 활성이 통상 정상치의 1 % 이상 증가한다. 항트롬빈 III의 소모정도가 심한 경우에는 이 상승치가 더 적을 수 있다. 항트롬빈 III의 생물학적 반감기는 약 2.5일이다. 그러나 항트롬빈 III의 소모가 많을 경우에는 몇 시간으로 감소될 수도 있다. 이런 환자의 경우 1일 여러번 항트롬빈 III 활성을 측정할 필요가 있다. 1) 예방 항트롬빈 III 소모정도에 따라 1일 1,000 ～ 1,500 단위 투여 2) 치료 초기용량은 1일 1,000 ～ 2,000 단위, 유지용량으로는 1일 2,000 ～ 3,000 단위를 항트롬빈 III의 소모정도에 따라 4 ～ 6시간 간격으로 1회 500 단위씩 분할 투여하거나 계속 점적 정맥주사한다. 3) 치료기간 항트롬빈 III 혈장수준이 정상화되고 제반증상이 없어질 때까지 투여한다. 2. 용법 10 mL의 주사용 증류수로 건조농축물을 용해시킨 후 정맥내로 천천히 주사하거나 점적정맥주사한다. 점적정맥주사 시에는 5 %의 사람 알부민 용액이 희석액으로 가장 적당하며 1:10까지의 비율로 희석하는 데는 링거유산염 용액, 생리식염 주사액 및 5 % 포도당 주사액 등을 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403375/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

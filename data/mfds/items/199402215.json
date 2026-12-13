@@ -12,17 +12,26 @@
  "edi_code": "645300540",
  "atc_code": "J01DB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199402215",
- "history_fetched_at": "2026-09-08T08:29:19Z",
  "revisions": [
   {
    "revision_id": "199402215-f52f8495",
    "content_sha256": "f52f8495f436747c8de94d1e08a4a077a44c599d706d99a4e7f3fa7be72af8c7",
    "ee_text": "○ 유효균종 황색포도구균, 표피포도구균, 화농성연쇄구균, 대장균, 클레브시엘라속 ○ 적응증 편도염, 인두염, 급성 신우신염, 방광염, 전립선염, 피부 및 연조직 감염증, 골 감염증",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402215/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:19Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199402215-e8e379cf",
+   "content_sha256": "e8e379cfcf67bee028ec40b7b0b6f61e867ceb4b4cb206e9522037e5b2423e18",
+   "text": "1. 성인 메틸올세팔렉신리시네이트로서 1일 3~4g(역가)을 3~4회 분할 경구투여 한다. 연령(13세 이상), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402215/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

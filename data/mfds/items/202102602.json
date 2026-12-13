@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202102602",
- "history_fetched_at": "2026-08-28T13:25:24Z",
  "revisions": [
   {
    "revision_id": "202102602-2a2e3228",
    "content_sha256": "2a2e322874cb28ab2eea76ed40e62c6694a3e18a1a466828a2e3198af0d32b83",
    "ee_text": "다음 상태 시의 아미노산 보급: 저단백혈증, 저영양상태, 수술전후",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102602/EE",
    "first_observed_at": "2026-08-28T13:25:24Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-03-25",
+   "last_observed_at": "2026-12-13T05:27:09Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202102602-b4743e58",
+   "content_sha256": "b4743e580514b95517a18ffb6ccc7a722654ecc47966cfebae9cbb07366241e6",
+   "text": "성인: 총 아미노산으로서 체중 kg당 1일 1-1.5g을 최대용량으로 정맥내 점적주사한다. 보통 1 회 용량으로 이 약 200mL (총 아미노산으로서 22.7 g 해당) 정맥 점적 주사한다. 투여속도: 이 약 200mL 당 120 분을 기준으로 한다. 중심 정맥 수액 법에 이용하는 경우에는 이 약을 포도당 등 당류 수액제와 배합하여 중심 정맥 내에 24 시간 지속 점적주입한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202102602/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:09Z",
+   "last_observed_at": "2026-12-13T05:27:09Z"
   }
  ]
 }

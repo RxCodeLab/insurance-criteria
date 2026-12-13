@@ -10,19 +10,28 @@
  "main_item_ingr": "[M223289]폴산|[M040133]리보플라빈|[M251365]폴리사카리드철착염",
  "main_item_ingr_eng": "Folic Acid/Polysaccharide Iron Complex/Riboflavin",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "B03AE10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602442",
- "history_fetched_at": "2026-09-08T09:05:40Z",
  "revisions": [
   {
    "revision_id": "202602442-9d5e8161",
    "content_sha256": "9d5e81610a03f3ec76a556148b6860d4f41a2f6334d3789f4f3b727b302b7bfe",
    "ee_text": "○ 다음 경우의 비타민 B2의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 ○ 철 결핍성 빈혈의 예방 및 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602442/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:40Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-08-24"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602442-8c7b1758",
+   "content_sha256": "8c7b1758a355911007ed6704556eb32c63371eb571f92c42cf83c9bc1b4e132a",
+   "text": "만 8세 이상 및 성인 : 1일 1회, 1회 1캡슐 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602442/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

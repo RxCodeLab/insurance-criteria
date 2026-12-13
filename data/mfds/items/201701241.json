@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:23Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701241-5a34cd92",
+   "content_sha256": "5a34cd92b28fc5244a89a48444c10ef89a67eb6ac6f5518012e2199d56e7f129",
+   "text": "성인의 중증 감염과 호흡기감염에 1회 2정, 1일 2회 12시간마다 경구투여한다. 신부전환자는 신기능의 정도에 따라 용량을 감소할 수 있다. 단 중증의 신기능 부전환자(사구체여과율이 30 mL/min이하)인 경우 이 약을 투여할 수 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701241/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
  ]
 }

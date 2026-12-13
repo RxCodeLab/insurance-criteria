@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201908302",
- "history_fetched_at": "2026-09-08T08:57:14Z",
  "revisions": [
   {
    "revision_id": "201908302-7c141aa3",
    "content_sha256": "7c141aa36e6b6d4839e013e8c7e12e8dd6972c22b913288a0933dae2418502ce",
    "ee_text": "체력저하, 복통, 식은땀, 구갈(목마름)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908302/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:14Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-12-09"
+   "last_observed_at": "2026-12-13T05:26:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201908302-9c9ff33b",
+   "content_sha256": "9c9ff33b186069262834215914a832198256f8b65d7619b6bc79488c95796484",
+   "text": "보통 성인 1회 1포(1회 용량, 24.00g), 1일 1~3회 복용 - 소아의 경우 7~14세 2/3포, 1일 1~3회 4~6세 1/2포, 1일 1~3회 2~3세 1/3포, 1일 1~3회 1세 이하 1/4포, 1일 1~3회 복용 - 성인 소아 모두 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201908302/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:48Z",
+   "last_observed_at": "2026-12-13T05:26:48Z"
   }
  ]
 }

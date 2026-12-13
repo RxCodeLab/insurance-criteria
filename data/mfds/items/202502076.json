@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202502076",
- "history_fetched_at": "2026-09-08T09:04:10Z",
  "revisions": [
   {
    "revision_id": "202502076-a186d1e8",
    "content_sha256": "a186d1e821f8cc3cc0318f9e78e7336dfcd7ec163d9fb92b94adfe7ebd19a5a2",
    "ee_text": "○ 다음경우의 비타민 E, B1, B6의 보급 - 육체피로 - 임신․수유기 - 병중․병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 이 약에 함유된 비타민 등의 효능․효과는 다음과 같다. 다음 증상의 완화: 신경통, 근육통, 관절통(요통, 어깨결림 등), 각기 ․눈의피로 ○ 마그네슘결핍으로 인한 근육경련",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502076/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:10Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-08-08"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502076-c531a79d",
+   "content_sha256": "c531a79d9bec92f1205d2ae64db39933e159972fccf6cbfb31169734e13ee6ac",
+   "text": "만 12세 이상 : 1일 1회, 1회 1정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502076/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

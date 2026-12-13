@@ -7,27 +7,31 @@
  "permit_date": "19850826",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040059]노스카핀|[M223211]클로르페니라민말레산염|[M050468]염산메톡시페나민|[M050302]디프로필린",
+ "main_item_ingr": "[M050302]디프로필린|[M050468]염산메톡시페나민|[M223211]클로르페니라민말레산염|[M040059]노스카핀",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/Diprophylline/Methoxyphenamine Hydrochloride/Noscapine",
  "edi_code": "",
  "atc_code": "R03D",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500392",
- "history_fetched_at": "2026-12-06T22:27:22Z",
  "revisions": [
   {
    "revision_id": "198500392-196bf4cd",
    "content_sha256": "196bf4cd0e4c2e671e69ddc106ce8ac14b96bb15a07285756469ecce456800ea",
    "ee_text": "다음 질환에서의 기침 및 기도폐쇄증상 : 기관지천식(중증발작시는 제외), 천식성기관지염, 급·만성기관지염, 감기, 상기도염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500392/EE",
    "first_observed_at": "2026-08-28T13:23:40Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "196bf4cd0e4c2e671e69ddc106ce8ac14b96bb15a07285756469ecce456800ea",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198500392-10e7dfcc",
+   "content_sha256": "10e7dfcc465dd302e0ec84c4c23ffdb1b3f691708c2aec2ce188f49877d50eb2",
+   "text": "성인 1회 2캅셀 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500392/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

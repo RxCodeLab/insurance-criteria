@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T10:32:32Z",
    "last_observed_at": "2026-08-27T10:32:32Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200811079-c806fd6c",
+   "content_sha256": "c806fd6c7df0b95483fb78bb82722e20f8771843ea00384ffe2b79ee49a127bc",
+   "text": "성인 1일 1회, 1회1캡슐 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811079/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
  ]
 }

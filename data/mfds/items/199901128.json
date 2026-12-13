@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901128",
- "history_fetched_at": "2026-09-08T08:32:40Z",
  "revisions": [
   {
    "revision_id": "199901128-0ece1994",
    "content_sha256": "0ece199462f8d16720658ab22622183281373feb0ac06b9512ced03b8786d473",
    "ee_text": "우울증",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901128/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:40Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901128-11362879",
+   "content_sha256": "1136287992ceacb6ec571c253655c3c6bddf6b1da2999a57b765366f8d21da0c",
+   "text": "S-아데노실-L-메티오닌으로서 1회 100 ∼ 200 mg, 1일 2회 15 ∼ 20일간 정맥 또는 근육주사 한다. 이 약은 사용할 때 첨부된 용제에 용해하여 사용한다(해당제제에 한함).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901128/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

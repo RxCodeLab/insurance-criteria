@@ -7,7 +7,7 @@
  "permit_date": "20250123",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M102694]두타스테리드|[M254919]타다라필",
+ "main_item_ingr": "[M254919]타다라필|[M102694]두타스테리드",
  "main_item_ingr_eng": "Dutasteride/Tadalafil",
  "edi_code": "",
  "atc_code": "G04CB",
@@ -20,8 +20,19 @@
    "ee_text": "중등도~중증의 양성 전립선 비대증 증상의 치료",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500172/EE",
    "first_observed_at": "2026-08-27T13:21:20Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
+   "last_observed_at": "2026-12-13T05:27:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500172-850b0e85",
+   "content_sha256": "850b0e85832ce209d25f4626fc5e7ee1de0c176aac16ecc0c80beb48d7be8160",
+   "text": "성인: 이 약의 권장용량은 1일 1회 1정(두타스테리드 0.5mg 및 타다라필 5mg)이며, 경구투여한다. 이 약은 식사와 관계없이 복용할 수 있고, 매일 거의 같은 시간에 정제를 통째로 삼켜서 복용한다. <특수 집단> ● 고령 남성에서의 사용 고령 환자에서 용량 조절을 필요로 하지 않는다. ● 신기능 장애가 있는 남성에서의 사용 경증의 신장애가 있는 환자에서 용량조절을 필요로 하지 않는다. 심한 신장애 환자에게 이 약 권장되지 않는다. ● 간 기능 장애가 있는 남성에서의 사용 간장애 환자에서의 이 약의 권장용량은 확립되어 있지 않다. ● 소아 및 청소년에서의 사용 18세 미만의 소아에게 사용해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500172/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:37Z",
+   "last_observed_at": "2026-12-13T05:27:37Z"
   }
  ]
 }

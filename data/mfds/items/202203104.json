@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G02CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202203104",
- "history_fetched_at": "2026-09-08T09:01:29Z",
  "revisions": [
   {
    "revision_id": "202203104-38d6203e",
    "content_sha256": "38d6203e570db97347d618e78f392600d3c98b1a79bc9490f4c7404cd06589e3",
    "ee_text": "갱년기 다음 증상의 완화 · 홍조, 땀이 남 · 정신적 긴장, 신경과민, 집중력 부족, 불면, 불안 또는 우울증상 · 생리전의 불쾌감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203104/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:29Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-07-27"
+   "last_observed_at": "2026-12-13T05:27:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202203104-e21a8333",
+   "content_sha256": "e21a8333a39e069742db5c08ea55087d01fd5f51ecec8461b7cc6403f6dd769e",
+   "text": "성인 : 1회 1정 1일 2회, 필요시 1회 2정 1일 2회 복용할 것. 아침, 저녁에 씹지않고 물과 함께 복용할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203104/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

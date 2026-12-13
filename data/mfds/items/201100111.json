@@ -12,17 +12,26 @@
  "edi_code": "685100130,685100160,685100170,685100180,685100200,685100220,685100230,685100240,685100250,685100260",
  "atc_code": "V10XA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201100111",
- "history_fetched_at": "2026-09-08T08:44:23Z",
  "revisions": [
   {
    "revision_id": "201100111-57da352c",
    "content_sha256": "57da352c3585d09ef721ab2be6e0fce986cdab019dfedc065730a8e18b057fb9",
    "ee_text": "1. 갑상선기능항진증의 치료 2. 갑상선암 및 전이소(轉移巢)의 치료",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100111/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:23Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201100111-192d4403",
+   "content_sha256": "192d44039fb8e7be7930faae72287fad2f90f9f4f659d44b840ebb3776c1aa77",
+   "text": "1. 바세도우씨병의 치료 : 투여량은 131I 갑상선의 섭취율, 갑상선의 추정 중량, 유효 반감기 등을 근거로 하여, 적절한 용량(기대조사선량 30-70Gy)을 산정하여 투여한다. 2. 중독성 결절성 갑상선종의 치료 : 결절의 크기, 기능의 정도, 증상 등에 의해 적절한 용량을 투여한다. 3. 갑상선암 및 전이소(轉移巢)의 치료 : 1회 1.11~7.4GBq(30~200mCi)을 투여하고, 일정한 기간 후 증상 등을 관찰하여 적절한 용량을 재 투여 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201100111/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

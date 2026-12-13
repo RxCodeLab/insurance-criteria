@@ -12,17 +12,26 @@
  "edi_code": "651206311",
  "atc_code": "S01GX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601452",
- "history_fetched_at": "2026-08-27T13:09:15Z",
  "revisions": [
   {
    "revision_id": "202601452-f85bdccc",
    "content_sha256": "f85bdccc095c730293e9375304870438155a39dbc0f8540c73637d15e119f9c8",
    "ee_text": "알레르기성 결막염의 가려움증 예방 및 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601452/EE",
    "first_observed_at": "2026-08-27T13:09:15Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-05-19",
+   "last_observed_at": "2026-12-13T05:27:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601452-93e35c4c",
+   "content_sha256": "93e35c4c189fd02887d3c03b3451d68f7c5785921aa628521ec9efb10b3d1e3b",
+   "text": "성인 및 12세 이상의 소아: 1회 1적, 1일 2회 점안. 증상이 없더라도 알레르기항원이 노출되는 기간 동안 지속적으로 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601452/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

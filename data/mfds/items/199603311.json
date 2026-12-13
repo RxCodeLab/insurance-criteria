@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AG04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199603311",
- "history_fetched_at": "2026-08-28T13:23:48Z",
  "revisions": [
   {
    "revision_id": "199603311-7f78eb30",
    "content_sha256": "7f78eb300c81277e24f11c2567bc614b748f15a6eb9702d03e70cb3ee4c287ed",
    "ee_text": "1. 주효능 효과 변비, 장내용물의 배설",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603311/EE",
    "first_observed_at": "2026-08-28T13:23:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199603311-b38155dd",
+   "content_sha256": "b38155dd2e5a0744304d467fa8a8c995f25911190af14536c595cc796ce1bc3a",
+   "text": "ㆍ성인 : 농글리세린으로서 1회 15g(30ml)을 항문내 주입한다. ㆍ소아 : 6-11세 1회 10g(20ml), 1-5세 1회 5g(10ml), 1세 미만 1회 2.5g(5ml)을 항문내 주입한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603311/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

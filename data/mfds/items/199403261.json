@@ -12,17 +12,26 @@
  "edi_code": "652400361",
  "atc_code": "S01FA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199403261",
- "history_fetched_at": "2026-09-08T08:29:22Z",
  "revisions": [
   {
    "revision_id": "199403261-affae838",
    "content_sha256": "affae838cbf1d1545bd817533623e292489e4b24e65dc1c0a9cf2af04681bae2",
    "ee_text": "진단 및 치료를 목적으로 하는 산동 및 조절마비",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403261/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:22Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199403261-ed41a49a",
+   "content_sha256": "ed41a49aae6ee109a5e21305569879ff41ade5a94684b74bb02647faf3e4fb9d",
+   "text": "1일 1회 1방울 점안한다. 또는 점안 5-10분 후 추가 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403261/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

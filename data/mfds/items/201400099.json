@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11EB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400099",
- "history_fetched_at": "2026-09-08T08:46:40Z",
  "revisions": [
   {
    "revision_id": "201400099-abf2947b",
    "content_sha256": "abf2947bfc7b6445f8f9714067bbf71d2f166707a1177b0d79970cf56174d32a",
    "ee_text": "1. 다음의 경우의 비타민 B1, B2, B6, C, E의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ 비타민B1(푸르설티아민) ○ 다음 증상의 완화: 신경통, 근육통, 관절통(요통, 어깨결림 등) ○ 각기 ○ 눈의피로",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400099/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:40Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400099-bc0281c6",
+   "content_sha256": "bc0281c616947f7ebc2ab09c8d58f3f0a81823f947abc0d824d320fb02dfcb7a",
+   "text": "성인 1회 1정, 1일 1회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400099/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301263",
- "history_fetched_at": "2026-08-28T13:24:02Z",
  "revisions": [
   {
    "revision_id": "200301263-ee88c6fd",
    "content_sha256": "ee88c6fd640e604471f5c759b13ab15a7710e3fbc0a97874b3c60e1a7d9c7ea2",
    "ee_text": "1. 콜레스테롤 담석증 2. 원발 쓸개관 간경화증(Primary Biliary Cirrhosis: PBC)의 간기능 개선 3. 만성 C형 간염 환자의 간기능 개선",
-   "ee_doc_id": "28",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301263/EE",
    "first_observed_at": "2026-08-28T13:24:02Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2023-01-09",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301263-34338b90",
+   "content_sha256": "34338b909bbb2180e1741d81b4b44faa68bf257779416cfcb6a50bdcde06e6cd",
+   "text": "1. 콜레스테롤 담석증: 성인 우르소데옥시콜산으로서 1회 200-250밀리그램 1일 3회 경구투여한다. 2. 원발 쓸개관 간경화증: 성인 우르소데옥시콜산으로서 1회 200-300밀리그램 1일 3회 식사와 함께 경구투여한다. 3. 만성C형 간염: 성인 우르소데옥시콜산으로서 1회 200밀리그램 1일 3회 경구투여한다. 필요시 1회 300밀리그램 1일 3회로 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301263/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

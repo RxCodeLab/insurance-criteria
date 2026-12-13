@@ -12,7 +12,6 @@
  "edi_code": "655600630",
  "atc_code": "M03BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199400373",
- "history_fetched_at": "2026-09-08T08:29:04Z",
  "revisions": [
   {
    "revision_id": "199400373-43291b3c",
@@ -21,8 +20,26 @@
    "ee_doc_id": "18",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:04Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400373/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199400373-d1d44afd",
+   "content_sha256": "d1d44afd3236944b4f407a9817b09359ba98abb72f0c7025647df8ae1f7883eb",
+   "text": "성인 : 아플로쿠알론으로서 1회 20㎎ 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400373/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:36:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "43291b3ca15c7a2cef08e16bdcf0e0cee5691842ba1fff37c72d59f834f5ac5a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400373/EE"
  ]
 }

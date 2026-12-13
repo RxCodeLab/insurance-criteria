@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200503638",
- "history_fetched_at": "2026-08-28T13:24:09Z",
  "revisions": [
   {
    "revision_id": "200503638-591defb9",
    "content_sha256": "591defb941410bafcfb5cedc342c700a319434698b4e8566bf37cb5520f72957",
    "ee_text": "수술, 절단, 화상, 사고 후의 비대성ㆍ켈로이드성, 운동제한성 또는 미용적 피부손상시의 상처 및 흉터, 외상성 경축, 상흔성 협착",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503638/EE",
    "first_observed_at": "2026-08-28T13:24:09Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:24Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200503638-2e128338",
+   "content_sha256": "2e128338ac9029ea18e2040a7ffbfe719887d46823429bb75f97c7ed1282aac0",
+   "text": "상처 부위에 충분히 침투할 때까지 1일 수회 가볍게 맛사지한다. 상처가 심하거나 오래된 흉터일 경우 드레싱으로 고정하여 하루 저녁을 지낸다. 갓 생긴 상처의 경우, 극도의 추위, 자외선, 강한 맛사지 등 신체적 자극을 피한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200503638/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

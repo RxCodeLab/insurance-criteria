@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BH01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201110540",
- "history_fetched_at": "2026-09-08T08:45:04Z",
  "revisions": [
   {
    "revision_id": "201110540-16c3d395",
    "content_sha256": "16c3d3955ac1acdbc74dfd0b5007ea154dfdc735e5a4d2b2d5e95819065478bf",
    "ee_text": "생후 6주 이상의 영아에서 로타바이러스(G1P[8], G2P[4], G3P[8], G4P[8], G9P[8])에 의한 위장관염의 예방",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110540/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:04Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201110540-9ee3db27",
+   "content_sha256": "9ee3db27237df485ee5373e13bc13ac6a3f31a4f6463928eae7ee44f995edc80",
+   "text": "생후 6주 이후에 1차 경구 투여하며 최소 4주 간격을 두고 2차 경구 투여한다. 생후 16주 이전에 2차 경구 투여를 완료하되, 동 기간 내에 투여를 하지 못한 경우에는 최대 생후 24주 내에 2차 투여를 완료하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110540/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

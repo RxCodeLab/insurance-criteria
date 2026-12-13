@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:17Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201205838-d998d983",
+   "content_sha256": "d998d983e413f58ca1a924860a79b3cd461321fb6e01954179e5e82359fecd47",
+   "text": "(주간용) 15세 이상 및 성인 : 1일 2회, 1회 2캡슐 식후 30분에 복용 (야간용) 주간용을 복용한지 6시간 경과 후 다음 용량을 복용하십시오. 15세 이상 및 성인 : 1일 1회, 1회 2캡슐 식후 30분에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201205838/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
  ]
 }

@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T10:37:57Z",
    "last_observed_at": "2026-08-27T10:37:57Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402467-5e4c5a51",
+   "content_sha256": "5e4c5a513eb68be65f4208bcc3b5149e7b2b3ade5d489984b2140c4a330cf393",
+   "text": "만 8세 이상: 1회 1포, 1일 2회 복용 만 12개월 이상 ~ 만 8세 미만: 1회 1포, 1일 1회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402467/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
  ]
 }

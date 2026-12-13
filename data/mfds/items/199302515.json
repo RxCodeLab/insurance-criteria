@@ -12,7 +12,6 @@
  "edi_code": "654200080",
  "atc_code": "M01AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302515",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199302515-5def1834",
@@ -20,9 +19,27 @@
    "ee_text": "1. 주효능 효과 류마티양 관절염, 연소성 류마티양 관절염, 골관절염(퇴행성 관절질환), 감기로 인한 발열 및 동통, 요통, 월경곤란증, 수술후 동통 2. 다음 질환에도 사용할 수 있다. 강직성 척추염, 두통, 치통, 근육통, 신경통, 급성통풍, 건선성 관절염, 연조직손상(염좌, 좌상), 비관절 류마티스질환(건염, 건초염, 활액낭염)",
    "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302515/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302515-960a27e2",
+   "content_sha256": "960a27e29de0abbb07eae29da4543644706a478e2abc005a93c92623cfbec22d",
+   "text": "1.류마티양 관절염, 골관절염, 강직성 척추염, 연조직손상, 비관절 류마티스질환, 급성통풍, 건선성 관절염 : 성인 이부프로펜으로서 1회 200-600mg 1일 3-4회 경구투여한다. 1일 최고 3200mg까지 투여할 수 있다. 2.·연소성 류마티양 관절염 : 1일 체중 kg당 30-40mg을 3-4회 분할 경구투여한다. 3.·경증 및 중등도의 동통, 감기 : 성인 1회 200-400mg 1일 3-4회 경구투여한다. ·연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302515/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:29:41Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5def1834d053cbf51b63fe483a532f95e6ca4a72fa8b2315e0f39125c3832f94",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302515/EE"
  ]
 }

@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:37:15Z",
    "last_observed_at": "2026-09-08T08:37:15Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200302791-53b7879b",
+   "content_sha256": "53b7879b26b2c7a7a61b34993eddcb64ad74ef20ff215d53d66a16f21376fa50",
+   "text": "약면의 박리지를 떼어낸 후 환부에 1일 2회 부착한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200302791/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
  ]
 }

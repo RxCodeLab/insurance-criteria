@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "G04CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197800262",
- "history_fetched_at": "2026-12-06T14:49:48Z",
  "revisions": [
   {
    "revision_id": "197800262-1872283e",
    "content_sha256": "1872283edb7074d242a69bee171f19fd3d2ede0a9d3947e74545a77039c66c4b",
    "ee_text": "ㆍ만성 전립선염 ㆍ초기 전립선 비대증에 수반하는 다음의 증상 : 배뇨곤란, 빈뇨, 잔뇨 및 잔뇨감, 배뇨통, 요선세소, 회음부불쾌감.",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800262/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:30Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "1872283edb7074d242a69bee171f19fd3d2ede0a9d3947e74545a77039c66c4b",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "197800262-42f43f44",
+   "content_sha256": "42f43f44f423e06d91d8145c2c6d957d27249898a53e1361633aa3439a292ff9",
+   "text": "성인 : 1일 2-3회 1회 2정(캅셀)씩 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197800262/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

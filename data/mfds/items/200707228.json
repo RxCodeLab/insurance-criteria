@@ -7,22 +7,31 @@
  "permit_date": "20070622",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M212872]약독 G1 재배열 로타생바이러스(바이러스주: 사람WI79-소WC3 재배열, 세포주: Vero)\r\n|[M212873]약독 G2 재배열 로타생바이러스(바이러스주: 사람SC2-소WC3 재배열, 세포주: Vero)\r\n|[M212874]약독 G3 재배열 로타생바이러스(바이러스주: 사람WI78-소WC3 재배열, 세포주: Vero)\r\n|[M212875]약독 G4 재배열 로타생바이러스(바이러스주: 사람BrB-소WC3 재배열, 세포주: Vero)\r\n|[M212876]약독 P1A[8] 재배열 로타생바이러스(바이러스주: 사람WI79-소WC3 재배열, 세포주: Vero)",
+ "main_item_ingr": "[M212876]약독 P1A[8] 재배열 로타생바이러스(바이러스주: 사람WI79-소WC3 재배열, 세포주: Vero)\r\n|[M212875]약독 G4 재배열 로타생바이러스(바이러스주: 사람BrB-소WC3 재배열, 세포주: Vero)\r\n|[M212874]약독 G3 재배열 로타생바이러스(바이러스주: 사람WI78-소WC3 재배열, 세포주: Vero)\r\n|[M212873]약독 G2 재배열 로타생바이러스(바이러스주: 사람SC2-소WC3 재배열, 세포주: Vero)\r\n|[M212872]약독 G1 재배열 로타생바이러스(바이러스주: 사람WI79-소WC3 재배열, 세포주: Vero)",
  "main_item_ingr_eng": "Live Attenuated G1 Reassortant Rotavirus (Strain: Human WI79-Bovine WC3, Cell Strain: Vero)/Live Attenuated G2 Reassortant Rotavirus (Strain: Human SC2-Bovine WC3, Cell Strain: Vero)/Live Attenuated G3 Reassortant Rotavirus (Strain: Human WI78-Bovine WC3, Cell Strain: Vero)/Live Attenuated G4 Reassortant Rotavirus (Strain: Human BrB-Bovine WC3, Cell Strain: Vero)/Live Attenuated P1A[8] Reassortant Rotavirus (Strain: Human WI79-Bovine WC3, Cell Strain: Vero)",
  "edi_code": "",
  "atc_code": "J07BH01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200707228",
- "history_fetched_at": "2026-09-08T08:41:37Z",
  "revisions": [
   {
    "revision_id": "200707228-38f27fa9",
    "content_sha256": "38f27fa9daa49c0716c442b6e7853b19751c34fd7ea8de58e013fb0bcf567733",
    "ee_text": "영아에서 G1, G2, G3, G4, G9P1A[8] 혈청형 로타바이러스에 의한 위장관염 예방",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200707228/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:37Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200707228-54a3d519",
+   "content_sha256": "54a3d519bf14842069870af9ed065c7c2b4a4614bc80db78910bd02e32b253cc",
+   "text": "경구투여용으로만 사용하고 주사용으로 사용하지 말 것. 이 백신은 매 회차에 1튜브(2ml) 전량을 경구투여하고, 3차에 걸쳐 투여한다. 1차 투여는 생후 6～12주에 하고, 이 후 각 투여간 4주 내지 10주의 간격을 두고 추가 투여한다. 3차 투여는 생후 32주를 넘어서는 안 된다. 이 백신 투여 전후에 영아의 음식 또는 음료(모유포함) 섭취에 있어 특별한 제한은 없다. 백신투여방법 이 백신은 바로 경구투여 할 수 있도록 비틀어서 여는 뚜껑의 플라스틱 튜브(라텍스 성분이 없는)에 개별포장 되어 있다. 백신이 담긴 튜브는 파우치 포장에 싸여있다. 백신은 아래방법을 참조하여 투여한다. 1. 파우치포장을 찢어 백신이 들어있는 튜브를 꺼낸다. 2. 튜브의 뚜껑을 위로가게 하고 뚜껑을 가볍게 쳐서 액체가 아래로 모이게 한다. 3. 다음 두 단계로 백신튜브의 뚜껑을 연다. 1) 뚜껑을 더 이상 돌아가지 않을 때까지 시계방향으로 돌려 튜브안쪽에 구멍을 뚫는다. 2) 뚜껑을 반시계방향으로 돌리면서 연다. 4. 영아의 구강내에 안쪽볼을 향해 백신용액을 부드럽게 짜서 전량을 투여한다 (잔량이 튜브끝부분에 남아있을 수 있다). 사용한 빈 튜브나 뚜껑은 폐기물관리법 및 동법 시행령에 따라 감염성폐기물로 별도 분리해서 폐기한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200707228/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

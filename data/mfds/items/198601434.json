@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R03DA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601434",
- "history_fetched_at": "2026-12-07T18:54:17Z",
  "revisions": [
   {
    "revision_id": "198601434-58a5834a",
    "content_sha256": "58a5834a775b31b723b7c12d3ba99f67bea8dd9b1007ca95b1b826f5c794e8bc",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601434/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:18Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "58a5834a775b31b723b7c12d3ba99f67bea8dd9b1007ca95b1b826f5c794e8bc",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "198601434-acb7f3f1",
+   "content_sha256": "acb7f3f162faf060d993bc6af183a030bbfdeb690f7851d3745131bb25a2cc77",
+   "text": "성인 : 염산디에칠아미노에칠테오필린으로서 1회 100-200mg 1일 3-4회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601434/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20190307",
  "cancel_date": "20240307",
  "status": "유효기간만료",
- "main_item_ingr": "[M040813]후박|[M040548]창출|[M040006]감초|[M050036]육계|[M040550]천궁|[M040070]당귀|[M040790]황기|[M040523]작약|[M040538]진피|[M050048]곽향|[M040202]반하|[M051364]숙지황",
+ "main_item_ingr": "[M040813]후박|[M040548]창출|[M040006]감초|[M050036]육계|[M040550]천궁|[M040070]당귀|[M040790]황기|[M051364]숙지황|[M040202]반하|[M050048]곽향|[M040538]진피|[M040523]작약",
  "main_item_ingr_eng": "Agastachis Herba/Angelica Gigas Root/Astragalus Root/Atractylodes Rhizome/Cinnamon Bark/Citrus Unshiu Peel/Cnidium Rhizome/Licorice/Magnolia Bark/Peony Root/Pinellia Tuber/Prepared Rehmannia Root",
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901401",
- "history_fetched_at": "2026-09-08T08:54:27Z",
  "revisions": [
   {
    "revision_id": "201901401-52ee33d5",
    "content_sha256": "52ee33d531e554850b5efa6cd967478e9fcd8efd32b7b391ef13c357227ba7aa",
    "ee_text": "체력저하로 인한 감기, 몸살, 발열, 두통",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901401/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:27Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-03-07"
+   "last_observed_at": "2026-12-13T05:26:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201901401-f8663ff1",
+   "content_sha256": "f8663ff11370d30faf1f94a7c43002985d1d078ce1725cac2ce6fa2c8c602fa2",
+   "text": "보통 성인 1회 1병(1팩)(1포)(1회용량)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901401/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:32Z",
+   "last_observed_at": "2026-12-13T05:26:32Z"
   }
  ]
 }

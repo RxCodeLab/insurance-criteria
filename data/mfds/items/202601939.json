@@ -7,22 +7,31 @@
  "permit_date": "20260703",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223220]클로르헥시딘글루콘산염 액|[M089677]에탄올|[M223220]클로르헥시딘글루콘산염 액|[M089677]에탄올",
+ "main_item_ingr": "[M089677]에탄올|[M223220]클로르헥시딘글루콘산염 액|[M089677]에탄올|[M223220]클로르헥시딘글루콘산염 액",
  "main_item_ingr_eng": "Chlorhexidine Gluconate Solution/Ethanol",
  "edi_code": "",
  "atc_code": "D08AC52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601939",
- "history_fetched_at": "2026-09-08T09:05:28Z",
  "revisions": [
   {
    "revision_id": "202601939-c3e2b660",
    "content_sha256": "c3e2b66079391b934a17edcacc3849014737facad9058bddc37be95277fd32cb",
    "ee_text": "수술시 수술자 및 보건위생종사자의 손소독",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601939/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:28Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-07-03"
+   "last_observed_at": "2026-12-13T05:27:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601939-0074982f",
+   "content_sha256": "0074982fab3063766f70ed36c159f52c1827f126250c7e950a6b79f15d5fa735",
+   "text": "1. 수술시 수술자 손소독 -깨끗하고 건조한 손과 손톱에 적용한다. 매일 사용전 손톱스틱으로 손톱아래를 깨끗히 한다. - 펌프질을 하여 한 손의 손바닥에 2mL의 약을 받는다. - 다른 한 손의 손가락으로 이 약을 손톱아래에 바른다. - 남은 약으로 손과 팔꿈치까지 골고루 바른다. - 다시 2mL를 취해 다른 한 손에 위와 동일한 조작을 한다. - 한번 더 2mL를 취해 양손과 손목까지 이 약을 적용한다. - 장갑을 착용하기 전까지 말린다. 2. 보건위생종사자의 손소독 - 깨끗하고 건조한 손과 손톱에 적용한다. - 펌프질을 하여 한 손의 손바닥에 2mL의 약을 받는다. - 손가락 사이 공간과 손톱아래에 특별히 신경을 쓰면서 손목까지 양손에 골고루 바른다. - 닦아내지 않고 말린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601939/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:47Z",
+   "last_observed_at": "2026-12-13T05:27:47Z"
   }
  ]
 }

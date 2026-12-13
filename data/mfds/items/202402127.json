@@ -7,22 +7,31 @@
  "permit_date": "20240902",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223162]옥시메타졸린염산염|[M223211]클로르페니라민말레산염",
+ "main_item_ingr": "[M223211]클로르페니라민말레산염|[M223162]옥시메타졸린염산염",
  "main_item_ingr_eng": "Chlorpheniramine Maleate/Oxymetazoline Hydrochloride",
  "edi_code": "",
  "atc_code": "R01AB07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402127",
- "history_fetched_at": "2026-08-28T13:25:36Z",
  "revisions": [
   {
    "revision_id": "202402127-704317dc",
    "content_sha256": "704317dc7665897ffdd03b9e5b502903adfb4e620520a9ebc232aa385ca89f62",
    "ee_text": "코감기(급성비염), 알레르기성 비염 또는 부비동염에 의한 다음 증상의 완화 : 코막힘, 콧물, 재채기, 머리무거움",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402127/EE",
    "first_observed_at": "2026-08-28T13:25:36Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-09-02",
+   "last_observed_at": "2026-12-13T05:27:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402127-eacea5ff",
+   "content_sha256": "eacea5ff1c20c6b20ae5da3e18ec297e21e55d97172e22679cc1b75b9f203a34",
+   "text": "만 7세 이상 및 성인에게 1일 2회, 1회 1번씩 양쪽 비강(코안)에 분무한다. 매회 10 ∼ 12시간의 간격을 두고 적용하고 24시간 동안 2회를 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402127/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

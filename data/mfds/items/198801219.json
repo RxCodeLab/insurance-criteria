@@ -13,6 +13,11 @@
  "atc_code": "M04AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198801219",
  "history_fetched_at": "2026-12-08T02:23:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bca6c79d88f48bfbfffdbccfc049c34eeb2616b14d8a6711c8a35557622f1484",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801219/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198801219-bca6c79d",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "bca6c79d88f48bfbfffdbccfc049c34eeb2616b14d8a6711c8a35557622f1484",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801219/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "198801219-c1260721",
+   "content_sha256": "c1260721e8f991fd9069ca0ad64560f8d778e305e0236b2246e626516ad73f65",
+   "text": "1. 통풍 발작 치료 성인에서 통풍 발작의 첫 징후가 나타나면 콜키신으로서 1.2mg을 복용하고, 1시간 후에 0.6mg을 복용하도록 한다. 고용량을 투여한 경우에 보다 나은 유효성을 보이지 못하였으며, 최대 권장량은 1시간에 걸쳐 1.8mg이다. 통풍 발작 예방을 위해 복용하는 중에 통풍 발작의 첫 징후가 나타나면 1.2mg를 초과하지 않는 용량을 복용하고 1시간 후 0.6mg을 추가 복용할 수 있다. 12시간 이후에 다시 예방 용량을 복용하도록 한다. 2. 통풍 발작 예방 성인 1회 0.6mg을 1일 1~2회 복용한다. 최대 권장량은 1일 1.2mg이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801219/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

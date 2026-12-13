@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N06BX12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401872",
- "history_fetched_at": "2026-09-08T08:37:56Z",
  "revisions": [
   {
    "revision_id": "200401872-85c2affc",
    "content_sha256": "85c2affc540c2bb8723f30bf6fe55fa97db00cfe1b7a9fdd9f85acdf45b1a8d0",
    "ee_text": "일차적 퇴행성 질환 또는 뇌혈관 질환에 의한 이차적 퇴행성 질환",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401872/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:56Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401872-68dd444b",
+   "content_sha256": "68dd444ba958703a50539fb740085d175f4f79db85a2fed6fce13462d0ad9d00",
+   "text": "아세틸-L-카르니틴으로서 1회 500 mg을 1일 2 ～ 3회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401872/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

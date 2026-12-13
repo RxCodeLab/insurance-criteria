@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:22Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605048-3b0cee4f",
+   "content_sha256": "3b0cee4f305b378b6add85b31908fe0fc1b15ceba7468bb7e3f0ea9d0b4b1598",
+   "text": "빌베리건조엑스로서 1회 170mg을 1일 2～3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605048/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
+  }
  ]
 }

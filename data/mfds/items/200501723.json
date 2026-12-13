@@ -7,22 +7,31 @@
  "permit_date": "20050107",
  "cancel_date": "20260701",
  "status": "유효기간만료",
- "main_item_ingr": "[M040717]프레드니솔론|[M202893]네오마이신황산염",
+ "main_item_ingr": "[M202893]네오마이신황산염|[M040717]프레드니솔론",
  "main_item_ingr_eng": "Neomycin Sulfate/Prednisolone",
  "edi_code": "",
  "atc_code": "D07CA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501723",
- "history_fetched_at": "2026-09-08T08:39:12Z",
  "revisions": [
   {
    "revision_id": "200501723-3b818bdc",
    "content_sha256": "3b818bdc7e00216debf2b8c15e4e000bb6afbd90a2dc03906ae93f45f7578788",
    "ee_text": "염증성 피부질환, 지루성 피부염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501723/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:12Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501723-c993029e",
+   "content_sha256": "c993029e06be7b2c6f8bf48c1e65a1cb8c02d9e80ad3d74e84e251b31f8b0767",
+   "text": "질환부위에 1일 2~3회 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501723/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

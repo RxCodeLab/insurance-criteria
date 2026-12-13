@@ -12,17 +12,26 @@
  "edi_code": "073100180",
  "atc_code": "R06AX27",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008952",
- "history_fetched_at": "2026-09-08T08:34:37Z",
  "revisions": [
   {
    "revision_id": "200008952-40add6b9",
    "content_sha256": "40add6b93c1a3951fe37c9a48e84e4ec004c82394a4dc52fc36ff65dd0a8eb6f",
    "ee_text": "다음 질환의 증상 완화 1. 알레르기성 비염 2. 만성 특발성 두드러기",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008952/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:37Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008952-cbd48c6b",
+   "content_sha256": "cbd48c6bc4d484295d6b18a5e21c51ee7b5c5fc673b94ee2f64b2ec1f837c7ac",
+   "text": "성인 및 12세 이상의 소아: 식사에 관계없이 1회 1정(데스로라타딘으로서 5 mg), 1일 1회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008952/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

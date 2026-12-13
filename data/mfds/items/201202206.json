@@ -12,17 +12,15 @@
  "edi_code": "621400111,621400112,621400113,621400117",
  "atc_code": "V08AB10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201202206",
- "history_fetched_at": "2026-09-08T08:45:14Z",
  "revisions": [
   {
    "revision_id": "201202206-46d6d8c5",
    "content_sha256": "46d6d8c5b45c7b3611dde88156490aa573c534e650ce935cb3de65bdd7aadc1c",
    "ee_text": "(주사제) * 400 mgI/mL 1. 혈관조영 : 사지동맥, 복부혈관, 흉부혈관, 심장혈관(관상동맥 등) 2. 정맥요로조영(IVP) 3. CT 조영증강 : 체부",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202206/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:14Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2018-08-02"
+   "last_observed_at": "2026-12-13T05:25:43Z"
   },
   {
    "revision_id": "201202206-c5c9e8fd",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:45:14Z",
    "last_observed_at": "2026-09-08T08:45:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201202206-09dccb26",
+   "content_sha256": "09dccb2679ea6ff7f1640a0fc339470a9da0fc77b1888eef05231e13a649c5b9",
+   "text": "(주사제) * 400 mgI/mL 환자의 상태 및 조영부위 등을 고려하며 다음 권장량 범위 이내에서 1회 주입량 및 총 주입량을 결정하고, 이를 정맥주사하거나 카테터 삽입 또는 천자에 의해 주입한다. 1. 혈관조영 1) 일반 혈관조영 사지동맥 : 골반, 하지혈관조영 시 1회 10 ～ 80 mL, 총 주입량 250 mL 이하 복부혈관 : 1회 5 ～ 60 mL, 총 주입량 250 mL 이하 흉부혈관 : 폐동맥 1회 5 ～ 50 mL, 총 주입량 170 mL 이하 심장혈관 : 심강내 조영시 1회 30 ～ 80 mL, 총 주입량 250 mL 이하 관상동맥 선택적 조영시 : 1회 4 ～ 10 mL, 총 주입량 250 mL 이하 2) 정맥 디지털감산혈관조영(IVDSA) : 1회 10 ～ 50 mL, 총 주입량 100 ～ 250 mL 2. 정맥요로조영 : 50 mL 3. CT 조영증강 : 체부 촬영 시 40 ～ 150 mL, 총 주입량 250 mL 이하",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202206/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

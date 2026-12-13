@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:31Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202200434-e40f1b0e",
+   "content_sha256": "e40f1b0e82610ff0de8f13fed334380245629098645b497a3575ef8314c2e79a",
+   "text": "은행엽건조엑스로서 1회 240 mg, 1일 1회 1정 복용한다. 식사와 관계없이 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200434/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:17Z",
+   "last_observed_at": "2026-12-13T05:27:17Z"
+  }
  ]
 }

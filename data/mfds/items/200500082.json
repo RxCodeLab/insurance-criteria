@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L02AE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500082",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200500082-cd17634d",
    "content_sha256": "cd17634d71820949bb4fb504d4529b07ee7e3fcaeb09eff8d92f2bf8d8c715a1",
    "ee_text": "1. 자궁내막증 2. 과다월경, 하복통, 요통 및 빈혈등을 수반한 자궁근종에서 근종핵의 축소 및 증상의 개선 3. 중추성 사춘기 조발성",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500082/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500082-b3a83706",
+   "content_sha256": "b3a83706206d0ddcc05a299b6c42bf5eb1dfabf581d5a8e2ba54042e3c74e9fa",
+   "text": "1. 자궁내막증의 경우 통상, 성인에는 4주에 1회 초산류프로렐린으로서 3.75mg을 피하에 투여한다. 단, 체중이 50kg이하의 환자에는 1.88mg을 투여한다. 또, 초회 투여는 월경주기 1～5일째에 행한다. 2. 자궁근종의 경우 통상, 성인에는 4주에 1회 초산류프로렐린으로서 1.88mg을 피하에 투여한다. 단, 체중이 무거운 환자, 자궁종대가 고도인 환자에는 3.75mg을 투여한다. 또, 초회 투여는 월경주기 1～5일째에 행한다. 3. 전립선암, 폐경전 유방암의 경우 통상, 성인에는 4주에 1회 초산류프로렐린으로서 3.75mg을 피하에 투여한다. 4. 중추성사춘기조발증의 경우 통상, 4주에 1회 초산류프로렐린으로서 30㎍/kg을 피하에 투여한다. 또, 증상에 따라 90㎍/kg까지 증량할 수 있다. 투여에 즈음하여 1바이알 당 첨부의 현탁용액 2mL를 거품이 일어나지 않도록 주의하면서 충분히 현탁해서 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500082/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

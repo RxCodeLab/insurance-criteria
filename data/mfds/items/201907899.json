@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907899",
- "history_fetched_at": "2026-09-08T08:57:01Z",
  "revisions": [
   {
    "revision_id": "201907899-9d9ef3dc",
    "content_sha256": "9d9ef3dc1595c561d61214a1454db6c8151fdf92420c426f7edf2150d75095b4",
    "ee_text": "성인남성(만 18 ~ 41세)의 남성형 탈모증(안드로겐 탈모증)의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907899/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:01Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-11-13"
+   "last_observed_at": "2026-12-13T05:26:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907899-cf6c9907",
+   "content_sha256": "cf6c99077b1791ad31c06bb128ea8064e0510b5816a72174a5e49e2d9ba97a24",
+   "text": "일반적으로 피나스테리드로서 1일 1회 1mg을 경구투여하며,식사와 관계없이 투여 할 수있다. 용량을 증량하면 유효성이 증대된다는 근거가 없다. 일반적으로 3개월이상 복용해야 치료효과를 볼수있으며,치료효과 유지를 위해 지속적으로 복용할것을 권 장한다.치료기간과 유효성을 지속적으로 평가해야 한다.복용을 중단하면 12개월내에 치료효과는 사라지 게된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907899/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:47Z",
+   "last_observed_at": "2026-12-13T05:26:47Z"
   }
  ]
 }

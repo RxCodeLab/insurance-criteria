@@ -12,17 +12,26 @@
  "edi_code": "645902600",
  "atc_code": "G01AF02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600201",
- "history_fetched_at": "2026-09-08T08:30:01Z",
  "revisions": [
   {
    "revision_id": "199600201-a878942e",
    "content_sha256": "a878942e292a407b694904ebf0e6095b95ec0302ad5b99f25c51ca32ffcd285d",
    "ee_text": "칸디다성 질염",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600201/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:01Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199600201-5a59b6db",
+   "content_sha256": "5a59b6dbf9441f99f664ffc67ce2cd83f7c7f1ecc9cb1b4af7cb6886219dc107",
+   "text": "성인 : 보통 1일 1회 클로트리마졸로서 100 mg을 연속 6일간 취침시에 질내 깊숙이 삽입한다. 단기요법으로 보통 성인 1일 1회 클로트리마졸로서 200 mg을 연속 3일간 취침시 질내 깊숙이 삽입한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600201/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

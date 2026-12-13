@@ -7,22 +7,31 @@
  "permit_date": "20100810",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M250574]파상풍톡소이드(Harvard 43415 균주)|[M250573]디프테리아톡소이드(디프테리아 Park-Williams 8/W균주)|[M250572]불활화백일해균(백일해균 262, 345, 358 균주)|[M252358]헤모필루스인플루엔자비형균협막다당류.파상풍톡소이드접합체(헤모필루스인플루엔자비형균주 ATCC31441, 파상풍균주 Harvard43415)|[M250353]정제B형간염표면항원단백(벡터: pYLBC ADHII/GAP ub sAg, 숙주: Saccharomyces cerevisiae AB110)|[M250574]파상풍톡소이드(Harvard 43415 균주)|[M250573]디프테리아톡소이드(디프테리아 Park-Williams 8/W균주)|[M250572]불활화백일해균(백일해균 262, 345, 358 균주)|[M252358]헤모필루스인플루엔자비형균협막다당류.파상풍톡소이드접합체(헤모필루스인플루엔자비형균주 ATCC31441, 파상풍균주 Harvard43415)|[M250353]정제B형간염표면항원단백(벡터: pYLBC ADHII/GAP ub sAg, 숙주: Saccharomyces cerevisiae AB110)",
+ "main_item_ingr": "[M252358]헤모필루스인플루엔자비형균협막다당류.파상풍톡소이드접합체(헤모필루스인플루엔자비형균주 ATCC31441, 파상풍균주 Harvard43415)|[M250572]불활화백일해균(백일해균 262, 345, 358 균주)|[M250573]디프테리아톡소이드(디프테리아 Park-Williams 8/W균주)|[M250574]파상풍톡소이드(Harvard 43415 균주)|[M250353]정제B형간염표면항원단백(벡터: pYLBC ADHII/GAP ub sAg, 숙주: Saccharomyces cerevisiae AB110)|[M250574]파상풍톡소이드(Harvard 43415 균주)|[M250573]디프테리아톡소이드(디프테리아 Park-Williams 8/W균주)|[M250572]불활화백일해균(백일해균 262, 345, 358 균주)|[M252358]헤모필루스인플루엔자비형균협막다당류.파상풍톡소이드접합체(헤모필루스인플루엔자비형균주 ATCC31441, 파상풍균주 Harvard43415)|[M250353]정제B형간염표면항원단백(벡터: pYLBC ADHII/GAP ub sAg, 숙주: Saccharomyces cerevisiae AB110)",
  "main_item_ingr_eng": "Diphtheria Toxoid (Strain: Park-Williams No.8)/Haemophilus Influenzae Type B Capsular Polysaccharide·Tetanus Toxoid Conjugate (Strain: Haemophilus Influenzae Type B, ATCC 31441, Strain: Clostridium Tetani, Harvard 43415)/Inactivated B. Pertussis (Strain: 262, 345, 358)/Purified Hepatitis B Surface Antigen Protein (Host: Saccharomyces Cerevisiae AB110, Vector: pYLBC ADHII/GAP ub sAg)/Tetanus Toxoid (Strain: Harvard 43415)",
  "edi_code": "",
  "atc_code": "J07CA11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004928",
- "history_fetched_at": "2026-09-08T08:44:11Z",
  "revisions": [
   {
    "revision_id": "201004928-26913390",
    "content_sha256": "26913390fb23547410f9558bd7d460d5dbd704ff4842716b0e1a2d81c290e752",
    "ee_text": "디프테리아, 파상풍, 백일해, B형 간염 및 B형 헤모필루스인플루엔자의 동시 예방",
-   "ee_doc_id": "26",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004928/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:11Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004928-70914bed",
+   "content_sha256": "70914bedbacffe9ed9e6887800a7399c6901a55f25bba9e5f145299aab04fe0d",
+   "text": "현탁액 바이알(바이알1)을 동봉된 동결건조 분말 바이알(바이알2)에 넣어 녹인 후 1회 0.5mL 씩 생후 6, 10, 14주에 3회 근육주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004928/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

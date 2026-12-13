@@ -12,17 +12,26 @@
  "edi_code": "650300230",
  "atc_code": "C03BA11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199501023",
- "history_fetched_at": "2026-08-28T13:23:46Z",
  "revisions": [
   {
    "revision_id": "199501023-0877033c",
    "content_sha256": "0877033cfdff1da33c1cae08930683f60ceb30f6a6fba80972ceb5280b353926",
    "ee_text": "1. 본태성고혈압 2. 울혈성심부전에 의한 부종",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501023/EE",
    "first_observed_at": "2026-08-28T13:23:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199501023-f9e8927a",
+   "content_sha256": "f9e8927ac4265e4c995966001770a44fbdf2043faa9418181a0a5647b50c63f2",
+   "text": "1. 본태성고혈압 성인 : 인다파미드로서 1일 1회 2-2.5㎎을 아침 식후에 경구투여한다. 2. 울혈성심부전에 의한 부종 성인 : 이 약으로서 1일 1회 2.5㎎을 아침 식후에 투여한다. 심한 부종인 경우에는 1주일 후 5㎎까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501023/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

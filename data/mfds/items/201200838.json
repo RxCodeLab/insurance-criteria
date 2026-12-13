@@ -7,22 +7,31 @@
  "permit_date": "20120210",
  "cancel_date": "20260701",
  "status": "유효기간만료",
- "main_item_ingr": "[M279284]L-멘톨|[M203279]살리실산메틸",
+ "main_item_ingr": "[M203279]살리실산메틸|[M279284]L-멘톨",
  "main_item_ingr_eng": "L-Menthol/Methyl Salicylate",
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201200838",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201200838-2286068c",
    "content_sha256": "2286068c768a194b4799351fa6deebb1b8e8c8f427a885a6aff06880fa75ec28",
    "ee_text": "- 다음 증상의 진통ㆍ소염 : 삠, 타박상, 근육통, 관절통, 골절통, 요통, 어깨결림, 신경통, 류마티스통증 - 피부 가려움, 벌레 물린데 - 동창",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200838/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201200838-d6220ccf",
+   "content_sha256": "d6220ccf317753b54ed2335adb761038e888011e9f096bb0646a55e48aa013a4",
+   "text": "1일 1～4회 환부에 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200838/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

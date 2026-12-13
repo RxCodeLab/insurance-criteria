@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007081",
- "history_fetched_at": "2026-09-08T08:59:31Z",
  "revisions": [
   {
    "revision_id": "202007081-49f6c3a3",
    "content_sha256": "49f6c3a3ed65ccc05dda6cf5a8131280a07cbcd947c2169a249e86cede663aa4",
    "ee_text": "1. 주효능 효과 장내균총 이상(항생물질, 화학요법제 투여 등)에 의한 여러 증상의 개선 : 정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007081/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:31Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-10-15"
+   "last_observed_at": "2026-12-13T05:27:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007081-853909e5",
+   "content_sha256": "853909e54afc6cdd5dd796653f56bd08ee5c8c452af9b71b2830206e6440adaf",
+   "text": "ㆍ성인 : 엔테로코쿠스페슘스트레인세르넬레68균으로서 1회 30mg(생균수로서 7.5x107개) 1일 3회 경구투여한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007081/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

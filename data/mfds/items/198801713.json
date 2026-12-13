@@ -12,22 +12,26 @@
  "edi_code": "664100042",
  "atc_code": "R02AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198801713",
- "history_fetched_at": "2026-12-08T02:25:10Z",
  "revisions": [
   {
    "revision_id": "198801713-aa038990",
    "content_sha256": "aa038990f6f3c4f8fc5707ac44535ea6141e664bc4ac7cd74dde36ca20e8539a",
    "ee_text": "(액제 : 0.3%) 구강, 인후두, 식도, 위에 대한 검사, 처치 및 수술시의 표면마취 (겔) 비뇨기과 영역에서의 표면마취",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801713/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "aa038990f6f3c4f8fc5707ac44535ea6141e664bc4ac7cd74dde36ca20e8539a",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "198801713-f1bfbafc",
+   "content_sha256": "f1bfbafccceb4ca32cf681b8f9404f3271d7fb18401cfab0a2bfbf96f7fb026b",
+   "text": "(액제 : 0.3%) 성인 : 옥시부프로카인염산염으로서 보통 12-30㎎(이 약으로서 4-10㎖)을 인두강에 약 5분간 머금은 후 연하시킨다. 연령, 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다. (겔) 성인 : [기준최고용량 : 1회에 100㎎] 염산옥시부프로카인으로서 요도마취에는 보통 남자 20-30㎎(이 약으로서 10-15㎖), 여자 6-10㎎(이 약으로서 3-5㎖)을 사용한다. 연령, 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198801713/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

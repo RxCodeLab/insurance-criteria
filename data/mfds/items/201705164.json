@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "N02BE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201705164",
- "history_fetched_at": "2026-10-03T17:22:35Z",
  "revisions": [
   {
    "revision_id": "201705164-ff4ed445",
    "content_sha256": "ff4ed445e9de6a8d3ec9d470422990d7ebc8c2e757bfe848e7962cc830f672f8",
    "ee_text": "성인 및 체중 33kg(약 11세) 이상인 소아 : 통증이나 고열로 인하여 신속하게 정맥 투여할 필요가 있거나 다른 경로로 투여할 수 없는 경우 - 중등도의 통증(특히 수술 후)의 단기간 치료 - 발열의 단기간 치료 체중 10kg 이상 33kg 미만(만 2세 이상 11세 미만)인 소아 : 통증으로 인하여 신속하게 정맥 투여할 필요가 있거나 다른 경로로 투여할 수 없는 경우 - 중증도 통증(특히 수술 후)의 단기간 치료",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705164/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-10-03T17:22:35Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2026-10-01"
+   "last_observed_at": "2026-12-13T05:26:18Z"
   },
   {
    "revision_id": "201705164-d82fb7f5",
@@ -33,6 +31,17 @@
    "last_observed_at": "2026-09-26T17:30:23Z",
    "normalizer_version": 3,
    "official_revision_date": "2017-09-23"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201705164-cd9107b6",
+   "content_sha256": "cd9107b6f70597286a4f51dc0de361cac5472959cba4a75182cf61a57361a661",
+   "text": "정맥으로 투여하며, 성인 및 체중 10kg 이상 (만 2세 이상)인 소아에 한함 체중 50kg 이상인 성인 1일 4회, 1회 아세트아미노펜으로서 1000mg, 투여간격은 최소 4시간 정도로 한다. 1일 최대용량은 4그램을 초과하지 않는다. 체중 33kg(약 11세) 이상의 소아, 체중 50kg 미만인 성인 1회 투여시 아세트아미노펜으로서 약 15mg/kg(이 약 1.5ml/kg), 투여간격은 최소 4시간이어야 한다. 1일 최대용량은 60mg/kg 또는 4그램을 초과하지 않아야 한다. 체중 10kg 이상 33kg 미만(만 2세 이상 11세 미만)인 소아 1회 투여 시 아세트아미노펜으로서 약 15mg/kg(이 약 1.5mL/kg), 투여간격은 최소 4시간이어야 한다. 1일 최대용량은 60mg/kg 또는 2그램을 초과하지 않아야 한다. 몸무게를 아는 경우 몸무게에 따른 용량(1.5mL/kg)으로 투여하는 것이 더 적절하다. 중증 신장애 환자 중증의 신장애 환자(크레아티닌 청소율≤30mL/min)에 있어서 투여간격은 최소 6시간으로 하는 것이 바람직하다. 투여방법 이 약은 15분동안 정맥주입으로 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705164/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

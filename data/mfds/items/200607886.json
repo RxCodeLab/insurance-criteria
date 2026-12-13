@@ -7,22 +7,31 @@
  "permit_date": "20060622",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M088901]피레트린엑스|[M051882]피페로닐부톡시드",
+ "main_item_ingr": "[M051882]피페로닐부톡시드|[M088901]피레트린엑스",
  "main_item_ingr_eng": "Piperonyl Butoxide/Pyrethrin Extract",
  "edi_code": "",
  "atc_code": "P03AC51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200607886",
- "history_fetched_at": "2026-09-08T08:40:32Z",
  "revisions": [
   {
    "revision_id": "200607886-dc727687",
    "content_sha256": "dc72768748f5d7b7e90641ae351ca893f6c02792dffa9d875f0ba95745750011",
    "ee_text": "머릿니, 사면발이, 몸이의 감염증치료",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607886/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:32Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200607886-48748fc0",
+   "content_sha256": "48748fc0bfc41c688859eed9a236fa13949fd2c8141a02ef474d146838e4fc4c",
+   "text": "1) 반드시 사용상 주의사항과 사용설명서를 숙지하고 사용하시오. 2) 반드시 건조 모발에 사용하시오. 두피와 머리카락까지 충분히 젖도록 마사지 해주시오(사용량은 아래 표 참고) 3) 완전히 도포가 된 후 10분간 방치합니다. (반드시 10분이상은 사용하지 말 것) 4) 따뜻한 물을 이용하여 충분히 거품을 내어준 후 깨끗이 행구어 주시오. 5) 약물을 사용 후 모발에 남아있는 죽은 머리이나 석캐는 반드시 석캐제거용 빗(참빗)을 이용하여 제거 하여 줍니다. 6) 한번 사용 후 완치가 되지 않았을 경우 10일 후에 다시 사용하여 줍니다. 모발길이에 따른 사용량 모발의 길이 1회 사용량 (성인/어린이) 짧은 모발(어깨선보다 짧은 길이) 1일 적용량 :28g - 60g 10일 후 적용량 : :28g - 60g 총 사용량 : 56g-120g 중간 길이의 모발 (어깨선 정도의 길이) 1일 적용량 :60g - 85g 10일 후 적용량 : :60g - 85g 총 사용량 : 120g-170g 긴 모발 (어깨선보다 긴 길이) 1일 적용량 :85g - 110g 10일 후 적용량 : :85g - 110g 총 사용량 : 170g-220g",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200607886/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

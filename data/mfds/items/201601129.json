@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201601129",
- "history_fetched_at": "2026-09-08T08:50:18Z",
  "revisions": [
   {
    "revision_id": "201601129-7e636ad2",
    "content_sha256": "7e636ad2eb88ae64034b130b187974b7b4c821f5214da39ce5796b43507affc8",
    "ee_text": "피부이식으로 인한 상처의 치료 및 조직 수복",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601129/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:18Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:08Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201601129-7a4ce385",
+   "content_sha256": "7a4ce385575c382b0f7de8eddc0a8227b856f0a7fcff5a1d08e6a2be6d14d62a",
+   "text": "1일 1시린지를 근육 또는 피하주사로 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201601129/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:08Z",
+   "last_observed_at": "2026-12-13T05:26:08Z"
   }
  ]
 }

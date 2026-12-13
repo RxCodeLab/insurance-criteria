@@ -12,17 +12,26 @@
  "edi_code": "698400550",
  "atc_code": "C10AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004661",
- "history_fetched_at": "2026-08-28T13:25:20Z",
  "revisions": [
   {
    "revision_id": "202004661-55a1c799",
    "content_sha256": "55a1c7990e158c9932e77969376e2bb5ed15384a4265f89168ac4970efc6227c",
    "ee_text": "원발성고지혈증의 치료: 고콜레스테롤혈증(IIa형), 고콜레스테롤혈증과 고트리글리세라이드혈증의 복합형(IIb형), 고트리글리세라이드혈증 (IV형)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004661/EE",
    "first_observed_at": "2026-08-28T13:25:20Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-06-25",
+   "last_observed_at": "2026-12-13T05:26:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004661-1c25be51",
+   "content_sha256": "1c25be51c876e4d449803925d6ae356f95beff0be98da5df3a27a132d8b2824f",
+   "text": "성인: 페노피브릭 산으로서 1일 1회 110mg(1정)을 경구투여 하되, 반드시 식이요법을 병행한다. 이 약은 식사와 무관하게 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004661/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:59Z",
+   "last_observed_at": "2026-12-13T05:26:59Z"
   }
  ]
 }

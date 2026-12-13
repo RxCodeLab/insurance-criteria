@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201306969",
- "history_fetched_at": "2026-08-28T13:24:30Z",
  "revisions": [
   {
    "revision_id": "201306969-932f2409",
    "content_sha256": "932f2409a33f97686fb21e7d2e6e417221393b218a055680fc5bb03905afe32f",
    "ee_text": "○ 다음 경우의 비타민 B1, B2, B6, C의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 이 약에 함유된 비타민의 효능·효과는 다음과 같다. 1) 비타민B1(티아민질산염) · 다음 증상의 완화: 신경통, 근육통, 관절통(요통, 어깨결림 등) · 각기 · 눈의피로 2) 비타민B2(리보플리빈), 비타민B6(피리독신염산염) · 다음 증상의 완화: 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "24",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306969/EE",
    "first_observed_at": "2026-08-28T13:24:30Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2021-05-31",
+   "last_observed_at": "2026-12-13T05:25:47Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:30Z",
    "last_observed_at": "2026-08-28T13:24:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201306969-07da01ba",
+   "content_sha256": "07da01ba4f49951c6c56d794b32422bfb3149a7d6b8e3be9aca1e4636371cdba",
+   "text": "만 8세 이상 어린이 및 성인: 1일 1회, 1정 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306969/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

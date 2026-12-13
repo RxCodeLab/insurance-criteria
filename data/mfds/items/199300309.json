@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300309",
- "history_fetched_at": "2026-12-12T06:05:06Z",
  "revisions": [
   {
    "revision_id": "199300309-a704daf1",
    "content_sha256": "a704daf1fb55406b2137d8a94d106bad156d946a9c7af93eae151d662cbd60cf",
    "ee_text": "식욕 부진(식욕감퇴),위부·복부 팽만감,소화불량,위약,과식,과음,속쓰림, 속이 거북함,체함,구역질(메스꺼움,숙취에 의한 메스꺼움,구기,오심),구토, 정장(변통의 조절),연변,변비",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300309/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:42Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a704daf1fb55406b2137d8a94d106bad156d946a9c7af93eae151d662cbd60cf",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "199300309-6d2cc684",
+   "content_sha256": "6d2cc684e7ec3306196e8122f63632aebcb475706848c7ecca4421bc31903ad6",
+   "text": "1회 성인 1개,11-14세 3/4개,8-10세 1/2개씩 1일 3회 식후 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300309/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "076100021",
  "atc_code": "L01XX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200702510",
- "history_fetched_at": "2026-09-08T08:41:10Z",
  "revisions": [
   {
    "revision_id": "200702510-3156a77c",
    "content_sha256": "3156a77c4585a31815d35733f3b27371927980612d56bd2e5916cc404b3b9fc7",
    "ee_text": "E. coli 유래 아스파라기나제(asparaginase)에 과민성이 있는 급성 림프구성 백혈병(ALL) 환자에서 다른 화학요법제와의 병용요법",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702510/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:10Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200702510-9cecc95b",
+   "content_sha256": "9cecc95b6067f83d30205f9dd70d41f097522a24abd2770570638f71421708fa",
+   "text": "(이 약은 급성 림프구성 백혈병(ALL) 치료를 위해 다른 화학요법제와 병용하여 사용한다.) E. coli 유래 아스파라기나제의 계획된 투여방법에서 주 3회, 1회 25,000 IU/m2씩, 근육주사 한다. 투여방법 이 약은 반드시 근육주사로 투여할 것 재구성된 이 약의 부피는 1회 주사 부위에 2mL로 제한할 것. 만일 재구성된 투여량이 2mL 이상인 경우에는 여러 부위에 나누어 투여할 것. 만일 한 바이알에서 일부만 사용되는 경우에는, 남은 약물을 이후에 투여하기 위해서 저장하거나 재사용하지 말 것. 남은 약물은 폐기할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702510/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:29Z",
+   "last_observed_at": "2026-12-13T05:25:29Z"
   }
  ]
 }

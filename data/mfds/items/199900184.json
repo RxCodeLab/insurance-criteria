@@ -13,6 +13,10 @@
  "atc_code": "N06AX25",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900184",
  "history_fetched_at": "2026-12-04T22:05:54Z",
+ "history_revision": [
+  "777b0cfa66e603ff0422d511f081ab3b5eba13e88a7ab6efb6faf2a92ed7c5cb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900184/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199900184-777b0cfa",
@@ -34,8 +38,15 @@
    "last_observed_at": "2026-09-08T08:32:29Z"
   }
  ],
- "history_revision": [
-  "777b0cfa66e603ff0422d511f081ab3b5eba13e88a7ab6efb6faf2a92ed7c5cb",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900184/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199900184-f4a41692",
+   "content_sha256": "f4a4169271f843cb22d76a5dde4f57e3548612f7a493a0f74a1f4f99a2b00768",
+   "text": "(정제) 성인 및 12세 이상의 소아 : 세인트존스워트80%메탄올건조엑스로서 1회 300 mg 1일 3회 소량의 물과 함께 씹지 말고 복용할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900184/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

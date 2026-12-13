@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=195900034",
- "history_fetched_at": "2026-12-06T13:50:57Z",
  "revisions": [
   {
    "revision_id": "195900034-1ae87708",
    "content_sha256": "1ae877083a0535e8a94c12a28285352e54efaeebd5ddaba819b71152ca98c817",
    "ee_text": "(경고제)(반창고)(액제) 티눈, 못(굳은살), 사마귀 (결제, 27%) 보통의 모자이크(양) 발바닥 사마귀 (겔제, 5%) 건조, 인설 또는 못(굳은살)의 피부의 박리",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195900034/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:14Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "1ae877083a0535e8a94c12a28285352e54efaeebd5ddaba819b71152ca98c817",
-  "16"
+ "usage_revisions": [
+  {
+   "revision_id": "195900034-60511bb5",
+   "content_sha256": "60511bb5eb08378050f7e498b3cbab7740ca87f42dfa39ee5779c6819bde8d8b",
+   "text": "본 품을 이형지로부터 벗겨 이 약제면을 환부(질환 부위)에 대고 테이프로 고정하고 2~5일마다 교체하여 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195900034/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

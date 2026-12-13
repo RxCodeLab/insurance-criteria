@@ -12,17 +12,26 @@
  "edi_code": "073001500",
  "atc_code": "M01AB16",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902130",
- "history_fetched_at": "2026-08-28T13:25:05Z",
  "revisions": [
   {
    "revision_id": "201902130-85076b17",
    "content_sha256": "85076b17232c48ac0a84688e6a7365398bb0e08e72a9724b4b0aef6dd65f4326",
    "ee_text": "류마티스관절염, 강직척추염, 골관절염(퇴행관절염) 및 견갑상완골의 관절주위염, 치통, 외상 후 생기는 염증, 요통, 좌골통, 비관절성 류머티즘으로 인한 통증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902130/EE",
    "first_observed_at": "2026-08-28T13:25:05Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-04-08",
+   "last_observed_at": "2026-12-13T05:26:34Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902130-719330c7",
+   "content_sha256": "719330c7f5318ca850fc1945925ee465435096e615c35dcf73b1b7eef02d9a95",
+   "text": "○ 성인 : 아세클로페낙으로서 1회 100 mg을 12시간마다 1일 2회 복용한다. ○ 간장애 환자 : 초기 용량으로 1일 100 mg을 투여한다. 이 약은 씹거나 부수지 말고 그대로 복용한다. 증상에 따라 적절히 증감한다. 이 약의 심혈관계 이상반응을 최소화하기 위해 최저 유효 용량으로 최단 기간 동안 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902130/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:34Z",
+   "last_observed_at": "2026-12-13T05:26:34Z"
   }
  ]
 }

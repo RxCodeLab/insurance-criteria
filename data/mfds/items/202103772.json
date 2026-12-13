@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103772",
- "history_fetched_at": "2026-09-08T09:00:10Z",
  "revisions": [
   {
    "revision_id": "202103772-333fd460",
    "content_sha256": "333fd460d71a1e82f714818377957e7fb4b3adc8f4cd3b04468f8d8790626da4",
    "ee_text": "다음 경우에서의 통증의 일시적 경감 : 치질, 경증(가벼운 증상)의 화상, 외상(상처), 자상(찔린 상처)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103772/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:10Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-05-11"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103772-a285d8d8",
+   "content_sha256": "a285d8d810a561c138bb29c72a20df1520b20df8c600fb22fa9633b7c01da30b",
+   "text": "증상에 따라 적당량 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103772/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

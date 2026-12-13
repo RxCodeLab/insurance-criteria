@@ -7,22 +7,31 @@
  "permit_date": "20181114",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040279]석고|[M040048]길경|[M040006]감초|[M050022]강활|[M051936]형개|[M051105]연교|[M083712]우방자|[M040205]방풍",
+ "main_item_ingr": "[M040205]방풍|[M040279]석고|[M040048]길경|[M040006]감초|[M050022]강활|[M051936]형개|[M051105]연교|[M083712]우방자",
  "main_item_ingr_eng": "Arctium Fruit/Forsythia Fruit/Gypsum Fibrosum/Licorice/Ostericum Root/Platycodon Root/Saposhnikovia Root/Schizonepeta Spike",
  "edi_code": "",
  "atc_code": "R02A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201804512",
- "history_fetched_at": "2026-08-28T13:25:02Z",
  "revisions": [
   {
    "revision_id": "201804512-35f154a8",
    "content_sha256": "35f154a899a46fb26a2d3514756cd2aa61bc35f75cc74ffb5912de1248445701",
    "ee_text": "인후(목구멍)가 부어서 아픈 다음 증상 : 편도염, 편도주위염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804512/EE",
    "first_observed_at": "2026-08-28T13:25:02Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-11-14",
+   "last_observed_at": "2026-12-13T05:26:28Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201804512-9fa8d95d",
+   "content_sha256": "9fa8d95d23718563301b0ae9cebedfc1fe20d143522f3f2fa30344cd917654a2",
+   "text": "보통 성인 1회 1포(12.0g) 1회 7∼14세 성인 용량의 2/3(8.0g), 4∼6세 성인 용량의 1/2(6.0g) 2∼3세 성인 용량의 1/3(4.0g) 1세 이하 성인 용량의 1/4(3.0g)을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 미지근한 물에 녹여서 입이나 목 등을 적셔가면서 소량씩 천천히 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201804512/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:28Z",
+   "last_observed_at": "2026-12-13T05:26:28Z"
   }
  ]
 }

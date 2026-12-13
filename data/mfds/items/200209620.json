@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "C01EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200209620",
- "history_fetched_at": "2026-09-08T08:36:32Z",
  "revisions": [
   {
    "revision_id": "200209620-8ccb9024",
    "content_sha256": "8ccb9024d28aed5cda72e8c7db5fe6f79db629603dd39a81efeba631d165dc41",
    "ee_text": "관상 동맥경화, 협심증의 치료경감",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209620/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:32Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2020-11-11"
+   "last_observed_at": "2026-12-13T05:25:17Z"
   },
   {
    "revision_id": "200209620-878195a7",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:36:32Z",
    "last_observed_at": "2026-09-08T08:36:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200209620-ab508f4f",
+   "content_sha256": "ab508f4f7580ce2b8ab461b938e6a9b83e93966d093f60a0e82fb719fbe5422b",
+   "text": "1일3회, 1회 10환을 물과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200209620/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

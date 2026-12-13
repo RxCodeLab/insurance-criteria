@@ -7,22 +7,31 @@
  "permit_date": "20000602",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M090624]염산싸이라진|[M088441]아자페론|[M210478]구연산펜타닐",
+ "main_item_ingr": "[M210478]구연산펜타닐|[M088441]아자페론|[M090624]염산싸이라진",
  "main_item_ingr_eng": "Azaperone/Fentanyl Citrate/Xylazine Hydrochloride",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200009385",
- "history_fetched_at": "2026-09-06T21:44:16Z",
  "revisions": [
   {
    "revision_id": "200009385-93790d87",
    "content_sha256": "93790d877aa1f9a85e6e33db41fa91e7f41cf5e5c2caf5a6ddca7da388d7a6bb",
    "ee_text": "1. 다음의 처치를 위한 사슴의 진정 및 보정을 위하여 사용함 - 녹용절단, 이표부착, 백신 접종, 정액채취, 수정란 이식, 방사선 촬영, 외과처치, 산과 처치, 약물투여 2. 전신마취를 위한 전처치에 사용",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009385/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:16Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200009385-c0754738",
+   "content_sha256": "c07547387974bd5a09a97556fe2e17031495e85ec2666f83227104b75249a9d3",
+   "text": "1. 녹용절단 1) 적록(Red deer, 180∼225㎏) : 0.9∼1.2㎖를 근육주사 2) 와피티/엘크 교잡종(Wapiti/Elk, 250∼300㎏) : 1.2∼1.5㎖를 근육주사 3) 펠로우사슴(Fallow, 75∼90㎏) : 1.0㎖을 근육주사 4) 삼바 사슴(Sambar, 150∼180㎏) : 0.9∼1.5㎖를 근육주사 2. 인공수정 - 적록(Red hind, 80∼140㎏) : 0.8∼1.0㎖를 정맥주사 또는 0.8∼1.0㎖를 근육주사 3. 정액채취 - 적록(Red stag, 180∼225㎏) : 1.2∼1.5㎖를 근육주사",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009385/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

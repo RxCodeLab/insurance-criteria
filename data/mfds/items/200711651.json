@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DD09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200711651",
- "history_fetched_at": "2026-09-08T08:41:59Z",
  "revisions": [
   {
    "revision_id": "200711651-0b616306",
    "content_sha256": "0b6163066bad512be11f45cc5cf09c0509f50b7a2d61b3e8e324eebfc411bd05",
    "ee_text": "○ 유효균종 연쇄구균(장내구균 제외), 폐렴연쇄구균, 펩토연쇄구균, 임균, 브란하멜라, 대장균, 시트로박터, 클레브시엘라, 엔테로박터, 세라티아, 프로테우스, 프로비덴시아, 모르가넬라, 인플루엔자균, 박테로이드 ○ 적응증 - 패혈증 - 인후두염, 급성기관지염, 편도염(편도주위염, 편도주위농양), 만성기관지염, 기관지확장증(감염 시), 만성호흡기질환의 2차 감염, 폐렴, 폐농양 - 신우신염, 방광염, 임균성요도염 - 담낭염, 담관염, 간농양 - 복막염(골반복막염, 더그라스와농양) - 자궁부속기염, 자궁내감염, 골반사강염, 자궁주위조직염, 바토린선염(농양) - 수막염 - 중이염, 부비동염",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711651/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:59Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711651-05157002",
+   "content_sha256": "051570028b68c67e82e9bfa695622581965da3792ee78d9be9fe0b001338df8b",
+   "text": "1. 용량 ○ 성인 : 세포디짐으로서 1일 1～2g(역가)을 2회 분할하여 정맥 또는 점적 정맥주사한다. ○ 소아 : 1일 체중 Kg당 60～80mg(역가)을 3～4회로 분할하여 정맥 또는 점적 정맥주사한다. ○ 난치성 또는 중증감염증 : 1일 성인 4g(역가), 소아는 체중 Kg당 120mg(역가)까지 증량하여 분할 투여한다. 연령, 증상에 따라 적절히 증감한다. 2. 용법 ○ 정맥주사 : 주사용수, 생리식염주사액 또는 포도당 주사액에 용해시켜 천천히 주사한다. ○ 점적 정맥주사 : 점적 정맥주사 시에는 수액(단, 주사용수 제외)에 용해시켜 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711651/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

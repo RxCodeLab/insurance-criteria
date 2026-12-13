@@ -43,5 +43,16 @@
    "first_observed_at": "2026-09-08T08:49:58Z",
    "last_observed_at": "2026-09-08T08:49:58Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201508115-0338b4c7",
+   "content_sha256": "0338b4c7cc53320861d00d89650bc9fad6927c78eaa056ab1530f6f25e559b8c",
+   "text": "성인 환부에 1일 1-2회(아침, 저녁) 바른다. 최대 효과를 위해서는 1일 2회 사용해야 한다. 1주에 100g(1일 약 15g이상)을 초과하여 사용하지 않는다. 칼시포트리올을 함유하는 다른 약과 함께 사용할 경우, 이 약을 포함해서 모든 칼시포트리올 함유 제제의 1주일 총투여량이 칼시포트리올 5mg을 초과해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508115/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
  ]
 }

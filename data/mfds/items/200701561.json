@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200701561",
- "history_fetched_at": "2026-09-08T08:41:01Z",
  "revisions": [
   {
    "revision_id": "200701561-42a28a84",
    "content_sha256": "42a28a84c9fca8682315448e2e080643af5e72f4fc70f1382434029dda998e80",
    "ee_text": "겨드랑이, 손, 발의 다한증",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701561/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:01Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200701561-1beec46d",
+   "content_sha256": "1beec46d40d67038e93c04dbfc33dd5d77da64781c3201a6805c35e22d2f1c5e",
+   "text": "저녁에 적용 부위에 적당량을 바른 후 다음날 아침 물로 씻어 제거한다. 발한이 멈출 때까지는 매일 밤 한번씩 사용하고 증상이 호전될 경우에는 일주일에 1～2회로 줄인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200701561/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

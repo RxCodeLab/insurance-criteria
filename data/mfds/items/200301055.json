@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301055",
- "history_fetched_at": "2026-09-08T08:36:55Z",
  "revisions": [
   {
    "revision_id": "200301055-ccbf1131",
    "content_sha256": "ccbf1131886645d43e224e785ab070c609df463042305341451671d73c27c6ca",
    "ee_text": "위염, 위산과다, 속쓰림, 위십이지장궤양, 역류성식도염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301055/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:55Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301055-44839502",
+   "content_sha256": "448395028e56a1afc458f8ca98ad48281d63f12e87b83825a64a2ac42c9f7af2",
+   "text": "1. 위염 위산과다 속쓰림 1포를 그대로 복용하거나 음료수(물, 차, 우유)에 넣어 식간(약 식후 1시간)과 취침전 또 는 증세가 발현될 때 복용한다. 평균 1일 용량은 1포씩 3-4회 2. 위십이지장궤양, 역류성 식도염 1포를 그대로 복용하거나 음료수(물, 차, 우유)에 넣어 식후 1시간, 3시간과 취침전 복용 한다. 평균 1일 용량은 1포씩 7-8회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301055/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

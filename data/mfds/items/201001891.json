@@ -12,17 +12,26 @@
  "edi_code": "696300660",
  "atc_code": "A07EC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201001891",
- "history_fetched_at": "2026-09-08T08:43:51Z",
  "revisions": [
   {
    "revision_id": "201001891-69c17596",
    "content_sha256": "69c175965d3e9a7f1334f624d15f148362d10f8e69e575bd3273ae3ad0bb9be6",
    "ee_text": "경증 및 중등증의 활동성 궤양성 대장염의 치료 및 치료유지",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201001891/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:51Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201001891-b12f1d98",
+   "content_sha256": "b12f1d980b8baa95d9352ab2af6104c85db1df4098ba6a9a962d3f8b69979e29",
+   "text": "성인 1. 증상의 치료 : 1일 1회, 1회 2~4정(2.4g~4.8g)을 식사와 함께 복용한다. 1일 최대 투여량 4.8g은 저용량에서 반응하지 않는 환자에게 복용하도록 한다. 2. 치료 유지 : 1일 1회, 1회 2정(2.4g)을 식사와 함께 복용한다. 소아 (체중 50kg 초과하는 만 10세 이상) 1. 증상의 치료 : 1일 1회, 1회 2~4정(2.4g~4.8g)을 식사와 함께 8주간 복용한다. 2. 치료 유지 : 1일 1회, 1회 2정(2.4g)을 식사와 함께 복용한다. 3. 소아에 대한 안전성 및 유효성 자료가 확립되지 않았기 때문에 50kg 이하인 만 10세 미만의 소아환자에서 사용할 수 없다. 이 약은 씹거나 부수어서는 안 되며 음식과 함께 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201001891/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

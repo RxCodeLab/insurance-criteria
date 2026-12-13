@@ -12,16 +12,14 @@
  "edi_code": "650500461",
  "atc_code": "R03CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=195700013",
- "history_fetched_at": "2026-12-06T13:50:27Z",
  "revisions": [
   {
    "revision_id": "195700013-ad07044c",
    "content_sha256": "ad07044ca154cc50cc608bf8ffa46958ceea9893cd9305710a7c6bea78ef0af6",
    "ee_text": "1. 다음 질환에서의 기침 : 기관지천식, 감기, 급ㆍ만성기관지염, 상기도염 2. 비점막의 충혈·종창",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195700013/EE",
    "first_observed_at": "2026-08-28T13:23:36Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   },
   {
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-12-06T13:50:27Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ad07044ca154cc50cc608bf8ffa46958ceea9893cd9305710a7c6bea78ef0af6",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "195700013-57d889a9",
+   "content_sha256": "57d889a95f76959a257613742df5954d70316896c09b23717c3955db9c9a14b5",
+   "text": "성인 : 에페드린염산염으로서 1회 25 ～ 40 mg 1일 1 ～ 2회 피하주사한다. 증상에 따라 적절히 증감한다 (수출용) 의사의 처방에 따라 정맥(I.V), 근육(I.M) 또는 피하(S.C:피하)에 이 약을 주사한다. 정맥주사(I.V) 시 용량은 천천히 주입하며, 필요한 경우 5분 또는 10분 후에 반복할 수 있다. 투여량은 사용자의 질병 및 치료에 대한 반응에 따라 처방한다. 24 시간 이내에 150mg (성인) 또는 3mg/kg (어린이)를 초과하지 말 것. 장기투여 시, 이 투약법이 효과가 약하든지 다른 투여량이 필요할 수 있다. 이 투약법이 효과가 없으면 의사와 상의할 것. 제품을 사용하기 전에 이물 또는 변색여부를 육안으로 확인할 것. 만약 이물 또는 변색이 발견될 경우, 제품을 사용하지 말 것. 주사바늘 과 의료용품을 안전하게 보관 및 폐기하는 방법을 지도받을 것. 약사와 상담할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/195700013/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

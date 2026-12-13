@@ -12,22 +12,26 @@
  "edi_code": "643901241",
  "atc_code": "S01AD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300777",
- "history_fetched_at": "2026-12-12T06:07:37Z",
  "revisions": [
   {
    "revision_id": "199300777-9ea6db56",
    "content_sha256": "9ea6db565ad00000874d1aa2dd666d6f3be39d3da0a512c5aedd429126242f3a",
    "ee_text": "단순 포진성 각막염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300777/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:46Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "9ea6db565ad00000874d1aa2dd666d6f3be39d3da0a512c5aedd429126242f3a",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "199300777-5b7c3d81",
+   "content_sha256": "5b7c3d81394a4196b9590ae87fb69d1abc66f0ac00a747dac241520b07f058bf",
+   "text": "이 약은 감염된 눈의 각막에 2시간마다 1방울씩 점안한다. 치유될 때까지 1회 1방울, 1일 5 - 7회 점안한다. 치료 후에도 1회 1방울, 1일 2 - 3회 7일간 더 투여한다. 이 약을 7일간 투여한 후에도 개선 징후가 없거나 14일간 투여 후에 각막 상피조직이 완전히 재생 되지 않은 경우에는 다른 치료법을 고려해야 한다. 안구독성이 나타날 수 있으므로 21일을 초과하여 지속적으로 투여하는 것은 피해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300777/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20030415",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223043]베타메타손발레레이트|[M202821]겐타마이신황산염",
+ "main_item_ingr": "[M202821]겐타마이신황산염|[M223043]베타메타손발레레이트",
  "main_item_ingr_eng": "Betamethasone Valerate/Gentamicin Sulfate",
  "edi_code": "",
  "atc_code": "D07CC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300640",
- "history_fetched_at": "2026-08-28T13:24:02Z",
  "revisions": [
   {
    "revision_id": "200300640-4fb50b0d",
    "content_sha256": "4fb50b0dc863d8252aa8aa0b547540cc6e0e855722ed04544e04fa48f0ddf28f",
    "ee_text": "- 2차 감염된 알레르기성 또는 염증성 피부질환 : 습진, 접촉피부염, 지루피부염, 아토피피부염, 광피부염만성단순태선, 간찰진, 박탈피부염, 가려움, 건선 - 1도화상",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300640/EE",
    "first_observed_at": "2026-08-28T13:24:02Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300640-1e8e1214",
+   "content_sha256": "1e8e12144ed7c354fff660db0d28f437bb1832b74d098f5fbe2e08263de3c76c",
+   "text": "1일 1∼3회 환부에 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300640/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

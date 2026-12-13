@@ -12,17 +12,26 @@
  "edi_code": "655402991",
  "atc_code": "B01AB12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200411108",
- "history_fetched_at": "2026-09-08T08:38:46Z",
  "revisions": [
   {
    "revision_id": "200411108-c56ea657",
    "content_sha256": "c56ea657cc2ad1c4d205bba58e23b014b821090581ec14115f4acb7393c51c2f",
    "ee_text": "1. 외과 수술 후 발생하는 정맥 혈전색전증의 예방 2. 혈액투석시 체외순환에서의 혈액응고 방지",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200411108/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:46Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200411108-045f4a37",
+   "content_sha256": "045f4a3789e47b0c6aea3950fe1b88fb23ecde54b52f66814fc64a23bdbb6f32",
+   "text": "1. 외과 수술 후 발생하는 정맥 혈전색전증의 예방(피하주사) 1) 혈전색전의 위험률이 적은 환자(일반외과 수술) : 베미파린나트륨으로서 25mg(2,500 IU anti-Xa)을 시술당일 수술 2시간 전 또는 6시간 후에 피하주사하며, 이후 24시간마다 25mg(2,500 IU anti-Xa)을 투여한다. 2) 혈전색전의 위험률이 높은 환자(정형외과 수술) : 베미파린나트륨으로서 35mg(3,500 IU anti-Xa)을 시술당일 수술 2시간 전 또는 6시간 후에 피하주사하며, 이후 24시간마다 35mg(3,500 IU anti-Xa)을 투여한다. 3) 환자가 보행할 수 있을 때까지 의사의 판단에 따라 24시간마다 투여를 계속해야 한다(수술 후 평균 7～10일). 2. 혈액투석시 체외순환에서의 혈액응고 방지(혈관내주사) 출혈위험이 없는 환자 및 혈액투석시간이 4시간 이하일 경우, 혈액투석을 시작할 때 환자의 체중에 따라 다음의 용량을 동맥선에 bolus로 1회 주사한다. 환자 체중이 60kg 미만이면 베미파린나트륨으로서 25mg(2,500 IU anti-Xa)을, 60kg 이상이면 35mg(3,500 IU anti-Xa)을 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200411108/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "664600650",
  "atc_code": "D11AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301115",
- "history_fetched_at": "2026-09-08T08:36:57Z",
  "revisions": [
   {
    "revision_id": "200301115-25ae21bc",
    "content_sha256": "25ae21bc9cd7cd584086c4d1af0876a5d22b1d1609eb576cbecd2f0231af2aef",
    "ee_text": "아토피습진으로 인한 가려움 완화",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301115/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:57Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301115-db2519f6",
+   "content_sha256": "db2519f6ae9815f3cbb9872c1e791dd268a4df99942e03b346e8fdf7322aae85",
+   "text": "* 에포감연질캅셀(달맞이꽃종자유)(한독약품) 성인 및 13세 이상 : 달맞이꽃종자유로서 1회 2,005.6～3,008.4 mg(감마리놀렌산으로서 160～240 mg)을 1일 2회 복용한다. 1～12세 : 이 약으로서 1회 1,002.8～2,005.6 mg(감마리놀렌산으로서 80～160 mg)을 1일 2회 복용한다. 1세 미만의 영아는 복용하지 않는다. * 에포감80연질캅셀(달맞이꽃종자유)(한독약품) 성인 및 13세 이상 : 달맞이꽃종자유로서 1회 1,335.6～2,003.4 mg(감마리놀렌산으로서 160～240 mg)을 1일 2회 복용한다. 1～12세 : 이 약으로서 1회 667.8～1,335.6 mg(감마리놀렌산으로서 80～160 mg)을 1일 2회 복용한다. 1세 미만의 영아는 복용하지 않는다. * 소아용에포감연질캅셀(달맞이꽃종자유)(한독약품) 1～12세 : 달맞이꽃종자유로서 1회 1,002.5～2,005 mg(감마리놀렌산으로서 80～160 mg)을 1일 2회 복용한다. 1세 미만의 영아는 복용하지 않는다. * 소아용에보프림연질캡슐(달맞이꽃종자유)(다림바이오텍) 1～12세 : 달맞이꽃종자유로서 1회 900～1,800 mg(감마리놀렌산으로서 80～160 mg)을 1일 2회 복용한다. 1세 미만의 영아는 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301115/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

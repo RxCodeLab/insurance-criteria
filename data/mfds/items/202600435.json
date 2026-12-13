@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A04AD51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600435",
- "history_fetched_at": "2026-09-08T09:04:47Z",
  "revisions": [
   {
    "revision_id": "202600435-54917551",
    "content_sha256": "54917551830beb9139221f985ce4478a28167e168f9da47e5170b7ade989daa2",
    "ee_text": "멀미에 의한 어지러움ㆍ구토ㆍ두통의 예방 및 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600435/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:47Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-13"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600435-ef613d94",
+   "content_sha256": "ef613d94b482dd5e00fab71580f23efd9151eb7a4c440fc05f14252f5b6f9a97",
+   "text": "<1회복용량> 연령구분 계수 만 15세 이상 만 11세 이상 – 만 15세 미만 만 7세 이상 – 만 11세 미만 만 3세 이상 – 만 7세 미만 20 mL 13.3 mL 10 mL 6.7 mL 멀미의 예방에는 승차 30분 전에 1회 1포를 복용한다. 또 필요시 추가 복용할 경우에는 1회 1포 를 4시간 이상의 간격을 두고 복용한다. 1일 복용횟수는 2회를 한도로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600435/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

@@ -13,6 +13,11 @@
  "atc_code": "R05CB06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800057",
  "history_fetched_at": "2026-12-07T20:10:22Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5e81edc363e1d6a134b03b4018fa340e6cd5cb3874edcd5e0f95dd7bebb8b268",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800057/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198800057-5e81edc3",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:27:28Z"
   }
  ],
- "history_revision": [
-  "5e81edc363e1d6a134b03b4018fa340e6cd5cb3874edcd5e0f95dd7bebb8b268",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800057/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198800057-6d8ee8f9",
+   "content_sha256": "6d8ee8f98101bcabc22d78288ff9bb55479e005e6319b731f95ad610cc7ec007",
+   "text": "성인 : 암브록솔염산염으로서 1회 30 mg 1일 3회 복용한다. 계속 치료시 1회 30 mg 1일 2회 복용한다. 이 약은 식사와 관계없이 복용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800057/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

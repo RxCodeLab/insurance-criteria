@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "C01EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198600056",
- "history_fetched_at": "2026-12-06T22:33:00Z",
  "revisions": [
   {
    "revision_id": "198600056-4ff53d99",
    "content_sha256": "4ff53d9995ae280392086f3523b7c8db1de5a1e44b766de4d3fe12ffe3af3cf1",
    "ee_text": "체력이 떨어져서 피로하기 쉬운 사람의 두근거림, 숨참",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600056/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:07Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4ff53d9995ae280392086f3523b7c8db1de5a1e44b766de4d3fe12ffe3af3cf1",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198600056-49c8e65f",
+   "content_sha256": "49c8e65f874133103c7600ff0e68c69bcc3c84e65676617c6626343a7e27b360",
+   "text": "보통 성인 1회(4그램)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198600056/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

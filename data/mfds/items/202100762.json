@@ -7,22 +7,31 @@
  "permit_date": "20210125",
  "cancel_date": "20250808",
  "status": "취하",
- "main_item_ingr": "[M250452]독시라민숙신산염|[M040353]아세트아미노펜|[M222865]수도에페드린염산염",
+ "main_item_ingr": "[M222865]수도에페드린염산염|[M040353]아세트아미노펜|[M250452]독시라민숙신산염",
  "main_item_ingr_eng": "Acetaminophen/Doxylamine Succinate/Pseudoephedrine Hydrochloride",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202100762",
- "history_fetched_at": "2026-08-27T13:03:24Z",
  "revisions": [
   {
    "revision_id": "202100762-088c60c9",
    "content_sha256": "088c60c91221734b1566ab4c7abfe731efd73f3185a465ed057d93075d052af9",
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 오한, 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100762/EE",
    "first_observed_at": "2026-08-27T13:03:24Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-01-25",
+   "last_observed_at": "2026-12-13T05:27:05Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202100762-3c17524a",
+   "content_sha256": "3c17524a499c3ce5b40c99ce6e5e7cf086bd0af82411a1e11e4320ee4cbae167",
+   "text": "성인 1회 2캡슐, 1일 3회 복용하거나 의사의 지시에 따라 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100762/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:05Z",
+   "last_observed_at": "2026-12-13T05:27:05Z"
   }
  ]
 }

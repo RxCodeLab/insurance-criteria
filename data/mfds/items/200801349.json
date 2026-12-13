@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200801349",
- "history_fetched_at": "2026-08-28T13:24:16Z",
  "revisions": [
   {
    "revision_id": "200801349-f18ea73f",
    "content_sha256": "f18ea73fdaa793ec4670e9e2b1236278d40dabddbc9fa34685d29ee2a5ee7c71",
    "ee_text": "1. 뇌혈전증 회복기 환자의 혈액순환 개선 및 울체 제거 2. 협심증(흉부 압박감 및 흉통(가슴통증))의 완화",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801349/EE",
    "first_observed_at": "2026-08-28T13:24:16Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200801349-2f198b7d",
+   "content_sha256": "2f198b7d103679eaf1f1de6e244e42ab974b33bb11b80f6066a1672ec0640de8",
+   "text": "1일 3회, 1회 2캡슐씩 경구로 복용(사용)하며 보통 4주간 투여하십시오. 증상에 따라 1회 복용(사용)량을 4캡슐까지 증량(양을 늘림)할 수 있습니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801349/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "654300363",
  "atc_code": "D07AB19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201703",
- "history_fetched_at": "2026-09-06T21:44:17Z",
  "revisions": [
   {
    "revision_id": "200201703-02edf8c1",
    "content_sha256": "02edf8c18cefb93a9a01dd58355ee1983ea704cd6e7b4aa6d455dd7e8c6aad38",
    "ee_text": "1. 습진·피부염군(진행성 지장각피증, 만성단순태선, 일광피부염을 포함), 양진군(구진두드러기를 포함), 벌레물린데, 건선, 손·발바닥 농포증, 편평태선, 홍피증, 만성원판상홍반, 약진·중독진 2. 원형탈모증의 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201703/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:17Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-20"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201703-ec3dfc80",
+   "content_sha256": "ec3dfc80a9952fd074236cc19effad6acd9baf58e4bcc0f9ef1b1b8c8f17ea1b",
+   "text": "보통 1일 2 ∼ 3회 적량을 환부에 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201703/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

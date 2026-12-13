@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200907915",
- "history_fetched_at": "2026-09-08T08:43:36Z",
  "revisions": [
   {
    "revision_id": "200907915-74609bf4",
    "content_sha256": "74609bf4f98399b9985e3042a7d33dfbf698dc49aa2c6366a1c795cdaea245d6",
    "ee_text": "췌장 외분비 기능장애",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907915/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:36Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200907915-c0e2752b",
+   "content_sha256": "c0e2752b8053232368591cae2f78747e32e82f61825179919912c78a9779febf",
+   "text": "1일 3회, 1회 2∼4캡슐(지방소화력단위 20,000-40,000EP단위)을 식사 중 다량의 물과 함께 씹지 않고 복용한다. 환자 개개인의 필요량, 질병의 경중도, 음식물 조성에 따라 적절히 증감한다. 1일 체중 kg 당 지방소화력단위 15,000-20,000EP단위의 용량을 초과하지 않는다. 필요에 따라 복용의 편의를 위해 캡슐을 열어 내용물을 복용하되 씹지 않고 삼킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907915/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

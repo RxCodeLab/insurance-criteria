@@ -12,17 +12,26 @@
  "edi_code": "659900030",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200611395",
- "history_fetched_at": "2026-09-08T08:40:47Z",
  "revisions": [
   {
    "revision_id": "200611395-d847a466",
    "content_sha256": "d847a466793519f4f2cee9d217cc827be64701f399f3e49c87c52992dcbb4453",
    "ee_text": "장내세균총 이상의 회복 및 정상화",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611395/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:47Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200611395-e0621919",
+   "content_sha256": "e0621919849d29adfb389f2b7e1e52287c1d900be03af411fe88fe9c4cee310e",
+   "text": "성인 및 12세 이상 어린이 : 식중 또는 식후 30분 이내에 1회 1 캡슐, 1일 2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611395/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

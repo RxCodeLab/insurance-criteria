@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201211",
- "history_fetched_at": "2026-09-08T09:01:13Z",
  "revisions": [
   {
    "revision_id": "202201211-ecc305bf",
    "content_sha256": "ecc305bfb6a0c68acd969fa4d710a451baf1487f916df9647bfbb172176f9a30",
    "ee_text": "표재성 피부 미란과 욕창 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201211/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:13Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-03-28"
+   "last_observed_at": "2026-12-13T05:27:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201211-2348157c",
+   "content_sha256": "2348157c5966d82f1fbee14d7ce445b8f76906e6021ac9adc560d2cb671dd4a6",
+   "text": "1일 2회 크림을 도포한 후 멸균 거즈로 덮는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201211/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:18Z",
+   "last_observed_at": "2026-12-13T05:27:18Z"
   }
  ]
 }

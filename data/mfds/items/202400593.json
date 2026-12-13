@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400593",
- "history_fetched_at": "2026-09-08T09:02:49Z",
  "revisions": [
   {
    "revision_id": "202400593-bd31978c",
    "content_sha256": "bd31978ce8f3e02e9ef4fcd221f837e02ab5cdf8c4c480bf12a77125f181cec0",
    "ee_text": "심상성 여드름(보통여드름)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400593/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:49Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-03-21"
+   "last_observed_at": "2026-12-13T05:27:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400593-93199a35",
+   "content_sha256": "93199a35be62159fb78f0209446e9548229c5b8ef0e34add078b83b314861417",
+   "text": "치료반응과 환자의 내약성(약에 대한 내성)에 따라 용량을 조절한다. 환부(질환 부위)를 깨끗이 씻어내고 이 약을 보통 1일 1~2회 가볍게 두드리면서 바른다. 치료를 시작할 때에는 1일 1회(취침전) 바르고, 환자의 적응 여부를 검사하여 적응이 잘되면 1일 2회(아침, 저녁)로 증가시킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400593/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:34Z",
+   "last_observed_at": "2026-12-13T05:27:34Z"
   }
  ]
 }

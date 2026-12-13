@@ -13,6 +13,11 @@
  "atc_code": "H02AB13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000441",
  "history_fetched_at": "2026-12-08T23:47:12Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "74a8c29a1665c79d0831a17d29b1e7d05ec8245d97d3f9cde9ab822755c7b09a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000441/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199000441-74a8c29a",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-06T21:44:09Z"
   }
  ],
- "history_revision": [
-  "74a8c29a1665c79d0831a17d29b1e7d05ec8245d97d3f9cde9ab822755c7b09a",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000441/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199000441-66c4358a",
+   "content_sha256": "66c4358ad2a2eb08b4e9b0cc64902e3cda256f143a5d03a3364c7708ae96c371",
+   "text": "1. 성인 : 1일 데프라자코르트로서 6~90mg을 경구투여한다. 2. 소아 : 질환에 따라 용량을 조절한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000441/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

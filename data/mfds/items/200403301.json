@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07EC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403301",
- "history_fetched_at": "2026-09-08T08:38:19Z",
  "revisions": [
   {
    "revision_id": "200403301-b8074aca",
    "content_sha256": "b8074aca333af363f855b9006ff825c1948d6fcb8e1859a7731b699a339b1413",
    "ee_text": "다음 질환에 사용할 수 있다. ㆍ비스테로이드성 항염증약에 반응하지 않는 류마티스성 관절염 ㆍ궤양성 대장염",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403301/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:19Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403301-5a24c836",
+   "content_sha256": "5a24c8369a7d1f2fc962d1b9ba3b7335e10a2518a26457d2deb44fd24cced5b7",
+   "text": "ㆍ 류마티스성 관절염 -초기용량 : 보통 성인 1일 1회 1정씩으로 투여하기 시작. 증상의 개선에 따라 1주일마다 1일량을 1정씩 증가시켜 유지용량으로 함. -유지용량 : 1회 1정씩 1일 2-4회 투여함. -초기용량에서 증상의 개선에 따라 1주일마다 1일량을 1정씩 증가시켜 유지용량으로 한 다. ㆍ 궤양성 대장염 보통 성인 1회 2정씩 1일 4-6회 경구투여하고 증상에 따라 1회 1정씩 4회 투여함. 연령, 증상에 따라 적의 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403301/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

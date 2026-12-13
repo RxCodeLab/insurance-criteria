@@ -5,8 +5,8 @@
  "item_name": "히아렌프리점안액0.18%(히알루론산나트륨)(1회용)",
  "entp_name": "대한약품공업(주)",
  "permit_date": "20161208",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261208",
+ "status": "유효기간만료",
  "main_item_ingr": "[M222910]히알루론산나트륨",
  "main_item_ingr_eng": "Sodium Hyaluronate",
  "edi_code": "",
@@ -20,8 +20,19 @@
    "ee_text": "다음 질환에 의한 각결막 상피장애 : - 쇼그렌증후군, 피부점막안증후군(스티븐스-존슨증후군), 건성안증후군과 같은 내인성 질환 - 수술 후, 약제성, 외상, 콘텍트렌즈 착용 등에 의한 외인성 질환",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607029/EE",
    "first_observed_at": "2026-08-27T11:04:47Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
+   "last_observed_at": "2026-12-13T05:26:15Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201607029-d9105448",
+   "content_sha256": "d9105448df2f6d7cc46348e7cfd968566f8259dbc8b21a3e60761ca5d6c0af08",
+   "text": "1회 1방울 1일 5∼6회 점안한다. 증상에 따라 적절히 증감한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607029/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C08CA17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201907274",
- "history_fetched_at": "2026-09-08T08:56:42Z",
  "revisions": [
   {
    "revision_id": "201907274-9eb64c0c",
    "content_sha256": "9eb64c0c05b71ffb49966f4d82de08f6dc6b3c9e1c915f50a00e11d628e6df7b",
    "ee_text": "1. 고혈압, 관상동맥의 고정폐쇄(안정협심증) 또는 관상혈관계의 혈관경련수축(이형협심증)에 의한 심근성허혈증 2. 최근 혈관조영술로 관상동맥심질환이 확인된 환자로 심부전이 없거나 심박출률이 40%미만이 아닌 환자의 - 협심증으로 인한 입원의 위험성 감소 - 관상동맥 혈관재생술에 대한 위험성 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907274/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:42Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-10-16"
+   "last_observed_at": "2026-12-13T05:26:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201907274-148d3642",
+   "content_sha256": "148d36425e9e8c5f74e81d8e4d3e00b5429471aa46ecb7e6693100f6aebf0cc4",
+   "text": "이 약은 충분한 양의 물과 함께 복용한다. 성인: 에스암로디핀으로서 1일 1회 2.5mg을 경구투여하며 환자의 반응에 따라 1일 최대 5mg까지 증량할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201907274/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:45Z",
+   "last_observed_at": "2026-12-13T05:26:45Z"
   }
  ]
 }

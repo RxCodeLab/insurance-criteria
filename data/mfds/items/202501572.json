@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AX15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501572",
- "history_fetched_at": "2026-09-08T09:04:01Z",
  "revisions": [
   {
    "revision_id": "202501572-c921902c",
    "content_sha256": "c921902c56d0363e331d0d64ebcb1474f14ebe379d07c8812b33452f388b02d6",
    "ee_text": "○ 과민성대장증후군의 다음 증상 완화 : 복통, 경미한 위장관 경련, 복부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501572/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:01Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-06-25"
+   "last_observed_at": "2026-12-13T05:27:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501572-fc2704ab",
+   "content_sha256": "fc2704abb697a70dcd48284e6962181a7d3f0563d99e2762c72e21566a61ee30",
+   "text": "체중 40 kg 이상인 12세 이상의 청소년 및 성인 1일 3회, 1회 1캡슐을 식사 30분 전 충분한 양의 물과 함께 통째로 삼킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501572/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:40Z",
+   "last_observed_at": "2026-12-13T05:27:40Z"
   }
  ]
 }

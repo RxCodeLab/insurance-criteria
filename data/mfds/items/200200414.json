@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200414",
- "history_fetched_at": "2026-09-08T08:36:02Z",
  "revisions": [
   {
    "revision_id": "200200414-dca99ff0",
    "content_sha256": "dca99ff07580eec6d417135f80913c03a7272e41b2e496391b6dac1f344a331b",
    "ee_text": "변비, 변비에 수반하는 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부(배부분)팽만, 장내이상발효, 치질",
-   "ee_doc_id": "34",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200414/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:02Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2025-08-30"
+   "last_observed_at": "2026-12-13T05:25:16Z"
   },
   {
    "revision_id": "200200414-a787aed0",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:36:02Z",
    "last_observed_at": "2026-09-08T08:36:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200414-440d0650",
+   "content_sha256": "440d0650064d0df28d8305a8dd38fe17b3ae2f5ce862202c384537f021a70cbd",
+   "text": "성인(15세 이상) 1회 1~3정을 1일 1회 취침전(또는 공복(빈 속)시)에 복용해 주십시오. 단, 처음은 최소량을 이용하고, 변통의 비율이나 상태를 보면서 조금씩 증량 또는 감량(줄임)해 주십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200414/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

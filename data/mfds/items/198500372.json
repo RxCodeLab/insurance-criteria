@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198500372",
- "history_fetched_at": "2026-12-06T22:26:54Z",
  "revisions": [
   {
    "revision_id": "198500372-e8d2a0d4",
    "content_sha256": "e8d2a0d4318e268a7bd5f6c8e2699b868bca73cc8b727a91c02902f13ed6ea07",
    "ee_text": "소양성 피부질환(습진ㆍ피부염, 피부소양증, 소아스트로플루스, 약진, 중독진, 다형성 삼출성 홍반), 두드러기, 알레르기성 비염, 코감기로 인한 재채기ㆍ 콧물ㆍ 기침",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500372/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:02Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "e8d2a0d4318e268a7bd5f6c8e2699b868bca73cc8b727a91c02902f13ed6ea07",
-  "6"
+ "usage_revisions": [
+  {
+   "revision_id": "198500372-2eefc98d",
+   "content_sha256": "2eefc98d3305715f9ae619d89194b40e920a538161cd9ee20be46ab19992e093",
+   "text": "성인 : 피프린히드리네이트로서 1회 3mg 1일 1-3회 피하 또는 근육 주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198500372/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

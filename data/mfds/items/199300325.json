@@ -12,22 +12,26 @@
  "edi_code": "644900600",
  "atc_code": "R03DX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300325",
- "history_fetched_at": "2026-12-12T06:05:35Z",
  "revisions": [
   {
    "revision_id": "199300325-7b80799a",
    "content_sha256": "7b80799aac2565cb824871aa5f7794ce80fabb28d259d7c6b7f8cdf6d1bb9332",
    "ee_text": "기관지천식",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300325/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "7b80799aac2565cb824871aa5f7794ce80fabb28d259d7c6b7f8cdf6d1bb9332",
-  "22"
+ "usage_revisions": [
+  {
+   "revision_id": "199300325-a3d6ade5",
+   "content_sha256": "a3d6ade5cba9193d1a1e42450ac9a21159becf328bc45e03075fb49a884f83f9",
+   "text": "성인 : 오자그렐염산염일수화물으로서 보통 1일 400 mg을 아침 식사 후와 취침 전 2회로 나누어 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300325/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

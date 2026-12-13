@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200711979",
- "history_fetched_at": "2026-08-28T13:24:15Z",
  "revisions": [
   {
    "revision_id": "200711979-726b22a6",
    "content_sha256": "726b22a66062e3183c8f44f1c7e5dd55d78649c973c0df077c521b6b5781d966",
    "ee_text": "1. 다음경우의 비타민 D의 보급 - 임신․수유기 - 발육기 - 노년기 2. 이 약에 함유된 비타민 등의 효능․효과는 다음과 같다. • 비타민D(농축콜레칼시페롤) - 뼈, 이의 발육불량 - 구루병의 예방 3. 칼슘결핍 및 기타 칼슘의 보급",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711979/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2021-09-14",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:15Z",
    "last_observed_at": "2026-08-28T13:24:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711979-42f693e6",
+   "content_sha256": "42f693e6334e97c4dca4f6cd84fe5b75ba13d578b4c21959c569eab1682b1737",
+   "text": "만 12세이상 및 성인 : 1회 2캡슐씩 1일 1~2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711979/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

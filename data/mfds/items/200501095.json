@@ -7,22 +7,31 @@
  "permit_date": "20051024",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040631]탄산수소나트륨|[M225309]히드로탈시드|[M216095]규산알루민산마그네슘|[M050857]시메티딘",
+ "main_item_ingr": "[M050857]시메티딘|[M216095]규산알루민산마그네슘|[M225309]히드로탈시드|[M040631]탄산수소나트륨",
  "main_item_ingr_eng": "Cimetidine/Hydrotalcite/Magnesium Aluminosilicate/Sodium Bicarbonate",
  "edi_code": "",
  "atc_code": "A02AH",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501095",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200501095-d81be63c",
    "content_sha256": "d81be63c1157ebb62254be80f9ba52fb1be4bb8cc84cd64f684f5321cf72f1c9",
    "ee_text": "위통, 속쓰림, 체함, 구역",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501095/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501095-bc57f541",
+   "content_sha256": "bc57f54137904facf314ff8879fd3de904ff5e0c3aeef11a741c62fc3d1d00dc",
+   "text": "성인(15세 이상 ∼ 80세 미만) : 1회 2정씩 복용한다. 필요시 4시간 간격으로 1회 2정씩 1일 3회까지 복용할 수 있다. 단, 1일 3회(6정)을 초과하여 복용하지 말 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501095/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

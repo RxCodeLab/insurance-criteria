@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201505057",
- "history_fetched_at": "2026-09-08T08:49:24Z",
  "revisions": [
   {
    "revision_id": "201505057-e668270f",
    "content_sha256": "e668270f0eb756c26f0b343cddaf3abccbc46f3fe61acd271fe4b3d6cd768913",
    "ee_text": "1. 눈의 건조 또는 바람, 태양 노출로 인한 눈의 작열감, 자극감 및 불편함의 일시적 완화 2. 그 외의 자극으로부터 보호하기 위해 사용될 수 있다",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505057/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:24Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201505057-a43d5273",
+   "content_sha256": "a43d5273273f2c95deb7d0f8f9c16f7bca4b05847d38c35e94e92915f839c6a9",
+   "text": "필요할 때마다 증상이 있는 눈에 1-2 방울 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505057/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

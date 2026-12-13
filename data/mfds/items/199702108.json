@@ -7,22 +7,31 @@
  "permit_date": "19970519",
  "cancel_date": "20250701",
  "status": "유효기간만료",
- "main_item_ingr": "[M040070]당귀|[M051363]생지황|[M051351]지각|[M040086]도인|[M088617]마인",
+ "main_item_ingr": "[M088617]마인|[M040086]도인|[M051351]지각|[M051363]생지황|[M040070]당귀",
  "main_item_ingr_eng": "Angelica Gigas Root/Aurantii Fructus Immaturus/Cannabis Semen/Peach Kernel/Rehmanniae Radix Recens",
  "edi_code": "",
  "atc_code": "A06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702108",
- "history_fetched_at": "2026-08-28T13:23:48Z",
  "revisions": [
   {
    "revision_id": "199702108-f816b996",
    "content_sha256": "f816b99628b7fe15218520f2d9e040597f124c64b81b6ea1c4f1b23ad195e785",
    "ee_text": "노인성 변비",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702108/EE",
    "first_observed_at": "2026-08-28T13:23:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199702108-79e5ff9b",
+   "content_sha256": "79e5ff9b0467952a600698eba23a67287eb38054326e510bc30c6541e300f361",
+   "text": "보통 성인 1회 15환을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702108/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000586",
- "history_fetched_at": "2026-08-28T13:25:14Z",
  "revisions": [
   {
    "revision_id": "202000586-25d49eb9",
    "content_sha256": "25d49eb9c866f09a82f5bd7f0774a607e5337f870a0bccc66d43f82c7af1cae5",
    "ee_text": "다음의 경우의 비타민 E, B 1 , B 2 , B 6 , C의 보급 - 육체피로 - 임신⋅수유기 - 병중⋅병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000586/EE",
    "first_observed_at": "2026-08-28T13:25:14Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-02-04",
+   "last_observed_at": "2026-12-13T05:26:50Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000586-ca19ce70",
+   "content_sha256": "ca19ce70f08d38f361219f8746c72dd3f48a33856d49b24285593307cb377189",
+   "text": "· 만 12개월 이상 ~ 만 8세 미만 : 1일 1회, 1회 1포 · 만 8세 이상 어린이 및 성인 : 1일 2회, 1회 1포",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000586/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:50Z",
+   "last_observed_at": "2026-12-13T05:26:50Z"
   }
  ]
 }

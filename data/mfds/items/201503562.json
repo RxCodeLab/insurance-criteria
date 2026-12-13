@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201503562",
- "history_fetched_at": "2026-09-08T08:49:09Z",
  "revisions": [
   {
    "revision_id": "201503562-7fd1bb2b",
    "content_sha256": "7fd1bb2bd649eca282a6e6ba2530b0b03c2fb3330e73cd7027b106855ca078b7",
    "ee_text": "육체피로ㆍ병중병후ㆍ식욕부진ㆍ영양장애ㆍ발열성소모성질환ㆍ임신ㆍ수유기 등의 경우의 영양보급, 자양강장, 허약체질",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503562/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:09Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201503562-c67a2a07",
+   "content_sha256": "c67a2a075f43f181ae1516efbb776c01e9241bf27cb2b24a97a448b14df7db1a",
+   "text": "15세 이상 및 성인 : 1일 1회 1바이알(20mL)을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503562/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:02Z",
+   "last_observed_at": "2026-12-13T05:26:02Z"
   }
  ]
 }

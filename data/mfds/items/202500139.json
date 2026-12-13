@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A01AD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500139",
- "history_fetched_at": "2026-09-08T09:03:38Z",
  "revisions": [
   {
    "revision_id": "202500139-322f8755",
    "content_sha256": "322f87555c333670a811ce04cc76050fe219fa13bd46b03f7609514da0a8c0d6",
    "ee_text": "1. 주효능 효과 다음 질환에 의한 염증의 완화 : 치은염, 구내염, 아구창, 발치전ㆍ후, 인두염, 편도염, 방사선요법 및 삽관법 등의 물리적 원인에 의한 구강점막염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500139/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:38Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-01-17"
+   "last_observed_at": "2026-12-13T05:27:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500139-07202891",
+   "content_sha256": "07202891e9e36e25b40540aca2a8364f96e15468dd97ca2516fba16ae5422f7c",
+   "text": "ㆍ1회 15ml 1일 2-3회 원액 그대로 또는 소량의 물로 희석하여 양치질한다. ㆍ의사의 지도감독없이 7일 이상 연속투여하지 않는다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500139/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:37Z",
+   "last_observed_at": "2026-12-13T05:27:37Z"
   }
  ]
 }

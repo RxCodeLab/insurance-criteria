@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604031",
- "history_fetched_at": "2026-09-06T21:45:40Z",
  "revisions": [
   {
    "revision_id": "201604031-60bd18bc",
    "content_sha256": "60bd18bc4b4fd77a790b55b0c5a8edbd94601fb4e422aa3fcf14be8ed85acb09",
    "ee_text": "다음의 경우에서의 통증의 일시적 경감 : 경증(가벼운 증상)의 화상, 일광화상(햇볕 탄데), 외상(상처), 자상(찔린상처)",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604031/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:40Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604031-c32d9016",
+   "content_sha256": "c32d901688b42924ef64d185ff813b83f1de6bf4a27a38c74ad600f25e344ac8",
+   "text": "증상에 따라 1일 1 ~ 수회 환부(질환 부위)에 적당한 크기로 잘라 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604031/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

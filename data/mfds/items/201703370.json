@@ -12,17 +12,26 @@
  "edi_code": "650103081,650103091",
  "atc_code": "V08CA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201703370",
- "history_fetched_at": "2026-09-08T08:51:57Z",
  "revisions": [
   {
    "revision_id": "201703370-7c20b15c",
    "content_sha256": "7c20b15c5da236de713eec963a5df91fc905477eeeb8ca5900d9499d1a91e101",
    "ee_text": "1. 두뇌 및 척추 자기공명촬영시 조영 증강 2. 자기공명 혈관 조영에 조영증강 3. 간, 및 신장의 자기공명촬영시 조영증강 또한, 이 약은 전신(whole body)의 병리의 자기공명 촬영에 사용될 수 있다. 비정상적인 조직 혹은 병변의 시각화를 촉진하고 병적 조직과 정상 조직 사이의 감별을 돕는다.",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201703370/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:57Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201703370-4586d642",
+   "content_sha256": "4586d642fa4c78480b2917bbf00e1131f60c9340a17821e3bfc7a908625ea492",
+   "text": "일반적 정보 필요 용량을 정맥내 bolus 주사한다. 조영증강 자기공명촬영은 검사 프로토콜과 사용된 펄스 시퀀스(pulse sequence)에 따라 주사직후 시작할 수 있다. 일반적으로 조영증강 자기공명 혈관조영(CE-MRA)에서의 최적의 영상은 동맥 초회 통과시 관찰되며, CNS적응증(병소/조직 부위에 의존적임)은 이 약을 주사한 후 약 15분 이내에 관찰된다. T1-강조 검사 시퀀스(T1-weighted scanning sequences)는 특히 조영 증강 검사에 적합하다. 가능하면 환자가 누운 상태에서 조영제를 정맥내로 주사하고, 대부분의 부작용은 주사 후 30분 이내에 나타나므로 적어도 30분간 환자를 관찰한다. 투여용량 성인 및 신생아를 포함한 소아에서 권장 용량은 0.1 mmol/kg BW(체중)이다. 이는 1.0 M 용액 0.1 ml/kg BW와 동등하다. 성인에 한하여: ● 전신 자기공명촬영(자기공명 혈관 조영(MRA)제외) 일반적으로 0.1mL/Kg 용량은 임상적 의문(clinical question)에 대응하기에 충분하다. - CNS 적응증: 자기공명촬영에서 정상으로 관찰되었지만 병소에 대한 강한 임상적 의문이 남아있거나 환자치료에 더 정확한 정보가 필요한 경우에는 첫 주사 30분 이내에 0.2 mmol/kg까지 추가 주사할 수 있다. ● 조영증강 자기공명 혈관 조영(CE-MRA) ▪ 1분야(field of view) 조영: 75kg 미만 체중에 7.5 ml, 75 kg이상에 10 ml (0.1-0.15 mmol/kg에 해당) ▪ 1분야(field of view) 이상 조영시 : 75kg 미만 체중에 15 ml, 75 kg 이상 체중에 20 ml (0.2-0.3 mmol/kg에 해당)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201703370/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

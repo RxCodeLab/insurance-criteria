@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201705788",
- "history_fetched_at": "2026-09-08T08:52:07Z",
  "revisions": [
   {
    "revision_id": "201705788-2efa886b",
    "content_sha256": "2efa886b93cf8fa99c8ce388a0b1e03f1a8cf6a78f7e140d8392ac57864e5e6c",
    "ee_text": "1. 다음 경우의 비타민B1, B2, B6 의 보급 - 육체피로, 임신·수유기, 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하 시 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. · 다음의 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등), 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 · 각기, 눈의 피로",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705788/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:07Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201705788-b4d4fbd0",
+   "content_sha256": "b4d4fbd0f5ea90349a0fc6aa995d5250a46cad3b37acbf103a5b07c8419bdcc0",
+   "text": "성인 1회 1병, 1일 2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201705788/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:19Z",
+   "last_observed_at": "2026-12-13T05:26:19Z"
   }
  ]
 }

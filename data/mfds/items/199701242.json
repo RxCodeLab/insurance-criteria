@@ -12,17 +12,26 @@
  "edi_code": "644802450",
  "atc_code": "A02AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701242",
- "history_fetched_at": "2026-08-28T13:23:48Z",
  "revisions": [
   {
    "revision_id": "199701242-a7008916",
    "content_sha256": "a7008916a778abe05e79547f8bde77742dd6d63243b7ba259c435a2eb8765213",
    "ee_text": "1. 주효능 효과 1) 다음 질환의 제산작용 및 증상의 개선 : 위.십이지장궤양, 위염, 위산과다 2) 칼슘보급",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701242/EE",
    "first_observed_at": "2026-08-28T13:23:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701242-ffa0a1cf",
+   "content_sha256": "ffa0a1cf2b8c6b23617dbd1012bd546a5576086f614f46b1da41014270589040",
+   "text": "ㅇ성인 1) 위.십이지장궤양, 위염, 위산과다 : 탄산칼슘으로서 1일 1-5g을 3-4회 분 할 경구투여한다. 2) 칼슘보급 : 1일 1.5-3g을 1-2회 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701242/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

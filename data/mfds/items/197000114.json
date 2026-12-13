@@ -13,6 +13,11 @@
  "atc_code": "B05AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197000114",
  "history_fetched_at": "2026-12-06T13:54:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a21b8ab6ea75606a0f1085c9ad03aba44a3962cc9f3b3ea7ea6d27f140176029",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000114/EE"
+ ],
  "revisions": [
   {
    "revision_id": "197000114-a21b8ab6",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a21b8ab6ea75606a0f1085c9ad03aba44a3962cc9f3b3ea7ea6d27f140176029",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000114/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "197000114-b5ab1a39",
+   "content_sha256": "b5ab1a39da557e3ca023989991511af5783be9bcb212fa531c7bc60fe5ebf518",
+   "text": "(5%) 1일 사람혈청알부민으로서 25g(5%로서 500mL)을 분당 2～4mL의 속도로 천천히 정맥 또는 점적 정맥주사한다. 체중, 연령, 증상에 따라 적절히 증감한다. (20%) 1일 사람혈청알부민으로서 25g~75g에 해당하는 양(20%로서 125~375mL)을 분당 2～4mL의 속도로 천천히 정맥 또는 점적 정맥주사한다. 필요에 따라 5% 포도당에 희석 사용이 가능하다. 체중, 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000114/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

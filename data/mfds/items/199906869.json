@@ -12,17 +12,26 @@
  "edi_code": "650000471",
  "atc_code": "R03AC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199906869",
- "history_fetched_at": "2026-09-08T08:33:13Z",
  "revisions": [
   {
    "revision_id": "199906869-24474e49",
    "content_sha256": "24474e499310b6c176b79ae4b8977ea2beaa284be16a5b2c4305b38f0e2203af",
    "ee_text": "다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 만성기관지염, 폐기종.",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906869/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:13Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199906869-7268d346",
+   "content_sha256": "7268d3468c8724fd2ef6c922fa3e5827ad33a7ed053bcd6075c68b6d2ee3089a",
+   "text": "이 약은 경구흡입용으로만 사용해야 한다. 흡입과 동시에 에어로졸 분무가 어려운 환자의 경우 흡입보조기구를 사용할 수 있다. ◦성인(고령환자 포함) 기관지경련 등의 급성 천식증상에는 최소 초회투여량으로 1회 1번(100㎍)분무하고 필요시 2번까지 분무할 수 있다. 알러지원 유발성 또는 운동유발성 천식증상의 예방에는 운동시작전 10~15분에 2번 분무한다. 만성적으로 사용할 때에는 1회 2번, 1일 4회까지 분무할 수 있다. ◦소아 기관지경련 등의 급성 천식증상에는 알러지원에 노출되기 전 또는 운동전에 1번, 필요시 2번 분무한다. 만성적으로 사용할 때에는 1회 2번, 1일 4회까지 분무할 수 있다. 이 약은 24시간 내에 8번을 초과해서 분무해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906869/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

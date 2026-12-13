@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:37:55Z",
    "last_observed_at": "2026-09-08T08:37:55Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401814-c4c9d9f1",
+   "content_sha256": "c4c9d9f1b9636f4f7963c4a4fa5af4e00d1562614d6af78fd60524a3b3d17d03",
+   "text": "증상 발현후 24시간 이내에 1일 용량(1-4정, 시티콜린으로서 500-2000밀리그람)을 1일 1-2회 나누어 복용한다 1일 용량은 환자의 증상에 따라 조절한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401814/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
  ]
 }

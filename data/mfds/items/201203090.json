@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201203090",
- "history_fetched_at": "2026-08-27T12:03:57Z",
  "revisions": [
   {
    "revision_id": "201203090-c97373ae",
    "content_sha256": "c97373aecf9a5fb7417460fe5525c33b44f9e44f33dffbe8fd287529c296c73f",
    "ee_text": "다음 질환의 치료 보조 : 급ㆍ만성간염, 지방간, 간경변, 중독성간질환",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201203090/EE",
    "first_observed_at": "2026-08-27T12:03:57Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:44Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201203090-d2cdcf40",
+   "content_sha256": "d2cdcf405b25aed51dacda0e2c691bdbfefcf801afaa9b9798c6dde4d83bd305",
+   "text": "성인 1일 1~2 바이알을 주사용증류수 4㎖를 가하여 용해한 후 정맥내 서서히 주사한다. 단, 주사용제로서 전해질이 함유되지 않은 주사용증류수(약전)을 사용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201203090/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

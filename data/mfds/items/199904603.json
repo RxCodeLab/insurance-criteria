@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199904603",
- "history_fetched_at": "2026-12-04T22:08:50Z",
  "revisions": [
   {
    "revision_id": "199904603-4116fe0a",
    "content_sha256": "4116fe0a2fa0eda8f1a5d1c4e7722120dc22a718b495e1c8920da6001d96a353",
    "ee_text": "식체(위체) 경향이 있는 다음 증상 : 식욕감퇴(식욕부진)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904603/EE",
    "first_observed_at": "2026-08-28T13:23:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2020-04-13",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
   },
   {
@@ -34,8 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:51Z"
   }
  ],
- "history_revision": [
-  "4116fe0a2fa0eda8f1a5d1c4e7722120dc22a718b495e1c8920da6001d96a353",
-  "9"
+ "usage_revisions": [
+  {
+   "revision_id": "199904603-2c7ac2a6",
+   "content_sha256": "2c7ac2a600dc64c305f2cd0b737d884a6affa009c918d2c3dee0754557305760",
+   "text": "보통 성인 1회 1회 용량(3.2 g)을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904603/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

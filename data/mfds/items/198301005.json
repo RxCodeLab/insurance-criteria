@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "R05CB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198301005",
- "history_fetched_at": "2026-12-06T21:13:46Z",
  "revisions": [
   {
    "revision_id": "198301005-7b161b80",
    "content_sha256": "7b161b80f014b4859216ad98a003ee8f5b1e78743f6c6ddc98624b530aa4e9e0",
    "ee_text": "1. 다음 질환에서의 객담(가래)배출곤란 : 급·만성기관지염, 기관지천식, 기관지확장증, 인두염 2. 만성부비동염의 배농",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301005/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:53Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "7b161b80f014b4859216ad98a003ee8f5b1e78743f6c6ddc98624b530aa4e9e0",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198301005-1fea77cc",
+   "content_sha256": "1fea77cc233aa1b7761ff978bcd2c8b32c108db97e73420f56bfc655d8edb585",
+   "text": "* 150 mg 소아 : 카르보시스테인으로서 1일 체중 kg당 20 ～ 30 mg을 분할 복용한다. <연령에 따른 표준 투여량> 7 이상 ～ 12세 이하 : 이 약으로서 1회 150 ～ 300 mg 1일 3회 복용한다. * 375 mg 성인 : 카르보시스테인으로서 초기에 1회 750 mg 1일 3회 복용하고 증상이 나아지면 1회 375 mg 1일 4회 복용한다. * 500 mg 성인 : 카르보시스테인으로서 1회 500 mg 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301005/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20261016",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223183]카페인무수물|[M040355]아스피린|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M040355]아스피린|[M223183]카페인무수물",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine/Aspirin",
  "edi_code": "",
- "atc_code": "",
+ "atc_code": "N02BE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603167",
- "history_fetched_at": "2026-11-07T18:54:33Z",
  "revisions": [
   {
    "revision_id": "202603167-3a83cc31",
    "content_sha256": "3a83cc31b9e4e347158d57eec3ba5d42da9d3b38719c0de8331ef0ceaedead5e",
    "ee_text": "○ 두통, 치통, 발치 후 동통(통증), 인후통, 귀의 통증, 관절통, 신경통, 요통, 근육통, 견통(어깨결림), 타박통, 골절통, 염좌통(삠 통증), 월경통(생리통), 외상통의 진통 ○ 오한, 발열 시의 해열",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603167/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:54:33Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-10-16"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603167-6d690797",
+   "content_sha256": "6d69079788dce950a35ab577bf3f83b7d8bbe3285b6f2fe855796772ef64f50e",
+   "text": "만 15세 이상 성인: 1회 1정, 1일 1~3회 공복시를 피하여 복용한다. 복용간격은 1일 2회 복용 시 6시간 이상, 1일 3회 복용 시 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603167/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

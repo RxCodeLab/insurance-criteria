@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600383",
- "history_fetched_at": "2026-09-08T09:04:45Z",
  "revisions": [
   {
    "revision_id": "202600383-74609bf4",
    "content_sha256": "74609bf4f98399b9985e3042a7d33dfbf698dc49aa2c6366a1c795cdaea245d6",
    "ee_text": "췌장 외분비 기능장애",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600383/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:45Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-11"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600383-69e28f25",
+   "content_sha256": "69e28f252067f5fcc6d89ae0a7c7a12106c99381d06bcd5ed2e0f71b0f9ed495",
+   "text": "1일 3회, 1회 지방소화력단위 40,000EP단위를 식사 중 충분한 물과 함께 씹지 않고 복용한다. 환자 개개인의 필요량, 질병의 경중도, 음식물 조성에 따라 적절히 증감한다. 1일 체중 kg당 지방소화력단위 15,000~20,000 EP 단위의 용량을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600383/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

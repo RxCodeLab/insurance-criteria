@@ -13,6 +13,11 @@
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400249",
  "history_fetched_at": "2026-12-06T21:16:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2c308edb9be614e0b604e3efb06e52632b1fba2bece44f5ed5460d70a392d4ff",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400249/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198400249-2c308edb",
@@ -33,9 +38,15 @@
    "last_observed_at": "2026-08-28T13:23:39Z"
   }
  ],
- "history_revision": [
-  "2c308edb9be614e0b604e3efb06e52632b1fba2bece44f5ed5460d70a392d4ff",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400249/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198400249-be975f70",
+   "content_sha256": "be975f70b0b2dba09f98d19c41aee494230a7715b7b065b30971398ea1594688",
+   "text": "약면의 폴리에스텔필름을 벗기고 환부(질환부위)에 1일 1～2회 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198400249/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

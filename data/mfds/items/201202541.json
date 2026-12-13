@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201202541",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201202541-04cd4fa8",
    "content_sha256": "04cd4fa8111cdf61ee487366950472abf50c033f4982219cba94764acaadd1d1",
    "ee_text": "1. 만성 간질환의 간기능 개선 2. 간기능 장애에 의한 전신권태, 소화불량, 식욕부진, 육체피로",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202541/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201202541-be0d2a02",
+   "content_sha256": "be0d2a0219819b336c7ab3cdc84bf0913986284b8d19aa93cfebe984c0cfc9bf",
+   "text": "성인 1회 1캡슐 1일 3회 식후 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201202541/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

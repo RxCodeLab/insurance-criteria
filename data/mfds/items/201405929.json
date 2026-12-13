@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405929",
- "history_fetched_at": "2026-09-08T08:48:09Z",
  "revisions": [
   {
    "revision_id": "201405929-a4cfe965",
    "content_sha256": "a4cfe9652a891ea27d28488199ebec21eb13749d9b0a66b8dbe0da8450668cda",
    "ee_text": "관절통, 근육통",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405929/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:09Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405929-f53ae0f0",
+   "content_sha256": "f53ae0f069beb504fd1796d8bc20958c93f94ddd8d70915cb66e210f1118f6ba",
+   "text": "보통 성인 1일 6.0g을 2∼3회 나누어 식전 또는 식간(식사 때와 식사 때 사이)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405929/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

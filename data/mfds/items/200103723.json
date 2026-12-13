@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX13",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200103723",
- "history_fetched_at": "2026-09-08T08:35:39Z",
  "revisions": [
   {
    "revision_id": "200103723-6a9a41e9",
    "content_sha256": "6a9a41e9736faec7420659370d53264fab5cd94fdba750e46894085c6df88b90",
    "ee_text": "알러지성 비염(재채기, 코막힘, 가려움증, 눈의 작열감), 만성 특발성 두드러기",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103723/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:39Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200103723-5ca10e36",
+   "content_sha256": "5ca10e3611bfa0ae51a467809359d7292ebb986ad39a1c4808849b99f49b449e",
+   "text": "·1.성인 및 12세 이상의 소아 : 로라타딘으로서 1일 1회 10mg을 경구투여한다. ·2.6-12세 미만의 소아: 1) 체중 30kg이상 : 본제로서 1일 1회 10mg 투여한다. 2) 체중 30kg이하 : 본제로서 1일 1회 5mg 투여한다. ·연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103723/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200808116",
- "history_fetched_at": "2026-09-08T08:42:43Z",
  "revisions": [
   {
    "revision_id": "200808116-f30c8ce9",
    "content_sha256": "f30c8ce919a929ffc3040f036ee294bbf52538317c459e85fe3d7a5bc389de3d",
    "ee_text": "욕창, 화상(2도 또는 3도)으로 인한 국소적 피부손상, 하지궤양",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200808116/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:43Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200808116-ed8f5647",
+   "content_sha256": "ed8f56474d7fbf64d9dc1bb01b93a7af97f09cfef5c8edb6aca656c87277fca1",
+   "text": "첨부용해액 1㎖당 트라페르민으로서 100㎍을 사용시에 용해하고, 궤양면을 깨끗이 닦은 후 전용 분무기로 1일 1회(5번 분무, 트라페르민으로서 30㎍) 적용 1) 궤양의 최대경이 6㎝를 넘지 않는 경우 ; 궤양면으로부터 약 5㎝거리에서 5번 분무 2) 궤양의 최대경이 6㎝를 넘는 경우 ; 약제가 동일 궤양면에 5번 분무되도록 궤양면으로부터 약 5㎝의 거리를 두고 같은 방법으로 조작을 반복한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200808116/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:35Z",
+   "last_observed_at": "2026-12-13T05:25:35Z"
   }
  ]
 }

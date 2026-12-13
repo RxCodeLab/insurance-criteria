@@ -7,22 +7,31 @@
  "permit_date": "20251210",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040262]산화마그네슘|[M040133]리보플라빈|[M082487]파마브롬|[M051259]이부프로펜",
+ "main_item_ingr": "[M051259]이부프로펜|[M082487]파마브롬|[M040133]리보플라빈|[M040262]산화마그네슘",
  "main_item_ingr_eng": "Ibuprofen/Magnesium Oxide/Pamabrom/Riboflavin",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202503227",
- "history_fetched_at": "2026-08-28T13:25:38Z",
  "revisions": [
   {
    "revision_id": "202503227-3de0e37c",
    "content_sha256": "3de0e37cebead78e05760b883a228b9492b9a9907b4c15552014705a329305ea",
    "ee_text": "1) 두통, 치통, 발치(이를 뽑음)후 동통(통증), 인후(목구멍)통, 귀의 통증, 관절통, 신경통, 요(허리)통, 근육통, 견통(어깨결림), 타박통, 골절통, 염좌통(삠통증), 월경통(생리통), 외상(상처)통의 진통 2) 오한(춥고 떨리는 증상), 발열시의 해열",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503227/EE",
    "first_observed_at": "2026-08-28T13:25:38Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-12-10",
+   "last_observed_at": "2026-12-13T05:27:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202503227-c48c1ff0",
+   "content_sha256": "c48c1ff0cde02c0df54acef26862266e2d2db509d22751b67d0a40b09a063b72",
+   "text": "만 15세 이상 및 성인 : 1일 1~3회, 1회 1~2캡슐 만 8세 이상 ~ 만 15세 미만 : 1일 1~3회, 1회 1캡슐 공복(빈 속)시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202503227/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:43Z",
+   "last_observed_at": "2026-12-13T05:27:43Z"
   }
  ]
 }

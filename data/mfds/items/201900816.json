@@ -7,22 +7,31 @@
  "permit_date": "20190131",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M258743]살메테롤지나포산염(미분화)|[M245524]플루티카손프로피오네이드(미분화)",
+ "main_item_ingr": "[M245524]플루티카손프로피오네이드(미분화)|[M258743]살메테롤지나포산염(미분화)",
  "main_item_ingr_eng": "Fluticasone Propionate Micronized/Salmeterol Xinafoate Micronized",
  "edi_code": "671806851",
  "atc_code": "R03AK06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900816",
- "history_fetched_at": "2026-08-28T13:25:04Z",
  "revisions": [
   {
    "revision_id": "201900816-f55b23a0",
    "content_sha256": "f55b23a04b44eee3153d823982b2f3472804b6c7463f1e58e531b33ce4b89eb2",
    "ee_text": "기관지 확장제와 흡입용 코르티코스테로이드의 병용투여가 적절하다고 판단된 천식의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900816/EE",
    "first_observed_at": "2026-08-28T13:25:04Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-02-06",
+   "last_observed_at": "2026-12-13T05:26:31Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900816-70214070",
+   "content_sha256": "70214070b2187bd4f91b527fb68e51e34963f97aabcd6717c3a89156a11a8b78",
+   "text": "이 약은 경구흡입용으로만 사용하여야 하며, 증상이 나타나지 않더라도 최적효과를 위하여 매일 사용하도록 한다. 이 약의 최적 투여량을 유지하기 위해서는 정기적으로 환자를 평가해야 하며, 의사나 약사의 조언 없이 환자 임의로 투여량을 변경하지 않도록 한다. 투여량은 증상을 효과적으로 조절할 수 있는 최소용량으로 한다. 이 약의 최소용량을 투여하여 천식 증상이 조절되면, 다음 단계로 흡입용 코르티코스테로이드 단독요법을 시험해 볼 수 있다. 질환의 중증도에 따라서 적절한 양의 플루티카손프로피오네이트가 함유된 이 약을 투여해야 하며, 권장량 이상의 용량투여가 필요하면 적절한 베타효능약 또는 코르티코스테로이드를 처방해야 한다. ○ 성인 및 12세 이상의 소아 : 질환의 심각도에 따라 다음 용량을 분무흡입한다. 살메테롤 50 μg + 플루티카손프로피오네이트 100 μg을 1일 2회 또는 살메테롤 50 μg + 플루티카손프로피오네이트 250 μg을 1일 2회 또는 살메테롤 50 μg + 플루티카손프로피오네이트 500 μg을 1일 2회 ○ 4 ∼ 11세의 소아 : 살메테롤 50 μg + 플루티카손프로피오네이트 100 μg을 1일 2회 분무흡입한다. ○ 4세 미만의 소아에서 이 약의 사용에 대한 유용한 자료는 없다. ○ 고령자, 신부전 환자에서 투여량을 조절할 필요가 없으며 간부전 환자에서 이 약의 사용에 대한 유용한 자료가 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900816/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:31Z",
+   "last_observed_at": "2026-12-13T05:26:31Z"
   }
  ]
 }

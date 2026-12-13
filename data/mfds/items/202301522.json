@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301522",
- "history_fetched_at": "2026-09-08T09:02:03Z",
  "revisions": [
   {
    "revision_id": "202301522-b30f1fcb",
    "content_sha256": "b30f1fcbd4aff5e4ea30daf66e73ef5ff88b5683317e4646be71333701a0c6ef",
    "ee_text": "다음의 경우 자양강장 : 식욕부진, 육체피로, 허약체질, 병후의 체력저하, 위장허약, 혈색불량, 냉증, 발육기",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301522/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:03Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-05-11"
+   "last_observed_at": "2026-12-13T05:27:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301522-446f1050",
+   "content_sha256": "446f1050a332a8c2cc3508160dba0abefcff5936f2bcd76b8cfc8bd955a253fd",
+   "text": "성인 1회 5 g, 11세 이상 15세 미만 3.3 g(성인 용량의 2/3), 8세 이상 11세 미만 2.5 g(성인 용량의 1/2)을 그대로 복용하거나 온탕에 타서 1일 1 ~ 2회 복용한다. 8세 미만은 복용하지 말 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301522/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:28Z",
+   "last_observed_at": "2026-12-13T05:27:28Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "670701970",
  "atc_code": "C05CA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002089",
- "history_fetched_at": "2026-09-08T08:58:11Z",
  "revisions": [
   {
    "revision_id": "202002089-251b5722",
    "content_sha256": "251b572282150fcbc879b21cc6aed6f7a1a268909e354ffefe9c3b6cb446de54",
    "ee_text": "1. 정맥부전과 관련된 증상의 개선 : 다리 중압감, 통증 2. 모세혈관 취약증에 의한 장애의 보조치료 3. 치질과 관련된 징후의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002089/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:11Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-03-25"
+   "last_observed_at": "2026-12-13T05:26:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202002089-b07fa815",
+   "content_sha256": "b07fa815db23b80e7fbb0a55f7ccab640bd5453fd1cab08ca9a43ed0bd74689d",
+   "text": "정맥 부전 : 디오스민으로서 1회 600mg 1일 1회 (매일 아침 식전에) 복용한다. 치질 : 디오스민으로서 1회 600mg 1일 2 ~ 3회(1,200~1,800mg) 식사 시 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002089/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:53Z",
+   "last_observed_at": "2026-12-13T05:26:53Z"
   }
  ]
 }

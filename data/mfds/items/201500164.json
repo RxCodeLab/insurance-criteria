@@ -7,22 +7,31 @@
  "permit_date": "20150113",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M258994]아스코르브산|[M040438]염화칼륨|[M040426]염화나트륨|[M082173]무수황산나트륨|[M103014]폴리에틸렌글리콜3350|[M246709]아스코르브산나트륨",
+ "main_item_ingr": "[M246709]아스코르브산나트륨|[M258994]아스코르브산|[M040438]염화칼륨|[M040426]염화나트륨|[M082173]무수황산나트륨|[M103014]폴리에틸렌글리콜3350",
  "main_item_ingr_eng": "Anhydrous Sodium Sulfate/Ascorbic Acid/Polyethylene Glycol 3350/Potassium Chloride/Sodium Ascorbate/Sodium Chloride",
  "edi_code": "659900940",
  "atc_code": "A06AD65",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500164",
- "history_fetched_at": "2026-08-28T13:24:40Z",
  "revisions": [
   {
    "revision_id": "201500164-96c57701",
    "content_sha256": "96c57701c578c6eaebaa6164fdf94122529a65fc7ce669852834e9da3ba1f752",
    "ee_text": "대장(X선, 내시경)검사 시의 전처치용 장세척",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500164/EE",
    "first_observed_at": "2026-08-28T13:24:40Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:58Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500164-a07df204",
+   "content_sha256": "a07df204e14a14ef805e06fc4b32b3efd3d470990b6fca0a4e5778ba027f2bf3",
+   "text": "18세 이상 성인에서 아래와 같이 분할 또는 분할하지 않고 복용한다. [조제방법] 파우치A제 1포와 파우치B제 1포를 일회용 용기(500ml)에 넣고 적당량의 물에 녹인 다음, 추가로 물을 500mL 표시선까지 채운 후 잘 흔들어 용액을 균질하게 조제한다. 조제용액은 500ml 씩 총 4회 조제한다. 필요 시 이 용액을 마시기 전에 냉장할 수 있다. 조제된 용액은 냉장에서 보관하고 24시간 이내에 사용해야 한다. [복용 방법] 1) 분할 복용 방법 : 대장내시경 검사 전날 저녁 조제 용액 1L(용액 500ml * 2회 조제)를 1시간 동안 복용하고(15분마다 250mL 1컵씩), 물 500ml를 추가로 마신다. 그 다음날 아침 조제 용액 1L(용액 500ml * 2회 조제)를 1시간동안 복용하고, 물 500ml를 추가로 마신다. 이 과정은 대장내시경 검사를 시작하기 최소한 1시간 전에 완료되어야 한다. 2) 비분할 복용(저녁) 방법 : 대장내시경 검사 전날 저녁 6시경, 조제 용액 1L(용액 500ml * 2회 조제)를 1시간 동안 복용하고(15분마다 250mL 1컵씩), 1.5시간 후 조제 용액 1L(용액 500ml * 2회 조제)를 1시간 동안 복용 후 물 1L를 추가로 마신다. [포장형태] (자재 기입) 하프렙산은 박스 안에 조제를 위한 일회용 용기(500mL)와 파우치 8개(파우치 A제 4개, 파우치 B제 4개)가 들어 있습니다. 하프렙산은 산제로 물에 녹여 조제한 후 총 2L를 복용합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500164/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

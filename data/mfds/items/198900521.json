@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "C01CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900521",
- "history_fetched_at": "2026-12-08T23:45:12Z",
  "revisions": [
   {
    "revision_id": "198900521-11ecb5a6",
    "content_sha256": "11ecb5a69382f7fb7e834d5f7f1b236d3bb00f8fb9168b9146dd96725536fdbc",
    "ee_text": "심근경색, 외상, 내독성패혈증, 수술후·신장애·만성심대상부전증(울혈성심부전)으로 인한 쇽, 핍뇨, 무뇨증, 심박출량 감소로 인한 저혈압",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900521/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:50Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "11ecb5a69382f7fb7e834d5f7f1b236d3bb00f8fb9168b9146dd96725536fdbc",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "198900521-d9059846",
+   "content_sha256": "d90598461a104d3baa9d66309c36aba9b9e5d3a90d432e2ec03e7c2dfdf04d75",
+   "text": "1. 용량 성인 : 도파민염산염으로서 체중 kg당 2～5μg/분을 정맥주사한다. 중증인 경우에는 체중 kg당 5～10μg/분에서 20～50μg/분까지 증량하여 정맥주사할 수 있다. 연령, 증상에 따라 적절히 증감한다. 2. 이 약을 투여하기 전에 혈액이나 혈장을 투여하여 정맥압이 10～15cm H20, 폐쐐기압이 14～ 18mmHg가 되도록 한다. 3. 체중 kg당 50μg/분 이상 투여할 경우에는 요량 검사를 자주 한다. 4. 희석용액 정맥주사시 250mL 또는 500mL의 다음 용액에 희석하여 사용한다. : 생리식염주사액, 5% 포도당 주사액, 5% 포도당가 0.9% 생리식염주사액, 0.45% 생리식염주사액에 용해시킨 5% 포도당, 락트산 함유 링겔액에 용해시킨 5% 포도당, 락트산나트륨주사액, 락트산함유 링겔액 등",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900521/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

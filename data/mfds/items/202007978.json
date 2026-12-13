@@ -7,22 +7,31 @@
  "permit_date": "20201118",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M081569]아시클로버|[M101579]히드로코르티손",
+ "main_item_ingr": "[M101579]히드로코르티손|[M081569]아시클로버",
  "main_item_ingr_eng": "Acyclovir/Hydrocortisone",
  "edi_code": "",
  "atc_code": "D06BB53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007978",
- "history_fetched_at": "2026-08-28T13:25:22Z",
  "revisions": [
   {
    "revision_id": "202007978-17336351",
    "content_sha256": "17336351e5a0438e4924a2194e407f0f684b4a4f989e42e020481ffab2b51949",
    "ee_text": "재발성 구순포진의 초기 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007978/EE",
    "first_observed_at": "2026-08-28T13:25:22Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-11-18",
+   "last_observed_at": "2026-12-13T05:27:02Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202007978-7cd4a20e",
+   "content_sha256": "7cd4a20e0ed96fe6d8b8759169cf99c5cc479140ce76f7e0712a41fcdb60613a",
+   "text": "성인: 환부의 가장자리까지 충분히 적용할 수 있는 적당량으로 하여 1일 5회, 5일동안 사용합니다. 치료는 초기증상 및 증후가 보이는 즉시 가능한 빨리 시작합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007978/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:02Z",
+   "last_observed_at": "2026-12-13T05:27:02Z"
   }
  ]
 }

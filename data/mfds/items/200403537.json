@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01GA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403537",
- "history_fetched_at": "2026-09-08T08:38:23Z",
  "revisions": [
   {
    "revision_id": "200403537-8fc97f99",
    "content_sha256": "8fc97f997ea9be0614efd3e5bebfa6e84458dc588c1d1e8c5e20abb50d709054",
    "ee_text": "표재성 충혈(원인요법과 병용)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403537/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:23Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403537-0d312068",
+   "content_sha256": "0d312068ef259de001e3a55c06f28cd45c83adf1fa114de6aa168a5cbc006746",
+   "text": "1회 1-2방울 1일 2-4회 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403537/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

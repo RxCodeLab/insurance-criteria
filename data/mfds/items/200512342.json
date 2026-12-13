@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200512342",
- "history_fetched_at": "2026-09-08T08:39:42Z",
  "revisions": [
   {
    "revision_id": "200512342-f892f282",
    "content_sha256": "f892f2829dc554a2abba151b97464d4bc66ba0f3a73fce78194e4240ea33204a",
    "ee_text": "만성 간질환에 있어서의 간기능의 개선",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200512342/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:42Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200512342-f36e7b05",
+   "content_sha256": "f36e7b05757ecd246b6df31b56305b06654c8d144684016cf15c4003d3686679",
+   "text": "성인 : 자하거가수분해물로서 보통 1일 1회, 1회 2 mL 피하 또는 근육주사한다. 증상에 따라 1일 2 ～ 3회 주사 할 수 있다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200512342/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

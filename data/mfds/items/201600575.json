@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N01BB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201600575",
- "history_fetched_at": "2026-08-28T13:24:47Z",
  "revisions": [
   {
    "revision_id": "201600575-6400ed67",
    "content_sha256": "6400ed670bd4e15df4df0cb2992d776468101e3b9c76019d02a3fd6d5d12ccde",
    "ee_text": "다음 시술시 표면마취, 소독 : 카테터 삽입, 요도(남성·여성)내 수술, 각종 내시경 검사, 삽관, 시술로 인한 직장과 결장에서의 손상 예방",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600575/EE",
    "first_observed_at": "2026-08-28T13:24:47Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:07Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201600575-8baf5749",
+   "content_sha256": "8baf57496604e5ac04f2666d0d7e99135e42a5bcb3715f23ccae9985a7f8bd83",
+   "text": "1. 카테터삽입 이 약 6 mL 또는 11 mL를 주입한다. 귀두와 요도를 깨끗이 한 후 요도에 서서히 주입하고 국소마취와 소독효과가 나타낼 때까지 귀두를 압박한다. 2. 방광경검사 이 약 11 mL를 사용하며, 필요시 6 mL 또는 11 mL를 추가로 주입한다. 외부조임근을 포함하여 전체요도에 도포한다. 3. 요도협착(요도구절개술) 이 약 11 mL를 사용하며, 필요시 6 mL 또는 11 mL를 추가로 주입하고 클램프로 집어준다. 요도 마취효과는 5 ∼ 10분 후 나타난다. 4. 소독 이 약 6 mL 또는 11 mL 를 점막에 골고루 바르거나 주입한다. 5. 기타 적용부위에 6 mL 또는 11 mL를 천천히 주입하며, 삽입될 카테터나 시술도구에 골고루 도포한다. 국소마취 및 소독효과는 5 ∼ 10분 후에 나타난다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201600575/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:07Z",
+   "last_observed_at": "2026-12-13T05:26:07Z"
   }
  ]
 }

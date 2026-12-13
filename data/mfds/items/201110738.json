@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201110738",
- "history_fetched_at": "2026-09-08T08:45:05Z",
  "revisions": [
   {
    "revision_id": "201110738-aecee3ec",
    "content_sha256": "aecee3ec009da46c8a3688f83095bada2ade930c5b6af9b095c4231477ca09f4",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 식체(위체), 구역, 구토",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110738/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:05Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201110738-c035055a",
+   "content_sha256": "c035055a7a0daa4212b5062451bee8d82d9791abf7ff98385525e8072657592a",
+   "text": "성인 : 1회 1병(75ml) 소아 : 1회 11-14세 2/3병 (50ml) 8-10세 1/2병 (40ml) 5-7 세 1/3병 (25ml) 3-4 세 1/4병 (20ml) 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201110738/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

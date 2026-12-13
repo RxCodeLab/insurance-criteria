@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N05CM",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602370",
- "history_fetched_at": "2026-08-27T12:30:39Z",
  "revisions": [
   {
    "revision_id": "202602370-d5a600e4",
    "content_sha256": "d5a600e47a044c52b434f93a117369c1ba1f8c6d8b6f38d433a3ead6b1f37c62",
    "ee_text": "일시적 불면증의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602370/EE",
    "first_observed_at": "2026-08-27T12:30:39Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-08-13",
+   "last_observed_at": "2026-12-13T05:27:48Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602370-5f2eed11",
+   "content_sha256": "5f2eed113fa36165e683c6ad0b0585e8339802b8745edda53ea189fe00143cde",
+   "text": "성인 : 1일 1회 디펜히드라민염산염으로서 50mg을 취침 전 경구투여한다(복용한다). 개인에 따라 디펜히드라민염산염으로서 50mg 복용시 과도한 진정작용이 나타날 경우 25mg을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602370/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

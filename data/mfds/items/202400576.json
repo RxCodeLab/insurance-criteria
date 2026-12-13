@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:33Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400576-8ab69c2c",
+   "content_sha256": "8ab69c2ce09b274a28a9485c8c90c7083fbc21930a1cb0ccc18334d09544d6d7",
+   "text": "1일 수회 환부에 적당량을 적용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400576/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:34Z",
+   "last_observed_at": "2026-12-13T05:27:34Z"
+  }
  ]
 }

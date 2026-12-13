@@ -7,22 +7,31 @@
  "permit_date": "20150306",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040536]지실|[M040007]건강|[M040523]작약|[M040071]대추|[M040006]감초|[M040048]길경",
+ "main_item_ingr": "[M040007]건강|[M040523]작약|[M040071]대추|[M040006]감초|[M040048]길경|[M040536]지실",
  "main_item_ingr_eng": "Ginger/Jujube/Licorice/Peony Root/Platycodon Root/Poncirus Immature Fruit",
  "edi_code": "",
  "atc_code": "J01XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501215",
- "history_fetched_at": "2026-08-28T13:24:41Z",
  "revisions": [
   {
    "revision_id": "201501215-91727f28",
    "content_sha256": "91727f28641ac01c16806b2ace7bc7d44496b81f4d1d3b9eb488142274dd3da1",
    "ee_text": "발적(충혈되어 붉어짐), 부기, 단단해지고 통증을 수반하는 화농(곪음)성질환",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501215/EE",
    "first_observed_at": "2026-08-28T13:24:41Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501215-ae8f5c09",
+   "content_sha256": "ae8f5c09efdac303819165a68a72daaba9b49b763f389e9c48a84fad6a3979a0",
+   "text": "보통 성인 1회 2캡슐을 1일 3회 식전 또는 식간(식사때와 식사때 사이에)에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501215/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

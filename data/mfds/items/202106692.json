@@ -12,17 +12,34 @@
  "edi_code": "685800150",
  "atc_code": "C08DB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106692",
- "history_fetched_at": "2026-09-08T09:00:37Z",
  "revisions": [
   {
    "revision_id": "202106692-577ff172",
    "content_sha256": "577ff172d5a95c87321764c06986d6fef3f4f7ab66a1595ad8a8b464a314bc73",
    "ee_text": "협심증, 본태성고혈압(경증-중등도)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106692/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:37Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-09-29"
+   "last_observed_at": "2026-12-13T05:27:14Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106692-9a1ceea3",
+   "content_sha256": "9a1ceea36e7b1a54ccfa448b6dfe77f7d667a01c30f507f2abdf883b4c21e008",
+   "text": "1. 성인 : 초회량으로 딜티아젬염산염으로서 1일 1회 180㎎을 경구투여한다. 용량은 증상에 따라 2-4주 간격으로 증량할 수 있으며, 통상적인 유지용량은 1일 1회 240-360mg 이다. 1일 최대투여량은 360mg 이다. 2. 노인 및 간·신장애 환자 : 초회량으로 1일 1회 120㎎을 투여한다. 투여 중에 심박동수를 측정하여 50회 이하로 저하된 경우에는 증량하지 않는다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:14Z",
+   "last_observed_at": "2026-12-13T05:27:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106692/UD",
+   "official_revision_date": "20210929"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:47:57Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9a1ceea36e7b1a54ccfa448b6dfe77f7d667a01c30f507f2abdf883b4c21e008",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106692/UD"
  ]
 }

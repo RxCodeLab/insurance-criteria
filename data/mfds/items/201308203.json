@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BX14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308203",
- "history_fetched_at": "2026-08-27T13:48:06Z",
  "revisions": [
   {
    "revision_id": "201308203-f044a1e1",
    "content_sha256": "f044a1e10de2edd4acfa7db585caefdf125bd28581520e58510da17ffd3bf509",
    "ee_text": "1. 위궤양 2. 다음 질환의 위점막병변(미란,출혈,발적,부종)의 개선 : 급성위염, 만성위염의 급성악화기",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308203/EE",
    "first_observed_at": "2026-08-27T13:48:06Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:48Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308203-a686b954",
+   "content_sha256": "a686b954f9699b8fb3dc35d8dd6e9b793524f7a03731a888c7b3e83aa74705e9",
+   "text": "성인 : 레바미피드로서 1회 100 mg을 1일 3회 경구투여한다. 다만, 위궤양의 경우에는 아침, 저녁 및 취침 전에 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308203/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

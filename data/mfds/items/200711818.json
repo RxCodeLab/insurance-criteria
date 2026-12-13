@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200711818",
- "history_fetched_at": "2026-08-28T13:24:15Z",
  "revisions": [
   {
    "revision_id": "200711818-e0496748",
    "content_sha256": "e049674860cc3482407d56184a37e2b778e708676ff8f38c6becb86f7a2bd2f7",
    "ee_text": "수술, 절단, 화상, 사고 후의 비대성 · 켈로이드성, 운동제한성 또는 미용적 피부손상시의 상처 및 흉터, 외상(상처)성 경축(경련과 수축이 일어나 수축상태가 지속되는 현상), 상흔성 협착(좁아짐)",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711818/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711818-6edf153b",
+   "content_sha256": "6edf153b8bd7aafdebcd42757b71edf5e5b509ef741f5da523aaf286db099260",
+   "text": "상처 부위에 충분히 침투할 때까지 1일 수회(여러 차례) 가볍게 마사지한다. 상처가 심하거나 오래된 흉터일 경우 드레싱으로 고정하여 하루 저녁을 지낸다. 갓 생긴 상처의 경우, 극도의 추위, 자외선, 강한 마사지 등 신체적 자극을 피한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711818/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

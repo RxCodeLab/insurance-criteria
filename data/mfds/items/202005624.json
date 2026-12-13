@@ -7,22 +7,31 @@
  "permit_date": "20200804",
  "cancel_date": "20250804",
  "status": "유효기간만료",
- "main_item_ingr": "[M080221]스코폴리아엑스|[M246848]우루소데옥시콜산|[M050096]글리시리진산",
+ "main_item_ingr": "[M050096]글리시리진산|[M246848]우루소데옥시콜산|[M080221]스코폴리아엑스",
  "main_item_ingr_eng": "Glycyrrhizic Acid/Scopolia Extract/Ursodeoxycholic Acid",
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202005624",
- "history_fetched_at": "2026-09-08T08:59:19Z",
  "revisions": [
   {
    "revision_id": "202005624-286238c3",
    "content_sha256": "286238c3b12d46d86e2ad405992ae10e43fd39d2ee3a5cf7ad3fca20120802ff",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005624/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:19Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-08-04"
+   "last_observed_at": "2026-12-13T05:27:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202005624-becdbf7f",
+   "content_sha256": "becdbf7f01ccb5416cd779a36b9779032c756b3dc8741628c4ce35f93fc00de1",
+   "text": "만 15세 이상 성인 : 1 회 1 정 1 일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005624/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:01Z",
+   "last_observed_at": "2026-12-13T05:27:01Z"
   }
  ]
 }

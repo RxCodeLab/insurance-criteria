@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T12:37:30Z",
    "last_observed_at": "2026-08-27T12:37:30Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401821-68ee6a10",
+   "content_sha256": "68ee6a101a20b088fad4b4d3be44e0e27d70ee7b185fdd93c08fc4b88d910cd4",
+   "text": "성인 : 레보치록신나트륨으로서 보통 1일 1회 25-400㎍ 경구투여한다. 일반적인 초회 투여량은 25-100㎍이며 유지량은 100-400㎍ 이다. 단, 연령 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401821/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
  ]
 }

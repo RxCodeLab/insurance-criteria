@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:49:43Z",
    "last_observed_at": "2026-09-08T08:49:43Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507258-9d7b5ab4",
+   "content_sha256": "9d7b5ab4e416c9f4afdaba80aa19639bcc9314d9ee8d7e8bac20e5778c84f633",
+   "text": "성인 : 글루콘산칼슘으로서 0.4∼2 g을 분당 0.68∼1.36mEq의 속도로 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507258/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
+  }
  ]
 }

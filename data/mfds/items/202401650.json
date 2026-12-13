@@ -7,22 +7,31 @@
  "permit_date": "20240705",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M202582]D-판테놀|[M223353]히드로코르티손아세테이트",
+ "main_item_ingr": "[M223353]히드로코르티손아세테이트|[M202582]D-판테놀",
  "main_item_ingr_eng": "Dexpanthenol/Hydrocortisone Acetate",
  "edi_code": "",
  "atc_code": "D07XA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401650",
- "history_fetched_at": "2026-09-08T09:03:08Z",
  "revisions": [
   {
    "revision_id": "202401650-49239b72",
    "content_sha256": "49239b72fefac8267a8802887ec14000280c9e79da101da503e23ae66ef23e6a",
    "ee_text": "알레르기성 비감염성 염증 또는 피부 자극 증상의 국소 치료: 벌레 물린 데, 가려움 및 일광 화상 후 피부 반응",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401650/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:08Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-07-05"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401650-e5d78448",
+   "content_sha256": "e5d78448c9a11e179a1b8dde4d01e92521f252e585858be2b899ff75e235944e",
+   "text": "1) 환부에 1일 1-2회 얇게 바르고 부드럽게 마사지한다. 2) 사용 기간은 2주를 초과해서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401650/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

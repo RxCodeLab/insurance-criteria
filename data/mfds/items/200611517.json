@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200611517",
- "history_fetched_at": "2026-08-28T13:24:11Z",
  "revisions": [
   {
    "revision_id": "200611517-9c62ecc6",
    "content_sha256": "9c62ecc690ae99780690a8b3a5bcbe11cee61c1c04c9fb2ea51ee911c8ac4425",
    "ee_text": "○ 두드러기ㆍ습진, 알레르기성 피부질환, 약물중독의 보조요법 ○ 만성간질환의 간기능 개선",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611517/EE",
    "first_observed_at": "2026-08-28T13:24:11Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:28Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200611517-55b5de03",
+   "content_sha256": "55b5de0336f05691bc952e76f6bf4b0cefe8d2389dc7090efd915f7c436b505f",
+   "text": "○ 성인 : 1회 2～20mL, 1일 1회 정맥주사한다. ○ 만성간질환에는 1회 40～60mL, 1일 1회 정맥 또는 점적정맥주사한 다. 증량하는 경우에는 1일 최대 100mL를 초과하지 않는다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611517/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

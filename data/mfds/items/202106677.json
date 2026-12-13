@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "A11JB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106677",
- "history_fetched_at": "2026-09-08T09:00:37Z",
  "revisions": [
   {
    "revision_id": "202106677-da081959",
    "content_sha256": "da081959b5d7d9590757b7ef470a65f674ddef935a04976a365ca08f4e7a6ed9",
    "ee_text": "○ 다음 경우의 비타민 B2의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하 시 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. · 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106677/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:37Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-09-29"
+   "last_observed_at": "2026-12-13T05:27:14Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106677-de921a59",
+   "content_sha256": "de921a59156225a4fcd497cc3678f96c65bd0d69c6a1a6c13fddd4680a76c6be",
+   "text": "○ 다음의 1회 용량을 1일 3회 복용 - 만 8세 이상 어린이 및 성인 : 1회 2포 - 만 24개월 이상 ~ 만 8세 미만 : 1회 1포 - 만 12개월 이상 ~ 만 24개월 미만 : 1회 1/2포(5mL)",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:14Z",
+   "last_observed_at": "2026-12-13T05:27:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106677/UD",
+   "official_revision_date": "20210929"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:47:24Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "de921a59156225a4fcd497cc3678f96c65bd0d69c6a1a6c13fddd4680a76c6be",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106677/UD"
  ]
 }

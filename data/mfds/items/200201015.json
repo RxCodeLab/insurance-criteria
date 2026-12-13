@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201015",
- "history_fetched_at": "2026-09-08T08:36:08Z",
  "revisions": [
   {
    "revision_id": "200201015-97581d9a",
    "content_sha256": "97581d9ac50e49a6ee12c1839cf2bb504e73ab43f501469427e9569fd0f6dc90",
    "ee_text": "정장, 변비, 묽은변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201015/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:08Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201015-d0a79478",
+   "content_sha256": "d0a7947864d1b3716e1549ea29d774ccb687d85e46d1c1aaf68a2238178d59e0",
+   "text": "1. 성인 및 15세이상 : 1회1g,1일3회 경구 투여한다. 2. 11세이상-15세미만 : 1회 1g,1일 2회 경구투여한다. 3. 8세이상-11세미만 : 1회 0.5g,1일 3회 경구투여한다. 4. 5세이상-8세미만 : 1회 0.33g,1일 3회 경구투여한다. 5. 3세이상-5세미만 : 1회 0.25g,1일3회 경구투여한다. 6. 1세이상-3세미만 : 1회 0.2g,1일3회 경구투여한다. 7. 3개월이상-1세미만 : 1회 0.1g,1일3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201015/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

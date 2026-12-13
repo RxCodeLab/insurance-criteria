@@ -7,21 +7,19 @@
  "permit_date": "20170216",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M070044]실로스타졸|[M088948]은행엽건조엑스",
+ "main_item_ingr": "[M088948]은행엽건조엑스|[M070044]실로스타졸",
  "main_item_ingr_eng": "Cilostazol/Ginkgo Biloba Leaf Dried Extract",
  "edi_code": "658603410",
  "atc_code": "B01AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201700837",
- "history_fetched_at": "2026-08-28T13:24:54Z",
  "revisions": [
   {
    "revision_id": "201700837-4dd00088",
    "content_sha256": "4dd00088aee6a21792a5e229a822a9dc64fc9599a8e37b9671a27c6b170ec294",
    "ee_text": "다음 질환에 대하여 실로스타졸 단독요법으로 효과가 불충분한 경우, 실로스타졸과 은행엽건조엑스 제제의 병용요법에 대한 대체요법 1. 만성동맥폐색증(버거씨병, 폐색성 동맥경화증, 당뇨병성 말초혈관병증 등)에 따른 궤양, 동통 및 냉감 등 허혈성 제증상의 개선 2. 뇌경색(심인성 뇌색전증 제외) 발증 후 재발억제",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700837/EE",
    "first_observed_at": "2026-08-28T13:24:54Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2019-11-12",
+   "last_observed_at": "2026-12-13T05:26:16Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:54Z",
    "last_observed_at": "2026-08-28T13:24:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201700837-47bb3675",
+   "content_sha256": "47bb36759dccf6a96412677893f43c159db3d8145412e4470dd9bccee4a82a99",
+   "text": "이 약은 1회 용량으로 실로스타졸 100밀리그램과 은행엽건조엑스 80밀리그램을 1일 2회 병용투여시 효과가 충분한 성인 환자에 대하여 대체요법으로 투여한다. 통상 성인에 대하여 1일 2회, 1회 1정을 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700837/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

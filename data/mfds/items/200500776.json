@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:38:59Z",
    "last_observed_at": "2026-09-08T08:38:59Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500776-448c00d5",
+   "content_sha256": "448c00d52760b63035db1761aabe3223a4dc721fc7bb64081b20441add1850ba",
+   "text": "성인 : 시메트로퓸브롬화물로서 1회 50 mg을 1일 2 ∼ 3회 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500776/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
  ]
 }

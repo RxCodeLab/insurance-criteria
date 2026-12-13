@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T11:03:20Z",
    "last_observed_at": "2026-08-27T11:03:20Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301797-b4901251",
+   "content_sha256": "b490125133ff32f286a3ae5a05cfc46b960867270e5f97a95f730f2cc2950747",
+   "text": "1. 히알루론산나트륨으로서 양치 후 1일 3 ∼ 4회(식사 후), 3 ∼ 4주간, 모든 증상이 소실될 때까지 지속적으로 사용한다. 2. 잇몸 조직에 이 약을 도포하여 점막 표면에 잘 분포할 수 있도록 손가락으로 가볍게 마사지한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301797/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
  ]
 }

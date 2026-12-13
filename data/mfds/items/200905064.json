@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L01BC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200905064",
- "history_fetched_at": "2026-09-08T08:43:23Z",
  "revisions": [
   {
    "revision_id": "200905064-8920943c",
    "content_sha256": "8920943cde9cf0c96573051787a2bc664cd536116bba269bcd52f0ff09a99466",
    "ee_text": "다음 질환의 자각적 및 타각적 증상의 완화 1. 암종 : 결장암, 직장암, 유방암, 위암, 간암, 췌장암, 난소암, 자궁암 2. 다음 질환에 대해서는 다른 항종양제 또는 방사선요법과 병용 : 식도암, 폐암, 악암, 설암",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905064/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:23Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200905064-971ffdf2",
+   "content_sha256": "971ffdf223762691813fd735ee30b7464b3b8322295759c7295c9c10d02ede65",
+   "text": "1. 정맥주사(전신투여법) : 단독요법으로 보통 성인 1일 플루오로우라실로서 체중 kg당 5～15 mg(1회 주입당 1g 이하)을 5% 포도당 주사액 300～500 mL에 녹여 5일간 매일 점적 정맥주사한다. 그 후 격일간격으로 체중 kg당 5～7.5 mg을 점적 정맥주사한다. 이상반응이 출현하면 투여를 중지한다. 2. 동맥주사 : 단독요법으로 보통 성인 1일 이 약으로서 체중 kg당 5～7.5 mg을 5% 포도당 주사액 20～100 mL에 녹여 주입펌프로 10～20일간 지속 주입한다. 3. 방사선요법과의 병용 : 보통 성인 1일 이 약으로서 체중 kg당 5～10 mg을 방사선요법과 병용하여 단독요법의 경우에 준하여 투여한다. 4. 다른 항종양제와의 병용 : 보통 성인 1일 이 약으로서 체중 kg당 5～10 mg을 다른 항종양제와 병용하여 단독요법의 경우에 준하여 또는 간헐적으로 주 1～2회 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905064/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

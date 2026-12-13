@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197700302",
- "history_fetched_at": "2026-12-06T14:48:08Z",
  "revisions": [
   {
    "revision_id": "197700302-594be0b4",
    "content_sha256": "594be0b4716872269bb8dea3c2e827ea1caa8243879c2fdc9277b6b91f8856e7",
    "ee_text": "어지러우며 동요감이나 두근거림이 있으며 요량감소가 있는 다음 증상 : 신경질, 신경과민, 어지러움, 두근거림, 숨참, 두통",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197700302/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "594be0b4716872269bb8dea3c2e827ea1caa8243879c2fdc9277b6b91f8856e7",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "197700302-e4da84f7",
+   "content_sha256": "e4da84f70c8b2bd75f5dd851aad81b8a083ba6fec9a5255a6dbc3885f1593183",
+   "text": "보통 성인 1회(5.0g) 1회 7～14세 (3.33g), 4～6세 (2.5g), 2～3세 (1.67g)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197700302/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20220621",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M254878]제미글립틴타르타르산염1.5수화물|[M276406]다파글리플로진",
+ "main_item_ingr": "[M276406]다파글리플로진|[M254878]제미글립틴타르타르산염1.5수화물",
  "main_item_ingr_eng": "Dapagliflozin/Gemigliptin Tartrate Sesquihydrate",
  "edi_code": "668903320",
  "atc_code": "A10BD30",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202588",
- "history_fetched_at": "2026-08-28T13:25:29Z",
  "revisions": [
   {
    "revision_id": "202202588-8754fe23",
    "content_sha256": "8754fe23fc0768702e928adfa87e4f4c3a8ea5d1d86b6625ea92d26396c2452f",
    "ee_text": "이 약은 제미글립틴과 다파글리플로진의 병용투여가 적합한 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법 보조제로 투여한다.",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202588/EE",
    "first_observed_at": "2026-08-28T13:25:29Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-06-21",
+   "last_observed_at": "2026-12-13T05:27:22Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202588-ce4bc098",
+   "content_sha256": "ce4bc098d5bd9268a057ec46fa87b3b69a5a1054de4c8f38825a2239d709ba67",
+   "text": "이 약은 제미글립틴 50 mg과 다파글리플로진 10 mg을 투여하는 환자에게 식사와 관계없이 1일 1회 1정을 투여할 수 있다. 특수 집단 신장애 이 약의 유효성 및 안전성은 신기능에 따라 다르며, 이 약 투여 전 및 투여 후 주기적으로 신장기능을 평가하는 것이 권장된다. - 추정 사구체 여과율(eGFR)이 45 mL/min/1.73m2 이상인 경우 용량 조절은 필요하지 않다. - 추정 사구체 여과율(eGFR)이 45 mL/min/1.73m2 미만인 경우에는 이 약의 투여는 권장되지 않는다. 간장애 이 약은 경증 및 중등증의 간장애 환자에서 용량 조절은 필요하지 않다. 중증 간장애 환자를 대상으로는 이 약의 안전성과 유효성이 연구된 적이 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202588/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:22Z",
+   "last_observed_at": "2026-12-13T05:27:22Z"
   }
  ]
 }

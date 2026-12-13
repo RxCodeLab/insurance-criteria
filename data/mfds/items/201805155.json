@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:25:02Z",
    "last_observed_at": "2026-08-28T13:25:02Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201805155-0c3c14ec",
+   "content_sha256": "0c3c14ec97eab69ca8dc2d39be2f678363d8f66d9fef2dd6e5551fe7dde7605d",
+   "text": "약면의 박리지를 벗기고 1일 1~3회 환부(질환 부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805155/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:29Z",
+   "last_observed_at": "2026-12-13T05:26:29Z"
+  }
  ]
 }

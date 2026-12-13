@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:44:38Z",
    "last_observed_at": "2026-09-08T08:44:38Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201103510-281b1035",
+   "content_sha256": "281b1035e83903eb10a94706c10fc10a2df17d86b52a096e2d6d7dee3121814a",
+   "text": "○ 성인 : 티아넵틴나트륨으로서 1회 12.5 mg을 1일 3회 식전에 경구투여한다. ○ 70세 이상의 고령 환자 또는 신부전 환자는 1일 2회로 제한한다. ○ 증상에 따라 적절히 증감한다. ○ 치료의 갑작스러운 중단은 피해야 한다. 금단 반응의 위험성을 줄이기 위해 7 ~ 14일 동안 서서히 용량을 감량해야 한다.(사용상의 주의사항 ‘일반적 주의’항 참조)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201103510/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
+  }
  ]
 }

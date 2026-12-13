@@ -12,17 +12,26 @@
  "edi_code": "673100011",
  "atc_code": "V04CF01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200706358",
- "history_fetched_at": "2026-09-08T08:41:33Z",
  "revisions": [
   {
    "revision_id": "200706358-c25449ce",
    "content_sha256": "c25449ce5e8da711af70d677ae576e6c2858ce971246b2ce40efd40c7a4d40d8",
    "ee_text": "결핵 감염 진단",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706358/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:33Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200706358-9b8e2e39",
+   "content_sha256": "9b8e2e39d53ee94338ebde9b23c99127d2662cab3bafdd6494ad319e03197edc",
+   "text": "피부반응검사는 만토법으로 실시한다. 진단목적으로 사용 시 2TU 0.1mL 을 전완부위(middle third of the forearm)에 피내 주사한다. 25-26G 바늘침을 가진 1㎖ 눈금주사기를 사용하여 0.1ml 보다 약간 많은 양을 취하여 공기방울 및 과다한 양은 제거한다. 주사할 부위 피부를 팽팽하게 하여 바늘(bevel이 위로 가도록 함)을 피부 표피층에 삽입하여 0.1ml을 서서히 주사한다. 주사바늘은 주입 중 표피를 통해 육안으로 보여야 한다. 손목이나 팔꿈치 관절 가까운 부위 주사는 반응을 약화시킬 수 있다. 적절히 주사되었을 경우에는 8-10mm 직경이 작고 둥근 팽진(wheal)이나 구진(papule)이 나타나며 약 10분 후에 사라진다. 만일 이러한 반응이 나타나지 않았을 경우는 너무 깊이 주사되었기 때문이며 이러한 경우에는 피부 검사를 다른 쪽 팔에 다시 실시하거나 같은 팔에 할 경우에는 처음 주사한 곳에서 최소 4cm 이상 떨어진 위치에 재실시한다. 결과판독 검사 시 피부 반응은 발적 부위로 둘러싸인 평평하며 약간 올라온 경결로 나타난다. 경결은 주사 후 48-72시간 사이에 측정하고 경결 부위만 측정하도록 하며 이후에는 경결이 감소된다 경결의 직경은 팔의 긴축과 직각이 되는 방향으로 투명하고 유연한 플라스틱자를 사용하여 밀리미터 단위로 측정한다. 만토 튜베르쿨린 피부검사의 판독에 대한 권장 기준은 아래 표와 같다. MANTOUX 시험 판독(경결의 직경)mm 음성 양성 강한 양성 0-5mm 6-14mm 15mm 이상 국가의 권장 사항과 개인 및 역학적 요인에 따라 다른 결과 판독이 적용될 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200706358/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

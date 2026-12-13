@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810292",
- "history_fetched_at": "2026-09-08T08:42:52Z",
  "revisions": [
   {
    "revision_id": "200810292-0d57947a",
    "content_sha256": "0d57947aaf8cf5a9bb5ef37cfb002059dd47550b4ea872b8fbdbce0e2c648e97",
    "ee_text": "수술시 멍 및 부종의 완화",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810292/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:52Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810292-9eefef64",
+   "content_sha256": "9eefef64fcdd15ffbd7bcf04cbe7e4055229fd056c4c87c32942299372491b15",
+   "text": "성인(15세 이상) : 이 약을 물과 함께 복용한다. 가능한 한 이 약 복용 15분 전후에는 음료수나 음식물 등의 섭취를 피한다. 1) 캡슐 01(상부 갈색, 하부 분홍색, “SINECCH 01” 표시) : 수술 전 24시간 이내, 수술 후 6시간 이내 및 취침 전 1회 1캡슐 복용 2) 캡슐 02(상부 분홍색, 하부 분홍색, “SINECCH 02” 표시) : 캡슐 01 (“SINECCH 01” 표시) 캡슐 복용 이후부터 1회 1캡슐, 1일 3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810292/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20190125",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M251365]폴리사카리드철착염|[M255994]시아노코발라민1000배산|[M223289]폴산",
+ "main_item_ingr": "[M223289]폴산|[M255994]시아노코발라민1000배산|[M251365]폴리사카리드철착염",
  "main_item_ingr_eng": "Cyanocobalamin Powder 0.1%/Folic Acid/Polysaccharide Iron Complex",
  "edi_code": "",
  "atc_code": "B03AE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900678",
- "history_fetched_at": "2026-09-08T08:54:10Z",
  "revisions": [
   {
    "revision_id": "201900678-635e8644",
    "content_sha256": "635e86441a3fdb1ce15e3b5b962a070a4fbd70032cb6f7eac73254379900a765",
    "ee_text": "철 결핍성 빈혈의 예방 및 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900678/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:10Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-01-25"
+   "last_observed_at": "2026-12-13T05:26:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900678-a1bc8774",
+   "content_sha256": "a1bc8774d47209a3f423c2012c987561703d0aead849c55833bf4e2d3ebc39e1",
+   "text": "성인 : 1일 1회 1캡슐을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900678/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:31Z",
+   "last_observed_at": "2026-12-13T05:26:31Z"
   }
  ]
 }

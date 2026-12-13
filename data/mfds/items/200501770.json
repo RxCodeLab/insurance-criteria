@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501770",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200501770-53376cf5",
    "content_sha256": "53376cf533605350b7c531b9f9cda8bcd29a38b19eb9af1a9d00fd61e88cf313",
    "ee_text": "위장이 허약하며 하지가 냉하고 어지러움, 두통 등의 증상",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501770/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501770-f69d9fa7",
+   "content_sha256": "f69d9fa78e218c0c0212218ce01650682870854399d61409d2756b40d1f2b292",
+   "text": "1. 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다. 2. 보통 성인 1일 7.5 g 을 2～3회 나누어 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501770/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

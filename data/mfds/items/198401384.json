@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N02AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198401384",
- "history_fetched_at": "2026-12-06T22:24:35Z",
  "revisions": [
   {
    "revision_id": "198401384-5e5eaac4",
    "content_sha256": "5e5eaac4378b25b52ce81b8431e15931d6b97fd257445100d26960b852284c43",
    "ee_text": "(주사제) · 중등도에서 중증 통증의 완화 · 마취전 투약 및 마취보조제",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401384/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:00Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5e5eaac4378b25b52ce81b8431e15931d6b97fd257445100d26960b852284c43",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "198401384-4cf18361",
+   "content_sha256": "4cf1836122a9339b61cf6847a09a29e744a44a5a966a5360cc7f56ff46ab4614",
+   "text": "· 성인(분만중인 임부 제외) : 펜타조신으로서 1회 15 mg을 근육주사 또는 피하주사하고, 필요시 3 ∼ 4 시간마다 반복투여한다. · 분만중인 임부 : 분만초기에는 단회투여로 30 mg을 근육내에 주사한다. 자궁수축이 순조로울 때는 20 mg을 정맥내 주사하면 적당한 진통효과를 얻으며, 필요하면 2 ∼ 3시간 간격으로 2 ∼ 3회 반복투여한다. · 마취전 투약 및 마취보조제로 사용할 경우 : 1회 30 ∼ 60 mg을 근육, 피하 또는 정맥주사한다. · 1회 투여량이 피하주사나 근육주사의 체중 kg당 경우 1 mg, 정맥주사의 경우 체중 kg당 0.5 mg을 초과하지 않는다. · 1일 최대 투여량은 360 mg을 초과할 수 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401384/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

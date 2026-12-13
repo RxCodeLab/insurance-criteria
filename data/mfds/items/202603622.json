@@ -17,12 +17,21 @@
    "revision_id": "202603622-e13eeb23",
    "content_sha256": "e13eeb238d4393b0b37d869a5f6304e28b2b7d173489e53b4917e1107972ffc2",
    "ee_text": "1. 고혈압, 관상동맥의 고정폐쇄(안정형협심증) 또는 관상혈관계의 혈관경련과 혈관수축(이형협심증)에 의한 심근성허혈증 2. 최근 혈관조영술로 관상동맥심질환이 확인된 환자로 심부전이 없거나 심박출량이 40% 미만이 아닌 환자의 -협심증으로 인한 입원의 위험성 감소 -관상동맥 혈관재생술에 대한 위험성 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603622/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-28T21:17:49Z",
-   "last_observed_at": "2026-11-28T21:17:49Z",
-   "official_revision_date": "2026-11-27"
+   "last_observed_at": "2026-12-13T05:27:49Z"
   }
  ],
- "history_fetched_at": "2026-11-28T21:17:49Z"
+ "usage_revisions": [
+  {
+   "revision_id": "202603622-073ebfb9",
+   "content_sha256": "073ebfb9956987b4da1d66944327a82abc38a7ff94739f1c3d447c732b6f7e24",
+   "text": "성인: 암로디핀으로서 1일 1회 5mg을 경구투여하며 환자의 반응에 따라 1일 최고 10 mg까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603622/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
 }

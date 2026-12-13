@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:15Z",
    "last_observed_at": "2026-08-28T13:24:15Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200800453-2879a7d2",
+   "content_sha256": "2879a7d22cbb87b84d1c94940055b0ac39957397082813a1ff355f83b6f641cb",
+   "text": "푸르설티아민으로서 보통 성인 1일 5 ～ 100 mg을 피하, 근육내 또는 정맥내 주사한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200800453/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
  ]
 }

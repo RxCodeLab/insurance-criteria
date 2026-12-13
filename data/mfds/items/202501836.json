@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501836",
- "history_fetched_at": "2026-09-08T09:04:04Z",
  "revisions": [
   {
    "revision_id": "202501836-3f67c4ee",
    "content_sha256": "3f67c4ee94505b2ced09406314289a8f65d86e93b4fd0fc416d788e17d2972f4",
    "ee_text": "ㆍ다음 경우의 국소치료 : 칸디다성 질염, 트리코모나스성 질염, 비특이성 및 혼합감염에 의한 질염, 산부인과 수술전 처치 ㆍ살균성 질세정, 국소세척 및 방취(질세정액에 한함)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501836/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:04Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-07-21"
+   "last_observed_at": "2026-12-13T05:27:41Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501836-d46f6d38",
+   "content_sha256": "d46f6d3860ce3c3985ce3283e221f22b11c61448da6591e8a1a8f8bfc8a9af9a",
+   "text": "ㆍ 포비돈요오드 10%(유효요오드 1%)액 30mL를 온수 약 1L에 희석(묽게 함)하여 질내외를 1일 1-2 회 세정한다. ㆍ 살균성 질세정, 국소세척 및 방취의 경우에는 1주 1-2회 세정한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501836/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:41Z",
+   "last_observed_at": "2026-12-13T05:27:41Z"
   }
  ]
 }

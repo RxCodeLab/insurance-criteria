@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:18Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201306327-d745f5bc",
+   "content_sha256": "d745f5bceae65adfc4be8785865478ad33dc4e7318dc86b5b17f3e64aa6aad73",
+   "text": "성인남성 성행위 약 2시간에서 6시간 전에 이 약 1정을 1회 투여한다. 최대 투여횟수는 24시간 이내에 1회를 초과하지 않는다. 조루증 치료를 위해 이 약을 처방한 의사는 최초 4주 또는 6회 투여 후 약의 위험성과 환자가 보고하는 유익성의 균형을 평가하여, 이 약의 투여를 지속하는 것이 적절한지를 결정하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201306327/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
+  }
  ]
 }

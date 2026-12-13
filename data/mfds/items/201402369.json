@@ -7,22 +7,31 @@
  "permit_date": "20140523",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040308]건조수산화알루미늄겔|[M040629]탄산마그네슘|[M040634]침강탄산칼슘|[M040631]탄산수소나트륨",
+ "main_item_ingr": "[M040631]탄산수소나트륨|[M040634]침강탄산칼슘|[M040629]탄산마그네슘|[M040308]건조수산화알루미늄겔",
  "main_item_ingr_eng": "Dried Aluminium Hydroxide Gel/Magnesium Carbonate/Precipitated Calcium Carbonate/Sodium Bicarbonate",
  "edi_code": "",
  "atc_code": "A02AH",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402369",
- "history_fetched_at": "2026-09-08T08:47:04Z",
  "revisions": [
   {
    "revision_id": "201402369-48cfb7db",
    "content_sha256": "48cfb7db69b5a13a209d8cd96fe2113e5aef3c837268a1a7cddb56bb7b46b768",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부(상복부)팽만감, 체함, 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402369/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:04Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402369-33b71f23",
+   "content_sha256": "33b71f23d4ad7b1fa3b3acab79292b5cb9d8bfec6358799bdfe7f1acf3bd7aeb",
+   "text": "만 15세 이상 및 성인: 1회 2정, 1일 3회 만 8세 이상 15세 미만: 1회 1정, 1일 3회 식간(식사때와 식사때 사이) 및 취침시 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402369/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

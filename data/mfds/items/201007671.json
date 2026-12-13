@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201007671",
- "history_fetched_at": "2026-08-28T13:24:24Z",
  "revisions": [
   {
    "revision_id": "201007671-a9fc43c4",
    "content_sha256": "a9fc43c419d7633bf3e20feab2390d5c04c2dd76c86d729f6f8687da0c4d1347",
    "ee_text": "명치가 답답하고, 때때로 구역, 구토가 있고, 식욕부진(식욕감퇴)하며, 배에서 소리가 나고, 묽은 변 또는 설사 경향이 있는 사람의다음 증상 : 급·만성 위장카타르, 발효설사, 소화불량, 위하수, 신경성 위염, 위장허약, 숙취, 트림, 속쓰림, 구내염, 신경과민",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007671/EE",
    "first_observed_at": "2026-08-28T13:24:24Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:40Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201007671-538d5fb8",
+   "content_sha256": "538d5fb839346c21906fad52a41e867d68e758d5db4fdfa3f509ce9ffefa0815",
+   "text": "보통 성인 1회용량을 1일 3회 식전 또는 식간에 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201007671/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

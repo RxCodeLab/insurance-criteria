@@ -12,17 +12,26 @@
  "edi_code": "645303131,645305831",
  "atc_code": "S01B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200004293",
- "history_fetched_at": "2026-09-08T08:34:15Z",
  "revisions": [
   {
    "revision_id": "200004293-b98433ed",
    "content_sha256": "b98433ede8f3067ba8a21e2f4a3fbbf4a35e0e2eaf5de671281071b0485aba13",
    "ee_text": "1. 심한 부종과 충혈이 있는 급성 비감염성 결막염ㆍ알레르기성 각막염 2. 전안부의 비감염성 염증(전포도막염, 상공막염, 공막염) 3. 사시절개술ㆍ백내장ㆍ녹내장 수술 후 염증",
-   "ee_doc_id": "18",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004293/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:15Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200004293-b7151b33",
+   "content_sha256": "b7151b3363a4c542935ce47793c3b950b19a043f9f9b4dd6ddfd673d8d628b56",
+   "text": "1회 1방울 1일 2-3회 결막낭내에 점안한다. 성인의 경우 처음 24-48시간 동안은 1시간마다 1방울씩 점안할 수 있다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004293/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

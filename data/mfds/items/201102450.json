@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201102450",
- "history_fetched_at": "2026-08-28T13:24:25Z",
  "revisions": [
   {
    "revision_id": "201102450-cf75e69b",
    "content_sha256": "cf75e69b7587aef0db4ce42257f4c345a87024895821a7de68e3fdf2c000e21a",
    "ee_text": "○ 다음경우의 비타민 (E, B1, B2, B6, C)의 보급 - 육체피로, 임신 • 수유기, 병중 • 병후(병을 앓는 동안이나 회복 후)의 체력저하시, 노년기 - 이 약에 함유된 비타민 등의 효능 • 효과는 다음과 같다. • 다음 증상의 완화 : 신경통,근육통, 관절통(요통, 어깨결림 등), 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 • 각기, 눈의 피로 ○ 아연의 보급",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201102450/EE",
    "first_observed_at": "2026-08-28T13:24:25Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:41Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201102450-32f0f3e4",
+   "content_sha256": "32f0f3e41bfa14c4423828f7385c6acf2b43f62f7a63a3c8956f89ff969415f1",
+   "text": "12세 이상 어린이 및 성인: 1일 1회 2정 복용 또는 1일 2회, 1회 1정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201102450/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:41Z",
+   "last_observed_at": "2026-12-13T05:25:41Z"
   }
  ]
 }

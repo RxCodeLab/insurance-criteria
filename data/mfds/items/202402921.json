@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AA31",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402921",
- "history_fetched_at": "2026-08-27T12:15:36Z",
  "revisions": [
   {
    "revision_id": "202402921-9992861e",
    "content_sha256": "9992861ee4c29910b169683df5ccb8a953ea425b62f0b28bee475927e5848f2d",
    "ee_text": "다음 질환 및 증상의 진통ㆍ소염(항염): 퇴행성관절염(골관절염), 근육통, 외상(상처)후의 종창(부기), 통증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402921/EE",
    "first_observed_at": "2026-08-27T12:15:36Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-12-11",
+   "last_observed_at": "2026-12-13T05:27:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402921-b097b5d5",
+   "content_sha256": "b097b5d547d28263c57dee1ab63f2072d8c46aecc4f3dceca8a9e25aa871dbab",
+   "text": "1일 1회 1매 환부(질환부위)에 부착한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402921/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:37Z",
+   "last_observed_at": "2026-12-13T05:27:37Z"
   }
  ]
 }

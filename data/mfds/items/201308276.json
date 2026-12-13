@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:18Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308276-6bce48d7",
+   "content_sha256": "6bce48d760335431edc09572f5322d21ae9f81578ac415023169ab5aa2bb6ef0",
+   "text": "세파클러로서 1일 2회, 1회 375mg(역가)을 경구투여한다. 스트렙토콕쿠스 피오게네스(그룹A-베타용혈성)에 의한 감염증의 치료에는 이 약을 10일 이상 계속 투여하여야 한다. 정제는 전체를 복용해야하며 부수거나 갈거나 씹어서는 안 된다. 연령, 증상에 따라 적절히 증감한다. 이 약은 식사와 관계없이 경구 투여한다. 그러나 음식과 함께 섭취할 경우에는 흡수가 증가된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308276/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
+  }
  ]
 }

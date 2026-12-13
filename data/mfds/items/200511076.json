@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:39:36Z",
    "last_observed_at": "2026-09-08T08:39:36Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511076-232fe13d",
+   "content_sha256": "232fe13de2e0f9c8b7aef1fd02e16b579fa1700d9145b97d29da3a6d97dd3b5c",
+   "text": "보통, 이 약을 생리식염수에 녹인 후, 1일량(시베레스타트나트륨수화물로서 4.8mg/kg)을 250～500mL의 수액으로 희석하고, 24시간(1시간 당 0.2mg/kg)에 걸쳐 정맥내로 지속투여한다. 투여기간은 14일 이내로 한다. 이 약은 페손상 증상 발생 후 72시간 이내에 투여를 시작하는 것이 바람직하다(용법 및 용량에 관련된 사용상의 주의 : 6. 적용상의 주의 항목 1, 2 참조).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511076/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
  ]
 }

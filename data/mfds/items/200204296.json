@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200204296",
- "history_fetched_at": "2026-09-08T08:36:28Z",
  "revisions": [
   {
    "revision_id": "200204296-a0bd0373",
    "content_sha256": "a0bd0373b2be951d055a95c7b195fe29ba9ad1abdfdcffa728069e8dc2360792",
    "ee_text": "다음 질환에 의한 말초순환장애 : 폐색성 혈전혈관염(버거병), 폐색성 동맥경화증, 혈전성 정맥염, 레이노병 및 레이노증후군, 말단청색증, 동상ㆍ동창, 말단지각이상, 괴저, 작열통",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200204296/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:28Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200204296-34b26563",
+   "content_sha256": "34b265631fec0794909668eecf0352b5857d66f23065f5f4567f361d5338db8c",
+   "text": "성인 : 염산톨라졸린으로서 초기에 소량으로 시작하여 점차 증량하여 1일 10-80㎎을 분할하여 피하주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200204296/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

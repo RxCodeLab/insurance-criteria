@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198700916",
- "history_fetched_at": "2026-12-07T19:00:27Z",
  "revisions": [
   {
    "revision_id": "198700916-33b1b789",
    "content_sha256": "33b1b789d76a8a542c98a752f3d9961bcf5b0b3ab4e18fdfd419da26f7ce140e",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 골관절염(퇴행성 관절질환), 경견완증후군, 견관절주위염, 요통, 회음열상, 수술후 . 외상후 염증 및 동통",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700916/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:24Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "33b1b789d76a8a542c98a752f3d9961bcf5b0b3ab4e18fdfd419da26f7ce140e",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198700916-8d5e8e3c",
+   "content_sha256": "8d5e8e3cae6f02002c58c839539411a37cdbba0be82df13a890a24303826a644",
+   "text": "성인 : 에몰파존으로서 1회 200mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198700916/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

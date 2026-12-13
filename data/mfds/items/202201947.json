@@ -12,17 +12,26 @@
  "edi_code": "655404850",
  "atc_code": "A05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201947",
- "history_fetched_at": "2026-09-08T09:01:19Z",
  "revisions": [
   {
    "revision_id": "202201947-09048089",
    "content_sha256": "0904808952d898bb136b01ec9f46117f6e4ef7db3aa4de31b0083d549826c638",
    "ee_text": "다음 질환의 보조치료 : 독성 간질환, 만성간염, 간경변",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201947/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:19Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-05-11"
+   "last_observed_at": "2026-12-13T05:27:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201947-fec65456",
+   "content_sha256": "fec6545629d054d85958ffeae2be1c99665864d38b552ad6e09a9f6abe800d65",
+   "text": "성인 1일 1회, 1회 1캡슐 복용.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201947/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:21Z",
+   "last_observed_at": "2026-12-13T05:27:21Z"
   }
  ]
 }

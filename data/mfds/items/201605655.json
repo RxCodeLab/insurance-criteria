@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M09AX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201605655",
- "history_fetched_at": "2026-08-27T11:04:42Z",
  "revisions": [
   {
    "revision_id": "201605655-150aace2",
    "content_sha256": "150aace23a907cd573c23240e19cbc6afd2c7a2817677dc08c5d90716207d392",
    "ee_text": "무릎의 골관절염 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605655/EE",
    "first_observed_at": "2026-08-27T11:04:42Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605655-ca483a09",
+   "content_sha256": "ca483a098388927ca0f3fc7d7f3a590109af5fef1689c2e4a34a9259312c4678",
+   "text": "무릎의 관절강내에 40mg(2ml)를 1주 1회, 총 3회 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605655/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
   }
  ]
 }

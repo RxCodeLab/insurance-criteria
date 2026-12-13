@@ -13,6 +13,11 @@
  "atc_code": "N03AX15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000165",
  "history_fetched_at": "2026-12-08T23:47:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9d78a451b20bad1b651df1f0823c183370f146c267fd7f2eaf9b5b36d9a61a3b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000165/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199000165-9d78a451",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "9d78a451b20bad1b651df1f0823c183370f146c267fd7f2eaf9b5b36d9a61a3b",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000165/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199000165-27321796",
+   "content_sha256": "273217963ff0243705950c728c266ff0c7a8ca203119cb3daf593c1ee12ffbcf",
+   "text": "1. 성인 : 조니사미드로서 초회량으로 1일 100-200㎎을 1-3회 분할 경구투여한다. 이후 1-2주마다 증량하여 보통 1일 200-400㎎을 1-3회 분할투여한다. 다만, 1일 최대량은 600㎎까지 투여할 수 있다. 2. 소아 : 이 약으로서 초회량으로 1일 체중 ㎏당 2-4㎎을 1-3회 분할투여한다. 이후 1 -2주마다 증량하여 보통 1일 체중 ㎏당 4-8㎎을 1-3회 분할투여한다. 다만, 1일 최대량은 체중 ㎏당 12㎎까지 투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000165/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

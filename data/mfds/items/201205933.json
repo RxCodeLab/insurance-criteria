@@ -53,5 +53,16 @@
    "first_observed_at": "2026-09-08T08:45:21Z",
    "last_observed_at": "2026-09-08T08:45:21Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201205933-c700574e",
+   "content_sha256": "c700574e76c3bcc97d0b67814d24dd1c1f59a8dbd53e4b6208457b6625833c69",
+   "text": "이 약은 단독요법 또는 병용요법 시 1일 1회 50 mg을 투여하며 1일 최대용량은 50 mg이다. 이 약은 식사와 관계없이 투여할 수 있다. 설포닐우레아 또는 인슐린과 병용투여 시에는 저혈당 발생의 위험을 감소시키기 위해 설포닐우레아 또는 인슐린의 감량을 고려할 수 있다. 신장애 환자에서 용법·용량 조절이 필요하지 않다. 경증 및 중등도의 간장애 환자에서 용법·용량 조절이 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201205933/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
+  }
  ]
 }

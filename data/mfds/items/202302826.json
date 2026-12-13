@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "D08AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202302826",
- "history_fetched_at": "2026-09-08T09:02:24Z",
  "revisions": [
   {
    "revision_id": "202302826-5f0b3720",
    "content_sha256": "5f0b3720e9588b28a83db4ef56a764ac5d4d5ac5ac982570390e0feab4c30d48",
    "ee_text": "- 찢긴 상처, 화상, 창상(상처), 욕창의 살균소독 - 궤양, 농양(고름집)의 살균소독 - 감염피부면의 살균소독 - 주사 및 카테터부위의 살균소독",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302826/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:24Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2024-01-30"
+   "last_observed_at": "2026-12-13T05:27:32Z"
   },
   {
    "revision_id": "202302826-b3227258",
@@ -33,6 +31,17 @@
    "official_revision_date": "2023-09-26",
    "first_observed_at": "2026-09-08T09:02:24Z",
    "last_observed_at": "2026-09-08T09:02:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202302826-5c4d9df1",
+   "content_sha256": "5c4d9df11f76ed64cfd33f870f8b92a4591e3c490dc5dd1f7e17f5b6b8d3082e",
+   "text": "환부(질환부위)에 1일 수회 적당량 바른다. 필요에 따라 드레싱 또는 붕대로 덮어 준다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302826/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

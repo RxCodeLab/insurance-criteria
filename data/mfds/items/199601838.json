@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C05B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601838",
- "history_fetched_at": "2026-08-28T13:23:47Z",
  "revisions": [
   {
    "revision_id": "199601838-2a8065c4",
    "content_sha256": "2a8065c4df251d873ce6ad0bdb66a78dd8acd1526ddef0c60481a8f1724420ca",
    "ee_text": "정맥류로 인한 다음 증상 : 하지 중압감, 정맥염 치핵과 관련된 여러증상",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601838/EE",
    "first_observed_at": "2026-08-28T13:23:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:11Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199601838-01badcda",
+   "content_sha256": "01badcdaceded385329cb1e9b63e6a27e7c2c8f4e9e0193335763a5500bdaa49",
+   "text": "정맥질환 : 1회 1정 1일 2회(아침, 저녁) 식사 중 경구투여한다. 치질증상 : 1회 1정 1일 3-4회 식사 중 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601838/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

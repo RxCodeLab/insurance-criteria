@@ -12,22 +12,26 @@
  "edi_code": "644902121",
  "atc_code": "B05BA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197400061",
- "history_fetched_at": "2026-12-06T13:57:27Z",
  "revisions": [
   {
    "revision_id": "197400061-314fdd80",
    "content_sha256": "314fdd806b8a52591e9acd96dbf7aea5129f68b0fc43d63fbf6c89ad4962d65f",
    "ee_text": "1. 당뇨병 및 당뇨병 상태시의 에너지 보급 2. 약물중독, 알콜중독 3. 기타 비경구적으로 수분ㆍ에너지 보급을 필요로 하는 경우 4. 주사제의 용해희석제",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400061/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:20Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "314fdd806b8a52591e9acd96dbf7aea5129f68b0fc43d63fbf6c89ad4962d65f",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "197400061-48098ee0",
+   "content_sha256": "48098ee004a29b6500f631bf18be117d6fe76d102a0961dd480c95fda043889e",
+   "text": "○ 성인 : 과당으로서 1회 500∼1000 mL 정맥주사한다. ○ 점적정맥주사 속도는 시간당 0.5 g/체중 kg 이하로 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400061/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

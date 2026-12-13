@@ -12,17 +12,26 @@
  "edi_code": "643601810,643601820",
  "atc_code": "C08CA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202793",
- "history_fetched_at": "2026-09-08T08:36:24Z",
  "revisions": [
   {
    "revision_id": "200202793-b4d4a9b3",
    "content_sha256": "b4d4a9b3c5e288ecb42da73522988b6a2ef7bd56cb9a161186f296f427d8c7fa",
    "ee_text": "본태고혈압, 신실질성고혈압, 협심증",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202793/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:24Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202793-526e92e9",
+   "content_sha256": "526e92e965c7cce2c10bef4db38856713a110bfee05e714811c6fb4366d61bb0",
+   "text": "1. 본태고혈압, 신실질성고혈압 성인 : 에포니디핀염산염으로 1일 20 ～ 40 mg을 1일 1 ～ 2회 분할 경구투여한다. 또한, 충분한 강압효과를 얻을 수 없는 경우 1일 최대량은 60 mg까지로 한다. 증상에 따라 적절히 증감한다. 2. 협심증 성인 : 이 약으로서 1일 1회 40 mg을 식후에 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202793/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

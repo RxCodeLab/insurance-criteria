@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502219",
- "history_fetched_at": "2026-09-08T08:48:48Z",
  "revisions": [
   {
    "revision_id": "201502219-6ebaa6f4",
    "content_sha256": "6ebaa6f4b292322003ddbbc4dd2049e00ba35a3456e4979c8429112ece649abc",
    "ee_text": "다음 질환에 수반되는 빈뇨 및 잔뇨감 : 신경성 빈뇨, 만성 전립선염, 만성 방광염",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502219/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:48Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502219-6705a208",
+   "content_sha256": "6705a208429745abea7ad0403d21c789c0e54d0b1c28c9581aadd50665c07147",
+   "text": "플라복세이트염산염로서 1회 200mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502219/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:00Z",
+   "last_observed_at": "2026-12-13T05:26:00Z"
   }
  ]
 }

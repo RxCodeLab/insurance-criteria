@@ -13,6 +13,11 @@
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199000256",
  "history_fetched_at": "2026-12-08T23:47:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5294e9ed5b2e85391b3d69b910c82c5b0c2a7bd37bc80e30ee84c17304ff6c98",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000256/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199000256-5294e9ed",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "5294e9ed5b2e85391b3d69b910c82c5b0c2a7bd37bc80e30ee84c17304ff6c98",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000256/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199000256-79b12ccb",
+   "content_sha256": "79b12ccb50b5461ed80ca183d7fa5a001ccd0ef8a5953ae4a9835a24045a4b9b",
+   "text": "만 15세 이상 및 성인 1회 30ml 1일 3회 식후 30분에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199000256/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

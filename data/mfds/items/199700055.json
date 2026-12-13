@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700055-68e117b3",
+   "content_sha256": "68e117b3e7552a4a2deb391b8c7872089af35d2be0d0075743e7aaad60593bf6",
+   "text": "○ 성인 : 히알루론산나트륨으로서 주 1회 25mg을 5주간 연속하여 슬관절강내 또는 견관절(견관절강, 견봉하활액포 또는 상완이두근장두건건초) 내에 투여하나, 증상에 따라 투여회수를 적절히 증감한다. 이 약은 슬관절강내에 투여하므로 엄격한 무균 조작 하에서 실시한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700055/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

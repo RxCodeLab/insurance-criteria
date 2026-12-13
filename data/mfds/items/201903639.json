@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:26Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903639-32a85b5e",
+   "content_sha256": "32a85b5eade1567996d7a8409133c9df7220ce9aea5e2c089de11b70ec217939",
+   "text": "성인 : 1회 10 ~ 25밀리그램을 1일 3 ~ 4회 투여한다. 식사 직후 이 약을 복용할 경우 메스꺼움, 구토 등의 증상이 발생할 수 있으므로 공복에 복용하는 것을 권장한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903639/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:38Z",
+   "last_observed_at": "2026-12-13T05:26:38Z"
+  }
  ]
 }

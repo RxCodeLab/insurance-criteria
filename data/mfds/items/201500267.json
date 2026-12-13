@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05XA31",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500267",
- "history_fetched_at": "2026-09-08T08:48:20Z",
  "revisions": [
   {
    "revision_id": "201500267-c5f895d9",
    "content_sha256": "c5f895d9a0ed22a975d76718df527cdc6c5c187d40e9451a1ace66870c49d71c",
    "ee_text": "경정맥 영양공급 시 미량원소의 보급",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500267/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:20Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500267-df486d51",
+   "content_sha256": "df486d51ee579b6b7e01ec7a8df28cd3aec06b4c38ada23a2bd02118c320ce62",
+   "text": "의사의 처방에 따라 사용하되 혈장내 미량원소량을 확인하여 용량조절의 지침으로 삼는다. 아연 구리 망간 크롬 대사적으로 안정한 비경구 영양수액 투여 환자 1일 2.5～4㎎ 1일 0.5～1.5㎎ 1일 0.15～0.8㎎ 1일 10～15㎍ 소아환자 -5세 이하 : 1일 체중 kg당 100㎍ -체중 3kg 이하의 미숙아 : 1일 체중 kg당 300㎍ 1일 체중 kg당 20㎍ 1일 체중 kg당 2～10㎍ 1일 체중 kg당 0.14～0.20㎍ 소장의 체액손실이 있는 환자 추가로 12.2mg/L(소장의 체액 손실량) 또는 17.1mg/kg (배변량) 1일 20㎍ 급성 이화상태 환자 1일 4.5～6mg - 허용용량범위 (정맥주사용) -",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500267/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

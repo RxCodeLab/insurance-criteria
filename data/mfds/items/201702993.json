@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201702993",
- "history_fetched_at": "2026-09-08T08:51:56Z",
  "revisions": [
   {
    "revision_id": "201702993-e27c7269",
    "content_sha256": "e27c7269720b1c64dbd88a34be1bc848808ee7257b1f51c47ecd7d268325ae48",
    "ee_text": "식사 섭취량이 많음에도 불구하고 저알부민 혈증을 나타내는 대상부전성 간경변 환자의 저알부민 혈증의 개선",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702993/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:56Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702993-7e21483f",
+   "content_sha256": "7e21483fe3b74254b4cdec8f48f7b257280ecb2cf25cca0d88c61fb5e7434e92",
+   "text": "통상, 성인에 1회 1포(4.7g)를 1일 3회 식후 경구투여 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702993/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J07BK01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200610724",
- "history_fetched_at": "2026-09-08T08:40:40Z",
  "revisions": [
   {
    "revision_id": "200610724-2921a92b",
    "content_sha256": "2921a92b25ab33f190404d5ca5afa803223b87e3c8838864567147f7fba31ea3",
    "ee_text": "생후 12개월 이상의 소아 및 성인에서 수두 감염의 예방 - 추가접종 이 백신의 수두에 대한 예방 기간은 아직 알려져 있지 않다. 그러나 백신 접종 후 4~6년 후 수두에 자연 노출되었거나 추가접종한 경우(Oka/Merck) 항체의 상승이 관찰되었다. 이 백신의 접종이 모든 건강하고, 감수성이 있는 소아, 청소년 및 성인에서 수두발생을 예방하는 것은 아니다.",
-   "ee_doc_id": "53",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200610724/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:40Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2025-03-25"
+   "last_observed_at": "2026-12-13T05:25:28Z"
   },
   {
    "revision_id": "200610724-76dbe6a3",
@@ -43,6 +41,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:40:40Z",
    "last_observed_at": "2026-09-08T08:40:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200610724-8b5da0b3",
+   "content_sha256": "8b5da0b34c870b28de51db129dab6100222b04ed52d88c746b171c938133c8d6",
+   "text": "1. 투여 일정 및 용량 1) 생후 12개월 ~ 만 12세 소아: 1회 0.5 mL를 근육 또는 피하주사한다. 2차 접종을 실시할 경우, 2차 접종은 1차 접종일로부터 최소 3개월 이후에 접종한다. 2) 청소년/성인(만 13세 이상): 1회 0.5 mL를 근육 또는 피하주사로 1차 접종하고 4~8주 동량을 2차 접종한다. 2. 투여 방법 1) 이 백신은 근육 또는 피하주사한다. 2) 상완 외측(삼각근)에 접종하는 것이 권장되며, 정맥투여해서는 안된다. 3) 혈소판감소증 또는 응고 장애가 있는 자는 피하주사 해야한다. 4) 백신을 용해하기 위하여 첨부용제 0.7 mL를 주사기에 취하여 동결건조된 백신이 들어있는 바이알에 넣고 완전히 혼화되도록 흔든다. 용해액 전량을 주사기에 취하여 상완 외측 또는 전외측 대퇴부에 전량을(약 0.5 mL) 근육 또는 피하주사한다. 역가 손실을 최소화하기 위하여 첨부용제로 용해한 후 즉시 백신을 투여하고 용해 후 30분 이내 사용하지 않은 백신은 폐기하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200610724/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

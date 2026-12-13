@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "B02BC06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401853",
- "history_fetched_at": "2026-09-08T09:03:11Z",
  "revisions": [
   {
    "revision_id": "202401853-3cb6db71",
    "content_sha256": "3cb6db71da8a51e75b805c56db1491adb37acc46fb409b7e163d308331b6f799",
    "ee_text": "1. 이연트롬빈동결건조분말5000단위 통상의 결찰에 의해 지혈이 곤란한 소혈관, 모세혈관 및 실질장기에서의 출혈(예를 들면 외상에 수반하는 출혈, 수술중의 출혈, 골성출혈, 방광출혈, 발치후의 출혈, 비출혈 등) 2. 의약품직접주입기구 본 제품은 약액을 유리병(vial) 등에 주입하거나 채취하여 환자에게 주입하는데 사용하는 의약품직접주입기구이다.",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401853/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:11Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-10-31"
+   "last_observed_at": "2026-12-13T05:27:36Z"
   },
   {
    "revision_id": "202401853-195fc569",
@@ -33,6 +31,17 @@
    "official_revision_date": "2024-07-31",
    "first_observed_at": "2026-09-08T09:03:11Z",
    "last_observed_at": "2026-09-08T09:03:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401853-53bca964",
+   "content_sha256": "53bca964635d9d4abaafb32719b1f0507f04077df22157420ec07ed4ea0d95dc",
+   "text": "1. 이연트롬빈동결건조분말5000단위 통상 국소출혈부위에 생리식염액으로 녹인 용액(트롬빈으로서 50∼1,000 단위/mL)을 분무, 관주 또는 분말 그대로 산포한다. 출혈부위 및 정도에 따라 적절히 증감한다. 2. 의약품직접주입기구 (1) 사용 전 준비사항 1) 사용기간이 지났거나 멸균 포장이 손상된 제품은 사용하지 않는다. 2) 제품 구성에 이상이 있는지 확인한다. 3) 사용 방법을 충분히 숙지한 뒤 사용한다. 4) 깨끗한 물로 손을 씻은 후 제품을 사용한다. 5) 깨끗하고, 평평한 표면에 모든 구성품을 올려놓는다. (2) 조작방법 1) 수액백(병) 하단의 Spike Type 혹은 Luer Lock Type 체결부를 알콜솜으로 수초간 닦은 후 건조시킨다. 2) 본 제품을 수액백(병) 하단에 체결한다. 3) Luer Lock Syringe를 이용하여 Vial에 약액을 채취한다. 4) 주의 : 본 제품은 약액 전달시 Closed Connector를 사용함으로 주사침(Needle)을 사용해서는 안된다. (3) 사용 후 보관 및 관리방법 1) 일회용 제품이므로 재사용을 금한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401853/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

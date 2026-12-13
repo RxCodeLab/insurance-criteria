@@ -12,17 +12,15 @@
  "edi_code": "650003321",
  "atc_code": "R03DX09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500679",
- "history_fetched_at": "2026-11-05T18:33:22Z",
  "revisions": [
   {
    "revision_id": "202500679-b9eb9bc6",
    "content_sha256": "b9eb9bc6f2a8a280c135a3b4c97799fb14357e8b3e84bf0c6001c81af6079fc8",
    "ee_text": "1. 성인 및 청소년(12세 이상)에서 기존 치료에 적절하게 조절되지 않는 다음의 중증 호산구성 천식(SEA) 치료의 추가 유지 요법 - 치료 시작 시 혈중 호산구 150 cells/uL 이상 또는 - 치료 시작 전 12개월 이내에 혈중 호산구 300 cells/uL 이상 2. 성인에서 다발혈관염을 동반한 호산구육아종증(EGPA)의 추가 유지 요법 3. 성인에서 과다호산구증후군(HES)의 추가 유지 요법(FIP1L1-PDGFRα 양성 환자 제외) 4. 성인에서 흡입용 코르티코스테로이드(ICS), 장기 지속형 베타2-작용제(LABA), 장기 지속형 무스카린 길항제(LAMA) 병용요법으로 적절히 조절되지 않는, 혈중 호산구 수가 증가된 만성폐쇄성폐질환(COPD)의 추가 유지 요법",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500679/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-05T18:33:22Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2026-10-22"
+   "last_observed_at": "2026-12-13T05:27:38Z"
   },
   {
    "revision_id": "202500679-8c526249",
@@ -33,6 +31,17 @@
    "last_observed_at": "2026-10-03T17:23:27Z",
    "official_revision_date": "2025-03-24",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500679-78a454c1",
+   "content_sha256": "78a454c1398d39e9c319a53696d4bf1cc90389114aae6a5d2eac7773d599fbf5",
+   "text": "이 약은 피하주사로만 투여해야 한다(사용상의 주의사항 ‘11. 적용상의 주의’항 참조). 이 약은 상완, 복부 또는 허벅지에 주사할 수 있다. 이 약은 의료인이 적절하다고 판단할 경우, 주사방법에 대해 전문가의 교육을 받은 환자 또는 보호자가 피하투여 할 수 있다. 1. 중증 호산구성 천식(SEA) 이 약 100 mg을 매 4주마다 피하주사한다. 2. 다발혈관염을 동반한 호산구육아종증(EGPA) 및 과다호산구증후군(HES) 이 약 300 mg을 매 4주마다 피하주사한다. 주사 부위는 적어도 5 cm 간격을 두어야 한다. 3. 만성폐쇄성폐질환(COPD) 이 약 100 mg을 매 4주마다 피하주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500679/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:38Z",
+   "last_observed_at": "2026-12-13T05:27:38Z"
   }
  ]
 }

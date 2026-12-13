@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BN01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202204253",
- "history_fetched_at": "2026-09-08T09:01:42Z",
  "revisions": [
   {
    "revision_id": "202204253-ae99736f",
    "content_sha256": "ae99736f9b6ecef29b353bab358d143a15b9b59400e3fa36f71305ec423b3cac",
    "ee_text": "6개월-4세에서 SARS-CoV-2 바이러스에 의한 코로나19의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204253/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:42Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-11-25"
+   "last_observed_at": "2026-12-13T05:27:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202204253-8171a815",
+   "content_sha256": "8171a815552f75acf3484cf61969725a2f538c903d2fe4941a6c36ce74280e3c",
+   "text": "1. 투여일정 및 용량 코미나티주 0.1mg/mL(6개월-4세용)는 6개월−4세에게만 사용해야 한다. 이 약은 희석 후, 각 0.2 mL을 3주 간격을 두고 2회 근육주사 후, 최소 8주 후 근육주사하여 총 3회 접종을 실시한다. 백신접종 과정 중에 4세에서 5세가 되는 소아는 동일한 코미나티주 3마이크로그램의 용량으로 백신접종을 완료한다. 이 약과 다른 COVID-19 백신과의 호환성은 확립되지 않았다. 2. 투여방법 이 약은 희석 후에 근육주사 한다. 6개월−12개월 미만의 영아의 경우 대퇴부 전외측에, 1세 이상의 영유아의 경우 대퇴부 전외측 또는 상완 삼각근 부위에 투여하는 것이 권장된다. 이 약을 희석한 바이알에는 0.2 mL씩 10회 용량이 들어있다. 1개의 바이알에서 10회 용량을 취하기 위해서는 최소잔여형 주사기 및 주사바늘을 사용해야 한다. 최소잔여형 주사기와 주사바늘 조합제품의 잔류량은 35마이크로리터 이하여야 한다. 표준 주사기와 주사바늘을 사용하는 경우 1개의 바이알에서 10회째 용량을 취하지 못할 수 있다. 주사기 및 주사바늘의 종류와 관계없이, - 각 1회 용량에는 이 약의 희석된 용량 0.2 mL가 포함되어야 한다. - 희석한 바이알에 남아있는 백신의 양이 0.2 mL가 안 되는 경우에는 바이알과 내용물을 폐기해야 한다. - 여러 바이알에 남아있는 백신을 모아서 사용해서는 안 된다. 혈관 내, 피하 또는 피내 주사해서는 안 된다. 동일한 주사기로 다른 백신 또는 약물과 혼합해서 사용해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204253/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
   }
  ]
 }

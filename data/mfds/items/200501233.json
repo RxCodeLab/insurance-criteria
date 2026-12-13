@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501233",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200501233-fb8a8840",
    "content_sha256": "fb8a884026fa3e8f52de8e26d5da4402ccda5276b627308c1e1ddc570ad9be3c",
    "ee_text": "위산과다(위염,위십이지장궤양염에 관련된 것도 포함), 속쓰림, 위부불쾌감, 위부팽만감, 식체(위체), 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501233/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501233-466eb762",
+   "content_sha256": "466eb76287a60a42126637f243e3fc525edd1edde6e46eb8cb8a5ea44dea2e87",
+   "text": "1. 성인은 1회 1포(20그램), 1일 4회 식간 및 취침 시 복용한다. 2. 소화성궤양 환자는 위산분비량 및 위 내용물의 양에 따라 용법ㆍ용량을 조절한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501233/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

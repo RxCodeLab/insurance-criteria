@@ -12,22 +12,26 @@
  "edi_code": "670700376",
  "atc_code": "M02AA23",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198601419",
- "history_fetched_at": "2026-12-07T18:54:16Z",
  "revisions": [
   {
    "revision_id": "198601419-6440f171",
    "content_sha256": "6440f171e873dc663b7d43c4339d63d8c7fb3dd465456ec312486688ec6da93d",
    "ee_text": "다음 질환 및 증상의 진통ㆍ소염 : 퇴행성관절염(골관절염), 어깨관절주위염, 건ㆍ건초염, 건주위염, 상완골상과염(테니스 엘보우 등), 근육통, 외상후의 종창ㆍ동통",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601419/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:17Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "6440f171e873dc663b7d43c4339d63d8c7fb3dd465456ec312486688ec6da93d",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198601419-b93626fa",
+   "content_sha256": "b93626fa2b2f8ab89c924898a52640d7dad1e12d98b14fce318b016be1b2cce7",
+   "text": "(카타플라스마제) 1일 2회 환부에 부착한다. (스프레이액제) 증상에 따라 적당량을 1일 3 - 5회 환부에 분무하거나 바른다. 1일 최대용량은 25mL를 초과하지 않는다. (액제)(크림제)(연고제)(로오숀제) 증상에 따라 적당량을 1일 수회 환부에 바르고 잘 스며들도록 가볍게 문지른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198601419/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "648102091",
  "atc_code": "A03AC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199401548",
- "history_fetched_at": "2026-09-08T08:29:16Z",
  "revisions": [
   {
    "revision_id": "199401548-d7c392c1",
    "content_sha256": "d7c392c1dfa6dfc6beebd4a49f8768ac14a9600dca186addad0e54cd84d29259",
    "ee_text": "1. 다음 질환에서의 급성 경련성 동통 : 간담도산통, 여러 원인에 의한 복부산통, 신장ㆍ요관의 산통 2. 다음 질환에서의 복부 경련 및 동통 : 위장관 이상운동증, 담석증, 담낭염, 수술후 유착",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401548/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:16Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199401548-4269b609",
+   "content_sha256": "4269b609e54e1a4dfba08a97f496d3531a965b4e50ad38d7036b77ac770eb5b1",
+   "text": "(경구 : 정제) 성인 : 염산티로프라미드로서 1회 100㎎ 1일 2-3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 염산티로프라미드로서 1회 50㎎(3㎖)을 근육 또는 정맥주사한다. 필요에 따라 1시간후에 반복 투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401548/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
   }
  ]
 }

@@ -7,22 +7,20 @@
  "permit_date": "20200526",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M259618]후박75%에탄올연조엑스(5→1)|[M237099]옥수수불검화정량추출물",
+ "main_item_ingr": "[M237099]옥수수불검화정량추출물|[M259618]후박75%에탄올연조엑스(5→1)",
  "main_item_ingr_eng": "Magnolia Bark 75％ Ethanol Soft Extract (5→1)/Titrated Extract of Zea Mays L. Unsaponifiable Fraction",
  "edi_code": "",
  "atc_code": "A01AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003850",
- "history_fetched_at": "2026-09-08T08:58:57Z",
  "revisions": [
   {
    "revision_id": "202003850-390544c4",
    "content_sha256": "390544c4a96961be8425eed9ea3155f26764dde713b5a6a45236b36ee6697eb2",
    "ee_text": "치주(치아주위조직)치료 후 치은염(잇몸염), 경ㆍ중등도 치주(치아주위조직)염의 보조치료",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003850/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:57Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-06-02"
+   "last_observed_at": "2026-12-13T05:26:57Z"
   },
   {
    "revision_id": "202003850-15b8f90c",
@@ -33,6 +31,17 @@
    "official_revision_date": "2020-05-26",
    "first_observed_at": "2026-09-08T08:58:57Z",
    "last_observed_at": "2026-09-08T08:58:57Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003850-8c68caab",
+   "content_sha256": "8c68caab87d891feda6a810d4b60782cd810d6edb256ef7afb4f6b469c273f44",
+   "text": "초기량: 1회 2정 1일 3회 식전에 경구투여(복용한다) 유지량: 1회 1정 1일 3회 식전에 경구투여(복용한다)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003850/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:57Z",
+   "last_observed_at": "2026-12-13T05:26:57Z"
   }
  ]
 }

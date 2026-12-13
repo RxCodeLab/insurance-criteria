@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201403526",
- "history_fetched_at": "2026-09-08T08:47:25Z",
  "revisions": [
   {
    "revision_id": "201403526-724e793b",
    "content_sha256": "724e793be54e1f4b164e357f322b3425a35bc4f6697beef55b2964467e288516",
    "ee_text": "1. 다음 질환에서의 급성 경련성 동통 : 간담도산통, 여러 원인에 의한 복부산통, 신장·요관의 산통 2. 다음 질환에서의 복부 경련 및 동통 : 위장관 이상운동증, 담석증, 담낭염, 수술 후 유착",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403526/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:25Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:54Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201403526-725143bb",
+   "content_sha256": "725143bbdca4738c9ab8a617d771af04f812c5d564546b46ed4f5a07f3c249ac",
+   "text": "· 성인 : 티로프라미드염산염으로서 1회 100㎎ 1일 2-3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201403526/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:54Z",
+   "last_observed_at": "2026-12-13T05:25:54Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20231228",
  "cancel_date": "20240723",
  "status": "취하",
- "main_item_ingr": "[M236913]제피아스코르브산|[M249960]사카로마이세스보울라르디균",
+ "main_item_ingr": "[M249960]사카로마이세스보울라르디균|[M236913]제피아스코르브산",
  "main_item_ingr_eng": "Ascorbic Acid Coated/Saccharomyces Boulardii",
  "edi_code": "",
  "atc_code": "A07FA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303454",
- "history_fetched_at": "2026-09-08T09:02:36Z",
  "revisions": [
   {
    "revision_id": "202303454-a13348c6",
    "content_sha256": "a13348c67da4a18444153ab8c9733e07afe65541e01ad2ff82c2ede164e9c386",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303454/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:36Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-12-28"
+   "last_observed_at": "2026-12-13T05:27:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303454-1551ea02",
+   "content_sha256": "1551ea0282f3fee1fb434ff761856242ac81265b4a93bbad4a6d0e11e5c2d33c",
+   "text": "· 성인 및 만 15세 이상 : 1회 2g, 1일 3회 · 만 11세 이상 - 만 15세 미만 : 1회 2g, 1일 2회 · 만 8세 이상 - 만 11세 미만 : 1회 1g, 1일 3회 · 만 5세 이상 - 만 8세 미만 : 1회 1g, 1일 2회 · 만 3세 이상 - 만 5세 미만 : 1회 1.5g, 1일 1회 · 만 1세 이상 - 만 3세 미만 : 1회 1.2g, 1일 1회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303454/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

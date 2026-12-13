@@ -7,22 +7,31 @@
  "permit_date": "19980113",
  "cancel_date": "20250701",
  "status": "유효기간만료",
- "main_item_ingr": "[M050805]센나열매|[M081198]차전자피",
+ "main_item_ingr": "[M081198]차전자피|[M050805]센나열매",
  "main_item_ingr_eng": "Psyllium Husk/Sennae Fructus",
  "edi_code": "",
  "atc_code": "A06AC51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801755",
- "history_fetched_at": "2026-09-08T08:31:57Z",
  "revisions": [
   {
    "revision_id": "199801755-8092f99e",
    "content_sha256": "8092f99eabbf1a01a945fdb731cc2b62cd1b10c754461093008e341ecc3c2b94",
    "ee_text": "· 변비 · 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801755/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:57Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199801755-6f82cc19",
+   "content_sha256": "6f82cc197b0893655e2928da8e5a2d0cc4828e1f104b772f2f92a08e69eca6e3",
+   "text": "만 15세 이상 성인 : 1회 1포(4g) 만 11세 이상 ~ 만 15세 미만 : 1회 2/3포 만 7세 이상 ~ 만 11세 미만 : 1회 1/2포 만 3세 이상 ~ 만 7세 미만 : 1회 1/3포 상기량을 1일 2회를 한도로 하여 되도록이면 공복시에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801755/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

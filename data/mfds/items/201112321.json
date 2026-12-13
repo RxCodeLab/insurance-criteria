@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:17Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201112321-b6d3f75a",
+   "content_sha256": "b6d3f75a90927812ac4a97900e6cc02e3eed7c852b7b01fe7a20162bf13c6331",
+   "text": "1회 1방울, 1일 6회 점안한다. 이 약과 다른 점안제를 병용투여하는 경우에는 최소 5분 이상의 간격을 두고 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201112321/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
  ]
 }

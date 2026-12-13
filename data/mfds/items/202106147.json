@@ -12,17 +12,34 @@
  "edi_code": "",
  "atc_code": "D03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106147",
- "history_fetched_at": "2026-09-08T09:00:29Z",
  "revisions": [
   {
    "revision_id": "202106147-bf125931",
    "content_sha256": "bf125931bc97a53a70b2639ba5ce1709c4121a0f51279231118d7a1b11a9fc08",
    "ee_text": "중등도 이상의 비협골 고랑(nasojugal groove)의 개선",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106147/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:29Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-24"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106147-e5a8c45d",
+   "content_sha256": "e5a8c45df3e9af6d927ada04c52be02d7d02caeb68357e8833c102689aa2b0da",
+   "text": "이 약은 1 바이알(1mL) 당 2X107 개의 세포가 들어있으며, 투여량은 주름 1cm 마다 0.1-0.4mL를 기준으로 시술자가 주름의 상태와 깊이 등을 고려하여 피내주사(intradermal injection) 한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106147/UD",
+   "official_revision_date": "20210824"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:38:31Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "e5a8c45df3e9af6d927ada04c52be02d7d02caeb68357e8833c102689aa2b0da",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106147/UD"
  ]
 }

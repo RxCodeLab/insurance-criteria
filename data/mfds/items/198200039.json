@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198200039",
- "history_fetched_at": "2026-12-06T18:04:18Z",
  "revisions": [
   {
    "revision_id": "198200039-66999611",
    "content_sha256": "66999611c06125c53dc4d882354271a06686ae8207f76a4a6a67573df4dded23",
    "ee_text": "신경질이 심한 경향이 있는 소아의 다음 증상 : 신경과민, 만성편도염, 습진",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200039/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:46Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "66999611c06125c53dc4d882354271a06686ae8207f76a4a6a67573df4dded23",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "198200039-5550eb93",
+   "content_sha256": "5550eb93eb8055b12502c856721bff482e6fcc55060b2f36798b5f40d1590c72",
+   "text": "다음 1회 용량을 1일 3회 식전 또는 식간에 복용한다. 보통 성인: 1포(4g) 7~14세: 2/3포 4~6세: 1/2포 2~3세: 1/3포 1세 이하: 1/4포 이하",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200039/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

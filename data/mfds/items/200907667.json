@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200907667",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "200907667-1a96b387",
    "content_sha256": "1a96b38799bddf6ac26abf2fe999d2971749a02e3d480ff583efd013a3f5f88a",
    "ee_text": "과음, 구역질(숙취, 악취로 인한 메스거림), 구토, 식욕부진, 속이 거북함, 위약, 소화촉진, 과식, 가슴답답함, 소화불량으로 인한 위부팽만감, 소화불량",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907667/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200907667-a8677db2",
+   "content_sha256": "a8677db2b2e07b5fea976c2c44aaad6a5c32d46c13eeb636306af0a2369d1829",
+   "text": "15세 이상의 성인 1일 3회, 1회 1포(10환) 식전 또는 식간에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907667/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

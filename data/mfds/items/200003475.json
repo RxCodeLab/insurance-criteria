@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03AE10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200003475",
- "history_fetched_at": "2026-09-08T08:34:09Z",
  "revisions": [
   {
    "revision_id": "200003475-d995eb5f",
    "content_sha256": "d995eb5f68a106ee0c3a779544c516a85f40c98f3be057e0681f1b2123e0a755",
    "ee_text": "1. 임신, 분만후, 수유기 및 기생충 감염으로 인한 철 결핍성 빈혈 2. 철 및 비타민B12의 동시결핍에 의한 빈혈 3. 회복기 또는 정신적 과로로 인한 신체허약",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003475/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:09Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200003475-17268f28",
+   "content_sha256": "17268f28afdd5415032149cc6e51aebf7a4c635d8c89991594b488342fc67820",
+   "text": "1. 성 인 : 2-3주동안 매일 1일 2-3앰플 복용 어린이 : 2-3주동안 매일 1일 1-2앰플 복용 유 아 : 2-3주동안 격일로 1일 1앰플 복용 2. 식전에 증류수 또는 비알코올성 음료에 타서 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003475/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

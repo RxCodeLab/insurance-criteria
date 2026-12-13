@@ -7,22 +7,31 @@
  "permit_date": "20160928",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051564]탄산칼슘|[M218189]농축콜레칼시페롤(분말형)",
+ "main_item_ingr": "[M218189]농축콜레칼시페롤(분말형)|[M051564]탄산칼슘",
  "main_item_ingr_eng": "Calcium Carbonate/Cholecalciferol Concentrate Powder",
  "edi_code": "647204250",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201605694",
- "history_fetched_at": "2026-08-28T13:24:51Z",
  "revisions": [
   {
    "revision_id": "201605694-5256e929",
    "content_sha256": "5256e929ff4791247e9cc4215a2c86a3e29e32fef79146d8d992374a65292b9a",
    "ee_text": "1. 다음 경우의 비타민 D의 보급 - 임신ㆍ수유기, 발육기, 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ 뼈, 이의 발육불량 ㆍ 구루병의 예방 2. 칼슘 결핍 및 기타 칼슘 보급",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605694/EE",
    "first_observed_at": "2026-08-28T13:24:51Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605694-25a3ac44",
+   "content_sha256": "25a3ac44349bc134cc67e216e4e3f7f6c1520935ff00c0e74635666bfbe57572",
+   "text": "성인 및 만 8세 이상의 어린이 : 1일1회 1정을 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605694/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:13Z",
+   "last_observed_at": "2026-12-13T05:26:13Z"
   }
  ]
 }

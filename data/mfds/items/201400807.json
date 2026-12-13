@@ -7,22 +7,31 @@
  "permit_date": "20140221",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M246661]프라목신염산염|[M222724]페닐레프린염산염|[M088336]백색바셀린|[M040044]농글리세린",
+ "main_item_ingr": "[M040044]농글리세린|[M088336]백색바셀린|[M222724]페닐레프린염산염|[M246661]프라목신염산염",
  "main_item_ingr_eng": "Concentrated Glycerin/Phenylephrine Hydrochloride/Pramoxine Hydrochloride/White Petrolatum",
  "edi_code": "",
  "atc_code": "C05AX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400807",
- "history_fetched_at": "2026-08-28T13:24:35Z",
  "revisions": [
   {
    "revision_id": "201400807-cb11424e",
    "content_sha256": "cb11424e6a0dbbc3967e79ec9b39e36c1a9975688507df9052d632175089f3fd",
    "ee_text": "- 치질 부위의 통증, 쓰림, 작열감의 일시적인 경감 - 치질과 관련된 국소적인 가려움증과 불쾌감 감소 - 치질 부위의 일시적인 수축 - 항문직장의 불쾌감의 경감을 위한 일시적인 코팅 - 배변 시 고통경감을 위해 염증과 자극이 있는 항문직장의 일시적인 보호",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400807/EE",
    "first_observed_at": "2026-08-28T13:24:35Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:52Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400807-d633dfa4",
+   "content_sha256": "d633dfa4c1cf6c4a29a0fbd8111a7e0c2e7f4ea57121722f430a71a2594392eb",
+   "text": "- 성인: 이 약을 바르기 전에 환부를 깨끗이 하고 부드러운 천이나 티슈로 건조시킨다. 밤, 아침, 배변 후 등 1일 4회까지 환부에 바른다. 직장내에 적용할 경우 동봉된 주입기를 튜브에 끼우고 직장내 삽입한다. 사용 후에는 주입 기 외부에 묻어있는 크림을 깨끗이 닦고 캡을 씌워 보관한다. - 12세 미만의 소아: 의사와 상의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400807/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:52Z",
+   "last_observed_at": "2026-12-13T05:25:52Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11EB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201303988",
- "history_fetched_at": "2026-09-08T08:45:48Z",
  "revisions": [
   {
    "revision_id": "201303988-8be3ab81",
    "content_sha256": "8be3ab81cc06f77bda6a113fcf1002e059144ffcaa61655848b4f4d500a86844",
    "ee_text": "다음 경우의 비타민 B1, B2, B6, C의 보급: 육체피로, 임신·수유기, 병중(병을 앓는동안)·병후(회복후)의 체력 저하시",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201303988/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:48Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201303988-4671801f",
+   "content_sha256": "4671801f0dbd098b18fa033ecc65eff61a5ea5b8a92c62a37bf0a115cd446c2a",
+   "text": "성인-1회1캡슐, 1일1회복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201303988/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

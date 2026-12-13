@@ -12,17 +12,26 @@
  "edi_code": "643500721",
  "atc_code": "S01ED01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200109864",
- "history_fetched_at": "2026-09-08T08:35:56Z",
  "revisions": [
   {
    "revision_id": "200109864-47e5ab9f",
    "content_sha256": "47e5ab9f6d383891d9b136ec5d2602292fe43a66fc57fa27c70875ca3bd85067",
    "ee_text": "다음에서의 안압 하강: 만성 개방각 녹내장 환자, 무수정체성 녹내장 환자, 속발성 녹내장 환자, 안압상승 환자",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109864/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:56Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200109864-f2577341",
+   "content_sha256": "f257734109ce68fb3ca80307e9538add1e384050339b79eaa844e315417cb4b5",
+   "text": "보통 처음에는 0.25% 점안액을 1회 1방울 1일 1회 점안, 효과가 충분치 않을 경우에는 0.5% 점안액을 같은 방법으로 적용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109864/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

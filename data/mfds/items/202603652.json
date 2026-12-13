@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603652",
+ "item_name": "뉴펜타주",
+ "entp_name": "삼성제약(주)",
+ "permit_date": "20261201",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M217501]황산아연수화물|[M247355]황산제이구리수화물|[M246028]황산망간수화물|[M250274]염화크롬수화물|[M207833]아셀렌산",
+ "main_item_ingr_eng": "Chromic Chloride Hydrate/Cupric Sulfate Hydrate/Manganese Sulfate Hydrate/Selenious Acid/Zinc Sulfate Hydrate",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603652",
+ "revisions": [
+  {
+   "revision_id": "202603652-7f8c45c2",
+   "content_sha256": "7f8c45c217b121ee9e0759e6922116a3dd93df6c6fb42c34f7fd7b8c835f93d6",
+   "ee_text": "경정맥 영양보급시 미량원소 (아연,구리,망간,셀레늄,크롬)의 보급",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603652/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603652-d293091b",
+   "content_sha256": "d293091ba805a847f4caca24d40f0ac9dd8bc6dcad809c4276a04b12a1e62541",
+   "text": "의사의 처방에 따라 사용하되, 혈장 미량 원소량을 확인하여 용량 조절의 지침으로 삼는다. 비경구 영양수액으로 사용하는 아미노산 수액으로 희석하여 정맥투여 한다. 아연 구리 망간 크롬 셀레늄 대사적으로 안정한 비경구영양수액 투여 환자 1일 2.5∼4㎎ 1일 0.5∼1.5㎎ 1일 0.15∼0.8㎎ 1일 10∼15㎍ 1일 20∼40㎍ 소아환자 5세 이하 : 1일 체중 ㎏당100㎍ 1일 체중 ㎏당 20㎍ 1일 체중 ㎏당 2∼10㎍ 1일 체중 ㎏당 0.14∼0.20㎍ 1일 체중 ㎏당 3㎍ 기타 - 대사적으로 안정한 소장액 손실 환자: 추가로 12.2㎎/L (소장액 손실량) 또는 17.1㎎/㎏ (배변량) - 급성이화상태환자: 1일 4.5∼6㎎ 대사적으로 안정한 소장액 손실 환자: 1 일 20㎍ 장기 비경구영양수액 투여로 인한 결핍: 1일 100㎍을 24∼31일간 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603652/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

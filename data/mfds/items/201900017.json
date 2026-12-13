@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201900017",
- "history_fetched_at": "2026-09-08T08:54:00Z",
  "revisions": [
   {
    "revision_id": "201900017-ef63c52a",
    "content_sha256": "ef63c52a85a8749a480fe743c455c890ccbf1b786f081bd99ed95a1aee344554",
    "ee_text": "비경구영양요법(TPN)시 셀레늄 보충",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900017/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:00Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2019-01-03"
+   "last_observed_at": "2026-12-13T05:26:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201900017-31849ecf",
+   "content_sha256": "31849ecf0435707cbcaee22fee16129ed48634c23c5705f979f5147fff4e4cd2",
+   "text": "○ 성인 : 대사가 안정적인 비경구영양요법(TPN)시 1일 셀레늄으로서 20 ∼ 40 μg(이 약은 셀레늄 40 μg/mL를 포함)을 주사한다. ○ 소아 : 1일 체중 kg당 3 μg을 주사한다. 혈장 내 셀레늄 농도를 자주 모니터링하여 다음 투약 시 참조한다. 셀레늄의 혈중 정상 농도범위는 대략 10 ∼ 37 μg/100 mL이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201900017/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:30Z",
+   "last_observed_at": "2026-12-13T05:26:30Z"
   }
  ]
 }

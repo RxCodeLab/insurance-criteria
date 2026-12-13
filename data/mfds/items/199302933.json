@@ -12,7 +12,6 @@
  "edi_code": "",
  "atc_code": "C04AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302933",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199302933-4ea38452",
@@ -20,9 +19,27 @@
    "ee_text": "중풍, 혼모(머리가 맑지 않음), 풍열",
    "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302933/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302933-637627b8",
+   "content_sha256": "637627b8d41b629419cbb8c580caa1682c97c25d8216d0bfec5f09affe971e16",
+   "text": "1. 보통 성인 1일 1회 1환을 식전 또는 식간에 따뜻한 물로 복용한다. 보통 성인 1일 1회 1포(1회 용량)를 식전 또는 식간에 따뜻한 물로 복용한다. 2. 보통 성인 1일 1회 5환을 식전 또는 식간에 따뜻한 물로 복용한다. 3-1. 보통 성인 1일 1회 15환을 식전 또는 식간에 따뜻한 물로 복용한다. 3-2. 보통 성인 1일 1회 20환을 식전 또는 식간에 따뜻한 물로 복용한다. 3-3. 보통 성인 1일 1회 25환을 식전 또는 식간에 따뜻한 물로 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302933/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:31:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4ea384525741aeebbd82ada14881f5a1e3492d229f8c7f931f9b36a772a3852e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302933/EE"
  ]
 }

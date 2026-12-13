@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200611367",
- "history_fetched_at": "2026-09-08T08:40:46Z",
  "revisions": [
   {
    "revision_id": "200611367-9fed9657",
    "content_sha256": "9fed965750982e7a6f8d2154d3e9d8dcd04f14848d21fd6f989c9bd7934e4697",
    "ee_text": "1. 찢긴 상처, 화상, 창상의 살균소독 2. 궤양, 농양의 살균소독 3. 감염 피부면의 소독 4. 수술부위의 살균소독 5. 주사 및 카테터 부위의 소독",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611367/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:46Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:28Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200611367-6b26c2b1",
+   "content_sha256": "6b26c2b1aa70d19a7b97f57a18bdcda9ce45a2aeba72925a6889660e11edf547",
+   "text": "1일 수회 환부에 적당량 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200611367/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:28Z",
+   "last_observed_at": "2026-12-13T05:25:28Z"
   }
  ]
 }

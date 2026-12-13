@@ -7,12 +7,11 @@
  "permit_date": "19931130",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M227778]디메티콘|[M268886]우담즙건조엑스|[M100297]셀룰라제|[M040678]판크레아틴",
+ "main_item_ingr": "[M040678]판크레아틴|[M100297]셀룰라제|[M268886]우담즙건조엑스|[M227778]디메티콘",
  "main_item_ingr_eng": "Cellulase/Dimethicone/Ox Bile Dried Extract/Pancreatin",
  "edi_code": "",
  "atc_code": "A09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199302106",
- "history_fetched_at": "2026-12-04T12:31:38Z",
  "revisions": [
   {
    "revision_id": "199302106-faa96ed2",
@@ -20,9 +19,10 @@
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부(상복부)팽만감",
    "ee_doc_id": "31",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2020-04-02",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302106/EE",
+   "official_revision_date": "2020-04-02"
   },
   {
    "revision_id": "199302106-286238c3",
@@ -34,8 +34,21 @@
    "last_observed_at": "2026-08-28T13:23:45Z"
   }
  ],
+ "usage_revisions": [
+  {
+   "revision_id": "199302106-352e84e7",
+   "content_sha256": "352e84e70c507e5e3a55c059041b3d262e6492c899821ed1527e79c345d6854a",
+   "text": "만 15세 이상 및 성인 : 1회 2정, 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302106/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:27:57Z",
+ "history_fetched_at_verified": true,
  "history_revision": [
   "faa96ed2643de4c9c73d41b5146a173b469085d1575f700e67576f1feb726f28",
-  "31"
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199302106/EE"
  ]
 }

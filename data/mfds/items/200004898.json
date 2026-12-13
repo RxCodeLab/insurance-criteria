@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V03AB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200004898",
- "history_fetched_at": "2026-09-08T08:34:20Z",
  "revisions": [
   {
    "revision_id": "200004898-dc6fe82c",
    "content_sha256": "dc6fe82c855b888c0a04641417ebd9805e3316d9a4bb7e6de4af5b818dc5ae3f",
    "ee_text": "유기인 제제의 중독",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004898/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:20Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200004898-98e15f40",
+   "content_sha256": "98e15f406a17bf2ac079b850aecd2bc779fab711cda211bd547c15b2d3a91b16",
+   "text": "*광명, 대한, 중외, 한국유나이티드 ○ 성인 : 염화프랄리독심으로서 1일 1회 1-2g을 생리식염주사액 100mL에 용해시켜 15-30분 이상에 걸쳐 점적정맥주사한다. 필요에 따라 1시간 후 1-2g을 반복주사할 수 있다. 정제의 경우 1일 1회 1-2g을 경구투여한다. ○ 소아 : 처음 주입시 프랄리독심으로서 체중 kg당 20-40mg을 생리식염주사액으로 5%용액을 만들어 30분 이상에 걸쳐 점적정맥주사한다. 중독의 심각성과 치료반응을 살펴 투여하고, 필요한 경우 1시간에 평균 체중 kg당 10mg의 양을 유지한다. *삼양화학공업(주) 가. 용법 ① 회색 안전침을 제거한다. 손에 주사되면 약물이 효과적으로 전달되지 않으므로 손을 찌르지 않도록 주의한다. ② 주사기 앞 끝 부분을 외측넓적다리(마른 사람은 엉덩이 4분원의 상측부) 넓은 근육부분에 대고 주사기가 작동할 때까지 세게 누른다. 이때 부적절한 주사나 근육손상을 일으킬 수 있으므로 빠르게 찌르지 않도록 한다. ③ 10초간 그대로 대고 있다가 주사가 끝나면 주의하여 떼어낸다. 나. 용량 1회 1대를 근육 주사한다. 증세에 따라 10～15분 간격으로 최대 3대까지 반복주사 할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004898/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

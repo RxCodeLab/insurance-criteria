@@ -12,17 +12,26 @@
  "edi_code": "640901380",
  "atc_code": "R06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200805455",
- "history_fetched_at": "2026-09-08T08:42:31Z",
  "revisions": [
   {
    "revision_id": "200805455-71841fec",
    "content_sha256": "71841feccedf7c8bfe95e66b7eb86e34f595a0f5ba19d2f16d439af2e224d404",
    "ee_text": "-성인 : 알레르기비염, 담마진, 피부질환(습진·피부염, 양진, 피부소양증, 심상성건선)에 따른 가려움증 -소아 : 알레르기비염, 담마진, 피부질환(습진·피부염, 피부소양증)에 따른 가려움증",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805455/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:31Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200805455-b491d4f4",
+   "content_sha256": "b491d4f4c2e921a2dc6a2927434980b4ce54c3f3bdab186a5af7a1bc165c7fb7",
+   "text": "• 성인 : 보통 성인에게는 1회 올로파타딘 염산염으로서 5mg을 1일 2회(아침 및 취침전) 경구 투여한다. 연령, 증상에 따라 적절히 증감한다. • 10세 이상의 소아 : 1회 올로파타딘 염산염으로서 5mg 1 일 2 회(아침 및 취침전) 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805455/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

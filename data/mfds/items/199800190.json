@@ -13,6 +13,10 @@
  "atc_code": "S01XA20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199800190",
  "history_fetched_at": "2026-12-04T22:02:17Z",
+ "history_revision": [
+  "a092779ec54e623ee4b7fab991d50820434bc201fbbe1c6ab86e7e5fb22a6f73",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800190/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199800190-a092779e",
@@ -33,8 +37,15 @@
    "last_observed_at": "2026-08-28T13:23:49Z"
   }
  ],
- "history_revision": [
-  "a092779ec54e623ee4b7fab991d50820434bc201fbbe1c6ab86e7e5fb22a6f73",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800190/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199800190-4b5337ab",
+   "content_sha256": "4b5337abfcbb1fa30a1b9b1acda16601cd6906eb3610b062ac6de8f15cb6fded",
+   "text": "1회 2-3방울 1일 5-6회 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800190/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

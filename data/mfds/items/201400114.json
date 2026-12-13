@@ -7,22 +7,31 @@
  "permit_date": "20140110",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040438]염화칼륨|[M040631]탄산수소나트륨|[M040426]염화나트륨|[M103014]폴리에틸렌글리콜3350",
+ "main_item_ingr": "[M103014]폴리에틸렌글리콜3350|[M040426]염화나트륨|[M040631]탄산수소나트륨|[M040438]염화칼륨",
  "main_item_ingr_eng": "Polyethylene Glycol 3350/Potassium Chloride/Sodium Bicarbonate/Sodium Chloride",
  "edi_code": "",
  "atc_code": "A06AD65",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400114",
- "history_fetched_at": "2026-08-28T13:24:34Z",
  "revisions": [
   {
    "revision_id": "201400114-60f84ab9",
    "content_sha256": "60f84ab9c8e8661a6f88d97933918f99b2094f13e94caa93f40328476cd2eadd",
    "ee_text": "만성 변비",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400114/EE",
    "first_observed_at": "2026-08-28T13:24:34Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:51Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400114-f1b547e7",
+   "content_sha256": "f1b547e7cf84b063d58e4fe5402407778896fb7c2653fe07fc7683a81bb08172",
+   "text": "보통 1포를 125mL 물에 녹여서 복용한다. 12세 이상의 소아 및 성인: 보통 1일 1～3포 분할 복용하며, 개인 반응에 따라 용량을 조절할 수 있다. 변비 치료를 목적으로 여러 번 반복 복용할 수 있으나, 2주 이상 복용하지 않도록 한다. 다른 하제와 마찬가지로 만성변비 치료를 목적으로 지속적인 사용은 권장되지 않는다. 지속적인 투여는 중증의 만성 또는 지속성 변비환자, 다발성 경화증 및 파킨슨씨질환에서 이차적으로 발생하는 변비환자, 특정 마약성진통제 또는 항무스카린제 복용으로 변비가 유발된 환자와 같이 전문적인 치료를 받고 있는 경우에 한하여 필요할 수 있으며, 이 경우 1일 1∼2포로 유지하여 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400114/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

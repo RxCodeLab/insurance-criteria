@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01GB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201607279",
- "history_fetched_at": "2026-09-08T08:51:23Z",
  "revisions": [
   {
    "revision_id": "201607279-b5c9a61a",
    "content_sha256": "b5c9a61a806670e09a475c5ec8c481f97327aebb5b205fc7d4c6060290cf1f00",
    "ee_text": "○ 유효균종 임균, 결핵균, 포도구균, 인플루엔자균, 폐렴연쇄구균, 녹농균, 프로테우스, 클레브시엘라 ○ 적응증 - 폐결핵 및 기타 결핵증, 폐렴, 기관지염, 편도염 - 옹종, 연조직염, 농가진, 림프절염 - 백일해 - 창상ㆍ화상ㆍ수술 후 2차 감염, 유선염, 골수염 - 중이염 - 임균성요도염, 신우신염, 방광염 - 자궁부속기염",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607279/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:23Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201607279-c740ec8a",
+   "content_sha256": "c740ec8ab9b6bfe1e39c9115e755823ce5b41380d85803ae4da3f74bcda8ba70",
+   "text": "(주사제) ○ 성인 : 카나마이신으로서 1일 1～2g(역가)을 1～2회 분할하여 근육주사한다. ○ 소아 : 1일 체중 Kg당 30～50mg(역가)을 1～2회 분할하여 근육주사한다. ○ 결핵 : 1일 2g(역가)을 아침, 저녁 1g(역가)씩 주 2회, 또는 1일 1g(역가)을 주 3회 근육주사하며 필요에 따라 국소에 투여한다. 고령자(60세 이상)의 경우 1회 0.5～0.75g(역가), 소아 또는 체중이 가벼운 환자에는 적절히 증감한다. 원칙적으로 다른 항결핵제와 병용 투여한다. 연령, 증상에 따라 적절히 증감한다. <이 약의 투여방법> 근육주사 시 둔근상부외측에 깊게 주사한다. 신장애 환자의 경우 투여량을 줄이거나, 투여간격을 적절히 조절한다. 이 약을 투여하여 5일이 지나도 치료효과가 나타나지 않을 경우에는 감수성 검사를 다시 실시한다. 외과 수술에 의하여 배농해야 할 병소가 있거나 또는 감수성 검사시의 착오로 비감수성이 감수성으로 되었을 때에는 효과가 나타나지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607279/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

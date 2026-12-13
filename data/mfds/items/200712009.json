@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C08CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200712009",
- "history_fetched_at": "2026-09-08T08:42:01Z",
  "revisions": [
   {
    "revision_id": "200712009-2b0ae065",
    "content_sha256": "2b0ae0659f037f1171b26dbae1544a4639815ee3a98b1cb015d51a60c8de28cf",
    "ee_text": "고혈압, 관상동맥의 고정폐쇄(안정형협심증) 또는 관상혈관계의 혈관경련과 혈관수축 (이형협심증)에 의한 심근성허혈증",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712009/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:01Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200712009-d05fae4e",
+   "content_sha256": "d05fae4e4ca0b0eaae7bda1d438477bdbf48b8b266bb88da429bee510a3ed8e4",
+   "text": "성인 : 암로디핀으로서 1일 1회 5mg을 경구투여하며 환자의 반응에 따라 1일 최고 10mg까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200712009/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201706865",
- "history_fetched_at": "2026-08-28T13:24:57Z",
  "revisions": [
   {
    "revision_id": "201706865-c22043d7",
    "content_sha256": "c22043d79037c24e4c15dee028097e4d1223a54d160667f3123e0e2ff1326f1d",
    "ee_text": "○ 다음 경우의 비타민(B1, B2, B6, D)의 보급 · 육체피로 · 임신수유기 · 병중병후의 체력저하시 · 발육기 · 노년기 ○ · 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) · 각기 · 눈의 피로 ○ · 뼈, 이의 발육 불량 · 구루병의 예방 ○ 아연의 보급",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706865/EE",
    "first_observed_at": "2026-08-28T13:24:57Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:20Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201706865-4a907d59",
+   "content_sha256": "4a907d5966f7d291a00db349b5dbc42c9dc8e807321390ce968ac54aefc327b8",
+   "text": "12세 이상 어린이 및 성인 : 1일 1회, 1회 1정 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706865/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

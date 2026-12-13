@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201154",
- "history_fetched_at": "2026-08-28T13:25:28Z",
  "revisions": [
   {
    "revision_id": "202201154-0667538c",
    "content_sha256": "0667538c7e33f809bc8b1a68fe056d746b3e10227ed8a743ee25ff9f58f79a77",
    "ee_text": "다음 경우의 비타민 C의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력 저하시 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ햇빛ㆍ피부병 등에 의한 색소침착(기미, 주근깨)의 완화 ㆍ잇몸출혈ㆍ비출혈(코피) 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201154/EE",
    "first_observed_at": "2026-08-28T13:25:28Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-03-23",
+   "last_observed_at": "2026-12-13T05:27:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202201154-4c9b6487",
+   "content_sha256": "4c9b6487441da0bb916dea9bed2cc199f79d57f6aaf1bee6295842b0cb5ed0de",
+   "text": "만 8세 이상 어린이 및 성인 : 1일 1회 1정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201154/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:18Z",
+   "last_observed_at": "2026-12-13T05:27:18Z"
   }
  ]
 }

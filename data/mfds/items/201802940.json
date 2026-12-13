@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R02AA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201802940",
- "history_fetched_at": "2026-08-28T13:25:01Z",
  "revisions": [
   {
    "revision_id": "201802940-622194e0",
    "content_sha256": "622194e0a05395c1aeff843cd9a9a23b5b0096633cfa4c1d6a9c94d1c929b006",
    "ee_text": "다음 경우의 일시적 보조요법: ㆍ세균성 치은염(잇몸염) ㆍ구강 점막의 세균성 염증 ㆍ치주 수술 후",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802940/EE",
    "first_observed_at": "2026-08-28T13:25:01Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-07-16",
+   "last_observed_at": "2026-12-13T05:26:26Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201802940-eed50b02",
+   "content_sha256": "eed50b0224ff556d94bd55f30428e54dade8918490d84a3be0a15c95ed4fe8b9",
+   "text": "이 약을 사용하기 전에 양치를 하고 충분한 물로 입 안을 헹군다. 1일 2∼3회, 식사 및 양치 후 입안 염증 부위에 이 약의 적정량을 노즐을 사용하여 직접 도포하고 1분 정도 방치한 후 뱉는다. 이 약을 삼켜서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802940/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

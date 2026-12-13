@@ -12,16 +12,14 @@
  "edi_code": "650901710",
  "atc_code": "B05AA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200908761",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "200908761-d2f06a81",
    "content_sha256": "d2f06a81e44978a2fb1c2f1c475ae1160de0aa7e43263d5d134ac48191ec6789",
    "ee_text": "다른 대체 치료법이 적절하지 않은 경우에 한하여 다음 질환에 사용한다. ○ 혈액량 감소의 치료 및 예방. ○ 신속한 동량 혈액희석요법(Acute Normovolemic Hemodilution(ANH))에 사용",
-   "ee_doc_id": "27",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200908761/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2022-08-13",
+   "last_observed_at": "2026-12-13T05:25:38Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:22Z",
    "last_observed_at": "2026-08-28T13:24:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200908761-3940a91e",
+   "content_sha256": "3940a91e16d29014357c4f3073848f7f03e877ab622bb040a40af9c8b7b943a6",
+   "text": "1. 점적 정맥주사하며, 초기 10~20mL는 환자를 세심히 관찰하면서 천천히 투여한다(아나필락시양 반응의 가능성이 있음). 2. 1일 투여량과 투여속도는 환자의 혈액 손실량, 혈액역학적 검사치의 유지 또는 복구, 혈액희석에 따라 결정하고, 환자의 상태에 따라 수일간 반복투여를 할 수 있으며, 투여기간은 혈액량 감소의 지속기간 및 정도, 쇼크, 혈액 역학적 작용, 혈액희석에 따라 결정한다. 단, 1일 최대용량은 체중 kg당 50mL이다.(체중 kg당 3.0g 히드록시에칠전분, 6.85 mmol 나트륨, 0.2 mmol 칼륨, 0.075 mmol 마그네슘, 5.5 mmol 염소와 1.7 mmol 아세트산과 동등)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200908761/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
   }
  ]
 }

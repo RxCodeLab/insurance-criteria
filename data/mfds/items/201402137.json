@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G02CX04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402137",
- "history_fetched_at": "2026-09-08T08:47:02Z",
  "revisions": [
   {
    "revision_id": "201402137-1e880d02",
    "content_sha256": "1e880d02b94ecd4f9167042f1556c29dde35171feeb134829c70eb84f0955860",
    "ee_text": "갱년기의 다음 증상의 개선 - 홍조, 발한, 수면장애, 신경과민증, 우울증",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402137/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:02Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402137-8f681535",
+   "content_sha256": "8f6815351765a760de247aaed329fde1465268d2066ea0ef231cfeb42458b6b7",
+   "text": "1일 1회 1정을 씹지 않고 물과 함께 복용한다. 이 약은 음식물과 상관없이 투여할 수 있으며, 매일 같은 시간에 복용하는 것을 권장한다. 효과는 즉각적이지 않으므로 최소 6주 이상 복용하는 것을 권장한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402137/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

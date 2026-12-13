@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201802142",
- "history_fetched_at": "2026-08-28T13:25:00Z",
  "revisions": [
   {
    "revision_id": "201802142-dd13a363",
    "content_sha256": "dd13a363117624c737ac3e536fec0e7eca0176dbb9b91dc8fc8eb907bb6c082b",
    "ee_text": "다음 증상의 진통 ㆍ 소염(항염) 1) 삠 2) 타박상 3) 근육통 4) 관절통 5) 골(뼈)절통 6) 요(허리)통 7) 어깨결림 8) 동창(언 상처)",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802142/EE",
    "first_observed_at": "2026-08-28T13:25:00Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2022-07-08",
+   "last_observed_at": "2026-12-13T05:26:25Z",
    "normalizer_version": 3
   },
   {
@@ -41,6 +39,17 @@
    "official_revision_date": "2018-05-21",
    "first_observed_at": "2026-08-28T13:25:00Z",
    "last_observed_at": "2026-08-28T13:25:00Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201802142-1ba3469e",
+   "content_sha256": "1ba3469e4dce6ac54a08ed2e1d701066616358b25b90d55f09407a9d099a5915",
+   "text": "보통 성인의 경우 1일 1-2회 환부(질환부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802142/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:25Z",
+   "last_observed_at": "2026-12-13T05:26:25Z"
   }
  ]
 }

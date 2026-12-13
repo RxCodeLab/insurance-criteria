@@ -12,17 +12,15 @@
  "edi_code": "644900420",
  "atc_code": "A10BX08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600049",
- "history_fetched_at": "2026-09-08T08:39:43Z",
  "revisions": [
   {
    "revision_id": "200600049-cadc400e",
    "content_sha256": "cadc400e48890316fda282772e3fa5c0eb95b7264c466e238b52e756363f88d3",
    "ee_text": "이 약은 제2형 당뇨병 환자의 혈당조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다. 1. 단독요법 2. 병용요법",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600049/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:43Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2021-09-10"
+   "last_observed_at": "2026-12-13T05:25:25Z"
   },
   {
    "revision_id": "200600049-83c44f10",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:39:43Z",
    "last_observed_at": "2026-09-08T08:39:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600049-d9635ba4",
+   "content_sha256": "d9635ba444de86e2008e943ea1e6776c9a19db32fbe030d5a6ea154df62b2249",
+   "text": "성인에게 이 약은 단독요법 또는 병용요법시 미티글리니드칼슘수화물로서 1회 10mg을 1일 3회 매 식사 직전에 경구 투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600049/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

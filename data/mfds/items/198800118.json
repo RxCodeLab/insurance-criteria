@@ -7,21 +7,19 @@
  "permit_date": "19881209",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040548]창출|[M040813]후박|[M040538]진피|[M040006]감초|[M095260]사인|[M040228]향부자|[M050752]생강|[M040071]대추|[M050048]곽향",
+ "main_item_ingr": "[M050048]곽향|[M040071]대추|[M050752]생강|[M040228]향부자|[M095260]사인|[M040006]감초|[M040538]진피|[M040813]후박|[M040548]창출",
  "main_item_ingr_eng": "Agastachis Herba/Amomum Fruit/Atractylodes Rhizome/Citrus Unshiu Peel/Cyperus Rhizome/Jujube/Licorice/Magnolia Bark/Raw Ginger",
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800118",
- "history_fetched_at": "2026-12-07T20:15:35Z",
  "revisions": [
   {
    "revision_id": "198800118-4116fe0a",
    "content_sha256": "4116fe0a2fa0eda8f1a5d1c4e7722120dc22a718b495e1c8920da6001d96a353",
    "ee_text": "식체(위체) 경향이 있는 다음 증상 : 식욕감퇴(식욕부진)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800118/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2020-05-07",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:41Z"
   }
  ],
- "history_revision": [
-  "4116fe0a2fa0eda8f1a5d1c4e7722120dc22a718b495e1c8920da6001d96a353",
-  "11"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198800118-dd2cb1d2",
+   "content_sha256": "dd2cb1d2b2227d54721195c974f31bada93c89393aa5d13b48b570ef449d6a95",
+   "text": "보통 성인 1회 용량(4그램)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800118/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

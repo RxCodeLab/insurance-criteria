@@ -12,17 +12,26 @@
  "edi_code": "645305210",
  "atc_code": "M04AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201506846",
- "history_fetched_at": "2026-09-08T08:49:39Z",
  "revisions": [
   {
    "revision_id": "201506846-ac947503",
    "content_sha256": "ac947503dcdce39353c16982b28cdc5bf8f9498385ae7fe5c449e05587bc1423",
    "ee_text": "통풍환자에서의 만성적 고요산혈증의 치료",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506846/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:39Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201506846-9870ad9c",
+   "content_sha256": "9870ad9c74d7225b6accadc4e43967e05c0dd7fed115389a9c03f7d35ce16f95",
+   "text": "1. 성인 이 약은 식사와 관계없이 1일 1회 40mg 또는 80mg을 투여한다. 이 약은 매우 신속히 작용하므로 2주 후에 혈청 요산 농도를 재검사한다. 치료목표는 혈청 요산 농도를 6 mg/dL(357 μmol/L) 미만으로 낮추면서 유지하는 것이다. 2. 신장애 환자 경증 및 중등도의 신장애 환자에서는 용량조절이 필요하지 않다. 중증의 신장애 환자(크레아티닌 클리어런스 30mL/min 미만)에서 이 약의 안전성과 유효성이 충분히 평가되지 않았다. 3. 간장애 환자 경증 및 중등도의 간장애 환자에서는 특별한 용량조절이 필요하지 않다. 중등도의 간장애 환자에 대해서는 제한된 정보만이 알려져 있으며, 중증의 간장애(Child Pugh 등급 C)환자에서 이 약의 유효성 및 안전성은 연구되지 않았다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201506846/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
   }
  ]
 }

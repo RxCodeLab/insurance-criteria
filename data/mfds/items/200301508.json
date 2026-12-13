@@ -7,22 +7,31 @@
  "permit_date": "20031009",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M245058]L-오르니틴염산염|[M202243]L-시트룰린|[M223095]L-아르기닌염산염",
+ "main_item_ingr": "[M223095]L-아르기닌염산염|[M202243]L-시트룰린|[M245058]L-오르니틴염산염",
  "main_item_ingr_eng": "L-Arginine Hydrochloride/L-Citrulline/L-Ornithine Hydrochloride",
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301508",
- "history_fetched_at": "2026-08-28T13:24:02Z",
  "revisions": [
   {
    "revision_id": "200301508-3bf7e959",
    "content_sha256": "3bf7e9599eeec8ae60b0bed3aaff2251a148ccf40bf97c2938c820dad9bdec57",
    "ee_text": "다음 질환의 보조 치료 : 급ㆍ만성 간질환, 경증(가벼운증상)의 간부전(간기능상실)증, 간경변",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301508/EE",
    "first_observed_at": "2026-08-28T13:24:02Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301508-393d61a6",
+   "content_sha256": "393d61a68db9c4540022d24b1ca06d41598caa025bc615ac31ea03e44e7e7b65",
+   "text": "1일 2-3회, 1회 1병씩 복용한다. ※ 상부캡 돌출 부위를 끝까지 꾹 누르고 산제와 액제가 잘 섞이도록 충분히 흔들어준 후 상부캡을 좌측으로 돌려 개봉하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301508/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

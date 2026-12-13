@@ -12,22 +12,26 @@
  "edi_code": "644800580",
  "atc_code": "R06AA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900219",
- "history_fetched_at": "2026-12-06T14:52:33Z",
  "revisions": [
   {
    "revision_id": "197900219-63349fcd",
    "content_sha256": "63349fcd2bc3993c847c0d8d268c29b3dd1aa919cc47ae5251958db6cbe3c4e3",
    "ee_text": "(경구 : 정제, 시럽제) 알레르기성 비염, 고초열, 두드러기, 소양성 피부질환(소양증, 습진ㆍ피부염), 맥관신경성 부종, 코감기에 의한 재채기ㆍ콧물ㆍ기침 (주사제) 아나필락시성 쇽, 맥관신경성 부종",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900219/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:34Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "63349fcd2bc3993c847c0d8d268c29b3dd1aa919cc47ae5251958db6cbe3c4e3",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "197900219-234beb43",
+   "content_sha256": "234beb4322927e7cbfa3aab83bbd2f473395650c8bbb8e110e24ef4a7796618b",
+   "text": "(경구 : 정제) 성인 : 클레마스틴으로서 1회 1mg을 아침, 저녁으로 경구투여한다. 1일 2mg을 초과해서 투여하지 않는다. 연령, 증상에 따라 적절히 증감한다. (경구: 시럽제) 클레마스틴으로서 다음 용량을 1일 2회 분할하여 경구투여한다. 11-14세 : 1일 1.3mg 8-10세 : 1일 1.0mg 5-7세 : 1일 0.7mg 3-4세 : 1일 0.5mg 1-2세 : 1일 0.4mg 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 클레마스틴으로서 1회 2mg을 아침, 저녁으로 근육 또는 정맥 주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197900219/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

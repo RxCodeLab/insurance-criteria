@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AB15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202682",
- "history_fetched_at": "2026-09-08T08:36:23Z",
  "revisions": [
   {
    "revision_id": "200202682-31374861",
    "content_sha256": "31374861b27d8fcd775fbf566c01a7e4bbd1913ed6d8e001f87f710a6651b8f1",
    "ee_text": "중등도 및 중증의 급성통증(수술후 통증 포함)에 대한 단기요법",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202682/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:23Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202682-34256b63",
+   "content_sha256": "34256b6367fb2fc724ec5335bf4005c67847b8d9e27c231ab162ce8d60ec54db",
+   "text": "○ 성인 : 케토롤락트로메타민염으로서 1회 10 mg을 4～6시간 마다 경구투여한다. 1일 40 mg을 초과하지 않도록 한다. 투여기간은 7일을 초과하지 않는다. 주사제를 투여받은 환자가 경구투여로 전환한 경우, 1일 혼용량은 90 mg(고령자, 신장애환자 및 체중 50 kg 이하 환자는 60 mg)을 초과해서는 안되며 경구투여량은 40 mg을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202682/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20200713",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040070]당귀|[M040445]오미자|[M040225]복령|[M040048]길경|[M040482]원지|[M050176]단삼|[M051932]현삼|[M051291]인삼|[M040792]황련|[M225911]산조인|[M050550]백자인|[M040139]맥문동|[M051380]천문동|[M051363]생지황",
+ "main_item_ingr": "[M040070]당귀|[M040445]오미자|[M040225]복령|[M040048]길경|[M040482]원지|[M050176]단삼|[M051932]현삼|[M051291]인삼|[M051363]생지황|[M051380]천문동|[M040139]맥문동|[M050550]백자인|[M225911]산조인|[M040792]황련",
  "main_item_ingr_eng": "Angelica Gigas Root/Asparagus Tuber/Coptis Rhizome/Ginseng/Liriope Tuber/Platycodon Root/Polygala Root/Poria/Rehmanniae Radix Recens/Salvia Miltiorrhiza Root/Schisandra Fruit/Scrophularia Root/Thuja Seed/Zizyphus Seed",
  "edi_code": "",
  "atc_code": "C01EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202005021",
- "history_fetched_at": "2026-08-28T13:25:20Z",
  "revisions": [
   {
    "revision_id": "202005021-a9d71234",
    "content_sha256": "a9d71234ad9c332dd7bd0c41c4e0d5a1c1ee7ad5ed04be000de819a0818158c6",
    "ee_text": "불면, 불안, 초조, 목마름, 두근거림, 숨참, 신경쇠약, 건망, 번열(가슴이 답답하고 열이 나는 증상 등)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005021/EE",
    "first_observed_at": "2026-08-28T13:25:20Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-07-13",
+   "last_observed_at": "2026-12-13T05:27:00Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202005021-81a79ab7",
+   "content_sha256": "81a79ab736eb971a251963abc5ce6c8e0ceaf28633b476fcffc0f7b51d785931",
+   "text": "보통 성인 1포(15mL) 또는 1병(15mL)을 1일 1회 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202005021/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:00Z",
+   "last_observed_at": "2026-12-13T05:27:00Z"
   }
  ]
 }

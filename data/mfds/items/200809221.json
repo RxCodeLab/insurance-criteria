@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:19Z",
    "last_observed_at": "2026-08-28T13:24:19Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200809221-91ed7fa8",
+   "content_sha256": "91ed7fa846cbb48f4b8423d6e6382a66c97605ce6e8af35b6ddfe972d0b7eafc",
+   "text": "보통 성인 1회 1팩(1포)(1병)(75 mL)을 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200809221/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:35Z",
+   "last_observed_at": "2026-12-13T05:25:35Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401039",
- "history_fetched_at": "2026-08-28T13:25:36Z",
  "revisions": [
   {
    "revision_id": "202401039-bc086ed0",
    "content_sha256": "bc086ed00cd933b184b71762ebeabf2160ba2ca92dd0447cfb5fea71edb85a1c",
    "ee_text": "1. 다음 경우의 비타민(E, B 2, B 6 )의 보급 - 육체피로 - 임신, 수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력 저하 시 - 노년기 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. · 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨·목결림, 수족저림·수족냉증(손발이 차가움) · 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401039/EE",
    "first_observed_at": "2026-08-28T13:25:36Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-04-30",
+   "last_observed_at": "2026-12-13T05:27:34Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401039-6bb8e7c5",
+   "content_sha256": "6bb8e7c548620067f30720118e14b586f0d13aff9936df8e578cbb00f5fc935a",
+   "text": "만 15세 이상 및 성인 : 1일 1회, 1회 1정 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401039/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:34Z",
+   "last_observed_at": "2026-12-13T05:27:34Z"
   }
  ]
 }

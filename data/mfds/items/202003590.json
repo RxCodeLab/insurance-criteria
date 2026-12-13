@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02CD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003590",
- "history_fetched_at": "2026-08-27T12:03:29Z",
  "revisions": [
   {
    "revision_id": "202003590-6fb57dc5",
    "content_sha256": "6fb57dc560aa91b78c07fdccef57cda982d15cdb4f06bf209b4af2edf10e0913",
    "ee_text": "간헐적 군발 두통 성인 환자에서 군발 기간 동안 군발 두통 발작의 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003590/EE",
    "first_observed_at": "2026-08-27T12:03:29Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-05-18",
+   "last_observed_at": "2026-12-13T05:26:56Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003590-d14a7bdf",
+   "content_sha256": "d14a7bdfa32595b5884ed203b10b0f9f6a565f6b5c69074921fc915e854b1b1c",
+   "text": "이 약은 군발 두통 발작 기간이 시작될 때 300 mg(100 mg씩 연속 3회)을 군발 두통이 지속되는 군발 기간 동안 월 1회 피하 주사 투여한다. - 첫 번째 투여 1개월 후 치료의 유익성을 평가하여 이 약 300 mg(100 mg씩 연속 3회)을 1회 추가 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003590/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:56Z",
+   "last_observed_at": "2026-12-13T05:26:56Z"
   }
  ]
 }

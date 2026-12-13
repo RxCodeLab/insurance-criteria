@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:13Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200404611-454bf018",
+   "content_sha256": "454bf018149a89864036e8107463f6bc0a4f4bcd6ddbf4939642563c49a98bce",
+   "text": "1. 고혈압 : 성인 초회량은 아테놀올으로서 1일 1회 50mg 단독 또는 이뇨제(치아짓계)와 병용 경구투여하고 1～2주내에 효과가 발현되지 않을 경우 1일 1회 100mg으로 증량투여한다. 1일 100mg이상 초과하지 않는다. 2. 협심증 : 이 약으로서 1일 100mg을 1～2회 분할 투여하고 1일 100mg이상 초과하지 않는다. 3. 신장애 환자 크로아티닌 청소율(ml/분/1.73㎡) 용 량 15 ~ 35 1일 50mg < 15 1일 25mg 또는 2일에 50mg 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404611/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
  ]
 }

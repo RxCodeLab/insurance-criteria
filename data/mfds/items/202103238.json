@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:30Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103238-7700c090",
+   "content_sha256": "7700c090233272891f702aebe981edb6f15c325cb8dd1c127c3280c7341c6173",
+   "text": "성인 (만 15세 이상) : 1일 1～3회 적량을 환부에 직접 바르거나 직장내에 주입하여 사 용한다. 직장내 적용할 경우 주입기를 튜브에 끼우고 직장내에 삽입한다. 만 15세 미만의 어린이 : 1일 1～3회 적량을 환부에 직접 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103238/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:10Z",
+   "last_observed_at": "2026-12-13T05:27:10Z"
+  }
  ]
 }

@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603666",
+ "item_name": "레플드롭점안액1.5%(레보플록사신수화물)(1회용)",
+ "entp_name": "제일약품(주)",
+ "permit_date": "20261203",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M251128]레보플록사신수화물",
+ "main_item_ingr_eng": "Levofloxacin Hydrate",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603666",
+ "revisions": [
+  {
+   "revision_id": "202603666-0165e95e",
+   "content_sha256": "0165e95e9521312d0c4c9b0315160260b282c9bbb1dd082c50d3c9980a67da48",
+   "ee_text": "<적응균종> 이 약에 감수성이 있는 포도상구균속, 연쇄상구균속, 폐렴구균, 소구균속, 장구균속, 코리네박테리움속, 슈도모나스속, 스테노트로포모나스(산토모나스) 말토필리아, 녹농균, 헤모필루스 인플루엔자, 헤모필루스 이집티우스(Koch-Weeks), 모락셀라속, 세라티아속, 클렙시엘라속, 프로테우스속, 모르가넬라 모르가니, 아시네토박터속, 엔테로박터속, 아크네균 <적응증> 안검염, 맥립종, 누낭염, 결막염, 검판선염, 각막염, 각막궤양, 안과 수술시의 무균화요법",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603666/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603666-b1253d0a",
+   "content_sha256": "b1253d0a9c998826ef6b1a5f2e3cbaadee7282748fc669d441d0c263fdaa7703",
+   "text": "1회 1방울, 1일 3회 점안. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603666/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

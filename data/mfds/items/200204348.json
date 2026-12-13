@@ -7,22 +7,31 @@
  "permit_date": "20020820",
  "cancel_date": "20251001",
  "status": "유효기간만료",
- "main_item_ingr": "[M223276]파파베린염산염|[M258931]디사이클로민염산염",
+ "main_item_ingr": "[M258931]디사이클로민염산염|[M223276]파파베린염산염",
  "main_item_ingr_eng": "Dicyclomine Hydrochloride/Papaverine Hydrochloride",
  "edi_code": "",
  "atc_code": "A03AD",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200204348",
- "history_fetched_at": "2026-09-08T08:36:29Z",
  "revisions": [
   {
    "revision_id": "200204348-610e3447",
    "content_sha256": "610e34470bed5f99f25d9304b6320858b2b8567c3ee5553e8d9d6eb2d7d150c4",
    "ee_text": "위통, 복통(배아픔), 산통, 위산과다, 속쓰림",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200204348/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:29Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200204348-09970498",
+   "content_sha256": "09970498bd9fb165abf901f12c97508b4dbe44ac42f780830bbed9b389fd386a",
+   "text": "만 15세 이상 : 1회 2정씩 1일 2～3회 만8세 이상 ~만 15세미만: 1회 1정 1일 2～3회 식후 또는 식간(식사때와 식사때 사이에) 복용한다. 단, 1일 2회 이상 복용 시에는 4시간 이상의 간격을 두고 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200204348/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

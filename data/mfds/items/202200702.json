@@ -12,17 +12,26 @@
  "edi_code": "054801310",
  "atc_code": "A11HA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202200702",
- "history_fetched_at": "2026-09-08T09:01:06Z",
  "revisions": [
   {
    "revision_id": "202200702-752fe58f",
    "content_sha256": "752fe58f1dfdfe84ad0b7730f5fc4b7dd0f4004a5ff06ff8412b7c5c5a79e43f",
    "ee_text": "1. 비타민 B6 길항제(예: 이소니아지드, 하이드랄라진, 피라진아미드, 페니실라민) 투여시의 비타민 B6 결핍 증상의 예방 및 치료 2. 비타민 B6 의존증 비타민B6 반응성 경련 및 빈혈",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200702/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:06Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-02-14"
+   "last_observed_at": "2026-12-13T05:27:17Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202200702-ce8353b1",
+   "content_sha256": "ce8353b1a34f862931534a4d5f31390b4a46f1fce3dee7a51f043d71e3db641c",
+   "text": "투여량은 의사의 판단에 따라 환자 개인별로 정하여야 한다. ◌ 15세 이상 청소년 및 성인 : 피리독신염산염으로서 성인 1일 150 ~ 300 mg 을 복용한다. ◌ 이 약을 5개월 이상 투여해서는 안된다. 신경학적 부작용(말초감각 신경병증, 감각이상)의 위험은 치료기간 및 용량에 의존적이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200702/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:17Z",
+   "last_observed_at": "2026-12-13T05:27:17Z"
   }
  ]
 }

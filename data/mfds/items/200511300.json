@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01BC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200511300",
- "history_fetched_at": "2026-09-08T08:39:37Z",
  "revisions": [
   {
    "revision_id": "200511300-ab95e36b",
    "content_sha256": "ab95e36b302f48470f428ec821c740aeab99a070e4a4177eccc86f64b0c0806e",
    "ee_text": "수술중 축동억제, 안과수술 후 또는 레이저 육주성형술 후 나타나는 전안부의 염증",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511300/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:37Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200511300-dfc08209",
+   "content_sha256": "dfc08209c10b9e7409374dd470d281743e8670292f4e515031e1ce1338313cb7",
+   "text": "1) 축동억제 : 수술 2시간전부터 30분마다 1방울 총 4방울을 점안한다. 2) 레이저 육주성형술 후 : 1일 4회 4시간마다 1방울 1주일간 점안한다. 3) 안과수술 후 : 1일 4회 4시간마다 1방울 2-3주간 점안한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200511300/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

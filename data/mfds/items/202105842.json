@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202105842",
- "history_fetched_at": "2026-09-08T09:00:27Z",
  "revisions": [
   {
    "revision_id": "202105842-5c988f87",
    "content_sha256": "5c988f878a90ba2cd8594143f1c258e36afdc3787bbedc6931c7027eb76d1842",
    "ee_text": "식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105842/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:27Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-10"
+   "last_observed_at": "2026-12-13T05:27:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202105842-f2aa4a19",
+   "content_sha256": "f2aa4a19d56770e32212fab26cdd80cae0752fbe22c6bc66ef19188ae560b3db",
+   "text": "1일 3회 식후에 복용한다. 복용간격은 4시간 이상으로 한다. 만 15세 이상, 성인 : 1회 1병 어린이 : 1회 만 11세 이상 - 만 15세 미만 : 2/3병 만 8세 이상 - 만 11세 미만 : 1/2병 만 5세 이상 - 만 8세 미만 : 1/3병 만 3세 이상 - 만 5세 미만 : 1/4병 만 1세 이상 - 만 3세 미만 : 1/5병",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105842/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
  ]
 }

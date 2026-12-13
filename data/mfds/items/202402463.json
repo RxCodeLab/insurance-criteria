@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S02AA17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402463",
- "history_fetched_at": "2026-09-08T09:03:23Z",
  "revisions": [
   {
    "revision_id": "202402463-0c99921d",
    "content_sha256": "0c99921d80e2a5b7532604ae2fe88f6c36df24e46e3999fd348247c5fe63530a",
    "ee_text": "<적응균종> 포스포마이신에감성인포도구균속,프로테우스속,녹농균 <적응증> 외이염,중이염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402463/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:23Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-10-18"
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402463-041bec57",
+   "content_sha256": "041bec57df8aca5e20db6aa08c18eada3798a7fe07f7585ea03a8b48d98f0eb5",
+   "text": "첨부된 용해액으로 녹여 1mL 당 포스포마이신나트륨 30mg(역가)의 용액으로 만든 후, 보통 10방울(약 0.5mL)을 1일 2회 귀에 떨어뜨리며, 귀에 떨어트린 후 약 10분간 이욕한다. 증상에 따라 적절히 횟수를 증감하되, 난치성 또는 지연성 중증 질환의 경우는 1일 4회까지 귀에 떨어뜨리는 횟수를 늘린다. 사용 시 약액의 온도가 낮으면 어지러움을 일으킬 가능성이 높으므로, 사용 시에는 가급적 체온에 가까운 상태로 사용한다. 이 약은 4주간 사용이 기준이며, 이후에 계속해서 사용할 경우 남용하지 않도록 신중히 사용할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402463/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

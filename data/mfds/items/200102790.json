@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:35:30Z",
    "last_observed_at": "2026-09-08T08:35:30Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102790-c7bac1f2",
+   "content_sha256": "c7bac1f28b36a115719c31981cf436bbdd413e68d112a8c42328cc09817fb806",
+   "text": "(액제) * 5 g / 100 mL, 20 g / 100 mL 19세 이상의 성인 : L-아스파르트산-L-아르기닌으로서 1회 1.0 g씩 1일 2 ∼ 3회 식전에 복용할 것. 12 ∼ 18세 : 이 약으로서 1회 1.0 g씩 1일 1 ∼ 2회 식전에 복용할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102790/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
  ]
 }

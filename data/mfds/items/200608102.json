@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-28T13:24:11Z",
    "last_observed_at": "2026-08-28T13:24:11Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200608102-b39ea687",
+   "content_sha256": "b39ea68793a6f96603799eae0ff4c5f5ccab0fd45f6a26a7739f8ef671e4311f",
+   "text": "성인 1일 1캅셀, 1일 1회 복용.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200608102/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
  ]
 }

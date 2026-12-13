@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201500704",
- "history_fetched_at": "2026-09-08T08:48:28Z",
  "revisions": [
   {
    "revision_id": "201500704-fb9637bc",
    "content_sha256": "fb9637bcd40cedff584a7699486ac0c9dd1ce0b1163fcbb4fd647fbb2282a34d",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 식체(위체), 소화촉진, 소화불량으로 인한 위부팽만감, 방사선 검사전의 가스제거",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500704/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:28Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500704-01aa407e",
+   "content_sha256": "01aa407efe899f238ea44549572cda0be0a2c43d93f7489abbf866216dd0c8f9",
+   "text": "성인 1회 1-2정 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500704/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

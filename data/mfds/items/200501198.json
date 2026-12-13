@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BA06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501198",
- "history_fetched_at": "2026-09-08T08:39:05Z",
  "revisions": [
   {
    "revision_id": "200501198-b306de62",
    "content_sha256": "b306de62159575294c618f34aeeccc78dec7379e0a5f81ca858a437335323794",
    "ee_text": "상부소화관 출혈(소화성궤양, 급성 스트레스궤양, 출혈성 위염에 의한). 마취전 투약.",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501198/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:05Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:23Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501198-4d5edef4",
+   "content_sha256": "4d5edef4629ac7bfc70fcb0742a6a46b93b7d7bb9a13e8514b675113e7e1cb2c",
+   "text": "성인 : 염산록사티딘 아세티이트로서 1회 75m을 생리식염수 또는 포도당주사액 20ml에 용해시켜, 1일 2회 (12시간마다) 천천히 정맥 주사하거나, 수액에 혼합하여 점적정주한다. 상부소화관 출혈에서는 일반적으로 1주이내에 효과가 나타나는데, 경구투여가 가능하게 된 후에는 경구투여로 바꾼다. 마취전 투약으로 사용할 때는 1회 75mg을 생리식염수 또는 포도당 주사액 20ml에 용해시켜, 마취 도입 1시간 전에 서서히 정맥내 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501198/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

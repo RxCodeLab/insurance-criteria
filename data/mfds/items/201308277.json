@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D11AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308277",
- "history_fetched_at": "2026-08-27T13:25:09Z",
  "revisions": [
   {
    "revision_id": "201308277-36753d61",
    "content_sha256": "36753d61d30e054224c25770fafd04893cdf4917548da6307cf23cb3e323caa2",
    "ee_text": "안면 다한증(땀과다증)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308277/EE",
    "first_observed_at": "2026-08-27T13:25:09Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:48Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308277-6977369c",
+   "content_sha256": "6977369c75aabb941410954c754d360b632416b63f47ed51360edadd686e57bb",
+   "text": "성인 1일 1회, 이 약 1매를 눈, 코, 입을 제외한 안면 환부(질환부위)에 가볍게 5회 정도 문지른다. 이 약은 적용하기 전에 환부를 깨끗이 씻고 충분히 건조시켜야 하며, 적용 후 4시간 이내에는 환부를 씻지 말아야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308277/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

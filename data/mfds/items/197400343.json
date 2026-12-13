@@ -12,22 +12,26 @@
  "edi_code": "653801420",
  "atc_code": "R05CB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197400343",
- "history_fetched_at": "2026-12-06T13:58:00Z",
  "revisions": [
   {
    "revision_id": "197400343-8bf2e2c7",
    "content_sha256": "8bf2e2c73d3514e0f9524a6f13798de8f1e01e9eedfea9be4f0e06f8f7101127",
    "ee_text": "다음 질환에서의 객담배출곤란 : 급·만성기관지염",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400343/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8bf2e2c73d3514e0f9524a6f13798de8f1e01e9eedfea9be4f0e06f8f7101127",
-  "11"
+ "usage_revisions": [
+  {
+   "revision_id": "197400343-d34560fe",
+   "content_sha256": "d34560feb7db868ccad24c7bcb9db3873a13658c25a05d16c2f68fb719102e6f",
+   "text": "성인 및 14세 이상 : 브롬헥신염산염으로서 1회 8 ～ 16 mg을 1일 3회 복용한다 6세 이상 14세 미만 소아 : 이 약으로서 1회 4 ～ 8 mg을 1일 2 ～ 3회 복용한다 2세 이상 6세 미만의 소아 : 이 약으로서 1회 4 mg을 1일 1 ～ 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400343/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

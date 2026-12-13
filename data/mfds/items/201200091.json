@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201200091",
- "history_fetched_at": "2026-08-27T12:23:53Z",
  "revisions": [
   {
    "revision_id": "201200091-e97c9de8",
    "content_sha256": "e97c9de8d7f45c686ed5f66dee91830b90fc857a5b12e434ac22e2ca28ad246e",
    "ee_text": "간세포암종의 치료",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200091/EE",
    "first_observed_at": "2026-08-27T12:23:53Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201200091-003c8b72",
+   "content_sha256": "003c8b7231e9365aaec658144542a8bd600008c9e10c859a577b691872097d62",
+   "text": "1일 1회 식사 후 50mg 또는 100mg 또는 200mg 또는 300mg 투여",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200091/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

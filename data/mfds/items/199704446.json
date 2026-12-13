@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05DB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199704446",
- "history_fetched_at": "2026-08-28T13:23:49Z",
  "revisions": [
   {
    "revision_id": "199704446-bbd2b6ac",
    "content_sha256": "bbd2b6ac5a965cbc6e67ebf46bc893d65f7ad9751ec879a9e323d17153beadcf",
    "ee_text": "복막투석으로 유지되고 있는 영양실조상태의 신부전환자(35g/liter 미만의 알부민농도)에 대한 영양학적 보충",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704446/EE",
    "first_observed_at": "2026-08-28T13:23:49Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199704446-ead8bb76",
+   "content_sha256": "ead8bb76e4c3c09c472b7165e7a9cb49ae215fe613ecb73bc104a8db0bfce64b",
+   "text": "복강 내 투여용으로만 사용하여야 하며, 정맥용이 아니다. 이 약은 일회 투여용 제품이다. 이 약은 환자에게 적절한 속도로 투여하며, 투여량 조절은 의사의 처방에 따른다. 치료 형태, 치료 빈도, 양의 변경, 투석액 저류 시간은 처방한 의사의 감독에 따른다. 담당 의사는 환자의 증세에 따라 치료 방식, 처치횟수, 교환 용량, 투석 시간 및 기간을 조절해야 한다. 권장 식이단백 섭취량은 투석 받는 성인의 경우 약 1.2 g/kg 이상이다. 뉴트리닐 1.1% 아미노산 2 Liter Bag은 70kg 성인에 대해 0.30g/kg/day에 해당하는 22g의 아미노산을 제공한다. <준비방법> 오버파우치채로 투석액을 체온까지 덥힌 후 사용한다. 복강 내 투여 시 환자의 카테터와 액의 용기를 연결하는 데에는 특별한 카테터와 적절한 투여 세트를 사용하여야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704446/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

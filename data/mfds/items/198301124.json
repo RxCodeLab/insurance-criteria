@@ -12,22 +12,26 @@
  "edi_code": "645300751,645300761",
  "atc_code": "B02BX03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198301124",
- "history_fetched_at": "2026-12-06T21:14:15Z",
  "revisions": [
   {
    "revision_id": "198301124-50f79657",
    "content_sha256": "50f79657ad0c440272da1eac98f6ef1c70bbff62c85264cbf91c245dfbc707a0",
    "ee_text": "폐출혈, 비출혈, 구강내출혈, 성기출혈, 신출혈, 창상으로부터의 출혈 등",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301124/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:54Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "50f79657ad0c440272da1eac98f6ef1c70bbff62c85264cbf91c245dfbc707a0",
-  "13"
+ "usage_revisions": [
+  {
+   "revision_id": "198301124-cda97ea2",
+   "content_sha256": "cda97ea2c795212c8ce481f3ca11a26d21c91dce351cbeafa4a206b82e9bef12",
+   "text": "보통 성인 1일 1 ～ 2 KU(Klobusitzky Unit), 소아는 0.3 ～ 1 KU를 정맥 또는 근육 주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198301124/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

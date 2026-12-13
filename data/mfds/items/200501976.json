@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501976",
- "history_fetched_at": "2026-08-28T13:24:08Z",
  "revisions": [
   {
    "revision_id": "200501976-e5348a8a",
    "content_sha256": "e5348a8aa5ff624775d313fc23feccb837a576fb2ebe603a7e127f2916ef0d87",
    "ee_text": "과음, 속쓰림, 위트림, 과식, 위통, 위부불쾌감, 소화불량, 식욕부진, 위약, 위산과다, 위·복부팽만감, 구역질(위의 메스꺼림, 숙취, 술을 마신 후의 구역질, 오심), 구토, 가슴앓이, 트림, 위의 무거움",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501976/EE",
    "first_observed_at": "2026-08-28T13:24:08Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501976-46918a74",
+   "content_sha256": "46918a74e3defa610a0f5bfb4c36e5ff642a69d1af0cfc3bf895cdd1fcb8d942",
+   "text": "성인(15세 이상) : 1회 3그람 , 8-14세 : 1회 1.5그람 1일 3회, 식후 또는 식간에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501976/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

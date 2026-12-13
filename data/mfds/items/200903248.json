@@ -7,22 +7,31 @@
  "permit_date": "20090512",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M050857]시메티딘|[M070414]알디옥사|[M216095]규산알루민산마그네슘",
+ "main_item_ingr": "[M216095]규산알루민산마그네슘|[M070414]알디옥사|[M050857]시메티딘",
  "main_item_ingr_eng": "Aldioxa/Cimetidine/Magnesium Aluminosilicate",
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200903248",
- "history_fetched_at": "2026-08-28T13:24:21Z",
  "revisions": [
   {
    "revision_id": "200903248-a9e6f7dd",
    "content_sha256": "a9e6f7ddea0d348ba543148690afd455c6f69ea46925b3be1484c2068a28903e",
    "ee_text": "위통, 속쓰림, 소화불량, 구역",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903248/EE",
    "first_observed_at": "2026-08-28T13:24:21Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200903248-5ce14a8a",
+   "content_sha256": "5ce14a8ab91e0593fc08c8f2bd76a55661d78873f5c58dbff7ff77987c539059",
+   "text": "성인(15세 이상, 80세 미만) : 1회 2정씩 복용, 복용후 4시간 이상 경과후 증상의 개선이 없으면 2정을 다시 복용한다. 2회째 복용후 4시간 이상 경과 후에도 증상의 개선이 없으면 2정을 다시 복용한다. 1일 3회(6정) 이상을 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903248/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

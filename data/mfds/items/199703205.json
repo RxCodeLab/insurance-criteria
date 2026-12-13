@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A12AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199703205",
- "history_fetched_at": "2026-12-04T22:01:15Z",
  "revisions": [
   {
    "revision_id": "199703205-27b0af7d",
    "content_sha256": "27b0af7de2dfff87c06d6ac110d2e602b8636d917de3d527b677ac9850e6e621",
    "ee_text": "(정제)(산제) 다음 경우의 칼슘과 인의 보급 1. 골다공증(뼈엉성증), 골(뼈)절치유 촉진 2. 임신ㆍ수유부",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703205/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:24Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2021-05-18"
+   "last_observed_at": "2026-12-13T05:25:12Z"
   },
   {
    "revision_id": "199703205-951c6945",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:31:24Z"
   }
  ],
- "history_revision": [
-  "27b0af7de2dfff87c06d6ac110d2e602b8636d917de3d527b677ac9850e6e621",
-  "22"
+ "usage_revisions": [
+  {
+   "revision_id": "199703205-abb88a5c",
+   "content_sha256": "abb88a5cbfa6d772f31b268dc5791e54499b5c325a1bbb24f6c3eed5d4ad1ce8",
+   "text": "○ 골다공증(뼈엉성증) : 오소판물질로서 성인 1회 1660∼3320 mg 1일 2회 복용한다. ○ 기타적응증 : 이 약으로서 성인 1회 830∼1660 mg 1일 1회 복용한다. 음료와 같이 식전 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703205/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
  ]
 }

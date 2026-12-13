@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "P02CA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199502402",
- "history_fetched_at": "2026-09-08T08:29:47Z",
  "revisions": [
   {
    "revision_id": "199502402-61e71c04",
    "content_sha256": "61e71c046bacc85d8e1f9edb063c58c996d77d352bdef780c5b7178ede3a5f10",
    "ee_text": "회충, 요충, 십이지장충, 편충, 아메리카 구충, 분선충의 감염 및 이들 혼합감염의 치료",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502402/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:47Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199502402-06aeccca",
+   "content_sha256": "06aeccca6018a76ce0824327eed379b9f7ea649d511ddc57e8a872cd42a624da",
+   "text": "(정제) 1. 성인 및 2세이상의 유ㆍ소아 1) 회충, 요충, 십이지장충, 편충, 아메리카 구충 : 400mg을 1회 복용한다. 2세이상의 유ㆍ소아의 요충증은, 200mg을 1회 복용하고 7일 후 200mg을 반복 복용할 수 있다. 2) 분선충 : 1일 1회 400mg을 3일간 복용한다. 3) 편충의 중증 혼합 감염시 : 1일 1회 400mg을 3일간 복용한다. * 씹거나 소량의 물로 복용할 수 있으며 식사를 중단하거나 하제를 쓰는 등의 특별한 과정은 필요없다. * 치료 3주 후 검사를 하여 치료되지 않았으면 경우에 따라 2차 복용을 실시할 수 있다. (현탁액) 성인 및 2세이상의 유ㆍ소아 1) 회충, 요충, 십이지장충, 편충, 아메리카구충: 20mL를 1회 복용한다. 2) 분선충 : 1회 20mL를 1일 1회 3일간 복용한다. 3) 편충의 중증 혼합 감염시 : 1회 20mL를 1일 1회 3일간 복용한다. * 치료 3주후 검사를 하여 치료되지 않았으면 경우에 따라 2차 복용을 실시할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502402/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

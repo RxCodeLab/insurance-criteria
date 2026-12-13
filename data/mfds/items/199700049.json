@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J04AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700049",
- "history_fetched_at": "2026-09-08T08:30:36Z",
  "revisions": [
   {
    "revision_id": "199700049-67dad37e",
    "content_sha256": "67dad37e409e0b320e1ab1a6b30e909ee974571277cc968d0a34438def29502a",
    "ee_text": "○ 유효균종 결핵균 ○ 적응증 폐결핵 및 기타 결핵증의 치료 및 예방",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700049/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:36Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700049-b17aa9dd",
+   "content_sha256": "b17aa9dd7d8ed9105e8345ec24d2d5b34373c36b0ecfc043027d9b0dca7ce4b6",
+   "text": "1. 치료목적 1) 성인 : 이소니아지드로서 1일 200∼400 mg(4∼8 mg/kg)을 1회 매일 경구투여하고 필요할 경우, 수회 분할 투여한다. 주 2회 간헐 투여 시는 1회 600∼800 mg을 투여한다. 2) 소아 : 이 약으로서 1일 체중 kg당 10∼15 mg(1일 최대 300 mg)을 1회 매일 투여하고 필요할 경우, 수회 분할 투여한다. 원칙적으로 다른 항결핵제와 병용투여한다. 연령, 증상에 따라 적절히 증감한다. 2. 예방목적 1) 성인 : 이 약으로서 1일 300 mg을 1회 투여하고 필요할 경우, 수회 분할 투여한다. 2) 소아 : 이 약으로서 1일 체중 kg당 10 mg(1일 최대 300 mg)을 1회 투여하고 필요할 경우, 수회 분할 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700049/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

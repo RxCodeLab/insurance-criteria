@@ -7,22 +7,31 @@
  "permit_date": "20070711",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222831]글리클라지드|[M223014]메트포르민염산염",
+ "main_item_ingr": "[M223014]메트포르민염산염|[M222831]글리클라지드",
  "main_item_ingr_eng": "Gliclazide/Metformin Hydrochloride",
  "edi_code": "664600080",
  "atc_code": "A10BD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200708031",
- "history_fetched_at": "2026-08-28T13:24:13Z",
  "revisions": [
   {
    "revision_id": "200708031-6817955f",
    "content_sha256": "6817955f971b4c57b75eb46e3a9ebe6b3bc99ae5b01602245b161b6256cb2285",
    "ee_text": "인슐린 비의존성 당뇨병(제2형)환자에서 식이요법 및 운동요법과 병행하여 글리클라지드 또는 메트포르민 단독요법으로 혈당조절효과가 불충분한 경우에 글리클라지드와 메트포르민 병용요법의 대체",
-   "ee_doc_id": "19",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708031/EE",
    "first_observed_at": "2026-08-28T13:24:13Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:31Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200708031-02f35622",
+   "content_sha256": "02f35622b6fda6edd066e7d6a8bdec56adb4df82dc1d7049d328b9f85c206322",
+   "text": "항당뇨병용 약제는 환자 개개인의 혈당치에 따라 용량을 조절하여야 한다. 통상 저용량으로 치료를 개시하고 환자의 혈당치에 따라 점차 증량하는 것이 권장되며 이를 위해 적절한 혈당모니터링이 이루어져야 한다. 현재 병용투여 받고 있는 글리클라지드 및 메트포르민의 용법·용량에 근거하여 투여한다. 이 약은 식사직전 또는 식사와 함께 투약하고 1회 투여량은 2정을 초과하지 않고, 1일 최대투여량은 4정을 초과하여서는 안된다. 1일 4정 투여시는 아침, 저녁으로 분할하여 투약한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708031/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

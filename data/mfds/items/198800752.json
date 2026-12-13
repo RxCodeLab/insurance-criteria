@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "B03BA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800752",
- "history_fetched_at": "2026-12-08T02:21:14Z",
  "revisions": [
   {
    "revision_id": "198800752-8decc895",
    "content_sha256": "8decc8954d659385ea0ae7ce7d488a9c6b948e96827ff307406f3575366a4def",
    "ee_text": "말초성 신경장애",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800752/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8decc8954d659385ea0ae7ce7d488a9c6b948e96827ff307406f3575366a4def",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198800752-335c89cd",
+   "content_sha256": "335c89cd910a3fce80aacc3f98ebad81e7662a639dd0587b08536c07c0dff7fb",
+   "text": "성인 : 메코발라민으로서 1일 1,500 ㎍을 3회 분할하여 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800752/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -5,24 +5,33 @@
  "item_name": "피실리안트피내반응용,아루카베민피내반응용,프란진피내반응용,타이페라실린피내반응용(수출용)",
  "entp_name": "(주)유한양행",
  "permit_date": "19991008",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261201",
+ "status": "취하",
  "main_item_ingr": "[M020192]피페라실린나트륨",
  "main_item_ingr_eng": "Piperacillin Sodium",
  "edi_code": "",
  "atc_code": "J01CA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900535",
- "history_fetched_at": "2026-09-08T08:32:34Z",
  "revisions": [
   {
    "revision_id": "199900535-f8b4facd",
    "content_sha256": "f8b4facd783ead5cd36f4f36f65beb660ef8364071e6ecffca62c28138047c00",
    "ee_text": "피페라실린나트륨 주사제 사용시의 피내반응에 사용한다.",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900535/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:34Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199900535-0543acb5",
+   "content_sha256": "0543acb5e8525d859e051d79fbdbfc873e37f85ab985f701b236ec99f3bbb951",
+   "text": "용해액으로 용해하여, 300㎍(역가)/㎖의 용액을 조제하고, 이 액의 약 0.02㎖를 피내에 주사한다. 또한 대조로 하여 생리식염주사액(대조액) 약 0.02mL를 시험액 주사부위로부터 충분히 떨어진 위치에 피내주사한다. 1) 판정방법 주사 15~20분 후의 각 주사부위의 반응을 관찰하고 시험액 및 대조액에 대하여 기준에 따라 판정한다. 〈판정기준〉 1) 양성 : 발적의 직경 20㎜이상 또는 팽진의 직경 9㎜이상 2) 음성: 발적,팽진 모두가 양성의 판정기준 미만일 경우 3) 판정불능: 대조액이 양성을 나타내는 경우 4) 또한 다음과 같은 경우에도 양성으로 판정한다. ① 위족(길게 부르트는 것)을 수반한 팽진이 확인된 경우 ② 주사국소의 반응 이외의 전신반응(저림감,열감,두통,현운,이명,불안,빈맥,불쾌감,구내이상감,천명,변의, 발한등)이 인정되는 경우 ③ 시험액의 반응이 대조액의 반응에 비해 명확하게 강한 경우 〈처 치〉 1) 시험액의 피내반응시험결과의 판정이 양성이고, 대조의 피내반응시험결과의 판정이 음성인 경우에는 피페라실린나트륨 주사제의 투여를 보류한다. 2) 판정불능인 경우에는 피페라실린나트륨 주사제의 투여를 보류하거나,또는 과민증상에 충분히 주의하여 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900535/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B03XA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201502764",
- "history_fetched_at": "2026-09-08T08:49:00Z",
  "revisions": [
   {
    "revision_id": "201502764-ec22077b",
    "content_sha256": "ec22077b1686d754f121dd74bf418c4d8df862eaf3020dd6f849928bdec5641e",
    "ee_text": "1. 효능효과 만성 신부전증 환자에게 나타나는 다음과 같은 빈혈 1. 증후성 빈혈 2. 수혈이 필요한 빈혈",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502764/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:00Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201502764-9e63356a",
+   "content_sha256": "9e63356a166154294b9641acfceab203e61a59dd33cf4dcd55880dece39d3763",
+   "text": "1. 용법용량 만성신부전 환자 초기투여량은 재조합 인 에리스로포이에틴으로서 1회 50IU/kg을 주 3회, 1 ～ 2분에 걸쳐 정맥 주사한다. 투여 이후에 용량 증가는 초기 반응에 따라 결정된다. 만일 필요하다면 4주 간격으로 용량을 25IU/kg씩 늘려 투여해도 좋다. 또한 50IU/kg 투여시 헤모글로빈의 증가율이 2g/dL 이상일 때는 1주일에 3회 중 1회를 생략함으로써 용량을 조절한다. 빈혈 개선효과의 목표치는 헤모글로빈 농도로 10g/dL (헤마토크리트치로 30 %) 전후로 한다. 빈혈 개선효과가 얻어지면, 유지량으로서 통상 1회 25~50IU/kg을 주 2~3회 투여한다. 최적 헤모글로빈의 수준은 10 ∼ 12 g/dL가 가장 적절한 것으로 알려져 있으며 헤모글로빈 수준이 낮을 때 (6 g/dL) 치료를 시작한 환자는 헤모글로빈 8 g/dL 이상에서 치료를 시작한 환자에 비해 더 높은 유지용량을 필요로 하며, 나이에 따라서도 용량을 적절히 증감하여야 한다. 어떠한 경우에도 최대 투여용량이 1회 200IU/kg, 주 3회를 초과해서는 안된다. 철분 상태는 치료전 또는 치료기간 중에 측정해야하고 만일 필요하다면 철분을 투여해야 한다. 알루미늄 중독 혹은 감염이 된 환자의 경우에는 반응이 떨어질 수 있다. 투석받지 않는 환자의 경우에도 유지량은 빈혈 증상의 정도나 나이에 따라 결정하여야 하나, 주당 70 ∼ 150IU/kg을 투여시 6개월 이상 헤마토크리트치가 36 ∼ 38 %로 유지됨이 보고된 바 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201502764/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:01Z",
+   "last_observed_at": "2026-12-13T05:26:01Z"
   }
  ]
 }

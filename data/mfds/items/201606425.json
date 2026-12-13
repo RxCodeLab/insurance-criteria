@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201606425",
- "history_fetched_at": "2026-09-08T08:51:18Z",
  "revisions": [
   {
    "revision_id": "201606425-7ed9127e",
    "content_sha256": "7ed9127e78949aebf78a3edf30d50f82006b93766ba71fa3e31047dfb59cb037",
    "ee_text": "○ 다음 경우의 비타민 B1, B2, B6의 보급 : 육체피로, 임신ㆍ수유기, 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 ○ 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) ○ 각기 ○ 눈의 피로",
-   "ee_doc_id": "3",
-   "official_revision_date": "2017-09-23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606425/EE",
    "first_observed_at": "2026-08-28T13:24:53Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
+   "last_observed_at": "2026-12-13T05:26:15Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +29,17 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606425/EE",
    "first_observed_at": "2026-08-28T13:24:53Z",
    "last_observed_at": "2026-08-28T13:24:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606425-f7cb1129",
+   "content_sha256": "f7cb1129ece9de727af8a3038b75d7f28e5c609195b9ac5ebc3d942ec2fdb7d2",
+   "text": "만 8세 이상의 어린이 및 성인 : 1일 1회 1정씩 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606425/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:15Z",
+   "last_observed_at": "2026-12-13T05:26:15Z"
   }
  ]
 }

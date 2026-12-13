@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05CB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401475",
- "history_fetched_at": "2026-09-08T08:37:49Z",
  "revisions": [
   {
    "revision_id": "200401475-b01887f8",
    "content_sha256": "b01887f8693ee336c86856cf77aeeb0990e6fc0e37fd7dee4f38c3f5eaebda0d",
    "ee_text": "다음 질환에서의 객담 배출 곤란 : 급성 기관지염 및 만성 폐기관지질환의 급성 발작",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401475/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:49Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401475-6ad79120",
+   "content_sha256": "6ad791204b0cd8392adccc8ce6a315358e77aa2d7d406ea53e5f546400c6b3bb",
+   "text": "성인 및 7세 이상의 어린이 : 메틸-N,S-디아세틸시스테인으로서 1회 200 mg을 1일 3회 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401475/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

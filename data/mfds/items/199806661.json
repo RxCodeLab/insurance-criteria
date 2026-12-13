@@ -12,17 +12,26 @@
  "edi_code": "652400441",
  "atc_code": "S01HA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199806661",
- "history_fetched_at": "2026-09-08T08:32:24Z",
  "revisions": [
   {
    "revision_id": "199806661-f01d086b",
    "content_sha256": "f01d086b3feba90b3011921a4f99f0e67b442c772d8e703f087a53c0c4c51357",
    "ee_text": "다음 경우의 안과용 국소마취제 : 단시간의 각막 마취(예: 안압 측정, 우각검사, 각막의 이 물 및 봉합사 제거) 및 간단한 각막 및 결막 처치",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806661/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:24Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199806661-91e8c9da",
+   "content_sha256": "91e8c9da8bfd1ca1425b3a5d2d8a4f57b8eaae270f348af79302d789746a3723",
+   "text": "1) 안압측정 및 이물ㆍ봉합사 제거 : 수술전 1 ~ 2 방울을 점안한다. 2) 간단한 각막 및 결막 처치 : 5 ~ 10분마다 1 방울을 5 ~ 7번 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806661/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

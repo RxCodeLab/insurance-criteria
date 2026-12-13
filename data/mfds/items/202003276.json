@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:28Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003276-29a1c542",
+   "content_sha256": "29a1c542b5d5b3e31189264cc4f98693e19e0662106f76667a7ed0206755fbe4",
+   "text": "[다회용]1회 1방울, 1일 3회 점안. [일회용]1회 1방울, 1일 3회 점안. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003276/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:56Z",
+   "last_observed_at": "2026-12-13T05:26:56Z"
+  }
  ]
 }

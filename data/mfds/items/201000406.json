@@ -12,17 +12,26 @@
  "edi_code": "643305630",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201000406",
- "history_fetched_at": "2026-08-28T13:24:22Z",
  "revisions": [
   {
    "revision_id": "201000406-aa7c278d",
    "content_sha256": "aa7c278ddc8e6b637e4d4a4b4c57b74aa8f18b61a795b372ac34dfbef844e594",
    "ee_text": "○ 다음 경우의 비타민 D의 보급 - 임신 ㆍ 수유기, 발육기, 노년기 ○ 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. - 뼈, 이의 발육불량 - 구루병의 예방 ○ 칼슘결핍 및 기타 칼슘의 보급",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201000406/EE",
    "first_observed_at": "2026-08-28T13:24:22Z",
-   "last_observed_at": "2026-12-03T11:51:36Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:38Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201000406-43ec4d53",
+   "content_sha256": "43ec4d53a7017eb93a33def7f4ca5e999411ad37ba0ea2d2791063d49bb99199",
+   "text": "만 8세 이상 및 성인 : 1일 1회 2정 만 36 개월 이상 ~ 만 8세 미만 : 1일 1회 1정 입안에서 녹이거나 씹어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201000406/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:38Z",
+   "last_observed_at": "2026-12-13T05:25:38Z"
   }
  ]
 }

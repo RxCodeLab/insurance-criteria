@@ -12,17 +12,26 @@
  "edi_code": "671806320",
  "atc_code": "C10AB11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201606123",
- "history_fetched_at": "2026-08-28T13:24:53Z",
  "revisions": [
   {
    "revision_id": "201606123-39424305",
    "content_sha256": "39424305c522c786f83b34b1284d74024b72de9cc964e2b377cc3582c40b370f",
    "ee_text": "원발성고지혈증의 치료: 고콜레스테롤혈증(IIa형), 고콜레스테롤혈증과 고트리글리세라이드혈증의 복합형(IIb, III형), 고트리글리세라이드혈증 (IV형)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606123/EE",
    "first_observed_at": "2026-08-28T13:24:53Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:14Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201606123-c8056c1f",
+   "content_sha256": "c8056c1fed35b44e7db1250667dd9ffd6e5d906c770889a57601909024ce8d75",
+   "text": "성인 : 페노피브릭산으로서 1일 1회 135mg(1정)을 식사와 관계없이 경구투여하되, 반드시 식이요법을 병행한다. 소아 : 소아에 대한 이 약의 사용에 관한 임상자료는 아직 없다. 고령자 : 신기능이 감소되지 않은 경우 일반적으로 용량 감량이 필요하지 않다. 신장애 환자 : 중등도~중증 신장애 환자(혈청 크레아티닌 수치 2.5mg/dL 이상)의 경우 이 약을 투여하지 않는다. 이 약은 물과 함께 삼켜야 하며 씹거나 부수어서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201606123/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:14Z",
+   "last_observed_at": "2026-12-13T05:26:14Z"
   }
  ]
 }

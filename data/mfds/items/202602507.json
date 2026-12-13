@@ -7,22 +7,31 @@
  "permit_date": "20260827",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222957]덱스트로메토르판브롬화수소산염수화물|[M050058]구아이페네신|[M203364]슈도에페드린염산염|[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M203364]슈도에페드린염산염|[M050058]구아이페네신|[M222957]덱스트로메토르판브롬화수소산염수화물",
  "main_item_ingr_eng": "Acetaminophen/Dextromethorphan Hydrobromide Hydrate/Guaifenesin/Pseudoephedrine Hydrochloride",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602507",
- "history_fetched_at": "2026-09-08T09:05:41Z",
  "revisions": [
   {
    "revision_id": "202602507-322de244",
    "content_sha256": "322de24465f741816b6905f8f9d18a3e45aa59569d509e8931e74ca2b9660bf3",
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602507/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:41Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-08-27"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602507-688e3447",
+   "content_sha256": "688e3447e0f8ac8473410b9365dcec7ba842dda810cec68f0bb91f2aca895297",
+   "text": "만 15세 이상 : 1회 2정, 1일 3회 식후 30분에 복용한다. 만 7세 초과~만 15세 미만 : 1회 1정, 1일 3회 식후 30분에 복용한다. 소아(만 7세 이하) : 복용금지",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602507/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

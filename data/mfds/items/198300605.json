@@ -7,27 +7,31 @@
  "permit_date": "19831012",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223083]시메티콘|[M115954]시메티콘 산|[M040678]판크레아틴",
+ "main_item_ingr": "[M040678]판크레아틴|[M115954]시메티콘 산|[M223083]시메티콘",
  "main_item_ingr_eng": "Pancreatin/Simethicone/Simethicone Powder",
  "edi_code": "",
  "atc_code": "A09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300605",
- "history_fetched_at": "2026-12-06T21:12:06Z",
  "revisions": [
   {
    "revision_id": "198300605-3b6b9e66",
    "content_sha256": "3b6b9e667fb21713e3be45e46ff9e07d6d812b322d8dffe30ed9c0da3da268fc",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감, 가스제거",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300605/EE",
    "first_observed_at": "2026-08-28T13:23:39Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "3b6b9e667fb21713e3be45e46ff9e07d6d812b322d8dffe30ed9c0da3da268fc",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "198300605-3e97e740",
+   "content_sha256": "3e97e740c6e29e2227d6cbc0859e21372980cbc91b14a06776a7fd05fe8c54ce",
+   "text": "성인 1회 1정, 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300605/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

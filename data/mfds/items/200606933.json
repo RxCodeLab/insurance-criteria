@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03GA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200606933",
- "history_fetched_at": "2026-09-08T08:40:27Z",
  "revisions": [
   {
    "revision_id": "200606933-58b8c40a",
    "content_sha256": "58b8c40aa65fe5c3f5dfba3f5f2d036a3f5be9204ff9d2373838b5231c862175",
    "ee_text": "다음과 같은 임상적 상황에서 여성의 불임증 치료 1. 보조생식 프로그램(즉, in vitro fertilization/embryo transfer : IVF/ET, gamete intra-fallopian transfer : GIFT, zygote intra-fallopian transfer : ZIFT, intra-cytoplasmic sperm injection : ICSI) 실시 중 다수의 난포를 성숙시키기 위한 조절된 난포 과자극(controlled ovarian hyperstimulation). 2. Clomiphene citrate로 치료되지 않은 여성의 무배란증 (다낭성난포질환(PCOD)을 포함하는 WHO 그룹 II에 해당되는 환자들)",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606933/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:40:27Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:27Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200606933-d1854e8c",
+   "content_sha256": "d1854e8ca28355550b864243e1fee02e6f82bba79a8d08f0fb1a2015d95f8d83",
+   "text": "이 약은 피하주사 혹은 근육주사로 투여될 수 있다. 외인성 성선자극호르몬(chorionic gonadotropin)에 대한 난소의 반응은 개인간(inter-individuals), 개인적(intra-individuals)으로 큰 변화가 있으므로 일정한 용량 일정을 잡는 것이 불가능하다. 그러므로 용량은 난소 반응에 따라 개별적으로 결정되어야 하며 이때 초음파 촬영 및 혈중 에스트라디올 농도가 측정되어야 한다. 1. 보조생식술에서 조절된 난포 과자극주기의 2 혹은 3일째 시작해서 매일 150~225 IU를 투여한다. 치료는 적절한 난포발달이 이루어질 때까지 계속하는데(혈청 에스트로겐 농도 및/또는 초음파 검사로 모니터), 환자의 반응에 따라 용량을 조절하되, 보통 하루에 450 IU 이상은 사용하지 않는다. 최종 난포성숙을 유도하기 위해서는 최종 본제 투여 24~48시간 후 코리오고나도트로핀알파(r-hCG) 250㎍ 또는 태반성 성선자극호르몬(hCG)을 최대 10,000 IU 단회 투여한다. 최근에는 내인성 황체형성호르몬(luteinizing hormone, LH)의 급증(surge)을 억제하고 황체형성호르몬의 긴장 정도를 조절하기 위해 성선자극호르몬-분비호르몬(gonadotropin releasing hormone, GnRH) 효능약(agonist) 또는 길항약(antagonist)으로 하향 조절시키는 경우가 많은데, 흔히 사용되는 치료 주기는 효능약 투여 시작 약 2주 후에 본제 투여를 시작하여 난포가 적절히 발달할 때 까지 계속하는 것이다. 예로, 효능약 투여 2주 후 225 IU를 피하 혹은 근육 내로 7일간 투여한 후 난소의 반응에 따라 용량을 조절한다. 2. 무배란증 (다낭성난포질환(PCOD)을 포함하는 WHO 그룹 II) 이 약의 투여목표는 한개의 성숙된 그라프난포(Graafian follicle)를 발달시키기 위한 것이다. 이 약은 매일 투여도 가능한데, 월경중인 환자의 경우 월경주기의 첫 5일 이내에 치료가 시작되어야 한다. 치료는 각 환자의 반응에 따라 적절히 변형시켜야 하며, 각 환자의 반응은 초음파로 측정한 난포크기 와/혹은 에스트로겐 농도로 판단한다. 흔히 사용되는 방법은 75 IU를 매일 투여하다가 필요한 경우 7일 또는 14일 간격으로 37.5 IU씩 증량하는 것으로 최대 225 IU까지 투여 가능하며, 치료 5주 후에도 충분한 반응이 얻어지지 않는 경우는 이 치료주기를 중단하고, 투약 계획을 변경하여 더 높은 시작용량으로 재치료를 시작하여야 한다. 적당한 반응이 얻어지면 최종 본제 투여 24~48시간 후 코리오고나도트로핀알파(r-hCG) 250㎍ 또는 태반성 성선자극호르몬(hCG)을 5,000~10,000 IU 단회 투여한다. 환자는 코리오고나도트로핀알파(r-hCG) 또는 태반성 성선자극호르몬(hCG) 투여일과 그 다음날 성교를 갖도록 추천된다. 만일 과도한 반응이 나타나면 치료를 중단하고 코리오고나도트로핀알파(r-hCG) 또는 태반성 성선자극호르몬(hCG)의 투여를 보류한다(사용상의 주의사항 참조). 과반응에 의한 hCG 투여 취소 시 다음 주기에서는 이전 주기에 사용했던 것보다 저용량으로 투여를 시작한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606933/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906535",
- "history_fetched_at": "2026-08-27T12:36:20Z",
  "revisions": [
   {
    "revision_id": "200906535-5e5ea771",
    "content_sha256": "5e5ea7713f08646304b022c892de3866965f99dc997ce9e42a92106c79d598ff",
    "ee_text": "- 급성기관지염 및 만성기관지염의 재발 : 폐렴연쇄구균, 인플루엔자균(베타락타마제 생성균 포함), 파라인플루엔자균, 모락셀라 카타랄리스(베타락타마제 생성균 포함), 황색포도구균 - 인두염 및 편도염 : 스트렙토콕쿠스 피오게네스(그룹A-베타용혈성) - 하부요로의 단순 감염증(방광염 및 무증후성 세균 뇨증 포함) : 대장균, 폐렴간균, 프로테우스 미라빌리스, 스타필로콕쿠스 사프로피티쿠스 - 피부 및 연조직 감염증 : 스트렙토콕쿠스 피오게네스(그룹A-베타용혈성), 황색포도구균(베타락타마제 생성균 포함), 표피포도구균(베타락타마제 생성균 포함)",
-   "ee_doc_id": "2",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906535/EE",
    "first_observed_at": "2026-08-27T12:36:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906535-954fff3b",
+   "content_sha256": "954fff3bd15e1eb064ff67b5402244a717ce4a67bfed94a720f7102ada245e34",
+   "text": "세파클러로서 1일 2회, 1회 375mg(역가)을 경구투여한다. 스트렙토콕쿠스 피오게네스(그룹 A-베타 용혈성)에 의한 감염증의 치료에는 이 약을 10일 이상 계속 투여하여야 한다. 정제는 전체를 복용해야하며 부수거나 갈거나 씹어서는 안 된다. 연령, 증상에 따라 적절히 증감한다. 이 약은 식사와 관계없이 경구 복용한다. 그러나 음식과 함께 섭취할 경우에는 흡수 가 증가된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906535/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

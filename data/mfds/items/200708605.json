@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G02CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200708605",
- "history_fetched_at": "2026-09-08T08:41:44Z",
  "revisions": [
   {
    "revision_id": "200708605-bb63d325",
    "content_sha256": "bb63d3256a3c5398f20be0f0f9bd5d1f0aa08b9142c8e1f7a7251ba8501435ab",
    "ee_text": "갱년기 장애 증상의 개선",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708605/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:44Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200708605-13119bfd",
+   "content_sha256": "13119bfda767fd68f2cbc485bb171346f1f278027880de4ad26e4166ec0af8a2",
+   "text": "1앰플(2밀리리터)을 일주일에 3회씩 2주간(총 6회) 피하주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708605/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

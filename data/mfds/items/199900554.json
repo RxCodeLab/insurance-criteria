@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900554",
- "history_fetched_at": "2026-09-08T08:32:35Z",
  "revisions": [
   {
    "revision_id": "199900554-92e9faa4",
    "content_sha256": "92e9faa443e434f17879b0f06959e5e796e3c042b727e8007517b5afea134fed",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 식체(체함)(위체), 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900554/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:35Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199900554-b589ab4a",
+   "content_sha256": "b589ab4a2ebfba36b4a36488c9549db1120cac115a267b18a50a4338ff70112b",
+   "text": "성인 1회 3정, 1일 3회 식후에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900554/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

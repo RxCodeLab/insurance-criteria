@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200805766",
- "history_fetched_at": "2026-08-28T13:24:17Z",
  "revisions": [
   {
    "revision_id": "200805766-950be8ef",
    "content_sha256": "950be8ef355f5bb5cbfb0411e390078fbdf0331d38d76eebdac5a6025f051b4e",
    "ee_text": "과음, 속쓰림, 위트림, 과식, 위통, 위부불쾌감, 소화불량, 소화촉진, 식욕부진, 위약, 위산과다, 위ㆍ복부(배부분)팽만감, 구역질(위의 메스꺼림, 숙취, 술을 마신 후의 구역질, 오심), 구토, 가슴앓이, 트림, 위의 무거움.",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805766/EE",
    "first_observed_at": "2026-08-28T13:24:17Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:34Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200805766-dd91d029",
+   "content_sha256": "dd91d029ae9356d42d05329803a05aeb6b1ea03b1a81c5937edd6c750be69811",
+   "text": "대인(15세 이상) : 1회 1포 8세 ～ 14세 : 1회 1/2포 1일 3회, 식후 또는 식간에(식사때와 식사때 사이에) 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200805766/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

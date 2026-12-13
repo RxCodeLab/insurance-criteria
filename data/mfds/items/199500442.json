@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "C01DA14",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500442",
- "history_fetched_at": "2026-12-04T21:05:13Z",
  "revisions": [
   {
    "revision_id": "199500442-cad5dd62",
    "content_sha256": "cad5dd627d8a5af4c6cb3d5af9464c992154c5768d1b969bdeece1fde732450c",
    "ee_text": "1. 관동맥심질환(협심증, 심근경색 등) 2. 울혈성심부전의 보조요법(강심배당체 또는 이뇨제와 병용)",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500442/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:27Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2019-12-19"
+   "last_observed_at": "2026-12-13T05:25:11Z"
   },
   {
    "revision_id": "199500442-4063ac7e",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:29:27Z"
   }
  ],
- "history_revision": [
-  "cad5dd627d8a5af4c6cb3d5af9464c992154c5768d1b969bdeece1fde732450c",
-  "17"
+ "usage_revisions": [
+  {
+   "revision_id": "199500442-145c9701",
+   "content_sha256": "145c970186a844ab6f82a82f7dcf577b177e5186ba3fb51e8f99771c2c703c04",
+   "text": "- 1일 1회 아침에 60㎎(1정) 경구투여한다. 협심증인 경우 필요에 따라 아침에 120㎎(2정)으로 증량투여 할 수 있다. - 초기 투여용량은 2~4일간 30mg 으로 하여 두통의 요인을 최소화하도록 용량을 조절한다. - 이 약은 분할복용이 가능하지만 씹거나 부수어서는 안되고 음료와 함께 반드시 삼키도록 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500442/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

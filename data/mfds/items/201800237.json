@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:24Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201800237-de1bf110",
+   "content_sha256": "de1bf110dfff9342c867d557398eff259b9db326cf6c54f26c279654324a0c27",
+   "text": "성인 1회 1캡슐(500mg)을 1일 1회~2회 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201800237/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
+  }
  ]
 }

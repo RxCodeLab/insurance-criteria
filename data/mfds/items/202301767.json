@@ -12,17 +12,26 @@
  "edi_code": "649105761,649105861",
  "atc_code": "R05CA12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202301767",
- "history_fetched_at": "2026-09-08T09:02:08Z",
  "revisions": [
   {
    "revision_id": "202301767-c97a48c0",
    "content_sha256": "c97a48c0b1c7324b9ac6ca660300774646bd7c09cf796a7bef9bd11c4ccda4b0",
    "ee_text": "만성 염증성 기관지 질환의 증상 개선, 기침을 동반한 호흡기의 급성 염증 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301767/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:08Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-06-07"
+   "last_observed_at": "2026-12-13T05:27:29Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202301767-8bea37c7",
+   "content_sha256": "8bea37c719fe999a3cfdd2290effdb2dbad1554c2c8f5e99ec4094ff0e3f25cd",
+   "text": "성인 및 15세 이상 : 아이비엽30%에탄올엑스(5～7.5→1)로서 1회 35～52.5 mg을 1일 2～3회 복용한다. 다만, 1일 최대 105 mg을 넘지 않도록 한다. 6～14세 : 이 약으로서 1회 35 mg, 2～5세 : 이 약으로서 1회 17.5 mg을 1일 2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301767/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:29Z",
+   "last_observed_at": "2026-12-13T05:27:29Z"
   }
  ]
 }

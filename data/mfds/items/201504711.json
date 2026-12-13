@@ -7,22 +7,31 @@
  "permit_date": "20150709",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M249378]헤파린나트륨|[M080565]무정형에스신|[M070611]살리실산글리콜",
+ "main_item_ingr": "[M070611]살리실산글리콜|[M080565]무정형에스신|[M249378]헤파린나트륨",
  "main_item_ingr_eng": "Aescin Amorphous/Glycol Salicylate/Heparin Sodium",
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504711",
- "history_fetched_at": "2026-08-28T13:24:44Z",
  "revisions": [
   {
    "revision_id": "201504711-8b81fe40",
    "content_sha256": "8b81fe408daf88bde33d5fe9687991c560ca45f533bdad1ac07f0cd22a4c4418",
    "ee_text": "다음 증상의 진통·소염(항염) : 정맥류상 부종(부기), 표재성(표면에 있는) 정맥염, 사고시 외상(상처), 운동시 부상(타박상), 건초염(힘줄윤활막염)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504711/EE",
    "first_observed_at": "2026-08-28T13:24:44Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:03Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504711-77ad0203",
+   "content_sha256": "77ad0203b60e9e9be80d6a6081d2cd499c430bc3e3fd493373b183c0043f2412",
+   "text": "상처나 감염된 부위에 1일 수회 엷게 바른후 피부를 가볍게 문질러 준다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504711/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

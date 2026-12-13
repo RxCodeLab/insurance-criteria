@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07E",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200907976",
- "history_fetched_at": "2026-09-08T08:43:36Z",
  "revisions": [
   {
    "revision_id": "200907976-25286068",
    "content_sha256": "252860687e2a1b19fdbeb7adefedd4d24c914e92f7412c851f30d805ed54fbd7",
    "ee_text": "- 궤양성 대장염의 재발방지 - 만성변비",
-   "ee_doc_id": "20",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907976/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:36Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200907976-85fa78ab",
+   "content_sha256": "85fa78ab3fee4e24ac3fe2455e325a8361f3b8931c0675459938f7b4f73fc468",
+   "text": "성인에서 이 약은 보통 1일 1회 경구복용한다. 식사와 함께 복용하여야 하며 가능하면 아침식사와 적당량의 음료수를 함께 복용한다. 캡슐은 씹지 않아야 한다. 궤양성 대장염 1~4일까지 이 약 1일 1캡슐, 이후 5일째부터는 1일 2캡슐을 투여한다. 궤양성대장염 환자를 대상으로 비교임상에서 1년간 투여되었다. 만성변비 1-2일까지 1일 3회 1회 2캡슐, 이후 3일째부터는 1일 4캡슐을 투여한다. 이 약은 6주까지 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200907976/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

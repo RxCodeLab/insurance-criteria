@@ -12,17 +12,26 @@
  "edi_code": "665600171",
  "atc_code": "S01ED01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199504275",
- "history_fetched_at": "2026-09-08T08:29:55Z",
  "revisions": [
   {
    "revision_id": "199504275-47e5ab9f",
    "content_sha256": "47e5ab9f6d383891d9b136ec5d2602292fe43a66fc57fa27c70875ca3bd85067",
    "ee_text": "다음에서의 안압 하강: 만성 개방각 녹내장 환자, 무수정체성 녹내장 환자, 속발성 녹내장 환자, 안압상승 환자",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504275/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:55Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199504275-aa38874c",
+   "content_sha256": "aa38874c896263c57b095932f6aff1e70e56ecf37db13f52e1b04153811ac98c",
+   "text": "보통 처음에는 0.25% 점안액을 1회 1방울 1일 2회 양 눈에 적용하고 효과가 충분치 않은 경우에는 0.5% 점안액을 같은 방법으로 적용한다. 안압은 일변화가 심하므로 여러 다른 시간에 측정하여야 하며 안압이 일정하게 유지된 후에는 1일 1회 1방울 적용할 수도 있다. 약 2분간 비루관을 막거나 눈을 감고 있으면 이 약의 전신 흡수가 줄어들어 투여부위에서의 국소적 효과를 높일 수 있다. 안압 강하 효과가 충분치 않을 때는 병용요법을 고려할 수 있으나 두 가지 베타차단제를 병용투여하는 것은 권장되지않는다(사용상의 주의사항 6. 상호작용 2) 베타차단제항 참조). 다른 약에서 이 약으로의 전환 베타차단제 외의 녹내장 치료제 단일요법으로부터 이 약으로 바꿀 때는 치료 첫날에는 사용하던 약물로 치료하고 동시에 이 약 0.25% 점안액을 1회 1방울 1일 2회 적용하며, 다음날부터는 전에 사용하던 약물을 중지하고 이 약만 적용한다. 필요한 경우 0.5% 점안액으로 바꾼다. 다른 베타차단제로부터 이 약으로 바꿀 때에는 치료 첫날에는 사용하던 약물로 하고, 다음날부터 이 약 0.25% 점안액 1회 1방울 1일 2회 점안한다. 필요한 경우 0.5% 점안액으로 바꾼다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504275/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

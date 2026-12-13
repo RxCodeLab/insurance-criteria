@@ -7,7 +7,7 @@
  "permit_date": "20081203",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040007]건강|[M040214]백출|[M040006]감초|[M051291]인삼",
+ "main_item_ingr": "[M051291]인삼|[M040006]감초|[M040214]백출|[M040007]건강",
  "main_item_ingr_eng": "Atractylodes Rhizome White/Ginger/Ginseng/Licorice",
  "edi_code": "",
  "atc_code": "A16AX",
@@ -20,7 +20,7 @@
    "ee_text": "손발이 차가워지기 쉽고, 요량이 많은 사람의 다음 증상 : 위장허약, 위무력, 설사, 구토, 위통",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811373/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:20Z",
    "last_observed_at": "2026-08-28T13:24:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200811373-21f6db04",
+   "content_sha256": "21f6db04f9bb450ba03ef9d7ed1b02d7e8fab92b01ba8a522d3cec16b15f8e21",
+   "text": "보통 성인 1회(3.5그램)를 1일 3회 식전 또는 식간에 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200811373/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

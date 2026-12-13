@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B05XA31",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201605985",
- "history_fetched_at": "2026-09-08T08:51:15Z",
  "revisions": [
   {
    "revision_id": "201605985-f4790d07",
    "content_sha256": "f4790d07973fbe62e4812ea362f7ae3657d8f49d4b99d2c156e7ba72e7c6b453",
    "ee_text": "경정맥 영양보급시 미량원소(아연, 구리, 망간, 셀레늄, 크롬)의 보급",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605985/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:15Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201605985-482878c5",
+   "content_sha256": "482878c5038a3b494c276ae8669bfd6eb98a3cbbffcc70c47c0f3352755be0a5",
+   "text": "의사의 처방에 따라 사용하되, 혈장 미량 원소량을 확인하여 용량 조절의 지침으로 삼는다. - 허용용량범위(정맥주사용) : 아연 구리 망간 크롬 셀레늄 대사적으로 안정한 비경구영양수액 투여 환자 1일 2.5∼4㎎ 1일 0.5∼1.5㎎ 1일 0.15∼0.8㎎ 1일 10∼15㎍ 1일 20∼40㎍ 소아 환자 -5세 이하 : 1일 체중 ㎏당100㎍ 1일 체중 ㎏당 20㎍ 1일 체중 ㎏당 2∼10㎍ 1일 체중 ㎏당 0.14∼0.20㎍ 1일 체중 ㎏당 3㎍ 기타 -대사적으로 안정한 소장액 손실 환자: 추가로 12.2㎎/L (소장액 손실량) 또는 17.1㎎/㎏ (배변량) -급성이화상태환자: 1일 4.5∼6㎎ 대사적으로 안정한 소장액 손실 환자: 1 일 20㎍ 장기 비경구영양수액 투여로 인한 결핍: 1일 100㎍을 24∼31일간 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201605985/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:14Z",
+   "last_observed_at": "2026-12-13T05:26:14Z"
   }
  ]
 }

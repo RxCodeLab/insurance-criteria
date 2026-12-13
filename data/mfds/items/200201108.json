@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R03CC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201108",
- "history_fetched_at": "2026-09-08T08:36:08Z",
  "revisions": [
   {
    "revision_id": "200201108-3fa50687",
    "content_sha256": "3fa506874cd1c055078c7edd5617ac54ff4f44ac9c76b66417d12d35941637e3",
    "ee_text": "1. 주효능 효과 다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 급성기관지염, 천식성기관지염",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201108/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:08Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201108-3afb24d0",
+   "content_sha256": "3afb24d0411d09080ae93ab13837c80757f4f1413618f0dadb72123e90dfbb34",
+   "text": "소아 : 푸마르산포르모테롤로서 1일 체중 kg당 4μg(건조시럽으로서 0.1g)을 2-3회 분할하여 사용시 녹여 경구투여한다. <소아의 1일 표준투여량> 1일량 1일량 연 령 (푸마르산포르모테롤로서) (건조시럽으로서) ------ --------------------------- -------------------- 10-11세 120-160μg 3-4g 7-9세 80-120μg 2-3g 4-6세 60-80μg 1.5-2g 1-3세 40-60μg 1-1.5g 6개월-1세 미만 20-40μg 0.5-1g 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201108/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

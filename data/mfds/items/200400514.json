@@ -12,17 +12,26 @@
  "edi_code": "670300490",
  "atc_code": "M01AX22",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200400514",
- "history_fetched_at": "2026-09-08T08:37:35Z",
  "revisions": [
   {
    "revision_id": "200400514-e1efba0b",
    "content_sha256": "e1efba0bf4ed082c89b537ef8e36bd515bf3a1ebf812171131378d491ae79b24",
    "ee_text": "다음 질환 및 증상의 진통,소염 - 호흡기질환(후두염,기관염,기관지염) - 이비인후과질환(부비동염,이염,편도염,인두염) - 골관절질환",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400514/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:35Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:19Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200400514-a2ab0af9",
+   "content_sha256": "a2ab0af98e0b196a9758dce4bc5a42002df58c7c40f6065fee2550fffca64f10",
+   "text": "성인 : 초회용량으로 모니플루메이트로서 1일 2회, 1회 350밀리그람을 복용한다. 환자에 따라 최대 1일 2회, 1회 700밀리그람까지 복용할 수 있다. 본 제는 낮은 용량에서 시작하여 유효용량까지 증량하는 것이 바람직하다. 연령 및 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200400514/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "R05DB15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200410864",
- "history_fetched_at": "2026-09-08T08:38:43Z",
  "revisions": [
   {
    "revision_id": "200410864-10beba3b",
    "content_sha256": "10beba3ba2ddc2a59d40ac5ca07b737ba25d915433b90d8f938fcd2f9f0ff294",
    "ee_text": "(시럽제) 급·만성기관지염의 기침 완화",
-   "ee_doc_id": "25",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410864/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:43Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2023-11-11"
+   "last_observed_at": "2026-12-13T05:25:22Z"
   },
   {
    "revision_id": "200410864-40d3a170",
@@ -43,6 +41,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:38:43Z",
    "last_observed_at": "2026-09-08T08:38:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200410864-4d54bd82",
+   "content_sha256": "4d54bd82f42dc482ca8f90ec6646cb76b5bb8af3f631240e906b71b09aacef4f",
+   "text": "(시럽제) 이 약은 성인 1회 15mL, 1일 3회 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200410864/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

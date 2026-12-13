@@ -12,17 +12,26 @@
  "edi_code": "670800524",
  "atc_code": "A10AD04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200807601",
- "history_fetched_at": "2026-09-08T08:42:42Z",
  "revisions": [
   {
    "revision_id": "200807601-4992ba1e",
    "content_sha256": "4992ba1e4f13896e85401abf4715ed2b10acfc2267956ee859c454535c7104e0",
    "ee_text": "인슐린 요법이 요구되는 당뇨병",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807601/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:42Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200807601-3a275426",
+   "content_sha256": "3a275426c3ad3b9f6a6bba3327bf1239734d7b64633915f9e393e71eadc58c69",
+   "text": "이 약의 용량은 환자의 상태에 따라 의사가 결정한다. 이 약은 식사 바로 직전(식전 15분 이내)에 투약할 수 있다. 필요한 경우에는 이 약을 식사 바로 직후에 투약할 수도 있다. 이 약은 반드시 피하주사로만 투여해야 하며 절대로 정맥주사해서는 안 된다. 팔 상부, 넓적다리, 엉덩이 혹은 복부에 피하 주사한다. 지방이상증(lipodystrophy) 및 피부 아밀로이드증의 위험을 줄이기 위해 주사부위는 대략 한 달에 한번 이상 중복되지 않도록 돌아가면서 주사해야 하며 혈관에 들어가지 않도록 주의해야 한다. 주사 후 주사부위를 마사지하면 안 된다. 환자들은 적절한 주사 기술을 사용하기 위하여 교육을 받아야 한다. 이 약을 피하주사하면, 신속히 활성이 나타나고 일찍 피크에 도달함이 관찰된다. 이로 인하여, 이 약을 식사시간에 근접하여(식전 15분 이내) 투여할 수 있다. 이 약의 인슐린라이스프로프로타민현탁액(NPL) 성분의 작용 지속 시간은 기초 인슐린(NPH)과 유사하다. 어떤 인슐린이라도 시간 경과에 따른 작용은 개인마다 혹은 동일인내에서도 시간마다 다양할 수 있다. 모든 인슐린 제제와 마찬가지로, 이 약의 작용 지속 시간은 1회 투여량, 주사부위, 혈액공급, 체온 및 신체적 활동에 의존적이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807601/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:35Z",
+   "last_observed_at": "2026-12-13T05:25:35Z"
   }
  ]
 }

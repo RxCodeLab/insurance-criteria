@@ -7,7 +7,7 @@
  "permit_date": "20240104",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040108]디펜히드라민|[M261256]이소프로필메틸페놀|[M279284]L-멘톨",
+ "main_item_ingr": "[M279284]L-멘톨|[M261256]이소프로필메틸페놀|[M040108]디펜히드라민",
  "main_item_ingr_eng": "Diphenhydramine/Isopropyl Methylphenol/L-Menthol",
  "edi_code": "",
  "atc_code": "D04A",
@@ -20,8 +20,19 @@
    "ee_text": "벌레물린데, 가려움, 동창(언 상처)",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400026/EE",
    "first_observed_at": "2026-08-27T12:30:28Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
+   "last_observed_at": "2026-12-13T05:27:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400026-b67f5d27",
+   "content_sha256": "b67f5d27719a07a200b059fbb39e237ee5b4f94283e17b77389aa55db9e6b1c7",
+   "text": "1일 1 ∼ 수회(여러 차례), 1회 1매씩 환부(질환부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400026/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "641706520",
  "atc_code": "A02BC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500485",
- "history_fetched_at": "2026-09-08T09:03:43Z",
  "revisions": [
   {
    "revision_id": "202500485-664ad51f",
    "content_sha256": "664ad51ff96d22566dd66cb6caf951e9333e93b98a1420e07ad8eb94621cc2bd",
    "ee_text": "미란성 식도염의 단기 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500485/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:43Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-03-04"
+   "last_observed_at": "2026-12-13T05:27:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500485-953f35aa",
+   "content_sha256": "953f35aae58b00d05dd99641b728f215d9d96a43b3d5e3b87d361451340a8e89",
+   "text": "미란성식도염의 단기치료: 통상 성인 1회 이 약 1정을 1일 1회 경구투여한다. 통상 8주 투여한다. 이 약은 식사 1시간 전에 물과 함께 삼켜야 하며 씹거나 부수어서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500485/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:38Z",
+   "last_observed_at": "2026-12-13T05:27:38Z"
   }
  ]
 }

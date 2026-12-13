@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03BB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200102370",
- "history_fetched_at": "2026-09-08T08:35:26Z",
  "revisions": [
   {
    "revision_id": "200102370-cdba33f4",
    "content_sha256": "cdba33f4811ebe24643d1c416ac69c2cd6908d9c0cc9281cdda7b64da83a6a19",
    "ee_text": "(경구 : 정제) 위장관계ㆍ담도계ㆍ비뇨기계의 경련 및 기능적 운동장애, 간산통, 신산통, 월경곤란 (주사제) 1. 위장관계ㆍ담도계ㆍ비뇨기계의 경련 및 기능적 운동장애, 간산통, 신산통, 월경곤란 2. 소화관 내시경 검사시의 전투약 : 십이지장의 무긴장증과 오디괄약근의 이완 3. 분만통증시 : 과도하게 긴장된 자궁경부의 이완 촉진",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102370/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:26Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102370-f43b5d7f",
+   "content_sha256": "f43b5d7f910d019714564f2f76b9af7194a99692f9e36e90c2bed3d1d52c218a",
+   "text": "(경구 : 정제) 성인 : 브롬화시메트로피움으로서 1회 50㎎ 1일 3회 투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) ○ 성인 1. 위장관계, 담도계, 비뇨기계의 경련 및 기능적 운동장애 : 브롬화시메트로피움으로서 1회 5㎎을 근육 또는 정맥주사한다. 2. 검사시의 전투약 : 이 약으로서 1회 10㎎을 정맥주사한다. 3. 분만 통증시 : 통증 초기에 이 약으로서 1회 10㎎을 근육 또는 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102370/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

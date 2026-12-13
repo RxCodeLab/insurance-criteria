@@ -12,17 +12,26 @@
  "edi_code": "672900040",
  "atc_code": "J01DC09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200404837",
- "history_fetched_at": "2026-09-08T08:38:36Z",
  "revisions": [
   {
    "revision_id": "200404837-cd1de02e",
    "content_sha256": "cd1de02edd35a1ba92e1e180845341501c73777329e46bc64aabb31499ce8c34",
    "ee_text": "○ 유효균종 대장균, 폐렴간균, 프로테우스, 박테로이드, 펩토구균, 펩토연쇄구균, 황색포도구균 ○ 적응증 - 패혈증 - 기관지염, 기관지확장증(감염 시), 폐렴, 만성호흡기 질환의 2차 감염, 폐농양, 농흉 - 담관염, 담낭염, 복막염 - 신우신염, 방광염 - 바토린선염, 자궁내감염, 자궁부속기염, 골반사강염, 자궁주위염 - 악골주위 연조직염, 악염 - 수술 시 감염예방",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404837/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:36Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200404837-dd88659b",
+   "content_sha256": "dd88659b38cc22a17d6943f945266bd8af749dfb27114ea4a57a25032d60ce0f",
+   "text": "○ 성인 : 세프메타졸로서 1일 1～2g(역가)을 2회 분할 정맥 또는 점적 정맥주사한다. ○ 소아 : 1일 체중 Kg당 25～100mg(역가)을 2～4회 분할 정맥 또는 점적 정맥주사 한다. ○ 난치성 또는 중증감염증 : 증상에 따라 1일 성인은 4g(역가), 소아는 체중 Kg당 150mg(역가)까지 증량하여 2～4회 분할 주사한다. ○ 수술시 감염예방 : 수술 30～90분전에 2g(역가)을 1회 투여하거나 수술 30～90분 전에 1～2g(역가)을 투여하고 8시간 및 16시간 후에 반복 투여한다. 연령, 증상에 따라 적절히 증감한다. <주사액의 조제(키트주사제)> : 키트주사제는 점적 정맥주사용으로만 사용한다. 연통침을 사이에 끼워서 첨부된 용해액(생리식염주사액)에 녹여 점적 정맥주사한다(사용상의 주의사항 중 “12. 키트주사제의 용해 조작방법” 참고).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404837/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

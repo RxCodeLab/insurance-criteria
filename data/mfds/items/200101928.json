@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02BG",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101928",
- "history_fetched_at": "2026-09-08T08:35:18Z",
  "revisions": [
   {
    "revision_id": "200101928-bd8baaf1",
    "content_sha256": "bd8baaf1f30eef5025502859e0605b1b73a225bb33a66925dad98cbe0b232c93",
    "ee_text": "소양인의 감기가 오래되어 오한, 발열, 두통, 가슴이 답답한 증상",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101928/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:18Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2010-04-09"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200101928-0a1c63f7",
+   "content_sha256": "0a1c63f7e4498e1d6ef4e8c25446a523e51615fcbdd1ebbe76e532294db0d0b5",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101928/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

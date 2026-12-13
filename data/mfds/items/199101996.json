@@ -12,17 +12,15 @@
  "edi_code": "648101561",
  "atc_code": "D06BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101996",
- "history_fetched_at": "2026-12-11T06:10:51Z",
  "revisions": [
   {
    "revision_id": "199101996-bb7a45ff",
    "content_sha256": "bb7a45ff1413bef89f56e54aa53634af3a5b4236192de0b9bf4eecffbcef1fd8",
    "ee_text": "단순포진(물집) 바이러스 감염증(초기 및 재발성 생식기 포진(물집)과 구순(입술)포진(물집) 포함)",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101996/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:17Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2024-02-08"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   },
   {
    "revision_id": "199101996-003d7aa8",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:28:17Z"
   }
  ],
- "history_revision": [
-  "bb7a45ff1413bef89f56e54aa53634af3a5b4236192de0b9bf4eecffbcef1fd8",
-  "14"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199101996-5176d3ee",
+   "content_sha256": "5176d3eefd2d9d952c9a072617c94889c4e3622e5b8ebbecaf0b5a6df0e4d8bf",
+   "text": "1) 이 약은 약 4시간 간격으로 1일 5회 환부(질환 부위)에 바른다. 2) 치료는 5일간 계속하여야 하며, 5일간 사용 후에도 치료되지 않을 경우에는 5일간 더 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101996/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

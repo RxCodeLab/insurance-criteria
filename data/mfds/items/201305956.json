@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D04AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201305956",
- "history_fetched_at": "2026-09-08T08:45:52Z",
  "revisions": [
   {
    "revision_id": "201305956-16601512",
    "content_sha256": "16601512de5b5386a17a3642a49b50bf357a1e1c088c87cc157abd04737c97bd",
    "ee_text": "다음과 관련된 증상의 통증과 가려움의 일시적 완화 : - 가벼운 피부염증 - 경미한 베임 - 가벼운 화상 - 가벼운 햇볕화상 - 옻나무 또는 옻에 의한 발진 - 긁힘 - 벌레물림",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201305956/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:52Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:47Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201305956-b5078a04",
+   "content_sha256": "b5078a04b21ff2ba7eb4091f4de44bbcbf51e1f693aa56be4f604f6ddf5c4cc0",
+   "text": "성인, 2세 이상의 소아 : 1일 3~4회 적당량을 환부에 바른다. 2세 이하의 소아 : 의사와 상의한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201305956/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:47Z",
+   "last_observed_at": "2026-12-13T05:25:47Z"
   }
  ]
 }

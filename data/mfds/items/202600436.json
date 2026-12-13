@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:34Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600436-500e93f9",
+   "content_sha256": "500e93f97a85fc81d29792653d80c9ecaffda5529807d3e20ba94de30c152b84",
+   "text": "신장이식 후 : 아자티오프린으로서 초기에는 1일 체중 kg당 3-5mg, 유지량으로는 체중 kg당 0.5-2mg을 경구투여한다. 크레아티닌 청소율 20mL/min 이하의 경우 1일 체중 kg당 1.5mg을 초과해선 안된다. 자가면역질환 : 만성 활동성 관절염을 제외한 질환 치료에 1일 체중 kg당 2.0-2.5mg을 투여한다. 만성 활동성 관절염 치료에는 1일 체중 kg당 1.0-1.5mg을 투여한다. 내약량 및 유효량은 환자에 따라 다르므로 최적의 치료 효과를 얻기 위해서는 용량에 주의해서 증감할 필요가 있다. 12주 후에도 상태가 개선되지 않는 경우 투여 중지를 고려한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600436/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
  ]
 }

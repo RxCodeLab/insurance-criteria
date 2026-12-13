@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A09AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900921",
- "history_fetched_at": "2026-12-08T23:45:34Z",
  "revisions": [
   {
    "revision_id": "198900921-184fc90a",
    "content_sha256": "184fc90a98e4dafaac56a5ba0bc7c591f03cf96c749cbf342a04621d153b94fb",
    "ee_text": "외분비췌장효소장애(소화불량, 위부팽만감), 췌장암으로 인한 췌담관폐쇄, 만성췌장염, 낭성섬유증, 위장관수술후·췌장절제술후 소화장애",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900921/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:52Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "184fc90a98e4dafaac56a5ba0bc7c591f03cf96c749cbf342a04621d153b94fb",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "198900921-b60ffb93",
+   "content_sha256": "b60ffb93096c10d142b63cb13abe16cfe783d5a5a24fcfbffe4fd451833e50b1",
+   "text": "성인 : 판크레리파제로서 1회 325 ∼ 650 mg 1일 3회 식후에 경구 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900921/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201200648",
- "history_fetched_at": "2026-09-08T08:45:09Z",
  "revisions": [
   {
    "revision_id": "201200648-94c727ff",
    "content_sha256": "94c727ff1bbc14f217c9378fe2f66a2f4b7b163907c90d04891ee75c46fffc9a",
    "ee_text": "-십이지장궤양 -위궤양 -중(中)~중(重)증의 역류성 식도염 -졸링거엘리슨증후군 및 기타 병리학적 위산 과분비 상태",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200648/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:09Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:43Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201200648-5efb5391",
+   "content_sha256": "5efb5391f508b3816021c7a20373ad4bdef3f33565c7f706b20f0ae6070d6783",
+   "text": "판토프라졸 경구투여가 부적절한 경우, 이 약 1바이알(판토프라졸로 40mg)당 생리식염수 10ml를 넣어 녹여 직접 정맥주사하거나 이 액을 생리식염수 또는 5% 포도당액 100ml와 혼합하여 2-15분에 걸쳐 정맥내로 투여한다. 경구투여가 가능해지면 즉시, 판토프라졸 정맥투여를 중단하고 판토프라졸 40mg 경구투여제로 대체한다 (1) 십이지장궤양, 위궤양, 중(中)~중(重)증의 역류성 식도염 1일 이 약 1바이알(판토프라졸로 40mg)을 정맥주사한다. (2) 졸링거엘리슨증후군 및 기타 병리학적 위산 과분비 상태 - 초회용량으로 1일 80mg으로 시작한 다음, 위산분비 측정값에 따라 증량하거나 줄일 수 있다. - 80mg 이상 용량에 대해서는 1일 2회에 나누어 복용한다. - 일시적으로 160mg이상으로 증량하는 것은 가능하나 적당량의 산을 조정할 수 있을 정도로만 적용되어야 한다. - 신속하게 산을 조절해야 할 경우에는 2 X 80mg을 초회용량으로 하였을 때 대부분의 환자에서 산 배출량이 한시간 이내에 목표범위(<10mEq/h)로 감소하였다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201200648/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

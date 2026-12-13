@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12CB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201903442",
- "history_fetched_at": "2026-09-08T08:55:21Z",
  "revisions": [
   {
    "revision_id": "201903442-6d048e81",
    "content_sha256": "6d048e8171f0b74fcdb2fcdd18bd96cb9b821c0919c8e5d05eba218f3336b5f4",
    "ee_text": "아연의 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903442/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:55:21Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-05-28"
+   "last_observed_at": "2026-12-13T05:26:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201903442-24f6eb05",
+   "content_sha256": "24f6eb05b22de41e13e530e0798dfcb5358120ae27d3b9dd9a121f89aa5169e1",
+   "text": "성인 1일 1회 1캡슐, 1일 1회 식사 1시간 전에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201903442/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:38Z",
+   "last_observed_at": "2026-12-13T05:26:38Z"
   }
  ]
 }

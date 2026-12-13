@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:16Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810999-e9210d57",
+   "content_sha256": "e9210d57a55db9673ce0a0343dca77b69e860c0fdcc7641d9398976bc5f93e0f",
+   "text": "다음의 1회 용량을 1일 3~4회 ,식후 30분 및 취침 시에 복용한다. 복용 간격은 4시간으로 한다. 만 15세 이상 15㎖ 만 11세 이상 - 15세 미만 10㎖ 만 7세 이상 - 11세 미만 7.5㎖ 만 3세 이상 - 7세 미만 5㎖ 만 2세 이상 - 3세 미만 3.75㎖ 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810999/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
  ]
 }

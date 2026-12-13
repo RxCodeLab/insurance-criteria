@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "N02CD07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303151",
- "history_fetched_at": "2026-11-07T18:53:02Z",
  "revisions": [
   {
    "revision_id": "202303151-077da341",
    "content_sha256": "077da34184660c6c600efb6d8c8096b5f746673dd3800156a6de4c36896b5e56",
    "ee_text": "1. 성인(18세 이상)에서의 전조증상을 수반하거나 수반하지 않는 편두통의 급성치료 2. 성인(18세 이상)에서의 편두통의 예방",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303151/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-07T18:53:02Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2026-11-05"
+   "last_observed_at": "2026-12-13T05:27:32Z"
   },
   {
    "revision_id": "202303151-f1fac29d",
@@ -43,6 +41,17 @@
    "official_revision_date": "2023-11-15",
    "first_observed_at": "2026-09-08T09:02:31Z",
    "last_observed_at": "2026-09-08T09:02:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303151-e1ba5a64",
+   "content_sha256": "e1ba5a6463826b9479dac02d9d9e8a04e8f1c7131a8e3d18739842f8841e4302",
+   "text": "○ 성인 이 약의 1일 최대투여량은 아토제판트로서 60mg 이다. 편두통의 급성치료: 이 약의 권장 용량은 아토제판트로서 60 mg으로, 필요시 경구로 복용한다. 편두통의 예방: 이 약의 권장 용량은 아토제판트로서 60 mg으로, 1일 1회 경구로 복용한다. 이 약은 식사와 관계없이 복용할 수 있으며, 정제는 통째로 삼켜야 하며, 부수거나 잘라서는 안 된다. 편두통의 예방을 위해 이 약을 투여하다가 복용을 잊은 경우, 가능한 한 빨리 투여한다. 다만, 다음의 용량을 복용할 시간과 가까운 경우에는 누락한 용량을 건너뛰고, 다음 날의 정해진 복용 시점에 처방된 용량을 복용해야 한다. ○ 용량 조절 1) 이 약을 다른 약물과 병용투여하는 경우, 아래와 같이 이 약의 용량을 조절하여야 한다. (사용상의주의사항 ‘5. 상호작용’ 참조) 병용 약물 계열 이 약(아토제판트)의 1일 1회 권장 용량 강력한 CYP3A4 억제제 10mg OATP 억제제 10mg 2) 신장애 환자 중증 신장애(크레아티닌 청소율[CLcr] 15-29 mL/min) 및 말기신질환(ESRD) 환자(CLcr<15 mL/min)에서 이 약의 권장용량은 1일 1회 10mg 이다. 간헐적 투석을 받는 말기신질환(ESRD) 환자는 가급적 투석 후 이 약을 복용해야 한다. 경증 또는 중등증 신장애 환자에서는 용량 조절이 권장되지 않는다. 3) 간장애 환자 중증 간장애(Child-Pugh C등급) 환자에게는 이 약을 투여하지 않는다. 경증(Child-Pugh A등급) 또는 중등증의 간장애(Child-Pugh B등급) 환자에서는 용량 조절이 권장되지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303151/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

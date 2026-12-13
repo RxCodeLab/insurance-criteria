@@ -7,27 +7,31 @@
  "permit_date": "19900822",
  "cancel_date": "20240429",
  "status": "취하",
- "main_item_ingr": "[M040631]탄산수소나트륨|[M084007]타르타르산",
+ "main_item_ingr": "[M084007]타르타르산|[M040631]탄산수소나트륨",
  "main_item_ingr_eng": "Sodium Bicarbonate/Tartaric Acid",
  "edi_code": "",
  "atc_code": "V08B",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199001546",
- "history_fetched_at": "2026-12-10T03:25:29Z",
  "revisions": [
   {
    "revision_id": "199001546-ef229623",
    "content_sha256": "ef229623250db7760913f487e4aeb10d1c38e205dd9f40f2c7bd5acb20e475f5",
    "ee_text": "위ㆍ십이지장 투시 촬영의 조영보조제",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001546/EE",
    "first_observed_at": "2026-08-28T13:23:43Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ef229623250db7760913f487e4aeb10d1c38e205dd9f40f2c7bd5acb20e475f5",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "199001546-7dc8c6a1",
+   "content_sha256": "7dc8c6a1eed3caef90f2a180db59cbaa82b0a23e267bf18d59aa7a56b5daa5a6",
+   "text": "투시 촬영을 시작할 때 조영제 투여 직전 또는 투여 직후 연령, 위내용적의 개인차, 조영의 체위에 따라 보통 성인 1회 1.0∼1.5 g을 소량의 물 또는 조영제와 함께 경구투여한다. 의사의 판단에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199001546/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

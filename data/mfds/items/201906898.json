@@ -12,17 +12,26 @@
  "edi_code": "642004441",
  "atc_code": "R06AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201906898",
- "history_fetched_at": "2026-09-08T08:56:31Z",
  "revisions": [
   {
    "revision_id": "201906898-3a8e28a9",
    "content_sha256": "3a8e28a951d6b54ca26777af8039fc5b1cfa8b8350f502e4cd96fcb5758d6bed",
    "ee_text": "기관지천식, 다년성 알레르기성 비염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906898/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:31Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2019-09-28"
+   "last_observed_at": "2026-12-13T05:26:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201906898-af48f046",
+   "content_sha256": "af48f046c33a91df48204ee63b097b82d4f5d3c92bc1a2009b6f8fe151f9c873",
+   "text": "기관지천식의 경우 : 보통, 소아에게는 페미로라스트칼륨으로서 1회 0.2mg/kg을 1일 2회, 아침식사 후 및 취침전에 사용시 용해해서 경구투여한다 연령, 증상에 따라 적절히 증감한다. 보통 연령별 표준 투여량은 아래의 용량을 1회량으로 하여, 1일2회 아침식사 후 및 취침전에, 사용시 용해해서 경구투여한다. 연령 드라이시럽 1회 투여량 1세이상 5세미만 0.5g (페미로라스트칼륨으로서 2.5mg) 5세이상 11세미만 1.0g (페미로라스트칼륨으로서 5.0mg) 11세이상 2.0g (페미로라스트칼륨으로서 10.0mg) 다년성 알레르기성비염의 경우 : 보통, 소아에게는 페미토라스트칼륨으로서 1회 0.1mg/kg을 1일 2회, 아침식사 후 및 취침전에 사용시 용해해서 경구투여한다. 연령, 증상에 따라 적의증감한다. 보통, 연령별 표준 투여량은 아래의 용량을 1회량으로 하여, 1일 2회 아침식사 후 및 취침견애, 사용시 용해해서 경구투여한다. 연령 드라이시럽 1회투여량 1세이상 5세미만 0.25g (페미로라스트칼륨으로서 1.25mg) 5세이상 11세미만 0.5g (페미로라스트칼륨으로서 2.5mg) 11세이상 1.0g (페미로라스트칼륨으로서 5.0mg)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201906898/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:44Z",
+   "last_observed_at": "2026-12-13T05:26:44Z"
   }
  ]
 }

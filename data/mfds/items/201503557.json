@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201503557",
- "history_fetched_at": "2026-09-08T08:49:09Z",
  "revisions": [
   {
    "revision_id": "201503557-b583ef69",
    "content_sha256": "b583ef697046fcee61047b1ecf6a023a6732202d2485b393939b46156cbb7c53",
    "ee_text": "- 안구자극 악화를 예방 - 안구건조 완화",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503557/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:09Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:02Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201503557-ba634c39",
+   "content_sha256": "ba634c39a46e2b5faf46687f25796d5ea356449c62da2b9456a0369ff81f7477",
+   "text": "필요시 증상이 있는 눈에 1~2방울 점안한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201503557/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:02Z",
+   "last_observed_at": "2026-12-13T05:26:02Z"
   }
  ]
 }

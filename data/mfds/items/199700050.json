@@ -13,6 +13,10 @@
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700050",
  "history_fetched_at": "2026-12-04T21:08:14Z",
+ "history_revision": [
+  "4a73e57b32269ababec3ddc2f4babdaec5f5448b0b97e4d15d50ecdfe475a054",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700050/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199700050-4a73e57b",
@@ -35,8 +39,15 @@
    "last_observed_at": "2026-08-28T13:23:48Z"
   }
  ],
- "history_revision": [
-  "4a73e57b32269ababec3ddc2f4babdaec5f5448b0b97e4d15d50ecdfe475a054",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700050/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199700050-550a2a72",
+   "content_sha256": "550a2a724db823561859b204ec25a1bb9c2fa571be797145ca49745482808a16",
+   "text": "8세 이사의 어린이 및 성인 : 1회 1캅셀, 1일 1-2회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700050/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

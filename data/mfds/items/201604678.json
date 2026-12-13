@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604678",
- "history_fetched_at": "2026-08-28T13:24:51Z",
  "revisions": [
   {
    "revision_id": "201604678-ca614852",
    "content_sha256": "ca6148524e0b6e283bf2431c01f2f192aaf25ed3d25a0659ff4a8f75603738b9",
    "ee_text": "1. 다음경우의 비타민 A, E, B1, B2, B6, C의 보급 -.육체피로, 임신수유기, 병중병후의 체력 저하시, 노년기 2. 눈의 건조감의 완화, 야맹증(밤에 잘 못보는 증상) 3. 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) 4. 각기, 눈의 피로 5. 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(허염), 습진, 피부염",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604678/EE",
    "first_observed_at": "2026-08-28T13:24:51Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:12Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604678-8fbdde81",
+   "content_sha256": "8fbdde8160d8ae55e02247c029ac79dd3bd0a219ab9ae465161217620cb46fe0",
+   "text": "만 8세 이상 및 성인 1회 1정, 1일 1회 식후 복용.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604678/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

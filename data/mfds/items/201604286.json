@@ -12,17 +12,26 @@
  "edi_code": "653603121",
  "atc_code": "S01EE04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201604286",
- "history_fetched_at": "2026-09-08T08:50:59Z",
  "revisions": [
   {
    "revision_id": "201604286-0d09899b",
    "content_sha256": "0d09899b6ba31c7584989274531e75b01d28fe96f933ed05d2b57fb2dc6145d4",
    "ee_text": "다음 질환에서의 안압감소 : 개방각 녹내장, 고안압증",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604286/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:59Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201604286-fc74226a",
+   "content_sha256": "fc74226af4f445c3d4ad0ec0c3ee9d0c5b336e8ab9f96e6cac2f3f287ac697c4",
+   "text": "성인(고령자포함) 1회 1방울, 1일 1회 해당 눈에 투여한다. 저녁에 투여하는 경우 최적의 효과를 얻을 수 있다. 전신흡수를 감소시켜 전신적인 부작용을 줄이기 위해, 점안 후 비루관을 막거나 눈을 살짝 감도록 한다. 이 약과 함께 다른 점안제를 병용투여할 경우에는 최소 5분 이상의 간격을 두고 투여한다. 1회 용량을 빠뜨렸더라도 계획된대로 다음 회 투약을 하여 치료를 지속하여야 한다. 용량은 매일 1방울을 초과하여서는 안된다. 다른 녹내장 점안제에서 이 약으로 바꿀 경우 투여를 중단한 다음날 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201604286/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:12Z",
+   "last_observed_at": "2026-12-13T05:26:12Z"
   }
  ]
 }

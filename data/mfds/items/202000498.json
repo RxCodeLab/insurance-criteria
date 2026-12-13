@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BE03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202000498",
- "history_fetched_at": "2026-08-27T12:35:03Z",
  "revisions": [
   {
    "revision_id": "202000498-6fd9b14e",
    "content_sha256": "6fd9b14ee727a0985caca7c0488c1a773a97b94635a6b43506389075ef777a3c",
    "ee_text": "발기부전의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000498/EE",
    "first_observed_at": "2026-08-27T12:35:03Z",
-   "last_observed_at": "2026-11-28T21:15:27Z",
-   "official_revision_date": "2020-01-30",
+   "last_observed_at": "2026-12-13T05:26:50Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202000498-b2c17f24",
+   "content_sha256": "b2c17f240d6ef0aabde255de9729728e867f8e0ba1dd284ffc39387c52ddceae",
+   "text": "성행위 약 1시간전에 권장용량 25-50밀리그람을 1일 1회 투여하며, 경우에 따라서는 성행위 4시간전에서 30분전에 투여하여도 됩니다. 유효성과 내약성에 따라 용량을 증감할 수 있습니다. 다음의 환자는 실데나필의 혈장농도를 상승시킬 수 있으므로 초회용량을 25mg으로 조절하여야 합니다. - 65세 이상 (AUC 40% 증가) - 간부전 (간경화 : 80%) - 중증의 신부전 (크레아티닌 청소율이 30 mL/min 이하 : 100%) - CYP450 3A4 저해제 [케토코나졸, 이트라코나졸, 에리스로마이신등(182%), 사퀴나버 (210%)]와 병용하는 경우 혈중농도가 높아지면 효과 및 이상반응 발현율을 증가시킬 수 있습니다. - 리토나버를 병용투여하는 환자의 경우 48시간동안 최대단일투여용량으로 25 mg을 초과하지 않도록 합니다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202000498/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:50Z",
+   "last_observed_at": "2026-12-13T05:26:50Z"
   }
  ]
 }

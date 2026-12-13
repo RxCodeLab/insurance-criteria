@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200401295",
- "history_fetched_at": "2026-08-28T13:24:04Z",
  "revisions": [
   {
    "revision_id": "200401295-223721d1",
    "content_sha256": "223721d10dfea7c199d45c9c7c99ad9a3874edc7ece290f9e5f50ef85f3747f2",
    "ee_text": "○ 다음경우의 비타민 B1, B2, B6, C, E의 보급 - 육체피로 - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 아연의 보급 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. ·햇빛·피부병 등에 의한 색소침착(기미,주근깨)의 완화 ·잇몸출혈·비출혈(코피) 예방",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401295/EE",
    "first_observed_at": "2026-08-28T13:24:04Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2021-10-06",
+   "last_observed_at": "2026-12-13T05:25:19Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:04Z",
    "last_observed_at": "2026-08-28T13:24:04Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200401295-0b01574f",
+   "content_sha256": "0b01574fb959c707cae56412dabd7d45c7ae5f7405d87da85bff3b01fc1c4b9f",
+   "text": "성인 1일 1회, 1회 1정 복용합니다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200401295/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:19Z",
+   "last_observed_at": "2026-12-13T05:25:19Z"
   }
  ]
 }

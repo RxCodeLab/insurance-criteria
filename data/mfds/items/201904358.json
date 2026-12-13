@@ -7,22 +7,31 @@
  "permit_date": "20190625",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M092209]비페닐디메틸디카르복실레이트|[M223167]우르소데옥시콜산",
+ "main_item_ingr": "[M223167]우르소데옥시콜산|[M092209]비페닐디메틸디카르복실레이트",
  "main_item_ingr_eng": "Biphenyl Dimethyl Dicarboxylate/Ursodeoxycholic Acid",
  "edi_code": "689000930",
  "atc_code": "A05AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904358",
- "history_fetched_at": "2026-08-27T12:31:58Z",
  "revisions": [
   {
    "revision_id": "201904358-41705fd8",
    "content_sha256": "41705fd85d31449f82e44c11e418c841fd7fbeb454ea4dfc8274bf7e6586b8b6",
    "ee_text": "지속적으로 SGPT가 상승되어 있는 만성지속성 간염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904358/EE",
    "first_observed_at": "2026-08-27T12:31:58Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-06-25",
+   "last_observed_at": "2026-12-13T05:26:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904358-f510a18c",
+   "content_sha256": "f510a18c81e99e22800fb7b12cb24e868ea3f906b52be40fae5a21786abbf854",
+   "text": "보통 성인 1회 1캅셀, 1일 3회 식후 경구 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904358/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

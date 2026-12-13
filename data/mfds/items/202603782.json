@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603782",
+ "item_name": "티디에스쿨카타플라스마",
+ "entp_name": "(주)티디에스팜",
+ "permit_date": "20261211",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M203279]살리실산메틸|[M279284]L-멘톨|[M203279]살리실산메틸|[M279284]L-멘톨|[M203279]살리실산메틸|[M279284]L-멘톨",
+ "main_item_ingr_eng": "L-Menthol/Methyl Salicylate",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603782",
+ "revisions": [
+  {
+   "revision_id": "202603782-6ab34683",
+   "content_sha256": "6ab346839f19f605d0fad2c5d40024082c7536151a1b0540437007fff61e9a0e",
+   "ee_text": "- 다음 증상의 진통·소염 : 삠, 타박상, 근육통, 관절통, 골(뼈)절통, 요(허리)통, 어깨결림, 신경통, 류마티스통증 - 피부가려움, 벌레물린데 - 동창",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603782/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603782-26f16c32",
+   "content_sha256": "26f16c32c111d62bd61108577ec0d4cfdf0b48171b8cff6590b8bee35e6edf0e",
+   "text": "1일 1~수회 환부(질환 부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603782/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:49Z",
+   "last_observed_at": "2026-12-13T05:27:49Z"
+  }
+ ]
+}

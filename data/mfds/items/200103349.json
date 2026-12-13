@@ -12,17 +12,26 @@
  "edi_code": "692900170",
  "atc_code": "V09AB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200103349",
- "history_fetched_at": "2026-09-08T08:35:36Z",
  "revisions": [
   {
    "revision_id": "200103349-3a3964b2",
    "content_sha256": "3a3964b2b5cc023a83ce79789a0377fb3d4573037f2743c30ac9f79209f53d70",
    "ee_text": "1. 심장 신티그래피에 의한 심장질환의 진단 2. 갈색세포종의 진단 3. 신경아세포종의 진단",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103349/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:36Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200103349-2e63212e",
+   "content_sha256": "2e63212e75a9b5af467218b80350d2c9ec5776d4d342ca2b54bd984c111b577d",
+   "text": "1. 심장 신티그래피 111 MBq(3 mCi)을 정맥주사하고 약 15분 후 감마카메라를 이용하여 심장 신티그램을 얻는다. 필요에 따라 3-6시간 후 운동 부하 시 투여에 대한 심장 신티그램을 얻는다. 연령, 체중에 따라 적절히 증감한다. 2. 갈색세포종의 진단 111-240 MBq(3-6.5 mCi)을 정맥주사하고 4-24시간 후 1-2회 감시카메라로 신티그램을 얻거나 스캐너로 단층촬영한다. 최대 370 MBq(10 mCi)을 초과하지 않는다. 3. 신경아세포종 일반적으로 소아는 10.8 mCi를 최대용량으로 하여 5.4-10.8 mCi/1.7 m2(체표면적)을 정맥주사하고 6시간 및 24시간 후에 감마카메라로 종양 신티그램을 얻는다. 필요시 48시간 후 종양 신티그램을 얻는다. 또한 일반적으로 성인에 대한 투여량은 5.4-10.8 mCi로 연령, 체중에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103349/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600428",
- "history_fetched_at": "2026-09-06T21:48:01Z",
  "revisions": [
   {
    "revision_id": "202600428-d1eb4e5c",
    "content_sha256": "d1eb4e5c50a2b3799ba598ba9c759f2ee1b1b187dc18ae66436836be3e43ec09",
    "ee_text": "전신마취 유도제",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600428/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:48:01Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-02-13"
+   "last_observed_at": "2026-12-13T05:27:44Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202600428-9ee16e71",
+   "content_sha256": "9ee16e71a41fac5c5f511a09a6fab2841f8085cf42f5d88407968a25c8dfbafd",
+   "text": "○ 성인 : 에토미데이트로서 1회 체중 kg당 0.15～0.3 mg을 정맥투여 한다. ○ 2세 이상 어린이부터 15세 이하의 청소년 및 고령자 : 에토미데이트로서 1회 체중 kg당 0.15～0.2 mg을 정맥투여 한다. 연령, 증상에 따라 적절히 증감한다. 반드시 정맥 투여하고 일반적으로 서서히(1회 투여 시간은 30초) 투여하고 필요에 따라 분할 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600428/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:44Z",
+   "last_observed_at": "2026-12-13T05:27:44Z"
   }
  ]
 }

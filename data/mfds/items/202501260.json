@@ -12,17 +12,26 @@
  "edi_code": "656005780",
  "atc_code": "C08CA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501260",
- "history_fetched_at": "2026-09-06T21:47:56Z",
  "revisions": [
   {
    "revision_id": "202501260-26d73531",
    "content_sha256": "26d735317264b92719f1af61207daf2e96198d76684ee559a341be742b47a206",
    "ee_text": "고혈압, 관동맥심질환 (만성안정성협심증, 이형협심증, 심근경색후 증후군)",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501260/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:56Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-05-22"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501260-bc277859",
+   "content_sha256": "bc277859a83a5d68aec34afbc7b5516fbd8289ee05c52e6b1a4f3724b391cf10",
+   "text": "1. 일반적 용량 환자의 병의 심각도와 치료반응에 따라 환자에 맞게 치료해야 한다. 다음은 성인과 14세 이상의 청소년에 대한 추천용량이다. 일반적으로 1일 1회 40밀리그램을 복용하며, 증량이 필요시 80밀리그램을 1일 1회 또는 1일 2회로 나누어 복용할수 있다. 80밀리그램 초과의 용량은 추천되지 않는다. 2. 관상동맥성 심장질환 추천용량은 1일 1회 40밀리그램을 복용하며, 증량이 필요시 80밀리그램을 1일 1회 또는 1일 2회로 나누어 복용할수 있다. 80밀리그램 초과의 증량은 의사 지시하에 예외적으로 적용할수 있다. 식후에 복용하며, 씹지말고, 충분한 물과 함께 삼켜야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501260/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

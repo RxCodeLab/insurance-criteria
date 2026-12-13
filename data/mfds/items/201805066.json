@@ -7,22 +7,31 @@
  "permit_date": "20181213",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M243248]아세트산마그네슘사수화물|[M248270]글리세로인산나트륨수화물|[M202247]L-아스파르트산|[M204437]L-시스테인|[M204427]L-글루탐산|[M088656]글리신|[M215288]L-히스티딘|[M222530]L-이소류신|[M222531]L-류신|[M044300]포도당일수화물|[M102759]정제올리브유|[M251255]정제콩기름|[M083749]염화칼슘이수화물|[M218168]아세트산 칼륨|[M209360]L-발린|[M209366]L-알라닌|[M202242]L-리신일수화물|[M218567]L-메티오닌|[M245058]L-오르니틴염산염|[M204442]L-페닐알라닌|[M214861]L-프롤린|[M204435]L-세린|[M102908]타우린|[M103060]L-트레오닌|[M218015]L-트립토판|[M214313]L-티로신|[M103077]L-아르기닌",
+ "main_item_ingr": "[M204427]L-글루탐산|[M204437]L-시스테인|[M202247]L-아스파르트산|[M248270]글리세로인산나트륨수화물|[M243248]아세트산마그네슘사수화물|[M088656]글리신|[M215288]L-히스티딘|[M222530]L-이소류신|[M222531]L-류신|[M044300]포도당일수화물|[M102759]정제올리브유|[M251255]정제콩기름|[M083749]염화칼슘이수화물|[M218168]아세트산 칼륨|[M209360]L-발린|[M209366]L-알라닌|[M202242]L-리신일수화물|[M218567]L-메티오닌|[M245058]L-오르니틴염산염|[M204442]L-페닐알라닌|[M214861]L-프롤린|[M204435]L-세린|[M102908]타우린|[M103060]L-트레오닌|[M218015]L-트립토판|[M214313]L-티로신|[M103077]L-아르기닌",
  "main_item_ingr_eng": "Calcium Chloride Hydrate/Glucose Monohydrate/Glycine/L-Alanine/L-Arginine/L-Aspartic Acid/L-Cysteine/L-Glutamic Acid/L-Histidine/L-Isoleucine/L-Leucine/L-Lysine Monohydrate/L-Methionine/L-Ornithine Hydrochloride/L-Phenylalanine/L-Proline/L-Serine/L-Threonine/L-Tryptophan/L-Tyrosine/L-Valine/Magnesium Acetate Tetrahydrate/Potassium Acetate/Purified Olive Oil/Refined Soyabean Oil/Sodium Glycerophosphate Hydrate/Taurine",
  "edi_code": "",
  "atc_code": "B05BA10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201805066",
- "history_fetched_at": "2026-08-28T13:25:02Z",
  "revisions": [
   {
    "revision_id": "201805066-fbe2cb3a",
    "content_sha256": "fbe2cb3a8874d97e7c40e97eaf18a12b8eefc334d6d18cabf6483b357eb0a409",
    "ee_text": "경구 또는 경장 영양요법이 불가능 또는 불충분하거나 또는 제한되어 경정맥 영양공급을 실시해야 하는 미숙아에게 수분, 전해질, 아미노산 및 칼로리 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805066/EE",
    "first_observed_at": "2026-08-28T13:25:02Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-12-13",
+   "last_observed_at": "2026-12-13T05:26:29Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201805066-4a4cea89",
+   "content_sha256": "4a4cea890975099d7e4c7295ee6142d9f06f7d486a4c4e623146f54e776029bd",
+   "text": "용량 환자의 상태, 열량소비, 환자의 체중, 나이, 대사 능력 및 경구/위장관으로 공급되는 추가적인 열량 또는 단백질의 공급에 따라 결정한다. 최대 권장량을 초과해서는 안된다. 다중 소실 백의 구성이 고정되어 있기 때문에 환자의 모든 영양 요구를 동시에 만족시키지 못할 수 있다. 환자가 고정된 구성과 다른 영양분을 필요로 하는 임상 상황이 있을 수 있다. 구성 성분에 따라 시간당 최대 권장 주입속도와 1일 용량을 결정한다. 구성성분 중 한 성분이라도 최대용량으로 투여될 경우 이 약의 1일 최고 투여 용량에 도달한 것이다. 시간당 최대 권장 주입속도와 1일 용량은 아래와 같다. 소실 3개 혼화 (300 mL) 최대 주입속도(mL/kg/시간) 6.4 아래에 해당한다. : 아미노산 (g/kg/시간) 0.20 포도당 (g/kg/시간) 0.85 지질 (g/kg/시간) 0.16 최대 주입량 (mL/kg/일) 127.9 아래에 해당한다. : 아미노산 (g/kg/일) 4.0 포도당 (g/kg/일) 17.1 지질 (g/kg/일) 3.2 삼투압농도 (대략 mOsm/L) 1150 환자의 임상 상태가 임상의에 의해 평가된 환자의 특수한 요구를 충족시키기 위해 개별화 된 제제의 투여를 요구할 수 있기 때문에 이 약은 일부 미숙아에게 적합하지 않을 수 있다. 용법 희석하지 않은 이 약은 삼투압이 높기 때문에 중심정맥으로만 투여할 수 있다. 하지만 이 약을 주사용수로 충분히 희석하면 삼투압이 낮아져 말초 정맥 주입이 가능하다. 주입속도는 투여시작 1시간 동안 점차적으로 증가시킨다. 이 약의 중단 시, 투여 중단 전 1 시간 동안 점차적으로 주입속도를 감소시킨다. 주입속도는 투여할 용량, 1일 섭취량, 주입시간을 고려하여 조절하여야 한다. 미숙아의 경우, 24시간에 걸친 연속적인 경정맥 투여가 보통 권장된다. 하지만 동일한 백을 24시간 이상 주입해서는 안된다. 순환주입(cyclic infusions)은 환자의 대사 내성에 따라 관리하여야 한다. 경정맥 영양요법 치료는 환자의 임상적 상태가 필요로 하는 한 지속할 수 있다. 이 약은 전해질을 함유하고 있으며, 의사의 판단과 환자의 임상적 필요에 따라 전해질 제제를 추가로 보충할 수 있으며, 비타민과 미량원소를 첨가할 수 있다.(사용상의 주의사항 중 10. 적용상의 주의사항 항 참조)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201805066/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:29Z",
+   "last_observed_at": "2026-12-13T05:26:29Z"
   }
  ]
 }

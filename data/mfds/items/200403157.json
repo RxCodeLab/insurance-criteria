@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07FA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403157",
- "history_fetched_at": "2026-09-08T08:38:16Z",
  "revisions": [
   {
    "revision_id": "200403157-49f6c3a3",
    "content_sha256": "49f6c3a3ed65ccc05dda6cf5a8131280a07cbcd947c2169a249e86cede663aa4",
    "ee_text": "1. 주효능 효과 장내균총 이상(항생물질, 화학요법제 투여 등)에 의한 여러 증상의 개선 : 정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403157/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:16Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403157-1d90867d",
+   "content_sha256": "1d90867d28ed8df92e38a8f8b505a3002fe2e9b767cf4c8e0c7e9afbe1722153",
+   "text": "ㅇ 안티비오캅셀 (한국오가논) 안티비오과립 (한국오가논) 에이엔피캅셀 (한국유나이트제약) 아시도과립 (광동제약) ㆍ성인 : 락토바실루스 아시도필루스균으로서 1회 75mg(생균수로서 1.0x107개) 1일 3회 경구투여한다.(먹는다. 복용한다.) ㆍ연령(나이), 증상에 따라 적절히 증감한다. ㅇ 락토필루스캅셀 (구주제약) ㆍ성인 : 락토바실루스 아시도필루스균으로서 1회 20mg(생균수로서 1.0x107개) 1일 3회 경구투여한다.(먹는다. 복용한다.) ㆍ연령(나이), 증상에 따라 적절히 증감한다. ㅇ 락토셀캅셀 (대창무역상사) ㆍ성인 : 락토바실루스 아시도필루스균으로서 1회 1mg(생균수로서 1.4x107개) 1일 3회 경구투여한다.(먹는다. 복용한다.) ㆍ연령(나이), 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403157/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

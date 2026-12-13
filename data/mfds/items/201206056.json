@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201206056",
- "history_fetched_at": "2026-08-28T13:24:28Z",
  "revisions": [
   {
    "revision_id": "201206056-e36fe358",
    "content_sha256": "e36fe358d5888112f43928bc8c8fbd82a13a9e93df90700010a91fedcf54f31b",
    "ee_text": "1. 다음경우의 비타민 B1, B2, B6, C, D, E의 보급 육체피로, 임신ㆍ수유기, 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시, 발육기, 노년기 2. 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등), 구각염(입꼬리 염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 ㆍ각기 ㆍ눈의피로 ㆍ뼈, 이의 발육불량, 구루병의 예방 3. 아연의 보급",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206056/EE",
    "first_observed_at": "2026-08-28T13:24:28Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:44Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201206056-30fb9ae3",
+   "content_sha256": "30fb9ae3567bbb55a900ebc8b11a41c4af5c2df2af7296a8ffb1daf25ab52214",
+   "text": "만 12세 이상 및 성인 : 1일 1회, 1회 1~2정을 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201206056/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:44Z",
+   "last_observed_at": "2026-12-13T05:25:44Z"
   }
  ]
 }

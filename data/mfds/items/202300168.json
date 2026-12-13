@@ -7,21 +7,19 @@
  "permit_date": "20230109",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040634]침강탄산칼슘|[M085578]란소프라졸",
+ "main_item_ingr": "[M085578]란소프라졸|[M040634]침강탄산칼슘",
  "main_item_ingr_eng": "Lansoprazole/Precipitated Calcium Carbonate",
  "edi_code": "649508280",
  "atc_code": "A02BC53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202300168",
- "history_fetched_at": "2026-08-28T13:25:32Z",
  "revisions": [
   {
    "revision_id": "202300168-12ab58e8",
    "content_sha256": "12ab58e8bc7aac7bd5f01ebb158d78d9894d9024de7328d7c80a85ccf7019413",
    "ee_text": "1. 활동성 십이지장궤양의 단기치료 2. 활동성 양성 위궤양의 단기치료 3. 십이지장궤양의 치료 후 유지요법 4. 위식도 역류질환 관련 증상의 단기치료 5. 미란성 역류식도염의 단기치료 6. 미란성 역류식도염의 치료후 유지요법",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300168/EE",
    "first_observed_at": "2026-08-28T13:25:32Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2025-07-01",
+   "last_observed_at": "2026-12-13T05:27:26Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2023-01-09",
    "first_observed_at": "2026-08-28T13:25:32Z",
    "last_observed_at": "2026-08-28T13:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202300168-7f1f5c38",
+   "content_sha256": "7f1f5c38d6fa5afe17ea5994bb96ecf324a64adade6f74a29a0af522ce4fb709",
+   "text": "이 약은 식사하기 적어도 1시간 전 공복에 복용한다. 이 약을 복용할 때는 적어도 반 컵 이상의 물과 함께 그대로 삼킨다. 물 이외의 다른 음료수와 복용하지 않는다. 이 약은 씹거나 부수어서는 안 된다. 이 약 15/600mg, 30/600mg은 란소프라졸을 각각 15, 30mg 함유하고 있으나, 이 약 15/600mg 2정과 30/600mg 1정의 탄산칼슘의 양은 동일하지 않으므로 주의한다. O 성인 1. 활동성 십이지장 궤양의 단기치료 : 15/600 mg을 1일 1회 4주 동안 경구투여 2. 활동성 양성 위궤양의 단기치료 : 30/600 mg을 1일 1회 8주 동안 경구투여 3. 십이지장궤양의 치료 후 유지요법 : 15/600 mg을 1일 1회 경구투여 비교임상시험기간은 12개월을 넘지 않았다. 4. 위식도 역류 질환 관련 증상의 단기치료 : 15/600 mg을 1일 1회 8주 동안 경구투여 5. 미란성 역류식도염의 단기치료 : 30/600 mg을 1일 1회 8주 동안 경구투여 6. 미란성 역류식도염의 치료 후 유지요법 : 15/600 mg을 1일 1회 경구투여 O 고령자 : 고령자에서 이 약의 클리어런스가 감소되므로 용량조정이 필요하다. 1일 용량 30mg을 초과하지 않는다. O 간장애 환자 : 간장애 환자는 이 약의 대사, 배설이 지연될 수 있으므로 용량 조정 등 신중히 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300168/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:26Z",
+   "last_observed_at": "2026-12-13T05:27:26Z"
   }
  ]
 }

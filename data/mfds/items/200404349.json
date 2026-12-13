@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200404349",
- "history_fetched_at": "2026-08-28T13:24:06Z",
  "revisions": [
   {
    "revision_id": "200404349-df164fee",
    "content_sha256": "df164feef90692bc86da0bcb3c9d7a442f5db9f02e20105d3bd6db7340a063e0",
    "ee_text": "급·만성 경풍(驚風, 갑자기 의식을 잃고 경련하는 병증), 가래, 경련, 간기(癎氣), 토유(吐乳)",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404349/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:21Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200404349-436363e3",
+   "content_sha256": "436363e33dfb67334085de74e4fa47856d8537a0645828032aa777214dc428aa",
+   "text": "보통 1회 3～5세 3～5환, 2세 이하 1～2환을 1일 2～3회 온수 또는 모유에 개어서 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200404349/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

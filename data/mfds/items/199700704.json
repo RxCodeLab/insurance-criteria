@@ -12,17 +12,26 @@
  "edi_code": "641602122",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700704",
- "history_fetched_at": "2026-09-08T08:30:48Z",
  "revisions": [
   {
    "revision_id": "199700704-9841c4d1",
    "content_sha256": "9841c4d10198164ab7027788683861eb2a548b2d4dbe11255d5eb0e083907ee7",
    "ee_text": "혈당관리가 양호하지 아니한 환자(공복혈당이 140 mg/dl 이상이거나 HbA1c 8% 초과)의 당뇨병성 족부궤양",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700704/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:48Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199700704-64a3e414",
+   "content_sha256": "64a3e414f420be74e0e7186a7c0f391ce8cc72f232080d80656751a3469c98ad",
+   "text": "이약을 첨부용제에 가하여 잘 섞은 후, 1일 2회 환부에 적량 도포",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700704/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

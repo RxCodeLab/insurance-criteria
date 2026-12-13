@@ -12,17 +12,26 @@
  "edi_code": "642800580",
  "atc_code": "N07AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199902012",
- "history_fetched_at": "2026-09-08T08:32:47Z",
  "revisions": [
   {
    "revision_id": "199902012-6f67bc5c",
    "content_sha256": "6f67bc5c61e0d71aa408f6ba86e61a24a8253693e8b87c510055dd19e88ee6a3",
    "ee_text": "(경구 : 정제) 중증 근무력증 (주사제) 1. 비탈분극성 근이완제의 역전제 또는 길항제 2. 중증 근무력증",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902012/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:47Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199902012-8da69a28",
+   "content_sha256": "8da69a281e050ac93dced9b1f8a096dc957b61e055a319f13c3e681a00216261",
+   "text": "(경구 : 정제) 성인 : 피리도스티그민브롬화물으로서 1일 60~180㎎을 3회 분할하여 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902012/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

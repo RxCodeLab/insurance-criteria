@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202003419",
- "history_fetched_at": "2026-09-08T08:58:45Z",
  "revisions": [
   {
    "revision_id": "202003419-5256e929",
    "content_sha256": "5256e929ff4791247e9cc4215a2c86a3e29e32fef79146d8d992374a65292b9a",
    "ee_text": "1. 다음 경우의 비타민 D의 보급 - 임신ㆍ수유기, 발육기, 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ 뼈, 이의 발육불량 ㆍ 구루병의 예방 2. 칼슘 결핍 및 기타 칼슘 보급",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003419/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:58:45Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "official_revision_date": "2020-05-12"
+   "last_observed_at": "2026-12-13T05:26:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202003419-257d580f",
+   "content_sha256": "257d580fde050b08d5efa96161657b446f6fcee4044243bf0059bac03162cc79",
+   "text": "성인 및 12세 이상의 어린이 : 1일 1회 1정을 복용(사용)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202003419/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:56Z",
+   "last_observed_at": "2026-12-13T05:26:56Z"
   }
  ]
 }

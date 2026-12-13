@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200905482",
- "history_fetched_at": "2026-08-28T13:24:21Z",
  "revisions": [
   {
    "revision_id": "200905482-324cd8c9",
    "content_sha256": "324cd8c9b5765e92c9e7c9b240c4a38fe84d97edda49a7c9fac814cbec164d05",
    "ee_text": "다음 증상의 진통·소염 ; 삠, 타박상, 근육통, 관절통, 요(허리)통, 어깨결림, 동창(언 상처)",
-   "ee_doc_id": "23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905482/EE",
    "first_observed_at": "2026-08-28T13:24:21Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2020-06-19",
+   "last_observed_at": "2026-12-13T05:25:37Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:21Z",
    "last_observed_at": "2026-08-28T13:24:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200905482-6d786b4e",
+   "content_sha256": "6d786b4e6369516167db93445a01cc3c6bc5ab8979b2e126ccad32ab39609c61",
+   "text": "보통 성인의 경우 1일 1~2회 약면의 비닐을 떼어버리고 나서 환부에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200905482/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

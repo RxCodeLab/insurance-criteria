@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D04A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201801010",
- "history_fetched_at": "2026-08-27T12:30:06Z",
  "revisions": [
   {
    "revision_id": "201801010-fc4115ee",
    "content_sha256": "fc4115ee63b049c98e14973114caec0779ade3cb5fd627a9f62bd7c895e0c0ae",
    "ee_text": "건조성 피부(성인∙노인의 건피증, 소아의 건조성 피부)에 수반하는 가려움",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801010/EE",
    "first_observed_at": "2026-08-27T12:30:06Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-02-28",
+   "last_observed_at": "2026-12-13T05:26:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201801010-6c94e0e7",
+   "content_sha256": "6c94e0e76196fe40de3b1f2679a5788553e1997e28e28208cdc74f08d601c145",
+   "text": "1일 1회~수회, 적당량을 환부에 도포하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201801010/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:23Z",
+   "last_observed_at": "2026-12-13T05:26:23Z"
   }
  ]
 }

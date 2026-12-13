@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C01DA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500452",
- "history_fetched_at": "2026-09-08T08:29:27Z",
  "revisions": [
   {
    "revision_id": "199500452-f4a6f88a",
    "content_sha256": "f4a6f88a8874f043422b5c99d3ae561e1dd258dff1aa83256e1670743f8cc1e7",
    "ee_text": "1. 급성심부전(급성심근경색에 의한 좌심부전 포함) 2. 중증 또는 불안정형협심증",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500452/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:27Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500452-ed02075a",
+   "content_sha256": "ed02075a3ae3fd400b1c0018c5eafa39dfb04ad8ae146cb338ca349f2c3362d8",
+   "text": "1. 성인 : 질산이소소르비드로서 2 ~ 7㎎/시간의 속도로 환자에 따라 용량을 조절하여 점적 정맥주사한다. 10㎎/시간까지 증량할 수 있다. 2. 주사용 증류수, 포도당주사액 등 적절한 수액으로 희석하여 사용하거나 희석하지 않고 그대로사용한다. 3. 희석사용액의 농도는 100㎍/㎖(이 약 50㎖를 적절한 수액으로 희석하여 500㎖로 조제)이며 수액투여량을 줄여야 할 경우 200㎍/㎖ 농도로 희석 사용할 수 있다(도표참조). <사용량도표> 희 석 액 농 도 사 용 량 희 석 액 농 도 100㎍/㎖ 200㎍/㎖ microdrops/분 ㎖/시간 drops/분 ㎎/시간 microdrops/분 ㎖/시간 drops/분 10 3~4 1 5 1~2 20 7 2 10 3 30 10 3 15 5 40 13 4 20 7 50 17 5 25 8 60 20 6 30 10 70 23 7 35 12 80 27 8 40 13 90 30 9 45 15 100 33 10 50 17 1㎖ = 60 pediatric microdrops = 20 standard drops 계산 예) 이 약 용량 6㎎/시간을 처방받은 환자에게 100㎍/㎖ 희석액을 사용하는 경우 분당 60pediatric microdrops(시간당 60㎖에 상응) 또는 20표준 점적속도에 맞춘다. 만약 수액투여 제한으로 200㎍/㎖ 희석액을 사용하는 경우에는 분당 30pediatric microdrops (시간당 30㎖상응) 또는 10표준 점적속도에 맞춘다. 4. 이 약은 PVC 또는 폴리우레탄 수액셋트에 흡착되므로 점적 주사하는 경우에는 폴리에틸렌, 폴리프로필렌, 폴리테트라플루오르에틸렌 수액셋트를 사용하며 PVC 또는 폴리우레탄 수액셋트를 사용하는 경우에는 적절히 증량한다. 5. 희석 조제할 경우 무균조건에서 포장을 여는 즉시 희석수액에 넣어야 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500452/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

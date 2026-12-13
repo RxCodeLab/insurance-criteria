@@ -13,6 +13,10 @@
  "atc_code": "B05ZA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900310",
  "history_fetched_at": "2026-12-04T22:06:23Z",
+ "history_revision": [
+  "415d71e276c7b67d18de2da0873d3fe3fdd502721d9bba3d32b4047cba97d7f0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900310/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199900310-415d71e2",
@@ -33,8 +37,15 @@
    "last_observed_at": "2026-08-28T13:23:50Z"
   }
  ],
- "history_revision": [
-  "415d71e276c7b67d18de2da0873d3fe3fdd502721d9bba3d32b4047cba97d7f0",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900310/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199900310-af7a6acb",
+   "content_sha256": "af7a6acbb2f7412c77129c807854e58655718befaaac06baa491af4d62839b8d",
+   "text": "1. (A액 1 : B액 1.26 : 정제수 32.74)의 희석조제 비율로 탄산수소형 투석액의 공급장치를 이용하여 혈액투석을 하는 경우의 관류액으로 사용한다. 2. 용량은 투석시간에 따라 다르나 관류액으로서 150～300L를 사용한다. Na+ K+ Ca2+ Mg2+ Cl- Ac- HCO3- 135 2.5 3.5 1.5 106.5 8 30 * 희석후 액의 전해질 농도 (단위: mEq/L)",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900310/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
  ]
 }

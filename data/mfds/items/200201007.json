@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201007",
- "history_fetched_at": "2026-09-08T08:36:08Z",
  "revisions": [
   {
    "revision_id": "200201007-cb59e13d",
    "content_sha256": "cb59e13dc45185fdcefea201eb4be5f4ec7189f6ceaf5f0282868b273d66e58c",
    "ee_text": "1. 주효능 효과 소화불량, 구역, 구토, 변비 등의 증상치료",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201007/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:08Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201007-76db3f04",
+   "content_sha256": "76db3f04c08df0b95c2308f04726b409ef2283af991c153a0773c75b6fcb8cfd",
+   "text": "성인 : 알리벤돌로서 1일 300-400mg을 3-4회 분할하여 식전 및 취침시 경구투 여 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201007/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

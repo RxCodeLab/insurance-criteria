@@ -7,22 +7,31 @@
  "permit_date": "20070911",
  "cancel_date": "20261001",
  "status": "유효기간만료",
- "main_item_ingr": "[M082696]동클로로필|[M040397]에르고칼시페롤|[M243499]레티놀팔미테이트유|[M082813]사유",
+ "main_item_ingr": "[M082813]사유|[M243499]레티놀팔미테이트유|[M040397]에르고칼시페롤|[M082696]동클로로필",
  "main_item_ingr_eng": "Chlorophyllin Copper/Ergocalciferol/Retinol Palmitate Oil/Snake Oil",
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710369",
- "history_fetched_at": "2026-08-28T13:24:14Z",
  "revisions": [
   {
    "revision_id": "200710369-fef5ba3a",
    "content_sha256": "fef5ba3a684420197ebaeb9c8d10adc171a106c37794fbcf7a5697a183bed55f",
    "ee_text": "1. 다음 증상의 완화 : 눈의 건조감 2. 치골의 발육불량 3. 야맹증 4. 구루병 예방 5. 다음 경우의 비타민A,D의 보급 : 임신 수유기, 병중ㆍ병후 체력저하 때, 발육기, 노년기",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710369/EE",
    "first_observed_at": "2026-08-28T13:24:14Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710369-0e7d9b44",
+   "content_sha256": "0e7d9b4445cdf323f4f0b1546d7aed5aa809f9b8e6f67cdb109fa13281267a4d",
+   "text": "15세 이상의 성인 : 1일 1회, 1회 2캡슐 7세 이상~15세 미만 : 1일 1회 1캡슐씩 복용한다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710369/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

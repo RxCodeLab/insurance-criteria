@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R03DA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200704931",
- "history_fetched_at": "2026-09-08T08:41:26Z",
  "revisions": [
   {
    "revision_id": "200704931-614f17fd",
    "content_sha256": "614f17fd157fbd462aba10fc16e246abeb702f67a92b1464d4d5bfb564475751",
    "ee_text": "다음 질환의 기도폐쇄 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 천식기관지염",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704931/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:26Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:30Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200704931-beac93a9",
+   "content_sha256": "beac93a94fc7e348e1fc2ae43dac9253f57d2ff76754b3ac8945c028185eac9d",
+   "text": "테오필린으로서 보통 소아 1회 체중 kg 당 4～8 mg을 1일 2회 아침 및 취침 전에 경구 투여한다. 또한 연령, 증상, 합병증 등을 고려해서 결정하고, 임상증상 등 확인하여 적절히 증감한다. 이 약은 보통 투여 시 물에 현탁하여 투여하는데 과립 자체를 투여할 수도 있다. 연령별 1회 투여량의 기준은 다음과 같다. 6개월～1세 미만 체중 kg 당 3 mg 1～15세 미만 체중 kg 당 4～5 mg",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200704931/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:30Z",
+   "last_observed_at": "2026-12-13T05:25:30Z"
   }
  ]
 }

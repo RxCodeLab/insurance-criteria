@@ -7,22 +7,31 @@
  "permit_date": "19990403",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040523]작약|[M040198]박하|[M051363]생지황|[M040205]방풍|[M040792]황련|[M040550]천궁|[M040185]목단피|[M051936]형개|[M219019]이상 건조엑스로서|[M040564]치자|[M040006]감초|[M040070]당귀",
+ "main_item_ingr": "[M040792]황련|[M040205]방풍|[M051363]생지황|[M040198]박하|[M040523]작약|[M040550]천궁|[M040185]목단피|[M051936]형개|[M219019]이상 건조엑스로서|[M040564]치자|[M040006]감초|[M040070]당귀",
  "main_item_ingr_eng": "Angelica Gigas Root/As Dried Extract/Cnidium Rhizome/Coptis Rhizome/Gardenia Fruit/Licorice/Mentha Herb/Moutan Root Bark/Peony Root/Rehmanniae Radix Recens/Saposhnikovia Root/Schizonepeta Spike",
  "edi_code": "",
  "atc_code": "A01A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199903463",
- "history_fetched_at": "2026-08-28T13:23:51Z",
  "revisions": [
   {
    "revision_id": "199903463-dabaa4b0",
    "content_sha256": "dabaa4b063b51843cff01bda72ebcbe07c4a311c4a645c781a6d4dbf80bad0dc",
    "ee_text": "위열(胃熱)에 의한 치통",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903463/EE",
    "first_observed_at": "2026-08-28T13:23:51Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2009-04-30",
+   "last_observed_at": "2026-12-13T05:25:13Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199903463-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903463/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

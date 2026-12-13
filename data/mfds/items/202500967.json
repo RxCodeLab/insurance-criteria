@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500967",
- "history_fetched_at": "2026-09-08T09:03:51Z",
  "revisions": [
   {
    "revision_id": "202500967-dfac690f",
    "content_sha256": "dfac690f065e9991eff82528a7929dee3317f038f5e22c0bb746a89c0e191778",
    "ee_text": "생후 6개월 이상의 소아 및 성인에서 이 백신에 함유된 2개의 인플루엔자 A형 바이러스 및 1개의 인플루엔자 B형 바이러스에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500967/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:51Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-04-22"
+   "last_observed_at": "2026-12-13T05:27:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500967-39ac7e77",
+   "content_sha256": "39ac7e7769837818b67742cf576f5482d9a235844450778fb0601e5dd34ad846",
+   "text": "1. 투여 일정 및 용량 이 백신은 0.5mL로 1회 주사한다. 이전에 인플루엔자 백신을 접종하지 않은 생후 6개월 이상 9세 미만의 소아의 경우에는 4주 이상의 간격을 두고 0.5mL씩 2회 접종한다. 2. 투여 방법 이 백신은 근육주사하고, (근육량에 따라) 삼각근 또는 대퇴부 전외측에 투여하는 것이 권장된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500967/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:39Z",
+   "last_observed_at": "2026-12-13T05:27:39Z"
   }
  ]
 }

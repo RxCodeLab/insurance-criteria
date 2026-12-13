@@ -7,7 +7,7 @@
  "permit_date": "20150216",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223273]티페피딘히벤즈산염|[M223211]클로르페니라민말레산염|[M223183]카페인무수물|[M040353]아세트아미노펜|[M261590]맥문동탕연조엑스(2.7→1)",
+ "main_item_ingr": "[M261590]맥문동탕연조엑스(2.7→1)|[M040353]아세트아미노펜|[M223183]카페인무수물|[M223211]클로르페니라민말레산염|[M223273]티페피딘히벤즈산염",
  "main_item_ingr_eng": "Acetaminophen/Anhydrous Caffeine/Chlorpheniramine Maleate/Maegmundongtang Soft Extract (2.7→1)/Tipepidine Hibenzate",
  "edi_code": "",
  "atc_code": "R05X",
@@ -20,8 +20,19 @@
    "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500849/EE",
    "first_observed_at": "2026-08-27T13:00:25Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
+   "last_observed_at": "2026-12-13T05:25:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500849-e59a6de8",
+   "content_sha256": "e59a6de8102f00740c6126ac5f18bad679e350bf10d09674b9f10b1e6a8208fd",
+   "text": "보통 성인 1일 3회, 1회 1포(90mL)을 식후 30분에 복용한다. 식후 및 필요한 경우는 취침시에 복용할 수 있으며, 원칙적으로 복용간격은 4시간으로 한다. 만 15세 이상 : 1일 3회, 1회 1포(90mL) 만 11세 이상 – 만 15세 미만 : 1일 3회, 1회 2/3포(약 60mL) 만 7세 이상 – 만 11세 미만 : 1일 3회, 1회 1/2포(약 45mL) 만 3세 이상 – 만 7세 미만 : 1일 3회, 1회 1/3포(약 30mL) 만 2세 이상 – 만 3세 미만 : 1일 3회, 1회 1/4포(약 22.5mL) 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500849/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

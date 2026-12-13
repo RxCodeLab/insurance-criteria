@@ -7,22 +7,31 @@
  "permit_date": "20080131",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M086116]농축콜레칼시페롤|[M050064]구연산칼슘",
+ "main_item_ingr": "[M050064]구연산칼슘|[M086116]농축콜레칼시페롤",
  "main_item_ingr_eng": "Calcium Citrate/Cholecalciferol Concentrate",
  "edi_code": "671702090",
  "atc_code": "A12AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200801383",
- "history_fetched_at": "2026-08-28T13:24:16Z",
  "revisions": [
   {
    "revision_id": "200801383-7785ba96",
    "content_sha256": "7785ba96b8ddaf3641a6ce5723ecd242419bd89e920ee607f8fd3a18ddf734eb",
    "ee_text": "○ 다음경우의 비타민 D의 보급 - 임신ㆍ수유기 - 발육기 - 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ뼈, 이의 발육불량 ㆍ구루병의 예방 ○ 칼슘결핍 및 기타 칼슘의 보급",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801383/EE",
    "first_observed_at": "2026-08-28T13:24:16Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200801383-104df90b",
+   "content_sha256": "104df90b4963232d68a79077dcf3a16e95a1158aa234ea5c35a128719659bf23",
+   "text": "만 8세이상 어린이 및 성인 : 1일 1회, 1회 2정을 식후 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200801383/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

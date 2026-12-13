@@ -12,17 +12,15 @@
  "edi_code": "622803241",
  "atc_code": "J01XX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803344",
- "history_fetched_at": "2026-09-08T08:53:31Z",
  "revisions": [
   {
    "revision_id": "201803344-13ed7890",
    "content_sha256": "13ed7890de4d53388b4ed6ab2a3be55ce9a2459625d879a9b164bfe602719b8d",
    "ee_text": "- 성인 여성의 급성 단순 방광염 - 임부의 중증 무증후성 세균뇨 - 성인 남성의 경직장 전립선생검술 전ㆍ후 감염 예방",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803344/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:31Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2022-03-08"
+   "last_observed_at": "2026-12-13T05:26:26Z"
   },
   {
    "revision_id": "201803344-d9ef45c1",
@@ -33,6 +31,17 @@
    "official_revision_date": "2018-08-16",
    "first_observed_at": "2026-09-08T08:53:31Z",
    "last_observed_at": "2026-09-08T08:53:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803344-6583929f",
+   "content_sha256": "6583929fe2f9dce463319544f21a375e0e4b41645bce8afcabc6e5027ad9d3bb",
+   "text": "- 성인 : 포스포마이신으로서 3g(역가)을 1회 복용한다. - 예방 : 수술 3시간 전 및 24시간 후 이 약으로서 3g(역가)을 복용한다. 이 약 3g(역가)을 물 반 컵 또는 비알콜성 음료에 용해 후 공복 시(식사 전 2~3시간)복용하며, 가능하면 취침 전 방광이 빈 상태에서 복용한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803344/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

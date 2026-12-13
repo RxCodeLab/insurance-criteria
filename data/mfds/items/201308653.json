@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05F",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201308653",
- "history_fetched_at": "2026-09-08T08:46:13Z",
  "revisions": [
   {
    "revision_id": "201308653-c9419ff9",
    "content_sha256": "c9419ff96d34db818e44b004b75a9d2bbce157f6008ddad6b25db6f041c018b4",
    "ee_text": "인후염, 기관지염, 기관지천식",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308653/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:13Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:49Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201308653-4ce68b09",
+   "content_sha256": "4ce68b09c45280709a6dd961f806522185f21c09f1807749b561c5cd7d946247",
+   "text": "만 15세 이상 성인 1일 2회, 1회 용량(2.5g)씩 식전에 복용. 만 15세 미만은 복용하지 말 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201308653/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:49Z",
+   "last_observed_at": "2026-12-13T05:25:49Z"
   }
  ]
 }

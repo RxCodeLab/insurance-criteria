@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R05CB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200402300",
- "history_fetched_at": "2026-09-08T08:37:59Z",
  "revisions": [
   {
    "revision_id": "200402300-f025683f",
    "content_sha256": "f025683f9a9604638a912ed251774fee55860c83d1e4da89554fd07b44c8f10b",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 다음 질환에서의 객담배출곤란 : 급·만성기관지염, 부비강염",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402300/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:37:59Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200402300-d7bfb8f9",
+   "content_sha256": "d7bfb8f9ad9d69103ccb360396dafab87e787227fbaf5a0aa36025be877ffba9",
+   "text": "성인 : 만성질환인 경우 미르톨로서 1회 120-240mg 1일 3회 식전에 경구투여하고 급성 인 경우 1회 240mg 1일 3-5회 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402300/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

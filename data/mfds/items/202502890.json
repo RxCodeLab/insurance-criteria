@@ -7,7 +7,7 @@
  "permit_date": "20251107",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222875]암로디핀베실산염|[M090403]발사르탄|[M040615]클로르탈리돈",
+ "main_item_ingr": "[M040615]클로르탈리돈|[M090403]발사르탄|[M222875]암로디핀베실산염",
  "main_item_ingr_eng": "Amlodipine Besylate/Chlorthalidone/Valsartan",
  "edi_code": "648105300",
  "atc_code": "C09DX",
@@ -20,8 +20,19 @@
    "ee_text": "암로디핀과 발사르탄의 복합요법으로 혈압이 적절하게 조절되지 않는 본태성 고혈압",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502890/EE",
    "first_observed_at": "2026-08-27T12:27:14Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
+   "last_observed_at": "2026-12-13T05:27:42Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202502890-2fc0a0e1",
+   "content_sha256": "2fc0a0e15a7abf3aca74d52ba78c142c835db9b449c8a63aca4ed022163c1e04",
+   "text": "이 약은 1일 1회 1정을 식사와 관계없이 물과 함께 복용한다. 가능하면 매일 같은 시간(예:아침)에 복용하는 것이 권장된다. 이 약을 투여하기 전에 개개의 성분(암로디핀과 발사르탄의 단독요법 또는 복합요법)으로 용량을 조절할 것이 권장된다. 암로디핀/발사르탄의 복합요법으로 혈압이 조절되지 않는 환자에게 이 약 5/80/12.5밀리그램을 투여하며, 환자의 혈압 반응을 고려하여 2주 이상의 간격을 두고 용량을 조절한다. 이 약의 최대투여용량은 10/160/25밀리그램이다. 암로디핀/발사르탄 복합제와 클로르탈리돈 단일제를 병용하고 있는 환자의 경우, 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202502890/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:42Z",
+   "last_observed_at": "2026-12-13T05:27:42Z"
   }
  ]
 }

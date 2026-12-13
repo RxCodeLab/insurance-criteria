@@ -7,22 +7,31 @@
  "permit_date": "19990805",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M253729]클리디늄브롬화물|[M088403]클로르디아제폭시드",
+ "main_item_ingr": "[M088403]클로르디아제폭시드|[M253729]클리디늄브롬화물",
  "main_item_ingr_eng": "Chlordiazepoxide/Clidinium Bromide",
  "edi_code": "642800500",
  "atc_code": "A03CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199907281",
- "history_fetched_at": "2026-09-08T08:33:24Z",
  "revisions": [
   {
    "revision_id": "199907281-9a10cd00",
    "content_sha256": "9a10cd0040f9c3116115c37125a59c25b3897ecbf6a2bbb3275647bdfc2aa1d8",
    "ee_text": "정신신체장애(위ㆍ십이지장궤양, 과민성대장증후군 등)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907281/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:24Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199907281-1b55d995",
+   "content_sha256": "1b55d995a777f693457978d2206c5bf78047442eda8eb8a6a004be599d6cba7c",
+   "text": "성인 : 증세의 경중에 따라 1일 3-4정을 투여한다. 고령자 및 쇠약 환자에는 초기에 1일 1-2정으로 시작하여 최적유효량까지 점차 증량한다. 이 약은 식전과 취침 시 약간의 음료와 함께 투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907281/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

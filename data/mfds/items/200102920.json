@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200102920",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200102920-36489408",
    "content_sha256": "36489408d5f3ce200d4d4efcec4fd5aebb5f3bc9a85e620ab3158d78b219861a",
    "ee_text": "◯ 다음 경우의 비타민 A, D, B1, B2, C 의 보급 : - 육체피로 - 임신•수유기 - 병중•병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 발육기 - 노년기 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. • 눈의 건조감의 완화 • 야맹증(밤에 잘 못보는 증상) • 뼈, 이의 발육불량 • 구루병의 예방",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102920/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2018-07-16",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-08-28T13:23:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102920-abd5a980",
+   "content_sha256": "abd5a9808b57884dcfef85d7978a56336bddbe7e4342beee52f1d182a3ca0b46",
+   "text": "성인 1회 1캡슐, 1일 1회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102920/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

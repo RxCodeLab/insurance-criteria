@@ -7,22 +7,31 @@
  "permit_date": "20160607",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M268097]카르보시스테인|[M223062]브롬헥신염산염",
+ "main_item_ingr": "[M223062]브롬헥신염산염|[M268097]카르보시스테인",
  "main_item_ingr_eng": "Bromhexine Hydrochloride/Carbocisteine",
  "edi_code": "",
  "atc_code": "R05CB10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201603223",
- "history_fetched_at": "2026-08-28T13:24:49Z",
  "revisions": [
   {
    "revision_id": "201603223-2ef8d572",
    "content_sha256": "2ef8d57214f4f9d32f168c095aa7513189ba67fbb8a205b6f92d84c2dfcecc78",
    "ee_text": "가래, 기침을 유발하는 가래",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201603223/EE",
    "first_observed_at": "2026-08-28T13:24:49Z",
-   "last_observed_at": "2026-11-28T21:15:22Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:10Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201603223-57bd175b",
+   "content_sha256": "57bd175b502b898446ad7627eca5eb7067fb232da4c6020b495ea27b1dce113e",
+   "text": "성인 및 15세 이상의 소아 : 1일 3회, 1회 2캡슐을 식후에 경구투여한다. 8세∼14세 소아 : 1일 3회, 1회 1캡슐을 식후에 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201603223/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:10Z",
+   "last_observed_at": "2026-12-13T05:26:10Z"
   }
  ]
 }

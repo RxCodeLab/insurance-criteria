@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202100243",
- "history_fetched_at": "2026-08-28T13:25:23Z",
  "revisions": [
   {
    "revision_id": "202100243-ae9e9d38",
    "content_sha256": "ae9e9d384d3de878c457ec776000526d3c231481dbe91cde5b9b89c72295feb2",
    "ee_text": "다음과 관련된 근육 및 관절의 경미한 통증 및 통증의 일시적인 완화 : 단순한 요통, 관절염, 염좌, 타박상, 삠",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100243/EE",
    "first_observed_at": "2026-08-28T13:25:23Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2021-01-08",
+   "last_observed_at": "2026-12-13T05:27:04Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202100243-c683e606",
+   "content_sha256": "c683e606d2a4a14cc618b299e4b3c74b1d1ed90954e967ae8547db26ef48076f",
+   "text": "약면의 고체피복물을 떼어낸 후 환부(질환부위)에 붙인다. 1) 12세 이상 소아 및 성인: 하루에 3~4회 이하로 사용한다 2) 12세 미만 소아: 의사와 상담후 사용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100243/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:04Z",
+   "last_observed_at": "2026-12-13T05:27:04Z"
   }
  ]
 }

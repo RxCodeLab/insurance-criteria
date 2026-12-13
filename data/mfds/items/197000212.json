@@ -12,17 +12,15 @@
  "edi_code": "657802870",
  "atc_code": "N03AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197000212",
- "history_fetched_at": "2026-12-06T13:54:32Z",
  "revisions": [
   {
    "revision_id": "197000212-521bc47a",
    "content_sha256": "521bc47a8ec8796122e5e89676e5f7b482dd1a57c0a8ac627d32e4d24c6e5b93",
    "ee_text": "(경구 : 정제) 불면, 진정, 뇌전증 (주사제) 진정(긴급을 요하는 경우), 뇌전증, 뇌전증중첩상태",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000212/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:17Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2022-11-30"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   },
   {
    "revision_id": "197000212-7929630d",
@@ -35,9 +33,15 @@
    "last_observed_at": "2026-09-08T08:26:17Z"
   }
  ],
- "history_revision": [
-  "521bc47a8ec8796122e5e89676e5f7b482dd1a57c0a8ac627d32e4d24c6e5b93",
-  "21"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "197000212-a820fc6b",
+   "content_sha256": "a820fc6b246110c81fdd4649f12814ff2dc06b1f1172faccb07985e0665d0fe1",
+   "text": "(경구 : 정제) ○ 성인 1) 불면 : 페노바르비탈로서 1일 30-200㎎을 취침전에 경구투여한다. 2) 진정·뇌전증 : 이 약으로서 30-200㎎을 1-4회 분할투여한다. ○ 소아 - 뇌전증 : 이 약으로서 체중 ㎏당 3-6㎎을 투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) ○ 성인 1) 진정·뇌전증 : 페노바르비탈나트륨으로서 1일 50-200㎎을 1-2회 피하 또는 근육주사한다. 2) 뇌전증중첩상태 : 이 약으로서 200-600㎎을 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197000212/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

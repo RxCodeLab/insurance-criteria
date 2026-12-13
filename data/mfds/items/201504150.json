@@ -12,17 +12,26 @@
  "edi_code": "650003051",
  "atc_code": "R03BB07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201504150",
- "history_fetched_at": "2026-09-08T08:49:13Z",
  "revisions": [
   {
    "revision_id": "201504150-e7d4941a",
    "content_sha256": "e7d4941ab1ac964fbda2d8f2f8f4e997978650fc56c41251f4accffe792eeac1",
    "ee_text": "기관지확장제로서 성인의 만성폐쇄성폐질환의 증상 완화를 위한 유지요법제",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504150/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:13Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201504150-54ffabe0",
+   "content_sha256": "54ffabe09024fe69885187f11701269954a3b1545cf71beeab5731492476634f",
+   "text": "이 약은 1일 1회, 매일 같은 시간에 경구로 흡입한다. 1일 1회를 초과하여 투여해서는 안 된다. 1. 성인 유메클리디늄 62.5㎍을 1일 1회, 흡입한다. 2. 고령자(65세 초과) 고령 환자에게 투여시 용량 조절은 필요하지 않다. 3. 신 장애 환자 신장애 환자에게 투여시 용량 조절은 필요하지 않다. 4. 간 장애 환자 경증 또는 중등증 간장애 환자에게 투여시 용량 조절이 필요하지 않다. 중증의 간장애 환자에 대한 안전성 유효성은 확립되지 않았다. 5. 소아 소아(18세 미만)의 만성폐쇄성폐질환 환자에 대한 이 약의 적절한 사용경험은 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201504150/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:31Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202204213-86968f7e",
+   "content_sha256": "86968f7efb2a2e5b00f92d79ec1fedd4e50970160e46c8f688b882ef4f8b9f73",
+   "text": "성인 : 통증으로 인해 잠을 자기 어려운 경우 1일 1회 1~2캡슐을 취침 전 복용한다. - 이 약을 포함하여 24시간 동안 이부프로펜 1,200mg, 디펜히드라민 75mg을 초과하지 않도록 한다. - 복용 간격은 이부프로펜 및/또는 디펜히드라민 성분 복용 후 4시간 이상으로 한다. - 증상의 원인이 확인되지 않은 경우, 5일을 초과하여 연속으로 복용하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204213/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:24Z",
+   "last_observed_at": "2026-12-13T05:27:24Z"
+  }
  ]
 }

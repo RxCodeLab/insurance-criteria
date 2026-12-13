@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V07AT",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405890",
- "history_fetched_at": "2026-09-08T08:48:08Z",
  "revisions": [
   {
    "revision_id": "201405890-3c4d5f50",
    "content_sha256": "3c4d5f50645d0fbe67c4ff7b7928882494596123957478f4dd80e78bc04b24e0",
    "ee_text": "치아미백",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405890/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:08Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405890-26420213",
+   "content_sha256": "26420213f6d08be1d682838bf3fb4005185dff0c66a805d6d289d79ae0258cdc",
+   "text": "1. 이 약의 적용 전 환자는 30초간 양치질한다. 2. 상악골과 하악골의 잇몸 및 치아 약 1 mm 부분까지 잇몸보호제를 적용한다. 3. 견인기로 입을 벌려 고정시키고 안면용 냅킨으로 얼굴을 가리고 빰 안쪽에 솜뭉치를 적용한다. 4. 광조사 위치를 알려주는 섬유를 입에 문다. 5. 입술보호제를 바른다. 6. 치아에 2 mm 두께로 이 약을 도포한다. 점막에 이 약이 흡수되지 않도록 구강에 이 약을 최대 45분 동안 외과적으로만 사용한다. 7. 광조사 전 환자와 의사는 보호안경을 착용한다. 8. 이 약이 도포된 치아에 광조사기(400 ～ 505 nm)로 20분간 조사한다. 9. 타액은 흡입장치를 이용해 제거한다. 10. 환자의 반응을 잘 살핀 후 치아시림 증상 등이 나타나지 않는 경우 이 약을 다시 도포하고 광조사한다. 임상시험은 3회 광조사하여 실시되었다. 11. 광조사가 끝난 후 이약을 완전히 제거한다. 12. 잇몸보호제를 제거한 후 환자의 입안을 헹군다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405890/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

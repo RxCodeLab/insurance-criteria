@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108708",
- "history_fetched_at": "2026-09-08T08:35:47Z",
  "revisions": [
   {
    "revision_id": "200108708-e717819d",
    "content_sha256": "e717819d3f3a8aa79ab5f339c64c9798012b6f4f900d23d584ed23e0029f702c",
    "ee_text": "A형 간염의 예방",
-   "ee_doc_id": "22",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108708/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:47Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200108708-a4286589",
+   "content_sha256": "a4286589a94ba186e3d6fe0bad4794c1189ea2011317f57445d84fe60db5cde1",
+   "text": "기본 면역 : 성인(만 18세 이상)은 1회 1 mL(1440 EL.U)를, 소아(만 1세~18세 미만)는 1회 0.5 mL(720 EL.U)를 삼각근(둔부는 제외)에 근육주사한다. 추가 면역 : 기본 면역일로부터 6-12개월 후에 기본면역과 동일한 방법으로 접종한다. 본 백신을 접종한 지 2~4주 이내에 항체가 생성되며, 최소한 1년 정도의 예방효과를 얻기 위해서는 기본면역 접종을 실시하고, 장기간(최대한 10년)의 예방효과를 얻기 위해서는 추가면역 접종을 실시한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108708/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

@@ -12,17 +12,34 @@
  "edi_code": "673300061",
  "atc_code": "D03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106170",
- "history_fetched_at": "2026-09-08T09:00:30Z",
  "revisions": [
   {
    "revision_id": "202106170-323d5e19",
    "content_sha256": "323d5e19da7d779849a2bdf68569ebcdbb624c88c5b00d782a619dfdabba4f70",
    "ee_text": "심부 2도 화상의 재상피화 촉진",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106170/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:30Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-08-25"
+   "last_observed_at": "2026-12-13T05:27:13Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202106170-9842dd75",
+   "content_sha256": "9842dd7571fcd547ddf81c7b4563c4fd02e5a996294aaa87492a316ad6c47f21",
+   "text": "이 약은 화상 면적 100 cm2 당 1개 시린지(2×107 개 세포/1.5 mL)를 1회 적용한다. 1. 투여 부위의 가피 및 괴사조직을 제거하여 깨끗한 진피층이 노출되도록 한다. 2. 상온에서 해동한 후 상처면에 점적하고 바로 설압자 등의 멸균도구를 사용하거나 수술(멸균)장갑을 낀 손가락으로 상처에 고르게 도포한다. 3. 비접착성 드레싱재로 일차 드레싱하고, 거즈 등으로 이차 드레싱을 한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:13Z",
+   "last_observed_at": "2026-12-13T05:27:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106170/UD",
+   "official_revision_date": "20210825"
+  }
+ ],
+ "usage_history_fetched_at": "2026-12-13T05:38:52Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9842dd7571fcd547ddf81c7b4563c4fd02e5a996294aaa87492a316ad6c47f21",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106170/UD"
  ]
 }

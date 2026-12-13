@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199701771",
- "history_fetched_at": "2026-09-08T08:31:08Z",
  "revisions": [
   {
    "revision_id": "199701771-b00dc0bc",
    "content_sha256": "b00dc0bc9d0a5dbb1849a7faf7f07b8a76cab620d3a2d3d0ca6f86fe4be796d7",
    "ee_text": "자양강장, 허약체질, 육체피로, 벙중.병후, 발열성 소모성 질환, 임신, 수유기 등의 영양보급",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701771/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:08Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199701771-c43ccd68",
+   "content_sha256": "c43ccd687cb77b4bb0ef7acfbb3a9b36d6a19389625dff84ea63c708fdddcf8a",
+   "text": "1회 1정 (1000밀리그램),1일 3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701771/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:12Z",
+   "last_observed_at": "2026-12-13T05:25:12Z"
   }
  ]
 }

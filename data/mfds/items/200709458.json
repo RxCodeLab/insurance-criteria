@@ -7,22 +7,31 @@
  "permit_date": "20070810",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M083423]로즈마리엽|[M083422]레비스티근|[M217070]도그로스(시노스바티실)|[M084362]센토리초",
+ "main_item_ingr": "[M084362]센토리초|[M217070]도그로스(시노스바티실)|[M083422]레비스티근|[M083423]로즈마리엽",
  "main_item_ingr_eng": "Centaury/Dog Rose/Levistici Radix/Rosemary Leaf",
  "edi_code": "",
  "atc_code": "G04BX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200709458",
- "history_fetched_at": "2026-09-08T08:41:48Z",
  "revisions": [
   {
    "revision_id": "200709458-4c2f1874",
    "content_sha256": "4c2f1874715379570aacc00b4d44fc11479dd9ee017db2ff4ec94fc862bf10cb",
    "ee_text": "만성신장염, 만성방광염, 신증, 요로결석제거수술후 보조요법, 요로결석증의 방지",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200709458/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:48Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:31Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200709458-af3989eb",
+   "content_sha256": "af3989ebcadb979736f2bb24c29d719d12d86ad5598a41aea08034ccc9f228e8",
+   "text": "성인 1회 2정씩 1일 3회, 소아 1회 1정씩 1일 3회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200709458/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

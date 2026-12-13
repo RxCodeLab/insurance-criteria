@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200501064",
- "history_fetched_at": "2026-08-28T13:24:07Z",
  "revisions": [
   {
    "revision_id": "200501064-d5dd631b",
    "content_sha256": "d5dd631b50fce16e3ca658faefbcdc571df7149b2f8bf9dfebc7bd22e46b123a",
    "ee_text": "1. 주효능 효과 1) 말초동맥순환장애(간헐성파행증)의 치료 2) 어지러움, 혈관성 및 퇴행성이명 3) 이명, 두통, 기억력감퇴, 집중력장애, 우울감, 어지러움등의 치매성증상을 수반하는 기질 성 뇌기능장애의 치료",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501064/EE",
    "first_observed_at": "2026-08-28T13:24:07Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200501064-e3d55bf3",
+   "content_sha256": "e3d55bf3c23bc6ae83bb2d5361571e3c5a35cf35880f4aea026b7be09b741179",
+   "text": "-성인 1) 말초동맥순환장애, 어지러움, 이명 : 은행엽엑스로서 1회 40밀리그람 1일 3회 또는 1회 80밀리그람 1일 2회 경구투여한다. 2) 기질성 뇌기능장애 : 은행엽엑스로서 1회 40-80밀리그람 1일 3회 또는 1회 120밀리그 람 1일 2회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200501064/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:23Z",
+   "last_observed_at": "2026-12-13T05:25:23Z"
   }
  ]
 }

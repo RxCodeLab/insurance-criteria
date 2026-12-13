@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202202900",
- "history_fetched_at": "2026-08-28T13:25:30Z",
  "revisions": [
   {
    "revision_id": "202202900-a9c886c0",
    "content_sha256": "a9c886c01c9091f754ee8ba69ee378fc3a01469ed96a8b2728eb5a76353f116f",
    "ee_text": "․변비 ․변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부팽만, 장내이상발효, 치질",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202900/EE",
    "first_observed_at": "2026-08-28T13:25:30Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2022-07-14",
+   "last_observed_at": "2026-12-13T05:27:23Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202202900-11acee72",
+   "content_sha256": "11acee72735de37c781578d416d57452a2c766c5f92881641079734084944216",
+   "text": "만 15세 이상 및 성인 1회 1~2 캡슐씩 1일 1회 취침시 (공복시)에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202900/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:23Z",
+   "last_observed_at": "2026-12-13T05:27:23Z"
   }
  ]
 }

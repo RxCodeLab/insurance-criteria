@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A06AD65",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202004867",
- "history_fetched_at": "2026-09-08T08:59:13Z",
  "revisions": [
   {
    "revision_id": "202004867-c086e845",
    "content_sha256": "c086e8454631c64a05c203a0c4e38c0cf6d92541ad285985f1f1e2edc3819a16",
    "ee_text": "만성변비",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004867/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:59:13Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2020-07-03"
+   "last_observed_at": "2026-12-13T05:26:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202004867-90a235ca",
+   "content_sha256": "90a235ca1fcae41446301805507ea974a0fb7b76240304755b97502145c58b9e",
+   "text": "보통 1포를 125mL 물에 녹여서 복용한다. 12세 이상의 소아 및 성인: 보통 1일 1～3포 분할 복용하며, 개인 반응에 따라 용량을 조절할 수 있다. 변비 치료를 목적으로 여러 번 반복 복용할 수 있으나, 2주 이상 복용하지 않도록 한다. 다른 하제(설사약)와 마찬가지로 만성변비 치료를 목적으로 지속적인 사용은 권장되지 않는다. 지속적인 투여는 중증(심한 증상)의 만성 또는 지속성 변비환자, 다발성(여러 부위에서 동시에 나타나는) 경화증 및 파킨슨씨질환에서 이차적으로 발생하는 변비환자, 특정 마약성진통제 또는 항무스카린제 복용으로 변비가 유발된 환자와 같이 전문적인 치료를 받고 있는 경우에 한하여 필요할 수 있으며, 이 경우 1일 1∼2포로 유지하여 투여할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202004867/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:59Z",
+   "last_observed_at": "2026-12-13T05:26:59Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201905776",
- "history_fetched_at": "2026-09-08T08:56:06Z",
  "revisions": [
   {
    "revision_id": "201905776-49d5e1af",
    "content_sha256": "49d5e1af05795285da79d74b2de10e6dd8d06561266542c73d7a46595f345a3c",
    "ee_text": "태음인의 구역, 구토",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905776/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:56:06Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-08-14"
+   "last_observed_at": "2026-12-13T05:26:42Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201905776-d59ab3c6",
+   "content_sha256": "d59ab3c67f33c09c6d2d6d81280b65853af0aa56e2282c033c23e684ad583607",
+   "text": "보통 성인 1회량(4정)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201905776/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:42Z",
+   "last_observed_at": "2026-12-13T05:26:42Z"
   }
  ]
 }

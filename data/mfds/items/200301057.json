@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301057",
- "history_fetched_at": "2026-09-08T08:36:55Z",
  "revisions": [
   {
    "revision_id": "200301057-27694b1c",
    "content_sha256": "27694b1caaa42d9e6d91c14d76266fdf446ac0fb96e75a4671a39772d8750b3a",
    "ee_text": "다음 질환에 관련된 증상의 개선 : 위ㆍ십이지장궤양, 위염",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301057/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:55Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:18Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301057-39bdf0ef",
+   "content_sha256": "39bdf0ef4c36ba2a90d09cee28b359435b074f907a1c3540ce4d10bb9d052b1d",
+   "text": "성인 1회 2정, 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301057/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

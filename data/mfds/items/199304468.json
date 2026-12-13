@@ -12,7 +12,6 @@
  "edi_code": "644903432,644912771",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304468",
- "history_fetched_at": "2026-08-28T13:23:45Z",
  "revisions": [
   {
    "revision_id": "199304468-cfa9a3d2",
@@ -20,9 +19,27 @@
    "ee_text": "다음 상태에 있는 유ㆍ소아의 아미노산 보급 : 저단백혈증, 저영양상태, 수술 전후",
    "ee_doc_id": "14",
    "first_observed_at": "2026-08-28T13:23:45Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304468/EE",
+   "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304468-fa332d73",
+   "content_sha256": "fa332d73fec53fe235bbb7f6d37b672e09364308a659f4e7fd9a7d4200ddcda8",
+   "text": "○체중 10kg 이하의 유아 : 총 아미노산으로서 체중 kg 당 1일 2.0～2.5 g을 최대용량으로 정맥 내 점적주사한다. ○체중 10 kg 초과의 유·소아 : 총 아미노산으로서 1일 20～25 g에 10 kg이상에 매 kg당 1일 1.0～1.25 g을 증량하여 정맥 내 점적주사한다. 환자의 상태에 따라 용량 및 주입속도를 적절히 조절한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304468/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:33:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cfa9a3d22f08ab07a5b824429e72433bdad3b0e01cb13c8e0ca817f95e75971f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304468/EE"
  ]
 }

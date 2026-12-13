@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "V09IX04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200804449",
- "history_fetched_at": "2026-09-08T08:42:26Z",
  "revisions": [
   {
    "revision_id": "200804449-6c9acaec",
    "content_sha256": "6c9acaec9a1a3c8a816d7fcdf685a3c3371ff758494f7729845af88aa846de67",
    "ee_text": "이 약은 다른 검사방법에 의해 폐종양이 진단되었거나 의심되는 환자에서 세포증식 평가에 도움을 주기 위하여 양전자방출단층촬영을 적용할 때 사용한다.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200804449/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:26Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200804449-1fde4f3a",
+   "content_sha256": "1fde4f3a195e2d04b448131bc1fd650710bf913918e38c9d03dee5ff689d09d1",
+   "text": "성인 환자 1 인당 185～370 MBq (5～10 mCi)에 해당하는 양을 2～5 mL의 생리식염주사액으로 희석하여 정맥 주사한다. 일반적으로 주사 약 1시간 후 배뇨한 다음 PET 스캐너를 이용하여 관심 부위를 촬영한다. 이 약에 대한 최적 투여 속도, 안전한 상한 투여량 및 반복투여에 대한 안전성은 확립되어있지 않다. 환자 투여량은 적절한 감쇠상수를 사용하여 합성 후 시간(End of synthesis, EOS)으로부터 계산되어야 하며 투여 전에 적당한 방사능 검정 시스템을 이용하여 측정되어야 한다. * 플루오린(18F)의 반감기 : 110분 분(minutes) 잔존분율 0 1.000 15 0.909 30 0.826 60 0.683 110 0.500 220 0.250 440 0.060",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200804449/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:34Z",
+   "last_observed_at": "2026-12-13T05:25:34Z"
   }
  ]
 }

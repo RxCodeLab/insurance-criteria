@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200901971",
- "history_fetched_at": "2026-08-28T13:24:20Z",
  "revisions": [
   {
    "revision_id": "200901971-40e80b44",
    "content_sha256": "40e80b444ddf872dc53c84ef1bc85d47b6a4a4edfdb3f4b8a7b4cd902f29061c",
    "ee_text": "식욕부진, 성장부진",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901971/EE",
    "first_observed_at": "2026-08-28T13:24:20Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:36Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200901971-839bb124",
+   "content_sha256": "839bb124b1fc2b4bc21e856b1251fd2fcaec032c9634db5dd7bd895c4e325d50",
+   "text": "성인 1회 1캅셀 1일 2회 8일간 식전에 복용하고 이후부터는 1회 2캅셀 1일 2회 복용한다. 7-12세 : 1일 1회 1캅셀을 8일간 저녁 식전에 복용하고 이후부터는 1회 1캅셀 1일 2회 복용 한다. 3-6세 : 1일 1회 1/2캅셀을 8일간 저녁 식전에 복용하고 이후부터는 1회 1/2캅셀 1일 2회 복 용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901971/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

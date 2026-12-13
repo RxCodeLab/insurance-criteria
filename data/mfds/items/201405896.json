@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201405896",
- "history_fetched_at": "2026-09-08T08:48:08Z",
  "revisions": [
   {
    "revision_id": "201405896-e7572980",
    "content_sha256": "e757298073a2c920b54f2ce70c57d65f85aadd220a331467081273b373330e55",
    "ee_text": "- 안구건조 또는 바람, 태양 노출로 인한 작열감, 자극, 그리고 불편함의 일시적 완화 - 그 외의 자극으로부터 보호하기 위해 사용될 수 있다.",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405896/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:08Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201405896-0feb412e",
+   "content_sha256": "0feb412edbe523793973dc1eab70906189491a949568ee00b3060ebd20203bb5",
+   "text": "증상이 있는 눈의 아래 눈꺼풀을 아래로 당겨 눈꺼풀 내부에 연고 소량(1/4인치)을 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201405896/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
   }
  ]
 }

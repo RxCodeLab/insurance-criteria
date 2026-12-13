@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602546",
- "history_fetched_at": "2026-09-08T09:05:42Z",
  "revisions": [
   {
    "revision_id": "202602546-8d2c93aa",
    "content_sha256": "8d2c93aaa73583cb2932002c74d12fd0715b1486ec4bae3688059edcb7fed8a2",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 체함, 소화촉진, 소화불량으로 인한 위부팽만감, 정장, 변비, 묽은 변, 복부 팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602546/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:42Z",
-   "last_observed_at": "2026-11-28T21:15:35Z",
-   "official_revision_date": "2026-08-31"
+   "last_observed_at": "2026-12-13T05:27:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202602546-acf34841",
+   "content_sha256": "acf348415a2e9607744295904f8d21cfed8f27ead0a37ffa398700f0a392b33d",
+   "text": "만 15세 이상 및 성인 : 1일 3회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602546/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:48Z",
+   "last_observed_at": "2026-12-13T05:27:48Z"
   }
  ]
 }

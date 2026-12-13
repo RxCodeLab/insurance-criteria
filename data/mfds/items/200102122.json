@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R07AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200102122",
- "history_fetched_at": "2026-09-08T08:35:20Z",
  "revisions": [
   {
    "revision_id": "200102122-029ebd2e",
    "content_sha256": "029ebd2eb2bf9adea2eff0f6f6adc7d10c43cefbafe0c11a96ac22ecb720e3ed",
    "ee_text": "재발성 기도감염의 보조요법",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102122/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:20Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200102122-e2e1c494",
+   "content_sha256": "e2e1c4947b1a0ba41ed913027412a8c84aac7700abed4c007a24c278eb3c5255",
+   "text": "1. 성인 및 12세 이상 소아 : 에키나시아엑스로서 1회 117 mg을 1일 3회 복용한다. 2. 6세 이상 12세 미만 소아 : 이 약으로서 1회 117 mg을 1일 2회 복용한다. 3. 4세 이상 6세 미만 소아 : 이 약으로서 1회 58.5 mg을 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102122/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A02BX11",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900741",
- "history_fetched_at": "2026-12-08T23:45:26Z",
  "revisions": [
   {
    "revision_id": "198900741-f9361bca",
    "content_sha256": "f9361bca8c0462c652d1d9b7d02d839aab2d8b37af19fe5d1e038f1d6acafa78",
    "ee_text": "1. 주효능 효과 위궤양, 다음 질환의 위점막 병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900741/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:51Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "f9361bca8c0462c652d1d9b7d02d839aab2d8b37af19fe5d1e038f1d6acafa78",
-  "10"
+ "usage_revisions": [
+  {
+   "revision_id": "198900741-01c35354",
+   "content_sha256": "01c353542f2ad1f340fc04eadf0b68c09c6bfad5775987be41f9e9ee7bd7df11",
+   "text": "성인 : 트록시피드로서 1회 100mg 1일 3회 식후에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198900741/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

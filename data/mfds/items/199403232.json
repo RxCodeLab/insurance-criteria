@@ -12,17 +12,15 @@
  "edi_code": "653301151",
  "atc_code": "N01BB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199403232",
- "history_fetched_at": "2026-12-04T21:04:50Z",
  "revisions": [
   {
    "revision_id": "199403232-00464fce",
    "content_sha256": "00464fceb31f7431d51c265a632f21f6a5c01e37b94f1b6458bfdb41d039b31b",
    "ee_text": "수술(예 : 2-3시간이 소요되는 요로기계 및 하지 수술, 45-60분이 소요되는 복부수술)시 척추마취",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403232/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:21Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2019-06-21"
+   "last_observed_at": "2026-12-13T05:25:10Z"
   },
   {
    "revision_id": "199403232-8ba3c9c9",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:29:21Z"
   }
  ],
- "history_revision": [
-  "00464fceb31f7431d51c265a632f21f6a5c01e37b94f1b6458bfdb41d039b31b",
-  "14"
+ "usage_revisions": [
+  {
+   "revision_id": "199403232-05e97dbc",
+   "content_sha256": "05e97dbc9666a1163603cd30c59d154657353ddf47ef88958d3b60a7cf0bef3d",
+   "text": "○ 성인 이 약으로서 2-4㎖(부피바카인염산염으로 10-20㎎)를 지망막하에 주사한다. 이 약의 확산은 주사용량과 주사시 및 주사후 환자의 자세를 포함한 몇 가지 인자에 의한다. 즉, 이 약 3㎖를 3번 요추(L3)와 4번 요추(L4) 사이에 주사할 때, 이 약의 확산은 환자가 앉은 자세로 주사한 경우는 7번 흉추와 10번 흉추 사이(T7-T10)에, 수평위로 주사후 앙와위로 돌아누울 때는 4번 흉추와 7번 흉추 사이(T4-T7)에 도달하게 된다. 연령, 마취영역, 부위, 조직, 증상, 체질, 전신상태에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403232/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

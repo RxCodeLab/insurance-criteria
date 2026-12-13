@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01GB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201867",
- "history_fetched_at": "2026-09-08T08:36:15Z",
  "revisions": [
   {
    "revision_id": "200201867-93decdaa",
    "content_sha256": "93decdaada5ea860f4c6cff552167c2dd21b450e657b649efc02683d252d02b6",
    "ee_text": "○ 유효균종 세라티아, 프로테우스 불가리스, 프로테우스 미라빌리스, 프로테우스 모르가니, 프로테우스 인콘스탄스, 시트로박터, 엔테로박터, 클레브시엘라, 대장균, 황색포도구균 ○ 적응증 - 만성기관지염, 기관지 확장증(감염 시), 폐렴, 폐농양 - 신우신염, 방광염 - 복막염 - 패혈증",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201867/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:15Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200201867-083196db",
+   "content_sha256": "083196dbfe14f5fa655cde786bb6155189011c8c77e2d8efd063d949cfc4ac8d",
+   "text": "○ 성인 : 아스트로마이신으로서 1일 400mg(역가)을 2회 분할 근육주사하거나 30분～1시간에 걸쳐 점적정맥주사한다. 연령, 증상에 따라 적절히 증감한다. <이 약의 조제법> 근육주사 시는 이 약(1병)을 생리식염주사액 또는 주사용수 1～2mL에 녹여 사용한다. 점적 정맥주사 시는 보통 생리식염주사액 또는 5% 포도당 주사액, 과당제제, 크실리톨제제, 염화나트륨ㆍ포도당제, 유산나트륨ㆍ무기염류ㆍ당류제ㆍ링겔제제, 고칼로리수액을 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201867/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

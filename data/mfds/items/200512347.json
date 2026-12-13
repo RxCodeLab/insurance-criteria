@@ -12,17 +12,26 @@
  "edi_code": "074200080",
  "atc_code": "A06AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200512347",
- "history_fetched_at": "2026-09-08T08:39:42Z",
  "revisions": [
   {
    "revision_id": "200512347-3b2d3e44",
    "content_sha256": "3b2d3e44a643a989ac785f429e8ec922b886bbf7965b46a45444302a200be6b7",
    "ee_text": "1. 주효능 효과 급·만성변비, 수술·분만전후 및 X-선 촬영시 장내분변제거",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200512347/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:42Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200512347-cbc50ca5",
+   "content_sha256": "cbc50ca515fac52065c4432bad4c9c8258a3b2ecbfe969ba1117d96e466f7fd3",
+   "text": "ㆍ성인 : 비사코딜로서 1일 1회 10mg을 필요시 항문에 삽입한다. ㆍ소아(6-12세) : 1일 1회 5mg을 필요시 항문에 삽입한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200512347/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

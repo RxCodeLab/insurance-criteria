@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507854",
- "history_fetched_at": "2026-09-08T08:49:53Z",
  "revisions": [
   {
    "revision_id": "201507854-a800909d",
    "content_sha256": "a800909db62fd574cc171019de6ab57abdf13a1b5d0fe28ec037463118f0eac4",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 두통, 치통, 요통, 골관절염(퇴행성 관절질환), 외상후 ㆍ 수술후 ㆍ 분만후 염증 및 동통, 부비동염에 수반하는 동통, 윌경통",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507854/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:53Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507854-4c87509f",
+   "content_sha256": "4c87509fe1f95e4137a1b2a78e037e1c5ff3e2aea449ead2c1644bb817a51fef",
+   "text": "성인 : 메페남산으로서 초회량 500mg을 경구투여 한 후 6시간마다 250mg씩 경구투여한다. 공복시의 투여는 피하는 것이 바람직하다. 연령, 질환, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507854/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

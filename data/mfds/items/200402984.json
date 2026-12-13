@@ -7,21 +7,19 @@
  "permit_date": "20040403",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M213350]황백연조엑스(3.3→1)|[M207935]치자연조엑스(3.0→1)|[M203279]살리실산메틸|[M230875]l-멘톨|[M204423]dl-캄파|[M223240]토코페롤아세테이트",
+ "main_item_ingr": "[M223240]토코페롤아세테이트|[M204423]dl-캄파|[M230875]l-멘톨|[M203279]살리실산메틸|[M207935]치자연조엑스(3.0→1)|[M213350]황백연조엑스(3.3→1)",
  "main_item_ingr_eng": "DL-Camphor/Gardenia Fruit Soft Extract (3.0→1)/L-Menthol/Methyl Salicylate/Phellodendron Bark Soft Extract (3.3→1)/Tocopherol Acetate",
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200402984",
- "history_fetched_at": "2026-08-28T13:24:05Z",
  "revisions": [
   {
    "revision_id": "200402984-7aa018f5",
    "content_sha256": "7aa018f53363a3f9bc3bf76343141c21de355d4277f3344cfe9d1e82b14d7336",
    "ee_text": "타박상, 삠, 어깨결림, 근육통, 관절통, 근육피로, 요(허리)통, 동창(언 상처), 골(뼈)절통",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402984/EE",
    "first_observed_at": "2026-08-28T13:24:05Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2021-10-22",
+   "last_observed_at": "2026-12-13T05:25:20Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2009-10-12",
    "first_observed_at": "2026-08-28T13:24:05Z",
    "last_observed_at": "2026-08-28T13:24:05Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200402984-9042c9e0",
+   "content_sha256": "9042c9e070abff13d141c0ef0a732c97cc170b31f0356b81f5f54c5de4ce75ef",
+   "text": "1일 1-2회 1회 1매씩 환부에 붙인다",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200402984/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:20Z",
+   "last_observed_at": "2026-12-13T05:25:20Z"
   }
  ]
 }

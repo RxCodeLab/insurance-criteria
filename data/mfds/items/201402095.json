@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402095",
- "history_fetched_at": "2026-09-08T08:47:01Z",
  "revisions": [
   {
    "revision_id": "201402095-e0272441",
    "content_sha256": "e02724417f5c87647402a02c211f25ae1c6c2218fd7f9d98d991152e86e593ca",
    "ee_text": "육체피로·병후의 체력저하·식욕부진·영양장애·발열성소모성질환·임신수유기 등의 경우의 영양보급, 자양강장, 허약체질",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402095/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:01Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402095-e39e4c23",
+   "content_sha256": "e39e4c231a1104138f16963eed1b2ca08e03734224ec98c5e8fc761d46c9b0ba",
+   "text": "15세 이상의 소아 및 성인 : 1회 1정을 1일 1~2회 복용 15세 미만은 복용하지 말 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402095/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

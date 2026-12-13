@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C08CA04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201400684",
- "history_fetched_at": "2026-09-08T08:46:47Z",
  "revisions": [
   {
    "revision_id": "201400684-ca1fc13c",
    "content_sha256": "ca1fc13ca9794ff491c698fa2b2d6db301c2a3bb69f97ff80f93ef7e9c8c1576",
    "ee_text": "수술시 이상고혈압의 구급처치, 응급성 고혈압증",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400684/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:47Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:51Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201400684-80c6c372",
+   "content_sha256": "80c6c372300a9a31e350d19f169c99f7f63317dd05ba199d667e929ccf33e79f",
+   "text": "- 수술시 이상고혈압의 구급처치 이 약은 생리식염주사액 또는 5% 포도당주사액으로 희석하여, 니카르디핀염산염으로서 0.01~0.02%(0.1~0.2mg/1ml) 용액을 점적정주한다. 이 경우, 1분에 체중 1kg당 2~10㎍의 점적속도로 투여를 시작하여 목적치까지 혈압을 내리고, 이후 혈압을 모니터하면서 점작속도를 조절한다. 급속히 혈압을 내릴 필요가 있는 경우에는 이 약을 그대로 체중 1kg당 염산니카르디핀으로서 10~30㎍을 정맥내 투여한다. - 응급성 고혈압증 이 약은 생리식염주사액 또는 5% 포도당주사액으로 희석하여, 니카르디핀염산염으로서 0.01~0.02%(0.1~0.2mg/1ml) 용액을 점적정주한다. 이 경우, 1분에 체중 1kg당 0.5~6㎍의 점적속도로 투여한다. 투여시에는 1분 체중 1kg당 0.5㎍의 속도로부터 투여를 시작하여, 목적치까지 혈압을 내리고, 이후 혈압을 모니터하면서 점적속도를 조절한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201400684/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

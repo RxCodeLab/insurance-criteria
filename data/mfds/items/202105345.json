@@ -7,22 +7,31 @@
  "permit_date": "20210714",
  "cancel_date": "20260714",
  "status": "유효기간만료",
- "main_item_ingr": "[M050687]비사코딜|[M081950]도큐세이트나트륨",
+ "main_item_ingr": "[M081950]도큐세이트나트륨|[M050687]비사코딜",
  "main_item_ingr_eng": "Bisacodyl/Docusate Sodium",
  "edi_code": "",
  "atc_code": "A06AB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202105345",
- "history_fetched_at": "2026-09-08T09:00:23Z",
  "revisions": [
   {
    "revision_id": "202105345-67c9849f",
    "content_sha256": "67c9849fc9830cea0be2913a020eb3aa14b5efb5171b0cc71a6d7ca56f89ea8f",
    "ee_text": "- 변비 - 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴), 복부(배부분)팽만, 장내 이상발효, 치질",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105345/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:23Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-07-14"
+   "last_observed_at": "2026-12-13T05:27:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202105345-3c81c87d",
+   "content_sha256": "3c81c87de162d3829f536f3f48548730c7c9120437bbb1bd3978f44a2592b017",
+   "text": "만 15세 이상 및 성인 : 1회 3정 만 11세 이상 ～ 만 15세 미만 : 1회 2정 1일 1회 취침시 (공복(빈속)시)에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임) 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202105345/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:12Z",
+   "last_observed_at": "2026-12-13T05:27:12Z"
   }
  ]
 }

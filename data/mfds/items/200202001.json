@@ -12,17 +12,26 @@
  "edi_code": "644701111",
  "atc_code": "D06BB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202001",
- "history_fetched_at": "2026-09-08T08:36:18Z",
  "revisions": [
   {
    "revision_id": "200202001-d13fd9e5",
    "content_sha256": "d13fd9e5771f019b71be58021d33dbfeb34dbda886b7135a2bad55b830d2f63a",
    "ee_text": "단순 포진(물집) 바이러스 감염증(초기 및 재발성 생식기 포진(물집)과 구순포진(물집) 포함)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202001/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:18Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202001-bcceb959",
+   "content_sha256": "bcceb95944cc22acd7e274ba929808d4cf3334b4addef8726a24ec8ef6d324b5",
+   "text": "1. 이 약은 약 4시간 간격으로 1일 5회 환부(질환부위)에 바른다. 2. 치료는 5일간 계속하여야 하며, 5일간 사용 후에도 치료되지 않을 경우에는 5일간 더 사용할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202001/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

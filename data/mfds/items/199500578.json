@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "J01DB12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500578",
- "history_fetched_at": "2026-12-04T21:05:14Z",
  "revisions": [
   {
    "revision_id": "199500578-215c626d",
    "content_sha256": "215c626d52c400333f359fb83a9fa59efbb384d90c20effa9dfa2f04b42ac84a",
    "ee_text": "☆(주사제) ○ 유효균종 포도구균, 스트렙토콕쿠스 피오게네스(그룹 A-베타용혈성), 폐렴연쇄구균, 대장균, 폐렴간균, 프로테우스 미라빌리스 ○ 적응증 - 패혈증 - 폐렴, 기관지염, 기관지확장증(감염 시), 만성호흡기질환의 2차감염, 폐농양 - 복막염 - 신우신염, 방광염, 요도염 ☆ 국내임상시험결과 추가제출",
-   "ee_doc_id": "15",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500578/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:29Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2018-01-21"
+   "last_observed_at": "2026-12-13T05:25:11Z"
   },
   {
    "revision_id": "199500578-894b1bf2",
@@ -35,8 +33,15 @@
    "last_observed_at": "2026-09-08T08:29:29Z"
   }
  ],
- "history_revision": [
-  "215c626d52c400333f359fb83a9fa59efbb384d90c20effa9dfa2f04b42ac84a",
-  "15"
+ "usage_revisions": [
+  {
+   "revision_id": "199500578-de2ec886",
+   "content_sha256": "de2ec886ceb965f90eb283a517d51594db748a88d3c32fa4b826ec02da7390b6",
+   "text": "☆(주사제) ○ 성인 : 세프테졸으로서 1일 0.5 ～ 4 g(역가)을 1 ～ 2회 분할 정맥 또는 근육주사한다. ○ 소아 : 1일 체중 kg당 20 ～ 80 mg(역가)을 1 ～ 2회 분할 정맥 또는 근육주사한다. 연령, 증상에 따라 적절히 증감한다. <이 약의 조제법> 정맥주사 시는 주사용수, 생리식염 주사액 또는 5 % 포도당 주사액에 녹여 천천히 주사한다. 또한 점적 정맥주사 시는 생리식염 주사액 또는 5 %포도당 주사액에 녹여 주사하되, 주사용수는 사용하지 않는다(등장액이 아님). 근육주사 시는 0.5 % 리도카인염산염 주사액에 녹여 주사한다. ☆ 국내임상시험결과 추가제출",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500578/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

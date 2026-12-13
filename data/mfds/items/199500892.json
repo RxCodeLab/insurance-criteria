@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M04AB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500892",
- "history_fetched_at": "2026-09-08T08:29:31Z",
  "revisions": [
   {
    "revision_id": "199500892-e2f9a300",
    "content_sha256": "e2f9a3002a7d7a1edb5a0e3f74c9c3abf2a179b7934b191ea9f9aff11d22e749",
    "ee_text": "다음의 경우에 있어서 고요산혈증의 개선 1. 통풍 2. 고요산혈증을 수반한 고혈압증",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500892/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:31Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199500892-5bea8fe5",
+   "content_sha256": "5bea8fe53dd3f6f740e9910d4171d61a9a289858257d2efb2e593227bc019e18",
+   "text": "1. 통풍 성인 : 벤즈브로마론으로서 1일 1회 25 mg 또는 50 mg을 경구투여하고, 이후 유지량으로 이 약으로서 1회 50 mg을 1일 1 ∼ 3회 투여한다. 2. 고요산혈증을 수반한 고혈압증 성인 : 이 약으로서 1회 50 mg을 1일 1 ∼ 3회 경구투여한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500892/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

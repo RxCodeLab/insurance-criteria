@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J01DB12",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202416",
- "history_fetched_at": "2026-09-08T08:36:21Z",
  "revisions": [
   {
    "revision_id": "200202416-894b1bf2",
    "content_sha256": "894b1bf24db24721ffa27c7df10331a32b17dd22a9cfd2b35d90663c2ea43630",
    "ee_text": "○ 유효균종 포도구균, 스트렙토콕쿠스 피오게네스(그룹 A-베타용혈성), 폐렴연쇄구균, 대장균, 폐렴간균, 프로테우스 미라빌리스 ○ 적응증 - 패혈증 - 폐렴, 기관지염, 기관지확장증(감염 시), 만성호흡기질환의 2차감염, 폐농양 - 복막염 - 신우신염, 방광염, 요도염",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202416/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:21Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200202416-14579544",
+   "content_sha256": "14579544f93a504baaf5f222c6efc971f20313064a69f2f015199a203bf5b0d2",
+   "text": "○ 성인 : 세프테졸으로서 1일 0.5～4g(역가)을 1～2회 분할 정맥 또는 근육주사한다. ○ 소아 : 1일 체중 Kg당 20～80mg(역가)을 1～2회 분할 정맥 또는 근육주사한다. 연령, 증상에 따라 적절히 증감한다. <이 약의 조제법> 정맥주사 시는 주사용수, 생리식염주사액 또는 5% 포도당 주사액에 녹여 천천히 주사한다. 또한 점적 정맥주사 시는 생리식염주사액 또는 5%포도당 주사액에 녹여 주사하되, 주사용수는 사용하지 않는다(등장액이 아님). 근육주사 시는 0.5% 염산리도카인 주사액에 녹여 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202416/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

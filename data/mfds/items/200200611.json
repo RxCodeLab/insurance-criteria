@@ -12,17 +12,26 @@
  "edi_code": "654001440",
  "atc_code": "L03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200611",
- "history_fetched_at": "2026-09-08T08:36:04Z",
  "revisions": [
   {
    "revision_id": "200200611-411a2550",
    "content_sha256": "411a25501876d61095024e08f717b7eed81d9e2076c394a59ddc5d6d5ca4b08f",
    "ee_text": "재발성 또는 만성요로감염",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200611/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:04Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200200611-73118eca",
+   "content_sha256": "73118eca6d9060221d5f94fab5a23d6b697a8ea94f209f56088b9f3930da0244",
+   "text": "ㆍ성인 : 동결 건조균체 용해물로서 1일 1회 6mg을 아침 공복시 소량의 물과 함께 3 개월간 경구 투여한다. ㆍ급성 증상 발현 시, 항생물질과 병용하여 적어도 10일 이상 투여한다. ㆍ연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200611/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:16Z",
+   "last_observed_at": "2026-12-13T05:25:16Z"
   }
  ]
 }

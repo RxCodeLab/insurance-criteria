@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201904305",
- "history_fetched_at": "2026-09-06T21:46:16Z",
  "revisions": [
   {
    "revision_id": "201904305-c31e172d",
    "content_sha256": "c31e172d4d13b9bbcfe3605586889309a791f0264365e0a927e32dffcefbdbbc",
    "ee_text": "○ 다음경우의 비타민 E, C의 보급 - 육체피로- 임신․수유기 - 병중․병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904305/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:46:16Z",
-   "last_observed_at": "2026-11-28T21:15:26Z",
-   "official_revision_date": "2019-06-21"
+   "last_observed_at": "2026-12-13T05:26:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201904305-c9a4c24a",
+   "content_sha256": "c9a4c24a9cab39bb03c70996660759475abb8bcc72c7df151a4c24e8fca8b2aa",
+   "text": "만 15세 이상 청소년 및 성인 : 1일 1회 1정 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201904305/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:39Z",
+   "last_observed_at": "2026-12-13T05:26:39Z"
   }
  ]
 }

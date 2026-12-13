@@ -12,17 +12,15 @@
  "edi_code": "656900851",
  "atc_code": "V09BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008911",
- "history_fetched_at": "2026-09-08T08:34:33Z",
  "revisions": [
   {
    "revision_id": "200008911-ed425f93",
    "content_sha256": "ed425f936493dfc46570d329f8563d67e6ba73b29ca64bc604ccc4396d7c610b",
    "ee_text": "1. 진단용 방사성의약품인 메틸렌디포스폰산테크네튬(99mTc) 주사액의 조제용 2. 메틸렌디포스폰산테크네튬(99mTc) 주사액의 효능ㆍ효과 : 뼈 신티 그래 피에 의한 골격 질환의 진단",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008911/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:33Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2022-03-29"
+   "last_observed_at": "2026-12-13T05:25:15Z"
   },
   {
    "revision_id": "200008911-313cb341",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:34:33Z",
    "last_observed_at": "2026-09-08T08:34:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200008911-18bf426d",
+   "content_sha256": "18bf426d1174cdb0779c0d761c1434f6d9d2e97d302f7a625ba15f7c7fba0cfd",
+   "text": "뼈 신티그래피 골격질환이 의심되는 성인환자(평균 70 kg인 환자)에게 메칠렌디포스폰산테크네튬(99mTc) 주사액 370-740 MBq(10-20 mCi)을 정맥주사하고, 2～4시간 후에 특정부위 골격 또는 전신 골격에 대한 감마신티그래피를 실시하여 신티그램을 얻는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008911/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

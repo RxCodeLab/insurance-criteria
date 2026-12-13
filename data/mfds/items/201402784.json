@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07XX07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201402784",
- "history_fetched_at": "2026-09-08T08:47:09Z",
  "revisions": [
   {
    "revision_id": "201402784-ae250383",
    "content_sha256": "ae2503832f9a7ab6759b72bb4aa31e6cdbc8acfcc550fdae0d47980a4d3c76bb",
    "ee_text": "보행장애를 동반한 다발성 경화증 성인환자(확장장애상태척도(Expanded Disability Status Scale, EDSS) 4-7)에서의 보행능력 개선",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402784/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:09Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201402784-ae212292",
+   "content_sha256": "ae212292f8e66b9dee3c1b1375f1bd01283be2cd66139e9b404f83a3354080a3",
+   "text": "성인 : 1일 2회, 12시간 간격(아침 1정, 저녁 1정)으로, 1회 1정을 경구 투여한다. 이 약을 권장된 것보다 잦은 빈도 내지 높은 용량으로 투여해서는 안 된다. 이약은 공복 상태에서 복용해야 한다. 이 약을 쪼개거나 부수거나 용해시키거나 빨거나 씹지 말고 전체를 삼켜서 경구 투여한다. 이 약의 치료는 다발성경화증의 관리경험이 풍부한 의사에 의해서만 처방되고 감독되어야 한다. 이 약 치료의 시작 및 평가 ● 초기 처방은 2주로 제한되어야 한다. 이는 복용후 일반적으로 2주 이내에 임상적 유익성을 확인해야 하기 때문이다. ● 2주 후에는 Timed 25 Foot Walk (T25FW)와 같은 보행능력 검사를 통하여 평가할 것을 권장한다. 보행능력의 개선이 관찰되지 않은 경우에는 이 약 치료를 중단해야 한다. ● 환자들에 의해 유익성이 보고되지 않은 경우 이 약의 치료를 중단해야 한다. 이 약 치료의 재평가 보행능력 감소가 관찰된 경우, 이 약의 유익성을 재평가하기 위해 치료 중단을 고려해야 한다. 이약의 치료를 중단하고, 보행검사를 실시하여 재평가 한다. 환자가 더 이상의 보행능력에 유익성이 없다면 치료를 중단해야 한다. 투여를 놓친 경우 일상적인 투여계획을 항상 준수해야 한다. 투여를 놓친 경우 2회 분량을 복용해서는 안 된다. 신장애 환자 이 약은 경증, 중등도, 중증의 신장애 환자(크레아티닌 청소율 <80 ml/min)에게 투여해서는 안 된다. 간장애 환자 간장애 환자에서 용량 조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402784/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:53Z",
+   "last_observed_at": "2026-12-13T05:25:53Z"
   }
  ]
 }

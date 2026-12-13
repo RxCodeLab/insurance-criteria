@@ -7,22 +7,31 @@
  "permit_date": "20260429",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M051259]이부프로펜|[M204422]dl-메틸에페드린염산염|[M223062]브롬헥신염산염|[M222957]덱스트로메토르판브롬화수소산염수화물|[M050058]구아이페네신",
+ "main_item_ingr": "[M050058]구아이페네신|[M222957]덱스트로메토르판브롬화수소산염수화물|[M223062]브롬헥신염산염|[M204422]dl-메틸에페드린염산염|[M051259]이부프로펜",
  "main_item_ingr_eng": "Bromhexine Hydrochloride/DL-Methylephedrine Hydrochloride/Dextromethorphan Hydrobromide Hydrate/Guaifenesin/Ibuprofen",
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601272",
- "history_fetched_at": "2026-09-08T09:05:08Z",
  "revisions": [
   {
    "revision_id": "202601272-95a7f754",
    "content_sha256": "95a7f75481653e392a0f6bd8c49d47496816193f647ebe4c85a0ade58133b150",
    "ee_text": "감기의 제증상(여러 증상)(인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601272/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:08Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-04-29"
+   "last_observed_at": "2026-12-13T05:27:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601272-d9607ca1",
+   "content_sha256": "d9607ca1077cd54558c05b448a09f4225063b8591ba884794e1cd153bab7ef90",
+   "text": "- 만 15세 이상 및 성인: 1일 3회, 1회 2캡슐 식후 30분에 복용 - 만 8세 이상 ~ 만 15세 미만: 1일 3회, 1회 1캡슐 식후 30분에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601272/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

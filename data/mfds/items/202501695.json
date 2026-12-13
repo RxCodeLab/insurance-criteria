@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G03CA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501695",
- "history_fetched_at": "2026-09-08T09:04:02Z",
  "revisions": [
   {
    "revision_id": "202501695-df97591e",
    "content_sha256": "df97591e714706d8298adb618d2472eeed3068a8d16a05cd0aa7605e639de1b9",
    "ee_text": "외음부, 질전정 및 질외구의 위축으로 인한 장애와 그 결과로 발생하는 다음의 자각 증상: 불쾌감, 외음부의 가려움, 작열감, 건조감",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501695/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:02Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2025-07-08"
+   "last_observed_at": "2026-12-13T05:27:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202501695-34437511",
+   "content_sha256": "344375113c6b4d4e70b61efa05fb55f0a256bb5f4867228a16e2b41dfba463c3",
+   "text": "1일 1~2회 또는 이틀에 한번씩 환부에 얇게 도포하여 가볍게 마사지 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202501695/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:40Z",
+   "last_observed_at": "2026-12-13T05:27:40Z"
   }
  ]
 }

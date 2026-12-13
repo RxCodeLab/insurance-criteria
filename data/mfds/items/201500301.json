@@ -33,5 +33,16 @@
    "first_observed_at": "2026-09-08T08:48:21Z",
    "last_observed_at": "2026-09-08T08:48:21Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201500301-958f07d2",
+   "content_sha256": "958f07d27b3e9e66a516360a9710ec9467663b70199745ae986607714a5f564c",
+   "text": "구 분 아연허용 용량범위 대사적으로 안정한 TPN 환자 2.5 ∼ 4 mg/일 소아 환자 5세이하: 100 ug/kg/일 체중 3 kg 이하의 미숙아 : 300 ug/kg/일 소장의 체액손실이 있는 성인 환자 추가로 12.2 mg/L(체액손실량) 또는 추가로 17.1 mg/kg(배설량) 급성이화상태 4.5 ∼ 6 mg/일 의사의 처방에 따라 사용하되 혈장내 미량원소량을 확인하여 용량조절의 지침으로 삼는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201500301/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:58Z",
+   "last_observed_at": "2026-12-13T05:25:58Z"
+  }
  ]
 }

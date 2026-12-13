@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "A07AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201706530",
- "history_fetched_at": "2026-09-08T08:52:12Z",
  "revisions": [
   {
    "revision_id": "201706530-1d914b41",
    "content_sha256": "1d914b4143613a0c9c4ae07070e163524f6fb085b4b522ee9b9d72fcc1fae60e",
    "ee_text": "설사, 체함, 묽은 변, 토사",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706530/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:12Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2020-04-01"
+   "last_observed_at": "2026-12-13T05:26:19Z"
   },
   {
    "revision_id": "201706530-d13f2b46",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:52:12Z",
    "last_observed_at": "2026-09-08T08:52:12Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201706530-5f71fff0",
+   "content_sha256": "5f71fff0851c551631f61ffaaecd7444d76809b3f819fd6dcfa662a0ca78dc72",
+   "text": "1) 만 15세 이상 : 1회 2정 2) 만 8세 이상 - 만 15세 미만 : 1회 1정 3) 만 7세 이하의 어린이는 복용하지 않는다. 4) 1일 3회, 복용간격 4시간 이상을 두고 복용할 것.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706530/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:19Z",
+   "last_observed_at": "2026-12-13T05:26:19Z"
   }
  ]
 }

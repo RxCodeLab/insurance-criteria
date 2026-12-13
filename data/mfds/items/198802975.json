@@ -12,22 +12,26 @@
  "edi_code": "645301221",
  "atc_code": "N05CA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802975",
- "history_fetched_at": "2026-12-08T02:27:21Z",
  "revisions": [
   {
    "revision_id": "198802975-ec3c1245",
    "content_sha256": "ec3c124505766bd54f934dd1caa1f6934e90d696260f6f8c57d6e8c4c98f1392",
    "ee_text": "1. 마취전 투약, 전신마취의 도입 2. 불안, 긴장상태의 진정, 불면증 3. 경련상태의 억제",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802975/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:27:45Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ec3c124505766bd54f934dd1caa1f6934e90d696260f6f8c57d6e8c4c98f1392",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "198802975-904cae37",
+   "content_sha256": "904cae3777a62a8a63645d52a00d04746c8881a2203881f44139de6914b7981d",
+   "text": "○ 성인 - 근육주사 : 펜토바르비탈나트륨으로서 단회 150 ∼ 200 mg을 근육주사한다. * 주사시 대근육 깊숙이 투여해야 한다. 조직불편감의 가능성이 있으므로 어느 한곳의 투여용량이 5 mL를 초과하지 않는다. - 정맥주사 : 초회량으로 이 약으로서 100 mg을 천천히 정맥주사한다. 이 약의 효과가 나타나기까지 적어도 1분이 필요하다. 필요시 50 mg을 추가투여하며, 최대 500 mg을 초과하지 않는다. * 최대 50 mg/min의 속도를 초과하지 않는다. * 다른 약물이나 용액과 혼합하여 사용하지 않는다. * 정맥주사는 다른 투여 경로가 용이하지 않은 경우에만 사용한다. : 무의식 상태(예, 뇌출혈, 자간, 강직간대발작), 환자가 거부하는 경우(예, 섬망), 즉각적인 반응이 긴급히 필요한 경우 * 투약 중 혈압, 호흡, 심장기능이 유지되는지 확인할 필요가 있고, 활력징후가 기록되어야 한다. 또한 심폐소생술과 인공호흡기가 사용가능해야 한다. ○ 소아 및 쇠약환자 - 근육주사 : 이 약으로서 2 ∼ 6 mg/kg을 근육주사하며, 100 mg을 초과하지 않는다. - 정맥주사 : 성인 대비하여 비례적으로 용량을 감소하도록 한다. ○ 고령자, 신장애 환자, 간장애 환자에서는 용량 감소가 필요하다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802975/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

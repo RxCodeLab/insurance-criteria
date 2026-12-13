@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:09Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199501832-210f3b8b",
+   "content_sha256": "210f3b8bdcdb10e296a193967f3607881a23667f93998ca41344a67b2d715d8d",
+   "text": "○ 성인 : 몰시도민으로서 보통 초기용량은 1회 1 ～ 2 mg을 1일 2 ～ 3회 식후 경구투여하고, 필요한 경우 1회 4 mg을 1일 3회로 증량할 수 있다. 중증 협심증 치료시는 이 약으로서 초기용량부터 1회 4 mg을 1일 2 ～ 3회 식후 경구투여한다. ○ 소아 : 이 약은 18세 미만의 소아 및 청소년에게 사용을 권장하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501832/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
  ]
 }

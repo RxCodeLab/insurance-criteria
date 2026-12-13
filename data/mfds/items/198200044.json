@@ -13,6 +13,11 @@
  "atc_code": "J01DC07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198200044",
  "history_fetched_at": "2026-12-06T18:04:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ac76f2314a79aa3068afeefd5a8d5be5982e11492339efb7f8a5faa765939c69",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200044/EE"
+ ],
  "revisions": [
   {
    "revision_id": "198200044-ac76f231",
@@ -34,9 +39,15 @@
    "last_observed_at": "2026-09-08T08:26:46Z"
   }
  ],
- "history_revision": [
-  "ac76f2314a79aa3068afeefd5a8d5be5982e11492339efb7f8a5faa765939c69",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200044/EE"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198200044-236eae06",
+   "content_sha256": "236eae06e21dc3c09d13633662eebe842bc308efc6c6927da1d2113e0d535644",
+   "text": "(정맥주사) ○ 성인 : 세포티암으로서 1일 0.5～2g(역가)을 2～4회 분할 정맥주사 한다. ○ 소아 : 1일 체중 Kg당 40～80mg(역가)을 3～4회 분할 정맥주사 한다. ○ 성인의 패혈증에는 1일 4g(역가)까지, 소아의 패혈증, 수막염 등의 중증 및 난치성 감염증에는 1일 체중 Kg당 160mg(역가)까지 증량할 수 있다. 연령, 증상에 따라 적절히 증감한다. <주사액의 조제법> 정맥주사 시는 주사용수, 생리식염주사액 또는 5% 포도당 주사액에 녹여 주사한다. 점적 정맥주사 시는 1회량 0.25～2g(역가)을 당액, 전해질액 또는 아미노산 제제 등의 보액에 녹여 30분～2시간에 걸쳐 점적 정맥주사하고, 소아의 경우에는 위의 투여량을 고려하여 30분～1시간에 걸쳐 투여하되 녹일 때 주사용수는 사용하지 않는다(등장액이 아님.).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200044/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
+ ]
 }

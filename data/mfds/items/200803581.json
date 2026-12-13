@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "M01AC06",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200803581",
- "history_fetched_at": "2026-09-08T08:42:25Z",
  "revisions": [
   {
    "revision_id": "200803581-26bacae3",
    "content_sha256": "26bacae3426823671101cf4100e8726c58bf0a7fbd00133aaf75103e8cc78756",
    "ee_text": "- 통증의 운동실조를 수반하는 골관절염의 급성악화시 단기증상의 치료 - 장기간에 걸친 류마티스관절염의 증상치료 - 강직성 척추염의 증상치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803581/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:25Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:33Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200803581-a7d988bd",
+   "content_sha256": "a7d988bd9697f1fc74ed74cf18ffb0fa238695c41926a26216da8c5a2c14d1b6",
+   "text": "- 골관절염의 급성악화시 : 통상 1일 7.5밀리그람(1캡슐)을 1회 투여한다. 증상이 개선되지 않을시 필요에 따라 1일 15밀리그람(2캡슐)까지 증량할 수 있다. - 류마티스관절염 : 통상 1일 15밀리그람(2캡슐)을 1회 투여한다. - 강직성 척추염 : 통상 1일 15밀리그람(2캡슐)을 1회 투여한다. 본제제는 1일 15밀리그람(2캡슐)을 초과하여 투여해서는 안되며 식사중 물 또는 다른 음료수로 복용해야 한다. 노인환자 또는 부작용이 증대될 위험이 높은 자에게는 통상 1일 7.5밀리그람(1캡슐)의 용량으로 치료를 시작 한다. 혈액투석을 받는 중증의 신부전증 환자는 1일 7.5밀리그람(1캡슐)이상 투약하여서는 안된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803581/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:33Z",
+   "last_observed_at": "2026-12-13T05:25:33Z"
   }
  ]
 }

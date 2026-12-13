@@ -12,22 +12,26 @@
  "edi_code": "642200970",
  "atc_code": "C01DA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198300603",
- "history_fetched_at": "2026-12-06T21:12:05Z",
  "revisions": [
   {
    "revision_id": "198300603-4efeb567",
    "content_sha256": "4efeb567f75bdf400d86776f44eb02c1f4bfba05e26a90b0a0047337c58a1c6b",
    "ee_text": "1. 협심증, 심근경색, 관경화증(만성허혈성심질환, 무증후성허혈성심질환, 동맥경화성심질환) 2. 울혈성 심부전의 보조요법(강심배당체 또는 이뇨제와 병용)",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300603/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:52Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "4efeb567f75bdf400d86776f44eb02c1f4bfba05e26a90b0a0047337c58a1c6b",
-  "8"
+ "usage_revisions": [
+  {
+   "revision_id": "198300603-fe71f9c5",
+   "content_sha256": "fe71f9c5cad561b04948b195f7131d4bb254a9e36ee969b8ada91df0cd34800e",
+   "text": "성인: 이소소르비드이질산염으로서 1회 20mg 1일 2회 경구투여한다. 증량할 필요가 있는 경우에는 1회 40mg까지 투여할 수 있다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198300603/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "643303520",
  "atc_code": "A07EC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500130",
- "history_fetched_at": "2026-09-08T08:38:48Z",
  "revisions": [
   {
    "revision_id": "200500130-cfce4843",
    "content_sha256": "cfce4843c1b1b00b857330da036e428b583e173db05f783674bec75b4cb9f7b6",
    "ee_text": "경증~중등증의 활동기 궤양성대장염의 치료 및 관해의 유지",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500130/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:48Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500130-bfe3abb7",
+   "content_sha256": "bfe3abb759b8980e7a8d147dc6f9241a0ec7d4aa67e42795897fcd9a3644e620",
+   "text": "- 성인 활동기요법 : 관해 도달 혹은 최대 12주까지 1회 2.25g(3캡슐)을 1일 3회 복용한다 (1일 6.75g). 유지요법 : 초기 권장용량으로서 1회 1.5g(2캡슐)을 1일 2회 복용한다(1일 3g). 환자의 반응에 따라 용량을 조절할 수 있으며, 1일 6g까지 증량함으로서 추가적인 효과를 얻을 수 있다. - 5세에서 17세 소아 다음의 두가지 중 선택하여 복용한다. 1. 최대 8주까지 1회 2.25g(3캡슐)을 1일 3회 복용한다(1일 6.75g). 2. 최대 8주까지 1회 750mg(1캡슐)을 1일 3회 복용한다(1일 2.25g). 8주 이상 치료에 대해서는 안전성 및 유효성이 확립되어 있지 않다. <캡슐복용방법> 캡슐 전체를 물과 함께 복용하거나, 캡슐을 조심스럽게 개봉하여 내용물을 애플소스에 섞어서 복용할 수 있다. 캡슐을 개봉하면 즉시 애플소스에 섞어서 복용하여야 하며, 필요하면 내용물을 씹어서 복용가능하다. 애플소스에 섞은 상태로 이 약을 오래 방치해서는 안 된다. 혼합상태로 다음 번 복용을 위해 저장해서는 안 된다. 캡슐을 개봉하였을시, 주성분의 색변화로 인해 캡슐내용물의 색이 오렌지-노란색의 색변화가 있을 수 있다. 캡슐을 개봉하여 복용 시 일시적으로 치아나 혀에 색의 침착이 있을 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500130/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

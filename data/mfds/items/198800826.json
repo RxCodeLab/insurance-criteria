@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198800826",
- "history_fetched_at": "2026-12-08T02:21:47Z",
  "revisions": [
   {
    "revision_id": "198800826-8791a3c9",
    "content_sha256": "8791a3c973737e50a3c0534d2b0ff0ee5c1ca22af5e410674937dae2f889dc0a",
    "ee_text": "간기능 보조 및 개선, 자양강장, 허약체질 보조 및 개선, 피로회복",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800826/EE",
    "first_observed_at": "2026-08-28T13:23:41Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:08Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "8791a3c973737e50a3c0534d2b0ff0ee5c1ca22af5e410674937dae2f889dc0a",
-  "4"
+ "usage_revisions": [
+  {
+   "revision_id": "198800826-b1bc4792",
+   "content_sha256": "b1bc4792a35436f0c8bca6dd7daa232a372d54c55316b41bed05c048e8507011",
+   "text": "성인 1회 1병(30밀리리터) 1일 3회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198800826/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
  ]
 }

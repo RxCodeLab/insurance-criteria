@@ -12,17 +12,26 @@
  "edi_code": "670301460",
  "atc_code": "R01BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200606830",
- "history_fetched_at": "2026-08-28T13:24:10Z",
  "revisions": [
   {
    "revision_id": "200606830-725f133c",
    "content_sha256": "725f133cad49077816752253f51f5d7bfc3ed7664bc13d5318d152928d6af4cc",
    "ee_text": "다음 질환에 의한 비충혈 완화 : 감기, 부비동염, 상기도 알레르기",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606830/EE",
    "first_observed_at": "2026-08-28T13:24:10Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:27Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200606830-8b5f8bde",
+   "content_sha256": "8b5f8bde553972b34318624f601d7d13576631277bc04bc52f4159f4006702b3",
+   "text": "○ 성인 및 12세 이상 : 수도에페드린염산염으로서 1회 30 ～ 60 mg 1일 3 ～ 4회 경구투여한다. 1일 최대투여량은 240 mg이다. ○ 6세 이상 ～ 11세 이하 : 이 약으로서 1회 30 mg, 1일 3 ～ 4회 경구투여한다. 이 약의 1일 총 투여횟수는 4회를 초과하지 않으며 최소 4시간 간격을 유지하여 투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200606830/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:27Z",
+   "last_observed_at": "2026-12-13T05:25:27Z"
   }
  ]
 }

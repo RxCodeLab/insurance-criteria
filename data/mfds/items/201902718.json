@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201902718",
- "history_fetched_at": "2026-09-08T08:54:59Z",
  "revisions": [
   {
    "revision_id": "201902718-6f8cdeed",
    "content_sha256": "6f8cdeedbeb087651d6594cfb1aac9c1697cd20af96a75d52edce80b24fd1820",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효, 식욕감퇴(식욕부진), 위부팽만감, 소화불량, 과식, 체함, 구역, 구토",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902718/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:54:59Z",
-   "last_observed_at": "2026-11-28T21:15:25Z",
-   "official_revision_date": "2019-04-29"
+   "last_observed_at": "2026-12-13T05:26:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201902718-9ccfaa1e",
+   "content_sha256": "9ccfaa1e202d0c70abcce8d6d8022d41a8c1be0cba76c0cd0926c703b9c0aec0",
+   "text": "다음 1회 용량을 1일3회 식전 또는 식후에 복용한다. - 만 15세 이상: 1회 10환(1포) - 만 11세 이상 ~ 만 15세 미만: 1회 7환 - 만 8세 이상 ~ 만 11세 미만: 1회 5환",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201902718/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:36Z",
+   "last_observed_at": "2026-12-13T05:26:36Z"
   }
  ]
 }

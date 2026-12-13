@@ -12,17 +12,26 @@
  "edi_code": "665600361",
  "atc_code": "S01GX10",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202400381",
- "history_fetched_at": "2026-08-27T13:09:14Z",
  "revisions": [
   {
    "revision_id": "202400381-09c4ed6c",
    "content_sha256": "09c4ed6cf1b7fc42c35e66329e21051815cd4f489599564bbc97c271cb6ea3c4",
    "ee_text": "알레르기성 결막염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400381/EE",
    "first_observed_at": "2026-08-27T13:09:14Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-02-22",
+   "last_observed_at": "2026-12-13T05:27:33Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202400381-895675db",
+   "content_sha256": "895675db2223325b69630e9b04817c8eadc17bc69d6c765bda4fc55ffe4da1d4",
+   "text": "성인 및 12세 이상의 소아: 1회 1방울, 1일 2회 점안",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400381/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:33Z",
+   "last_observed_at": "2026-12-13T05:27:33Z"
   }
  ]
 }

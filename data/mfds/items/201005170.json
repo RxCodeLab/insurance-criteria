@@ -12,17 +12,26 @@
  "edi_code": "653602131",
  "atc_code": "R03AC18",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201005170",
- "history_fetched_at": "2026-09-08T08:44:13Z",
  "revisions": [
   {
    "revision_id": "201005170-9640c3a4",
    "content_sha256": "9640c3a45d55789899e46c233121751dd03945c4507836fb014f8b6d21b746ae",
    "ee_text": "기관지확장제로 만성폐쇄성 폐질환의 유지요법제",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005170/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:13Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201005170-216f0cc4",
+   "content_sha256": "216f0cc440b329f1cc33b97fe004dc16d0fff0c38168ac639d8d280d0af0fc8f",
+   "text": "성인(18세 이상) 권장용량: 1일 1회, 이 약 150마이크로그램 1캡슐을 브리즈헬러(흡입기)에 장착하여 흡입한다. 1일 1회 이 약 300마이크로그램 1캡슐 흡입용량은 특히 중증의 만성폐쇄성폐질환 환자의 호흡곤란에 대해 추가적인 임상적 유익성을 보였다. 최대용량은 1일 1회 300마이크로그램이다. 이 약은 매일 같은 시간에 흡입하여야 한다. 노인 환자 최대 혈장 농도 및 전반적인 전신 노출이 연령에 따라 증가하였지만, 노인 환자에게 투여 시 용량 조절은 필요하지 않다. 간부전 환자 경증 및 중등도의 간부전 환자에게 투여 시 용량조절은 필요하지 않다. 중증의 간부전 환자에 대한 안전성·유효성은 확립된 바 없다. 신부전환자 신부전 환자에게 투여 시 용량조절은 필요하지 않다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201005170/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:40Z",
+   "last_observed_at": "2026-12-13T05:25:40Z"
   }
  ]
 }

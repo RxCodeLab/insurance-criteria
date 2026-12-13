@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11JC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200713004",
- "history_fetched_at": "2026-09-08T08:42:04Z",
  "revisions": [
   {
    "revision_id": "200713004-6e2a3ef4",
    "content_sha256": "6e2a3ef4cee55416064f34a023fff70254e0cc2bfc897160f1b0c02a6ab2d338",
    "ee_text": "이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. 1. 말초혈행장애 및 갱년기시 다음 증상의 완화 - 어깨ㆍ목결림, 수족저림, 수족냉증 2. 다음 경우의 비타민 B 1 , B 2 , B 6 , C, E의 보급. - 육체피로, 임신, 수유기, 병중ㆍ병후의 체력저하시, 노년기.",
-   "ee_doc_id": "14",
-   "official_revision_date": "2017-09-23",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713004/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
+   "last_observed_at": "2026-12-13T05:25:32Z",
    "normalizer_version": 3
   },
   {
@@ -31,6 +29,17 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713004/EE",
    "first_observed_at": "2026-08-28T13:24:15Z",
    "last_observed_at": "2026-08-28T13:24:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200713004-b5ccd50b",
+   "content_sha256": "b5ccd50bbdf180c1a0b0e42d7e7978d32bbb9952e8b43f375c59fb6afff3eb9a",
+   "text": "만 8세 이상 및 성인 : 1일 3회, 1회 1캡슐",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200713004/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

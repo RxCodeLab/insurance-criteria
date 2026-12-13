@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C04AX20",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906733",
- "history_fetched_at": "2026-09-08T08:43:32Z",
  "revisions": [
   {
    "revision_id": "200906733-cd0085c5",
    "content_sha256": "cd0085c533d56111b0cd66a2f02d9c0d2df90586798202dc3d7bf807c399f6b5",
    "ee_text": "다음 질환에 의한 말초순환장애 : 레이노병 및 레이노증후군, 간헐성파행, 폐색성혈전혈관염(버거병), 홍청색증, 맥관저의 경련",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906733/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:43:32Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200906733-57d5026a",
+   "content_sha256": "57d5026a67f0d90d933e420f2187565fb7cd875c99ed36083234aa8f790e58bc",
+   "text": "성인 : 염산부플로메딜로서 1회 50mg 1일 2회(아침, 저녁) 정맥 또는 근육주사하거나 1일 100~400mg을 포도당주사액 또는 생리식염주사액으로 점적 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200906733/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
   }
  ]
 }

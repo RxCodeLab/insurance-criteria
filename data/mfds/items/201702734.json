@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:23Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201702734-aa3a40ef",
+   "content_sha256": "aa3a40ef27c1833ca195bb46c772ab823d84c8c782faeb2bc129316089119349",
+   "text": "1. 효능ㆍ효과 1, 2의 경우 1) 성인 : 록소프로펜나트륨(무수물)으로서 1회 60 mg을 1일 3회 경구투여한다.(먹는다, 복용한다) 1회 요법시에는 1회 60～120 mg을 경구투여한다.(먹는다,복용한다) 2. 효능ㆍ효과 3의 경우 1) 성인 : 록소프로펜나트륨(무수물)으로서 1회 60 mg을 경구투여한다.(먹는다,복용한다) 원칙적으로 1일 2회, 1일 최대 180 mg까지 투여할 수 있다. 공복(빈속)시에는 복용을 피하는 것이 바람직하다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702734/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:18Z",
+   "last_observed_at": "2026-12-13T05:26:18Z"
+  }
  ]
 }

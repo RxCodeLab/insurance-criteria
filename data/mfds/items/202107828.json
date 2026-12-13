@@ -7,22 +7,31 @@
  "permit_date": "20211207",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M253700]클로스트리듐부티리쿰토아균|[M080610]바실루스서브틸리스균|[M249960]사카로마이세스보울라르디균",
+ "main_item_ingr": "[M249960]사카로마이세스보울라르디균|[M080610]바실루스서브틸리스균|[M253700]클로스트리듐부티리쿰토아균",
  "main_item_ingr_eng": "Bacillus Subtilis/Clostridium Butyricum Toa/Saccharomyces Boulardii",
  "edi_code": "",
  "atc_code": "A07FA51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202107828",
- "history_fetched_at": "2026-09-08T09:00:52Z",
  "revisions": [
   {
    "revision_id": "202107828-a13348c6",
    "content_sha256": "a13348c67da4a18444153ab8c9733e07afe65541e01ad2ff82c2ede164e9c386",
    "ee_text": "정장, 변비, 묽은 변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107828/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:52Z",
-   "last_observed_at": "2026-11-28T21:15:31Z",
-   "official_revision_date": "2021-12-07"
+   "last_observed_at": "2026-12-13T05:27:15Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202107828-c075d4cf",
+   "content_sha256": "c075d4cf0c3543b66e31f28f7b7b3899efe988f2ead8e9e9e0f7900276c9076c",
+   "text": "만 15세 이상 : 1회 1캡슐씩 1일 3회 식후 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107828/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:15Z",
+   "last_observed_at": "2026-12-13T05:27:15Z"
   }
  ]
 }

@@ -7,22 +7,20 @@
  "permit_date": "19840223",
  "cancel_date": "20250616",
  "status": "취하",
- "main_item_ingr": "[M207426]벨라돈나틴크 D2|[M207427]아코니툼틴크 D2|[M207429]카모밀라틴크 D3|[M207430]심피툼틴크 D6|[M207431]벨리스페렌니스틴크 D2|[M207425]밀레포리움틴크 D3|[M207424]하마메리스틴크 D1|[M207423]카렌두라틴크 D2|[M207421]헤파설프리스 D3|[M207420]히페리쿰틴크 D2|[M251806]에키나시아플푸르틴크 D2|[M251805]에키나시아안구스티폴틴크 D2|[M210529]아르니카틴크D2",
+ "main_item_ingr": "[M207431]벨리스페렌니스틴크 D2|[M207430]심피툼틴크 D6|[M207429]카모밀라틴크 D3|[M207427]아코니툼틴크 D2|[M207426]벨라돈나틴크 D2|[M207425]밀레포리움틴크 D3|[M207424]하마메리스틴크 D1|[M207423]카렌두라틴크 D2|[M207421]헤파설프리스 D3|[M207420]히페리쿰틴크 D2|[M251806]에키나시아플푸르틴크 D2|[M251805]에키나시아안구스티폴틴크 D2|[M210529]아르니카틴크D2",
  "main_item_ingr_eng": "Aconitum Tincture D2/Arnica Tincture D2/Belladonna Tincture D2/Bellis Perennis Tincture D2/Calendula Tincture D2/Chamomilla Tincture D3/Echinacea Angustifolia Tincture D2/Echinacea Purpurea Tincture/Hamamelis Tincture D1/Hepar Sulfuris D3/Hypericum Tincture D2/Millefolium Tincture D3/Symphytum Tincture D6",
  "edi_code": "",
  "atc_code": "M09AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198401131",
- "history_fetched_at": "2026-12-06T22:24:15Z",
  "revisions": [
   {
    "revision_id": "198401131-fccc6c5a",
    "content_sha256": "fccc6c5a1d690d47b64fecad389ff0dd3ba38dcca9065d5b2d87bb26f3389157",
    "ee_text": "(주사제)☆ 수술 후 사지의 유연부 부종 및 종창 ☆ 국내임상시험 결과 추가 제출",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401131/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:59Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2020-01-06"
+   "last_observed_at": "2026-12-13T05:25:08Z"
   },
   {
    "revision_id": "198401131-635c1e90",
@@ -45,9 +43,15 @@
    "last_observed_at": "2026-09-08T08:26:59Z"
   }
  ],
- "history_revision": [
-  "fccc6c5a1d690d47b64fecad389ff0dd3ba38dcca9065d5b2d87bb26f3389157",
-  "13"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "198401131-3664c285",
+   "content_sha256": "3664c2856088c05df77be6b4ad3d041af2ab8acdf516a1f69c59056b430275ba",
+   "text": "(주사제)☆ 초기에는 1회 1앰플, 1일 3회 주사한다. 어느 정도 증상이 완화되면 1회 1앰플을 1주 1～2회 2～3주간 정맥, 근육, 피하, 활액낭 주위 또는 관절주위에 주사한다. ☆ 국내임상시험 결과 추가 제출",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198401131/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:08Z",
+   "last_observed_at": "2026-12-13T05:25:08Z"
+  }
+ ]
 }

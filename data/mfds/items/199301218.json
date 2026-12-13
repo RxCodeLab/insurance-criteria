@@ -13,6 +13,11 @@
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199301218",
  "history_fetched_at": "2026-12-12T06:09:51Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0f467b755635da3b256a5f8ee50c377c15777ad397e6e1ac382862147e7cab0a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301218/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199301218-0f467b75",
@@ -26,9 +31,15 @@
    "official_revision_date": "2017-09-23"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "0f467b755635da3b256a5f8ee50c377c15777ad397e6e1ac382862147e7cab0a",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301218/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "199301218-4600df95",
+   "content_sha256": "4600df95313455fe8b63164c2c26e9061a74593cdb172cb9396d660d69265e54",
+   "text": "다음의 1회 용량을 1일 3∼4회 식후 30분 및 필요한 경우 취침 시에 복용한다. 나 이 1회 용량 15세 이상 18mL 11세 이상 ~ 15세 미만 12mL 7세 이상 ~ 11세 미만 9mL 3세 이상 ~ 7세 미만 6mL 2세 이상 ~ 3세 미만 4.5mL 만 2세 미만에게 투여하지 않는다. 다만, 꼭 필요한 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199301218/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
  ]
 }

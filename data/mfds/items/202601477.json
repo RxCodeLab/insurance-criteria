@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "L04AE05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601477",
- "history_fetched_at": "2026-08-27T13:17:35Z",
  "revisions": [
   {
    "revision_id": "202601477-fa418596",
    "content_sha256": "fa418596df18a65c53fb7decfc0c581982226da3d798d4b90724b0d8c9b15811",
    "ee_text": "보편적인 치료제(코르티코스테로이드, 면역억제제 등의 치료) 또는 생물학적 제제에 적절히 반응하지 않거나, 반응이 소실되거나 또는 내약성이 없는 성인의 중등증에서 중증의 활동성 궤양성 대장염의 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601477/EE",
    "first_observed_at": "2026-08-27T13:17:35Z",
-   "last_observed_at": "2026-11-28T21:15:34Z",
-   "official_revision_date": "2026-05-20",
+   "last_observed_at": "2026-12-13T05:27:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202601477-7c08dbdb",
+   "content_sha256": "7c08dbdb2d3587affd90443a93ccd1d97d064cd8307345e3f3025e2164b348a9",
+   "text": "1. 용법 이 약의 권장 용량은 1일 1회 2 mg이다. 첫 3일 동안은 음식과 이 약을 함께 투여하는 것을 권장하며 그 이후는 음식과 관계없이 복용할 수 있다. 1) 약물 복용을 놓친 경우 이 약의 복용을 놓친 경우에는 다음 예정된 시간에 처방된 복용량을 복용해야 하며, 두 배로 늘려 복용하지 않는다. 2) 투여 중단 투여가 7일 이상 연속적으로 중단된 경우, 첫 3일 동안은 음식과 함께 다시 투여를 시작하는 것을 권장한다. 2. 특수 집단 1) 간장애 경증 또는 중등증의 간장애 환자에게는 용량 조절이 필요하지 않다. 이 약은 중증 간장애가 있는 환자에게 사용해서는 안 된다. 2) 소아 만 18세 미만의 소아에 대한 이 약의 안전성과 유효성은 아직 확립되지 않았다. 3. 투여 방법 이 약은 경구 투여한다. 투여 시작과 관련된 잠재적인 일시적 심박수 저하 효과를 약화시키기 위해 첫 3일 동안 이 약을 음식과 함께 투여하는 것이 권장된다(4. 일반적 주의항 참고). 그 후 이 약은 음식물 섭취와 관계없이 복용할 수 있다(9. 전문가를 위한 정보의 2) 약동학적 정보 항 참고). 이 약을 분할하거나 부수거나 씹는 방법으로 임상 시험을 수행하지 않았기 때문에, 정제는 분할하거나 씹지 말고 물과 함께 통째로 삼켜야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601477/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:46Z",
+   "last_observed_at": "2026-12-13T05:27:46Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199901180",
- "history_fetched_at": "2026-09-08T08:32:41Z",
  "revisions": [
   {
    "revision_id": "199901180-cfd4d0d3",
    "content_sha256": "cfd4d0d31fcaf3adad1029f240a80d2355ee201b20d8b0fd801d9513bee92a69",
    "ee_text": "육체피로, 병중병후, 식욕부진, 영양장해, 발열성소모성질환 등의 경우의 영양보급, 자양강장, 허약체질",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901180/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:41Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199901180-1d6fbd41",
+   "content_sha256": "1d6fbd410e9bf64b066e7604928921b5291731580ca1f267315f21faa4ca336a",
+   "text": "성인 1회1병, 1일1회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901180/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

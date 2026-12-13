@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B06AC04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507953",
- "history_fetched_at": "2026-09-08T08:49:55Z",
  "revisions": [
   {
    "revision_id": "201507953-6aa7ed03",
    "content_sha256": "6aa7ed03accec3a7df920e5f9e29eda5ab9973934c989bdafa4e6b016cf198a2",
    "ee_text": "구강인두 및 후두부를 제외한 성인의 유전성 혈관부종의 급성발작증상 치료",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507953/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:55Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:06Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507953-80fe3e3c",
+   "content_sha256": "80fe3e3cc9038e8f5d8356fafd188ccc5703683c94e8262b55ced04fb58594f1",
+   "text": "이 약 1 바이알은 2,100 IU 의 코네스타트알파를 함유하고 있으며, 무균 조작법을 이용하여 용해하고, 용해(reconstitution) 후 정맥으로만 투여한다. 1. 용법 1) 정맥으로만 투여한다. 2) 투여 전, 1 바이알당 14mL의 주사용수로 용해되고, 용해된 용액의 투여 용량은 약 5분에 걸쳐 천천히 정맥투여 되어야 한다. 2. 용량 HAE의 치료경험이 있는 검증된 의료진의 지시하에 루코네스트주 치료를 시작한다. 성인 루코네스트주 투여 용량 루코네스트주 용해액 (150IU/mL)의 투여용량 체중 84kg 미만 체중 kg당 50 IU 을 1회 정맥 투여 체중(kg)을 3으로 나눈 양 체중 84kg 이상 4,200 IU(2 바이알)을 1회 정맥 투여 28mL 루코네스트주의 권고 용량은 50 IU/kg(체중)이고, 최대 4200 IU(2 바이알)까지 투여될 수 있고, 약 5분에 걸쳐 천천히 정맥 투여되어야 한다. 만약 발작 증상이 지속되면, 추가 용량으로 권고용량(50 IU/kg에서 4,200 IU까지)이 투여될 수 있다. 단, 1회 용량이 4200 IU를 초과하여서는 안 되며, 24시간 내에 2회를 초과하여 투여하여서도 안 된다. 투여용량 계산 먼저 환자의 체중을 정한다. - 체중 84kg 미만 : 체중 84kg 미만의 환자들은 아래 식에 따라 투여용량을 계산한다. 투여용량(ml) = 체중 X 50 (IU/kg) = 체중(kg) 150 (IU/ml) 3 - 체중 84kg 이상 : 체중 84kg 이상의 환자들의 투여용량은 28ml 이고, 즉 4,200 IU (2 바이알)에 해당한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507953/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:06Z",
+   "last_observed_at": "2026-12-13T05:26:06Z"
   }
  ]
 }

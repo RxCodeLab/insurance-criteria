@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D08AJ58",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201210143",
- "history_fetched_at": "2026-08-28T13:24:29Z",
  "revisions": [
   {
    "revision_id": "201210143-7051c901",
    "content_sha256": "7051c901462dee388747dd99d23ae4a78f6e17ddb468e112c8e4b2b25455e892",
    "ee_text": "베인상처, 창상(상처), 긁힌 상처면의 살균소독, 치질의 경우 항문 살균소독",
-   "ee_doc_id": "11",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201210143/EE",
    "first_observed_at": "2026-08-28T13:24:29Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:46Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201210143-77d1d837",
+   "content_sha256": "77d1d8378259c4f30e647449f22c50b79f26bbdecc178e238f476296d05aca97",
+   "text": "1일 1~ 수회(여러차례) 환부(질환부위)에 뿌리거나 가아제 또는 탈지면에 적셔서 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201210143/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

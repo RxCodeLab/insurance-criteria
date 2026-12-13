@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:17Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201105954-048a40c7",
+   "content_sha256": "048a40c79606e1a56b90e00b14f3d1a4487724b9a08c56816ef77fd3fd76834f",
+   "text": "소아 : 프란루카스트수화물로서 1일 체중 kg당 7 mg을 아침, 저녁 식후 2회로 나누어 경구 투여한다. 이 약은 정제를 삼키거나 분할하여 복용하지 않으며, 소량의 물에 녹여서 복용한다. 숟가락에 소량의 물을 담고 이 약 1정을 넣어 정제가 붕해되도록 기다린 후 복용하기 전에 저어서 신속히 복용한다. 이 약으로서 1일 최고용량은 체중 kg당 10 mg이며, 1일 450 mg을 초과해서는 안 된다. 1회 체중 kg당 표준투여량은 아래와 같이 하며, 1일 2회 아침, 저녁 식후에 투여한다. 체중 현탁정 1회 투여량 (프란루카스트수화물로서) 12 kg 이상 18 kg 미만 50 mg 현탁정 1정 50 mg 18 kg 이상 25 kg 미만 70 mg 현탁정 1정 70 mg 25 kg 이상 35 kg 미만 100 mg 현탁정 1정 100 mg 35 kg 이상 45 kg 미만 140 mg 현탁정 1정 140 mg",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201105954/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:42Z",
+   "last_observed_at": "2026-12-13T05:25:42Z"
+  }
  ]
 }

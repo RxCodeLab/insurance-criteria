@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D04A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501423",
- "history_fetched_at": "2026-08-28T13:24:41Z",
  "revisions": [
   {
    "revision_id": "201501423-4470d92c",
    "content_sha256": "4470d92c5129f24bbdbd8149ed119e9149747fec1a4654f67ff43cfb876babb0",
    "ee_text": "- 다음 증상의 소염(항염) ㆍ 진통 : 삠, 타박상, 근육통, 요통, 어깨결림, 신경통, 류마티스통증 - 동창(언 상처)",
-   "ee_doc_id": "6",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501423/EE",
    "first_observed_at": "2026-08-28T13:24:41Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:59Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501423-33daaead",
+   "content_sha256": "33daaead61aa0dbfaaed4921c61acce56a055d0eef6f15e3bda7dcf56af21544",
+   "text": "1일 1~수회(여러 차례) 환부(질환부위)에 적당량을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501423/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:59Z",
+   "last_observed_at": "2026-12-13T05:25:59Z"
   }
  ]
 }

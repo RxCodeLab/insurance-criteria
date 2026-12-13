@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T13:40:14Z",
    "last_observed_at": "2026-08-27T13:40:14Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201802592-f42ecbac",
+   "content_sha256": "f42ecbac788dbc941fcf82d0366bbcdc1e71552b90bf52229ac618f1b756c16c",
+   "text": "성인: 덱시부프로펜으로서 1회 300 mg을 1일 2～4회 경구투여한다(복용한다). 단, 1일 덱시부프로펜으로서 1,200 mg을 초과하지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802592/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:25Z",
+   "last_observed_at": "2026-12-13T05:26:25Z"
+  }
  ]
 }

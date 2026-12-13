@@ -7,22 +7,31 @@
  "permit_date": "20240429",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040096]디멘히드리네이트|[M050894]신나리진",
+ "main_item_ingr": "[M050894]신나리진|[M040096]디멘히드리네이트",
  "main_item_ingr_eng": "Cinnarizine/Dimenhydrinate",
  "edi_code": "",
  "atc_code": "N07CA52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401010",
- "history_fetched_at": "2026-09-08T09:02:55Z",
  "revisions": [
   {
    "revision_id": "202401010-179994a4",
    "content_sha256": "179994a474bcb3f33d4f2031ec32bd7223c9d83dd521f636b35528d7077ef7fa",
    "ee_text": "메니에르 질환, 척추기저 부전에 의한 어지러움을 포함한 중추성/말초성 원인의 어지러움증 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401010/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:55Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-04-29"
+   "last_observed_at": "2026-12-13T05:27:34Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401010-49aaa8fb",
+   "content_sha256": "49aaa8fb1fc9da214cec5fefd3f8fae8774a4ea39f4f0153b3bd45b4f3b18fed",
+   "text": "성인 및 12세 이상의 소아 ; 1일 3회, 1회 1정을 식후에 복용한다. 치료 초기 또는 중증의 경우에는 하루 최대 5정까지 증량할 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401010/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:34Z",
+   "last_observed_at": "2026-12-13T05:27:34Z"
   }
  ]
 }

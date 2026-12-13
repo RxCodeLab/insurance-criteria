@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "M02AC",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197400233",
- "history_fetched_at": "2026-12-06T13:57:29Z",
  "revisions": [
   {
    "revision_id": "197400233-a4404fff",
    "content_sha256": "a4404fff311ab64ec97f7150fb0f6c38209c253e31ea0ec40134f6d136d4a0de",
    "ee_text": "견비통, 요통, 타박통, 염좌, 신경통, 류마치스, 관절염, 근육피로, 근육통, 손 발 귀등의 동상, 편도선염, 이하선염, 유선염 등의 소염진통",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400233/EE",
    "first_observed_at": "2026-08-28T13:23:37Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:07Z",
    "normalizer_version": 3
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a4404fff311ab64ec97f7150fb0f6c38209c253e31ea0ec40134f6d136d4a0de",
-  "12"
+ "usage_revisions": [
+  {
+   "revision_id": "197400233-a2682647",
+   "content_sha256": "a268264787b62cd0b0d56c7f20630fdd84a33d72d3bc07782d4f1835176bf749",
+   "text": "표면에 부착한 보호 시트를 때고 한편 테프모양으로 감겨있는 것은 필요한 만큼 풀어 적당한 형태로 갈라 환부에 붙인다. 1일 1-2회.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/197400233/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

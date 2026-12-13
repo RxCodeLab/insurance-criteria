@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200104061",
- "history_fetched_at": "2026-08-28T13:23:59Z",
  "revisions": [
   {
    "revision_id": "200104061-cacf4c0c",
    "content_sha256": "cacf4c0c5d62f2b6c2d9b922f05da8706eafd9378a85943e9fe9151b23d30f32",
    "ee_text": "체질 허약으로 피로하기 쉽고 혈색이 좋지 않으며 복통(배아픔), 두근거림, 손발이 화끈거리거나 냉하고 빈뇨 또는 다뇨(소변량 과다) 등을 수반하는 증상 : 소아허약체질, 피로권태, 신경질, 만성위장염, 소아야뇨증, 야제증(어린이가 밤에 울고 보채는 증상)",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104061/EE",
    "first_observed_at": "2026-08-28T13:23:59Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2021-05-28",
+   "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-08-28T13:23:59Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200104061-c970b37d",
+   "content_sha256": "c970b37d7379cc9007da2074cd64c46d14e6b240b6cc30dd8a92e30607cf2a6d",
+   "text": "보통 성인 1회 1포(1회용량) 1회 7~14세 2/3포, 4~6세 1/2포, 2~3세 1/3포, 1세 이하 1/4포를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104061/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:15Z",
+   "last_observed_at": "2026-12-13T05:25:15Z"
   }
  ]
 }

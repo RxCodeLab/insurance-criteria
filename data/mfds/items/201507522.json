@@ -7,22 +7,31 @@
  "permit_date": "20151102",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222945]노르에티스테론아세테이트|[M224167]에스트라디올반수화물",
+ "main_item_ingr": "[M224167]에스트라디올반수화물|[M222945]노르에티스테론아세테이트",
  "main_item_ingr_eng": "Estradiol Hemihydrate/Norethisterone Acetate",
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201507522",
- "history_fetched_at": "2026-08-27T12:13:03Z",
  "revisions": [
   {
    "revision_id": "201507522-8b0f76c1",
    "content_sha256": "8b0f76c1fb316161faba79136297a3c055471c6da9a06b0acd81d179370e67d9",
    "ee_text": "폐경후 1년 이상된 여성의 에스트로겐 결핍증상에 대한 호르몬 대체요법, 폐경후 여성의 골다공증 예방",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507522/EE",
    "first_observed_at": "2026-08-27T12:13:03Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:05Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201507522-5804f83f",
+   "content_sha256": "5804f83fab1bf3795768a6c00b394d673617728dd48ed33a0229c238291ff742",
+   "text": "이 약은 자궁적출술을 하지 않은 여성들에 대한 연속 호르몬 대체요법제로서, 1일 1회 경구투여하며, 중지 없이 가능한 같은 시간에 투여한다. 폐경후 여성의 골다공증 예방을 위한 호르몬 대체요법은 골 밀도에 대한 효과를 고려해야 한다. 골 밀도는 투여용량과 개인의 치료 내약성과 관련이 있다. 만약 치료 3개월 후에도 증상의 개선이 나타나지 않을 경우 증량된 연속 요법제의 투여가 고려되어야한다. 이전에 호르몬 대체요법을 받은 경험이 없는 무월경증 환자나 다른 연속 호르몬 대체요법제를 투여 받던 환자는 편리한 날 투여를 개시할 수 있으며 이전에 주기적 호르몬 대체요법제를 투여하던 환자는 출혈이 멈춘 후 바로 시작해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201507522/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:05Z",
+   "last_observed_at": "2026-12-13T05:26:05Z"
   }
  ]
 }

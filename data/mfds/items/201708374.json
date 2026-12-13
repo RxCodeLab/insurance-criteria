@@ -12,17 +12,15 @@
  "edi_code": "642507471",
  "atc_code": "V03AB32",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201708374",
- "history_fetched_at": "2026-09-08T08:52:40Z",
  "revisions": [
   {
    "revision_id": "201708374-06d4785c",
    "content_sha256": "06d4785c192976040b0dfe1db5af5267a93dc8b488a665997f54a1400199ebcd",
    "ee_text": "1. 약물중독 2. 만성 간질환에서의 간기능의 개선",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708374/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:40Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2022-12-25"
+   "last_observed_at": "2026-12-13T05:26:22Z"
   },
   {
    "revision_id": "201708374-75875517",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-12-15",
    "first_observed_at": "2026-09-08T08:52:40Z",
    "last_observed_at": "2026-09-08T08:52:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201708374-2b327f1f",
+   "content_sha256": "2b327f1ff2cc19f9ff8d34030003f16973a5a3bc830954cd285f35eeb413b173",
+   "text": "글루타티온으로서 1일 1회 100-200mg을 주사용수에 용해시켜 근육 또는 정맥주사 한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708374/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:22Z",
+   "last_observed_at": "2026-12-13T05:26:22Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "672900221",
  "atc_code": "J01DC05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600814",
- "history_fetched_at": "2026-09-08T08:39:54Z",
  "revisions": [
   {
    "revision_id": "200600814-f8ef6b84",
    "content_sha256": "f8ef6b844fce1156c1f2e070c11882886df59992e500ba01c7c9c90fa6063efe",
    "ee_text": "○ 유효균종 세포테탄에 감수성인 대장균, 시트로박터, 클레브시엘라, 엔테로박터, 세라티아, 프로테우스, 인플루엔자균, 박테로이드 ○ 적응증 - 패혈증 - 화상, 수술창 등의 표재성 2차감염 - 기관지염, 편도염(편도주위염, 편도주위농양), 기관지확장증(감염 시), 만성호흡기 질환의 2차감염, 폐렴, 폐농양, 농흉 - 신우신염, 방광염 - 담낭염, 담관염 - 복막염 - 자궁내감염, 골반사강염, 자궁주위조직염, 바토린선염",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600814/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:54Z",
-   "last_observed_at": "2026-11-28T21:15:14Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200600814-60dd3bc4",
+   "content_sha256": "60dd3bc4effe5fc7318ef04601cbe8b334a5f6431fb07de3ba59795c9377b080",
+   "text": "○ 성인 : 세포테탄으로서 1일 1 ～ 2 g(역가)을 2회 분할 정맥 또는 점적 정맥주사한다. ○ 중증 또는 난치성감염증 : 증상에 따라 이 약으로서 1일 성인은 4 g(역가)까지 증량하여 2회 분할 주사한다. 증상에 따라 적절히 증감한다. <주사액의 조제(키트주사제)> : 키트주사제는 점적 정맥주사용으로만 사용한다. 연통침을 사이에 끼워서 첨부된 용해액(생리식염주사액)에 녹여 점적 정맥주사한다(사용상의 주의사항 중 “14. 키트주사제의 용해 조작방법” 참고).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200600814/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:26Z",
+   "last_observed_at": "2026-12-13T05:25:26Z"
   }
  ]
 }

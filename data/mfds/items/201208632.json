@@ -12,17 +12,26 @@
  "edi_code": "650203940",
  "atc_code": "A02BC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201208632",
- "history_fetched_at": "2026-09-08T08:45:37Z",
  "revisions": [
   {
    "revision_id": "201208632-231b5dbd",
    "content_sha256": "231b5dbda52c9f5d031f555d341666b5fb59fc5911143fef6200663a64fe9cdd",
    "ee_text": "- 비미란성 위식도 역류질환의 치료 - 역류성 식도염의 재발방지를 위한 장기유지요법",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201208632/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:45:37Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:46Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201208632-cbf03977",
+   "content_sha256": "cbf03977d8d3c02d27ac7206bb934272931f3f6c1e2cf3da8d7825644ce1e0b1",
+   "text": "1. 비미란성 위식도 역류질환의 치료 : 에스-판토프라졸로서 1일 1회 10mg을 아침 식전 경구 투여한다. 증상경감은 일반적으로 2~4주내에 이루어지며, 통상 4주 복용으로 치유될 수 있다. 2. 역류성 식도염의 재발방지를 위한 장기유지요법 : 1일 1회 1정(에스-판토프라졸로 10mg)을 아침식전 복용, 만일 재발한 경우 1일 에스-판토프라졸 20mg으로 증량하였다가 치유 후 다시 1일 10mg으로 감량한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201208632/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:46Z",
+   "last_observed_at": "2026-12-13T05:25:46Z"
   }
  ]
 }

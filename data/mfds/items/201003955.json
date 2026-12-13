@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201003955",
- "history_fetched_at": "2026-08-28T13:24:23Z",
  "revisions": [
   {
    "revision_id": "201003955-acb57e22",
    "content_sha256": "acb57e22746d1885ab522260ec1612476833b142fb0167abaf8e3b94afaa2306",
    "ee_text": "○ 다음경우의 비타민 A, E, B1, B2, B6, C의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ눈의 건조감의 완화 ㆍ야맹증(밤에 잘 못보는 증상)",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003955/EE",
    "first_observed_at": "2026-08-28T13:24:23Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:39Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201003955-d1fdf2f7",
+   "content_sha256": "d1fdf2f79c3fb4336b766de0ce6decef653e4a6b338ff8ba0e61d9ef1ff400db",
+   "text": "만 8세 이상 및 성인 : 1회 1캡슐, 1일 1회 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201003955/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

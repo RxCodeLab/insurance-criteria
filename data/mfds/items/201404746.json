@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A02AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201404746",
- "history_fetched_at": "2026-08-28T13:24:38Z",
  "revisions": [
   {
    "revision_id": "201404746-cf980bd3",
    "content_sha256": "cf980bd3cb92f0b8db48ff37a408bf1b0a3b9e4852615a8bbe2cb4a0b0afe75f",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 체함, 구역, 구토, 위통, 신트림, 식욕감퇴(식욕부진), 소화불량, 과식",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404746/EE",
    "first_observed_at": "2026-08-28T13:24:38Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:56Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201404746-77ddcbb9",
+   "content_sha256": "77ddcbb9e4abf41e8f914358c838a00a2497479fff8959512d581818879612c8",
+   "text": "만 15세 이상 1회 1병, 1일 3회 만 11세 이상 - 만 15세 미만 1회 2/3병, 1일 3회 만 8세 이상 - 만 11세 미만 1회 1/2병, 1일 3회 만 5세 이상 - 만 8세 미만 1회 1/3병, 1일 3회 만 3세 이상 - 만 5세 미만 1회 1/4병, 1일 3회 식후 복용하며, 복용간격을 4시간 이상으로 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404746/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:56Z",
+   "last_observed_at": "2026-12-13T05:25:56Z"
   }
  ]
 }

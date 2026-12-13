@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A09A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810322",
- "history_fetched_at": "2026-09-08T08:42:53Z",
  "revisions": [
   {
    "revision_id": "200810322-ea858a82",
    "content_sha256": "ea858a82ffe25986a647448a40a18ac5c659e69daa30a444e76f2e3e93954057",
    "ee_text": "소화불량,식욕감퇴(식욕부진),과식,식체(위체),소화촉진,소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810322/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:42:53Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200810322-e9e6ab0e",
+   "content_sha256": "e9e6ab0e386d5a3868f79535610d08cbdf80e6793d24f63d39aa9a75d049f5d9",
+   "text": "1회 1-2정,1일 3회 식사후 씹지말고 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810322/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:36Z",
+   "last_observed_at": "2026-12-13T05:25:36Z"
   }
  ]
 }

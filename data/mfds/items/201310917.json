@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A11DB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201310917",
- "history_fetched_at": "2026-08-28T13:24:33Z",
  "revisions": [
   {
    "revision_id": "201310917-a70783a7",
    "content_sha256": "a70783a70f106558ccc7c4e0d0cce43f6df89abcb753724368ab6942b8dc50ae",
    "ee_text": "다음 제증상 완화: 눈의 피로, 근육통, 관절통(어깨결림, 요통, 오십견등). 신경통, 손 발의 저림 다음의 경우 비타민 B1, B6, B12의 보급 : 육체피로, 병중 병후의 체력저하시. 임신 수유기",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201310917/EE",
    "first_observed_at": "2026-08-28T13:24:33Z",
-   "last_observed_at": "2026-11-28T21:15:19Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:51Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201310917-53a8d15a",
+   "content_sha256": "53a8d15a4582c63a72f133f642c3693a9a4e2b7c79483dae07496f40a23509e9",
+   "text": "15세 이상 1일 1회 2~3정을 식후 즉시 씹지 말고 복용할 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201310917/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:51Z",
+   "last_observed_at": "2026-12-13T05:25:51Z"
   }
  ]
 }

@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "M02AA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200708277",
- "history_fetched_at": "2026-09-08T08:41:40Z",
  "revisions": [
   {
    "revision_id": "200708277-19df268e",
    "content_sha256": "19df268e1dd7aa22261740cd65f0fb941fcecc062d001a16868cd2de6a87e4ed",
    "ee_text": "다음 질환 및 증상의 진통ㆍ소염 : 퇴행성관절염(골관절염), 어깨관절주위염, 건ㆍ건초염(힘줄윤활막염), 건주위염, 상완골상과염(테니스 엘보우 등), 근육통, 외상후의 종창(부기)ㆍ동통(통증)",
-   "ee_doc_id": "35",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708277/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:40Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2026-08-11"
+   "last_observed_at": "2026-12-13T05:25:31Z"
   },
   {
    "revision_id": "200708277-6440f171",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:41:40Z",
    "last_observed_at": "2026-09-08T08:41:40Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200708277-0f06d856",
+   "content_sha256": "0f06d85686638f2349e4c5d9c4d000aff40a9a6db226e039c6de3d25b88c4173",
+   "text": "· S-Type : 약면의 박리지를 떼어낸 후 1회 1매를 1일 2회 환부(질환 부위)에 붙인다. · R-Type : 적당한 길이로 자르고 약면의 박리지를 떼어낸 후 1일 2회 환부(질환 부위)에 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200708277/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:31Z",
+   "last_observed_at": "2026-12-13T05:25:31Z"
   }
  ]
 }

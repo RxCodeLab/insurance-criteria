@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AX08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200403769",
- "history_fetched_at": "2026-09-08T08:38:24Z",
  "revisions": [
   {
    "revision_id": "200403769-02b05a8b",
    "content_sha256": "02b05a8baf798092032cb4edbd259ff2aaac4cb1112e115f812310dcb4b82d24",
    "ee_text": "소화기ㆍ부인과 질환에 의한 경련의 완화",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403769/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:24Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200403769-07f71569",
+   "content_sha256": "07f715692965fa6d944df65eed263ac6e4294bc281d54ff52bdd6bbb22246b12",
+   "text": "성인 : 알베린으로서 1회 40-80㎎ 1일 2-3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200403769/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

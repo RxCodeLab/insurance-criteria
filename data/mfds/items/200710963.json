@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D01AE23",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200710963",
- "history_fetched_at": "2026-09-08T08:41:56Z",
  "revisions": [
   {
    "revision_id": "200710963-fc5a8fad",
    "content_sha256": "fc5a8fad53d4580ea2e54c898f4d44c149eacec52d9b82bd9f9748bc5e918af3",
    "ee_text": "다음의 피부진균증 1) 백선 : 족부백선(발백선증,무좀), 고부백선(대퇴부백선)(완선(사타구니백선(증))), 체부백선 2) 어루러기",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710963/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:56Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200710963-872093ac",
+   "content_sha256": "872093ac9a854d08c96212ad50460523fbb4ce4592530546f0f73d7cc559a8fe",
+   "text": "1일 1회 환부(질환부위)에 바른다. 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200710963/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

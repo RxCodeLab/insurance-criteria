@@ -7,22 +7,31 @@
  "permit_date": "20170831",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M250314]오테라실칼륨|[M250313]기메라실|[M051785]테가푸르",
+ "main_item_ingr": "[M051785]테가푸르|[M250313]기메라실|[M250314]오테라실칼륨",
  "main_item_ingr_eng": "Gimeracil/Oteracil Potassium/Tegafur",
  "edi_code": "649807210",
  "atc_code": "L01BC53",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201706904",
- "history_fetched_at": "2026-09-08T08:52:18Z",
  "revisions": [
   {
    "revision_id": "201706904-ab188078",
    "content_sha256": "ab1880789b284572f4a3fa71841754e1464d2e23ba69e725326eceba55e362b2",
    "ee_text": "1)위암 진행성 및 전이성 또는 재발성 위암, 위암의 수술 후 보조화학요법 2)두경부암 진행성 또는 재발성 두경부암",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706904/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:18Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:20Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201706904-61f88858",
+   "content_sha256": "61f88858daad9d7abef736a7cb643141caa5b6adcda14ad3f3f7ee7569ba71ac",
+   "text": "보통, 성인에게 초회 투여량 (1회량)을 체표면적 기준으로, 1일 2회 아침, 저녁 식사 후 28일간 연일 경구투여하고 그 이후 14일간 휴약한다. 이것을 1 사이클로 하여 반복투여한다. 다만, 이 약의 투여에 의한 것으로 판단되는 임상 검사치 이상 (혈액검사, 간·신기능 검사) 및 소화기 증상이 발현하지 않아, 안전성에 문제가 없는 경우에는 휴약을 단축할 수 있으나, 그 경우에도 적어도 7일간은 휴약한다. 다만, 환자의 상태에 따라 적절히 증감한다. 증감량의 단계는 40,50,60,75mg/회로 한다. 증량은 위와 마찬가지로 안전성에 문제가 없어 증량이 가능한 것으로 판단되는 경우에 초회 기준량으로부터 한 단계 까지, 75mg/회를 한도로 한다. 다만, 감량은 보통, 한 단계씩 행하고, 최저투여량은 40mg/회로 한다. * 보통, 환자의 상태에 따라 증감하는 경우, 다음의 용량을 참고로 한다. 다만, 증량하는 경우는 1사이클마다 하고, 1단계 증량에서 멈춘다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706904/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

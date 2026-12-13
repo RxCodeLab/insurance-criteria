@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BE08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201501975",
- "history_fetched_at": "2026-08-28T13:24:42Z",
  "revisions": [
   {
    "revision_id": "201501975-dd05f089",
    "content_sha256": "dd05f089417d63007cae73ac51b984974e16e2879d142b58d76d2b265c427956",
    "ee_text": "발기부전 (erectile dysfunction)의 치료 이 약이 효과적이려면, 성적자극(sexual stimulation)을 필요로 한다. 이 약은 여성에 의한 사용을 그 적응증으로 하지 않는다.",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501975/EE",
    "first_observed_at": "2026-08-28T13:24:42Z",
-   "last_observed_at": "2026-11-28T21:15:20Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:26:00Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201501975-bb99b740",
+   "content_sha256": "bb99b740830017180312bd0e8cb58f7196f976a2f1e42d847fe95c975f011bd6",
+   "text": "성인 남성에서의 사용 이 약의 권장 용량은 10mg이며, 예상되는 성 행위 전에 식사에 상관없이 복용한다. 타다라필 (tadalafil) 10mg이 충분한 효과를 나타내지 않는 환자들에게는 20 mg을 시도하여도 좋다. 이 약은 적어도 성 행위 30 분 전부터 투여할 수 있다. 최대 권장 복용 빈도는 1일 1회이며, 이 약은 개별 포장에서 꺼낸 직후에 바로 혀 위에 놓고, 녹여서 물 없이 복용한다. 연장된 매일 투약 후에 대한 장기간 안전성이 확립되지 않았고, 또한 이 약의 효과가 보통 하루 이상 지속되기 때문에 이 약제를 지속적으로 매일 투여하는 것은 강하게 권장되지 않는다. [1.경고 항 및 11.1) 약력학적 특성 항 참조] 고령 남성에서의 사용 고령 환자에서 용량 조절 (dosage adjustments)을 필요로 하지 않는다. 신기능 장애가 있는 남성에서의 사용 경증 내지 중등도의 신장애가 있는 환자에서 용량조절을 필요로 하지 않는다. 심한 신장애 환자에서 최대 권장용량은 10mg이다. [11.2) 약동학적 특성 항 참조]. 간 기능 장애가 있는 남성에서의 사용 권장 용량은 10mg이며, 예상되는 성 행위 전에 식사에 상관없이 복용한다. 중증 간기능부전 환자(Child-Pugh Class C)에서 이 약의 안전성에 대한 임상자료는 제한적이므로 처방하는 경우, 의사는 신중하게 개개의 이익/위험(benefit/risk) 을 평가하여야 한다. 간 장애 (hepatic impairment) 환자들에게 10mg 보다 고용량을 투여한 자료가 없다. [3.다음 환자에는 신중히 투여할 것 항 및 11.2) 약동학적 특성 항 참조]. 당뇨병이 있는 남성에서의 사용 당뇨병 환자에서 용량 조절을 필요로 하지 않는다. 소아 및 청소년에서의 사용 이 약은 18세 미만의 사람에게 사용해서는 안 된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501975/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:00Z",
+   "last_observed_at": "2026-12-13T05:26:00Z"
   }
  ]
 }

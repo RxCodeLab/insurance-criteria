@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201508550",
- "history_fetched_at": "2026-09-08T08:50:04Z",
  "revisions": [
   {
    "revision_id": "201508550-7dbb28e3",
    "content_sha256": "7dbb28e3f6e75941b2f5a72a25d634c5b5c4ca793a57dfa07ac3d922914852b1",
    "ee_text": "만 18세 이상 ~ 만 60세 이하에서 대유행 인플루엔자(A/Vietnam/1194/2004(H5N1))의 예방",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508550/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:50:04Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:07Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201508550-c3b2deb6",
+   "content_sha256": "c3b2deb66f40a65284986f5c5ea5402c7b55cac4419cdf0c07eb8c18678a6729",
+   "text": "만 18세 이상 ~ 만 60세 이하: 1 mL 주사기를 이용하여 0.5 mL을 빼내어 21일 간격으로 2회, 근육주사로 접종한다. 만 18세 이상 ~ 만 60세 이하: 1 mL 주사기를 이용하여 0.5 mL을 빼내어 21일 간격으로 2회, 근육주사로 접종한다. 접종방법은 다음과 같다: ① 바이알을 가볍게 흔들어 준다. 이물 및/또는 물리적 성상의 이상이 있는지 육안으로 확인해야 하며, 이상이 관찰될 경우 폐기한다. ② 이 백신의 용량은 5회의 백신 접종 분량에 해당한다. ③ 매번 접종하기 전에 바이알을 잘 흔들어주어야 한다. ④ 각각의 백신 용량 0.5mL를 주사용 시린지로 취해서, 근육 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201508550/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:07Z",
+   "last_observed_at": "2026-12-13T05:26:07Z"
   }
  ]
 }

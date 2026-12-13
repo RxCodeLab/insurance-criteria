@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "N01BA05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200500360",
- "history_fetched_at": "2026-09-08T08:38:53Z",
  "revisions": [
   {
    "revision_id": "200500360-e059e8f5",
    "content_sha256": "e059e8f5720141ad196a18a8a5cd4516a5da90ac03a5073890a16d01fcf1c84c",
    "ee_text": "치아발생에 따른 치통의 일시적 완화",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500360/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:38:53Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2018-08-26"
+   "last_observed_at": "2026-12-13T05:25:22Z"
   },
   {
    "revision_id": "200500360-89ec8593",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:38:53Z",
    "last_observed_at": "2026-09-08T08:38:53Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200500360-96f01e6f",
+   "content_sha256": "96f01e6f2ce6c042a65da5d74413d9fb0c23897ed61752dfa5717c4d0a724e52",
+   "text": "손을 깨끗이 한 후 튜브 입구 부분의 표시된 절단선을 따라 자른 후, 손가락이나 면봉에 적량을 덜어 잇몸 주위에 바른다. 1일 4회를 넘기지 않는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200500360/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:22Z",
+   "last_observed_at": "2026-12-13T05:25:22Z"
   }
  ]
 }

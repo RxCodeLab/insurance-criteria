@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N06BX07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502486",
- "history_fetched_at": "2026-09-08T08:39:21Z",
  "revisions": [
   {
    "revision_id": "200502486-64274e5f",
    "content_sha256": "64274e5f69ab7dfd54f27814ae77ff700c3f1e11c01364a06d7f9ea462cd80d4",
    "ee_text": "다음 질환으로 인한 증상(기억력·주의력·집중력 감소, 지남력장애, 언어·행동장애, 정서불안, 의욕결핍)의 개선 : 알쯔하이머형 치매, 다발경색성 치매, 뇌기능부전으로 인한 기질성 뇌증후군",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502486/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:21Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502486-533afdab",
+   "content_sha256": "533afdabb31a123a13f2695112289d186e5f29b11352fb29e0ed623c372e9b08",
+   "text": "성인 : 옥시라세탐으로서 1회 800㎎ 1일 2회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502486/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

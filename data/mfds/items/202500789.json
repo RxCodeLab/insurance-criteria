@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D02AF",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500789",
- "history_fetched_at": "2026-09-08T09:03:48Z",
  "revisions": [
   {
    "revision_id": "202500789-0562ef4c",
    "content_sha256": "0562ef4cb207730189d5198eac864eeaf07680fd329d39d5851ca2b32a598bab",
    "ee_text": "여드름 치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500789/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:48Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2025-04-03"
+   "last_observed_at": "2026-12-13T05:27:38Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500789-58463ac4",
+   "content_sha256": "58463ac4ca809ae7609cb8514c38a0475190cef9cacc477cf6377540feec0dbf",
+   "text": "1일 2회 아침, 저녁으로 바른다 과도한 피부 건조가 발생할 수 있으므로 1일 1회로 시작한다. 피부 건조 또는 벗겨짐이 발생할 경우 이틀에 한 번으로 적용 횟수를 줄일 수 있다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500789/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:38Z",
+   "last_observed_at": "2026-12-13T05:27:38Z"
   }
  ]
 }

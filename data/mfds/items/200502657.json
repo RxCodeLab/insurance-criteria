@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A16AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502657",
- "history_fetched_at": "2026-09-08T08:39:22Z",
  "revisions": [
   {
    "revision_id": "200502657-68cca303",
    "content_sha256": "68cca303994d74400f19911c839590467410d9f9c5d471a69003d981028acc32",
    "ee_text": "1. 1차성, 2차성 카르니틴결핍증 2. 허혈성심질환에 의한 심근대사장애 : 협심증, 급성심근경색",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502657/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:22Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:24Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200502657-49f9593f",
+   "content_sha256": "49f9593f069cc37a1c24bb8d76fa555fdf53caf75172933c655f5ffeb0650ac2",
+   "text": "(경구 : 정제, 액제) 성인 : 엘-카르니틴으로서 1일 2-3g을 2-3회 분할 경구투여한다. 연령, 증상에 따라 적절히 증감한다. (주사제) 성인 : 엘-카르니틴으로서 1일 2-3g을 2-3회 분할하여 근육 또는 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502657/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:24Z",
+   "last_observed_at": "2026-12-13T05:25:24Z"
   }
  ]
 }

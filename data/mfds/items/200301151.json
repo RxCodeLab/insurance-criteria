@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "C09BA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200301151",
- "history_fetched_at": "2026-08-28T13:24:02Z",
  "revisions": [
   {
    "revision_id": "200301151-c398e297",
    "content_sha256": "c398e29769bd06593cabe717820e7e38db2422560ed6cb4c925d0b0ca01a8672",
    "ee_text": "병용치료가 요구되는 고혈압 환자의 치료",
-   "ee_doc_id": "3",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301151/EE",
    "first_observed_at": "2026-08-28T13:24:02Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:18Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200301151-f5bbae4c",
+   "content_sha256": "f5bbae4cd22f30295b5abee606143e95062c3203e8e79b7d952b65c5db605d27",
+   "text": "1. 보통성인 1일1회1정을 경구 투여한다. 2. 신기능 장애환자의 경우 1) 크레아티닌 청소율이 30 ~ 80㎖/min인 경우 1일 1회 1/2정 복용(투약기간중 2개월마다 칼륨과 크레아티닌치의 검사가 필요함) 2) 크레아티닌 청소율이 30㎖/min이하이거나 혈중 크레아티닌치가 250마이크로mol/ℓ이상인 경우 투여하지 않는다. 3. 고령자 신기능이 저하된 경우 초기에는 1회 1/2정을 투여하는 것이 바람직하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200301151/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:18Z",
+   "last_observed_at": "2026-12-13T05:25:18Z"
   }
  ]
 }

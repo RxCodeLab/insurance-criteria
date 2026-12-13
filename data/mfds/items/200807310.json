@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:15Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200807310-75c4a082",
+   "content_sha256": "75c4a082df8b0ac887209059b6f2a3f60a6739f9a890d110b1acfccf5721aa5c",
+   "text": "성인: 1일 1회, 1회 2정(디펜히드라민염산염으로서 50mg)을 취침 전 경구투여한다. 개인에 따라 1회 2정(디펜히드라민염산염으로서 50mg) 복용 시 과도한 진정작용이 나타날 경우 1회 1정(디펜히드라민염산염으로서 25mg)을 복용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807310/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:35Z",
+   "last_observed_at": "2026-12-13T05:25:35Z"
+  }
  ]
 }

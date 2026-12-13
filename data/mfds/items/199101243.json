@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "J02AB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199101243",
- "history_fetched_at": "2026-12-11T06:06:37Z",
  "revisions": [
   {
    "revision_id": "199101243-549d652d",
    "content_sha256": "549d652dab7c0ece500f51fb63af1218530b94c53b942e0ac5f95dce71f0a405",
    "ee_text": "1. 피부표면이나 내부의 진균증 1) 피부진균에 의한 피부, 모발, 손발톱의 감염(피부진균증, 조진균증, 만성점막 피부 칸디다증 등), 특히 넓은 부위나 피부 깊숙이 있는 병소나 모발, 손발톱 등 국소적 치료가 곤란하거나 효과가 없는 경우 2) 구강내와 위장관의 진균에 의한 감염 3) 질칸디다증, 특히 만성이거나 국소적 치료로 효과가 없는 경우 4) 전신적 진균 감염증: 전신적 칸디다증, 남아메리카 효모균증(paracoccidioidomycosis), 히스토플라스마증, 콕시디오이테스증 등 2. 전신적 진균 감염증과 만성점막피부칸디다증의 재발방지 3. 감염에 대한 저항력이 감소된 환자(암, 기관이식, 화상환자 등)에 있어서 진균감염의 예방",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101243/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:11Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:09Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "549d652dab7c0ece500f51fb63af1218530b94c53b942e0ac5f95dce71f0a405",
-  "5"
+ "usage_revisions": [
+  {
+   "revision_id": "199101243-3bb1e715",
+   "content_sha256": "3bb1e715bc8bd7df23bc6a18a5b99cd9024b5ec12e53629095c75c02b7652a1c",
+   "text": "1. 질칸디다증 : 케토코나졸로서 아침, 저녁 200mg씩 5일간 투여한다. 2. 기타 모든 질환 : 이 약을 1일 200mg씩 투여한다. 증상이 소실된 후 적어도 1주일까지는 1일 200mg씩 투여한다. 3. 진균감염의 재발방지 및 예방 : 1일 200mg씩 투여한다. * 증상이 호전되지 않을 경우는 1일 최대 400mg까지 증량할 수 있다. * 소아는 체중에 따라 1일 50mg 또는 100mg으로 감량한다. * 흡수율을 높이기 위해 식사중에 투여해야 한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199101243/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
  ]
 }

@@ -7,21 +7,19 @@
  "permit_date": "20000812",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M089642]천마엑스산|[M089579]황기엑스산|[M051650]인삼엑스산|[M089505]창출엑스산|[M089584]신곡엑스산|[M089527]백출엑스산|[M089626]맥아엑스산|[M089506]진피엑스산|[M089568]반하엑스산|[M089528]복령엑스산|[M089587]택사엑스산|[M089572]건강엑스산|[M085093]황백엑스산|[M089512]생강엑스산",
+ "main_item_ingr": "[M089527]백출엑스산|[M089584]신곡엑스산|[M089505]창출엑스산|[M051650]인삼엑스산|[M089579]황기엑스산|[M089642]천마엑스산|[M089626]맥아엑스산|[M089506]진피엑스산|[M089568]반하엑스산|[M089528]복령엑스산|[M089587]택사엑스산|[M089572]건강엑스산|[M085093]황백엑스산|[M089512]생강엑스산",
  "main_item_ingr_eng": "Alisma Rhizome Extract Powder/Astragalus Root Extract Powder/Atractylodes Rhizoma Alba Extract Powder/Atractylodes Rhizome Extract Powder/Citrus Unshiu Peel Extract Powder/Gastrodia Rhizome Extract Powder/Ginger Extract Powder/Ginseng Extract Powder/Hordei Fructus Germinatus Extract Powder/Massa Medicata Fermentata Extract Powder/Phellodendron Bark Extract Powder/Pinellia Tuber Extract Powder/Poria Extract Powder/Raw Ginger Extract Powder",
  "edi_code": "",
  "atc_code": "A16AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200005605",
- "history_fetched_at": "2026-08-28T13:23:56Z",
  "revisions": [
   {
    "revision_id": "200005605-9ffab8db",
    "content_sha256": "9ffab8db76a804e1d1cbc4908979daa7e6a691cd5d66815ae2c842365e05355c",
    "ee_text": "한방건강보험용",
-   "ee_doc_id": "10",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005605/EE",
    "first_observed_at": "2026-08-28T13:23:56Z",
-   "last_observed_at": "2026-11-28T21:15:11Z",
-   "official_revision_date": "2020-03-05",
+   "last_observed_at": "2026-12-13T05:25:14Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:56Z",
    "last_observed_at": "2026-08-28T13:23:56Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200005605-9ffab8db",
+   "content_sha256": "9ffab8db76a804e1d1cbc4908979daa7e6a691cd5d66815ae2c842365e05355c",
+   "text": "한방건강보험용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005605/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
   }
  ]
 }

@@ -7,22 +7,31 @@
  "permit_date": "20210511",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M222996]리보플라빈포스페이트나트륨|[M096429]시아노코발라민|[M222996]리보플라빈포스페이트나트륨|[M096429]시아노코발라민",
+ "main_item_ingr": "[M096429]시아노코발라민|[M222996]리보플라빈포스페이트나트륨|[M096429]시아노코발라민|[M222996]리보플라빈포스페이트나트륨",
  "main_item_ingr_eng": "Cyanocobalamin/Riboflavin Sodium Phosphate",
  "edi_code": "",
  "atc_code": "A11JA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103773",
- "history_fetched_at": "2026-09-08T09:00:10Z",
  "revisions": [
   {
    "revision_id": "202103773-4dca5311",
    "content_sha256": "4dca53110fbdf4e1738c48770c1d7f0b19b37aab236f50ee5c5a8ec55fbe902b",
    "ee_text": "다음 경우의 비타민 B2의 보급 - 육체피로, 임신ㆍ수유기, 병중ㆍ병후(병을 앓는 동안이나 회복 후) 체력 처하시 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103773/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:10Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-05-11"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202103773-876017f2",
+   "content_sha256": "876017f23c205a68eefd5639ad944b5f54b87ef5eebbc0509f9f333898ca6769",
+   "text": "1. 만 8세 이상 : 1일 2회, 1회 9 mL 2. 만 24개월 이상 ~ 만 8세 미만 : 1일 2회, 1회 4.5 mL 3. 만 12개월 이상 ~ 만 24개월 미만 : 1일 2회, 1회 2.25 mL 4. 만 3개월 이상 ~ 만 12개월 미만 : 1일 2회, 1회 1.5 mL 식후에 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103773/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

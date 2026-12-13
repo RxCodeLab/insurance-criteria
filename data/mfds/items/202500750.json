@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:33Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202500750-121c99d2",
+   "content_sha256": "121c99d24a31f4726622878a6b9fdc6b3f34a82213cb0723851358e5f3914a1c",
+   "text": "남성의 설사형 과민성 대장증후군 : 성인 남성에게 라모세트론염산염으로서 5㎍을 1일 1회 경구투여한다. 증상에 따라 용량을 적절히 증감하며, 1일 최소투여량은 2.5㎍이고, 최대투여량은 10㎍이다. 여성의 설사형 과민성 대장증후군 : 성인 여성에게 라모세트론염산염으로서 2.5㎍을 1일 1회 경구투여한다. 2.5㎍으로 증상 완화가 불충분한 경우 용량을 증량 가능하다. 단, 1일 최대투여량은 5㎍이다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500750/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:38Z",
+   "last_observed_at": "2026-12-13T05:27:38Z"
+  }
  ]
 }

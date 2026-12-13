@@ -13,6 +13,10 @@
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200000744",
  "history_fetched_at": "2026-12-04T22:10:13Z",
+ "history_revision": [
+  "caf21171efa2acaa522d6648a00a94a032671aedf15a25de08d009366348abe3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000744/EE"
+ ],
  "revisions": [
   {
    "revision_id": "200000744-caf21171",
@@ -35,8 +39,15 @@
    "last_observed_at": "2026-08-27T12:57:00Z"
   }
  ],
- "history_revision": [
-  "caf21171efa2acaa522d6648a00a94a032671aedf15a25de08d009366348abe3",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000744/EE"
+ "usage_revisions": [
+  {
+   "revision_id": "200000744-195c215f",
+   "content_sha256": "195c215f2cfeee0e9e61998bf3b99c915e4897cd026a40212140afb8af5913ab",
+   "text": "성인(만15세 이상) : 1회 2캡슐 1일 3회, 식후 30분이내에 복용하십시오.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000744/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:14Z",
+   "last_observed_at": "2026-12-13T05:25:14Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D07XA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202303158",
- "history_fetched_at": "2026-09-08T09:02:31Z",
  "revisions": [
   {
    "revision_id": "202303158-84fa0bd8",
    "content_sha256": "84fa0bd881f15dc2c89c1f607c75ed7730f59cb2aad9822359f8231d1c0fe5e6",
    "ee_text": "알레르기 피부염, 화장독, 땀띠, 가려움, 접촉피부염(기저귀 발진), 면도 자극, 피부 거칠어짐 방지",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303158/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:31Z",
-   "last_observed_at": "2026-11-28T21:15:32Z",
-   "official_revision_date": "2023-11-16"
+   "last_observed_at": "2026-12-13T05:27:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202303158-3b556947",
+   "content_sha256": "3b55694728c59d03ddffccb124f9519f99630b39c687307381d0103b976a0334",
+   "text": "1일 수회(여러 차례) 적당량을 환부(질환 부위)에 바르거나 가제 등에 묻혀서 붙인다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303158/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:32Z",
+   "last_observed_at": "2026-12-13T05:27:32Z"
   }
  ]
 }

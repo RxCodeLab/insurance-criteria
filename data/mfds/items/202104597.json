@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N07AX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202104597",
- "history_fetched_at": "2026-09-08T09:00:16Z",
  "revisions": [
   {
    "revision_id": "202104597-36fcca1a",
    "content_sha256": "36fcca1aa5d7ed1628bac66cca1065c64b85db1661cf353725a5a6d968841851",
    "ee_text": "뇌혈관 결손에 의한 2차 증상 및 변성 또는 퇴행성 뇌기질성 정신증후군 : - 노인성 인식장애 : 기억력저하, 착란, 방향감각상실, 의욕 및 자발성저하, 집중력감소. - 감정 및 행동변화 : 정서불안, 자극과민성, 관심부족. - 노인성 가성우울증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104597/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:16Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-06-15"
+   "last_observed_at": "2026-12-13T05:27:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202104597-9151131e",
+   "content_sha256": "9151131e02e3e0549e9c3dbbb8259ae709bf03ab86d0a721c9ced120c099f4a0",
+   "text": "콜린알포세레이트로서 1일 1회 1g을 근육 또는 정맥주사한다. 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202104597/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:11Z",
+   "last_observed_at": "2026-12-13T05:27:11Z"
   }
  ]
 }

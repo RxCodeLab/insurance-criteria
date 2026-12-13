@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201505059",
- "history_fetched_at": "2026-09-08T08:49:24Z",
  "revisions": [
   {
    "revision_id": "201505059-bd1150a9",
    "content_sha256": "bd1150a9a909c93df0d902fdfa034969a80b4eb635c591b7b2ece0bfe0d0f03e",
    "ee_text": "- 안구 자극 및 작열감 일시적 완화 - 안구 자극 악화 예방을 위한 윤활제",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505059/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:49:24Z",
-   "last_observed_at": "2026-11-28T21:15:21Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:03Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201505059-0feb412e",
+   "content_sha256": "0feb412edbe523793973dc1eab70906189491a949568ee00b3060ebd20203bb5",
+   "text": "증상이 있는 눈의 아래 눈꺼풀을 아래로 당겨 눈꺼풀 내부에 연고 소량(1/4인치)을 도포한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505059/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:03Z",
+   "last_observed_at": "2026-12-13T05:26:03Z"
   }
  ]
 }

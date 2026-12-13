@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "R05CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199201048",
- "history_fetched_at": "2026-12-11T08:32:01Z",
  "revisions": [
   {
    "revision_id": "199201048-b41c1744",
    "content_sha256": "b41c17440bea68f6d9ad92ee893546fc68d7bb6e2de4f7491d46e2ce6cb23a9f",
    "ee_text": "다음 질환에서의 객담(가래)배출곤란 : 급ㆍ만성기관지염, 기관지천식, 후두염, 부비동염, 낭성섬유증",
-   "ee_doc_id": "21",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201048/EE",
    "first_observed_at": "2026-08-28T13:23:44Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2022-07-18",
+   "last_observed_at": "2026-12-13T05:25:09Z",
    "normalizer_version": 3
   },
   {
@@ -34,9 +32,15 @@
    "last_observed_at": "2026-08-28T13:23:44Z"
   }
  ],
- "history_revision": [
-  "b41c17440bea68f6d9ad92ee893546fc68d7bb6e2de4f7491d46e2ce6cb23a9f",
-  "21"
- ],
- "history_fetched_at_verified": true
+ "usage_revisions": [
+  {
+   "revision_id": "199201048-378f67ec",
+   "content_sha256": "378f67ec1c0de73161e0d249b6e27bb6b08a27a5ca333b731b52c97b28b51012",
+   "text": "아세틸시스테인으로서 다음 용량을 식전에 소량의 물과 함께 복용한다. 1. 급성질환 성인 : 1회 200 mg 1일 3회 소아 : 6 ～ 14세 1회 200 mg 1일 2회 2. 만성질환 성인 : 1회 200 mg 1일 2회 소아 : 6 ～ 14세 1회 100 mg 1일 3회 3. 낭성섬유증 소아 : 6세 이상 1회 200 mg 1일 3회",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201048/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:09Z",
+   "last_observed_at": "2026-12-13T05:25:09Z"
+  }
+ ]
 }

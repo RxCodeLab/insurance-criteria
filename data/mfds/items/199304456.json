@@ -12,7 +12,6 @@
  "edi_code": "649801294",
  "atc_code": "N02AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304456",
- "history_fetched_at": "2026-09-08T08:28:58Z",
  "revisions": [
   {
    "revision_id": "199304456-240f8144",
@@ -21,8 +20,26 @@
    "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:58Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304456/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304456-44f421bc",
+   "content_sha256": "44f421bc37fa0e562318592742f8a1d265d5fccc521fadd7868fc3d65b7a64ec",
+   "text": "(주사제) 성인 1회 5∼10 mg을 피하주사하고, 전신마취의 보조 목적으로 정맥주사도 가능하나 천천히 투여하며, 심한 암성통증의 완화 목적으로 점적 정맥주사할 수 있다. 연령, 증상에 따라 적절히 증감한다(사용상의 주의사항 11. 적용상의 주의 참고).",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304456/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:33:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "240f8144935ce3ccf91ccabcf6656ffaf77fda45b40efd827f580ff13bcd54e2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304456/EE"
  ]
 }

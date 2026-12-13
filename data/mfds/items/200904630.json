@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:16Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200904630-c00d4f36",
+   "content_sha256": "c00d4f365a4aa2d360a2b642ab9fcbf74d7af01fc2fa6e4e86541070dbbad1de",
+   "text": "이 약은 1일 1회 복용하되, 천식 환자의 경우 저녁에 복용하고, 알레르기비염 환자의 경우는 환자의 상태에 따라 투약시간을 정한다. 천식과 알레르기비염이 모두 있는 환자는 1일 1회, 1회 1정을 저녁에 복용하도록 한다. 천식 또는 알레르기비염 10 mg 정제 성인 및 15세 이상의 청소년 : 몬테루카스트로서 1일 1회 10 mg을 경구투여한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200904630/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "B01AB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201004638",
- "history_fetched_at": "2026-09-08T08:44:09Z",
  "revisions": [
   {
    "revision_id": "201004638-09e6269c",
    "content_sha256": "09e6269c00a0ad8a057b205ab34b91abf8d6ccde39e94cd0a51a5d9112d27bed",
    "ee_text": "정맥용 카테터나 캐뉼라의 개통성 유지(이 약은 카테터나 캐뉼라의 세척용으로 사용한다.)",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004638/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:44:09Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:39Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201004638-bc960b3a",
+   "content_sha256": "bc960b3aa593979cc3620aff9991b0efba8002aaa997c00cf37aeea7a0999bc3",
+   "text": "이 약 2mL (200 I.U)을 혈관내 카테터나 캐뉼라의 개통성을 유지하기 위한 목적으로 필요시 또는 4시간에서 8시간의 간격을 두고 사용한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201004638/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:39Z",
+   "last_observed_at": "2026-12-13T05:25:39Z"
   }
  ]
 }

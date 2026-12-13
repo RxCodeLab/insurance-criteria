@@ -12,22 +12,26 @@
  "edi_code": "",
  "atc_code": "G04BD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198200157",
- "history_fetched_at": "2026-12-06T18:04:43Z",
  "revisions": [
   {
    "revision_id": "198200157-ec847030",
    "content_sha256": "ec8470301566280defaae33ccb339d6d5973430bae3f4fa366831bf881591159",
    "ee_text": "다음 질환에 수반되는 빈뇨 및 잔뇨감 : 신경성빈뇨, 만성 전립선염, 만성 방광염",
-   "ee_doc_id": "7",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200157/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:26:48Z",
-   "last_observed_at": "2026-11-28T21:15:08Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:07Z"
   }
  ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "ec8470301566280defaae33ccb339d6d5973430bae3f4fa366831bf881591159",
-  "7"
+ "usage_revisions": [
+  {
+   "revision_id": "198200157-4e4636d1",
+   "content_sha256": "4e4636d11bd9aa37f6b48440522cf75353b8137f5aee27369e46fdced95ae048",
+   "text": "플라복세이트염산염으로서 1회 200mg 1일 3회 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198200157/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:07Z",
+   "last_observed_at": "2026-12-13T05:25:07Z"
+  }
  ]
 }

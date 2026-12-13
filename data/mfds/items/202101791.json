@@ -7,22 +7,31 @@
  "permit_date": "20210223",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M223220]클로르헥시딘글루콘산염 액|[M203064]리도카인염산염일수화물",
+ "main_item_ingr": "[M203064]리도카인염산염일수화물|[M223220]클로르헥시딘글루콘산염 액",
  "main_item_ingr_eng": "Chlorhexidine Gluconate Solution/Lidocaine Hydrochloride Monohydrate",
  "edi_code": "",
  "atc_code": "N01BB52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202101791",
- "history_fetched_at": "2026-08-28T13:25:23Z",
  "revisions": [
   {
    "revision_id": "202101791-33cdd38c",
    "content_sha256": "33cdd38cd9eded0d51ff92d994bfc916d4a7dca192bd2ccfb1acf86b8bd96326",
    "ee_text": "(겔제) 다음 시술시 표면마취, 소독, 윤활작용 : 카테터 삽입, 요도(남성·여성)내 수술, 각종 내시경 검사, 삽관, 시술로 인한 직장과 결장에서의 손상 예방",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101791/EE",
    "first_observed_at": "2026-08-28T13:25:23Z",
-   "last_observed_at": "2026-11-28T21:15:30Z",
-   "official_revision_date": "2021-02-23",
+   "last_observed_at": "2026-12-13T05:27:08Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202101791-8baf5749",
+   "content_sha256": "8baf57496604e5ac04f2666d0d7e99135e42a5bcb3715f23ccae9985a7f8bd83",
+   "text": "1. 카테터삽입 이 약 6 mL 또는 11 mL를 주입한다. 귀두와 요도를 깨끗이 한 후 요도에 서서히 주입하고 국소마취와 소독효과가 나타낼 때까지 귀두를 압박한다. 2. 방광경검사 이 약 11 mL를 사용하며, 필요시 6 mL 또는 11 mL를 추가로 주입한다. 외부조임근을 포함하여 전체요도에 도포한다. 3. 요도협착(요도구절개술) 이 약 11 mL를 사용하며, 필요시 6 mL 또는 11 mL를 추가로 주입하고 클램프로 집어준다. 요도 마취효과는 5 ∼ 10분 후 나타난다. 4. 소독 이 약 6 mL 또는 11 mL 를 점막에 골고루 바르거나 주입한다. 5. 기타 적용부위에 6 mL 또는 11 mL를 천천히 주입하며, 삽입될 카테터나 시술도구에 골고루 도포한다. 국소마취 및 소독효과는 5 ∼ 10분 후에 나타난다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202101791/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:08Z",
+   "last_observed_at": "2026-12-13T05:27:08Z"
   }
  ]
 }

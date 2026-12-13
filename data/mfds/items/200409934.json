@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "S01XA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200409934",
- "history_fetched_at": "2026-08-28T13:24:06Z",
  "revisions": [
   {
    "revision_id": "200409934-55164599",
    "content_sha256": "5516459920e99eb41b41ce11eab223ad4c16a83ef1c3274157184be78b3f1964",
    "ee_text": "눈의 피로, 결막충혈, 눈병예방(수영후, 먼지나 땀이 눈에 들어간 때 등), 자외선 및 기타의 광선에 의한 눈염증(설안염[눈(snow)에 의한 눈의 염증] 등), 안검염[눈꺼풀염](눈꺼풀의 진무름), 하드콘택트렌즈 착용시의 불쾌감, 눈의 가려움, 눈의 침침함(눈곱이 많이 낄 때 등)",
-   "ee_doc_id": "16",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200409934/EE",
    "first_observed_at": "2026-08-28T13:24:06Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:21Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200409934-0efacadc",
+   "content_sha256": "0efacadc7a125f10a44c69650341e68e8ba69f1c7ae299080314c3ed274f6bf7",
+   "text": "1회 2-3적, 1일 5-6회 점안[눈에 넣음]한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200409934/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:21Z",
+   "last_observed_at": "2026-12-13T05:25:21Z"
   }
  ]
 }

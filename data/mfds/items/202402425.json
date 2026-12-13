@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "D10AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202402425",
- "history_fetched_at": "2026-09-08T09:03:23Z",
  "revisions": [
   {
    "revision_id": "202402425-e77a15be",
    "content_sha256": "e77a15be7d97d2f664710e37545bfea62cf32b945bbf9559db24ce7d2ae98755",
    "ee_text": "경증 내지 중등증의 염증성 여드름의 국소치료",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402425/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:23Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-10-14"
+   "last_observed_at": "2026-12-13T05:27:36Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202402425-81d4137e",
+   "content_sha256": "81d4137eaf8cfde242de11a7b9a33f3648666ba707c23a74ed466f1b5b73c950",
+   "text": "환부를 깨끗이 씻어 내고 이 약을 1일 2회 아침, 저녁으로 환부에 충분한 양을 바른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402425/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:36Z",
+   "last_observed_at": "2026-12-13T05:27:36Z"
   }
  ]
 }

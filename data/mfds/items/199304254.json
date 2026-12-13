@@ -12,7 +12,6 @@
  "edi_code": "666300241",
  "atc_code": "L01XX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199304254",
- "history_fetched_at": "2026-09-08T08:28:57Z",
  "revisions": [
   {
    "revision_id": "199304254-3bed3a6e",
@@ -21,8 +20,26 @@
    "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:28:57Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304254/EE",
    "official_revision_date": "2017-09-23"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199304254-e2f50ac9",
+   "content_sha256": "e2f50ac966a8f30c4f2dbc7050bcebcd3441d6d39732b058e55aae5e3ead9c91",
+   "text": "통상 체중 1킬로그람당 50-200 케이유를 연일 또는 격일로 점적 정주한다. 년령, 증상에 따라 적의 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304254/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:10Z",
+   "last_observed_at": "2026-12-13T05:25:10Z"
+  }
+ ],
+ "history_fetched_at": "2026-12-13T05:32:45Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3bed3a6e9b3957e8588dd97ca1132f1172c5bbace397eda5279455a4f26526a8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199304254/EE"
  ]
 }

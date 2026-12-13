@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A13A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202008428",
- "history_fetched_at": "2026-08-28T13:25:22Z",
  "revisions": [
   {
    "revision_id": "202008428-5ae03eb0",
    "content_sha256": "5ae03eb0e3f8c191efaf9bfdd05b261addbc8bbc86595c7c0ce1b4cf3d901389",
    "ee_text": "자양강장, 허약체질, 육체피로, 병중병후, 위장장애, 영양장애, 발열성소모질환, 임신수유기 등의 경우의 영양보급.",
-   "ee_doc_id": "8",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008428/EE",
    "first_observed_at": "2026-08-28T13:25:22Z",
-   "last_observed_at": "2026-11-28T21:15:29Z",
-   "official_revision_date": "2022-08-30",
+   "last_observed_at": "2026-12-13T05:27:03Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2020-12-02",
    "first_observed_at": "2026-08-28T13:25:22Z",
    "last_observed_at": "2026-08-28T13:25:22Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202008428-0cd93826",
+   "content_sha256": "0cd93826997059baf243e66c97f674e6a38e2a76ffb206db99ad76f39c617f42",
+   "text": "15세이상 청소년 및 성인: 1회 2정, 1일 1~2회 복용 소아(7세~14세): 1회 1정, 1일 1~2회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202008428/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:03Z",
+   "last_observed_at": "2026-12-13T05:27:03Z"
   }
  ]
 }

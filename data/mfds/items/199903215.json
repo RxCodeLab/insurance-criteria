@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A07EC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199903215",
- "history_fetched_at": "2026-09-08T08:32:59Z",
  "revisions": [
   {
    "revision_id": "199903215-ba859ca1",
    "content_sha256": "ba859ca1e1903069a992eeccf9d84c9255f1c8fe065dda7f317c42ff2986c93f",
    "ee_text": "1. 주효능 효과 궤양성 대장염의 급성발병치료 및 재발방지, 크론병의 급성발병치료",
-   "ee_doc_id": "17",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903215/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:59Z",
-   "last_observed_at": "2026-11-28T21:15:10Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:13Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199903215-01af4567",
+   "content_sha256": "01af456736c1e33937926f3c35802bd4b6a0c8e5b1f4ca02a1802e3b0bd687d2",
+   "text": "성인 : 메살라진으로서 1회 500mg 1일 3회 식후 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903215/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:13Z",
+   "last_observed_at": "2026-12-13T05:25:13Z"
   }
  ]
 }

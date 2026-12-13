@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A12CE02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201701571",
- "history_fetched_at": "2026-09-08T08:51:42Z",
  "revisions": [
   {
    "revision_id": "201701571-a7228b0e",
    "content_sha256": "a7228b0ecde22c5742dcf1a08cb06fb837f35f9adff5c98e2e062b194a5e7358",
    "ee_text": "영양공급으로 보충될 수 없는 셀레늄 결핍 환자에서 셀레늄 보급",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701571/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:42Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201701571-d5d7db1f",
+   "content_sha256": "d5d7db1f7075368448f4cd5bb034566d56e1e1facb8bd43a15822ef73aa77c06",
+   "text": "셀레늄으로서 1일 100µg(2mL)을 복용하며, 1일 셀레늄으로 200µg(4mL)까지 증량(양을 늘림)할 수 있다. 경구용 액제를 입안에서 30초 ～ 1분정도 머금고 있다가 천천히 삼킨다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201701571/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
   }
  ]
 }

@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "A03AB17",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200711329",
- "history_fetched_at": "2026-09-08T08:41:58Z",
  "revisions": [
   {
    "revision_id": "200711329-e89fa8a7",
    "content_sha256": "e89fa8a72d6d943d6212855c2ff1df33659bebb2daf412659690c7fbd3dc0d7f",
    "ee_text": "1. 다음 질환에서의 경련 및 운동장애에 수반되는 동통의 완화 : 위ㆍ십이지장궤양, 위염, 대장염, 담낭ㆍ담도질환 2. 소화관 검사시 전처치 : 내시경검사, X선 검사 3. 비뇨기계 검사처치시",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711329/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:58Z",
-   "last_observed_at": "2026-11-28T21:15:15Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:32Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200711329-41de39c4",
+   "content_sha256": "41de39c4c8d5d1da171c6fa752281f62c7f188ff43379236f370ef8a92e1b308",
+   "text": "성인 : 요오드화티에모늄으로서 1회 5 -10mg을 피하, 근육 또는 정맥주사한다. 연령, 증상에 따라 적절히 증감한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200711329/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:32Z",
+   "last_observed_at": "2026-12-13T05:25:32Z"
   }
  ]
 }

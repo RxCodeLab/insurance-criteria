@@ -12,17 +12,26 @@
  "edi_code": "641901521",
  "atc_code": "R06AX22",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601085",
- "history_fetched_at": "2026-09-08T08:30:12Z",
  "revisions": [
   {
    "revision_id": "199601085-a9c38d8c",
    "content_sha256": "a9c38d8c7c6ff444c2a2dafe46cd902e66bea640525e1cb8a8d0cdd5fdcae3c9",
    "ee_text": "다음과 같은 알러지성 질환의 제증상 치료 : 비염 또는 알러지성 결막염, 만성 담마진, 알러지성 피부염.",
-   "ee_doc_id": "12",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601085/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:12Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:11Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "199601085-b6b54897",
+   "content_sha256": "b6b54897956d4563660cf06c68d8fda0f63573cac8f49b9d858eccfdf7786b9e",
+   "text": "-성인 및 12세 이상의 소아 : 1일 1회 10밀리리터 (10밀리그람) -6~11세 소아 : 1일 1회 5밀리리터 (5밀리그람) -2~5세 소아 : 1일 1회 2.5밀리리터 (2.5밀리그람) 투여는 아침식사전에 하는 것이 바람직하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601085/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:11Z",
+   "last_observed_at": "2026-12-13T05:25:11Z"
   }
  ]
 }

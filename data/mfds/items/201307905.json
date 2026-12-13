@@ -12,17 +12,26 @@
  "edi_code": "670400441",
  "atc_code": "S01GX08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201307905",
- "history_fetched_at": "2026-09-08T08:46:08Z",
  "revisions": [
   {
    "revision_id": "201307905-bb337413",
    "content_sha256": "bb33741324f6fdb580de1f265347f12b8dbeab27e61d93997a8b314d8fa2cfac",
    "ee_text": "알러지성 결막염",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307905/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:46:08Z",
-   "last_observed_at": "2026-11-28T21:15:18Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:48Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201307905-bdc25d17",
+   "content_sha256": "bdc25d179c18364384a2321348a8fe2a7caa40954ceb37c119b905544e3489cf",
+   "text": "성인:1회1적, 1일 2-4회 또는 상태에 따라 적절히 점안한다 유.소아: 의사의 처방에 따른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201307905/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:48Z",
+   "last_observed_at": "2026-12-13T05:25:48Z"
   }
  ]
 }

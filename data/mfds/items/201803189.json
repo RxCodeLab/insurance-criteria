@@ -12,17 +12,26 @@
  "edi_code": "645604950",
  "atc_code": "G04CB01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201803189",
- "history_fetched_at": "2026-09-08T08:53:29Z",
  "revisions": [
   {
    "revision_id": "201803189-5edab2e3",
    "content_sha256": "5edab2e3ca1cd12464550524a59776b2db48f84f38d88692c4b5721fbedd30ec",
    "ee_text": "양성전립샘비대증 : - 양성전립샘비대증 증상의 개선 - 비후된 전립샘의 퇴행 및 요류 개선 - 급성 요폐의 발생빈도 감소 - 전립샘 경요도 절제술(Transurethral Resection of the Prostate) 및 전립샘 절제수술 등을 포함한 수술의 필요성 감소",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803189/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:53:29Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2018-08-03"
+   "last_observed_at": "2026-12-13T05:26:26Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201803189-c85fc7d8",
+   "content_sha256": "c85fc7d811550dbe43d895a3a0f4fdc6af8bbae365d572920bfdcb2f3bdebc71",
+   "text": "피나스테리드로서 1일 1회 5 mg을 식사와 관계없이 경구투여한다. - 복용 시 증상이 개선되더라도 최소 6개월간의 치료가 필요하다. - 신부전 환자 : 약물동력학적으로 볼 때 이 약의 투여 시 어떤 변화도 없었으므로 여러 종류의 신부전 환자(크레아티닌청소율 : 9.0 mL/min)에게 용량 조절할 필요가 없다. - 고령자 : 70세 이상 고령자에게 있어 이 약의 배설이 약간 감소되기는 하나 용량을 조절할 필요는 없다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201803189/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }

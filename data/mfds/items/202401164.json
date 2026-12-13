@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "R06AX26",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401164",
- "history_fetched_at": "2026-09-08T09:02:58Z",
  "revisions": [
   {
    "revision_id": "202401164-f8e077ec",
    "content_sha256": "f8e077ec694c2e1b998632e5cc2f60cc48e8c89a0a14a7cc6189cefadff1680a",
    "ee_text": "꽃가루 알레르기 또는 기타 상기도 알레르기로 인한 다음 증상의 일시적 완화 -콧물, 재채기, 눈의 가려움 및 눈물, 코 또는 목의 가려움증",
-   "ee_doc_id": "1",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401164/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:02:58Z",
-   "last_observed_at": "2026-11-28T21:15:33Z",
-   "official_revision_date": "2024-05-10"
+   "last_observed_at": "2026-12-13T05:27:35Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202401164-567a5167",
+   "content_sha256": "567a5167bd113f4dfb01ab530bd88c6f8cc112c55d5eb5a755e3b22a7e1ab56d",
+   "text": "성인 및 12세 이상 청소년: 1회 1정을 12시간 간격으로 물과 함께 복용한다. 24시간 이내에 2정을 초과하여 복용하지 않는다. 12세 미만의 소아: 이 약에 대한 안전성 및 유효성이 확립되지 않았다. 신장애 환자, 65세 이상의 고령자: 이 약을 복용(사용)하기 전에 의사, 치과의사, 약사와 상의할 것",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401164/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:27:35Z",
+   "last_observed_at": "2026-12-13T05:27:35Z"
   }
  ]
 }

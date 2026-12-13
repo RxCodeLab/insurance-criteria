@@ -7,22 +7,31 @@
  "permit_date": "20030724",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M215288]L-히스티딘|[M217062]글리실-L-티로신|[M217061]글리실-L-글루타민|[M204427]L-글루탐산|[M202247]L-아스파르트산|[M103077]L-아르기닌|[M209360]L-발린|[M218015]L-트립토판|[M103060]L-트레오닌|[M204435]L-세린|[M214861]L-프롤린|[M204442]L-페닐알라닌|[M218567]L-메티오닌|[M244189]L-리신아세트산염|[M209366]L-알라닌|[M222530]L-이소류신|[M222531]L-류신",
+ "main_item_ingr": "[M103077]L-아르기닌|[M202247]L-아스파르트산|[M204427]L-글루탐산|[M217061]글리실-L-글루타민|[M217062]글리실-L-티로신|[M215288]L-히스티딘|[M222530]L-이소류신|[M209360]L-발린|[M218015]L-트립토판|[M103060]L-트레오닌|[M204435]L-세린|[M214861]L-프롤린|[M204442]L-페닐알라닌|[M218567]L-메티오닌|[M244189]L-리신아세트산염|[M209366]L-알라닌|[M222531]L-류신",
  "main_item_ingr_eng": "Glycyl-L-Glutamine/Glycyl-L-Tyrosine/L-Alanine/L-Arginine/L-Aspartic Acid/L-Glutamic Acid/L-Histidine/L-Isoleucine/L-Leucine/L-Lysine Acetate/L-Methionine/L-Phenylalanine/L-Proline/L-Serine/L-Threonine/L-Tryptophan/L-Valine",
  "edi_code": "",
  "atc_code": "B05BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200300193",
- "history_fetched_at": "2026-08-28T13:24:01Z",
  "revisions": [
   {
    "revision_id": "200300193-3a6567f7",
    "content_sha256": "3a6567f720ea94161eea243944d90869b2f5843b5040c2a2973c1925d957c072",
    "ee_text": "경구 또는 위장관 영양보급이 불가능 또는 불충분하거나 금기인 환자들에게 특히 중등도 내지 심각한 이화상태의 환자들에게 아미노산을 보급",
-   "ee_doc_id": "13",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300193/EE",
    "first_observed_at": "2026-08-28T13:24:01Z",
-   "last_observed_at": "2026-11-28T21:15:12Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:17Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200300193-4f123737",
+   "content_sha256": "4f123737c92c53470ee6dedb8df8503a49d7e3ca9362d9bbed994dc76cbc568e",
+   "text": "- 투여량 : 1일 체중 kg당 총 아미노산/디펩티드로서 1~2g(질소로서 0.17~0.34g)을 짐적정주한다. 이는 이 약으로서 1일 체중 kg 당 7~14mL에 해당하며, 체중 70kg인 환자의 경우 1일 500~1000mL를 투여한다. - 투여속도 : 체중 kg 당 1시간동안 0.6 ~ 0.7 mL(총 아미노산 / 디펩티드로서 0.08~0.09 g) 가 바람직하다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200300193/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:17Z",
+   "last_observed_at": "2026-12-13T05:25:17Z"
   }
  ]
 }

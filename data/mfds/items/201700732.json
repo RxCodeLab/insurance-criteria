@@ -32,5 +32,16 @@
    "first_observed_at": "2026-08-27T10:32:52Z",
    "last_observed_at": "2026-08-27T10:32:52Z"
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201700732-dd9bcdce",
+   "content_sha256": "dd9bcdce2935f51ac5eaf384cf8a41c6f0ec28c5802cfdc9316ad87df8aa06f0",
+   "text": "만 12세 이상 및 성인 : 1일 1회 1정 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201700732/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:16Z",
+   "last_observed_at": "2026-12-13T05:26:16Z"
+  }
  ]
 }

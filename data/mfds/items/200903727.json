@@ -23,5 +23,16 @@
    "last_observed_at": "2026-11-28T21:15:16Z",
    "normalizer_version": 3
   }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200903727-dcf3deb7",
+   "content_sha256": "dcf3deb79556f032914d5116d017962151f747902c1e41194d3f458a32c9d29c",
+   "text": "성인 : 1회 2캡슐씩 4시간마다 복용하며 1일 4회를 초과하지 않도록 한다. 6-12세 어린이 : 1회 1캡슐씩 4시간마다 복용하며 1일 4회를 초과하지 않도록 한다. 6세 이하 어린이 : 의사의 지시를 따른다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200903727/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:37Z",
+   "last_observed_at": "2026-12-13T05:25:37Z"
+  }
  ]
 }

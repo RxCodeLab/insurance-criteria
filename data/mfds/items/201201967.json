@@ -12,17 +12,26 @@
  "edi_code": "658108170",
  "atc_code": "A11EB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201201967",
- "history_fetched_at": "2026-08-28T13:24:27Z",
  "revisions": [
   {
    "revision_id": "201201967-e8afab3a",
    "content_sha256": "e8afab3a6cefc3e5620499031682de24c331b81eac4cca5efaf22b54919e9bd9",
    "ee_text": "투석환자, 만성신부전에 의한 질소혈증환자의 비타민 B, C 보급",
-   "ee_doc_id": "14",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201967/EE",
    "first_observed_at": "2026-08-28T13:24:27Z",
-   "last_observed_at": "2026-11-28T21:15:17Z",
-   "official_revision_date": "2017-09-23",
+   "last_observed_at": "2026-12-13T05:25:43Z",
    "normalizer_version": 3
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201201967-18f1c7b7",
+   "content_sha256": "18f1c7b77350b1755d56b0dbbebd4bf77bd09a41df92e7c054e9d4cde0d4af3e",
+   "text": "성인 1회 1정, 1일 1회 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201201967/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:43Z",
+   "last_observed_at": "2026-12-13T05:25:43Z"
   }
  ]
 }

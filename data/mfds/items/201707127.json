@@ -12,17 +12,15 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201707127",
- "history_fetched_at": "2026-09-08T08:52:21Z",
  "revisions": [
   {
    "revision_id": "201707127-577a191a",
    "content_sha256": "577a191ac1302143cf031984a98e68d20a221d69e478c132968ef8ccdbb2d917",
    "ee_text": "1. 혈소판 감소증이나 혈소판 기능 장애를 가진 환자의 출혈을 예방하거나 치료에 사용한다. 특히 초과민반응(anaphylaxis) 또는 반복적 심한 알레르기 수혈반응을 예방(예, IgA 혹은 합토글로빈 결핍 환자가 해당항원 결핍 혈액을 구할 수 없을 경우)하고자 할 때, 급속수혈이나 대량수혈로 인하여 부정맥에 취약할 수 있는 환자에서 고칼륨혈증을 피해야 할 때 사용한다 2. 수혈 후 두드러기, 알레르기 반응, 아나필락시스 반응 등과 같이 혈장단백에 의한 수혈부작용의 기왕력이 있는 환자에게 사용한다.",
-   "ee_doc_id": "5",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707127/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:52:21Z",
-   "last_observed_at": "2026-11-28T21:15:23Z",
-   "official_revision_date": "2020-08-06"
+   "last_observed_at": "2026-12-13T05:26:20Z"
   },
   {
    "revision_id": "201707127-a3288e57",
@@ -33,6 +31,17 @@
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-09-08T08:52:21Z",
    "last_observed_at": "2026-09-08T08:52:21Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201707127-de107d68",
+   "content_sha256": "de107d682a2c7fffdf4dbb7a3cac9f75be1c1dfaf53256bc57b5912377269b8f",
+   "text": "1. 수혈세트를 사용하여 정맥으로 투여한다. 2. 사용량은 임상소견과 원인에 따라 결정된다. 3. 세척 혈소판은 대개 재료로 사용된 백혈구여과제거성분채혈혈소판의 2/3이상에 해당하는 혈소판(2.0×1011개 이상)이 들어 있고, 부유액 200∼250mL정도가 포함된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201707127/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:20Z",
+   "last_observed_at": "2026-12-13T05:26:20Z"
   }
  ]
 }

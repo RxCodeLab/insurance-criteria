@@ -12,17 +12,26 @@
  "edi_code": "",
  "atc_code": "N02AD01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200512183",
- "history_fetched_at": "2026-09-08T08:39:40Z",
  "revisions": [
   {
    "revision_id": "200512183-973b4bb9",
    "content_sha256": "973b4bb91ede6b7167c2098dab4c7ff5e01218017770d6914ddb3a72caeac8ef",
    "ee_text": "중등도 및 심한 동통, 마취전 투약 및 마취 보조제",
-   "ee_doc_id": "4",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200512183/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:39:40Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "official_revision_date": "2017-09-23"
+   "last_observed_at": "2026-12-13T05:25:25Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "200512183-2fb68994",
+   "content_sha256": "2fb68994922e70de35c604324b9659bcfbd9bb2de23de055645083b074ec537c",
+   "text": "1. 펜타조신으로서 보통 성인(분만중인 임신부 제외)은 1회 30밀리그람을 3∼4시간마다 근육주사, 피하주사, 정맥주사 한다. 2. 마취 전 투약 및 마취보조제로 사용할 경우 1회 30∼60밀리그람을 근육, 피하 또는 정맥주사한다. 3. 분만중인 임신부 : 분만초기에는 30밀리그람을 근육내에 주사한다. 자궁수축이 순조로울 때는 20밀리그람을 정맥내 주사하면 적당한 진통효과를 얻으며 필요하면 2∼3시간 간격으로 2∼3회 반복투여한다. 근육주사에 있어서는 조직신경등에 미치는 영향을 피하기 위하여 다음의 점에 주의한다. 1) 신경주행 부위를 피하여 주의해서 주사한다. 2) 반복주사하는 경우 동일 주사부위를 피한다. 3) 주사를 놓을 때 격통을 호소하거나 혈액의 역류가 있을 경우 즉시 바늘을 뽑고 부위를 바꾸어 주사한다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200512183/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:25:25Z",
+   "last_observed_at": "2026-12-13T05:25:25Z"
   }
  ]
 }

@@ -12,16 +12,14 @@
  "edi_code": "",
  "atc_code": "A11EX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201802746",
- "history_fetched_at": "2026-08-28T13:25:01Z",
  "revisions": [
   {
    "revision_id": "201802746-698b6c67",
    "content_sha256": "698b6c6745f699f14c8466686d005201391a49b6bbec4c39c1591d23b5c15e2b",
    "ee_text": "1. 다음경우의 비타민 D, B 1 , B 2, B 6 의 보급 - 육체피로 - 임신⦁수유기 - 병중⦁병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 발육기 - 노년기 2. 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. · 비타민B 1 (푸르설티아민) - 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) - 각기 - 눈의피로",
-   "ee_doc_id": "9",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802746/EE",
    "first_observed_at": "2026-08-28T13:25:01Z",
-   "last_observed_at": "2026-11-28T21:15:24Z",
-   "official_revision_date": "2022-02-08",
+   "last_observed_at": "2026-12-13T05:26:26Z",
    "normalizer_version": 3
   },
   {
@@ -32,6 +30,17 @@
    "official_revision_date": "2018-06-29",
    "first_observed_at": "2026-08-28T13:25:01Z",
    "last_observed_at": "2026-08-28T13:25:01Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "201802746-67e0ec86",
+   "content_sha256": "67e0ec86e6719d06e98a8dcb69ae1de1e585cfcd71d05a42b31f9bd36f5ffef2",
+   "text": "만 8세 이상 어린이 및 성인 : 1일 1회, 1회 1정 식후 복용",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201802746/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-13T05:26:26Z",
+   "last_observed_at": "2026-12-13T05:26:26Z"
   }
  ]
 }
