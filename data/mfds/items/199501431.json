@@ -17,10 +17,12 @@
    "revision_id": "199501431-ded8de82",
    "content_sha256": "ded8de82238362a70dfd59843a3b39d84202c944133338ce6c48686a3f61e28b",
    "ee_text": "피로하기 쉽고, 혈색이 좋지 않은 사람의 다음 증상 : 월경통, 하복부통, 치핵, 탈항의 통증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501431/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501431/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:49:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ded8de82238362a70dfd59843a3b39d84202c944133338ce6c48686a3f61e28b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501431/EE"
  ]
 }

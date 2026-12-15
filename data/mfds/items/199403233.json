@@ -17,10 +17,12 @@
    "revision_id": "199403233-de3f8f39",
    "content_sha256": "de3f8f39588e9ed00c1a83bdc9b4b82965b0dc93414359756a7f480c98a2a3f2",
    "ee_text": "기관지 천식(특히 스테로이드 요법의 다른 치료가 불충분하거나 적절치 않은 경우), 유아와 소아의 급성 후두 기관 기관지염(크룹)의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403233/EE",
+   "ee_doc_id": "19",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403233/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:41:09Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "de3f8f39588e9ed00c1a83bdc9b4b82965b0dc93414359756a7f480c98a2a3f2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403233/EE"
  ]
 }

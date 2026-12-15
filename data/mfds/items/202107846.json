@@ -29,10 +29,18 @@
    "revision_id": "202107846-91966310",
    "content_sha256": "91966310ca7ddbc90c405b62b7cab9917b70f2133bccc51a82f72917bbad9b96",
    "text": "다음 1회 용량을 1일 3회 식후 30분에 복용. 원칙적으로 복용간격은 4시간으로 한다. 만 15세 이상 1회 1포(20ml)",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107846/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107846/UD",
+   "official_revision_date": "20211208"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:58:42Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "91966310ca7ddbc90c405b62b7cab9917b70f2133bccc51a82f72917bbad9b96",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107846/UD"
  ]
 }

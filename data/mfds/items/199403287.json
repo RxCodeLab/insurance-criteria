@@ -17,10 +17,12 @@
    "revision_id": "199403287-b787c53e",
    "content_sha256": "b787c53e6a7e4294fbb9582bbb79a156dac19eab083f1afdc340c38863bd9d14",
    "ee_text": "진정(긴급을 요하는 경우), 간질, 간질중첩상태",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403287/EE",
+   "ee_doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:22Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403287/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:41:51Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b787c53e6a7e4294fbb9582bbb79a156dac19eab083f1afdc340c38863bd9d14",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403287/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202107381-2ba5d21b",
    "content_sha256": "2ba5d21b15e0b45ba230d679c5855fa0c4419a46a598347424d14add00cf867d",
    "text": "1. 일반적인 양치질 및 치실 후 치약을 입에서 헹군 후 사용한다. 2. 어른 및 6세 이상의 어린이: 1일 2회 20 mL(4 티스푼 가득)로 30초간 헹군다. 1) 삼키지 말 것. 2) 6세부터 12세 이하의 어린이: 관리감독 하에 사용 3. 6세 미만 어린이: 사용하지 말 것.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107381/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107381/UD",
+   "official_revision_date": "20211110"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:52:37Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2ba5d21b15e0b45ba230d679c5855fa0c4419a46a598347424d14add00cf867d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107381/UD"
  ]
 }

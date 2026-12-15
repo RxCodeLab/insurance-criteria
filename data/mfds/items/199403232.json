@@ -17,10 +17,12 @@
    "revision_id": "199403232-00464fce",
    "content_sha256": "00464fceb31f7431d51c265a632f21f6a5c01e37b94f1b6458bfdb41d039b31b",
    "ee_text": "수술(예 : 2-3시간이 소요되는 요로기계 및 하지 수술, 45-60분이 소요되는 복부수술)시 척추마취",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403232/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:21Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403232/EE",
+   "official_revision_date": "2019-06-21"
   },
   {
    "revision_id": "199403232-8ba3c9c9",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:40:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "00464fceb31f7431d51c265a632f21f6a5c01e37b94f1b6458bfdb41d039b31b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403232/EE"
  ]
 }

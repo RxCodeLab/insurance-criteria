@@ -17,10 +17,12 @@
    "revision_id": "199401734-3baeeff8",
    "content_sha256": "3baeeff8ed942c7592ed9b3d11e37c8fe2872798f6ad50a957b133e8ded5ba4d",
    "ee_text": "1. 다음 질환에 있어서 비타민 D 대사이상에 수반되는 증상(저칼슘혈증, 테타니, 뼈의 통증, 뼈의 병변(병에 의한 몸의 변화) 등)의 개선 - 만성신부전, 부갑상선기능저하증, 비타민 D 저항성 구루병·골연화(뼈연화)증 2. 골다공증(뼈엉성증)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401734/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:17Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401734/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:22:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3baeeff8ed942c7592ed9b3d11e37c8fe2872798f6ad50a957b133e8ded5ba4d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401734/EE"
  ]
 }

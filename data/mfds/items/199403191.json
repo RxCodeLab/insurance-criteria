@@ -17,10 +17,12 @@
    "revision_id": "199403191-defdcb73",
    "content_sha256": "defdcb733ff31ad611c9df15011906f69609a18e5c82b7883681f2552db56546",
    "ee_text": "(신광신약 다이아그노스틱 알러지익스트렉트/컴프리핸시브 스킨테스트 케비넷) 다음 알레르기성 질환의 진단을 위한 피부반응의 검사 : 알레르기성 천식, 다년성 비카타르, 고초열, 알레르기성피부염 및 피부의 상태 (알레파인터내쇼날 알레르기 진단용 시약) IgE 관련 알레르기 질환의 진단",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403191/EE",
+   "ee_doc_id": "3",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:21Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403191/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:40:54Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "defdcb733ff31ad611c9df15011906f69609a18e5c82b7883681f2552db56546",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403191/EE"
  ]
 }

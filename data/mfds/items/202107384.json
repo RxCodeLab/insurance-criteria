@@ -28,10 +28,18 @@
    "revision_id": "202107384-7f527f9b",
    "content_sha256": "7f527f9bfb7d9d4f8b668b7c96db27ef4170345e748e1ec8ddf68010286b6591",
    "text": "성인: 1회 1정(레보드로프로피진으로서 90mg), 1일 2회 경구투여한다. 이 약은 서방형제제이므로 쪼개거나 부수어 먹지 않고 그대로 삼킨다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107384/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107384/UD",
+   "official_revision_date": "20211110"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:52:51Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "7f527f9bfb7d9d4f8b668b7c96db27ef4170345e748e1ec8ddf68010286b6591",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107384/UD"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202107502-090e9db0",
    "content_sha256": "090e9db0dfe3497c99efa396ecc2e4a59fe937b1ff88c7dfc9d8fcda4a7dab50",
    "text": "○ 성인 및 소아(24개월 이상) : 니스타틴으로서 1회 40 ∼ 60만 단위(4 ∼ 6 mL)를 1일 3 ∼ 4회 경구 투여한다. ○ 영아(28일 이상 ∼ 24개월 미만) - 구강 칸디다증 : 1회 10 ∼ 20만 단위(1 ∼ 2 mL)를 하루에 1 ∼ 4회 입에 떨어트린다. - 소화관 칸디다증 : 1회 10만 단위(1 mL)를 하루에 1 ∼ 4회 입에 떨어트린다. ○ 삼키기 전에 가능한 한 오래 입안에 머물게 한다. ○ 소화관 칸디다증의 경우 식간에 복용한다. ○ 증상에 재발방지를 위하여 증상이 사라진 후에도 48시간 더 치료를 계속한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107502/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107502/UD",
+   "official_revision_date": "20211116"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:55:27Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "090e9db0dfe3497c99efa396ecc2e4a59fe937b1ff88c7dfc9d8fcda4a7dab50",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107502/UD"
  ]
 }

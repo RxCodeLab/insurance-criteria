@@ -17,10 +17,12 @@
    "revision_id": "199500277-08bf1646",
    "content_sha256": "08bf16469b301e8c90155cec543bd2509a7a36c983f1f7cf022d55c96b2183c2",
    "ee_text": "위장관 경련 및 과민성대장증후군",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500277/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:26Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500277/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:44:02Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "08bf16469b301e8c90155cec543bd2509a7a36c983f1f7cf022d55c96b2183c2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500277/EE"
  ]
 }

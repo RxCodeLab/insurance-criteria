@@ -17,10 +17,12 @@
    "revision_id": "199401060-a9d71234",
    "content_sha256": "a9d71234ad9c332dd7bd0c41c4e0d5a1c1ee7ad5ed04be000de819a0818158c6",
    "ee_text": "불면, 불안, 초조, 목마름, 두근거림, 숨참, 신경쇠약, 건망, 번열(가슴이 답답하고 열이 나는 증상 등)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401060/EE",
+   "ee_doc_id": "16",
    "first_observed_at": "2026-08-28T13:23:45Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401060/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:18:08Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a9d71234ad9c332dd7bd0c41c4e0d5a1c1ee7ad5ed04be000de819a0818158c6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401060/EE"
  ]
 }

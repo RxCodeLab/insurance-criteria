@@ -17,10 +17,12 @@
    "revision_id": "199400709-9555d624",
    "content_sha256": "9555d6242f04d64fc81deeb3534473d8dcab0c81cd25de1c150b382ba8dc0323",
    "ee_text": "다음의 피부진균증 1) 백선 : 족부백선, 고부백선(완선), 체부백선 2) 어루러기",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400709/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:09Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400709/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:15:37Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9555d6242f04d64fc81deeb3534473d8dcab0c81cd25de1c150b382ba8dc0323",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400709/EE"
  ]
 }

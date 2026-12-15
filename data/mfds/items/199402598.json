@@ -17,10 +17,12 @@
    "revision_id": "199402598-6db071a6",
    "content_sha256": "6db071a651d8066c79a04becbfa08da9fc369731df1f9878e2525b4ba67fd7a5",
    "ee_text": "전신마취 진통및 진정",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402598/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:20Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402598/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:40:25Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6db071a651d8066c79a04becbfa08da9fc369731df1f9878e2525b4ba67fd7a5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402598/EE"
  ]
 }

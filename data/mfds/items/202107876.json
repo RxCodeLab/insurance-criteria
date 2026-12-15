@@ -28,10 +28,28 @@
    "revision_id": "202107876-2629ec5d",
    "content_sha256": "2629ec5da2661532bc6a11395a489d580aea3572776a4ddd62dc8945e282ef87",
    "text": "1. 조제법 이 약의 소독액 조제는 다음 방법에 따른다. 제1제 4750 mL(3800 mL)에 제2제 250 mL(200 mL)를 혼합한다. 2. 사용방법 가. 미리 전세척한 의료기구 및 내시경을 2분 이상 소독액에 완전히 적신다. 나. 멸균을 요하는 경우에는 5분간 적신다. 단, 장시간 담그지 않는 것이 좋다. 다. 사용 전이나 보관 전에 흐르는 멸균정제수로 헹군다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107876/UD",
+   "doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107876/UD",
+   "official_revision_date": "20240130"
+  },
+  {
+   "revision_id": "202107876-bd0eeff4",
+   "content_sha256": "bd0eeff42bb7cf426373a1f159fe76e6e00d8e8f9816369400e8313c24872cd1",
+   "text": "1. 조제법 이 약의 소독액 조제는 다음 방법에 따른다. 제1제 4750 mL에 제2제 250 mL를 혼합한다. 2. 사용방법 가. 미리 전세척한 의료기구 및 내시경을 2분 이상 소독액에 완전히 적신다. 나. 멸균을 요하는 경우에는 5분간 적신다. 단, 장시간 담그지 않는 것이 좋다. 다. 사용 전이나 보관 전에 흐르는 멸균정제수로 헹군다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20211210",
+   "first_observed_at": "2026-12-15T11:58:47Z",
+   "last_observed_at": "2026-12-15T11:58:47Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:58:47Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2629ec5da2661532bc6a11395a489d580aea3572776a4ddd62dc8945e282ef87",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107876/UD"
  ]
 }

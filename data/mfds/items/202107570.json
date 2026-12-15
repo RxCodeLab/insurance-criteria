@@ -28,10 +28,18 @@
    "revision_id": "202107570-b4d4fbd0",
    "content_sha256": "b4d4fbd0f5ea90349a0fc6aa995d5250a46cad3b37acbf103a5b07c8419bdcc0",
    "text": "성인 1회 1병, 1일 2회 복용",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107570/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107570/UD",
+   "official_revision_date": "20211122"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:55:51Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "b4d4fbd0f5ea90349a0fc6aa995d5250a46cad3b37acbf103a5b07c8419bdcc0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107570/UD"
  ]
 }

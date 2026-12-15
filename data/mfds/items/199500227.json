@@ -17,10 +17,12 @@
    "revision_id": "199500227-5c1685e3",
    "content_sha256": "5c1685e338fd6164a81446cd601d2bd663f6cf2adcd6d32aec70773a80b49168",
    "ee_text": "다음 상태 시 아미노산 보급 : 저단백혈증, 저영양상태, 수술 전후",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500227/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500227/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:44:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5c1685e338fd6164a81446cd601d2bd663f6cf2adcd6d32aec70773a80b49168",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500227/EE"
  ]
 }

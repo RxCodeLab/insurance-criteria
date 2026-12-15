@@ -17,10 +17,12 @@
    "revision_id": "199500043-31374861",
    "content_sha256": "31374861b27d8fcd775fbf566c01a7e4bbd1913ed6d8e001f87f710a6651b8f1",
    "ee_text": "중등도 및 중증의 급성통증(수술후 통증 포함)에 대한 단기요법",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500043/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:23Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500043/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:42:50Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "31374861b27d8fcd775fbf566c01a7e4bbd1913ed6d8e001f87f710a6651b8f1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500043/EE"
  ]
 }

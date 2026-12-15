@@ -17,10 +17,12 @@
    "revision_id": "199401953-ba3c7bdf",
    "content_sha256": "ba3c7bdfa352267c5d78fd3f85b68ac5daa409ed0a0c3866e74b4c488da0d3f8",
    "ee_text": "1. 1차성, 2차성 카르니틴결핍증 2. 허혈성심질환에 의한 심근대사장애 : 협심증, 급성심근경색 3. 혈액투석중인 말기 신 질환자의 카르니틴 결핍증 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401953/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:11Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401953/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:22:57Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ba3c7bdfa352267c5d78fd3f85b68ac5daa409ed0a0c3866e74b4c488da0d3f8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401953/EE"
  ]
 }

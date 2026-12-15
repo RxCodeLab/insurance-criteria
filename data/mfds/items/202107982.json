@@ -37,10 +37,28 @@
    "revision_id": "202107982-8587e261",
    "content_sha256": "8587e261d91e9e2ca1d87e9c4ad690159b18d14ac542f332a9c146dda14b6eef",
    "text": "1. 콜레스테롤 담석증: 성인 우르소데옥시콜산으로서 1회 200-250밀리그램 1일 3회 경구투여한다(복용한다). 2. 원발 쓸개관 간경화증: 성인 우르소데옥시콜산으로서 1회 200-300밀리그램 1일 3회 식사와 함께 경구투여한다(복용한다). 3. 만성C형 간염: 성인 우르소데옥시콜산으로서 1회 200밀리그램 1일 3회 경구투여한다(복용한다). 필요시 1회 300밀리그램 1일 3회로 증량(양을 늘림)할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107982/UD",
+   "doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107982/UD",
+   "official_revision_date": "20230109"
+  },
+  {
+   "revision_id": "202107982-c7ca9627",
+   "content_sha256": "c7ca9627388146ef7d4a62d683e2f31b751eb5be1e468e8391a84dc5fa4b036c",
+   "text": "1. 담석증: 성인 우르소데옥시콜산으로서 1회 200-250밀리그램 1일 3회 경구투여한다(복용한다). 2. 원발 쓸개관 간경화증: 성인 우르소데옥시콜산으로서 1회 200-300밀리그램 1일 3회 식사와 함께 경구투여한다(복용한다). 3. 만성C형 간염: 성인 우르소데옥시콜산으로서 1회 200밀리그램 1일 3회 경구투여한다(복용한다). 필요시 1회 300밀리그램 1일 3회로 증량(양을 늘림)할 수 있다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20211215",
+   "first_observed_at": "2026-12-15T11:59:56Z",
+   "last_observed_at": "2026-12-15T11:59:56Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:59:56Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "8587e261d91e9e2ca1d87e9c4ad690159b18d14ac542f332a9c146dda14b6eef",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107982/UD"
  ]
 }

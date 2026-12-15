@@ -28,10 +28,18 @@
    "revision_id": "202107785-9a3cacdf",
    "content_sha256": "9a3cacdf4a6af92239a02ad91cbe76415d2a10a460a0ae4dbd66b2318266b4fd",
    "text": "성인의 경우, 1회 1정(에팔레스타트로 50mg), 1일 3회 식전 투여. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107785/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107785/UD",
+   "official_revision_date": "20211203"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:58:21Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9a3cacdf4a6af92239a02ad91cbe76415d2a10a460a0ae4dbd66b2318266b4fd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107785/UD"
  ]
 }

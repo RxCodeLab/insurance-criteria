@@ -17,10 +17,12 @@
    "revision_id": "199402351-fb9d5445",
    "content_sha256": "fb9d5445f0159466b5ad7794495931347bab7ba403ee0d07c4140accc3b6c578",
    "ee_text": "1. 유효군종 결핵군 2. 주 효능 효과 폐결핵. 기타 결핵증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402351/EE",
+   "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402351/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:24:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fb9d5445f0159466b5ad7794495931347bab7ba403ee0d07c4140accc3b6c578",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402351/EE"
  ]
 }

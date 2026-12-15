@@ -17,10 +17,12 @@
    "revision_id": "199500674-9c343c1f",
    "content_sha256": "9c343c1fb9b3d72b13af639293eaf569300c78c7819ff21b3e7e9393373c0632",
    "ee_text": "통증이나 고열로 인하여 신속하게 투여할 필요가 있거나 다른 경로로 투여할 수 없는 경우 1. 외과 수술 후 통증 2. 발열의 단기간 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500674/EE",
+   "ee_doc_id": "19",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:30Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500674/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:46:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9c343c1fb9b3d72b13af639293eaf569300c78c7819ff21b3e7e9393373c0632",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500674/EE"
  ]
 }

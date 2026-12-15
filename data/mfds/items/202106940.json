@@ -28,10 +28,18 @@
    "revision_id": "202106940-9fe00c7c",
    "content_sha256": "9fe00c7ca0a053968f517e7d8e5dc2b7fcb9856726cb639c2849d0e30625f6e8",
    "text": "성인 및 청소년 (만 15세 이상) 1일 1~3회 환부(질환 부위)에 직접 바른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106940/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:14Z",
-   "last_observed_at": "2026-12-13T05:27:14Z"
+   "last_observed_at": "2026-12-13T05:27:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106940/UD",
+   "official_revision_date": "20211014"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T10:28:19Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9fe00c7ca0a053968f517e7d8e5dc2b7fcb9856726cb639c2849d0e30625f6e8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106940/UD"
  ]
 }

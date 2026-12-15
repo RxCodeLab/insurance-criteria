@@ -17,10 +17,12 @@
    "revision_id": "199500305-73ccd39a",
    "content_sha256": "73ccd39a1d15bd0186d484a1b9d6d883fe27283592be2f1d4868ea00bc764ef3",
    "ee_text": "(정제)(시럽제)(현탁제) 1. 초발성 및 재발성 생식기포진을 포함한 피부 및 점막조직의 단순포진 바이러스 감염증의 치료 및 예방 2. 대상포진 바이러스 감염증의 치료, 특히 급성시의 통증에 효과가 있다. 반면 포진후 신경통에 대한 효과는 아직 증명되지 않았다. 3. 2세 이상 소아의 수두 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500305/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:26Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500305/EE",
+   "official_revision_date": "2018-08-02"
   },
   {
    "revision_id": "199500305-81114a56",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:44:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "73ccd39a1d15bd0186d484a1b9d6d883fe27283592be2f1d4868ea00bc764ef3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500305/EE"
  ]
 }

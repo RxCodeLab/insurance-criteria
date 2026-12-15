@@ -17,10 +17,12 @@
    "revision_id": "199501039-f38962d5",
    "content_sha256": "f38962d5cdcd244e09c2e852fe3e1fa4d9d9e92e0c72f79fae625d01ae583c64",
    "ee_text": "1. 갱년기장애 2. 제 1도 무월경, 무배란성 월경, 희발월경의 배란 유발",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501039/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:33Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501039/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:48:30Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f38962d5cdcd244e09c2e852fe3e1fa4d9d9e92e0c72f79fae625d01ae583c64",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501039/EE"
  ]
 }

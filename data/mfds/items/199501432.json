@@ -17,10 +17,12 @@
    "revision_id": "199501432-0c05ae76",
    "content_sha256": "0c05ae76778ee81a998e8679e8f985a6dd625ca3b57be593c3732d8524e13c5b",
    "ee_text": "차고 딱딱한 음식을 먹은 후 명치가 답답하고 아픈 증상",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501432/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501432/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:49:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0c05ae76778ee81a998e8679e8f985a6dd625ca3b57be593c3732d8524e13c5b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501432/EE"
  ]
 }

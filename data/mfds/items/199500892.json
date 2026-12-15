@@ -17,10 +17,12 @@
    "revision_id": "199500892-e2f9a300",
    "content_sha256": "e2f9a3002a7d7a1edb5a0e3f74c9c3abf2a179b7934b191ea9f9aff11d22e749",
    "ee_text": "다음의 경우에 있어서 고요산혈증의 개선 1. 통풍 2. 고요산혈증을 수반한 고혈압증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500892/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:31Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500892/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:47:54Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e2f9a3002a7d7a1edb5a0e3f74c9c3abf2a179b7934b191ea9f9aff11d22e749",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500892/EE"
  ]
 }

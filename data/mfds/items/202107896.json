@@ -28,10 +28,28 @@
    "revision_id": "202107896-12a43bf0",
    "content_sha256": "12a43bf03af3871029e6817400832a1517d4671be9b313fef042b92a4ae8d36c",
    "text": "보통 성인 1회 1포(3그램)를 1일 3회 식전 또는 식간에 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107896/UD",
+   "doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107896/UD",
+   "official_revision_date": "20260526"
+  },
+  {
+   "revision_id": "202107896-40d5ea88",
+   "content_sha256": "40d5ea88b0db7353d65e5c5a4c6b37d4186ed6f39e5f5cf4a645f8f52e377971",
+   "text": "보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20211213",
+   "first_observed_at": "2026-12-15T11:59:18Z",
+   "last_observed_at": "2026-12-15T11:59:18Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:59:18Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "12a43bf03af3871029e6817400832a1517d4671be9b313fef042b92a4ae8d36c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107896/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199500390-71a43f47",
    "content_sha256": "71a43f473de90ebffc10e6c57fa5d3a447f10ce281319978361f42a1dabbc11a",
    "ee_text": "구토, 위무력, 위하수, 위장카타르, 소화불량",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500390/EE",
+   "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500390/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:44:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "71a43f473de90ebffc10e6c57fa5d3a447f10ce281319978361f42a1dabbc11a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500390/EE"
  ]
 }

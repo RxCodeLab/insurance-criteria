@@ -28,10 +28,18 @@
    "revision_id": "202107134-6b89fa07",
    "content_sha256": "6b89fa07de1533ef643947a31820d4d22d4171ecc9cf6ecdc70f0f2625571a8b",
    "text": "만 8세 이상의 어린이 및 성인 : 1일 1회 1포 식후 복용하십시오.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107134/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:14Z",
-   "last_observed_at": "2026-12-13T05:27:14Z"
+   "last_observed_at": "2026-12-13T05:27:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107134/UD",
+   "official_revision_date": "20211026"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T10:33:43Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "6b89fa07de1533ef643947a31820d4d22d4171ecc9cf6ecdc70f0f2625571a8b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107134/UD"
  ]
 }

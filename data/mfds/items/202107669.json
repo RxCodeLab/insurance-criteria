@@ -37,10 +37,18 @@
    "revision_id": "202107669-aecc1e78",
    "content_sha256": "aecc1e7889147e4b70ee8ac441c09f938e302e0c8277ccba6a69800e48f059c6",
    "text": "성인 1일 1회, 1회 1정",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107669/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107669/UD",
+   "official_revision_date": "20211126"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:56:35Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "aecc1e7889147e4b70ee8ac441c09f938e302e0c8277ccba6a69800e48f059c6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107669/UD"
  ]
 }

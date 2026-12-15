@@ -12,16 +12,18 @@
  "edi_code": "073800011",
  "atc_code": "J06AA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199401221",
- "history_fetched_at": "2026-08-27T12:11:08Z",
+ "history_fetched_at": "2026-12-15T10:20:03Z",
  "revisions": [
   {
    "revision_id": "199401221-0f40ef48",
    "content_sha256": "0f40ef48c7248224d5033ab47f4cceed0a7d1ba174cab52f66c16a0c2684592b",
    "ee_text": "살무사 교상의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401221/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-27T12:11:08Z",
    "last_observed_at": "2026-11-28T21:15:09Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401221/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0f40ef48c7248224d5033ab47f4cceed0a7d1ba174cab52f66c16a0c2684592b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401221/EE"
  ]
 }

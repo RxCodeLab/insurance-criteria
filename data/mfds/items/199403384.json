@@ -17,10 +17,12 @@
    "revision_id": "199403384-cda1bfb8",
    "content_sha256": "cda1bfb849e08d8c7628a61eee1987266e4e9735bd19228609342659b4bd7697",
    "ee_text": "1. 심한 부종과 표재성 충혈을 수반하는 알레르기성 또는 감염에 의한 각막염 및 결막염. 2. 공막염, 상공막염 3. 홍채염, 홍채모양체염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403384/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:23Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403384/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:42:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cda1bfb849e08d8c7628a61eee1987266e4e9735bd19228609342659b4bd7697",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403384/EE"
  ]
 }

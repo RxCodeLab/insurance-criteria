@@ -28,10 +28,18 @@
    "revision_id": "202107557-ee452cd7",
    "content_sha256": "ee452cd7ee2747fbbe4f0c3cff53fe44a2e85bb41f39eba9fd7af30a94d68270",
    "text": "유방입체 정위장치 또는 초음파를 이용하여 제거하고자 하는 종양 부위를 확인하고 그 부위에 18게이지 바늘을 사용하여 본제(약 0.3~1mL)를 피하 주사하며 선명한 경로가 형성되도록 바늘을 앞뒤로 왕복하면서 천천히 빼낸다. 주사하는 동안 주사기 몸체는 수평을 유지한다. 표시하기 위한 최소한의 양만을 사용하며, 1mL 이상은 투여하지 않는다. 개봉한 약제는 재사용하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107557/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107557/UD",
+   "official_revision_date": "20211118"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:55:50Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "ee452cd7ee2747fbbe4f0c3cff53fe44a2e85bb41f39eba9fd7af30a94d68270",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107557/UD"
  ]
 }

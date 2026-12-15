@@ -28,10 +28,18 @@
    "revision_id": "202106809-4c6f9cc0",
    "content_sha256": "4c6f9cc0c97042af06cf6d42e911051670c9bf2cc535a50dff5d7a9144493f2a",
    "text": "보통 성인 1회 1포(1회용량, 75mL)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106809/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:14Z",
-   "last_observed_at": "2026-12-13T05:27:14Z"
+   "last_observed_at": "2026-12-13T05:27:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106809/UD",
+   "official_revision_date": "20211007"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T10:25:15Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "4c6f9cc0c97042af06cf6d42e911051670c9bf2cc535a50dff5d7a9144493f2a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106809/UD"
  ]
 }

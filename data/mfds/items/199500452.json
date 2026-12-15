@@ -17,10 +17,12 @@
    "revision_id": "199500452-f4a6f88a",
    "content_sha256": "f4a6f88a8874f043422b5c99d3ae561e1dd258dff1aa83256e1670743f8cc1e7",
    "ee_text": "1. 급성심부전(급성심근경색에 의한 좌심부전 포함) 2. 중증 또는 불안정형협심증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500452/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:27Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500452/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:45:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f4a6f88a8874f043422b5c99d3ae561e1dd258dff1aa83256e1670743f8cc1e7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500452/EE"
  ]
 }

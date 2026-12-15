@@ -29,10 +29,18 @@
    "revision_id": "202107984-2686bf8d",
    "content_sha256": "2686bf8dc67b72373a4ad67049dcb2460498e510a38e1f2dd0a6a8d5aeee7f54",
    "text": "18세 이상의 성인 : 패치 한 개를 벗겨서 반쯤 떼어낸다. 잠들기 2~3시간 전에 깨끗하고 건조한 피부에 부착한다. 일어나서 제거한다. 8시간 이상 사용하지말 것, 1일 1회 사용 및 매일 사용할 때마다 부착부위를 다르게 해야함. 18세 이하의 어린이 : 의사에게 문의하십시오.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107984/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107984/UD",
+   "official_revision_date": "20211215"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:59:58Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2686bf8dc67b72373a4ad67049dcb2460498e510a38e1f2dd0a6a8d5aeee7f54",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107984/UD"
  ]
 }

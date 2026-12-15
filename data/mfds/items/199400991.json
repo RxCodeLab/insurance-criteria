@@ -12,7 +12,7 @@
  "edi_code": "655401570",
  "atc_code": "C08DA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199400991",
- "history_fetched_at": "2026-12-04T21:03:54Z",
+ "history_fetched_at": "2026-12-15T10:18:03Z",
  "history_revision": [
   "79a3c3f0216e6359a01d714460919e0f6f7f6c54a2ac4e72fa703580c4ff68b4",
   "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400991/EE"
@@ -50,5 +50,6 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
- ]
+ ],
+ "history_fetched_at_verified": true
 }

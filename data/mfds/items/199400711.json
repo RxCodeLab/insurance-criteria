@@ -17,10 +17,12 @@
    "revision_id": "199400711-54f84747",
    "content_sha256": "54f84747d284bc2cdaa6c8bd3f8fa7dfc0175d08a6179da3104ca15720a23ba9",
    "ee_text": "만성 두드러기, 피부 가려움, 습진, 알레르기천식, 음식에 의한 알레르기, 알레르기 비염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400711/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:09Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400711/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:16:05Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "54f84747d284bc2cdaa6c8bd3f8fa7dfc0175d08a6179da3104ca15720a23ba9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400711/EE"
  ]
 }

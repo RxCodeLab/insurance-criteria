@@ -17,10 +17,12 @@
    "revision_id": "199500172-902c1e35",
    "content_sha256": "902c1e35aed16fe8deb329c2278faa7c661032cef293304ed60e3d93b3a2f800",
    "ee_text": "1. 비탈분극성 근이완제의 역전제 또는 길항제 2. 중증 근무력증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500172/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:24Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500172/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:43:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "902c1e35aed16fe8deb329c2278faa7c661032cef293304ed60e3d93b3a2f800",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500172/EE"
  ]
 }

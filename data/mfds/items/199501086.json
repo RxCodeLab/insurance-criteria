@@ -17,10 +17,12 @@
    "revision_id": "199501086-b970c025",
    "content_sha256": "b970c025db79b32dd3619015cfa9a1c7492b8c7b988cdb7c195632cde2625f2f",
    "ee_text": "○ 순환혈액량 및 조직간액의 감소시 세포외액의 보급ㆍ보정 ○ 대사성 산증의 보정",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501086/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501086/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:48:33Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b970c025db79b32dd3619015cfa9a1c7492b8c7b988cdb7c195632cde2625f2f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501086/EE"
  ]
 }

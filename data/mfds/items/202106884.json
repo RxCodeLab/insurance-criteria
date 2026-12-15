@@ -29,10 +29,18 @@
    "revision_id": "202106884-56723abc",
    "content_sha256": "56723abc353ab8bf4e87c7a31de1bb0bebb90454210a672a179ee8baa4cd7a03",
    "text": "1일 1회 1정을 식사 후 취침 1~2 시간 전에 경구 투여하며, 씹거나 부수지 않고 통째로 복용한다. 이 약은 13주까지 투여할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106884/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:14Z",
-   "last_observed_at": "2026-12-13T05:27:14Z"
+   "last_observed_at": "2026-12-13T05:27:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106884/UD",
+   "official_revision_date": "20211013"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T10:27:13Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "56723abc353ab8bf4e87c7a31de1bb0bebb90454210a672a179ee8baa4cd7a03",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202106884/UD"
  ]
 }

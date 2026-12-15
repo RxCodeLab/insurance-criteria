@@ -17,10 +17,12 @@
    "revision_id": "199400779-85a1c0bd",
    "content_sha256": "85a1c0bda19e08cbcf9ed3600c4fdd43b12b29b0d30b81704faa41f54ad6b079",
    "ee_text": "조갑진균증(손발톱진균증)(손, 발톱무좀)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400779/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:11Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400779/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:16:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "85a1c0bda19e08cbcf9ed3600c4fdd43b12b29b0d30b81704faa41f54ad6b079",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400779/EE"
  ]
 }

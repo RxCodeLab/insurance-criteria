@@ -17,10 +17,12 @@
    "revision_id": "199402370-5005ce6a",
    "content_sha256": "5005ce6ab55a966a42c10342e257b23f6c77641b0f2321a2702fb9fbdee92f63",
    "ee_text": "1. 유효균종 : 결핵균 2. 주효능효과 : 폐결핵 및 기타결핵증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402370/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402370/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:40:07Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5005ce6ab55a966a42c10342e257b23f6c77641b0f2321a2702fb9fbdee92f63",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402370/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199403378-d90e2954",
    "content_sha256": "d90e2954644776b836f12b31f9f83b491c350d4c0cb4b3ef44ca5139393f6292",
    "ee_text": "1.주효능 효과 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 건염, 급성통풍, 월경곤란증 2.다음 질환에도 사용할 수 있다. 활액낭염, 골격근장애(염좌, 좌상, 외상, 요천통), 수술후 동통, 편두통, 발치후 동통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403378/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403378/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:42:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d90e2954644776b836f12b31f9f83b491c350d4c0cb4b3ef44ca5139393f6292",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403378/EE"
  ]
 }

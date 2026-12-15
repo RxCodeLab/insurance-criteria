@@ -28,10 +28,18 @@
    "revision_id": "202107352-29073692",
    "content_sha256": "29073692b08ebe8068ebee085b82da373bbdebdcf8642eda0eabbeaae769913b",
    "text": "성인 1회 2정, 1일 2 ~ 3회. 다만, 1일 2회 이상 복용 시에는 4시간 이상의 간격을 두고 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107352/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107352/UD",
+   "official_revision_date": "20211108"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:52:01Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "29073692b08ebe8068ebee085b82da373bbdebdcf8642eda0eabbeaae769913b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107352/UD"
  ]
 }

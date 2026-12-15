@@ -28,10 +28,18 @@
    "revision_id": "202107705-ca8600e6",
    "content_sha256": "ca8600e6dd7e4f5cf86b8fb66a5a8d5eb2fee60345e6cc733d4a23140f2cd17d",
    "text": "1. 투여방법 이 약의 시작용량은 1일 1회 40mg이다. 1주일 후, 권장용법용량인 1일 1회 80mg으로 증량한다. 환자의 반응 및 내약성을 바탕으로 1일 1회 40mg 유지를 고려할 수 있다. 이 약은 식사와 관계없이 투여할 수 있다. 2. 간장애 환자 중등증 또는 중증 간장애 환자(Child-Pugh 점수 7 - 15)에 대한 권장용량은 1일 1회 40mg이다[‘10. 간장애 환자에 대한 투여’ 항 참조]. 3. CYP2D6 대사저하자(Poor metabolizer) CYP2D6 대사저하자에 대한 권장용량은 1일 1회 40mg이다[‘5. 일반적 주의’ 항 참조]. 4. 강력한 CYP3A4 유도제 및 강력한 CYP3A4 또는 CYP2D6 억제제의 병용 1) 강력한 CYP3A4 유도제의 병용 이 약과 강력한 CYP3A4 유도제(예: 리팜피신, 카바마제핀, 페니토인, 세인트존스워트)의 병용은 권장되지 않는다[‘6. 상호작용’ 항 참조]. 2) 강력한 CYP3A4 억제제의 병용 강력한 CYP3A4 억제제(예: 이트라코나졸, 케토코나졸, 클래리트로마이신)를 투여하고 있는 환자에 대한 권장용량은 1일 1회 40mg이다[‘6. 상호작용’ 항 참조]. 3) 강력한 CYP2D6 억제제의 병용 강력한 CYP2D6 억제제(예: 파록세틴, 플루옥세틴, 퀴니딘)를 투여하고 있는 환자에 대한 권장용량은 1일 1회 40mg이다[‘6. 상호작용’ 항 참조].",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107705/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107705/UD",
+   "official_revision_date": "20211130"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:57:25Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "ca8600e6dd7e4f5cf86b8fb66a5a8d5eb2fee60345e6cc733d4a23140f2cd17d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107705/UD"
  ]
 }

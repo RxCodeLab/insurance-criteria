@@ -17,10 +17,12 @@
    "revision_id": "199400693-2fb14210",
    "content_sha256": "2fb142104650ae49e02d9b1feaf33aef3b3eca063a9c242dc05a717d67a43f50",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 급성기침, 경련성기침, 흡연성기침, 기관지경 검사 전·후의 기침 억제",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400693/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:08Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400693/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:15:33Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2fb142104650ae49e02d9b1feaf33aef3b3eca063a9c242dc05a717d67a43f50",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400693/EE"
  ]
 }

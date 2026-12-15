@@ -17,10 +17,12 @@
    "revision_id": "199403106-5bf8d5d5",
    "content_sha256": "5bf8d5d5ad5559f855aa5515c602545e942b9522f95dcf253e521078dc23808d",
    "ee_text": "유방암",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403106/EE",
+   "ee_doc_id": "17",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:21Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403106/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:40:30Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5bf8d5d5ad5559f855aa5515c602545e942b9522f95dcf253e521078dc23808d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403106/EE"
  ]
 }

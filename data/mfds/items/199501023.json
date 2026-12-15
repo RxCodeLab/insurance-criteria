@@ -17,10 +17,12 @@
    "revision_id": "199501023-0877033c",
    "content_sha256": "0877033cfdff1da33c1cae08930683f60ceb30f6a6fba80972ceb5280b353926",
    "ee_text": "1. 본태성고혈압 2. 울혈성심부전에 의한 부종",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501023/EE",
+   "ee_doc_id": "13",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501023/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:48:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0877033cfdff1da33c1cae08930683f60ceb30f6a6fba80972ceb5280b353926",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501023/EE"
  ]
 }

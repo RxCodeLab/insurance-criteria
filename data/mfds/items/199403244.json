@@ -17,10 +17,12 @@
    "revision_id": "199403244-f60b6752",
    "content_sha256": "f60b6752e959edc430d9cee9f004f52fb10179bfc2282e9c263d0b9993cc23dd",
    "ee_text": "폴리믹신B황산염 및 네오마이신황산염에 감수성균에 의한 결막염, 안검염, 각막염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403244/EE",
+   "ee_doc_id": "20",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403244/EE",
+   "official_revision_date": "2018-03-23"
   },
   {
    "revision_id": "199403244-fb05381e",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:41:12Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f60b6752e959edc430d9cee9f004f52fb10179bfc2282e9c263d0b9993cc23dd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403244/EE"
  ]
 }

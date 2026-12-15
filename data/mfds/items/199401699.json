@@ -17,10 +17,12 @@
    "revision_id": "199401699-c3223da6",
    "content_sha256": "c3223da69e1312fb05b2ba50e826bc060108627cafaec822bb154eea80768e21",
    "ee_text": "체력저하로 인한 인후통을 수반하는 감기, 몸살, 발열, 두통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401699/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:17Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401699/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:22:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c3223da69e1312fb05b2ba50e826bc060108627cafaec822bb154eea80768e21",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401699/EE"
  ]
 }

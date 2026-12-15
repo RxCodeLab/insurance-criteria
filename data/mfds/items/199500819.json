@@ -17,10 +17,12 @@
    "revision_id": "199500819-6003cdef",
    "content_sha256": "6003cdef6cbf12f934245df7e414fa52d5a0afcb2b865358dc9a00023d6b65d4",
    "ee_text": "습진ㆍ피부염군(만성단순태선, 지루피부염, 진행성 지장각피증), 건선, 양진군(구진두드러기)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500819/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:30Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500819/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:47:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6003cdef6cbf12f934245df7e414fa52d5a0afcb2b865358dc9a00023d6b65d4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500819/EE"
  ]
 }

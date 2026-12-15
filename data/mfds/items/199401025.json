@@ -17,10 +17,12 @@
    "revision_id": "199401025-f9dbc9cc",
    "content_sha256": "f9dbc9cc96e52cbfb1daf91a050b0b83678a0570c59a7cddb6de86eb7e010336",
    "ee_text": "1. 칼슘 결핍 및 기타 칼슘 보급 2. 다음 경우의 비타민 D의 보급 - 임신ㆍ수유기, 발육기, 노년기 - 이 약에 함유된 비타민D(에르고칼시페롤)의 효능ㆍ효과는 다음과 같다. ㆍ 뼈, 이의 발육불량 ㆍ 구루병의 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401025/EE",
+   "ee_doc_id": "19",
    "first_observed_at": "2026-08-28T13:23:45Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401025/EE",
+   "official_revision_date": "2021-11-29"
   },
   {
    "revision_id": "199401025-55dc0f1b",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:18:05Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f9dbc9cc96e52cbfb1daf91a050b0b83678a0570c59a7cddb6de86eb7e010336",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401025/EE"
  ]
 }

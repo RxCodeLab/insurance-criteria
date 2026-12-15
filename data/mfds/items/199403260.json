@@ -17,10 +17,12 @@
    "revision_id": "199403260-5d3f1f42",
    "content_sha256": "5d3f1f426983d0a251e3615b6b8b9f50400746cce69020e8bcf2d6d5adce5cbe",
    "ee_text": "안과영역 수술시 관류액",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403260/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403260/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:41:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5d3f1f426983d0a251e3615b6b8b9f50400746cce69020e8bcf2d6d5adce5cbe",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403260/EE"
  ]
 }

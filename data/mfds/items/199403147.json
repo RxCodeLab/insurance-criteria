@@ -17,10 +17,12 @@
    "revision_id": "199403147-4f2b3afb",
    "content_sha256": "4f2b3afbb4e359c755cf473420365c16fea603a17d634572173f37b0d801beb9",
    "ee_text": "구강 및 턱부위의 침윤마취 또는 전달마취",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403147/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:21Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403147/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:40:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4f2b3afbb4e359c755cf473420365c16fea603a17d634572173f37b0d801beb9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403147/EE"
  ]
 }

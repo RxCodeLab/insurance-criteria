@@ -17,10 +17,12 @@
    "revision_id": "199500005-61f7171b",
    "content_sha256": "61f7171b36268b3894987dac8bceb7a2c635a34a0208b3839efbb87429b2ef80",
    "ee_text": "눈의 피로, 결막충혈, 수영 후 눈의 불쾌감 또는 먼지나 땀이 눈에 들어갔을 때, 자외선 및 기타광선에 의한 눈의 염증, 눈꺼풀의 짓무름, 하드콘택트렌즈를 착용시 불쾌감, 눈의 가려움, 눈의 침침함.(눈곱이 많을 때 등)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500005/EE",
+   "ee_doc_id": "16",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500005/EE",
+   "official_revision_date": "2020-09-17"
   },
   {
    "revision_id": "199500005-6bf6da92",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:42:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "61f7171b36268b3894987dac8bceb7a2c635a34a0208b3839efbb87429b2ef80",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500005/EE"
  ]
 }

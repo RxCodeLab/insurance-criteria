@@ -28,10 +28,18 @@
    "revision_id": "202107184-0cc52105",
    "content_sha256": "0cc52105f20ce3e6e84431b036997f3ed8aaf875311be0888bd0f3fda5329224",
    "text": "성인 : 독시라민숙신산염으로서 1일 1회25mg을 반드시 수면 30분전에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107184/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:14Z",
-   "last_observed_at": "2026-12-13T05:27:14Z"
+   "last_observed_at": "2026-12-13T05:27:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107184/UD",
+   "official_revision_date": "20211028"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T10:34:20Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "0cc52105f20ce3e6e84431b036997f3ed8aaf875311be0888bd0f3fda5329224",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107184/UD"
  ]
 }

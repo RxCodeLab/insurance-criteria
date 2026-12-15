@@ -17,10 +17,12 @@
    "revision_id": "199400891-fde38b74",
    "content_sha256": "fde38b74a741521c6aecdafdd8894160fd681f324d52a294df2416ec9ade237f",
    "ee_text": "회충, 요충, 편충, 십이지장충의 감염 및 이들 혼합감염의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400891/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:13Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400891/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:17:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fde38b74a741521c6aecdafdd8894160fd681f324d52a294df2416ec9ade237f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400891/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199402646-74790799",
    "content_sha256": "747907990768495b7759c05a48b430b44e035c063cecf663754f4a8074ec9f9e",
    "ee_text": "이 약은 다른 비스테로이드 소염제에 불응성이거나 효과가 불충분한 다음의 경우에만 투여한다. 1. 류마티스 관절염, 골관절염, 강직성척추염 2. 만성에 한함 : 허리통증, 어깨관절주위염, 경견완증후군",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402646/EE",
+   "ee_doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:20Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402646/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:40:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "747907990768495b7759c05a48b430b44e035c063cecf663754f4a8074ec9f9e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402646/EE"
  ]
 }

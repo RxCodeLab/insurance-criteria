@@ -28,10 +28,18 @@
    "revision_id": "202107430-d8ada0b0",
    "content_sha256": "d8ada0b0c3b8d7874069fa486de703c3c9f2f73647b495619ab72d3585465bb3",
    "text": "1. 성인 : 1일 2회 환부에 얇게 바른다. 약을 바르기 전에 환부를 깨끗이 씻는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107430/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107430/UD",
+   "official_revision_date": "20211111"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:52:57Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "d8ada0b0c3b8d7874069fa486de703c3c9f2f73647b495619ab72d3585465bb3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107430/UD"
  ]
 }

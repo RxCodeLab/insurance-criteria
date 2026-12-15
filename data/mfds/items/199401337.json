@@ -17,10 +17,12 @@
    "revision_id": "199401337-f8a01274",
    "content_sha256": "f8a01274be71fcde99c8228fc9471da96580d4e5aaac69d4b1345dd073fc9efa",
    "ee_text": "원기가 없고 위장 기능이 쇠약해져 피로하기 쉬운 다음 증상 : 허약체질, 피로권태, 병후쇠약, 식욕감퇴(식욕부진), 도한(盜汗, 야 간에 자는 동안 땀이 나지만 느끼지 못하고 깨어나면 땀이 그치는 증상)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401337/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:45Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401337/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:20:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f8a01274be71fcde99c8228fc9471da96580d4e5aaac69d4b1345dd073fc9efa",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401337/EE"
  ]
 }

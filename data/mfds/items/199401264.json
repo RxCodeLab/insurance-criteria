@@ -17,10 +17,12 @@
    "revision_id": "199401264-56a75736",
    "content_sha256": "56a75736e02f966b4a5bd2ebac09199d42fd61e17b3f59a4cbc6aa3f8976281d",
    "ee_text": "두근거림, 건망(기억력 감퇴), 심혈부족, 황홀(정신이 불안정하고 혼란함)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401264/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:45Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401264/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:20:34Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "56a75736e02f966b4a5bd2ebac09199d42fd61e17b3f59a4cbc6aa3f8976281d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401264/EE"
  ]
 }

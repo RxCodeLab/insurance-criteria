@@ -17,10 +17,12 @@
    "revision_id": "199403304-85f76a85",
    "content_sha256": "85f76a85321f57308a92924340635c2a1e04cad482bff0fc61aed616645614e9",
    "ee_text": "(주사제 0.5 mg/mL, 1 mg/mL) 정맥내, 경막외 또는 수막강내로 투여하는 마약성 진통제로서 비마약성 진통제에 반응하지 않는 통증의 완화에 사용한다. 경막외 또는 수막강내로 투여하면 운동신경, 감각신경 및 교감신경기능의 소실없이 장기간 통증을 경감시킨다.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403304/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:22Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403304/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:42:22Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "85f76a85321f57308a92924340635c2a1e04cad482bff0fc61aed616645614e9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403304/EE"
  ]
 }

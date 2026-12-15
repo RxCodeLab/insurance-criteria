@@ -17,10 +17,12 @@
    "revision_id": "199403156-f1061de4",
    "content_sha256": "f1061de411c5dd57cadf42b94c7ba2a947f0ffb0676e01d9f85b2f38fe345ca1",
    "ee_text": "급ㆍ만성신부전 환자의 복막투석액",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403156/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403156/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:40:48Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f1061de411c5dd57cadf42b94c7ba2a947f0ffb0676e01d9f85b2f38fe345ca1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403156/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199500167-69e665fe",
    "content_sha256": "69e665fe82cc1b90af7c7b43f26063d581a72b8d95ea62dd261db44fcb0b2de9",
    "ee_text": "•유효균종 포도구균, 연쇄구균, 코리네박테륨, 클로스트리듐 •적응증 - 농피증(고름피부증)(농가진(고름딱지증), 감염성습진양피부염, 심상성여드름(보통여드름), 모낭염, 종기 및 종기증, 화농성 한선염, 농가진(고름딱지증)성 습진), 화상ㆍ외상(상처)ㆍ 봉합(꿰맴)창(종기)ㆍ식피창(피부 이식후 생긴 상처)에 의한 2차 감염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500167/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:25Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500167/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:43:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "69e665fe82cc1b90af7c7b43f26063d581a72b8d95ea62dd261db44fcb0b2de9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500167/EE"
  ]
 }

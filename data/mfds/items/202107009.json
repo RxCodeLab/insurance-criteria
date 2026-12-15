@@ -28,10 +28,18 @@
    "revision_id": "202107009-b57a7612",
    "content_sha256": "b57a7612861f3bbc6ac8f108f978590bb300adb5fcf0e8b45f31051a208af392",
    "text": "증상에 따라 적당량을 1일 1 - 4회 환부(질환 부위)에 바르고 잘 스며들도록 가볍게 문지른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107009/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:14Z",
-   "last_observed_at": "2026-12-13T05:27:14Z"
+   "last_observed_at": "2026-12-13T05:27:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107009/UD",
+   "official_revision_date": "20211019"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T10:30:00Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "b57a7612861f3bbc6ac8f108f978590bb300adb5fcf0e8b45f31051a208af392",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107009/UD"
  ]
 }

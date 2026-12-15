@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "N02CX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199402372",
- "history_fetched_at": "2026-08-27T12:56:48Z",
+ "history_fetched_at": "2026-12-15T11:40:09Z",
  "revisions": [
   {
    "revision_id": "199402372-eb6fb888",
    "content_sha256": "eb6fb88869d337b0d8d0ed18c5b4ea5158b153cf3e638157bf8baecd70923d64",
    "ee_text": "긴장성 두통 및 혈관성 두통 (편두통)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402372/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-27T12:56:48Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402372/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "eb6fb88869d337b0d8d0ed18c5b4ea5158b153cf3e638157bf8baecd70923d64",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199402372/EE"
  ]
 }

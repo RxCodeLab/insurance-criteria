@@ -17,10 +17,12 @@
    "revision_id": "199403253-775c9bdd",
    "content_sha256": "775c9bdd5e0f37571f8b886fa75483ccd9090bc07bf3a4110d6f637d9eb00c42",
    "ee_text": "진단 및 치료 목적의 산동 및 조절마비",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403253/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:21Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403253/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:41:15Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "775c9bdd5e0f37571f8b886fa75483ccd9090bc07bf3a4110d6f637d9eb00c42",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403253/EE"
  ]
 }

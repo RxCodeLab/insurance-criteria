@@ -28,10 +28,18 @@
    "revision_id": "202107880-b78c2f9d",
    "content_sha256": "b78c2f9dc9b9f7038234dd987df7f61c75a68c2e4deb5f34a7568cb48f02d351",
    "text": "1. 이 약은 피부에 국소적으로 사용한다. ․ 성인 및 2개월 이상의 소아 : 감염 부위에 이 약을 1일 2회 5일간 얇게 펴 바른다. 딱지는 제거할 필요가 없다. ․ 적용 부위는 100 cm2 이내로 하고, 12세 이하 소아인 경우 체표면적의 2%를 초과하지 않는다. ․ 3일 이내에 임상 반응이 나타나지 않는 경우, 환자를 재평가하고 대체요법을 고려하여야 한다. 2. 적용을 잊은 경우에는 환자는 기억이 나는 즉시 이 약을 바르고 적절한 시간 간격으로 투여를 계속하여야 한다. 3. 이 약을 바른 부위를 멸균 붕대 또는 거즈 드레싱으로 덮을 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107880/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107880/UD",
+   "official_revision_date": "20211210"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:58:47Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "b78c2f9dc9b9f7038234dd987df7f61c75a68c2e4deb5f34a7568cb48f02d351",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107880/UD"
  ]
 }

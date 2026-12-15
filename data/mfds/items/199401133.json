@@ -17,10 +17,12 @@
    "revision_id": "199401133-43291b3c",
    "content_sha256": "43291b3ca15c7a2cef08e16bdcf0e0cee5691842ba1fff37c72d59f834f5ac5a",
    "ee_text": "1. 다음 질환으로 인한 근긴장상태의 개선 : 경견완증후군, 요통증 2. 다음 질환으로 인한 경성(痙性)마비 : 뇌혈관장애, 뇌성마비, 경성척수마비, 척수혈관장애, 경부척추증, 후종인대(後從靭帶)골화증, 다발성 경화증, 근위축성 측색경화증, 척수소뇌변성증, 외상후유증(척수손상, 두부외상), 수술후 후유증(뇌ㆍ척수종양을 포함), 기타 뇌척수질환",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401133/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:14Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401133/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:18:43Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "43291b3ca15c7a2cef08e16bdcf0e0cee5691842ba1fff37c72d59f834f5ac5a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401133/EE"
  ]
 }

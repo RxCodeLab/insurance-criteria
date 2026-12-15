@@ -17,10 +17,12 @@
    "revision_id": "199401702-67dae001",
    "content_sha256": "67dae0011910e01b7ed96c131d35cafdb3eb288a5daceb12e8b52b37df8bff97",
    "ee_text": "뇌졸중(전신불수, 수족불수, 언어장애, 혼수, 정신혼미, 안면((얼굴)신경마비), 고혈압, 두근거림, 정신불안, 급·만성경풍, 자율신경실조증, 인사불성",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401702/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:23:45Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401702/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:22:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "67dae0011910e01b7ed96c131d35cafdb3eb288a5daceb12e8b52b37df8bff97",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401702/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199501429-dc8bb2a5",
    "content_sha256": "dc8bb2a5c43b6c33935ceb2f468487aefc3f48300a450d13b3f5868f19fdb50f",
    "ee_text": "오한, 미열, 전신권태, 저혈압성 두통, 어지러움, 팔다리에 통증, 냉감이 있는 다음 증상 : 감기, 기침, 기관지염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501429/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501429/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:49:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "dc8bb2a5c43b6c33935ceb2f468487aefc3f48300a450d13b3f5868f19fdb50f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501429/EE"
  ]
 }

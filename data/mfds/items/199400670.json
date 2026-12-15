@@ -17,10 +17,12 @@
    "revision_id": "199400670-4d9c70f2",
    "content_sha256": "4d9c70f2c9d3f5fcbdbd809880b1658f8c232d001b34f75ed05284ab9650e831",
    "ee_text": "다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 급성기관지염 ☆ 국내임상시험결과 추가제출(의약품재평가 진행 중)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400670/EE",
+   "ee_doc_id": "26",
    "first_observed_at": "2026-08-28T13:23:45Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400670/EE",
+   "official_revision_date": "2023-03-02"
   },
   {
    "revision_id": "199400670-ffb2fdcf",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:15:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4d9c70f2c9d3f5fcbdbd809880b1658f8c232d001b34f75ed05284ab9650e831",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199400670/EE"
  ]
 }

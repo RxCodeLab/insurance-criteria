@@ -12,16 +12,18 @@
  "edi_code": "642502900",
  "atc_code": "R03DC02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500183",
- "history_fetched_at": "2026-08-27T13:23:48Z",
+ "history_fetched_at": "2026-12-15T11:43:58Z",
  "revisions": [
   {
    "revision_id": "199500183-5a8fe291",
    "content_sha256": "5a8fe2916e0119297290280057063601fbe2e2af43e288e0ac2f9ab9aeb53e2f",
    "ee_text": "1. 기관지천식 2. 알레르기비염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500183/EE",
+   "ee_doc_id": "23",
    "first_observed_at": "2026-08-27T13:23:48Z",
    "last_observed_at": "2026-11-28T21:15:09Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500183/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5a8fe2916e0119297290280057063601fbe2e2af43e288e0ac2f9ab9aeb53e2f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500183/EE"
  ]
 }

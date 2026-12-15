@@ -17,10 +17,12 @@
    "revision_id": "199500895-03d1d038",
    "content_sha256": "03d1d03847d31dd0773cd73369b9feaf534b944b3fe1e819f3fc7b3a09461537",
    "ee_text": "1. 다음 경우의 비타민B2, E의 보급 -육체피로 -임신·수유기 -병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 -노년기 2. 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. -다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 -말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨ㆍ목결림, 수족저림·수족냉증(손발이 차가움)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500895/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500895/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:47:55Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "03d1d03847d31dd0773cd73369b9feaf534b944b3fe1e819f3fc7b3a09461537",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199500895/EE"
  ]
 }

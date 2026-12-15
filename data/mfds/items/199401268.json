@@ -17,10 +17,12 @@
    "revision_id": "199401268-b320282c",
    "content_sha256": "b320282c548849ba30de5ea0695b9ffd9a1a44d45cd95f610b899412ca63c848",
    "ee_text": "인후가 부어서 아픈 다음의 증상 : 편도염, 편도주위염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401268/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:45Z",
    "last_observed_at": "2026-12-13T05:25:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401268/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T10:20:36Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b320282c548849ba30de5ea0695b9ffd9a1a44d45cd95f610b899412ca63c848",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199401268/EE"
  ]
 }

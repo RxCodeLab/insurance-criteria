@@ -17,10 +17,12 @@
    "revision_id": "199403314-d92c490e",
    "content_sha256": "d92c490ed6568a232c2244da938ff3640f94aaff407480e06930132c91d660a6",
    "ee_text": "1. 전신마취 진통제 2. 100 % 산소와 병행해서 다음과 같은 환자의 마취유도 및 유지를 위한 마취제 : 심혈관이나 신경외과 분야 등의 대수술을 받고 있는 환자",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403314/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:23Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403314/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:42:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d92c490ed6568a232c2244da938ff3640f94aaff407480e06930132c91d660a6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403314/EE"
  ]
 }

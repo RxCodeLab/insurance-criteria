@@ -17,10 +17,12 @@
    "revision_id": "199501430-f650350a",
    "content_sha256": "f650350aed548cdc0070815bd61187be23d34c4358220e1548df031d82df597f",
    "ee_text": "풍질, 중풍, 역절풍(류마티스관절염 등)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501430/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501430/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:49:37Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f650350aed548cdc0070815bd61187be23d34c4358220e1548df031d82df597f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501430/EE"
  ]
 }

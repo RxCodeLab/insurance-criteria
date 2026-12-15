@@ -17,10 +17,12 @@
    "revision_id": "199403259-6cb1c356",
    "content_sha256": "6cb1c35625697b127aca98f552aeeca3c3bc265869faecb4c9cbd57fa5cae15a",
    "ee_text": "수술시 동공 축소",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403259/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:22Z",
-   "last_observed_at": "2026-12-13T05:25:10Z"
+   "last_observed_at": "2026-12-13T05:25:10Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403259/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:10Z",
    "last_observed_at": "2026-12-13T05:25:10Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:41:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6cb1c35625697b127aca98f552aeeca3c3bc265869faecb4c9cbd57fa5cae15a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199403259/EE"
  ]
 }

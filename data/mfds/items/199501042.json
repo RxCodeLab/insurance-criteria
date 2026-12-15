@@ -17,10 +17,12 @@
    "revision_id": "199501042-0065a287",
    "content_sha256": "0065a287110ea7eccb5f71ec79e6cb5b7e6041bc23b51c50283eb0e4f8a9f290",
    "ee_text": "1. 습진, 여드름의 보조치료 2. 손톱, 발톱이나 머리카락이 쉽게 갈라지는 등의 각질부위 질환의 보조치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501042/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:33Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501042/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-15T11:48:30Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0065a287110ea7eccb5f71ec79e6cb5b7e6041bc23b51c50283eb0e4f8a9f290",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501042/EE"
  ]
 }

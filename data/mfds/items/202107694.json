@@ -28,10 +28,18 @@
    "revision_id": "202107694-6498a68f",
    "content_sha256": "6498a68ff66c1bc0ce97790f4bafd481f7f3c7eb593cffc01d3a859ae08bd9b5",
    "text": "필요 시 증상이 있는 눈에 1~2방울을 점안하고 점안 후 남은 액과 용기는 버린다. 다른 점안제와 동시에 사용할 경우, 희석 효과를 피하기 위해 적어도 15 분의 간격을 두고 점안한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107694/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107694/UD",
+   "official_revision_date": "20211130"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:56:41Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "6498a68ff66c1bc0ce97790f4bafd481f7f3c7eb593cffc01d3a859ae08bd9b5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107694/UD"
  ]
 }
