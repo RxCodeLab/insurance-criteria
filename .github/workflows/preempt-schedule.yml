@@ -1,0 +1,34 @@
+name: Preempt weekday collection for pushes
+
+on:
+  workflow_run:
+    workflows:
+      - Update drug criteria
+    types:
+      - requested
+
+permissions:
+  actions: write
+
+jobs:
+  preempt:
+    if: github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Cancel running weekday scheduled collection
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PUSH_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          gh api "repos/$REPO/actions/workflows/update.yml/runs?status=in_progress&event=schedule" \
+            --jq '.workflow_runs[] | "\(.id) \(.created_at | fromdateiso8601 | gmtime | .[6])"' |
+          while read -r id weekday; do
+            if [ "$weekday" != "1" ] && [ "$weekday" != "2" ] && [ "$weekday" != "3" ] && [ "$weekday" != "4" ] && [ "$weekday" != "5" ]; then
+              echo "Keeping run $id (weekday $weekday) for push run $PUSH_RUN"
+              continue
+            fi
+            echo "Cancelling scheduled run $id for push run $PUSH_RUN"
+            gh api -X POST "repos/$REPO/actions/runs/$id/cancel"
+          done
