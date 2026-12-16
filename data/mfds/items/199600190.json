@@ -17,10 +17,12 @@
    "revision_id": "199600190-18799c31",
    "content_sha256": "18799c312175c8dc63f8d4185459027cc295661c60997c40928963e4d8ecaec3",
    "ee_text": "네오마이신 감수성 세균에 의해 2차 감염 된 코르티코이드 반응성 피부질환의 초기 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600190/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:00Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600190/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:14:43Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "18799c312175c8dc63f8d4185459027cc295661c60997c40928963e4d8ecaec3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600190/EE"
  ]
 }

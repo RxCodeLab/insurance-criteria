@@ -17,10 +17,12 @@
    "revision_id": "199501747-86028715",
    "content_sha256": "86028715225492f64deedd0bdde087582dbee10008ae495ffa5367ee99811935",
    "ee_text": "(경구) 1. 주효능 효과 위.십이지장궤양, 졸링거-엘리슨증후군, 역류성식도염, 마취전 투약(멘델슨증후군 예방), 수술후 궤양, 비스테로이드성 소염진통제 (NASID)투여로 인한 위.십이지장궤양, 다음 질환의 위점막 병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기 상부소화관출혈(소화성궤양, 급성스트레스궤양, 급성위점막병변에 의한) (주사제) 1. 주효능 효과 위.십이지장궤양, 졸링거-엘리슨증후군, 역류성식도염, 마취전 투약(멘델슨증후군 예방), 수술후 궤양, 상부소화관출혈(소화성궤양, 급성스트레스궤양, 급성위점막병변에 의한)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501747/EE",
+   "ee_doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:40Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501747/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:07:07Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "86028715225492f64deedd0bdde087582dbee10008ae495ffa5367ee99811935",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501747/EE"
  ]
 }

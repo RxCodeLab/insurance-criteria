@@ -17,10 +17,12 @@
    "revision_id": "199600052-4e697b4f",
    "content_sha256": "4e697b4f56d3120af24e95ec91c31045b3d79e1f119fbe7ef17f107712eeb47b",
    "ee_text": "○ 유효균종 황색포도구균, 표피포도구균, 화농성연쇄구균, 대장균, 클레브시엘라속, 프로테우스미라빌리스 ○ 적응증 요로감염증, 담관염, 자궁내감염, 자궁부속기염등 부인과 감염증, 피부 및 연조직감염증, 골 및 관절감염증, 외과의 감염예방 및 잠재감염치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600052/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:59Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600052/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:13:54Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4e697b4f56d3120af24e95ec91c31045b3d79e1f119fbe7ef17f107712eeb47b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600052/EE"
  ]
 }

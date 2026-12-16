@@ -17,10 +17,12 @@
    "revision_id": "199504275-47e5ab9f",
    "content_sha256": "47e5ab9f6d383891d9b136ec5d2602292fe43a66fc57fa27c70875ca3bd85067",
    "ee_text": "다음에서의 안압 하강: 만성 개방각 녹내장 환자, 무수정체성 녹내장 환자, 속발성 녹내장 환자, 안압상승 환자",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504275/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:55Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504275/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:12:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "47e5ab9f6d383891d9b136ec5d2602292fe43a66fc57fa27c70875ca3bd85067",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504275/EE"
  ]
 }

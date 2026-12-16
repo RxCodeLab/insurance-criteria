@@ -17,10 +17,12 @@
    "revision_id": "202402624-0f416b3a",
    "content_sha256": "0f416b3ae8dc6021f2436fb132fe72c081ccf620c0925f561b63f52fdba2a1e6",
    "ee_text": "1. 기관지 천식 2. 알레르기성 비염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402624/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T13:23:54Z",
    "last_observed_at": "2026-12-13T05:27:36Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402624/EE",
+   "official_revision_date": "2024-11-06"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:27:36Z",
    "last_observed_at": "2026-12-13T05:27:36Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:05:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0f416b3ae8dc6021f2436fb132fe72c081ccf620c0925f561b63f52fdba2a1e6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202402624/EE"
  ]
 }

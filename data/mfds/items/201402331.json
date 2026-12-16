@@ -17,10 +17,12 @@
    "revision_id": "201402331-c6e0e96d",
    "content_sha256": "c6e0e96d90cf5b2e4a21c368ad08b7e5010f4c8a6ab048d024caf1c373bcd3c5",
    "ee_text": "1. 경구투여로 효과가 불만족하거나, 경구투여가 불가능한 철 결핍증 환자 2. 임상적으로 빠른 철 보충이 필요한 철 결핍증 환자",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402331/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:47:03Z",
-   "last_observed_at": "2026-12-13T05:25:53Z"
+   "last_observed_at": "2026-12-13T05:25:53Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402331/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:53Z",
    "last_observed_at": "2026-12-13T05:25:53Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:05:28Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c6e0e96d90cf5b2e4a21c368ad08b7e5010f4c8a6ab048d024caf1c373bcd3c5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201402331/EE"
  ]
 }

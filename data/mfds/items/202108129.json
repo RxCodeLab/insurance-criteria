@@ -28,10 +28,18 @@
    "revision_id": "202108129-1264111a",
    "content_sha256": "1264111a522f35e920f20704f9ce189379c6d848149842a8a084c5825dc632c6",
    "text": "성인 : 아젤니디핀 8mg 또는 16mg을 1일 1회 아침식사 후 경구 투여한다. 1회 8mg으로 투여를 시작하고 증상에 따라 적절히 증감한다. 1일 최대 16mg을 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108129/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108129/UD",
+   "official_revision_date": "20211228"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:17:04Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "1264111a522f35e920f20704f9ce189379c6d848149842a8a084c5825dc632c6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108129/UD"
  ]
 }

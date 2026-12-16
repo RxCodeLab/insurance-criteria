@@ -17,10 +17,12 @@
    "revision_id": "199501958-7658c02c",
    "content_sha256": "7658c02cca81c8d8861184d7b30166b659b5883af19ade84a3215353cb0a9c36",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 식체(체함), 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501958/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501958/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:08:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7658c02cca81c8d8861184d7b30166b659b5883af19ade84a3215353cb0a9c36",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501958/EE"
  ]
 }

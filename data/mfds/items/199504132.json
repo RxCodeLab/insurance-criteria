@@ -17,10 +17,12 @@
    "revision_id": "199504132-3b6f83da",
    "content_sha256": "3b6f83da51f2094aa548dd81035a30cff4e6364638540d4015300aef1fe03f40",
    "ee_text": "비소세포폐암, 진행성 유방암",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504132/EE",
+   "ee_doc_id": "23",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:53Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504132/EE",
+   "official_revision_date": "2023-09-01"
   },
   {
    "revision_id": "199504132-968f62b8",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:12:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3b6f83da51f2094aa548dd81035a30cff4e6364638540d4015300aef1fe03f40",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504132/EE"
  ]
 }

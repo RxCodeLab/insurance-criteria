@@ -17,10 +17,12 @@
    "revision_id": "199502401-61e71c04",
    "content_sha256": "61e71c046bacc85d8e1f9edb063c58c996d77d352bdef780c5b7178ede3a5f10",
    "ee_text": "회충, 요충, 십이지장충, 편충, 아메리카 구충, 분선충의 감염 및 이들 혼합감염의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502401/EE",
+   "ee_doc_id": "3",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:46Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502401/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:09:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "61e71c046bacc85d8e1f9edb063c58c996d77d352bdef780c5b7178ede3a5f10",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502401/EE"
  ]
 }

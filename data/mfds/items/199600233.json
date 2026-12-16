@@ -12,16 +12,38 @@
  "edi_code": "",
  "atc_code": "H01AC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600233",
- "history_fetched_at": "2026-08-27T07:57:40Z",
+ "history_fetched_at": "2026-12-16T06:14:48Z",
  "revisions": [
   {
    "revision_id": "199600233-7b8bb1c8",
    "content_sha256": "7b8bb1c83416d17d854d79491177b7d956bba6ccaa780fe6393a450604c5381c",
    "ee_text": "1. 뇌하수체 성장호르몬 분비장애로 인한 소아의 성장부전 2. 소아의 특발성 저신장증(ISS) 3. 골단이 폐쇄되지 않고 염색체 분석에 의해 터너증후군으로 확인된 소아의 성장부전 4. 임신주수에 비해 작게 태어난(SGA: small for gestational age) 저신장 소아의 성장장애",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600233/EE",
+   "ee_doc_id": "21",
    "first_observed_at": "2026-08-27T07:57:40Z",
    "last_observed_at": "2026-11-28T21:15:09Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600233/EE",
+   "official_revision_date": "2020-08-27"
+  },
+  {
+   "revision_id": "199600233-a8103916",
+   "content_sha256": "a8103916b996ac113050f798c2ff3f747bf5df13256886d074e20ff2536c4a5d",
+   "ee_text": "1. 뇌하수체 성장호르몬 분비장애로 인한 소아의 성장부전 2. 소아의 특발성 저신장증(ISS) 3. 골단이 폐쇄되지 않고 염색체 분석에 의해 터너증후군으로 확인된 소아의 성장부전",
+   "ee_doc_id": "18",
+   "normalizer_version": 3,
+   "official_revision_date": "2019-08-28",
+   "first_observed_at": "2026-12-16T06:14:48Z",
+   "last_observed_at": "2026-12-16T06:14:48Z"
+  },
+  {
+   "revision_id": "199600233-1a3b4e7b",
+   "content_sha256": "1a3b4e7b843d55fb61d501ead31bd6d1e5db13406b10ed2270c9713966aaed6f",
+   "ee_text": "1. 뇌하수체 성장호르몬 분비장애로 인한 소아의 성장부전 2. 소아의 특발성 저신장증(ISS)",
+   "ee_doc_id": "17",
+   "normalizer_version": 3,
+   "official_revision_date": "2017-09-23",
+   "first_observed_at": "2026-12-16T06:14:48Z",
+   "last_observed_at": "2026-12-16T06:14:48Z"
   }
  ],
  "usage_revisions": [
@@ -34,5 +56,10 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7b8bb1c83416d17d854d79491177b7d956bba6ccaa780fe6393a450604c5381c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600233/EE"
  ]
 }

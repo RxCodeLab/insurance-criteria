@@ -17,10 +17,12 @@
    "revision_id": "199501562-9b5c441d",
    "content_sha256": "9b5c441d8ef4251d1207cb983668f34ce8d568047f8018aeadb738a6c30b582e",
    "ee_text": "오심, 구토 증상의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501562/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501562/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:06:07Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9b5c441d8ef4251d1207cb983668f34ce8d568047f8018aeadb738a6c30b582e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501562/EE"
  ]
 }

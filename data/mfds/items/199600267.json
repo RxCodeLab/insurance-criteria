@@ -17,10 +17,12 @@
    "revision_id": "199600267-a7a2a224",
    "content_sha256": "a7a2a224c08d64d1d2265e9f5586312c6e7be925658841d6bf8e57a4dd84a834",
    "ee_text": "기능성소화불량으로 인한 소화기증상(복부팽만, 상복부통, 식욕부진, 속쓰림, 구역, 구토)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600267/EE",
+   "ee_doc_id": "19",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:02Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600267/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:15:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a7a2a224c08d64d1d2265e9f5586312c6e7be925658841d6bf8e57a4dd84a834",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600267/EE"
  ]
 }

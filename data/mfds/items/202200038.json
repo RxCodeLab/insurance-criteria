@@ -28,10 +28,18 @@
    "revision_id": "202200038-94c54f3f",
    "content_sha256": "94c54f3fe0ff18ef69d27c907ca672fd31a0e7de3477eed0af7c615b87abfc8c",
    "text": "1. 항암 화학요법에 의한 구역과 구토 (CINV) 의 예방 이 약은 코르티코스테로이드 및 5-HT3 길항제와 병용하여 3일간 투여한다. 권장량: 첫째 날 화학요법 치료 1시간 전에 이 약 125 mg을 경구투여하고, 둘째 날과 셋째 날에는 이 약 80 mg을 1일 1회 아침에 경구 투여한다. 이 약은 음식의 섭취와 무관하게 투여할 수 있다. 심한 구토유발성 항암화학요법에 의한 구역 및 구토 예방 임상시험에서는 이 약을 다음과 같이 투여하였다. 1일 2일 3일 4일 이 약* 125 mg 경구투여 80 mg 경구투여 80 mg 경구투여 해당없음 Dexamethasone** 12 mg 경구투여 8 mg 경구투여 8 mg 경구투여 8 mg 경구투여 Ondansetron+ 하단 참조+ 해당없음 해당없음 해당없음 * 1일에는 화학요법 1시간 전에 경구투여하였고, 2일과 3일에는 아침에 투여하였다. ** 1일에는 화학요법 30분전에 투여하였고 2일에서 4일까지는 아침에 투여하였다. 투여량은 약물 상호작용을 고려하여 조절하였다. + 적정 용법용량을 위하여 5-HT3 길항제의 허가사항을 참조한다. 임상시험에서는 ondansetron 을 32 mg IV 로 1일에 화학요법 30분 전에 투여하였다. 그러나 이 용량(32 mg)은 더 이상 ondansetron 의 권장용량이 아니다. 중등도 구토유발성 항암화학요법에 의한 구역 및 구토 예방 임상시험에서는 이 약을 다음과 같이 투여하였다. 1일 2일 3일 이 약* 125 mg 경구투여 80 mg 경구투여 80 mg 경구투여 Dexamethasone** 12 mg 경구투여 해당없음 해당없음 Ondansetron+ 2 x 8 mg 경구투여 해당없음 해당없음 * 1일에는 화학요법 1시간 전에 경구투여하였고, 2일과 3일에는 아침에 투여하였다. ** 1일에는 화학요법 30분전에 투여하였다. 투여량은 약물 상호작용을 고려하여 조절하였다. + 1일 화학요법 30분에서 60분 전에 첫 번째 용량을 투여하고, 8시간 후 두 번째 용량을 투여하였다. 이 약과 병용투여할 때 코르티코스테로이드의 용량을 조절하는 것은 약물 상호작용을 고려한다 (사용상의 주의사항, 4.상호작용 참조). 이 약과 병용하는 항구토제의 설명서를 숙지하여야 한다. 고령자, 신장애 환자 또는 혈액투석이 필요한 말기 신장 질환자(ESRD)에게 용량을 조절할 필요는 없다. 경증 내지 중등도의 간장애 환자(Child-Pugh score 5~9)에게 용량을 조절할 필요는 없다. 중증 간장애 환자(Child-Pugh score >9)에 대한 임상 자료는 없다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200038/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:16Z",
-   "last_observed_at": "2026-12-13T05:27:16Z"
+   "last_observed_at": "2026-12-13T05:27:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200038/UD",
+   "official_revision_date": "20220104"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:19:28Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "94c54f3fe0ff18ef69d27c907ca672fd31a0e7de3477eed0af7c615b87abfc8c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200038/UD"
  ]
 }

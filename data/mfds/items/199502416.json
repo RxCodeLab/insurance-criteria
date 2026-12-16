@@ -17,10 +17,12 @@
    "revision_id": "199502416-4757337c",
    "content_sha256": "4757337c335e37355096549dede6c7390a1004e3702f6cc21408742e995798da",
    "ee_text": "○ 여성 : 1. 무배란성 불임증 2. 보조생식술에서 배란촉진 3. 황체기능 부전 4. 습관성 유산 5. 절박 유산 ○ 남성 : 1. 저성선자극호르몬성 성선기능저하증 2. 잠복고환",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502416/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:47Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502416/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:10:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4757337c335e37355096549dede6c7390a1004e3702f6cc21408742e995798da",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502416/EE"
  ]
 }

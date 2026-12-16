@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "D04A",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199501960",
- "history_fetched_at": "2026-08-27T12:29:28Z",
+ "history_fetched_at": "2026-12-16T06:08:16Z",
  "revisions": [
   {
    "revision_id": "199501960-474150db",
    "content_sha256": "474150dbb2e9ec60078c8fce10ae2f383292ebb7723bd2d0f35e0527bca1d6da",
    "ee_text": "벌레 물린데, 피부가려움, 습진, 두드러기, 피부염, 땀띠, 동창(언 상처)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501960/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-27T12:29:28Z",
    "last_observed_at": "2026-11-28T21:15:09Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501960/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "474150dbb2e9ec60078c8fce10ae2f383292ebb7723bd2d0f35e0527bca1d6da",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501960/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199502669-f04ae8e8",
    "content_sha256": "f04ae8e810e90457e1b3a0ed337bbd5033e40c1e953dca63cfa22c5ad916383e",
    "ee_text": "다음 원인으로 인한 타액분비감소 - 약물치료, 구강 또는 인후 부근의 방사선 치료, 타액선 감염, 구강 또는 인후감염, 치아 또는 구강수술, 발열, 정서적요인",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502669/EE",
+   "ee_doc_id": "15",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502669/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:10:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f04ae8e810e90457e1b3a0ed337bbd5033e40c1e953dca63cfa22c5ad916383e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502669/EE"
  ]
 }

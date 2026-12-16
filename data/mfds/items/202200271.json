@@ -28,10 +28,18 @@
    "revision_id": "202200271-2cefc7f7",
    "content_sha256": "2cefc7f7c39761a83fee132bf1ad468e9c3ccf63f588f40bb7eceffd3b376f01",
    "text": "1. 두부외상 및 뇌수술에 의한 의식장애 성인 : 시티콜린으로서 1회 100 ∼ 500 mg 1일 1 ∼ 2회 근육 또는 점적 정맥주사한다. 2. 뇌졸중후의 편마비 이 약으로서 1일 1회 1,000 mg을 4주간 연일 정맥주사한다. 또는 1일 1회 250 mg을 4주간 정맥주사한다. 개선 경향이 인정되면 계속 4주간 더 주사한다. 3. 췌장염 단백분해효소저해제와 병용하여 이 약으로써 1일 1회 1,000 mg을 2주간 정맥주사한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200271/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:16Z",
-   "last_observed_at": "2026-12-13T05:27:16Z"
+   "last_observed_at": "2026-12-13T05:27:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200271/UD",
+   "official_revision_date": "20220117"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:25:05Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2cefc7f7c39761a83fee132bf1ad468e9c3ccf63f588f40bb7eceffd3b376f01",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200271/UD"
  ]
 }

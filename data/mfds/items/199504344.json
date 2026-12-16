@@ -17,10 +17,12 @@
    "revision_id": "199504344-de9ffd45",
    "content_sha256": "de9ffd45f03f887d018910dd8f26fb42067df9578feb39d77ce7be4bfe2ef406",
    "ee_text": "안검 및 안구의 결막, 각막 및 안구 전방의 스테로이드 감수성의 염증성 질환.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504344/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:58Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504344/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:13:34Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "de9ffd45f03f887d018910dd8f26fb42067df9578feb39d77ce7be4bfe2ef406",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504344/EE"
  ]
 }

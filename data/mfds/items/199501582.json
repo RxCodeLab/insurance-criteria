@@ -17,10 +17,12 @@
    "revision_id": "199501582-5c2e10a7",
    "content_sha256": "5c2e10a7608fa33f84848571291c046d0d1081a6dd1c16e25faf5f60043658e2",
    "ee_text": "종기로 인한 오한, 발열, 두통의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501582/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501582/EE",
+   "official_revision_date": "2010-04-09"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:06:10Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5c2e10a7608fa33f84848571291c046d0d1081a6dd1c16e25faf5f60043658e2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501582/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199502235-c78fe2cf",
    "content_sha256": "c78fe2cff207298c36e9b926e80004852069bd169c62b9c8daa857d6849411a5",
    "ee_text": "1. 주효능 효과 위.십이지장궤양",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502235/EE",
+   "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502235/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:09:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c78fe2cff207298c36e9b926e80004852069bd169c62b9c8daa857d6849411a5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502235/EE"
  ]
 }

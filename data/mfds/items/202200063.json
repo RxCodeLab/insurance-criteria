@@ -28,10 +28,18 @@
    "revision_id": "202200063-3e43e0f2",
    "content_sha256": "3e43e0f2ac5799876316a33c700fcaf2786ed38e11d64a43234bd7b8add1960c",
    "text": "히드로퀴논으로서 2%로 1일 1~2회(아침, 취침 전) 환부에 바른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200063/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:16Z",
-   "last_observed_at": "2026-12-13T05:27:16Z"
+   "last_observed_at": "2026-12-13T05:27:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200063/UD",
+   "official_revision_date": "20220104"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:21:00Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3e43e0f2ac5799876316a33c700fcaf2786ed38e11d64a43234bd7b8add1960c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200063/UD"
  ]
 }

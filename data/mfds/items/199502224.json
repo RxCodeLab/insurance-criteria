@@ -17,10 +17,12 @@
    "revision_id": "199502224-c96fc2d3",
    "content_sha256": "c96fc2d3c19b3e7a353d9e77b446b916f8da8dd8f984019852274bdef143e4c7",
    "ee_text": "불안장애의 치료 또는 불안증상의 단기완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502224/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:45Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502224/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:09:12Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c96fc2d3c19b3e7a353d9e77b446b916f8da8dd8f984019852274bdef143e4c7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502224/EE"
  ]
 }

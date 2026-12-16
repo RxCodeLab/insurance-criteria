@@ -12,27 +12,53 @@
  "edi_code": "649508380",
  "atc_code": "C10AA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901754",
- "history_fetched_at": "2026-08-27T13:26:08Z",
+ "history_fetched_at": "2026-12-16T06:05:30Z",
  "revisions": [
   {
    "revision_id": "201901754-17feeadb",
    "content_sha256": "17feeadba0083f05a0f2c22b12d6081d4c83c585ed86281abb7f54a94b394642",
    "ee_text": "원발성 고콜레스테롤혈증(이형접합 가족형 및 비가족형, Fredrickson type lla) 및 혼합형 이상지질혈증 환자(Fredrickson type llb)의 상승된 총 콜레스테롤, LDL-콜레스테롤, 아포-B 단백 및 트리글리세라이드치를 감소시키고 HDL-콜레스테롤을 증가시키는 식이요법의 보조제",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901754/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T13:26:08Z",
    "last_observed_at": "2026-11-28T21:15:25Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901754/EE",
+   "official_revision_date": "2019-03-25"
   }
  ],
  "usage_revisions": [
   {
+   "revision_id": "201901754-f6f6b8ef",
+   "content_sha256": "f6f6b8ef2aeaeb3cc925290e09e9baad8c74d53b8661b8ba39971c906c05e5b1",
+   "text": "이 약을 투여전 및 투여중인 환자는 반드시 표준 콜레스테롤 저하식을 해야 한다. 성인의 경우 통상 초회용량으로 피타바스타틴칼슘으로서 1회 1～2 밀리그램을 1일 1회 복용한다. LDL-콜레스테롤치의 저하효과가 충분하지 않은 경우 1일 최대 4밀리그램까지 증량할 수 있다. LDL-콜레스테롤치, 치료목표 및 환자의 반응에 따라 4주 또는 그 이상의 간격을 두고 용량을 적절히 증감하며 , 이약의 치료효과는 지속적인 투여로 유지된다.",
+   "doc_id": "18",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-16T06:05:30Z",
+   "last_observed_at": "2026-12-16T06:05:30Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901754/UD",
+   "official_revision_date": "20261215"
+  },
+  {
    "revision_id": "201901754-03e77e0f",
    "content_sha256": "03e77e0fe4749102ef387e6c494795abe093548488309c123a12263adf172d6e",
    "text": "이 약을 투여전 및 투여중인 환자는 반드시 표준 콜레스테롤 저하식을 해야 한다. 성인의 경우 통상 초회용량으로 피타바스타틴칼슘으로서 1회 1～2 밀리그람을 1일 1회 저녁식사 후에 복용한다. LDL-콜레스테롤치의 저하효과가 충분하지 않은 경우 1일 최대 4밀리그람까지 증량할 수 있다. LDL-콜레스테롤치, 치료목표 및 환자의 반응에 따라 4주 또는 그 이상의 간격을 두고 용량을 적절히 증감하며 , 이약의 치료효과는 지속적인 투여로 유지된다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901754/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:26:33Z",
-   "last_observed_at": "2026-12-13T05:26:33Z"
+   "last_observed_at": "2026-12-13T05:26:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901754/UD",
+   "official_revision_date": "20190325"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "17feeadba0083f05a0f2c22b12d6081d4c83c585ed86281abb7f54a94b394642",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901754/EE"
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:05:30Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f6f6b8ef2aeaeb3cc925290e09e9baad8c74d53b8661b8ba39971c906c05e5b1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901754/UD"
  ]
 }

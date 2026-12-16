@@ -17,10 +17,12 @@
    "revision_id": "199504285-e5b6a063",
    "content_sha256": "e5b6a063632f6502ef789631fcef3ad9240d31a8531a449930bb6fbcb9437f5b",
    "ee_text": "다음의 알레르기성 질환 : 알레르기성 기관지 천식, 고초열",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504285/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:56Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504285/EE",
+   "official_revision_date": "1999-12-31"
   },
   {
    "revision_id": "199504285-8bcc654e",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:13:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e5b6a063632f6502ef789631fcef3ad9240d31a8531a449930bb6fbcb9437f5b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504285/EE"
  ]
 }

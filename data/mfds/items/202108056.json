@@ -28,10 +28,18 @@
    "revision_id": "202108056-2d8e16e0",
    "content_sha256": "2d8e16e04e42071476889d96a8fb7d6ca95829669949b61a27eaca635aa7b737",
    "text": "(정제) 1-1, 1-2. 보통 성인 1회 2정을 1일 3회 식전 또는 식간에 복용한다. 1-3. 보통 성인 1회 3정을 1일 3회 식전 또는 식간에 복용한다. 1-4, 1-5. 보통 성인 1회 4정을 1일 3회 식전 또는 식간에 복용한다. (과립제)(시럽제)(엑스제) 2-1. 보통 성인 1회 1포(1회 용량)를 1일 3회 식전 또는 식간에 복용한다. 2-2. 보통 성인 1회 1.875 g, 7～14세 1회 1.25 g을 1일 2회 식전에 물 또는 따뜻한 물로 복용한다. 7세 미만은 복용하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108056/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108056/UD",
+   "official_revision_date": "20211222"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:16:14Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2d8e16e04e42071476889d96a8fb7d6ca95829669949b61a27eaca635aa7b737",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108056/UD"
  ]
 }

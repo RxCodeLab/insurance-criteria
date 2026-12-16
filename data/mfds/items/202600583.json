@@ -17,10 +17,12 @@
    "revision_id": "202600583-e82edb90",
    "content_sha256": "e82edb90b1ca248ed040e33edb087f875392821231f404b9912b23b13457ca9b",
    "ee_text": "관상동맥심질환(CHD) 고위험이 있는 성인환자에서 피타바스타틴 2mg 단일치료 요법시 LDL-콜레스테롤 수치는 적절히 조절되지만 트리글리세라이드 수치는 높고 HDL-콜레스테롤 수치는 낮은 복합형이상지질혈증의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600583/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T13:26:51Z",
    "last_observed_at": "2026-12-13T05:27:44Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600583/EE",
+   "official_revision_date": "2026-02-26"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:27:44Z",
    "last_observed_at": "2026-12-13T05:27:44Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:05:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e82edb90b1ca248ed040e33edb087f875392821231f404b9912b23b13457ca9b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600583/EE"
  ]
 }

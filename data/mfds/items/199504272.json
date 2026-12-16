@@ -17,10 +17,12 @@
    "revision_id": "199504272-5edab2e3",
    "content_sha256": "5edab2e3ca1cd12464550524a59776b2db48f84f38d88692c4b5721fbedd30ec",
    "ee_text": "양성전립샘비대증 : - 양성전립샘비대증 증상의 개선 - 비후된 전립샘의 퇴행 및 요류 개선 - 급성 요폐의 발생빈도 감소 - 전립샘 경요도 절제술(Transurethral Resection of the Prostate) 및 전립샘 절제수술 등을 포함한 수술의 필요성 감소",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504272/EE",
+   "ee_doc_id": "19",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:55Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504272/EE",
+   "official_revision_date": "2017-09-22"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:12:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5edab2e3ca1cd12464550524a59776b2db48f84f38d88692c4b5721fbedd30ec",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504272/EE"
  ]
 }

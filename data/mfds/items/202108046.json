@@ -42,6 +42,22 @@
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
    "last_observed_at": "2026-12-13T05:27:15Z"
+  },
+  {
+   "revision_id": "202108046-05ba966f",
+   "content_sha256": "05ba966f6d3e51872950487388b41d65a7f9c0354528943a2bf00a1b901e8404",
+   "text": "이 약의 권장 용량은 1일 1회 1정(다파글리플로진10mg/시타글립틴100mg)이며, 음식섭취와 관계없이 하루 중 언제라도 경구 투여할 수 있다. 특수집단 신장애가 있는 제2형 당뇨병 환자에서의 투여요법 - 경증 및 중등도의 신장애 환자[추정사구체여과율(eGFR) ≥ 45 mL/min/1.73 m2]에서는 용량조절이 필요하지 않다. - eGFR 45 mL/min/1.73m2미만의 신장에 환자에서 이 약을 투여하지 않는다. 간장애 이 약은 경증 또는 중등증의 간장애 환자에게 사용될 수 있다. 중증 간장애 환자를 대상으로는 이 약의 안전성과 유효성이 연구된 적이 없다. 고령자 연령에만 근거한 용량 조절은 권장되지 않는다.(사용상의 주의사항 중 9. 고령자에 대한 투여 항 참조) 소아 만 18세 미만의 소아에 대한 이 약의 유효성과 안전성은 확립되지 않았다. 관련 자료가 없다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20211221",
+   "first_observed_at": "2026-12-16T06:15:42Z",
+   "last_observed_at": "2026-12-16T06:15:42Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:15:42Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "20456a71fa1520031e0b965067b0b1b0a5454ecf5234370482f3ac80063f1a73",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108046/UD"
  ]
 }

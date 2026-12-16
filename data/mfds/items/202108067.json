@@ -28,10 +28,18 @@
    "revision_id": "202108067-9ffab8db",
    "content_sha256": "9ffab8db76a804e1d1cbc4908979daa7e6a691cd5d66815ae2c842365e05355c",
    "text": "한방건강보험용",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108067/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:15Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-13T05:27:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108067/UD",
+   "official_revision_date": "20211222"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:16:19Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9ffab8db76a804e1d1cbc4908979daa7e6a691cd5d66815ae2c842365e05355c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202108067/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199501565-4febb78e",
    "content_sha256": "4febb78efb6ed01fab11fa6e89a62a9d1a2edbe5917c85a76fdd97739c44ebcd",
    "ee_text": "습진ㆍ피부염군(진행성 지장각피증, 지루피부염, 방사선피부염, 광피부염, 아토피피부염을 포함), 벌레물린데, 건선, 손ㆍ발바닥농포증, 장미색비강진, 약진, 중독진, 만성원판상홍반성루푸스, 홍반증, 특발성색소성자반",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501565/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:37Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501565/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:06:08Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4febb78efb6ed01fab11fa6e89a62a9d1a2edbe5917c85a76fdd97739c44ebcd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501565/EE"
  ]
 }

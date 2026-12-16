@@ -28,10 +28,18 @@
    "revision_id": "202200222-b647109b",
    "content_sha256": "b647109bcb041ea9ec8aff409b1eefafca49c8effa8e1ed6b2e0562ba9110d8f",
    "text": "1일 수회 원액을 15~30배로 희석하여 적당량으로 양치질한다. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200222/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:16Z",
-   "last_observed_at": "2026-12-13T05:27:16Z"
+   "last_observed_at": "2026-12-13T05:27:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200222/UD",
+   "official_revision_date": "20220112"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:23:58Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "b647109bcb041ea9ec8aff409b1eefafca49c8effa8e1ed6b2e0562ba9110d8f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200222/UD"
  ]
 }

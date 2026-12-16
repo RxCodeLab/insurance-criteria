@@ -17,10 +17,12 @@
    "revision_id": "199504099-bb1aa3e0",
    "content_sha256": "bb1aa3e0bd9e2e86951ac0cb7f151f95cc666308c9f02d5f23f133a3edd8432a",
    "ee_text": "안검염, 결막염, 각막염, 공막염, 포도막염, 수술 후 염증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504099/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:52Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504099/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:11:34Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bb1aa3e0bd9e2e86951ac0cb7f151f95cc666308c9f02d5f23f133a3edd8432a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504099/EE"
  ]
 }

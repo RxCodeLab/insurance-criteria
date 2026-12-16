@@ -28,10 +28,18 @@
    "revision_id": "202200014-3de37410",
    "content_sha256": "3de374101c3dc5a099c97cd1265a4d9d540d4f5726175715eb0b5b89003bf89c",
    "text": "만 15세 이상 : 1회 1 ~ 2정, 1일 3회 식후에 복용 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200014/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:16Z",
-   "last_observed_at": "2026-12-13T05:27:16Z"
+   "last_observed_at": "2026-12-13T05:27:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200014/UD",
+   "official_revision_date": "20220103"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:18:51Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3de374101c3dc5a099c97cd1265a4d9d540d4f5726175715eb0b5b89003bf89c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200014/UD"
  ]
 }

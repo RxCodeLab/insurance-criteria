@@ -17,10 +17,12 @@
    "revision_id": "199501552-f52f8495",
    "content_sha256": "f52f8495f436747c8de94d1e08a4a077a44c599d706d99a4e7f3fa7be72af8c7",
    "ee_text": "○ 유효균종 황색포도구균, 표피포도구균, 화농성연쇄구균, 대장균, 클레브시엘라속 ○ 적응증 편도염, 인두염, 급성 신우신염, 방광염, 전립선염, 피부 및 연조직 감염증, 골 감염증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501552/EE",
+   "ee_doc_id": "16",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:37Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501552/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:06:06Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f52f8495f436747c8de94d1e08a4a077a44c599d706d99a4e7f3fa7be72af8c7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501552/EE"
  ]
 }

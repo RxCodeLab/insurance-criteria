@@ -17,10 +17,12 @@
    "revision_id": "199501721-7fe8d672",
    "content_sha256": "7fe8d67249f0f0e6d9a2da76c110bc9c58ba58ed984649108dfa5e20562f0bbd",
    "ee_text": "간허증(肝虛證 : 눈이 잘 보이지 않고 귀가 잘 들리지 않으며 잘 놀라는 증상)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501721/EE",
+   "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:46Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501721/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:07:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7fe8d67249f0f0e6d9a2da76c110bc9c58ba58ed984649108dfa5e20562f0bbd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501721/EE"
  ]
 }

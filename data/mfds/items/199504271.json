@@ -17,10 +17,12 @@
    "revision_id": "199504271-8c89ed7a",
    "content_sha256": "8c89ed7a3f89fdbb206a054faf92598133fb880931ca38751f15ee5d5c48d278",
    "ee_text": "홍역, 유행성이하선염 및 풍진의 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504271/EE",
+   "ee_doc_id": "30",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:55Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504271/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:12:55Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8c89ed7a3f89fdbb206a054faf92598133fb880931ca38751f15ee5d5c48d278",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504271/EE"
  ]
 }

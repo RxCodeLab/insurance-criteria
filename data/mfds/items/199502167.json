@@ -17,10 +17,12 @@
    "revision_id": "199502167-147343ff",
    "content_sha256": "147343ff50592cb8d66f534cd32ad28db9803fe5832bc5b4ffd8acfddf4e0432",
    "ee_text": "1. 고혈압 2. 심부전 : 이뇨제 및 디기탈리스 투여시의 보조치료제",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502167/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:44Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502167/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:08:41Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "147343ff50592cb8d66f534cd32ad28db9803fe5832bc5b4ffd8acfddf4e0432",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502167/EE"
  ]
 }

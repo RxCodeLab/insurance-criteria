@@ -28,10 +28,18 @@
    "revision_id": "202200157-def892ae",
    "content_sha256": "def892aeca1d8c9fbe64e7611a99b437e68b6b11dd907b02900d9b41ce8f07de",
    "text": "성인 1일 4회, 1회 1/2~1포(1포:10ml)씩 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200157/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:16Z",
-   "last_observed_at": "2026-12-13T05:27:16Z"
+   "last_observed_at": "2026-12-13T05:27:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200157/UD",
+   "official_revision_date": "20220110"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:22:29Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "def892aeca1d8c9fbe64e7611a99b437e68b6b11dd907b02900d9b41ce8f07de",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200157/UD"
  ]
 }

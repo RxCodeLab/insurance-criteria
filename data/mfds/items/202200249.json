@@ -38,10 +38,18 @@
    "revision_id": "202200249-d534fa70",
    "content_sha256": "d534fa70a1722b0bd614b84e2567d3aad7221867dd307eb5b4951521545b18f8",
    "text": "만 12세 이상 및 성인 1일 1회, 1회 2캡슐 복용",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200249/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:16Z",
-   "last_observed_at": "2026-12-13T05:27:16Z"
+   "last_observed_at": "2026-12-13T05:27:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200249/UD",
+   "official_revision_date": "20220114"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-16T06:24:44Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "d534fa70a1722b0bd614b84e2567d3aad7221867dd307eb5b4951521545b18f8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200249/UD"
  ]
 }

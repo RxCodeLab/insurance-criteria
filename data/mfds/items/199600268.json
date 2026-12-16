@@ -17,10 +17,12 @@
    "revision_id": "199600268-7952abaf",
    "content_sha256": "7952abaf3a8a6e0f3ed358af33f071c0519fd9ea237f73f54324beae7d4581c3",
    "ee_text": "만성 간장애에 의한 뇌증의 개선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600268/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600268/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:15:05Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7952abaf3a8a6e0f3ed358af33f071c0519fd9ea237f73f54324beae7d4581c3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600268/EE"
  ]
 }

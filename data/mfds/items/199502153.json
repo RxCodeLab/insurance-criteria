@@ -17,10 +17,12 @@
    "revision_id": "199502153-4bedaaa3",
    "content_sha256": "4bedaaa3765f476049d6da69166e676fec6840ab211d66711813fc8c42a169bb",
    "ee_text": "다음 경우의 배란장애에 의한 불임증의 배란유도 - 프로게스토겐 투여로 인해 출혈이 유도되는 환자로서 내인성 에스트로겐이 정상인 경우",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502153/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:43Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502153/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:08:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4bedaaa3765f476049d6da69166e676fec6840ab211d66711813fc8c42a169bb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502153/EE"
  ]
 }

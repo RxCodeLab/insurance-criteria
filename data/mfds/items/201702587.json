@@ -17,10 +17,12 @@
    "revision_id": "201702587-11f4a2d3",
    "content_sha256": "11f4a2d3098920e6819a258cc18180b65371f2f30dd23293f193957818302a0d",
    "ee_text": "B형 혈우병 (선천성 IX 인자 결핍증) 환자에서의 - 출혈의 억제 및 예방 - 수술전후 관리 (외과적 수술 시 출혈억제 및 예방) - 출혈의 빈도 감소 및 예방을 위한 일상적 예방요법(routine prophylaxis)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702587/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:49Z",
-   "last_observed_at": "2026-12-13T05:26:18Z"
+   "last_observed_at": "2026-12-13T05:26:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702587/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:26:18Z",
    "last_observed_at": "2026-12-13T05:26:18Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:05:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "11f4a2d3098920e6819a258cc18180b65371f2f30dd23293f193957818302a0d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201702587/EE"
  ]
 }

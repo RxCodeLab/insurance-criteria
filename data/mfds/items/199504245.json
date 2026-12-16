@@ -17,10 +17,12 @@
    "revision_id": "199504245-4e08878f",
    "content_sha256": "4e08878fdeb9e2e52c5b72aa974eb5d9bd64521102c416e5817abaab9fd3a179",
    "ee_text": "궤양성 대장염(직장 및 S상 결장)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504245/EE",
+   "ee_doc_id": "18",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504245/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:12:24Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4e08878fdeb9e2e52c5b72aa974eb5d9bd64521102c416e5817abaab9fd3a179",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504245/EE"
  ]
 }

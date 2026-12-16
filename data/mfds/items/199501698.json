@@ -17,10 +17,12 @@
    "revision_id": "199501698-28abcc4e",
    "content_sha256": "28abcc4ee29faf146d75ddbe3aa3ef2ad8a772dc114732ef94c4c4885f11fc6b",
    "ee_text": "바이러스, 세균, 곰팡이, 진균류에 의하여 오염된 의료기구, 플라스틱, 화장실 변기, 전화기, 테이블, 고무제품의 기구 및 용기 표면의 살균소독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501698/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:39Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501698/EE",
+   "official_revision_date": "2023-09-08"
   },
   {
    "revision_id": "199501698-f5776601",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:06:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "28abcc4ee29faf146d75ddbe3aa3ef2ad8a772dc114732ef94c4c4885f11fc6b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199501698/EE"
  ]
 }

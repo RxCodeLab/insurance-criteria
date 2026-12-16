@@ -17,10 +17,12 @@
    "revision_id": "199502406-4d58ac3c",
    "content_sha256": "4d58ac3c147f73e7cd60d7f376131f1e6dd8e35f8f3d2d898952d40b82e216a9",
    "ee_text": "B형 간염의 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502406/EE",
+   "ee_doc_id": "36",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:47Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502406/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:09:59Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4d58ac3c147f73e7cd60d7f376131f1e6dd8e35f8f3d2d898952d40b82e216a9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502406/EE"
  ]
 }

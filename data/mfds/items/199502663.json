@@ -17,10 +17,12 @@
    "revision_id": "199502663-ee61b533",
    "content_sha256": "ee61b533c32a08bd7d2e567bcec2c5938d7713c536f6f3c6cb4f77e1e0ed0a0c",
    "ee_text": "단순포진(물집) 바이러스 감염증(초기 및 재발성 생식기 포진(물집)과 구순(입술)포진(물집)포함)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502663/EE",
+   "ee_doc_id": "22",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:49Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502663/EE",
+   "official_revision_date": "2020-12-15"
   },
   {
    "revision_id": "199502663-e79b1565",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:10:37Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ee61b533c32a08bd7d2e567bcec2c5938d7713c536f6f3c6cb4f77e1e0ed0a0c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199502663/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199504171-cbff61f0",
    "content_sha256": "cbff61f0285b0c04419c0fc411075fbbccefe7f4517214ff7acdaf5c1aa7ab46",
    "ee_text": "단순결신성 발작(소발작) 및 혼합결신성 발작 치료의 단독요법 및 보조요법. 결신성 발작을 포함하는 여러형태 발작의 보조요법.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504171/EE",
+   "ee_doc_id": "16",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:29:53Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504171/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-16T06:12:07Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cbff61f0285b0c04419c0fc411075fbbccefe7f4517214ff7acdaf5c1aa7ab46",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199504171/EE"
  ]
 }
