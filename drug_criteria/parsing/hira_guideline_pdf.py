@@ -3,8 +3,7 @@ import re
 import pdfplumber
 
 
-GUIDELINE_BOOK = "books/guideline-2026.pdf"
-GUIDELINE_URL = "https://www.hira.or.kr/ebooksc/2026/08/BZ202608113877543.pdf"
+from drug_criteria.contracts.site_series import GUIDELINE_BOOK, GUIDELINE_URL
 GUIDELINE_DIGEST = "7186498855e2fafebde0dde9cd141af10f106e0ebfff5d31b11d59eed9d8c0f0"
 GUIDELINE_TITLE = "요양급여의 적용기준 및 방법에 관한 세부사항과 심사지침"
 GUIDELINE_SECTIONS = {

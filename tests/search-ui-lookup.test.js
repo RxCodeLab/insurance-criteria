@@ -32,9 +32,10 @@ test('a committed query fetches the versioned lookup and lists 유사 기준 row
   assert.deepEqual(articles.map(article => article.children[0].textContent.endsWith('유사 기준')),
     diabetes[1].map(([tier]) => tier === 'semantic'));
   assert.ok(links.at(-1).textContent.endsWith(' 유사 기준'));
-  const notes = block.children.filter(node => node.className === 'meta similar-note');
+  const notes = block.children.filter(node => node.className === 'similar-note');
   assert.equal(notes.length, 1);
-  assert.equal(notes[0].textContent, '입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다.');
+  assert.equal(notes[0].firstElementChild.textContent, '유사 기준 2개');
+  assert.equal(notes[0].children[1].textContent, '입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다.');
   assert.equal(block.children.indexOf(notes[0]) + 1, block.children.indexOf(articles[6]));
   assert.match(counts(nodes), /급여기준 6개/);
   assert.match(counts(nodes), /유사 기준 2개/);
@@ -45,7 +46,7 @@ test('only 유사 기준 rows keep the direct count at zero and are not an empty
   const { run, nodes } = page('?q=' + encodeURIComponent(aliases[0]), respond, {}, { lookup });
   await ready(run, ['ready']);
   assert.deepEqual(listed(run), aliases[1]);
-  assert.equal(section(nodes).children[0].textContent, '일치하는 급여기준 없음 · 유사 기준 6개');
+  assert.equal(section(nodes).children[0].textContent, '일치하는 급여기준 없음');
   assert.equal(counts(nodes), '유사 기준 6개');
   assert.ok(!nodes.get('#status').children.some(node => node.className === 'empty'));
 });
@@ -54,7 +55,7 @@ test('the explanation line is absent when no 유사 기준 row is shown', async 
   const lookup = lookupFixture({ ...fixture.lookup, terms: {} });
   const { run, nodes } = page('?q=' + encodeURIComponent(diabetes[0]), respond, {}, { lookup });
   await ready(run, ['ready']);
-  assert.ok(!section(nodes).children.some(node => node.className === 'meta similar-note'));
+  assert.ok(!section(nodes).children.some(node => node.className === 'similar-note'));
   assert.equal(section(nodes).children[0].textContent, '급여기준 6개');
 });
 

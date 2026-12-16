@@ -447,7 +447,7 @@ def test_one_regimen_row_lists_each_relation_notice_and_interval():
     markup, member = regimen_row(projected, {}, "20261208")
     assert markup.count("<li") == 1 and REGIMEN_QUOTE not in markup
     assert "제2025-210호 2025-10-01~2026-04-01" in markup and "제2026-88호 2026-04-02 시행" in markup
-    assert "신장암(Kidney Cancer)" in markup and member["valid_from"] == "20251001" and member["valid_to"] is None
+    assert "신장암(Kidney Cancer)" not in markup and member["valid_from"] == "20251001" and member["valid_to"] is None
 
 
 def test_discretionary_rows_run_like_benefit_rows_and_keep_their_label():
@@ -732,6 +732,10 @@ def test_faq_block_follows_relations_and_numbers_stay_consecutive():
     assert '<a href="#target-faq">② 심평원 항암제 FAQ <span data-jump-count>1</span></a>' in page
     assert "이 사이트에 자료 없음: 진료일에 시행 중인 급여기준 · 심평원 약제 기준 · 개정 이력" in page
     assert "심평원 「<a href=" in page and "제목에 이 약제가" not in page
+    faq_html = page[order[1]:order[2]]
+    assert "Pregabalin 질의 응답" in faq_html and "2026-11-01" in faq_html
+    assert "brdBltNo=45119" in faq_html
+    assert "약제기준부" not in faq_html and ">119<" not in faq_html
 
 
 def test_history_lines_link_to_their_revision():
@@ -780,3 +784,25 @@ def test_notice_numbers_and_dates_do_not_break_inside_history_lines():
     markup = keep_dates('<p class="meta history-line"><a href="x">2019-08-01 시행 · 변경</a> · 고시 제2019-171호</p>')
     assert '<span class="date">2019-08-01 시행 · 변경</span>' in markup
     assert '<span class="date">고시 제2019-171호</span>' in markup
+
+
+def test_link_only_relation_cannot_carry_private_endpoint_attributes_or_evidence_text():
+    record = candidate_regimen()
+    sentinel = "RESTRICTED_BOOK_ATTACHMENT"
+    record["subject"].update(label=sentinel, title=sentinel, indication=sentinel, aliases=[sentinel])
+    record["attributes"].update(schedule=sentinel, effect=sentinel, route="경구제")
+    record["evidence"][0]["quote"] = sentinel
+    projected = publication.project(record)
+    assert sentinel not in json.dumps(projected)
+    assert projected["attributes"] == {}
+    assert projected["evidence"][0]["url"].endswith("#page=50")
+
+
+def test_confirmed_regimen_title_is_bound_to_the_cited_title_cell():
+    row = regimen()
+    projected = publication.project(row, source_receipts=True)
+    assert projected["subject"]["label"] == REGIMEN_QUOTE
+    assert "quote" not in projected["evidence"][0]
+    row["subject"]["label"] = "RESTRICTED_OTHER_TITLE"
+    projected = publication.project(row, source_receipts=True)
+    assert "label" not in projected["subject"]

@@ -337,6 +337,7 @@ test('pagination restores an open card displaced by the overlay while focus is e
   const section = document.getElementById('sec-criteria');
   const details = card=>card.children[1].children.find(node=>node.tagName==='DETAILS');
   const displaced = section.children[50];
+  const displacedTitle=displaced.firstElementChild.textContent;
   details(displaced).open = true;
   details(displaced).fire('toggle');
   const focused = section.children[1].firstElementChild;
@@ -348,8 +349,8 @@ test('pagination restores an open card displaced by the overlay while focus is e
   assert.equal(document.activeElement,focused);
   assert.ok(!section.children.includes(displaced));
   section.children.at(-1).fire('click');
-  const restored = section.children[51];
-  assert.equal(restored.firstElementChild.textContent,'Alpha 049');
+  const restored=[...section.children].find(card=>card.firstElementChild?.textContent===displacedTitle);
+  assert.ok(restored);
   assert.equal(details(restored).open,true);
 });
 
@@ -367,8 +368,7 @@ test('in-force switch removes unsupported criterion cards from the rendered resu
     controller: {current: () => day, inForceOnly: () => enabled,
       onChange: callback => {update = callback}, paintState() {}, refreshLinks() {}},
   }, {filters: true});
-  await settled();
-  await settled();
+  for(let attempt=0;attempt<30&&run('data.coverage.state')==='loading';attempt++)await settled();
   assert.equal(run('data.coverage.state'), 'ready');
   assert.match(document.getElementById('sec-criteria').textContent, /Alpha history/);
   enabled = true;
@@ -420,7 +420,7 @@ async function datedCriteriaPage(query, day, rows, dates) {
   return result;
 }
 
-test('dated exact codes and notice numbers belong to the active citing edition', async () => {
+test('a dated citing edition labels the code mention and an issued notice number is exact', async () => {
   const edition = (key, sequence, date, notice, codes) => ({
     ...criterion, key, sequence, effective_date: date, notice_number: notice, cited_codes: codes,
   });
@@ -437,9 +437,12 @@ test('dated exact codes and notice numbers belong to the active citing edition',
     assert.equal(run("view.criteria.filter(group=>group.tier==='exact_code').length"), 0, `${query} on ${day}`);
   }
   const {run, document} = await datedCriteriaPage('가25', '20260101', rows, dates);
-  assert.equal(run('view.criteria[0].tier'), 'exact_code');
+  assert.equal(run('view.criteria[0].tier'), 'whole_phrase');
   assert.equal(run('view.criteria[0][0].notice_number'), '2025-224');
   assert.match(document.getElementById('sec-criteria').textContent, /2025-224/);
+  assert.match(document.getElementById('sec-criteria').textContent, /본문에서 코드 언급/);
+  const notice=await datedCriteriaPage('2025-224', '20260101', rows, dates);
+  assert.equal(notice.run('view.criteria[0].tier'), 'exact_code');
 });
 
 test('search uses all nine verified start exceptions in place of the default notice date', async () => {
@@ -459,4 +462,217 @@ test('search uses all nine verified start exceptions in place of the default not
     const fallback = await datedCriteriaPage(asQuery(defaultDay), startDay, rows, dates);
     assert.equal(fallback.run('view.criteria.length'), 0, notice);
   }
+});
+
+test('the dated representative heading has no badge from an ended body match',()=>{
+  const {run}=page();
+  const article=run(`(()=>{
+    const active={${JSON.stringify(criterion).slice(1,-1)},title:'현행 기준',body:'다른 시술',sequence:'active'};
+    const old={...active,title:'이전 기준',body:'티눈제거술의 조건',sequence:'old',valid_to:'20220701'};
+    const items=Object.assign([active,old],{representative:active,matched:old,tier:'whole_phrase',matchType:'본문 문구 일치'});
+    view={query:'티눈제거술'};
+    return criterionNode(items);
+  })()`);
+  assert.equal(article.firstElementChild.textContent,'현행 기준');
+  assert.match(article.textContent,/다른 판의 본문 문구 일치.*2022-07-01 종료/);
+  const excerpt=article.children.find(node=>node.className==='document-match');
+  assert.ok(article.children.findIndex(node=>node.className==='meta evidence-summary')<article.children.indexOf(excerpt));
+  assert.equal(excerpt.children.find(node=>node.tagName==='MARK').textContent,'티눈제거술');
+});
+
+test('typing, composing and pasting derive oncology filters before Enter owns the chips',async()=>{
+  const {run,nodes}=page('',()=>[],{controller:{current:()=> '20261206',select(){},refreshLinks(){}}},{filters:true});
+  await settled();
+  const q=nodes.get('#q'),host=nodes.get('#search-filters'),selected=host.children[2];
+  for(const value of ['carboplatin 소세포폐암 1차','carboplatin 소세포폐암 1차 이상']){
+    q.value=value;q.fire('input');
+    assert.equal(q.value,value);
+    assert.equal(run('activeFilters.line'),value.endsWith('이상')?'1차 이상':'1차');
+    assert.equal(run('Object.keys(ownedFilters).length'),0);
+  }
+  q.fire('compositionstart'); q.value='carboplatin 소세포폐암 1차';
+  q.fire('input',{isComposing:true});
+  assert.equal(run('activeFilters.line'),'1차 이상');
+  q.fire('compositionend');
+  assert.equal(run('activeFilters.line'),'1차');
+  q.value='carboplatin 소세포폐암 1차 이상';q.fire('input',{inputType:'insertFromPaste'});
+  q.fire('keydown',{key:'Enter'});
+  assert.equal(q.value,'carboplatin');
+  assert.equal(run('ownedFilters.line'),'1차 이상');
+  selected.children.find(node=>node.textContent==='1차 이상 ×').fire('click');
+  q.fire('keydown',{key:'Enter'});
+  assert.equal(run('activeFilters.line'),undefined);
+  assert.equal(run('activeFilters.cancer'),'소세포폐암');
+  const area=host.children[1].children[0].children[0].children[1];
+  area.value='행위';area.fire('change');
+  q.value='자658';q.fire('input',{inputType:'insertFromPaste'});
+  assert.deepEqual(JSON.parse(run('JSON.stringify(activeFilters)')),{area:'행위'});
+});
+
+test('removing a committed facet-only chip removes its source words before the next commit',async()=>{
+  const {run,nodes}=page('',()=>[],{controller:{current:()=> '20261206',select(){},refreshLinks(){}}},{filters:true});
+  await settled();
+  const q=nodes.get('#q');
+  q.value='소세포폐암 1차';q.fire('input');q.fire('keydown',{key:'Enter'});
+  assert.equal(run('effectiveSearchTerms(queryTerms()).length'),0);
+  nodes.get('#search-filters').children[2].children.find(node=>node.textContent==='1차 ×').fire('click');
+  assert.equal(q.value,'소세포폐암');
+  assert.equal(run('effectiveSearchTerms(queryTerms()).length'),0);
+  q.fire('keydown',{key:'Enter'});
+  assert.deepEqual(JSON.parse(run('JSON.stringify(activeFilters)')),{cancer:'소세포폐암'});
+});
+
+test('coverage failure after criteria still starts document-only search and supports retry',async()=>{
+  const {createHash}=require('node:crypto');
+  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,sources:[],benefit_members:[]}));
+  const hold=[];
+  const coverage={pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
+    fetch:()=>new Promise(resolve=>hold.push(resolve)),controller:{current:()=>'',refreshLinks(){}}};
+  const article={key:'notice',role:'notice',title:'공식 문서',body:'torsades 설명',sequence:'100',
+    effective_date:'20260101',notice_number:'2026-1',ordinal:1};
+  const {run,calls}=page('?q=torsades',url=>url==='documents-index.json'?[article]:[],coverage,
+    {filters:true,stage4b:{pinned:()=>({})}});
+  run("showStage4b=current=>{current.stage4bState='ready'}");
+  await settled();
+  assert.equal(run("data.criteria.state"),'ready');
+  assert.equal(calls.some(call=>call.url==='documents-index.json'),false);
+  hold.shift()({ok:false,status:503});
+  for(let count=0;count<50&&run("data.documents.state")!=='ready';count++)
+    await new Promise(resolve=>setTimeout(resolve,2));
+  assert.equal(run("data.coverage.state"),'failed');
+  assert.equal(run("view.documents[0]?.key"),'notice');
+  const retry=run("loadCoverage()");
+  hold.shift()({ok:true,arrayBuffer:async()=>bytes});
+  await retry;
+  assert.equal(run("data.coverage.state"),'ready');
+  assert.equal(calls.filter(call=>call.url==='documents-index.json').length,1);
+});
+
+test("TAVI eligibility lists alternatives and identifies every carried citation",()=>{
+  const {run}=page("",()=>[],{controller:{current:()=>"20260706",paintState(){}}});
+  const response=run(`(()=>{
+    const url="https://www.law.go.kr/admRulInfoP.do?admRulSeq=1";
+    const facts=[
+      ["copay","child_service","본인부담률 80%","2026-144"],
+      ["age_minimum","age_branch","만 80세 이상","2026-144"],
+      ["sts_above","sts_branch","STS 8% 초과","2026-144"],
+      ["team_reference","team_branch_excluding_ma5","팀 동의","2026-144"],
+      ["frequency","first_procedure","최초 시술 1회","2025-23"],
+      ["quantity","protection_device","방어기구 1개","2025-23"],
+      ["quantity","guide_wire","가이드와이어 1개","2025-23"],
+    ].map(([kind,scope,label,notice])=>({kind,scope,label,source:[notice,1,"sha",4,4,url]}));
+    const record={title:"자658주1",key:"tavi",body:"",sequence:"1",notice_number:"2026-144",
+      effective_date:"20260706",action:"변경",coverageMember:{kind:"operative",valid_from:"20260706",
+        proof:[{checked_through:"20261212"}],claims:facts}};
+    const revision=revisionNode(record,true,true);
+    const details=revision.children.find(node=>node.firstElementChild?.textContent==="확인된 산정 근거");
+    revealDetails(details);
+    return details;
+  })()`);
+  const lists=response.children.filter(node=>node.className==="reviewed-claims");
+  assert.deepEqual(lists.map(node=>node.children.length),[1,3,3]);
+  assert.match(response.textContent,/급여대상 · 다음 중 하나.*만 80세 이상.*STS 8% 초과.*마.5 제외/);
+  assert.equal((lists[2].textContent.match(/현행 판에 이어진 문구/g)||[]).length,3);
+});
+
+
+test('HIRA criterion source links carry the checked-through proof for the revision',()=>{
+  const {run}=page('',()=>[],{controller:{current:()=> '20261206',paintState(){}}});
+  const proof=[{checked_through:'20261210'}];
+  for(const branch of [
+    {hira_url:'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do'},
+    {hira_url:'https://www.hira.or.kr/ebooksc/2026/guide.pdf#page=12',book_pages:[12,12],link_only:true},
+    {hira_url:'https://www.hira.or.kr/ebooksc/2026/guide.pdf#page=12',book_pages:[12,12],link_only:true,
+      notice_url:'https://www.hira.or.kr/bbsDummy.do?brdBltNo=1'},
+  ]){
+    const record={...criterion,...branch,coverageMember:{kind:'snapshot',proof}};
+    const revision=run('revisionNode('+JSON.stringify(record)+',true)');
+    const source=revision.children.find(node=>node.className==='meta revision-source');
+    const official=source.firstElementChild;
+    assert.equal(official.href,branch.notice_url||branch.hira_url);
+    assert.deepEqual(JSON.parse(official.dataset.proof),proof);
+  }
+});
+
+test('an arriving code history assignment refreshes the existing card without a tier change',async()=>{
+  const record={...criterion,title:'자658 시험 기준',cited_codes:['자658']};
+  const {run,document}=await datedCriteriaPage('자658','20260706',[record],[['20260101',null]]);
+  const section=document.getElementById('sec-criteria');
+  const first=section.children[1];
+  assert.equal(first.dataset.tier,'whole_phrase');
+  assert.equal(first.dataset.matchType,'본문에서 코드 언급');
+  assert.match(first.firstElementChild.textContent,/본문에서 코드 언급/);
+  run("view.assignmentDay='20260706';view.assignments=new Map();view.navigational=new Map([['a','1']]);"+
+    "view.routeEvidence=new Map([['1',{locator:[{locator:{new:{table:4,rows:[7,7]}}}],notice:'2026-144',path:'criteria/a.html?date=20260706#revision-1'}]]);updateCriteria()");
+  const current=section.children[1];
+  assert.equal(current.dataset.tier,'whole_phrase');
+  assert.equal(current.dataset.matchType,'코드 이력 일치');
+  assert.doesNotMatch(current.firstElementChild.textContent,/본문에서 코드 언급/);
+  assert.match(current.textContent,/코드 이력 일치/);
+  const evidence=current.children.find(node=>node.textContent.includes('코드 연결 근거'));
+  assert.match(evidence.textContent,/제2026-144호 · 표 4 · 행 7/);
+  assert.equal(evidence.firstElementChild.href,'criteria/a.html?date=20260706#revision-1');
+});
+
+test('changing the consultation date refreshes the conversion headline and official link',async()=>{
+  let day='20261206',change;
+  const controller={current:()=>day,inForceOnly:()=>false,onChange:handler=>{change=handler},refreshLinks(){}};
+  const {document,run,nodes}=page('',()=>[],{controller},{
+    filters:true,stage4b:{},
+  });
+  run("stage4bSite.manifest=async()=>({exact:{},compound_references:[]})");
+  await settled();
+  run('data.coverage.sources=[{id:"38049",status:"not_collected"}]');
+  const q=nodes.get('#q');q.value='환산지수';q.fire('input');q.fire('keydown',{key:'Enter'});
+  await settled();
+  const section=()=>document.getElementById('sec-stage4b-scope');
+  assert.match(section().textContent,/2026년 환산지수는 이 사이트에 미수록/);
+  assert.match(section().children[1].href,/admRulSeq=2100000268180$/);
+  day='20270101';change(day);
+  for(let attempt=0;attempt<30&&run("view.stage4bState")==='pending';attempt++){
+    await new Promise(resolve=>setTimeout(resolve,5));
+  }
+  assert.match(section().textContent,/2027년 환산지수는 이 사이트에 미수록/);
+  assert.match(section().children[1].textContent,/개정 이력/);
+  assert.match(section().children[1].href,/admRulId=38049/);
+  assert.equal(run('view.stage4bState'),'ready');
+});
+
+for(const mobile of [false,true])test('an area edit does not commit live oncology filters on '+(mobile?'mobile':'desktop'),async()=>{
+  const {run,nodes}=page('',()=>[],{controller:{current:()=> '20251001',select(){},refreshLinks(){}}},{filters:true,mobile});
+  await settled();
+  const q=nodes.get('#q'),host=nodes.get('#search-filters');
+  q.value='carboplatin 소세포폐암 1차 이상';q.fire('input');
+  run('render()');
+  if(mobile)host.children[0].fire('click');
+  const [area,,cancer,line]=host.children[1].children[0].children.map(field=>field.children[1]);
+  assert.equal(cancer.value,'소세포폐암');
+  assert.equal(line.value,'1차 이상');
+  area.value='행위';area.fire('change');
+  if(mobile)host.children[1].children[1].fire('click');
+  assert.equal(q.value,'carboplatin 소세포폐암 1차 이상');
+  assert.equal(run('Object.keys(manualFilters).join(",")'),'area');
+  q.value='자658';q.fire('input');
+  assert.deepEqual(JSON.parse(run('JSON.stringify(activeFilters)')),{area:'행위'});
+});
+
+test('the historical-match jump keeps the selected-day and earlier-edition counts separate',async()=>{
+  const {run,nodes}=page('?q=티눈제거술',()=>[]);
+  await settled();
+  run(`(()=>{
+    const day=coverageDates?.current?.(), current={key:'a'}, other={key:'b'}, old={key:'b'};
+    careStates.set(current,{day,state:'시행 중'});
+    careStates.set(other,{day,state:'시행 중'});
+    careStates.set(old,{day,state:'종료'});
+    view.criteria=[
+      Object.assign([current],{tier:'whole_phrase',matched:current}),
+      Object.assign([other,old],{tier:'whole_phrase',matched:old}),
+    ];
+    root.append(Object.assign(el('section'),{id:'sec-criteria'}));
+    document.getElementById('sec-criteria').append(el('h2'));
+    renderStatus();
+  })()`);
+  const links=nodes.get('#result-counts').children.filter(node=>node.href==='#sec-criteria');
+  assert.equal(links.length,1);
+  assert.equal(links[0].textContent,'해당 진료일 일치 1개 · 과거 개정 일치 1개');
 });

@@ -6,6 +6,14 @@ from pathlib import Path
 
 
 NAMES_PATH = Path(__file__).with_name("onc_title_names.json")
+ONC_SECTION_ALIASES = {
+    "항암요법의 투여기준": "항암요법에 사용되는 약제 투여기준",
+    "항암제들의 구토 유발 가능성 정도": "항암제들 구토 유발 가능성 정도",
+    "zoledronic acid 주사제": "zoledronic acid 주사제(품명: 조메타레디주 등)",
+    "denosumab 주사제": "denosumab 주사제(품명: 엑스지바주 등)",
+    "sodium thiosulfate 주사제": "sodium thiosulfate 주사제(품명: 아메톡스주 25%)",
+    "dexrazoxane 주사제": "dexrazoxane 주사제(품명: 카디옥산주)",
+}
 SALT_WORDS = frozenset((
     "acetate", "acetone", "anhydrous", "besylate", "bitartrate", "bromide", "calcium", "camsylate", "chloride",
     "citrate", "dihydrate", "dihydrochloride", "dimaleate", "dimesylate", "disodium", "dispersions", "ditosylate",

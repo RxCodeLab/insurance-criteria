@@ -26,7 +26,7 @@ CREDENTIAL_QUERY_KEYS = frozenset({
     "oc", "law_oc", "api_key", "apikey", "key", "servicekey", "data_go_key", "token", "access_token",
 })
 _URL_CANDIDATE = re.compile(
-    r"""https?://[^\s<>"']+|//(?:[a-z0-9]|\[[a-f0-9:])[^\s<>"']*|[^\s<>"'=?]*\?[^\s<>"']*""", re.I,
+    r"""https?://[^\s<>"']+|//(?:[a-z0-9]|\[[a-f0-9:])[^\s<>"']*|(?<![^\s<>"'=?])[^\s<>"'=?]*\?[^\s<>"']*""", re.I,
 )
 _URL_ATTRIBUTE = re.compile(
     r"""\b(href|xlink:href|src|srcset|imagesrcset|action|formaction|poster|cite|data|ping|"""

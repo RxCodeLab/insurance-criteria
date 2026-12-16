@@ -65,6 +65,13 @@ def notice_steps(record):
             for step in record.get("notice_history") or () if step["kind"] in WORDING_STEPS]
 
 
+def notice_on_day(steps, day):
+    if not steps or not day:
+        return None
+    ordered = sorted(steps, key=lambda step: step["effective_date"])
+    return next((step for step in reversed(ordered) if step["effective_date"] <= day), ordered[0])
+
+
 def notice_history_lines(record, date_label, *, successor=True):
     return [f'{date_label(step["effective_date"])} {step["kind"]} · 공고 제{step["notice"]}호'
             + (f' · {step["disposition"]}' if step.get("disposition") else "")
@@ -92,6 +99,11 @@ def series_evidence(record, date_label):
     return evidence
 
 
+ONC_BOOK = "onc/compilation-2025-210.pdf"
+ONC_BOOK_URL = "https://www.hira.or.kr/ebooksc/2026/01/BZ202601052750163.pdf"
+GUIDELINE_BOOK = "books/guideline-2026.pdf"
+GUIDELINE_URL = "https://www.hira.or.kr/ebooksc/2026/08/BZ202608113877543.pdf"
+HIRA_BOOK_URLS = {ONC_BOOK: ONC_BOOK_URL, GUIDELINE_BOOK: GUIDELINE_URL}
 BOOK_PAGE_OFFSETS = {"hira_onc": 33, "hira_guideline": 8}
 
 

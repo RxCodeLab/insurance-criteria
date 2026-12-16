@@ -49,6 +49,7 @@ class Stage4bInputs:
     witness_rows: list
     selective_classes: dict
     special: dict
+    fee_sources: tuple
 
 
 def checked_json(directory, reference):
@@ -142,7 +143,9 @@ def reviewed_sources(directory):
         raise ValueError("수가 코드 충돌 표본이 다릅니다.")
     parse_date(historical["december_checked_through"])
     return (history["history"], history["december"], history["locations"], historical["december_checked_through"],
-            sorted(pairs | set(map(tuple, sample))), fee_receipt, procedure["statistics"], statistics, witnesses)
+            sorted(pairs | set(map(tuple, sample))), fee_receipt, procedure["statistics"], statistics, witnesses,
+            ((fee, fee_receipt["projection"]["sha256"], fee_receipt["fetched_on_kst"]),
+             (sample, historical["fee_lookup_sample"]["sha256"], "검토 표본")))
 
 
 def stage4b_source_paths(directory):
@@ -156,7 +159,8 @@ def stage4b_source_paths(directory):
 def load_stage4b(data_root, selective_classes, special):
     directory = data_root / DIRECTORY
     material_receipt, observed = load_material_observation(directory)
-    return Stage4bInputs(observed, material_receipt, *reviewed_sources(directory), selective_classes, special)
+    *sources, fee_sources = reviewed_sources(directory)
+    return Stage4bInputs(observed, material_receipt, *sources, selective_classes, special, fee_sources)
 
 
 def read_asset(site: Path, reference: list):

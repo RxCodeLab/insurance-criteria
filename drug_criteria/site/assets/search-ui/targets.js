@@ -12,12 +12,12 @@ async function verifiedJson(path,digest){
 }
 function targetSection(matches){
   const section=el('section',undefined,'block');section.id='sec-targets';
-  section.append(el('h2','약제 대상'));
+  const heading=el('h2','약제 대상');heading.tabIndex=-1;section.append(heading);
   const list=el('ul',undefined,'target-matches');
   for(const match of matches){
     const item=el('li');
-    item.append(el('strong',match.label),' ',el('span',`${match.level} · ${match.reason}`,'meta'),' ');
-    const anchor=el('a',TARGET_LINK);anchor.href=match.path;anchor.dataset.coverageLink='';
+    item.append(el('strong',match.label),' ',el('span',[match.level,match.reason].filter(Boolean).join(' · '),'meta'),' ');
+    const anchor=el('a',TARGET_LINK);anchor.href=match.path;anchor.dataset.coverageLink='';anchor.dataset.drugTarget=match.id;
     item.append(anchor);
     list.append(item);
   }
@@ -26,14 +26,15 @@ function targetSection(matches){
 }
 async function productTargets(index,current,shard){
   const [[,rows]]=hiraProductGroups(current.hiraRows);
-  const found=new Map();
+  const found=new Map(),[requested,dose]=productQuery(current.query);
   for(const row of rows.slice(0,24)){
     const code=row[0].toLowerCase(),key=targetShard(code);
     const values=key&&await shard(key);
     for(const [,,id] of values?.[code]||[]){
       if(!found.has(id)&&index.targets[id]){
         const [path,label,level]=index.targets[id];
-        found.set(id,{id,path,label,level,reason:`품목 일치: ${row[1].split('_(')[0]}`});
+        const matched=SearchCore.productNameMatches(row[1],requested)&&(!dose||SearchCore.productDoseMatches(row[1],dose));
+        found.set(id,{id,path,label,level,reason:matched?`품목 일치: ${row[1].split('_(')[0]}`:''});
       }
     }
     if(found.size)break;
@@ -42,35 +43,49 @@ async function productTargets(index,current,shard){
 }
 async function showTargets(current){
   if(!targetPin)return;
+  if(!showDrugTargets()){
+    current.targetQuery=null;
+    current.targetState='ready';
+    document.getElementById('sec-targets')?.remove();
+    return;
+  }
+  const context=current.hiraRows||current.query;
+  if(current.targetQuery===context)return;
+  current.targetQuery=context;
+  current.targetState='loading';
   try{
-    if(!targetData.index)targetData.index=await loadPinned(targetPin,value=>{
+    if(!targetData.index)targetData.index=loadPinned(targetPin,value=>{
       if(value?.version!==1||!value.targets||!value.names||!value.shards)throw new Error('약제 대상 색인 형식이 올바르지 않습니다.');
       return value;
-    });
-    const index=targetData.index,code=codeKey(current.query),prefix=code&&targetShard(code),shards={};
+    }).catch(error=>{targetData.index=null;throw error});
+    const index=await targetData.index,code=codeKey(current.query),prefix=code&&targetShard(code),shards={};
     const shard=async key=>{
       if(!index.shards[key])return null;
-      if(!targetData.shards.has(key))targetData.shards.set(key,await verifiedJson(`targets/codes/${key}.json`,index.shards[key]));
+      if(!targetData.shards.has(key))targetData.shards.set(key,verifiedJson(`targets/codes/${key}.json`,index.shards[key])
+        .catch(error=>{targetData.shards.delete(key);throw error}));
       return targetData.shards.get(key);
     };
     if(prefix&&index.shards[prefix])shards[prefix]=await shard(prefix);
     if(current!==view)return;
     let matches=targetMatches(index,shards,current.query);
     if(!matches.length&&!code&&current.hiraRows?.length)matches=await productTargets(index,current,shard);
-    if(current!==view)return;
+    if(current!==view||current.targetQuery!==context||!showDrugTargets()||phasedSearch&&searchLanes(current).oncology)return;
+    current.targetState='ready';
     document.getElementById('sec-targets')?.remove();
-    if(!matches.length)return;
+    if(!matches.length){renderStatus();return;}
     root.prepend(targetSection(matches));
     orderSections();
     coverageDates?.refreshLinks();
+    renderStatus();
   }catch(error){
+    if(current.targetQuery===context){current.targetQuery=null;current.targetState='failed';}
     console.error(error);
   }
 }
 
 const stage4bPin=document.querySelector('meta[name="search-stage4b"]');
 const stage4bSite=stage4bPin?Stage4b.pinned('',stage4bPin):null;
-const stage4bAreas=[['치료재료','sec-stage4b-material','치료재료 대상'],['행위','sec-stage4b-procedure','행위 대상'],
+const stage4bAreas=[['치료재료','sec-stage4b-material','치료재료 대상'],['행위','sec-stage4b-procedure','행위 자료'],
   ['산정특례','sec-stage4b-special','산정특례']];
 const stage4bSources={'28658':'보건복지부 치료재료 고시','43592':'보건복지부 선별급여 목록',
   '36723':'보건복지부 행위수가 고시','3074384':'심평원 품명 관측','15021028':'심평원 수가 코드 관측',
@@ -88,8 +103,18 @@ function stage4bSection(id,title,matches){
   const list=el('ul',undefined,'target-matches');
   for(const row of matches){
     const item=el('li');
-    const label=row.path?pinnedTargetLink(row.label,row.path):el('strong',row.label);
+    item.dataset.namespace=row.namespace;
+    item.dataset.state=row.state;
+    if(row.assignment_key)item.dataset.assignment=JSON.stringify(row.assignment_key);
+    if(row.member_id)item.dataset.member=row.member_id;
+    const selectiveName=row.selective?.groups[0]?.[3]?.code_name?.[0];
+    const contextLabel=row.selective?`${row.label}${selectiveName?' '+selectiveName:''} · 선별급여 (43592)`:
+      row.namespace==='28658'?`${row.label} · 치료재료 목록 (28658)`:row.label;
+    item.dataset.routeLabel=row.label;
+    const label=row.path?pinnedTargetLink(contextLabel,row.path):el('strong',contextLabel);
     const evidence=row.proof||row.last||row.spans?.[0];
+    if(evidence)item.dataset.proof=JSON.stringify(evidence);
+    if(row.item_id)item.dataset.targetId=row.item_id;
     const official=row.source||row.official_url||(Array.isArray(evidence?.[2])?evidence[2][6]:undefined);
     const metadata=[row.namespace!=='3074384'&&stage4bSources[row.namespace],Stage4b.operations[row.operation],row.state,
       row.effective&&dateLabel(row.effective)+' 시행',row.notice&&'제'+row.notice+'호',
@@ -102,13 +127,17 @@ function stage4bSection(id,title,matches){
       item.append(' · ',el('strong',Stage4b.selectiveRateText(row.selective)));
       const groups=el('ul');
       for(const [scope,,,fields] of row.selective.groups){
-        const group=el('li','적용 범위 '+Stage4b.selectiveScope(scope));
+        const group=el('li','적용 범위 '+Stage4b.selectiveScope(scope)+(fields.copay_rate?' · 본인부담률 '+String(fields.copay_rate[0]).replace(/%$/,'')+'%':''));
         const labels={code_name:'구분',printed_code:'코드 근거',copay_rate:'본인부담률 근거'};
         for(const [field,label] of Object.entries(labels)){
           if(!fields[field])continue;
           const [value,[notice,,,,line,column,url]]=fields[field];
           const detail=field==='code_name'?' '+value:'';
-          group.append(' · ',pinnedTargetLink(`${label}${detail} · 제${notice}호 · 행 ${line} · 열 ${column}`,url));
+          const citation=el('span',undefined,'scope-citation');
+          const link=pinnedTargetLink(`${label}${detail} · `,url);
+          link.append(el('span',`제${notice}호`,'nowrap'),` · 행 ${line} · 열 ${column}`);
+          citation.append(link);
+          group.append(citation);
         }
         groups.append(group);
       }
@@ -154,31 +183,63 @@ function stage4bSection(id,title,matches){
 async function showStage4b(current){
   if(!stage4bSite||!current)return;
   const day=coverageDates?.current(),inForce=coverageDates?.inForceOnly();
-  const identity=JSON.stringify([current.query,day,activeFilters,inForce,stage4bPin.dataset.sha256,current.criteria.map(group=>group[0].key)]);
+  const chosen=new URLSearchParams(location.search).get('mode')||sessionStorage.getItem('stage4b-material-mode')||'';
+  const lanes=phasedSearch?searchLanes(current):{stage:true};
+  const reportsScope=/치료재료|환산지수|38049/.test(current.query);
+  const identity=JSON.stringify([current.query,day,activeFilters,inForce,chosen,
+    reportsScope?data.coverage.build:null,stage4bPin.dataset.sha256,lanes.stage]);
   if(current.stage4b===identity)return;
   current.stage4b=identity;
   current.stage4bCounts=[];
+  const canBrowse=!inForce&&!activeFilters.type&&!activeFilters.cancer&&!activeFilters.line;
+  function placeScope(scope){
+    const old=document.getElementById('sec-stage4b-scope');
+    const conversion=scope?.source_id==='38049'&&lanes.stage;
+    const year=conversion?(current.query.match(/(?<![0-9])20[0-9]{2}(?![0-9])/)?.[0]||day.slice(0,4)):'';
+    const identity=scope&&JSON.stringify([scope.dependency,scope.state,scope.source_id,scope.url,year]);
+    if(identity&&old?.dataset.identity===identity)return;
+    old?.remove();
+    if(!scope)return;
+    const status=el(conversion?'section':'p',conversion?undefined:'수록 범위 · '+scope.state+' · ',conversion?'block':'meta block');
+    if(conversion){
+      status.append(el('h2',`${year}년 환산지수는 이 사이트에 미수록`));
+    }
+    status.id='sec-stage4b-scope';
+    Object.assign(status.dataset,{dependency:scope.dependency,state:scope.state,sourceId:scope.source_id,identity});
+    status.append(pinnedTargetLink(conversion?(year==='2026'?'건강보험요양급여비용의 내역(38049) 원문':'건강보험요양급여비용의 내역 개정 이력'):'공식 원문',scope.url));
+    root.append(status);
+  }
   const clear=()=>{
     for(const [,id] of stage4bAreas)document.getElementById(id)?.remove();
     document.getElementById('sec-stage4b-alternates')?.remove();
+    document.getElementById('sec-stage4b-exact')?.remove();
   };
   clear();
-  current.stage4bState=CoverageDate.valid(day)?'pending':'idle';
+  const scopeFor=rows=>Stage4b.scopeStatus(current.query,day,data.coverage.sources||[],rows);
+  placeScope(lanes.stage&&canBrowse&&CoverageDate.valid(day)?scopeFor([]):null);
+  current.stage4bState=!lanes.stage?'ready':CoverageDate.valid(day)?'pending':'idle';
   renderStatus();
-  if(current.stage4bState==='idle')return;
+  if(current.stage4bState!=='pending')return;
   const active=()=>current===view&&current.stage4b===identity&&current.query===queryTerms().join(' ');
   function place(rows,complete){
     if(!active())return;
     clear();
-    const canBrowse=!inForce&&!activeFilters.type&&!activeFilters.cancer&&!activeFilters.line;
-    const ranked=new Set(current.criteria.map(group=>group[0].key));
+    const ranked=new Set(current.criteria.flatMap(group=>group.map(record=>record.sequence.split(':').at(-1))));
     const byArea=rows.filter(row=>(!activeFilters.area||row.area===activeFilters.area)&&
       !activeFilters.cancer&&!activeFilters.line&&(!inForce||row.state==='시행 중')&&
       (!activeFilters.type||row.namespace==='criterion'&&[ALL_CRITERIA,'급여기준 · 보건복지부 보험급여 고시'].includes(activeFilters.type)));
     current.stage4bCounts=[];
+    const exact=byArea.filter(row=>row.assignment_key&&row.namespace!=='criterion');
+    const firstAssignment=byArea.find(row=>row.assignment_key);
+    current.exactLeads=Boolean(firstAssignment&&firstAssignment.namespace!=='criterion');
+    const exactSection=stage4bSection('sec-stage4b-exact','정확한 코드',exact);
+    if(exactSection){
+      root.append(exactSection);
+      current.stage4bCounts.push(['sec-stage4b-exact','정확한 코드',exact.length]);
+    }
     for(const [area,id,title] of stage4bAreas){
-      const matches=byArea.filter(row=>row.area===area&&row.namespace!=='fee_lookup'&&
-        !(row.namespace==='criterion'&&(ranked.has(row.item_id)||row.path.includes('#revision-bfdc1ac50b785697')&&row.state!=='시행 중')));
+      const matches=byArea.filter(row=>row.area===area&&row.namespace!=='fee_lookup'&&!exact.includes(row)&&
+        !(row.namespace==='criterion'&&ranked.has(row.member_id)&&!row.last));
       const section=stage4bSection(id,title,matches);
       if(section){
         root.append(section);
@@ -188,10 +249,13 @@ async function showStage4b(current){
       }
     }
     if(complete&&canBrowse){
+      placeScope(scopeFor(rows));
       const alternate=el('p',undefined,'meta block');alternate.id='sec-stage4b-alternates';
-      if((!activeFilters.area||activeFilters.area==='치료재료')&&
+      if(scopeFor(rows)?.source_id!=='38049'&&(!activeFilters.area||activeFilters.area==='치료재료')&&
           !byArea.some(row=>row.namespace==='3074384'||row.namespace==='28658'&&row.scope==='item')){
-        alternate.append(pinnedTargetLink('치료재료 품명에서 검색',Stage4b.dated('targets/material.html?q='+encodeURIComponent(current.query),day)));
+        const params=new URLSearchParams({q:current.query});
+        if(['dated','all'].includes(chosen))params.set('mode',chosen);
+        alternate.append(pinnedTargetLink('치료재료 품명에서 검색',Stage4b.dated('targets/material.html?'+params,day)));
       }
       for(const row of byArea.filter(row=>row.namespace==='fee_lookup')){
         if(alternate.childNodes.length)alternate.append(' · ');
@@ -206,7 +270,16 @@ async function showStage4b(current){
   try{
     const manifest=await stage4bSite.manifest();
     if(!active())return;
-    const rows=await Stage4b.resolve(stage4bSite,manifest,current.query,day,{active,partial:rows=>place(rows,false)});
+    const parsed=SearchCore.parseQuery(current.query,day,CoverageDate.valid);
+    const rows=await Stage4b.resolve(stage4bSite,manifest,current.query,day,
+      {active,codes:parsed.codes,routes:parsed.routes,partial:rows=>place(rows,false)});
+    if(!active())return;
+    current.assignmentDay=day;
+    current.assignments=new Map(rows.filter(row=>row.namespace==='criterion'&&row.assignment_key)
+      .map(row=>[row.item_id,row.member_id]));
+    current.navigational=new Map(rows.filter(row=>row.namespace==='criterion').map(row=>[row.item_id,row.member_id]));
+    current.routeEvidence=new Map(rows.filter(row=>row.namespace==='criterion').map(row=>[row.member_id,row]));
+    if(current.navigational.size)updateCriteria();
     place(rows,true);
   }catch(error){
     if(!active())return;

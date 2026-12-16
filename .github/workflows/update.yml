@@ -14,12 +14,13 @@ on:
       - data/ledgers/selective_benefit_43592.json
       - data/ledgers/copay_exception_36368.json
       - data/qa_publication.json
+      - eval/**
+      - .github/scripts/*.cjs
       - requirements.txt
       - requirements-semantic.txt
       - tests/**
       - "!drug_criteria/cli/audit_material_*.py"
       - "!drug_criteria/cli/build_material_*.py"
-      - "!drug_criteria/cli/eval_search.py"
       - "!drug_criteria/cli/link_material_criteria.py"
       - "!drug_criteria/cli/measure_material_ledger.py"
       - "!drug_criteria/cli/replay_ledger.py"
@@ -30,11 +31,9 @@ on:
       - "!drug_criteria/l1/ledger_schedule.py"
       - "!drug_criteria/l1/material_*.py"
       - "!drug_criteria/parsing/material_*.py"
-      - "!drug_criteria/search/evaluation*.py"
       - "!drug_criteria/verify/audit_output.py"
       - "!drug_criteria/verify/material_*.py"
       - "!tests/fixtures/ledger/**"
-      - "!tests/test_eval_search.py"
       - "!tests/test_ledger.py"
       - "!tests/test_material*.py"
       - "!tests/test_shadow_benefit.py"
@@ -106,6 +105,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     outputs:
+      data_candidate: ${{ steps.data_candidate.outcome }}
       law_fetch: ${{ steps.fetch_law.outcome }}
       mfds_fetch: ${{ steps.fetch_mfds.outcome }}
       benefit_fetch: ${{ steps.fetch_benefit.outcome }}
@@ -114,7 +114,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || 'refs/heads/main' }}
+          ref: ${{ github.event_name != 'schedule' && github.sha || 'refs/heads/main' }}
           fetch-depth: 0
           persist-credentials: false
       - name: Install rhwp
@@ -137,20 +137,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install dependencies
-        run: python -m pip install --disable-pip-version-check -r requirements.txt pytest pyyaml
-      # 파서·검증 회귀는 수집 전에 잡는다. 테스트가 깨지면 이 실행은 게시하지 않는다.
-      - name: Run tests
-        env:
-          RHWP_BIN: rhwp
-        run: >-
-          python -m pytest -q --import-mode=importlib
-          --ignore-glob='tests/test_material*.py' --ignore=tests/test_ledger.py
-          --ignore=tests/test_eval_search.py --ignore=tests/test_shadow_benefit.py
-          --deselect=tests/test_workflow.py::test_material_audit_is_a_merge_check_independent_of_publication
-      # 검색 스크립트(drug_criteria/site/assets/search-core.js)는 파이썬 테스트가 닿지 않으므로 Node 내장
-      # 러너로 따로 돌린다. 외부 의존성이 없어 setup-node 없이 러너 기본 node로 충분하다.
-      - name: Run search script tests
-        run: node --test tests/*.test.js
+        run: python -m pip install --disable-pip-version-check -r requirements.txt pytest pyyaml jsonschema
       - name: Fetch law notices
         if: github.event_name != 'push'
         id: fetch_law
@@ -326,6 +313,10 @@ jobs:
         env:
           PREVIOUS_PUBLISHED_COMMIT: ${{ github.event.before }}
         run: |
+          if [[ "$PREVIOUS_PUBLISHED_COMMIT" =~ ^[a-f0-9]{40}$ && "$PREVIOUS_PUBLISHED_COMMIT" != 0000000000000000000000000000000000000000 ]] &&
+            ! git cat-file -e "$PREVIOUS_PUBLISHED_COMMIT^{commit}"; then
+            git fetch --no-tags origin "$PREVIOUS_PUBLISHED_COMMIT"
+          fi
           python - <<'PY'
           import json
           import os
@@ -377,8 +368,6 @@ jobs:
         run: python -m drug_criteria.cli.ingest
       - name: Verify candidate publication
         run: python -m drug_criteria.cli.verify --require-series
-      - name: Build publication relations
-        run: python -m drug_criteria.cli.relations build --publication
       - name: Build MFDS SQLite
         id: build_mfds_db
         if: github.event.schedule == '23 12 * * 6' && steps.fetch_mfds.outcome == 'success'
@@ -397,6 +386,77 @@ jobs:
           today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
           path.write_text(json.dumps({"last_success_date": today}, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
           PY
+      - name: Audit research caches
+        env:
+          LAW_OC: ${{ secrets.LAW_OC }}
+          DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
+        run: python -m drug_criteria.cli.audit_attachment_cache --rescan
+      - name: Audit collected data for leaked secrets
+        env:
+          PREPARE_CANDIDATE: ${{ github.event_name != 'push' }}
+          QA_REVIEW_PATH: ${{ github.event_name != 'push' && format('{0}/qa-review/qa-review.json', runner.temp) || '' }}
+          LAW_OC: ${{ secrets.LAW_OC }}
+          DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          HIRA_DATA_GO_KEY: ${{ secrets.HIRA_DATA_GO_KEY }}
+          HIRA_CACHE_KEY: ${{ secrets.HIRA_CACHE_KEY }}
+          KOREAN_LAW_MCP_KEY: ${{ secrets.KOREAN_LAW_MCP_KEY }}
+        run: PYTHONPATH=. python .github/scripts/audit-publication-inputs.py
+      - name: Compress MFDS SQLite
+        if: steps.build_mfds_db.outcome == 'success'
+        run: |
+          gzip -6 data/mfds.db
+          (cd data && sha256sum mfds.db.gz > mfds.db.gz.sha256)
+          mv data/mfds.db.gz data/mfds.db.gz.sha256 candidate/
+          cp "$RUNNER_TEMP/mfds-release.md" candidate/
+      - id: data_candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: github.event_name != 'push'
+        with:
+          name: publication-candidate
+          path: candidate
+          retention-days: 1
+          if-no-files-found: error
+      - name: Encrypt audited HIRA cache
+        id: encrypt_hira_cache
+        if: github.event_name != 'push' && steps.hira_cache_config.outputs.enabled == 'true'
+        continue-on-error: true
+        shell: bash
+        env:
+          HIRA_CACHE_KEY: ${{ secrets.HIRA_CACHE_KEY }}
+        run: |
+          set +x
+          set -o pipefail
+          test -n "$HIRA_CACHE_KEY"
+          exec 3<<< "$HIRA_CACHE_KEY"
+          unset HIRA_CACHE_KEY
+          test -z "$(find data/raw_hira ! -type d ! -type f -print -quit 3<&-)"
+          encrypted="$RUNNER_TEMP/hira-cache.tar.gz.gpg"
+          staging=$(mktemp "$RUNNER_TEMP/hira-cache.XXXXXXXX" 3<&-)
+          trap 'rm -f -- "$staging"' EXIT
+          tar -czf - -C data raw_hira 3<&- | gpg --batch --yes --no-symkey-cache --pinentry-mode loopback \
+            --passphrase-fd 3 --cipher-algo AES256 --output "$staging" --symmetric
+          exec 3<&-
+          mv "$staging" "$encrypted"
+      - name: Save audited encrypted HIRA cache
+        if: success() && github.event_name != 'push' && steps.encrypt_hira_cache.outcome == 'success' && steps.hira_cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/hira-cache.tar.gz.gpg
+          key: ${{ steps.hira_cache.outputs.cache-primary-key }}
+      - name: Run tests
+        env:
+          RHWP_BIN: rhwp
+        run: >-
+          python -m pytest -q --import-mode=importlib
+          --ignore-glob='tests/test_material*.py' --ignore=tests/test_ledger.py
+          --ignore=tests/test_shadow_benefit.py
+          --deselect=tests/test_workflow.py::test_material_audit_is_a_merge_check_independent_of_publication
+      - name: Run search script tests
+        run: node --test tests/*.test.js
+      - name: Build publication relations
+        run: python -m drug_criteria.cli.relations build --publication
       - name: Install embedding dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-semantic.txt
       - name: Restore semantic assets
@@ -438,175 +498,52 @@ jobs:
         run: time python -m drug_criteria.cli.build_site --require-series --hira-book-mode links --semantic-cache "$RUNNER_TEMP/semantic-cache"
       - name: Check target page links
         run: python -m drug_criteria.cli.check_site_links public
-      - name: Audit research caches
+      - name: Install search evaluation browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/public-search" --no-save playwright@1.62.1
+          "$RUNNER_TEMP/public-search/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Evaluate public search candidate
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory public > "$RUNNER_TEMP/public-search-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          NODE_PATH="$RUNNER_TEMP/public-search/node_modules" node .github/scripts/public-search-browser.cjs \
+            http://127.0.0.1:8765/ "$RUNNER_TEMP/public-search-browser.json"
+          PYTHONPATH=. python .github/scripts/evaluate-public-search.py --site public \
+            --browser "$RUNNER_TEMP/public-search-browser.json" --receipt "$RUNNER_TEMP/public-search-verdict.json"
+      - name: Build the network reference from current publication inputs
+        id: network_reference
+        if: github.event_name == 'push'
         env:
+          PREVIOUS_PUBLISHED_COMMIT: ${{ github.event.before }}
+        run: |
+          PYTHONPATH=. python .github/scripts/build-public-search-reference.py --before "$PREVIOUS_PUBLISHED_COMMIT" \
+            --candidate public --semantic-cache "$RUNNER_TEMP/semantic-cache" \
+            --output "$RUNNER_TEMP/public-search-reference" --decision "$RUNNER_TEMP/public-search-reference.json"
+      - name: Gate default search request counts and transfer bytes
+        if: github.event_name == 'push' && steps.network_reference.outputs.overridden == 'false'
+        env:
+          SEARCH_REFERENCE: ${{ steps.network_reference.outputs.reference }}
+        run: |
+          NODE_PATH="$RUNNER_TEMP/public-search/node_modules" node .github/scripts/public-search-timing.cjs \
+            --network-only --candidate public --reference "$RUNNER_TEMP/public-search-reference" \
+            --reference-revision "$SEARCH_REFERENCE" --candidate-revision "$GITHUB_SHA" \
+            --reference-decision "$RUNNER_TEMP/public-search-reference.json" \
+            --output "$RUNNER_TEMP/public-search-network.json"
+      - name: Audit Pages files for leaked secrets
+        env:
+          AUDIT_PAGES_ONLY: 'true'
           LAW_OC: ${{ secrets.LAW_OC }}
           DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
-        run: python -m drug_criteria.cli.audit_attachment_cache --rescan
-      - name: Audit collected data for leaked secrets
-        env:
-          PREPARE_CANDIDATE: ${{ github.event_name != 'push' }}
-          QA_REVIEW_PATH: ${{ github.event_name != 'push' && format('{0}/qa-review/qa-review.json', runner.temp) || '' }}
-          LAW_OC: ${{ secrets.LAW_OC }}
-          DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           HIRA_DATA_GO_KEY: ${{ secrets.HIRA_DATA_GO_KEY }}
           HIRA_CACHE_KEY: ${{ secrets.HIRA_CACHE_KEY }}
           KOREAN_LAW_MCP_KEY: ${{ secrets.KOREAN_LAW_MCP_KEY }}
+        run: PYTHONPATH=. python .github/scripts/audit-publication-inputs.py
+      - name: Verify publication vector cache receipts
         run: |
-          python - <<'PY'
-          import gzip
-          import json
-          import os
-          import shutil
-          import subprocess
-          import sys
-          import urllib.parse
-          from pathlib import Path
-          from drug_criteria.sources.law.benefit import benefit_publication_paths, benefit_withdrawal_paths
-          from drug_criteria.contracts.hira_products import PRODUCTS_FILE, PROVENANCE_FILE
-          from drug_criteria.storage.hira_products import product_snapshot_path
-          from drug_criteria.storage.material_observation import material_edition_paths
-          from drug_criteria.storage.stage4b import stage4b_source_paths
-          secret_names = ("LAW_OC", "DATA_GO_KEY", "HIRA_DATA_GO_KEY", "HIRA_CACHE_KEY", "KOREAN_LAW_MCP_KEY")
-          secrets = [value for name in secret_names if (value := os.environ.get(name))]
-          secrets.extend(urllib.parse.unquote(value) for value in list(secrets))
-          forms = {form for value in secrets for form in (value, urllib.parse.quote(value, safe=""), urllib.parse.quote_plus(value))}
-          encoded = [form.encode("utf-8") for form in forms]
-          audit_roots = [Path("data/criteria.db"), Path("data/mfds.db"), Path("data/cautions/cautions.jsonl")]
-          if runner_temp := os.environ.get("RUNNER_TEMP"):
-              audit_roots.append(Path(runner_temp) / "semantic-cache/vectors.sqlite")
-              audit_roots.append(Path(runner_temp) / "mfds-release.md")
-          audit_roots.extend(Path("data") / name for name in (PRODUCTS_FILE, PROVENANCE_FILE))
-          manifest = Path("data") / PROVENANCE_FILE
-          try:
-              product_snapshot = product_snapshot_path(Path("data"), json.loads(manifest.read_bytes()))
-          except (OSError, ValueError, TypeError, KeyError, AttributeError):
-              product_snapshot = None
-          if product_snapshot is not None:
-              audit_roots.append(product_snapshot)
-          audit_roots.extend(Path("data/mfds").glob("*.json"))
-          audit_roots.extend(Path("data/items").glob("*"))
-          audit_roots.extend(Path("data/ledgers").glob("hira_onc_notices.json"))
-          audit_roots.extend(Path("data/normalized_benefit").glob("*.json"))
-          git_roots = ["data/normalized", "data/stage4b"]
-          if Path("data/mfds/items").is_dir():
-              git_roots.append("data/mfds")
-          git_paths = subprocess.check_output(
-              ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *git_roots]
-          )
-          qa_review_path = os.environ.get("QA_REVIEW_PATH")
-          qa_review = Path(qa_review_path) if qa_review_path else None
-          if qa_review is not None:
-              if qa_review.is_symlink() or not qa_review.is_file():
-                  sys.exit("::error::질의응답 검토 목록을 확인할 수 없습니다.")
-              audit_roots.append(qa_review)
-          raw = Path("data/raw")
-          raw_paths = [*raw.glob("*/meta.json"), *raw.glob("*/[0-9][0-9][0-9]_*")]
-          tracked = {Path(os.fsdecode(name)) for name in git_paths.split(b"\0") if name}
-          tracked.update(Path("data") / name for name in (
-              "versions.json", "collection.json", "qa_pending.json", "versions_benefit.json", "lineage_benefit.json",
-              PROVENANCE_FILE,
-          ))
-          if product_snapshot is not None:
-              tracked.add(product_snapshot)
-          benefit_raw = Path("data/raw_benefit")
-          versions_benefit = json.loads(Path("data/versions_benefit.json").read_text(encoding="utf-8"))
-          benefit_paths = set(benefit_publication_paths(versions_benefit, benefit_raw))
-          old_benefit_paths = subprocess.check_output(
-              ["git", "ls-files", "-z", "--cached", "--", str(benefit_raw)]
-          )
-          withdrawals = benefit_withdrawal_paths(
-              versions_benefit, json.loads(Path("data/lineage_benefit.json").read_text(encoding="utf-8")),
-              benefit_raw, benefit_paths, {Path(os.fsdecode(name)) for name in old_benefit_paths.split(b"\0") if name},
-          )
-          if product_snapshot is not None and product_snapshot.parent.name == "hira_products":
-              prior_blobs = subprocess.check_output(
-                  ["git", "ls-files", "-z", "--cached", "--", "data/hira_products/*.json.gz",
-                   "data/hira_products/*.json", f"data/{PRODUCTS_FILE}"]
-              )
-              withdrawals = sorted(set(withdrawals) | {
-                  path for name in prior_blobs.split(b"\0") if name and (path := Path(os.fsdecode(name))) != product_snapshot
-              })
-          material_root = Path("data/stage4b")
-          material_paths = material_edition_paths(material_root) if material_root.exists() else set()
-          material_candidates = set(material_root.glob("material-observation-*.json")) | set(
-              material_root.glob("material-code-name-*.json.gz"))
-          material_withdrawals = material_candidates - material_paths
-          previous = subprocess.check_output(["git", "ls-files", "-z", "--cached", "--", str(material_root)])
-          withdrawals = sorted(set(withdrawals) | {Path(os.fsdecode(item)) for item in previous.split(b"\0") if item}
-                               & material_withdrawals)
-          stage4b_inputs = stage4b_source_paths(material_root)
-          stage4b_seen = {path for path in tracked if path.is_relative_to(material_root)}
-          audit_roots.extend(material_candidates | material_paths | stage4b_seen)
-          tracked.difference_update(stage4b_seen)
-          tracked.update(material_paths | stage4b_inputs | benefit_paths)
-          for path in raw_paths:
-              if path.is_dir() and not path.is_symlink():
-                  tracked.update(path.rglob("*"))
-              else:
-                  tracked.add(path)
-          canonical = sorted(
-              path for path in tracked
-              if not any(part.startswith(".") for part in path.parts) and (path.is_file() or path.is_symlink())
-          )
-          pages_root = Path("public")
-          link_error = "::error::게시 대상에는 심볼릭 링크를 사용할 수 없습니다."
-          if pages_root.is_symlink():
-              sys.exit(link_error)
-          pages_paths = {
-              path for path in pages_root.rglob("*") if not any(part.startswith(".") for part in path.parts)
-          }
-          if any(path.is_symlink() for path in (*canonical, *withdrawals, *pages_paths, *audit_roots)):
-              sys.exit(link_error)
-          paths = sorted(set(canonical) | set(withdrawals) | {path for path in audit_roots if path.is_file()}
-                         | pages_paths)
-          overlap = max(map(len, encoded), default=0)
-
-          def contains_secret(path):
-              if any(form in os.fsencode(path) for form in encoded):
-                  return True
-              if not overlap or not path.is_file():
-                  return False
-              tail = b""
-              readers = [path.open]
-              if path.suffix == ".gz" and (path == product_snapshot or path.is_relative_to(material_root)):
-                  readers.append(lambda mode: gzip.open(path, mode))
-              for reader in readers:
-                  tail = b""
-                  with reader("rb") as source:
-                      while chunk := source.read(1024 * 1024):
-                          window = tail + chunk
-                          if any(form in window for form in encoded):
-                              return True
-                          tail = window[-overlap:]
-              return False
-          try:
-              leaked = [path for path in paths if contains_secret(path)]
-          except (OSError, EOFError):
-              sys.exit("::error::게시 자료의 비밀값 검사를 완료할 수 없습니다.")
-          if leaked:
-              print(f"::error::비밀값이 저장 자료에 남았습니다 ({len(leaked)}개 경로).")
-              for path in leaked[:10]:
-                  if not any(form in os.fsencode(path) for form in encoded):
-                      print(repr(str(path)))
-              sys.exit(1)
-
-          print(f"비밀값 누출 없음 ({len(paths)}개 경로 검사)")
-          if os.environ.get("PREPARE_CANDIDATE") == "false":
-              sys.exit(0)
-
-          candidate = Path("candidate")
-          candidate.mkdir()
-          if qa_review is not None:
-              shutil.copyfile(qa_review, candidate / "qa-review.json")
-          for path in canonical:
-              target = candidate / "canonical" / path
-              target.parent.mkdir(parents=True, exist_ok=True)
-              shutil.copyfile(path, target)
-          (candidate / "canonical-paths").write_bytes(b"".join(os.fsencode(path) + b"\0" for path in canonical))
-          (candidate / "canonical-withdrawals").write_bytes(b"".join(os.fsencode(path) + b"\0" for path in withdrawals))
-          shutil.copyfile("data/criteria.db", candidate / "criteria.db")
-          PY
+          PYTHONPATH=. python .github/scripts/audit-public-search-cache.py \
+            --site public --cache "$RUNNER_TEMP/semantic-cache/vectors.sqlite"
       - name: Save verified semantic assets
         if: github.event_name != 'push' && steps.semantic_assets.outputs.cache-hit != 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -618,56 +555,26 @@ jobs:
         with:
           path: ${{ runner.temp }}/semantic-cache/vectors.sqlite
           key: ${{ steps.semantic_vectors.outputs.cache-primary-key }}
-      - name: Compress MFDS SQLite
-        if: steps.build_mfds_db.outcome == 'success'
+      - name: Verify search verdict for the upload tree
         run: |
-          gzip -6 data/mfds.db
-          (cd data && sha256sum mfds.db.gz > mfds.db.gz.sha256)
-          mv data/mfds.db.gz data/mfds.db.gz.sha256 candidate/
-          cp "$RUNNER_TEMP/mfds-release.md" candidate/
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: github.event_name != 'push'
-        with:
-          name: publication-candidate
-          path: candidate
-          retention-days: 1
-          if-no-files-found: error
+          PYTHONPATH=. python .github/scripts/evaluate-public-search.py --site public \
+            --receipt "$RUNNER_TEMP/public-search-verdict.json" --verify
+      - name: Verify network verdict for the upload tree
+        if: github.event_name == 'push' && steps.network_reference.outputs.overridden == 'false'
+        env:
+          SEARCH_REFERENCE: ${{ steps.network_reference.outputs.reference }}
+        run: |
+          node .github/scripts/public-search-timing.cjs --verify --candidate public \
+            --reference "$RUNNER_TEMP/public-search-reference" --reference-revision "$SEARCH_REFERENCE" --candidate-revision "$GITHUB_SHA" \
+            --reference-decision "$RUNNER_TEMP/public-search-reference.json" \
+            --output "$RUNNER_TEMP/public-search-network.json"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: public
           include-hidden-files: 'false'
-      - name: Encrypt audited HIRA cache
-        id: encrypt_hira_cache
-        if: github.event_name != 'push' && steps.hira_cache_config.outputs.enabled == 'true'
-        continue-on-error: true
-        shell: bash
-        env:
-          HIRA_CACHE_KEY: ${{ secrets.HIRA_CACHE_KEY }}
-        run: |
-          set +x
-          set -o pipefail
-          test -n "$HIRA_CACHE_KEY"
-          exec 3<<< "$HIRA_CACHE_KEY"
-          unset HIRA_CACHE_KEY
-          test -z "$(find data/raw_hira ! -type d ! -type f -print -quit 3<&-)"
-          encrypted="$RUNNER_TEMP/hira-cache.tar.gz.gpg"
-          staging=$(mktemp "$RUNNER_TEMP/hira-cache.XXXXXXXX" 3<&-)
-          trap 'rm -f -- "$staging"' EXIT
-          tar -czf - -C data raw_hira 3<&- | gpg --batch --yes --no-symkey-cache --pinentry-mode loopback \
-            --passphrase-fd 3 --cipher-algo AES256 --output "$staging" --symmetric
-          exec 3<&-
-          mv "$staging" "$encrypted"
-      - name: Save audited encrypted HIRA cache
-        if: success() && github.event_name != 'push' && steps.encrypt_hira_cache.outcome == 'success' && steps.hira_cache.outputs.cache-hit != 'true'
-        continue-on-error: true
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: ${{ runner.temp }}/hira-cache.tar.gz.gpg
-          key: ${{ steps.hira_cache.outputs.cache-primary-key }}
-
   publish-data:
     needs: build
-    if: github.event_name != 'push'
+    if: always() && !cancelled() && github.event_name != 'push' && needs.build.outputs.data_candidate == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write

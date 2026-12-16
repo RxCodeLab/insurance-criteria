@@ -500,3 +500,10 @@ def test_pdf_audit_skips_only_the_linearized_first_page_xref(monkeypatch, tail):
     revisions = list(attachment_urls.pdf_chunks(payload))
     assert revisions[0] == payload
     assert len(revisions) == (2 if tail else 1)
+
+
+def test_large_json_arrays_do_not_hide_relative_credential_urls():
+    packed = "[" + ",".join(map(str, range(40000))) + "]"
+    assert validate_credential_urls(packed) == packed
+    with pytest.raises(ValueError):
+        validate_credential_urls(packed + '"file.json?serviceKey=fixture-secret"')

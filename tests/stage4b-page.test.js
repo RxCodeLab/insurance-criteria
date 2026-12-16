@@ -176,9 +176,14 @@ for(const [label,rates,summary] of [
     const {run}=page();
     const render=run('(stage,row)=>{globalThis.Stage4b=stage;return stage4bSection("selective","선별급여",[row])}');
     const section=render(Stage4b,{...row,selective:Stage4b.selectiveRates(groups)});
+    const notices=tag(section,'SPAN').filter(node=>node.className==='nowrap');
+    assert.equal(notices.length,6);
+    assert.ok(notices.every(node=>node.textContent==='제2025-22호'));
     for(const rendered of [host,section]){
-      assert.equal(rendered.textContent.split(summary).length-1,1);
-      if(label==='conflicting')assert.doesNotMatch(rendered.textContent,/50%|80%|90%/);
+      assert.equal(rendered.textContent.split(summary).length-1,rendered===section&&label==='agreed'?3:1);
+      if(label==='conflicting'&&rendered===host)assert.doesNotMatch(rendered.textContent,/50%|80%|90%/);
+      if(rendered===section)for(const [scope,,,fields] of groups)
+        assert.match(rendered.textContent,new RegExp('적용 범위 '+Stage4b.selectiveScope(scope)+' · 본인부담률 '+fields.copay_rate[0]));
       for(let i=0;i<groups.length;i++){
         assert.match(rendered.textContent,new RegExp('적용 범위 적용'+(i+1)));
         assert.match(rendered.textContent,new RegExp(groups[i][3].code_name[0]));
@@ -444,5 +449,35 @@ test('S0435 renders the dated decision 39 lead and a mixed result keeps it once 
     assert.equal(lead().length,1);
     assert.equal(lead()[0].parentElement,ranked);
     assert.match(lead()[0].textContent,/2026-12-09 확인/);
+  }
+});
+
+
+test('the rendered catheter browser pages through its last row in both scopes',async()=>{
+  for(const [date,mode,pages] of [['20210115','dated',129],['20261211','all',295]]){
+    const state=mode==='dated'?'시행 중':Stage4b.unknown;
+    const rows=Array.from({length:65},(_,i)=>({code:'D'+i,name:'Catheter '+i,state}));
+    const {host}=targetPage('material',{q:'catheter',date,mode},{
+      browse:async (_,__,context,current,update)=>{
+        assert.equal(context.mode,mode);
+        update(new Map(rows.map(row=>[row.code,row])),pages,pages);
+        return {rows,complete:true};
+      },
+    },{manifest:async()=>({...edition,windows:[['20210101','20210201']]})});
+    await settled();
+    const section=host.firstElementChild,more=section.children.find(node=>node.id==='material-more');
+    assert.equal(section.dataset.browsePages,String(pages));
+    assert.equal(section.dataset.browseState,'ready');
+    const list=section.children.find(node=>node.className==='stage4b-list');
+    assert.equal(list.children.length,32);
+    more.fire('click');
+    assert.equal(list.children.length,64);
+    more.fire('click');
+    assert.ok(more.hidden);
+    assert.equal(list.children.length,65);
+    const final=list.children.at(-1);
+    assert.equal(final.dataset.browseState,state);
+    assert.equal(final.firstElementChild.textContent,'Catheter 64 · D64');
+    assert.match(final.firstElementChild.href,new RegExp('material.html\\?code=D64&date='+date+'$'));
   }
 });

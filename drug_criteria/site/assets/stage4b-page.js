@@ -423,7 +423,7 @@
     const shown=elem('p',undefined,'meta');shown.setAttribute('role','status');
     const summary=elem('p');summary.setAttribute('role','status');
     const list=elem('ul',undefined,'stage4b-list');
-    const more=elem('button','결과 더 보기');more.type='button';more.hidden=true;
+    const more=elem('button','결과 더 보기');more.type='button';more.hidden=true;more.id='material-more';
     const exact=elem('p');
     exact.setAttribute('role','status');
     section.append(scopeHelp,form,filterNote,exact,scopeSummary,summary,recovery,shown,list,more);
@@ -436,6 +436,8 @@
         if(count>=visible)break;
         if(count++<list.children.length)continue;
         const row=elem('li');
+        Object.assign(row.dataset,{browseCode:item.code,browseName:item.name,browseState:item.state,
+          browseProof:JSON.stringify(item.proof||null),browseLast:JSON.stringify(item.last||null)});
         row.append(link(item.name+' · '+item.code,target('material',item.code,day)),
           elem('span',status(item),'meta'));
         list.append(row);
@@ -452,6 +454,7 @@
           (loadState==='failed'?'일부 결과':'더 불러오는 중'):'';
       }
       more.hidden=remaining<=0;
+      section.dataset.browseState=loadState;
       more.textContent=`결과 ${Math.min(remaining,32)}건 더 보기`;
     }
     more.addEventListener('click',()=>{
@@ -475,7 +478,7 @@
         if(value)url.searchParams.set(name,value);else url.searchParams.delete(name);
       }
       history.replaceState(null,'',url);
-      visible=32;matches=[];loadState='loading';list.replaceChildren();exact.replaceChildren();recovery.replaceChildren();shown.textContent='';more.hidden=true;
+      visible=32;matches=[];loadState='loading';section.dataset.browseState=loadState;section.dataset.browsePages='0';list.replaceChildren();exact.replaceChildren();recovery.replaceChildren();shown.textContent='';more.hidden=true;
       if(!CoverageDate.valid(day)){summary.textContent='진료일을 확인해 주세요.';return}
       updateNav(day);
       scopeSummary.textContent=context.mode==='all'?'검색 범위 · 심평원 전체 품목명':`검색 범위 · ${iso(day)} 고시 품명`;
@@ -527,9 +530,9 @@
       // Letter-only queries keep their first name wave within the request budget.
       if(codeQuery&&/[0-9]/.test(context.query))startExact();
       try{
-        const result=await Stage4b.browse(site,manifest,context,()=>current,found=>{
+        const result=await Stage4b.browse(site,manifest,context,()=>current,(found,pages)=>{
           if(context!==current)return;
-          matches=found;
+          matches=found;section.dataset.browsePages=String(pages);
           display();
           summary.textContent='일부 결과'+gap;
           startExact();

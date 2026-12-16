@@ -1,6 +1,7 @@
 const filterFields={area:'대상 영역',type:'자료 종류',cancer:'암종',line:'치료차수'};
 const documentFacets={type:'관련 고시문 및 첨부자료'};
 const productFacets={area:'약제',type:'식약처 허가 품목'};
+const showDrugTargets=()=>!activeFilters.area||activeFilters.area==='약제';
 const hiraFacets={area:'약제',type:'약가기준 품목'};
 const bookTypes={hira_onc:'심평원 항암요법',hira_guideline:'심평원 심사지침'};
 const ALL_CRITERIA='급여기준 (전체)';
@@ -31,7 +32,7 @@ function filtersFromUrl(){
 function createFilters(host){
   const mobile=matchMedia('(max-width:600px)');
   const open=el('button','필터','filter-open'),panel=el('div',undefined,'filter-panel');
-  const fields=el('div',undefined,'filter-fields'),apply=el('button','적용','filter-apply');
+  const fields=el('div',undefined,'filter-fields'),apply=el('button','필터 적용','filter-apply');
   const cancel=el('button','닫기','filter-cancel'),selected=el('div',undefined,'filter-selected');
   const controls=new Map();
   panel.id='filter-options';
@@ -39,8 +40,9 @@ function createFilters(host){
   open.type=apply.type=cancel.type='button';
   panel.append(fields,apply,cancel);
   host.append(open,panel,selected);
-  let expanded=false;
+  let expanded=false,openedValues={};
   function show(next,focus=false){
+    if(next)openedValues=read();
     expanded=next;
     panel.hidden=mobile.matches&&!next;
     open.setAttribute('aria-expanded',String(next));
@@ -49,15 +51,17 @@ function createFilters(host){
   function read(){
     return Object.fromEntries([...controls].filter(([,select])=>select.value).map(([key,select])=>[key,select.value]));
   }
-  function commit(next){
-    activeFilters=next;
-    syncUrl();
+  function commit(next,changed){
+    if(!changed.length)return;
+    removeFilters(changed);
+    for(const key of changed)if(next[key])manualFilters[key]=next[key];
+    applyQuery(false);
     updateCriteria();
   }
   for(const [key,label] of Object.entries(filterFields)){
     const wrap=el('label',undefined,'filter-field'),select=el('select');
     select.setAttribute('aria-label',label);
-    select.addEventListener('change',()=>{if(!mobile.matches)commit(read())});
+    select.addEventListener('change',()=>{if(!mobile.matches)commit({[key]:select.value},[key])});
     controls.set(key,select);
     wrap.append(el('span',label),select);
     fields.append(wrap);
@@ -67,14 +71,23 @@ function createFilters(host){
   panel.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&mobile.matches&&expanded)show(false,true);
   });
-  apply.addEventListener('click',()=>{const next=read();show(false,true);commit(next)});
+  apply.addEventListener('click',()=>{
+    const next=read(),changed=Object.keys(filterFields).filter(key=>openedValues[key]!==next[key]);
+    show(false,true);commit(next,changed);
+  });
   mobile.addEventListener?.('change',()=>{show(false);update(true)});
   show(false);
+  let criterionOptions;
   function update(reset=false){
     host.hidden=!view;
     if(!view)return;
+    const rows=data.criteria.rows;
     const terms=queryTerms();
-    const facets=matching(data.criteria.rows,terms).filter(dateFiltered).map(criterionFacets);
+    const dateKey=JSON.stringify([terms,coverageDates?.current?.(),coverageDates?.inForceOnly?.()]);
+    if(!criterionOptions||criterionOptions.rows!==rows||criterionOptions.dateKey!==dateKey){
+      criterionOptions={rows,dateKey,facets:matching(rows,terms).filter(dateFiltered).map(criterionFacets)};
+    }
+    const facets=criterionOptions.facets.slice();
     if(!coverageDates?.inForceOnly?.()){
       if(view.documents.length)facets.push(documentFacets);
       if(view.hiraRows?.length)facets.push(hiraFacets);
@@ -99,22 +112,23 @@ function createFilters(host){
       }
       select.value=value;
     }
-    const signature=JSON.stringify(activeFilters);
+    const visible=controlsFilters();
+    const signature=JSON.stringify(visible);
     if(selected.dataset.filters===signature)return;
     selected.dataset.filters=signature;
     selected.replaceChildren();
-    for(const [key,value] of Object.entries(activeFilters)){
+    for(const [key,value] of Object.entries(visible)){
       const remove=el('button',value+' ×','filter-remove');remove.type='button';
       remove.setAttribute('aria-label',`${filterFields[key]} ${value} 해제`);
       remove.addEventListener('click',()=>{
-        const next={...activeFilters};delete next[key];commit(next);
+        removeFilters([key]);
         (mobile.matches?open:controls.get(key)).focus();
       });
       selected.append(remove);
     }
-    if(Object.keys(activeFilters).length){
+    if(Object.keys(visible).length){
       const clear=el('button','필터 모두 해제','filter-clear');clear.type='button';
-      clear.addEventListener('click',()=>{commit({});(mobile.matches?open:controls.get('area')).focus()});
+      clear.addEventListener('click',()=>{removeFilters(Object.keys(visible));(mobile.matches?open:controls.get('area')).focus()});
       selected.append(clear);
     }
   }

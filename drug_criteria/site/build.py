@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
-from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_index_bytes
+from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_grams, document_index_bytes
 from drug_criteria.search.mfds_indexes import product_summary, project_mfds
 from drug_criteria.search.names import criteria_names
 from drug_criteria.search.drug_targets import (
@@ -27,6 +27,9 @@ from drug_criteria.site.inputs import SiteInputs
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, last_success_label, latest_notice_date, latest_notice_label
 from drug_criteria.site.presentation.tables import browser_entry_fields
 from drug_criteria.site.stage4b import stage4b_output
+from drug_criteria.site.source_manifest import (
+    MANIFEST_PATH as SOURCE_MANIFEST_PATH, bind_artifacts, manifest as source_manifest, verify_search_projection, verify_target_relations, target_heading_receipt,
+)
 from drug_criteria.site.targets import target_pages
 from drug_criteria.site.urls import SITE_URL, crawler_files, page_redirects, page_slugs
 
@@ -35,9 +38,17 @@ LOOKUP_PATH = "search-lookup.json"
 
 
 def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepared=None, report_size=False):
-    criteria_documents = [*inputs.documents, *inputs.hira_documents]
-    mfds_rows, mfds_build = project_mfds(inputs.mfds_items, lambda path, content: emit(f"mfds/{path}", content))
+    source = None
+    source_guard = inputs.coverage is not None and inputs.stage4b is not None
+    paths = {}
+    publish = emit
 
+    def emit(path, content):
+        if source_guard:
+            paths[path] = sha256(content).hexdigest()
+        publish(path, content)
+
+    criteria_documents = [*inputs.documents, *inputs.hira_documents]
     drug_groups = criteria_groups(criteria_documents)
     for editions in drug_groups:
         for row in editions:
@@ -75,10 +86,23 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             record["page_path"] = new_paths[record["key"]]
     product_codes = {row["insurance_code"].lower() for row in inputs.hira_products}
     criteria_bytes = criteria_index_bytes(index, product_codes)
+    document_bytes = document_index_bytes(index)
+    if source_guard:
+        bindings = verify_search_projection([*criteria_documents, *inputs.series_documents], names, inputs.class_headings,
+                                            index, criteria=criteria_bytes, source_documents=document_bytes,
+                                            paths=new_paths, drug_editions=drug_editions, product_codes=product_codes,
+                                            presentation=browser_entry_fields)
+        source = source_manifest(coverage, criteria_bytes, index=index, stage=inputs.stage4b, faq=inputs.hira_faq,
+                                 relations=inputs.relations or (), field_bindings=bindings)
+    mfds_rows, mfds_build = project_mfds(inputs.mfds_items, lambda path, content: emit(f"mfds/{path}", content))
     emit("search-index.json", criteria_bytes)
-    emit("documents-index.json", document_index_bytes(index))
+    emit("documents-index.json", document_bytes)
+    grams = document_grams(document_bytes) if source_guard else ""
     index_digest = sha256(criteria_bytes).hexdigest()
-    lookup_bytes = lookup(drug_groups, catalog, index, index_digest) if lookup is not None else None
+    lookup_bytes = None
+    if lookup is not None:
+        authority = {"authority": sha256(source).hexdigest()} if source is not None else {}
+        lookup_bytes = lookup(drug_groups, catalog, index, index_digest, **authority)
     if lookup_bytes is not None:
         emit(LOOKUP_PATH, lookup_bytes)
     product_digest = ""
@@ -95,10 +119,14 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
 
     footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date)
     target_digest, target_entries = "", []
+    target_headings = {}
     if inputs.relations is not None:
         permits = [item for _, item in inputs.mfds_items or ()]
+        prepared = prepared or prepare_targets(inputs)
         targets = assemble_targets(inputs.relations, inputs.title_targets, target_hira_entries(inputs),
                                    inputs.hira_products, permits, prepared=prepared)
+        if source_guard:
+            verify_target_relations(targets, inputs.relations, prepared)
         slugs = target_slugs(targets)
         index_bytes, files = target_files(targets, inputs.hira_products, slugs)
         budget(TARGET_INDEX, index_bytes, INDEX_GZIP_LIMIT)
@@ -108,12 +136,16 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             emit(path, content)
         target_digest = sha256(index_bytes).hexdigest()
         faq = faq_links(inputs.hira_faq, targets, {row["insurance_code"]: row for row in inputs.hira_products},
-                        {item["item_seq"]: item for item in permits}) if inputs.hira_faq else {}
+                        {item["item_seq"]: item for item in permits},
+                        allow_body=source is None) if inputs.hira_faq else {}
+        headings = {f"targets/drug/{slugs[key]}.html": row["label"] for key, row in targets.items()}
         for path, page in target_pages(targets, slugs, groups=groups, catalog=catalog, members=members,
                                        products=inputs.hira_products, permits=permits, faq=faq,
                                        fetched_on=inputs.hira_products_fetched_on,
                                        mfds_checked=inputs.mfds_checked_through, footer=footer,
                                        collected=inputs.last_success_date, newest_notices=inputs.newest_notices):
+            if source_guard:
+                target_headings[path] = target_heading_receipt(page, headings.get(path))
             content = page.encode()
             budget(path, content, PAGE_GZIP_LIMIT)
             emit(path, content)
@@ -149,17 +181,19 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         home = render_index_page(catalog, footer, inputs.documents, latest_notice, mfds_build,
                                  series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
                                  coverage=coverage, coverage_bytes=inputs.coverage, target_digest=target_digest,
-                                 stage4b_digest=stage4b_digest,
+                                 stage4b_digest=stage4b_digest, notice_grams=grams,
                                  collected=inputs.last_success_date, newest_notices=inputs.newest_notices)
         home = (home + "\n").encode()
     else:
         home = approved_home(inputs, books, mfds_build, lookup_bytes=lookup_bytes, product_digest=product_digest,
-                             target_digest=target_digest, stage4b_digest=stage4b_digest)
+                             target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=grams)
     if stage4b_assets is not None:
         stage4b_assets.check_home(home, *shared)
         if report_size:
             stage4b_assets.report(len(home), *(len(content) for content in shared))
     emit("index.html", home)
+    if source is not None:
+        publish(SOURCE_MANIFEST_PATH, bind_artifacts(source, paths, stage4b_assets.field_bindings if stage4b_assets else None, target_headings))
     return (len(index), len(mfds_rows), len(catalog), len(names)), drug_groups, catalog
 
 
@@ -231,7 +265,7 @@ def approved_book_pages(books: dict, inputs: SiteInputs, members: dict | None = 
 
 def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
                   lookup_bytes: bytes | None = None, product_digest: str = "", target_digest: str = "",
-                  stage4b_digest: str = "") -> bytes:
+                  stage4b_digest: str = "", notice_grams: str = "") -> bytes:
     drug_documents = [*inputs.documents, *inputs.hira_documents]
     newest = {}
     for document in drug_documents:
@@ -264,6 +298,7 @@ def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
     home = render_index_page(catalog, footer, inputs.documents, latest_notice_date(inputs.documents), mfds_build,
                              series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
                              coverage=json.loads(inputs.coverage), coverage_bytes=inputs.coverage,
-                             target_digest=target_digest, stage4b_digest=stage4b_digest, collected=inputs.last_success_date,
+                             target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=notice_grams,
+                             collected=inputs.last_success_date,
                              newest_notices=inputs.newest_notices)
     return (home + "\n").encode()

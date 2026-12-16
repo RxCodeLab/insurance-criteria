@@ -51,7 +51,7 @@ function appendDocuments(groups,container,terms){
       summary.append(title,el('span',record.title,'document-filename'));
       const match=documentMatch(record,terms);
       if(match)summary.append(match);
-      section.append(lazyDetails(summary,details=>{
+      const attachment=lazyDetails(summary,details=>{
         if(record.source_page&&record.attribution){
           const credit=el('p',record.attribution+' · ','meta');
           credit.append(documentSourceLink(record));
@@ -74,7 +74,9 @@ function appendDocuments(groups,container,terms){
           }
           details.append(link);
         }
-      },'rev'));
+      },'rev');
+      Object.assign(attachment.dataset,{documentSequence:record.sequence,documentRole:record.role,documentOrdinal:record.ordinal});
+      section.append(attachment);
     }
     container.append(section);
   }
@@ -95,11 +97,21 @@ function refreshDocuments(){
   const effective=effectiveSearchTerms(terms);
   view.documentTerms=effective.join(' ');
   view.documents=matching(data.documents.rows,effective);
+  const wasOpen=view.documentsSection?.open;
   view.documentsSection=documentsNode(view.documents,effective);
+  if(wasOpen&&view.documentsSection)revealDetails(view.documentsSection);
   placeSection('sec-docs',view.documentsSection);
+  if(view.supporting)startPermitSearch(view,searchLanes(view));
+}
+const documentGramPin=document.querySelector('meta[name="document-grams"]');
+let noticeGrams;
+try{noticeGrams=documentGramPin&&atob(documentGramPin.content)}catch{noticeGrams=null}
+function needsDocuments(current){
+  return effectiveSearchTerms([current.query]).some(term=>SearchCore.documentMayMatch(noticeGrams,term));
 }
 function ensureDocuments(){
   if(!view||data.criteria.state==='loading'||data.documents.state!=='idle'||data.mfds.state==='loading')return;
+  if(phasedSearch&&(!view.supporting||!searchLanes(view).documents))return;
   data.documents.state='loading';
   renderStatus();
   getJson('documents-index.json',{priority:'low'}).then(raw=>{
@@ -111,16 +123,18 @@ function retryDocuments(){
   data.documents.state='idle';
   ensureDocuments();
 }
-function updateDocumentScope(documentsOnly){
+function updateDocumentScope(lead,complete){
   const documents=view.documentsSection;
-  if(documents){
-    documents.className=documentsOnly?'block related documents-only':'block related';
-    if(documentsOnly&&!view.documentsOpened){
-      view.documentsOpened=true;
-      const label=view.products.state==='ready'?'급여기준·허가 품목은':'급여기준은';
-      const note=el('p',`입력한 문구와 일치하는 ${label} 없습니다. 급여 적용 여부는 공식 고시 또는 심평원에서 확인하세요.`,'meta document-scope');
-      documents.insertBefore(note,documents.children[1]||null);
-      documents.open=true;
-    }
+  if(!documents)return;
+  documents.className=lead?'block related documents-only':'block related';
+  if(!lead)return;
+  if(!view.documentsOpened){
+    view.documentsOpened=true;
+    revealDetails(documents);
+  }
+  if(complete&&documents.children[1]?.tagName!=='P'){
+    const label=view.products.state==='ready'?'급여기준·허가 품목은':'급여기준은';
+    const note=el('p',`일치하는 ${label} 없습니다. 급여 적용 여부는 공식 고시 또는 심평원에서 확인하세요.`,'meta document-scope');
+    documents.insertBefore(note,documents.children[1]||null);
   }
 }

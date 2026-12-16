@@ -61,18 +61,20 @@ def mentioned(text, names, compiled):
     return {names[match[0]] for match in compiled.finditer(normalized(text))}
 
 
-def faq_links(posts, targets, products, permits):
+def faq_links(posts, targets, products, permits, *, allow_body=True):
     names = name_index(targets, products, permits)
     compiled = pattern(names)
     attached = defaultdict(list)
-    for post in posts:
+    for post in sorted(posts, key=lambda row: (row["posted"], int(row["id"])), reverse=True):
         basis, found = "title", mentioned(post["title"], names, compiled)
-        if not found:
+        if not found and allow_body:
             basis, found = "body", mentioned(post.get("body", ""), names, compiled)
             if len(found) > MAX_BODY_TARGETS:
                 found = set()
-        row = {field: post[field] for field in PUBLISHED_FIELDS} | {"basis": basis}
+        if allow_body:
+            row = {field: post[field] for field in PUBLISHED_FIELDS} | {"basis": basis}
+        else:
+            row = {field: post[field] for field in ("title", "posted", "url")}
         for identifier in found:
             attached[identifier].append(row)
-    return {identifier: sorted(rows, key=lambda row: (row["posted"], int(row["id"])), reverse=True)
-            for identifier, rows in attached.items()}
+    return dict(attached)

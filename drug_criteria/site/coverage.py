@@ -46,7 +46,10 @@ def date_control(*, search=False, collected: str = "") -> str:
             .replace("__COLLECTED__", collected).replace("__STALE__", stale))
 
 
-def scope_markup(view: dict) -> str:
+def scope_markup(view: dict, *, brief=False) -> str:
+    if brief:
+        return ('<p id="search-scope">약제·행위·치료재료 급여기준과 관련 자료 일부 수록 '
+                '<a href="coverage/index.html" data-coverage-link>수록 범위</a></p>')
     labels = [source["scope_label"] for source in view["sources"]
               if source.get("scope_label") and source["published_count"]]
     partial = any(" 일부" in label for label in labels)

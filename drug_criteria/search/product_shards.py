@@ -4,7 +4,7 @@ from collections import defaultdict
 from hashlib import sha256
 
 from drug_criteria.contracts.hira_products import PRODUCT_GZIP_LIMIT, product_route, product_shard_path
-from drug_criteria.search.query_shape import product_query_key
+from drug_criteria.search.query_shape import hira_publication_product_key
 
 
 def json_bytes(value):
@@ -42,7 +42,7 @@ def product_shards(index, emit, *, limit=PRODUCT_GZIP_LIMIT):
 
     buckets = defaultdict(dict)
     for name, canonical in index["aliases"].items():
-        key = product_query_key(name, index["aliases"])
+        key = hira_publication_product_key(name, index["aliases"])
         codes = index["names"].get(key, [])
         buckets[product_route(name)][name] = [canonical, key, groups.get(canonical, ""), codes]
 

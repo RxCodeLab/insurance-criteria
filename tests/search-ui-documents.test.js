@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { page, settled, criterion } = require('./search-ui-helpers.js');
+const { page, settled, criterion, lookupFixture } = require('./search-ui-helpers.js');
 
 test('a lazy annex link carries date and query before navigation', async () => {
   const record = {...criterion, role: 'annex', ordinal: 1, annex_path: 'criteria/annex-test.html#table'};
@@ -55,6 +55,109 @@ test('completed document-only results open once per query and leave attachments 
   run("q.value='GLP1';q.fire('keydown',{key:'Enter'})");
   await settled();
   assert.equal(document.getElementById('sec-docs').open, true);
+});
+
+test('documents-only search finishes the document download before requesting permits', async () => {
+  const {createHash}=require('node:crypto');
+  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[],date_members:[]}));
+  const coverage={
+    pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
+    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer}),
+    controller:{current:()=> '20261206',refreshLinks(){}},
+  };
+  const lookup=lookupFixture({...require('./fixtures/lookup_tiers.json').lookup,terms:{}});
+  lookup.hold=true;
+  let finishDocuments,finishPermits;
+  const documentResponse=new Promise(resolve=>{finishDocuments=resolve;});
+  const permit=new Promise(resolve=>{finishPermits=resolve;});
+  const record={...criterion,title:'공식 문서',body:'SGLT2 관련 설명',role:'notice',ordinal:1};
+  const {document,nodes,run}=page('',url=>{
+    if(url==='documents-index.json')return documentResponse;
+    return url.startsWith('mfds/grams/')?permit:[];
+  },coverage,{filters:true,stage4b:{pinned:()=>({})},lookup});
+  run("showStage4b=current=>{current.stage4bState='ready'}");
+  await settled();
+  const query=nodes.get('#q');
+  query.value='SGLT2';
+  query.fire('input');
+  query.fire('keydown',{key:'Enter'});
+  query.focus();
+  const waitFor=async expression=>{
+    const deadline=Date.now()+1000;
+    while(!run(expression)&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,5));
+    assert.ok(run(expression),expression);
+  };
+  await waitFor("data.documents.state==='loading'&&data.lookup.state==='loading'");
+  assert.equal(run('view.products.state'),'deferred');
+  finishDocuments([record]);
+  await waitFor("data.documents.state==='ready'&&view.products.state==='loading'");
+  let documents=document.getElementById('sec-docs');
+  assert.ok(!documents.open);
+  lookup.hold=false;
+  lookup.release();
+  await waitFor("data.lookup.state==='ready'");
+  assert.equal(run("view.products.state"),'loading');
+  assert.equal(run('countsComplete()'),false);
+  assert.equal(documents.open,true);
+  run('refreshDocuments()');
+  documents=document.getElementById('sec-docs');
+  assert.equal(documents.open,true);
+  const notice=documents.children[1];
+  assert.match(notice.children[1].firstElementChild.href,/admRulSeq=1$/);
+  assert.match(notice.textContent,/SGLT2/);
+  assert.ok(!notice.children[2].open);
+  assert.doesNotMatch(documents.textContent,/허가 품목은 없습니다/);
+  assert.equal(document.activeElement,query);
+  documents.open=false;
+  finishPermits({build:'current',grams:{}});
+  await waitFor('countsComplete()');
+  assert.equal(documents.open,false);
+  assert.match(documents.children[1].textContent,/허가 품목은 없습니다/);
+  assert.equal(documents.children[2],notice);
+});
+
+for(const outcome of ['stall','failure'])test('permit search starts when documents '+outcome,async()=>{
+  const {createHash}=require('node:crypto');
+  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[],date_members:[]}));
+  const coverage={
+    pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
+    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer}),
+    controller:{current:()=> '20261206',refreshLinks(){}},
+  };
+  let rejectDocuments;
+  const documents=new Promise((resolve,reject)=>{rejectDocuments=reject;});
+  let permitStarted=0;
+  const {nodes,run}=page('',url=>{
+    if(url==='documents-index.json')return documents;
+    if(url.startsWith('mfds/grams/')){
+      permitStarted++;
+      return {build:'current',grams:{}};
+    }
+    return [];
+  },coverage,{filters:true,stage4b:{pinned:()=>({})}});
+  run("showStage4b=current=>{current.stage4bState='ready'};"+
+    "const schedule=setTimeout;let expire;setTimeout=(callback,delay)=>"+
+    "delay===1200?(expire=callback,null):schedule(callback,delay)");
+  await settled();
+  const query=nodes.get('#q');
+  query.value='SGLT2';
+  query.fire('input');
+  query.fire('keydown',{key:'Enter'});
+  const waitFor=async expression=>{
+    const deadline=Date.now()+1000;
+    while(!run(expression)&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,5));
+    assert.ok(run(expression),expression);
+  };
+  await waitFor("data.documents.state==='loading'&&typeof expire==='function'");
+  assert.equal(permitStarted,0);
+  if(outcome==='stall')run('expire()');
+  else rejectDocuments(Error('fixture document failure'));
+  await waitFor("view.products.state==='ready'");
+  assert.ok(permitStarted>0);
+  assert.equal(run('data.documents.state'),outcome==='stall'?'loading':'failed');
+  const started=permitStarted;
+  run('expire()');
+  assert.equal(permitStarted,started);
 });
 
 test('related documents stay closed when criteria results are present', async () => {

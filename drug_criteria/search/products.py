@@ -8,7 +8,8 @@ from drug_criteria.contracts.product_names import ingredient_parts
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.ingredient_keys import composition_key
 from drug_criteria.search.query_shape import (
-    compact_name, normalize_search_text, product_base, product_dose_matches, product_query, product_query_key, query_shape,
+    compact_name, hira_publication_product_query, normalize_search_text, product_base, product_dose_matches,
+    permit_label, product_form, product_name_matches, product_query, product_query_key, query_shape,
 )
 from drug_criteria.search.names import brand_name, title_head
 from drug_criteria.search.product_membership import ProductMembership
@@ -278,14 +279,14 @@ def body_brand(body, name):
     normalized = normalize_search_text(body)
     if not re.search(pattern, normalized):
         return ""
-    _, dose = product_query(label)
+    _, dose = hira_publication_product_query(label)
     for sentence in _BODY_WORDS.findall(body.lower()):
         if re.search(r"제외|금기|인정하지\s*아니", sentence):
             continue
         for mention in re.finditer(pattern, sentence):
             tail = sentence[mention.end():]
             dose_text = re.match(r"\s*[0-9]+(?:\.[0-9]+)?(?:/[0-9]+(?:\.[0-9]+)?)*\s*(?:마이크로그램|밀리그램|밀리그람|mg|mcg|μg|ug)", tail)
-            if not dose_text or dose and product_query(brand + dose_text[0])[1] == dose:
+            if not dose_text or dose and hira_publication_product_query(brand + dose_text[0])[1] == dose:
                 return normalize_search_text(mention[0] + (dose_text[0] if dose_text else ""))
     return ""
 
@@ -301,7 +302,7 @@ def mentioned_link(row, members, names, options, class_brands):
         if not evidence and len(members) > 1 and "등" in brands and "허가사항 범위" in body:
             label = product_label(row["name"])
             named = re.sub(r"\s*등\s*$", "", brands)
-            if product_query(named)[0] == product_query(label)[0]:
+            if hira_publication_product_query(named)[0] == hira_publication_product_query(label)[0]:
                 evidence = normalize_search_text(brands)
         if evidence and scope_matches(row, scope, class_brands, criterion_brand_matches(brands, row["name"])):
             hits[key] = [key, "literal_criterion_text", sorted(members), evidence]
@@ -428,13 +429,14 @@ def product_results(index, phrase):
             identity = index["links"][code][0]
             result["criterion_title"], result["criterion_path"] = index["criteria"][identity]
         matched.append(result)
-    matched.sort(key=lambda row: (
-        not (row["insurance_code"] in named_codes and product_dose_matches(row["name"], wanted)
-             and product_query(row["name"].split("_(", 1)[0].split("(", 1)[0])[0] == requested),
-        row["coverage"] == "삭제", row["insurance_code"] not in named_codes,
-        not product_dose_matches(row["name"], wanted),
-        not compact_name(row["name"]).startswith(key), row["insurance_code"],
-    ))
+    def rank(row):
+        dose = product_dose_matches(row["name"], wanted)
+        named = row["insurance_code"] in named_codes
+        exact = dose and named and product_name_matches(row["name"], requested)
+        return (not exact, row["coverage"] == "삭제", not named, not dose,
+                not compact_name(row["name"]).startswith(key), row["insurance_code"])
+
+    matched.sort(key=rank)
     return matched
 
 
@@ -444,3 +446,41 @@ def product_groups(products):
         identity = row.get("ingredient_group") or row["ingredient_name"] or row["ingredient_code"] or row["insurance_code"]
         groups.setdefault(identity, []).append(row)
     return list(groups.items())
+
+
+def price_groups(products, named_codes, phrase):
+    requested, dose = product_query(phrase)
+    code, form = code_key(phrase), product_form(requested)
+    named = {row["insurance_code"] for row in products
+             if row["insurance_code"] in named_codes and product_name_matches(row["name"], requested)}
+    inactive = {"삭제", "비급여"}
+    matches = [row for row in products if row["insurance_code"].lower() == code]
+    if not matches:
+        matches = [row for row in products if row["insurance_code"] in named and row["coverage"] not in inactive
+                   and (not dose or product_dose_matches(row["name"], dose))]
+    lead = matches[0] if len(matches) == 1 else None
+    primary, other, archived = [], [], []
+    single = []
+    for group, rows in product_groups(products):
+        preferred, remaining, history = [], [], []
+        for row in rows:
+            if row is lead:
+                single.append((group, [row]))
+            elif row["coverage"] in inactive and not (form and row["insurance_code"] in named):
+                history.append(row)
+            elif row["insurance_code"] in named:
+                preferred.append(row)
+            else:
+                remaining.append(row)
+        if preferred:
+            primary.append((group, preferred))
+        if remaining:
+            other.append((group, remaining))
+        if history:
+            archived.append((group, history))
+    if single:
+        brand = permit_label(lead["name"])[0] if not code else ""
+        return single, primary + other, archived, brand
+    if primary:
+        return primary, other, archived, ""
+    return other[:1], other[1:], archived, ""

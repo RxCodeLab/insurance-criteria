@@ -41,7 +41,7 @@ def attachment_text(root, row, extract):
     return texts
 
 
-def faq_posts(data, *, extract=extract_document):
+def faq_posts(data, *, extract=extract_document, source_receipts=False):
     root = data / "raw_hira"
     try:
         listing = json.loads((root / "listings.json").read_text(encoding="utf-8"))
@@ -74,5 +74,8 @@ def faq_posts(data, *, extract=extract_document):
             warn(f"심평원 항암제 FAQ 게시물을 뺍니다 (faq/{row.get('id')}: {error})")
             continue
         body = "\n".join([plain(published_body(html)), *attachment_text(root, row, extract)])
-        posts.append({**{field: row[field] for field in FAQ_FIELDS}, "body": body})
+        post = {**{field: row[field] for field in FAQ_FIELDS}, "body": body}
+        if source_receipts:
+            post["detail_sha256"] = row["detail_sha256"]
+        posts.append(post)
     return posts

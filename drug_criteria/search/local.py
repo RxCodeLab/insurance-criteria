@@ -7,7 +7,7 @@ from drug_criteria.contracts.lookup_scoring import LOOKUP_VERSION, unpack_terms
 from drug_criteria.contracts.site_series import notice_heading
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.query_shape import (
-    collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_search_text,
+    collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
     phrase_in, search_phrase,
 )
 
@@ -117,6 +117,9 @@ class Candidates:
 class CriterionGroup:
     tier: str
     records: list[dict]
+    match_type: str = ""
+    matched: dict | None = None
+    representative: dict | None = None
 
 
 def lookup_words(text: str) -> list[str]:
@@ -382,6 +385,87 @@ def rank_criteria(records: list[dict], phrase: str = "", candidates: Candidates 
 
 def group_criteria(records: list[dict], phrase: str = "") -> list[list[dict]]:
     return [group.records for group in rank_criteria(records, phrase)]
+
+
+def rank_published(records, phrase, candidates, records_of, *, brand, assignments, qualifies, code, navigational=None):
+    navigational = navigational or {}
+    def member_key(record):
+        member = record.get("coverageMember", {})
+        effective = member.get("valid_from") if member.get("kind") != "snapshot" else None
+        return (record.get("care_state") != "시행 중", -int(effective or record["effective_date"] or 0),
+                record["key"], record["sequence"], record.get("attachment_ordinal") or 0)
+
+    def match(record):
+        if assignments.get(record["key"]) and record["sequence"].endswith(assignments[record["key"]]):
+            return 0, 0, "코드 일치"
+        navigation = navigational.get(record["key"])
+        if code and navigation and record["sequence"].endswith(navigation):
+            title_code = normalize_search_text(record["title"]).split(maxsplit=1)[0]
+            if title_code == code:
+                return 0, 1, "코드 이력 일치"
+            if re.fullmatch(re.escape(code) + r"주\d*", title_code):
+                return 0, 2, "하위 코드 일치"
+        if code and record.get("notice_number") == code and record.get("series") != "hira_onc":
+            return 0, 0, "고시번호 일치"
+        if criterion_matches_brand(record, brand) if brand else exact_title_or_alias(record, phrase):
+            label = "제목 일치" if exact_title_or_alias({**record, "aliases": ""}, phrase) else "별칭 일치"
+            return 1, 0, label
+        if code and code in record.get("cited_codes", ()):
+            return 2, -2, "본문에서 코드 언급"
+        if phrase_in(record["title"], phrase):
+            return 2, -5, "제목 문구 일치"
+        if phrase_in(record.get("aliases") or "", phrase):
+            return 2, -4, "별칭 문구 일치"
+        if phrase in normalize_search_text(record["body"]):
+            return 2, -3, "본문 문구 일치"
+        if navigational.get(record["key"]) and record["sequence"].endswith(navigational[record["key"]]):
+            return 2, -2, "기준명·코드 근거 연결"
+        return 2, -1, "검색 문구 일치"
+
+    found = {}
+    for record in records:
+        if qualifies(record):
+            found.setdefault(record["key"], []).append(record)
+    for key in dict.fromkeys((*assignments, *navigational, *candidates.codes)):
+        matching = [record for record in records_of(key) if qualifies(record) and (
+            record["sequence"].endswith(assignments.get(key) or navigational.get(key) or "\0")
+            or code in record.get("cited_codes", ()))]
+        current = found.setdefault(key, [])
+        current.extend(record for record in matching if record not in current)
+    ranked = []
+    for key, matching in found.items():
+        if not matching:
+            continue
+        best = min(matching, key=lambda record: (*match(record)[:2], *member_key(record)))
+        tier, weight, label = match(best)
+        editions = records_of(key)
+        qualifying = [record for record in editions if qualifies(record)]
+        representative = min(editions, key=lambda record: (member_key(record)[0],
+                             match(record)[0] if record in matching else len(MATCH_TIERS), *member_key(record)[1:]))
+        first = representative if representative in qualifying else min(qualifying, key=member_key)
+        members = [first, *sorted((record for record in qualifying if record is not first), key=member_key),
+                   *sorted((record for record in editions if not qualifies(record)), key=member_key)]
+        ranked.append(((tier, weight, *member_key(best)),
+                       CriterionGroup("whole_phrase" if tier == 0 and weight > 0 else MATCH_TIERS[tier],
+                                      members, label, best, representative)))
+    direct = [group for _, group in sorted(ranked, key=lambda entry: entry[0])]
+    for key in candidates.relations:
+        if found.get(key):
+            continue
+        editions = records_of(key)
+        if matching := sorted((record for record in editions if qualifies(record)), key=member_key):
+            found[key] = matching
+            members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
+            direct.append(CriterionGroup("related", members, "관련 기준", matching[0], matching[0]))
+    for key in candidates.semantic:
+        if found.get(key):
+            continue
+        editions = records_of(key)
+        if records := sorted((record for record in editions if qualifies(record)), key=member_key):
+            direct.append(CriterionGroup("semantic", records, "유사 기준", records[0], records[0]))
+            if sum(group.tier == "semantic" for group in direct) == LOOKUP_LIMIT:
+                break
+    return direct
 
 
 def group_documents(records: list[dict]) -> list[list[dict]]:

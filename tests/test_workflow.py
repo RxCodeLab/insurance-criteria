@@ -26,6 +26,8 @@ def _source() -> str:
 
 
 AUDIT = "Audit collected data for leaked secrets"
+PAGES_AUDIT = "Audit Pages files for leaked secrets"
+AUDIT_SCRIPT = WORKFLOW.parents[1] / "scripts" / "audit-publication-inputs.py"
 COLLECTION_ONLY = "github.event_name != 'push'"
 
 
@@ -110,10 +112,9 @@ def test_push_builds_from_cache_and_collection_still_runs_on_schedule_and_dispat
     mfds = _step("build", "Fetch MFDS permit data")
     assert "github.event.schedule == '23 12 * * 6' || inputs.full_sweep" in mfds["env"]["MFDS_FULL_SWEEP"]
     assert mfds["run"].count("python -m drug_criteria.cli.fetch_mfds") == 3
-    assert workflow["jobs"]["publish-data"]["if"] == COLLECTION_ONLY
     assert COLLECTION_ONLY in workflow["jobs"]["report-upstream"]["if"]
     checkout = workflow["jobs"]["build"]["steps"][0]
-    assert checkout["with"]["ref"] == "${{ github.event_name == 'workflow_dispatch' && github.sha || 'refs/heads/main' }}"
+    assert checkout["with"]["ref"] == "${{ github.event_name != 'schedule' && github.sha || 'refs/heads/main' }}"
     assert checkout["with"]["fetch-depth"] == 0
     for name in ("Run tests", "Run search script tests", "Normalize benefit and HIRA series", "Normalize and build SQLite",
                  "Verify candidate publication", "Build static search", "Check target page links", "Audit research caches",
@@ -124,8 +125,7 @@ def test_push_builds_from_cache_and_collection_still_runs_on_schedule_and_dispat
     assert _step("build", "Check target page links")["run"] == "python -m drug_criteria.cli.check_site_links public"
     steps = _steps("build")
     names = [step.get("name") for step in steps]
-    uploads = [index for index, step in enumerate(steps) if step.get("uses", "").startswith("actions/upload-")]
-    assert names.index("Build static search") + 1 == names.index("Check target page links") < min(uploads)
+    assert names.index("Build static search") + 1 == names.index("Check target page links") < names.index(PAGES_AUDIT)
 
 def test_material_audit_is_a_merge_check_independent_of_publication(tmp_path):
     audit_path = WORKFLOW.with_name("material-audit.yml")
@@ -149,7 +149,7 @@ def test_material_audit_is_a_merge_check_independent_of_publication(tmp_path):
     assert "tests/test_workflow.py::test_material_audit_is_a_merge_check_independent_of_publication" in runner
     publication_tests = _step("build", "Run tests")["run"]
     for ignored in ("--ignore-glob='tests/test_material*.py'", "--ignore=tests/test_ledger.py",
-                    "--ignore=tests/test_eval_search.py", "--ignore=tests/test_shadow_benefit.py",
+                    "--ignore=tests/test_shadow_benefit.py",
                     "--deselect=tests/test_workflow.py::test_material_audit_is_a_merge_check_independent_of_publication"):
         assert ignored in publication_tests
 
@@ -162,12 +162,14 @@ def test_material_audit_is_a_merge_check_independent_of_publication(tmp_path):
         return bool(matches and matches[-1])
 
     for path in (".github/workflows/material-audit.yml", "requirements-audit.txt", "pytest.ini",
-                 "scripts/audit_material_current.py", "eval/queries_v1.jsonl",
+                 "scripts/audit_material_current.py",
                  "drug_criteria/parsing/material_full.py", "drug_criteria/verify/material_current.py",
-                 "drug_criteria/search/evaluation.py", "tests/test_material_workbooks.py",
+                 "tests/test_material_workbooks.py",
                  "drug_criteria/contracts/ledger_contract.md", "tests/fixtures/ledger/tariff.json"):
         assert not triggers_publication(path), path
     assert triggers_publication("drug_criteria/parsing/benefit.py")
+    assert triggers_publication("drug_criteria/search/evaluation.py")
+    assert triggers_publication("eval/public_search_v2.jsonl")
 
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=tmp_path, text=True).strip()
@@ -265,10 +267,11 @@ def test_secret_audit_is_a_fail_closed_step_before_publication():
     assert audit["env"]["DATA_GO_KEY"] == "${{ secrets.DATA_GO_KEY }}"
     assert audit["env"]["HIRA_DATA_GO_KEY"] == "${{ secrets.HIRA_DATA_GO_KEY }}"
     assert audit["env"]["PREPARE_CANDIDATE"] == f"${{{{ {COLLECTION_ONLY} }}}}"
-    order = [names.index(name) for name in
-             ("Fetch law notices", "Fetch MFDS permit data", "Normalize and build SQLite",
-              "Verify candidate publication", "Build static search", AUDIT)]
-    assert order == sorted(order)
+    pages = _step("build", PAGES_AUDIT)
+    assert "if" not in pages and not pages.get("continue-on-error")
+    assert pages["env"]["AUDIT_PAGES_ONLY"] == "true"
+    assert pages["run"] == audit["run"]
+    assert names.index("Verify candidate publication") < names.index(AUDIT) < names.index("Build static search") < names.index(PAGES_AUDIT)
     expected_uploads = {
         "actions/upload-artifact": ("publication-candidate", "candidate"),
         "actions/upload-pages-artifact": ("github-pages", "public"),
@@ -276,7 +279,8 @@ def test_secret_audit_is_a_fail_closed_step_before_publication():
     for index, step in enumerate(steps):
         action = step.get("uses", "").split("@", 1)[0]
         if action.startswith("actions/upload-"):
-            assert order[-1] < index, f"{action} must follow the audit"
+            boundary = AUDIT if action == "actions/upload-artifact" else PAGES_AUDIT
+            assert names.index(boundary) < index, f"{action} must follow the audit"
             guard = COLLECTION_ONLY if action == "actions/upload-artifact" else None
             assert step.get("if") == guard, f"{action} must require a successful build for its publication path"
             assert action in expected_uploads, f"{action} must be one of the two distinct publication uploads"
@@ -289,6 +293,56 @@ def test_secret_audit_is_a_fail_closed_step_before_publication():
                 assert inputs.get("include-hidden-files") == "false"
     assert not expected_uploads
     assert "leaked" not in _step("build", "Fetch law notices")["run"]
+
+
+def test_page_release_gates_cannot_block_the_audited_data_candidate():
+    jobs = _workflow()["jobs"]
+    data, pages, build = (jobs[name] for name in ("publish-data", "deploy-pages", "build"))
+    assert data["needs"] == "build"
+    assert data["if"] == (
+        "always() && !cancelled() && github.event_name != 'push' && needs.build.outputs.data_candidate == 'success'"
+    )
+    assert build["outputs"]["data_candidate"] == "${{ steps.data_candidate.outcome }}"
+    assert pages["needs"] == "build" and "if" not in pages
+    steps = build["steps"]
+    artifact = next(i for i, step in enumerate(steps) if step.get("id") == "data_candidate")
+    assert steps[artifact]["if"] == COLLECTION_ONLY and not steps[artifact].get("continue-on-error")
+    for name in ("Require successful collection", "Normalize benefit and HIRA series", "Normalize and build SQLite",
+                 "Verify candidate publication", "Audit research caches", AUDIT, "Compress MFDS SQLite"):
+        assert steps.index(_step("build", name)) < artifact
+    for name in ("Run tests", "Run search script tests", "Build publication relations", "Build static search",
+                 "Check target page links", "Evaluate public search candidate", "Verify search verdict for the upload tree"):
+        assert artifact < steps.index(_step("build", name))
+    assert _step("build", "Build the network reference from current publication inputs")["if"] == "github.event_name == 'push'"
+    for name in ("Gate default search request counts and transfer bytes", "Verify network verdict for the upload tree"):
+        step = _step("build", name)
+        assert step["if"] == "github.event_name == 'push' && steps.network_reference.outputs.overridden == 'false'"
+        assert '--reference-revision "$SEARCH_REFERENCE"' in step["run"]
+
+
+def test_pages_audit_is_independent_of_the_data_candidate(tmp_path, monkeypatch, capsys):
+    marker = "fixture-pages-only-secret"
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("AUDIT_PAGES_ONLY", "true")
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    monkeypatch.setenv("DATA_GO_KEY", marker)
+    page = tmp_path / "public/index.html"
+    page.parent.mkdir()
+    vector = tmp_path / "semantic-cache/vectors.sqlite"
+    vector.parent.mkdir()
+    vector.write_bytes(b"verified vectors")
+    monkeypatch.setattr(subprocess, "check_output", lambda *args: b"")
+    audit = compile(AUDIT_SCRIPT.read_text(), str(AUDIT_SCRIPT), "exec")
+    page.write_text("public fixture")
+    with pytest.raises(SystemExit) as result:
+        exec(audit, {})
+    assert result.value.code == 0
+    assert not (tmp_path / "candidate").exists()
+    page.write_text(marker)
+    with pytest.raises(SystemExit) as result:
+        exec(audit, {})
+    assert result.value.code == 1
+    assert marker not in capsys.readouterr().out
 
 
 def test_workflow_contracts_accept_yaml_quoting(monkeypatch):
@@ -456,7 +510,7 @@ def test_push_audits_pages_without_creating_a_candidate(tmp_path, benefit_candid
         (tmp_path / "data").mkdir(exist_ok=True)
         (tmp_path / "data" / filename).write_text(marker)
     env = {**os.environ, "PREPARE_CANDIDATE": "false", "LAW_OC": marker, "DATA_GO_KEY": "", "QA_REVIEW_PATH": ""}
-    result = subprocess.run(["bash", "-e", "-c", _step("build", AUDIT)["run"]], cwd=tmp_path, env=env,
+    result = subprocess.run([sys.executable, str(AUDIT_SCRIPT)], cwd=tmp_path, env=env,
                             capture_output=True, text=True)
     assert result.returncode == int(bool(leaked))
     assert marker not in result.stdout + result.stderr
@@ -797,12 +851,11 @@ def test_mfds_snapshot_is_built_on_full_listings_and_published_to_a_fixed_releas
 @pytest.mark.parametrize("artifact", ["data/cautions/cautions.jsonl", "data/mfds.db"])
 def test_secret_audit_rejects_decoded_mfds_key_across_chunks(tmp_path, artifact, benefit_candidate):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
-    audit = _step("build", AUDIT)
     path = tmp_path / artifact
     path.parent.mkdir(parents=True, exist_ok=True)
     encoded, decoded = "fake%2FMFDS%3D", "fake/MFDS="
     path.write_bytes(b"x" * (1024 * 1024 - 3) + decoded.encode())
-    result = subprocess.run(["bash", "-c", audit["run"]], cwd=tmp_path,
+    result = subprocess.run([sys.executable, str(AUDIT_SCRIPT)], cwd=tmp_path,
                             env={**os.environ, "DATA_GO_KEY": encoded, "LAW_OC": ""},
                             capture_output=True, text=True)
     assert result.returncode == 1
@@ -828,7 +881,7 @@ def test_secret_audit_rejects_leaks_from_publication_paths(tmp_path, relative_pa
     marker = "fixture-value/for-audit"
     content.write_text(marker, encoding="utf-8")
     result = subprocess.run(
-        ["bash", "-e", "-c", _step("build", AUDIT)["run"]],
+        [sys.executable, str(AUDIT_SCRIPT)],
         cwd=tmp_path, env={**os.environ, "LAW_OC": marker, "DATA_GO_KEY": ""},
         capture_output=True, text=True,
     )
@@ -859,7 +912,7 @@ def test_secret_audit_matches_pages_archive_paths(tmp_path, path_type, benefit_c
     (tmp_path / "data/criteria.db").touch()
 
     result = subprocess.run(
-        ["bash", "-e", "-c", _step("build", AUDIT)["run"]],
+        [sys.executable, str(AUDIT_SCRIPT)],
         cwd=tmp_path, env={**os.environ, "LAW_OC": marker, "DATA_GO_KEY": ""},
         capture_output=True, text=True,
     )
@@ -887,7 +940,7 @@ def test_secret_audit_rejects_pages_symlinks(tmp_path, link_type, benefit_candid
         (nested / "linked").symlink_to(link_target, target_is_directory=link_type == "directory")
 
     result = subprocess.run(
-        ["bash", "-e", "-c", _step("build", AUDIT)["run"]],
+        [sys.executable, str(AUDIT_SCRIPT)],
         cwd=tmp_path, env={**os.environ, "LAW_OC": marker, "DATA_GO_KEY": ""},
         capture_output=True, text=True,
     )
@@ -908,7 +961,7 @@ def test_secret_audit_checks_mfds_state_without_items(tmp_path, leaked, benefit_
     (tmp_path / "data" / "criteria.db").touch()
 
     result = subprocess.run(
-        ["bash", "-e", "-c", _step("build", AUDIT)["run"]],
+        [sys.executable, str(AUDIT_SCRIPT)],
         cwd=tmp_path, env={**os.environ, "LAW_OC": marker, "DATA_GO_KEY": ""},
         capture_output=True, text=True,
     )
@@ -950,7 +1003,7 @@ def test_secret_audit_and_publish_use_identical_canonical_paths(tmp_path, benefi
     qa_review = tmp_path / "qa-review.json"
     qa_review.write_text("[]", encoding="utf-8")
     env = {**os.environ, "LAW_OC": "", "DATA_GO_KEY": "", "QA_REVIEW_PATH": str(qa_review)}
-    subprocess.run(["bash", "-e", "-c", _step("build", AUDIT)["run"]], cwd=tmp_path, env=env, check=True)
+    subprocess.run([sys.executable, str(AUDIT_SCRIPT)], cwd=tmp_path, env=env, check=True)
     candidate = tmp_path / "candidate"
     manifest = set(os.fsdecode((candidate / "canonical-paths").read_bytes()).rstrip("\0").split("\0"))
     assert manifest == set(expected)
@@ -994,7 +1047,7 @@ def test_candidate_replaces_previous_hira_blobs_with_one_gzip(tmp_path, benefit_
     (tmp_path / receipt).write_text(json.dumps({"schema_version": CATALOGUE_SCHEMA_VERSION, "sha256": digest}))
     (tmp_path / "data/criteria.db").touch()
     env = {**os.environ, "LAW_OC": "", "DATA_GO_KEY": "", "HIRA_DATA_GO_KEY": "", "QA_REVIEW_PATH": ""}
-    subprocess.run(["bash", "-e", "-c", _step("build", AUDIT)["run"]], cwd=tmp_path, env=env, check=True)
+    subprocess.run([sys.executable, str(AUDIT_SCRIPT)], cwd=tmp_path, env=env, check=True)
     candidate = tmp_path / "candidate"
     split = lambda path: set((candidate / path).read_text().rstrip("\0").split("\0"))
     assert split("canonical-withdrawals") == old_paths
@@ -1023,7 +1076,7 @@ def test_secret_audit_opens_each_file_once_for_all_key_forms(tmp_path, monkeypat
         return original(self, *args, **kwargs)
 
     monkeypatch.setattr(Path, "open", count_open)
-    script = _step("build", AUDIT)["run"].split("python - <<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
+    script = AUDIT_SCRIPT.read_text()
     exec(compile(script, str(WORKFLOW), "exec"), {})
     assert sorted(opened) == sorted(paths)
 
@@ -1035,7 +1088,7 @@ def test_secret_audit_does_not_print_a_leaked_filename(tmp_path, benefit_candida
     attachment.parent.mkdir(parents=True)
     attachment.touch()
     result = subprocess.run(
-        ["bash", "-e", "-c", _step("build", AUDIT)["run"]],
+        [sys.executable, str(AUDIT_SCRIPT)],
         cwd=tmp_path, env={**os.environ, "LAW_OC": marker, "DATA_GO_KEY": ""},
         capture_output=True, text=True,
     )
@@ -1202,7 +1255,7 @@ def test_promotion_removes_only_reviewed_benefit_withdrawals(tmp_path, benefit_c
     git("-c", "user.email=fixture@example.com", "-c", "user.name=Fixture", "commit", "-qm", "fixture")
     monkeypatch.setattr(benefit, "REVIEWED_ATTACHMENT_WITHDRAWALS", {("42", reviewed.name)})
     monkeypatch.setattr(benefit, "REVIEWED_LINEAGE_REMOVALS", {"41": None})
-    audit = _step("build", AUDIT)["run"].splitlines()[1:-1]
+    audit = AUDIT_SCRIPT.read_text().splitlines()
     exec(compile("\n".join(audit), "workflow_audit", "exec"), {})
     paths = Path("candidate/canonical-withdrawals").read_bytes().decode().strip("\0").split("\0")
     assert set(paths) == {str(reviewed), str(withdrawn / "meta.json"), str(withdrawn / "001_철회.pdf")}
@@ -1248,7 +1301,7 @@ def test_audit_checks_compressed_stage4b_payload(tmp_path, benefit_candidate, mo
     (directory / "sample.json.gz").write_bytes(gzip.compress(marker.encode()))
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LAW_OC", marker)
-    audit = _step("build", AUDIT)["run"].splitlines()[1:-1]
+    audit = AUDIT_SCRIPT.read_text().splitlines()
     with pytest.raises(SystemExit) as error:
         exec(compile("\n".join(audit), "workflow_audit", "exec"), {})
     assert error.value.code == 1
@@ -1265,7 +1318,7 @@ def test_stage4b_candidate_reuse_replacement_and_withdrawal(tmp_path, benefit_ca
     (tmp_path / "data" / "criteria.db").write_bytes(b"fixture")
     monkeypatch.setenv("PREPARE_CANDIDATE", "true")
     monkeypatch.delenv("QA_REVIEW_PATH", raising=False)
-    source = "\n".join(_step("build", AUDIT)["run"].splitlines()[1:-1])
+    source = "\n".join(AUDIT_SCRIPT.read_text().splitlines())
     audit = compile(source, "workflow_audit", "exec")
     root = Path("data/stage4b")
 
@@ -1295,3 +1348,41 @@ def test_stage4b_candidate_reuse_replacement_and_withdrawal(tmp_path, benefit_ca
     published = {path for path in paths(candidate / "canonical-paths") if path.is_relative_to(root)}
     assert len(published) == 3 and root / new["projection"]["name"] in published
     assert paths(candidate / "canonical-withdrawals") == prior - {root / CURRENT}
+
+
+@pytest.mark.parametrize("folder,name,credential_url", [
+    ("eval", "probe.jsonl", False), (".github/scripts", "probe.cjs", True), ("tests/fixtures", "probe.txt", False),
+])
+def test_secret_audit_checks_eval_runner_and_fixture_credentials(tmp_path, monkeypatch, benefit_candidate,
+                                                                folder, name, credential_url):
+    monkeypatch.chdir(tmp_path)
+    subprocess.run(["git", "init", "-q"], check=True)
+    monkeypatch.setenv("DATA_GO_KR_KEY", "test-audit-credential")
+    file = Path(folder) / name
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text("https://example.invalid/doc?service" + "Key=unlisted"
+                    if credential_url else "test-audit-credential")
+    script = AUDIT_SCRIPT.read_text()
+    with pytest.raises(SystemExit) as failure:
+        exec(compile(script, str(WORKFLOW), "exec"), {})
+    assert failure.value.code == 1
+
+
+def test_secret_audit_distinguishes_pinned_schema_regex_from_a_credential_url(tmp_path, monkeypatch, benefit_candidate):
+    monkeypatch.setenv("PREPARE_CANDIDATE", "false")
+    source = (WORKFLOW.parents[2] / "eval/queries_v1.schema.json").read_text()
+    monkeypatch.chdir(tmp_path)
+    subprocess.run(["git", "init", "-q"], check=True)
+    schema = Path("eval/queries_v1.schema.json")
+    schema.parent.mkdir()
+    schema.write_text(source)
+    script = AUDIT_SCRIPT.read_text()
+    with pytest.raises(SystemExit) as clean:
+        exec(compile(script, str(WORKFLOW), "exec"), {})
+    assert clean.value.code == 0
+    payload = json.loads(source)
+    payload["description"] = "https://example.invalid/doc?service" + "Key=unlisted"
+    schema.write_text(json.dumps(payload))
+    with pytest.raises(SystemExit) as failure:
+        exec(compile(script, str(WORKFLOW), "exec"), {})
+    assert failure.value.code == 1
