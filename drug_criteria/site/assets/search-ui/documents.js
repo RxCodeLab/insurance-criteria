@@ -51,7 +51,7 @@ function appendDocuments(groups,container,terms){
       summary.append(title,el('span',record.title,'document-filename'));
       const match=documentMatch(record,terms);
       if(match)summary.append(match);
-      section.append(lazyDetails(summary,details=>{
+      const attachment=lazyDetails(summary,details=>{
         if(record.source_page&&record.attribution){
           const credit=el('p',record.attribution+' · ','meta');
           credit.append(documentSourceLink(record));
@@ -74,7 +74,9 @@ function appendDocuments(groups,container,terms){
           }
           details.append(link);
         }
-      },'rev'));
+      },'rev');
+      Object.assign(attachment.dataset,{documentSequence:record.sequence,documentRole:record.role,documentOrdinal:record.ordinal});
+      section.append(attachment);
     }
     container.append(section);
   }
@@ -98,8 +100,15 @@ function refreshDocuments(){
   view.documentsSection=documentsNode(view.documents,effective);
   placeSection('sec-docs',view.documentsSection);
 }
+const documentGramPin=document.querySelector('meta[name="document-grams"]');
+let noticeGrams;
+try{noticeGrams=documentGramPin&&atob(documentGramPin.content)}catch{noticeGrams=null}
+function needsDocuments(current){
+  return effectiveSearchTerms([current.query]).some(term=>SearchCore.documentMayMatch(noticeGrams,term));
+}
 function ensureDocuments(){
   if(!view||data.criteria.state==='loading'||data.documents.state!=='idle'||data.mfds.state==='loading')return;
+  if(phasedSearch&&(!view.supporting||!searchLanes(view).documents))return;
   data.documents.state='loading';
   renderStatus();
   getJson('documents-index.json',{priority:'low'}).then(raw=>{

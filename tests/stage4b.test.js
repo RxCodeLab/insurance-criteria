@@ -2,6 +2,8 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {createHash,webcrypto}=require('node:crypto');
 const Stage4b=require('../drug_criteria/site/assets/stage4b-core.js');
+const {parseQuery}=require('../drug_criteria/site/assets/search-core.js');
+const {valid}=require('../drug_criteria/site/assets/coverage-date.js');
 const normalization=require('./stage4b_normalization.json');
 
 globalThis.crypto??=webcrypto;
@@ -133,7 +135,7 @@ test('compound exact lookup starts with at most three shards after the manifest'
 });
 
 
-test('compound tokens retain their fee fallback and independent selective proof',async()=>{
+test('compound tokens preserve material namespace and independent selective proof',async()=>{
   const exact={
     d0001010:[{namespace:'28658',scope:'item',label:'D0001010',code:'D0001010'}],
     '10100':['diagnosis','korean_medicine'].map(operation=>({namespace:'15021028',operation,label:'10100'})),
@@ -148,12 +150,18 @@ test('compound tokens retain their fee fallback and independent selective proof'
   const manifest={exact:Object.fromEntries(Object.keys(table).map(key=>[key,[key]])),fee_lookup:'https://example.invalid',
     compound_references:[[['자658주1','v193'],['250650','250651']]]};
   const overlap=await Stage4b.resolve(site,manifest,'D0001010 10100','20261212');
-  assert.equal(overlap.find(row=>row.namespace==='fee_lookup').label,'D0001010');
+  assert.ok(overlap.some(row=>row.namespace==='28658'&&row.code==='D0001010'));
+  assert.ok(!overlap.some(row=>row.namespace==='fee_lookup'&&row.label==='D0001010'));
   assert.deepEqual(overlap.filter(row=>row.label==='10100').map(row=>row.operation),['diagnosis','korean_medicine']);
-  const rows=await Stage4b.resolve(site,manifest,'자658주1 V193','20261212');
-  assert.deepEqual(rows.filter(row=>row.namespace==='43592').map(row=>row.label),['250650','250651']);
-  assert.deepEqual(rows.find(row=>row.label==='250650').field_locators,['located']);
-  assert.equal(rows.find(row=>row.label==='250650').fields,undefined);
+  for(const input of ['V193 자658주1 선별급여와 산정특례','V193 자658주1 본인부담 20261212']){
+    const {query,codes,day}=parseQuery(input,'20261212',valid);
+    assert.deepEqual(codes,['v193','자658주1']);
+    const rows=await Stage4b.resolve(site,manifest,query,day,{codes});
+    assert.deepEqual(rows.filter(row=>row.namespace==='36368').map(row=>row.label),['V193']);
+    assert.deepEqual(rows.filter(row=>row.namespace==='43592').map(row=>row.label),['250650','250651']);
+    assert.deepEqual(rows.find(row=>row.label==='250650').field_locators,['located']);
+    assert.equal(rows.find(row=>row.label==='250650').fields,undefined);
+  }
 });
 
 test('broad pinned browse yields the first page before continuing through ordered waves',async()=>{

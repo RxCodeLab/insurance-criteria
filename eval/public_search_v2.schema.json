@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "query",
+    "normalized_input",
+    "care_date",
+    "area",
+    "intent",
+    "split",
+    "filters",
+    "material_mode",
+    "discovery",
+    "assertions",
+    "forbidden"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalized_input": {
+      "type": "string",
+      "minLength": 1
+    },
+    "care_date": {
+      "type": "string",
+      "pattern": "^[0-9]{8}$"
+    },
+    "area": {
+      "enum": [
+        "약제",
+        "치료재료",
+        "행위",
+        "본인부담·제도",
+        "심평원 기준"
+      ]
+    },
+    "intent": {
+      "enum": [
+        "exact_code",
+        "name",
+        "alias",
+        "clinical_phrase",
+        "date_specific",
+        "related_billing"
+      ]
+    },
+    "split": {
+      "enum": [
+        "tuning",
+        "locked_regression"
+      ]
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "cancer": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        }
+      }
+    },
+    "material_mode": {
+      "enum": [
+        "auto",
+        "dated",
+        "all"
+      ]
+    },
+    "discovery": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "projection",
+          "target",
+          "member"
+        ],
+        "properties": {
+          "projection": {
+            "enum": [
+              "P",
+              "F",
+              "L",
+              "H",
+              "U"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "member": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "member",
+          "surface"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "member": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "surface": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assertion"
+      }
+    },
+    "reviewed_limits": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 12
+      }
+    }
+  },
+  "$defs": {
+    "assertion": {
+      "type": "object",
+      "required": [
+        "kind",
+        "target_id",
+        "gate",
+        "public_member_id",
+        "expected_state"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "member",
+            "typed_claim",
+            "link_set",
+            "forbidden_applicable",
+            "status",
+            "navigation",
+            "assignment",
+            "route",
+            "rank",
+            "separate",
+            "historical_match",
+            "no_composite",
+            "first_section"
+          ]
+        },
+        "target_id": {
+          "type": "string"
+        },
+        "gate": {
+          "enum": [
+            "coverage",
+            "code_priority",
+            "wrong_applicable_edition",
+            "unsupported_merge",
+            "wrong_missing_status"
+          ]
+        },
+        "public_member_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "member"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source",
+              "required_lead"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "typed_claim"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "claim_kind",
+              "value",
+              "unit",
+              "scope",
+              "locator"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "link_set"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "links",
+              "exact_count",
+              "operative_count",
+              "top_relevance"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "status"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "navigation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fragment",
+              "keep_date"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "assignment"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "assignment_key",
+              "source_locator",
+              "active"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "route"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "route",
+              "position"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "rank"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ordered_before",
+              "leaders"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "separate"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "groups"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "historical_match"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "matched_id",
+              "matched_state"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "first_section"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "section"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

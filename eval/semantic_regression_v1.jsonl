@@ -1,0 +1,24 @@
+{"id":"S01","legacy_rank":1,"query":"당뇨 SGLT2 병용 급여","target":"[일반원칙]당뇨병용제"}
+{"id":"S02","legacy_rank":84,"query":"류마티스 생물학적제제 교체투여","target":"[439]adalimumab주사제"}
+{"id":"S03","legacy_rank":2,"query":"오젬픽 메트포르민 설폰요소제 3제 보험","target":"[396]semaglutide주사제"}
+{"id":"S04","legacy_rank":1,"query":"뼈가 약해서 프롤리아 맞으려면 골밀도 얼마","target":"[399]denosumab주사제"}
+{"id":"S05","legacy_rank":1,"query":"고셔병 먹는 약 CYP2D6 유전자 검사","target":"[399]eliglustattartrate경구제"}
+{"id":"S06","legacy_rank":1,"query":"엔트레스토 박출률 40% 심부전 급여","target":"[219]sacubitrilvalsartan경구제"}
+{"id":"S07","legacy_rank":3,"query":"투석환자 렌벨라 시작할 때 인 수치","target":"[219]sevelamercarbonate경구제"}
+{"id":"S08","legacy_rank":2,"query":"엘리퀴스 심방세동 뇌졸중 예방 급여","target":"[333]apixaban경구제"}
+{"id":"S09","legacy_rank":1,"query":"미숙아 겨울철 RSV 예방 주사 보험","target":"[629]palivizumab주사제"}
+{"id":"S10","legacy_rank":1,"query":"듀피젠트프리필드주","target":"[142]dupilumab주사제"}
+{"id":"S11","legacy_rank":1,"query":"Ustekinumab","target":"[142]ustekinumab주사제"}
+{"id":"S12","legacy_rank":1,"query":"당뇨 없는 심부전 자디앙 보험","target":"[396]empagliflozin경구제"}
+{"id":"S13","legacy_rank":1,"query":"흡입기를 여러 개 써도 천식이 안 잡히는데 졸레어 주사 보험","target":"[149]omalizumab주사제"}
+{"id":"S14","legacy_rank":9,"query":"인공 무릎 수술 뒤 피떡 막는 자렐토 보험","target":"[333]rivaroxaban경구제"}
+{"id":"S15","legacy_rank":1,"query":"콩팥이 나빠서 빈혈인데 네스프 주사 맞으려면 피 수치가 얼마여야 하나요","target":"[249]darbepoetinalpha주사제"}
+{"id":"S16","legacy_rank":1,"query":"어른이 처음 ADHD 진단받고 스트라테라 먹으려면 소견서가 필요한가요","target":"[119]atomoxetinehcl경구제"}
+{"id":"S17","legacy_rank":1,"query":"심장이 약하고 맥박이 빠른데 프로코라란 보험 되나요","target":"[219]ivabradine경구제"}
+{"id":"S18","legacy_rank":6,"query":"당뇨 때문에 콩팥이 나빠지고 소변에 단백질이 나오는데 케렌디아 보험","target":"[219]finerenone경구제"}
+{"id":"S19","legacy_rank":1,"query":"골다공증 때문에 뼈가 두 군데 부러졌는데 테리본 주사 보험","target":"[243]teriparatideacetate주사제"}
+{"id":"S20","legacy_rank":12,"query":"화장실을 자주 가고 소변을 못 참겠는데 베타미가 보험","target":"[259]mirabegron경구제"}
+{"id":"S21","legacy_rank":1,"query":"코로나 걸린 예순 넘은 사람 팍스로비드 보험","target":"[629]nirmatrelvir+ritonavir경구제"}
+{"id":"S22","legacy_rank":1,"query":"나이 들어 생긴 습성 황반변성 때문에 루센티스 눈 주사 보험","target":"[439]ranibizumab주사제"}
+{"id":"S23","legacy_rank":null,"query":"경피적 대동맥판막삽입술","target":"자658 경피적 대동맥판삽입"}
+{"id":"S24","legacy_rank":null,"query":"경피적 대동맥판막 삽입술","target":"자658 경피적 대동맥판삽입"}

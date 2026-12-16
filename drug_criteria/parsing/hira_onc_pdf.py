@@ -2,6 +2,7 @@ import re
 from collections import Counter, defaultdict
 
 from drug_criteria.contracts.hira_records import date_provenance, sha256
+from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.parsing.hira_onc import (
     CHAPTER,
     FOOTNOTE_START,
@@ -311,16 +312,6 @@ ONC_SECTION_PARENTS = {
     "항구토제 투여기준": ("항구토제",),
     "특수 상황에서의 권고사항": ("항구토제",),
     "성인 암성 통증의 약물요법": ("암성 통증 치료제",),
-}
-
-
-ONC_SECTION_ALIASES = {
-    "항암요법의 투여기준": "항암요법에 사용되는 약제 투여기준",
-    "항암제들의 구토 유발 가능성 정도": "항암제들 구토 유발 가능성 정도",
-    "zoledronic acid 주사제": "zoledronic acid 주사제(품명: 조메타레디주 등)",
-    "denosumab 주사제": "denosumab 주사제(품명: 엑스지바주 등)",
-    "sodium thiosulfate 주사제": "sodium thiosulfate 주사제(품명: 아메톡스주 25%)",
-    "dexrazoxane 주사제": "dexrazoxane 주사제(품명: 카디옥산주)",
 }
 
 

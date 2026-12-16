@@ -1,24 +1,27 @@
 import argparse
+import json
 import re
 import sys
 import webbrowser
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, product_route
-from drug_criteria.contracts.coverage_dates import parse_date
+from drug_criteria.contracts.coverage_dates import member_state, parse_date
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.stage4b import dated_path
 from drug_criteria.contracts.site_series import attachment_label, book_page_label, notice_heading, notice_history_lines, series_evidence
 from drug_criteria.search.local import (
     SIMILAR_NOTE, TIER_LABELS, CriterionGroup, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
-    rank_criteria, role_rank, search_phrase,
+    rank_criteria, rank_published, role_rank, search_phrase,
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
 from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET_LINK, code_shard, resolve_targets
-from drug_criteria.search.products import product_groups, product_results
-from drug_criteria.search.stage4b import resolve_published
-from drug_criteria.search.query_shape import brand_query, criteria_phrase, product_query, products_first, query_shape, title_names_brand
+from drug_criteria.search.products import price_groups, product_groups, product_results
+from drug_criteria.search.mfds_indexes import published_permits
+from drug_criteria.search.stage4b import material_context, resolve_published, scope_status
+from drug_criteria.search.query_shape import (brand_query, compact_name, criteria_phrase, criterion_facets, parse_query,
+                                              product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand)
 from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header, stage4b_target_lines
 from drug_criteria.storage import search_records
 from drug_criteria.storage.search_records import LookupProblem, SearchFallback
@@ -72,6 +75,143 @@ def published_targets(site: Path | None, phrase: str) -> list[dict]:
     return [{**target, "path": str(root / target["path"])} for target in resolve_targets(index, shards, phrase)]
 
 
+def care_state(record, day):
+    if record.get("series") == "hira_onc":
+        proof = record.get("notice_checked_through")
+        effective = record["effective_date"]
+        deleted = record.get("notice_deleted")
+        if deleted and not effective:
+            member = {"kind": "deletion", "valid_from": deleted, "valid_to": None, "unverified_from": None,
+                      "proof": [{"checked_through": proof}] if proof else []}
+        elif proof and effective:
+            member = {"kind": "operative", "valid_from": effective, "valid_to": record.get("valid_to"),
+                      "earlier_unknown": record.get("notice_earlier_unknown"), "intervals": record.get("notice_intervals"),
+                      "proof": [{"checked_through": proof}], "unverified_from": None}
+        else:
+            member = None
+    else:
+        member = record.get("coverageMember")
+    return member_state(member, day) if member and day else "해당일 확인 불가"
+
+
+def group_summary(group):
+    if not group.match_type:
+        return ""
+    states = [record["care_state"] for record in group.records]
+    summary = group.match_type
+    heading = group.records[0]
+    matched = group.matched or heading
+    if matched is not heading:
+        member = matched.get("coverageMember", {})
+        start = member.get("valid_from") or matched["effective_date"]
+        end = member.get("valid_to") or matched.get("valid_to")
+        when = ([f"{date_label(start)} 시행"] if start else []) + ([f"{date_label(end)} 종료"] if end else [])
+        summary = " · ".join([f"다른 판의 {summary}", matched["care_state"], *when])
+    counts = " · ".join(f"{state} {states.count(state)}" for state in dict.fromkeys(states))
+    return f"{summary} · 묶인 자료 {len(states)}건" + (f" · {counts}" if len(set(states)) > 1 else "")
+
+
+def carried_action(path, context):
+    if not path:
+        return None
+    link = urlsplit(path)
+    params = dict(parse_qsl(link.query, keep_blank_values=True))
+    for name, value in context.items():
+        if name == "date" or name not in params:
+            params[name] = value
+    return urlunsplit(link._replace(query=urlencode(params)))
+
+
+def rendered_group(group, phrase, context):
+    def member(record):
+        coverage = record.get("coverageMember", {})
+        state = record.get("care_state", "해당일 확인 불가")
+        url = record.get("notice_url") if record.get("hira_url") else record.get("source_url")
+        url = url or record.get("source_url") or record.get("hira_url") or (
+            "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + quote(str(record["sequence"]), safe=""))
+        return {"id": record["sequence"], "target": record["key"], "state": state,
+                "effective": record["effective_date"], "title": record["title"], "url": url,
+                "path": record.get("page_path"), "link_only": bool(record.get("link_only")),
+                "notice": record.get("notice_number"), "proof": coverage.get("proof", []),
+                "claims": coverage.get("claims", []) if state == "시행 중" else [],
+                "facets": criterion_facets(record)}
+
+    heading = group.records[0]
+    representative = group.representative or heading
+    matched = group.matched or heading
+    named = any(term in (heading["title"] + " " + (heading.get("aliases") or "")).lower()
+                for term in phrase.lower().split())
+    badge = matched is heading and (group.tier in TIER_LABELS or group.tier == "related" or
+            group.match_type in {"본문에서 코드 언급", "기준명·코드 근거 연결"} or group.tier == "whole_phrase" and not named)
+    return {"tier": group.tier, "representative": member(representative), "heading_badge": badge,
+            "match": group.match_type, "matched": member(group.matched or group.records[0]),
+            "members": [member(record) for record in group.records], "summary": group_summary(group),
+            "path": carried_action(heading.get("page_path"), context)}
+
+
+def visible_routes(rows, groups, filters, in_force):
+    ranked = {record["sequence"].rsplit(":", 1)[-1] for group in groups for record in group.records}
+    rows = [row for row in rows if filters.get("area", row["area"]) == row["area"]
+            and not (filters.get("cancer") or filters.get("line"))
+            and (not in_force or row["state"] == "시행 중")
+            and (not filters.get("type") or row["namespace"] == "criterion" and filters["type"] in {
+                "급여기준 (전체)", "급여기준 · 보건복지부 보험급여 고시"})]
+    exact = [row for row in rows if row.get("assignment_key") and row["namespace"] != "criterion"]
+    first = next((row for row in rows if row.get("assignment_key")), None)
+    exact_leads = bool(first and first["namespace"] != "criterion")
+    sections = {"sec-stage4b-exact": exact}
+    for area, section in (("치료재료", "sec-stage4b-material"), ("행위", "sec-stage4b-procedure"),
+                          ("산정특례", "sec-stage4b-special")):
+        sections[section] = [row for row in rows if row["area"] == area
+                             and row["namespace"] != "fee_lookup" and row not in exact
+                             and not (row["namespace"] == "criterion" and row.get("member_id") in ranked
+                                      and not row.get("last"))]
+    order = (["sec-stage4b-exact"] if exact_leads else []) + (["sec-criteria"] if groups else [])
+    order.extend(section for section, records in sections.items() if records and section not in order)
+    return [row for records in sections.values() for row in records], order
+
+
+def result_route(row):
+    path = row.get("path")
+    if not path:
+        first_field = next((row.get("fields", {})[field][1] for field in (
+            "code_name", "copay_rate", "registration_period", "target", "listed_codes") if field in row.get("fields", {})), None)
+        path = first_field[6] if first_field else row.get("source") or row.get("official_url")
+    return {**row, "path": path}
+
+
+def result_layout(stage_sections, groups, price_lead, price_other, price_archive, price_brand, paired_price,
+                  permits, permit_summary, documents, targets, scope, alternates, empty_criteria):
+    prefix = ["sec-stage4b-exact"] if stage_sections[:1] == ["sec-stage4b-exact"] else []
+    direct = sum(group.tier != "semantic" for group in groups)
+    similar = bool(len(groups) - direct)
+    other_exact = ["sec-stage4b-exact"] if not prefix and "sec-stage4b-exact" in stage_sections else []
+    stage = [section for section in stage_sections if section not in {"sec-criteria", "sec-stage4b-exact"}]
+    drug_target = ["sec-targets"] if targets else []
+    prices = ["sec-hira-products"] if price_lead or price_archive else []
+    mfds = ["sec-mfds"] if permits else []
+    notices = ["sec-docs"] if documents else []
+    other_prices = ["sec-hira-other"] if price_other or price_brand and price_archive else []
+    product_sections = prices + (mfds + other_prices if paired_price else other_prices + mfds)
+    sections = (prefix + (["sec-criteria"] if groups or empty_criteria else []) + other_exact +
+                (["sec-stage4b-scope"] if scope else []) + drug_target + stage + product_sections + notices +
+                (["sec-stage4b-alternates"] if alternates else []))
+    section_jumps = {name: [name] for name in prefix + other_exact + drug_target + stage + prices + notices}
+    if direct:
+        section_jumps["sec-criteria"] = ["sec-criteria"]
+    if similar:
+        section_jumps.setdefault("sec-criteria", []).append("similar-criteria" if direct < 50 else "sec-criteria")
+    if not direct:
+        for name, price_groups in (("sec-hira-products", price_lead), ("sec-hira-other", price_other)):
+            if any(row.get("criterion_path") for _, rows in price_groups for row in rows[:3]):
+                section_jumps.setdefault(name, []).append("product-criterion")
+                break
+    if mfds:
+        section_jumps["sec-mfds"] = ["mfds-product" if permit_summary else "sec-mfds"]
+    jumps = dict.fromkeys(jump for section in sections for jump in section_jumps.get(section, ()))
+    return sections, ["#" + jump for jump in jumps]
+
+
 class SearchArgumentParser(argparse.ArgumentParser):
     def error(self, message: str) -> None:
         self.exit(2, "오류: 명령줄 인수가 올바르지 않습니다. 사용법은 `python search.py --help`로 확인하세요.\n")
@@ -93,7 +233,15 @@ def main() -> None:
     options.add_argument("--no-open", action="store_true", help="HTML 보고서를 브라우저에서 열지 않음")
     options.add_argument("--site", type=Path, help="검색할 로컬 게시 빌드 경로")
     options.add_argument("--date", metavar="YYYYMMDD", help="대상 자료의 진료일")
+    options.add_argument("--material-mode", choices=("dated", "all"), default="", help="치료재료 품명 검색 범위")
+    options.add_argument("--material-page", type=int, help="치료재료 품명 색인의 페이지 번호 (0부터)")
+    for facet, label in (("area", "대상 영역"), ("type", "자료 종류"), ("cancer", "암종"), ("line", "치료차수")):
+        options.add_argument("--" + facet, help=label)
+    options.add_argument("--in-force", action="store_true", help="진료일에 시행이 확인된 급여기준")
+    options.add_argument("--json", action="store_true", help="검색 결과를 JSON으로 출력")
     args = parser.parse_args()
+    if args.material_page is not None and args.material_page < 0:
+        parser.error("--material-page")
     if args.date:
         try:
             parse_date(args.date)
@@ -120,6 +268,7 @@ def main() -> None:
         parser.exit(2, f"오류: {exc}\n")
     lookup = published_lookup(args.site, index_hashes)
     phrase = search_phrase(terms)
+    parsed = parse_query(phrase, args.date or "")
     target_root = args.site or search_records.PUBLIC
     try:
         phrase, target_day, stage4b_targets = resolve_published(target_root, phrase, args.date or "")
@@ -127,55 +276,138 @@ def main() -> None:
     except (OSError, ValueError, KeyError, TypeError):
         target_day, stage4b_targets = "", []
         print("경고: 치료재료·행위 대상 자료를 확인할 수 없습니다.", file=sys.stderr)
+    try:
+        coverage, members = search_records.read_published_coverage(target_root)
+    except (OSError, ValueError, KeyError, TypeError):
+        if args.json:
+            parser.exit(2, "오류: 수록 범위 자료를 확인할 수 없습니다.\n")
+        coverage, members = {}, {}
+        print("경고: 수록 범위 자료를 확인할 수 없습니다.", file=sys.stderr)
+    target_day = target_day or parsed["day"] or coverage.get("as_of", "")
+    material = material_context(target_root, phrase, target_day, args.material_mode, args.material_page)
+    scope = scope_status(phrase, target_day, coverage.get("sources", []), stage4b_targets) if target_day else None
     key, _ = product_query(phrase)
     products_index, product_problem = search_records.read_published_products(
-        args.site, key=key, route=product_route(key, code_key(phrase)))
+        args.site, key=key, route=product_route(key, code_key(phrase)), exact_key=compact_name(phrase))
     if product_problem is not None or (products_index is not None and (
             not isinstance(products_index, dict) or products_index.get("version") != 1)):
         print("경고: 약가기준 품목 자료를 확인할 수 없습니다.", file=sys.stderr)
         products_index = None
     aliases = products_index["aliases"] if products_index else {}
-    effective = criteria_phrase(phrase, aliases, lookup)
+    effective = criteria_phrase(parsed["literal"], aliases, lookup)
     brand = brand_query(products_index, phrase)
     posted_codes = criterion_code_postings(everything)
     by_key: dict[str, list[dict]] = {}
-    for record in everything:
-        if not record.get("role"):
+    records = []
+    for raw in everything:
+        if not raw.get("role"):
+            record = search_records.coverage_record(raw, members) if coverage else raw
+            if coverage:
+                record = {**record, "care_state": care_state(record, target_day)}
             by_key.setdefault(record["key"], []).append(record)
+            if matches(record, effective) or brand and title_names_brand(record["title"], brand[0]):
+                records.append(record)
     documents = [record for record in everything if record.get("role") and matches(record, effective)]
-    criterion_groups = rank_criteria(
-        [record for record in everything if not record.get("role")
-         and (matches(record, effective) or brand and title_names_brand(record["title"], brand[0]))],
-        effective, lookup_candidates(lookup, effective, posted_codes.get(code_key(effective), ())),
-        lambda key: by_key.get(key, []), brand=brand)
-    products = product_results(products_index, phrase)
-    grouped_products = product_groups(products)
-    lead_products = products_first(query_shape(phrase, aliases,
-                                               {code.lower() for row in products
-                                                for code in (row["insurance_code"], row["ingredient_code"])},
-                                               posted_codes.keys() | (lookup["codes"].keys() if lookup else set())),
-                                   any(group.tier == "exact_code" for group in criterion_groups))
+    filters = {**{key: getattr(args, key) for key in ("area", "type", "cancer", "line") if getattr(args, key)},
+               **parsed["filters"]}
+    oncology = bool(filters.get("cancer") or filters.get("line"))
+
+    def permitted(facets):
+        return not args.in_force and all(facets.get(key) == value for key, value in filters.items())
+    assignments = {row["item_id"]: row["member_id"] for row in stage4b_targets
+                   if row["namespace"] == "criterion" and "assignment_key" in row}
+    navigational = {row["item_id"]: row["member_id"] for row in stage4b_targets if row["namespace"] == "criterion"}
+    code = code_key(effective)
+    candidates = lookup_candidates(lookup, effective, posted_codes.get(code, ()))
+    records_of = lambda key: by_key.get(key, [])
+
+    def qualifies(record):
+        if args.in_force and record.get("care_state") != "시행 중":
+            return False
+        facets = criterion_facets(record)
+        return all(facets.get(key) == value or key == "type" and value == "급여기준 (전체)"
+                   for key, value in filters.items())
+
+    if coverage and target_day:
+        criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,
+                                          assignments=assignments, qualifies=qualifies, code=code, navigational=navigational)
+    else:
+        criterion_groups = rank_criteria(records, effective, candidates, records_of, brand=brand)
+    all_products = product_results(products_index, phrase) if not oncology else []
+    products = all_products if permitted({"area": "약제", "type": "약가기준 품목"}) else []
+    documents = documents if not oncology and permitted({"type": "관련 고시문 및 첨부자료"}) else []
+    document_groups = group_documents(documents)
+    show_targets = filters.get('area', '약제') == '약제' and not oncology
+    drug_targets = published_targets(args.site, phrase) if show_targets else []
+    requested, dose = product_query(phrase)
+    if show_targets and not drug_targets and not code_key(phrase) and all_products:
+        for row in product_groups(all_products)[0][1][:24]:
+            drug_targets = published_targets(args.site, row['insurance_code'])
+            if drug_targets:
+                name = row["name"]
+                matched = product_name_matches(name, requested) and (not dose or product_dose_matches(name, dose))
+                reason = f"품목 일치: {name.split('_(', 1)[0]}" if matched else ""
+                drug_targets = [{**target, "reason": reason} for target in drug_targets]
+                break
+    if args.json:
+        displayed_query = (parsed["literal"] if parsed["filters"] and parsed["literal"] else
+                           parsed["query"] if parsed["inline"] else " ".join(args.terms).strip())
+        action_context = {"date": target_day, "q": displayed_query, **filters}
+        if args.material_mode:
+            action_context["mode"] = args.material_mode
+        if args.in_force:
+            action_context["in_force"] = "1"
+        permits, permit_strengths, permit_summary, permit_brands = published_permits(target_root / 'mfds/search-index.json', phrase, aliases) if (
+            not oncology and permitted({'area': '약제', 'type': '식약처 허가 품목'})
+            and not re.fullmatch(r'[가-힣]\d{1,4}(?:[가-힣0-9-]|\([가-힣0-9]+\))*', parsed['literal'])
+        ) else ([], [], False, set())
+        routes, sections = visible_routes(stage4b_targets, criterion_groups, filters, args.in_force)
+        can_browse = material is not None and not args.in_force and not any(filters.get(key) for key in ("type", "cancer", "line"))
+        scope = scope if can_browse else None
+        alternate_links = []
+        if can_browse:
+            if ((not scope or scope["source_id"] != "38049") and filters.get("area", "치료재료") == "치료재료"
+                    and not any(row["namespace"] == "3074384" or row["namespace"] == "28658" and row.get("scope") == "item"
+                                for row in routes)):
+                params = {"q": phrase}
+                if args.material_mode:
+                    params["mode"] = args.material_mode
+                alternate_links.append(dated_path("targets/material.html?" + urlencode(params), target_day))
+            alternate_links.extend(row["path"] for row in stage4b_targets if row["namespace"] == "fee_lookup"
+                                   and filters.get("area", row["area"]) == row["area"])
+        named_codes = products_index["names"].get(product_query_key(phrase, aliases), ()) if products_index else ()
+        price_lead, price_other, price_archive, price_brand = price_groups(products, named_codes, phrase)
+        sections, jumps = result_layout(sections, criterion_groups, price_lead, price_other, price_archive, price_brand,
+                                        price_brand in permit_brands, permits, permit_summary, documents, drug_targets,
+                                        scope, alternate_links, bool(permits) and not filters)
+        print(json.dumps({"build_id": coverage.get("build_id"), "query": parsed, "date": target_day,
+                          "groups": [rendered_group(group, phrase, action_context) for group in criterion_groups], "material": material,
+                          "routes": [result_route(row) for row in routes], "navigation_routes": stage4b_targets, "drug_targets": drug_targets,
+                          "products": products, "permits": sorted(permits), "permit_strengths": permit_strengths,
+                          "drug_target_actions": [[row["id"], carried_action(
+                              Path(row["path"]).relative_to(target_root).as_posix(), action_context)] for row in drug_targets],
+                          "hira_products": [[row["insurance_code"], bool(dose and product_dose_matches(row["name"], dose)),
+                                             row.get("criterion_path")] for _, group in price_lead + price_other + price_archive for row in group],
+                          "scope": scope, "filters": filters, "complete": True,
+                          "section_order": sections, "jumps": jumps, "alternate_links": alternate_links, "documents": [[str(row["sequence"]), row["role"], row["ordinal"], " ".join(row["title"].split()),
+                              group[0].get("source_page") if str(group[0]["sequence"]).startswith("mohw-") and group[0].get("source_page")
+                              else "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + quote(str(group[0]["sequence"]), safe="")]
+                            for group in document_groups for row in group]},
+                         ensure_ascii=False))
+        return
     direct = [group for group in criterion_groups if group.tier != "semantic"]
     similar = len(criterion_groups) - len(direct)
     criteria = [record for group in direct for record in group.records]
-    document_groups = group_documents(documents)
-
     print(f"검색 출처: {source}")
-    for target in published_targets(args.site, phrase):
-        print(f"약제 대상: {target['label']} ({target['level']}) · {target['reason']}")
-        print(f"  {TARGET_LINK} {target['path']}")
-    for target in stage4b_targets:
+    exact_routes = [row for row in stage4b_targets if "assignment_key" in row and row["namespace"] != "criterion"]
+    first_assignment = next((row for row in stage4b_targets if "assignment_key" in row), None)
+    leading_routes = exact_routes if first_assignment and first_assignment["namespace"] != "criterion" else []
+    for target in leading_routes:
         print_stage4b_target(target_root, target)
-    if target_day and not any(row["namespace"] == "3074384" or row["namespace"] == "28658"
-                              and row.get("scope") == "item" for row in stage4b_targets):
-        browse = "targets/material.html?" + urlencode({"q": phrase})
-        print(f"치료재료 품명에서 검색 → {target_root / dated_path(browse, target_day)}")
     count_label = "수록 이력" if any(record.get("book_pages") for record in criteria) else "개정 이력"
     similar_label = f" · 유사 기준 {similar}개" if similar else ""
     print(f"검색어: {terms} — 급여기준 {len(direct)}개 · {count_label} {len(criteria)}건{similar_label} · "
           f"관련 문서 {len(documents)}건" + (f" · 약가기준 품목 {len(products)}개" if products else ""))
-    if lead_products:
-        print_products(grouped_products[:1])
     for position, group in enumerate(criterion_groups):
         items = group.records
         newest = items[0]
@@ -183,10 +415,18 @@ def main() -> None:
         if group.tier == "semantic" and position == len(direct):
             print(f"\n{SIMILAR_NOTE}")
         print(f"\n== {newest['title'][:80]}{label}")
+        if group.match_type:
+            print(f"  {group_summary(group)}")
         if newest.get("series_label"):
             print(f"  {newest['series_label']}")
         for record in items:
             label = action_label(record["action"])
+            if "care_state" in record:
+                print(f"  진료일 상태 · {record['care_state']}")
+                if record["care_state"] == "시행 중":
+                    for claim in record.get("coverageMember", {}).get("claims", []):
+                        notice, attachment, _, table, row, url = claim["source"]
+                        print(f"    {claim['label']} · 제{notice}호 · 첨부 {attachment} · 표 {table} · 행 {row} · {url}")
             if record.get("series"):
                 facts = [revision_date(record), notice_heading(record), *series_evidence(record, date_label)]
                 if record.get("notice_url"):
@@ -202,7 +442,28 @@ def main() -> None:
                     print("    " + line)
             else:
                 print(f"  {revision_header(record['effective_date'], record['notice_number'])} · {label}")
-    print_products(grouped_products[1:] if lead_products else grouped_products)
+    for target in drug_targets:
+        reason = f" · {target['reason']}" if target["reason"] else ""
+        print(f"약제 대상: {target['label']} ({target['level']}){reason}")
+        print(f"  {TARGET_LINK} {target['path']}")
+    for target in stage4b_targets:
+        if target not in leading_routes:
+            print_stage4b_target(target_root, target)
+    if scope:
+        print(f"수록 범위 · {scope['state']} · {scope['url']}")
+    if material and not any(row["namespace"] == "3074384" or row["namespace"] == "28658"
+                            and row.get("scope") == "item" for row in stage4b_targets):
+        params = {"q": phrase}
+        if material["chosen"]:
+            params["mode"] = material["chosen"]
+        browse = "targets/material.html?" + urlencode(params)
+        source_mode = "날짜별" if material["mode"] == "dated" else "전체 품목명"
+        print(f"치료재료 품명에서 검색 ({source_mode}) → {target_root / dated_path(browse, target_day)}")
+    if material:
+        for row in material["rows"]:
+            print(f"  {row['code']} · {row['name']} · {row['state']}")
+    grouped_products = product_groups(products)
+    print_products(grouped_products)
     if documents:
         print(f"\n관련 고시문 및 첨부자료 {len(documents)}건")
         for items in document_groups:
@@ -222,7 +483,7 @@ def main() -> None:
             report_groups.append(CriterionGroup(group.tier, restored[position:position + len(group.records)]))
             position += len(group.records)
         out.write_text(build_html_report(terms, restored[:len(documents)], latest, criterion_groups=report_groups,
-                                         products=grouped_products, lead_products=lead_products,
+                                         products=grouped_products, lead_products=False,
                                          stage4b_targets=stage4b_targets,
                                          stage4b_site_url=target_root.resolve().as_uri()), encoding="utf-8")
     except OSError:

@@ -92,6 +92,11 @@ def series_evidence(record, date_label):
     return evidence
 
 
+ONC_BOOK = "onc/compilation-2025-210.pdf"
+ONC_BOOK_URL = "https://www.hira.or.kr/ebooksc/2026/01/BZ202601052750163.pdf"
+GUIDELINE_BOOK = "books/guideline-2026.pdf"
+GUIDELINE_URL = "https://www.hira.or.kr/ebooksc/2026/08/BZ202608113877543.pdf"
+HIRA_BOOK_URLS = {ONC_BOOK: ONC_BOOK_URL, GUIDELINE_BOOK: GUIDELINE_URL}
 BOOK_PAGE_OFFSETS = {"hira_onc": 33, "hira_guideline": 8}
 
 

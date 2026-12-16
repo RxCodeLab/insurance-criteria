@@ -34,6 +34,7 @@ h1{font-size:1.125rem;font-weight:600;line-height:1.4;margin:0 0 .5rem}
 #results :is(.block,.criterion,.ingredient-group,.product,.notice-table,h2,h3,h4,summary,[tabindex]),#section-recovery .search-failure{scroll-margin-top:var(--search-scroll-margin)}
 .block>h2,.related>summary>h2{font-size:1.375rem;font-weight:700;line-height:1.35;margin:0}.block>h2{margin-bottom:.65rem}
 .criterion,.mfds,.related{word-break:keep-all;overflow-wrap:anywhere}
+.criteria>.meta>a{word-break:keep-all}
 .hira-product{margin:.5rem 0;padding:.75rem 1rem;border:1px solid var(--line);border-radius:.375rem;word-break:keep-all;overflow-wrap:anywhere}
 .hira-product>h3{font-size:1.125rem;line-height:1.4;margin:0}
 .hira-product>p{margin:.375rem 0 0}
@@ -181,3 +182,7 @@ summary.ingredient-summary::after{display:none}
 .match-tier{display:inline-block;margin-inline-start:.5rem;padding:0 .5rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.875rem;font-weight:600;line-height:1.5;vertical-align:.15em;white-space:nowrap}
 .target-matches,#result-counts{word-break:keep-all;overflow-wrap:anywhere}
 .criterion-facts>:is(.criterion-source,.criterion-area,.revision)::after{content:" ·";color:var(--muted)}
+
+.nowrap{white-space:nowrap}.claim-heading{font-weight:600}
+@media (max-width:600px){#search-filters .filter-apply{background:var(--accent,#12529e);color:#fff;border-color:transparent;min-height:44px}#search-filters .filter-cancel{border-color:transparent;min-height:44px}}
+.scope-citation{display:block}
