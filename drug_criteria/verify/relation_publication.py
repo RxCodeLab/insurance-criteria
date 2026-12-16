@@ -6,7 +6,8 @@ from urllib.parse import quote
 
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.relations import load_records
-from drug_criteria.contracts.site_series import HIRA_BOOK_URLS
+from drug_criteria.parsing.hira_guideline_pdf import GUIDELINE_BOOK, GUIDELINE_URL
+from drug_criteria.parsing.hira_onc_history import COMPILATION, COMPILATION_URL
 from drug_criteria.sources.hira.boards import ONC, ONC_MENU, url as board_url
 
 
@@ -20,11 +21,9 @@ CANDIDATE = "candidate"
 SCHEMA_VERSION = 2
 BODY_MODE = "본문 게시 가능"
 HIDDEN_MODE = "게시 안 함"
-ENDPOINT_FIELDS = frozenset({"type", "id", "label", "series", "notice_no", "revision_id", "valid_from", "indication",
-                             "item_id", "resolution", "assignment", "level", "publisher", "scheme", "value", "parts"})
-ASSIGNMENT_FIELDS = {"start", "end", "start_unknown", "end_unknown", "reason"}
-ROUTES = {"경구제", "주사제", "외용제", "흡입제", "점안제", "점이제", "비강분무제", "구강정", "좌제", "패취제"}
+ATTRIBUTES = ("route", "effect", "regimen_components", "schedule", "edition", "predecessor_valid_to")
 LAW_URL = "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq="
+BOOK_URLS = {COMPILATION: COMPILATION_URL, GUIDELINE_BOOK: GUIDELINE_URL}
 ONC_POST = re.compile(r"onc/attachments/(\d+)-\d+\.bin")
 
 
@@ -78,56 +77,23 @@ def evidence_view(item: dict) -> dict | None:
         view["url"] = board_url(ONC, pgmid=ONC_MENU, brdScnBltNo=4, brdBltNo=post[1])
     if locator.get("page"):
         view["page"] = locator["page"]
-        if book := HIRA_BOOK_URLS.get(locator.get("artifact")):
+        if book := BOOK_URLS.get(locator.get("artifact")):
             view["url"] = f"{book}#page={locator['page']}"
     return view
 
 
-def endpoint_view(node, open_text):
-    view = {key: value for key, value in node.items() if key in ENDPOINT_FIELDS}
-    if not open_text:
-        view.pop("indication", None)
-        if view["type"] not in {"ingredient", "ingredient_group", "ingredient_combination", "procedure_code"}:
-            view.pop("label", None)
-    if "assignment" in view:
-        view["assignment"] = {key: value for key, value in view["assignment"].items() if key in ASSIGNMENT_FIELDS}
-    return view
-
-
-def project(record: dict, *, source_receipts=False) -> dict:
+def project(record: dict) -> dict:
     evidence = [view for view in map(evidence_view, record["evidence"]) if view is not None]
-    open_text = bool(evidence) and all(item["mode"] == BODY_MODE for item in evidence)
-    attrs = record["attributes"]
-    route = attrs.get("route")
-    licensed_route = open_text and isinstance(route, str) and route in ROUTES and any(
-        route in item.get("quote", "") for item in evidence)
-    attributes = {"route": route} if licensed_route else {}
-    projection = {"id": record["id"], "kind": record["kind"], "method": record["method"],
-                  "subject": endpoint_view(record["subject"], open_text), "target": endpoint_view(record["target"], open_text),
-                  "interval": record["interval"], "attributes": attributes, "status": record["review"]["status"],
-                  "evidence": evidence}
-    if source_receipts:
-        subject = record["subject"]
-        if (record["review"]["status"] == "confirmed" and subject["type"] == "regimen"
-                and subject.get("label") and any(
-                    item["role"] == "subject" and item.get("field") == "title"
-                    and item.get("quote") == subject["label"]
-                    and item.get("revision_id") == subject.get("revision_id")
-                    and view.get("url") for item in record["evidence"]
-                    if (view := evidence_view(item)) is not None)):
-            projection["subject"]["label"] = subject["label"]
-        projection["source_cells"] = [
-            (view, (item.get("attachment") or {}).get("sha256"), item.get("locator", {}))
-            for item in record["evidence"] if (view := evidence_view(item)) is not None
-        ]
-    return projection
+    return {"id": record["id"], "kind": record["kind"], "method": record["method"], "subject": record["subject"],
+            "target": record["target"], "interval": record["interval"],
+            "attributes": {key: record["attributes"][key] for key in ATTRIBUTES if key in record["attributes"]},
+            "status": record["review"]["status"], "evidence": evidence}
 
 
-def publishable(relations: list[dict], report: list[dict], candidate_report: list[dict] = (), *,
-                source_receipts=False) -> list[dict]:
+def publishable(relations: list[dict], report: list[dict], candidate_report: list[dict] = ()) -> list[dict]:
     verified = {row["id"] for row in report if row["ok"]}
     located = {row["id"] for row in candidate_report if row["evidence"] and all(check["ok"] for check in row["evidence"])}
-    return [project(record, source_receipts=source_receipts) for record in relations
+    return [project(record) for record in relations
             if (record["review"]["status"] == "confirmed" and record["id"] in verified)
             or (record["kind"] == CANDIDATE and record["review"]["status"] == CANDIDATE and record["id"] in located)]
 
@@ -166,4 +132,4 @@ def load_publication(folder: Path, digests: dict, pinned: frozenset[str]) -> tup
     if any(record["review"]["status"] == "confirmed" and record["id"] not in reported for record in relations):
         raise RelationPublicationError("검증 기록이 없는 확정 관계가 있습니다.")
     gate(report, pinned)
-    return publishable(relations, report, candidate_report, source_receipts=True), title_targets
+    return publishable(relations, report, candidate_report), title_targets

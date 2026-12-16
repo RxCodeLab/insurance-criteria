@@ -149,7 +149,7 @@ def test_material_audit_is_a_merge_check_independent_of_publication(tmp_path):
     assert "tests/test_workflow.py::test_material_audit_is_a_merge_check_independent_of_publication" in runner
     publication_tests = _step("build", "Run tests")["run"]
     for ignored in ("--ignore-glob='tests/test_material*.py'", "--ignore=tests/test_ledger.py",
-                    "--ignore=tests/test_shadow_benefit.py",
+                    "--ignore=tests/test_eval_search.py", "--ignore=tests/test_shadow_benefit.py",
                     "--deselect=tests/test_workflow.py::test_material_audit_is_a_merge_check_independent_of_publication"):
         assert ignored in publication_tests
 
@@ -162,14 +162,12 @@ def test_material_audit_is_a_merge_check_independent_of_publication(tmp_path):
         return bool(matches and matches[-1])
 
     for path in (".github/workflows/material-audit.yml", "requirements-audit.txt", "pytest.ini",
-                 "scripts/audit_material_current.py",
+                 "scripts/audit_material_current.py", "eval/queries_v1.jsonl",
                  "drug_criteria/parsing/material_full.py", "drug_criteria/verify/material_current.py",
-                 "tests/test_material_workbooks.py",
+                 "drug_criteria/search/evaluation.py", "tests/test_material_workbooks.py",
                  "drug_criteria/contracts/ledger_contract.md", "tests/fixtures/ledger/tariff.json"):
         assert not triggers_publication(path), path
     assert triggers_publication("drug_criteria/parsing/benefit.py")
-    assert triggers_publication("drug_criteria/search/evaluation.py")
-    assert triggers_publication("eval/public_search_v2.jsonl")
 
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=tmp_path, text=True).strip()
@@ -1297,41 +1295,3 @@ def test_stage4b_candidate_reuse_replacement_and_withdrawal(tmp_path, benefit_ca
     published = {path for path in paths(candidate / "canonical-paths") if path.is_relative_to(root)}
     assert len(published) == 3 and root / new["projection"]["name"] in published
     assert paths(candidate / "canonical-withdrawals") == prior - {root / CURRENT}
-
-
-@pytest.mark.parametrize("folder,name,credential_url", [
-    ("eval", "probe.jsonl", False), (".github/scripts", "probe.cjs", True), ("tests/fixtures", "probe.txt", False),
-])
-def test_secret_audit_checks_eval_runner_and_fixture_credentials(tmp_path, monkeypatch, benefit_candidate,
-                                                                folder, name, credential_url):
-    monkeypatch.chdir(tmp_path)
-    subprocess.run(["git", "init", "-q"], check=True)
-    monkeypatch.setenv("DATA_GO_KR_KEY", "test-audit-credential")
-    file = Path(folder) / name
-    file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text("https://example.invalid/doc?service" + "Key=unlisted"
-                    if credential_url else "test-audit-credential")
-    script = _step("build", AUDIT)["run"].split("python - <<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
-    with pytest.raises(SystemExit) as failure:
-        exec(compile(script, str(WORKFLOW), "exec"), {})
-    assert failure.value.code == 1
-
-
-def test_secret_audit_distinguishes_pinned_schema_regex_from_a_credential_url(tmp_path, monkeypatch, benefit_candidate):
-    monkeypatch.setenv("PREPARE_CANDIDATE", "false")
-    source = (WORKFLOW.parents[2] / "eval/queries_v1.schema.json").read_text()
-    monkeypatch.chdir(tmp_path)
-    subprocess.run(["git", "init", "-q"], check=True)
-    schema = Path("eval/queries_v1.schema.json")
-    schema.parent.mkdir()
-    schema.write_text(source)
-    script = _step("build", AUDIT)["run"].split("python - <<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
-    with pytest.raises(SystemExit) as clean:
-        exec(compile(script, str(WORKFLOW), "exec"), {})
-    assert clean.value.code == 0
-    payload = json.loads(source)
-    payload["description"] = "https://example.invalid/doc?service" + "Key=unlisted"
-    schema.write_text(json.dumps(payload))
-    with pytest.raises(SystemExit) as failure:
-        exec(compile(script, str(WORKFLOW), "exec"), {})
-    assert failure.value.code == 1

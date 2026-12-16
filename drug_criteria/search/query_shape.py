@@ -3,32 +3,17 @@ import unicodedata
 
 from drug_criteria.contracts.criteria_constants import PUMMYEONG
 from drug_criteria.contracts.criterion_codes import code_key
-from drug_criteria.contracts.coverage_dates import parse_date
-from drug_criteria.contracts.stage4b import exact_key, known_code
 
 
 _PRODUCT_FORM_END = re.compile(r"(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|주|정)$")
-_PERMIT_FORM_END = re.compile(r"(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|현탁액|내복액|점비액|경질캡슐|흡입제|주사|크림|연고|겔|패취|패치|좌약|산|액|주|정)$")
 _SEARCH_WHITESPACE = re.compile(r"[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
 _DOSE_NUMBER = r"[0-9]+(?:\.[0-9]+)?"
-_DOSE_WORD = r"마이크로그램|밀리그램|밀리그람|그램|그람|mcg|μg|ug|mg|g|단위|iu|%"
-_VOLUME_WORD = r"밀리리터|리터|ml|l"
-_AMOUNT = re.compile(rf"({_DOSE_NUMBER})\s*({_DOSE_WORD})?")
-_VOLUME = re.compile(rf"({_DOSE_NUMBER})?\s*({_VOLUME_WORD})")
-_ATOM = rf"{_DOSE_NUMBER}(?:\s*(?:{_DOSE_WORD}))?"
-_DOSE = re.compile(rf"(?<![\d./]){_ATOM}(?:\s*/\s*{_ATOM})*(?:\s*/\s*(?:{_DOSE_NUMBER}\s*)?(?:{_VOLUME_WORD}))?(?![a-z가-힣\d.]|\s*/)")
-_HIRA_PUBLICATION_DOSE = re.compile(rf"(?<![\d./])(?P<value>{_DOSE_NUMBER}(?:\s*/\s*{_DOSE_NUMBER})*)\s*"
-                                    rf"(?P<unit>{_DOSE_WORD})(?![a-z가-힣])")
-_HIRA_PUBLICATION_VECTOR = re.compile(rf"(?<![\d./])({_DOSE_NUMBER}(?:\s*/\s*{_DOSE_NUMBER})+)$")
-_DOSE_SIGNATURE = re.compile(rf"{_DOSE_NUMBER}\s*(?:{_DOSE_WORD})(?![a-z가-힣])")
+_DOSE_VECTOR = re.compile(rf"(?<![\d./])({_DOSE_NUMBER}(?:\s*/\s*{_DOSE_NUMBER})+)$")
+_DOSE = re.compile(rf"(?<![\d./])(?P<value>{_DOSE_NUMBER}(?:\s*/\s*{_DOSE_NUMBER})*)\s*"
+                   r"(?P<unit>마이크로그램|밀리그램|밀리그람|그램|그람|mcg|μg|µg|ug|mg|g|단위|iu|%)(?![a-z가-힣])")
 _DOSE_UNIT = {"마이크로그램": ("mg", .001), "mcg": ("mg", .001), "μg": ("mg", .001), "ug": ("mg", .001),
               "밀리그램": ("mg", 1), "밀리그람": ("mg", 1), "그램": ("mg", 1000), "그람": ("mg", 1000),
               "g": ("mg", 1000), "단위": ("iu", 1)}
-_QUERY_DATE = re.compile(r"(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9]{7})|"
-                         r"([12][0-9]{3})년 +([0-9]{1,2})월 +([0-9]{1,2})일)(?!\S)")
-_CANCER = re.compile(r"(?<!\S)(비소세포폐암|소세포폐암|유방암|위암|대장암|간암|전립선암|난소암)(?!\S)")
-_LINE = re.compile(r"(?<!\S)([1-9]차(?: 이상)?)(?!\S)")
-_WART = re.compile(r"(?<!\S)사마귀\s*제거(?:술)?(?!\S)")
 
 def collapse_search_whitespace(text: str) -> str:
     return _SEARCH_WHITESPACE.sub(" ", text).strip(" ")
@@ -36,68 +21,6 @@ def collapse_search_whitespace(text: str) -> str:
 
 def normalize_search_text(text: str) -> str:
     return collapse_search_whitespace(text.lower())
-
-
-def normalize_query_text(text: str) -> str:
-    return collapse_search_whitespace(exact_key(text))
-
-
-def parse_query(text: str, day: str = "") -> dict:
-    normalized = normalize_query_text(text)
-    matches = list(_QUERY_DATE.finditer(normalized)) if len(normalized) <= 512 else []
-    inline = len(matches) == 1 and matches[0][0] != normalized
-    if inline:
-        match = matches[0]
-        candidate = match[5] or (match[1] + match[3] + match[4] if match[1]
-                                 else match[6] + match[7].zfill(2) + match[8].zfill(2))
-        try:
-            parse_date(candidate)
-        except ValueError:
-            inline = False
-        else:
-            day = candidate
-            normalized = collapse_search_whitespace(normalized[:match.start()] + " " + normalized[match.end():])
-    filters = {}
-    literal = normalized
-    if len(normalized) <= 512 and (cancer := _CANCER.search(normalized)) and (line := _LINE.search(normalized)):
-        filters = {"cancer": cancer[1], "line": line[1]}
-        literal = collapse_search_whitespace(_LINE.sub(" ", _CANCER.sub(" ", normalized, count=1), count=1))
-    route_text = normalized
-    if re.search(r"[0-9]", normalized):
-        route_text = _QUERY_DATE.sub(" ", _DOSE.sub(lambda match: " " if _DOSE_SIGNATURE.search(match[0]) else match[0], normalized))
-    tokens = route_text.split()
-    whole = (code_key(normalized) or (normalized if known_code(normalized) else "")) if route_text == normalized else ""
-    codes = ([whole] if whole else list(dict.fromkeys(
-        key for token in tokens if (key := code_key(token) or (token if known_code(token) else "")))))
-    if len(normalized) > 512 or len(codes) > 8:
-        codes = []
-    routes = ["사마귀제거술"] if len(normalized) <= 512 and _WART.search(normalized) else []
-    return {"query": normalized, "literal": literal, "codes": codes, "routes": routes, "day": day, "inline": inline,
-            "filters": filters}
-
-
-def criterion_facets(record):
-    series = record.get("series")
-    book = {"hira_onc": "심평원 항암요법", "hira_guideline": "심평원 심사지침"}.get(series)
-    label = record.get("series_label")
-    source = book or (f"보건복지부 {label} 고시" if label else
-                      "심평원 약제 기준" if record.get("hira_url") else "보건복지부 약제 고시")
-    path = (record.get("class_header") or "").split(" › ")
-    facets = {"type": f"급여기준 · {source}", "area": "약제"}
-    if series == "mohw_benefit":
-        facets["area"] = record.get("coverageMember", {}).get("domain", "")
-    if series == "hira_guideline":
-        root = path[0]
-        facets["area"] = (root if root in {"치료재료", "요양병원", "질병군"}
-                          else "행위" if re.match(r"^제\d+장", root) else "미분류")
-    if series == "hira_onc":
-        if len(path) > 2 and path[1] == "주요 암종별 항암요법":
-            facets["cancer"] = re.sub(r"^\d+\.\s*", "", path[2]).split("(")[0].strip()
-        for segment in path:
-            if match := re.search(r"(?:^|\.\s*)투여단계\s*:\s*(\d+차(?: 이상| 또는 \d+차 이상)?)(?=\s*\(|\s*$)", segment):
-                facets["line"] = match[1]
-                break
-    return facets
 
 
 def compact_name(text: str) -> str:
@@ -109,7 +32,7 @@ def korean_phrase(text: str) -> bool:
 
 
 def phrase_in(field: str, phrase: str) -> bool:
-    return (phrase in normalize_query_text(field)
+    return (phrase in normalize_search_text(field)
             or (korean_phrase(phrase) and compact_name(phrase) in compact_name(field)))
 
 
@@ -117,131 +40,39 @@ def product_base(text: str) -> str:
     return _PRODUCT_FORM_END.sub("", text)
 
 
-def product_form(text):
-    found = _PERMIT_FORM_END.search(compact_name(text))
-    form = found[0] if found else ""
-    return "주" if form in {"주사", "주사액", "주사제"} else form
-
-
-def permit_base(text):
-    return _PERMIT_FORM_END.sub("", text)
-
-
-def permit_search_term(phrase, aliases):
-    name, wanted = product_query(phrase)
-    if wanted:
-        return permit_base(name)
-    return product_query_key(phrase, aliases) if query_shape(phrase, aliases) == "product" else phrase
-
-
-def dose_key(expression, unitless=False):
-    parts = re.split(r"\s*/\s*", expression)
-    volume = _VOLUME.fullmatch(parts[-1]) if len(parts) > 1 else None
-    if volume:
-        parts.pop()
-    quantities = [_AMOUNT.fullmatch(part) for part in parts]
-    if not all(quantities):
-        return ""
-    unit = quantities[-1][2]
-    if not unit and (volume or any(amount[2] for amount in quantities)):
-        return ""
-    values = []
-    for amount in quantities:
-        kind = amount[2] or unit or ""
-        kind, factor = _DOSE_UNIT.get(kind, (kind, 1))
-        values.append((kind, format(round(float(amount[1]) * factor, 9), ".12g")))
-    if unitless:
-        return (":" + "/".join(format(float(amount[1]), ".12g") for amount in quantities)
-                if not volume and len({kind for kind, _ in values}) == 1 else "")
-    if len({kind for kind, _ in values}) == 1:
-        key = values[0][0] + ":" + "/".join(value for _, value in values)
-    else:
-        key = "/".join(kind + ":" + value for kind, value in values)
-    if volume:
-        ml = float(volume[1] or 1) * (1000 if volume[2] in {"리터", "l"} else 1)
-        key += "/ml:" + format(ml, ".12g")
-    return key
+def product_dose(match):
+    unit, factor = _DOSE_UNIT.get(match["unit"], (match["unit"], 1))
+    return unit, tuple(round(float(value) * factor, 9) for value in match["value"].split("/"))
 
 
 def product_query(text: str):
     text = unicodedata.normalize("NFKC", text).lower().strip()
-    if text and (text[-1].isdigit() or _DOSE_SIGNATURE.search(text)):
-        for match in _DOSE.finditer(text):
-            prefix = text[:match.start()].rstrip()
-            if match.end() == len(text) and not prefix.endswith("/") and re.search(r"[a-z가-힣]", prefix):
-                value = dose_key(match[0])
-                if value and (not value.startswith(":") or "/" in value):
-                    return compact_name(prefix), value
-    return compact_name(text), ""
-
-
-def permit_label(name, unitless=False):
-    title, _, package = unicodedata.normalize("NFKC", name).lower().partition("_(")
-    label = title.split("(", 1)[0].strip()
-    title_dose = bool(_DOSE_SIGNATURE.search(label))
-    text = label if title_dose else re.sub(r"/\s*1\s*(?:정|캡슐|포|병|앰플|바이알)\s*\)?$", "", package)
-    for match in _DOSE.finditer(text):
-        prefix = text[:match.start()].rstrip()
-        if not _DOSE_SIGNATURE.search(match[0]) or prefix.endswith("/"):
-            continue
-        stem = compact_name(prefix if title_dose else label)
-        tail = text[match.end():].lstrip()
-        if prefix.endswith(",") or tail.startswith((";", "·")):
-            return stem, ""
-        if "," not in tail:
-            return stem, dose_key(match[0], unitless)
-        amounts = [part.strip() for part in text[match.start():].split(",")]
-        if all(_DOSE.fullmatch(part) and _DOSE_SIGNATURE.search(part) for part in amounts):
-            doses = [dose_key(part, unitless) for part in amounts]
-            if all(doses):
-                return stem, ",".join(dict.fromkeys(doses))
-        return stem, ""
-    return compact_name(label), ""
-
-
-def permit_dose(name, unitless=False):
-    return permit_label(name, unitless)[1]
-
-
-def product_dose_matches(name, wanted):
-    return bool(wanted and wanted in permit_dose(name, wanted.startswith(":")).split(","))
-
-
-def incomplete_combination_dose(dose, wanted):
-    prefix = wanted + "/"
-    return bool(wanted and any(amount.startswith(prefix) and not amount[len(prefix):].startswith("ml:")
-                               for amount in dose.split(",")))
-
-
-def product_name_matches(name, requested):
-    product, _ = permit_label(name)
-    form = product_form(requested)
-    return permit_base(product) == permit_base(requested) and (not form or product_form(product) == form)
-
-
-def hira_publication_product_query(text):
-    text = unicodedata.normalize("NFKC", text).lower().strip()
-    match = next((match for match in _HIRA_PUBLICATION_DOSE.finditer(text) if match.end() == len(text)), None)
+    match = next((match for match in _DOSE.finditer(text) if match.end() == len(text)), None)
     if match and re.search(r"[a-z가-힣]", text[:match.start()]):
-        unit, factor = _DOSE_UNIT.get(match["unit"], (match["unit"], 1))
-        return compact_name(text[:match.start()]), (unit, tuple(round(float(value) * factor, 9)
-                                                              for value in match["value"].split("/")))
-    if (vector := _HIRA_PUBLICATION_VECTOR.search(text)) and re.search(r"[a-z가-힣]", text[:vector.start()]):
+        return compact_name(text[:match.start()]), product_dose(match)
+    if (vector := _DOSE_VECTOR.search(text)) and re.search(r"[a-z가-힣]", text[:vector.start()]):
         return compact_name(text[:vector.start()]), ("", tuple(float(value) for value in vector[1].split("/")))
     return compact_name(text), None
 
 
-def product_alias_key(key, names):
-    base = product_base(key)
-    return base if key in names and base in names and names[base] == names[key] else key
-
-
-def hira_publication_product_key(text, names):
-    return product_alias_key(hira_publication_product_query(text)[0], names)
+def product_dose_matches(name, wanted):
+    if wanted is None:
+        return False
+    label, _, package = unicodedata.normalize("NFKC", name).lower().partition("_(")
+    match = _DOSE.search(label.split("(", 1)[0]) or _DOSE.search(package)
+    if not match:
+        return False
+    if not wanted[0]:
+        return tuple(float(value) for value in match["value"].split("/")) == wanted[1]
+    return product_dose(match) == wanted
 
 
 def product_query_key(text: str, names: dict) -> str:
-    return product_alias_key(product_query(text)[0], names)
+    key, _ = product_query(text)
+    base = product_base(key)
+    if key in names and base in names and names[base] == names[key]:
+        return base
+    return key
 
 
 def query_shape(phrase: str, names=(), product_codes=(), citations=()) -> str:
@@ -291,5 +122,5 @@ def products_first(shape: str, exact_criterion: bool) -> bool:
 
 
 def search_phrase(terms: list[str]) -> str:
-    phrase = normalize_query_text(" ".join(terms))
+    phrase = normalize_search_text(" ".join(terms))
     return phrase if any(unicodedata.category(char)[0] in "LN" for char in phrase) else ""

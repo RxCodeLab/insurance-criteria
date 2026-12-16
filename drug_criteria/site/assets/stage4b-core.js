@@ -56,12 +56,9 @@ const Stage4b=(()=>{
     for(const member of ordered)if(dates.state(member,day)==='시행 중')return [member,'시행 중',null];
     let fallback;
     for(const member of ordered){
-      if(!member.valid_from&&member.kind==='observation'&&member.valid_to&&day<member.valid_to)
-        return [member,unknown,null];
       if(!member.valid_from||member.valid_from>day)continue;
+      fallback??=member;
       const state=dates.state(member,day);
-      if(fallback)break;
-      fallback=member;
       const last=operativeCutoff(member,day,true);
       if(state!==unknown||last)return [member,state,last?[last,'시행 중',member.proof]:null];
     }
@@ -85,9 +82,9 @@ const Stage4b=(()=>{
           checked_through:state==='시행 중'?operativeCutoff(member,day):last?.[0],
           current_notice:!member.valid_to&&!member.unverified_from&&
             (state==='시행 중'||dates.proven(member,day)?.state==='시행 중'),
-          path:`${member.page_path}#revision-${member.revision_id}`,member_id:member.revision_id,issued_code:member.issued_code});
-        if(member.successor)result.successor=dated(member.successor.page_path,day);
-        if(member.predecessor)result.predecessor=dated(member.predecessor.page_path,day);
+          path:`${member.page_path}#revision-${member.revision_id}`});
+        if(member.successor)result.successor=dated(member.successor.page_path,member.successor.effective);
+        if(member.predecessor)result.predecessor=dated(member.predecessor.page_path,before(member.predecessor.effective));
       }
       if(row.namespace==='28658')result.announcements=(row.events||[]).filter(event=>event[1]===null);
       if(/^(targets|criteria)\//.test(result.path||''))result.path=dated(result.path,day);
@@ -187,16 +184,6 @@ const Stage4b=(()=>{
   }
   const identity=row=>JSON.stringify([row.namespace,row.operation,row.scope,row.item_id||row.code||row.label,
     row.namespace==='criterion'?null:row.path]);
-  function exactAssignment(row,normalized){
-    const namespace=row.namespace,levels={'36723':'billing_code','28658':row.scope,'43592':'classification','36368':'registration'};
-    if(namespace==='criterion'){
-      if(row.state==='시행 중'&&row.issued_code===normalized)return ['mohw',namespace,'classification','',normalized];
-    }else if(Object.hasOwn(levels,namespace)&&row.proof){
-      if(namespace==='36723'&&key(row.label)===normalized)return ['mohw',namespace,'classification',row.operation,normalized];
-      if(key(row.code||row.label)===normalized)return ['mohw',namespace,levels[namespace],row.operation||'',normalized];
-    }
-    return null;
-  }
   const selectiveAt=(groups,day)=>groups.filter(([,start,end])=>start<=day&&day<end);
   const selectiveScope=scope=>scope.includes('|')?scope.slice(scope.indexOf('|')+1):scope;
   function selectiveRates(groups){
@@ -216,24 +203,20 @@ const Stage4b=(()=>{
     }else if(row.last)row.field_locators=selectiveAt(groups,row.last[0])
       .flatMap(([,,,fields])=>Object.values(fields).map(field=>field[1]));
   }
-  async function resolve(site,manifest,value,day,{active=()=>true,partial=()=>{},codes=null,routes=[]}={}){
+  async function resolve(site,manifest,value,day,{active=()=>true,partial=()=>{}}={}){
     if(!dates.valid(day))return [];
-    const direct=await exactRows(site,manifest,value),tokens=nameKey(value).split(' ');
-    const parts=codes||(tokens.length<=8&&tokens.every(knownCode)?tokens:[]);
+    const direct=await exactRows(site,manifest,value),parts=nameKey(value).split(' ');
     if(!active())return [];
-    const compound=!direct.length&&parts.length>1;
+    const compound=!direct.length&&parts.length>1&&parts.length<=8&&parts.every(knownCode);
     const result=new Map();
     const witnesses=[];
+    function add(rows){for(const row of rows)result.set(identity(row),row)}
     function token(normalized,raw){
       const matches=resolveRows(raw,day);
-      if(normalized===key(value)&&normalized!=='38049'&&fee.test(normalized)&&!matches.some(row=>['15021028','28658','3074384'].includes(row.namespace)))
+      if(fee.test(normalized)&&!matches.some(row=>row.namespace==='15021028'))
         matches.push({namespace:'fee_lookup',label:normalized.toUpperCase(),path:manifest.fee_lookup,state:'수가기준 공식 조회',area:'행위'});
       witnesses.push(...matches.filter(row=>row.namespace==='36723'&&row.code?.toLowerCase()===normalized));
-      for(const row of matches){
-        const assignment=exactAssignment(row,normalized),id=identity(row);
-        if(assignment)row.assignment_key=assignment;
-        if(assignment||!result.get(id)?.assignment_key)result.set(id,row);
-      }
+      add(matches);
     }
     const contexts=compound?(manifest.compound_references||[]).filter(([terms])=>terms.every(key=>parts.includes(key))):[];
     if(compound){
@@ -248,18 +231,11 @@ const Stage4b=(()=>{
           await new Promise(resolve=>setTimeout(resolve,0));
         }
       }
-    }else if(!direct.length&&parts.length===1&&parts[0]!==key(value)){
-      token(parts[0],await exactRows(site,manifest,parts[0]));
     }else token(key(value),direct);
-    for(const alias of routes){
-      if(!active())return [];
-      if(alias!==key(value))for(const match of resolveRows(await exactRows(site,manifest,alias),day))
-        if(!result.has(identity(match)))result.set(identity(match),match);
-    }
     for(const row of witnesses){
       if(!active())return [];
       const linked=(await exactRows(site,manifest,row.label)).filter(result=>result.namespace==='criterion');
-      for(const match of resolveRows(linked,day))if(!result.has(identity(match)))result.set(identity(match),match);
+      add(resolveRows(linked,day));
     }
     for(const [,codes] of contexts){
       if(!active())return [];
@@ -273,35 +249,10 @@ const Stage4b=(()=>{
       await selectiveFields(site,row,day);
     }
     const ended=row=>Number(row.namespace==='criterion'&&row.state==='종료');
-    return [...result.values()].sort((a,b)=>Number(!a.assignment_key)-Number(!b.assignment_key)||ended(a)-ended(b));
+    return [...result.values()].sort((a,b)=>ended(a)-ended(b));
   }
   const available=(windows,day)=>windows.some(([start,end])=>start<=day&&day<end);
   const mode=(windows,day,chosen)=>['dated','all'].includes(chosen)?chosen:available(windows,day)?'dated':'all';
-  function scopeStatus(query,day,sources,routes){
-    const byId=new Map(sources.map(row=>[row.id,row]));
-    if(query.includes('환산지수')||query.split(' ').includes('38049')){
-      const source=byId.get('38049');
-      if(source?.status==='not_collected'){
-        const year=query.match(/(?<![0-9])20[0-9]{2}(?![0-9])/)?.[0]||day.slice(0,4);
-        const url=year==='2026'?'https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000268180':
-          'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulId=38049&efYd=0';
-        return {dependency:'38049',state:'미수록',source_id:'38049',url};
-      }
-    }
-    const source=byId.get('28658');
-    if(!query.includes('치료재료')||!source)return null;
-    let dependency,state;
-    if(query.includes('전체판')&&query.includes('수록')){
-      dependency=`material_${day.slice(0,6)}_full_edition`;
-      state=available(source.historical_windows||[],day)?'수록':'미수록';
-    }else if(['상태','목록','적용'].some(word=>query.includes(word))){
-      const member=routes.find(row=>row.namespace==='28658'&&row.scope==='item');
-      if(!member)return null;
-      state=member.state;
-      dependency=`material${state==='시행 중'?'_'+day.slice(0,6):''}_operational_ledger`;
-    }else return null;
-    return {dependency,state,source_id:'28658',url:source.official_url};
-  }
   async function browse(site,manifest,context,current,update){
     const {query,day,mode:scope,filter}=context;
     const active=()=>context===current();
@@ -342,6 +293,6 @@ const Stage4b=(()=>{
     return {rows:[...found.values()],complete:active()};
   }
   return {unknown,operations,key,nameKey,dated,input,proof,before,resolveRows,resolve,exactRows,pinned,available,mode,browse,materialHistory,locator,
-    selectiveAt,selectiveScope,selectiveRates,selectiveRateText,scopeStatus};
+    selectiveAt,selectiveScope,selectiveRates,selectiveRateText};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Stage4b;

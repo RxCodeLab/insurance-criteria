@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-import base64
 import json
-import re
-import unicodedata
 from collections.abc import Callable
 
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS
@@ -97,20 +94,6 @@ def _compact_json(value: object) -> str:
 def document_index_bytes(index: list[dict]) -> bytes:
     return _compact_json([browser_record(row, DOCUMENT_INDEX_FIELDS)
                           for row in index if not row["class_no"]]).encode()
-
-
-DOCUMENT_GRAMS = "0123456789abcdefghijklmnopqrstuvwxyz"
-
-
-def document_grams(content: bytes) -> str:
-    letters = {character: index for index, character in enumerate(DOCUMENT_GRAMS)}
-    width = len(letters)
-    bits = bytearray(width ** 3 // 8)
-    for word in set(re.findall(r"[a-z0-9]{3,}", unicodedata.normalize("NFKC", content.decode()).lower())):
-        for left, middle, right in zip(word, word[1:], word[2:]):
-            offset = (letters[left] * width + letters[middle]) * width + letters[right]
-            bits[offset // 8] |= 1 << (offset % 8)
-    return base64.b64encode(bits).decode()
 
 
 def criteria_index_bytes(index: list[dict], product_codes=()) -> bytes:

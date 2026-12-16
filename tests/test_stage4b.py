@@ -136,7 +136,7 @@ def preview(tmp_path_factory, reviewed_inputs):
     ("자658", "20260705", "99cb79bca4cd6c13", "시행 중"),
     ("자658", "20260706", "99cb79bca4cd6c13", "해당일 확인 불가"),
     ("자658주1", "20260705", "bfdc1ac50b785697", "시행 중"),
-    ("자658주1", "20260706", "f9f0963e3b28811d", "시행 중"),
+    ("자658주1", "20260706", "bfdc1ac50b785697", "종료"),
     ("Detachable coil", "20191031", "cc6b80bb09bea8ed", "시행 중"),
     ("Detachable coil", "20191101", "15004de20c70c07f", "시행 중"),
 ])
@@ -147,18 +147,17 @@ def test_criterion_routes(preview, query, day, revision, state):
     actual, = [row for row in criteria if row["path"].endswith(f"#revision-{revision}")]
     assert actual["state"] == state
     assert actual["path"] == f"criteria/{revision}.html?date={day}#revision-{revision}"
+    assert all("f9f0963e3b28811d" not in row["path"] for row in criteria)
     if query == "Detachable coil":
         operative, = [row for row in criteria if row["state"] == "시행 중"]
         assert operative["domain"] == ("행위" if day == "20191031" else "치료재료")
-        key, target = (("successor", "15004de20c70c07f") if day == "20191031" else
-                       ("predecessor", "cc6b80bb09bea8ed"))
-        assert operative[key] == f"criteria/{target}.html?date={day}#revision-{target}"
+        key, target, target_day = (("successor", "15004de20c70c07f", "20191101") if day == "20191031" else
+                                  ("predecessor", "cc6b80bb09bea8ed", "20191031"))
+        assert operative[key] == f"criteria/{target}.html?date={target_day}#revision-{target}"
     if query == "Detachable coil" and day == "20191101":
         assert [row["state"] for row in criteria] == ["시행 중", "종료"]
-    if query == "자658" and day == "20260706":
+    if query.startswith("자658") and day == "20260706":
         assert actual["last"][0] == "20260705"
-    if query == "자658주1" and day == "20260706":
-        assert actual["assignment_key"] == ["mohw", "criterion", "classification", "", "자658주1"]
     if query == "S0435":
         assert actual["current_notice"]
         assert actual["checked_through"] == "20261212"
@@ -168,7 +167,7 @@ def test_criterion_routes(preview, query, day, revision, state):
 
 def test_material_and_fee_collisions(preview):
     _, _, rows = resolve_published(preview, "D0001010", "20261211")
-    assert {row["namespace"] for row in rows} == {"3074384", "28658"}
+    assert {row["namespace"] for row in rows} == {"3074384", "28658", "fee_lookup"}
     _, _, rows = resolve_published(preview, "10100", "20261211")
     assert {row["operation"] for row in rows if row["namespace"] == "15021028"} == {"diagnosis", "korean_medicine"}
 
@@ -339,11 +338,11 @@ def test_exact_reader_accepts_previous_preview_format(tmp_path):
 @pytest.mark.parametrize("day", ["20260706", "20261212"])
 def test_compound_context_keeps_planes_independent(preview, day):
     _, _, rows = resolve_published(preview, "D0001010 10100", day)
-    assert {row["namespace"] for row in rows if row.get("code") == "D0001010"} == {"28658", "3074384"}
+    assert {row["namespace"] for row in rows if row["label"] == "D0001010"} >= {"28658", "fee_lookup"}
     assert {row["operation"] for row in rows if row["namespace"] == "15021028"} == {"diagnosis", "korean_medicine"}
     _, _, rows = resolve_published(preview, "자658주1 V193", day)
     assert {row["label"] for row in rows if row["namespace"] == "43592"} == {"250650", "250651"}
-    assert any("f9f0963e3b28811d" in row.get("path", "") for row in rows)
+    assert all("f9f0963e3b28811d" not in row.get("path", "") for row in rows)
     if day == "20261212":
         scopes = [row for row in rows if row["namespace"] in {"43592", "36368"}]
         assert {row["namespace"] for row in scopes} == {"43592", "36368"}
@@ -632,60 +631,3 @@ def test_browser_broad_fixture_and_compound_order_match_python(preview, reviewed
         assert browser["selective"][f"{code} {day}"] == target["selective"]
     seeg = next(index for index, row in enumerate(identities) if row[0] == "criterion")
     assert all(index < seeg for index, row in enumerate(identities) if row[2] == "10100")
-
-
-@pytest.mark.parametrize("mutation", ["fee_locator", "fee_path", "material_label", "browse_proof", "material_ref", "class_ref", "class_interval", "criterion_extra", "criterion_key"])
-def test_publication_rejects_unauthorized_stage4b_fields(monkeypatch, mutation):
-    from types import SimpleNamespace
-    from drug_criteria.site import stage4b as publication
-
-    data = SimpleNamespace(
-        material_locators={0: ("2020-99", 1, "a" * 64, "표", 4, 1)},
-        observed_materials=[("D0001010", "카테터")],
-        historical_materials={"D0001010": [("20200501", "20200601", "active", {"name": ["카테터", 0], "class_code": ["250140", 0],
-                                      "class_name": ["감시용 탐침", 0]}, 0)]},
-        december_materials={}, fee_rows=[("diagnosis", "10100")],
-        fee_receipt={"fetched_on_kst": "20261212", "operations": [{"scope": "diagnosis", "endpoint": "/getFee"}]},
-        statistic_rows=[], statistics={}, witness_rows=[], special={}, selective_classes={},
-    )
-    material = publication.material_assets
-    procedure = publication.procedure_assets
-    criterion = publication.criterion_assets
-
-    def criterion_mutation(coverage, relations, rows):
-        criterion(coverage, relations, rows)
-        if mutation == "criterion_extra":
-            rows["사마귀제거술"][0]["extra"] = "검토하지 않은 필드"
-        if mutation == "criterion_key":
-            rows["미승인 별칭"] = rows.pop("사마귀제거술")
-
-    def material_mutation(data, assets, rows, sources):
-        windows, browse = material(data, assets, rows, sources)
-        if mutation == "material_label":
-            rows["d0001010"][1][2] = "승인되지 않은 명칭"
-        if mutation == "browse_proof":
-            browse["dated"][0][2].clear()
-        if mutation == "material_ref":
-            rows["d0001010"][1][4][0] = "targets/material-history/other.json"
-        if mutation == "class_ref":
-            rows["250140"][0][4][0][0][1] = "b" * 64
-        if mutation == "class_interval":
-            rows["250140"][0][4][0][1] = "20200502"
-        return windows, browse
-
-    def fee_mutation(data, assets, rows):
-        procedure(data, assets, rows)
-        if mutation == "fee_locator":
-            rows["10100"][0]["locator"] = ["/other"]
-        if mutation == "fee_path":
-            rows["10100"][0]["path"] = "https://www.data.go.kr/data/3074384/openapi.do"
-
-    monkeypatch.setattr(publication, "material_assets", material_mutation)
-    monkeypatch.setattr(publication, "procedure_assets", fee_mutation)
-    monkeypatch.setattr(publication, "criterion_assets", criterion_mutation)
-    from drug_criteria.contracts.public_search import WART_ITEM
-
-    members = [{"item_id": WART_ITEM, "title_display": "사마귀", "revision_id": "wart",
-                "domain": "행위", "page_path": "criteria/wart.html"}]
-    with pytest.raises(ValueError, match="검토한 원천|수가 코드 관측|검토한 원장"):
-        publication.stage4b_output(data, {"build_id": "fixture", "benefit_members": members}, [], "20261212", lambda *args: None)

@@ -69,15 +69,11 @@ function paged(section,count,limit,drawOne,moreLabel,list=section,onProgress){
   section.append(more);
   draw();
 }
-const SECTION_ORDER=['sec-criteria','sec-stage4b-exact','sec-stage4b-scope','sec-targets','sec-stage4b-material','sec-stage4b-procedure','sec-stage4b-special','sec-hira-products','sec-hira-other','sec-mfds','sec-docs','sec-stage4b-alternates'];
+const SECTION_ORDER=['sec-targets','sec-criteria','sec-stage4b-material','sec-stage4b-procedure','sec-stage4b-special','sec-hira-products','sec-hira-other','sec-mfds','sec-docs','sec-stage4b-alternates'];
+const PRODUCT_LEAD_ORDER=['sec-targets','sec-hira-products','sec-hira-other','sec-criteria','sec-stage4b-material','sec-stage4b-procedure','sec-stage4b-special','sec-mfds','sec-docs','sec-stage4b-alternates'];
 function orderSections(){
-  const paired=view?.hiraNamed&&view.products?.permitBrands?.has(view.hiraNamed);
-  const rank=node=>{
-    if(paired&&node.id==='sec-mfds')return SECTION_ORDER.indexOf('sec-hira-other')-.5;
-    if(node.id==='sec-stage4b-exact'&&view?.exactLeads)return -1;
-    const index=SECTION_ORDER.indexOf(node.id);
-    return index<0?SECTION_ORDER.length:index;
-  };
+  const order=view?.productsLead?PRODUCT_LEAD_ORDER:SECTION_ORDER;
+  const rank=node=>{const index=order.indexOf(node.id);return index<0?order.length:index};
   const nodes=[...root.children];
   const sorted=[...nodes].sort((a,b)=>rank(a)-rank(b));
   if(sorted.every((node,index)=>node===nodes[index]))return;

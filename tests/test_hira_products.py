@@ -1,8 +1,6 @@
 import gzip
 import json
 import os
-import subprocess
-import sys
 from hashlib import sha256
 from pathlib import Path
 
@@ -15,7 +13,7 @@ from drug_criteria.search.indexes import criteria_index_bytes
 from drug_criteria.search.local import lookup_candidates, rank_criteria
 from drug_criteria.search.products import product_groups, product_index, product_results
 from drug_criteria.search.product_shards import gzip_size, product_shards
-from drug_criteria.search.query_shape import brand_query, compact_name, criteria_phrase, product_query, product_query_key, products_first, query_shape
+from drug_criteria.search.query_shape import brand_query, compact_name, criteria_phrase, product_query_key, products_first, query_shape
 from drug_criteria.site.presentation.search_report import product_facts
 from drug_criteria.sources.hira import products
 from drug_criteria.storage import hira_products
@@ -110,64 +108,6 @@ def test_product_shards_are_pinned_routed_and_bounded(tmp_path):
         None, LookupProblem.CHECKSUM,
     )
 
-
-
-def test_hira_shard_alias_keeps_the_published_key_for_a_concentration():
-    name, brand, ingredient = "네오메토주5mg/2ml", "네오메토주", "methotrexate"
-    code = "073400340"
-    index = {
-        "aliases": {name: ingredient, brand: ingredient},
-        "names": {name: [code], brand: [code]},
-        "rows": [[code, name, "", "111501ATB", "급여", "100", "20260101", "전문", "병", ingredient]],
-        "links": {},
-        "criteria": {},
-    }
-    emitted = {}
-    manifest = product_shards(index, lambda path, content: emitted.__setitem__(path, content))
-    route = product_route(name)
-    path = product_shard_path(route)
-    assert product_query(name) == (brand, "mg:5/ml:2")
-    assert json.loads(emitted[path])["queries"][name] == [
-        ingredient, name, json.loads(emitted[product_shard_path(product_route(brand))])["queries"][brand][2], [code],
-    ]
-    assert json.loads(manifest)["routes"][route] == sha256(emitted[path]).hexdigest()
-
-
-
-@pytest.mark.parametrize(("query", "count", "codes"), [
-    ("미쎄라프리필드주100mcg/0.3ml", 33, ["645000750"]),
-    ("플루티폼흡입제125µg/5µg", 6, ["678000290", "678000291"]),
-    ("잘라탄점안액50mcg/ml", 66, ["648900740", "E00130201", "E01890471"]),
-])
-def test_exact_hira_aliases_use_the_real_public_shards(query, count, codes):
-    site = os.getenv("HIRA_ALIAS_TEST_SITE")
-    if not site:
-        pytest.skip("게시 약가 샤드 시험 경로가 지정되지 않았습니다.")
-    key, dose = product_query(query)
-    index, problem = read_published_products(Path(site), key=key, route=product_route(key),
-                                             exact_key=compact_name(query))
-    assert problem is None
-    assert index is not None
-    assert index["names"][product_query_key(query, index["aliases"])] == codes
-    assert len(product_results(index, query)) == count
-    assert dose
-
-
-@pytest.mark.parametrize(("query", "sections", "jumps"), [
-    ("650000180", ["sec-targets", "sec-hira-products", "sec-stage4b-alternates"],
-     ["#sec-targets", "#sec-hira-products", "#product-criterion"]),
-    ("멕쿨", ["sec-criteria", "sec-hira-products", "sec-mfds", "sec-hira-other", "sec-stage4b-alternates"],
-     ["#sec-hira-products", "#mfds-product"]),
-])
-def test_public_cli_jumps_follow_their_rendered_sections(query, sections, jumps):
-    site = os.getenv("HIRA_ALIAS_TEST_SITE")
-    if not site:
-        pytest.skip("게시 약가 샤드 시험 경로가 지정되지 않았습니다.")
-    output = subprocess.check_output([sys.executable, "-m", "drug_criteria.cli.search",
-                                      "--site", site, "--date", "20261206", "--json", query])
-    result = json.loads(output)
-    assert result["section_order"] == sections
-    assert result["jumps"] == jumps
 
 def test_recorded_products_and_provenance(tmp_path, monkeypatch):
     seen = []

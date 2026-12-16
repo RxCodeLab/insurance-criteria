@@ -123,11 +123,10 @@ def evidence_label(item: dict) -> str:
 
 def evidence_links(record: dict) -> list[str]:
     own = record["subject"].get("notice_no")
-    views = (view for view, _, _ in record["source_cells"]) if "source_cells" in record else record["evidence"]
     return list(dict.fromkeys(
         link(item["url"], ("이전 판 위치 · " if own and item.get("notice_no") and item["notice_no"] != own else "")
              + evidence_label(item))
-        for item in views if item.get("url")))
+        for item in record["evidence"] if item.get("url")))
 
 
 def interval_text(interval: dict) -> str:
@@ -263,10 +262,10 @@ def permit_row(item: dict, checked: str) -> tuple[str, dict | None]:
 
 
 def faq_row(row: dict) -> tuple[str, None, str]:
-    meta = f'게시일 {iso_date(row["posted"])}'
-    pill = ' <span class="match-tier">본문에서 언급</span>' if row.get("basis") == "body" else ""
+    meta = [f'게시일 {iso_date(row["posted"])}', f'번호 {row["number"]}', row["department"]]
+    pill = ' <span class="match-tier">본문에서 언급</span>' if row["basis"] == "body" else ""
     return (f'<li data-target-row data-coverage-class="{FAQ_CLASS}">{link(row["url"], row["title"])}{pill}'
-            f'<p class="meta">{escape(meta)}</p></li>'), None, FAQ_CLASS
+            f'<p class="meta">{" · ".join(escape(part) for part in meta if part)}</p></li>'), None, FAQ_CLASS
 
 
 def rows_list(rows: list[str]) -> str:

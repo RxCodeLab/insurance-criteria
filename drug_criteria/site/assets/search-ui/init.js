@@ -3,7 +3,6 @@ const q=document.querySelector('#q'),bar=document.querySelector('.bar'),counts=d
 const recovery=document.querySelector('#search-recovery'),sectionRecovery=document.querySelector('#section-recovery'),catalogStats=document.querySelector('#catalog-stats');
 const barInput=q.parentElement;
 const coveragePin=document.querySelector('meta[name="coverage-phase1"]');
-const phasedSearch=Boolean(coveragePin&&stage4bSite);
 const newestNotices=JSON.parse(document.querySelector('meta[name="newest-notices"]')?.content||'{}');
 const coverageDates=typeof coverageDate==='undefined'?null:coverageDate;
 const stickyObserver=new ResizeObserver(updateScrollMargin);
@@ -16,56 +15,34 @@ if(status.firstElementChild)statusRows.set('criteria-loading',status.firstElemen
 const data={hiraProducts:{state:'idle',value:null},coverage:{state:'idle',members:null},lookup:{state:'idle',value:null},criteria:{rows:null,latest:new Map(),revisionsOf:new Map(),byKey:new Map(),state:'loading'},mfds:{full:null,promise:null,state:'idle'},documents:{rows:null,state:'idle'}};
 let view=null;
 const filterHost=document.querySelector('#search-filters');
-let manualFilters=filterHost?filtersFromUrl():{};
-let ownedFilters={},ownedQuery='';
-const ownedFromUrl=(new URLSearchParams(location.search).get('qf')||'').split(',');
-for(const key of ['cancer','line'])if(ownedFromUrl.includes(key)&&manualFilters[key]){
-  ownedFilters[key]=manualFilters[key];delete manualFilters[key];
-}
-let activeFilters={...manualFilters,...ownedFilters};
+let activeFilters=filterHost?filtersFromUrl():{};
 const updateFilters=filterHost?createFilters(filterHost):null;
 const initialQuery=new URLSearchParams(location.search).get('q');
-if(initialQuery!==null){q.value=initialQuery;ownedQuery=SearchCore.parseQuery(q.value).literal||SearchCore.parseQuery(q.value).query;}
+if(initialQuery!==null)q.value=initialQuery;
 let committedQuery=q.value,composing=false;
-const controlsFilters=()=>({...manualFilters,...ownedFilters});
-function applyQuery(explicit){
-  const parsed=SearchCore.parseQuery(q.value,coverageDates?.current?.(),coverageDates?.select?CoverageDate.valid:undefined);
-  const inline=Object.keys(parsed.filters).length>0;
-  const key=parsed.literal||parsed.query;
-  if(ownedQuery!==key)ownedFilters={};
-  if(explicit&&inline){ownedFilters={...parsed.filters};ownedQuery=key;}
-  committedQuery=explicit&&inline&&parsed.literal?parsed.literal:parsed.inline?parsed.query:q.value;
-  activeFilters={...manualFilters,...ownedFilters,...parsed.filters};
-  if(explicit&&(inline||parsed.inline))q.value=committedQuery;
-  if(parsed.inline)coverageDates?.select(parsed.day);
+function commitInput(){
+  const parsed=stage4bSite&&Stage4b.input(q.value,coverageDates?.current());
+  committedQuery=parsed?.query??q.value;
+  if(parsed?.inline){q.value=committedQuery;coverageDates?.select(parsed.day)}
   syncUrl();
-}
-function commitInput(){applyQuery(true)}
-function removeFilters(keys){
-  for(const key of keys){delete ownedFilters[key];delete manualFilters[key];}
-  const parsed=SearchCore.parseQuery(q.value);
-  if(keys.some(key=>key in parsed.filters))q.value=SearchCore.removeQueryFilters(q.value,keys);
-  ownedQuery=SearchCore.parseQuery(q.value).literal||SearchCore.parseQuery(q.value).query;
-  applyQuery(false);
-  updateCriteria();
 }
 const mfdsFiles=new Map();
 const productQueries=new Map();
-if(initialQuery!==null&&coverageDates?.select)commitInput();
+if(initialQuery!==null&&stage4bSite&&Stage4b.input(q.value,coverageDates?.current()).inline)commitInput();
 if(queryTerms().length)render();
 else if(initialQuery!==null)syncUrl();
-coverageDates?.onChange?.(day=>{if(view){updateHiraPriceDates(day);updateCriteria()}});
+coverageDates?.onChange?.(()=>{if(view)updateCriteria()});
 loadCriteria().then(ensureDocuments);
 if(coveragePin)loadCoverage();
-const handleInput=()=>{applyQuery(false);scheduleRender()};
+const handleInput=()=>{commitInput();scheduleRender()};
 q.addEventListener('compositionstart',()=>{composing=true;clearTimeout(renderTimer)});
 q.addEventListener('compositionend',()=>{composing=false;handleInput()});
 q.addEventListener('input',event=>{if(!composing&&!event.isComposing)handleInput()});
 q.addEventListener('keydown',event=>{
   if(event.key!=='Enter'||composing||event.isComposing||event.keyCode===229)return;
   clearTimeout(renderTimer);
-  if(committedQuery!==q.value||Object.keys(SearchCore.parseQuery(q.value).filters).length)commitInput();
-  updateCriteria();
+  if(committedQuery!==q.value)commitInput();
+  render();
   if(matchMedia('(pointer:coarse)').matches)q.blur();
 });
 if(!queryTerms().length&&matchMedia('(pointer:fine)').matches)q.focus();

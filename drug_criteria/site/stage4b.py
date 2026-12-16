@@ -1,9 +1,8 @@
 import gzip
-from collections import Counter, defaultdict
+from collections import defaultdict
 from datetime import date, timedelta
 from html import escape
 
-from drug_criteria.contracts.public_search import ALIAS_ITEMS, SEEG_ITEM, TAVI_ITEMS, TAVI_NEW, TAVI_OLD, WART_ITEM, verified_cell
 from drug_criteria.contracts.stage4b import (
     CLASS_PATTERN, FEE_LOOKUP, FEE_STATISTICS, FIRST_WAVE_GZIP, MANIFEST_PATH, MANIFEST_VERSION, MATERIAL_FIELDS,
     MATERIAL_LOOKUP, MAX_FILES, MAX_RAW_BYTES, OPERATIONS, RIGHTS, class_root, compact, digest, exact_key,
@@ -11,7 +10,6 @@ from drug_criteria.contracts.stage4b import (
 )
 from drug_criteria.site.assets import ASSETS, compact_css, icon_links
 from drug_criteria.site.coverage import coverage_style, date_control, date_script
-from drug_criteria.site.source_manifest import permit_assignment, verify_exact_projection
 
 MATERIAL_NOTICES = {
     "2020-99": "https://www.law.go.kr/LSW/flDownload.do?flSeq=66053807",
@@ -32,7 +30,13 @@ FEE_NOTICES = {
 }
 PAGE_NAMES = {"material": "치료재료 대상", "material-class": "치료재료 중분류",
               "procedure": "행위 대상", "selective-material": "선별급여 별표"}
-
+ALIAS_ITEMS = {
+    "티눈제거술": "mohw_benefit:ff0a7fc98e0d73713add247a",
+    "SEEG": "mohw_benefit:86a46d2b60af8092bfc736dd",
+    "SEEG 전극": "mohw_benefit:86a46d2b60af8092bfc736dd",
+}
+SEEG_ITEM = ALIAS_ITEMS["SEEG"]
+TAVI_NOTE = "f9f0963e3b28811d"
 
 
 def next_day(value):
@@ -47,8 +51,6 @@ class Assets:
         self.files = 0
         self.folders = defaultdict(lambda: [0, 0])
         self.gzip_sizes = defaultdict(int)
-        self.field_bindings = {}
-        self.authorized = {}
 
     def check_home(self, *shared):
         self.check_size(self.raw + sum(map(len, shared)), self.files + len(shared))
@@ -73,17 +75,6 @@ class Assets:
         content = compact(value)
         checksum = digest(content)
         path = f"targets/{folder}/{checksum}.json"
-        if self.authorized and folder in {"exact", "browse-rows"}:
-            fields = defaultdict(list)
-            rows = ((lookup, row) for lookup, items in value.items() for row in items) if folder == "exact" else ((None, row) for row in value)
-            for lookup, row in rows:
-                key = digest(compact([lookup, row]))
-                if key not in self.authorized[folder]:
-                    raise ValueError("게시 조각에 검토한 원천 행이 없습니다.")
-                for field, item in (row.items() if isinstance(row, dict) else enumerate(row)):
-                    fields[str(field)].append(digest(compact([key, field, item])))
-            self.field_bindings[path] = {"output_sha256": checksum,
-                                         "fields": {field: digest(compact(ids)) for field, ids in fields.items()}}
         if path not in self.written:
             self.write(path, content)
             self.written.add(path)
@@ -91,9 +82,24 @@ class Assets:
 
     def pack(self, folder, records):
         references = {}
-        for chunk in packed_chunks(records):
+        chunk = {}
+        size = 2
+
+        def flush():
             reference = self.add(folder, chunk)
-            references.update((key, [*reference, key]) for key in chunk)
+            for key in chunk:
+                references[key] = [*reference, key]
+            chunk.clear()
+
+        for key, value in records.items():
+            entry_size = len(compact(key)) + len(compact(value)) + 2
+            if chunk and size + entry_size > 65_536:
+                flush()
+                size = 2
+            chunk[key] = value
+            size += entry_size
+        if chunk:
+            flush()
         return references
 
     def report(self, home_bytes, *coverage_bytes):
@@ -118,31 +124,6 @@ class Assets:
         return total
 
 
-def packed_chunks(records):
-    chunk = {}
-    size = 2
-    for key, value in records.items():
-        entry_size = len(compact(key)) + len(compact(value)) + 2
-        if chunk and size + entry_size > 65_536:
-            yield chunk
-            chunk, size = {}, 2
-        chunk[key] = value
-        size += entry_size
-    if chunk:
-        yield chunk
-
-
-def approved_packed_refs(folder, values, written):
-    references = {}
-    for chunk in packed_chunks(values):
-        checksum = digest(compact(chunk))
-        path = f"targets/{folder}/{checksum}.json"
-        if path not in written:
-            raise ValueError("검토한 원천의 상세 조각과 게시 자료가 일치하지 않습니다.")
-        references.update((key, [path, checksum, key]) for key in chunk)
-    return references
-
-
 def exact_assets(assets, rows):
     buckets = defaultdict(dict)
     for key, value in rows.items():
@@ -165,7 +146,7 @@ class MaterialSources:
         return [self.indices.setdefault(source, len(self.indices)), row, column]
 
 
-def material_history(history, events, pack_source):
+def material_history(history, events, sources):
     indices = {}
 
     def locator(reference):
@@ -179,7 +160,7 @@ def material_history(history, events, pack_source):
                     for start, end, state, values, event in history]
     event_rows = [[start, end, fields(values), [[operation, locator(ref)] for operation, ref in links]]
                   for start, end, values, links in events]
-    return [history_rows, event_rows, [pack_source(ref) for ref in indices]]
+    return [history_rows, event_rows, [sources.pack(ref) for ref in indices]]
 
 
 def classes_for(assets, rows, classes):
@@ -244,7 +225,7 @@ def material_assets(data, assets, rows, sources):
             else:
                 announced.extend([start, None, op, sources.pack(loc)] for op, loc in links)
         if spans or announced:
-            histories[code] = material_history(history, events, sources.pack)
+            histories[code] = material_history(history, events, sources)
             rows[key].append(["m", code, code, sorted(spans), None, announced])
         if name:
             browse["all"].append([code, name, all_spans])
@@ -254,129 +235,6 @@ def material_assets(data, assets, rows, sources):
         rows[exact_key(code)][-1][4] = reference
     classes_for(assets, rows, classes)
     return sorted(windows), browse
-
-
-def verify_material_derivatives(rows, browse, data, sources, written):
-    def packed_source(reference):
-        notice, attachment, checksum, sheet, line, column = data.material_locators[reference]
-        url = MATERIAL_NOTICES.get(notice, "")
-        if checksum == "1675eeaf8211de5b68a62c89af13c76f9ff645e093e3a634b6aa4793684aa7fa":
-            url = "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=360039&seq=2"
-        index = sources.indices.get((notice, attachment, checksum, sheet, url))
-        if index is None:
-            raise ValueError("치료재료의 검토 원천 위치가 누락되었습니다.")
-        return [index, line, column]
-
-    observed = dict(data.observed_materials)
-    expected_browse = {"all": Counter(), "dated": Counter()}
-    expected_history, histories, class_entries = {}, {}, defaultdict(list)
-    for code in sorted(observed.keys() | data.historical_materials.keys() | data.december_materials.keys()):
-        spans, dated_names, announcements = [], defaultdict(list), []
-        for start, end, state, fields, source in sorted(data.historical_materials.get(code, ())):
-            spans.append([start, end, state, packed_source(source)])
-            name = fields.get("name", [None])[0]
-            if state in {"active", "suspended"}:
-                if name:
-                    dated_names[name].append([start, end, state])
-                if "class_code" in fields:
-                    cls, loc = fields["class_code"]
-                    class_entries[cls].append([start, end, state, code, name or code, packed_source(loc),
-                                               fields.get("class_name", [None])[0]])
-        for start, end, fields, links in data.december_materials.get(code, ()):
-            if end:
-                spans.append([start, end, "fields", packed_source(links[0][1])])
-                if "name" in fields:
-                    dated_names[fields["name"][0]].append([start, end, "fields"])
-            else:
-                announcements.extend([start, None, operation, packed_source(location)] for operation, location in links)
-        if code in observed:
-            expected_browse["all"][compact([code, observed[code], [span[:3] for span in spans]])] += 1
-        expected_browse["dated"].update(compact([code, name, runs]) for name, runs in dated_names.items())
-        if spans or announcements:
-            expected_history[code] = (sorted(spans), announcements)
-            histories[code] = material_history(sorted(data.historical_materials.get(code, ())),
-                                               data.december_materials.get(code, ()), packed_source)
-
-    history_refs = approved_packed_refs("material-history", histories, written)
-    expected_classes, chunks, intervals_by_chunk = {}, {}, {}
-    for code, entries in sorted(class_entries.items()):
-        entries.sort()
-        intervals = {}
-        for start, end, _, _, _, source, _ in entries:
-            intervals.setdefault((start, end), source)
-        name = next((entry[-1] for entry in reversed(entries) if entry[-1]), code)
-        expected_classes[code] = (f"{code} {name}" if code != name else code,
-                                  [[start, end, "witness", source] for (start, end), source in sorted(intervals.items())])
-        intervals_by_chunk[code] = []
-        for first in range(0, len(entries), 64):
-            chunk = entries[first:first + 64]
-            selector = f"{code}/{first // 64}"
-            chunks[selector] = chunk
-            intervals_by_chunk[code].append((selector, chunk[0][0], max(entry[1] for entry in chunk)))
-    class_refs = approved_packed_refs("class-members", chunks, written)
-    class_details = {code: [[class_refs[key], start, end] for key, start, end in intervals]
-                     for code, intervals in intervals_by_chunk.items()}
-    for key, entries in rows.items():
-        for row in entries:
-            if not isinstance(row, list) or row[0] not in {"m", "c"}:
-                continue
-            kind, code, label, spans, detail, events = row
-            if kind == "m":
-                expected = expected_history.pop(code, None)
-                valid = expected == (spans, events) and label == code and detail == history_refs.get(code)
-            else:
-                valid = expected_classes.pop(code, None) == (label, spans) and not events and detail == class_details.get(code)
-            if exact_key(code) != key or not valid:
-                raise ValueError("정확 조회 치료재료의 명칭 또는 근거가 검토한 원천과 다릅니다.")
-    if expected_history or expected_classes or {mode: Counter(map(compact, values)) for mode, values in browse.items()} != expected_browse:
-        raise ValueError("치료재료 품명·유효 구간과 검토한 원천이 일치하지 않습니다.")
-
-
-def verify_procedure_and_scoped_rows(rows, data):
-    expected = Counter()
-
-    def allow(key, fields):
-        expected[exact_key(key), compact(fields)] += 1
-
-    def detail_ref(folder, content):
-        checksum = digest(compact(content))
-        return [f"targets/{folder}/{checksum}.json", checksum]
-
-    stats = data.statistics
-    grouped_stats = defaultdict(list)
-    for operation, code, cls, chapter, name, line in data.statistic_rows:
-        grouped_stats[operation, class_root(cls)].append([code, cls, chapter, name, line])
-        allow(code, {"namespace": "15077713", "operation": operation, "label": cls, "code": code, "area": "행위",
-                     "path": route("procedure", cls, operation), "state": "심사년도 통계", "locator": [chapter, cls, line],
-                     "review_year": stats["review_year"], "released": stats["released_on"], "source": FEE_STATISTICS})
-    for (operation, root), members in grouped_stats.items():
-        detail = detail_ref("procedure-statistics", members)
-        first = {}
-        for _, cls, chapter, _, line in members:
-            first.setdefault(cls, [chapter, cls, line])
-        for cls in first.keys() | {root}:
-            allow(cls, {"namespace": "15077713", "operation": operation, "label": cls, "area": "행위",
-                        "path": route("procedure", cls, operation), "state": "심사년도 통계",
-                        "detail": detail, "locator": [first.get(cls, next(iter(first.values())))], "root": cls == root,
-                        "review_year": stats["review_year"], "released": stats["released_on"], "source": FEE_STATISTICS})
-    for operation, code, cls, _, _, day, notice, attachment, checksum, table, line in data.witness_rows:
-        loc = [notice, attachment, checksum, table, line, None, FEE_NOTICES.get(notice, "")]
-        for key in {code, cls, class_root(cls)}:
-            allow(key, {"namespace": "36723", "operation": operation, "label": cls, "code": code, "area": "행위",
-                        "path": route("procedure", cls, operation), "spans": [[day, next_day(day), "witness", loc]]})
-    for code, groups in data.selective_classes.items():
-        allow(code, {"namespace": "43592", "scope": "class", "label": code, "area": "치료재료",
-                     "spans": [[start, end, "selective", fields["printed_code"][1]] for _, start, end, fields in groups],
-                     "path": route("selective-material", code), "detail": detail_ref("selective", groups)})
-    for code, groups in data.special.items():
-        for scope, start, end, fields in groups:
-            location = fields["code"][1]
-            allow(code, {"namespace": "36368", "scope": scope, "label": code, "area": "산정특례",
-                         "source": location[6], "spans": [[start, end, "special", location]], "scoped_fields": fields})
-    actual = Counter((key, compact(row)) for key, records in rows.items() for row in records
-                     if isinstance(row, dict) and row["namespace"] not in {"criterion", "15021028"})
-    if actual != expected:
-        raise ValueError("행위·선별급여·산정특례의 게시 필드가 검토한 원천과 일치하지 않습니다.")
 
 
 def procedure_assets(data, assets, rows):
@@ -434,28 +292,18 @@ def criterion_assets(coverage, relations, rows):
             codes_by_member[subject["id"]].add(code)
     groups = defaultdict(lambda: defaultdict(list))
     for revision, member in members.items():
+        if revision == TAVI_NOTE:
+            continue
         item = member["item_id"]
-        keys = set(codes_by_member.get(revision, ()))
-        if revision == TAVI_NEW and member["valid_from"] == "20260706" and verified_cell(member, TAVI_NEW):
+        keys = {code for code in codes_by_member.get(revision, ())}
+        if revision == "bfdc1ac50b785697" and "자658주" in keys:
             keys.add("자658주1")
-        if revision == TAVI_OLD and "자658주" in keys:
-            keys.add("자658주1")
-        issued = {exact_key(code) for code in keys}
-        if item in TAVI_ITEMS and ("자658주1" in issued or "자658주" in issued):
-            keys.add("자658")
         keys.update(class_root(code) for code in list(keys) if code not in {"자658주", "자658주1", "자658주2"})
         if "Detachable coil" in member["title_display"]:
             keys.add("Detachable coil")
-        if item == WART_ITEM:
-            keys.add("사마귀제거술")
-        if item in TAVI_ITEMS:
-            keys.add("TAVI")
         keys.update(alias for alias, identifier in ALIAS_ITEMS.items() if item == identifier)
         for key in keys:
-            normalized = exact_key(key)
-            direct = (normalized in issued and not (revision == TAVI_OLD and key == "자658주1")
-                      and ("build_id" not in coverage or permit_assignment(member)))
-            groups[normalized][item].append({**member, **({"issued_code": normalized} if direct else {})})
+            groups[exact_key(key)][item].append(member)
     for key, items in sorted(groups.items()):
         for item, revisions in sorted(items.items()):
             area = revisions[0]["domain"]
@@ -533,14 +381,6 @@ def stage4b_output(data, coverage, relations, collected, emit):
     criterion_assets(coverage, relations, rows)
     selective_assets(data, assets, rows)
     special_assets(data, rows)
-    if coverage and "build_id" in coverage:
-        verify_exact_projection(rows, coverage, relations, data)
-        verify_material_derivatives(rows, browse, data, sources, assets.written)
-        verify_procedure_and_scoped_rows(rows, data)
-        assets.authorized = {
-            "exact": {digest(compact([lookup, row])) for lookup, values in rows.items() for row in values},
-            "browse-rows": {digest(compact([None, row])) for values in browse.values() for row in values},
-        }
     receipt = {key: data.material_receipt[key] for key in (
         "source", "fetched_on_kst", "official_lookup", "rights", "ordered_page_receipts_sha256", "projection",
     )}

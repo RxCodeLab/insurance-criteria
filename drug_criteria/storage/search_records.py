@@ -10,7 +10,7 @@ from pathlib import Path
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES
 from drug_criteria.contracts.stage4b import MANIFEST_VERSION
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS, ROLE_ORDER
-from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, product_route, product_shard_path
+from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, product_shard_path
 from drug_criteria.contracts.paths import BASE, DB_PATH
 from drug_criteria.storage.fingerprints import file_sha256, matches_ingest_run
 
@@ -92,7 +92,7 @@ def read_published_lookup(public: Path | None = None) -> tuple[object | None, Lo
     return _read_search_asset(public, "search-lookup", _LOOKUP_PATH)
 
 
-def read_published_products(public: Path | None = None, *, key="", route="", exact_key="") -> tuple[object | None, LookupProblem | None]:
+def read_published_products(public: Path | None = None, *, key="", route="") -> tuple[object | None, LookupProblem | None]:
     index, problem = _read_search_asset(public, "search-products", PRODUCT_INDEX_FILE)
     if not isinstance(index, dict) or index.get("version") != 2:
         return index, problem
@@ -105,29 +105,18 @@ def read_published_products(public: Path | None = None, *, key="", route="", exa
         return json.loads(content)
 
     try:
-        if not route:
+        if not (digest := index["routes"].get(route)):
             return None, None
-        routes = index["routes"]
+        result = read(route, digest)
         if route.startswith("codes/"):
-            return ({"version": 1, "aliases": {}, "names": {}, **read(route, routes[route])}
-                    if route in routes else None), None
-        exact_key = exact_key or key
-        exact_route = product_route(exact_key)
-        exact_shard = read(exact_route, routes[exact_route]) if exact_route in routes else None
-        if exact_shard is not None and exact_key in exact_shard["queries"]:
-            result, selected = exact_shard, exact_key
-        elif route in routes:
-            result = exact_shard if route == exact_route else read(route, routes[route])
-            selected = key
-        else:
+            return {"version": 1, "aliases": {}, "names": {}, **result}, None
+        if key not in result["queries"]:
             return None, None
-        if selected not in result["queries"]:
-            return None, None
-        canonical, base, group, codes = result["queries"][selected]
+        canonical, base, group, codes = result["queries"][key]
         data = read(f"groups/{group}", group) if group else {"rows": [], "links": {}, "criteria": {}}
         wanted = set(codes)
         return {
-            "version": 1, "aliases": {key: canonical, base: canonical}, "names": {key: codes, base: codes},
+            "version": 1, "aliases": {key: canonical, base: canonical}, "names": {base: codes},
             "rows": [*data["rows"], *(row for row in result["rows"] if row[0] in wanted)],
             "links": {**data["links"], **result["links"]}, "criteria": {**data["criteria"], **result["criteria"]},
         }, None
@@ -179,34 +168,6 @@ def _coverage_classes(public: Path) -> dict[tuple[str, str], str]:
         return classes
     except (OSError, ValueError, KeyError, TypeError, AssertionError):
         return {}
-
-
-def read_published_coverage(public: Path) -> tuple[dict, dict]:
-    view, problem = _read_search_asset(public, "coverage-phase1", _COVERAGE_PATH)
-    if problem is not None:
-        raise ValueError("수록 범위 색인을 확인할 수 없습니다.")
-    if view is None:
-        return {}, {}
-    if not isinstance(view, dict) or view.get("schema_version") != 1:
-        raise ValueError("수록 범위 색인 형식을 확인할 수 없습니다.")
-    members = {}
-    for member in (*view["benefit_members"], *view.get("date_members", ())):
-        key = member["item_id"], member["revision_id"]
-        claims = view.get("reviewed_claims", {}).get(key[1])
-        members[(*key, member.get("attachment_ordinal"))] = {**member, "claims": claims} if claims else member
-    return view, members
-
-
-def coverage_record(record, members):
-    sequence = record["sequence"]
-    if record.get("series") == BENEFIT_SERIES:
-        sequence = sequence.rsplit(":", 1)[-1]
-    key = record["key"], sequence
-    member = members.get((*key, record.get("coverage_ordinal"))) or members.get((*key, None))
-    if member is None:
-        return record
-    return {**record, "title": member.get("title_display") or record["title"],
-            "classDisplay": " › ".join(member.get("path_display", ())), "coverageMember": member}
 
 
 def _apply_coverage_classes(records: list[dict], classes: dict[tuple[str, str], str]) -> None:

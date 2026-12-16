@@ -13,8 +13,7 @@ from urllib.parse import quote
 from urllib.request import urlopen
 
 from drug_criteria.contracts.criterion_text import criterion_text
-from drug_criteria.contracts.lookup_scoring import SCORING, packed_terms, unpack_terms
-from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
+from drug_criteria.contracts.lookup_scoring import SCORING, packed_terms
 from drug_criteria.infra.common import file_sha256
 from drug_criteria.search.local import LOOKUP_VERSION, lookup_words, query_forms
 from drug_criteria.search.semantic.build import (
@@ -125,29 +124,7 @@ def current_criteria(groups, catalog, as_of):
         yield source_item(identity, record, pages[identity])
 
 
-def vector_model(purpose):
-    return f"{COMMIT}/{purpose}/" + "/".join(FILE_HASHES.values())
-
-
-def vector_cache(cache, purpose, model, authority, source, compute):
-    cache.execute("""CREATE TABLE IF NOT EXISTS publication_vectors (
-        purpose TEXT, model TEXT, authority TEXT, source TEXT, checksum TEXT NOT NULL, vector BLOB NOT NULL,
-        PRIMARY KEY (purpose, model, authority, source))""")
-    key = purpose, model, authority, source
-    record = cache.execute("""SELECT checksum, vector FROM publication_vectors
-        WHERE purpose=? AND model=? AND authority=? AND source=?""", key).fetchone()
-    if record is not None:
-        checksum, vector = record
-        if checksum != digest(vector):
-            raise ValueError("게시용 의미 검색 캐시의 벡터 지문이 다릅니다.")
-        return vector, True
-    vector = compute()
-    cache.execute("INSERT OR IGNORE INTO publication_vectors VALUES (?, ?, ?, ?, ?, ?)",
-                  (*key, digest(vector), vector))
-    return vector, False
-
-
-def criterion_vectors(cache_db, items, encoder, *, approved_spans=None, authority=None):
+def criterion_vectors(cache_db, items, encoder, *, approved_spans=None):
     items = list(items)
     if approved_spans is not None:
         actual = {item["item_id"]: span_receipt(item) for item in items}
@@ -156,7 +133,7 @@ def criterion_vectors(cache_db, items, encoder, *, approved_spans=None, authorit
     vectors = bytearray()
     counts = []
     hits = added = 0
-    model_key = vector_model(CACHE_FORMAT)
+    model_key = f"{COMMIT}/{CACHE_FORMAT}/" + "/".join(FILE_HASHES.values())
     with closing(sqlite3.connect(cache_db)) as cache:
         cache.execute("""CREATE TABLE IF NOT EXISTS chunks (
             model TEXT, tokens TEXT, vector BLOB NOT NULL, PRIMARY KEY (model, tokens))""")
@@ -164,21 +141,18 @@ def criterion_vectors(cache_db, items, encoder, *, approved_spans=None, authorit
             start = len(vectors) // DIM
             for tokens in encoder.passage(item):
                 key = (model_key, hashlib.sha256(struct.pack(f"<{len(tokens)}I", *tokens)).hexdigest())
-                if authority:
-                    span = digest(json.dumps(span_receipt(item), ensure_ascii=False, sort_keys=True).encode())
-                    vector, hit = vector_cache(cache, "criterion-passage-v1", model_key, authority,
-                                               digest(f"{span}/{key[1]}".encode()),
-                                               lambda: quantize_vector(encoder.vector(tokens)))
+                result = cache.execute("SELECT vector FROM chunks WHERE model=? AND tokens=?", key).fetchone()
+                if result is None:
+                    vector = quantize_vector(encoder.vector(tokens))
+                    if len(vector) != DIM or not any(vector):
+                        raise ValueError("의미 검색 벡터가 올바르지 않습니다.")
+                    cache.execute("INSERT OR IGNORE INTO chunks VALUES (?, ?, ?)", (*key, vector))
+                    added += 1
                 else:
-                    result = cache.execute("SELECT vector FROM chunks WHERE model=? AND tokens=?", key).fetchone()
-                    hit = result is not None
-                    vector = result[0] if hit else quantize_vector(encoder.vector(tokens))
-                    if not hit:
-                        cache.execute("INSERT OR IGNORE INTO chunks VALUES (?, ?, ?)", (*key, vector))
-                if len(vector) != DIM or not any(vector):
-                    raise ValueError("의미 검색 벡터가 올바르지 않습니다.")
-                hits += hit
-                added += not hit
+                    vector, = result
+                    if len(vector) != DIM or not any(vector):
+                        raise ValueError("저장된 의미 검색 벡터가 올바르지 않습니다.")
+                    hits += 1
                 vectors.extend(vector)
             counts.append(len(vectors) // DIM - start)
             cache.commit()
@@ -189,62 +163,29 @@ def criterion_vectors(cache_db, items, encoder, *, approved_spans=None, authorit
     return items, counts, bytes(vectors)
 
 
-def term_vectors(cache_db, terms, encoder, *, authority=None):
+def term_vectors(cache_db, terms, encoder):
     import numpy as np
 
-    model_key = vector_model("query")
+    model_key = f"{COMMIT}/query/" + "/".join(FILE_HASHES.values())
     rows = []
-
-    def infer(term):
-        tokens = encoder.tokenizer.encode(f"query: {term}").ids[:MAX_TOKENS]
-        vector = np.asarray(encoder.vector(tokens), dtype="<f4")
-        if vector.shape != (DIM,) or not np.isfinite(vector).all() or not vector.any():
-            raise ValueError("유사 기준 용어 벡터가 올바르지 않습니다.")
-        return vector.tobytes()
-
     with closing(sqlite3.connect(cache_db)) as cache:
         cache.execute("""CREATE TABLE IF NOT EXISTS queries (
             model TEXT, text TEXT, vector BLOB NOT NULL, PRIMARY KEY (model, text))""")
         for term in terms:
-            if authority:
-                raw, _ = vector_cache(cache, "lookup-query-v1", model_key, authority, digest(term.encode()),
-                                      lambda: infer(term))
+            result = cache.execute("SELECT vector FROM queries WHERE model=? AND text=?", (model_key, term)).fetchone()
+            if result is None:
+                tokens = encoder.tokenizer.encode(f"query: {term}").ids[:MAX_TOKENS]
+                vector = np.asarray(encoder.vector(tokens), dtype="<f4")
+                if vector.shape != (DIM,) or not np.isfinite(vector).all() or not vector.any():
+                    raise ValueError("유사 기준 용어 벡터가 올바르지 않습니다.")
+                cache.execute("INSERT OR IGNORE INTO queries VALUES (?, ?, ?)", (model_key, term, vector.tobytes()))
             else:
-                result = cache.execute("SELECT vector FROM queries WHERE model=? AND text=?", (model_key, term)).fetchone()
-                raw = result[0] if result else infer(term)
-                if result is None:
-                    cache.execute("INSERT OR IGNORE INTO queries VALUES (?, ?, ?)", (model_key, term, raw))
-            vector = np.frombuffer(raw, dtype="<f4")
-            if vector.shape != (DIM,) or not np.isfinite(vector).all() or not vector.any():
-                raise ValueError("저장된 유사 기준 용어 벡터가 올바르지 않습니다.")
+                vector = np.frombuffer(result[0], dtype="<f4")
+                if vector.shape != (DIM,):
+                    raise ValueError("저장된 유사 기준 용어 벡터가 올바르지 않습니다.")
             rows.append(vector)
         cache.commit()
     return np.stack(rows) if rows else np.zeros((0, DIM), dtype="<f4")
-
-
-def audit_vector_cache(cache_db, authority, index_sha256):
-    import numpy as np
-
-    query_authority = digest(f"{authority}/{index_sha256}".encode())
-    current = {"criterion-passage-v1": authority, "lookup-query-v1": query_authority}
-    models = {"criterion-passage-v1": vector_model(CACHE_FORMAT), "lookup-query-v1": vector_model("query")}
-    counts = Counter()
-    with closing(sqlite3.connect(cache_db.resolve().as_uri() + "?mode=ro", uri=True)) as cache:
-        if cache.execute("PRAGMA quick_check").fetchone() != ("ok",):
-            raise ValueError("게시용 의미 검색 캐시의 SQLite 무결성을 확인할 수 없습니다.")
-        for purpose, model, scope, source, checksum, vector in cache.execute(
-                "SELECT purpose, model, authority, source, checksum, vector FROM publication_vectors"):
-            if (purpose not in models or models[purpose] != model or checksum != digest(vector)
-                    or any(re.fullmatch(r"[0-9a-f]{64}", value) is None for value in (scope, source))):
-                raise ValueError("게시용 의미 검색 캐시의 원천·모델·산출물 지문이 다릅니다.")
-            values = np.frombuffer(vector, dtype="i1" if purpose == "criterion-passage-v1" else "<f4")
-            if values.shape != (DIM,) or not np.isfinite(values).all() or not values.any():
-                raise ValueError("게시용 의미 검색 캐시의 벡터 형태가 올바르지 않습니다.")
-            if current[purpose] == scope:
-                counts[purpose] += 1
-    if counts.keys() != current.keys():
-        raise ValueError("현재 게시판에 필요한 의미 검색 캐시 영수증이 없습니다.")
-    return counts
 
 
 def _document(row):
@@ -266,15 +207,11 @@ def lookup_documents(items, index):
     return documents
 
 
-def series_targets(index, as_of, *, enforce_link_fields=False):
+def series_targets(index, as_of):
     current = {}
     for row in index:
         if not row.get("series") or not row["class_no"] or (row["effective_date"] and row["effective_date"] > as_of):
             continue
-        if enforce_link_fields and row["series"] in {"hira_onc", "hira_guideline"}:
-            aliases = ONC_SECTION_ALIASES.get(row["title"], "") if row["series"] == "hira_onc" else ""
-            if row["body"] or not row.get("link_only") or (row.get("aliases") or "") != aliases:
-                raise ValueError("심평원 링크 자료에는 허용된 제목과 별칭만 색인할 수 있습니다.")
         order = row["effective_date"], str(row["sequence"]), row["ordinal"]
         if row["key"] not in current or order > current[row["key"]][0]:
             current[row["key"]] = order, row
@@ -408,7 +345,7 @@ def term_postings(content, scores, documents, dates, lengths):
     return postings
 
 
-def term_similarity(cache_db, terms, encoder, chunk_vectors, counts, *, authority=None):
+def term_similarity(cache_db, terms, encoder, chunk_vectors, counts):
     import numpy as np
 
     if not terms:
@@ -416,37 +353,21 @@ def term_similarity(cache_db, terms, encoder, chunk_vectors, counts, *, authorit
     vectors = np.frombuffer(chunk_vectors, dtype="i1").reshape(-1, DIM).astype(np.float64)
     vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
     starts = np.cumsum([0, *counts[:-1]])
-    matrix = term_vectors(cache_db, terms, encoder, authority=authority).astype(np.float64)
+    matrix = term_vectors(cache_db, terms, encoder).astype(np.float64)
     return dict(zip(terms, np.maximum.reduceat(matrix @ vectors.T, starts, axis=1)))
 
 
-def verify_lookup_terms(serialized, content, targets, title_terms, generic):
-    value = json.loads(serialized)
-    terms = unpack_terms(value["terms"])
-    if (value["targets"] != targets or terms.keys() != content.keys() or value["title_terms"] != title_terms
-            or value["generic"] != sorted(generic) or value["codes"] or value["relations"]):
-        raise ValueError("유사 기준 조회가 승인된 대상 및 용어와 일치하지 않습니다.")
-    for term, (weight, rows) in terms.items():
-        counts, _ = content[term]
-        found = sum(count > 0 for count in counts)
-        if (weight != round(math.log(len(targets) / found) * 1000)
-                or len(set(rows)) != min(found, POSTINGS) or len(rows) != len(set(rows))
-                or any(type(row) is not int or not 0 <= row < len(targets) or not counts[row] for row in rows)):
-            raise ValueError("유사 기준 용어 위치에 승인된 본문 근거가 없습니다.")
-
-
-def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_spans=None, authority=None):
+def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_spans=None):
     encoder = Encoder(model_files(model_cache(cache), None), threads)
     items, counts, chunk_vectors = criterion_vectors(cache / "vectors.sqlite", items, encoder,
-                                                     approved_spans=approved_spans, authority=authority)
-    series = series_targets(index, as_of, enforce_link_fields=bool(authority))
+                                                     approved_spans=approved_spans)
+    series = series_targets(index, as_of)
     documents = [*lookup_documents(items, index), *(document for _, _, document in series)]
     targets = [*([item["item_id"], item["valid_from"]] for item in items), *([key, date] for key, date, _ in series)]
     terms, title_words = vocabulary(documents)
     content, title_terms, generic, lengths = term_counts(documents, terms, title_words)
     shared = [term for term, (found, _) in content.items() if sum(count > 0 for count in found[:len(items)]) > 1]
-    query_authority = {"authority": digest(f"{authority}/{index_sha256}".encode())} if authority else {}
-    scores = term_similarity(cache / "vectors.sqlite", shared, encoder, chunk_vectors, counts, **query_authority)
+    scores = term_similarity(cache / "vectors.sqlite", shared, encoder, chunk_vectors, counts)
     forms, formless = title_forms(documents, len(items))
     lookup = {
         "version": LOOKUP_VERSION, "as_of": as_of, "model": MODEL, "commit": COMMIT,
@@ -461,8 +382,6 @@ def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_
         "terms": packed_terms(term_postings(content, scores, documents, [date for _, date in targets], lengths)),
     }
     content_bytes = (json.dumps(lookup, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
-    if authority:
-        verify_lookup_terms(content_bytes, content, targets, title_terms, generic)
     print(f"유사 기준 조회 대상 {len(targets)}개 · 용어 {len(lookup['terms'])}개 · 제목 용어 {len(title_terms)}개 · "
           f"별칭 {len(lookup['aliases'])}개 · {len(content_bytes):,}바이트", flush=True)
     return content_bytes
@@ -471,15 +390,14 @@ def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_
 def lookup_builder(cache, threads, as_of, approved_spans=None):
     built = {}
 
-    def build(groups, catalog, index, index_sha256, *, authority=None):
+    def build(groups, catalog, index, index_sha256):
         items = list(current_criteria(groups, catalog, as_of))
-        receipt = digest(json.dumps([[span_receipt(item) for item in items], index_sha256, authority],
+        receipt = digest(json.dumps([[span_receipt(item) for item in items], index_sha256],
                                     ensure_ascii=False).encode())
         if "content" not in built:
             built.update(receipt=receipt, content=build_lookup(items, index, cache, threads, as_of, index_sha256,
-                                                               approved_spans=approved_spans, authority=authority))
-            built["sha256"] = digest(built["content"])
-        elif built["receipt"] != receipt or digest(built["content"]) != built["sha256"]:
+                                                               approved_spans=approved_spans))
+        elif built["receipt"] != receipt:
             raise ValueError("유사 기준 조회 입력이 빌드 중에 바뀌었습니다.")
         return built["content"]
 

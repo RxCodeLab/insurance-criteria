@@ -146,7 +146,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
                       latest_notice: str = "", mfds_build: str = "", *, product_suffixes: tuple[str, ...] = PRODUCT_STRIPPED,
                       lookup_bytes: bytes | None = None, series_notes: dict[str, dict] | None = None,
                       coverage: dict | None = None, coverage_bytes: bytes | None = None, product_digest: str = "",
-                      target_digest: str = "", stage4b_digest: str = "", notice_grams: str = "", collected: str = "", newest_notices: dict | None = None) -> str:
+                      target_digest: str = "", stage4b_digest: str = "", collected: str = "", newest_notices: dict | None = None) -> str:
     notes = series_notes or {}
     role_ranks = {role: rank for rank, role in enumerate(ROLE_ORDER)}
     head = index_head(latest_notice)
@@ -155,7 +155,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
     if coverage is not None:
         digest = sha256(coverage_bytes).hexdigest()
         head += f'\n<meta name="coverage-phase1" content="coverage/phase1.json" data-sha256="{digest}">'
-        scope = scope_markup(coverage, brief=bool(stage4b_digest))
+        scope = scope_markup(coverage)
     head += '\n<link rel="alternate" type="application/atom+xml" title="월별 급여기준 변경" href="changes/atom.xml">'
     if lookup_bytes is not None:
         digest = sha256(lookup_bytes).hexdigest()
@@ -166,8 +166,6 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         head += f'\n<meta name="search-stage4b" content="{MANIFEST_PATH}" data-sha256="{stage4b_digest}">'
     if target_digest:
         head += f'\n<meta name="search-targets" content="{TARGET_INDEX}" data-sha256="{target_digest}">'
-    if notice_grams:
-        head += f'\n<meta name="document-grams" content="{notice_grams}">'
     if newest_notices:
         head += f'\n<meta name="newest-notices" content="{html_escape(json.dumps(newest_notices, separators=(",", ":")))}">'
     return (
@@ -175,7 +173,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         .replace("__SCOPE__", scope)
         .replace("__HIRA_PRODUCT_SOURCE__", (f'<p class="meta">약가기준 출처 <a href="{SOURCE_PAGE}">'
                                              f'{SOURCE_CREDIT}</a></p>') if product_digest else "")
-        .replace("__STAGE4B_QUERY_HELP__", (' · 치료재료·행위 코드, <span>산정특례 V코드</span> · '
+        .replace("__STAGE4B_QUERY_HELP__", (' · 치료재료·행위 코드, 산정특례 V코드 · '
                                              '<a href="targets/material.html?mode=all" data-coverage-link>치료재료 품명 찾기</a>')
                  if stage4b_digest else "")
         .replace("__DATE_CONTROL__", date_control(search=True, collected=collected) if coverage is not None else "")

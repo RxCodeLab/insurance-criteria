@@ -3,9 +3,10 @@ import re
 from drug_criteria.parsing.hira_dates import dates, first_date, notice_no
 
 
-from drug_criteria.contracts.site_series import ONC_BOOK as COMPILATION, ONC_BOOK_URL as COMPILATION_URL
+COMPILATION = "onc/compilation-2025-210.pdf"
 
 
+COMPILATION_URL = "https://www.hira.or.kr/ebooksc/2026/01/BZ202601052750163.pdf"
 ONC_DIGEST = "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53"
 
 

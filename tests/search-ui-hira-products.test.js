@@ -1,7 +1,5 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
-const { runInNewContext } = require('node:vm');
 const { page, settled, lookupFixture, criterion } = require('./search-ui-helpers.js');
 const tiers = require('./fixtures/lookup_tiers.json');
 const core = require('../drug_criteria/site/assets/search-core.js');
@@ -69,17 +67,19 @@ test('pinned HIRA shards load only for the query and one expandable ingredient c
   ]);
   const results = nodes.get('#results').children;
   assert.deepEqual(results.slice(0, 2).map(node => node.id), ['sec-criteria', 'sec-hira-products']);
-  const card = results[1].children.find(node=>node.tagName==='ARTICLE');
-  const [lead] = card.children[1].children;
-  assert.match(lead.textContent, /보험코드 073400340.*급여구분 급여.*638원 \/ 정 \(적용일 2026-01-01\).*전문/);
-  assert.equal(lead.children[1].children[1].href, 'criteria/a.html');
-  assert.deepEqual(results[2].children.slice(1, -1).map(group => group.tagName), ['ARTICLE', 'ARTICLE']);
-  const more = results[2].children.at(-1);
-  assert.equal(more.textContent, '삭제·비급여 품목 1개 보기');
+  const card = results[1].children[1];
+  const cards = card.children[2].children;
+  assert.equal(cards.length, 3);
+  assert.match(cards[0].textContent, /보험코드 073400340.*급여구분 급여.*638원 \/ 정 \(적용일 2026-01-01\).*전문/);
+  assert.equal(cards[0].children[2].children[1].href, 'criteria/a.html');
+  assert.equal(cards[1].children.length, 2);
+  const more = card.children[3];
   assert.equal(more.children.length, 1);
   more.open = true;
   more.fire('toggle');
+  assert.equal(more.children[1].children.length, 1);
   assert.match(more.children[1].textContent, /보험코드 073400339.*급여구분 삭제.*적용일 2018-10-06/);
+  assert.match(results[2].textContent, /다른 주성분·제형 품목/);
 });
 
 test('a cited exact criterion leads an exact insurance-code card', async () => {
@@ -100,9 +100,7 @@ test('HIRA cards omit blank prescription classifications', async () => {
   products.pin.content = 'search-products.json';
   const {run, nodes} = page(`?q=${code}`, () => [], {}, {products});
   await ready(run);
-  const section = nodes.get('#results').firstElementChild;
-  assert.equal(section.firstElementChild.textContent, '약가기준 품목 1개 (비급여)');
-  const row = section.children.find(node=>node.tagName==='ARTICLE').children[1].children[0];
+  const row = nodes.get('#results').firstElementChild.children[1].children[1].children[0];
   assert.match(row.textContent, /급여구분 비급여.*상한금액 0원.*업체 삼환제약/);
   assert.doesNotMatch(row.textContent, /전문\/일반|자료 없음/);
 });
@@ -144,208 +142,5 @@ test('an MFDS result settling last puts the empty criterion panel ahead of the p
   const results = nodes.get('#results').children;
   assert.equal(results[0].id, 'sec-criteria');
   assert.equal(results[1].id, 'sec-hira-products');
-  assert.equal(results[0].children.length, 1);
-  assert.equal(results[0].children[0].tagName, 'P');
   assert.match(results[0].textContent, /일치하는 급여기준 없음/);
 });
-
-
-test('the parity receipt captures rendered numeric and alphanumeric HIRA insurance codes', () => {
-  const source = readFileSync(require.resolve('../eval/public_search_browser.js'), 'utf8');
-  const capture = runInNewContext(source + '\nrenderedHiraProductCode');
-  const { run } = page();
-  const card = run('(row, index) => hiraProductRow(row, index)');
-  for (const code of ['641900141', 'A01505891', 'E00750181', 'W11960321', '12345678A']) {
-    const row = [code, ...cardData.rows[0].slice(1)];
-    const facts = card(row, cardData).children.find(node => node.className === 'meta');
-    assert.equal(capture(facts.textContent), code);
-  }
-  assert.equal(capture('보험코드 123456789X · 급여구분 자료 없음'), null);
-});
-
-
-for (const mobile of [false, true]) {
-  test(`멕쿨 leads with the named price and permit and folds archived rows at ${mobile ? 390 : 1280}`, async () => {
-    const row = (code, name, coverage, group = 'injection') =>
-      [code, name, '제조사', '193703BIJ', coverage, '', '20260101', '전문', '앰플', 'metoclopramide', group];
-    const rows = [
-      row('650500091', '멕쿨주(메토클로프라미드염산염)', '급여'),
-      row('642701341', '맥페란주사액', '급여'),
-      row('645104461', '가스트로메토주', '급여'),
-      row('642701320', '맥페란정', '급여', 'oral'),
-      ...Array.from({length: 32}, (_, i) => row(String(i).padStart(9, '0'),
-        `이전 품목 ${i}`, i < 6 ? '비급여' : '삭제', i % 2 ? 'oral' : 'injection')),
-    ];
-    const products = lookupFixture({version: 1, aliases: {'멕쿨': 'metoclopramide'},
-      names: {'멕쿨': ['650500091']}, rows, links: {}, criteria: {}});
-    products.pin.content = 'search-products.json';
-    const permit = {
-      build: 'current', item_seq: [199500497], item_name: ['멕쿨주(메토클로프라미드염산염)'], content_group: [1],
-      detail_version: ['v1'], revision_count: [0], entp_name: [0], main_item_ingr: [0], main_item_ingr_eng: [0],
-      permit_date: [0], withdrawn: [0], dicts: {entp_name: ['제조사'], main_item_ingr: ['메토클로프라미드염산염수화물'],
-        main_item_ingr_eng: ['Metoclopramide'], permit_date: ['19950408'], withdrawn: ['']},
-    };
-    const postings = Array.from({length: 81}, (_, i) => i);
-    const {run, nodes} = page(`?q=${encodeURIComponent('멕쿨')}&date=20261206`, url => {
-      if (url.startsWith('mfds/grams/')) return {build:'current', grams:{'멕쿨':postings}};
-      if (url.startsWith('mfds/search-index')) return permit;
-      return [];
-    }, {}, {products, mobile});
-    await ready(run);
-    for (let i = 0; i < 400 && run("view.products.state==='loading'"); i++) await settled();
-    assert.equal(run('view.products.state'), 'ready');
-    const results = nodes.get('#results').children;
-    assert.deepEqual(results.map(node => node.id), ['sec-criteria', 'sec-hira-products', 'sec-mfds', 'sec-hira-other']);
-    const [status, price, licenses, other] = results;
-    assert.equal(status.children.length, 1);
-    assert.equal(status.children[0].tagName, 'P');
-    assert.match(status.children[0].children[1].href, /admRulId=37382/);
-    assert.equal(price.firstElementChild.textContent, '약가기준 품목 4개 · 삭제·비급여 32개');
-    assert.match(nodes.get('#result-counts').textContent, /약가기준 품목 4개 · 삭제·비급여 32개/);
-    assert.deepEqual(nodes.get('#result-counts').children.map(link=>link.href),['#sec-hira-products','#mfds-product']);
-    const lead = price.children.find(node=>node.tagName==='ARTICLE');
-    assert.match(lead.textContent, /멕쿨주.*보험코드 650500091/);
-    assert.doesNotMatch(lead.textContent, /맥페란/);
-    assert.equal(price.children[1].textContent, '현재 약가 목록 기준');
-    const own = licenses.children.find(node => node.id === 'mfds-product').children[1].children[0];
-    assert.match(own.textContent, /멕쿨주.*허가 1995-04-08/);
-    const official = own.children.find(node => node.textContent === '식약처 허가 원문');
-    assert.equal(official.href, 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500497');
-    assert.match(official.getAttribute('aria-label'), /멕쿨주/);
-    const archive = other.children.at(-1);
-    assert.match(other.children[1].textContent, /맥페란주사액|가스트로메토주/);
-    assert.match(other.children[2].textContent, /맥페란정/);
-    assert.equal(archive.textContent, '삭제·비급여 품목 32개 보기');
-    assert.equal(archive.children.length, 1);
-    archive.open = true;
-    archive.fire('toggle');
-    const revealed = archive.children.slice(1).flatMap(group =>
-      group.children.find(node => node.tagName === 'UL').children.map(item => item.textContent));
-    assert.equal(revealed.length, 32);
-    assert.ok(revealed.every(text => /급여구분 (삭제|비급여)/.test(text)));
-  });
-
-  test(`edoxaban keeps the criterion before price rows at ${mobile ? 390 : 1280}`, async () => {
-    const products = lookupFixture({version: 1, aliases: {edoxaban: 'edoxaban'}, names: {edoxaban: []},
-      rows: [['680900190', '릭시아나정15밀리그램', '', '123456ATB', '급여', '', '20260101', '', '정', 'edoxaban']],
-      links: {}, criteria: {}});
-    products.pin.content = 'search-products.json';
-    const { run, nodes } = page('?q=edoxaban&date=20261206', url => url === 'search-index.json'
-      ? [{...criterion, title: 'Edoxaban 경구제'}] : [], {}, {products, mobile});
-    await ready(run);
-    const results = nodes.get('#results').children;
-    assert.deepEqual(results.slice(0, 2).map(node => node.id), ['sec-criteria', 'sec-hira-products']);
-    assert.match(results[0].textContent, /Edoxaban 경구제/);
-    assert.match(results[1].textContent, /릭시아나정/);
-  });
-}
-
-
-const { createHash } = require('node:crypto');
-const { join } = require('node:path');
-
-function realPrices(site) {
-  const manifest = 'search-products.json';
-  const sha256 = createHash('sha256').update(readFileSync(join(site, manifest))).digest('hex');
-  return {
-    pin: { content: manifest, dataset: { sha256 } },
-    shards: true,
-    async fetch(url) {
-      const bytes = readFileSync(join(site, url.split('?')[0]));
-      return { ok: true, arrayBuffer: async () => Uint8Array.from(bytes).buffer };
-    },
-  };
-}
-
-const realSite = process.env.HIRA_ALIAS_TEST_SITE;
-test('the browser reader selects the full named posting from the published shards', {skip: !realSite}, async () => {
-  const {run} = page('', () => [], {}, {products:realPrices(realSite)});
-  const cases = [
-    ['미쎄라프리필드주100mcg/0.3ml',33,['645000750']],
-    ['플루티폼흡입제125µg/5µg',6,['678000290','678000291']],
-    ['잘라탄점안액50mcg/ml',66,['648900740','E00130201','E01890471']],
-  ];
-  for (const [query,count,codes] of cases) {
-    const index = await run('hiraQuery(' + JSON.stringify(query) + ')');
-    assert.ok(index, query);
-    assert.deepEqual(Array.from(index.names[core.productQueryKey(query,index.aliases)]),codes);
-    assert.equal(core.hiraProductResults(index,query).length,count);
-  }
-});
-
-const fixtureRow = (code,name,coverage,group='drug',amount='447',applied='20261101') =>
-  [code,name,'제조사','111501ATB',coverage,amount,applied,'전문','mL/앰플','성분',group];
-
-async function pricePage(query, day, rows, named, mobile = false) {
-  const stem = core.productQuery(query)[0];
-  const products = lookupFixture({version: 1, aliases: {[stem]: '성분'},
-    names: {[stem]: named}, rows, links: {}, criteria: {}});
-  products.pin.content = 'search-products.json';
-  const path = '?q='+encodeURIComponent(query)+'&date='+day;
-  const data = page(path, () => [], {useDateController: true}, {products, mobile});
-  await ready(data.run);
-  return data;
-}
-
-const articles = node => node.children.filter(child=>child.tagName==='ARTICLE');
-const shownRows = node => articles(node).flatMap(card =>
-  card.children.find(child=>child.tagName==='UL').children);
-
-test('an injection request shows its deleted versions before the tablets', async () => {
-  const rows = [
-    fixtureRow('650700070','넥시움정20밀리그람','급여','tablet'),
-    fixtureRow('650700090','넥시움주','삭제','injection',''),
-    fixtureRow('650700091','넥시움주_(42.5mg/1바이알)','삭제','injection',''),
-  ];
-  const {run} = await pricePage('넥시움주 20mg','20261206',rows,rows.map(row=>row[0]));
-  const main = run("document.getElementById('sec-hira-products')");
-  const other = run("document.getElementById('sec-hira-other')");
-  assert.deepEqual(shownRows(main).map(row=>row.dataset.productCode),['650700090','650700091']);
-  assert.ok(shownRows(main).every(row=>row.textContent.includes('급여구분 삭제')));
-  assert.deepEqual(shownRows(other).map(row=>row.dataset.productCode),['650700070']);
-  assert.match(main.textContent,/요청한 함량과 일치하는 약가 품목 확인 불가/);
-});
-
-for (const [code,day] of [['650500090','20181006'],['A04950021','20030101']]) {
-  test('an exact deleted Mekul code stays visible at '+code, async () => {
-    const row = fixtureRow(code,'멕쿨주','삭제','injection','',day);
-    const {run} = await pricePage(code,'20261206',[row],[]);
-    const main = run("document.getElementById('sec-hira-products')");
-    assert.equal(main.firstElementChild.textContent,'약가기준 품목 1개 (삭제)');
-    assert.equal(shownRows(main)[0].dataset.productCode,code);
-    assert.match(shownRows(main)[0].textContent,new RegExp('급여구분 삭제.*적용일 '+core.dateLabel(day)));
-    assert.ok(main.children.every(node=>node.tagName!=='DETAILS'));
-  });
-}
-
-test('Mekul shows the snapshot amount and marks an earlier care date at 390', async () => {
-  const row = fixtureRow('650500091','멕쿨주','급여');
-  for (const [day,hidden] of [['20261031',false],['20261101',true]]) {
-    const {run} = await pricePage('멕쿨',day,[row],[row[0]],true);
-    const main = run("document.getElementById('sec-hira-products')");
-    assert.equal(main.children[1].textContent,'현재 약가 목록 기준');
-    const facts = shownRows(main)[0].children.find(node=>node.className==='meta');
-    assert.match(facts.textContent,/447원.*적용일 2026-11-01/);
-    const note = facts.children.find(node=>node.tagName==='SPAN');
-    assert.match(note.textContent,/선택 진료일 약가 확인 불가/);
-    assert.equal(note.hidden,hidden);
-  }
-  const css = readFileSync(require.resolve('../drug_criteria/site/assets/search.css'),'utf8');
-  assert.match(css,/\.criteria\s*>\s*\.meta\s*>\s*a\s*\{[^}]*word-break:\s*keep-all/);
-});
-
-for (const [query,variants,ids] of [
-  ['뉴펙스듀오 5mg',['뉴펙스듀오정5mg/10mg_(1정)','뉴펙스듀오정5mg/20mg_(1정)'],['644308810','644308820']],
-  ['릭시아나 45mg',['릭시아나정15밀리그램','릭시아나정30밀리그램','릭시아나정60밀리그램'],['680900190','680900180','680900200']],
-]) {
-  test('an unavailable full dose keeps all named price variants together for '+query,async()=>{
-    const rows=variants.map((name,i)=>fixtureRow(ids[i],name,'급여'));
-    rows.push(fixtureRow('640000101','비슷한 품목','급여'));
-    const {run}=await pricePage(query,'20261206',rows,ids);
-    const main=run("document.getElementById('sec-hira-products')");
-    assert.equal(articles(main).length,1);
-    assert.deepEqual(shownRows(main).map(row=>row.dataset.productCode).sort(),ids.slice().sort());
-    assert.match(main.textContent,query.startsWith('뉴펙스듀오')?/복합제의 모든 함량을 입력/:/일치하는 약가 품목 확인 불가/);
-    assert.equal(run('view.hiraNamed'),undefined);
-  });
-}

@@ -6,18 +6,8 @@ const criterionNoticeHeading=record=>record.series&&!record.notice_number?'':`${
 const byNewest=(a,b)=>b.effective_date.localeCompare(a.effective_date)||b.sequence.localeCompare(a.sequence);
 const baseName=name=>name.replace(/[(].*$/,'');
 const brandName=name=>baseName(name).replace(/[0-9][0-9./]*(밀리그램|밀리그람|그램|그람|밀리리터|리터|마이크로그램|mg|㎎|㎍|ml|㎖|g|iu|%|만단위|단위).*$/i,'').trim().toLowerCase();
-const normalizeSearchText=text=>text.normalize('NFKC').replace(/[‐‑‒–—−]/g,'-').toLowerCase().replace(/\s+/g,' ').trim();
+const normalizeSearchText=text=>text.toLowerCase().replace(/\s+/g,' ').trim();
 const compactName=text=>String(text).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
-const documentAlphabet='0123456789abcdefghijklmnopqrstuvwxyz';
-function documentMayMatch(grams,phrase){
-  if(!grams||grams.length!==5832||!/^[a-z0-9]{3,}$/.test(phrase))return true;
-  for(let i=2;i<phrase.length;i++){
-    const offset=(documentAlphabet.indexOf(phrase[i-2])*36+documentAlphabet.indexOf(phrase[i-1]))*36+
-      documentAlphabet.indexOf(phrase[i]);
-    if(!(grams.charCodeAt(offset>>3)&1<<(offset&7)))return false;
-  }
-  return true;
-}
 const koreanPhrase=text=>/^[가-힣 ]+$/.test(text);
 const phraseIn=(field,phrase)=>field.includes(phrase)||(koreanPhrase(phrase)&&compactName(field).includes(compactName(phrase)));
 const noticeCode=/^(?:(?:고시|공고)\s*)?제?\s*((?:19|20)[0-9]{2}-[0-9]{1,4})\s*호?$/;
@@ -25,116 +15,34 @@ const codeShape=/^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z]|[0-9]{4}[0-9A-Z]{2}[A-
 const latinFeeCode=/^[A-Z]{2}[0-9]{3,4}$/;
 const koreanProcedure=/^([가나다라마바사아자차카타파하거너더러머버서어저처고노도로모보소오조초])[ \t]*(?:-[ \t]*)?(\d{2,4}(?:[가-힣]\d{1,2}|-\d{1,3})?)$/;
 function codeKey(phrase){
-  const text=phrase.normalize('NFKC').replace(/[‐‑‒–—−]/g,'-').trim();
+  const text=phrase.normalize('NFKC').replace(/[‐‑‒–−]/g,'-').trim();
   const procedure=text.match(koreanProcedure);
   if(procedure)return procedure[1]+procedure[2];
   const upper=text.toUpperCase();
   return text.match(noticeCode)?.[1]||((codeShape.test(upper)||latinFeeCode.test(upper))?text.toLowerCase():'');
 }
-const queryDate=/(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9]{7})|([12][0-9]{3})년 +([0-9]{1,2})월 +([0-9]{1,2})일)(?!\S)/g;
-const queryCancer=/(?<!\S)(비소세포폐암|소세포폐암|유방암|위암|대장암|간암|전립선암|난소암)(?!\S)/u;
-const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;
-const queryWart=/(?<!\S)사마귀\s*제거(?:술)?(?!\S)/u;
-const assignmentCode=/^[가-힣][0-9]{1,4}(?:-[0-9]+)?(?:[가-힣0-9-]|\([가-힣0-9]+\))*$/u;
-const feeCode=/^(?=[a-z0-9]*\d)[a-z0-9]{5}(?:[a-z0-9]{3,4})?$/;
-const queryCode=value=>codeKey(value)||((assignmentCode.test(value)||feeCode.test(value)||value==='v193')?value:'');
-function removeQueryFilters(query,keys){
-  if(keys.includes('cancer'))query=query.replace(queryCancer,' ');
-  if(keys.includes('line'))query=query.replace(queryLine,' ');
-  return query.trim().replace(/\s+/g,' ');
-}
-function parseQuery(text,day='',validDate=()=>false){
-  let query=normalizeSearchText(text);
-  const dates=query.length<=512?[...query.matchAll(queryDate)]:[];
-  let inline=false;
-  if(dates.length===1){
-    const match=dates[0];
-    const candidate=match[5]||(match[1]?match[1]+match[3]+match[4]:
-      match[6]+match[7].padStart(2,'0')+match[8].padStart(2,'0'));
-    const remainder=normalizeSearchText(query.slice(0,match.index)+' '+query.slice(match.index+match[0].length));
-    if(remainder&&validDate(candidate)){
-      day=candidate;
-      query=remainder;
-      inline=true;
-    }
-  }
-  const cancer=query.length<=512&&query.match(queryCancer),line=cancer&&query.match(queryLine);
-  const filters=line?{cancer:cancer[1],line:line[1]}:{};
-  const literal=line?normalizeSearchText(query.replace(queryCancer,' ').replace(queryLine,' ')):query;
-  const routeText=/[0-9]/.test(query)?query.replace(dosePattern,match=>doseSignature.test(match)?' ':match).replace(queryDate,' '):query;
-  const whole=routeText===query?queryCode(query):'',codes=whole?[whole]:[...new Set(routeText.split(' ').map(queryCode).filter(Boolean))];
-  const routes=query.length<=512&&queryWart.test(query)?['사마귀제거술']:[];
-  return {query,literal,codes:query.length>512||codes.length>8?[]:codes,routes,day,inline,filters};
-}
 const productFormEnd=/(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|주|정)$/;
-const permitFormEnd=/(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|현탁액|내복액|점비액|경질캡슐|흡입제|주사|크림|연고|겔|패취|패치|좌약|산|액|주|정)$/;
-const doseNumber='[0-9]+(?:\\.[0-9]+)?';
-const doseWord='마이크로그램|밀리그램|밀리그람|그램|그람|mcg|μg|ug|mg|g|단위|iu|%';
-const volumeWord='밀리리터|리터|ml|l';
-const doseAtom=doseNumber+'(?:\\s*(?:'+doseWord+'))?';
-const dosePattern=new RegExp('(?<![\\d./])'+doseAtom+'(?:\\s*/\\s*'+doseAtom+')*(?:\\s*/\\s*(?:'+doseNumber+'\\s*)?(?:'+volumeWord+'))?(?![a-z가-힣\\d.]|\\s*/)','g');
-const doseSignature=new RegExp(doseNumber+'\\s*(?:'+doseWord+')(?![a-z가-힣])');
-const doseAmount=new RegExp('^('+doseNumber+')\\s*('+doseWord+')?$');
-const doseVolume=new RegExp('^('+doseNumber+')?\\s*('+volumeWord+')$');
+const dosePattern=/(?<![\d./])([0-9]+(?:\.[0-9]+)?(?:\s*\/\s*[0-9]+(?:\.[0-9]+)?)*)\s*(마이크로그램|밀리그램|밀리그람|그램|그람|mcg|μg|µg|ug|mg|g|단위|iu|%)(?![a-z가-힣])/g;
+const doseVector=/(?<![\d./])([0-9]+(?:\.[0-9]+)?(?:\s*\/\s*[0-9]+(?:\.[0-9]+)?)+)$/;
 const doseUnits={마이크로그램:['mg',.001],mcg:['mg',.001],μg:['mg',.001],ug:['mg',.001],밀리그램:['mg',1],밀리그람:['mg',1],
   그램:['mg',1000],그람:['mg',1000],g:['mg',1000],단위:['iu',1]};
-function doseKey(expression,unitless=false){
-  const parts=expression.split(/\s*\/\s*/);
-  const volume=parts.length>1&&parts.at(-1).match(doseVolume);
-  if(volume)parts.pop();
-  const amounts=parts.map(part=>part.match(doseAmount));
-  if(!amounts.every(Boolean))return '';
-  const unit=amounts.at(-1)[2];
-  if(!unit&&(volume||amounts.some(amount=>amount[2])))return '';
-  const values=amounts.map(([,value,kind])=>{
-    kind=kind||unit||'';
-    const [normalized,factor]=doseUnits[kind]||[kind,1];
-    return [normalized,Math.round(Number(value)*factor*1e9)/1e9];
-  });
-  const kind=values[0][0];
-  if(unitless)return !volume&&values.every(([other])=>other===kind)?':'+amounts.map(amount=>Number(amount[1])).join('/'):'';
-  let key=values.every(([other])=>other===kind)?kind+':'+values.map(([,value])=>value).join('/'):
-    values.map(([other,value])=>other+':'+value).join('/');
-  if(volume)key+='/ml:'+Number(volume[1]||1)*(['l','리터'].includes(volume[2])?1000:1);
-  return key;
+function productDose(match){
+  const [unit,factor]=doseUnits[match[2]]||[match[2],1];
+  return unit+':'+match[1].split('/').map(value=>Math.round(Number(value)*factor*1e9)/1e9).join('/');
 }
 function productQuery(phrase){
   const text=phrase.normalize('NFKC').toLowerCase().trim();
-  if(/[0-9]$/.test(text)||doseSignature.test(text))for(const match of text.matchAll(dosePattern)){
-    const prefix=text.slice(0,match.index).trimEnd();
-    if(match.index+match[0].length!==text.length||prefix.endsWith('/')||!/[a-z가-힣]/.test(prefix))continue;
-    const dose=doseKey(match[0]);
-    if(dose&&(!dose.startsWith(':')||dose.includes('/')))return [compactName(prefix),dose];
-  }
+  const match=[...text.matchAll(dosePattern)].find(entry=>entry.index+entry[0].length===text.length);
+  if(match&&/[a-z가-힣]/.test(text.slice(0,match.index)))return [compactName(text.slice(0,match.index)),productDose(match)];
+  const vector=text.match(doseVector);
+  if(vector&&/[a-z가-힣]/.test(text.slice(0,vector.index)))return [compactName(text.slice(0,vector.index)),':'+vector[1].split('/').map(Number).join('/')];
   return [compactName(text),''];
 }
-function permitLabel(name,unitless=false){
-  const [title,pack='']=name.normalize('NFKC').toLowerCase().split('_(',2);
-  const label=title.split('(',1)[0].trim(),titleDose=doseSignature.test(label);
-  const text=titleDose?label:pack.replace(/\/\s*1\s*(?:정|캡슐|포|병|앰플|바이알)\s*\)?$/,'');
-  for(const match of text.matchAll(dosePattern)){
-    const prefix=text.slice(0,match.index).trimEnd();
-    if(!doseSignature.test(match[0])||prefix.endsWith('/'))continue;
-    const stem=compactName(titleDose?prefix:label),tail=text.slice(match.index+match[0].length).trimStart();
-    if(prefix.endsWith(',')||/^[;·]/.test(tail))return [stem,''];
-    if(!tail.includes(','))return [stem,doseKey(match[0],unitless)];
-    const amounts=text.slice(match.index).split(',').map(part=>part.trim());
-    const doses=amounts.map(part=>doseSignature.test(part)?doseKey(part,unitless):'');
-    return [stem,doses.every(Boolean)?[...new Set(doses)].join(','):''];
-  }
-  return [compactName(label),''];
-}
-const permitDose=(name,unitless=false)=>permitLabel(name,unitless)[1];
 function productDoseMatches(name,wanted){
-  return !!wanted&&permitDose(name,wanted.startsWith(':')).split(',').includes(wanted);
-}
-function incompleteCombinationDose(dose,wanted){
-  const prefix=wanted+'/';
-  return !!wanted&&dose.split(',').some(amount=>amount.startsWith(prefix)&&!amount.slice(prefix.length).startsWith('ml:'));
-}
-function productNameMatches(name,requested){
-  const [product]=permitLabel(name),form=productForm(requested);
-  return product.replace(permitFormEnd,'')===requested.replace(permitFormEnd,'')&&(!form||productForm(product)===form);
+  if(!wanted)return false;
+  const [label,pack='']=name.normalize('NFKC').toLowerCase().split('_(',2);
+  const match=label.split('(',1)[0].matchAll(dosePattern).next().value||pack.matchAll(dosePattern).next().value;
+  return !!match&&(wanted.startsWith(':')?':'+match[1].split('/').map(Number).join('/')===wanted:productDose(match)===wanted);
 }
 function productQueryKey(phrase,names){
   const [key]=productQuery(phrase),base=key.replace(productFormEnd,'');
@@ -174,10 +82,7 @@ const productsFirst=(shape,exactCriterion)=>shape==='product'||(shape==='code'&&
 function hiraProductRoute(phrase){
   const code=codeKey(phrase);
   if(code)return /^[a-z0-9]{9}$/.test(code)?`codes/${code.slice(0,3)}`:'';
-  return hiraNameRoute(productQuery(phrase)[0]);
-}
-function hiraNameRoute(key){
-  const [a='\0',b='\0']=Array.from(key);
+  const [a='\0',b='\0']=Array.from(productQuery(phrase)[0]);
   return a==='\0'?'':`names/${(a.codePointAt(0)*65599+b.codePointAt(0))%512}`;
 }
 function hiraProductGroups(rows){
@@ -203,35 +108,22 @@ function hiraProductResults(index,phrase){
   const canonical=own(index.aliases,key)?index.aliases[key]:'',named=new Set(own(index.names,key)?index.names[key]:[]);
   const matches=index.rows.filter(row=>shape==='code'?[row[0].toLowerCase(),row[3].toLowerCase()].includes(codeKey(phrase)):
     named.has(row[0])||(canonical&&canonical===row[9]));
-  const ranking=new Map(matches.map(row=>{
-    const dose=productDoseMatches(row[1],wanted);
-    const exact=dose&&named.has(row[0])&&productNameMatches(row[1],requested);
-    return [row,[!exact,row[4]==='삭제',!named.has(row[0]),!dose,!compactName(row[1]).startsWith(key)]];
-  }));
-  return matches.sort((a,b)=>{
-    const first=ranking.get(a),second=ranking.get(b);
-    for(let field=0;field<first.length;field++){
-      if(first[field]!==second[field])return Number(first[field])-Number(second[field]);
-    }
-    return a[0].localeCompare(b[0]);
-  });
+  const exact=row=>named.has(row[0])&&productDoseMatches(row[1],wanted)&&productQuery(row[1].split('_(',1)[0].split('(',1)[0])[0]===requested;
+  return matches.sort((a,b)=>Number(exact(b))-Number(exact(a))||Number(a[4]==='삭제')-Number(b[4]==='삭제')||Number(!named.has(a[0]))-Number(!named.has(b[0]))||
+    Number(!productDoseMatches(a[1],wanted))-Number(!productDoseMatches(b[1],wanted))||
+    Number(!compactName(a[1]).startsWith(key))-Number(!compactName(b[1]).startsWith(key))||a[0].localeCompare(b[0]));
 }
 const classDisplayText=record=>typeof record.classDisplay==='string'?record.classDisplay:'';
-const searchableCriterion=(record,base)=>{
+const searchableCriterion=record=>{
   const classDisplay=classDisplayText(record);
   const member=record.coverageMember;
   const effective=member?.valid_from&&member.kind!=='snapshot'?member.valid_from:record.effective_date;
-  const searchFields=base?.searchFields?[
-    normalizeSearchText(record.title),base.searchFields[1],base.searchFields[2],dateLabel(effective),
-    effective,base.searchFields[5],base.searchFields[6],base.searchFields[7],base.searchFields[8],base.searchFields[9],
-    normalizeSearchText(classDisplay),
-  ]:[
+  const searchFields=[
     record.title,record.body,record.class_header||'',dateLabel(effective),
     effective,criterionNoticeHeading(record),record.aliases||'',record.series_label||'',
     record.baseline_date||'',dateLabel(record.baseline_date),classDisplay,
   ].map(normalizeSearchText);
-  const nameFields=[searchFields[0],searchFields[6]];
-  return {...record,classDisplay,searchFields,nameFields,sortEffective:effective,compactNames:nameFields.map(compactName)};
+  return {...record,classDisplay,searchFields,nameFields:[searchFields[0],searchFields[6]]};
 };
 const distinctClassHeader=record=>{const header=record.class_header.replace(/^\[[^\]]+\]\s*/,'').replace(/\s+/g,''),title=record.title.replace(/\s+/g,'');return header&&!header.startsWith(title)&&!title.startsWith(header)};
 const TRUNCATED='\n\n[검색 색인에는 본문 일부만 표시됩니다. 전체 내용은 DB에서 확인하세요.]';
@@ -507,95 +399,6 @@ function groupCriteria(records,terms=[],candidates={codes:[],relations:[],semant
   }
   return [...ordered,...similar];
 }
-function compareValues(a,b){
-  if(a===b)return 0;
-  if(typeof a==='number')return a-b;
-  if(!/[\uD800-\uDBFF]/.test(a+b))return a<b?-1:1;
-  const left=Array.from(a),right=Array.from(b);
-  for(let i=0;i<Math.min(left.length,right.length);i++){
-    if(left[i]!==right[i])return left[i].codePointAt(0)-right[i].codePointAt(0);
-  }
-  return left.length-right.length;
-}
-const compareKeys=(a,b)=>{
-  for(let index=0;index<a.length;index++){
-    const comparison=compareValues(a[index],b[index]);
-    if(comparison)return comparison;
-  }
-  return 0;
-};
-function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qualifies,code,state,navigational=new Map()}){
-  const memberKey=record=>[Number(state(record)!=='시행 중'),-Number(record.sortEffective||record.effective_date||0),
-    record.key,record.sequence,record.attachment_ordinal||0];
-  const memberOrder=(a,b)=>compareKeys(memberKey(a),memberKey(b));
-  function match(record){
-    if(assignments.get(record.key)&&record.sequence.endsWith(assignments.get(record.key)))return [0,0,'코드 일치'];
-    const navigation=navigational.get(record.key);
-    if(code&&navigation&&record.sequence.endsWith(navigation)){
-      const titleCode=normalizeSearchText(record.title).split(' ')[0];
-      if(titleCode===code)return [0,1,'코드 이력 일치'];
-      if(titleCode.startsWith(code)&&/^주\d*$/.test(titleCode.slice(code.length)))return [0,2,'하위 코드 일치'];
-    }
-    if(code&&record.notice_number===code&&record.series!=='hira_onc')return [0,0,'고시번호 일치'];
-    if(brand?criterionMatchesBrand(record,brand):exactTitleOrAlias(record,[phrase])){
-      const label=exactTitleOrAlias({...record,aliases:''},[phrase])?'제목 일치':'별칭 일치';
-      return [1,0,label];
-    }
-    if(code&&record.cited_codes?.includes(code))return [2,-2,'본문에서 코드 언급'];
-    if(phraseIn(record.nameFields?.[0]??normalizeSearchText(record.title),phrase))return [2,-5,'제목 문구 일치'];
-    if(phraseIn(record.nameFields?.[1]??normalizeSearchText(record.aliases||''),phrase))return [2,-4,'별칭 문구 일치'];
-    if((record.searchFields?.[1]??normalizeSearchText(record.body)).includes(phrase))return [2,-3,'본문 문구 일치'];
-    if(navigational.get(record.key)&&record.sequence.endsWith(navigational.get(record.key)))
-      return [2,-2,'기준명·코드 근거 연결'];
-    return [2,-1,'검색 문구 일치'];
-  }
-  const found=new Map(groupsBy(records.filter(qualifies),'key').map(rows=>[rows[0].key,rows]));
-  for(const key of new Set([...assignments.keys(),...navigational.keys(),...candidates.codes])){
-    const matching=recordsOf(key).filter(record=>qualifies(record)&&
-      (record.sequence.endsWith(assignments.get(key)||navigational.get(key)||'\0')||record.cited_codes?.includes(code)));
-    const current=found.get(key)||[];
-    for(const record of matching)if(!current.includes(record))current.push(record);
-    found.set(key,current);
-  }
-  const ranked=[];
-  for(const [key,matching] of found){
-    if(!matching.length)continue;
-    const bestKey=record=>[...match(record).slice(0,2),...memberKey(record)];
-    const best=[...matching].sort((a,b)=>compareKeys(bestKey(a),bestKey(b)))[0];
-    const [tier,weight,label]=match(best),editions=recordsOf(key);
-    const qualifying=editions.filter(qualifies).sort(memberOrder);
-    const representativeKey=record=>{
-      const [active,...order]=memberKey(record);
-      return [active,matching.includes(record)?match(record)[0]:MATCH_TIERS.length,...order];
-    };
-    const representative=[...editions].sort((a,b)=>compareKeys(representativeKey(a),representativeKey(b)))[0];
-    const first=qualifying.includes(representative)?representative:qualifying[0];
-    const members=[first,...qualifying.filter(record=>record!==first),...editions.filter(record=>!qualifies(record)).sort(memberOrder)];
-    Object.assign(members,{tier:tier===0&&weight>0?'whole_phrase':MATCH_TIERS[tier],matchType:label,matched:best,representative});
-    ranked.push([[tier,weight,...memberKey(best)],members]);
-  }
-  const ordered=ranked.sort((a,b)=>compareKeys(a[0],b[0])).map(entry=>entry[1]);
-  for(const key of candidates.relations||[]){
-    if(found.get(key)?.length)continue;
-    const editions=recordsOf(key),matching=editions.filter(qualifies).sort(memberOrder);
-    if(!matching.length)continue;
-    found.set(key,matching);
-    const members=[...matching,...editions.filter(record=>!qualifies(record)).sort(memberOrder)];
-    Object.assign(members,{tier:'related',matchType:'관련 기준',matched:matching[0],representative:matching[0]});
-    ordered.push(members);
-  }
-  const similar=[];
-  for(const key of candidates.semantic){
-    if(similar.length>=LOOKUP_LIMIT)break;
-    if(found.get(key)?.length)continue;
-    const records=recordsOf(key).filter(qualifies).sort(memberOrder);
-    if(records.length){
-      Object.assign(records,{tier:'semantic',matchType:'유사 기준',matched:records[0],representative:records[0]});
-      similar.push(records);
-    }
-  }
-  return [...ordered,...similar];
-}
 // Kept column-oriented as shipped (build_site.encode_mfds_index): building ~40k row objects is too slow on
 // mobile. Use materializeMfds for rows being drawn.
 function buildMfdsIndex(index){
@@ -664,42 +467,6 @@ function cachedBase(part,suffixes){
 // Parts are sorted so one combination has one heading whatever order the permit lists them in.
 const productBaseLabel=(raw,suffixes)=>[...new Set(ingredientParts(raw).map(part=>cachedBase(part,suffixes)))].sort().join('|');
 const DOSAGE_FORM=/^(?:정|필름코팅정|캡슐|경질캡슐|연질캡슐|산|과립|시럽|액|내복액|현탁액|주|주사|주사액|점안액|점비액|크림|연고|겔|패취|패치|좌약)$/;
-function productForm(text){
-  const form=compactName(text).match(permitFormEnd)?.[0]||'';
-  return ['주사','주사액','주사제'].includes(form)?'주':form;
-}
-function permitSearchTerm(phrase,aliases){
-  const [name,wanted]=productQuery(phrase);
-  if(wanted)return name.replace(permitFormEnd,'');
-  if(!own(aliases,name))return phrase;
-  const base=name.replace(productFormEnd,'');
-  return own(aliases,base)&&aliases[base]===aliases[name]?base:name;
-}
-function strengthPermits(index,matches,query){
-  const [name,wanted]=productQuery(query),requested=name.replace(permitFormEnd,''),form=productForm(name);
-  const candidates=matches.map(([tier,row])=>{
-    const [stem,dose]=permitLabel(index.names[row]),formulation=productForm(stem);
-    const named=stem.replace(permitFormEnd,'')===requested&&(!form||formulation===form);
-    const ingredients=ingredientParts(index.ingr.table[index.ingr.ids[row]]);
-    const ingredient=!form&&ingredients.some(part=>compactName(part).replace(/장용과립$/,'')===requested);
-    const exact=(named||ingredient)&&!!dose&&!wanted.startsWith(':')&&dose.split(',').includes(wanted);
-    const family=named&&formulation&&ingredients.length?JSON.stringify([formulation,[...new Set(ingredients)].sort()]):'';
-    return {match:[tier,row],dose,related:named||ingredient,formMatch:form&&named,family,exact};
-  });
-  const anchor=candidates.find(row=>row.exact&&row.family)||candidates.find(row=>row.dose&&row.family);
-  const groups={exact:[],incomplete:[],different:[],similar:[]},ingredientExact=[],relatedForm=[];
-  for(const row of candidates){
-    if(row.exact)(row.family?groups.exact:ingredientExact).push(row.match);
-    else if(row.related&&incompleteCombinationDose(row.dose,wanted))groups.incomplete.push(row.match);
-    else if(row.dose&&anchor?.family&&row.family===anchor.family)groups.different.push(row.match);
-    else if(row.match[0]<3||row.related)(row.formMatch?relatedForm:groups.similar).push(row.match);
-  }
-  groups.exact.push(...ingredientExact);
-  groups.similar.unshift(...relatedForm);
-  const related=candidates.filter(row=>row.related);
-  const uncertain=wanted.startsWith(':')||!related.length||related.some(row=>!row.dose);
-  return {groups,uncertain};
-}
 function baseProductRows(index,matches,query){
   const rows=new Set();
   if(!query)return rows;
@@ -831,6 +598,6 @@ function targetMatches(index,shards,phrase){
   }
   return results;
 }
-return {codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {codeKey,targetShard,targetMatches,queryShape,productQuery,compactName,hiraProductRoute,hiraProductGroups,productQueryKey,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

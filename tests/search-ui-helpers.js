@@ -8,7 +8,7 @@ const script = fs.readFileSync(require.resolve('../drug_criteria/site/assets/sea
   .replace('__ACTION_LABELS__', '{}').replace('__ROLE_RANKS__', '{}')
   .replace('__PRODUCT_SUFFIXES__', '[]').replace('__MFDS_BUILD__', '"current"');
 
-function page(search = '', respond = () => [], coverage = {}, {filters = false, mobile = false, lookup = null, products = null, targets = null, stage4b = null} = {}) {
+function page(search = '', respond = () => [], coverage = {}, {filters = false, mobile = false, lookup = null, products = null, targets = null} = {}) {
   const nodes = new Map(), calls = [], urls = [];
   const descendants = node => node.children.flatMap(child => typeof child === 'object' ? [child, ...descendants(child)] : []);
   const document = {
@@ -25,7 +25,6 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
     const node = {
       tagName: tag.toUpperCase(), children: [], hidden: false, style: {}, value: '', dataset: {},
       get childElementCount() { return this.children.length; },
-      get childNodes() { return this.children; },
       get firstElementChild() { return this.children[0]; },
       get nextElementSibling() { return this.parentElement?.children[this.parentElement.children.indexOf(this) + 1]; },
       get textContent() { return this.children.map(child => typeof child === 'object' ? child.textContent : child).join(''); },
@@ -99,12 +98,11 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
   if (lookup) nodes.set('meta[name="search-lookup"]', lookup.pin);
   if (products) nodes.set('meta[name="search-products"]', products.pin);
   if (targets) nodes.set('meta[name="search-targets"]', targets.pin);
-  if (stage4b) nodes.set('meta[name="search-stage4b"]', {dataset:{sha256:'test'}});
   let resize;
   const observed = [];
   const location = new URL(search, "https://test.invalid/");
   const context = vm.createContext({
-    SearchCore: core, Stage4b: stage4b, document, URL, URLSearchParams, AbortController, TextDecoder, TextEncoder,
+    SearchCore: core, document, URL, URLSearchParams, AbortController, TextDecoder,
     CoverageDate: require('../drug_criteria/site/assets/coverage-date.js'),
     coverageDate: coverage.controller,
     crypto: require('node:crypto').webcrypto,
@@ -113,7 +111,6 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
       observe(node) { observed.push(node); }
     },
     location,
-    sessionStorage:{getItem:()=>null},
     history: { replaceState: (_, __, url) => { urls.push(url); location.href = new URL(url, location); } },
     fetch: async (url, options) => {
       calls.push({ url, options });

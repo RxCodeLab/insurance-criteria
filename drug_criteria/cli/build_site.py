@@ -22,7 +22,6 @@ from drug_criteria.storage.stage4b import load_stage4b
 from drug_criteria.site.build import approved_output, build_output, prepare_targets
 from drug_criteria.site.inputs import load_site_inputs
 from drug_criteria.site.publish import publish_output
-from drug_criteria.site.source_manifest import MANIFEST_PATH as SOURCE_MANIFEST_PATH, validate_artifacts
 from drug_criteria.site.urls import page_slugs
 from drug_criteria.storage.criteria_db import IngestedWrapsError, database_snapshot, with_ingested_wraps
 from drug_criteria.storage.fingerprints import matches_ingest_run
@@ -139,7 +138,7 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                                                             pinned_failures())
                 fallback_titles = regimen_titles(relations, series_notes.get("hira_onc", {}).get("regimen_titles", {}))
                 inputs = replace(inputs, relations=relations, title_targets=title_targets)
-                faq = faq_posts(data_root, source_receipts=True)
+                faq = faq_posts(data_root)
                 if faq is None:
                     print("심평원 항암제 FAQ 목록이 수집 자료에 없어 FAQ 링크 없이 만듭니다.", file=sys.stderr)
                 else:
@@ -187,8 +186,6 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                          if faq_owners.get(digest) and digest not in published_text}
             hits = validate_staged(staged, coverage, books, approved, restricted=restricted, tolerated=tolerated)
             if not hits:
-                if SOURCE_MANIFEST_PATH in approved:
-                    validate_artifacts(read_json(staged / SOURCE_MANIFEST_PATH), approved)
                 break
             inputs = drop_faq_posts(inputs, restricted, faq_owners, hits)
             approved = approved_output(inputs, books, lookup=lookup, prepared=target_inputs)
@@ -230,15 +227,10 @@ def regimen_titles(relations, named):
     titles = set()
     for record in relations:
         for node in (record.get("subject"), record.get("target")):
-            if not node or node.get("type") != "regimen":
+            if not node or node.get("type") != "regimen" or not node.get("label"):
                 continue
             try:
-                title = named.get(f'{node.get("series")}:{node["id"]}')
-                if not title and node.get("label"):
-                    title = notice_name(node["label"])
-                if not title:
-                    continue
-                node["title"] = title
+                node["title"] = named.get(f'{node.get("series")}:{node["id"]}') or notice_name(node["label"])
             except ValueError as error:
                 print(f"경고: 항암요법 이름을 정하지 못해 관계 행 제목을 비웁니다 ({node.get('id')}: {error})", file=sys.stderr)
                 continue

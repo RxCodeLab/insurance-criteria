@@ -119,7 +119,7 @@ const CoverageDate=(()=>{
       const params=new URLSearchParams(location.search);
       if(params.has('date'))url.searchParams.set('date',params.get('date'));
       if(params.has('q')&&!url.searchParams.has('q'))url.searchParams.set('q',params.get('q'));
-      for(const key of ['area','type','cancer','line','in_force','mode']){
+      for(const key of ['area','type','cancer','line','in_force']){
         if(params.has(key)&&!url.searchParams.has(key))url.searchParams.set(key,params.get(key));
       }
       anchor.href=url.href;
