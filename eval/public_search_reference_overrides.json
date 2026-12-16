@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "commit": "3959169c11f062d4bdc04646e53ee9af069391c2",
+    "reference": "0a052fa2570d54f920495deed633f06f10c05803",
+    "reason": "검색 결과 순서와 일치 근거 표시 개선에 따른 첫 페이지, 수록 범위 증명, 정확 조회 경로의 전송량 증가. 첫 결과 시간 관문 통과.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 16648
+      },
+      "coverage/phase1.json": {
+        "requests": 0,
+        "bytes": 1404
+      },
+      "targets/exact/": {
+        "requests": 1,
+        "bytes": 17966
+      },
+      "total": {
+        "requests": 1,
+        "bytes": 30815
+      }
+    }
+  }
+]
