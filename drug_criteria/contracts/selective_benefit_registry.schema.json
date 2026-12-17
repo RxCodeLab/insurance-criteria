@@ -1,0 +1,823 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Selective-benefit source registry",
+  "type": "object",
+  "properties": {
+    "SOURCES": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Source"
+      }
+    },
+    "EXCLUDED": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Excluded"
+      }
+    },
+    "MISSING_NOTICES": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MissingNotice"
+      }
+    },
+    "REMARKS": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Remark"
+      }
+    },
+    "UNSOURCED_LISTINGS": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/UnsourcedListing"
+      }
+    },
+    "INCOMPLETE_ROWS": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ReasonEntry"
+      }
+    },
+    "TEXT_DIFFERENCES": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ReasonEntry"
+      }
+    },
+    "REVIEWED_EXCEPTIONS": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ReviewedEntry"
+      },
+      "uniqueItems": true
+    },
+    "REVIEWED_CHECKS": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CheckEntry"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "SOURCES",
+    "EXCLUDED",
+    "MISSING_NOTICES",
+    "REMARKS",
+    "UNSOURCED_LISTINGS",
+    "INCOMPLETE_ROWS",
+    "TEXT_DIFFERENCES",
+    "REVIEWED_EXCEPTIONS",
+    "REVIEWED_CHECKS"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "AmendDelete": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "value",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "AmendTable": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "replaces_item": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "index",
+        "scope",
+        "group",
+        "replaces_item"
+      ],
+      "additionalProperties": false
+    },
+    "AnnexRange": {
+      "type": "object",
+      "properties": {
+        "first": {
+          "type": "string"
+        },
+        "last": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "first",
+        "last"
+      ],
+      "additionalProperties": false
+    },
+    "Attachment": {
+      "type": "object",
+      "properties": {
+        "ordinal": {
+          "type": "integer"
+        },
+        "file_id": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "board": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ordinal",
+        "file_id",
+        "sha256",
+        "role",
+        "layout",
+        "board"
+      ],
+      "additionalProperties": false
+    },
+    "Carried": {
+      "type": "object",
+      "properties": {
+        "notice": {
+          "type": "string"
+        },
+        "effective": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RowKey"
+          }
+        }
+      },
+      "required": [
+        "notice",
+        "effective",
+        "keys"
+      ],
+      "additionalProperties": false
+    },
+    "CheckEntry": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "kind",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "DeferredDate": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "date",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "Delisting": {
+      "type": "object",
+      "properties": {
+        "attachment": {
+          "type": "integer"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "disposition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RowKey"
+          }
+        },
+        "destination": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Destination"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attachment",
+        "quote",
+        "disposition",
+        "keys",
+        "destination"
+      ],
+      "additionalProperties": false
+    },
+    "Destination": {
+      "type": "object",
+      "properties": {
+        "attachment": {
+          "type": "integer"
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "attachment",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "Excluded": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "notice": {
+          "type": "string"
+        },
+        "issued": {
+          "type": "string"
+        },
+        "effective": {
+          "type": "string"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExcludedAttachment"
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "notice",
+        "issued",
+        "effective",
+        "attachments",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "ExcludedAttachment": {
+      "type": "object",
+      "properties": {
+        "ordinal": {
+          "type": "integer"
+        },
+        "file_id": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ordinal",
+        "file_id",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "FieldCorrection": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "printed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "corrected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "field",
+        "printed",
+        "corrected",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "MissingNotice": {
+      "type": "object",
+      "properties": {
+        "notice": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notice",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "NoticeQuote": {
+      "type": "object",
+      "properties": {
+        "notice": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notice",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "OwnAmendment": {
+      "type": "object",
+      "properties": {
+        "attachment": {
+          "type": "integer"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AmendTable"
+          }
+        },
+        "deletions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AmendDelete"
+          }
+        }
+      },
+      "required": [
+        "attachment",
+        "tables",
+        "deletions"
+      ],
+      "additionalProperties": false
+    },
+    "Proviso": {
+      "type": "object",
+      "properties": {
+        "clause": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RowDate"
+          }
+        }
+      },
+      "required": [
+        "clause",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "ReasonEntry": {
+      "type": "object",
+      "properties": {
+        "notice": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notice",
+        "kind",
+        "key",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "Remark": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "notice": {
+          "type": "string"
+        },
+        "other": {
+          "type": "string"
+        },
+        "amendments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "annexes": {
+          "$ref": "#/$defs/AnnexRange"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "field",
+        "value",
+        "notice",
+        "other",
+        "amendments",
+        "annexes",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewedEntry": {
+      "type": "object",
+      "properties": {
+        "notice": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notice",
+        "kind",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "Rewrite": {
+      "type": "object",
+      "properties": {
+        "attachment": {
+          "type": "integer"
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "attachment",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "RowDate": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "value",
+        "date",
+        "operation"
+      ],
+      "additionalProperties": false
+    },
+    "RowKey": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "notice": {
+          "type": "string"
+        },
+        "issued": {
+          "type": "string"
+        },
+        "effective": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "integer"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Attachment"
+          }
+        },
+        "deferred": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DeferredDate"
+          }
+        },
+        "proviso": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Proviso"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delistings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Delisting"
+          }
+        },
+        "listed_effective": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supersedes_scheduled": {
+          "type": "boolean"
+        },
+        "own": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OwnAmendment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "listed_issued": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rewrite": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rewrite"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carried": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Carried"
+          }
+        },
+        "stale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "board": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amendment": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldCorrection"
+          }
+        },
+        "remarks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Remark"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "notice",
+        "issued",
+        "effective",
+        "rows",
+        "attachments",
+        "deferred",
+        "proviso",
+        "delistings",
+        "listed_effective",
+        "label",
+        "supersedes_scheduled",
+        "own",
+        "listed_issued",
+        "rewrite",
+        "carried",
+        "stale",
+        "board",
+        "amendment",
+        "corrections",
+        "remarks"
+      ],
+      "additionalProperties": false
+    },
+    "UnsourcedListing": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "notice": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "quotes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NoticeQuote"
+          }
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "notice",
+        "field",
+        "quotes",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
