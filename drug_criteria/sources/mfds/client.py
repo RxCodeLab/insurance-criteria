@@ -12,8 +12,8 @@ from drug_criteria.sources.mfds.history_html import parse_history
 from drug_criteria.sources.mfds.merge import scalar_fields
 
 
-API_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService07/getDrugPrdtPrmsnDtlInq06"
-PERMIT_DETAIL_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08"
+API_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08"
+PERMIT_DETAIL_URL = API_URL
 PERMIT_DETAIL_FIELDS = ("ITEM_SEQ", "ITEM_NAME", "ENTP_NAME", "EDI_CODE", "ITEM_PERMIT_DATE",
                         "CANCEL_DATE", "MATERIAL_NAME", "MAIN_ITEM_INGR", "MAIN_INGR_ENG",
                         "PACK_UNIT", "CHART", "UD_DOC_DATA")

@@ -185,7 +185,7 @@ def test_universe_repeated_page_raises_no_progress_error(monkeypatch):
 
 
 def test_universe_flat_envelope_without_response_wrapper(monkeypatch):
-    """실제 DrugPrdtPrmsnInfoService07은 response 래퍼 없이 {header, body}를 반환한다."""
+    """실제 DrugPrdtPrmsnInfoService08은 response 래퍼 없이 {header, body}를 반환한다."""
     flat = json.dumps({
         "header": {"resultCode": "00", "resultMsg": "NORMAL SERVICE."},
         "body": {"totalCount": "1", "items": [api_item(8)]},
@@ -565,3 +565,21 @@ def test_full_sweep_preserves_current_data_and_retries_deferred_history(monkeypa
 
     assert mfds_cli.main([]) == 0
     assert calls == [("61", "EE"), ("61", "UD"), ("62", "EE"), ("62", "UD")]
+
+
+def test_collection_uses_the_current_permit_detail_operation():
+    assert client.API_URL.endswith("/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08")
+
+
+def test_reordered_ingredient_list_keeps_the_stored_order(tmp_path):
+    observed = "2026-12-18T00:00:00Z"
+    stored = api_item(7, MAIN_ITEM_INGR="[M040702]포도당|[M040426]염화나트륨", MAIN_INGR_ENG="Glucose/Sodium Chloride")
+    fetch_mfds.merge_item_docs(stored, tmp_path, observed)
+    reordered = {**stored, "MAIN_ITEM_INGR": "[M040426]염화나트륨|[M040702]포도당", "MAIN_INGR_ENG": "Sodium Chloride/Glucose"}
+    fetch_mfds.merge_item_docs(reordered, tmp_path, observed)
+    record = json.loads((tmp_path / "7.json").read_bytes())
+    assert record["main_item_ingr"] == "[M040702]포도당|[M040426]염화나트륨"
+    assert record["main_item_ingr_eng"] == "Glucose/Sodium Chloride"
+    changed = {**stored, "MAIN_ITEM_INGR": "[M040426]염화나트륨"}
+    fetch_mfds.merge_item_docs(changed, tmp_path, observed)
+    assert json.loads((tmp_path / "7.json").read_bytes())["main_item_ingr"] == "[M040426]염화나트륨"

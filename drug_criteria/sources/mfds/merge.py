@@ -22,6 +22,9 @@ def revision_key(text: str) -> str:
     return WHITESPACE.sub("", text)
 
 
+LISTED_FIELDS = {"main_item_ingr": "|", "main_item_ingr_eng": "/"}
+
+
 def _normalizer_version(revision: dict) -> int:
     try:
         return int(revision.get("normalizer_version") or 0)
@@ -119,6 +122,10 @@ def merge_item_docs(item: dict, items_dir: Path, observed_at: str) -> dict[str, 
     previous = existing or {}
     if "class_no" not in record and previous.get("class_no"):
         record["class_no"] = previous["class_no"]
+    for key, separator in LISTED_FIELDS.items():
+        stored = str(previous.get(key) or "")
+        if stored != record[key] and sorted(stored.split(separator)) == sorted(record[key].split(separator)):
+            record[key] = stored
     metadata_changed = any(previous.get(key) != value for key, value in record.items())
     statuses: dict[str, str] = {}
     for spec in DOC_SPECS:
