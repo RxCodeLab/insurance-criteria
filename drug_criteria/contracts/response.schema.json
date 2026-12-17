@@ -781,7 +781,7 @@
               "required": ["code", "checked_through"],
               "properties": {
                 "code": {"const": "feed_missing"},
-                "checked_through": {"type": "null"}
+                "checked_through": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/date"}]}
               }
             }
           ]

@@ -43,7 +43,7 @@ def response_feed_coverage(coverage, collection, observations):
         dates = sorted(set(observations.get(feed, ())))
         if feed in explicit:
             entry = explicit[feed]
-            if _valid_window(entry):
+            if _valid_window(entry) and entry.get("feed", feed) == feed:
                 feeds[feed] = {**entry, "observed_days": entry.get("observed_days", [
                     day for day in dates if entry["first_covered"] <= day <= entry["verified_through"]])}
             continue
@@ -90,7 +90,7 @@ def read_response_inputs(data, coverage, *, reviewed_hira=None):
         group = (_reviewed_hira_rows(reviewed_hira) if feed == "hira_drug" else
                  [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
                  if path.is_file() else [])
-        if not group:
+        if not group or any(row.get("series") != feed for row in group):
             continue
         rows.extend(group)
         observations[feed] = [reviewed_hira[1]["as_of"]] if feed == "hira_drug" else []

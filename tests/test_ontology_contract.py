@@ -710,12 +710,12 @@ def test_tavi_registered_lineage_can_be_clipped():
 @pytest.mark.parametrize(("text", "count", "period", "expected"), [
     ("월 8개, 회당 최대 2개", "8", "session", False),
     ("월 8개, 회당 최대 2개", "8", "month", True),
-    ("월 8개, 회당 최대 2개", "2", "session", True),
+    ("월 8개, 회당 최대 2개", "2", "session", False),
     ("월 8개, 회당 최대 2개", "2", "month", False),
     ("회당 8개 (6개월 이상 투여 시)", "8", "month", False),
     ("1회당 8개, 월 2회", "8", "month", False),
     ("1회당 8개를 사용한다", "8", "session", True),
-    ("최대 8개/월", "8", "month", True),
+    ("최대 8개/월", "8", "month", False),
     ("8개월마다 확인", "8", "month", False),
 ])
 def test_quantity_period_is_bound_to_its_count_and_unit(text, count, period, expected):
@@ -1041,7 +1041,7 @@ def test_graph_reached_phrase_witness_preempts_graph_row():
 
 
 @pytest.mark.parametrize(("text", "count", "unit", "per", "period", "expected"), [
-    ("1회 최대 2개까지 처방", "2", "개", None, "session", True),
+    ("1회 최대 2개까지 처방", "2", "개", None, "session", False),
     ("매월 10회분(중증 환자)", "10", "회분", None, "month", True),
     ("Level Ⅰ : 1개월 2회", "2", "회", None, "month", True),
     ("회당 8개씩", "8", "개", None, "session", True),
@@ -1306,6 +1306,7 @@ def test_corpus_quantity_phrases_round_trip():
     fixture = read_json(GRAMMAR_FIXTURE)
     phrases = {}
     for phrase, parts in fixture["public_quantities"]:
-        phrases.setdefault(phrase, []).append(parts)
+        if parts is not None:
+            phrases.setdefault(phrase, []).append(parts)
     for phrase, options in phrases.items():
         assert list(quantity_phrases(phrase)) == [(phrase, parts) for parts in options], phrase

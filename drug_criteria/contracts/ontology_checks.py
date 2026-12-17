@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 from .code_tokens import query_has_code
 from .coverage_dates import member_state, parse_date, proven_state, state_label
 from .lookup_text import lookup_words
+from .portable_patterns import expand, python_pattern
 from .quantity_terms import quantity_in_span, token_in
 from .relations import relation_id, validate as validate_relation
 from .source_authorization import SOURCE_POLICY, FieldGrant, compile_field, content_hash, require_source_role
@@ -43,7 +44,7 @@ def ranking_spec():
 
 
 def relation_source(publisher):
-    sources = {"보건복지부": "mohw_relation", "건강보험심사평가원": "hira_relation"}
+    sources = _SPEC["checker_tables"]["relation_sources"]
     source = sources.get(publisher)
     need(source is not None, "relation_publication")
     return source
@@ -253,8 +254,10 @@ class Context:
             changed["attributes"].update(patch.get("attributes", {}))
             self.corpus = {**self.corpus, rid: changed}
         self.verified = verified
+        self.retained_feeds = {name: feed for name, feed in raw.get("feeds", {}).items()
+                               if feed is not None and feed.get("ledger_missing")}
         self.feeds = {name: feed for name, feed in raw.get("feeds", {}).items()
-                      if feed is not None and not feed.get("ledger_missing")}
+                      if feed is not None and name not in self.retained_feeds}
         self.rows = raw.get("inventory", [])
         self.inventory = {(row["series"], row["item_id"], row["revision_id"]): row for row in self.rows}
         self.renditions = {}
@@ -410,12 +413,17 @@ class Context:
         if span["field"] == "title":
             return []
         inline = "\n" not in text
-        prefix = r"(?<!\S)" if inline else r"(?m)^[^\S\n]*"
-        boundary = r"(?=\s|$)" if inline else r"(?=\s|$|[^\d.,)~\-])"
+        classes = _SPEC["normalization"]["regex_classes"]
+        patterns = tables["branch_patterns"]
+        prefix = expand(patterns["inline_start" if inline else "line_start"], **classes)
+        boundary = expand(patterns["inline_end" if inline else "line_end"], **classes)
+        enumerator = python_pattern(f"{prefix}(?:{tables['branch_enumerator']}){boundary}")
         markers = [(match.start(match.lastgroup), match.lastgroup, match[match.lastgroup])
-                   for match in re.finditer(rf"{prefix}(?:{tables['branch_enumerator']}){boundary}", text)]
-        markers.extend((match.start(1), "article", match[1]) for match in re.finditer(tables["branch_article"], text))
-        for match in re.finditer(tables["branch_composite"], text):
+                   for match in re.finditer(enumerator, text, 0 if inline else re.MULTILINE)]
+        article = expand(tables["branch_article"], **classes)
+        markers.extend((match.start(1), "article", match[1]) for match in re.finditer(article, text, re.MULTILINE))
+        composite = expand(tables["branch_composite"], **classes)
+        for match in re.finditer(composite, text):
             markers.extend([
                 (match.start(1), "subnumber", match[1]),
                 (match.start(2), "parenthesized", match[2]),
@@ -938,7 +946,7 @@ def row_filters(ctx, request, key, row, state):
         need(state in filters["state"], "filter_state")
     facets = row.get("facets", {})
     for key in _SPEC["filters"]["facets"]:
-        if key in filters and (key, filters[key]) != ("type", "급여기준 (전체)"):
+        if key in filters and filters[key] != _SPEC["filters"]["all_values"].get(key):
             need(facets.get(key) == filters[key], "filter_facet")
 
 
@@ -973,15 +981,28 @@ def feed_availability(ctx, request):
     mapped_feeds = ctx.raw.get("series_feeds", {})
     requested = set(ctx.raw.get("requested_feeds", ()))
     for name in explicit_series or _SPEC["filters"]["criterion_feeds"]:
+        requested.add(name)
         contributors = {feed for row in ctx.rows if row["series"] == name for feed in ctx.feed_names(row)}
         contributors.update(mapped_feeds.get(name, ()))
-        if not contributors:
-            contributors.add(name)
         requested.update(contributors)
     missing = sorted(requested - ctx.feeds.keys())
     outside = sorted(name for name in requested & ctx.feeds.keys()
                      if not covers(ctx.feeds[name], request["date"]))
     return missing, outside
+
+
+def missing_feed_reason(ctx, missing):
+    horizons = []
+    for name in missing:
+        if name not in ctx.retained_feeds:
+            continue
+        window = ctx.retained_feeds[name]
+        try:
+            if parse_date(window["first_covered"]) <= parse_date(window["verified_through"]):
+                horizons.append(window["verified_through"])
+        except (KeyError, ValueError):
+            continue
+    return {"code": "feed_missing", "checked_through": min(horizons, default=None)}
 
 
 def response_state(ctx, record, missing, outside):
@@ -994,7 +1015,7 @@ def response_state(ctx, record, missing, outside):
         if "uncovered_feeds" in record and sorted(record["uncovered_feeds"]) != sorted(missing + outside):
             return ["uncovered_feeds"]
         if missing:
-            return [] if record["reason"] == {"code": "feed_missing", "checked_through": None} else ["feed_unknown"]
+            return [] if record["reason"] == missing_feed_reason(ctx, missing) else ["feed_unknown"]
         if record["reason"].get("code", "outside_window") != "outside_window" or not outside:
             return ["uncovered_window"]
         listed = {entry["feed"]: entry for entry in record["reason"]["feeds"]}
@@ -1288,7 +1309,7 @@ def check_alias(ctx, record):
 
 def code_format(code):
     return next((name for name, pattern in CODE_FORMATS
-                 if name in {"standard9", "legacy8"} and re.fullmatch(pattern, code)), "other")
+                 if name in _SPEC["checker_tables"]["product_code_formats"] and re.fullmatch(pattern, code)), "other")
 
 
 def expected_route(raw):

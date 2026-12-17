@@ -88,49 +88,114 @@
   "calendar_unit": "월",
   "number_pattern": "(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\\.[0-9]+)?",
   "number_start": "(?<![0-9.+-])(?<![0-9],)",
-  "bare_count_periods": {"week": ["주"], "year": ["연", "년"]},
+  "bare_count_periods": {
+    "week": [
+      "주"
+    ],
+    "year": [
+      "연",
+      "년"
+    ]
+  },
   "comparator_suffix": "[가-힣]*",
-  "comparator_object_particles": ["을", "를"],
-  "comparator_prefixes": {"최소": "≥"},
-  "unclassified_comparators": ["≠", "≈", "=>", "=<", "><", "<>"],
-  "comparators": {"이상": "≥", "초과": ">", "이하": "≤", "이내": "≤", ">=": "≥", "<=": "≤", "미만": "<", "≥": "≥", ">": ">", "≤": "≤", "<": "<", "=": "="},
-  "denominator_aliases": {"환자 1인": "환자", "환자1인": "환자"},
-  "period_denominators": {"month": "월", "session": "회", "day": "일", "week": "주", "year": "연", "quarter": "분기", "half_year": "반기", "alternate_week": "격주"},
+  "comparator_object_particles": [
+    "을",
+    "를"
+  ],
+  "comparator_prefixes": {
+    "최대": "≤",
+    "최소": "≥",
+    "≥": "≥",
+    "≤": "≤",
+    ">": ">",
+    "<": "<",
+    "＞": ">",
+    "＜": "<",
+    "≧": "≥",
+    "≦": "≤",
+    ">=": "≥",
+    "<=": "≤",
+    "=": "="
+  },
+  "unclassified_comparators": [
+    "≠",
+    "≈",
+    "=>",
+    "=<",
+    "><",
+    "<>"
+  ],
+  "comparators": {
+    "이상": "≥",
+    "초과": ">",
+    "이하": "≤",
+    "이내": "≤",
+    ">=": "≥",
+    "<=": "≤",
+    "미만": "<",
+    "≥": "≥",
+    ">": ">",
+    "≤": "≤",
+    "<": "<",
+    "=": "=",
+    "＞": ">",
+    "＜": "<",
+    "≧": "≥",
+    "≦": "≤",
+    "以上": "≥",
+    "以下": "≤",
+    "未満": "<",
+    "까지": "≤"
+  },
+  "denominator_aliases": {
+    "환자 1인": "환자",
+    "환자1인": "환자"
+  },
+  "period_denominators": {
+    "month": "월",
+    "session": "회",
+    "day": "일",
+    "week": "주",
+    "year": "연",
+    "quarter": "분기",
+    "half_year": "반기",
+    "alternate_week": "격주"
+  },
   "periods": {
     "month": [
       "매월",
       "월간",
       "월",
       "한 달",
-      "1\\s*개월(?:당|에)?",
-      "month"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*개월(?:당|에)?",
+      "[mM][oO][nN][tT][hH]"
     ],
     "session": [
       "회당",
       "회마다",
-      "1\\s*회(?:당|에)?",
-      "per session"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*회(?:당|에)?",
+      "[pP][eE][rR] [sS][eE][sS][sS][iI][oO][nN]"
     ],
     "day": [
       "매일",
       "일일",
       "하루",
       "일당",
-      "1\\s*일(?:당|에)?",
-      "day"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*일(?:당|에)?",
+      "[dD][aA][yY]"
     ],
     "week": [
       "매주",
       "주당",
-      "1\\s*주(?:당|에)?",
-      "week"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*주(?:당|에)?",
+      "[wW][eE][eE][kK]"
     ],
     "year": [
       "매년",
       "연간",
       "연당",
-      "1\\s*년(?:당|에)?",
-      "year"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*년(?:당|에)?",
+      "[yY][eE][aA][rR]"
     ],
     "quarter": [
       "매분기",
@@ -148,32 +213,31 @@
   "suffix_periods": {
     "month": [
       "월",
-      "1\\s*개월",
-      "month"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*개월",
+      "[mM][oO][nN][tT][hH]"
     ],
     "session": [
       "회",
-      "1\\s*회",
-      "session"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*회",
+      "[sS][eE][sS][sS][iI][oO][nN]"
     ],
     "day": [
       "일",
-      "1\\s*일",
-      "day"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*일",
+      "[dD][aA][yY]"
     ],
     "week": [
       "주",
-      "1\\s*주",
-      "week"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*주",
+      "[wW][eE][eE][kK]"
     ],
     "year": [
       "년",
-      "1\\s*년",
-      "year"
+      "1[\\x09-\\x0D\\x1C-\\x20\\x85\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*년",
+      "[yY][eE][aA][rR]"
     ]
   },
   "modifiers": [
-    "최대",
     "평균",
     "약",
     "up to"
@@ -214,5 +278,68 @@
     "내원",
     "입원",
     "외래"
-  ]
+  ],
+  "comparison_markers": [
+    "이상",
+    "이하",
+    "미만",
+    "초과",
+    "이내",
+    "넘",
+    "최대",
+    "최소",
+    "까지",
+    "한도",
+    "상한",
+    "하한"
+  ],
+  "comparison_negations": [
+    "아닌",
+    "않",
+    "없",
+    "아니"
+  ],
+  "comparison_exclusions": [
+    "이상반응",
+    "이상사례",
+    "이상소견",
+    "이상지질혈증",
+    "이상운동증",
+    "이상감각",
+    "이상행동",
+    "이상징후"
+  ],
+  "patterns": {
+    "number": "[+-]?{decimal}",
+    "range": "{number}{space}*[~∼～–-]{space}*{number}",
+    "leading": "(?<!{alnum})",
+    "word_end": "(?!{alnum})",
+    "bare_period": "{periods}|(?:{bare})(?={space}*[0-9])",
+    "denominator": "(?<per>{per}){space}*(?:당|마다){space}*",
+    "prefix": "(?:{leading}(?!{space})(?:{denominator})?(?:{periods})?{space}*(?:(?:{modifier}){space}*)?)?{prefix_comparator}",
+    "prefix_comparator": "(?:(?:(?<comparator_prefix>{comparison_prefix})|(?<comparator_prefix_bracket_open>[(\\[]){space}*(?<comparator_prefix_bracket>{bracket_prefix}){space}*(?<comparator_prefix_bracket_close>[)\\]])){space}*)?",
+    "suffix": "(?:{space}*/{space}*(?:(?:{suffix_periods})|(?<per_after>{per})){word_end})?",
+    "particle": "(?:{particles})?",
+    "comparator": "(?:{space}*(?:(?:{objects}){space}*)?(?<open_name>[(\\[])?{space}*(?!{exclusions})(?<group_name>{known}){comparator_suffix}(?:{space}*(?<close_name>[)\\]]))?)?",
+    "phrase": "{prefix}{number_start}(?<count>{range}|{number}){space}*(?<unit>{units}){comparator}{particle}{quantity_end}{suffix}{comparator_after}",
+    "unitless": "(?<comparator_prefix>{symbol_prefix}){space}*{number_start}(?<count>{decimal})(?![0-9.,])(?<unit>){word_end}",
+    "standalone_period": "{leading}(?:{prefix_period}){word_end}",
+    "unitless_token": "{prefix_comparator}{number_start}(?<count>{decimal})(?![0-9.]|,[0-9]){word_end}{comparator_after}",
+    "symbol_prefix": "^(?:[≥≤><＞＜≧≦=])",
+    "clause_boundary": "(?:(?<![0-9])[,.]|[,.](?![0-9])|[;\\r\\n]|(?:[하되이않없있았었으지어]고|[하되이않없있았었으지어]며|[하되이않없있았었으지어]면)(?![가-힣]))",
+    "period_marker": "(?<{group}>{alternatives})",
+    "quantity_end": "(?:{word_end}|(?={markers}))"
+  },
+  "comparator_brackets": {
+    "(": ")",
+    "[": "]"
+  },
+  "comparator_forms": {
+    "≤": "넘지{space}+않(?:는|은)",
+    ">": "넘(?:는|게)"
+  },
+  "comparison_scan": "(?:{exclusions})|(?<marker>{markers})|(?<negation>{negations})",
+  "unit_case_variants": {
+    "μ": "μΜµ"
+  }
 }

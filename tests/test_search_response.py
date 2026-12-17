@@ -1,5 +1,7 @@
 import ast
 import json
+import os
+from bisect import bisect_right
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
@@ -66,7 +68,14 @@ def test_ledger_period_phrases_keep_counts_and_implicit_denominators():
     rows = GRAMMAR["period_bearing_counts"]
     assert sum(case["occurrences"] for case in rows.values()) == 298
     for phrase, case in rows.items():
-        assert fact_in_span("quantity_limit", case["value"], phrase), phrase
+        value = case["value"]
+        if case.get("unclassified"):
+            assert not any(parts for _, parts in quantity_phrases(phrase)
+                           if parts and parts["count"] == value["count"] and parts["unit"] == value["unit"]), phrase
+        else:
+            assert fact_in_span("quantity_limit", value, phrase), phrase
+        if value.get("comparator"):
+            assert not fact_in_span("quantity_limit", {k: v for k, v in value.items() if k != "comparator"}, phrase)
 
 
 def test_ledger_bare_week_and_year_phrases():
@@ -330,7 +339,64 @@ def test_collection_marker_cannot_cover_empty_or_missing_ledger(tmp_path, empty_
     assert rows == []
     assert feeds["mohw_drug"]["verified_through"] == DAY
     response = assemble_response(_request(series=["mohw_drug"]), {"feeds": feeds})
-    assert response["reason"] == {"code": "feed_missing", "checked_through": None}
+    assert response["reason"] == {"code": "feed_missing", "checked_through": DAY}
+
+
+@pytest.mark.parametrize("mapping", ["series", "inventory"])
+@pytest.mark.parametrize("series", [None, ["hira_onc"]])
+def test_required_canonical_feeds_cannot_be_substituted(series, mapping):
+    names = ranking_spec()["filters"]["criterion_feeds"]
+    request = _request(series=series)
+    trusted = {"feeds": {name: _window() for name in names if name != "hira_onc"}}
+    if mapping == "series":
+        trusted["series_feeds"] = {"hira_onc": ["mohw_drug", "added_feed"]}
+    else:
+        trusted["inventory"] = [{"series": "hira_onc", "item_id": "fixture",
+                                 "revision_id": "a" * 16, "feeds": ["mohw_drug", "added_feed"]}]
+    response = assemble_response(request, trusted)
+    assert response["uncovered_feeds"] == ["added_feed", "hira_onc"]
+    assert response["reason"]["code"] == "feed_missing"
+    trusted["feeds"].update({"hira_onc": _window(), "added_feed": _window()})
+    assert assemble_response(request, trusted)["state"] == "no_match"
+
+
+@pytest.mark.parametrize("valid_row_present", [False, True])
+def test_misfiled_rows_cannot_extend_another_feeds_coverage(tmp_path, valid_row_present):
+    items = tmp_path / "items"
+    items.mkdir()
+    row, _ = _ledger_fixture()
+    rows = [row, {**row, "series": "mohw_drug"}] if valid_row_present else [row]
+    (items / "mohw_drug.jsonl").write_text("\n".join(json.dumps(entry) for entry in rows))
+    (tmp_path / "collection.json").write_text(json.dumps({"last_success_date": DAY}))
+    rows, feeds = read_response_inputs(tmp_path, {})
+    assert rows == [] and feeds == {}
+    request = _request(series=["mohw_drug"])
+    assert assemble_response(request, {"feeds": feeds})["reason"] == {"code": "feed_missing", "checked_through": None}
+
+
+@pytest.mark.parametrize("hole", [
+    {"from": "20261220", "until": "20261210"}, {"from": "2026-12-10", "until": "2026-12-20"},
+    {"from": "20261210"}, {"from": "20201231", "until": "20261210"},
+])
+def test_malformed_explicit_hole_cannot_prove_no_match(hole):
+    names = ranking_spec()["filters"]["criterion_feeds"]
+    windows = {name: _window(end="20261231") for name in names}
+    windows["mohw_benefit"]["holes"] = [hole]
+    feeds = response_feed_coverage({}, {"feeds": windows}, {})
+    result = assemble_response(_request(), {"feeds": feeds})
+    assert result["reason"] == {"code": "feed_missing", "checked_through": None}
+    assert result["uncovered_feeds"] == ["mohw_benefit"]
+
+
+def test_retained_window_survives_missing_ledger_and_is_checked(tmp_path):
+    (tmp_path / "collection.json").write_text(json.dumps({"feeds": {"mohw_drug": _window(end="20261215")}}))
+    _, feeds = read_response_inputs(tmp_path, {})
+    trusted = {"feeds": feeds}
+    response = assemble_response(_request(series=["mohw_drug"]), trusted)
+    assert response["state"] == "uncovered"
+    assert response["reason"] == {"code": "feed_missing", "checked_through": "20261215"}
+    response["reason"]["checked_through"] = DAY
+    assert wire(response, trusted) == ["feed_unknown"]
 
 
 def test_member_proof_cannot_cover_benefit_or_oncology_feed(tmp_path):
@@ -599,3 +665,153 @@ def test_permit_without_observation_prints_unknown_date():
     response = assemble_response(request, {})
     rendered = render_response_details(response, {"inventory": []}, [("199500497", None, "주소")])
     assert "199500497 · 확인일 알 수 없음" in rendered
+
+
+@pytest.mark.parametrize(("phrase", "comparator"), [
+    ("환자당 최대 8개", "≤"), ("환자당 최소 8개", "≥"), ("≥8개/환자", "≥"),
+    ("<8개/환자", "<"), ("＞8개/환자", ">"), ("＜8개/환자", "<"),
+    ("≧8개/환자", "≥"), ("≦8개/환자", "≤"),
+    ("환자당 8개를 넘는 경우", ">"), ("환자당 8개 넘게", ">"),
+    ("환자당 8개를 넘지 않는 경우", "≤"), ("환자당 8개(이상)", "≥"),
+    ("환자당 8개 (미만)", "<"), ("환자당 8개 以上", "≥"),
+    ("환자당 8개까지", "≤"),
+])
+def test_attached_comparators_require_their_typed_value(phrase, comparator):
+    value = {"count": "8", "unit": "개", "per": "환자"}
+    assert fact_in_span("quantity_limit", {**value, "comparator": comparator}, phrase)
+    assert not fact_in_span("quantity_limit", value, phrase)
+
+
+@pytest.mark.parametrize("phrase", [
+    "환자당 8개 이하가 아닌 경우", "환자당 8개 미만이 아닌 경우", "환자당 8개 이하가 아니면",
+    "환자당 8개를 넘- 경우", "환자당 8개 또는 그 이상", "환자당 8개 한도",
+    "환자당 8개 상한", "환자당 8개 하한", "환자당 최대 8개 이하", "환자당 8개 이상 이상",
+    "환자당 8개 (이상", "환자당 8개 ≥≤", "환자당 최대 8개까지",
+])
+def test_unconsumed_or_ambiguous_clause_markers_prove_nothing(phrase):
+    value = {"count": "8", "unit": "개", "per": "환자"}
+    assert any(parts is None for _, parts in quantity_phrases(phrase))
+    for comparator in (None, "≥", "≤", ">", "<", "="):
+        assert not fact_in_span("quantity_limit", {**value, "comparator": comparator}, phrase)
+
+
+@pytest.mark.parametrize(("fact", "phrase", "value", "comparator"), [
+    ("ceiling", "최대 1,000원", {"amount": "1000", "unit": "원"}, "≤"),
+    ("patient_share", "본인부담 ≥ 30%", {"percent": "30"}, "≥"),
+    ("patient_share", "본인부담 30%(이상)", {"percent": "30"}, "≥"),
+    ("patient_share", "본인부담 30% 넘는", {"percent": "30"}, ">"),
+    ("patient_share", "antibody)>50%", {"percent": "50"}, ">"),
+    ("patient_share", "≥ 6.5%", {"percent": "6.5"}, "≥"),
+])
+def test_numeric_fact_types_use_the_same_clause_proof(fact, phrase, value, comparator):
+    assert fact_in_span(fact, {**value, "comparator": comparator}, phrase)
+    assert not fact_in_span(fact, value, phrase)
+
+
+@pytest.mark.parametrize("lexical", ["이상반응", "이상사례", "이상소견", "이상지질혈증"])
+def test_lexical_alternatives_are_not_comparators(lexical):
+    phrase = f"80% {lexical} 발생"
+    assert fact_in_span("patient_share", {"percent": "80"}, phrase)
+    assert not fact_in_span("patient_share", {"percent": "80", "comparator": "≥"}, phrase)
+
+
+@pytest.mark.parametrize("boundary", [",", ".", ";", "\n", "이고 ", "이며 ", "이면 ", "하고 "])
+def test_adjacent_clause_does_not_supply_comparator(boundary):
+    text = f"8개 이상{boundary} 환자당 6개"
+    assert fact_in_span("quantity_limit", {"count": "6", "unit": "개", "per": "환자"}, text)
+    assert not fact_in_span("quantity_limit", {"count": "8", "unit": "개"}, text)
+    assert fact_in_span("quantity_limit", {"count": "8", "unit": "개", "comparator": "≥"}, text)
+
+
+def test_comparators_before_lab_threshold_and_parentheses():
+    assert list(quantity_phrases("eGFR<60")) == [("<60", {
+        "count": "60", "unit": "", "per": None, "period": None, "comparator": "<"})]
+    assert fact_in_span("ceiling", {"amount": "200", "unit": "mg", "comparator": "≥"}, "≥ 200mg")
+    assert fact_in_span("quantity_limit", {"count": "5", "unit": "시간", "comparator": "<"}, "5시간(미만)")
+    assert fact_in_span("quantity_limit", {"count": "5", "unit": "시간", "comparator": "<"}, "(미만) 5시간")
+
+
+def test_ledger_comparator_clauses_are_never_bare():
+    from drug_criteria.contracts.quantity_terms import _BOUNDARIES, _SCAN, classified_quantities
+
+    directory = Path(os.environ.get("P3B_LEDGER_DIR", ROOT / "data" / "items"))
+    paths = [directory / f"{name}.jsonl" for name in ("mohw_drug", "mohw_benefit")]
+    if any(not path.is_file() for path in paths):
+        pytest.skip("MOHW ledger text is not available")
+    counts = Counter(typed=0, unclassified=0, bare=0)
+    for path in paths:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            record = json.loads(line)
+            text = record.get("text") or ""
+            boundaries = [0, *(match.end() for match in _BOUNDARIES.finditer(text)), len(text)]
+            clauses = {index for index, (start, end) in enumerate(zip(boundaries, boundaries[1:]))
+                       if any(match["marker"] for match in _SCAN.finditer(text, start, end))}
+            for match, parts in classified_quantities(text):
+                index = bisect_right(boundaries, match.start("count")) - 1
+                if index in clauses:
+                    counts["unclassified" if parts is None else "typed" if parts.get("comparator") else "bare"] += 1
+    assert counts["typed"] and counts["unclassified"]
+    assert counts["bare"] == 0, counts
+    print(dict(counts))
+
+
+def test_portable_shared_grammar_examples():
+    from drug_criteria.contracts.portable_patterns import compile_pattern, expand
+
+    fixture = json.loads((FIXTURES / "portable_grammar.json").read_bytes())
+    for text, expected, assignments in fixture["codes"]:
+        assert list(code_tokens(text)) == expected
+        for assignment, allowed in assignments:
+            assert query_has_code(text, assignment) is allowed
+    for text, expected in fixture["quantities"]:
+        assert [list(entry) for entry in quantity_phrases(text)] == expected
+    spec = ranking_spec()
+    for name, text, expected in fixture["checker"]:
+        regex = expand(spec["checker_tables"][name], **spec["normalization"]["regex_classes"])
+        found = compile_pattern(regex, re.MULTILINE if name == "branch_article" else 0).search(text)
+        assert (found[0] if found else None) == expected
+
+
+def test_billing_formats_do_not_expand_product_identity_formats():
+    from drug_criteria.contracts.ontology_checks import code_format
+
+    assert code_format("BT001") == code_format("O1903") == "other"
+    assert query_has_code("BT001", "BT001") and query_has_code("O1903", "O1903")
+
+
+def test_all_criteria_facet_keeps_an_authorized_answer():
+    expected, trusted = golden("child_code_navigation")
+    request = expected["request"]
+    request["filters"]["type"] = "급여기준 (전체)"
+    assert assemble_response(request, trusted) == expected
+
+
+def test_regex_patterns_are_loaded_instead_of_inlined():
+    package = ROOT / "drug_criteria" / "contracts"
+    regex_use = {"compile_pattern", "compile", "finditer", "fullmatch", "search", "match", "sub"}
+    regex_meta = re.compile(r"[\\^$*+?()[\]{}|]")
+    for module in ("code_tokens", "quantity_terms"):
+        tree = ast.parse((package / (module + ".py")).read_text())
+        definitions = {target.id: node.value for node in tree.body if isinstance(node, ast.Assign)
+                       for target in node.targets if isinstance(target, ast.Name)}
+
+        def literal_pattern(node, seen=()):
+            if isinstance(node, (ast.Constant, ast.JoinedStr)):
+                return True
+            if isinstance(node, ast.Name) and node.id in definitions and node.id not in seen:
+                return literal_pattern(definitions[node.id], (*seen, node.id))
+            if isinstance(node, ast.BinOp):
+                return literal_pattern(node.left, seen) or literal_pattern(node.right, seen)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "expand":
+                return literal_pattern(node.args[0], seen)
+            return False
+
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                assert not regex_meta.search(node.value), (module, node.lineno, node.value)
+            if isinstance(node, ast.Call) and node.args:
+                function = node.func.id if isinstance(node.func, ast.Name) else (
+                    node.func.attr if isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name)
+                    and node.func.value.id == "re" else None)
+                if function in regex_use:
+                    assert not literal_pattern(node.args[0]), (module, node.lineno)

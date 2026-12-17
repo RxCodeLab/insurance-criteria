@@ -80,6 +80,7 @@
     "나598-1",
     "나598-1나(1)(가)",
     "나600가(1)(나)",
+    "나600가(3)",
     "나600가(3)(가)",
     "나601주",
     "나604",
@@ -247,7 +248,9 @@
     "누031라(4)",
     "누041",
     "누050",
+    "누050가",
     "누050가(01)",
+    "누050나",
     "누050나(01)",
     "누052",
     "누052나",
@@ -334,6 +337,7 @@
     "누533",
     "누550",
     "누571가",
+    "누581라",
     "누581라(4)",
     "누584다",
     "누584다(02)",
@@ -365,6 +369,7 @@
     "누605가(03)",
     "누624가",
     "누624가(01)",
+    "누641나",
     "누641나(1)",
     "누641나(1)주",
     "누653",
@@ -927,6 +932,7 @@
     "차39",
     "차4",
     "차41",
+    "차41마",
     "차41마(3)",
     "차43",
     "차4가",
@@ -1078,6 +1084,10 @@
     ],
     [
       "100%와",
+      null
+    ],
+    [
+      "100%와",
       {
         "count": "100",
         "unit": "%",
@@ -1136,13 +1146,7 @@
     ],
     [
       "10도 이상",
-      {
-        "count": "10",
-        "unit": "도",
-        "per": null,
-        "period": null,
-        "comparator": "≥"
-      }
+      null
     ],
     [
       "10밀리그램",
@@ -1174,12 +1178,7 @@
     ],
     [
       "10조에",
-      {
-        "count": "10",
-        "unit": "조",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "10종 이내",
@@ -1257,12 +1256,7 @@
     ],
     [
       "13조",
-      {
-        "count": "13",
-        "unit": "조",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "14장",
@@ -1302,6 +1296,10 @@
     ],
     [
       "15장",
+      null
+    ],
+    [
+      "15장",
       {
         "count": "15",
         "unit": "장",
@@ -1320,12 +1318,7 @@
     ],
     [
       "16일부터",
-      {
-        "count": "16",
-        "unit": "일",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "16장",
@@ -1371,6 +1364,10 @@
         "per": null,
         "period": null
       }
+    ],
+    [
+      "17조의",
+      null
     ],
     [
       "17조의",
@@ -1429,6 +1426,10 @@
     ],
     [
       "1개",
+      null
+    ],
+    [
+      "1개",
       {
         "count": "1",
         "unit": "개",
@@ -1447,12 +1448,7 @@
     ],
     [
       "1개에",
-      {
-        "count": "1",
-        "unit": "개",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "1개월 이내",
@@ -1463,6 +1459,14 @@
         "period": null,
         "comparator": "≤"
       }
+    ],
+    [
+      "1개월 이내)에",
+      null
+    ],
+    [
+      "1개월 이내에",
+      null
     ],
     [
       "1개월 이내에",
@@ -1514,12 +1518,7 @@
     ],
     [
       "1부위",
-      {
-        "count": "1",
-        "unit": "부위",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "1일 1회만",
@@ -1542,11 +1541,16 @@
     ],
     [
       "1일 2회까지",
+      null
+    ],
+    [
+      "1일 2회까지",
       {
         "count": "2",
         "unit": "회",
         "per": null,
-        "period": "day"
+        "period": "day",
+        "comparator": "≤"
       }
     ],
     [
@@ -1567,6 +1571,10 @@
         "per": null,
         "period": "day"
       }
+    ],
+    [
+      "1장",
+      null
     ],
     [
       "1장",
@@ -1594,6 +1602,10 @@
         "per": null,
         "period": null
       }
+    ],
+    [
+      "1회",
+      null
     ],
     [
       "1회",
@@ -1642,6 +1654,10 @@
     ],
     [
       "1회만",
+      null
+    ],
+    [
+      "1회만",
       {
         "count": "1",
         "unit": "회",
@@ -1660,13 +1676,7 @@
     ],
     [
       "20% 미만의",
-      {
-        "count": "20",
-        "unit": "%",
-        "per": null,
-        "period": null,
-        "comparator": "<"
-      }
+      null
     ],
     [
       "20% 이상의",
@@ -1758,7 +1768,8 @@
         "count": "20",
         "unit": "일",
         "per": null,
-        "period": null
+        "period": null,
+        "comparator": "≤"
       }
     ],
     [
@@ -1870,6 +1881,10 @@
     ],
     [
       "2개",
+      null
+    ],
+    [
+      "2개",
       {
         "count": "2",
         "unit": "개",
@@ -1879,12 +1894,11 @@
     ],
     [
       "2개를",
-      {
-        "count": "2",
-        "unit": "개",
-        "per": null,
-        "period": null
-      }
+      null
+    ],
+    [
+      "2도 이상",
+      null
     ],
     [
       "2도 이상",
@@ -1927,12 +1941,7 @@
     ],
     [
       "2조",
-      {
-        "count": "2",
-        "unit": "조",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "2조에",
@@ -1973,21 +1982,11 @@
     ],
     [
       "2회까지",
-      {
-        "count": "2",
-        "unit": "회",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "2회씩",
-      {
-        "count": "2",
-        "unit": "회",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "3%",
@@ -2009,6 +2008,10 @@
     ],
     [
       "30%를",
+      null
+    ],
+    [
+      "30%를",
       {
         "count": "30",
         "unit": "%",
@@ -2024,6 +2027,10 @@
         "per": null,
         "period": null
       }
+    ],
+    [
+      "30일 이내의",
+      null
     ],
     [
       "30일 이내의",
@@ -2061,6 +2068,10 @@
         "per": null,
         "period": null
       }
+    ],
+    [
+      "34조",
+      null
     ],
     [
       "34조",
@@ -2110,42 +2121,23 @@
     ],
     [
       "3cm 이상의",
-      {
-        "count": "3",
-        "unit": "cm",
-        "per": null,
-        "period": null,
-        "comparator": "≥"
-      }
+      null
     ],
     [
       "3cm이상의",
-      {
-        "count": "3",
-        "unit": "cm",
-        "per": null,
-        "period": null,
-        "comparator": "≥"
-      }
+      null
     ],
     [
       "3개",
-      {
-        "count": "3",
-        "unit": "개",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "3개월 이내",
-      {
-        "count": "3",
-        "unit": "개월",
-        "per": null,
-        "period": null,
-        "comparator": "≤"
-      }
+      null
+    ],
+    [
+      "3개월 이상",
+      null
     ],
     [
       "3개월 이상",
@@ -2259,28 +2251,17 @@
         "count": "3",
         "unit": "회",
         "per": null,
-        "period": null
-      }
-    ],
-    [
-      "4% ≤",
-      {
-        "count": "4",
-        "unit": "%",
-        "per": null,
         "period": null,
         "comparator": "≤"
       }
     ],
     [
+      "4% ≤",
+      null
+    ],
+    [
       "4.0mm 초과",
-      {
-        "count": "4.0",
-        "unit": "mm",
-        "per": null,
-        "period": null,
-        "comparator": ">"
-      }
+      null
     ],
     [
       "4.5mg",
@@ -2379,12 +2360,11 @@
     ],
     [
       "4개",
-      {
-        "count": "4",
-        "unit": "개",
-        "per": null,
-        "period": null
-      }
+      null
+    ],
+    [
+      "4개/주",
+      null
     ],
     [
       "4개/주",
@@ -2397,12 +2377,7 @@
     ],
     [
       "4개를",
-      {
-        "count": "4",
-        "unit": "개",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "4도",
@@ -2440,6 +2415,10 @@
         "per": null,
         "period": null
       }
+    ],
+    [
+      "4주간",
+      null
     ],
     [
       "4주간",
@@ -2489,12 +2468,20 @@
     ],
     [
       "50%",
+      null
+    ],
+    [
+      "50%",
       {
         "count": "50",
         "unit": "%",
         "per": null,
         "period": null
       }
+    ],
+    [
+      "50%로",
+      null
     ],
     [
       "50%로",
@@ -2507,6 +2494,10 @@
     ],
     [
       "50%를",
+      null
+    ],
+    [
+      "50%를",
       {
         "count": "50",
         "unit": "%",
@@ -2516,12 +2507,7 @@
     ],
     [
       "50%와",
-      {
-        "count": "50",
-        "unit": "%",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "50mg",
@@ -2552,12 +2538,7 @@
     ],
     [
       "58조",
-      {
-        "count": "58",
-        "unit": "조",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "58조에",
@@ -2576,6 +2557,10 @@
         "per": null,
         "period": null
       }
+    ],
+    [
+      "5ml",
+      null
     ],
     [
       "5ml",
@@ -2603,6 +2588,10 @@
         "per": null,
         "period": null
       }
+    ],
+    [
+      "5장",
+      null
     ],
     [
       "5장",
@@ -2717,12 +2706,11 @@
     ],
     [
       "6시간",
-      {
-        "count": "6",
-        "unit": "시간",
-        "per": null,
-        "period": null
-      }
+      null
+    ],
+    [
+      "6장",
+      null
     ],
     [
       "6장",
@@ -2789,12 +2777,7 @@
     ],
     [
       "7개/주",
-      {
-        "count": "7",
-        "unit": "개",
-        "per": null,
-        "period": "week"
-      }
+      null
     ],
     [
       "7시간 이상의",
@@ -2835,15 +2818,6 @@
       }
     ],
     [
-      "8%",
-      {
-        "count": "8",
-        "unit": "%",
-        "per": null,
-        "period": null
-      }
-    ],
-    [
       "8.0mm 이상은",
       {
         "count": "8.0",
@@ -2855,13 +2829,7 @@
     ],
     [
       "8.0mm미만은",
-      {
-        "count": "8.0",
-        "unit": "mm",
-        "per": null,
-        "period": null,
-        "comparator": "<"
-      }
+      null
     ],
     [
       "80%",
@@ -2880,6 +2848,10 @@
         "per": null,
         "period": null
       }
+    ],
+    [
+      "80%로",
+      null
     ],
     [
       "80%로",
@@ -2974,6 +2946,10 @@
     ],
     [
       "90%로",
+      null
+    ],
+    [
+      "90%로",
       {
         "count": "90",
         "unit": "%",
@@ -2989,6 +2965,10 @@
         "per": null,
         "period": null
       }
+    ],
+    [
+      "9장",
+      null
     ],
     [
       "9장",
@@ -3018,6 +2998,30 @@
       }
     ],
     [
+      "< 4",
+      {
+        "count": "4",
+        "unit": "",
+        "per": null,
+        "period": null,
+        "comparator": "<"
+      }
+    ],
+    [
+      "> 8%",
+      {
+        "count": "8",
+        "unit": "%",
+        "per": null,
+        "period": null,
+        "comparator": ">"
+      }
+    ],
+    [
+      "≤ 8",
+      null
+    ],
+    [
       "매년 12시간 이상",
       {
         "count": "12",
@@ -3035,6 +3039,10 @@
         "per": null,
         "period": "year"
       }
+    ],
+    [
+      "수술당 1개",
+      null
     ],
     [
       "수술당 1개",
@@ -3060,7 +3068,8 @@
         "count": "4",
         "unit": "개",
         "per": null,
-        "period": "year"
+        "period": "year",
+        "comparator": "≤"
       }
     ],
     [
@@ -3083,12 +3092,7 @@
     ],
     [
       "주 1회",
-      {
-        "count": "1",
-        "unit": "회",
-        "per": null,
-        "period": "week"
-      }
+      null
     ],
     [
       "주1회만",
@@ -3111,22 +3115,11 @@
     ],
     [
       "주7회 이내에",
-      {
-        "count": "7",
-        "unit": "회",
-        "per": null,
-        "period": "week",
-        "comparator": "≤"
-      }
+      null
     ],
     [
       "최대 150%까지",
-      {
-        "count": "150",
-        "unit": "%",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "최대 200%",
@@ -3134,27 +3127,17 @@
         "count": "200",
         "unit": "%",
         "per": null,
-        "period": null
+        "period": null,
+        "comparator": "≤"
       }
     ],
     [
       "최대 200%까지",
-      {
-        "count": "200",
-        "unit": "%",
-        "per": null,
-        "period": null
-      }
+      null
     ],
     [
       "최대 2개 이내에서",
-      {
-        "count": "2",
-        "unit": "개",
-        "per": null,
-        "period": null,
-        "comparator": "≤"
-      }
+      null
     ],
     [
       "최대 2회",
@@ -3162,8 +3145,13 @@
         "count": "2",
         "unit": "회",
         "per": null,
-        "period": null
+        "period": null,
+        "comparator": "≤"
       }
+    ],
+    [
+      "최대 30일",
+      null
     ],
     [
       "최대 30일",
@@ -3171,7 +3159,8 @@
         "count": "30",
         "unit": "일",
         "per": null,
-        "period": null
+        "period": null,
+        "comparator": "≤"
       }
     ],
     [
@@ -3180,7 +3169,8 @@
         "count": "3",
         "unit": "회",
         "per": null,
-        "period": null
+        "period": null,
+        "comparator": "≤"
       }
     ],
     [
@@ -3189,18 +3179,13 @@
         "count": "60",
         "unit": "일",
         "per": null,
-        "period": null
+        "period": null,
+        "comparator": "≤"
       }
     ],
     [
       "최소 2주 이상",
-      {
-        "count": "2",
-        "unit": "주",
-        "per": null,
-        "period": null,
-        "comparator": "≥"
-      }
+      null
     ],
     [
       "최소 3개의",
@@ -3222,7 +3207,7 @@
       }
     ]
   ],
-  "restricted_quantity_count": 44,
-  "restricted_unclassified_count": 3,
-  "restricted_quantity_digest": "de9c6587d9eae5d5c531f22cf3c99a84206dd7855ff6ae873e18435c2cff4181"
+  "restricted_quantity_count": 46,
+  "restricted_unclassified_count": 24,
+  "restricted_quantity_digest": "0da86285cd68bb0eff9c7764556cc4486fdcf7226e74bcdc31860822943501f9"
 }

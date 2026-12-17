@@ -6,7 +6,7 @@ from drug_criteria.contracts.coverage_dates import member_state, parse_date, sta
 from drug_criteria.contracts.lookup_text import lookup_words
 from drug_criteria.contracts.ontology_checks import (
     Context, Fail, RESPONSE_SCHEMA, SERIES_ORDER, STATE_RANK, TIER_RANK,
-    assignment_for, check_response_contract, feed_availability, known_future, match_is_eligible,
+    assignment_for, check_response_contract, feed_availability, known_future, match_is_eligible, missing_feed_reason,
     match_order, match_proof, norm, ranking_spec, relation_source, rendition_locator, sha, supported, title_core, witness_rank,
 )
 from drug_criteria.contracts.source_authorization import content_hash, require_source_role
@@ -131,7 +131,7 @@ def assemble_response(request, trusted, *, relations=None, verified=(), overlay=
     if not displayed and (missing or outside):
         response["state"] = "uncovered"
         if missing:
-            response["reason"] = {"code": "feed_missing", "checked_through": None}
+            response["reason"] = missing_feed_reason(ctx, missing)
         else:
             day = request["date"]
             feeds = []

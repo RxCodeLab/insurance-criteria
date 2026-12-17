@@ -204,6 +204,7 @@
     "1일 2회까지": {
       "occurrences": 3,
       "value": {
+        "comparator": "≤",
         "count": "2",
         "per": "일",
         "period": "day",
@@ -222,6 +223,7 @@
     "1일 4캡슐까지": {
       "occurrences": 4,
       "value": {
+        "comparator": "≤",
         "count": "4",
         "per": "일",
         "period": "day",
@@ -240,6 +242,7 @@
     "1일 최대 3앰플": {
       "occurrences": 2,
       "value": {
+        "comparator": "≤",
         "count": "3",
         "per": "일",
         "period": "day",
@@ -249,6 +252,7 @@
     "1일2회까지": {
       "occurrences": 1,
       "value": {
+        "comparator": "≤",
         "count": "2",
         "per": "일",
         "period": "day",
@@ -366,6 +370,7 @@
     "1회당 최대 5개": {
       "occurrences": 1,
       "value": {
+        "comparator": "≤",
         "count": "5",
         "per": "회",
         "period": "session",
@@ -528,6 +533,7 @@
     "연간 2개까지": {
       "occurrences": 1,
       "value": {
+        "comparator": "≤",
         "count": "2",
         "per": "연",
         "period": "year",
@@ -537,6 +543,7 @@
     "연간 4개까지": {
       "occurrences": 1,
       "value": {
+        "comparator": "≤",
         "count": "4",
         "per": "연",
         "period": "year",
@@ -564,6 +571,7 @@
     "연간 최대 2회에": {
       "occurrences": 1,
       "value": {
+        "comparator": "≤",
         "count": "2",
         "per": "연",
         "period": "year",
@@ -609,6 +617,7 @@
     "최대 3회/주": {
       "occurrences": 1,
       "value": {
+        "comparator": "≤",
         "count": "3",
         "per": "주",
         "period": "week",

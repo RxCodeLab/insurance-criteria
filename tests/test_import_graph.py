@@ -81,6 +81,7 @@ PURE_MODULES = {
     "verify.site_links",
     "search.response", "contracts.code_tokens", "contracts.ontology_checks",
     "contracts.quantity_terms", "contracts.source_authorization",
+    "contracts.portable_patterns",
 }
 PURE_STDLIB = {"decimal", "fractions", "itertools", "json", "operator", "__future__", "bisect", "collections", "collections.abc", "copy", "dataclasses", "hashlib", "re", "typing", "unicodedata", "xml.etree.ElementTree", "html", "html.parser", "datetime", "urllib.parse", "functools"}
 PURE_CONTRACT_READERS = {
@@ -262,11 +263,13 @@ ALLOWED_IMPORTS = {
     "cli.relations": {"contracts.ingredient_keys", "contracts.onc_titles", "contracts.paths", "contracts.relations",
                       "l1.drug_evidence", "ontology.relations", "verify.relation_publication", "verify.relations"},
     "contracts.relations": set(),
-    "contracts.code_tokens": set(),
-    "contracts.quantity_terms": set(),
+    "contracts.code_tokens": {"contracts.portable_patterns"},
+    "contracts.quantity_terms": {"contracts.portable_patterns"},
+    "contracts.portable_patterns": set(),
     "contracts.ontology_checks": {
         "contracts.code_tokens", "contracts.coverage_dates", "contracts.quantity_terms",
         "contracts.relations", "contracts.source_authorization", "contracts.lookup_text",
+        "contracts.portable_patterns",
     },
     "ontology.relations": {"contracts.coverage_display", "contracts.ingredient_keys", "contracts.onc_titles", "contracts.relations"},
     "contracts.ingredient_keys": set(),
