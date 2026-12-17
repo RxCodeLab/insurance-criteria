@@ -259,11 +259,14 @@ def validate_identity_fixture(path, payload):
         assert all(isinstance(value, str) for value in row.values()), path
 
 
+GENERIC_CATALOGUE_KEYS = frozenset({"unit"})
+
+
 def reject_undeclared_catalogue_fields(path, payload):
     if isinstance(payload, dict):
         catalogue_fields = REPOSITORY_SNAPSHOT_FIELDS[CATALOGUE].intersection(payload)
-        if path.parent == ALL_FIXTURES / "ledger" and payload.keys() == {"evidence", "unit", "value", "name"}:
-            catalogue_fields -= {"unit"}
+        if catalogue_fields <= GENERIC_CATALOGUE_KEYS:
+            catalogue_fields = frozenset()
         assert not catalogue_fields, path
         for value in payload.values():
             reject_undeclared_catalogue_fields(path, value)
@@ -327,6 +330,9 @@ def test_ungranted_catalogue_field_or_missing_row_is_rejected(case):
 def test_catalogue_fields_in_unregistered_json_are_rejected():
     with pytest.raises(AssertionError):
         reject_undeclared_catalogue_fields(ALL_FIXTURES / "other.json", {"outer": [{"mdsCd": "1"}]})
+    with pytest.raises(AssertionError):
+        reject_undeclared_catalogue_fields(ALL_FIXTURES / "other.json", {"outer": [{"mdsCd": "1", "unit": "정"}]})
+    reject_undeclared_catalogue_fields(ALL_FIXTURES / "other.json", {"quantity": {"count": "8", "unit": "개"}})
 
 
 @pytest.mark.parametrize("attribute", [False, True])
