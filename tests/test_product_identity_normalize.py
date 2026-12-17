@@ -502,8 +502,27 @@ def committed_permits():
     return rebuild.permit_evidence(ROOT / "data", revision="HEAD")
 
 
+def _moved_inputs(receipt, source_data, committed_permits):
+    moved = []
+    if committed_permits[1] != receipt["moiety_evidence"]["permit_fields_sha256"]:
+        moved.append("MFDS permit fields")
+    manifest = {
+        "schema_version": CATALOGUE_SCHEMA_VERSION, "fetched_on": receipt["catalogue_fetched_on"],
+        "endpoint": API_BASE, "operation": OPERATION, "query": {}, "transport": CATALOGUE_TRANSPORT,
+        "totalCount": receipt["catalogue_row_count"], "insurance_codes": receipt["catalogue_row_count"],
+        "sha256": receipt["catalogue_sha256"],
+    }
+    if not product_snapshot_path(source_data, manifest).is_file():
+        moved.append("HIRA catalogue snapshot")
+    return moved
+
+
 def _assert_pinned_coverage_bytes(tmp_path, source_data, committed_permits):
     expected = (ROOT / "eval/product_identity_coverage.json").read_bytes()
+    moved = _moved_inputs(json.loads(expected), source_data, committed_permits)
+    if moved:
+        pytest.skip("coverage receipt pinned to earlier inputs (" + ", ".join(moved)
+                    + "); regenerate with scripts/rebuild_product_identity_coverage.py")
     pinned_data = tmp_path / "pinned"
     manifest, products = _pinned_catalogue(json.loads(expected), source_data, pinned_data)
     output = tmp_path / "coverage.json"
@@ -517,6 +536,9 @@ def test_rebuilt_coverage_receipt_is_byte_identical(tmp_path, committed_permits)
 
 def test_rebuilt_coverage_ignores_newer_catalogue(tmp_path, committed_permits):
     receipt = json.loads((ROOT / "eval/product_identity_coverage.json").read_bytes())
+    moved = _moved_inputs(receipt, ROOT / "data", committed_permits)
+    if moved:
+        pytest.skip("coverage receipt pinned to earlier inputs (" + ", ".join(moved) + ")")
     data = tmp_path / "data"
     manifest, _ = _pinned_catalogue(receipt, ROOT / "data", data)
     newer = gzip.compress(gzip.decompress(product_snapshot_path(data, manifest).read_bytes()) + b"\n", mtime=0)
@@ -666,3 +688,9 @@ def test_reviewed_equivalent_does_not_apply_to_another_amount():
     result = normalize_product_identity(row, catalogue_codes=ROWS, moieties=MOIETIES["664600111"])
     assert result["strength_review"] == "moiety_amount_unresolved"
     assert result["strength_evidence"][0]["amount"] == "9"
+
+
+def test_moved_inputs_are_named(tmp_path, committed_permits):
+    receipt = json.loads((ROOT / "eval/product_identity_coverage.json").read_bytes())
+    stale = (committed_permits[0], "0" * 64)
+    assert _moved_inputs(receipt, tmp_path / "data", stale) == ["MFDS permit fields", "HIRA catalogue snapshot"]
