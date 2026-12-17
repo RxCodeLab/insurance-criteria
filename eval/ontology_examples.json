@@ -2831,7 +2831,7 @@
       "record": {
         "record": "response",
         "request": {
-          "query": "Fentanyl citrate 주사제",
+          "query": "진정 내시경",
           "date": "20261208",
           "filters": {
             "series": [
@@ -2852,7 +2852,7 @@
               "item_id": "[821]fentanylcitrate주사제"
             },
             "revision_id": "39209d16bfbf178a",
-            "tier": "title_alias",
+            "tier": "phrase",
             "state": "시행 중",
             "label": "시행 중",
             "proof": {
@@ -2860,7 +2860,7 @@
               "item_id": "[821]fentanylcitrate주사제",
               "revision_id": "39209d16bfbf178a",
               "matched_on": {
-                "field": "title",
+                "field": "text",
                 "span": {
                   "revision_id": "39209d16bfbf178a",
                   "rendition": {
@@ -2870,18 +2870,27 @@
                     "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
                     "parser_version": "synthetic-1"
                   },
-                  "field": "title",
-                  "field_sha256": "912e5462d798b7927f2ffbaea2bfb3fc5c3a5aef97e9d0f64c4bca7fd04fce87",
-                  "start": 0,
-                  "end": 20,
-                  "quote_sha256": "99102d6449332b2dddd79a1137ca8bc6ca6ecceeeeb375a87367b6b75d75766e"
+                  "field": "text",
+                  "field_sha256": "5fe791bb721c90370c812b2b74a80952fb66e95165f7506d14c54946f57df015",
+                  "start": 13,
+                  "end": 58,
+                  "quote_sha256": "487226190c6fbf56008057c69e30dd24504e3f94d502fb0944ad85c49d4cfb2c"
                 }
               },
-              "grant_ref": "592541ab916412416dbdd782f81abf5eb2d79b7d890b64f0336ab49645b1bdd2"
+              "grant_ref": "605f2579572189271652a338f75e00e618ccbb0ba87d9fac7d662259a0f981b2"
             }
           }
         ],
-        "context_editions": [],
+        "context_editions": [
+          {
+            "criterion": {
+              "series": "mohw_benefit",
+              "item_id": "mohw_benefit:fce9a2c3fef2a67cc8125a73"
+            },
+            "revision_id": "9ed34674689dcd3b",
+            "label": "이전 판"
+          }
+        ],
         "discovery": [
           {
             "criterion": {
@@ -3052,7 +3061,8 @@
               "parser_version": "synthetic-1"
             },
             "fields": {
-              "title": "진정 내시경 환자관리료(나-799) 급여기준"
+              "title": "진정 내시경 환자관리료(나-799) 급여기준",
+              "link": "/criteria/9e9e9e9e9e9e9e9e.html"
             }
           }
         ],
@@ -3159,7 +3169,7 @@
             "item_id": "[821]fentanylcitrate주사제",
             "revision_id": "39209d16bfbf178a",
             "matched_on": {
-              "field": "title",
+              "field": "text",
               "span": {
                 "revision_id": "39209d16bfbf178a",
                 "rendition": {
@@ -3169,15 +3179,15 @@
                   "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
                   "parser_version": "synthetic-1"
                 },
-                "field": "title",
-                "field_sha256": "912e5462d798b7927f2ffbaea2bfb3fc5c3a5aef97e9d0f64c4bca7fd04fce87",
-                "start": 0,
-                "end": 20,
-                "quote_sha256": "99102d6449332b2dddd79a1137ca8bc6ca6ecceeeeb375a87367b6b75d75766e"
+                "field": "text",
+                "field_sha256": "5fe791bb721c90370c812b2b74a80952fb66e95165f7506d14c54946f57df015",
+                "start": 13,
+                "end": 58,
+                "quote_sha256": "487226190c6fbf56008057c69e30dd24504e3f94d502fb0944ad85c49d4cfb2c"
               }
             },
             "required_exact": true,
-            "tier": "title_alias"
+            "tier": "phrase"
           },
           {
             "series": "mohw_benefit",
@@ -3216,13 +3226,14 @@
                 "quote_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19"
               }
             },
-            "required_exact": false
+            "required_exact": false,
+            "source": "graph"
           }
         ],
         "latest": {
           "generation": 2,
           "identity": [
-            "Fentanyl citrate 주사제",
+            "진정 내시경",
             "20261208",
             {
               "series": [
@@ -3692,7 +3703,8 @@
               "parser_version": "synthetic-1"
             },
             "fields": {
-              "title": "자223 이하선종양적출술 중 안면신경 감시술 급여기준"
+              "title": "자223 이하선종양적출술 중 안면신경 감시술 급여기준",
+              "link": "/criteria/85f75c3e31e4922f.html"
             }
           }
         ],
@@ -3808,7 +3820,30 @@
             "synthetic-build",
             "session-1"
           ]
-        }
+        },
+        "relation_endpoints": [
+          {
+            "target": {
+              "assignment": {
+                "end_unknown": true,
+                "reason": "코드 할당 이력 미연결(2단계 코드표)",
+                "start_unknown": true
+              },
+              "id": "자223",
+              "label": "자223",
+              "level": "분류번호",
+              "publisher": "보건복지부",
+              "resolution": "external",
+              "scheme": "건강보험 행위 급여·비급여 목록표 분류번호",
+              "type": "procedure_code",
+              "value": "자223"
+            },
+            "interval": {
+              "start": "20240101",
+              "end": null
+            }
+          }
+        ]
       },
       "note": "relation 95d929059311ae9c5d4d (real, confirmed, verified): applies_to from revision 85f75c3e31e4922f to procedure code 자223, from 20240101. Title text equals the relation's quote; grants and feed windows synthetic."
     },
@@ -4025,7 +4060,7 @@
               "matched_on": {
                 "alias_id": "alias-ganada"
               },
-              "grant_ref": "5896a59ba696acd4b8971fec73fca1360208439044ae630ca29da7f6d307f17a"
+              "grant_ref": "db47b61f7a0193a36ec026e042b8450d5b0800b3bac7286e552bea5cbb8d274c"
             }
           }
         ]
@@ -4095,7 +4130,7 @@
           {
             "source": "hira-product-catalogue",
             "edition": "synthetic-edition",
-            "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "artifact_sha256": "a0d5eeacf83ed827b4aabc3c61c5155add7ee10e056e9ce5c136fb2bd6730c0f",
             "locator": {
               "insurance_code": "600000002"
             },
@@ -4108,7 +4143,7 @@
           {
             "source": "hira-product-catalogue",
             "edition": "synthetic-edition",
-            "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "artifact_sha256": "5b7f66d7888b6109ef3a9abef4e90a19fe028dcdb3306cfeaf07c75d9a11edb7",
             "locator": {
               "insurance_code": "600000003"
             },
@@ -4128,7 +4163,7 @@
               "type": "criterion",
               "id": "mohw_drug:[999]synthetic가나다정"
             },
-            "grant_ref": "5896a59ba696acd4b8971fec73fca1360208439044ae630ca29da7f6d307f17a",
+            "grant_ref": "db47b61f7a0193a36ec026e042b8450d5b0800b3bac7286e552bea5cbb8d274c",
             "reviewed_on": "20261217",
             "canaries": [
               {
@@ -4148,7 +4183,18 @@
               "insurance_code": "600000002"
             },
             "field": "name",
-            "text": "가나다정10밀리그램(가나다염산염)"
+            "text": "가나다정10밀리그램(가나다염산염)",
+            "edition": "synthetic-edition",
+            "artifact_sha256": "a0d5eeacf83ed827b4aabc3c61c5155add7ee10e056e9ce5c136fb2bd6730c0f",
+            "artifact_record": {
+              "source": "hira-product-catalogue",
+              "edition": "synthetic-edition",
+              "locator": {
+                "insurance_code": "600000002"
+              },
+              "field": "name",
+              "text": "가나다정10밀리그램(가나다염산염)"
+            }
           },
           {
             "source": "hira-product-catalogue",
@@ -4156,7 +4202,18 @@
               "insurance_code": "600000003"
             },
             "field": "name",
-            "text": "라마바정5밀리그램"
+            "text": "라마바정5밀리그램",
+            "edition": "synthetic-edition",
+            "artifact_sha256": "5b7f66d7888b6109ef3a9abef4e90a19fe028dcdb3306cfeaf07c75d9a11edb7",
+            "artifact_record": {
+              "source": "hira-product-catalogue",
+              "edition": "synthetic-edition",
+              "locator": {
+                "insurance_code": "600000003"
+              },
+              "field": "name",
+              "text": "라마바정5밀리그램"
+            }
           }
         ],
         "alias_reviews": {
@@ -4214,7 +4271,7 @@
         },
         "interval": {
           "start": "20260706",
-          "end": null
+          "end": "20261209"
         },
         "span": {
           "revision_id": "c0c0c0c0c0c0c0c0",
@@ -4236,7 +4293,8 @@
           ]
         },
         "reviewed_on": "20261217",
-        "grant_ref": "133a1761fd42631f2bc22f8872812b4390578bf1da8c0484a83d22493c94dc65"
+        "grant_ref": "133a1761fd42631f2bc22f8872812b4390578bf1da8c0484a83d22493c94dc65",
+        "value_grant_ref": "d1b3b2496e41b99b5073540c83b30a32d538bd134d58f2e5bea25f9b0ce99a0a"
       },
       "context": {
         "feeds": {
@@ -4320,6 +4378,20 @@
             "use": "typed_evidence",
             "transform": "typed_value",
             "destination": "typed_record"
+          },
+          {
+            "source": "mohw_benefit",
+            "edition": "c0c0c0c0c0c0c0c0",
+            "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "locator": {
+              "sequence": "2100000000000",
+              "ordinal": 1
+            },
+            "role": "claim",
+            "field": "fact.patient_share",
+            "use": "typed_evidence",
+            "transform": "typed_value",
+            "destination": "typed_record"
           }
         ]
       },
@@ -4344,7 +4416,7 @@
         },
         "interval": {
           "start": "20260706",
-          "end": null
+          "end": "20261209"
         },
         "span": {
           "revision_id": "c0c0c0c0c0c0c0c0",
@@ -4385,7 +4457,8 @@
             "quote_sha256": "3b3a2618ddedeb68fb7e95a673b9cf3336bcd4d2d0924b66140e98d3bb5dbf9e"
           },
           "grant_ref": "175a7bb039d23f5019cd58535246b400eaf04288ac165f3efc9f1e0e8dacaf5c"
-        }
+        },
+        "value_grant_ref": "d1b3b2496e41b99b5073540c83b30a32d538bd134d58f2e5bea25f9b0ce99a0a"
       },
       "context": {
         "feeds": {
@@ -4508,6 +4581,20 @@
             "use": "typed_evidence",
             "transform": "typed_value",
             "destination": "typed_record"
+          },
+          {
+            "source": "mohw_benefit",
+            "edition": "c0c0c0c0c0c0c0c0",
+            "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "locator": {
+              "sequence": "2100000000000",
+              "ordinal": 1
+            },
+            "role": "claim",
+            "field": "fact.patient_share",
+            "use": "typed_evidence",
+            "transform": "typed_value",
+            "destination": "typed_record"
           }
         ]
       },
@@ -4532,7 +4619,7 @@
         },
         "interval": {
           "start": "20260706",
-          "end": null
+          "end": "20261209"
         },
         "span": {
           "revision_id": "c0c0c0c0c0c0c0c0",
@@ -4584,7 +4671,12 @@
           ]
         },
         "reviewed_on": "20261217",
-        "grant_ref": "133a1761fd42631f2bc22f8872812b4390578bf1da8c0484a83d22493c94dc65"
+        "grant_ref": "133a1761fd42631f2bc22f8872812b4390578bf1da8c0484a83d22493c94dc65",
+        "value_grant_ref": "d1b3b2496e41b99b5073540c83b30a32d538bd134d58f2e5bea25f9b0ce99a0a",
+        "lineage_grants": [
+          "bfb9473bb4be132e9533d39ae1599be7610a17fce999923f26c81c4983868131",
+          "d68aa46aea3196e3942340ef7280255cafd0cc1fcc38453fa20fc0a22df704ce"
+        ]
       },
       "context": {
         "feeds": {
@@ -4651,6 +4743,44 @@
                   "end": 49
                 }
               ]
+            },
+            "lineage": {
+              "text": [
+                {
+                  "start": 20,
+                  "end": 42,
+                  "pieces": [
+                    {
+                      "rendition": {
+                        "kind": "mohw",
+                        "sequence": "2100000000020",
+                        "ordinal": 1,
+                        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                        "parser_version": "synthetic-1"
+                      },
+                      "field": "text",
+                      "field_sha256": "7cabfaed5c607f1eeecb6ef20a7f9aa0d04e2920620db7df6c072eb23596f809",
+                      "start": 2,
+                      "end": 15,
+                      "quote_sha256": "8a3ab0139c4b1f5510ed80fce17d75eefaa17a8efa4be26dd9e421faf554f19e"
+                    },
+                    {
+                      "rendition": {
+                        "kind": "mohw",
+                        "sequence": "2100000000021",
+                        "ordinal": 1,
+                        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                        "parser_version": "synthetic-1"
+                      },
+                      "field": "text",
+                      "field_sha256": "a641b4d9cfdb727a85688eee56ffe7dcb3bf4a7814d921c46660f7fe767ccf25",
+                      "start": 0,
+                      "end": 9,
+                      "quote_sha256": "3b3a2618ddedeb68fb7e95a673b9cf3336bcd4d2d0924b66140e98d3bb5dbf9e"
+                    }
+                  ]
+                }
+              ]
             }
           },
           {
@@ -4694,6 +4824,48 @@
             "use": "typed_evidence",
             "transform": "typed_value",
             "destination": "typed_record"
+          },
+          {
+            "source": "mohw_benefit",
+            "edition": "c0c0c0c0c0c0c0c0",
+            "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "locator": {
+              "sequence": "2100000000000",
+              "ordinal": 1
+            },
+            "role": "claim",
+            "field": "fact.patient_share",
+            "use": "typed_evidence",
+            "transform": "typed_value",
+            "destination": "typed_record"
+          },
+          {
+            "source": "mohw_benefit",
+            "edition": "d1d1d1d1d1d1d1d1",
+            "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "locator": {
+              "sequence": "2100000000020",
+              "ordinal": 1
+            },
+            "role": "claim",
+            "field": "text",
+            "use": "typed_evidence",
+            "transform": "typed_value",
+            "destination": "typed_record"
+          },
+          {
+            "source": "mohw_benefit",
+            "edition": "d2d2d2d2d2d2d2d2",
+            "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "locator": {
+              "sequence": "2100000000021",
+              "ordinal": 1
+            },
+            "role": "claim",
+            "field": "text",
+            "use": "typed_evidence",
+            "transform": "typed_value",
+            "destination": "typed_record"
           }
         ]
       },
@@ -4709,7 +4881,7 @@
           "type": "target",
           "id": "norepinephrine"
         },
-        "grant_ref": "c6f15025597d243b3741e9c5905b4d574ae2c9fd832f031d7d2db38f6ebcb3e9",
+        "grant_ref": "b9be4afe2f2a757c0d0bd797a5a9706a00e7c38138b4835a5374442725a267f8",
         "reviewed_on": "20261217",
         "canaries": [
           {
@@ -4726,7 +4898,7 @@
           {
             "source": "hira-product-catalogue",
             "edition": "synthetic-edition",
-            "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "artifact_sha256": "df7bde5662e22f90a208792d37f778ba0ffbbf64c5729a497e165977ddddad1f",
             "locator": {
               "insurance_code": "664600111"
             },
@@ -4750,7 +4922,18 @@
               "insurance_code": "664600111"
             },
             "field": "name",
-            "text": "노르핀주(노르에피네프린주석산염)"
+            "text": "노르핀주(노르에피네프린주석산염)",
+            "edition": "synthetic-edition",
+            "artifact_sha256": "df7bde5662e22f90a208792d37f778ba0ffbbf64c5729a497e165977ddddad1f",
+            "artifact_record": {
+              "source": "hira-product-catalogue",
+              "edition": "synthetic-edition",
+              "locator": {
+                "insurance_code": "664600111"
+              },
+              "field": "name",
+              "text": "노르핀주(노르에피네프린주석산염)"
+            }
           }
         ]
       },
@@ -6008,7 +6191,8 @@
                 "quote_sha256": "3f229624c5933bfca6b506bfebf6463cc245a16fcee3ca4d5cf30d30b6dc098a"
               }
             },
-            "required_exact": false
+            "required_exact": false,
+            "source": "semantic"
           }
         ],
         "latest": {
@@ -6524,6 +6708,1071 @@
         }
       },
       "note": "two criteria (different revision ids and fields) extracted from one attachment rendition; the second criterion synthetic"
+    },
+    "norepinephrine_not_steroid": {
+      "record": {
+        "record": "response",
+        "request": {
+          "query": "노르핀주",
+          "date": "20261216",
+          "filters": {
+            "series": [
+              "mohw_drug"
+            ]
+          },
+          "mode": "default",
+          "build": "synthetic-build",
+          "session": "session-1",
+          "generation": 2
+        },
+        "state": "answered",
+        "answers": [
+          {
+            "criterion": {
+              "series": "mohw_drug",
+              "item_id": "[245]스테로이드주사제"
+            },
+            "revision_id": "1412df2d582f8174",
+            "tier": "phrase",
+            "proof": {
+              "series": "mohw_drug",
+              "item_id": "[245]스테로이드주사제",
+              "revision_id": "1412df2d582f8174",
+              "matched_on": {
+                "field": "title",
+                "span": {
+                  "revision_id": "1412df2d582f8174",
+                  "rendition": {
+                    "kind": "mohw",
+                    "sequence": "2100000185826",
+                    "ordinal": 3,
+                    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                    "parser_version": "synthetic-1"
+                  },
+                  "field": "title",
+                  "field_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d",
+                  "start": 0,
+                  "end": 9,
+                  "quote_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d"
+                }
+              },
+              "grant_ref": "931cb82cdc913eeaa5573818d5569ef4ca08ff0c5d3f7750b7f792e8186bfb12"
+            },
+            "state": "시행 중",
+            "label": "시행 중"
+          }
+        ],
+        "discovery": [],
+        "context_editions": [],
+        "uncovered_feeds": []
+      },
+      "context": {
+        "feeds": {
+          "mohw_drug": {
+            "feed": "mohw_drug",
+            "scope": "synthetic scope for mohw_drug",
+            "first_covered": "20181001",
+            "verified_through": "20261216",
+            "last_success": "20261216",
+            "holes": [],
+            "historical": "verified",
+            "edition_watermark": "synthetic"
+          }
+        },
+        "product_under_test": {
+          "insurance_code": "664600111",
+          "ingredient": "norepinephrine",
+          "hira_class": "245"
+        },
+        "latest": {
+          "identity": [
+            "노르핀주",
+            "20261216",
+            {
+              "series": [
+                "mohw_drug"
+              ]
+            },
+            "default",
+            "synthetic-build",
+            "session-1"
+          ],
+          "generation": 2
+        },
+        "inventory": [
+          {
+            "series": "mohw_drug",
+            "item_id": "[245]스테로이드주사제",
+            "revision_id": "1412df2d582f8174",
+            "role": "operative",
+            "ledger": {
+              "valid_from": "20240101"
+            },
+            "work_kind": "drug"
+          }
+        ],
+        "renditions": [
+          {
+            "revision_id": "1412df2d582f8174",
+            "rendition": {
+              "kind": "mohw",
+              "sequence": "2100000185826",
+              "ordinal": 3,
+              "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "parser_version": "synthetic-1"
+            },
+            "fields": {
+              "title": "스테로이드 주사제"
+            }
+          }
+        ],
+        "grants": [
+          {
+            "source": "mohw_drug",
+            "edition": "1412df2d582f8174",
+            "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "locator": {
+              "sequence": "2100000185826",
+              "ordinal": 3
+            },
+            "role": "title",
+            "field": "title",
+            "use": "result_label",
+            "transform": "label",
+            "destination": "result_row"
+          }
+        ],
+        "matches": [
+          {
+            "series": "mohw_drug",
+            "item_id": "[245]스테로이드주사제",
+            "revision_id": "1412df2d582f8174",
+            "matched_on": {
+              "field": "title",
+              "span": {
+                "revision_id": "1412df2d582f8174",
+                "rendition": {
+                  "kind": "mohw",
+                  "sequence": "2100000185826",
+                  "ordinal": 3,
+                  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                  "parser_version": "synthetic-1"
+                },
+                "field": "title",
+                "field_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d",
+                "start": 0,
+                "end": 9,
+                "quote_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d"
+              }
+            },
+            "tier": "title_alias",
+            "required_exact": true,
+            "match_kind": "named_composition"
+          }
+        ]
+      }
+    },
+    "norepinephrine_not_steroid_covered": {
+      "record": {
+        "record": "response",
+        "request": {
+          "query": "노르핀주",
+          "date": "20261216",
+          "filters": {
+            "series": [
+              "mohw_drug"
+            ]
+          },
+          "mode": "default",
+          "build": "synthetic-build",
+          "session": "session-1",
+          "generation": 2
+        },
+        "state": "no_match",
+        "answers": [],
+        "discovery": [],
+        "context_editions": [],
+        "uncovered_feeds": []
+      },
+      "context": {
+        "feeds": {
+          "mohw_drug": {
+            "feed": "mohw_drug",
+            "scope": "synthetic scope for mohw_drug",
+            "first_covered": "20181001",
+            "verified_through": "20261216",
+            "last_success": "20261216",
+            "holes": [],
+            "historical": "verified",
+            "edition_watermark": "synthetic"
+          }
+        },
+        "product_under_test": {
+          "insurance_code": "664600111",
+          "ingredient": "norepinephrine",
+          "hira_class": "245"
+        },
+        "latest": {
+          "identity": [
+            "노르핀주",
+            "20261216",
+            {
+              "series": [
+                "mohw_drug"
+              ]
+            },
+            "default",
+            "synthetic-build",
+            "session-1"
+          ],
+          "generation": 2
+        },
+        "inventory": [
+          {
+            "series": "mohw_drug",
+            "item_id": "[245]스테로이드주사제",
+            "revision_id": "1412df2d582f8174",
+            "role": "operative",
+            "ledger": {
+              "valid_from": "20240101"
+            },
+            "work_kind": "drug"
+          }
+        ],
+        "renditions": [
+          {
+            "revision_id": "1412df2d582f8174",
+            "rendition": {
+              "kind": "mohw",
+              "sequence": "2100000185826",
+              "ordinal": 3,
+              "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "parser_version": "synthetic-1"
+            },
+            "fields": {
+              "title": "스테로이드 주사제"
+            }
+          }
+        ],
+        "grants": [
+          {
+            "source": "mohw_drug",
+            "edition": "1412df2d582f8174",
+            "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "locator": {
+              "sequence": "2100000185826",
+              "ordinal": 3
+            },
+            "role": "title",
+            "field": "title",
+            "use": "result_label",
+            "transform": "label",
+            "destination": "result_row"
+          }
+        ],
+        "matches": [
+          {
+            "series": "mohw_drug",
+            "item_id": "[245]스테로이드주사제",
+            "revision_id": "1412df2d582f8174",
+            "matched_on": {
+              "field": "title",
+              "span": {
+                "revision_id": "1412df2d582f8174",
+                "rendition": {
+                  "kind": "mohw",
+                  "sequence": "2100000185826",
+                  "ordinal": 3,
+                  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                  "parser_version": "synthetic-1"
+                },
+                "field": "title",
+                "field_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d",
+                "start": 0,
+                "end": 9,
+                "quote_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d"
+              }
+            },
+            "tier": "title_alias",
+            "required_exact": true,
+            "match_kind": "named_composition"
+          }
+        ]
+      }
+    },
+    "nosol_not_myeloma": {
+      "record": {
+        "record": "response",
+        "request": {
+          "query": "노솔",
+          "date": "20261216",
+          "filters": {
+            "series": [
+              "hira_onc"
+            ]
+          },
+          "mode": "default",
+          "build": "synthetic-build",
+          "session": "session-1",
+          "generation": 2
+        },
+        "state": "answered",
+        "answers": [
+          {
+            "criterion": {
+              "series": "hira_onc",
+              "item_id": "Ⅰ/31/4"
+            },
+            "revision_id": "b97a3200c13dc70f",
+            "tier": "phrase",
+            "proof": {
+              "series": "hira_onc",
+              "item_id": "Ⅰ/31/4",
+              "revision_id": "b97a3200c13dc70f",
+              "matched_on": {
+                "field": "title",
+                "span": {
+                  "revision_id": "b97a3200c13dc70f",
+                  "rendition": {
+                    "kind": "hira",
+                    "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+                    "locator": {
+                      "artifact": "onc/compilation-2025-210.pdf",
+                      "cells": [
+                        [
+                          4,
+                          0
+                        ],
+                        [
+                          4,
+                          1
+                        ]
+                      ],
+                      "page": 154,
+                      "row": 4,
+                      "table": 1
+                    },
+                    "parser_version": "synthetic-1"
+                  },
+                  "field": "title",
+                  "field_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a",
+                  "start": 0,
+                  "end": 12,
+                  "quote_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a"
+                }
+              },
+              "grant_ref": "be0f965ada8a05732a03a0a764d5e94d8daf07f0c21dfa111981e389c02686e8"
+            },
+            "state": "시행 중",
+            "label": "시행 중"
+          }
+        ],
+        "discovery": [],
+        "context_editions": [],
+        "uncovered_feeds": []
+      },
+      "context": {
+        "feeds": {
+          "hira_onc": {
+            "feed": "hira_onc",
+            "scope": "synthetic scope for mohw_drug",
+            "first_covered": "20181001",
+            "verified_through": "20261216",
+            "last_success": "20261216",
+            "holes": [],
+            "historical": "verified",
+            "edition_watermark": "synthetic"
+          }
+        },
+        "product_under_test": {
+          "insurance_code": "W03060121",
+          "ingredient": "prednisolone",
+          "route": "ophthalmic"
+        },
+        "latest": {
+          "identity": [
+            "노솔",
+            "20261216",
+            {
+              "series": [
+                "hira_onc"
+              ]
+            },
+            "default",
+            "synthetic-build",
+            "session-1"
+          ],
+          "generation": 2
+        },
+        "inventory": [
+          {
+            "series": "hira_onc",
+            "item_id": "Ⅰ/31/4",
+            "revision_id": "b97a3200c13dc70f",
+            "role": "operative",
+            "ledger": {
+              "valid_from": "20251001"
+            },
+            "work_kind": "drug"
+          }
+        ],
+        "renditions": [
+          {
+            "revision_id": "b97a3200c13dc70f",
+            "rendition": {
+              "kind": "hira",
+              "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+              "locator": {
+                "artifact": "onc/compilation-2025-210.pdf",
+                "cells": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "page": 154,
+                "row": 4,
+                "table": 1
+              },
+              "parser_version": "synthetic-1"
+            },
+            "fields": {
+              "title": "prednisolone"
+            }
+          }
+        ],
+        "grants": [
+          {
+            "source": "hira_onc",
+            "edition": "b97a3200c13dc70f",
+            "artifact_sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+            "locator": {
+              "artifact": "onc/compilation-2025-210.pdf",
+              "cells": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "page": 154,
+              "row": 4,
+              "table": 1
+            },
+            "role": "title",
+            "field": "title",
+            "use": "result_label",
+            "transform": "label",
+            "destination": "result_row"
+          }
+        ],
+        "matches": [
+          {
+            "series": "hira_onc",
+            "item_id": "Ⅰ/31/4",
+            "revision_id": "b97a3200c13dc70f",
+            "matched_on": {
+              "field": "title",
+              "span": {
+                "revision_id": "b97a3200c13dc70f",
+                "rendition": {
+                  "kind": "hira",
+                  "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+                  "locator": {
+                    "artifact": "onc/compilation-2025-210.pdf",
+                    "cells": [
+                      [
+                        4,
+                        0
+                      ],
+                      [
+                        4,
+                        1
+                      ]
+                    ],
+                    "page": 154,
+                    "row": 4,
+                    "table": 1
+                  },
+                  "parser_version": "synthetic-1"
+                },
+                "field": "title",
+                "field_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a",
+                "start": 0,
+                "end": 12,
+                "quote_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a"
+              }
+            },
+            "tier": "title_alias",
+            "required_exact": true,
+            "match_kind": "named_composition"
+          }
+        ]
+      }
+    },
+    "nosol_not_myeloma_covered": {
+      "record": {
+        "record": "response",
+        "request": {
+          "query": "노솔",
+          "date": "20261216",
+          "filters": {
+            "series": [
+              "hira_onc"
+            ]
+          },
+          "mode": "default",
+          "build": "synthetic-build",
+          "session": "session-1",
+          "generation": 2
+        },
+        "state": "no_match",
+        "answers": [],
+        "discovery": [],
+        "context_editions": [],
+        "uncovered_feeds": []
+      },
+      "context": {
+        "feeds": {
+          "hira_onc": {
+            "feed": "hira_onc",
+            "scope": "synthetic scope for mohw_drug",
+            "first_covered": "20181001",
+            "verified_through": "20261216",
+            "last_success": "20261216",
+            "holes": [],
+            "historical": "verified",
+            "edition_watermark": "synthetic"
+          }
+        },
+        "product_under_test": {
+          "insurance_code": "W03060121",
+          "ingredient": "prednisolone",
+          "route": "ophthalmic"
+        },
+        "latest": {
+          "identity": [
+            "노솔",
+            "20261216",
+            {
+              "series": [
+                "hira_onc"
+              ]
+            },
+            "default",
+            "synthetic-build",
+            "session-1"
+          ],
+          "generation": 2
+        },
+        "inventory": [
+          {
+            "series": "hira_onc",
+            "item_id": "Ⅰ/31/4",
+            "revision_id": "b97a3200c13dc70f",
+            "role": "operative",
+            "ledger": {
+              "valid_from": "20251001"
+            },
+            "work_kind": "drug"
+          }
+        ],
+        "renditions": [
+          {
+            "revision_id": "b97a3200c13dc70f",
+            "rendition": {
+              "kind": "hira",
+              "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+              "locator": {
+                "artifact": "onc/compilation-2025-210.pdf",
+                "cells": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "page": 154,
+                "row": 4,
+                "table": 1
+              },
+              "parser_version": "synthetic-1"
+            },
+            "fields": {
+              "title": "prednisolone"
+            }
+          }
+        ],
+        "grants": [
+          {
+            "source": "hira_onc",
+            "edition": "b97a3200c13dc70f",
+            "artifact_sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+            "locator": {
+              "artifact": "onc/compilation-2025-210.pdf",
+              "cells": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "page": 154,
+              "row": 4,
+              "table": 1
+            },
+            "role": "title",
+            "field": "title",
+            "use": "result_label",
+            "transform": "label",
+            "destination": "result_row"
+          }
+        ],
+        "matches": [
+          {
+            "series": "hira_onc",
+            "item_id": "Ⅰ/31/4",
+            "revision_id": "b97a3200c13dc70f",
+            "matched_on": {
+              "field": "title",
+              "span": {
+                "revision_id": "b97a3200c13dc70f",
+                "rendition": {
+                  "kind": "hira",
+                  "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+                  "locator": {
+                    "artifact": "onc/compilation-2025-210.pdf",
+                    "cells": [
+                      [
+                        4,
+                        0
+                      ],
+                      [
+                        4,
+                        1
+                      ]
+                    ],
+                    "page": 154,
+                    "row": 4,
+                    "table": 1
+                  },
+                  "parser_version": "synthetic-1"
+                },
+                "field": "title",
+                "field_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a",
+                "start": 0,
+                "end": 12,
+                "quote_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a"
+              }
+            },
+            "tier": "title_alias",
+            "required_exact": true,
+            "match_kind": "named_composition"
+          }
+        ]
+      }
+    },
+    "prednisolone_exact_control": {
+      "record": {
+        "record": "response",
+        "request": {
+          "query": "prednisolone",
+          "date": "20261216",
+          "filters": {
+            "series": [
+              "hira_onc"
+            ]
+          },
+          "mode": "default",
+          "build": "synthetic-build",
+          "session": "session-1",
+          "generation": 2
+        },
+        "state": "answered",
+        "answers": [
+          {
+            "criterion": {
+              "series": "hira_onc",
+              "item_id": "Ⅰ/31/4"
+            },
+            "revision_id": "b97a3200c13dc70f",
+            "tier": "title_alias",
+            "proof": {
+              "series": "hira_onc",
+              "item_id": "Ⅰ/31/4",
+              "revision_id": "b97a3200c13dc70f",
+              "matched_on": {
+                "field": "title",
+                "span": {
+                  "revision_id": "b97a3200c13dc70f",
+                  "rendition": {
+                    "kind": "hira",
+                    "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+                    "locator": {
+                      "artifact": "onc/compilation-2025-210.pdf",
+                      "cells": [
+                        [
+                          4,
+                          0
+                        ],
+                        [
+                          4,
+                          1
+                        ]
+                      ],
+                      "page": 154,
+                      "row": 4,
+                      "table": 1
+                    },
+                    "parser_version": "synthetic-1"
+                  },
+                  "field": "title",
+                  "field_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a",
+                  "start": 0,
+                  "end": 12,
+                  "quote_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a"
+                }
+              },
+              "grant_ref": "be0f965ada8a05732a03a0a764d5e94d8daf07f0c21dfa111981e389c02686e8"
+            },
+            "state": "시행 중",
+            "label": "시행 중"
+          }
+        ],
+        "discovery": [],
+        "context_editions": [],
+        "uncovered_feeds": []
+      },
+      "context": {
+        "feeds": {
+          "hira_onc": {
+            "feed": "hira_onc",
+            "scope": "synthetic scope for mohw_drug",
+            "first_covered": "20181001",
+            "verified_through": "20261216",
+            "last_success": "20261216",
+            "holes": [],
+            "historical": "verified",
+            "edition_watermark": "synthetic"
+          }
+        },
+        "product_under_test": {
+          "ingredient": "prednisolone",
+          "route": "systemic"
+        },
+        "latest": {
+          "identity": [
+            "prednisolone",
+            "20261216",
+            {
+              "series": [
+                "hira_onc"
+              ]
+            },
+            "default",
+            "synthetic-build",
+            "session-1"
+          ],
+          "generation": 2
+        },
+        "inventory": [
+          {
+            "series": "hira_onc",
+            "item_id": "Ⅰ/31/4",
+            "revision_id": "b97a3200c13dc70f",
+            "role": "operative",
+            "ledger": {
+              "valid_from": "20251001"
+            },
+            "work_kind": "drug"
+          }
+        ],
+        "renditions": [
+          {
+            "revision_id": "b97a3200c13dc70f",
+            "rendition": {
+              "kind": "hira",
+              "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+              "locator": {
+                "artifact": "onc/compilation-2025-210.pdf",
+                "cells": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "page": 154,
+                "row": 4,
+                "table": 1
+              },
+              "parser_version": "synthetic-1"
+            },
+            "fields": {
+              "title": "prednisolone"
+            }
+          }
+        ],
+        "grants": [
+          {
+            "source": "hira_onc",
+            "edition": "b97a3200c13dc70f",
+            "artifact_sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+            "locator": {
+              "artifact": "onc/compilation-2025-210.pdf",
+              "cells": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "page": 154,
+              "row": 4,
+              "table": 1
+            },
+            "role": "title",
+            "field": "title",
+            "use": "result_label",
+            "transform": "label",
+            "destination": "result_row"
+          }
+        ],
+        "matches": [
+          {
+            "series": "hira_onc",
+            "item_id": "Ⅰ/31/4",
+            "revision_id": "b97a3200c13dc70f",
+            "matched_on": {
+              "field": "title",
+              "span": {
+                "revision_id": "b97a3200c13dc70f",
+                "rendition": {
+                  "kind": "hira",
+                  "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+                  "locator": {
+                    "artifact": "onc/compilation-2025-210.pdf",
+                    "cells": [
+                      [
+                        4,
+                        0
+                      ],
+                      [
+                        4,
+                        1
+                      ]
+                    ],
+                    "page": 154,
+                    "row": 4,
+                    "table": 1
+                  },
+                  "parser_version": "synthetic-1"
+                },
+                "field": "title",
+                "field_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a",
+                "start": 0,
+                "end": 12,
+                "quote_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a"
+              }
+            },
+            "tier": "title_alias",
+            "required_exact": true,
+            "match_kind": "named_composition"
+          }
+        ]
+      }
+    },
+    "steroid_exact_control": {
+      "record": {
+        "record": "response",
+        "request": {
+          "query": "덱사메타손 주사제",
+          "date": "20261216",
+          "filters": {
+            "series": [
+              "mohw_drug"
+            ]
+          },
+          "mode": "default",
+          "build": "synthetic-build",
+          "session": "session-1",
+          "generation": 2
+        },
+        "state": "answered",
+        "answers": [
+          {
+            "criterion": {
+              "series": "mohw_drug",
+              "item_id": "[245]스테로이드주사제"
+            },
+            "revision_id": "1412df2d582f8174",
+            "tier": "title_alias",
+            "proof": {
+              "series": "mohw_drug",
+              "item_id": "[245]스테로이드주사제",
+              "revision_id": "1412df2d582f8174",
+              "matched_on": {
+                "alias_id": "dexamethasone-injection"
+              },
+              "grant_ref": "57aacd66407586626a8665a3cda84ed3acd86a5b0e826a0f3561447480e059f4"
+            },
+            "state": "시행 중",
+            "label": "시행 중"
+          }
+        ],
+        "discovery": [],
+        "context_editions": [],
+        "uncovered_feeds": []
+      },
+      "context": {
+        "feeds": {
+          "mohw_drug": {
+            "feed": "mohw_drug",
+            "scope": "synthetic scope for mohw_drug",
+            "first_covered": "20181001",
+            "verified_through": "20261216",
+            "last_success": "20261216",
+            "holes": [],
+            "historical": "verified",
+            "edition_watermark": "synthetic"
+          }
+        },
+        "product_under_test": {
+          "product": "덱사메타손 주사제",
+          "mfds_item_seq": "198400277"
+        },
+        "latest": {
+          "identity": [
+            "덱사메타손 주사제",
+            "20261216",
+            {
+              "series": [
+                "mohw_drug"
+              ]
+            },
+            "default",
+            "synthetic-build",
+            "session-1"
+          ],
+          "generation": 2
+        },
+        "inventory": [
+          {
+            "series": "mohw_drug",
+            "item_id": "[245]스테로이드주사제",
+            "revision_id": "1412df2d582f8174",
+            "role": "operative",
+            "ledger": {
+              "valid_from": "20240101"
+            },
+            "work_kind": "drug"
+          }
+        ],
+        "renditions": [
+          {
+            "revision_id": "1412df2d582f8174",
+            "rendition": {
+              "kind": "mohw",
+              "sequence": "2100000185826",
+              "ordinal": 3,
+              "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "parser_version": "synthetic-1"
+            },
+            "fields": {
+              "title": "스테로이드 주사제"
+            }
+          }
+        ],
+        "grants": [
+          {
+            "source": "mfds",
+            "edition": "synthetic-reviewed-product-snapshot",
+            "locator": {
+              "item_seq": "198400277"
+            },
+            "field": "alias",
+            "role": "alias",
+            "use": "target-name",
+            "transform": "reviewed-alias",
+            "destination": "target_index",
+            "artifact_sha256": "8b825614b72883cbf5a84a23e3c6385431b4718990e1a2d61036ac14bb635597"
+          }
+        ],
+        "matches": [
+          {
+            "series": "mohw_drug",
+            "item_id": "[245]스테로이드주사제",
+            "revision_id": "1412df2d582f8174",
+            "matched_on": {
+              "alias_id": "dexamethasone-injection"
+            },
+            "tier": "title_alias",
+            "required_exact": true,
+            "match_kind": "named_composition"
+          }
+        ],
+        "sources": [
+          {
+            "source": "mfds",
+            "edition": "synthetic-reviewed-product-snapshot",
+            "locator": {
+              "item_seq": "198400277"
+            },
+            "field": "alias",
+            "text": "덱사메타손 주사제",
+            "artifact_record": {
+              "source": "mfds",
+              "edition": "synthetic-reviewed-product-snapshot",
+              "locator": {
+                "item_seq": "198400277"
+              },
+              "field": "alias",
+              "text": "덱사메타손 주사제"
+            },
+            "artifact_sha256": "8b825614b72883cbf5a84a23e3c6385431b4718990e1a2d61036ac14bb635597"
+          }
+        ],
+        "alias_reviews": {
+          "dexamethasone-injection": {
+            "type": "criterion",
+            "id": "mohw_drug:[245]스테로이드주사제"
+          }
+        },
+        "aliases": [
+          {
+            "id": "dexamethasone-injection",
+            "name": "덱사메타손 주사제",
+            "resolves_to": {
+              "type": "criterion",
+              "id": "mohw_drug:[245]스테로이드주사제"
+            },
+            "grant_ref": "57aacd66407586626a8665a3cda84ed3acd86a5b0e826a0f3561447480e059f4",
+            "interval": {
+              "start": "20261216",
+              "end": null
+            }
+          }
+        ]
+      }
     }
   },
   "examples": [
@@ -6795,37 +8044,14 @@
     },
     {
       "id": "match_missing",
-      "base": "steroid",
+      "base": "shared_attachment",
       "patch": [
         [
-          "ctx",
-          "append",
+          "set",
           [
-            "matches"
+            "discovery"
           ],
-          {
-            "series": "mohw_drug",
-            "item_id": "[999]synthetic주사제",
-            "revision_id": "9999999999999999",
-            "matched_on": {
-              "field": "title",
-              "span": {
-                "revision_id": "1412df2d582f8174",
-                "rendition": {
-                  "kind": "mohw",
-                  "sequence": "2100000185826",
-                  "ordinal": 3,
-                  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-                  "parser_version": "synthetic-1"
-                },
-                "field": "title",
-                "field_sha256": "392e9ffdce6ff406c79674fad6b6c429cf5ffab6ec30b1d8d13495792480cd98",
-                "start": 0,
-                "end": 9,
-                "quote_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d"
-              }
-            }
-          }
+          []
         ]
       ],
       "reason": "match_missing"
@@ -7796,11 +9022,9 @@
           {
             "28d3b0dfa4b5e037de09": {
               "attributes": {
-                "scope": {
-                  "branch": [
-                    "다."
-                  ]
-                }
+                "branch": [
+                  "다."
+                ]
               }
             }
           }
@@ -8112,11 +9336,9 @@
           {
             "95d929059311ae9c5d4d": {
               "attributes": {
-                "scope": {
-                  "branch": [
-                    "다."
-                  ]
-                }
+                "branch": [
+                  "다."
+                ]
               }
             }
           }
@@ -8182,7 +9404,7 @@
             "proof",
             "grant_ref"
           ],
-          "3634b1545d2bff8ea136ffa5b2b475461ebe402293cfcace0470dd9625720f17"
+          "a88d2d477403730b5499a04c8de59891fe32367ac3680d1a2532825f88cf6fff"
         ]
       ],
       "reason": "alias_grant"
@@ -9537,6 +10759,54 @@
       ],
       "reason": "span_field",
       "note": "the title belongs to the steroid revision, not to the second criterion"
+    },
+    {
+      "id": "norepinephrine_not_steroid_covered",
+      "base": "norepinephrine_not_steroid_covered"
+    },
+    {
+      "id": "norepinephrine_not_steroid",
+      "base": "norepinephrine_not_steroid",
+      "patch": [
+        [
+          "set",
+          [
+            "answers",
+            0,
+            "tier"
+          ],
+          "title_alias"
+        ]
+      ],
+      "reason": "query_absent"
+    },
+    {
+      "id": "nosol_not_myeloma_covered",
+      "base": "nosol_not_myeloma_covered"
+    },
+    {
+      "id": "nosol_not_myeloma",
+      "base": "nosol_not_myeloma",
+      "patch": [
+        [
+          "set",
+          [
+            "answers",
+            0,
+            "tier"
+          ],
+          "title_alias"
+        ]
+      ],
+      "reason": "query_absent"
+    },
+    {
+      "id": "prednisolone_exact_control",
+      "base": "prednisolone_exact_control"
+    },
+    {
+      "id": "steroid_exact_control",
+      "base": "steroid_exact_control"
     }
   ],
   "relation_fixture": {

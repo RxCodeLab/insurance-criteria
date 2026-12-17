@@ -331,14 +331,22 @@
     "product_value": {
      "type": [
       "string",
-      "null"
-     ]
+      "null",
+      "array"
+     ],
+     "items": {
+      "type": "string"
+     }
     },
     "other_value": {
      "type": [
       "string",
-      "null"
-     ]
+      "null",
+      "array"
+     ],
+     "items": {
+      "type": "string"
+     }
     },
     "source": {
      "type": "string",
@@ -637,7 +645,7 @@
    }
   },
   "fact_value": {
-   "oneOf": [
+   "anyOf": [
     {
      "type": "object",
      "additionalProperties": false,
@@ -766,10 +774,10 @@
      "type": "object",
      "additionalProperties": false,
      "required": [
-      "applies_basis"
+      "basis"
      ],
      "properties": {
-      "applies_basis": {
+      "basis": {
        "enum": [
         "care_date",
         "claim_date",
@@ -871,6 +879,14 @@
       },
       "grant_ref": {
        "$ref": "#/$defs/hex64"
+      },
+      "lineage_grants": {
+       "type": "array",
+       "minItems": 1,
+       "uniqueItems": true,
+       "items": {
+        "$ref": "#/$defs/hex64"
+       }
       }
      }
     },
@@ -884,6 +900,17 @@
      "$ref": "#/$defs/date"
     },
     "grant_ref": {
+     "$ref": "#/$defs/hex64"
+    },
+    "lineage_grants": {
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/hex64"
+     }
+    },
+    "value_grant_ref": {
      "$ref": "#/$defs/hex64"
     }
    },
@@ -1007,9 +1034,20 @@
      "then": {
       "properties": {
        "value": {
+        "type": "object",
+        "additionalProperties": false,
         "required": [
-         "applies_basis"
-        ]
+         "basis"
+        ],
+        "properties": {
+         "basis": {
+          "enum": [
+           "care_date",
+           "claim_date",
+           "prescription_date"
+          ]
+         }
+        }
        }
       }
      }
@@ -1311,6 +1349,14 @@
     "receipt": {
      "type": "array",
      "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/hex64"
+     }
+    },
+    "lineage_grants": {
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
      "items": {
       "$ref": "#/$defs/hex64"
      }

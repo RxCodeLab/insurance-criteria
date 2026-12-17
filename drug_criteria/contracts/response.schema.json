@@ -288,71 +288,16 @@
     "matched_on": {
       "oneOf": [
         {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "field",
-            "span"
-          ],
-          "properties": {
-            "field": {
-              "$ref": "#/$defs/field"
-            },
-            "span": {
-              "$ref": "#/$defs/span"
-            }
-          }
+          "$ref": "#/$defs/span_match"
         },
         {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "code",
-            "assignment_locator"
-          ],
-          "properties": {
-            "code": {
-              "type": "string",
-              "minLength": 1
-            },
-            "assignment_locator": {
-              "type": "object",
-              "minProperties": 1
-            }
-          }
+          "$ref": "#/$defs/code_match"
         },
         {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "alias_id"
-          ],
-          "properties": {
-            "alias_id": {
-              "type": "string",
-              "minLength": 1
-            }
-          }
+          "$ref": "#/$defs/alias_match"
         },
         {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "relation",
-            "evidence_span",
-            "label_span"
-          ],
-          "properties": {
-            "relation": {
-              "$ref": "#/$defs/hex20"
-            },
-            "evidence_span": {
-              "$ref": "#/$defs/span"
-            },
-            "label_span": {
-              "$ref": "#/$defs/span"
-            }
-          }
+          "$ref": "#/$defs/relation_match"
         }
       ]
     },
@@ -393,6 +338,42 @@
         },
         "rendition": {
           "$ref": "#/$defs/rendition"
+        },
+        "lineage_grants": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/hex64"
+          }
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relation",
+            "evidence",
+            "title",
+            "destination"
+          ],
+          "properties": {
+            "relation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "destination": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       },
       "oneOf": [
@@ -420,13 +401,19 @@
           },
           "then": {
             "required": [
-              "receipt"
+              "receipt",
+              "output"
             ]
           },
           "else": {
             "required": [
               "grant_ref"
-            ]
+            ],
+            "not": {
+              "required": [
+                "output"
+              ]
+            }
           }
         }
       ]
@@ -516,6 +503,100 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "code"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "proof": {
+                "properties": {
+                  "matched_on": {
+                    "$ref": "#/$defs/code_match"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "title_alias"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "proof": {
+                "properties": {
+                  "matched_on": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/title_match"
+                      },
+                      {
+                        "$ref": "#/$defs/alias_match"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "phrase"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "proof": {
+                "properties": {
+                  "matched_on": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/span_match"
+                      },
+                      {
+                        "$ref": "#/$defs/alias_match"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "relation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "proof": {
+                "properties": {
+                  "matched_on": {
+                    "$ref": "#/$defs/relation_match"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -569,7 +650,40 @@
         "proof": {
           "$ref": "#/$defs/proof"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "graph"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "proof": {
+                "properties": {
+                  "matched_on": {
+                    "$ref": "#/$defs/relation_match"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "proof": {
+                "properties": {
+                  "matched_on": {
+                    "$ref": "#/$defs/span_match"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "window": {
       "type": "object",
@@ -860,6 +974,87 @@
           "$ref": "#/$defs/hex16"
         }
       }
+    },
+    "span_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "span"
+      ],
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/field"
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "code_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "assignment_locator"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assignment_locator": {
+          "type": "object",
+          "minProperties": 1
+        }
+      }
+    },
+    "alias_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alias_id"
+      ],
+      "properties": {
+        "alias_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "relation_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation",
+        "evidence_span",
+        "label_span"
+      ],
+      "properties": {
+        "relation": {
+          "$ref": "#/$defs/hex20"
+        },
+        "evidence_span": {
+          "$ref": "#/$defs/span"
+        },
+        "label_span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "title_match": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/span_match"
+        },
+        {
+          "properties": {
+            "field": {
+              "const": "title"
+            }
+          }
+        }
+      ]
     }
   }
 }

@@ -1,4 +1,4 @@
 {
- "note": "Test-only overlay for S7 fixtures. P9 adds the vector use to the real policy with its decoder; this file is never read outside check_examples.py.",
+ "note": "Test-only overlay for S7 fixtures. P9 adds the vector use to the real policy with its decoder; tests/test_ontology_contract.py loads this fixture.",
  "roles": {"mohw_drug": {"body": ["vector"], "title": ["vector"]}}
 }

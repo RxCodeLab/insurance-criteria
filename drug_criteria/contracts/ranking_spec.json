@@ -1,12 +1,18 @@
 {
   "version": 1,
   "normalization": {
-    "text": ["NFKC", "unicode_casefold", "remove_whitespace"],
+    "text": [
+      "NFKC",
+      "unicode_casefold",
+      "remove_whitespace"
+    ],
     "title_core": "remove_trailing_품명_parenthetical_before_normalizing",
     "code": "exact_parsed_query_code",
     "span_offsets": "unicode_code_point_half_open",
     "within_tier_match_order": "apply_tier_match_order_before_date_and_series",
-    "rendition_digest": "sha256_of_source_authorization_canonical_json"
+    "rendition_digest": "sha256_of_source_authorization_canonical_json",
+    "code_token_boundary": "unicode_word_run_with_internal_hyphens",
+    "query_code_tokens": "\\w+(?:-\\w+)*"
   },
   "tiers": [
     {
@@ -218,7 +224,8 @@
       "rows": "answered",
       "no_rows_all_covered": "no_match",
       "no_rows_any_uncovered": "uncovered"
-    }
+    },
+    "joint_feed_coverage": "all_contributing_feeds_cover_the_same_day"
   },
   "graph": {
     "hops": 1,
@@ -244,7 +251,9 @@
       "references",
       "applies_mutatis_mutandis"
     ],
-    "cycles": "exclude"
+    "cycles": "exclude",
+    "scope_key": "attributes.branch",
+    "endpoint_resolution": "criterion_inventory_or_dated_registered_endpoint"
   },
   "discovery": {
     "label": "유사 기준",
@@ -287,7 +296,9 @@
         "score"
       ],
       "fusion": "requires_versioned_preregistration"
-    }
+    },
+    "completeness": "eligible_candidates_in_trusted_rank_order_after_filters_mode_work_deduplication_and_caps",
+    "fallback": "lexical_only"
   },
   "authorization": {
     "role": "contracts.source_authorization.require_source_role",
@@ -339,5 +350,234 @@
       }
     },
     "include": "nonempty_only"
+  },
+  "checker_tables": {
+    "series_source": {
+      "mohw_drug": "mohw_drug",
+      "mohw_benefit": "mohw_benefit",
+      "hira_drug": "hira_drug",
+      "hira_onc": "hira_onc",
+      "hira_guideline": "hira_guideline",
+      "material": null,
+      "mohw_drug_price": null
+    },
+    "role_fields": {
+      "title": "title",
+      "heading": "heading(\\.[0-9]+)*",
+      "body": "text",
+      "table": "tables\\.[0-9]+\\.cells\\.[0-9]+(\\.nested\\.[0-9]+\\.cells\\.[0-9]+)*\\.text",
+      "claim": "text|tables\\.[0-9]+\\.cells\\.[0-9]+(\\.nested\\.[0-9]+\\.cells\\.[0-9]+)*\\.text|fact\\.[a-z_]+",
+      "assignment": "code",
+      "alias": "alias",
+      "name": "name",
+      "locator": "relation",
+      "link": "link"
+    },
+    "destinations": {
+      "result_row": [
+        "label",
+        "verbatim"
+      ],
+      "snippet_view": [
+        "excerpt"
+      ],
+      "vector_index": [
+        "embedding"
+      ],
+      "typed_record": [
+        "typed_value"
+      ],
+      "target_index": [
+        "reviewed-alias"
+      ]
+    },
+    "field_use": {
+      "title": [
+        "result_label",
+        "result_row"
+      ],
+      "heading": [
+        "result_label",
+        "result_row"
+      ],
+      "text": [
+        "snippet",
+        "snippet_view"
+      ],
+      "tables": [
+        "snippet",
+        "snippet_view"
+      ]
+    },
+    "route_tokens": [
+      [
+        "질좌제",
+        "vaginal",
+        "외용"
+      ],
+      [
+        "좌제",
+        "rectal",
+        "외용"
+      ],
+      [
+        "질정",
+        "vaginal",
+        "외용"
+      ],
+      [
+        "흡입",
+        "inhalation",
+        "외용"
+      ],
+      [
+        "관류",
+        "irrigation",
+        "외용"
+      ],
+      [
+        "점안",
+        "eye",
+        "외용"
+      ],
+      [
+        "점이",
+        "ear",
+        "외용"
+      ],
+      [
+        "점비",
+        "nasal",
+        "외용"
+      ],
+      [
+        "주사",
+        "injection",
+        "주사"
+      ]
+    ],
+    "form_route": [
+      [
+        "TB",
+        "내복",
+        "oral"
+      ],
+      [
+        "CH",
+        "내복",
+        "oral"
+      ],
+      [
+        "CS",
+        "내복",
+        "oral"
+      ],
+      [
+        "IJ",
+        "주사",
+        "injection"
+      ]
+    ],
+    "code_formats": [
+      [
+        "standard9",
+        "[0-9]{4}[0-9A-Z]{2}[A-D][0-9A-Z]{2}"
+      ],
+      [
+        "legacy8",
+        "[A-Z][0-9]{7}"
+      ]
+    ],
+    "check_fields": [
+      "maker",
+      "name",
+      "moieties",
+      "route",
+      "form",
+      "strengths"
+    ],
+    "relation_messages": [
+      [
+        "식별자",
+        "relation_id"
+      ],
+      [
+        "게시 조건",
+        "relation_publication"
+      ],
+      [
+        "발행기관",
+        "relation_publication"
+      ],
+      [
+        "방향",
+        "relation_direction"
+      ],
+      [
+        "자기 자신",
+        "relation_direction"
+      ]
+    ],
+    "basis_phrases": {
+      "claim_date": [
+        "청구분",
+        "청구일",
+        "claimdate"
+      ],
+      "prescription_date": [
+        "처방분",
+        "처방일",
+        "prescriptiondate"
+      ],
+      "care_date": [
+        "진료분",
+        "진료일",
+        "caredate"
+      ]
+    },
+    "qualifier_phrases": {
+      "month": [
+        "월",
+        "month"
+      ],
+      "session": [
+        "회당",
+        "회마다",
+        "per session"
+      ]
+    },
+    "branch_enumerator": "(?<!\\S)(?:[0-9]+[.)]|[가-힣]\\.)((?=\\s)|$)",
+    "branch_levels": [
+      ".",
+      "hangul",
+      ")"
+    ],
+    "mfds_alias_source_field": "alias"
+  },
+  "response_validation": {
+    "work_unique_across": [
+      "answers",
+      "discovery"
+    ],
+    "context_unique_by": [
+      "criterion",
+      "revision_id"
+    ],
+    "context_required_for_all_other_editions": true,
+    "context_grouping": "embed_by_matching_work_key",
+    "unknown_endpoints": "exclude_without_dated_registry_resolution"
+  },
+  "corpus_pins": {
+    "release": {
+      "rows": 9007,
+      "relations": "cf0f6d0f363e88cb1a4bb288ebfbfb1703f25d7a8f0faa0fdd140b18eb234a0c",
+      "verification": "adea2a10f8796af8e974e54a681deb2bb2b27abb576e1c87842c5719bbc8e273"
+    },
+    "fixture": {
+      "rows": 4,
+      "relations": "48a36a66b18878de28a0c777c1148bbb1e979d2ec9e62634be8447cc141276b8",
+      "verification": "c9dc0135eea447606a1a8267669990cabaaa50defa3838f6a7fec860f60f45e0"
+    },
+    "source_policy": "93134d71358aad44bc7d19c5bfff1d6f6f9945249f04f624048e1975d43bc342"
   }
 }
