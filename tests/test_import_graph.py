@@ -51,6 +51,7 @@ CLI_MODULES = {
         "parse_benefit",
         "parse_hira_guideline",
         "parse_hira_onc",
+        "rebuild_product_identity_coverage",
         "relations",
         "rules",
         "replay_ledger",
@@ -90,6 +91,9 @@ UNSAFE_NAMES = {
 }
 
 ALLOWED_IMPORTS = {
+    "cli.rebuild_product_identity_coverage": {
+        "infra.common", "search.product_identity_normalize", "storage.hira_products",
+    },
     "cli.fetch_material_observation": {"contracts.paths", "contracts.stage4b",
                                        "sources.hira.material_observation", "storage.material_observation"},
     "contracts.stage4b": set(),

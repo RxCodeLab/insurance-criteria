@@ -4,7 +4,10 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 import pytest
 
-from drug_criteria.search.product_identity_normalize import normalize_product_identity, product_identity_coverage
+from drug_criteria.contracts.source_authorization import REPOSITORY_FIXTURE_FIELDS, SOURCE_POLICY
+from drug_criteria.search.product_identity_normalize import (
+    PRODUCT_FORMS, _clinical_route, normalize_product_identity, product_identity_coverage,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +30,16 @@ MOIETIES = {
     "052400761": ("hyaluronate",),
     "641100300": ("clotrimazole",),
     "653500530": ("tiotropium",),
+    "680900180": ("edoxaban",),
+    "641502670": ("rosuvastatin",),
+    "646901470": ("hydromorphone",),
+    "648504570": ("oxaliplatin",),
+    "659700450": ("epirubicin",),
+    "645001301": ("mycophenolate mofetil",),
+    "643306751": ("mycophenolate mofetil",),
+    "668100760": ("paclitaxel",),
+    "644305860": ("ketamine",),
+    "642506820": ("epoetin alfa",),
 }
 
 
@@ -62,16 +75,83 @@ def test_form_and_raw_metadata():
 
 
 def test_strengths_keep_dimensions_and_source():
-    assert identity("664600111")["strengths"] == [{
-        "moiety": "norepinephrine", "amount": "8", "unit": "mg", "basis": "unknown", "per": "4 mL",
-        "package": "4 mL/앰플", "certainty": "parsed", "source": "HIRA getDgamtList.itmNm suffix",
-    }]
-    assert identity("653500530")["strengths"][0]["amount"] == "0.0225"
-    assert identity("053600740")["strengths"][0]["amount"] == "5.215"
+    norepinephrine = identity("664600111")
+    base, = norepinephrine["strengths"]
+    salt, = norepinephrine["strength_evidence"]
+    assert (base["amount"], base["basis"], base["per"], base["package"], base["certainty"]) == (
+        "4", "base", "4 mL", "4 mL/앰플", "reviewed",
+    )
+    assert (salt["amount"], salt["basis"], salt["substance"]) == (
+        "8", "salt", "노르에피네프린타르타르산염수화물",
+    )
+    tiotropium = identity("653500530")
+    assert tiotropium["strengths"][0]["amount"] == "0.018"
+    assert tiotropium["strength_evidence"][0]["amount"] == "0.0225"
+    donepezil = identity("053600740")
+    assert donepezil["strengths"][0]["amount"] == "5"
+    assert donepezil["strengths"][0]["substance"] == "도네페질염산염"
+    assert donepezil["strength_evidence"][0]["amount"] == "5.215"
     assert identity("626900441")["strengths"][0]["per"] == "1 mL"
     for code in ("649508641", "A02100232", "644912790", "650003141"):
         assert identity(code)["strengths"] == "unknown"
     assert identity("650003141")["moieties"] == ["fluticasone", "umeclidinium", "vilanterol"]
+
+
+def test_label_suffix_disagreements():
+    edoxaban = identity("680900180")
+    assert edoxaban["strengths"][0]["amount"] == "30"
+    assert edoxaban["strength_evidence"][0]["amount"] == "40.41"
+    assert edoxaban["strength_evidence"][0]["substance"] == "에독사반토실산염수화물"
+    assert identity("641502670")["strengths"][0]["amount"] == "5"
+    typo = identity("646901470")
+    assert typo["strengths"] == "unknown"
+    assert typo["strength_review"] == "implausible_salt_ratio"
+    assert {value["amount"] for value in typo["strength_evidence"]} == {"4", "4360"}
+    row = dict(ROWS["664600111"], mdsCd="111111111")
+    unresolved = normalize_product_identity(row, catalogue_codes=ROWS.keys(), moieties=["norepinephrine"])
+    assert unresolved["strengths"] == "unknown"
+    assert unresolved["strength_evidence"][0]["amount"] == "8"
+
+
+@pytest.mark.parametrize(("code", "package"), [
+    ("648504570", "40 mL/병"), ("659700450", "50 mL/병"), ("668100760", "25 mL/병"),
+    ("644305860", "20 mL/병"), ("642506820", "0.6 mL/관"),
+])
+def test_package_uses_quantity_in_nomnm(code, package):
+    result = identity(code)
+    assert result["package"] == package
+    assert result["strengths"][0]["package"] == package
+    assert result["strengths"][0]["per"] == "1 mL"
+
+
+def test_concentration_and_explicit_volume_are_independent():
+    for code, package in (("648504570", "40 mL/병"), ("659700450", None)):
+        row = {key: value for key, value in ROWS[code].items() if key != "nomNm"}
+        result = normalize_product_identity(row, catalogue_codes=ROWS.keys(), moieties=MOIETIES[code])
+        assert result.get("package") == package
+        assert result["strengths"][0]["per"] == "1 mL"
+    assert identity("A02100232")["package"] == "1000 mL"
+
+
+@pytest.mark.parametrize("code", ["645001301", "643306751"])
+def test_reconstituted_concentration_keeps_total_active_amount(code):
+    strengths = identity(code)["strengths"]
+    assert [(value["role"], value["amount"], value["per"]) for value in strengths] == [
+        ("reconstituted_concentration", "1000", "5 mL"), ("total_active_amount", "34980", "1 병"),
+    ]
+
+
+def test_longest_token_first_with_reordered_contract_and_billing_guard():
+    table = dict(PRODUCT_FORMS, route_tokens=list(reversed(PRODUCT_FORMS["route_tokens"])))
+    assert _clinical_route("약질좌제", "외용", "SP", "", table) == "vaginal"
+    assert _clinical_route("약질연질캅셀", "내복", "CS", "", table) == "oral"
+    assert _clinical_route("제품투석", "내복", "IS", "", table) == "unknown"
+
+
+def test_unmapped_standard_form_preserves_raw_suffix_for_review():
+    result = identity("640002490")
+    assert (result["code_format"], result["form"], result["form_review"]) == ("standard9", "unknown", True)
+    assert result["raw"]["ingredient_code"].endswith("TH")
 
 
 def test_succession_uses_source_fields():
@@ -100,12 +180,32 @@ def test_catalogue_coverage_reconciles_with_manifest():
     for counts in by_status.values():
         assert all(0 <= counts[field] <= counts["rows"] for field in
                    ("unknown_route", "unknown_form", "unknown_strength", "unknown_moieties"))
+        for dimension in ("route", "form", "strength"):
+            assert counts[f"known_{dimension}"] + counts[f"unknown_{dimension}"] == counts["rows"]
+            assert counts[f"review_{dimension}"] <= counts[f"unknown_{dimension}"]
 
 
 def test_coverage_counts_unknowns_per_status():
     rows = [dict(ROWS["664600111"], payTpNm="급여"), dict(ROWS["A00301131"], payTpNm="삭제"),
             dict(ROWS["W00280071"], payTpNm="삭제")]
     assert product_identity_coverage(rows, MOIETIES) == {
-        "급여": {"rows": 1, "unknown_route": 0, "unknown_form": 0, "unknown_strength": 0, "unknown_moieties": 0},
-        "삭제": {"rows": 2, "unknown_route": 2, "unknown_form": 1, "unknown_strength": 2, "unknown_moieties": 2},
+        "급여": {"rows": 1, "unknown_route": 0, "unknown_form": 0, "unknown_strength": 0, "unknown_moieties": 0,
+               "known_route": 1, "known_form": 1, "known_strength": 1,
+               "review_route": 0, "review_form": 0, "review_strength": 0},
+        "삭제": {"rows": 2, "unknown_route": 2, "unknown_form": 1, "unknown_strength": 2, "unknown_moieties": 2,
+               "known_route": 0, "known_form": 1, "known_strength": 0,
+               "review_route": 2, "review_form": 0, "review_strength": 0},
     }
+
+
+def test_fixture_rows_carry_only_granted_catalogue_fields():
+    assert SOURCE_POLICY["hira-product-catalogue"]["reuse"].startswith("공공누리 제1유형")
+    allowed = REPOSITORY_FIXTURE_FIELDS["hira-product-catalogue"]
+    for path in sorted((Path(__file__).parent / "fixtures" / "product_identity").glob("*.json")):
+        for case in json.loads(path.read_text(encoding="utf-8")):
+            assert set(case.get("row") or {}) <= allowed, (path.name, sorted(set(case["row"]) - allowed))
+
+
+def test_ungranted_catalogue_field_is_rejected():
+    assert {"mxCprc", "sbstPsblTpNm", "mnfEntpNm"}.isdisjoint(REPOSITORY_FIXTURE_FIELDS["hira-product-catalogue"])
+    assert set(REPOSITORY_FIXTURE_FIELDS) <= set(SOURCE_POLICY)

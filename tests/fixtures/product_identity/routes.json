@@ -6,7 +6,8 @@
       "injcPthNm": "외용",
       "itmNm": "스피리바흡입용캡슐(티오트로퓸브롬화물수화물)_(22.5㎍/1캡슐)",
       "mdsCd": "653500530",
-      "unit": "캡슐"
+      "unit": "캡슐",
+      "nomNm": "1"
     },
     "route": "inhalation"
   },
@@ -16,7 +17,8 @@
       "injcPthNm": "외용",
       "itmNm": "중외관류용멸균증류수 1l --->A02105991",
       "mdsCd": "A02100232",
-      "unit": "ml"
+      "unit": "ml",
+      "nomNm": "1000"
     },
     "route": "irrigation"
   },
@@ -27,7 +29,8 @@
       "injcPthNm": "주사",
       "itmNm": "중외주사용수 500밀리리터",
       "mdsCd": "644912790",
-      "unit": "ml/백"
+      "unit": "ml/백",
+      "nomNm": "500"
     },
     "route": "injection"
   },
@@ -39,7 +42,8 @@
       "itmNm": "노르핀주(노르에피네프린타르타르산염수화물)_(8mg/4mL)",
       "mdsCd": "664600111",
       "meftDivNo": "245",
-      "unit": "mL/앰플"
+      "unit": "mL/앰플",
+      "nomNm": "4"
     },
     "route": "injection"
   },
@@ -49,7 +53,8 @@
       "injcPthNm": "주사",
       "itmNm": "히알일주(BDDE가교히알루론산나트륨겔)_(3g/3mL)",
       "mdsCd": "649508641",
-      "unit": "mL/관"
+      "unit": "mL/관",
+      "nomNm": "3"
     },
     "route": "injection"
   },
@@ -59,7 +64,8 @@
       "injcPthNm": "내복",
       "itmNm": "뉴돈피질정5밀리그램(도네페질염산염수화물)_(5.215mg/1정)",
       "mdsCd": "053600740",
-      "unit": "정"
+      "unit": "정",
+      "nomNm": "1"
     },
     "route": "oral"
   },
@@ -69,7 +75,8 @@
       "injcPthNm": "내복",
       "itmNm": "뉴돈피질정10밀리그램(도네페질염산염수화물)_(10.43mg/1정)",
       "mdsCd": "053600750",
-      "unit": "정"
+      "unit": "정",
+      "nomNm": "1"
     },
     "route": "oral"
   },
@@ -80,7 +87,8 @@
       "injcPthNm": "외용",
       "itmNm": "카네스텐1질정(클로트리마졸)_(0.5g/1정)",
       "mdsCd": "641100300",
-      "unit": "정"
+      "unit": "정",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -90,7 +98,8 @@
       "injcPthNm": "외용",
       "itmNm": "카네스텐1",
       "mdsCd": "W00280071",
-      "unit": "정"
+      "unit": "정",
+      "nomNm": "1"
     },
     "route": "unknown"
   },
@@ -101,7 +110,8 @@
       "injcPthNm": "외용",
       "itmNm": "히아린점안액0.15%(히알루론산나트륨)_(7.5mg/5mL)",
       "mdsCd": "052400761",
-      "unit": "mL/병"
+      "unit": "mL/병",
+      "nomNm": "5"
     },
     "route": "eye"
   },
@@ -112,7 +122,8 @@
       "injcPthNm": "주사",
       "itmNm": "가비르정주500밀리그램(간시클로비르)_(0.5g/1병)",
       "mdsCd": "052900011",
-      "unit": "병"
+      "unit": "병",
+      "nomNm": "1"
     },
     "route": "injection"
   },
@@ -122,7 +133,8 @@
       "injcPthNm": "내복",
       "itmNm": "누비질정150밀리그램(아모다피닐)_(0.15g/1정)",
       "mdsCd": "626900850",
-      "unit": "정"
+      "unit": "정",
+      "nomNm": "1"
     },
     "route": "oral"
   },
@@ -132,7 +144,8 @@
       "injcPthNm": "내복",
       "itmNm": "누비질정250밀리그램(아모다피닐)_(0.25g/1정)",
       "mdsCd": "626900860",
-      "unit": "정"
+      "unit": "정",
+      "nomNm": "1"
     },
     "route": "oral"
   },
@@ -143,7 +156,8 @@
       "injcPthNm": "외용",
       "itmNm": "포리스타질 연질캡슐_(1캡슐)",
       "mdsCd": "641603570",
-      "unit": "캡슐"
+      "unit": "캡슐",
+      "nomNm": "1"
     },
     "route": "unknown"
   },
@@ -154,7 +168,8 @@
       "injcPthNm": "외용",
       "itmNm": "에세리움질좌제(설포살리실산에코나졸)",
       "mdsCd": "642000830",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -166,7 +181,8 @@
       "injcPthNm": "외용",
       "itmNm": "히알루주사1%(히알루론산나트륨)",
       "mdsCd": "643505640",
-      "unit": "ml/관"
+      "unit": "ml/관",
+      "nomNm": "0.85"
     },
     "route": "unknown"
   },
@@ -178,7 +194,8 @@
       "injcPthNm": "외용",
       "itmNm": "히알루주사1.5%(히알루론산나트륨)",
       "mdsCd": "643505840",
-      "unit": "ml/관"
+      "unit": "ml/관",
+      "nomNm": "0.85"
     },
     "route": "unknown"
   },
@@ -190,7 +207,8 @@
       "injcPthNm": "외용",
       "itmNm": "히알루주사2%(히알루론산나트륨)",
       "mdsCd": "643506090",
-      "unit": "ml/관"
+      "unit": "ml/관",
+      "nomNm": "0.85"
     },
     "route": "unknown"
   },
@@ -201,7 +219,8 @@
       "injcPthNm": "외용",
       "itmNm": "지노베타딘질좌제(포비돈요오드)_(0.2g/1개)",
       "mdsCd": "647300950",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -212,7 +231,8 @@
       "injcPthNm": "외용",
       "itmNm": "오베스틴질좌제(에스트리올)_(0.5mg/1개)",
       "mdsCd": "652105270",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -224,7 +244,8 @@
       "injcPthNm": "외용",
       "itmNm": "오베스틴질좌제(에스트리올)",
       "mdsCd": "653200580",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -236,7 +257,8 @@
       "injcPthNm": "외용",
       "itmNm": "오베스틴질좌제(에스트리올)",
       "mdsCd": "655501240",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -248,7 +270,8 @@
       "injcPthNm": "외용",
       "itmNm": "오베스틴질좌제(에스트리올)",
       "mdsCd": "656300050",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -259,7 +282,8 @@
       "injcPthNm": "외용",
       "itmNm": "에스트리올-오부룸제나팜질좌제(에스트리올)",
       "mdsCd": "659600210",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -269,7 +293,8 @@
       "injcPthNm": "외용",
       "itmNm": "맥미러콤푸에스질좌제",
       "mdsCd": "A01002531",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -280,9 +305,10 @@
       "injcPthNm": "외용",
       "itmNm": "포리스타질연질캡슐",
       "mdsCd": "A04355811",
-      "unit": "캡슐"
+      "unit": "캡슐",
+      "nomNm": "1"
     },
-    "route": "unknown"
+    "route": "vaginal"
   },
   {
     "row": {
@@ -291,7 +317,8 @@
       "injcPthNm": "외용",
       "itmNm": "지노베타딘질좌제",
       "mdsCd": "A13958061",
-      "unit": "좌제"
+      "unit": "좌제",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -302,7 +329,8 @@
       "injcPthNm": "외용",
       "itmNm": "지노베타딘질좌제",
       "mdsCd": "A21450901",
-      "unit": "좌제"
+      "unit": "좌제",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -312,7 +340,8 @@
       "injcPthNm": "외용",
       "itmNm": "지노베타딘질좌제",
       "mdsCd": "A30601921",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -322,7 +351,8 @@
       "injcPthNm": "외용",
       "itmNm": "에세리움질좌제",
       "mdsCd": "A30603631",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -332,7 +362,8 @@
       "injcPthNm": "외용",
       "itmNm": "메노졸질좌제",
       "mdsCd": "A33002561",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -342,7 +373,8 @@
       "injcPthNm": "외용",
       "itmNm": "다프네진질좌제",
       "mdsCd": "A35104101",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -353,9 +385,10 @@
       "injcPthNm": "외용",
       "itmNm": "포리스타질연질캡슐",
       "mdsCd": "A36752781",
-      "unit": "캡슐"
+      "unit": "캡슐",
+      "nomNm": "1"
     },
-    "route": "unknown"
+    "route": "vaginal"
   },
   {
     "row": {
@@ -363,7 +396,8 @@
       "injcPthNm": "외용",
       "itmNm": "오베스틴질좌제",
       "mdsCd": "E00200131",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -374,7 +408,8 @@
       "injcPthNm": "외용",
       "itmNm": "오베스틴질좌제",
       "mdsCd": "E04060621",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -384,7 +419,8 @@
       "injcPthNm": "외용",
       "itmNm": "에스트리올오부룸제나팜질좌제",
       "mdsCd": "E11960071",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
     },
     "route": "vaginal"
   },
@@ -395,7 +431,185 @@
       "injcPthNm": "외용",
       "itmNm": "오베스틴질좌제",
       "mdsCd": "E22620051",
-      "unit": "개"
+      "unit": "개",
+      "nomNm": "1"
+    },
+    "route": "vaginal"
+  },
+  {
+    "row": {
+      "mdsCd": "641906652",
+      "itmNm": "보령헤모시스비액(탄산수소나트륨)_(441g/6.3L)",
+      "gnlNmCd": "228505BIS",
+      "injcPthNm": "주사",
+      "unit": "L/통",
+      "nomNm": "6.3",
+      "meftDivNo": "341"
+    },
+    "route": "hemodialysis"
+  },
+  {
+    "row": {
+      "mdsCd": "A09304811",
+      "itmNm": "보령헤모시스A-1액",
+      "gnlNmCd": "322600BIS",
+      "injcPthNm": "주사",
+      "unit": "L",
+      "nomNm": "5",
+      "meftDivNo": "341"
+    },
+    "route": "hemodialysis"
+  },
+  {
+    "row": {
+      "mdsCd": "640003120",
+      "itmNm": "유로솔액_(3000mL)",
+      "gnlNmCd": "324100BIS",
+      "injcPthNm": "주사",
+      "unit": "mL/백",
+      "nomNm": "3000",
+      "chgBfMdsCd": "A11600632",
+      "meftDivNo": "349"
+    },
+    "route": "irrigation"
+  },
+  {
+    "row": {
+      "mdsCd": "641902110",
+      "itmNm": "보령헤모시스에이액_(10L)",
+      "gnlNmCd": "350400BIS",
+      "injcPthNm": "주사",
+      "unit": "L/통",
+      "nomNm": "10",
+      "chgBfMdsCd": "641902110",
+      "meftDivNo": "341"
+    },
+    "route": "hemodialysis"
+  },
+  {
+    "row": {
+      "mdsCd": "E00310221",
+      "itmNm": "크린카트씨",
+      "gnlNmCd": "408401CIS",
+      "injcPthNm": "외용",
+      "unit": "개",
+      "nomNm": "1",
+      "meftDivNo": "341"
+    },
+    "route": "hemodialysis"
+  },
+  {
+    "row": {
+      "mdsCd": "646601200",
+      "itmNm": "피지오닐액1.5%_(2000mL)",
+      "gnlNmCd": "511000BIS",
+      "injcPthNm": "주사",
+      "unit": "mL/2백",
+      "nomNm": "2000",
+      "chgBfMdsCd": "E04270401",
+      "meftDivNo": "349"
+    },
+    "route": "peritoneal_dialysis"
+  },
+  {
+    "row": {
+      "mdsCd": "646601711",
+      "itmNm": "프리즈마졸2칼륨액_(5L)",
+      "gnlNmCd": "659300BIS",
+      "injcPthNm": "주사",
+      "unit": "L/백",
+      "nomNm": "5",
+      "meftDivNo": "349"
+    },
+    "route": "crrt"
+  },
+  {
+    "row": {
+      "mdsCd": "660300040",
+      "itmNm": "쿠스토디올액_(5L)",
+      "gnlNmCd": "354200BIS",
+      "injcPthNm": "주사",
+      "unit": "L/백",
+      "nomNm": "5",
+      "chgBfMdsCd": "W26600012",
+      "meftDivNo": "349"
+    },
+    "route": "organ_preservation"
+  },
+  {
+    "row": {
+      "mdsCd": "673000040",
+      "itmNm": "힐론주(히알우론산나트륨)",
+      "gnlNmCd": "229211COS",
+      "injcPthNm": "외용",
+      "unit": "ml/관",
+      "nomNm": "0.85",
+      "chgBfMdsCd": "W26190081",
+      "chgAfMdsCd": "W53710021",
+      "meftDivNo": "131"
+    },
+    "route": "unknown"
+  },
+  {
+    "row": {
+      "mdsCd": "643507100",
+      "itmNm": "마카이드주(트리암시놀론아세토니드)",
+      "gnlNmCd": "243303COS",
+      "injcPthNm": "외용",
+      "unit": "병",
+      "nomNm": "1",
+      "chgBfMdsCd": "643507100",
+      "chgAfMdsCd": "643507101",
+      "meftDivNo": "131"
+    },
+    "route": "unknown"
+  },
+  {
+    "row": {
+      "mdsCd": "653103300",
+      "itmNm": "네포신질연질캡슐_(1캡슐)",
+      "gnlNmCd": "336400CCS",
+      "injcPthNm": "외용",
+      "unit": "캡슐",
+      "nomNm": "1",
+      "meftDivNo": "255"
+    },
+    "route": "vaginal"
+  },
+  {
+    "row": {
+      "mdsCd": "698502540",
+      "itmNm": "오엔지질연질캡슐_(1캡슐)",
+      "gnlNmCd": "336400CCS",
+      "injcPthNm": "외용",
+      "unit": "캡슐",
+      "nomNm": "1",
+      "chgBfMdsCd": "665502080",
+      "meftDivNo": "255"
+    },
+    "route": "vaginal"
+  },
+  {
+    "row": {
+      "mdsCd": "A04250191",
+      "itmNm": "로맥신질연질캅셀200mg",
+      "gnlNmCd": "158402CCS",
+      "injcPthNm": "외용",
+      "unit": "캅셀",
+      "nomNm": "1",
+      "meftDivNo": "255"
+    },
+    "route": "vaginal"
+  },
+  {
+    "row": {
+      "mdsCd": "A60656941",
+      "itmNm": "베날질연질캡슐",
+      "gnlNmCd": "336400CCS",
+      "injcPthNm": "외용",
+      "unit": "캡슐",
+      "nomNm": "1",
+      "meftDivNo": "255"
     },
     "route": "vaginal"
   }

@@ -53,6 +53,9 @@
         },
         "meftDivNo": {
           "type": "string"
+        },
+        "nomNm": {
+          "type": "string"
         }
       }
     },
@@ -86,6 +89,11 @@
         "irrigation",
         "dental",
         "other",
+        "dialysis",
+        "hemodialysis",
+        "peritoneal_dialysis",
+        "crrt",
+        "organ_preservation",
         "unknown"
       ]
     },
@@ -143,6 +151,27 @@
     },
     "route_review": {
       "type": "boolean"
+    },
+    "form_review": {
+      "type": "boolean"
+    },
+    "package": {
+      "type": "string",
+      "minLength": 1
+    },
+    "strength_review": {
+      "enum": [
+        "moiety_amount_unresolved",
+        "implausible_salt_ratio",
+        "amount_basis_unresolved"
+      ]
+    },
+    "strength_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/strength"
+      }
     }
   },
   "$defs": {
@@ -190,6 +219,21 @@
           ]
         },
         "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "moiety_amount",
+            "suffix_amount",
+            "substance_amount",
+            "labelled_amount",
+            "concentration",
+            "total_active_amount",
+            "reconstituted_concentration"
+          ]
+        },
+        "substance": {
           "type": "string",
           "minLength": 1
         }

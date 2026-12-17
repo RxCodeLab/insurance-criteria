@@ -1,9 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "source": {
     "notice": "보건복지부 고시 제2010-52호 별표 2",
-    "url": "https://www.thepharmacy.co.kr/wp-content/uploads/2021/10/%EC%A3%BC%EC%84%B1%EB%B6%84%EC%BD%94%EB%93%9C%EB%B6%80%EC%97%AC%EB%B0%A9%EB%B2%95.pdf",
-    "verification": "original_notice_reproduction",
+    "verification": "provisional_pending_official_historical_copy",
     "positions": {
       "1-4": "ingredient_serial",
       "5-6": "strength_serial_or_00_for_combination",
@@ -126,7 +125,500 @@
     {
       "token": "주사",
       "route": "injection",
-      "billing_route": "주사"
+      "billing_route": "주사",
+      "exclude_forms": [
+        "IS"
+      ]
+    },
+    {
+      "token": "질연질캡슐",
+      "route": "vaginal",
+      "billing_route": "외용"
+    },
+    {
+      "token": "질연질캅셀",
+      "route": "vaginal",
+      "billing_route": "외용"
+    },
+    {
+      "token": "혈액투석",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "헤모시스",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "헤모비덱스",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "헤모트레이트",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "크린카트",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "케이바이카트",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "바이카트산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "비알비카트산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "디아카트산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "솔카트비산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "다이아시스비산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "디에취덱스",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "에이에취디액",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "에취디졸",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "에이치디비산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "씨디에스비산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "씨디에스에이산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "씨디에스씨산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "프레졸",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "비백산",
+      "route": "hemodialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "복막투석",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "복강투석",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "씨에이피디",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "피지오닐",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "엑스트라닐",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "익스트라닐",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "다이아닐",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "비카베라",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "뉴트리닐",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "페리퓨어",
+      "route": "peritoneal_dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "혈액여과",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "씨알알티",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "crrt",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "프리즈마졸",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "프리스마졸",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "헤모졸비제로",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "멀티빅",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "아큐솔",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "포스포졸",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "비포질",
+      "route": "crrt",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "관류",
+      "route": "irrigation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "세척",
+      "route": "irrigation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "유로솔액",
+      "route": "irrigation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "크린조",
+      "route": "irrigation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "비에스에스액",
+      "route": "irrigation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "비에스에스플러스",
+      "route": "irrigation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "bssplus",
+      "route": "irrigation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "장기보존",
+      "route": "organ_preservation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "보존액",
+      "route": "organ_preservation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "쿠스토디올",
+      "route": "organ_preservation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "옵티코솔",
+      "route": "organ_preservation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "투석",
+      "route": "dialysis",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IS"
+    },
+    {
+      "token": "주사용수",
+      "route": "injection",
+      "billing_route": "주사",
+      "form": "IS"
+    },
+    {
+      "token": "주사용증류수",
+      "route": "injection",
+      "billing_route": "주사",
+      "form": "IS"
     }
   ],
   "forms": {
@@ -214,11 +706,7 @@
       "label": "이식제·체내장치"
     },
     "IS": {
-      "label": "관류액 등",
-      "routes": {
-        "주사": "injection",
-        "외용": "irrigation"
-      }
+      "label": "관류액 등"
     },
     "LE": {
       "label": "레모네이드",
@@ -544,5 +1032,127 @@
     "포낭": [
       "통"
     ]
+  },
+  "billing_routes": {
+    "values": [
+      "내복",
+      "주사",
+      "외용",
+      "기타"
+    ],
+    "fallback": "기타"
+  },
+  "route_review_rules": [
+    {
+      "billing_route": "외용",
+      "rejected_routes": [
+        "injection"
+      ],
+      "form_patterns": {
+        "OS": "주(?=$|[0-9]|\\s|\\(|\\[|사|-|_|프리|키트|액)"
+      }
+    }
+  ],
+  "strength_policy": {
+    "excluded_routes": [
+      "hemodialysis",
+      "peritoneal_dialysis",
+      "crrt",
+      "irrigation",
+      "organ_preservation",
+      "dialysis"
+    ],
+    "vehicle_moieties": [
+      "water",
+      "water for injection",
+      "sterile water for injection"
+    ],
+    "excluded_moiety_suffixes": [
+      " cross linked sodium hyaluronate gel"
+    ],
+    "basis_qualifiers": {
+      "염 기준": "salt",
+      "유리염기 기준": "base"
+    },
+    "salt_markers": [
+      "염산",
+      "염수화물",
+      "브롬화물",
+      "수화물",
+      "인산염",
+      "황산염",
+      "아세트산염",
+      "나트륨",
+      "칼륨",
+      "칼슘",
+      "마그네슘",
+      "메실산",
+      "말레산",
+      "시트르산",
+      "숙신산",
+      "푸마르산",
+      "타르타르산",
+      "토실산",
+      "벤젠설폰산",
+      "베실산",
+      "옥살산",
+      "질산염",
+      "염화물",
+      "프로피온산염",
+      "trihydrate",
+      "monohydrate",
+      "hydrochloride",
+      "bromide",
+      "tartrate",
+      "sodium",
+      "calcium"
+    ],
+    "preparation_markers": [
+      "펠렛",
+      "펠릿",
+      "알파덱스",
+      "과립",
+      "장용성제피",
+      "클라트레이트"
+    ],
+    "reconstitution_markers": [
+      "현탁용분말",
+      "현탁액용분말",
+      "현탁용과립",
+      "현탁액용과립"
+    ],
+    "concentration_units": [
+      "mL",
+      "g"
+    ],
+    "volume_unit": "mL",
+    "salt_ratio_limit": "3",
+    "sources": {
+      "label": "HIRA getDgamtList.itmNm label",
+      "suffix": "HIRA getDgamtList.itmNm suffix"
+    },
+    "labelled_salts": {
+      "도네페질염산염수화물": "도네페질염산염"
+    },
+    "reviewed_equivalents": {
+      "664600111": {
+        "moiety": "norepinephrine",
+        "substance": "노르에피네프린타르타르산염수화물",
+        "salt_amount": "8",
+        "amount": "4",
+        "unit": "mg",
+        "per": "4 mL",
+        "source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101307"
+      },
+      "653500530": {
+        "moiety": "tiotropium",
+        "substance": "티오트로퓸브롬화물수화물",
+        "salt_amount": "0.0225",
+        "amount": "0.018",
+        "unit": "mg",
+        "per": "1 캡슐",
+        "source": "https://www.snubi.org/~kma/new_kma/search.html?CodeProd=E04260292&_p=ProdInfo1"
+      }
+    }
   }
 }

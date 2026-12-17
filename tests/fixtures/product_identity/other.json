@@ -5,7 +5,8 @@
       "injcPthNm": "주사",
       "itmNm": "빈카민주",
       "mdsCd": "A00301131",
-      "unit": "ML/A"
+      "unit": "ML/A",
+      "nomNm": "1"
     }
   },
   {
@@ -16,7 +17,8 @@
       "injcPthNm": "주사",
       "itmNm": "노르핀주(주석산수소노르에피네프린)",
       "mdsCd": "664600110",
-      "unit": "ml/앰플"
+      "unit": "ml/앰플",
+      "nomNm": "4"
     }
   },
   {
@@ -27,7 +29,8 @@
       "injcPthNm": "내복",
       "itmNm": "푸라칸정50밀리그램(플루코나졸)_(50mg/1정)",
       "mdsCd": "649807530",
-      "unit": "정"
+      "unit": "정",
+      "nomNm": "1"
     }
   },
   {
@@ -38,7 +41,141 @@
       "injcPthNm": "내복",
       "itmNm": "크린프렙산_(2000mL)",
       "mdsCd": "058800091",
-      "unit": "mL/통"
+      "unit": "mL/통",
+      "nomNm": "2000"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "680900180",
+      "itmNm": "릭시아나정30밀리그램(에독사반토실산염수화물)_(40.41mg/1정)",
+      "gnlNmCd": "643602ATB",
+      "injcPthNm": "내복",
+      "unit": "정",
+      "nomNm": "1",
+      "meftDivNo": "333"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "641502670",
+      "itmNm": "로수바엠정5밀리그램(로수바스타틴칼슘)_(5.2mg/1정)",
+      "gnlNmCd": "454003ATB",
+      "injcPthNm": "내복",
+      "unit": "정",
+      "nomNm": "1",
+      "meftDivNo": "218"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "646901470",
+      "itmNm": "저니스타서방정4밀리그램(히드로모르폰염산염)_(4.36g/1정)",
+      "gnlNmCd": "441110ATR",
+      "injcPthNm": "내복",
+      "unit": "정",
+      "nomNm": "1",
+      "chgBfMdsCd": "646901470",
+      "meftDivNo": "811"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "648504570",
+      "itmNm": "오엑스피주5mg/ml(40ml)",
+      "gnlNmCd": "205804BIJ",
+      "injcPthNm": "주사",
+      "unit": "ml/병",
+      "nomNm": "40",
+      "chgBfMdsCd": "648504570",
+      "chgAfMdsCd": "648504571",
+      "meftDivNo": "421"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "659700450",
+      "itmNm": "에베베에피루비신주2mg/mL(염산에피루비신)",
+      "gnlNmCd": "152703BIJ",
+      "injcPthNm": "주사",
+      "unit": "ml/병",
+      "nomNm": "50",
+      "chgBfMdsCd": "W26080113",
+      "chgAfMdsCd": "668100930",
+      "meftDivNo": "617"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "645001301",
+      "itmNm": "셀셉트현탁용분말1g/5ml(미코페놀레이트모페틸)_(34.98g/1병)",
+      "gnlNmCd": "197830ASS",
+      "injcPthNm": "내복",
+      "unit": "g/병",
+      "nomNm": "34.98(1)",
+      "chgBfMdsCd": "645001301",
+      "meftDivNo": "142"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "643306751",
+      "itmNm": "마이렙트현탁용분말1g/5ml(미코페놀레이트모페틸)_(34.98g/1병)",
+      "gnlNmCd": "197830ASS",
+      "injcPthNm": "내복",
+      "unit": "g/병",
+      "nomNm": "34.98(1)",
+      "chgBfMdsCd": "643306750",
+      "meftDivNo": "142"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "668100760",
+      "itmNm": "산도스파클리탁셀주6밀리그램/밀리리터",
+      "gnlNmCd": "207803BIJ",
+      "injcPthNm": "주사",
+      "unit": "ml/병",
+      "nomNm": "25",
+      "chgBfMdsCd": "659700760",
+      "meftDivNo": "421"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "644305860",
+      "itmNm": "케이란주10밀리그램/밀리리터(케타민염산염)",
+      "gnlNmCd": "179501BIJ",
+      "injcPthNm": "주사",
+      "unit": "ml/병",
+      "nomNm": "20",
+      "chgBfMdsCd": "C04500191",
+      "meftDivNo": "111"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "642506820",
+      "itmNm": "에포론주사액프리필드시린지10000IU/mL(재조합인에리스로포이에틴)",
+      "gnlNmCd": "500306BIJ",
+      "injcPthNm": "주사",
+      "unit": "ml/관",
+      "nomNm": "0.6",
+      "chgBfMdsCd": "642506820",
+      "chgAfMdsCd": "642506821",
+      "meftDivNo": "249"
+    }
+  },
+  {
+    "row": {
+      "mdsCd": "640002490",
+      "itmNm": "씨제이치옥트산에이치알정600밀리그람(치옥트산)",
+      "gnlNmCd": "250902ATH",
+      "injcPthNm": "내복",
+      "unit": "정",
+      "nomNm": "1",
+      "chgBfMdsCd": "A11603921",
+      "meftDivNo": "399"
     }
   }
 ]

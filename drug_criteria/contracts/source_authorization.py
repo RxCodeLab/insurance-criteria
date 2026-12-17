@@ -92,6 +92,9 @@ SOURCE_POLICY = {
               "roles": {"notice": ["exact_route"]}},
     "moiety-synonyms": {"reuse": "저장소 검토 성분 동의어", "roles": {"alias": ["target-name"]}},
 }
+REPOSITORY_FIXTURE_FIELDS = {"hira-product-catalogue": frozenset({
+    "mdsCd", "itmNm", "gnlNmCd", "injcPthNm", "unit", "nomNm", "chgBfMdsCd", "chgAfMdsCd", "meftDivNo",
+})}
 SCOPED_ROLES = {"15077713": "statistics", "43592": "notice", "36723": "notice", "36368": "notice"}
 
 
