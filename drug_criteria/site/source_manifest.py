@@ -2,74 +2,52 @@ import json
 import re
 from hashlib import sha256
 from html import unescape
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, quote, urlsplit
 
 from collections import Counter, defaultdict
 
-from drug_criteria.contracts.criterion_codes import criterion_citations, published_citations
+from drug_criteria.contracts.criterion_codes import criterion_citations, insurance_code, published_citations
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS
 from drug_criteria.contracts.criterion_text import criterion_text
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS, HIRA_BOOK_URLS, SERIES_FIELDS
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
+from drug_criteria.contracts.public_paths import annex_page_path
 from drug_criteria.contracts.public_search import ALIAS_ITEMS, SEEG_ITEM, TAVI_ITEMS, TAVI_NEW, TAVI_OLD, WART_ITEM, reviewed_claims, verified_cell
+from drug_criteria.contracts.source_authorization import (
+    BOOK_SEARCH_FIELDS, FieldGrant, HIRA_BOOK, HIRA_LINK_SERIES, SEARCH_FIELDS, SEARCH_SOURCES, SEARCH_USES,
+    SEARCH_PROOF_FIELDS, SOURCE_POLICY, artifact_grant, compile_field, content_hash,
+    encoded, require_booklet_fields, require_source_role, target_row_fields,
+)
 from drug_criteria.contracts.stage4b import CLASS_PATTERN, FEE_LOOKUP, MATERIAL_SOURCE, OPERATIONS, RIGHTS, class_root, exact_key
+from drug_criteria.contracts.table_records import _dehyphenate_cell_text, view_ranges
 from drug_criteria.infra.common import is_official_https_url
 
 
-MANIFEST_PATH = "coverage/stage5-sources.json"
-HIRA_LINK_SERIES = {"hira_onc": "hira-oncology", "hira_guideline": "hira-guideline"}
-SOURCE_POLICY = {
-    "version": 2,
-    "mohw_benefit": {
-        "reuse": "저작권법 제7조제2호",
-        "roles": {"title": ["lexical", "result_label"], "assignment": ["exact_route"],
-                  "proof": ["date_state", "result_label"], "body": ["lexical", "snippet", "download"],
-                  "claim": ["typed_evidence"]},
-    },
-    "mohw_drug": {"reuse": "저작권법 제7조제2호", "roles": {
-        "title": ["lexical", "result_label", "term_posting", "passage"],
-        "heading": ["lexical", "snippet", "term_posting", "passage"],
-        "body": ["lexical", "snippet", "download", "vocabulary", "term_posting", "passage"],
-        "proof": ["date_state", "result_label"], "alias": ["lexical", "result_label", "term_posting"],
-    }},
-    "mohw_notice": {"reuse": "저작권법 제7조제2호", "roles": {
-        "title": ["lexical", "result_label"], "body": ["lexical", "snippet", "download"],
-        "table": ["snippet", "download"],
-    }},
-    "reviewed_qa": {"reuse": "검토된 공개 질의응답", "roles": {
-        "title": ["lexical", "result_label"], "body": ["lexical", "snippet", "download"],
-        "table": ["snippet", "download"], "attribution": ["result_label", "download"],
-    }},
-    "mohw_relation": {"reuse": "저작권법 제7조제2호", "roles": {
-        "endpoint": ["relation"], "attributes": ["relation"], "locator": ["relation"], "quote": ["relation"],
-        "interval": ["relation"], "candidate": ["relation"],
-    }},
-    "hira_relation": {"reuse": "공식 출처 링크", "roles": {
-        "endpoint": ["relation"], "locator": ["relation"], "interval": ["relation"], "candidate": ["relation"],
-    }},
-    "hira_faq": {"reuse": "공식 출처 링크", "roles": {"title": ["result_label"], "link": ["result_label"]}},
-    "hira_drug": {"reuse": "검토된 약제 기준 스냅샷", "roles": {
-        "title": ["lexical", "result_label", "term_posting", "passage"],
-        "heading": ["lexical", "snippet", "term_posting", "passage"],
-        "body": ["lexical", "snippet", "download", "vocabulary", "term_posting", "passage"],
-        "alias": ["lexical", "result_label", "term_posting"],
-    }},
-    "hira_onc": {"reuse": "공식 출처 링크", "roles": {"title": ["lexical", "result_label"], "link": ["result_label"],
-                                                  "alias": ["lexical", "result_label"]}},
-    "hira_guideline": {"reuse": "공식 출처 링크", "roles": {"title": ["lexical", "result_label"], "link": ["result_label"]}},
-    "3074384": {"reuse": "제3자 권리 포함", "roles": {"code": ["exact_route"], "name": ["exact_route", "browse"],
-                                               "link": ["result_label"]}},
-    "15021028": {"reuse": "제3자 권리 포함", "roles": {"code": ["exact_route"], "link": ["result_label"]}},
-    "15074794": {"reuse": "제3자 권리 포함", "roles": {}},
-}
-
-
-def encoded(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
-
-
-def content_hash(value):
-    return sha256(encoded(value)).hexdigest()
+def compile_search_field(field, value, source, edition, checksum, locator, owner, attribution, use, contributors=()):
+    book = source in HIRA_LINK_SERIES
+    rule = (BOOK_SEARCH_FIELDS if book else SEARCH_FIELDS).get(field)
+    if rule is None or source not in SEARCH_SOURCES.get(use, ()):
+        raise ValueError("게시 필드의 사용처 또는 변환에 대한 원천 인가가 없습니다.")
+    role, permission, transform = rule
+    if role == "proof" and field not in SEARCH_PROOF_FIELDS[source]:
+        raise ValueError("게시 필드의 원천 역할에 해당하는 인가가 없습니다.")
+    source_policy = SOURCE_POLICY[source]["roles"]
+    if permission not in source_policy.get(role, ()) or (book and field == "body" and value != ""):
+        raise ValueError("게시 필드의 원천 역할에 해당하는 인가가 없습니다.")
+    evidence = FieldGrant(source, edition, checksum, locator, owner, attribution, frozenset({use}),
+                          frozenset({transform}))
+    for contributor in contributors:
+        join_role = {"aliases": ("mfds", "alias"), "cited_codes": ("hira-product-catalogue", "code")}.get(field)
+        if (join_role is None or contributor.source != join_role[0]
+                or "lexical" not in SOURCE_POLICY[contributor.source]["roles"].get(join_role[1], ())):
+            raise ValueError("게시 필드의 결합 원천 역할에 해당하는 인가가 없습니다.")
+    if field == "aliases" and not book and not contributors:
+        raise ValueError("게시 별칭의 결합 원천 인가가 누락되었습니다.")
+    if field == "cited_codes":
+        joined = {grant.locator[0].lower() for grant in contributors}
+        if {code for code in value if insurance_code(code)} != joined:
+            raise ValueError("게시 인용 코드의 결합 원천 위치가 일치하지 않습니다.")
+    return compile_field(value, use=use, transform=transform, grants=(evidence, *contributors))
 
 
 def proof_cell(member, proof):
@@ -87,7 +65,6 @@ def permit_assignment(member):
 
 
 LAW_PATH = re.compile(r"/(?:LSW/)?admRul(?:Ls)?InfoP\.do")
-HIRA_BOOK = re.compile(r"/ebooksc/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.pdf")
 HIRA_NOTICE = re.compile(r"/(?:bbsDummy\.do|rc/drug/insuadtcrtr/bbsView\.do)")
 LOCATOR_NUMBERS = {"table", "page", "row", "instruction", "child", "cell", "control", "paragraph", "outer_row", "section",
                    "column", "last_page", "slot", "occurrence"}
@@ -225,24 +202,53 @@ def provider_receipts(stage, save):
         raise ValueError("수가 코드 게시 자료와 승인된 원천 자료의 합집합이 일치하지 않습니다.")
 
 
-def artifact_scope(path):
-    if (path in {"search-index.json", "documents-index.json", "search-lookup.json", "index.html",
-                 "search-products.json"} or path.startswith(("criteria/", "annex/", "changes/", "search-products/", "mfds/"))):
-        return "search"
-    if path.startswith("coverage/"):
-        return "coverage"
-    if path.startswith("targets/"):
-        return "targets"
-    return None
+def verify_index_tables(entry, body, projected):
+    tables = entry.get("tables", ())
+    eligible = []
+    for table in view_ranges(tables):
+        if table["view"]["source_end"] > len(body):
+            break
+        eligible.append(table)
+    views = projected.get("table_views", [])
+    annex = annex_page_path(entry) if entry.get("action") == "annex" and not entry["class_no"] and tables else None
+    keys = ({"annex_path"} if annex else set()) | ({"table_views"} if eligible else set())
+    if len(views) != len(eligible) or projected.get("annex_path") != annex or projected.keys() != keys:
+        raise ValueError("공개 검색 표 또는 별지 연결이 원본 범위와 일치하지 않습니다.")
+    for table, (start, end, title, headers, rows) in zip(eligible, views):
+        view = table["view"]
+        bounds = [len(body[:view[field]].encode("utf-16-le")) // 2 for field in ("source_start", "source_end")]
+        if (bounds != [start, end] or title != (view["heading"] or entry["title"])
+                or headers != len(table["header_rows"]) or len(rows) != table["rows"]):
+            raise ValueError("공개 검색 표의 제목 또는 행 범위가 원본과 일치하지 않습니다.")
+        cells = sorted(table["cells"], key=lambda cell: (cell["row"], cell["col"]))
+        labels = table["cols"] - len(table["column_labels"]) if table["shape"] == "matrix" else 1
+        scopes = [(3 if cell["colSpan"] > 1 else 1) if cell["row"] < headers else
+                  (4 if cell["rowSpan"] > 1 else 2) if cell["col"] < labels and table["shape"] in {"matrix", "key-value"}
+                  else 0 for cell in cells]
+        detailed = headers > 1 or 3 in scopes or 4 in scopes
+        column_headers = [(index, cell) for index, cell in enumerate(cells) if scopes[index] in {1, 3}]
+        row_headers = [(index, cell) for index, cell in enumerate(cells) if scopes[index] in {2, 4}]
+        expected = [[] for _ in rows]
+        for cell, scope in zip(cells, scopes):
+            row, col, height, width = (cell[key] for key in ("row", "col", "rowSpan", "colSpan"))
+            text = cell["text"]
+            yes = (table["shape"] == "matrix" and row >= headers and col >= labels
+                   and _dehyphenate_cell_text(text) in {"인정", "○", "◯", "O", "✓", "●"})
+            record = [text, height, width, scope | (8 if col == 0 else 0) | (16 if yes else 0)]
+            if detailed and not scope:
+                column_ids = [index for index, heading in column_headers if heading["col"] < col + width
+                              and col < heading["col"] + heading["colSpan"]]
+                row_ids = [index for index, heading in row_headers if heading["col"] < col and heading["row"] < row + height
+                           and row < heading["row"] + heading["rowSpan"]]
+                if column_ids or row_ids:
+                    record.append(column_ids + row_ids)
+            expected[row].append(record)
+        if rows != expected:
+            raise ValueError("공개 검색 표의 셀 내용 또는 병합이 원본과 일치하지 않습니다.")
 
 
-def derivative(path, checksum, authority):
-    kind = artifact_scope(path)
-    return {"purpose": kind, "transform": f"{kind}-v1", "input_receipts_sha256": authority, "sha256": checksum}
-
-
-def verify_search_projection(documents, names, headings, rows, *, criteria=None, source_documents=None,
-                             paths=None, drug_editions=(), product_codes=(), presentation=None):
+def compile_search_projection(documents, names, headings, *, paths=None, drug_editions=(),
+                              product_codes=(), presentation=None, alias_grants=None, citation_grants=None):
     expected = Counter()
     authorized = []
     for document in documents:
@@ -259,15 +265,20 @@ def verify_search_projection(documents, names, headings, rows, *, criteria=None,
             if heading.strip() == f"[{class_no}]":
                 heading = headings.get(class_no, heading)
             alias = entry.get("aliases")
+            name_grants = ()
             if not alias and class_no and (name := names.get(key)):
                 alias = "\n".join((name["ingredient"], ", ".join(brand for brand, _ in name["brands"][:3]))).strip()
+                if alias and not (name_grants := (alias_grants or {}).get(key)):
+                    raise ValueError("식약처 품명 별칭의 원천 인가가 누락되었습니다.")
             fields = {"key": key, "title": entry["title"], "class_header": heading, "body": body,
                       "aliases": alias or "", "class_no": class_no, "sequence": sequence,
                       "source_sha256": attachment["sha256"], "ordinal": attachment["ordinal"], "series": entry.get("series")}
             expected[content_hash(fields)] += 1
+            fields = presentation(entry, body) if presentation else {}
+            verify_index_tables(entry, body, fields)
             public = {"title": entry["title"], "body": body, "notice_number": version["발령번호"],
                       "effective_date": version["시행일자"], "sequence": sequence,
-                      **(presentation(entry, body) if presentation else {})}
+                      **fields}
             if class_no:
                 public.update(key=key, class_header=heading, class_no=class_no, action=entry["action"],
                               source_name=attachment["original_name"],
@@ -288,21 +299,48 @@ def verify_search_projection(documents, names, headings, rows, *, criteria=None,
                     public["source_url"] = attachment["source_url"]
             if len(body) < len(text):
                 public["truncated"] = True
-            authorized.append((bool(class_no), public, attachment["sha256"], key))
+            source = entry.get("series")
+            if not source:
+                if class_no:
+                    source = "hira_drug" if "hira_url" in attachment else "mohw_drug"
+                else:
+                    source = "reviewed_qa" if attachment.get("qa_source") else "mohw_notice"
+            if source not in SOURCE_POLICY:
+                raise ValueError("공개 검색 색인의 출처 사용 정책이 누락되었습니다.")
+            require_booklet_fields(public, source)
+            credit = public.get("attribution")
+            owner = ("보건복지부" if source.startswith("mohw_") or public.get("publisher") == "mohw.go.kr"
+                     else "건강보험심사평가원")
+            edition = version["발령번호"] or str(sequence)
+            location = [attachment["ordinal"], entry.get("source_locator") or key]
+            use = SEARCH_USES[bool(class_no)]
+            code_grants = ()
+            if public.get("cited_codes"):
+                available = citation_grants or {}
+                code_grants = tuple(available[code.lower()] for code in public["cited_codes"] if code.lower() in available)
+            granted = {field: compile_search_field(
+                field, value, source, edition, attachment["sha256"], location, owner, credit or edition, use,
+                {"aliases": name_grants, "cited_codes": code_grants}.get(field, ()))
+                for field, value in public.items()}
+            fields = {field: [*grant[:3], grant[3][1:]] for field, grant in granted.items()}
+            authorized.append((bool(class_no), [granted["title"][3][0], fields]))
+    bindings = {path: sorted((row for flag, row in authorized if flag == classed), key=encoded)
+                for path, classed in (("search-index.json", True), ("documents-index.json", False))}
+    return expected, bindings
+
+
+def verify_search_projection(compiled, rows, *, criteria, source_documents):
+    expected, bindings = compiled
     keys = ("key", "title", "class_header", "body", "aliases", "class_no", "sequence", "source_sha256", "ordinal", "series")
     actual = Counter(content_hash({key: row.get(key, "" if key == "aliases" else None) for key in keys}) for row in rows)
     if expected != actual:
         raise ValueError("검색 색인의 필드가 검토한 원본 자료와 일치하지 않습니다.")
-    result = {}
-    for path, raw, classed in (("search-index.json", criteria, True), ("documents-index.json", source_documents, False)):
-        if raw is None:
-            continue
-        projections = [(value, source, key) for flag, value, source, key in authorized if flag == classed]
-        if Counter(content_hash(value) for value, _, _ in projections) != Counter(map(content_hash, json.loads(raw))):
+    for path, raw in (("search-index.json", criteria), ("documents-index.json", source_documents)):
+        expected = Counter(encoded({field: grant[0] for field, grant in row.items()}) for _, row in bindings[path])
+        actual = Counter(encoded({field: content_hash(value) for field, value in row.items()}) for row in json.loads(raw))
+        if expected != actual:
             raise ValueError("공개 검색 필드가 검토한 원본 투영과 일치하지 않습니다.")
-        result[path] = sorted(([source, key, {field: content_hash(value) for field, value in row.items()}]
-                                  for row, source, key in projections), key=encoded)
-    return result
+    return bindings
 
 
 def approved_assignments(coverage, relations):
@@ -362,42 +400,38 @@ def expected_criterion_routes(members, relations, issued):
 def verify_exact_projection(rows, coverage, relations, data):
     authorized = approved_assignments(coverage, relations)
     expected_criteria = expected_criterion_routes(coverage["benefit_members"], relations, authorized)
-    fees = Counter()
     endpoints = {row["scope"]: row["endpoint"] for row in data.fee_receipt["operations"]}
-    materials = Counter()
+    expected = Counter((code, encoded(row)) for (code, _), row in expected_criteria.items())
+    for operation, label in data.fee_rows:
+        expected[exact_key(label), encoded({
+            "namespace": "15021028", "operation": operation, "label": label, "area": "행위",
+            "path": FEE_LOOKUP, "source": FEE_LOOKUP, "state": "수가 코드 관측",
+            "locator": [endpoints[operation]], "observed": data.fee_receipt["fetched_on_kst"], "rights": RIGHTS,
+        })] += 1
+    for code, name in data.observed_materials:
+        expected[exact_key(code), encoded(["a", code, name])] += 1
+    actual = Counter()
     for code, packed in rows.items():
         for row in packed:
             if isinstance(row, list):
                 if row[0] == "a":
-                    if len(row) != 3 or exact_key(row[1]) != code:
-                        raise ValueError("치료재료 관측판의 게시 필드가 다릅니다.")
-                    materials[row[1], row[2]] += 1
+                    actual[code, encoded(row)] += 1
                 elif row[0] not in {"m", "c"} or len(row) != 6:
                     raise ValueError("치료재료 정확 조회 행 형식이 다릅니다.")
-                continue
-            namespace = row["namespace"]
-            if namespace == "criterion":
-                expected = expected_criteria.pop((code, row.get("item_id")), None)
-                if row != expected:
-                    raise ValueError("정확 조회 기준의 필드 또는 조회 키가 검토한 원장과 다릅니다.")
-            elif namespace == "3074384":
-                raise ValueError("치료재료 관측판의 게시 필드가 다릅니다.")
-            elif namespace == "15021028":
-                operation, label = row["operation"], row["label"]
-                if (operation not in endpoints or exact_key(label) != code or row != {
-                    "namespace": "15021028", "operation": operation, "label": label, "area": "행위",
-                    "path": FEE_LOOKUP, "source": FEE_LOOKUP, "state": "수가 코드 관측",
-                    "locator": [endpoints[operation]], "observed": data.fee_receipt["fetched_on_kst"], "rights": RIGHTS,
-                }):
-                    raise ValueError("수가 코드 관측의 게시 필드가 다릅니다.")
-                fees[operation, label] += 1
-            elif namespace == "15074794":
+            elif row["namespace"] in {"criterion", "15021028"}:
+                actual[code, encoded(row)] += 1
+            elif row["namespace"] in {"3074384", "15074794"}:
                 raise ValueError("공개 허용 범위 밖의 공급자 필드입니다.")
-    if expected_criteria:
-        raise ValueError("정확 조회 코드가 검토한 발급 코드와 일치하지 않습니다.")
-    if materials != Counter(map(tuple, data.observed_materials)) or fees != Counter(map(tuple, data.fee_rows)):
-        raise ValueError("정확 조회 관측판이 승인된 원천 행과 일치하지 않습니다.")
-    return authorized
+    if actual != expected:
+        changed = (actual - expected) or (expected - actual)
+        _, raw = next(iter(changed))
+        row = json.loads(raw)
+        if isinstance(row, list):
+            raise ValueError("치료재료 관측판의 게시 필드가 검토한 원천과 다릅니다.")
+        if row["namespace"] == "criterion":
+            raise ValueError("정확 조회 기준의 필드 또는 조회 키가 검토한 원장과 다릅니다.")
+        raise ValueError("수가 코드 관측의 게시 필드가 검토한 원천과 다릅니다.")
+    return expected
 
 
 def verify_relation_book(view, locator):
@@ -410,15 +444,13 @@ def verify_relation_book(view, locator):
         raise ValueError("심평원 관계 링크가 검토한 책자와 PDF 쪽에 일치하지 않습니다.")
 
 
-
 def verify_relation_evidence(row):
     certified = []
     for view, _, locator in row.get("source_cells", ()):
         verify_relation_book(view, locator)
-        if HIRA_BOOK.fullmatch(urlsplit(view.get("url", "")).path):
+        if view.get("url"):
             certified.append(content_hash(view))
-    displayed = [content_hash(view) for view in row.get("evidence", ())
-                 if HIRA_BOOK.fullmatch(urlsplit(view.get("url", "")).path)]
+    displayed = [content_hash(view) for view in row.get("evidence", ()) if view.get("url")]
     if Counter(displayed) != Counter(certified):
         raise ValueError("대상 페이지의 심평원 관계 근거가 검토한 책자와 PDF 쪽에 일치하지 않습니다.")
 
@@ -579,47 +611,84 @@ def target_heading_receipt(page, approved_label):
     return content_hash(["target-label", approved_label])
 
 
-def derivative_groups(value):
-    groups = {}
-    for name, purposes in {
-        "search": {"lexical", "snippet", "download", "term_posting", "result_label"},
-        "coverage": {"date_state", "result_label", "typed_evidence"},
-        "targets": {"exact_route", "browse", "date_state", "result_label", "typed_evidence", "relation"},
-    }.items():
-        groups[name] = sorted(identifier for identifier, row in value["receipts"].items()
-                              if purposes.intersection(row["allowed_artifacts"]))
-    return groups
+def compile_target_fields(target, *, products, permits, faq, fetched, checked, faq_origins=None):
+    def day(value):
+        return f"{value[:4]}-{value[4:6]}-{value[6:8]}" if len(value) >= 8 else ""
+
+    def status(kind, start, end, horizon, *, unverified="", points=None):
+        fields = {"kind": kind, "start": start, "end": end, "checked": horizon, "unverified": unverified,
+                  "known-from": "", "conflicts": "[]", "intervals": "[]"}
+        if points is not None:
+            fields["points"] = points
+        return fields
+
+    def authorize(parts, source, edition, checksum, locator, owner, attribution, transform):
+        use = "target-display"
+        require_source_role(source, transform, use)
+        grant = FieldGrant(source, edition, checksum, locator, owner, attribution,
+                           frozenset({use}), frozenset({transform}))
+        return compile_field(target_row_fields(parts), use=use, transform=transform, grants=(grant,))
+
+    product_rows, permit_rows, faq_rows = [], [], []
+    for code in target.get("products", ()):
+        row = products[code]
+        price = f'{int(row["ceiling_price"]):,}원 / {row["unit"]}' if row["ceiling_price"].isdigit() else "상한금액 없음"
+        coverage = row["coverage"]
+        operative = coverage in {"급여", "임의불가", "삭제"}
+        parts = [f"보험코드 {code}", row["manufacturer"], coverage if operative else "", price,
+                 f'적용일 {day(row["effective_date"])}' if row["effective_date"] else ""]
+        fields = None
+        if not operative:
+            marker = coverage or "급여 구분 없음"
+        elif not fetched:
+            marker = "해당일 확인 불가"
+        else:
+            marker = ""
+            fields = (status("deletion", fetched, "", fetched) if coverage == "삭제"
+                      else status("snapshot", fetched, "", fetched, points=fetched))
+        meta = " · ".join(filter(None, parts)) + " " + marker
+        product_rows.append(authorize(
+            (row["name"], meta, [], fields), "hira-product-catalogue", fetched or row["effective_date"],
+            content_hash(row), [code, "name", "manufacturer", "coverage", "ceiling_price", "unit", "effective_date"],
+            "건강보험심사평가원", "약가기준정보조회", "product-display"))
+    for seq in target.get("permits", ()):
+        row = permits[seq]
+        start, end, permit_status = row.get("permit_date") or "", row.get("cancel_date") or "", row.get("status") or ""
+        end_label = f"{permit_status} {day(end)}" if end else permit_status if permit_status != "정상" else ""
+        parts = [f"품목기준코드 {seq}", row.get("entp_name", ""), f"허가일 {day(start)}", end_label, "허가 정보"]
+        fields = (status("operative", start, end, checked,
+                         unverified="" if end or permit_status in {"", "정상"} else start)
+                  if checked and re.fullmatch(r"[0-9]{8}", start) else None)
+        meta = " · ".join(filter(None, parts)) + (" 해당일 확인 불가" if fields is None else "")
+        url = "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=" + quote(seq)
+        permit_rows.append(authorize(
+            (row["item_name"], meta, [url], fields), "mfds", checked or start,
+            content_hash(row), [seq, "item_name", "entp_name", "permit_date", "status", "cancel_date"],
+            "식품의약품안전처", "의약품안전나라 품목허가", "permit-display"))
+    for row in faq:
+        original = (faq_origins or {})[row["url"]]
+        if any(row[field] != original[field] for field in ("title", "posted", "url")):
+            raise ValueError("약제 대상 FAQ의 게시물 제목과 주소가 검토한 원문과 일치하지 않습니다.")
+        faq_rows.append(authorize(
+            (row["title"], f'게시일 {day(row["posted"])}', [row["url"]], None), "hira_faq", row["posted"],
+            original["detail_sha256"], [original["id"], "title", "posted", "url"], "건강보험심사평가원",
+            "암질환 사용약제 및 요법 FAQ", "faq-link"))
+    relation_links = Counter()
+    for lane in ("regimens", "related", "candidates"):
+        for relation in target.get(lane, ()):
+            urls = {view["url"] for view, _, locator in relation["source_cells"] if view.get("url") and locator}
+            relation_links.update(urls)
+    return {"heading": content_hash(["target-label", target["label"]]), "relation_links": dict(relation_links),
+            "rows": {"target-products": sorted(product_rows), "target-permits": sorted(permit_rows),
+                     "target-faq": sorted(faq_rows)}}
 
 
-def bind_artifacts(source, paths, stage4b_fields=None, target_headings=None):
+def bind_artifacts(source, approved, authorization=None, targets=None):
     value = json.loads(source)
-    groups = derivative_groups(value)
-    digests = {key: content_hash(rows) for key, rows in groups.items()}
-    value["input_receipt_groups"] = groups
-    if stage4b_fields:
-        value["stage4b_fields"] = stage4b_fields
-    if target_headings:
-        value["target_heading_receipts"] = target_headings
-    value["derivatives"] = {path: derivative(path, checksum, digests[kind])
-                            for path, checksum in paths.items() if (kind := artifact_scope(path))}
+    if authorization:
+        value["authorization"] = authorization
+    if targets:
+        value["target_authorizations"] = targets
+    value["pinned_artifacts"] = {path: checksum for path, checksum in approved.items()
+                                 if artifact_grant(path).grant in {"pinned", "fields-and-pin"}}
     return encoded(value)
-
-
-def validate_artifacts(value, approved):
-    groups = derivative_groups(value)
-    digests = {key: content_hash(rows) for key, rows in groups.items()}
-    expected = {path: derivative(path, checksum, digests[kind]) for path, checksum in approved.items()
-                if path != MANIFEST_PATH and (kind := artifact_scope(path))}
-    field_sets = value.get("stage4b_fields", {})
-    scoped = {path for path in expected if path.startswith(("targets/exact/", "targets/browse-rows/"))}
-    if scoped and "build_id" in value and (field_sets.keys() != scoped or any(
-        section.get("output_sha256") != approved[path] or not section.get("fields")
-        or any(not re.fullmatch(r"[a-f0-9]{64}", checksum) for checksum in section["fields"].values())
-        for path, section in field_sets.items()
-    )):
-        raise ValueError("정확 조회 또는 품명 조각의 필드 영수증이 누락되었습니다.")
-    headings = {path for path in expected if path.startswith('targets/drug/') and path.endswith('.html')}
-    if value.get('stage4b_fields') and headings and value.get('target_heading_receipts', {}).keys() != headings:
-        raise ValueError('약제 대상 제목 영수증이 누락되었습니다.')
-    if value.get("input_receipt_groups") != groups or value.get("derivatives") != expected:
-        raise ValueError("게시 파일의 원천 필드와 산출물 영수증이 일치하지 않습니다.")

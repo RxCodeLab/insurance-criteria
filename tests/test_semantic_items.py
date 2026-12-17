@@ -393,3 +393,34 @@ def test_lookup_targets_include_current_series_criteria(tmp_path, monkeypatch):
     terms = checked_lookup(content)["terms"]
     assert terms["수면다원검사"][1] == [0] and terms["비소세포폐암"][1] == [1]
     assert content["forms"] == {} and content["formless"] == []
+
+
+@pytest.mark.parametrize(("field", "mutation"), [
+    ("snippets", ["미인가 내용"]), ("targets", [["미인가 대상", "20261205"]]),
+    ("aliases", {"미인가": [0]}), ("title_terms", {}), ("generic", []),
+    ("forms", {}), ("formless", [0]),
+])
+def test_lookup_metadata_injection_cannot_authorize_itself(tmp_path, monkeypatch, field, mutation):
+    from drug_criteria.site.semantic import publication
+    from drug_criteria.verify.source_release import verify_lookup
+
+    fake_lookup_encoder(monkeypatch, publication, [])
+    monkeypatch.setattr(publication, "term_similarity", lambda *args, **kwargs: {})
+    _, inputs, group, catalog = lookup_inputs()
+    day = "20261205"
+    items = list(publication.current_criteria(group, catalog, day))
+    item = items[0]
+    index = [{
+        "action": "", "class_no": "219", "key": item["item_id"], "effective_date": item["valid_from"],
+        "sequence": "1", "ordinal": 1, "title": item["title"], "body": item["text"],
+    }]
+    approval = publication.approved_criterion_spans(inputs, day)
+    original = publication.lookup_metadata
+    monkeypatch.setattr(publication, "lookup_metadata", lambda *args: {**original(*args), field: mutation})
+    monkeypatch.setattr(publication, "verify_lookup_terms", lambda *args: None)
+    grants = {}
+    digest = "0" * 64
+    candidate = publication.build_lookup(items, index, tmp_path, 1, day, digest, approved_spans=approval,
+                                         authority="fixture", authorize=grants.update)
+    with pytest.raises(ValueError, match="메타데이터가 인가 목록"):
+        verify_lookup(json.loads(candidate), grants, as_of=day, index_sha256=digest, criteria=index)

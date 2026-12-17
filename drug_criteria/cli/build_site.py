@@ -1,12 +1,15 @@
 import argparse
 import shutil
 import sys
+import tempfile
 from collections import defaultdict
 from dataclasses import replace
+from hashlib import sha256
 from pathlib import Path
 
 from drug_criteria.contracts.paths import BASE, DATA, LEDGER_SUCCESSIONS
 from drug_criteria.contracts.site_series import SERIES_LABELS
+from drug_criteria.contracts.source_authorization import AUDIT_NAME, RELEASE_NAME, RELEASE_POINTER, encoded
 from drug_criteria.contracts.publication import (
     HiraPublicationError, PublicationInputError, PublicationRecords, SourceParagraphError,
 )
@@ -22,7 +25,7 @@ from drug_criteria.storage.stage4b import load_stage4b
 from drug_criteria.site.build import approved_output, build_output, prepare_targets
 from drug_criteria.site.inputs import load_site_inputs
 from drug_criteria.site.publish import publish_output
-from drug_criteria.site.source_manifest import MANIFEST_PATH as SOURCE_MANIFEST_PATH, validate_artifacts
+from drug_criteria.site.source_manifest import bind_artifacts
 from drug_criteria.site.urls import page_slugs
 from drug_criteria.storage.criteria_db import IngestedWrapsError, database_snapshot, with_ingested_wraps
 from drug_criteria.storage.fingerprints import matches_ingest_run
@@ -33,6 +36,7 @@ from drug_criteria.verify.coverage import assemble_coverage, book_metadata_texts
 from drug_criteria.verify.hira_faq import faq_posts
 from drug_criteria.verify.relation_publication import input_digests, load_publication, pinned_failures
 from drug_criteria.verify.series import book_page_texts, load_series, notice_name
+from drug_criteria.verify.source_release import check_detached_path, source_release
 from drug_criteria.storage.qa_sources import validate_public_qa
 
 
@@ -77,7 +81,8 @@ def prepare_publication(data_root: Path, documents: list[dict], *, paired: bool,
 
 def publish(data_root: Path, public: Path, *, include_hira: bool = False, replace_output: bool = True,
             include_series: tuple[str, ...] = (), hira_book_mode: str = "links",
-            semantic_cache: Path | None = None, semantic_threads: int = 4, phase1: bool = False) -> None:
+            semantic_cache: Path | None = None, semantic_threads: int = 4, phase1: bool = False,
+            audit_dir: Path | None = None) -> None:
     if phase1 and hira_book_mode != "links":
         raise ValueError("수록 범위 게시에는 심평원 책자 링크 방식이 필요합니다.")
     if hira_book_mode == "body":
@@ -88,8 +93,18 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
     database = data_root / "criteria.db"
     normalized = data_root / "normalized"
     fingerprint = database.with_name("site-build.json")
+    if audit_dir is not None:
+        check_detached_path(public, audit_dir)
+        if audit_dir.exists():
+            raise FileExistsError("비공개 출처 감사 출력 경로는 새 디렉터리여야 합니다.")
 
     def prepare(staged):
+        audit = None
+
+        def capture(source, authorization, targets):
+            nonlocal audit
+            audit = bind_artifacts(source, approved, authorization, targets)
+
         snapshot = database_snapshot(database)
         paired = snapshot is not None and matches_ingest_run(database, normalized, snapshot)
         documents = load_normalized(normalized)
@@ -118,10 +133,10 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
         inputs = load_site_inputs(data_root, publication=publication, include_hira=include_hira,
                                   series_documents=series_documents, series_notes=series_notes)
         lookup = None
+        as_of = today_kst() if phase1 or semantic_cache is not None else None
         if semantic_cache is not None:
             from drug_criteria.site.semantic.publication import approved_criterion_spans, lookup_builder
 
-            as_of = today_kst()
             approved_spans = approved_criterion_spans(inputs, as_of) if phase1 else None
             lookup = lookup_builder(semantic_cache, semantic_threads, as_of, approved_spans)
         if phase1 and (include_series or (data_root / STAGE4B_DIRECTORY).exists()):
@@ -158,7 +173,7 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                 for node, keys in (target_inputs["classes"] if target_inputs else {}).items():
                     print(f'분류 기준 대상 검토 {node} → {", ".join(keys)}', file=sys.stderr)
             coverage, books = assemble_coverage(publication, series_documents, series_notes, page_slugs,
-                                                mfds_count=len(inputs.mfds_items or ()), drug_rows=drug_rows,
+                                                mfds_count=len(inputs.mfds_items or ()), as_of=as_of, drug_rows=drug_rows,
                                                 collected_through=inputs.last_success_date, stage4b=inputs.stage4b,
                                                 hira_reviewed_through=inputs.hira_reviewed_through,
                                                 product_codes={row["insurance_code"].lower() for row in inputs.hira_products})
@@ -181,14 +196,23 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
             inputs = replace(inputs, coverage=coverage, restored_drug_text=restored)
             approved = approved_output(inputs, books, lookup=lookup, prepared=target_inputs)
         options = {key: value for key, value in (("lookup", lookup), ("prepared", target_inputs)) if value is not None}
+        if phase1 and inputs.stage4b is not None:
+            options["audit"] = capture
         counts = build_output(staged, inputs, **options)
+        release = None
         while phase1:
             tolerated = {digest for digest in restricted.fingerprints
                          if faq_owners.get(digest) and digest not in published_text}
             hits = validate_staged(staged, coverage, books, approved, restricted=restricted, tolerated=tolerated)
             if not hits:
-                if SOURCE_MANIFEST_PATH in approved:
-                    validate_artifacts(read_json(staged / SOURCE_MANIFEST_PATH), approved)
+                if "audit" in options:
+                    if audit is None:
+                        raise ValueError("비공개 출처 감사 목록을 생성하지 못했습니다.")
+                    release = source_release(staged, audit)
+                    if audit_dir is not None:
+                        (staged / RELEASE_POINTER).write_bytes(
+                            encoded({"sha256": sha256(encoded(release)).hexdigest()})
+                        )
                 break
             inputs = drop_faq_posts(inputs, restricted, faq_owners, hits)
             approved = approved_output(inputs, books, lookup=lookup, prepared=target_inputs)
@@ -202,10 +226,30 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                 "index_sha256": {name: file_sha256(staged / name)
                                  for name in ("search-index.json", "documents-index.json")},
             }
-        return counts, snapshot, stamp
+        if audit_dir is not None and release is None:
+            raise ValueError("출처 감사 목록을 내보낼 게시 자료가 없습니다.")
+        return counts, snapshot, stamp, audit, release
 
     def finalize(result):
-        _, _, stamp = result
+        _, _, stamp, audit, release = result
+        if audit_dir is None:
+            update_fingerprint(stamp)
+            return
+        with tempfile.TemporaryDirectory(prefix=".source-release-", dir=audit_dir.parent) as temporary:
+            private = Path(temporary) / "release"
+            private.mkdir(mode=0o700)
+            (private / AUDIT_NAME).write_bytes(audit)
+            (private / RELEASE_NAME).write_bytes(encoded(release))
+            if audit_dir.exists() or audit_dir.is_symlink():
+                raise FileExistsError("비공개 출처 감사 출력 경로는 새 디렉터리여야 합니다.")
+            private.rename(audit_dir)
+            try:
+                update_fingerprint(stamp)
+            except BaseException:
+                audit_dir.rename(private)
+                raise
+
+    def update_fingerprint(stamp):
         try:
             if stamp is not None:
                 atomic_json(fingerprint, stamp)
@@ -216,7 +260,7 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                 f"게시 색인 지문을 갱신하지 못했습니다. 경로는 {fingerprint}입니다."
             ) from error
 
-    counts, snapshot, stamp = publish_output(public, prepare, finalize, replace_output=replace_output)
+    counts, snapshot, stamp, _, _ = publish_output(public, prepare, finalize, replace_output=replace_output)
     if replace_output and snapshot is not None and stamp is None:
         print("경고: 정규화 문서와 검색 DB를 같은 수집 실행에서 생성했는지 확인할 수 없어 "
               "게시 색인 지문을 기록하지 않았습니다. `python ingest.py` 실행 후 `python build_site.py`를 실행하세요.",
@@ -277,6 +321,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m drug_criteria.cli.build_site")
     parser.add_argument("--data-dir", type=Path, default=DATA, help="읽을 게시 입력 디렉터리")
     parser.add_argument("--output", type=Path, help="새 로컬 출력 디렉터리")
+    parser.add_argument("--audit-dir", type=Path, help="게시 경로 밖의 새 비공개 출처 감사 디렉터리")
     parser.add_argument("--include-hira", action="store_true", help="HIRA 스냅샷이 없으면 빌드를 중단")
     parser.add_argument("--semantic-cache", type=Path,
                         help="이 경로의 고정 임베딩 모델로 유사 기준 조회를 만들고 추론 캐시를 저장")
@@ -300,7 +345,8 @@ def main() -> None:
     try:
         publish(args.data_dir, output, include_hira=args.include_hira, replace_output=args.output is None,
                 include_series=selected, hira_book_mode=args.hira_book_mode,
-                semantic_cache=args.semantic_cache, semantic_threads=args.semantic_threads, phase1=args.hira_book_mode == "links")
+                semantic_cache=args.semantic_cache, semantic_threads=args.semantic_threads,
+                phase1=args.hira_book_mode == "links", audit_dir=args.audit_dir)
     except (FingerprintWriteError, HiraPublicationError, IngestedWrapsError, PublicationInputError,
             SourceParagraphError, OSError, ValueError, TypeError, KeyError) as error:
         raise SystemExit(str(error)) from None

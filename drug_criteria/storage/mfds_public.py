@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+from drug_criteria.contracts.source_authorization import MFDS_PUBLIC_ITEM_FIELDS, MFDS_PUBLIC_REVISION_FIELDS
 from drug_criteria.infra.common import validate_mfds_source
 
 
@@ -15,17 +16,6 @@ def has_clean_current_text(record: dict) -> bool:
     if not revisions:
         return False
     return not EE_MARKUP_LEFTOVER.search(str(revisions[0].get("ee_text") or ""))
-
-
-MFDS_PUBLIC_ITEM_FIELDS = (
-    "schema_version", "complete", "item_seq", "item_name", "entp_name", "permit_date",
-    "cancel_date", "status", "main_item_ingr", "main_item_ingr_eng", "edi_code", "atc_code",
-    "source_url", "history_fetched_at", "class_no",
-)
-MFDS_PUBLIC_REVISION_FIELDS = (
-    "revision_id", "content_sha256", "ee_text", "ee_doc_id", "first_observed_at",
-    "last_observed_at", "normalizer_version", "official_revision_date",
-)
 
 
 def iter_mfds_records(items: Path):

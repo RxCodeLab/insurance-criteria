@@ -5,6 +5,7 @@ from drug_criteria.contracts.criteria_constants import PUMMYEONG
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.coverage_dates import parse_date
 from drug_criteria.contracts.stage4b import exact_key, known_code
+from drug_criteria.contracts.text_normalization import compact_name
 
 
 _PRODUCT_FORM_END = re.compile(r"(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|주|정)$")
@@ -98,10 +99,6 @@ def criterion_facets(record):
                 facets["line"] = match[1]
                 break
     return facets
-
-
-def compact_name(text: str) -> str:
-    return _SEARCH_WHITESPACE.sub("", unicodedata.normalize("NFKC", text)).lower()
 
 
 def korean_phrase(text: str) -> bool:

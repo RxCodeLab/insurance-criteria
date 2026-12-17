@@ -5,7 +5,7 @@ const {mkdir,mkdtemp,writeFile,rm}=require('node:fs/promises');
 const {join}=require('node:path');
 const {tmpdir}=require('node:os');
 const {gzipSync}=require('node:zlib');
-const {category,checkNetwork,networkWindows,requestLedger,responseWire,validateTrials,verifyWires}=require('../.github/scripts/public-search-timing.cjs');
+const {category,checkNetwork,legacySearchReference,networkWindows,requestLedger,responseWire,validateTrials,verifyWires}=require('../.github/scripts/public-search-timing.cjs');
 
 function receipt(arm='candidate'){
   const row={arm,profile:'desktop',fixture:'exact',cache:'cold',round:0,first:10,settled:30,observation_ms:150,
@@ -23,8 +23,28 @@ test('each default-search asset and optional request belongs to its own category
   assert.equal(category('targets/exact/abc.json'),'stage4b');
   assert.equal(category('coverage/phase1.json'),'core');
   assert.equal(category('coverage/stage5-sources.json'),'prohibited');
+  assert.equal(category('coverage/source-editions.json'),'prohibited');
+  assert.equal(category('coverage/release-receipt.json'),'prohibited');
   assert.equal(category('mfds/blocks/0.json'),'mfds');
   assert.equal(category('semantic/model.onnx'),'prohibited');
+});
+
+test('compact and old source manifests identify publication references',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'public-search-reference-marker-'));
+  try{
+    const coverage=join(root,'coverage');
+    assert.equal(await legacySearchReference(root),true);
+    await mkdir(coverage);
+    for(const name of ['source-editions.json','stage5-sources.json']){
+      const path=join(coverage,name);
+      await writeFile(path,'{}');
+      assert.equal(await legacySearchReference(root),false);
+      await rm(path);
+    }
+    assert.equal(await legacySearchReference(root),true);
+  }finally{
+    await rm(root,{recursive:true,force:true});
+  }
 });
 
 test('the same current resources can grow without consuming yesterday’s byte budget',()=>{

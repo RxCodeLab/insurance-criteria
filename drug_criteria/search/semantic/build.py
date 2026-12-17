@@ -7,16 +7,10 @@ from collections import Counter
 from functools import cached_property
 from pathlib import Path
 
+from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, MODEL, WEIGHTS
 from drug_criteria.storage.semantic import safe_url, write_index
 
 SERIES = ("mohw_drug", "mohw_benefit", "hira_onc", "hira_guideline")
-MODEL = "Xenova/multilingual-e5-small"
-COMMIT = "761b726dd34fb83930e26aab4e9ac3899aa1fa78"
-WEIGHTS = "onnx/model_quantized.onnx"
-FILE_HASHES = {
-    WEIGHTS: "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
-    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
-}
 MAX_TOKENS, HEADER_TOKENS, OVERLAP, DIM = 512, 128, 64, 384
 CACHE_FORMAT = "e5-mean-l2-int8-v2-h128-o64"
 

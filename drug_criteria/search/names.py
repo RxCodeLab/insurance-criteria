@@ -4,28 +4,12 @@ import collections
 import re
 
 from drug_criteria.contracts.criteria_constants import CLASS_HEADER, term_groups_from_titles
+from drug_criteria.contracts.permit_names import HANGUL, STRIPPED_SUFFIXES, base_ingredient, brand_name
 from drug_criteria.contracts.product_names import ingredient_parts
 from drug_criteria.search import mfds_match
 
 
-PRODUCT_DOSE = re.compile(
-    r"[0-9][0-9./]*(?:밀리그램|밀리그람|그램|그람|밀리리터|리터|마이크로그램|mg|㎎|㎍|ml|㎖|g|iu|%|만단위|단위).*$", re.I
-)
-HANGUL = re.compile(r"[가-힣]")
-TRAILING_QUALIFIER = re.compile(r"\s*\([^()]*\)$")
-KOREAN_SALT_SUFFIXES = {
-    "프로판디올수화물": ("propanediol", "hydrate"), "반수화물": ("hydrate",), "일수화물": ("hydrate",),
-    "이수화물": ("hydrate",), "삼수화물": ("hydrate",), "수화물": ("hydrate",), "무수물": ("anhydrous",),
-    "황산수소염": ("sulfate", "bisulfate"), "염산염": ("hydrochloride", "hcl"), "황산염": ("sulfate", "sulphate"),
-    "시트르산염": ("citrate",), "메실산염": ("mesylate", "mesilate"), "말레산염": ("maleate",),
-    "푸마르산염": ("fumarate",), "타르타르산염": ("tartrate",), "베실산염": ("besylate", "besilate"),
-    "숙신산염": ("succinate",), "아세트산염": ("acetate",), "브롬화물": ("bromide",), "인산염": ("phosphate",),
-    "탄산염": ("carbonate",), "이나트륨": ("sodium",), "디나트륨": ("sodium",), "나트륨": ("sodium",),
-    "칼륨": ("potassium",), "칼슘": ("calcium",), "마그네슘": ("magnesium",),
-}
-KOREAN_FORM_SUFFIXES = ("제피과립", "장용과립", "과립", "펠렛")
 SECOND_INGREDIENT_SHARE = 0.25
-STRIPPED_SUFFIXES = (*KOREAN_FORM_SUFFIXES, *sorted(KOREAN_SALT_SUFFIXES, key=len, reverse=True))
 FORM_MARKERS = {
     "주사제": re.compile(r"주"),
     "경구제": re.compile(r"정|캡슐|시럽|과립|현탁|내용액|산$|환$"),
@@ -33,28 +17,6 @@ FORM_MARKERS = {
     "점안제": re.compile(r"점안"),
     "외용제": re.compile(r"점안|크림|연고|겔|로션|외용|패취|패치|스프레이|액$"),
 }
-
-
-def brand_name(item_name: str) -> str:
-    """Same rule as brandName in assets/search-core.js, without lowercasing."""
-    return PRODUCT_DOSE.sub("", item_name.split("(", 1)[0]).strip()
-
-
-def base_ingredient(label: str, english: str = "") -> str:
-    """Ingredient name without qualifiers, dosage-form words, and salts the English title does not name."""
-    english_words = set(re.findall(r"[a-z]+", english.casefold()))
-    label = TRAILING_QUALIFIER.sub("", label).strip() or label
-    label = label.removeprefix("미분화").replace(" ", "") or label
-    stripped = True
-    while stripped:
-        stripped = False
-        for suffix in STRIPPED_SUFFIXES:
-            rest = label[:-len(suffix)]
-            if (label.endswith(suffix) and len(rest) >= 3 and HANGUL.search(rest)
-                    and not english_words & set(KOREAN_SALT_SUFFIXES.get(suffix, ()))):
-                label, stripped = rest, True
-                break
-    return re.sub(r"(?<=[가-힣])[\d.]+$", "", label)
 
 
 PRODUCT_SUFFIXES = ("무수유당혼합물", "비스L-프롤린", "2L-프롤린", "L-프롤린", "포르메이트", "시트르산", "고체분산체",
@@ -85,7 +47,7 @@ def title_form(title: str) -> str:
     return next((form for form in FORM_MARKERS if form in title_head(title)), "")
 
 
-def criteria_names(groups: list[list[dict]], products: list[dict]) -> dict[str, dict]:
+def criteria_names(groups: list[list[dict]], products: list[dict], *, witnesses=None) -> dict[str, dict]:
     """Korean ingredient and product names per criterion, from the MFDS items its title matches.
 
     Uses the same title-to-item matching as MFDS collection (fetch_mfds, mfds_match).
@@ -126,6 +88,8 @@ def criteria_names(groups: list[list[dict]], products: list[dict]) -> dict[str, 
             "ingredient": korean_ingredient(labels, title_head(matching_title)),
             "brands": brands,
         }
+        if witnesses is not None:
+            witnesses[newest["identity"]] = tuple(item["item_seq"] for item in matched)
     return names
 
 

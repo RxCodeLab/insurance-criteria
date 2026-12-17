@@ -452,6 +452,18 @@ function compareTiming(rows){
   return result;
 }
 
+async function legacySearchReference(root){
+  for(const marker of ['coverage/source-editions.json','coverage/stage5-sources.json']){
+    try{
+      await access(resolve(root,marker));
+      return false;
+    }catch(error){
+      if(error.code!=='ENOENT')throw error;
+    }
+  }
+  return true;
+}
+
 async function main(){
   const {values}=parseArgs({options:{frozen:{type:'string'},reference:{type:'string'},candidate:{type:'string'},
     output:{type:'string'},'reference-revision':{type:'string'},'candidate-revision':{type:'string'},
@@ -488,8 +500,7 @@ async function main(){
   const harnessDigest=hash(await readFile(__filename));
   if(baseline.version!==3||baseline.driver_sha256!==driverDigest||baseline.tasks_sha256!==hash(taskBytes))
     throw Error('네트워크 평가 입력 지문이 다릅니다.');
-  const legacyReference=networkOnly&&await access(resolve(roots.reference,'coverage/stage5-sources.json'))
-    .then(()=>false,error=>{if(error.code==='ENOENT')return true;throw error;});
+  const legacyReference=networkOnly&&await legacySearchReference(roots.reference);
   const digests={};
   for(const [name,path] of Object.entries(roots)){
     const {digest,bytes}=await treeIdentity(path);
@@ -559,7 +570,7 @@ async function main(){
   }
 }
 
-module.exports={assetPath,category,checkNetwork,networkWindows,requestLedger,
+module.exports={assetPath,category,checkNetwork,legacySearchReference,networkWindows,requestLedger,
   responseWire,startServer,validateTrials,verifyWires};
 if(require.main===module)main().catch(error=>{
   process.stderr.write(error.message+'\n');

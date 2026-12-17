@@ -106,7 +106,7 @@ def approved_entry(overrides, candidate, revision, root=ROOT):
 def render_reference(revision, wanted, data, cache, output):
     with tempfile.TemporaryDirectory(prefix="search-reference-", dir=output.parent) as scratch:
         reference = Path(scratch)
-        source = subprocess.check_output(["git", "archive", revision, "drug_criteria"], cwd=ROOT)
+        source = subprocess.check_output(["git", "archive", revision, "drug_criteria", ".github"], cwd=ROOT)
         subprocess.run(["tar", "-xf", "-", "-C", str(reference)], input=source, check=True)
         (reference / "data").symlink_to(data, target_is_directory=True)
         isolated_cache = reference / "semantic-cache"

@@ -1,9 +1,9 @@
 import re
-import unicodedata
 from dataclasses import dataclass
 
 from drug_criteria.contracts.criteria_constants import ROLE_ORDER
 from drug_criteria.contracts.lookup_scoring import LOOKUP_VERSION, unpack_terms
+from drug_criteria.contracts.lookup_text import form_bases, lookup_words, query_forms
 from drug_criteria.contracts.site_series import notice_heading
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.query_shape import (
@@ -101,7 +101,6 @@ TIER_LABELS = {"semantic": "유사 기준"}
 LOOKUP_LIMIT = 10
 SIMILAR_NOTE = "입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다."
 LOOKUP_ORDER = ("score", "date", "target")
-_LOOKUP_WORD = re.compile(r"[a-z][가-힣]+|[가-힣]+|[a-z0-9]+")
 _LOOKUP_DATE = re.compile(r"(?:[0-9]{8})?")
 _LOOKUP_DIGEST = re.compile(r"[0-9a-f]{64}")
 
@@ -120,10 +119,6 @@ class CriterionGroup:
     match_type: str = ""
     matched: dict | None = None
     representative: dict | None = None
-
-
-def lookup_words(text: str) -> list[str]:
-    return _LOOKUP_WORD.findall(unicodedata.normalize("NFKC", text).lower())
 
 
 def alias_names(record: dict) -> list[str]:
@@ -224,22 +219,6 @@ def alias_scores(lookup: dict, words: list[str]) -> list[tuple[int, tuple[int, .
         for target in targets:
             scores[target] = max(scores.get(target, (0,)), (score,))
     return _ranked(lookup, scores)
-
-
-def form_bases(scoring: dict, word: str) -> set[str]:
-    return {word} | {word[:-len(particle)] for particle in scoring["classes"]["particles"]
-                     if word.endswith(particle) and len(word) > len(particle)}
-
-
-def query_forms(scoring: dict, words: list[str]) -> tuple[set[str], set[str]]:
-    forms, form_words = set(), set()
-    for word in words:
-        bases = form_bases(scoring, word)
-        for name, rule in scoring["forms"].items():
-            if bases & set(rule["query"]):
-                forms.add(name)
-                form_words.add(word)
-    return forms, form_words
 
 
 def class_stem(scoring: dict, word: str) -> str:

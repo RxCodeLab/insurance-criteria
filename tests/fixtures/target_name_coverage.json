@@ -1,0 +1,174 @@
+{
+  "cases": [
+    {
+      "id": "title-01",
+      "query": "Methylphenidate HCl",
+      "target": "methylphenidate",
+      "slug": "methylphenidate",
+      "title": "Methylphenidate HCl 서방형 경구제 (품명: 콘서타)"
+    },
+    {
+      "id": "title-02",
+      "query": "Cyclosporin",
+      "target": "cyclosporine",
+      "slug": "cyclosporine",
+      "title": "Cyclosporin 0.05% 외용제"
+    },
+    {
+      "id": "title-03",
+      "query": "Erythropoietin",
+      "target": "human erythropoietin",
+      "slug": "human-erythropoietin",
+      "title": "Erythropoietin 주사제"
+    },
+    {
+      "id": "title-04",
+      "query": "5-Fluorouracil",
+      "target": "fluorouracil",
+      "slug": "fluorouracil",
+      "title": "5-Fluorouracil 주사제"
+    },
+    {
+      "id": "title-05",
+      "query": "Edoxaban tosilate hydrate",
+      "target": "edoxaban",
+      "slug": "edoxaban",
+      "title": "Edoxaban Tosilate Hydrate 경구제"
+    },
+    {
+      "id": "title-06",
+      "query": "Sertraline HCl",
+      "target": "sertraline",
+      "slug": "sertraline",
+      "title": "Sertraline HCl 경구제"
+    },
+    {
+      "id": "title-07",
+      "query": "Bismuth",
+      "target": "tripotassium bismuth",
+      "slug": "tripotassium-bismuth",
+      "title": "Bismuth 경구제"
+    },
+    {
+      "id": "title-08",
+      "query": "Colistimethate",
+      "target": "colistin sodium methanesulfonate",
+      "slug": "colistin-sodium-methanesulfonate",
+      "title": "Colistimethate 주사제"
+    },
+    {
+      "id": "title-09",
+      "query": "Interferon β-1b",
+      "target": "interferon beta 1b",
+      "slug": "interferon-beta-1b",
+      "title": "Interferon β-1b 주사제"
+    },
+    {
+      "id": "title-10",
+      "query": "Pantoprazole sodium",
+      "target": "pantoprazole",
+      "slug": "pantoprazole",
+      "title": "프로톤 펌프 억제 주사제 Pantoprazole sodium(품명: 판토록주사)"
+    },
+    {
+      "id": "title-11",
+      "query": "Lidocaine HCl",
+      "target": "lidocaine",
+      "slug": "lidocaine",
+      "title": "Lidocaine HCl 주사제"
+    },
+    {
+      "id": "title-12",
+      "query": "Ambroxol HCl",
+      "target": "ambroxol",
+      "slug": "ambroxol",
+      "title": "Ambroxol HCl 주사제"
+    },
+    {
+      "id": "permit-01",
+      "query": "로수바스타틴 피마사르탄",
+      "target": "fimasartan + rosuvastatin",
+      "slug": "fimasartan-rosuvastatin"
+    },
+    {
+      "id": "permit-02",
+      "query": "마크로골 프로필렌글리콜",
+      "target": "polyethylene glycol + propylene glycol",
+      "slug": "polyethylene-glycol-propylene-glycol"
+    },
+    {
+      "id": "permit-03",
+      "query": "암로디핀캄실산염",
+      "target": "amlodipine + atorvastatin",
+      "slug": "amlodipine-atorvastatin"
+    },
+    {
+      "id": "permit-04",
+      "query": "로수바스타틴칼슘염",
+      "target": "fimasartan + rosuvastatin",
+      "slug": "fimasartan-rosuvastatin"
+    },
+    {
+      "id": "permit-05",
+      "query": "이베사탄",
+      "target": "atorvastatin + irbesartan",
+      "slug": "atorvastatin-irbesartan"
+    },
+    {
+      "id": "permit-06",
+      "query": "발사르탄",
+      "target": "sacubitril + valsartan",
+      "slug": "sacubitril-valsartan"
+    }
+  ],
+  "controls": [
+    {
+      "id": "control-01",
+      "query": "라믹탈",
+      "slugs": [
+        "lamotrigine"
+      ],
+      "product_rows": 61
+    },
+    {
+      "id": "control-02",
+      "query": "넥시움",
+      "slugs": [
+        "esomeprazole"
+      ],
+      "product_rows": 330
+    },
+    {
+      "id": "control-03",
+      "query": "뉴펙스듀오",
+      "slugs": [
+        "amlodipine-atorvastatin"
+      ],
+      "product_rows": 189
+    },
+    {
+      "id": "control-04",
+      "query": "릭시아나",
+      "slugs": [
+        "edoxaban"
+      ],
+      "product_rows": 72
+    },
+    {
+      "id": "control-05",
+      "query": "아스피린",
+      "slugs": [
+        "aspirin"
+      ],
+      "product_rows": 131
+    },
+    {
+      "id": "control-06",
+      "query": "edoxaban",
+      "slugs": [
+        "edoxaban"
+      ],
+      "product_rows": 72
+    }
+  ]
+}

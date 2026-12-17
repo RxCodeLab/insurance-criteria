@@ -1,0 +1,303 @@
+[
+  {
+    "id": "r1-claude-unscoped-new-projection",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_new_family_requires_a_code_change_to_authorize_or_pin[ontology/edges.json]",
+      "tests/test_source_release.py::test_new_family_requires_a_code_change_to_authorize_or_pin[vectors/new.f32]"
+    ]
+  },
+  {
+    "id": "r1-claude-search-source-role",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_search_compiler_needs_the_source_role_even_for_known_fields",
+      "tests/test_source_release.py::test_search_proof_field_requires_its_own_source_grant"
+    ]
+  },
+  {
+    "id": "r1-claude-unknown-field-with-null-transform",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_search_decoder_rejects_forged_unknown_field_with_null_transform"
+    ]
+  },
+  {
+    "id": "r1-claude-hira-link-body",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_decoder_rechecks_link_only_fields_even_with_forged_authority"
+    ]
+  },
+  {
+    "id": "r1-claude-lookup-new-metadata-authorized-by-construction",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_lookup_decoder_rejects_fields_and_postings_outside_the_approved_view[unknown_field]"
+    ]
+  },
+  {
+    "id": "r1-claude-pretty-printed-inventory-copy",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_reformatted_private_release_rejected_even_under_pinned_path",
+      "tests/test_source_release.py::test_private_inventory_identifiers_rejected_in_other_shapes[compressed]"
+    ]
+  },
+  {
+    "id": "r1-slice-broad-receipt-group",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rehashed_public_field_cannot_inherit_broad_source_authority"
+    ]
+  },
+  {
+    "id": "r1-slice-fee-locator",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_decoder_rejects_public_shards_even_after_pack_and_rehash[fee_locator]",
+      "tests/test_source_release.py::test_exact_source_compiler_rejects_mutations_before_snapshot[fee_locator]"
+    ]
+  },
+  {
+    "id": "r1-slice-packed-label",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_decoder_rejects_public_shards_even_after_pack_and_rehash[packed_label]",
+      "tests/test_source_release.py::test_exact_source_compiler_rejects_mutations_before_snapshot[packed_label]"
+    ]
+  },
+  {
+    "id": "r1-slice-criterion-field",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_decoder_rejects_public_shards_even_after_pack_and_rehash[criterion_field]",
+      "tests/test_source_release.py::test_exact_source_compiler_rejects_mutations_before_snapshot[criterion_field]"
+    ]
+  },
+  {
+    "id": "r1-slice-material-reference",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_decoder_rejects_public_shards_even_after_pack_and_rehash[material_reference]",
+      "tests/test_source_release.py::test_exact_source_compiler_rejects_mutations_before_snapshot[material_reference]"
+    ]
+  },
+  {
+    "id": "r1-slice-substituted-fee-path",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_decoder_rejects_public_shards_even_after_pack_and_rehash[fee_path]"
+    ]
+  },
+  {
+    "id": "r2-claude-new-fields-family-has-no-decoder",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_declared_family_without_decoder_cannot_publish[fields]"
+    ]
+  },
+  {
+    "id": "r2-claude-wrapped-inventory-under-pinned-path",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_private_inventory_identifiers_rejected_in_other_shapes[wrapped]"
+    ]
+  },
+  {
+    "id": "r2-claude-receipts-only-copy",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_private_inventory_identifiers_rejected_in_other_shapes[receipt-only]"
+    ]
+  },
+  {
+    "id": "r2-claude-builder-emitted-pinned-file",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_byte_pinned_files_must_match_the_family_container"
+    ]
+  },
+  {
+    "id": "r2-claude-target-rows-ignore-source-policy",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_target_decoder_rejects_source_role_revoked_after_snapshot"
+    ]
+  },
+  {
+    "id": "r2-claude-mfds-item-ignores-policy",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_mfds_item_with_rehashed_detail_needs_source_grant"
+    ]
+  },
+  {
+    "id": "r2-claude-booklet-url-without-series",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_booklet_locator_cannot_be_classified_as_another_source"
+    ]
+  },
+  {
+    "id": "r2-claude-booklet-bound-as-hira-drug",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[without_series]"
+    ]
+  },
+  {
+    "id": "r3-claude-new-pinned-family",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_declared_family_without_decoder_cannot_publish[pinned]"
+    ]
+  },
+  {
+    "id": "r3-claude-booklet-pdf-case",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[upper]"
+    ]
+  },
+  {
+    "id": "r3-claude-booklet-duplicate-slash",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[duplicate_slash]"
+    ]
+  },
+  {
+    "id": "r3-claude-booklet-session-id",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[session]"
+    ]
+  },
+  {
+    "id": "r3-claude-booklet-path-case",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[upper_path]"
+    ]
+  },
+  {
+    "id": "r3-claude-booklet-embedded",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[embedded]"
+    ]
+  },
+  {
+    "id": "r3-claude-booklet-uppercase-signed-row",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[upper]"
+    ]
+  },
+  {
+    "id": "r3-claude-encoded-inventory-base64",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_private_inventory_identifiers_rejected_in_other_shapes[base64]"
+    ]
+  },
+  {
+    "id": "r3-claude-encoded-inventory-bindings-only",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_private_inventory_identifiers_rejected_in_other_shapes[bindings-only]"
+    ]
+  },
+  {
+    "id": "r3-claude-encoded-inventory-hex",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_private_inventory_identifiers_rejected_in_other_shapes[hex]"
+    ]
+  },
+  {
+    "id": "r3-astra-html",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_byte_pinned_files_must_match_the_family_container[criterion]"
+    ]
+  },
+  {
+    "id": "r3-astra-group",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_byte_pinned_files_must_match_the_family_container[product]"
+    ]
+  },
+  {
+    "id": "r3-astra-copy",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_private_inventory_identifiers_rejected_in_other_shapes[base64]"
+    ]
+  },
+  {
+    "id": "r3-astra-wrapped",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_private_inventory_identifiers_rejected_in_other_shapes[wrapped]"
+    ]
+  },
+  {
+    "id": "r3-astra-new",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_new_family_requires_a_code_change_to_authorize_or_pin[ontology/new.json]"
+    ]
+  },
+  {
+    "id": "r3-astra-renamed",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[renamed]"
+    ]
+  },
+  {
+    "id": "r3-astra-nested",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[nested]"
+    ]
+  },
+  {
+    "id": "r3-astra-embedded",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[embedded]"
+    ]
+  },
+  {
+    "id": "r3-astra-upper",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[upper]"
+    ]
+  },
+  {
+    "id": "r3-astra-body",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_rebound_booklet_body_is_rejected_even_without_series[body]"
+    ]
+  },
+  {
+    "id": "r3-sol-credential-shaped-namespace",
+    "expected": "reject",
+    "tests": [
+      "tests/test_source_release.py::test_decoder_rejects_public_shards_even_after_pack_and_rehash[credential_namespace]"
+    ]
+  },
+  {
+    "id": "r3-release-injected-storage-failure",
+    "expected": "reject",
+    "tests": [
+      "tests/test_workflow.py::test_injected_audit_storage_failure_exits_the_pages_job_nonzero"
+    ]
+  }
+]

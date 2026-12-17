@@ -13,29 +13,22 @@ from urllib.parse import quote
 from urllib.request import urlopen
 
 from drug_criteria.contracts.criterion_text import criterion_text
-from drug_criteria.contracts.lookup_scoring import SCORING, packed_terms, unpack_terms
+from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS, packed_terms, unpack_terms
+from drug_criteria.contracts.lookup_text import (
+    BIGRAM_DOCUMENTS, BODY_TERM_DOCUMENTS, GENERIC_SHARE, HANGUL, IDENTIFIER, POSTINGS,
+    complications_removed, lookup_words, query_forms, searchable_body,
+)
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.infra.common import file_sha256
-from drug_criteria.search.local import LOOKUP_VERSION, lookup_words, query_forms
 from drug_criteria.search.semantic.build import (
-    CACHE_FORMAT, COMMIT, DIM, FILE_HASHES, MAX_TOKENS, MODEL, WEIGHTS, Encoder, digest, model_files, quantize_vector,
+    CACHE_FORMAT, DIM, MAX_TOKENS, Encoder, digest, model_files, quantize_vector,
 )
 from drug_criteria.site.urls import official_hira_url, page_slugs
 from drug_criteria.storage.semantic import safe_url
 
 
-POSTINGS = 64
-BODY_TERM_DOCUMENTS = 2
-BIGRAM_DOCUMENTS = 3
-GENERIC_SHARE = 0.1
 BM25_K1 = 1.2
 BM25_B = 0.75
-_HANGUL = re.compile(r"[가-힣]")
-_IDENTIFIER = re.compile(r"(?=.*[a-z])(?=.*[0-9])[a-z0-9]+")
-_COMPLICATION = re.compile(r"(?<= )[가-힣]+[병증]성(?= [가-힣])")
-_SENTENCE = re.compile(r"(?<=[.。])\s+")
-INCIDENTAL_CUES = ("주의사항", "경고", "금기", "위험인자", "위험 인자", "위험요인", "위험 요인", "고위험", "기왕력", "과거력",
-                   "병력", "합병증", "동반질환", "제외대상", "제외 대상", "제외함", "제외한다", "인정하지 아니", "인정하지 않")
 
 
 def model_cache(cache):
@@ -282,28 +275,6 @@ def series_targets(index, as_of, *, enforce_link_fields=False):
             if row["action"] != "삭제"]
 
 
-def _indent(line):
-    return len(line) - len(line.lstrip())
-
-
-def searchable_body(body):
-    kept, scope = [], None
-    for line in body.splitlines():
-        if scope is not None and (not line.strip() or _indent(line) > scope):
-            continue
-        scope = None
-        sentences = _SENTENCE.split(line)
-        incidental = [any(cue in sentence for cue in INCIDENTAL_CUES) for sentence in sentences]
-        if any(incidental) and all(skip for sentence, skip in zip(sentences, incidental) if _HANGUL.search(sentence)):
-            scope = _indent(line)
-        kept.extend(sentence for sentence, skip in zip(sentences, incidental) if not skip)
-    return "\n".join(kept)
-
-
-def complications_removed(text):
-    return _COMPLICATION.sub(" ", text)
-
-
 def title_text(document):
     return " ".join((document["title"], document["aliases"], document["class_header"]))
 
@@ -331,7 +302,7 @@ def _joined(text):
 
 
 def occurrences(term, text):
-    return text.count(term) if _HANGUL.search(term) else text.count(f" {term} ")
+    return text.count(term) if HANGUL.search(term) else text.count(f" {term} ")
 
 
 def vocabulary(documents):
@@ -347,7 +318,7 @@ def vocabulary(documents):
         body_df.update(words)
         bigram_df.update(pairs)
     candidates = title_words | {word for word, count in body_df.items()
-                                if count >= BODY_TERM_DOCUMENTS or _IDENTIFIER.fullmatch(word)}
+                                if count >= BODY_TERM_DOCUMENTS or IDENTIFIER.fullmatch(word)}
     if SCORING["terms"]["bigrams"]:
         candidates |= {pair for pair, count in bigram_df.items() if count >= BIGRAM_DOCUMENTS}
     _, form_words = query_forms(SCORING, sorted({part for term in candidates for part in term.split(" ")}))
@@ -435,7 +406,16 @@ def verify_lookup_terms(serialized, content, targets, title_terms, generic):
             raise ValueError("유사 기준 용어 위치에 승인된 본문 근거가 없습니다.")
 
 
-def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_spans=None, authority=None):
+def lookup_metadata(as_of, index_sha256, targets, aliases, title_terms, generic, forms, formless):
+    return {
+        "version": LOOKUP_VERSION, "as_of": as_of, "model": MODEL, "commit": COMMIT,
+        "onnx_sha256": FILE_HASHES[WEIGHTS], "index_sha256": index_sha256, "scoring": SCORING,
+        "targets": targets, "codes": {}, "relations": {}, "aliases": aliases,
+        "title_terms": title_terms, "generic": generic, "forms": forms, "formless": formless,
+    }
+
+
+def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_spans=None, authority=None, authorize=None):
     encoder = Encoder(model_files(model_cache(cache), None), threads)
     items, counts, chunk_vectors = criterion_vectors(cache / "vectors.sqlite", items, encoder,
                                                      approved_spans=approved_spans, authority=authority)
@@ -444,22 +424,19 @@ def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_
     targets = [*([item["item_id"], item["valid_from"]] for item in items), *([key, date] for key, date, _ in series)]
     terms, title_words = vocabulary(documents)
     content, title_terms, generic, lengths = term_counts(documents, terms, title_words)
+    forms, formless = title_forms(documents, len(items))
+    aliases, generic_list = alias_postings(documents), sorted(generic)
+    if authority and authorize is not None:
+        authorize({
+            "terms": {term: [index for index, count in enumerate(counts) if count > 0]
+                      for term, (counts, _) in content.items()},
+        })
     shared = [term for term, (found, _) in content.items() if sum(count > 0 for count in found[:len(items)]) > 1]
     query_authority = {"authority": digest(f"{authority}/{index_sha256}".encode())} if authority else {}
     scores = term_similarity(cache / "vectors.sqlite", shared, encoder, chunk_vectors, counts, **query_authority)
-    forms, formless = title_forms(documents, len(items))
-    lookup = {
-        "version": LOOKUP_VERSION, "as_of": as_of, "model": MODEL, "commit": COMMIT,
-        "onnx_sha256": FILE_HASHES[WEIGHTS], "index_sha256": index_sha256, "scoring": SCORING,
-        "targets": targets,
-        "codes": {}, "relations": {},
-        "aliases": alias_postings(documents),
-        "title_terms": title_terms,
-        "generic": sorted(generic),
-        "forms": forms,
-        "formless": formless,
-        "terms": packed_terms(term_postings(content, scores, documents, [date for _, date in targets], lengths)),
-    }
+    metadata = lookup_metadata(as_of, index_sha256, targets, aliases, title_terms, generic_list, forms, formless)
+    lookup = {**metadata, "terms": packed_terms(term_postings(content, scores, documents,
+                                                              [date for _, date in targets], lengths))}
     content_bytes = (json.dumps(lookup, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     if authority:
         verify_lookup_terms(content_bytes, content, targets, title_terms, generic)
@@ -471,16 +448,22 @@ def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_
 def lookup_builder(cache, threads, as_of, approved_spans=None):
     built = {}
 
-    def build(groups, catalog, index, index_sha256, *, authority=None):
+    def build(groups, catalog, index, index_sha256, *, authority=None, authorize=None):
         items = list(current_criteria(groups, catalog, as_of))
         receipt = digest(json.dumps([[span_receipt(item) for item in items], index_sha256, authority],
                                     ensure_ascii=False).encode())
+        def remember(grants):
+            built["authorization"] = grants
+
         if "content" not in built:
             built.update(receipt=receipt, content=build_lookup(items, index, cache, threads, as_of, index_sha256,
-                                                               approved_spans=approved_spans, authority=authority))
+                                                               approved_spans=approved_spans, authority=authority,
+                                                               authorize=remember))
             built["sha256"] = digest(built["content"])
         elif built["receipt"] != receipt or digest(built["content"]) != built["sha256"]:
             raise ValueError("유사 기준 조회 입력이 빌드 중에 바뀌었습니다.")
+        if authorize is not None:
+            authorize(built["authorization"])
         return built["content"]
 
     return build

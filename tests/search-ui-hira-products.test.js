@@ -274,6 +274,30 @@ test('the browser reader selects the full named posting from the published shard
   }
 });
 
+const targetRelease = process.env.TARGET_NAME_RELEASE_SITE;
+const targetCoverage = require('./fixtures/target_name_coverage.json');
+test('reviewed control queries keep the same published drug targets', {skip: !targetRelease}, async () => {
+  const {run} = page('', () => [], {}, {products:realPrices(targetRelease)});
+  const read = path => JSON.parse(readFileSync(join(targetRelease,path)));
+  const index = read('targets/index.json');
+  for (const {query,slugs,product_rows:count} of targetCoverage.controls) {
+    const prices = core.hiraProductResults(await run(`hiraQuery(${JSON.stringify(query)})`),query);
+    let matches = core.targetMatches(index,{},query);
+    if (!matches.length && prices.length) {
+      const [,rows] = core.hiraProductGroups(prices)[0];
+      const shards = {};
+      for (const row of rows.slice(0,24)) {
+        const key = core.targetShard(row[0].toLowerCase());
+        if (index.shards[key] && !Object.hasOwn(shards,key)) shards[key] = read(`targets/codes/${key}.json`);
+      }
+      const search = JSON.stringify({query,hiraRows:prices});
+      matches = await run(`productTargets(${JSON.stringify(index)},${search},async key=>(${JSON.stringify(shards)})[key])`);
+    }
+    assert.deepEqual(Array.from(matches, match => match.path),slugs.map(slug => `targets/drug/${slug}.html`),query);
+    assert.equal(prices.length,count,query);
+  }
+});
+
 const fixtureRow = (code,name,coverage,group='drug',amount='447',applied='20261101') =>
   [code,name,'제조사','111501ATB',coverage,amount,applied,'전문','mL/앰플','성분',group];
 

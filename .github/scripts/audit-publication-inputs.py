@@ -28,6 +28,12 @@ if pages_only:
     if not vectors.is_file():
         sys.exit("::error::의미 검색 벡터 캐시를 검사할 수 없습니다.")
     audit_roots = [vectors]
+    if source_audit_dir := os.environ.get("SOURCE_RELEASE_AUDIT_DIR"):
+        release = Path(source_audit_dir)
+        receipts = [release / name for name in ("stage5-source-audit.json", "stage5-release.json")]
+        if release.is_symlink() or not all(path.is_file() for path in receipts):
+            sys.exit("::error::비공개 출처 감사 자료를 검사할 수 없습니다.")
+        audit_roots.extend(receipts)
 else:
     audit_roots = [Path("data/criteria.db"), Path("data/mfds.db"), Path("data/cautions/cautions.jsonl")]
     if runner_temp := os.environ.get("RUNNER_TEMP"):

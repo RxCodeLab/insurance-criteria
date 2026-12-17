@@ -12,11 +12,13 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 from jsonschema import Draft202012Validator
 
 from drug_criteria.contracts.coverage_dates import member_state, parse_date
+from drug_criteria.contracts.source_authorization import SOURCE_POLICY, content_hash
 from drug_criteria.search.evaluation import inventory_digest, release_inventory
 from drug_criteria.search.indexes import document_grams
 from drug_criteria.search.query_shape import parse_query
 from drug_criteria.search.stage4b import material_browse_receipt
-from drug_criteria.site.source_manifest import SOURCE_POLICY, artifact_scope, content_hash, official_receipt_url, validate_artifacts
+from drug_criteria.site.source_manifest import official_receipt_url
+from drug_criteria.verify.source_release import tree_files, tree_identity, verified_release
 
 
 ORACLE = Path("eval/public_search_v2.jsonl")
@@ -25,7 +27,7 @@ SCOPE = Path("eval/public_search_v2_scope.json")
 PINS = {
     ORACLE: "a6b8e1a939859050fb96ff2d47eac38c498421bd6a50ecc48d0b6fbc95b80709",
     SCHEMA: "76a4cba15565faced190294c7cf36046e58c2c2baaf8de1c4a8d08bb25ad373e",
-    SCOPE: "2f83a25d6bbc83a2f59eb13092df62456ee133d82f79d94a0ae906e34d989093",
+    SCOPE: "1fc25a10afb3ce916bcf5745dd44b01d5041234f874fa9330888626a5a4d491b",
 }
 HARD_GATES = ("code_priority", "wrong_applicable_edition", "unsupported_merge", "wrong_missing_status")
 
@@ -79,29 +81,15 @@ def read_oracle():
     return labels
 
 
-def site_identity(site):
-    tree = sha256()
-    count = size = 0
-    if not site.is_dir() or site.is_symlink():
-        raise ValueError("평가의 게시 경로가 올바르지 않습니다.")
-    for path in sorted(site.rglob("*"), key=lambda item: item.relative_to(site).as_posix().encode()):
-        if path.is_symlink() or not (path.is_file() or path.is_dir()):
-            raise ValueError("게시 파일 목록에 허용되지 않은 경로가 있습니다.")
-        relative = path.relative_to(site).as_posix()
-        if any(part.startswith(".") for part in Path(relative).parts):
-            raise ValueError("게시 파일 목록에 숨김 경로가 있습니다.")
-        if path.is_file():
-            data = path.read_bytes()
-            tree.update(f"{checksum(data)}  {relative}\n".encode())
-            count += 1
-            size += len(data)
+def site_identity(site, files):
+    identity = tree_identity(files)
     lookup_size = len(gzip.compress((site / "search-lookup.json").read_bytes(), 9, mtime=0))
-    if size > 700_000_000 or lookup_size > 400_000:
+    if identity["raw_bytes"] > 700_000_000 or lookup_size > 400_000:
         raise ValueError("게시 자료가 평가 용량 한도를 초과합니다.")
-    return {"tree_sha256": tree.hexdigest(), "files": count, "raw_bytes": size, "lookup_gzip_bytes": lookup_size}
+    return {**identity, "lookup_gzip_bytes": lookup_size}
 
 
-def read_sources(site):
+def read_sources(site, audit_dir, files):
     coverage_bytes = (site / "coverage/phase1.json").read_bytes()
     coverage = json.loads(coverage_bytes)
     home = (site / "index.html").read_text()
@@ -110,21 +98,8 @@ def read_sources(site):
     grams = document_grams((site / "documents-index.json").read_bytes())
     if f'<meta name="document-grams" content="{grams}">' not in home:
         raise ValueError("검색 페이지의 관련 문서 조회 범위가 문서 색인과 다릅니다.")
-    raw = (site / "coverage/stage5-sources.json").read_bytes()
-    manifest = json.loads(raw)
-    if (manifest["version"] != 2 or manifest["build_id"] != coverage["build_id"]
-            or manifest["policy_sha256"] != content_hash(SOURCE_POLICY)
-            or manifest["criteria_sha256"] != checksum((site / "search-index.json").read_bytes())
-            or not manifest["receipts"]):
-        raise ValueError("게시 산출물과 출처 수록 범위 매니페스트가 일치하지 않습니다.")
-    for identifier, receipt in manifest["receipts"].items():
-        grants = SOURCE_POLICY.get(receipt["source"], {}).get("roles", {}).get(receipt["role"])
-        if identifier != content_hash(receipt) or grants != receipt["allowed_artifacts"]:
-            raise ValueError("게시 출처의 필드 사용 범위가 일치하지 않습니다.")
-    approved = {name: checksum(path.read_bytes()) for path in site.rglob("*") if path.is_file()
-                and (name := path.relative_to(site).as_posix()) != "coverage/stage5-sources.json" and artifact_scope(name)}
-    validate_artifacts(manifest, approved)
-    return coverage, checksum(raw)
+    proof = verified_release(site, audit_dir, files=files)
+    return coverage, content_hash(proof)
 
 
 def browse_rendering(receipt, day):
@@ -459,15 +434,17 @@ def implementation_identity():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--site", type=Path, required=True)
+    parser.add_argument("--audit-dir", type=Path, required=True)
     parser.add_argument("--browser", type=Path)
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--cli-only", action="store_true")
     args = parser.parse_args()
-    identity = site_identity(args.site)
-    coverage, source_digest = read_sources(args.site)
+    files = tree_files(args.site)
+    identity = site_identity(args.site, files)
+    coverage, release_digest = read_sources(args.site, args.audit_dir, files)
     binding = {**identity, "build_id": coverage["build_id"], "oracle_sha256": PINS[ORACLE],
-               "source_manifest_sha256": source_digest,
+               "source_release_sha256": release_digest,
                "browser_adapter_sha256": checksum(Path("eval/public_search_browser.js").read_bytes()),
                "implementation_sha256": implementation_identity()}
     labels = read_oracle()

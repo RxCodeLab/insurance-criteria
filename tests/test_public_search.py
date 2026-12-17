@@ -238,20 +238,22 @@ def test_semantic_cache_refuses_a_mutated_vector_on_reuse(purpose):
             vector_cache(db, purpose, "model", "manifest", "span", lambda: b"other")
 
 
-@pytest.mark.parametrize("path", ["search-index.json", "documents-index.json", "search-lookup.json",
-                                 "criteria/test.html", "annex/test.html", "coverage/phase1.json", "changes/atom.xml",
-                                 "search-products/names/11.json", "mfds/blocks/11.json",
-                                 "targets/drug/test.html", "targets/browse-rows/test.json", "targets/exact/test.json"])
-def test_transitive_digest_detects_a_mutated_derivative(path):
+@pytest.mark.parametrize("path", [
+    "criteria/test.html", "criteria/annex-1234567812345678.html", "coverage/phase1.json", "changes/atom.xml",
+    "search-products/names/11.json", "mfds/blocks/11.json", "targets/drug/test.html", "404.html",
+])
+def test_pinned_artifact_checks_independently_approved_bytes(path):
     from hashlib import sha256
 
-    from drug_criteria.site.source_manifest import bind_artifacts, validate_artifacts
+    from drug_criteria.site.source_manifest import bind_artifacts
+    from drug_criteria.verify.source_release import verify_pinned_artifacts
 
-    approved = {path: sha256(b"approved content").hexdigest()}
-    value = json.loads(bind_artifacts(encoded({"receipts": {}}), approved))
-    validate_artifacts(value, approved)
-    with pytest.raises(ValueError):
-        validate_artifacts(value, {path: sha256(b"RESTRICTED_DERIVATIVE").hexdigest()})
+    approved = b"approved content"
+    checksum = sha256(approved).hexdigest()
+    value = json.loads(bind_artifacts(encoded({"receipts": {}}), {path: checksum}))
+    verify_pinned_artifacts({path: (checksum, len(approved))}, value)
+    with pytest.raises(ValueError, match="산출물 영수증"):
+        verify_pinned_artifacts({path: ("0" * 64, len(approved))}, value)
 
 
 def test_network_comparisons_are_verified_only_on_the_pages_path():
@@ -402,7 +404,7 @@ def test_network_reference_uses_the_same_data_and_candidate_publication_date(tmp
     commands = []
 
     def archive(command, **kwargs):
-        assert command[:2] == ["git", "archive"]
+        assert command == ["git", "archive", "a" * 40, "drug_criteria", ".github"]
         return b"reviewed renderer"
 
     def run(command, **kwargs):
@@ -585,9 +587,10 @@ def test_failed_public_search_logs_only_public_check_identifiers(tmp_path, monke
     browser, receipt = tmp_path / "browser.json", tmp_path / "verdict.json"
     browser.write_text("{}")
     monkeypatch.setattr(sys, "argv", ["evaluate-public-search.py", "--site", str(tmp_path),
-                                      "--browser", str(browser), "--receipt", str(receipt)])
-    monkeypatch.setitem(namespace, "site_identity", lambda _: {})
-    monkeypatch.setitem(namespace, "read_sources", lambda _: ({"build_id": "test"}, "source"))
+                                      "--audit-dir", str(tmp_path / "audit"), "--browser", str(browser),
+                                      "--receipt", str(receipt)])
+    monkeypatch.setitem(namespace, "site_identity", lambda *_: {})
+    monkeypatch.setitem(namespace, "read_sources", lambda *_: ({"build_id": "test"}, "source"))
     monkeypatch.setitem(namespace, "implementation_identity", lambda: "code")
     monkeypatch.setitem(namespace, "read_oracle", lambda: [{"id": "A001", "query": "fixture text"}])
     failed = [["A001", "browser", "coverage", "assertion/0"]]
@@ -831,9 +834,10 @@ def test_target_missing_title_proof_blocks_publication(tmp_path, monkeypatch):
                         stage4b=object(), relations=[])
     monkeypatch.setattr(build, "source_manifest", lambda *args, **kwargs: b"{}")
     monkeypatch.setattr(build, "verify_target_relations", lambda *args: None)
-    monkeypatch.setattr(build, "assemble_targets", lambda *args, **kwargs: {"target": {"label": "검토된 명칭"}})
+    target = {"label": "검토된 명칭", "products": [], "permits": [], "korean_names": set(), "parts": []}
+    monkeypatch.setattr(build, "assemble_targets", lambda *args, **kwargs: {"target": target})
     monkeypatch.setattr(build, "target_slugs", lambda targets: {"target": "target"})
-    monkeypatch.setattr(build, "target_files", lambda *args: (b"{}", {}))
+    monkeypatch.setattr(build, "target_files", lambda *args, **kwargs: (b"{}", {}))
     monkeypatch.setattr(build, "target_pages", lambda *args, **kwargs: [
         ("targets/drug/target.html", "<main><p>검토된 명칭</p></main>")])
     output = tmp_path / "preview"

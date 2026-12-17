@@ -29,6 +29,7 @@ AUDIT = "Audit collected data for leaked secrets"
 PAGES_AUDIT = "Audit Pages files for leaked secrets"
 AUDIT_SCRIPT = WORKFLOW.parents[1] / "scripts" / "audit-publication-inputs.py"
 COLLECTION_ONLY = "github.event_name != 'push'"
+DATA_PUBLISH = "always() && !cancelled() && github.event_name != 'push' && needs.build.outputs.data_candidate == 'success'"
 
 
 def _workflow(path=WORKFLOW) -> dict:
@@ -270,40 +271,102 @@ def test_secret_audit_is_a_fail_closed_step_before_publication():
     pages = _step("build", PAGES_AUDIT)
     assert "if" not in pages and not pages.get("continue-on-error")
     assert pages["env"]["AUDIT_PAGES_ONLY"] == "true"
+    assert pages["env"]["SOURCE_RELEASE_AUDIT_DIR"] == "${{ runner.temp }}/publication-source"
+    assert pages["env"]["HIRA_CACHE_KEY"] == "${{ secrets.HIRA_CACHE_KEY }}"
     assert pages["run"] == audit["run"]
     assert names.index("Verify candidate publication") < names.index(AUDIT) < names.index("Build static search") < names.index(PAGES_AUDIT)
     expected_uploads = {
-        "actions/upload-artifact": ("publication-candidate", "candidate"),
-        "actions/upload-pages-artifact": ("github-pages", "public"),
+        "publication-candidate": ("actions/upload-artifact", "candidate", COLLECTION_ONLY),
+        "publication-source-${{ steps.source_release.outputs.sha256 }}": (
+            "actions/upload-artifact", "${{ runner.temp }}/publication-source.tar.gz.gpg",
+            "steps.source_release.outcome == 'success'",
+        ),
+        "github-pages": ("actions/upload-pages-artifact", "public",
+                         "steps.retained_source_release.outcome == 'success' && steps.retained_source_release.outputs.artifact-id != ''"),
     }
     for index, step in enumerate(steps):
         action = step.get("uses", "").split("@", 1)[0]
         if action.startswith("actions/upload-"):
-            boundary = AUDIT if action == "actions/upload-artifact" else PAGES_AUDIT
-            assert names.index(boundary) < index, f"{action} must follow the audit"
-            guard = COLLECTION_ONLY if action == "actions/upload-artifact" else None
-            assert step.get("if") == guard, f"{action} must require a successful build for its publication path"
-            assert action in expected_uploads, f"{action} must be one of the two distinct publication uploads"
-            expected_name, expected_path = expected_uploads.pop(action)
             inputs = step.get("with", {})
-            assert inputs.get("path") == expected_path, f"{action} must upload from {expected_path}"
             default_name = "github-pages" if action == "actions/upload-pages-artifact" else None
-            assert inputs.get("name", default_name) == expected_name, f"{action} must upload as {expected_name}"
+            name = inputs.get("name", default_name)
+            boundary = AUDIT if name == "publication-candidate" else PAGES_AUDIT
+            assert names.index(boundary) < index, f"{action} must follow the audit"
+            assert name in expected_uploads, f"{action} must have a declared publication path"
+            expected_action, expected_path, guard = expected_uploads.pop(name)
+            assert (action, inputs.get("path"), step.get("if")) == (expected_action, expected_path, guard), (
+                f"{action} must use its declared path and guard"
+            )
             if action == "actions/upload-pages-artifact":
                 assert inputs.get("include-hidden-files") == "false"
     assert not expected_uploads
     assert "leaked" not in _step("build", "Fetch law notices")["run"]
 
 
+def test_encrypted_inventory_storage_gates_pages_but_not_data_commit():
+    jobs = _workflow()["jobs"]
+    steps = jobs["build"]["steps"]
+    candidate = next(step for step in steps if step.get("with", {}).get("name") == "publication-candidate")
+    step_by_id = {step["id"]: step for step in steps if "id" in step}
+    encrypt = step_by_id["source_release"]
+    upload = step_by_id["retained_source_release"]
+    pages = step_by_id["pages_upload"]
+    assert steps.index(candidate) < steps.index(encrypt) < steps.index(upload) < steps.index(pages)
+    assert candidate["if"] == COLLECTION_ONLY
+    assert encrypt["env"] == {"HIRA_CACHE_KEY": "${{ secrets.HIRA_CACHE_KEY }}"}
+    assert 'exec 3<<< "$HIRA_CACHE_KEY"' in encrypt["run"]
+    report = next(step for step in steps if step.get("name") == "Report blocked Pages publication")
+    assert steps.index(upload) < steps.index(report) < steps.index(pages)
+    assert "steps.source_release.outcome == 'failure'" in report["if"]
+    assert "steps.retained_source_release.outcome == 'failure'" in report["if"]
+    assert "steps.retained_source_release.outputs.artifact-id == ''" in report["if"]
+    assert "::error::" in report["run"] and "$GITHUB_STEP_SUMMARY" in report["run"]
+    assert report["run"].rstrip().endswith("exit 1")
+    assert encrypt["continue-on-error"] is upload["continue-on-error"] is True
+    assert upload["with"]["retention-days"] == "${{ github.retention_days }}"
+    assert upload["with"]["if-no-files-found"] == "error"
+    assert jobs["publish-data"]["needs"] == "build"
+    assert jobs["publish-data"]["if"] == DATA_PUBLISH
+    assert jobs["deploy-pages"]["needs"] == "build"
+    assert jobs["deploy-pages"]["if"] == "needs.build.outputs.pages_upload == 'success'"
+    assert jobs["build"]["outputs"]["pages_upload"] == "${{ steps.pages_upload.outcome }}"
+
+
+@pytest.mark.parametrize("phase", ["encrypt", "decrypt"])
+def test_injected_audit_storage_failure_exits_the_pages_job_nonzero(tmp_path, phase):
+    runner = tmp_path / "runner"
+    audit = runner / "publication-source"
+    audit.mkdir(parents=True)
+    for file in ("stage5-source-audit.json", "stage5-release.json"):
+        (audit / file).write_text("{}")
+    failing_gpg = tmp_path / "gpg"
+    if phase == "encrypt":
+        failing_gpg.write_text("#!/bin/sh\ncat <&3 >&2\nexit 73\n")
+    else:
+        failing_gpg.write_text("#!/bin/sh\ncase \"$*\" in\n  *--decrypt*) cat <&4 >&2; exit 73 ;;\n  *) cat >/dev/null ;;\nesac\n")
+    failing_gpg.chmod(0o700)
+    output, summary = runner / "outputs", runner / "summary"
+    env = {**os.environ, "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"], "RUNNER_TEMP": str(runner),
+           "HIRA_CACHE_KEY": "fixture-passphrase", "GITHUB_OUTPUT": str(output),
+           "GITHUB_STEP_SUMMARY": str(summary)}
+    encrypt = _step("build", "Encrypt the verified source inventory and release receipt")["run"]
+    injection = subprocess.run(["bash", "-ex", "-c", encrypt], cwd=tmp_path, env=env, capture_output=True, text=True)
+    assert injection.returncode == 1
+    assert not output.exists()
+    report = _step("build", "Report blocked Pages publication")["run"]
+    failure = subprocess.run(["bash", "-e", "-c", report], cwd=tmp_path, env=env, capture_output=True, text=True)
+    assert failure.returncode == 1
+    assert failure.stdout == "::error::" + summary.read_text()
+    assert "fixture-passphrase" not in injection.stdout + injection.stderr + failure.stdout + failure.stderr + summary.read_text()
+
+
 def test_page_release_gates_cannot_block_the_audited_data_candidate():
     jobs = _workflow()["jobs"]
     data, pages, build = (jobs[name] for name in ("publish-data", "deploy-pages", "build"))
     assert data["needs"] == "build"
-    assert data["if"] == (
-        "always() && !cancelled() && github.event_name != 'push' && needs.build.outputs.data_candidate == 'success'"
-    )
+    assert data["if"] == DATA_PUBLISH
     assert build["outputs"]["data_candidate"] == "${{ steps.data_candidate.outcome }}"
-    assert pages["needs"] == "build" and "if" not in pages
+    assert pages["needs"] == "build" and pages["if"] == "needs.build.outputs.pages_upload == 'success'"
     steps = build["steps"]
     artifact = next(i for i, step in enumerate(steps) if step.get("id") == "data_candidate")
     assert steps[artifact]["if"] == COLLECTION_ONLY and not steps[artifact].get("continue-on-error")
@@ -342,6 +405,30 @@ def test_pages_audit_is_independent_of_the_data_candidate(tmp_path, monkeypatch,
     with pytest.raises(SystemExit) as result:
         exec(audit, {})
     assert result.value.code == 1
+    assert marker not in capsys.readouterr().out
+
+
+def test_pages_audit_checks_detached_release(tmp_path, monkeypatch, capsys):
+    marker = "fixture-source-archive-secret"
+    audit_dir = tmp_path / "publication-source"
+    audit_dir.mkdir()
+    vector = tmp_path / "semantic-cache/vectors.sqlite"
+    vector.parent.mkdir()
+    vector.write_bytes(b"verified vectors")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("AUDIT_PAGES_ONLY", "true")
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    monkeypatch.setenv("SOURCE_RELEASE_AUDIT_DIR", str(audit_dir))
+    monkeypatch.setenv("HIRA_CACHE_KEY", marker)
+    monkeypatch.setattr(subprocess, "check_output", lambda *args: b"")
+    audit = compile(AUDIT_SCRIPT.read_text(), str(AUDIT_SCRIPT), "exec")
+    with pytest.raises(SystemExit, match="비공개 출처 감사 자료"):
+        exec(audit, {})
+    (audit_dir / "stage5-release.json").write_text("{}")
+    (audit_dir / "stage5-source-audit.json").write_text(json.dumps({"secret": marker}))
+    with pytest.raises(SystemExit) as failure:
+        exec(audit, {})
+    assert failure.value.code == 1
     assert marker not in capsys.readouterr().out
 
 
@@ -634,7 +721,11 @@ def test_build_site_no_longer_receives_collection_status():
     """푸터는 실패·시도 정보를 담지 않으므로 COLLECTION_STATUS 경로는 사라져야 한다."""
     build = _step("build", "Build static search")
     assert {"COLLECTION_STATUS", "LAW_FETCH"}.isdisjoint(build.get("env", {}))
-    assert build["run"] == 'time python -m drug_criteria.cli.build_site --require-series --hira-book-mode links --semantic-cache "$RUNNER_TEMP/semantic-cache"'
+    command = build["run"].replace("\\\n", "").split()
+    assert command == [
+        "time", "python", "-m", "drug_criteria.cli.build_site", "--require-series", "--hira-book-mode", "links",
+        "--semantic-cache", '"$RUNNER_TEMP/semantic-cache"', "--audit-dir", '"$RUNNER_TEMP/publication-source"',
+    ]
 
 
 def test_last_success_recorded_only_when_both_fetches_succeed_before_build():

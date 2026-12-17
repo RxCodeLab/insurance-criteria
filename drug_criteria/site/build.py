@@ -5,7 +5,12 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import quote, unquote
 
+from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
+from drug_criteria.contracts.source_authorization import MANIFEST_PATH as SOURCE_MANIFEST_PATH
+from drug_criteria.contracts.source_authorization import (
+    FieldGrant, SOURCE_POLICY, compile_field, content_hash, encoded, public_sources, require_source_role, search_join_grant,
+)
 from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_grams, document_index_bytes
 from drug_criteria.search.mfds_indexes import product_summary, project_mfds
 from drug_criteria.search.names import criteria_names
@@ -28,7 +33,8 @@ from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, last_success_l
 from drug_criteria.site.presentation.tables import browser_entry_fields
 from drug_criteria.site.stage4b import stage4b_output
 from drug_criteria.site.source_manifest import (
-    MANIFEST_PATH as SOURCE_MANIFEST_PATH, bind_artifacts, manifest as source_manifest, verify_search_projection, verify_target_relations, target_heading_receipt,
+    compile_search_projection, compile_target_fields, manifest as source_manifest,
+    verify_search_projection, verify_target_relations, target_heading_receipt,
 )
 from drug_criteria.site.targets import target_pages
 from drug_criteria.site.urls import SITE_URL, crawler_files, page_redirects, page_slugs
@@ -37,17 +43,9 @@ from drug_criteria.site.urls import SITE_URL, crawler_files, page_redirects, pag
 LOOKUP_PATH = "search-lookup.json"
 
 
-def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepared=None, report_size=False):
+def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepared=None, report_size=False, audit=None):
     source = None
     source_guard = inputs.coverage is not None and inputs.stage4b is not None
-    paths = {}
-    publish = emit
-
-    def emit(path, content):
-        if source_guard:
-            paths[path] = sha256(content).hexdigest()
-        publish(path, content)
-
     criteria_documents = [*inputs.documents, *inputs.hira_documents]
     drug_groups = criteria_groups(criteria_documents)
     for editions in drug_groups:
@@ -55,11 +53,14 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             locator = f'{row["sequence"]}:{row["attachment_ordinal"]}:{row["identity"]}'
             if restored := inputs.restored_drug_text.get((locator, row["attachment_sha256"])):
                 row["operative_body"] = restored
-    names = criteria_names(drug_groups, [product_summary(item) for _, item in inputs.mfds_items or ()])
+    summaries = [product_summary(item) for _, item in inputs.mfds_items or ()]
+    if summaries:
+        require_source_role("mfds", "item", "permit-detail")
+        require_source_role("mfds", "revision", "permit-detail")
+    name_witnesses = {}
+    names = criteria_names(drug_groups, summaries, witnesses=name_witnesses if source_guard else None)
     groups = [*drug_groups, *criteria_groups(inputs.series_documents)]
     catalog = criterion_catalog(groups, inputs.class_headings)
-    index = build_index([*criteria_documents, *inputs.series_documents], names,
-                        class_headings=inputs.class_headings, presentation=browser_entry_fields)
     if books is None:
         new_paths = {entry["identity"]: entry["path"] for entry in catalog if entry.get("series")}
     else:
@@ -79,19 +80,33 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                 drug_editions.add(key)
                 key = (*key, row["attachment_ordinal"])
             members[key] = row
+    public_documents = [*criteria_documents, *inputs.series_documents]
+    product_codes = {row["insurance_code"].lower() for row in inputs.hira_products}
+    compiled = None
+    if source_guard:
+        permit_grants = {row["item_seq"]: search_join_grant(
+            "mfds", "alias", row, inputs.mfds_checked_through or inputs.last_success_date or row["permit_date"],
+            [row["item_seq"], "item_name", "main_item_ingr", "main_item_ingr_eng", "permit_date", "status"])
+            for row in summaries}
+        alias_grants = {key: tuple(permit_grants[seq] for seq in matches) for key, matches in name_witnesses.items()}
+        citation_grants = {row["insurance_code"].lower(): search_join_grant(
+            "hira-product-catalogue", "code", row,
+            inputs.hira_products_fetched_on or inputs.last_success_date or row["effective_date"],
+            [row["insurance_code"], "insurance_code"]) for row in inputs.hira_products}
+        compiled = compile_search_projection(public_documents, names, inputs.class_headings, paths=new_paths,
+                                             drug_editions=drug_editions, product_codes=product_codes,
+                                             presentation=browser_entry_fields, alias_grants=alias_grants,
+                                             citation_grants=citation_grants)
+    index = build_index(public_documents, names, class_headings=inputs.class_headings, presentation=browser_entry_fields)
     for record in index:
         if (record["key"], record["sequence"]) in drug_editions:
             record["coverage_ordinal"] = record["ordinal"]
         if record["key"] in new_paths:
             record["page_path"] = new_paths[record["key"]]
-    product_codes = {row["insurance_code"].lower() for row in inputs.hira_products}
     criteria_bytes = criteria_index_bytes(index, product_codes)
     document_bytes = document_index_bytes(index)
     if source_guard:
-        bindings = verify_search_projection([*criteria_documents, *inputs.series_documents], names, inputs.class_headings,
-                                            index, criteria=criteria_bytes, source_documents=document_bytes,
-                                            paths=new_paths, drug_editions=drug_editions, product_codes=product_codes,
-                                            presentation=browser_entry_fields)
+        bindings = verify_search_projection(compiled, index, criteria=criteria_bytes, source_documents=document_bytes)
         source = source_manifest(coverage, criteria_bytes, index=index, stage=inputs.stage4b, faq=inputs.hira_faq,
                                  relations=inputs.relations or (), field_bindings=bindings)
     mfds_rows, mfds_build = project_mfds(inputs.mfds_items, lambda path, content: emit(f"mfds/{path}", content))
@@ -100,8 +115,11 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     grams = document_grams(document_bytes) if source_guard else ""
     index_digest = sha256(criteria_bytes).hexdigest()
     lookup_bytes = None
+    lookup_authority = {}
     if lookup is not None:
         authority = {"authority": sha256(source).hexdigest()} if source is not None else {}
+        if source_guard and audit is not None:
+            authority["authorize"] = lookup_authority.update
         lookup_bytes = lookup(drug_groups, catalog, index, index_digest, **authority)
     if lookup_bytes is not None:
         emit(LOOKUP_PATH, lookup_bytes)
@@ -119,7 +137,8 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
 
     footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date)
     target_digest, target_entries = "", []
-    target_headings = {}
+    target_authorizations = {}
+    target_routes = None
     if inputs.relations is not None:
         permits = [item for _, item in inputs.mfds_items or ()]
         prepared = prepared or prepare_targets(inputs)
@@ -128,6 +147,12 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         if source_guard:
             verify_target_relations(targets, inputs.relations, prepared)
         slugs = target_slugs(targets)
+        product_records = {row["insurance_code"]: row for row in inputs.hira_products}
+        permit_records = {item["item_seq"]: item for item in permits}
+        if source_guard and audit is not None:
+            target_routes = compile_target_routes(
+                targets, slugs, inputs.hira_products, inputs.hira_products_fetched_on
+            )
         index_bytes, files = target_files(targets, inputs.hira_products, slugs)
         budget(TARGET_INDEX, index_bytes, INDEX_GZIP_LIMIT)
         emit(TARGET_INDEX, index_bytes)
@@ -135,17 +160,24 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             budget(path, content, SHARD_GZIP_LIMIT)
             emit(path, content)
         target_digest = sha256(index_bytes).hexdigest()
-        faq = faq_links(inputs.hira_faq, targets, {row["insurance_code"]: row for row in inputs.hira_products},
-                        {item["item_seq"]: item for item in permits},
+        faq = faq_links(inputs.hira_faq, targets, product_records, permit_records,
                         allow_body=source is None) if inputs.hira_faq else {}
         headings = {f"targets/drug/{slugs[key]}.html": row["label"] for key, row in targets.items()}
+        if source_guard:
+            faq_origins = {post["url"]: post for post in inputs.hira_faq}
+            target_authorizations = {
+                f"targets/drug/{slugs[key]}.html": compile_target_fields(
+                    row, products=product_records, permits=permit_records, faq=faq.get(key, ()),
+                    fetched=inputs.hira_products_fetched_on, checked=inputs.mfds_checked_through, faq_origins=faq_origins)
+                for key, row in targets.items()
+            }
         for path, page in target_pages(targets, slugs, groups=groups, catalog=catalog, members=members,
                                        products=inputs.hira_products, permits=permits, faq=faq,
                                        fetched_on=inputs.hira_products_fetched_on,
                                        mfds_checked=inputs.mfds_checked_through, footer=footer,
                                        collected=inputs.last_success_date, newest_notices=inputs.newest_notices):
             if source_guard:
-                target_headings[path] = target_heading_receipt(page, headings.get(path))
+                target_heading_receipt(page, headings.get(path))
             content = page.encode()
             budget(path, content, PAGE_GZIP_LIMIT)
             emit(path, content)
@@ -193,8 +225,45 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             stage4b_assets.report(len(home), *(len(content) for content in shared))
     emit("index.html", home)
     if source is not None:
-        publish(SOURCE_MANIFEST_PATH, bind_artifacts(source, paths, stage4b_assets.field_bindings if stage4b_assets else None, target_headings))
+        emit(SOURCE_MANIFEST_PATH, encoded(public_sources(json.loads(source))))
+        if audit is not None:
+            authorization = dict(stage4b_assets.authorization) if stage4b_assets else {}
+            if lookup_authority:
+                authorization["lookup"] = lookup_authority
+            if target_routes is not None:
+                authorization["target-routes"] = target_routes
+            audit(source, authorization, target_authorizations)
     return (len(index), len(mfds_rows), len(catalog), len(names)), drug_groups, catalog
+
+
+def compile_target_routes(targets, slugs, products, edition):
+    rows = {row["insurance_code"]: row for row in products}
+    routes = defaultdict(list)
+    types = {"ingredient": "성분", "ingredient_combination": "복합 성분"}
+    headings = {}
+    source = "hira-product-catalogue"
+    policy = SOURCE_POLICY[source]
+    use, transform = "target-code", "code-to-target"
+    uses = frozenset({use}) if "exact_route" in policy["roles"]["code"] else frozenset()
+
+    def add(code, row, field, value):
+        if len(code) == 9 and code_key(code) == code.lower():
+            proof = FieldGrant(source, edition or row["effective_date"], content_hash(row),
+                               [row["insurance_code"], field], "건강보험심사평가원", policy["reuse"],
+                               uses, frozenset({transform}))
+            routes[code.lower()].append(compile_field(value, use=use, transform=transform, grants=(proof,)))
+
+    for identifier, target in sorted(targets.items()):
+        headings[identifier] = [f"targets/drug/{slugs[identifier]}.html", target["label"], types[target["type"]]]
+        ingredients = {}
+        for code in sorted(target["products"]):
+            row = rows[code]
+            add(code, row, "insurance_code", ["약가기준 보험코드", "제품", identifier, row["effective_date"]])
+            if row["ingredient_code"]:
+                ingredients.setdefault(row["ingredient_code"], row)
+        for code, row in sorted(ingredients.items()):
+            add(code, row, "ingredient_code", ["주성분코드", "성분", identifier, ""])
+    return {"targets": {key: content_hash(value) for key, value in headings.items()}, "codes": dict(routes)}
 
 
 def budget(path: str, content: bytes, limit: int) -> None:
@@ -225,7 +294,7 @@ def prepare_targets(inputs: SiteInputs) -> dict | None:
                               [item for _, item in inputs.mfds_items or ()])
 
 
-def build_output(public: Path, inputs: SiteInputs, *, lookup=None, prepared=None) -> tuple[int, int, int, int]:
+def build_output(public: Path, inputs: SiteInputs, *, lookup=None, prepared=None, audit=None) -> tuple[int, int, int, int]:
     public.mkdir()
     copy_static_files(SITE_FILES, public=public)
     (public / "mfds" / "blocks").mkdir(parents=True, exist_ok=True)
@@ -237,7 +306,8 @@ def build_output(public: Path, inputs: SiteInputs, *, lookup=None, prepared=None
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
 
-    counts, _, _ = project_output(inputs, write, lookup=lookup, prepared=prepared, report_size=inputs.stage4b is not None)
+    counts, _, _ = project_output(inputs, write, lookup=lookup, prepared=prepared,
+                                  report_size=inputs.stage4b is not None, audit=audit)
     if inputs.stage4b is not None:
         sizes = [path.stat().st_size for path in public.rglob("*") if path.is_file()]
         print(f"사이트 전체 {sum(sizes):,} B / {len(sizes):,}개")

@@ -6,6 +6,13 @@ CONTRACT_PATH = Path(__file__).with_name("lookup_scoring.json")
 SCORING = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
 
 LOOKUP_VERSION = 3
+MODEL = "Xenova/multilingual-e5-small"
+COMMIT = "761b726dd34fb83930e26aab4e9ac3899aa1fa78"
+WEIGHTS = "onnx/model_quantized.onnx"
+FILE_HASHES = {
+    WEIGHTS: "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+}
 
 
 def packed_terms(postings):

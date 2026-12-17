@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from html import escape
 
 from drug_criteria.contracts.public_search import ALIAS_ITEMS, SEEG_ITEM, TAVI_ITEMS, TAVI_NEW, TAVI_OLD, WART_ITEM, verified_cell
+from drug_criteria.contracts.source_authorization import SCOPED_ROLES, encoded, require_source_role
 from drug_criteria.contracts.stage4b import (
     CLASS_PATTERN, FEE_LOOKUP, FEE_STATISTICS, FIRST_WAVE_GZIP, MANIFEST_PATH, MANIFEST_VERSION, MATERIAL_FIELDS,
     MATERIAL_LOOKUP, MAX_FILES, MAX_RAW_BYTES, OPERATIONS, RIGHTS, class_root, compact, digest, exact_key,
@@ -47,8 +48,7 @@ class Assets:
         self.files = 0
         self.folders = defaultdict(lambda: [0, 0])
         self.gzip_sizes = defaultdict(int)
-        self.field_bindings = {}
-        self.authorized = {}
+        self.authorization = {}
 
     def check_home(self, *shared):
         self.check_size(self.raw + sum(map(len, shared)), self.files + len(shared))
@@ -73,17 +73,6 @@ class Assets:
         content = compact(value)
         checksum = digest(content)
         path = f"targets/{folder}/{checksum}.json"
-        if self.authorized and folder in {"exact", "browse-rows"}:
-            fields = defaultdict(list)
-            rows = ((lookup, row) for lookup, items in value.items() for row in items) if folder == "exact" else ((None, row) for row in value)
-            for lookup, row in rows:
-                key = digest(compact([lookup, row]))
-                if key not in self.authorized[folder]:
-                    raise ValueError("게시 조각에 검토한 원천 행이 없습니다.")
-                for field, item in (row.items() if isinstance(row, dict) else enumerate(row)):
-                    fields[str(field)].append(digest(compact([key, field, item])))
-            self.field_bindings[path] = {"output_sha256": checksum,
-                                         "fields": {field: digest(compact(ids)) for field, ids in fields.items()}}
         if path not in self.written:
             self.write(path, content)
             self.written.add(path)
@@ -257,19 +246,32 @@ def material_assets(data, assets, rows, sources):
 
 
 def verify_material_derivatives(rows, browse, data, sources, written):
-    def packed_source(reference):
+    source_set = set()
+
+    def exact_source(reference):
         notice, attachment, checksum, sheet, line, column = data.material_locators[reference]
         url = MATERIAL_NOTICES.get(notice, "")
         if checksum == "1675eeaf8211de5b68a62c89af13c76f9ff645e093e3a634b6aa4793684aa7fa":
             url = "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=360039&seq=2"
-        index = sources.indices.get((notice, attachment, checksum, sheet, url))
+        edition = (notice, attachment, checksum, sheet, url)
+        source_set.add(compact(edition).decode())
+        return edition, line, column
+
+    def packed_source(reference):
+        source, line, column = exact_source(reference)
+        index = sources.indices.get(source)
         if index is None:
             raise ValueError("치료재료의 검토 원천 위치가 누락되었습니다.")
         return [index, line, column]
 
+    def fields_with_source(fields):
+        return {key: [value, exact_source(location)] for key, (value, location) in fields.items()}
+
+    history_authority = {}
     observed = dict(data.observed_materials)
     expected_browse = {"all": Counter(), "dated": Counter()}
     expected_history, histories, class_entries = {}, {}, defaultdict(list)
+    expected_windows = set()
     for code in sorted(observed.keys() | data.historical_materials.keys() | data.december_materials.keys()):
         spans, dated_names, announcements = [], defaultdict(list), []
         for start, end, state, fields, source in sorted(data.historical_materials.get(code, ())):
@@ -278,6 +280,7 @@ def verify_material_derivatives(rows, browse, data, sources, written):
             if state in {"active", "suspended"}:
                 if name:
                     dated_names[name].append([start, end, state])
+                    expected_windows.add((start, end))
                 if "class_code" in fields:
                     cls, loc = fields["class_code"]
                     class_entries[cls].append([start, end, state, code, name or code, packed_source(loc),
@@ -287,6 +290,7 @@ def verify_material_derivatives(rows, browse, data, sources, written):
                 spans.append([start, end, "fields", packed_source(links[0][1])])
                 if "name" in fields:
                     dated_names[fields["name"][0]].append([start, end, "fields"])
+                    expected_windows.add((start, end))
             else:
                 announcements.extend([start, None, operation, packed_source(location)] for operation, location in links)
         if code in observed:
@@ -294,8 +298,15 @@ def verify_material_derivatives(rows, browse, data, sources, written):
         expected_browse["dated"].update(compact([code, name, runs]) for name, runs in dated_names.items())
         if spans or announcements:
             expected_history[code] = (sorted(spans), announcements)
-            histories[code] = material_history(sorted(data.historical_materials.get(code, ())),
-                                               data.december_materials.get(code, ()), packed_source)
+            history = sorted(data.historical_materials.get(code, ()))
+            events = data.december_materials.get(code, ())
+            histories[code] = material_history(history, events, packed_source)
+            history_authority[code] = digest(compact([
+                [[start, end, state, fields_with_source(fields), exact_source(location)]
+                 for start, end, state, fields, location in history],
+                [[start, end, fields_with_source(fields), [[op, exact_source(location)] for op, location in links]]
+                 for start, end, fields, links in events],
+            ]))
 
     history_refs = approved_packed_refs("material-history", histories, written)
     expected_classes, chunks, intervals_by_chunk = {}, {}, {}
@@ -316,31 +327,43 @@ def verify_material_derivatives(rows, browse, data, sources, written):
     class_refs = approved_packed_refs("class-members", chunks, written)
     class_details = {code: [[class_refs[key], start, end] for key, start, end in intervals]
                      for code, intervals in intervals_by_chunk.items()}
-    for key, entries in rows.items():
-        for row in entries:
-            if not isinstance(row, list) or row[0] not in {"m", "c"}:
-                continue
-            kind, code, label, spans, detail, events = row
-            if kind == "m":
-                expected = expected_history.pop(code, None)
-                valid = expected == (spans, events) and label == code and detail == history_refs.get(code)
-            else:
-                valid = expected_classes.pop(code, None) == (label, spans) and not events and detail == class_details.get(code)
-            if exact_key(code) != key or not valid:
-                raise ValueError("정확 조회 치료재료의 명칭 또는 근거가 검토한 원천과 다릅니다.")
-    if expected_history or expected_classes or {mode: Counter(map(compact, values)) for mode, values in browse.items()} != expected_browse:
+    expected_exact = Counter()
+    for code, (spans, events) in expected_history.items():
+        expected_exact[exact_key(code), encoded(["m", code, code, spans, history_refs[code], events])] += 1
+    for code, (label, spans) in expected_classes.items():
+        expected_exact[exact_key(code), encoded(["c", code, label, spans, class_details[code], []])] += 1
+    actual_exact = Counter((key, encoded(row)) for key, entries in rows.items() for row in entries
+                           if isinstance(row, list) and row[0] in {"m", "c"})
+    if expected_exact != actual_exact:
+        raise ValueError("정확 조회 치료재료의 명칭 또는 근거가 검토한 원천과 다릅니다.")
+    if {mode: Counter(map(compact, values)) for mode, values in browse.items()} != expected_browse:
         raise ValueError("치료재료 품명·유효 구간과 검토한 원천이 일치하지 않습니다.")
+    return {
+        "material-history": history_authority,
+        "class-members": {key: digest(compact(chunk)) for key, chunk in chunks.items()},
+        "browse-rows": {mode: digest(compact(sorted(map(digest, records.elements()))))
+                        for mode, records in expected_browse.items()},
+        "material-sources": sorted(source_set),
+        "windows": sorted(expected_windows),
+    }, expected_exact
 
 
 def verify_procedure_and_scoped_rows(rows, data):
     expected = Counter()
+    details = {}
 
     def allow(key, fields):
-        expected[exact_key(key), compact(fields)] += 1
+        source = fields["namespace"]
+        require_source_role(source, SCOPED_ROLES[source], "exact_route")
+        if "detail" in fields:
+            require_source_role(source, SCOPED_ROLES[source], "detail")
+        expected[exact_key(key), encoded(fields)] += 1
 
     def detail_ref(folder, content):
         checksum = digest(compact(content))
-        return [f"targets/{folder}/{checksum}.json", checksum]
+        path = f"targets/{folder}/{checksum}.json"
+        details[path] = checksum
+        return [path, checksum]
 
     stats = data.statistics
     grouped_stats = defaultdict(list)
@@ -373,10 +396,11 @@ def verify_procedure_and_scoped_rows(rows, data):
             location = fields["code"][1]
             allow(code, {"namespace": "36368", "scope": scope, "label": code, "area": "산정특례",
                          "source": location[6], "spans": [[start, end, "special", location]], "scoped_fields": fields})
-    actual = Counter((key, compact(row)) for key, records in rows.items() for row in records
+    actual = Counter((key, encoded(row)) for key, records in rows.items() for row in records
                      if isinstance(row, dict) and row["namespace"] not in {"criterion", "15021028"})
     if actual != expected:
         raise ValueError("행위·선별급여·산정특례의 게시 필드가 검토한 원천과 일치하지 않습니다.")
+    return details, expected
 
 
 def procedure_assets(data, assets, rows):
@@ -534,13 +558,22 @@ def stage4b_output(data, coverage, relations, collected, emit):
     selective_assets(data, assets, rows)
     special_assets(data, rows)
     if coverage and "build_id" in coverage:
-        verify_exact_projection(rows, coverage, relations, data)
-        verify_material_derivatives(rows, browse, data, sources, assets.written)
-        verify_procedure_and_scoped_rows(rows, data)
-        assets.authorized = {
-            "exact": {digest(compact([lookup, row])) for lookup, values in rows.items() for row in values},
-            "browse-rows": {digest(compact([None, row])) for values in browse.values() for row in values},
-        }
+        exact = verify_exact_projection(rows, coverage, relations, data)
+        assets.authorization, materials = verify_material_derivatives(rows, browse, data, sources, assets.written)
+        details, scoped = verify_procedure_and_scoped_rows(rows, data)
+        witnesses = defaultdict(list)
+        for key, raw in (exact + materials + scoped).elements():
+            if key:
+                witnesses[key].append(digest(raw))
+        assets.authorization.update({
+            "exact": {key: digest(compact(sorted(records))) for key, records in witnesses.items()},
+            "scoped-details": details,
+            "collected": collected,
+            "material-receipt": [data.material_receipt[name] for name in (
+                "source", "fetched_on_kst", "official_lookup", "rights", "ordered_page_receipts_sha256", "projection",
+            )] + [data.material_receipt["transport"]["endpoint"]],
+            "procedure-witnesses": [[row[0], row[1], row[2], row[5], row[6]] for row in data.witness_rows],
+        })
     receipt = {key: data.material_receipt[key] for key in (
         "source", "fetched_on_kst", "official_lookup", "rights", "ordered_page_receipts_sha256", "projection",
     )}
@@ -548,14 +581,19 @@ def stage4b_output(data, coverage, relations, collected, emit):
     routes = sorted({f"{member['page_path']}#revision-{member['revision_id']}"
                      for items in rows.values() for row in items if isinstance(row, dict)
                      for member in row.get("revisions", ())})
-    manifest = compact({
-        "version": MANIFEST_VERSION, "collected": collected, "exact": exact_assets(assets, rows),
-        "browse": browse_assets(assets, browse), "windows": windows, "material": receipt,
-        "material_sources": list(sources.indices),
+    metadata = {
+        "version": MANIFEST_VERSION, "collected": collected, "windows": windows, "material": receipt,
         "compound_references": [[["자658주1", "v193"], ["250650", "250651"]]],
         "procedure_witnesses": [[operation, code, cls, day, notice]
                                 for operation, code, cls, _, _, day, notice, *_ in data.witness_rows],
-        "material_lookup": MATERIAL_LOOKUP, "fee_lookup": FEE_LOOKUP, "criterion_routes": assets.add("routes", routes),
+        "material_lookup": MATERIAL_LOOKUP, "fee_lookup": FEE_LOOKUP,
+    }
+    manifest = compact({
+        "version": metadata["version"], "collected": metadata["collected"], "exact": exact_assets(assets, rows),
+        "browse": browse_assets(assets, browse), "windows": metadata["windows"], "material": metadata["material"],
+        "material_sources": list(sources.indices),
+        **{key: value for key, value in metadata.items() if key not in {"version", "collected", "windows", "material"}},
+        "criterion_routes": assets.add("routes", routes),
     })
     checksum = digest(manifest)
     assets.write(MANIFEST_PATH, manifest)
