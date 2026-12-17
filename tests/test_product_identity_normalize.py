@@ -1,19 +1,25 @@
 import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
-import sys
 from xml.etree import ElementTree
 
 from jsonschema import Draft202012Validator
 import pytest
 
+from drug_criteria.cli import rebuild_product_identity_coverage as rebuild
+from drug_criteria.contracts.hira_products import (
+    API_BASE, CATALOGUE_SCHEMA_VERSION, CATALOGUE_TRANSPORT, OPERATION, valid_product_date,
+)
 from drug_criteria.contracts.source_authorization import (
     REPOSITORY_API_FIXTURE_FIELDS, REPOSITORY_FIXTURE_FIELDS, REPOSITORY_SNAPSHOT_FIELDS, SOURCE_POLICY,
 )
+from drug_criteria.infra.common import atomic_json
 from drug_criteria.search.product_identity_normalize import (
     PRODUCT_FORMS, _clinical_route, normalize_product_identity, product_identity_coverage,
 )
+from drug_criteria.storage.hira_products import product_snapshot_path, read_products
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +54,10 @@ MOIETIES = {
     "644914051": ("lanthanum",),
     "641606311": ("clostridium botulinum toxin type a",),
     "651601741": ("sodium hyaluronate",),
+    "643502642": ("cefaclor",),
+    "644307891": ("calcium folinate",),
+    "644307901": ("calcium folinate",),
+    "649806421": ("sodium folinate",),
     "651903970": ("duloxetine",),
     "655602711": ("prednisolone",),
     "662503691": ("cefaclor",),
@@ -123,8 +133,9 @@ def test_strengths_keep_dimensions_and_source():
     assert tiotropium["strength_evidence"][0]["amount"] == "0.0225"
     donepezil = identity("053600740")
     assert donepezil["strengths"][0]["amount"] == "5"
-    assert donepezil["strengths"][0]["substance"] == "도네페질염산염"
+    assert donepezil["strengths"][0]["basis"] == "unknown"
     assert donepezil["strength_evidence"][0]["amount"] == "5.215"
+    assert donepezil["strength_evidence"][0]["basis"] == "unknown"
     assert identity("626900441")["strengths"][0]["per"] == "1 mL"
     for code in ("649508641", "A02100232", "644912790", "650003141"):
         assert identity(code)["strengths"] == "unknown"
@@ -208,13 +219,13 @@ def test_succession_uses_source_fields():
     assert identity("A02100232")["code_successor"] is None
 
 
-def test_catalogue_coverage_reconciles_with_manifest():
+def test_catalogue_coverage_reconciles_with_pinned_receipt():
     measurement = json.loads((ROOT / "eval/product_identity_coverage.json").read_bytes())
-    manifest = json.loads((ROOT / "data/hira_products.manifest.json").read_bytes())
-    assert measurement["catalogue_sha256"] == manifest["sha256"]
+    assert valid_product_date(measurement["catalogue_fetched_on"])
     by_status = measurement["counts_by_payTpNm"]
     assert set(by_status) == {"급여", "급여정지", "미생산", "보훈급여", "비급여", "삭제", "산정불가", "임의불가"}
-    assert sum(counts["rows"] for counts in by_status.values()) == manifest["totalCount"] == measurement["catalogue_row_count"]
+    assert sum(counts["rows"] for counts in by_status.values()) == measurement["catalogue_row_count"]
+    assert measurement["catalogue_row_count"] - measurement["plan_row_count"] == measurement["row_count_difference"]
     for counts in by_status.values():
         assert all(0 <= counts[field] <= counts["rows"] for field in
                    ("unknown_route", "unknown_form", "unknown_strength", "unknown_moieties"))
@@ -250,8 +261,10 @@ def validate_identity_fixture(path, payload):
 
 def reject_undeclared_catalogue_fields(path, payload):
     if isinstance(payload, dict):
-        identifying_fields = REPOSITORY_SNAPSHOT_FIELDS[CATALOGUE] - {"unit"}
-        assert not identifying_fields.intersection(payload), path
+        catalogue_fields = REPOSITORY_SNAPSHOT_FIELDS[CATALOGUE].intersection(payload)
+        if path.parent == ALL_FIXTURES / "ledger" and payload.keys() == {"evidence", "unit", "value", "name"}:
+            catalogue_fields -= {"unit"}
+        assert not catalogue_fields, path
         for value in payload.values():
             reject_undeclared_catalogue_fields(path, value)
     if isinstance(payload, list):
@@ -261,17 +274,30 @@ def reject_undeclared_catalogue_fields(path, payload):
 
 def validate_api_fixture(path, document):
     allowed = REPOSITORY_API_FIXTURE_FIELDS.get(path.relative_to(ALL_FIXTURES).as_posix(), frozenset())
-    rows = document.findall("./body/items/item")
-    if allowed:
-        assert rows, path
-        for row in rows:
-            assert {"mdsCd", "itmNm"} <= {field.tag for field in row}, path
-            assert not any(len(field) for field in row), path
-    catalogue_fields = REPOSITORY_SNAPSHOT_FIELDS[CATALOGUE] - {"unit"}
-    registered_fields = {field for row in rows for field in row}
-    for field in document.iter():
-        if field.tag in catalogue_fields or field in registered_fields and allowed:
-            assert field in registered_fields and field.tag in allowed, (path, field.tag)
+    if not allowed:
+        catalogue_fields = REPOSITORY_SNAPSHOT_FIELDS[CATALOGUE]
+        for element in document.iter():
+            assert not catalogue_fields.intersection({element.tag, *element.attrib}), path
+        return
+
+    envelope = {
+        "response": {"header", "body"}, "header": {"resultCode", "resultMsg"},
+        "body": {"items", "numOfRows", "pageNo", "totalCount"},
+    }
+    assert document.tag == "response", path
+    assert not any(element.attrib for element in document.iter()), path
+    assert [element.tag for element in document] == ["header", "body"], path
+    for element in document:
+        tags = [child.tag for child in element]
+        assert set(tags) == envelope[element.tag] and len(tags) == len(set(tags)), path
+    for field in document.findall("./header/*") + document.findall("./body/*"):
+        assert field.tag == "items" or not len(field), path
+    rows = document.find("./body/items")
+    assert len(rows), path
+    for row in rows:
+        tags = [field.tag for field in row]
+        assert row.tag == "item" and {"mdsCd", "itmNm"} <= set(tags) <= allowed, path
+        assert len(tags) == len(set(tags)) and not any(len(field) for field in row), path
 
 
 def test_all_fixture_files_carry_only_granted_catalogue_fields():
@@ -298,14 +324,27 @@ def test_ungranted_catalogue_field_or_missing_row_is_rejected(case):
         validate_identity_fixture(FIXTURES / "other.json", [case])
 
 
-def test_catalogue_fields_in_unregistered_fixtures_are_rejected():
+def test_catalogue_fields_in_unregistered_json_are_rejected():
     with pytest.raises(AssertionError):
         reject_undeclared_catalogue_fields(ALL_FIXTURES / "other.json", {"outer": [{"mdsCd": "1"}]})
+
+
+@pytest.mark.parametrize("attribute", [False, True])
+def test_ungranted_api_xml_fields_are_rejected(attribute):
     path = ALL_FIXTURES / "hira-products/lipitor.xml"
     document = ElementTree.parse(path).getroot()
-    document.find("./body/items/item").append(ElementTree.Element("lprcEssAddcCuprc"))
+    row = document.find("./body/items/item")
+    if attribute:
+        row.set("lprcEssAddcCuprc", "1")
+    else:
+        row.append(ElementTree.Element("lprcEssAddcCuprc"))
     with pytest.raises(AssertionError):
         validate_api_fixture(path, document)
+
+
+def test_catalogue_xml_attributes_are_rejected_in_unregistered_fixtures():
+    with pytest.raises(AssertionError):
+        validate_api_fixture(ALL_FIXTURES / "other.xml", ElementTree.fromstring('<outer><row mdsCd="1"/></outer>'))
 
 
 @pytest.mark.parametrize(("code", "amount", "per"), [
@@ -317,23 +356,86 @@ def test_agreeing_catalogue_amounts(code, amount, per):
     assert (strength["amount"], strength["per"]) == (amount, per)
 
 
-@pytest.mark.parametrize(("code", "amount"), [("651601741", "20"), ("052400761", "7.5")])
-def test_named_salt_is_the_moiety(code, amount):
-    strength, = identity(code)["strengths"]
-    assert (strength["moiety"], strength["amount"], strength["basis"]) == ("sodium hyaluronate", amount, "salt")
+@pytest.mark.parametrize(("code", "amount", "per"), [
+    ("651601741", "20", "2 mL"), ("643502642", "3750", "150 mL"), ("649806421", "50", "1 mL"),
+])
+def test_suffix_and_name_annotation_do_not_assign_salt_basis(code, amount, per):
+    result = identity(code)
+    assert result["strengths"] == "unknown"
+    assert result["strength_review"] == "moiety_amount_unresolved"
+    suffix, = result["strength_evidence"]
+    assert (suffix["amount"], suffix["per"], suffix["basis"]) == (amount, per, "unknown")
+    assert result["raw"]["name"] == ROWS[code]["itmNm"]
+
+
+@pytest.mark.parametrize(("code", "total", "fill"), [
+    ("644307891", "300", "30 mL"), ("644307901", "400", "40 mL"),
+])
+def test_equal_folinate_amounts_keep_both_readings_with_unknown_basis(code, total, fill):
+    result = identity(code)
+    label, = result["strengths"]
+    suffix, = result["strength_evidence"]
+    assert (label["amount"], label["per"], label["basis"]) == ("10", "1 mL", "unknown")
+    assert (suffix["amount"], suffix["per"], suffix["basis"]) == (total, fill, "unknown")
+
+
+def test_percent_label_remains_raw_when_its_basis_is_unresolved():
+    assert "5%" in identity("649806421")["raw"]["name"]
+
+
+def test_explicit_base_qualifier_overrides_salt_name_annotation():
+    row = dict(ROWS["651601741"], itmNm="제품주(히알루론산나트륨)_(20mg/2mL:유리염기 기준)")
+    result = normalize_product_identity(row, catalogue_codes=ROWS, moieties=MOIETIES["651601741"])
+    assert result["strengths"] != "unknown"
+    strength, = result["strengths"]
+    assert (strength["amount"], strength["basis"]) == ("20", "base")
+
+
+def test_explicit_substance_basis_is_retained_as_evidence():
+    row = dict(ROWS["651601741"], itmNm="제품주10mg/mL_(히알루론산나트륨으로서 20mg/2mL)")
+    result = normalize_product_identity(row, catalogue_codes=ROWS, moieties=MOIETIES["651601741"],
+                                        moiety_aliases={"히알루론산나트륨": "sodium hyaluronate"})
+    assert "strength_evidence" in result
+    label, = result["strengths"]
+    suffix, = result["strength_evidence"]
+    assert (label["basis"], suffix["basis"], suffix["substance"]) == ("unknown", "salt", "히알루론산나트륨")
 
 
 @pytest.mark.parametrize(("code", "package"), [
     ("A01101332", "150 mL"), ("A12651481", "250 mL"), ("643200051", "500 mL/병"),
     ("050800030", None), ("050800031", "50 mL/병"), ("653100910", None),
     ("664001672", None), ("051600131", "15 g/개"), ("664000601", None),
-    ("644914051", None),
+    ("644914051", None), ("A06900101", None), ("057000511", "30 g/개"), ("628900841", "5 g/포"),
+    ("650100640", "10 mL"), ("A02101241", "500 mL"), ("A02101251", "500 mL"),
+    ("A02101261", "500 mL"), ("A11640321", "500 mL"), ("644904470", "1000 mL"),
+    ("643703770", "0.4 mL"),
 ])
 def test_package_excludes_price_and_active_amounts(code, package):
     result = identity(code)
     assert result.get("package") == package
     if result["strengths"] != "unknown":
         assert all(strength.get("package") == package for strength in result["strengths"])
+
+
+def test_injection_billing_excludes_mass_on_other_forms():
+    row = dict(ROWS["057000511"], injcPthNm="주사")
+    assert "package" not in normalize_product_identity(row, catalogue_codes=ROWS)
+
+
+def test_explicit_mass_and_concentration_are_distinct_package_evidence():
+    row = dict(ROWS["628900841"], itmNm="제품과립(폴리스티렌설폰산칼슘)_(폴리스티렌설폰산칼슘 5g)")
+    assert "package" not in normalize_product_identity(row, catalogue_codes=ROWS)
+    row["itmNm"] = row["itmNm"].replace("5g)", "5g/5g)")
+    assert normalize_product_identity(row, catalogue_codes=ROWS)["package"] == "5 g/포"
+    row["itmNm"] = "제품과립(폴리스티렌설폰산칼슘)_(포장량 5g)"
+    assert normalize_product_identity(row, catalogue_codes=ROWS)["package"] == "5 g/포"
+
+
+def test_implausible_salt_ratio_checks_both_directions():
+    row = dict(ROWS["651601741"], itmNm="제품주80mg(히알루론산나트륨)_(20mg/1병)")
+    result = normalize_product_identity(row, catalogue_codes=ROWS, moieties=MOIETIES["651601741"])
+    assert result["strength_review"] == "implausible_salt_ratio"
+    assert {value["amount"] for value in result["strength_evidence"]} == {"20", "80"}
 
 
 @pytest.mark.parametrize(("code", "route"), [
@@ -378,11 +480,57 @@ def test_snapshot_has_a_repository_grant():
     assert actual == REPOSITORY_SNAPSHOT_FIELDS[CATALOGUE]
 
 
-def test_rebuilt_coverage_receipt_is_byte_identical(tmp_path):
+def _pinned_catalogue(receipt, source_data, pinned_data):
+    digest = receipt["catalogue_sha256"]
+    count = receipt["catalogue_row_count"]
+    manifest = {
+        "schema_version": CATALOGUE_SCHEMA_VERSION, "fetched_on": receipt["catalogue_fetched_on"],
+        "endpoint": API_BASE, "operation": OPERATION, "query": {}, "transport": CATALOGUE_TRANSPORT,
+        "totalCount": count, "insurance_codes": count, "sha256": digest,
+    }
+    path = product_snapshot_path(source_data, manifest)
+    assert path.is_file(), f"Pinned HIRA catalogue snapshot SHA-256 {digest} is missing"
+    pinned = product_snapshot_path(pinned_data, manifest)
+    pinned.parent.mkdir(parents=True)
+    pinned.symlink_to(path)
+    atomic_json(pinned_data / "hira_products.manifest.json", manifest)
+    return manifest, read_products(pinned_data, required=True)
+
+
+@pytest.fixture(scope="module")
+def committed_permits():
+    return rebuild.permit_evidence(ROOT / "data", revision="HEAD")
+
+
+def _assert_pinned_coverage_bytes(tmp_path, source_data, committed_permits):
+    expected = (ROOT / "eval/product_identity_coverage.json").read_bytes()
+    pinned_data = tmp_path / "pinned"
+    manifest, products = _pinned_catalogue(json.loads(expected), source_data, pinned_data)
     output = tmp_path / "coverage.json"
-    subprocess.run([sys.executable, "-m", "scripts.rebuild_product_identity_coverage",
-                    "--output", str(output)], cwd=ROOT, check=True)
-    assert output.read_bytes() == (ROOT / "eval/product_identity_coverage.json").read_bytes()
+    atomic_json(output, rebuild.coverage_receipt(pinned_data, manifest, products, *committed_permits))
+    assert output.read_bytes() == expected
+
+
+def test_rebuilt_coverage_receipt_is_byte_identical(tmp_path, committed_permits):
+    _assert_pinned_coverage_bytes(tmp_path, ROOT / "data", committed_permits)
+
+
+def test_rebuilt_coverage_ignores_newer_catalogue(tmp_path, committed_permits):
+    receipt = json.loads((ROOT / "eval/product_identity_coverage.json").read_bytes())
+    data = tmp_path / "data"
+    manifest, _ = _pinned_catalogue(receipt, ROOT / "data", data)
+    newer = gzip.compress(gzip.decompress(product_snapshot_path(data, manifest).read_bytes()) + b"\n", mtime=0)
+    changed_manifest = dict(manifest, fetched_on="20991231", sha256=sha256(newer).hexdigest())
+    assert changed_manifest["sha256"] != receipt["catalogue_sha256"]
+    product_snapshot_path(data, changed_manifest).write_bytes(newer)
+    atomic_json(data / "hira_products.manifest.json", changed_manifest)
+    _assert_pinned_coverage_bytes(tmp_path, data, committed_permits)
+
+
+def test_pinned_catalogue_missing_error_names_digest(tmp_path):
+    receipt = json.loads((ROOT / "eval/product_identity_coverage.json").read_bytes())
+    with pytest.raises(AssertionError, match=receipt["catalogue_sha256"]):
+        _pinned_catalogue(receipt, tmp_path / "data", tmp_path / "pinned")
 
 
 def test_coverage_permits_ignore_untracked_duplicate(tmp_path, monkeypatch):
@@ -479,7 +627,7 @@ def test_bare_volume_pricing_needs_independent_fill_evidence():
     assert "package" not in normalize_product_identity(row, catalogue_codes=ROWS)
 
 
-def test_named_salt_does_not_promote_a_different_moiety():
+def test_salt_annotation_does_not_replace_a_different_moiety():
     row = ROWS["651601741"]
     result = normalize_product_identity(row, catalogue_codes=ROWS, moieties=("hyaluronate",),
                                         moiety_aliases={"히알루론산나트륨": "hyaluronate"})

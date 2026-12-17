@@ -614,5 +614,170 @@
       "nomNm": "1",
       "unit": "g/포"
     }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "057000511",
+      "gnlNmCd": "548900CCM",
+      "injcPthNm": "외용",
+      "itmNm": "트리벤다크림_(30g)",
+      "mdsCd": "057000511",
+      "meftDivNo": "269",
+      "nomNm": "30",
+      "unit": "g/개"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "215402AGN",
+      "injcPthNm": "내복",
+      "itmNm": "엠피카로우과립(폴리스티렌설폰산칼슘)_(5g/5g)",
+      "mdsCd": "628900841",
+      "meftDivNo": "219",
+      "nomNm": "5",
+      "unit": "g/포"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "643502640",
+      "gnlNmCd": "125237ASY",
+      "injcPthNm": "내복",
+      "itmNm": "크로세프건조시럽(세파클러수화물)_(3.75g/150mL)",
+      "mdsCd": "643502642",
+      "meftDivNo": "618",
+      "nomNm": "150(1)",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "643703771",
+      "chgBfMdsCd": "643703770",
+      "gnlNmCd": "526600COS",
+      "injcPthNm": "외용",
+      "itmNm": "도르티솝에스점안액",
+      "mdsCd": "643703770",
+      "meftDivNo": "131",
+      "nomNm": "0.4",
+      "unit": "mL"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "644307891",
+      "gnlNmCd": "182537BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "나이린주10mg/mL (폴리네이트칼슘)_(0.3g/30mL)",
+      "mdsCd": "644307891",
+      "meftDivNo": "392",
+      "nomNm": "30",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "644307901",
+      "gnlNmCd": "182538BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "나이린주10mg/mL(폴리네이트칼슘)_(0.4g/40mL)",
+      "mdsCd": "644307901",
+      "meftDivNo": "392",
+      "nomNm": "40",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "644904471",
+      "chgBfMdsCd": "644904470",
+      "gnlNmCd": "349500BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "하트만덱스액",
+      "mdsCd": "644904470",
+      "meftDivNo": "331",
+      "nomNm": "1000",
+      "unit": "ml"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "649806421",
+      "gnlNmCd": "566130BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "로이코소듐주5%(폴리네이트나트륨)_(50mg/1mL)",
+      "mdsCd": "649806421",
+      "meftDivNo": "392",
+      "nomNm": "1",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "650100641",
+      "chgBfMdsCd": "650100640",
+      "gnlNmCd": "176302BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "아이오브릭스주30010밀리리터(이오헥솔)",
+      "mdsCd": "650100640",
+      "meftDivNo": "721",
+      "nomNm": "10",
+      "unit": "ml"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "320200BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "에스디주1:2500ml",
+      "mdsCd": "A02101241",
+      "meftDivNo": "331",
+      "nomNm": "500",
+      "unit": "ml"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "320300BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "에스디주1:3500ml",
+      "mdsCd": "A02101251",
+      "meftDivNo": "331",
+      "nomNm": "500",
+      "unit": "ml"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "320400BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "에스디주1:4500ml",
+      "mdsCd": "A02101261",
+      "meftDivNo": "331",
+      "nomNm": "500",
+      "unit": "ml"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "213301APD",
+      "injcPthNm": "내복",
+      "itmNm": "푸라콩산",
+      "mdsCd": "A06900101",
+      "meftDivNo": "141",
+      "nomNm": "300",
+      "unit": "mg/포"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "400600BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "씨제이5%포도당나트륨칼륨주3500ml",
+      "mdsCd": "A11640321",
+      "meftDivNo": "331",
+      "nomNm": "500",
+      "unit": "ml"
+    }
   }
 ]

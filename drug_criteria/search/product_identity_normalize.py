@@ -10,6 +10,7 @@ from drug_criteria.search.product_membership import ProductMembership, plain
 
 
 CONTRACT_PATH = Path(__file__).resolve().parents[1] / "contracts" / "product_forms.json"
+REVIEWED_PATH = CONTRACT_PATH.with_name("product_identity_reviewed.json")
 ANNOTATION = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")
 SUBSTANCE = re.compile(r"\(((?:[^()]|\([^()]*\))*)\)")
 SUFFIX = re.compile(r"_\(([^()]*)\)")
@@ -33,6 +34,9 @@ def unit_lookup(table):
 
 def _load_contract():
     table = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+    reviewed = json.loads(REVIEWED_PATH.read_text(encoding="utf-8"))
+    table["reviewed_routes"] = {entry["label"]: entry for entry in reviewed["routes"]}
+    table["reviewed_denominators"] = reviewed["denominators"]
     grammar = table["ingredient_code_grammar"]
     table["code_patterns"] = [(key, re.compile(pattern)) for key, pattern in grammar.items() if key != "fallback"]
     for rule in table["route_review_rules"]:
@@ -50,8 +54,8 @@ def _load_contract():
     table["package_volume"] = re.compile(rf"(?<![\d.,/])(?P<amount>{NUMBER})\s*(?P<unit>{volume_units})"
                                          rf"(?:\s*/\s*(?P<container>{volume_containers}))?$")
     table["spec_quantity"] = re.compile(rf"(?P<amount>{NUMBER})(?:\s*\(\s*(?P<count>[1-9][0-9]*)\s*\))?")
-    policy["reviewed_equivalents"] = {
-        code: entry for entry in policy["reviewed_equivalents"] for code in entry["codes"]
+    table["reviewed_equivalents"] = {
+        code: entry for entry in reviewed["equivalents"] for code in entry["codes"]
     }
     table["amount_lookup"], table["denominator_lookup"] = amounts, denominators
     return table
@@ -70,9 +74,12 @@ def _bare_label(name):
 def _clinical_route(label, billing, form, unit, table):
     rejected = set()
     remaining = label
-    for entry in sorted(table["route_tokens"], key=lambda entry: len(entry["token"]), reverse=True):
+    tokens = table["route_tokens"]
+    if reviewed := table["reviewed_routes"].get(label):
+        tokens = [*tokens, dict(reviewed, token=label)]
+    for entry in sorted(tokens, key=lambda entry: len(entry["token"]), reverse=True):
         token = entry["token"]
-        if token not in remaining or (entry.get("exact_label") and token != label):
+        if token not in remaining:
             continue
         if entry.get("form", form) != form or form in entry.get("exclude_forms", ()):
             continue
@@ -100,13 +107,27 @@ def _quantity(value, alias, conversions):
 
 def _matches_active_mass(amount, unit, label, name, table):
     mass_unit, mass_amount = _quantity(amount, unit, table["amount_lookup"])
-    concentration_units = table["strength_policy"]["concentration_units"]
+    policy = table["strength_policy"]
+    concentration_units = policy["concentration_units"]
+    name_prefix = LABEL_SPLIT.split(name, maxsplit=1)[0]
+    substances = {value.strip() for value in SUBSTANCE.findall(name_prefix)}
+    labelled = table["label_quantity"].search(label)
+    reconstituted = (labelled and labelled["per_unit"]
+                     and table["denominator_lookup"][labelled["per_unit"]][0] == policy["volume_unit"]
+                     and any(marker in label for marker in policy["reconstitution_markers"]))
     for value in (label, *SUFFIX.findall(name)):
-        if match := table["label_quantity"].search(value.strip()):
+        value = value.strip()
+        if match := table["label_quantity"].search(value):
             per_unit = match["per_unit"]
             if per_unit and table["denominator_lookup"][per_unit][0] in concentration_units:
                 continue
-            if _quantity(match["amount"], match["unit"], table["amount_lookup"]) == (mass_unit, mass_amount):
+            if value == label:
+                explicit_amount = substances and match["unit"] != unit
+            else:
+                substance = value[:match.start()].strip().rstrip(",").rstrip()
+                explicit_amount = substance in substances or (reconstituted and per_unit)
+            if (explicit_amount and _quantity(match["amount"], match["unit"], table["amount_lookup"])
+                    == (mass_unit, mass_amount)):
                 return True
     return False
 
@@ -121,15 +142,16 @@ def _package_size(raw, label, billing, form, table):
         table["denominator_lookup"][content][1] != 1
         or billing in mass["excluded_billings"] or form in mass["excluded_forms"]
     )
-    supported_spec = container in containers.get(unit, ()) and not billing_mass
     spec = table["spec_quantity"].fullmatch(normalized_text(raw.get("nomNm", "")))
     name = normalized_text(raw["name"])
-    if supported_spec and spec:
+    in_container = container in containers.get(unit, ()) and not billing_mass
+    if spec and (in_container or unit == volume_unit and not container):
         _, amount = _quantity(spec["amount"], content, table["denominator_lookup"])
         active_mass = unit == mass["unit"] and _matches_active_mass(amount, unit, label, name, table)
-        if amount != "0" and not active_mass:
+        if amount != "0" and (in_container or Decimal(spec["amount"].replace(",", "")) != 1) and not active_mass:
             count = spec["count"] or "1"
-            return f"{amount} {unit}/{container}" + (f" × {count}" if count != "1" else "")
+            fill = f"{amount} {unit}" + (f"/{container}" if container else "")
+            return fill + (f" × {count}" if count != "1" else "")
     label_text = LABEL_SPLIT.split(name, maxsplit=1)[0]
     for value in [*SUFFIX.findall(name), *SUBSTANCE.findall(label_text), label]:
         match = table["package_volume"].fullmatch(value.strip())
@@ -174,10 +196,16 @@ def _component_strengths(text, moieties, aliases, table):
         if match is None:
             return []
         label = component[:match.start()].strip().rstrip(",").strip()
+        explicit_substance = label.endswith("로서")
+        if explicit_substance:
+            label = re.sub(r"(?:으로서|로서)$", "", label).rstrip()
         moiety = aliases.get(plain(label), label) if label else moieties[0]
         if moiety not in moieties or moiety in strengths:
             return []
-        strength = _strength(match, moiety, policy["sources"]["suffix"], qualifiers.get(qualifier.strip(), "unknown"), table)
+        basis = qualifiers.get(qualifier.strip(), "unknown")
+        if explicit_substance and not qualifier and any(marker in label for marker in policy["salt_markers"]):
+            basis = "salt"
+        strength = _strength(match, moiety, policy["sources"]["suffix"], basis, table)
         if strength is None:
             return []
         if label:
@@ -186,8 +214,8 @@ def _component_strengths(text, moieties, aliases, table):
     return [strengths[moiety] for moiety in moieties]
 
 
-def _reviewed_equivalent(code, suffix, policy):
-    reviewed = policy["reviewed_equivalents"].get(code)
+def _reviewed_equivalent(code, suffix, table):
+    reviewed = table["reviewed_equivalents"].get(code)
     if not reviewed or suffix["amount"] != reviewed["salt_amount"]:
         return None
     if any(suffix.get(key) != reviewed[key] for key in ("moiety", "substance", "unit", "per")):
@@ -195,10 +223,6 @@ def _reviewed_equivalent(code, suffix, policy):
     return {key: reviewed[key] for key in ("moiety", "amount", "unit", "per", "source")} | {
         "basis": "base", "role": "moiety_amount", "certainty": "reviewed",
     }
-
-
-def _named_salt(substance, moiety, policy):
-    return policy["named_salts"].get(plain(substance), substance) == moiety
 
 
 def _single_strengths(code, name, label, suffix, package, table):
@@ -212,21 +236,17 @@ def _single_strengths(code, name, label, suffix, package, table):
                                                   if any(marker in value for marker in markers)), "")
     is_preparation = any(marker in substance for marker in policy["preparation_markers"])
     is_salt = suffix["basis"] == "salt" or any(marker in substance for marker in policy["salt_markers"])
-    named_salt = is_salt and not is_preparation and _named_salt(substance, suffix["moiety"], policy)
-    labelled_salt = policy["labelled_salts"].get(substance)
     suffix["role"] = "suffix_amount"
-    reviewed = _reviewed_equivalent(code, dict(suffix, substance=substance), policy)
+    reviewed = _reviewed_equivalent(code, dict(suffix, substance=substance), table)
     if reviewed:
         suffix.update(substance=substance, role="substance_amount", basis="salt")
         return [reviewed], [suffix], None
-    if named_salt and label is None and suffix["basis"] != "base":
-        suffix.update(substance=substance, role="moiety_amount", basis="salt")
-    elif is_preparation:
+    if is_preparation:
         suffix.update(substance=substance, role="substance_amount", basis="unknown")
-    elif suffix["basis"] == "salt" or labelled_salt or (label is None and is_salt and suffix["basis"] != "base"):
+    elif suffix["basis"] == "salt" or (label is None and is_salt and suffix["basis"] != "base"):
         if substance:
             suffix["substance"] = substance
-        suffix.update(role="substance_amount", basis="salt")
+        suffix["role"] = "substance_amount"
     if label is None:
         if suffix["role"] == "substance_amount":
             return "unknown", [suffix], "moiety_amount_unresolved"
@@ -244,9 +264,6 @@ def _single_strengths(code, name, label, suffix, package, table):
         return [label, suffix], [], None
 
     ratio = _amount_ratio(label, suffix, package, policy)
-    if ratio == 1 and named_salt and suffix["basis"] != "base":
-        suffix.update(substance=substance, role="moiety_amount", basis="salt")
-        return [suffix], [], None
     if ratio == 1 and not is_salt and not is_preparation:
         return [label if label.get("per") else suffix], [], None
     if ratio is not None and is_salt and not is_preparation and suffix["basis"] != "base":
@@ -254,8 +271,6 @@ def _single_strengths(code, name, label, suffix, package, table):
         if max(ratio, 1 / ratio) > limit:
             return "unknown", [label, suffix], "implausible_salt_ratio"
         if ratio >= 1:
-            if labelled_salt:
-                label.update(basis="salt", substance=labelled_salt)
             if not label.get("per") and suffix.get("per", "").startswith("1 "):
                 label["per"] = suffix["per"]
             return [label], [suffix], None
@@ -282,13 +297,13 @@ def _amount_ratio(label, suffix, package, policy):
         suffix_amount /= Fraction(suffix_per or "1")
     elif not label_per and label_amount == suffix_amount:
         if suffix_unit in policy["concentration_units"] and package:
-            package_amount, _, package_unit = package.partition(" ")
+            package_amount, _, package_unit = package.split(" × ", 1)[0].partition(" ")
             if suffix_unit != package_unit.partition("/")[0] or Fraction(suffix_per) != Fraction(package_amount):
                 return None
     elif not label_per and suffix_unit not in policy["concentration_units"] and suffix_per == "1":
         pass
     elif label_unit == policy["volume_unit"] and not suffix_per and package:
-        volume, _, package_unit = package.partition(" ")
+        volume, _, package_unit = package.split(" × ", 1)[0].partition(" ")
         if package_unit.partition("/")[0] != label_unit:
             return None
         label_amount *= Fraction(volume) / Fraction(label_per)
@@ -319,8 +334,8 @@ def _product_strengths(raw, code, label, form, clinical, moieties, aliases, pack
     if match and (suffix or form in table["label_strength_forms"]):
         labelled = _strength(match, moieties[0], policy["sources"]["label"], "unknown", table)
         if labelled:
-            reviewed = policy["reviewed_label_denominators"].get(label)
-            if reviewed and "per" not in labelled and all(
+            reviewed = table["reviewed_denominators"].get(code)
+            if reviewed and label == reviewed["label"] and "per" not in labelled and all(
                 labelled[key] == reviewed[key] for key in ("moiety", "amount", "unit")
             ):
                 labelled.update(per=reviewed["per"], source=reviewed["source"], certainty="reviewed")

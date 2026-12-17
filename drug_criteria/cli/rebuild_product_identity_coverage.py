@@ -2,7 +2,8 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
-from subprocess import run
+from subprocess import PIPE, Popen, run
+import tarfile
 
 from drug_criteria.infra.common import atomic_json
 from drug_criteria.search.product_identity_normalize import (
@@ -16,16 +17,31 @@ PERMIT_PATH = Path("mfds/items")
 PLAN_ROW_COUNT = 94_437
 
 
-def permit_evidence(data):
+def _permit_documents(data, revision):
+    if revision:
+        command = ["git", "-C", str(data), "archive", "--format=tar", revision, "--", str(PERMIT_PATH)]
+        with Popen(command, stdout=PIPE) as archive_process:
+            with tarfile.open(fileobj=archive_process.stdout, mode="r|") as archive:
+                for entry in archive:
+                    path = Path(entry.name)
+                    if entry.isfile() and path.parent == PERMIT_PATH and path.suffix == ".json":
+                        yield json.load(archive.extractfile(entry))
+            if archive_process.wait():
+                raise ValueError(f"Could not read MFDS permit records from {revision}")
+        return
     tracked = run(
         ["git", "-C", str(data), "ls-files", "--cached", "-z", "--", f":(glob){PERMIT_PATH}/*.json"],
         capture_output=True, check=True,
     )
     paths = sorted(Path(path.decode("utf-8")) for path in set(tracked.stdout.split(b"\0")) if path)
+    for path in paths:
+        yield json.loads((data / path).read_bytes())
+
+
+def permit_evidence(data, *, revision=None):
     permits = []
     digest = sha256()
-    for path in paths:
-        document = json.loads((data / path).read_bytes())
+    for document in _permit_documents(data, revision):
         fields = {field: document.get(field, "") for field in PERMIT_FIELDS}
         digest.update(json.dumps(fields, sort_keys=True, ensure_ascii=False).encode("utf-8"))
         permits.append(fields)
@@ -34,21 +50,13 @@ def permit_evidence(data):
     return permits, digest.hexdigest()
 
 
-def main():
-    parser = argparse.ArgumentParser(prog="python -m drug_criteria.cli.rebuild_product_identity_coverage")
-    parser.add_argument("--data", type=Path, default=Path("data"))
-    parser.add_argument("--output", type=Path, default=Path("eval/product_identity_coverage.json"))
-    args = parser.parse_args()
-
-    manifest = json.loads((args.data / "hira_products.manifest.json").read_bytes())
-    products = read_products(args.data, required=True)
-    permits, permit_digest = permit_evidence(args.data)
+def coverage_receipt(data, manifest, products, permits, permit_digest):
     moieties, aliases = catalogue_moiety_evidence(products, permits)
     counts = product_identity_coverage([row["source_fields"] for row in products], moieties, moiety_aliases=aliases)
-    atomic_json(args.output, {
+    return {
         "version": 2,
         "form_table_version": PRODUCT_FORMS["version"],
-        "catalogue_file": (Path("data") / product_snapshot_path(args.data, manifest).relative_to(args.data)).as_posix(),
+        "catalogue_file": (Path("data") / product_snapshot_path(data, manifest).relative_to(data)).as_posix(),
         "catalogue_sha256": manifest["sha256"],
         "catalogue_row_count": len(products),
         "catalogue_fetched_on": manifest["fetched_on"],
@@ -61,7 +69,18 @@ def main():
             "permit_fields_sha256": permit_digest,
         },
         "counts_by_payTpNm": counts,
-    })
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="python -m drug_criteria.cli.rebuild_product_identity_coverage")
+    parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--output", type=Path, default=Path("eval/product_identity_coverage.json"))
+    args = parser.parse_args()
+
+    manifest = json.loads((args.data / "hira_products.manifest.json").read_bytes())
+    products = read_products(args.data, required=True)
+    atomic_json(args.output, coverage_receipt(args.data, manifest, products, *permit_evidence(args.data)))
 
 
 if __name__ == "__main__":

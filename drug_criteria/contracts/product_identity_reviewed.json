@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "route": "irrigation",
+      "billing_route": "외용",
+      "form": "IS",
+      "source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900313",
+      "evidence_field": "usage_revisions/198900313-b2511605/text",
+      "label": "벨론에이액"
+    },
+    {
+      "route": "hemodialysis",
+      "billing_route": "주사",
+      "form": "IS",
+      "source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200804113",
+      "evidence_field": "usage_revisions/200804113-4e572bae/text",
+      "label": "바이오캅지"
+    },
+    {
+      "route": "peritoneal_dialysis",
+      "billing_route": "주사",
+      "form": "IS",
+      "source": "https://assets.hpra.ie/products/Human/23276/LicenseSPC_PA0785-002-001_25072011130040.pdf",
+      "evidence_field": "3 PHARMACEUTICAL FORM",
+      "label": "겜브로솔트리오주10"
+    }
+  ],
+  "equivalents": [
+    {
+      "codes": [
+        "664600111"
+      ],
+      "moiety": "norepinephrine",
+      "substance": "노르에피네프린타르타르산염수화물",
+      "salt_amount": "8",
+      "amount": "4",
+      "unit": "mg",
+      "per": "4 mL",
+      "source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101307",
+      "evidence_field": "usage_revisions/200101307-d2679f9b/text (dose expressed as norepinephrine base and corresponding product volume)"
+    },
+    {
+      "codes": [
+        "653500530"
+      ],
+      "moiety": "tiotropium",
+      "substance": "티오트로퓸브롬화물수화물",
+      "salt_amount": "0.0225",
+      "amount": "0.018",
+      "unit": "mg",
+      "per": "1 캡슐",
+      "source": "https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/SPIRIVAKB_24_03_2025.pdf#page=1",
+      "evidence_field": "2 QUALITATIVE AND QUANTITATIVE COMPOSITION (matching MFDS permit 200209849)"
+    },
+    {
+      "codes": [
+        "075000050",
+        "079300010"
+      ],
+      "moiety": "zinc",
+      "substance": "아세트산아연이수화물",
+      "salt_amount": "84",
+      "amount": "25",
+      "unit": "mg",
+      "per": "1 캡슐",
+      "source": "https://www.ema.europa.eu/en/documents/product-information/wilzin-epar-product-information_en.pdf#page=2",
+      "evidence_field": "Section 2 lists 25 mg zinc equivalent to 83.92 mg zinc acetate dihydrate, recorded as 84 mg in HIRA.",
+      "permit_source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201001727"
+    }
+  ],
+  "denominators": {
+    "670800431": {
+      "moiety": "human insulin",
+      "amount": "100",
+      "unit": "IU",
+      "per": "1 mL",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f",
+      "evidence_field": "Section 3, 100 units/mL in a 10 mL vial",
+      "label": "휴물린알주100단위",
+      "permit_source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200409971"
+    },
+    "670800441": {
+      "moiety": "human insulin",
+      "amount": "100",
+      "unit": "IU",
+      "per": "1 mL",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921",
+      "evidence_field": "Section 3, 100 units/mL in a 10 mL vial",
+      "label": "휴물린엔주100단위",
+      "permit_source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200409972"
+    }
+  }
+}
