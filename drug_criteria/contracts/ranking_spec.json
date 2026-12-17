@@ -18,7 +18,14 @@
       "‑",
       "−"
     ],
+    "code_procedure_range": "-(?={prefix}-?[0-9])",
+    "code_token_end": "(?:(?![^\\W_]|-[^\\W_])|(?={range}))",
+    "code_procedure_note": "주",
+    "code_procedure_hyphen_letter": "-{letter}(?={subitem}|{note}[0-9]|(?:{particles})?{end})",
+    "code_procedure_compare_hyphen": "^({prefix}-?[0-9]+(?:-[0-9]+)*)-({letter})",
+    "code_procedure_compare_replacement": "\\1\\2",
     "code_particles": [
+      "에도",
       "의",
       "에",
       "에서",
@@ -199,10 +206,16 @@
     "other_editions": "context_editions"
   },
   "filters": {
+    "criterion_feeds": ["mohw_drug", "mohw_benefit", "hira_drug", "hira_onc", "hira_guideline"],
+    "facets": ["area", "type", "cancer", "line"],
     "apply_before_ranking": [
       "series",
       "state",
-      "kinds"
+      "kinds",
+      "area",
+      "type",
+      "cancer",
+      "line"
     ]
   },
   "request_identity": {
@@ -525,6 +538,8 @@
       ]
     ],
     "code_formats": [
+      ["billing_bt", "BT[0-9]{3}"],
+      ["billing_o", "O[0-9]{4}"],
       [
         "standard9",
         "[0-9]{4}[0-9A-Z]{2}[A-D][0-9A-Z]{2}"

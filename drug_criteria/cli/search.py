@@ -210,17 +210,18 @@ def result_layout(stage_sections, groups, price_lead, price_other, price_archive
 
 
 def render_response_details(response, trusted, permits=()):
-    from drug_criteria.contracts.ontology_checks import _SPEC
+    from drug_criteria.contracts.ontology_checks import ranking_spec
 
+    spec = ranking_spec()
     editions = {(row["series"], row["item_id"], row["revision_id"]): row for row in trusted["inventory"]}
-    lines = [_SPEC["labels"]["states"][response["state"]]]
+    lines = [spec["labels"]["states"][response["state"]]]
     for answer in response["answers"]:
         criterion = answer["criterion"]
         row = editions[(criterion["series"], criterion["item_id"], answer["revision_id"])]
         ledger = row["ledger"]
         code = answer["proof"]["matched_on"].get("code")
         title = " ".join(row.get("title", criterion["item_id"]).split())
-        label = next(tier["label"] for tier in _SPEC["tiers"] if tier["id"] == answer["tier"])
+        label = next(tier["label"] for tier in spec["tiers"] if tier["id"] == answer["tier"])
         lines.append(" · ".join(filter(None, (code, title, label, answer["label"]))))
         if ledger.get("valid_from"):
             marker = "종료일" if ledger.get("status") == "deleted" else "시행일"
@@ -237,7 +238,7 @@ def render_response_details(response, trusted, permits=()):
     if permits:
         lines.append("식약처 허가사항")
         for item, observed, url in permits:
-            observation = f" · 확인일 {date_label(observed)}" if observed else ""
+            observation = f" · 확인일 {date_label(observed)}" if observed else " · 확인일 알 수 없음"
             lines.append(f"  {item}{observation} · {url}")
     return "\n".join(lines)
 
@@ -270,21 +271,54 @@ def response_relations(data, rows):
 
     folder = data / "relations"
     if not (folder / MANIFEST).is_file():
-        return {}, set()
-    claims = json.loads((DATA / "coverage" / "ledger_successions.json").read_bytes())
+        return {}, set(), rows
+    claims = json.loads((data / "coverage" / "ledger_successions.json").read_bytes())
+    policy = data / "coverage" / "relation_failures.json"
     drug = publication_drug_rows(data, claims)
     manifest = json.loads((folder / MANIFEST).read_bytes())
     try:
-        released, _ = load_publication(folder, input_digests(data, drug), pinned_failures())
+        released, _ = load_publication(folder, input_digests(data, drug, policy), pinned_failures(policy))
     except RelationPublicationError as error:
         print(f"경고: {error}", file=sys.stderr)
-        return {}, set()
+        return {}, set(), rows
     verified = {row["id"] for row in released if row["status"] == "confirmed"}
     raw = read_jsonl(folder / "relations.jsonl")
     if canonical_digest(raw) != manifest["relations_sha256"]:
         raise ValueError("관계 계층 파일이 매니페스트와 다릅니다.")
-    rows[:] = [row for row in rows if row["series"] != "mohw_drug"] + drug
-    return {row["id"]: row for row in raw if row["id"] in verified}, verified
+    ledger = [row for row in rows if row["series"] != "mohw_drug"] + drug
+    return {row["id"]: row for row in raw if row["id"] in verified}, verified, ledger
+
+
+def read_reviewed_hira(data):
+    from drug_criteria.storage.hira_snapshot import digest, read_snapshot
+    from drug_criteria.verify.hira_snapshot import validate_reviewed_membership
+
+    try:
+        records = read_snapshot(data)
+    except FileNotFoundError:
+        return None
+    if records is None:
+        return None
+    rows, manifest = records
+    ids = sorted(row["popup_id"] for row in rows)
+    if (not rows or manifest["schema_version"] != 2 or manifest["record_count"] != len(rows)
+            or len(set(ids)) != len(rows) or ids != manifest["included_ids"]
+            or manifest["records_sha256"] != digest(rows)):
+        raise ValueError("검토된 HIRA 스냅샷의 목록이나 원문이 매니페스트와 다릅니다.")
+    validate_reviewed_membership(rows, manifest)
+    return rows, manifest
+
+
+def response_facets(row):
+    from drug_criteria.contracts.coverage_display import benefit_path
+
+    series, path = row["series"], row.get("path", ())
+    return criterion_facets({
+        "series": series, "class_header": " › ".join(path),
+        "hira_url": row["source"].get("url") if series == "hira_drug" else None,
+        "series_label": "보험급여" if series == "mohw_benefit" else None,
+        "coverageMember": {"domain": benefit_path(series, path)[0]} if series == "mohw_benefit" else {},
+    })
 
 
 def run_dated_response(args, phrase):
@@ -299,19 +333,27 @@ def run_dated_response(args, phrase):
     coverage, _ = search_records.read_published_coverage(site)
     parsed = parse_query(phrase, args.date or "")
     day = parsed["day"] or coverage.get("as_of") or today_kst()
-    rows, feeds = search_records.read_response_inputs(data, coverage)
-    relations, verified = response_relations(data, rows)
+    try:
+        reviewed = read_reviewed_hira(data)
+    except (KeyError, TypeError, ValueError) as error:
+        print(f"경고: 검토된 HIRA 스냅샷을 확인할 수 없습니다. {error}", file=sys.stderr)
+        reviewed = None
+    rows, feeds = search_records.read_response_inputs(data, coverage, reviewed_hira=reviewed)
+    relations, verified, rows = response_relations(data, rows)
     published = search_records.read_published_indexes(site)
     lookup = published_lookup(site, published[1]) if published else None
     candidates = lookup_candidates(lookup, parsed["literal"])
     series = tuple(dict.fromkeys(args.response_series or search_records.RESPONSE_CRITERION_FEEDS))
     query = parsed["literal"] if parsed["inline"] or parsed["filters"] else phrase
+    facets = {**{key: getattr(args, key) for key in ("area", "type", "cancer", "line") if getattr(args, key)},
+              **parsed["filters"]}
     request = {"query": query, "date": day,
-               "filters": {"series": list(series), "state": ["시행 중"] if args.in_force else []},
+               "filters": {"series": list(series), "state": ["시행 중"] if args.in_force else [], **facets},
                "mode": "lexical_only", "build": coverage.get("build_id") or content_hash(feeds),
                "session": "cli", "generation": 1}
     trusted = criterion_evidence(request, rows, feeds, relations=relations, verified=verified,
-                                 lexical_rank=candidates.semantic)
+                                 lexical_rank=candidates.semantic,
+                                 facets={row["revision_id"]: response_facets(row) for row in rows} if facets else {})
     response = assemble_response(request, trusted, relations=relations, verified=verified)
     print(json.dumps(response, ensure_ascii=False))
     if args.response_details:
@@ -320,6 +362,8 @@ def run_dated_response(args, phrase):
             products, evidence, observations, rules = read_permit_link_inputs(data)
             crosswalk = ProductCrosswalk(products, evidence, observations, rules)
             permits = response_permits(parsed["query"], permits, products, crosswalk)
+            if "mfds" not in feeds or feeds["mfds"].get("ledger_missing"):
+                permits = [(item, None, url) for item, _, url in permits]
         else:
             permits = [(item, None, url) for item, _, url in permits]
         print(render_response_details(response, trusted, permits), file=sys.stderr)
@@ -371,6 +415,10 @@ def main() -> None:
     if args.response:
         try:
             run_dated_response(args, terms[0])
+        except ModuleNotFoundError as error:
+            if error.name != "jsonschema":
+                raise
+            parser.exit(2, "오류: 진료일 응답에 필요한 jsonschema 패키지가 설치되어 있지 않습니다.\n")
         except (OSError, ValueError) as error:
             parser.exit(2, f"오류: {error}\n")
         return

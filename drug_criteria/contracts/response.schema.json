@@ -238,6 +238,10 @@
           "additionalProperties": false,
           "required": [],
           "properties": {
+            "area": {"type": "string", "minLength": 1},
+            "type": {"type": "string", "minLength": 1},
+            "cancer": {"type": "string", "minLength": 1},
+            "line": {"type": "string", "minLength": 1},
             "series": {
               "type": "array",
               "items": {

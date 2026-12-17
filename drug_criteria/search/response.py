@@ -5,11 +5,14 @@ from drug_criteria.contracts.code_tokens import code_tokens, query_has_code
 from drug_criteria.contracts.coverage_dates import member_state, parse_date, state_label
 from drug_criteria.contracts.lookup_text import lookup_words
 from drug_criteria.contracts.ontology_checks import (
-    Context, Fail, RESPONSE_SCHEMA, SERIES_ORDER, STATE_RANK, TIER_RANK, _SPEC,
+    Context, Fail, RESPONSE_SCHEMA, SERIES_ORDER, STATE_RANK, TIER_RANK,
     assignment_for, check_response_contract, feed_availability, known_future, match_is_eligible,
-    match_order, match_proof, norm, rendition_locator, sha, supported, title_core, witness_rank,
+    match_order, match_proof, norm, ranking_spec, relation_source, rendition_locator, sha, supported, title_core, witness_rank,
 )
 from drug_criteria.contracts.source_authorization import content_hash, require_source_role
+
+
+_SPEC = ranking_spec()
 
 
 def _identity(match):
@@ -306,7 +309,11 @@ def _add_relation_evidence(trusted, request, by_revision, by_work, relations, ve
         title_span = _relation_span(row, rendition, "title", fields["title"], fields["title"])
         if title_span is None:
             continue
-        edge_source = "mohw_relation" if relation["evidence"][0]["publisher"] == "보건복지부" else "hira_relation"
+        try:
+            edge_source = relation_source(relation["evidence"][0].get("publisher"))
+            require_source_role(edge_source, "locator", "relation")
+        except (Fail, ValueError):
+            continue
         trusted["grants"].append({"source": edge_source, "edition": rid, "artifact_sha256": content_hash(relation),
                                   "locator": {"relation": rid}, "field": "relation", "role": "locator", "use": "relation",
                                   "destination": "result_row", "transform": "label"})
@@ -337,7 +344,7 @@ def _inventory_row(row):
     return {**_identity(row), "ledger": ledger, "title": row["title"], "role": role}
 
 
-def criterion_evidence(request, rows, feeds, *, requested_feeds=(), relations=None, verified=(), lexical_rank=()):
+def criterion_evidence(request, rows, feeds, *, requested_feeds=(), relations=None, verified=(), lexical_rank=(), facets=None):
     trusted = {"feeds": feeds, "requested_feeds": tuple(requested_feeds), "inventory": [], "matches": [],
                "grants": [], "renditions": {}, "assignments": [], "lexical_rank": tuple(lexical_rank)}
     selected_series = request["filters"].get("series") or SERIES_ORDER
@@ -354,5 +361,6 @@ def criterion_evidence(request, rows, feeds, *, requested_feeds=(), relations=No
     ranking = {item_id: rank for rank, item_id in enumerate(lexical_rank)}
     trusted["matches"].sort(key=lambda match: ranking.get(match["item_id"], len(ranking)))
     trusted["renditions"] = list(trusted["renditions"].values())
-    trusted["inventory"] = [_inventory_row(row) for row in rows if (row["series"], row["item_id"]) in works]
+    trusted["inventory"] = [{**_inventory_row(row), "facets": (facets or {}).get(row["revision_id"], {})}
+                            for row in rows if (row["series"], row["item_id"]) in works]
     return trusted

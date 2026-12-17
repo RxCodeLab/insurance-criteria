@@ -16,7 +16,8 @@ from .relations import relation_id, validate as validate_relation
 from .source_authorization import SOURCE_POLICY, FieldGrant, compile_field, content_hash, require_source_role
 
 
-_SPEC = json.loads(Path(__file__).with_name("ranking_spec.json").read_text())
+RANKING_SPEC_PATH = Path(__file__).with_name("ranking_spec.json")
+_SPEC = json.loads(RANKING_SPEC_PATH.read_text(encoding="utf-8"))
 _SORT_ORDER = {entry["key"]: entry["order"] for entry in _SPEC["within_tier"]}
 SERIES_SOURCE = _SPEC["checker_tables"]["series_source"]
 SERIES_ORDER = _SORT_ORDER["series"]
@@ -35,6 +36,17 @@ CODE_FORMATS = _SPEC["checker_tables"]["code_formats"]
 CHECK_FIELDS = _SPEC["checker_tables"]["check_fields"]
 RESPONSE_SCHEMA_PATH = Path(__file__).with_name("response.schema.json")
 RESPONSE_SCHEMA = json.loads(RESPONSE_SCHEMA_PATH.read_text(encoding="utf-8"))
+
+
+def ranking_spec():
+    return copy.deepcopy(_SPEC)
+
+
+def relation_source(publisher):
+    sources = {"보건복지부": "mohw_relation", "건강보험심사평가원": "hira_relation"}
+    source = sources.get(publisher)
+    need(source is not None, "relation_publication")
+    return source
 
 
 class Fail(Exception):
@@ -241,7 +253,8 @@ class Context:
             changed["attributes"].update(patch.get("attributes", {}))
             self.corpus = {**self.corpus, rid: changed}
         self.verified = verified
-        self.feeds = {name: feed for name, feed in raw.get("feeds", {}).items() if feed is not None}
+        self.feeds = {name: feed for name, feed in raw.get("feeds", {}).items()
+                      if feed is not None and not feed.get("ledger_missing")}
         self.rows = raw.get("inventory", [])
         self.inventory = {(row["series"], row["item_id"], row["revision_id"]): row for row in self.rows}
         self.renditions = {}
@@ -694,7 +707,7 @@ def winner(ctx, request, key):
 
 def relation_parts(ctx, relation, matched, evidence_series, evidence_revision, reached_series, reached_revision):
     publisher = relation["evidence"][0].get("publisher")
-    edge_source = "mohw_relation" if publisher == "보건복지부" else "hira_relation"
+    edge_source = relation_source(publisher)
     evidence = matched["evidence_span"]
     use, destination = FIELD_USE[field_family(evidence["field"])]
     label = matched["label_span"]
@@ -923,6 +936,10 @@ def row_filters(ctx, request, key, row, state):
         need(row.get("work_kind") in filters["kinds"], "filter_kind")
     if filters.get("state") and state is not None:
         need(state in filters["state"], "filter_state")
+    facets = row.get("facets", {})
+    for key in _SPEC["filters"]["facets"]:
+        if key in filters and (key, filters[key]) != ("type", "급여기준 (전체)"):
+            need(facets.get(key) == filters[key], "filter_facet")
 
 
 def check_ledger_qualifier(ctx, row, day):
@@ -955,14 +972,12 @@ def feed_availability(ctx, request):
     explicit_series = request["filters"].get("series")
     mapped_feeds = ctx.raw.get("series_feeds", {})
     requested = set(ctx.raw.get("requested_feeds", ()))
-    for name in explicit_series or SERIES_SOURCE:
+    for name in explicit_series or _SPEC["filters"]["criterion_feeds"]:
         contributors = {feed for row in ctx.rows if row["series"] == name for feed in ctx.feed_names(row)}
         contributors.update(mapped_feeds.get(name, ()))
-        if not contributors and (explicit_series or name in ctx.feeds):
+        if not contributors:
             contributors.add(name)
         requested.update(contributors)
-    if not requested:
-        requested.update(name for name, source in SERIES_SOURCE.items() if source)
     missing = sorted(requested - ctx.feeds.keys())
     outside = sorted(name for name in requested & ctx.feeds.keys()
                      if not covers(ctx.feeds[name], request["date"]))
@@ -1272,7 +1287,8 @@ def check_alias(ctx, record):
 
 
 def code_format(code):
-    return next((name for name, pattern in CODE_FORMATS if re.fullmatch(pattern, code)), "other")
+    return next((name for name, pattern in CODE_FORMATS
+                 if name in {"standard9", "legacy8"} and re.fullmatch(pattern, code)), "other")
 
 
 def expected_route(raw):

@@ -79,9 +79,14 @@ PURE_MODULES = {
     "search.product_membership", "contracts.moiety_synonyms",
     "contracts.product_names", "contracts.public_paths", "search.names", "contracts.relations",
     "verify.site_links",
+    "search.response", "contracts.code_tokens", "contracts.ontology_checks",
+    "contracts.quantity_terms", "contracts.source_authorization",
 }
 PURE_STDLIB = {"decimal", "fractions", "itertools", "json", "operator", "__future__", "bisect", "collections", "collections.abc", "copy", "dataclasses", "hashlib", "re", "typing", "unicodedata", "xml.etree.ElementTree", "html", "html.parser", "datetime", "urllib.parse", "functools"}
 PURE_CONTRACT_READERS = {
+    "contracts.code_tokens": {"RANKING_SPEC_PATH"},
+    "contracts.ontology_checks": {"RANKING_SPEC_PATH", "RESPONSE_SCHEMA_PATH"},
+    "contracts.quantity_terms": {"RANKING_SPEC_PATH", "TERMS_PATH"},
     "contracts.moiety_synonyms": {"SYNONYM_PATH", "CLASS_PATH", "CORRECTION_PATH"},
     "search.product_identity_normalize": {"CONTRACT_PATH", "REVIEWED_PATH"},
 }
@@ -297,6 +302,7 @@ ALLOWED_IMPORTS = {
         "search.drug_targets", "search.mfds_indexes", "search.products", "search.query_shape",
         "site.presentation.search_report",
         "storage.search_records", "verify.relation_publication", "l1.drug_evidence",
+        "contracts.coverage_display", "storage.hira_snapshot", "verify.hira_snapshot",
     },
     "cli.shadow_benefit": {
         "infra.checked_files", "infra.common", "l1.benefit_inputs", "l1.benefit_records",
@@ -562,6 +568,7 @@ ALLOWED_IMPORTS = {
     "storage.hira_products": {"contracts.hira_products", "infra.checked_files", "infra.common"},
     "storage.search_records": {
         "contracts.stage4b",
+        "contracts.coverage_dates", "storage.hira_snapshot",
         "contracts.coverage_display", "contracts.criteria_constants", "contracts.hira_products", "contracts.paths", "storage.fingerprints",
     },
     "storage.shared_qa": {"infra.common"},
@@ -775,6 +782,8 @@ def test_pure_modules_have_no_io(modules):
         permitted_stdlib = PURE_STDLIB | ({"pathlib"} if contract_paths else set())
         if name == "search.product_membership":
             permitted_stdlib |= {"difflib"}
+        if name == "contracts.ontology_checks":
+            permitted_stdlib |= {"jsonschema"}
         assert standard <= permitted_stdlib, (module, standard - permitted_stdlib)
         project = set(project_imports(imports)) & modules.keys()
         resources = f"{PACKAGE}.storage.rule_defaults"

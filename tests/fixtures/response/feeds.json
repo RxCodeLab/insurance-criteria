@@ -44,9 +44,7 @@
             }
           }
         },
-        "observations": {
-          "mohw_drug": []
-        }
+        "observations": {}
       },
       {
         "collection": {},
@@ -150,9 +148,7 @@
             }
           }
         },
-        "observations": {
-          "mohw_benefit": []
-        }
+        "observations": {}
       },
       {
         "collection": {},
@@ -256,9 +252,7 @@
             }
           }
         },
-        "observations": {
-          "hira_onc": []
-        }
+        "observations": {}
       },
       {
         "collection": {},
@@ -362,9 +356,7 @@
             }
           }
         },
-        "observations": {
-          "mfds": []
-        }
+        "observations": {}
       },
       {
         "collection": {},

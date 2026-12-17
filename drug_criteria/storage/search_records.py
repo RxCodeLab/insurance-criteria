@@ -7,12 +7,14 @@ from enum import Enum
 from html.parser import HTMLParser
 from pathlib import Path
 
+from drug_criteria.contracts.coverage_dates import parse_date
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES
 from drug_criteria.contracts.stage4b import MANIFEST_VERSION
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS, ROLE_ORDER
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, product_route, product_shard_path
 from drug_criteria.contracts.paths import BASE, DB_PATH
 from drug_criteria.storage.fingerprints import file_sha256, matches_ingest_run
+from drug_criteria.storage.hira_snapshot import digest
 
 
 PUBLIC = BASE / "public"
@@ -23,26 +25,39 @@ _LOOKUP_PATH = "search-lookup.json"
 RESPONSE_CRITERION_FEEDS = ("mohw_drug", "mohw_benefit", "hira_drug", "hira_onc", "hira_guideline")
 
 
+def _valid_window(entry):
+    try:
+        first, checked = parse_date(entry["first_covered"]), parse_date(entry["verified_through"])
+        return (first <= checked and entry["historical"] in {"verified", "unknown"}
+                and all(first <= parse_date(hole["from"]) <= parse_date(hole["until"]) <= checked
+                        for hole in entry["holes"])
+                and all(first <= parse_date(day) <= checked for day in entry.get("observed_days", ())))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def response_feed_coverage(coverage, collection, observations):
     explicit = collection.get("feeds", {})
     feeds = {}
-    for feed, dates in observations.items():
-        entry = explicit.get(feed)
-        if entry is not None:
-            first, checked = entry.get("first_covered"), entry.get("verified_through")
-            if first and checked and first <= checked:
-                feeds[feed] = {**entry, "observed_days": entry.get("observed_days", dates)}
-                continue
-        dates = sorted(set(dates))
+    for feed in sorted(explicit.keys() | observations.keys()):
+        dates = sorted(set(observations.get(feed, ())))
+        if feed in explicit:
+            entry = explicit[feed]
+            if _valid_window(entry):
+                feeds[feed] = {**entry, "observed_days": entry.get("observed_days", [
+                    day for day in dates if entry["first_covered"] <= day <= entry["verified_through"]])}
+            continue
+        if feed == "mohw_drug" and (collected := collection.get("last_success_date")):
+            if collected <= (coverage.get("as_of") or collected):
+                try:
+                    parse_date(collected)
+                except ValueError:
+                    pass
+                else:
+                    dates = sorted(set(dates) | {collected})
         if dates:
             feeds[feed] = {"feed": feed, "scope": feed, "first_covered": dates[0], "verified_through": dates[-1],
                            "holes": [], "historical": "unknown", "observed_days": dates, "last_success": dates[-1]}
-    if "mohw_drug" in feeds and (collected := collection.get("last_success_date")):
-        record = feeds["mohw_drug"]
-        if record["historical"] == "unknown" and collected <= (coverage.get("as_of") or collected):
-            observed = sorted(set(record["observed_days"]) | {collected})
-            feeds["mohw_drug"] = {**record, "first_covered": observed[0], "verified_through": observed[-1],
-                                 "observed_days": observed, "last_success": observed[-1]}
     return feeds
 
 
@@ -52,28 +67,46 @@ def _collection_record(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def read_response_inputs(data, coverage):
+def _reviewed_hira_rows(snapshot):
+    if snapshot is None:
+        return []
+    rows, manifest = snapshot
+    return [{
+        "series": "hira_drug", "item_id": row["item_id"], "revision_id": digest(row)[:16],
+        "title": row["title"], "text": row["text"], "valid_from": row["effective"], "valid_to": row["valid_to"],
+        "status": "in_force", "path": [], "source": {
+            "attachment_sha256": row["popup_sha256"], "locator": {"popup_id": row["popup_id"]},
+            "url": row["popup_url"], "observed_on": manifest["as_of"], "snapshot": row["valid_to"] is None,
+        },
+    } for row in rows]
+
+
+def read_response_inputs(data, coverage, *, reviewed_hira=None):
     collection = _collection_record(data / "collection.json")
     observations = {}
     rows = []
     for feed in RESPONSE_CRITERION_FEEDS:
         path = data / "items" / (feed + ".jsonl")
-        if not path.is_file():
+        group = (_reviewed_hira_rows(reviewed_hira) if feed == "hira_drug" else
+                 [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+                 if path.is_file() else [])
+        if not group:
             continue
-        group = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         rows.extend(group)
-        if feed == "mohw_drug" and collection.get("last_success_date"):
-            observations[feed] = [collection["last_success_date"]]
-        elif feed == "mohw_benefit":
-            observations[feed] = [proof["checked_through"] for row in coverage.get("benefit_members", ())
-                                  for proof in row["proof"]]
-        else:
-            observations[feed] = [row["source"]["baseline_as_of"] for row in group
-                                  if row["source"].get("baseline_as_of")]
+        observations[feed] = [reviewed_hira[1]["as_of"]] if feed == "hira_drug" else []
     sync = _collection_record(data / "mfds" / "sync.json")
     if (full := sync.get("last_full_run")) and len(full) >= 10:
-        observations["mfds"] = [full[:10].replace("-", "")]
-    return rows, response_feed_coverage(coverage, collection, observations)
+        observed = full[:10].replace("-", "")
+        try:
+            parse_date(observed)
+        except ValueError:
+            pass
+        else:
+            observations["mfds"] = [observed]
+    feeds = response_feed_coverage(coverage, collection, observations)
+    for feed in feeds.keys() - observations.keys():
+        feeds[feed]["ledger_missing"] = True
+    return rows, feeds
 
 
 class SearchFallback(Enum):
