@@ -440,7 +440,7 @@ def test_implausible_salt_ratio_checks_both_directions():
 
 @pytest.mark.parametrize(("code", "route"), [
     ("645101492", "irrigation"), ("640001711", "irrigation"), ("691700010", "hemodialysis"),
-    ("691700011", "hemodialysis"), ("691700021", "hemodialysis"), ("666800560", "peritoneal_dialysis"),
+    ("691700011", "hemodialysis"), ("691700021", "hemodialysis"), ("666800560", "unknown"),
     ("E00310221", "unknown"), ("W01120031", "unknown"), ("W01120032", "unknown"),
     ("A05001411", "unknown"),
 ])

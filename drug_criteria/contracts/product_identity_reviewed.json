@@ -16,14 +16,6 @@
       "source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200804113",
       "evidence_field": "usage_revisions/200804113-4e572bae/text",
       "label": "바이오캅지"
-    },
-    {
-      "route": "peritoneal_dialysis",
-      "billing_route": "주사",
-      "form": "IS",
-      "source": "https://assets.hpra.ie/products/Human/23276/LicenseSPC_PA0785-002-001_25072011130040.pdf",
-      "evidence_field": "3 PHARMACEUTICAL FORM",
-      "label": "겜브로솔트리오주10"
     }
   ],
   "equivalents": [

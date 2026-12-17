@@ -82,9 +82,9 @@
   "삭제": {
    "rows": 65248,
    "unknown_moieties": 11150,
-   "unknown_route": 7201,
-   "known_route": 58047,
-   "review_route": 7201,
+   "unknown_route": 7209,
+   "known_route": 58039,
+   "review_route": 7209,
    "unknown_form": 3249,
    "known_form": 61999,
    "review_form": 340,
