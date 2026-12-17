@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "source": {
     "notice": "보건복지부 고시 제2010-52호 별표 2",
     "verification": "provisional_pending_official_historical_copy",
@@ -95,7 +95,10 @@
     {
       "token": "관류",
       "route": "irrigation",
-      "billing_route": "외용"
+      "billing_route": "외용",
+      "exclude_forms": [
+        "IS"
+      ]
     },
     {
       "token": "점안",
@@ -169,15 +172,6 @@
     },
     {
       "token": "헤모트레이트",
-      "route": "hemodialysis",
-      "billing_routes": [
-        "주사",
-        "외용"
-      ],
-      "form": "IS"
-    },
-    {
-      "token": "크린카트",
       "route": "hemodialysis",
       "billing_routes": [
         "주사",
@@ -619,6 +613,42 @@
       "route": "injection",
       "billing_route": "주사",
       "form": "IS"
+    },
+    {
+      "token": "벨론에이액",
+      "exact_label": true,
+      "route": "irrigation",
+      "billing_route": "외용",
+      "form": "IS",
+      "source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900313",
+      "evidence_field": "usage_revisions/198900313-b2511605/text"
+    },
+    {
+      "token": "바이오캅지",
+      "exact_label": true,
+      "route": "hemodialysis",
+      "billing_route": "주사",
+      "form": "IS",
+      "source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200804113",
+      "evidence_field": "usage_revisions/200804113-4e572bae/text"
+    },
+    {
+      "token": "겜브로솔트리오주10",
+      "exact_label": true,
+      "route": "peritoneal_dialysis",
+      "billing_route": "주사",
+      "form": "IS",
+      "source": "https://assets.hpra.ie/products/Human/23276/LicenseSPC_PA0785-002-001_25072011130040.pdf",
+      "evidence_field": "3 PHARMACEUTICAL FORM"
+    },
+    {
+      "token": "생리식염관주액",
+      "route": "irrigation",
+      "billing_routes": [
+        "주사",
+        "외용"
+      ],
+      "form": "IJ"
     }
   ],
   "forms": {
@@ -1049,7 +1079,7 @@
         "injection"
       ],
       "form_patterns": {
-        "OS": "주(?=$|[0-9]|\\s|\\(|\\[|사|-|_|프리|키트|액)"
+        "OS": "주(?=$|[0-9]|\\s|\\(|\\[|사|-|_|프리|키트|패코|액)"
       }
     }
   ],
@@ -1105,7 +1135,11 @@
       "bromide",
       "tartrate",
       "sodium",
-      "calcium"
+      "calcium",
+      "황산수소염",
+      "브롬화수소산염",
+      "에실산염",
+      "벤조산염"
     ],
     "preparation_markers": [
       "펠렛",
@@ -1134,25 +1168,139 @@
     "labelled_salts": {
       "도네페질염산염수화물": "도네페질염산염"
     },
-    "reviewed_equivalents": {
-      "664600111": {
+    "reviewed_equivalents": [
+      {
+        "codes": [
+          "664600111"
+        ],
         "moiety": "norepinephrine",
         "substance": "노르에피네프린타르타르산염수화물",
         "salt_amount": "8",
         "amount": "4",
         "unit": "mg",
         "per": "4 mL",
-        "source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101307"
+        "source": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200101307",
+        "evidence_field": "원료약품 및 분량, 1mL 중, 성분정보; usage_revisions/200101307-d2679f9b/text"
       },
-      "653500530": {
+      {
+        "codes": [
+          "653500530"
+        ],
         "moiety": "tiotropium",
         "substance": "티오트로퓸브롬화물수화물",
         "salt_amount": "0.0225",
         "amount": "0.018",
         "unit": "mg",
         "per": "1 캡슐",
-        "source": "https://www.snubi.org/~kma/new_kma/search.html?CodeProd=E04260292&_p=ProdInfo1"
+        "source": "https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/SPIRIVAKB_24_03_2025.pdf#page=1",
+        "evidence_field": "2 QUALITATIVE AND QUANTITATIVE COMPOSITION (matching MFDS permit 200209849)"
+      },
+      {
+        "codes": [
+          "075000050",
+          "079300010"
+        ],
+        "moiety": "zinc",
+        "substance": "아세트산아연이수화물",
+        "salt_amount": "84",
+        "amount": "25",
+        "unit": "mg",
+        "per": "1 캡슐",
+        "source": "https://www.cmcseoul.or.kr/api/attach/download/79238#page=1",
+        "evidence_field": "성분 및 함량 (Wilizin 25 mg)"
+      }
+    ],
+    "equivalent_units_by_moiety": {
+      "clostridium botulinum toxin type a": [
+        "IU",
+        "units"
+      ],
+      "human insulin": [
+        "IU",
+        "units"
+      ],
+      "imiglucerase": [
+        "IU",
+        "units"
+      ],
+      "insulin aspart": [
+        "IU",
+        "units"
+      ],
+      "insulin degludec": [
+        "IU",
+        "units"
+      ],
+      "insulin lispro": [
+        "IU",
+        "units"
+      ]
+    },
+    "named_salts": {
+      "베타네콜염화물": "bethanechol chloride",
+      "아세트산칼슘": "calcium acetate",
+      "초산칼슘": "calcium acetate",
+      "탄산칼슘": "calcium carbonate",
+      "침강탄산칼슘": "calcium carbonate",
+      "폴리네이트칼슘": "calcium folinate",
+      "폴리카르보필칼슘": "calcium polycarbophil",
+      "칼슘폴리카르보필": "calcium polycarbophil",
+      "폴리스티렌설폰산칼슘": "calcium polystyrene sulfonate",
+      "규산알루민산마그네슘": "magnesium aluminosilicate",
+      "수산화마그네슘": "magnesium hydroxide",
+      "산화마그네슘": "magnesium oxide",
+      "마라릭시뱃염화물": "maralixibat chloride",
+      "염화칼륨": "potassium chloride",
+      "구연산칼륨": "potassium citrate",
+      "알렌드론산나트륨": "sodium alendronate",
+      "알긴산나트륨": "sodium alginate",
+      "탄산수소나트륨": "sodium bicarbonate",
+      "무수탄산나트륨": "sodium carbonate",
+      "콘드로이틴설페이트나트륨": "sodium chondroitin",
+      "염화나트륨": "sodium chloride",
+      "크로모글리크산나트륨": "sodium cromoglicate",
+      "크로몰린나트륨": "sodium cromoglicate",
+      "글루콘산제이철나트륨착염": "sodium ferric gluconate complex",
+      "글루콘산제이철나트륨복염": "sodium ferric gluconate complex",
+      "폴리네이트나트륨": "sodium folinate",
+      "히알루론산나트륨": "sodium hyaluronate",
+      "히알우론산나트륨": "sodium hyaluronate",
+      "니트로푸루시드나트륨": "sodium nitroprusside",
+      "페닐부틸산나트륨": "sodium phenylbutyrate",
+      "피로인산나트륨": "sodium pyrophosphate",
+      "트로스퓸염화물": "trospium chloride",
+      "33디포스포노12프로판디카르복실산나트륨": "sodium 3 3 diphospho 1 2 propanedicarboxylic acid",
+      "엔아세틸아스파틸글루타민산나트륨": "sodium n acetylaspartylglutamate",
+      "파라아미노살리실산칼슘": "calcium p aminosalicylate",
+      "피친산나트륨": "sodium phytate"
+    },
+    "reviewed_label_denominators": {
+      "휴물린알주100단위": {
+        "moiety": "human insulin",
+        "amount": "100",
+        "unit": "IU",
+        "per": "1 mL",
+        "source": "https://www.health.kr/drug/A11A4370A0009",
+        "evidence_field": "성분 / 함량 (MFDS permit 200409971)"
+      },
+      "휴물린엔주100단위": {
+        "moiety": "human insulin",
+        "amount": "100",
+        "unit": "IU",
+        "per": "1 mL",
+        "source": "https://www.health.kr/drug/A11A4370A0010",
+        "evidence_field": "성분 / 함량 (MFDS permit 200409972)"
       }
     }
+  },
+  "package_mass_policy": {
+    "unit": "g",
+    "excluded_billings": [
+      "주사"
+    ],
+    "excluded_forms": [
+      "IJ",
+      "IS"
+    ]
   }
 }

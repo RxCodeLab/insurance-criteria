@@ -177,5 +177,442 @@
       "chgBfMdsCd": "A11603921",
       "meftDivNo": "399"
     }
+  },
+  {
+    "row": {
+      "gnlNmCd": "638401BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "옵디보주100mg(니볼루맙,유전자재조합)_(0.1g/10mL)",
+      "mdsCd": "050400011",
+      "meftDivNo": "421",
+      "nomNm": "10",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "654400090",
+      "gnlNmCd": "441330BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "노보래피드플렉스펜주100단위/밀리리터(인슐린아스파트)_(300unit/3mL)",
+      "mdsCd": "654400091",
+      "meftDivNo": "396",
+      "nomNm": "3",
+      "unit": "mL/펜"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "651601740",
+      "gnlNmCd": "530045BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "히론랙스플러스주(프리필드)(히알루론산나트륨)_(20mg/2mL)",
+      "mdsCd": "651601741",
+      "meftDivNo": "399",
+      "nomNm": "2",
+      "unit": "mL/관"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "050800031",
+      "chgBfMdsCd": "050800030",
+      "gnlNmCd": "169902BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "리브감마에스앤주[말토즈첨가사람면역글로불린(pH4.25)]",
+      "mdsCd": "050800030",
+      "meftDivNo": "634",
+      "nomNm": "2.5",
+      "unit": "g/병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "050800030",
+      "gnlNmCd": "169932BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "리브감마에스앤주5%[말토즈첨가사람면역글로불린(pH4.25)]_(2.5g/50mL)",
+      "mdsCd": "050800031",
+      "meftDivNo": "634",
+      "nomNm": "50",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "645101490",
+      "gnlNmCd": "355200CIS",
+      "injcPthNm": "외용",
+      "itmNm": "벨론에이액_(500mL/백)",
+      "mdsCd": "645101492",
+      "meftDivNo": "349",
+      "nomNm": "500",
+      "unit": "mL/백"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "691700010",
+      "gnlNmCd": "228504BIS",
+      "injcPthNm": "주사",
+      "itmNm": "바이오캅지(탄산수소나트륨)_(650g/1통)",
+      "mdsCd": "691700011",
+      "meftDivNo": "341",
+      "nomNm": "1",
+      "unit": "통"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "691700011",
+      "chgBfMdsCd": "691700010",
+      "gnlNmCd": "228504BIS",
+      "injcPthNm": "주사",
+      "itmNm": "바이오캅지(탄산수소나트륨)",
+      "mdsCd": "691700010",
+      "meftDivNo": "341",
+      "nomNm": "1",
+      "unit": "통"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "691700020",
+      "gnlNmCd": "228515BIS",
+      "injcPthNm": "주사",
+      "itmNm": "바이오캅지(탄산수소나트륨)_(750g/1통)",
+      "mdsCd": "691700021",
+      "meftDivNo": "341",
+      "nomNm": "1",
+      "unit": "통"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "677600080",
+      "chgBfMdsCd": "W31720062",
+      "gnlNmCd": "366800BIS",
+      "injcPthNm": "주사",
+      "itmNm": "겜브로솔트리오주10",
+      "mdsCd": "666800560",
+      "meftDivNo": "341",
+      "nomNm": "2",
+      "unit": "l/백"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "495501ACE",
+      "injcPthNm": "내복",
+      "itmNm": "드록틴캡슐30mg(둘록세틴염산염)_(0.1765g/1캡슐)",
+      "mdsCd": "651903970",
+      "meftDivNo": "117",
+      "nomNm": "1",
+      "unit": "캡슐"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "075000050",
+      "gnlNmCd": "512001ACH",
+      "injcPthNm": "내복",
+      "itmNm": "윌리진캡슐25밀리그램(아세트산아연이수화물)_(84mg/1캡슐)",
+      "mdsCd": "079300010",
+      "meftDivNo": "392",
+      "nomNm": "1",
+      "unit": "캡슐"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "079300010",
+      "chgBfMdsCd": "075000050",
+      "gnlNmCd": "512001ACH",
+      "injcPthNm": "내복",
+      "itmNm": "윌리진캡슐25밀리그램(아세트산아연이수화물)_(84mg/1캡슐)",
+      "mdsCd": "075000050",
+      "meftDivNo": "392",
+      "nomNm": "1",
+      "unit": "캡슐"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "655602711",
+      "gnlNmCd": "217302BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "한올솔루다코르틴주250밀리그램(프레드니솔론숙시네이트나트륨)_(0.2386g/1병)",
+      "mdsCd": "655602711",
+      "meftDivNo": "245",
+      "nomNm": "1",
+      "unit": "병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "662503691",
+      "gnlNmCd": "125237ASY",
+      "injcPthNm": "내복",
+      "itmNm": "세피클건조시럽125밀리그램/5밀리리터(세파클러수화물)_(3.75g/150mL)",
+      "mdsCd": "662503691",
+      "meftDivNo": "618",
+      "nomNm": "150(1)",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "643200050",
+      "gnlNmCd": "180142ASY",
+      "injcPthNm": "내복",
+      "itmNm": "나잘렌시럽(푸마르산케토티펜)_(0.138g/500mL)",
+      "mdsCd": "643200051",
+      "meftDivNo": "222",
+      "nomNm": "500(1)",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "168201CLQ",
+      "injcPthNm": "외용",
+      "itmNm": "파마할로탄250ml",
+      "mdsCd": "A12651481",
+      "meftDivNo": "111",
+      "nomNm": "1",
+      "unit": "ml"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "653100911",
+      "chgBfMdsCd": "653100910",
+      "gnlNmCd": "126502BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "세메타주500밀리그람(세프메타졸나트륨)",
+      "mdsCd": "653100910",
+      "meftDivNo": "618",
+      "nomNm": "500",
+      "unit": "mg/병"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "A00253152",
+      "gnlNmCd": "166406ALQ",
+      "injcPthNm": "내복",
+      "itmNm": "글루오렌지100액150ml",
+      "mdsCd": "A01101332",
+      "meftDivNo": "729",
+      "nomNm": "1",
+      "unit": "ml"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "181302ACE",
+      "injcPthNm": "내복",
+      "itmNm": "란프라캡슐15밀리그램(란소프라졸과립)_(0.1765g/1캡슐)",
+      "mdsCd": "694003780",
+      "meftDivNo": "232",
+      "nomNm": "1",
+      "unit": "캡슐"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "655601ATB",
+      "injcPthNm": "내복",
+      "itmNm": "에이케어정9.96밀리그램(솔리페나신푸마르산염)_(9.96mg/1정)",
+      "mdsCd": "051700030",
+      "meftDivNo": "259",
+      "nomNm": "1",
+      "unit": "정"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "A34051551",
+      "gnlNmCd": "225201ACR",
+      "injcPthNm": "내복",
+      "itmNm": "로사딘서방캡슐75밀리그램(록사티딘아세테이트염산염서방성과립제45.45%)_(75mg/1캡슐)",
+      "mdsCd": "648200310",
+      "meftDivNo": "232",
+      "nomNm": "1",
+      "unit": "캡슐"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "136901ATB",
+      "injcPthNm": "내복",
+      "itmNm": "클로델정75밀리그램(클로피도그렐황산수소염)_(97.875mg/1정)",
+      "mdsCd": "642401450",
+      "meftDivNo": "218",
+      "nomNm": "1",
+      "unit": "정"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "641902121",
+      "gnlNmCd": "228506BIS",
+      "injcPthNm": "주사",
+      "itmNm": "보령헤모시스에이액_(탄산수소나트륨, 882g/12.6L)",
+      "mdsCd": "641902121",
+      "meftDivNo": "341",
+      "nomNm": "12.6",
+      "unit": "L/통"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "113001BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "호스피라아즈트레오남주사제1그램_(1g/병)",
+      "mdsCd": "664001672",
+      "meftDivNo": "612",
+      "nomNm": "1",
+      "unit": "g/병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "640001710",
+      "gnlNmCd": "228715BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "이노엔생리식염관주액_(27g/3000mL)",
+      "mdsCd": "640001711",
+      "meftDivNo": "339",
+      "nomNm": "3000",
+      "unit": "mL/백"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "229221COS",
+      "injcPthNm": "외용",
+      "itmNm": "마이크로비스크주패코0.55ml",
+      "mdsCd": "W01120031",
+      "meftDivNo": "131",
+      "nomNm": "0.55",
+      "unit": "ml/관"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "229232COS",
+      "injcPthNm": "외용",
+      "itmNm": "마이크로비스크주패코0.85ml",
+      "mdsCd": "W01120032",
+      "meftDivNo": "131",
+      "nomNm": "0.85",
+      "unit": "ml/관"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "057200141",
+      "chgBfMdsCd": "051600131",
+      "gnlNmCd": "235731CCM",
+      "injcPthNm": "외용",
+      "itmNm": "라미실크림1%(염산테르비나핀)_(0.15g/15g)",
+      "mdsCd": "051600131",
+      "meftDivNo": "265",
+      "nomNm": "15",
+      "unit": "g/개"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "474605BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "나보타주 150단위(클로스트리디움보툴리눔독소A형)_(150unit/1병)",
+      "mdsCd": "641606311",
+      "meftDivNo": "632",
+      "nomNm": "1",
+      "unit": "병"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "240601CLQ",
+      "injcPthNm": "외용",
+      "itmNm": "티오바론구강세척액",
+      "mdsCd": "A05001411",
+      "meftDivNo": "231",
+      "nomNm": "1",
+      "unit": "ml"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "656102ATB",
+      "injcPthNm": "내복",
+      "itmNm": "에피다닙정150밀리그램(닌테다닙에실산염)_(0.1806g/1정)",
+      "mdsCd": "670305130",
+      "meftDivNo": "229",
+      "nomNm": "1",
+      "unit": "정"
+    }
+  },
+  {
+    "row": {
+      "gnlNmCd": "166002CSI",
+      "injcPthNm": "외용",
+      "itmNm": "바크시미나잘스프레이_(글루카곤, 3mg/통)",
+      "mdsCd": "664000601",
+      "meftDivNo": "396",
+      "nomNm": "3",
+      "unit": "mg/통"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "670800430",
+      "gnlNmCd": "170131BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "휴물린알주100단위(휴먼인슐린,유전자재조합)_(1000unit/10mL)",
+      "mdsCd": "670800431",
+      "meftDivNo": "396",
+      "nomNm": "10",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "670800440",
+      "gnlNmCd": "170131BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "휴물린엔주100단위(휴먼인슐린(유전자재조합)이소판)_(1000unit/10mL)",
+      "mdsCd": "670800441",
+      "meftDivNo": "396",
+      "nomNm": "10",
+      "unit": "mL/병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "693400111",
+      "gnlNmCd": "173602BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "세레자임주400단위(이미글루세라제)_(424unit/1병)",
+      "mdsCd": "652001241",
+      "meftDivNo": "399",
+      "nomNm": "1",
+      "unit": "병"
+    }
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "644914051",
+      "gnlNmCd": "487104APD",
+      "injcPthNm": "내복",
+      "itmNm": "포스레놀산1000밀리그램(탄산란탄)_(1.908g/2.8g)",
+      "mdsCd": "644914051",
+      "meftDivNo": "219",
+      "nomNm": "1",
+      "unit": "g/포"
+    }
   }
 ]

@@ -1,6 +1,6 @@
 {
  "version": 2,
- "form_table_version": 2,
+ "form_table_version": 3,
  "catalogue_file": "data/hira_products/1f75834f4645161435cf4b3388dce5da7cfda40ef151b53113774f41576ceee5.json.gz",
  "catalogue_sha256": "1f75834f4645161435cf4b3388dce5da7cfda40ef151b53113774f41576ceee5",
  "catalogue_row_count": 94437,
@@ -17,15 +17,15 @@
   "급여": {
    "rows": 21035,
    "unknown_moieties": 54,
-   "unknown_route": 468,
-   "known_route": 20567,
-   "review_route": 468,
+   "unknown_route": 465,
+   "known_route": 20570,
+   "review_route": 465,
    "unknown_form": 0,
    "known_form": 21035,
    "review_form": 0,
-   "unknown_strength": 9162,
-   "known_strength": 11873,
-   "review_strength": 3264
+   "unknown_strength": 8634,
+   "known_strength": 12401,
+   "review_strength": 2733
   },
   "급여정지": {
    "rows": 4,
@@ -82,15 +82,15 @@
   "삭제": {
    "rows": 65248,
    "unknown_moieties": 11150,
-   "unknown_route": 7211,
-   "known_route": 58037,
-   "review_route": 7211,
+   "unknown_route": 7201,
+   "known_route": 58047,
+   "review_route": 7201,
    "unknown_form": 3249,
    "known_form": 61999,
    "review_form": 340,
-   "unknown_strength": 44168,
-   "known_strength": 21080,
-   "review_strength": 2988
+   "unknown_strength": 43353,
+   "known_strength": 21895,
+   "review_strength": 2173
   },
   "산정불가": {
    "rows": 45,
@@ -101,9 +101,9 @@
    "unknown_form": 0,
    "known_form": 45,
    "review_form": 0,
-   "unknown_strength": 42,
-   "known_strength": 3,
-   "review_strength": 3
+   "unknown_strength": 41,
+   "known_strength": 4,
+   "review_strength": 2
   },
   "임의불가": {
    "rows": 698,
@@ -114,9 +114,9 @@
    "unknown_form": 0,
    "known_form": 698,
    "review_form": 0,
-   "unknown_strength": 170,
-   "known_strength": 528,
-   "review_strength": 72
+   "unknown_strength": 152,
+   "known_strength": 546,
+   "review_strength": 54
   }
  }
 }

@@ -2,6 +2,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from subprocess import run
 
 from drug_criteria.infra.common import atomic_json
 from drug_criteria.search.product_identity_normalize import (
@@ -16,10 +17,15 @@ PLAN_ROW_COUNT = 94_437
 
 
 def permit_evidence(data):
+    tracked = run(
+        ["git", "-C", str(data), "ls-files", "--cached", "-z", "--", f":(glob){PERMIT_PATH}/*.json"],
+        capture_output=True, check=True,
+    )
+    paths = sorted(Path(path.decode("utf-8")) for path in set(tracked.stdout.split(b"\0")) if path)
     permits = []
     digest = sha256()
-    for path in sorted((data / PERMIT_PATH).glob("*.json")):
-        document = json.loads(path.read_bytes())
+    for path in paths:
+        document = json.loads((data / path).read_bytes())
         fields = {field: document.get(field, "") for field in PERMIT_FIELDS}
         digest.update(json.dumps(fields, sort_keys=True, ensure_ascii=False).encode("utf-8"))
         permits.append(fields)

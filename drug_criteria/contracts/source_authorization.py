@@ -95,6 +95,15 @@ SOURCE_POLICY = {
 REPOSITORY_FIXTURE_FIELDS = {"hira-product-catalogue": frozenset({
     "mdsCd", "itmNm", "gnlNmCd", "injcPthNm", "unit", "nomNm", "chgBfMdsCd", "chgAfMdsCd", "meftDivNo",
 })}
+REPOSITORY_API_FIXTURE_FIELDS = {"hira-products/lipitor.xml": frozenset({
+    "adtStaDd", "chgBfMdsCd", "gnlNmCd", "injcPthNm", "itmNm", "mdsCd", "meftDivNo",
+    "mnfEntpNm", "mxCprc", "nomNm", "payTpNm", "sbstPsblTpNm", "spcGnlTpNm", "unit",
+})}
+REPOSITORY_SNAPSHOT_FIELDS = {"hira-product-catalogue": frozenset({
+    "adtStaDd", "chgAfMdsCd", "chgBfMdsCd", "gnlNmCd", "injcPthNm", "itmNm", "lprcEssAddcCuprc", "lprcEssTpNm",
+    "mdsCd", "meftDivNo", "mnfEntpNm", "mxCprc", "nomNm", "optCpmdImplTpNm", "payTpNm", "sbstPsblTpNm",
+    "sellEptDd", "spcGnlTpNm", "unit",
+})}
 SCOPED_ROLES = {"15077713": "statistics", "43592": "notice", "36723": "notice", "36368": "notice"}
 
 
