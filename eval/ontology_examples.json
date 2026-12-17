@@ -3245,7 +3245,8 @@
             "synthetic-build",
             "session-1"
           ]
-        }
+        },
+        "branch_layout": "inline"
       },
       "note": "relation 28d3b0dfa4b5e037de09 (real, confirmed, verified): [821]fentanylcitrate주사제 revision 39209d16bfbf178a references mohw_benefit:fce9a2c3fef2a67cc8125a73; the relation pins revision 9ed34674689dcd3b (cited on 20190801). Lookup follows the edition in force on the request date, here the synthetic later edition 9e9e9e9e9e9e9e9e; the pinned edition is ended. Member dates beyond the relation record, the seed text around the quote, renditions and grants synthetic."
     },
@@ -3566,7 +3567,8 @@
             "synthetic-build",
             "session-1"
           ]
-        }
+        },
+        "branch_layout": "inline"
       },
       "note": "same relation; the seed answer is 종료 on the request date"
     },
@@ -4393,7 +4395,8 @@
             "transform": "typed_value",
             "destination": "typed_record"
           }
-        ]
+        ],
+        "branch_layout": "inline"
       },
       "note": "synthetic TAVI text and branch structure"
     },
@@ -4596,7 +4599,8 @@
             "transform": "typed_value",
             "destination": "typed_record"
           }
-        ]
+        ],
+        "branch_layout": "inline"
       },
       "note": "synthetic TAVI fact carried from a synthetic earlier edition"
     },
@@ -4867,7 +4871,8 @@
             "transform": "typed_value",
             "destination": "typed_record"
           }
-        ]
+        ],
+        "branch_layout": "inline"
       },
       "note": "synthetic span rebuilt from two source renditions"
     },
@@ -6733,30 +6738,15 @@
               "item_id": "[245]스테로이드주사제"
             },
             "revision_id": "1412df2d582f8174",
-            "tier": "phrase",
+            "tier": "title_alias",
             "proof": {
               "series": "mohw_drug",
               "item_id": "[245]스테로이드주사제",
               "revision_id": "1412df2d582f8174",
               "matched_on": {
-                "field": "title",
-                "span": {
-                  "revision_id": "1412df2d582f8174",
-                  "rendition": {
-                    "kind": "mohw",
-                    "sequence": "2100000185826",
-                    "ordinal": 3,
-                    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-                    "parser_version": "synthetic-1"
-                  },
-                  "field": "title",
-                  "field_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d",
-                  "start": 0,
-                  "end": 9,
-                  "quote_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d"
-                }
+                "alias_id": "catalogue:664600111"
               },
-              "grant_ref": "931cb82cdc913eeaa5573818d5569ef4ca08ff0c5d3f7750b7f792e8186bfb12"
+              "grant_ref": "b2fceae68a43af65c00ca0bed7095f05053420234b833c39a9a7e308c4c93c43"
             },
             "state": "시행 중",
             "label": "시행 중"
@@ -6840,6 +6830,19 @@
             "use": "result_label",
             "transform": "label",
             "destination": "result_row"
+          },
+          {
+            "source": "hira-product-catalogue",
+            "edition": "fixture-20261216",
+            "locator": {
+              "insurance_code": "664600111"
+            },
+            "field": "name",
+            "artifact_sha256": "8d66e6aff312823189a740221ce629a5489f1ce35d1e49901fcbd5f9cc5a27b8",
+            "role": "name",
+            "use": "target-name",
+            "transform": "reviewed-alias",
+            "destination": "target_index"
           }
         ],
         "matches": [
@@ -6848,26 +6851,60 @@
             "item_id": "[245]스테로이드주사제",
             "revision_id": "1412df2d582f8174",
             "matched_on": {
-              "field": "title",
-              "span": {
-                "revision_id": "1412df2d582f8174",
-                "rendition": {
-                  "kind": "mohw",
-                  "sequence": "2100000185826",
-                  "ordinal": 3,
-                  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-                  "parser_version": "synthetic-1"
-                },
-                "field": "title",
-                "field_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d",
-                "start": 0,
-                "end": 9,
-                "quote_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d"
-              }
+              "alias_id": "catalogue:664600111"
             },
-            "tier": "title_alias",
             "required_exact": true,
-            "match_kind": "named_composition"
+            "tier": "title_alias"
+          }
+        ],
+        "aliases": [
+          {
+            "id": "catalogue:664600111",
+            "name": "노르핀주",
+            "resolves_to": {
+              "type": "criterion",
+              "id": "mohw_drug:[245]스테로이드주사제"
+            },
+            "grant_ref": "b2fceae68a43af65c00ca0bed7095f05053420234b833c39a9a7e308c4c93c43",
+            "interval": {
+              "start": "20261216",
+              "end": null
+            }
+          }
+        ],
+        "alias_reviews": {
+          "catalogue:664600111": {
+            "type": "criterion",
+            "id": "mohw_drug:[245]스테로이드주사제"
+          }
+        },
+        "sources": [
+          {
+            "source": "hira-product-catalogue",
+            "edition": "fixture-20261216",
+            "locator": {
+              "insurance_code": "664600111"
+            },
+            "field": "name",
+            "text": "노르핀주(노르에피네프린타르타르산염수화물)_(8mg/4mL)",
+            "artifact_record": {
+              "source": "hira-product-catalogue",
+              "edition": "fixture-20261216",
+              "locator": {
+                "insurance_code": "664600111"
+              },
+              "field": "name",
+              "text": "노르핀주(노르에피네프린타르타르산염수화물)_(8mg/4mL)"
+            },
+            "artifact_sha256": "8d66e6aff312823189a740221ce629a5489f1ce35d1e49901fcbd5f9cc5a27b8",
+            "rendition": {
+              "kind": "hira",
+              "locator": {
+                "insurance_code": "664600111"
+              },
+              "sha256": "8d66e6aff312823189a740221ce629a5489f1ce35d1e49901fcbd5f9cc5a27b8",
+              "parser_version": "synthetic-1"
+            }
           }
         ]
       }
@@ -6968,6 +7005,19 @@
             "use": "result_label",
             "transform": "label",
             "destination": "result_row"
+          },
+          {
+            "source": "hira-product-catalogue",
+            "edition": "fixture-20261216",
+            "locator": {
+              "insurance_code": "664600111"
+            },
+            "field": "name",
+            "artifact_sha256": "8d66e6aff312823189a740221ce629a5489f1ce35d1e49901fcbd5f9cc5a27b8",
+            "role": "name",
+            "use": "target-name",
+            "transform": "reviewed-alias",
+            "destination": "target_index"
           }
         ],
         "matches": [
@@ -6976,26 +7026,69 @@
             "item_id": "[245]스테로이드주사제",
             "revision_id": "1412df2d582f8174",
             "matched_on": {
-              "field": "title",
-              "span": {
-                "revision_id": "1412df2d582f8174",
-                "rendition": {
-                  "kind": "mohw",
-                  "sequence": "2100000185826",
-                  "ordinal": 3,
-                  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-                  "parser_version": "synthetic-1"
-                },
-                "field": "title",
-                "field_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d",
-                "start": 0,
-                "end": 9,
-                "quote_sha256": "382a74410cd86d4e279253ba87561e62904e01bcafeae0e3f85fddf3c570e84d"
-              }
+              "alias_id": "catalogue:664600111"
             },
-            "tier": "title_alias",
             "required_exact": true,
-            "match_kind": "named_composition"
+            "tier": "title_alias"
+          }
+        ],
+        "aliases": [
+          {
+            "id": "catalogue:664600111",
+            "name": "노르핀주",
+            "resolves_to": {
+              "type": "criterion",
+              "id": "mohw_drug:[245]스테로이드주사제"
+            },
+            "grant_ref": "b2fceae68a43af65c00ca0bed7095f05053420234b833c39a9a7e308c4c93c43",
+            "interval": {
+              "start": "20261216",
+              "end": null
+            },
+            "canaries": [
+              {
+                "query": "노르핀주",
+                "must_not_resolve_to": {
+                  "type": "criterion",
+                  "id": "mohw_drug:[245]스테로이드주사제"
+                }
+              }
+            ]
+          }
+        ],
+        "alias_reviews": {
+          "catalogue:664600111": {
+            "type": "criterion",
+            "id": "mohw_drug:[245]스테로이드주사제"
+          }
+        },
+        "sources": [
+          {
+            "source": "hira-product-catalogue",
+            "edition": "fixture-20261216",
+            "locator": {
+              "insurance_code": "664600111"
+            },
+            "field": "name",
+            "text": "노르핀주(노르에피네프린타르타르산염수화물)_(8mg/4mL)",
+            "artifact_record": {
+              "source": "hira-product-catalogue",
+              "edition": "fixture-20261216",
+              "locator": {
+                "insurance_code": "664600111"
+              },
+              "field": "name",
+              "text": "노르핀주(노르에피네프린타르타르산염수화물)_(8mg/4mL)"
+            },
+            "artifact_sha256": "8d66e6aff312823189a740221ce629a5489f1ce35d1e49901fcbd5f9cc5a27b8",
+            "rendition": {
+              "kind": "hira",
+              "locator": {
+                "insurance_code": "664600111"
+              },
+              "sha256": "8d66e6aff312823189a740221ce629a5489f1ce35d1e49901fcbd5f9cc5a27b8",
+              "parser_version": "synthetic-1"
+            }
           }
         ]
       }
@@ -7024,44 +7117,15 @@
               "item_id": "Ⅰ/31/4"
             },
             "revision_id": "b97a3200c13dc70f",
-            "tier": "phrase",
+            "tier": "title_alias",
             "proof": {
               "series": "hira_onc",
               "item_id": "Ⅰ/31/4",
               "revision_id": "b97a3200c13dc70f",
               "matched_on": {
-                "field": "title",
-                "span": {
-                  "revision_id": "b97a3200c13dc70f",
-                  "rendition": {
-                    "kind": "hira",
-                    "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
-                    "locator": {
-                      "artifact": "onc/compilation-2025-210.pdf",
-                      "cells": [
-                        [
-                          4,
-                          0
-                        ],
-                        [
-                          4,
-                          1
-                        ]
-                      ],
-                      "page": 154,
-                      "row": 4,
-                      "table": 1
-                    },
-                    "parser_version": "synthetic-1"
-                  },
-                  "field": "title",
-                  "field_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a",
-                  "start": 0,
-                  "end": 12,
-                  "quote_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a"
-                }
+                "alias_id": "catalogue:W03060121"
               },
-              "grant_ref": "be0f965ada8a05732a03a0a764d5e94d8daf07f0c21dfa111981e389c02686e8"
+              "grant_ref": "e521863f098e0e88859d83d18a7b69cb38d8d80f9cb81c8c4eb5ebbcfb0d6f88"
             },
             "state": "시행 중",
             "label": "시행 중"
@@ -7171,6 +7235,19 @@
             "use": "result_label",
             "transform": "label",
             "destination": "result_row"
+          },
+          {
+            "source": "hira-product-catalogue",
+            "edition": "fixture-20261216",
+            "locator": {
+              "insurance_code": "W03060121"
+            },
+            "field": "name",
+            "artifact_sha256": "18fe27aac9b283c117e45dabacc6d51bf8a9dddbb4dfefaef89162b4ded72c85",
+            "role": "name",
+            "use": "target-name",
+            "transform": "reviewed-alias",
+            "destination": "target_index"
           }
         ],
         "matches": [
@@ -7179,40 +7256,60 @@
             "item_id": "Ⅰ/31/4",
             "revision_id": "b97a3200c13dc70f",
             "matched_on": {
-              "field": "title",
-              "span": {
-                "revision_id": "b97a3200c13dc70f",
-                "rendition": {
-                  "kind": "hira",
-                  "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
-                  "locator": {
-                    "artifact": "onc/compilation-2025-210.pdf",
-                    "cells": [
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ]
-                    ],
-                    "page": 154,
-                    "row": 4,
-                    "table": 1
-                  },
-                  "parser_version": "synthetic-1"
-                },
-                "field": "title",
-                "field_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a",
-                "start": 0,
-                "end": 12,
-                "quote_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a"
-              }
+              "alias_id": "catalogue:W03060121"
             },
-            "tier": "title_alias",
             "required_exact": true,
-            "match_kind": "named_composition"
+            "tier": "title_alias"
+          }
+        ],
+        "aliases": [
+          {
+            "id": "catalogue:W03060121",
+            "name": "노솔",
+            "resolves_to": {
+              "type": "criterion",
+              "id": "hira_onc:Ⅰ/31/4"
+            },
+            "grant_ref": "e521863f098e0e88859d83d18a7b69cb38d8d80f9cb81c8c4eb5ebbcfb0d6f88",
+            "interval": {
+              "start": "20261216",
+              "end": null
+            }
+          }
+        ],
+        "alias_reviews": {
+          "catalogue:W03060121": {
+            "type": "criterion",
+            "id": "hira_onc:Ⅰ/31/4"
+          }
+        },
+        "sources": [
+          {
+            "source": "hira-product-catalogue",
+            "edition": "fixture-20261216",
+            "locator": {
+              "insurance_code": "W03060121"
+            },
+            "field": "name",
+            "text": "노솔1%포르테점안액",
+            "artifact_record": {
+              "source": "hira-product-catalogue",
+              "edition": "fixture-20261216",
+              "locator": {
+                "insurance_code": "W03060121"
+              },
+              "field": "name",
+              "text": "노솔1%포르테점안액"
+            },
+            "artifact_sha256": "18fe27aac9b283c117e45dabacc6d51bf8a9dddbb4dfefaef89162b4ded72c85",
+            "rendition": {
+              "kind": "hira",
+              "locator": {
+                "insurance_code": "W03060121"
+              },
+              "sha256": "18fe27aac9b283c117e45dabacc6d51bf8a9dddbb4dfefaef89162b4ded72c85",
+              "parser_version": "synthetic-1"
+            }
           }
         ]
       }
@@ -7339,6 +7436,19 @@
             "use": "result_label",
             "transform": "label",
             "destination": "result_row"
+          },
+          {
+            "source": "hira-product-catalogue",
+            "edition": "fixture-20261216",
+            "locator": {
+              "insurance_code": "W03060121"
+            },
+            "field": "name",
+            "artifact_sha256": "18fe27aac9b283c117e45dabacc6d51bf8a9dddbb4dfefaef89162b4ded72c85",
+            "role": "name",
+            "use": "target-name",
+            "transform": "reviewed-alias",
+            "destination": "target_index"
           }
         ],
         "matches": [
@@ -7347,40 +7457,69 @@
             "item_id": "Ⅰ/31/4",
             "revision_id": "b97a3200c13dc70f",
             "matched_on": {
-              "field": "title",
-              "span": {
-                "revision_id": "b97a3200c13dc70f",
-                "rendition": {
-                  "kind": "hira",
-                  "sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
-                  "locator": {
-                    "artifact": "onc/compilation-2025-210.pdf",
-                    "cells": [
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ]
-                    ],
-                    "page": 154,
-                    "row": 4,
-                    "table": 1
-                  },
-                  "parser_version": "synthetic-1"
-                },
-                "field": "title",
-                "field_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a",
-                "start": 0,
-                "end": 12,
-                "quote_sha256": "12c47f63aa45510c76f1691ad8314e6a845895e9981b862e5403d38156356e1a"
-              }
+              "alias_id": "catalogue:W03060121"
             },
-            "tier": "title_alias",
             "required_exact": true,
-            "match_kind": "named_composition"
+            "tier": "title_alias"
+          }
+        ],
+        "aliases": [
+          {
+            "id": "catalogue:W03060121",
+            "name": "노솔",
+            "resolves_to": {
+              "type": "criterion",
+              "id": "hira_onc:Ⅰ/31/4"
+            },
+            "grant_ref": "e521863f098e0e88859d83d18a7b69cb38d8d80f9cb81c8c4eb5ebbcfb0d6f88",
+            "interval": {
+              "start": "20261216",
+              "end": null
+            },
+            "canaries": [
+              {
+                "query": "노솔",
+                "must_not_resolve_to": {
+                  "type": "criterion",
+                  "id": "hira_onc:Ⅰ/31/4"
+                }
+              }
+            ]
+          }
+        ],
+        "alias_reviews": {
+          "catalogue:W03060121": {
+            "type": "criterion",
+            "id": "hira_onc:Ⅰ/31/4"
+          }
+        },
+        "sources": [
+          {
+            "source": "hira-product-catalogue",
+            "edition": "fixture-20261216",
+            "locator": {
+              "insurance_code": "W03060121"
+            },
+            "field": "name",
+            "text": "노솔1%포르테점안액",
+            "artifact_record": {
+              "source": "hira-product-catalogue",
+              "edition": "fixture-20261216",
+              "locator": {
+                "insurance_code": "W03060121"
+              },
+              "field": "name",
+              "text": "노솔1%포르테점안액"
+            },
+            "artifact_sha256": "18fe27aac9b283c117e45dabacc6d51bf8a9dddbb4dfefaef89162b4ded72c85",
+            "rendition": {
+              "kind": "hira",
+              "locator": {
+                "insurance_code": "W03060121"
+              },
+              "sha256": "18fe27aac9b283c117e45dabacc6d51bf8a9dddbb4dfefaef89162b4ded72c85",
+              "parser_version": "synthetic-1"
+            }
           }
         ]
       }
@@ -7605,7 +7744,7 @@
       "record": {
         "record": "response",
         "request": {
-          "query": "덱사메타손 주사제",
+          "query": "제일덱사메타손주사액(덱사메타손포스페이트이나트륨)",
           "date": "20261216",
           "filters": {
             "series": [
@@ -7631,9 +7770,9 @@
               "item_id": "[245]스테로이드주사제",
               "revision_id": "1412df2d582f8174",
               "matched_on": {
-                "alias_id": "dexamethasone-injection"
+                "alias_id": "catalogue:197500145"
               },
-              "grant_ref": "57aacd66407586626a8665a3cda84ed3acd86a5b0e826a0f3561447480e059f4"
+              "grant_ref": "11c949a57d17fe0cdf27faca64b585029b47945bfcf930a034432ce1edc89e6b"
             },
             "state": "시행 중",
             "label": "시행 중"
@@ -7657,12 +7796,12 @@
           }
         },
         "product_under_test": {
-          "product": "덱사메타손 주사제",
-          "mfds_item_seq": "198400277"
+          "mfds_item_seq": "197500145",
+          "product": "제일덱사메타손주사액(덱사메타손포스페이트이나트륨)"
         },
         "latest": {
           "identity": [
-            "덱사메타손 주사제",
+            "제일덱사메타손주사액(덱사메타손포스페이트이나트륨)",
             "20261216",
             {
               "series": [
@@ -7705,16 +7844,16 @@
         "grants": [
           {
             "source": "mfds",
-            "edition": "synthetic-reviewed-product-snapshot",
+            "edition": "fixture-20261216",
             "locator": {
-              "item_seq": "198400277"
+              "item_seq": "197500145"
             },
             "field": "alias",
+            "artifact_sha256": "896f3478c616564a594901e3b086b6c5d30b2d8a0970b09d0f51e804e3bf7cb9",
             "role": "alias",
             "use": "target-name",
             "transform": "reviewed-alias",
-            "destination": "target_index",
-            "artifact_sha256": "8b825614b72883cbf5a84a23e3c6385431b4718990e1a2d61036ac14bb635597"
+            "destination": "target_index"
           }
         ],
         "matches": [
@@ -7723,56 +7862,64 @@
             "item_id": "[245]스테로이드주사제",
             "revision_id": "1412df2d582f8174",
             "matched_on": {
-              "alias_id": "dexamethasone-injection"
+              "alias_id": "catalogue:197500145"
             },
-            "tier": "title_alias",
             "required_exact": true,
-            "match_kind": "named_composition"
+            "tier": "title_alias"
           }
         ],
         "sources": [
           {
             "source": "mfds",
-            "edition": "synthetic-reviewed-product-snapshot",
+            "edition": "fixture-20261216",
             "locator": {
-              "item_seq": "198400277"
+              "item_seq": "197500145"
             },
             "field": "alias",
-            "text": "덱사메타손 주사제",
+            "text": "제일덱사메타손주사액(덱사메타손포스페이트이나트륨)",
             "artifact_record": {
               "source": "mfds",
-              "edition": "synthetic-reviewed-product-snapshot",
+              "edition": "fixture-20261216",
               "locator": {
-                "item_seq": "198400277"
+                "item_seq": "197500145"
               },
               "field": "alias",
-              "text": "덱사메타손 주사제"
+              "text": "제일덱사메타손주사액(덱사메타손포스페이트이나트륨)"
             },
-            "artifact_sha256": "8b825614b72883cbf5a84a23e3c6385431b4718990e1a2d61036ac14bb635597"
+            "artifact_sha256": "896f3478c616564a594901e3b086b6c5d30b2d8a0970b09d0f51e804e3bf7cb9",
+            "rendition": {
+              "kind": "mfds",
+              "locator": {
+                "item_seq": "197500145"
+              },
+              "sha256": "896f3478c616564a594901e3b086b6c5d30b2d8a0970b09d0f51e804e3bf7cb9",
+              "parser_version": "synthetic-1"
+            }
           }
         ],
         "alias_reviews": {
-          "dexamethasone-injection": {
+          "catalogue:197500145": {
             "type": "criterion",
             "id": "mohw_drug:[245]스테로이드주사제"
           }
         },
         "aliases": [
           {
-            "id": "dexamethasone-injection",
-            "name": "덱사메타손 주사제",
+            "id": "catalogue:197500145",
+            "name": "제일덱사메타손주사액(덱사메타손포스페이트이나트륨)",
             "resolves_to": {
               "type": "criterion",
               "id": "mohw_drug:[245]스테로이드주사제"
             },
-            "grant_ref": "57aacd66407586626a8665a3cda84ed3acd86a5b0e826a0f3561447480e059f4",
+            "grant_ref": "11c949a57d17fe0cdf27faca64b585029b47945bfcf930a034432ce1edc89e6b",
             "interval": {
               "start": "20261216",
               "end": null
             }
           }
         ]
-      }
+      },
+      "note": "MFDS item 197500145 is named in the normalized criterion title 스테로이드 주사제 (품명: 제일덱사메타손주사액 등)."
     }
   },
   "examples": [
@@ -10769,16 +10916,25 @@
       "base": "norepinephrine_not_steroid",
       "patch": [
         [
+          "ctx",
           "set",
           [
-            "answers",
+            "aliases",
             0,
-            "tier"
+            "canaries"
           ],
-          "title_alias"
+          [
+            {
+              "query": "노르핀주",
+              "must_not_resolve_to": {
+                "type": "criterion",
+                "id": "mohw_drug:[245]스테로이드주사제"
+              }
+            }
+          ]
         ]
       ],
-      "reason": "query_absent"
+      "reason": "alias_canary"
     },
     {
       "id": "nosol_not_myeloma_covered",
@@ -10789,16 +10945,25 @@
       "base": "nosol_not_myeloma",
       "patch": [
         [
+          "ctx",
           "set",
           [
-            "answers",
+            "aliases",
             0,
-            "tier"
+            "canaries"
           ],
-          "title_alias"
+          [
+            {
+              "query": "노솔",
+              "must_not_resolve_to": {
+                "type": "criterion",
+                "id": "hira_onc:Ⅰ/31/4"
+              }
+            }
+          ]
         ]
       ],
-      "reason": "query_absent"
+      "reason": "alias_canary"
     },
     {
       "id": "prednisolone_exact_control",

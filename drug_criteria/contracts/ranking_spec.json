@@ -11,8 +11,28 @@
     "span_offsets": "unicode_code_point_half_open",
     "within_tier_match_order": "apply_tier_match_order_before_date_and_series",
     "rendition_digest": "sha256_of_source_authorization_canonical_json",
-    "code_token_boundary": "unicode_word_run_with_internal_hyphens",
-    "query_code_tokens": "\\w+(?:-\\w+)*"
+    "code_token_boundary": "alphanumeric_code_with_internal_hyphens_and_procedure_subitems",
+    "query_code_tokens": "[a-z0-9가-힣]+(?:-[a-z0-9가-힣]+)*(?:\\((?:[0-9]+|[가나다라마바사아자차카타파하])\\)(?:[0-9]+\\)|[a-z0-9가-힣]+)?)*",
+    "code_token_edges": "adjacent_unicode_letters_or_numbers_are_not_delimiters",
+    "code_hyphens": [
+      "‐",
+      "‑",
+      "−"
+    ],
+    "code_particles": [
+      "의",
+      "에",
+      "에서",
+      "을",
+      "를",
+      "은",
+      "는",
+      "으로",
+      "로",
+      "와",
+      "과",
+      "도"
+    ]
   },
   "tiers": [
     {
@@ -238,7 +258,7 @@
       "시행 중"
     ],
     "interval": "start_inclusive_end_exclusive",
-    "scope": "seed_span_branch_has_edge_branch_prefix",
+    "scope": "an_eligible_seed_span_must_satisfy_all_present_branch_prefixes",
     "reached_edition": "operative_on_request_date",
     "traversal": {
       "references": "forward",
@@ -252,8 +272,11 @@
       "applies_mutatis_mutandis"
     ],
     "cycles": "exclude",
-    "scope_key": "attributes.branch",
-    "endpoint_resolution": "criterion_inventory_or_dated_registered_endpoint"
+    "endpoint_resolution": "criterion_inventory_or_dated_registered_endpoint",
+    "scope_keys": [
+      "attributes.branch",
+      "attributes.scope.branch"
+    ]
   },
   "discovery": {
     "label": "유사 기준",
@@ -546,13 +569,52 @@
         "per session"
       ]
     },
-    "branch_enumerator": "(?<!\\S)(?:[0-9]+[.)]|[가-힣]\\.)((?=\\s)|$)",
+    "branch_enumerator": "(?P<number>\\d{1,2}\\.)|(?P<hangul>[가나다라마바사아자차카타파하]\\.)|(?P<subnumber>\\d{1,2}\\))|(?P<subhangul>[가나다라마바사아자차카타파하]\\))|(?P<parenthesized>\\(\\d{1,2}\\))|(?P<parenthesized_hangul>\\([가나다라마바사아자차카타파하]\\))|(?P<circled>[①-⑳])",
     "branch_levels": [
-      ".",
+      "number",
       "hangul",
-      ")"
+      "subnumber",
+      "subhangul",
+      "parenthesized",
+      "parenthesized_hangul",
+      "circled"
     ],
-    "mfds_alias_source_field": "alias"
+    "mfds_alias_source_field": "alias",
+    "unit_particles": [
+      "으로",
+      "부터",
+      "까지",
+      "마다",
+      "에서",
+      "에게",
+      "이며",
+      "이고",
+      "이다",
+      "을",
+      "를",
+      "은",
+      "는",
+      "이",
+      "가",
+      "에",
+      "로",
+      "와",
+      "과",
+      "도",
+      "만"
+    ],
+    "branch_article": "(?m)^[^\\S\\n]*(제\\d+조(?:의\\d+)?)(?=\\s*\\()",
+    "branch_composite": "(?<!\\S)(\\d{1,2}\\))-(\\(\\d{1,2}\\))",
+    "article_branch_levels": [
+      "article",
+      "circled",
+      "number",
+      "hangul",
+      "subnumber",
+      "subhangul",
+      "parenthesized",
+      "parenthesized_hangul"
+    ]
   },
   "response_validation": {
     "work_unique_across": [

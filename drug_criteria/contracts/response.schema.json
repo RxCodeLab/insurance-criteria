@@ -94,7 +94,10 @@
           ],
           "properties": {
             "kind": {
-              "const": "hira"
+              "enum": [
+                "hira",
+                "mfds"
+              ]
             },
             "sha256": {
               "$ref": "#/$defs/hex64"

@@ -63,7 +63,7 @@ def next_day(value):
 def rendition_locator(rendition):
     if rendition["kind"] == "mohw":
         return {"sequence": rendition["sequence"], "ordinal": rendition["ordinal"]}
-    if rendition["kind"] == "hira":
+    if rendition["kind"] in {"hira", "mfds"}:
         return rendition["locator"]
     return {"edition_id": rendition["edition_id"], "attachment": rendition["attachment"]}
 
@@ -144,11 +144,18 @@ def covers(feed, day):
 
 def adapted_member(series, ledger, feed, day):
     member = expected_member(series, ledger, feed, day)
+    if member and member["kind"] == "snapshot" and member["valid_from"]:
+        member["proof"] = [proof for proof in member["proof"]
+                           if member["valid_from"] <= proof["checked_through"]]
     if member is None or day is None or "first_covered" not in feed or covers(feed, day):
         return member
     if member_state(member, day) == _SPEC["date_adapter"]["uncovered_member_state"]:
         return member
-    return {**member, "kind": "snapshot", "proof": member["proof"]}
+    if not member["proof"]:
+        return {**member, "kind": "snapshot"}
+    start, end = member["valid_from"], member["valid_to"]
+    runs = [[start, end], [end, None, "ended"]] if end else [[start, None]]
+    return {**member, "intervals": runs}
 
 
 def active_runs(member):
@@ -160,6 +167,8 @@ def active_runs(member):
 
 
 def operative_or_proven(member, day):
+    if known_future(member, day):
+        return False
     if member["valid_to"] and member["valid_to"] <= day:
         return False
     if any(run[0] <= day and (run[1] is None or day < run[1])
@@ -184,11 +193,18 @@ def value_token(fact, value):
     return None
 
 
-def token_in(text, token):
+def token_pattern(token):
     number, unit = token
-    unit_boundary = r"(?!\w)" if unit and unit[-1].isalnum() else r"(?![0-9.])"
-    pattern = rf"(?<![0-9.]){re.escape(number)}(?![0-9.])\s*{re.escape(unit)}{unit_boundary}"
-    return re.search(pattern, text) is not None
+    if unit and unit[-1].isalnum():
+        particles = _SPEC["checker_tables"]["unit_particles"]
+        unit_boundary = rf"(?:{'|'.join(particles)})?(?!\w)"
+    else:
+        unit_boundary = r"(?![0-9.])"
+    return rf"(?<![0-9.]){re.escape(number)}(?![0-9.])\s*{re.escape(unit)}{unit_boundary}"
+
+
+def token_in(text, token):
+    return re.search(token_pattern(token), text) is not None
 
 
 def proof_key(matched):
@@ -200,6 +216,29 @@ def proof_key(matched):
         return f"relation:{matched['relation']}"
     span = matched["span"]
     return f"{content_hash(span['rendition'])}:{span['field']}:{span['start']}:{span['end']}"
+
+
+def clipped_lineage(ctx, regions, start, end):
+    clipped = []
+    position = start
+    for region in sorted(regions, key=lambda region: region["start"]):
+        left, right = max(start, region["start"]), min(end, region["end"])
+        need(left == position, "lineage_required")
+        offset = region["start"]
+        for piece in region["pieces"]:
+            stop = offset + piece["end"] - piece["start"]
+            if offset < right and left < stop:
+                lo = piece["start"] + max(left - offset, 0)
+                hi = piece["end"] - max(stop - right, 0)
+                entry = ctx.rendition(piece["rendition"], piece.get("revision_id"))
+                need(entry is not None, "lineage_rendition")
+                text = entry["fields"][piece["field"]]
+                clipped.append({**piece, "start": lo, "end": hi, "quote_sha256": sha(text[lo:hi])})
+            offset = stop
+        need(offset == region["end"], "lineage_required")
+        position = right
+    need(position == end, "lineage_required")
+    return clipped
 
 
 class Context:
@@ -332,8 +371,8 @@ class Context:
                      and sha(body[part["start"]:part["end"]]) == part["quote_sha256"], "lineage_piece")
                 pieces.append(body[part["start"]:part["end"]])
             need("".join(pieces) == piece, "lineage_text")
-            need(not required or any(region["start"] == span["start"] and region["end"] == span["end"]
-                                     and region["pieces"] == lineage for region in required), "lineage_required")
+            need(not required or clipped_lineage(self, required, span["start"], span["end"]) == lineage,
+                 "lineage_required")
         return piece
 
     def field_text(self, span):
@@ -342,17 +381,32 @@ class Context:
 
     def branch_of(self, span):
         text = self.field_text(span)
+        tables = _SPEC["checker_tables"]
+        inline = self.raw.get("branch_layout") == "inline"
+        prefix = r"(?<!\S)" if inline else r"(?m)^[^\S\n]*"
+        boundary = r"(?=\s|$)" if inline else r"(?=\s|$|[^\d.,)~\-])"
+        markers = [(match.start(match.lastgroup), match.lastgroup, match[match.lastgroup])
+                   for match in re.finditer(rf"{prefix}(?:{tables['branch_enumerator']}){boundary}", text)]
+        markers.extend((match.start(1), "article", match[1]) for match in re.finditer(tables["branch_article"], text))
+        for match in re.finditer(tables["branch_composite"], text):
+            markers.extend([
+                (match.start(1), "subnumber", match[1]),
+                (match.start(2), "parenthesized", match[2]),
+            ])
         path = {}
-        offsets = []
-        for match in re.finditer(_SPEC["checker_tables"]["branch_enumerator"], text):
-            marker = match.group()
-            level = _SPEC["checker_tables"]["branch_levels"].index(marker[-1] if marker[0].isdigit() else "hangul")
+        levels = tables["branch_levels"]
+        for offset, kind, marker in sorted(markers):
+            if offset >= span["end"]:
+                break
+            if span["start"] < offset:
+                return []
+            if kind == "article":
+                path.clear()
+                levels = tables["article_branch_levels"]
+            level = levels.index(kind)
             path = {depth: name for depth, name in path.items() if depth < level}
             path[level] = marker
-            offsets.append((match.start(), list(path.values())))
-        if any(span["start"] < offset < span["end"] for offset, _ in offsets):
-            return []
-        return next((path for offset, path in reversed(offsets) if offset <= span["start"]), [])
+        return list(path.values())
 
     def feed_names(self, row):
         return row.get("feeds") or [row.get("feed", row["series"])]
@@ -400,15 +454,17 @@ class Context:
 
         return min(rows, key=edition_rank)[0]["revision_id"]
 
-    def source_text(self, grant):
+    def source_records(self, grant):
         fields = ("source", "locator", "field", "edition", "artifact_sha256")
-        texts = set()
         for entry in self.sources:
             payload = entry.get("artifact_record")
             if (isinstance(payload, dict) and all(entry.get(key) == grant[key] for key in fields)
                     and all(payload.get(key) == entry[key] for key in (*fields[:-1], "text"))
                     and content_hash(payload) == grant["artifact_sha256"]):
-                texts.add(payload["text"])
+                yield entry
+
+    def source_text(self, grant):
+        texts = {entry["text"] for entry in self.source_records(grant)}
         return next(iter(texts)) if len(texts) == 1 else None
 
 
@@ -461,21 +517,31 @@ def check_wire_row(ctx, row, request):
         alias = ctx.aliases[matched["alias_id"]]
         grant = ctx.grants[alias["grant_ref"]]
         need(grant["artifact_sha256"] == proof["rendition"]["sha256"]
-             and grant["locator"] == rendition_locator(proof["rendition"]), "proof_rendition")
+             and grant["locator"] == rendition_locator(proof["rendition"])
+             and any(entry.get("rendition") == proof["rendition"] for entry in ctx.source_records(grant)),
+             "proof_rendition")
         return
     span = matched.get("span") or matched["label_span"]
     need(proof["rendition"] == span["rendition"], "proof_rendition")
 
 
 def query_has_code(query, code):
-    return code in re.findall(_SPEC["normalization"]["query_code_tokens"], query)
+    rules = _SPEC["normalization"]
+    hyphens = str.maketrans({char: "-" for char in rules["code_hyphens"]})
+    query = unicodedata.normalize("NFKC", query).casefold().translate(hyphens)
+    code = unicodedata.normalize("NFKC", code).casefold().translate(hyphens)
+    tokens = [match.group() for match in re.finditer(rules["query_code_tokens"], query)
+              if (match.start() == 0 or not query[match.start() - 1].isalnum())
+              and (match.end() == len(query) or not query[match.end()].isalnum())]
+    return code in tokens or (any(char.isdecimal() for char in code)
+                              and any(code + particle in tokens for particle in rules["code_particles"]))
 
 
 def assignment_for(ctx, matched, key, day):
     return next((entry for entry in ctx.assignments
                  if (entry["series"], entry["item_id"], entry["revision_id"]) == key
                  and entry["code"] == matched["code"] and entry["locator"] == matched["assignment_locator"]
-                 and ("interval" not in entry or in_interval(entry["interval"], day))), None)
+                 and assignment_interval(entry.get("interval"), day)), None)
 
 
 def supported(ctx, request, matched):
@@ -484,7 +550,7 @@ def supported(ctx, request, matched):
         return {"code"} if query_has_code(query, matched["code"]) else set()
     if "alias_id" in matched:
         alias = ctx.aliases.get(matched["alias_id"])
-        if not alias or ("interval" in alias and not in_interval(alias["interval"], request["date"])):
+        if not alias or not assignment_interval(alias.get("interval"), request["date"]):
             return set()
         return ({"title_alias", "phrase"} if norm(alias["name"]) == norm(query)
                 else {"phrase"} if norm(query) in norm(alias["name"]) else set())
@@ -510,6 +576,7 @@ def match_is_eligible(ctx, request, match):
     member = ctx.member(row, request["date"])
     try:
         row_filters(ctx, request, key, row, member_state(member, request["date"]))
+        check_ledger_qualifier(ctx, row)
     except Fail:
         return False
     if source == "semantic":
@@ -547,6 +614,13 @@ def valid_match_proof(ctx, request, match, kind, answers=()):
 
 def valid_answer_witness(ctx, request, match):
     return match.get("source") in (None, "lexical") and valid_match_proof(ctx, request, match, "answer")
+
+
+def requires_answer(ctx, request, match):
+    if not valid_answer_witness(ctx, request, match):
+        return False
+    tiers = supported(ctx, request, match["matched_on"])
+    return bool(tiers and (match.get("required_exact") or tiers & {"code", "title_alias"}))
 
 
 def eligible_matches(ctx, request, key):
@@ -636,10 +710,23 @@ def in_interval(interval, day):
         interval.get("end") is None or day < interval["end"])
 
 
-def check_edge(ctx, relation, seed_span, day):
-    scope = relation["attributes"].get(_SPEC["graph"]["scope_key"].split(".")[-1])
-    if scope:
-        need(seed_span is not None and ctx.branch_of(seed_span)[:len(scope)] == scope, "graph_scope")
+def assignment_interval(interval, day):
+    return not interval or (interval.get("start") is None and interval.get("end") is None) or in_interval(interval, day)
+
+
+def check_edge(ctx, relation, seed_span, day, *, other_spans=()):
+    scopes = []
+    for key in _SPEC["graph"]["scope_keys"]:
+        scope = relation
+        for part in key.split("."):
+            need(isinstance(scope, dict), "graph_scope")
+            scope = scope.get(part, {})
+        if scope:
+            need(isinstance(scope, list) and all(isinstance(marker, str) for marker in scope), "graph_scope")
+            scopes.append(scope)
+    if scopes:
+        paths = [ctx.branch_of(span) for span in (seed_span, *other_spans) if span is not None]
+        need(any(all(path[:len(scope)] == scope for scope in scopes) for path in paths), "graph_scope")
     need(in_interval(relation["interval"], day), "graph_interval")
 
 
@@ -698,7 +785,9 @@ def check_graph(ctx, request, relation, matched, series, item_id, revision_id, a
     seed_key = (seed["criterion"]["series"], seed["criterion"]["item_id"], seed["revision_id"])
     need(operative_or_proven(ctx.member(ctx.member_row(*seed_key), day), day), "graph_seed")
     matched_seed = seed["proof"]["matched_on"]
-    check_edge(ctx, relation, matched_seed.get("span") or matched_seed.get("evidence_span"), day)
+    spans = [match["matched_on"].get("span") or match["matched_on"].get("evidence_span")
+             for match in eligible_matches(ctx, request, seed_key[:2]) if match["revision_id"] == seed_key[2]]
+    check_edge(ctx, relation, matched_seed.get("span") or matched_seed.get("evidence_span"), day, other_spans=spans)
     need(ctx.operative_edition(series, item_id, day) == revision_id, "graph_edition")
     need(member_state(ctx.member(ctx.member_row(series, item_id, revision_id), day), day) == "시행 중", "graph_endpoint")
     check_evidence_span(ctx, relation, matched, seed_key[2])
@@ -754,6 +843,9 @@ def check_proof(ctx, request, proof, series, item_id, revision_id, row_kind, ans
         alias = ctx.aliases.get(matched["alias_id"])
         need(alias is not None and alias["resolves_to"] == {"type": "criterion", "id": f"{series}:{item_id}"}
              and supported(ctx, request, matched), "alias_unproven")
+        need(not any(norm(canary["query"]) == norm(request["query"])
+                     and canary["must_not_resolve_to"] == alias["resolves_to"] for canary in alias.get("canaries", ())),
+             "alias_canary")
         need(proof["grant_ref"] == alias["grant_ref"], "alias_grant")
         check_alias_source(ctx, alias)
     need(any(match["series"] == series and match["item_id"] == item_id and match["revision_id"] == revision_id
@@ -908,9 +1000,12 @@ def check_response(ctx, record):
             row_filters(ctx, request, key, row, state)
             check_ledger_qualifier(ctx, row)
             check_proof(ctx, request, found["proof"], *key, found["revision_id"], found["source"], record["answers"])
-            if found["source"] == "lexical":
+            if found["source"] in ("lexical", "semantic"):
                 need("title_alias" not in supported(ctx, request, found["proof"]["matched_on"]), "exact_demoted")
-            need(not any(match.get("required_exact") for match in eligible_matches(ctx, request, key)),
+            need(not any(match.get("required_exact") and match["matched_on"] == found["proof"]["matched_on"]
+                         for match in ctx.matches if (match["series"], match["item_id"], match["revision_id"])
+                         == (*key, found["revision_id"])), "exact_demoted")
+            need(not any(requires_answer(ctx, request, match) for match in eligible_matches(ctx, request, key)),
                  "exact_demoted")
         except Fail as failure:
             failed.add(key)
@@ -948,25 +1043,31 @@ def check_response(ctx, record):
     if missing_context and not codes:
         codes.append("context_missing")
     required, discovery_pool = [], {}
-    for match in ctx.matches:
+    source_order = _SPEC["discovery"]["sources_by_mode"][request["mode"]]
+    for index, match in enumerate(ctx.matches):
         key = (match["series"], match["item_id"])
         if key in failed or not match_is_eligible(ctx, request, match):
             continue
-        if match.get("required_exact"):
-            if (valid_answer_witness(ctx, request, match) or key in discovered) and key not in required:
+        if requires_answer(ctx, request, match):
+            if key not in required:
                 required.append(key)
         elif key not in answered:
             source = match.get("source", "lexical")
             if valid_match_proof(ctx, request, match, source, record["answers"]):
-                discovery_pool.setdefault(key, source)
-    source_order = _SPEC["discovery"]["sources_by_mode"][request["mode"]]
-    ranked = sorted(discovery_pool, key=lambda key: source_order.index(discovery_pool[key]))
-    graph_keys = [key for key in ranked if discovery_pool[key] == "graph"]
+                rank = (source_order.index(source), index, source)
+                discovery_pool[key] = min(rank, discovery_pool.get(key, rank))
+    ranked = sorted(discovery_pool, key=discovery_pool.get)
+    graph_keys = [key for key in ranked if discovery_pool[key][2] == "graph"]
     allowed_graph = set(graph_keys[:_SPEC["discovery"]["graph"]["cap"]])
-    visible = [key for key in ranked if discovery_pool[key] != "graph" or key in allowed_graph]
+    visible = [key for key in ranked if discovery_pool[key][2] != "graph" or key in allowed_graph]
     for key in visible[:_SPEC["discovery"]["cap"]]:
         if key not in discovered:
             codes.append("match_missing")
+    emitted = [((row["criterion"]["series"], row["criterion"]["item_id"]), row["source"])
+               for row in record["discovery"]]
+    expected = [(key, discovery_pool[key][2]) for key in visible[:_SPEC["discovery"]["cap"]]]
+    if not codes and emitted != expected:
+        codes.append("discovery_order")
     for key in required:
         answer = answered.get(key)
         if answer is None:
@@ -986,7 +1087,19 @@ def check_response(ctx, record):
 
 def fact_in_span(fact, value, text):
     token = value_token(fact, value)
-    if token is not None and not token_in(text, token):
+    period = value.get("period") if fact == "quantity_limit" else None
+    if period is not None:
+        phrases = _SPEC["checker_tables"]["qualifier_phrases"].get(period, [period])
+        for phrase in phrases:
+            marker = re.escape(phrase)
+            prefix = rf"(?<![A-Za-z가-힣]){marker}(?=\s|[0-9])\s*(?:(?:최대|up to)\s*)?"
+            suffix = rf"\s*/\s*{marker}(?!\w)"
+            pattern = token_pattern(token)
+            if re.search(rf"{prefix}{pattern}|{pattern}{suffix}", text, re.IGNORECASE):
+                break
+        else:
+            return False
+    elif token is not None and not token_in(text, token):
         return False
     if fact == "applies_basis":
         phrases = _SPEC["checker_tables"]["basis_phrases"]
@@ -994,7 +1107,8 @@ def fact_in_span(fact, value, text):
         return mentioned == {value["basis"]}
     if fact == "unresolved_reference":
         return value["cited_text"] in text
-    values = {key: item for key, item in value.items() if key not in {"percent", "amount", "count", "unit"}}
+    values = {key: item for key, item in value.items()
+              if key not in {"percent", "amount", "count", "unit"} and not (period is not None and key == "period")}
     for item in values.values():
         for term in item if isinstance(item, list) else [item]:
             if term is not None:
@@ -1054,6 +1168,12 @@ def check_branch_fact(ctx, record):
         need(derived == record["branch"], "branch_scope")
     interval = record["interval"]
     start, end = interval["start"], interval["end"]
+    try:
+        for boundary in (start, end):
+            if boundary is not None:
+                parse_date(boundary)
+    except ValueError:
+        raise Fail("fact_interval") from None
     need(start is None or end is None or start < end, "interval_order")
     cap = member.get("unverified_from")
     need(start is not None and any(
@@ -1064,9 +1184,10 @@ def check_branch_fact(ctx, record):
          "fact_interval")
     need(not any((end is None or left < end) and (right is None or start < right)
                  for left, right in member.get("conflicts", [])), "fact_interval")
-    for feed in ctx.member_feeds(row):
-        last = previous_day(end) if end else None
-        need(last is not None and covers(feed, start) and covers(feed, last)
+    feeds = ctx.member_feeds(row)
+    last = previous_day(end) if end else min(feed["verified_through"] for feed in feeds)
+    for feed in feeds:
+        need(start <= last and covers(feed, start) and covers(feed, last)
              and not any(hole["from"] <= last and start <= hole["until"] for hole in feed["holes"]),
              "fact_interval")
         if feed["historical"] != "verified":
