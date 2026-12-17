@@ -52,6 +52,7 @@ CLI_MODULES = {
         "parse_hira_guideline",
         "parse_hira_onc",
         "rebuild_product_identity_coverage",
+        "rebuild_permit_link_coverage",
         "relations",
         "rules",
         "replay_ledger",
@@ -74,10 +75,11 @@ PURE_MODULES = {
     "contracts.table_records", "parsing.annex_titles", "parsing.hira_drug", "parsing.mfds_text",
     "parsing.table_grid", "parsing.table_ownership", "parsing.table_placement",
     "search.mfds_match", "site.data", "site.presentation.criterion", "site.presentation.tables", "contracts.table_text",
+    "search.permit_links",
     "contracts.product_names", "contracts.public_paths", "search.names", "contracts.relations",
     "verify.site_links",
 }
-PURE_STDLIB = {"decimal", "itertools", "json", "operator", "__future__", "bisect", "collections", "collections.abc", "copy", "dataclasses", "hashlib", "re", "typing", "unicodedata", "xml.etree.ElementTree", "html", "html.parser", "datetime", "urllib.parse", "functools"}
+PURE_STDLIB = {"decimal", "fractions", "itertools", "json", "operator", "__future__", "bisect", "collections", "collections.abc", "copy", "dataclasses", "hashlib", "re", "typing", "unicodedata", "xml.etree.ElementTree", "html", "html.parser", "datetime", "urllib.parse", "functools"}
 IO_MEMBERS = {
     "accept", "bind", "connect", "create_connection", "exec_module", "file_digest", "get_data", "get_resource_reader",
     "get_source", "glob", "iterdir", "listen", "load_module", "mkdir", "open", "open_code", "read", "read_bytes",
@@ -91,6 +93,11 @@ UNSAFE_NAMES = {
 }
 
 ALLOWED_IMPORTS = {
+    "cli.rebuild_permit_link_coverage": {
+        "contracts.product_names", "infra.common", "search.permit_links", "search.product_identity",
+        "search.product_identity_normalize", "search.product_membership",
+        "sources.mfds.client", "storage.hira_products", "storage.product_identity",
+    },
     "cli.rebuild_product_identity_coverage": {
         "infra.common", "search.product_identity_normalize", "storage.hira_products",
     },
@@ -455,6 +462,7 @@ ALLOWED_IMPORTS = {
                         "search.product_membership", "search.query_shape"},
     "search.product_identity": {"contracts.criteria_constants", "contracts.hira_products", "contracts.product_names", "search.query_shape"},
     "search.product_identity_normalize": {"search.product_membership"},
+    "search.permit_links": set(),
     "search.product_shards": {"contracts.hira_products", "search.query_shape"},
     "search.query_shape": {"contracts.coverage_dates", "contracts.criteria_constants", "contracts.criterion_codes",
                            "contracts.stage4b", "contracts.text_normalization"},
@@ -538,6 +546,7 @@ ALLOWED_IMPORTS = {
     "storage.mfds_db": {"contracts.criteria_constants", "storage.mfds", "storage.mfds_state"},
     "storage.mfds_public": {"contracts.source_authorization", "infra.common"},
     "storage.mfds_state": {"infra.common"},
+    "storage.product_identity": {"infra.common", "storage.hira_products"},
     "storage.normalized": {"contracts.criteria_constants", "contracts.paths"},
     "storage.qa_sources": {"contracts.criteria_constants", "infra.checked_files", "infra.common"},
     "storage.hira_products": {"contracts.hira_products", "infra.checked_files", "infra.common"},

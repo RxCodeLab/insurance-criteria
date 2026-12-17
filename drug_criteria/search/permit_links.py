@@ -1,0 +1,386 @@
+from collections import defaultdict
+from datetime import date
+from decimal import Decimal, localcontext
+from fractions import Fraction
+import re
+from unicodedata import normalize
+
+
+_NUMBER = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?"
+_ANNOTATION = re.compile(r"\(([^()]*)\)")
+_SUFFIX = re.compile(r"_\(([^()]*)\)$")
+_MAKER = re.compile(r"\((?:주|유)\)|주식회사|유한회사|\s+")
+_COMPONENT_START = re.compile(r"(?:^|[;|\n])\s*(?=(?:총량|성분명)\s*:)")
+_MATERIAL_FIELDS = re.compile(r"(?:^|\|)\s*(총량|성분명|분량|단위|규격|성분정보|비고)\s*:\s*")
+_BASIS = re.compile(r"^\(?\s*([^()|,:;]+?)(?:으로서|로서)\s*(.+?)\s*\)?$")
+_DENOMINATOR_PREFIX = re.compile(r"^(?:이\s*약|본품|완제)\s*")
+_PERMIT_FIELDS = {
+    "edi": "EDI_CODE", "maker": "ENTP_NAME", "name_core": "ITEM_NAME",
+    "moieties": "MAIN_ITEM_INGR,MAIN_INGR_ENG", "route": "UD_DOC_DATA",
+    "form": "ITEM_NAME,CHART", "strengths": "MATERIAL_NAME",
+}
+_PRODUCT_FIELDS = {
+    "edi": "mdsCd", "maker": "mnfEntpNm", "name_core": "itmNm",
+    "moieties": "gnlNmCd,itmNm", "route": "gnlNmCd,injcPthNm,itmNm",
+    "form": "gnlNmCd", "strengths": "itmNm,unit,nomNm",
+}
+_TRACKED_FIELDS = {
+    "edi": "edi_code", "maker": "entp_name", "name_core": "item_name",
+    "moieties": "main_item_ingr,main_item_ingr_eng", "route": "usage_revisions",
+    "form": "item_name", "strengths": "MATERIAL_NAME",
+}
+
+
+def _text(value):
+    return normalize("NFKC", value or "").casefold().strip()
+
+
+def _key(value):
+    return re.sub(r"\s+", "", _text(value))
+
+
+def _ingredient_key(value):
+    return re.sub(r"[^가-힣a-z0-9]", "", _text(value))
+
+
+def _pattern(values):
+    return "|".join(re.escape(value) for value in sorted(values, key=len, reverse=True))
+
+
+def _day(value):
+    if not re.fullmatch(r"[0-9]{8}", value or ""):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def compile_rules(rules, denominator_units):
+    policy = rules["strength"]
+    amounts = {_text(alias): (canonical, Fraction(factor))
+               for canonical, units in policy["numerators"].items() for alias, factor in units.items()}
+    per = {_text(alias): (canonical, Fraction(factor))
+           for canonical, units in denominator_units.items() for alias, factor in units.items()}
+    unit = _pattern(amounts)
+    count = _pattern(policy["count_units"])
+    return rules | {
+        "amounts": amounts,
+        "denominators": per,
+        "quantity": re.compile(rf"(?<![\d.,/])({_NUMBER})\s*({unit})(?![a-z가-힣])"),
+        "label_dose": re.compile(rf"(?<![\d.,/])({_NUMBER})\s*({unit})(?=$|\s*/|\s*(?:{count})$)"),
+        "per": re.compile(rf"({_NUMBER})?\s*({_pattern(per)})(?![a-z])"),
+        "routes": {route: re.compile("|".join(patterns)) for route, patterns in rules["route_patterns"].items()},
+        "forms": sorted(((label, form) for form, labels in rules["form_labels"].items() for label in labels),
+                        key=lambda item: -len(item[0])),
+        "gas": re.compile("|".join(rules["gas_names"])),
+    }
+
+
+def edi_codes(value):
+    return sorted({part.strip().upper() for part in (value or "").split(",") if part.strip()})
+
+
+def _label(value):
+    return _text(re.split(r"_\s*\(", value, maxsplit=1)[0])
+
+
+def _name_core(value, moieties, aliases, rules):
+    prefix, opening, suffix = _label(value).partition("(")
+    qualifiers = opening + suffix
+    if qualifiers.startswith("(") and qualifiers.endswith(")"):
+        if aliases.get(_ingredient_key(qualifiers[1:-1])) in moieties:
+            qualifiers = ""
+    return _key(rules["label_dose"].sub("", prefix.strip()) + qualifiers)
+
+
+def _maker(value):
+    return _MAKER.sub("", _text(value))
+
+
+def _route(usage, rules):
+    text = " ".join(_text(usage).split())
+    routes = [route for route, pattern in rules["routes"].items() if pattern.search(text)]
+    return routes[0] if len(routes) == 1 else None
+
+
+def _form(name, chart, rules):
+    label = _label(name)
+    while (plain := _ANNOTATION.sub("", label)) != label:
+        label = plain
+    label = rules["label_dose"].sub("", label).strip()
+    for word, form in rules["forms"]:
+        if label.endswith(word) or (len(word) > 1 and word in _text(chart)):
+            return form
+    return None
+
+
+def _positive(value):
+    if not re.fullmatch(_NUMBER, value):
+        return None
+    number = Fraction(value.replace(",", ""))
+    return number if number > 0 else None
+
+
+def _quantity(amount, unit, lookup):
+    number = _positive(amount)
+    if number is None or unit not in lookup:
+        return None
+    canonical, factor = lookup[unit]
+    return canonical, number * factor
+
+
+def _denominator(text, rules, *, permit=False):
+    text = _DENOMINATOR_PREFIX.sub("", _text(text))
+    match = rules["per"].match(text) if permit else rules["per"].fullmatch(text)
+    if match is None or (permit and match[1] is None):
+        return None
+    if permit:
+        tail = text[match.end():].strip()
+        allowed = r"(?:중|당|\([^()]*\)\s*중?|" + _NUMBER + r"\s*(?:mg|g|밀리그램|그램)\s*중?)?"
+        if not re.fullmatch(allowed, tail):
+            return None
+    return _quantity(match[1] or "1", match[2], rules["denominators"])
+
+
+def _material_components(material, component_aliases, rules):
+    variants = defaultdict(set)
+    denominator = None
+    for chunk in _COMPONENT_START.split(_text(material)):
+        fields = _MATERIAL_FIELDS.split(chunk)
+        fields = {key: value.strip() for key, value in zip(fields[1::2], fields[2::2], strict=True)}
+        if "총량" in fields:
+            denominator = _denominator(fields["총량"], rules, permit=True)
+        name = fields.get("성분명", "")
+        moiety = component_aliases.get(_ingredient_key(name))
+        if not moiety:
+            continue
+        if not denominator or not (amount := _quantity(fields.get("분량", ""), fields.get("단위", ""), rules["amounts"])):
+            variants[moiety].add(None)
+            continue
+        strength_rules = rules["strength"]
+        salt = any(marker in name for marker in strength_rules["salt_markers"])
+        choices = {(amount, denominator, "salt" if salt else "base")}
+        info = fields.get("성분정보", "")
+        if statement := _BASIS.fullmatch(info):
+            name_as, stated = statement.groups()
+            alias = component_aliases.get(_ingredient_key(name_as))
+            if (salt and alias == moiety and _ingredient_key(name_as) != _ingredient_key(name)
+                    and _ingredient_key(name_as) not in strength_rules["non_base_basis"]
+                    and (match := rules["quantity"].fullmatch(stated))
+                    and (base := _quantity(match[1], match[2], rules["amounts"]))):
+                basis = "salt" if any(marker in name_as for marker in strength_rules["salt_markers"]) else "base"
+                choices.add((base, denominator, basis))
+        elif "로서" in info:
+            variants[moiety].add(None)
+        variants[moiety].add(frozenset(choices))
+    return {moiety: next(iter(choices)) for moiety, choices in variants.items()
+            if len(choices) == 1 and None not in choices}
+
+
+def _read_offer(value, moiety, rules, *, label=False, implicit=None):
+    pattern = rules["label_dose"] if label else rules["quantity"]
+    match = pattern.search(value)
+    if not match:
+        return None
+    amount = _quantity(match[1], match[2], rules["amounts"])
+    tail = value[match.end():].strip()
+    if tail.startswith("/"):
+        denominator = _denominator(tail[1:], rules)
+    elif not tail or (label and tail in rules["strength"]["count_units"]):
+        denominator = implicit
+    else:
+        return None
+    if not amount:
+        return None
+    return amount, denominator, moiety
+
+
+def _product_offers(row, moieties, aliases, rules):
+    name = _text(row.get("itmNm", ""))
+    suffix = _SUFFIX.search(name)
+    label = _label(name)
+    while (plain := _ANNOTATION.sub("", label)) != label:
+        label = plain
+    billing_unit = _text(row.get("unit", ""))
+    implicit = None
+    if billing_unit in rules["strength"]["count_units"] and _text(row.get("nomNm", "")) == "1":
+        implicit = (billing_unit, Fraction(1))
+    offers, incomplete = defaultdict(list), False
+    mono = moieties[0] if len(moieties) == 1 else None
+    if mono and (offer := _read_offer(label, mono, rules, label=True, implicit=implicit)):
+        offers[mono].append(offer)
+    for component in re.split(r"\s*[+;]\s*", suffix[1]) if suffix else ():
+        if match := rules["quantity"].search(component):
+            substance = _ingredient_key(component[:match.start()].rstrip(" ,"))
+            moiety = aliases.get(substance) if substance else mono
+            if moiety in moieties and (offer := _read_offer(component, moiety, rules, implicit=implicit)):
+                offers[moiety].append(offer)
+            else:
+                incomplete = True
+    return offers, incomplete
+
+
+def _equivalent_units(left, right, moiety, rules):
+    return left == right or ({left, right} == {"IU", "units"}
+                            and moiety in rules["strength"]["iu_units_equivalent_moieties"])
+
+
+def _amount_match(offer, permit, rules):
+    (unit, amount), per, moiety = offer
+    comparable = [(other, scale, basis) for (other_unit, other), (per_unit, scale), basis in permit
+                  if per is not None and per[0] == per_unit and _equivalent_units(unit, other_unit, moiety, rules)]
+    if not comparable:
+        return "missing", None
+    bases = {basis for other, scale, basis in comparable if amount * scale == other * per[1]}
+    if len(bases) == 1:
+        return "agree", next(iter(bases))
+    return ("missing" if bases else "disagree"), None
+
+
+def _number_text(number):
+    with localcontext() as context:
+        context.prec = len(str(number.numerator)) + number.denominator.bit_length()
+        return format((Decimal(number.numerator) / Decimal(number.denominator)).normalize(), "f")
+
+
+def _strength_evidence(offer, basis, source):
+    (unit, amount), per, moiety = offer
+    return {"moiety": moiety, "amount": _number_text(amount), "unit": unit,
+            "basis": basis, "per": f"{_number_text(per[1])} {per[0]}",
+            "role": "moiety_amount" if basis == "base" else "substance_amount",
+            "certainty": "reviewed", "source": source}
+
+
+def _quantity_view(moiety, amount, denominator):
+    unit, number = amount
+    return {"moiety": moiety, "amount": _number_text(number), "unit": unit,
+            "per": f"{_number_text(denominator[1])} {denominator[0]}" if denominator else None}
+
+
+def _strength_status(offers, components, moieties, source, rules):
+    proven = []
+    statuses = set()
+    for moiety in moieties:
+        candidates = offers.get(moiety, ())
+        amounts = components.get(moiety)
+        checks = [_amount_match(offer, amounts, rules) if offer and amounts else ("missing", None)
+                  for offer in candidates]
+        states = {state for state, _ in checks}
+        if not checks or "disagree" in states:
+            statuses.add("disagree" if checks else "missing")
+            continue
+        match = next(((offer, basis) for offer, (state, basis) in zip(candidates, checks, strict=True)
+                      if state == "agree"), None)
+        if match:
+            proven.append(_strength_evidence(*match, source))
+        if states != {"agree"}:
+            statuses.add("missing")
+    if not moieties or set(components) != set(moieties):
+        statuses.add("missing")
+    state = "disagree" if "disagree" in statuses else "missing" if statuses else "agree"
+    return state, proven if len(proven) == len(moieties) else []
+
+
+def _comparison(field, product, permit, status, permit_field):
+    if status is None:
+        status = "missing" if not product or not permit else "agree" if product == permit else "disagree"
+    return {"field": field, "product_value": product, "other_value": permit, "state": status,
+            "source": {"product": _PRODUCT_FIELDS[field], "permit": permit_field}}
+
+
+def _validity(row, permit, catalogue_on, status):
+    observation = _day(catalogue_on)
+    start = _day(permit["permit_date"])
+    end = _day(permit["cancel_date"])
+    price_start = _day(row.get("adtStaDd"))
+    if (status != "exact" or row.get("payTpNm") == "삭제" or not observation or not start
+            or catalogue_on != permit["observed_on"] or observation < start
+            or (price_start and observation < price_start)
+            or (permit["cancel_date"] and (not end or observation >= end))):
+        return None
+    locator = {"product": "catalogue snapshot", "permit": "MFDS permit observation"}
+    return {"valid_from": catalogue_on, "valid_through": catalogue_on, "source": locator}
+
+
+def classify_permit(row, identity, permit, catalogue_on, aliases, rules):
+    code = identity["insurance_code"]
+    source = permit["source"]
+    product_moieties = tuple(identity["moieties"])
+    permit_moieties = tuple(permit["moieties"])
+    shared_moieties = set(product_moieties).intersection(permit_moieties)
+    route = _route(permit["usage"], rules)
+    form = _form(permit["item_name"], permit["chart"], rules)
+    codes = edi_codes(permit["edi_code"])
+    offers, incomplete = _product_offers(row, product_moieties, aliases, rules)
+    components = _material_components(permit["material"], permit["component_aliases"], rules)
+    strength_state, strengths = _strength_status(offers, components, product_moieties, source + "#MATERIAL_NAME", rules)
+    fields = {
+        "edi": (code, codes, "agree" if code in codes else "disagree" if codes else "missing"),
+        "maker": (_maker(row.get("mnfEntpNm")), _maker(permit["entp_name"]), None),
+        "name_core": (_name_core(row.get("itmNm", ""), shared_moieties, aliases, rules),
+                      _name_core(permit["item_name"], shared_moieties, aliases, rules), None),
+        "moieties": (list(product_moieties), list(permit_moieties), None),
+        "route": (identity["clinical_route"] if identity["clinical_route"] != "unknown" else None, route, None),
+        "form": (identity["form"] if identity["form"] != "unknown" else None, form, None),
+        "strengths": (
+            [_quantity_view(moiety, offer[0], offer[1])
+             for moiety, entries in sorted(offers.items()) for offer in entries if offer],
+            [_quantity_view(moiety, amount, per) | {"basis": basis}
+             for moiety, entries in sorted(components.items()) for amount, per, basis in sorted(entries)],
+            "missing" if incomplete and strength_state == "agree" else strength_state,
+        ),
+    }
+    locators = _PERMIT_FIELDS if permit.get("evidence_kind") == "api" else _TRACKED_FIELDS
+    if usage_locator := permit.get("usage_locator"):
+        locators = locators | {"route": usage_locator}
+    comparisons = [_comparison(field, *fields[field], locators[field]) for field in rules["exact_fields"]]
+    reasons = [f"{check['field']}_{check['state']}" for check in comparisons if check["state"] != "agree"]
+    status = "conflict" if any(check["state"] == "disagree" for check in comparisons) else "ambiguous" if reasons else "exact"
+    return {
+        "record": "permit_link", "insurance_code": code, "item_seq": permit["item_seq"], "status": status,
+        "reasons": reasons, "compatibility": comparisons,
+        "observations": {"catalogue_on": catalogue_on, "permit_on": permit["observed_on"],
+                         "permit_date": permit["permit_date"] or None, "cancel_date": permit["cancel_date"] or None,
+                         "permit_usage_on": permit.get("usage_on") or permit["observed_on"],
+                         "price_start": row.get("adtStaDd") or None, "price_status": row.get("payTpNm") or None},
+        "sources": {"catalogue": rules["sources"]["hira"], "permit": source},
+        "validity": _validity(row, permit, catalogue_on, status),
+        "strength_basis": strengths if not incomplete else [],
+        "permit_route": route,
+        "permit_package": permit["package"] or None,
+    }
+
+
+def link_product(row, identity, candidates, catalogue_on, aliases, rules):
+    code = identity["insurance_code"]
+    links = []
+    if code in rules["historical_unresolved"]:
+        status, reasons = "unlinked", ["historical_edi_unproven"]
+    elif not candidates:
+        status, reasons = "unlinked", ["no_edi_record"]
+    else:
+        links = [classify_permit(row, identity, permit, catalogue_on, aliases, rules) for permit in candidates]
+        if len(links) > 1:
+            status, reasons = "ambiguous", ["multiple_permits"]
+            for link in links:
+                link.update(status=status, reasons=[*link["reasons"], *reasons], validity=None)
+        else:
+            status, reasons = links[0]["status"], links[0]["reasons"]
+    outcome = {"insurance_code": code, "status": status, "reasons": reasons, "links": links}
+    suppress_package = (code in rules["active_mass_package_exclusions"]
+                        or bool(rules["gas"].fullmatch(_label(row.get("itmNm", "")))))
+    updates = {"package": None} if suppress_package else {}
+    if len(links) == 1:
+        link = links[0]
+        compatible = {entry["field"] for entry in link["compatibility"] if entry["state"] == "agree"}
+        if {"edi", "maker", "name_core"} <= compatible and "moieties_disagree" not in reasons:
+            if suppress_package and link["permit_package"]:
+                updates["package"] = link["permit_package"]
+            if identity["clinical_route"] == "unknown" and link["permit_route"]:
+                updates["clinical_route"] = link["permit_route"]
+            if ("moieties" in compatible and link["strength_basis"]
+                    and not {"form_disagree", "route_disagree", "strengths_disagree"}.intersection(reasons)):
+                updates["strengths"] = link["strength_basis"]
+    outcome["identity_updates"] = updates
+    return outcome

@@ -1,0 +1,34 @@
+{
+ "source": "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08",
+ "observed_on": "20261217",
+ "details": {
+  "199500497": {
+   "ITEM_SEQ": "199500497",
+   "ITEM_NAME": "멕쿨주(메토클로프라미드염산염)",
+   "ENTP_NAME": "(주)제일제약",
+   "EDI_CODE": "650500091",
+   "ITEM_PERMIT_DATE": "19950408",
+   "CANCEL_DATE": "",
+   "MATERIAL_NAME": "총량 : 1mL 중|성분명 : 메토클로프라미드염산염수화물|분량 : 5|단위 : 밀리그램|규격 : USP|성분정보 : (메토클로프라미드로서 4.231mg)",
+   "MAIN_ITEM_INGR": "[M223013]메토클로프라미드염산염수화물",
+   "MAIN_INGR_ENG": "Metoclopramide Hydrochloride Hydrate",
+   "PACK_UNIT": "2mL X 50앰플",
+   "CHART": "무색 투명한 유리용기에 든 무색-담황색의 등명한 액으로 쓴맛과 짠맛이 있다.",
+   "usage": "이 약은 정맥주사 또는 근육주사로 투여할 수 있다."
+  },
+  "199504245": {
+   "ITEM_SEQ": "199504245",
+   "ITEM_NAME": "엔토코트(부데소니드(미분화))",
+   "ENTP_NAME": "(주)대웅제약",
+   "EDI_CODE": "641606380",
+   "ITEM_PERMIT_DATE": "19950425",
+   "CANCEL_DATE": "",
+   "MATERIAL_NAME": "총량 : 주약 1정(300.13mg) 첨부용해액(115mL) 중|성분명 : 부데소니드(미분화)|분량 : 2.3|단위 : 밀리그램|규격 : 별규|성분정보 :",
+   "MAIN_ITEM_INGR": "[M256708]부데소니드(미분화)",
+   "MAIN_INGR_ENG": "Budesonide Micronized",
+   "PACK_UNIT": "(가용성 정제 + 첨부용해액병) X 7/박스",
+   "CHART": "미황색의 원형 정제 및 무색투명한 액이 충진된, 캡이 부착된 플라스틱병",
+   "usage": "항문을 통해 직장내에 투여한다."
+  }
+ }
+}

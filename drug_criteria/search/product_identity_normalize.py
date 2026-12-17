@@ -395,6 +395,26 @@ def catalogue_moiety_evidence(products, permits):
     return membership.members, membership.exact
 
 
+def apply_permit_link(identity, outcome):
+    if identity["insurance_code"] != outcome["insurance_code"]:
+        raise ValueError("Permit evidence belongs to a different product code")
+    updates = outcome["identity_updates"]
+    result = identity | updates
+    if "clinical_route" in updates:
+        result.pop("route_review", None)
+    if "strengths" in updates:
+        result.pop("strength_review", None)
+    if "package" in updates and not updates["package"]:
+        result.pop("package")
+    if result["strengths"] != "unknown" and {"package", "strengths"}.intersection(updates):
+        result["strengths"] = [
+            {key: value for key, value in strength.items() if key != "package"}
+            | ({"package": result["package"]} if result.get("package") else {})
+            for strength in result["strengths"]
+        ]
+    return result
+
+
 def product_identity_coverage(rows, moieties_by_code, *, moiety_aliases=None):
     catalogue_codes = {row["mdsCd"].strip().upper() for row in rows}
     statuses = defaultdict(Counter)

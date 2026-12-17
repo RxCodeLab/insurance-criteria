@@ -94,6 +94,7 @@ SOURCE_POLICY = {
 }
 REPOSITORY_FIXTURE_FIELDS = {"hira-product-catalogue": frozenset({
     "mdsCd", "itmNm", "gnlNmCd", "injcPthNm", "unit", "nomNm", "chgBfMdsCd", "chgAfMdsCd", "meftDivNo",
+    "mnfEntpNm", "adtStaDd", "payTpNm",
 })}
 REPOSITORY_API_FIXTURE_FIELDS = {"hira-products/lipitor.xml": frozenset({
     "adtStaDd", "chgBfMdsCd", "gnlNmCd", "injcPthNm", "itmNm", "mdsCd", "meftDivNo",

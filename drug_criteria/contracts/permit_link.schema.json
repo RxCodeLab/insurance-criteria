@@ -1,0 +1,476 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private HIRA–MFDS permit link",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record",
+    "insurance_code",
+    "item_seq",
+    "status",
+    "reasons",
+    "compatibility",
+    "observations",
+    "sources",
+    "validity",
+    "strength_basis",
+    "permit_route",
+    "permit_package"
+  ],
+  "properties": {
+    "record": {
+      "const": "permit_link"
+    },
+    "insurance_code": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z])$"
+    },
+    "item_seq": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "exact",
+        "conflict",
+        "ambiguous"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "compatibility": {
+      "type": "array",
+      "minItems": 7,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparison"
+            },
+            {
+              "properties": {
+                "field": {
+                  "const": "edi"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparison"
+            },
+            {
+              "properties": {
+                "field": {
+                  "const": "maker"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparison"
+            },
+            {
+              "properties": {
+                "field": {
+                  "const": "name_core"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparison"
+            },
+            {
+              "properties": {
+                "field": {
+                  "const": "moieties"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparison"
+            },
+            {
+              "properties": {
+                "field": {
+                  "const": "route"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparison"
+            },
+            {
+              "properties": {
+                "field": {
+                  "const": "form"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparison"
+            },
+            {
+              "properties": {
+                "field": {
+                  "const": "strengths"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalogue_on",
+        "permit_on",
+        "permit_date",
+        "cancel_date",
+        "permit_usage_on",
+        "price_start",
+        "price_status"
+      ],
+      "properties": {
+        "catalogue_on": {
+          "type": "string",
+          "pattern": "^[0-9]{8}$"
+        },
+        "permit_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{8}$"
+        },
+        "permit_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{8}$"
+        },
+        "cancel_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{8}$"
+        },
+        "permit_usage_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{8}$"
+        },
+        "price_start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{8}$"
+        },
+        "price_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalogue",
+        "permit"
+      ],
+      "properties": {
+        "catalogue": {
+          "type": "string",
+          "format": "uri"
+        },
+        "permit": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "validity": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valid_from",
+            "valid_through",
+            "source"
+          ],
+          "properties": {
+            "valid_from": {
+              "type": "string",
+              "pattern": "^[0-9]{8}$"
+            },
+            "valid_through": {
+              "type": "string",
+              "pattern": "^[0-9]{8}$"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "product",
+                "permit"
+              ],
+              "properties": {
+                "product": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "permit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "strength_basis": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/strength"
+      }
+    },
+    "permit_route": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "permit_package": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "exact"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reasons": {
+            "maxItems": 0
+          },
+          "compatibility": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "disagree",
+                      "missing"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "validity": {
+            "type": "null"
+          },
+          "reasons": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "conflict"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "compatibility": {
+            "contains": {
+              "properties": {
+                "state": {
+                  "const": "disagree"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "product_value",
+        "other_value",
+        "state",
+        "source"
+      ],
+      "properties": {
+        "field": {
+          "enum": [
+            "edi",
+            "maker",
+            "name_core",
+            "moieties",
+            "route",
+            "form",
+            "strengths"
+          ]
+        },
+        "product_value": {
+          "type": [
+            "string",
+            "null",
+            "array"
+          ]
+        },
+        "other_value": {
+          "type": [
+            "string",
+            "null",
+            "array"
+          ]
+        },
+        "state": {
+          "enum": [
+            "agree",
+            "disagree",
+            "missing"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "product",
+            "permit"
+          ],
+          "properties": {
+            "product": {
+              "type": "string",
+              "minLength": 1
+            },
+            "permit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "strength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "moiety",
+        "amount",
+        "unit",
+        "basis",
+        "per",
+        "role",
+        "certainty",
+        "source"
+      ],
+      "properties": {
+        "moiety": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "enum": [
+            "base",
+            "salt"
+          ]
+        },
+        "per": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "moiety_amount",
+            "substance_amount"
+          ]
+        },
+        "certainty": {
+          "const": "reviewed"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  }
+}

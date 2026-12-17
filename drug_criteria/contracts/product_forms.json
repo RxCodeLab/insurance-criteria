@@ -2,7 +2,8 @@
   "version": 4,
   "source": {
     "notice": "보건복지부 고시 제2010-52호 별표 2",
-    "verification": "provisional_pending_official_historical_copy",
+    "verification": "provisional_official_historical_copy_unavailable",
+    "verification_source": "https://www.law.go.kr/DRF/lawSearch.do",
     "positions": {
       "1-4": "ingredient_serial",
       "5-6": "strength_serial_or_00_for_combination",

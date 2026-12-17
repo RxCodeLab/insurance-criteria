@@ -3,15 +3,20 @@ import os
 import re
 import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 from drug_criteria.contracts.criteria_constants import DOC_SPECS, EE, DocSpec
-from drug_criteria.infra.common import http_get, redact_text
+from drug_criteria.infra.common import http_get, redact_text, today_kst
 from drug_criteria.parsing.mfds_text import normalize_ee
 from drug_criteria.sources.mfds.history_html import parse_history
 from drug_criteria.sources.mfds.merge import scalar_fields
 
 
 API_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService07/getDrugPrdtPrmsnDtlInq06"
+PERMIT_DETAIL_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08"
+PERMIT_DETAIL_FIELDS = ("ITEM_SEQ", "ITEM_NAME", "ENTP_NAME", "EDI_CODE", "ITEM_PERMIT_DATE",
+                        "CANCEL_DATE", "MATERIAL_NAME", "MAIN_ITEM_INGR", "MAIN_INGR_ENG",
+                        "PACK_UNIT", "CHART", "UD_DOC_DATA")
 HISTORY_URL = "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemChangeHistList"
 DEFAULT_PAGE_SIZE = 100
 REQUEST_SLEEP = 0.0
@@ -33,7 +38,7 @@ def redact_message(service_key: str, text: object) -> str:
     return message
 
 
-def fetch_page(service_key: str, query: dict[str, str], page_no: int, page_size: int) -> dict:
+def fetch_page(service_key: str, query: dict[str, str], page_no: int, page_size: int, *, endpoint=None) -> dict:
     params = {
         "serviceKey": service_key,
         "type": "json",
@@ -42,7 +47,7 @@ def fetch_page(service_key: str, query: dict[str, str], page_no: int, page_size:
         **query,
     }
     try:
-        raw = http_get(API_URL, params)
+        raw = http_get(endpoint or API_URL, params)
     except RuntimeError as exc:
         raise RuntimeError(redact_message(service_key, exc)) from None
     try:
@@ -73,6 +78,48 @@ def body_items(body: dict) -> list[dict]:
     if isinstance(items, list):
         return [item for item in items if isinstance(item, dict)]
     return []
+
+
+def collect_permit_link_details(service_key: str, codes: set[str]) -> dict:
+    observed_on = today_kst()
+    page_size = UNIVERSE_PAGE_SIZE
+    key = urllib.parse.unquote(service_key)
+
+    def fetch(number):
+        body = fetch_page(key, {}, number, page_size, endpoint=PERMIT_DETAIL_URL)
+        return _page_total(body, None), [
+            {field: str(row.get(field) or "") for field in PERMIT_DETAIL_FIELDS
+             if field != "UD_DOC_DATA" or codes.intersection(
+                 code.strip() for code in str(row.get("EDI_CODE") or "").split(","))}
+            for row in body_items(body)
+        ]
+
+    total, first = fetch(1)
+    page_count = -(-total // page_size)
+    seen, selected = set(), {}
+
+    def accept(number, page_total, rows):
+        if page_total != total or len(rows) != min(page_size, total - (number - 1) * page_size):
+            raise RuntimeError(f"Incomplete MFDS permit detail page {number}")
+        for row in rows:
+            seq = row["ITEM_SEQ"]
+            if not re.fullmatch(r"[0-9]+", seq) or seq in seen:
+                raise RuntimeError(f"Missing or repeated MFDS permit identifier on page {number}")
+            seen.add(seq)
+            if "UD_DOC_DATA" in row:
+                row["usage"] = normalize_ee(row.pop("UD_DOC_DATA"))
+                selected[seq] = row
+
+    if not total:
+        raise RuntimeError("The MFDS detail API returned an empty permit catalogue")
+    accept(1, total, first)
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        pages = range(2, page_count + 1)
+        for number, (page_total, rows) in zip(pages, executor.map(fetch, pages), strict=True):
+            accept(number, page_total, rows)
+    if today_kst() != observed_on:
+        raise RuntimeError("The MFDS detail collection crossed an observation date boundary")
+    return {"source": PERMIT_DETAIL_URL, "observed_on": observed_on, "universe_count": total, "details": selected}
 
 
 def fetch_history(item_seq: str, observed_at: str, spec: DocSpec = EE) -> list[dict]:
