@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "sources": {
     "hira": "https://www.data.go.kr/data/15054445/openapi.do",
     "mfds": "https://www.data.go.kr/data/15095677/openapi.do"
@@ -62,10 +62,11 @@
     ],
     "injection": [
       "(?:정맥주사|근육주사|피하주사)(?:\\s*또는\\s*(?:정맥주사|근육주사|피하주사))*로\\s*투여할 수 있다",
-      "(?:정맥|근육|피하|관절강\\s*내)(?:\\s*내)?(?:에|로)?\\s*(?:주사한다|주입한다|투여<affirmative>)",
-      "(?:정맥|근육|피하)\\s*주사한다",
-      "(?:슬|견|고|주|족|완)?관절(?:강|내)\\s*(?:내\\s*)?(?:에|로)?\\s*(?:이 약(?:을|은)\\s*)?(?:주사한다|주입한다|투여<affirmative>)",
-      "(?:복강|흉강|척수강|경막외강)\\s*(?:내\\s*)?(?:에|로)?\\s*(?:직접\\s*)?(?:주사한다|주입한다|투여<affirmative>)"
+      "(?:정맥|근육|피하|관절강\\s*내)(?:\\s*내)?(?:에|로)?\\s*(?:주사<affirmative>|주입<affirmative>|투여<affirmative>)",
+      "(?:정맥|근육|피하)\\s*주사<affirmative>",
+      "(?:슬|견|고|주|족|완)?관절(?:강|내)?\\s*(?:\\([^()]*\\)\\s*)?(?:내\\s*)?(?:에|로)?\\s*(?:이 약(?:을|은)\\s*)?(?:주사<affirmative>|주입<affirmative>|투여<affirmative>)",
+      "(?:복강|흉강|척수강|경막외강)\\s*(?:내\\s*)?(?:에|로)?\\s*(?:직접\\s*)?(?:주사<affirmative>|주입<affirmative>|투여<affirmative>)",
+      "(?:정맥|근육|피하)\\s*(?:내\\s*)?(?:에|로)?\\s*(?:주사|주입)<affirmative>"
     ],
     "oral": [
       "경구\\s*투여<affirmative>",
@@ -228,10 +229,17 @@
     "deletion": "event only"
   },
   "route_policy": {
-    "clause_separator": "[;!?。！？]|\\.(?!\\d)|(?<!\\d)\\.",
-    "affirmative_administration": "\\s*(?:한다|하고|하며|가\\s*권장(?:된다)?|되어야|해야|할\\s*수\\s*있다)",
+    "clause_separator": "([;!?。！？]|\\.(?!\\d)|(?<!\\d)\\.)",
+    "affirmative_administration": "\\s*(?:한다|하고|하며|하나|하므로|가\\s*권장(?:된다)?|되어야|해야|할\\s*수\\s*있다)",
     "prohibition": "하지\\s*말|해서는\\s*안|금지|금기|피한다|않는다|않도록",
-    "oral_fallback": "복용(?:\\s*(?:한다|하고|하며|해야|하도록|할\\s*수\\s*있다)(?![가-힣])|\\s*$)"
+    "oral_fallback": "복용(?:\\s*(?:한다|하고|하며|해야|하도록|할\\s*수\\s*있다)(?![가-힣])|\\s*$)",
+    "subject": "(?<![a-z0-9가-힣])(?:(?P<self>이\\s*약|본제|본품)(?:은|는|을|를|이|가)?|(?P<other>대조약|(?:기타|다른)\\s*약제?)(?:은|는|을|를|이|가)?|(?P<name>[a-z가-힣]+?)(?:은|는|을|를|이|가)?)(?![a-z0-9가-힣])",
+    "prohibition_backref": "^\\s*(?:위|상기|앞서|이전|이)\\s*(?:의\\s*)?(?:방법|투여\\s*(?:방법|경로)?|경로|지시|주사)",
+    "backref_prohibition": "금기|하지\\s*말|해서는\\s*안",
+    "question_marks": [
+      "?",
+      "？"
+    ]
   },
   "form_families": {
     "oral_solid": [
@@ -274,7 +282,13 @@
       "필름코팅정제",
       "필름코팅 정제",
       "필름 코팅 정제",
-      "나정"
+      "나정",
+      "원형정제",
+      "타원형정제",
+      "장방형정제",
+      "원형필름코팅정",
+      "타원형필름코팅정",
+      "장방형필름코팅정"
     ],
     "IJ": [
       "액상주사제",
@@ -287,5 +301,65 @@
   },
   "name_policy": {
     "export_annotation": "\\[\\s*수출명\\s*:[^\\[\\]]*\\]|\\(\\s*수출명\\s*:(?:[^()]|\\([^()]*\\))*\\)"
+  },
+  "substance_form_qualifiers": {
+    "source": "MFDS 성분명 표기",
+    "remove": [
+      "미분화|무정형|고체\\s*분산체|결정",
+      "\\b(?:micronized|amorphous|solid\\s+dispersion)\\b"
+    ],
+    "extract_spellings": [
+      [
+        "(?:건조|연조|유동)\\s*\\)?\\s*엑스",
+        "엑스"
+      ],
+      [
+        "\\b(?:dried|dry|soft|fluid)\\s+extract\\b",
+        "extract"
+      ]
+    ]
+  },
+  "chart_form_endings": [
+    "제",
+    "제이다",
+    "이다",
+    "으로"
+  ],
+  "generic_name_forms": {
+    "정": {
+      "family": "oral_solid"
+    },
+    "캡슐": {
+      "family": "oral_solid",
+      "forms": [
+        "CE",
+        "CH",
+        "CR",
+        "CS"
+      ]
+    },
+    "주": {
+      "family": "injection",
+      "default": "IJ"
+    },
+    "액": {
+      "forms": [
+        "OS",
+        "SI",
+        "SS",
+        "SY",
+        "IJ"
+      ]
+    }
+  },
+  "chart_capsule_contents": {
+    "forms": [
+      "CE",
+      "CH",
+      "CR",
+      "CS"
+    ],
+    "contents_pattern": "과립|분말|가루|펠[렛릿]|내용물",
+    "container_pattern": "캡슐(?:에\\s*(?:충전|든|들어)|\\s*안|가?제?(?:이다|으로)|[^\\n.]{0,14}내용물)|(?:충전|들어\\s*있|내용물|들어\\s*있는)[^\\n.]{0,45}캡슐"
   }
 }

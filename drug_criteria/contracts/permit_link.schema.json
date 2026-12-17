@@ -432,7 +432,8 @@
         "per",
         "role",
         "certainty",
-        "source"
+        "source",
+        "basis_substance"
       ],
       "properties": {
         "moiety": {
@@ -451,7 +452,8 @@
           "enum": [
             "base",
             "salt"
-          ]
+          ],
+          "description": "Relative to the canonical moiety key. Base is the same resolved substance, including when the canonical key itself names a salt. Salt is a different resolved substance associated with that moiety."
         },
         "per": {
           "type": "string",
@@ -469,6 +471,11 @@
         "source": {
           "type": "string",
           "format": "uri"
+        },
+        "basis_substance": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Resolved key of the substance whose quantity was used."
         }
       }
     }

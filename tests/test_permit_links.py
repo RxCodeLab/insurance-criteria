@@ -8,7 +8,7 @@ import pytest
 
 from drug_criteria.cli.rebuild_permit_link_coverage import coverage_receipt
 from drug_criteria.search.permit_crosswalk import ProductCrosswalk
-from drug_criteria.search.permit_links import _number_text, compile_rules, link_product
+from drug_criteria.search.permit_links import _form, _number_text, _route, compile_rules, link_product
 from drug_criteria.search.product_identity_normalize import (
     PRODUCT_FORMS, _amount_ratio, _matches_active_mass, apply_permit_link,
     normalize_product_identity,
@@ -31,6 +31,15 @@ FIXTURE = Path(__file__).with_name("fixtures") / "permit_links" / "meccol.json"
 MOIETY = "metoclopramide"
 ALIASES = {"메토클로프라미드염산염": MOIETY, "메토클로프라미드염산염수화물": MOIETY,
            "메토클로프라미드": MOIETY}
+SUBSTANCES = {
+    "메토클로프라미드": MOIETY,
+    "메토클로프라미드염산염": "metoclopramide hydrochloride",
+    "메토클로프라미드염산염수화물": "metoclopramide hydrochloride hydrate",
+    "메토클로프라미드수화물": "metoclopramide hydrate",
+    "검토성분": "second component",
+    "성분": "test substance",
+}
+HYDRATE_OFFER = "메토클로프라미드염산염수화물, "
 
 
 @pytest.fixture
@@ -48,7 +57,7 @@ def classify(row, permits, *, moieties=(MOIETY,), clinical=None, form=None, obse
         identity["clinical_route"] = clinical
     if form is not None:
         identity["form"] = form
-    keys = {"메토클로프라미드": MOIETY} if substance_keys is None else substance_keys
+    keys = SUBSTANCES if substance_keys is None else substance_keys
     outcome = link_product(row, identity, permits, observed_on, aliases, RULES, substance_keys=keys)
     for link in outcome["links"]:
         VALIDATOR.validate(link)
@@ -158,9 +167,99 @@ def test_multiple_edi_candidates_cannot_produce_an_exact_link(meccol):
 def test_base_and_salt_match_after_unit_conversion(meccol):
     row, permit = meccol
     for replacement, basis in [("0.01g/2mL", "salt"), ("8462μg/2mL", "base")]:
-        identity, result = classify(dict(row, itmNm=row["itmNm"].replace("10mg/2mL", replacement)), [permit])
+        annotated = row["itmNm"].replace(HYDRATE_OFFER, "").replace("10mg/2mL", replacement)
+        identity, result = classify(dict(row, itmNm=annotated), [permit])
         assert result["status"] == "exact"
         assert identity["strengths"][0]["basis"] == basis
+
+
+def test_named_hydrate_cannot_match_a_free_moiety_amount(meccol):
+    row, permit = meccol
+    hydrate_offer = dict(row, itmNm=row["itmNm"].replace("10mg/2mL", "8462μg/2mL"))
+    _, result = classify(hydrate_offer, [permit])
+    assert result["status"] == "conflict"
+    assert result["reasons"] == ["strengths_disagree"]
+    assert not result["links"][0]["strength_basis"]
+    free_offer = dict(hydrate_offer, itmNm=hydrate_offer["itmNm"].replace(HYDRATE_OFFER, "메토클로프라미드, "))
+    identity, result = classify(free_offer, [permit])
+    assert result["status"] == "exact"
+    assert identity["strengths"][0]["basis_substance"] == MOIETY
+
+
+def test_permit_bilingual_pair_resolves_a_named_offer_despite_global_variant(meccol):
+    row, permit = meccol
+    local = {"메토클로프라미드염산염수화물": "metoclopramide hydrochloride hydrate"}
+    permit = dict(permit, substance_keys=local)
+    global_variant = SUBSTANCES | {"메토클로프라미드염산염수화물": "metoclopramide hydrochloride monohydrate"}
+    identity, result = classify(row, [permit], substance_keys=global_variant)
+    assert result["status"] == "exact"
+    assert identity["strengths"][0]["basis_substance"] == local["메토클로프라미드염산염수화물"]
+
+
+def _synthetic_crosswalk(row, permit):
+    code = row["mdsCd"]
+    product = {"insurance_code": code, "name": row["itmNm"], "ingredient_code": row["gnlNmCd"],
+               "source_fields": row, "coverage": "급여", "effective_date": CATALOGUE_DAY}
+    return ProductCrosswalk({code: product}, {permit["item_seq"]: permit},
+                            {"catalogue_on": CATALOGUE_DAY}, json.loads(CONTRACT.read_bytes()))
+
+
+def test_korean_amlodipine_statement_resolves_to_base_from_bilingual_pair(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm="검토정5mg(암로디핀베실산염)_(6.944mg/1정)", gnlNmCd="123401ATB",
+               injcPthNm="내복", unit="정", nomNm="1")
+    permit = dict(permit, item_name="검토정5mg(암로디핀베실산염)", chart="흰색의 정제",
+                  usage="경구로 투여한다.", main_item_ingr="암로디핀베실산염",
+                  main_item_ingr_eng="Amlodipine Besylate",
+                  material="총량 : 1정 중|성분명 : 암로디핀베실산염|분량 : 6.944|단위 : 밀리그램|성분정보 : 암로디핀으로서 5mg")
+    identity, result = _synthetic_crosswalk(row, permit).product(row["mdsCd"])
+    assert result["status"] == "exact"
+    assert (identity["strengths"][0]["basis"], identity["strengths"][0]["basis_substance"]) == ("base", "amlodipine")
+
+
+@pytest.mark.parametrize(("name", "english", "moiety"), [
+    ("리바록사반(미분화)", "Rivaroxaban Micronized", "rivaroxaban"),
+    ("이트라코나졸고체분산체", "Itraconazole Solid Dispersion", "itraconazole"),
+    ("은행엽건조엑스", "Ginkgo Biloba Leaf Dried Extract", "ginkgo biloba leaf extract"),
+    ("은행엽엑스", "Ginkgo Leaf Extract", "ginkgo biloba leaf extract"),
+])
+def test_physical_form_and_extract_spellings_are_base(meccol, name, english, moiety):
+    row, permit = meccol
+    label = name.partition("(")[0]
+    row = dict(row, itmNm=f"검토정10mg({label})_(10mg/1정)", gnlNmCd="123401ATB",
+               injcPthNm="내복", unit="정", nomNm="1")
+    permit = dict(permit, item_name=row["itmNm"].split("_(")[0], chart="정제",
+                  usage="경구로 투여한다.", main_item_ingr=name, main_item_ingr_eng=english,
+                  material=f"총량 : 1정 중|성분명 : {name}|분량 : 10|단위 : 밀리그램")
+    crosswalk = _synthetic_crosswalk(row, permit)
+    identity, result = crosswalk.product(row["mdsCd"])
+    assert result["status"] == "exact"
+    strength = identity["strengths"][0]
+    assert (strength["basis"], strength["basis_substance"]) == ("base", moiety)
+
+
+def test_unresolved_substance_has_unknown_basis_and_cannot_prove_exactness(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm=row["itmNm"].replace(HYDRATE_OFFER, ""))
+    _, result = classify(row, [permit], substance_keys={})
+    assert result["status"] == "ambiguous"
+    check = next(c for c in result["links"][0]["compatibility"] if c["field"] == "strengths")
+    assert {amount["basis"] for amount in check["other_value"]} == {"unknown"}
+    assert not result["identity_updates"]
+
+
+def test_canonical_key_can_itself_be_a_salt(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm="검토정70mg(알렌드론산나트륨수화물)_(91.37mg/1정)", gnlNmCd="123401ATB",
+               injcPthNm="내복", unit="정", nomNm="1")
+    permit = dict(permit, item_name=row["itmNm"].split("_(")[0], chart="정제", usage="경구로 투여한다.",
+                  main_item_ingr="알렌드론산나트륨수화물", main_item_ingr_eng="Sodium Alendronate Hydrate",
+                  material="총량 : 1정 중|성분명 : 알렌드론산나트륨수화물|분량 : 91.37|단위 : 밀리그램|성분정보 : 알렌드론산으로서 70mg")
+    identity, result = _synthetic_crosswalk(row, permit).product(row["mdsCd"])
+    assert result["status"] == "exact"
+    strength = identity["strengths"][0]
+    assert (strength["moiety"], strength["basis"], strength["basis_substance"]) == (
+        "sodium alendronate", "salt", "alendronate")
 
 
 def test_decimal_evidence_preserves_exact_display_precision():
@@ -170,7 +269,7 @@ def test_decimal_evidence_preserves_exact_display_precision():
 
 def test_iu_and_units_require_an_explicit_moiety_equivalence(meccol):
     row, permit = meccol
-    row = dict(row, itmNm=row["itmNm"].replace("10mg/2mL", "10단위/2mL"))
+    row = dict(row, itmNm=row["itmNm"].replace(HYDRATE_OFFER, "").replace("10mg/2mL", "10단위/2mL"))
     material = "총량 : 1mL 중|성분명 : 성분|분량 : 5|단위 : IU"
     for moiety, status in [(MOIETY, "ambiguous"), ("human insulin", "exact")]:
         aliases = dict.fromkeys((*ALIASES, "성분"), moiety)
@@ -246,6 +345,69 @@ def test_explicit_injection_instruction_outranks_oral_fallback(meccol):
     assert result["status"] == "exact"
 
 
+@pytest.mark.parametrize("usage", [
+    "대조약은 정맥 주사한다. 이 약은 물과 함께 복용한다.",
+    "정맥 주사한다? 이 약은 식후에 입으로 복용한다.",
+    "정맥 주사한다.\n위 방법은 금기다. 이 약은 식후에 입으로 복용한다.",
+])
+def test_comparator_question_and_referenced_prohibition_do_not_prove_route(meccol, usage):
+    row, permit = meccol
+    _, result = classify(row, [dict(permit, usage=usage)])
+    assert result["status"] == "conflict"
+    assert result["links"][0]["permit_route"] == "oral"
+
+
+def test_comparator_cannot_supply_oral_fallback(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm="검토정_(10mg/2mL)")
+    usage = "앞서 사용하던 기타 약제를 복용한다. 이 약은 혀 밑에서 녹여 사용한다."
+    _, result = classify(row, [dict(permit, item_name="검토정", chart="정제", usage=usage)], clinical="oral", form="TB")
+    assert result["status"] != "exact"
+    assert result["links"][0]["permit_route"] != "oral"
+
+
+def test_prohibition_for_other_drug_preserves_product_instruction():
+    assert _route("정맥 주사하고 다른 약은 함께 복용하지 않는다.", (MOIETY,), ALIASES, RULES) == "injection"
+
+
+def test_643307351_oxaliplatin_ignores_capecitabine_route():
+    use = "이 약을 2시간에 걸쳐 정맥주입하며, 병용투여하는 카페시타빈은 1일 2회 경구투여하고 1주 휴약한다."
+    aliases = {"옥살리플라틴": "oxaliplatin", "카페시타빈": "capecitabine"}
+    assert _route(use, ("oxaliplatin",), aliases, RULES) == "injection"
+    assert _route("카페시타빈 경구투여한다.", ("oxaliplatin",), aliases, RULES) is None
+
+
+@pytest.mark.parametrize("use", [
+    "슬관절강내 또는 견관절(견관절강, 견봉하활액포) 내에 투여하나, 증상에 따라 조절한다.",
+    "이 약은 슬관절강내에 투여하므로 엄격한 무균 조작 하에서 실시한다.",
+])
+def test_629701431_joint_cavity_inflections(use):
+    assert _route(use, ("sodium hyaluronate",), {}, RULES) == "injection"
+
+
+@pytest.mark.parametrize("ending", ["제", "제이다", "이다", "으로"])
+def test_chart_form_accepts_declared_grammatical_endings(ending):
+    assert _form("검토캡슐", f"흰색의 경질캡슐{ending}.", RULES) == ("CH", False)
+
+
+def test_chart_capsule_container_takes_precedence_over_its_granules(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm="검토약_(10mg/2mL)")
+    permit = dict(permit, item_name="검토약", chart="과립 등이 들어 있는 경질캡슐이다.", usage="경구로 투여한다.")
+    _, result = classify(row, [permit], clinical="oral", form="GN")
+    assert result["status"] == "conflict" and "form_disagree" in result["reasons"]
+
+
+@pytest.mark.parametrize(("name", "chart", "expected"), [
+    ("나제론오디정", "엷은 적황색 구강붕해정", "TD"),
+    ("실로스탄씨알정", "원형의 서방정", "TR"),
+    ("검토서방정", "흰색의 필름코팅정제", "TR"),
+    ("검토정", "흰색의 원형정제이다.", "TB"),
+])
+def test_specific_chart_refines_generic_name_within_family(name, chart, expected):
+    assert _form(name, chart, RULES) == (expected, False)
+
+
 def test_incompatible_chart_and_permit_name_keep_a_form_conflict(meccol):
     row, permit = meccol
     _, result = classify(row, [dict(permit, chart="흰색의 필름코팅정제")], form="TB")
@@ -309,16 +471,16 @@ def test_alternate_basis_uses_global_alias_and_named_ingredient_key(meccol, word
     material = f"총량 : 1mL 중|성분명 : 메토클로프라미드수화물|분량 : 5|단위 : 밀리그램|성분정보 : {wording} 4.231mg"
     scoped = {"메토클로프라미드수화물": MOIETY}
     permit = dict(permit, material=material, component_aliases=scoped)
-    labelled = dict(row, itmNm=row["itmNm"].replace("10mg/2mL", "8462μg/2mL"))
+    labelled = dict(row, itmNm=row["itmNm"].replace(HYDRATE_OFFER, "").replace("10mg/2mL", "8462μg/2mL"))
     result, outcome = classify(labelled, [permit])
     assert outcome["status"] == "exact" and result["strengths"][0]["basis"] == "base"
-    result, outcome = classify(row, [permit])
+    result, outcome = classify(dict(row, itmNm=row["itmNm"].replace(HYDRATE_OFFER, "")), [permit])
     assert outcome["status"] == "exact" and result["strengths"][0]["basis"] == "salt"
 
 
 def test_equivalent_of_unrecognized_substance_cannot_prove_strength(meccol):
     row, permit = meccol
-    row = dict(row, itmNm=row["itmNm"].replace("10mg/2mL", "8462μg/2mL"))
+    row = dict(row, itmNm=row["itmNm"].replace(HYDRATE_OFFER, "").replace("10mg/2mL", "8462μg/2mL"))
     for aliases in (ALIASES, ALIASES | {"다른성분": "other moiety"}):
         material = permit["material"].replace("메토클로프라미드로서", "다른성분으로서")
         _, result = classify(row, [dict(permit, material=material)], aliases=aliases)
@@ -335,7 +497,7 @@ def test_unparsed_basis_statement_keeps_component_missing(meccol):
 def test_equal_numeric_claims_on_two_bases_do_not_pick_a_basis(meccol):
     row, permit = meccol
     material = permit["material"].replace("4.231mg", "5mg")
-    _, result = classify(row, [dict(permit, material=material)])
+    _, result = classify(dict(row, itmNm=row["itmNm"].replace(HYDRATE_OFFER, "")), [dict(permit, material=material)])
     assert result["reasons"] == ["strengths_missing"]
     assert not result["identity_updates"]
 

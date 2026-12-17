@@ -14,7 +14,8 @@
     {
       "name": "azilsartan medoxomilpotassium",
       "moiety": "azilsartan",
-      "reason": "제목 띄어쓰기 누락"
+      "reason": "제목 띄어쓰기 누락",
+      "basis_distinct": true
     },
     {
       "name": "avalgluco sidase alfa",
@@ -24,7 +25,8 @@
     {
       "name": "ranitidine hc",
       "moiety": "ranitidine",
-      "reason": "제목 오기(HCl)"
+      "reason": "제목 오기(HCl)",
+      "basis_distinct": true
     },
     {
       "name": "alfa lipoic acid",
@@ -44,12 +46,14 @@
     {
       "name": "osilodrostatphosphate",
       "moiety": "osilodrostat",
-      "reason": "허가 영문 성분명 띄어쓰기 누락(osilodrostat phosphate)"
+      "reason": "허가 영문 성분명 띄어쓰기 누락(osilodrostat phosphate)",
+      "basis_distinct": true
     },
     {
       "name": "potassium azilsartan",
       "moiety": "azilsartan",
-      "reason": "허가 영문 성분명 앞의 염(azilsartan medoxomil potassium)"
+      "reason": "허가 영문 성분명 앞의 염(azilsartan medoxomil potassium)",
+      "basis_distinct": true
     },
     {
       "name": "cardus marianus extract",
@@ -59,7 +63,8 @@
     {
       "name": "sodium fusidate",
       "moiety": "fusidic acid",
-      "reason": "같은 성분의 염 표기(퓨시드산나트륨)"
+      "reason": "같은 성분의 염 표기(퓨시드산나트륨)",
+      "basis_distinct": true
     },
     {
       "name": "1 4 butanediol diglycidyl ether bridged sodium hyaluronic acid gel",
@@ -74,7 +79,8 @@
     {
       "name": "sodium valproate",
       "moiety": "valproic acid",
-      "reason": "같은 활성 성분의 염(발프로산나트륨)"
+      "reason": "같은 활성 성분의 염(발프로산나트륨)",
+      "basis_distinct": true
     },
     {
       "name": "epoetin alfa",
@@ -84,7 +90,8 @@
     {
       "name": "sodium ozagrel",
       "moiety": "ozagrel",
-      "reason": "주사제 오자그렐나트륨과 경구제 오자그렐염산염을 한 성분으로 묶는다"
+      "reason": "주사제 오자그렐나트륨과 경구제 오자그렐염산염을 한 성분으로 묶는다",
+      "basis_distinct": true
     },
     {
       "name": "ginkgo leaf extract",
@@ -94,7 +101,8 @@
     {
       "name": "gadoterate",
       "moiety": "gadoteric acid",
-      "reason": "가도테레이트(가도테르산 메글루민염)의 활성 성분은 gadoteric acid다"
+      "reason": "가도테레이트(가도테르산 메글루민염)의 활성 성분은 gadoteric acid다",
+      "basis_distinct": true
     },
     {
       "name": "leuprolide",

@@ -75,11 +75,16 @@ PURE_MODULES = {
     "contracts.table_records", "parsing.annex_titles", "parsing.hira_drug", "parsing.mfds_text",
     "parsing.table_grid", "parsing.table_ownership", "parsing.table_placement",
     "search.mfds_match", "site.data", "site.presentation.criterion", "site.presentation.tables", "contracts.table_text",
-    "search.permit_links",
+    "search.permit_links", "search.permit_crosswalk", "search.product_identity_normalize",
+    "search.product_membership", "contracts.moiety_synonyms",
     "contracts.product_names", "contracts.public_paths", "search.names", "contracts.relations",
     "verify.site_links",
 }
 PURE_STDLIB = {"decimal", "fractions", "itertools", "json", "operator", "__future__", "bisect", "collections", "collections.abc", "copy", "dataclasses", "hashlib", "re", "typing", "unicodedata", "xml.etree.ElementTree", "html", "html.parser", "datetime", "urllib.parse", "functools"}
+PURE_CONTRACT_READERS = {
+    "contracts.moiety_synonyms": {"SYNONYM_PATH", "CLASS_PATH", "CORRECTION_PATH"},
+    "search.product_identity_normalize": {"CONTRACT_PATH", "REVIEWED_PATH"},
+}
 IO_MEMBERS = {
     "accept", "bind", "connect", "create_connection", "exec_module", "file_digest", "get_data", "get_resource_reader",
     "get_source", "glob", "iterdir", "listen", "load_module", "mkdir", "open", "open_code", "read", "read_bytes",
@@ -461,8 +466,9 @@ ALLOWED_IMPORTS = {
                         "search.product_membership", "search.query_shape"},
     "search.product_identity": {"contracts.criteria_constants", "contracts.hira_products", "contracts.product_names", "search.query_shape"},
     "search.product_identity_normalize": {"search.product_membership"},
-    "search.permit_links": set(),
-    "search.permit_crosswalk": {"contracts.product_names", "search.permit_links",
+    "search.permit_links": {"contracts.ingredient_keys"},
+    "search.permit_crosswalk": {"contracts.ingredient_keys", "contracts.moiety_synonyms",
+                                 "contracts.product_names", "search.permit_links",
                                  "search.product_identity_normalize", "search.product_membership"},
     "search.product_shards": {"contracts.hira_products", "search.query_shape"},
     "search.query_shape": {"contracts.coverage_dates", "contracts.criteria_constants", "contracts.criterion_codes",
@@ -761,7 +767,12 @@ def test_pure_modules_have_no_io(modules):
         tree = modules[module]
         imports = set(imported_modules(module, tree))
         standard = {name for name in imports if project_spec(name) is None}
-        assert standard <= PURE_STDLIB, (module, standard - PURE_STDLIB)
+        name = implementation_name(module)
+        contract_paths = PURE_CONTRACT_READERS.get(name, set())
+        permitted_stdlib = PURE_STDLIB | ({"pathlib"} if contract_paths else set())
+        if name == "search.product_membership":
+            permitted_stdlib |= {"difflib"}
+        assert standard <= permitted_stdlib, (module, standard - permitted_stdlib)
         project = set(project_imports(imports)) & modules.keys()
         resources = f"{PACKAGE}.storage.rule_defaults"
         if module == f"{PACKAGE}.rules.compare":
@@ -774,9 +785,30 @@ def test_pure_modules_have_no_io(modules):
             if isinstance(node, ast.Name):
                 assert node.id not in UNSAFE_NAMES, (module, node.lineno, node.id)
             elif isinstance(node, ast.Attribute):
+                if (node.attr == "read_text" and isinstance(node.value, ast.Name)
+                        and node.value.id in contract_paths):
+                    continue
                 assert node.attr not in IO_MEMBERS | UNSAFE_NAMES, (module, node.lineno, node.attr)
             elif isinstance(node, ast.alias):
                 assert node.name not in IO_MEMBERS | UNSAFE_NAMES | {"*"}, (module, node.lineno, node.name)
+
+
+def test_pure_crosswalk_import_reads_package_contracts_only():
+    subprocess.run(
+        [sys.executable, "-c", '''
+from pathlib import Path
+root = (Path.cwd() / "drug_criteria/contracts").resolve()
+def scoped_read(read):
+    def checked(path, *args, **kwargs):
+        assert path.resolve().is_relative_to(root) and path.suffix == ".json", path
+        return read(path, *args, **kwargs)
+    return checked
+Path.read_text = scoped_read(Path.read_text)
+Path.read_bytes = scoped_read(Path.read_bytes)
+from drug_criteria.search.permit_crosswalk import ProductCrosswalk
+'''],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    )
 
 
 def test_build_site_import_does_not_load_other_cli_dependencies():
