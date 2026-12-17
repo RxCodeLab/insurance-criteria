@@ -3245,8 +3245,7 @@
             "synthetic-build",
             "session-1"
           ]
-        },
-        "branch_layout": "inline"
+        }
       },
       "note": "relation 28d3b0dfa4b5e037de09 (real, confirmed, verified): [821]fentanylcitrate주사제 revision 39209d16bfbf178a references mohw_benefit:fce9a2c3fef2a67cc8125a73; the relation pins revision 9ed34674689dcd3b (cited on 20190801). Lookup follows the edition in force on the request date, here the synthetic later edition 9e9e9e9e9e9e9e9e; the pinned edition is ended. Member dates beyond the relation record, the seed text around the quote, renditions and grants synthetic."
     },
@@ -3567,8 +3566,7 @@
             "synthetic-build",
             "session-1"
           ]
-        },
-        "branch_layout": "inline"
+        }
       },
       "note": "same relation; the seed answer is 종료 on the request date"
     },
@@ -4395,8 +4393,7 @@
             "transform": "typed_value",
             "destination": "typed_record"
           }
-        ],
-        "branch_layout": "inline"
+        ]
       },
       "note": "synthetic TAVI text and branch structure"
     },
@@ -4599,8 +4596,7 @@
             "transform": "typed_value",
             "destination": "typed_record"
           }
-        ],
-        "branch_layout": "inline"
+        ]
       },
       "note": "synthetic TAVI fact carried from a synthetic earlier edition"
     },
@@ -4871,8 +4867,7 @@
             "transform": "typed_value",
             "destination": "typed_record"
           }
-        ],
-        "branch_layout": "inline"
+        ]
       },
       "note": "synthetic span rebuilt from two source renditions"
     },
@@ -8987,7 +8982,7 @@
       "reason": "discovery_future"
     },
     {
-      "id": "required_exact_only_in_discovery",
+      "id": "graph_discovery_ignores_spare_required_exact",
       "base": "graph",
       "patch": [
         [
@@ -9000,8 +8995,7 @@
           ],
           true
         ]
-      ],
-      "reason": "exact_demoted"
+      ]
     },
     {
       "id": "semantic_row_no_vector_use",

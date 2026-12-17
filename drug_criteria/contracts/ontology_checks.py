@@ -8,7 +8,9 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from .code_tokens import query_has_code
 from .coverage_dates import member_state, parse_date, proven_state, state_label
+from .quantity_terms import quantity_in_span, token_in
 from .relations import relation_id, validate as validate_relation
 from .source_authorization import SOURCE_POLICY, FieldGrant, compile_field, content_hash, require_source_role
 
@@ -186,25 +188,9 @@ def value_token(fact, value):
         return value["percent"], "%"
     if fact == "ceiling":
         return value["amount"], value["unit"]
-    if fact == "quantity_limit":
-        return value["count"], value["unit"]
     if fact == "price_basis" and value.get("amount"):
         return value["amount"], value.get("unit", "")
     return None
-
-
-def token_pattern(token):
-    number, unit = token
-    if unit and unit[-1].isalnum():
-        particles = _SPEC["checker_tables"]["unit_particles"]
-        unit_boundary = rf"(?:{'|'.join(particles)})?(?!\w)"
-    else:
-        unit_boundary = r"(?![0-9.])"
-    return rf"(?<![0-9.]){re.escape(number)}(?![0-9.])\s*{re.escape(unit)}{unit_boundary}"
-
-
-def token_in(text, token):
-    return re.search(token_pattern(token), text) is not None
 
 
 def proof_key(matched):
@@ -274,6 +260,29 @@ class Context:
         self.records = raw.get("records", {})
         self.registered = raw.get("registered", [])
         self.alias_reviews = raw.get("alias_reviews", {})
+        self.alias_canaries = self.registered_canaries()
+
+    def registered_canaries(self):
+        canaries = []
+        for alias in self.aliases.values():
+            if not alias.get("canaries"):
+                continue
+            grant = self.grants.get(alias["grant_ref"])
+            reviewed = self.alias_reviews.get(alias["id"]) == alias["resolves_to"]
+            source_name = self.source_text(grant) if reviewed and grant else None
+            for canary in alias["canaries"]:
+                query = norm(canary["query"])
+                names = {query}
+                product = None
+                if source_name and query == norm(alias["name"]):
+                    names.add(norm(source_name))
+                    product = self.alias_source_identity(alias)
+                canaries.append((names, product, canary["must_not_resolve_to"]))
+        return canaries
+
+    def alias_source_identity(self, alias):
+        grant = self.grants.get(alias.get("grant_ref"))
+        return (grant["source"], content_hash(grant["locator"])) if grant else None
 
     def rendition(self, rendition, revision_id):
         if revision_id is not None:
@@ -382,7 +391,9 @@ class Context:
     def branch_of(self, span):
         text = self.field_text(span)
         tables = _SPEC["checker_tables"]
-        inline = self.raw.get("branch_layout") == "inline"
+        if span["field"] == "title":
+            return []
+        inline = "\n" not in text
         prefix = r"(?<!\S)" if inline else r"(?m)^[^\S\n]*"
         boundary = r"(?=\s|$)" if inline else r"(?=\s|$|[^\d.,)~\-])"
         markers = [(match.start(match.lastgroup), match.lastgroup, match[match.lastgroup])
@@ -525,18 +536,6 @@ def check_wire_row(ctx, row, request):
     need(proof["rendition"] == span["rendition"], "proof_rendition")
 
 
-def query_has_code(query, code):
-    rules = _SPEC["normalization"]
-    hyphens = str.maketrans({char: "-" for char in rules["code_hyphens"]})
-    query = unicodedata.normalize("NFKC", query).casefold().translate(hyphens)
-    code = unicodedata.normalize("NFKC", code).casefold().translate(hyphens)
-    tokens = [match.group() for match in re.finditer(rules["query_code_tokens"], query)
-              if (match.start() == 0 or not query[match.start() - 1].isalnum())
-              and (match.end() == len(query) or not query[match.end()].isalnum())]
-    return code in tokens or (any(char.isdecimal() for char in code)
-                              and any(code + particle in tokens for particle in rules["code_particles"]))
-
-
 def assignment_for(ctx, matched, key, day):
     return next((entry for entry in ctx.assignments
                  if (entry["series"], entry["item_id"], entry["revision_id"]) == key
@@ -576,7 +575,7 @@ def match_is_eligible(ctx, request, match):
     member = ctx.member(row, request["date"])
     try:
         row_filters(ctx, request, key, row, member_state(member, request["date"]))
-        check_ledger_qualifier(ctx, row)
+        check_ledger_qualifier(ctx, row, request["date"])
     except Fail:
         return False
     if source == "semantic":
@@ -716,7 +715,14 @@ def assignment_interval(interval, day):
 
 def check_edge(ctx, relation, seed_span, day, *, other_spans=()):
     scopes = []
+    native = _SPEC["graph"]["native_citation_branch"]
+    attributes = relation["attributes"]
+    explicit = ctx.raw.get("relation_patch", {}).get(relation["id"], {}).get("attributes", {})
     for key in _SPEC["graph"]["scope_keys"]:
+        if (key == native["field"] and relation["method"] == native["method"]
+                and all(name in attributes for name in native["attributes"])):
+            if "branch" not in explicit:
+                continue
         scope = relation
         for part in key.split("."):
             need(isinstance(scope, dict), "graph_scope")
@@ -800,6 +806,14 @@ def check_proof(ctx, request, proof, series, item_id, revision_id, row_kind, ans
     need((proof["series"], proof["item_id"], proof["revision_id"]) == (series, item_id, revision_id), "proof_revision")
     matched = proof["matched_on"]
     source = SERIES_SOURCE.get(series)
+    if row_kind == "answer" and ctx.alias_canaries:
+        query = norm(request["query"])
+        target = {"type": "criterion", "id": f"{series}:{item_id}"}
+        product = ctx.alias_source_identity(ctx.aliases.get(matched.get("alias_id"), {}))
+        need(not any(target == forbidden and (
+                         (product is not None and product == blocked_product)
+                         or any(query == name or query.startswith((f"{name}(", f"{name}_")) for name in names))
+                     for names, blocked_product, forbidden in ctx.alias_canaries), "alias_canary")
     if "relation" in matched:
         need(row_kind in ("graph", "answer"), "proof_kind")
         need("receipt" in proof, "receipt_required")
@@ -843,9 +857,6 @@ def check_proof(ctx, request, proof, series, item_id, revision_id, row_kind, ans
         alias = ctx.aliases.get(matched["alias_id"])
         need(alias is not None and alias["resolves_to"] == {"type": "criterion", "id": f"{series}:{item_id}"}
              and supported(ctx, request, matched), "alias_unproven")
-        need(not any(norm(canary["query"]) == norm(request["query"])
-                     and canary["must_not_resolve_to"] == alias["resolves_to"] for canary in alias.get("canaries", ())),
-             "alias_canary")
         need(proof["grant_ref"] == alias["grant_ref"], "alias_grant")
         check_alias_source(ctx, alias)
     need(any(match["series"] == series and match["item_id"] == item_id and match["revision_id"] == revision_id
@@ -871,13 +882,14 @@ def row_filters(ctx, request, key, row, state):
         need(state in filters["state"], "filter_state")
 
 
-def check_ledger_qualifier(ctx, row):
+def check_ledger_qualifier(ctx, row, day):
     basis = row["ledger"].get("applies_basis")
     if basis not in ("claim_date", "prescription_date"):
         return
     fact = next((fact for fact in ctx.branch_facts
                  if fact["criterion"] == {"series": row["series"], "item_id": row["item_id"]}
                  and fact["revision_id"] == row["revision_id"] and fact["fact"] == "applies_basis"
+                 and in_interval(fact["interval"], day)
                  and fact["value"] == {"basis": basis}), None)
     need(fact is not None, "qualifier_missing")
     check_branch_fact(ctx, fact)
@@ -967,7 +979,7 @@ def check_response(ctx, record):
             need(member_state(member, day) == answer["state"], "date_state")
             need(state_label(member, day) == answer["label"], "state_label")
             row_filters(ctx, request, key, row, answer["state"])
-            check_ledger_qualifier(ctx, row)
+            check_ledger_qualifier(ctx, row, request["date"])
             check_proof(ctx, request, answer["proof"], *key, answer["revision_id"], "answer", record["answers"])
             need(answer["tier"] in supported(ctx, request, answer["proof"]["matched_on"]), "tier_proof")
             need(best_tier(ctx, request, key) == TIER_RANK[answer["tier"]], "tier_not_highest")
@@ -998,13 +1010,10 @@ def check_response(ctx, record):
             if found["source"] == "semantic":
                 need(operative_or_proven(member, day), "semantic_ineligible")
             row_filters(ctx, request, key, row, state)
-            check_ledger_qualifier(ctx, row)
+            check_ledger_qualifier(ctx, row, request["date"])
             check_proof(ctx, request, found["proof"], *key, found["revision_id"], found["source"], record["answers"])
             if found["source"] in ("lexical", "semantic"):
                 need("title_alias" not in supported(ctx, request, found["proof"]["matched_on"]), "exact_demoted")
-            need(not any(match.get("required_exact") and match["matched_on"] == found["proof"]["matched_on"]
-                         for match in ctx.matches if (match["series"], match["item_id"], match["revision_id"])
-                         == (*key, found["revision_id"])), "exact_demoted")
             need(not any(requires_answer(ctx, request, match) for match in eligible_matches(ctx, request, key)),
                  "exact_demoted")
         except Fail as failure:
@@ -1086,20 +1095,10 @@ def check_response(ctx, record):
 
 
 def fact_in_span(fact, value, text):
+    if fact == "quantity_limit":
+        return quantity_in_span(value, text)
     token = value_token(fact, value)
-    period = value.get("period") if fact == "quantity_limit" else None
-    if period is not None:
-        phrases = _SPEC["checker_tables"]["qualifier_phrases"].get(period, [period])
-        for phrase in phrases:
-            marker = re.escape(phrase)
-            prefix = rf"(?<![A-Za-z가-힣]){marker}(?=\s|[0-9])\s*(?:(?:최대|up to)\s*)?"
-            suffix = rf"\s*/\s*{marker}(?!\w)"
-            pattern = token_pattern(token)
-            if re.search(rf"{prefix}{pattern}|{pattern}{suffix}", text, re.IGNORECASE):
-                break
-        else:
-            return False
-    elif token is not None and not token_in(text, token):
+    if token is not None and not token_in(text, token):
         return False
     if fact == "applies_basis":
         phrases = _SPEC["checker_tables"]["basis_phrases"]
@@ -1108,12 +1107,11 @@ def fact_in_span(fact, value, text):
     if fact == "unresolved_reference":
         return value["cited_text"] in text
     values = {key: item for key, item in value.items()
-              if key not in {"percent", "amount", "count", "unit"} and not (period is not None and key == "period")}
+              if key not in {"percent", "amount", "count", "unit"}}
     for item in values.values():
         for term in item if isinstance(item, list) else [item]:
             if term is not None:
-                options = _SPEC["checker_tables"]["qualifier_phrases"].get(term, [str(term)])
-                if not any(norm(option) in norm(text) for option in options):
+                if norm(str(term)) not in norm(text):
                     return False
     return True
 

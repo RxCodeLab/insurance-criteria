@@ -12,7 +12,6 @@
     "within_tier_match_order": "apply_tier_match_order_before_date_and_series",
     "rendition_digest": "sha256_of_source_authorization_canonical_json",
     "code_token_boundary": "alphanumeric_code_with_internal_hyphens_and_procedure_subitems",
-    "query_code_tokens": "[a-z0-9가-힣]+(?:-[a-z0-9가-힣]+)*(?:\\((?:[0-9]+|[가나다라마바사아자차카타파하])\\)(?:[0-9]+\\)|[a-z0-9가-힣]+)?)*",
     "code_token_edges": "adjacent_unicode_letters_or_numbers_are_not_delimiters",
     "code_hyphens": [
       "‐",
@@ -31,7 +30,23 @@
       "로",
       "와",
       "과",
-      "도"
+      "도",
+      "이",
+      "까지",
+      "에서는",
+      "부터",
+      "에게",
+      "에서도",
+      "에선",
+      "만",
+      "이나",
+      "랑"
+    ],
+    "code_procedure_prefixes": "가나다라마바사아자차카타파하너응서찬처요누",
+    "code_procedure_letters": "가나다라마바사아자차카타파하거",
+    "code_product_query_formats": [
+      "[0-9]{9}",
+      "[A-Z][0-9]{8}"
     ]
   },
   "tiers": [
@@ -276,7 +291,15 @@
     "scope_keys": [
       "attributes.branch",
       "attributes.scope.branch"
-    ]
+    ],
+    "native_citation_branch": {
+      "field": "attributes.branch",
+      "attributes": [
+        "cue",
+        "offset"
+      ],
+      "method": "text_pattern"
+    }
   },
   "discovery": {
     "label": "유사 기준",
@@ -558,17 +581,6 @@
         "caredate"
       ]
     },
-    "qualifier_phrases": {
-      "month": [
-        "월",
-        "month"
-      ],
-      "session": [
-        "회당",
-        "회마다",
-        "per session"
-      ]
-    },
     "branch_enumerator": "(?P<number>\\d{1,2}\\.)|(?P<hangul>[가나다라마바사아자차카타파하]\\.)|(?P<subnumber>\\d{1,2}\\))|(?P<subhangul>[가나다라마바사아자차카타파하]\\))|(?P<parenthesized>\\(\\d{1,2}\\))|(?P<parenthesized_hangul>\\([가나다라마바사아자차카타파하]\\))|(?P<circled>[①-⑳])",
     "branch_levels": [
       "number",
@@ -601,7 +613,22 @@
       "와",
       "과",
       "도",
-      "만"
+      "만",
+      "씩",
+      "의",
+      "씩을",
+      "씩만",
+      "에서는",
+      "이내",
+      "미만",
+      "이상",
+      "초과",
+      "이하",
+      "이전",
+      "이후",
+      "간",
+      "까지는",
+      "부터는"
     ],
     "branch_article": "(?m)^[^\\S\\n]*(제\\d+조(?:의\\d+)?)(?=\\s*\\()",
     "branch_composite": "(?<!\\S)(\\d{1,2}\\))-(\\(\\d{1,2}\\))",

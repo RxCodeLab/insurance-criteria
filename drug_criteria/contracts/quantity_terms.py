@@ -1,0 +1,79 @@
+import json
+import re
+from pathlib import Path
+
+
+_ROOT = Path(__file__).parent
+_RULES = json.loads((_ROOT / "quantity_terms.json").read_text(encoding="utf-8"))
+_TABLES = json.loads((_ROOT / "ranking_spec.json").read_text(encoding="utf-8"))["checker_tables"]
+_DECIMAL = r"[0-9]+(?:\.[0-9]+)?"
+_NUMBER = rf"[+-]?{_DECIMAL}"
+_RANGE = rf"{_NUMBER}\s*[~∼～–-]\s*{_NUMBER}"
+_NUMBER_START = r"(?<![0-9.+-])"
+_START = r"(?<![^\W_])"
+_WORD_END = r"(?![^\W_])"
+
+
+def alternatives(terms):
+    return "|".join(re.escape(term) for term in sorted(terms, key=len, reverse=True))
+
+
+def period_markers(table, prefix):
+    return "|".join(f"(?P<{prefix}_{name}>{'|'.join(markers)})" for name, markers in table.items())
+
+
+_PARTICLE = rf"(?:{alternatives(_TABLES['unit_particles'])})?"
+_UNITS = alternatives([*_RULES["quantity_units"], _RULES["calendar_unit"]])
+_PER = alternatives(_RULES["denominators"])
+_PREFIX_PERIOD = period_markers(_RULES["periods"], "before")
+_SUFFIX_PERIOD = period_markers(_RULES["suffix_periods"], "after")
+_MODIFIER = alternatives(_RULES["modifiers"])
+_PREFIX_PER = rf"(?P<per>{_PER})\s*(?:당|마다)\s*"
+_PREFIX = rf"{_START}(?!\s)(?:{_PREFIX_PER})?(?:{_PREFIX_PERIOD})?\s*(?:(?:{_MODIFIER})\s*)?"
+_SUFFIX = rf"(?:\s*/\s*(?:(?:{_SUFFIX_PERIOD})|(?P<per_after>{_PER})){_WORD_END})?"
+_PHRASE = re.compile(
+    rf"(?:{_PREFIX})?{_NUMBER_START}(?P<count>{_RANGE}|{_NUMBER})\s*(?P<unit>{_UNITS}){_PARTICLE}{_WORD_END}{_SUFFIX}",
+    re.IGNORECASE,
+)
+_STANDALONE_PERIOD = re.compile(rf"{_START}(?:{_PREFIX_PERIOD}){_WORD_END}", re.IGNORECASE)
+
+
+def period_of(match, position):
+    return next((name for name in _RULES["periods"] if match.groupdict().get(f"{position}_{name}")), None)
+
+
+def quantity_phrases(text):
+    used = 0
+    for match in _PHRASE.finditer(text):
+        yield from standalone_periods(text, used, match.start())
+        used = match.end()
+        phrase = match[0].strip()
+        before, after = period_of(match, "before"), period_of(match, "after")
+        per, per_after = match["per"], match["per_after"]
+        count, unit = match["count"], match["unit"]
+        if (unit == _RULES["calendar_unit"] or not re.fullmatch(_DECIMAL, count)
+                or (before and after and before != after) or (per and per_after and per != per_after)):
+            yield phrase, None
+        else:
+            yield phrase, {"count": count, "unit": unit.casefold(), "per": per or per_after,
+                           "period": before or after}
+    yield from standalone_periods(text, used, len(text))
+
+
+def standalone_periods(text, start, end):
+    for match in _STANDALONE_PERIOD.finditer(text, start, end):
+        yield match[0], {"count": None, "unit": None, "per": None, "period": period_of(match, "before")}
+
+
+def quantity_in_span(value, text):
+    return any(parts is not None and parts["count"] == value["count"]
+               and parts["unit"] == value["unit"].casefold()
+               and parts["period"] == value.get("period") and parts["per"] == value.get("per")
+               for _, parts in quantity_phrases(text))
+
+
+def token_in(text, token):
+    number, unit = token
+    boundary = rf"{_PARTICLE}{_WORD_END}" if unit and unit[-1].isalnum() else r"(?![0-9.])"
+    pattern = rf"{_NUMBER_START}{re.escape(number)}(?![0-9.])\s*{re.escape(unit)}{boundary}"
+    return re.search(pattern, text) is not None

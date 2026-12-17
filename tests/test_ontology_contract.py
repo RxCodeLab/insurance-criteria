@@ -214,16 +214,15 @@ def test_discovery_cannot_demote_an_exact_proof():
     assert validate_wire(response, trusted) == ["exact_demoted"]
 
 
-def test_graph_scope_uses_the_citation_branch():
+def test_graph_scope_ignores_the_native_citation_branch():
     response, trusted = golden_input("one_hop_graph_discovery")
-    from drug_criteria.contracts.ontology_checks import Context, Fail, check_edge
+    from drug_criteria.contracts.ontology_checks import Context, check_edge
 
     seed = response["answers"][0]["proof"]["matched_on"]["span"]
     relation = CORPUS[response["discovery"][0]["proof"]["matched_on"]["relation"]]
     title_span = {**seed, "field": "title"}
     ctx = Context(trusted, CORPUS, VERIFIED)
-    with pytest.raises(Fail, match="graph_scope"):
-        check_edge(ctx, relation, title_span, response["request"]["date"])
+    check_edge(ctx, relation, title_span, response["request"]["date"])
 
 
 def test_relation_corpus_rejects_truncation_and_renumbering():
@@ -248,6 +247,7 @@ def test_fact_tokens_require_full_units():
     assert not token_in("8 mg2", ("8", "mg"))
     assert not token_in("8개월", ("8", "개"))
     assert not token_in("18%", ("8", "%"))
+    assert not token_in("-8%", ("8", "%"))
 
 
 def test_conflicting_rendition_rows_cannot_replace_each_other():
@@ -298,7 +298,7 @@ def test_document_target_needs_dated_resolution():
     from drug_criteria.contracts.ontology_checks import Context, Fail, check_relation_answer
 
     response, trusted = golden_input("dated_relation_proof")
-    answer = response["answers"][0]
+    answer = response["answers"][-1]
     matched = answer["proof"]["matched_on"]
     relation = deepcopy(CORPUS[matched["relation"]])
     relation["target"] = {"type": "document", "id": response["request"]["query"]}
@@ -367,6 +367,9 @@ def test_wrong_context_label_and_duplicate_edition():
 def test_relation_query_must_name_target():
     response, trusted = golden_input("dated_relation_proof")
     response["request"]["query"] = "자999"
+    response["answers"].pop(0)
+    response["context_editions"].clear()
+    response["sections"] = ["answers"]
     assert validate_wire(response, trusted) == ["relation_target"]
 
 
@@ -374,7 +377,7 @@ def test_relation_reached_criterion_must_be_in_force():
     from drug_criteria.contracts.ontology_checks import Context, Fail, check_relation_answer
 
     response, trusted = golden_input("dated_relation_proof")
-    proof = response["answers"][0]["proof"]
+    proof = response["answers"][-1]["proof"]
     relation = deepcopy(CORPUS[proof["matched_on"]["relation"]])
     reached = next(row for row in trusted["inventory"] if row["item_id"] == relation["target"]["id"]
                    and row["ledger"].get("valid_to") is None)
@@ -478,7 +481,7 @@ def test_discovery_completeness_stops_at_ten_eligible_matches():
 def test_real_relation_corpus_matches_s8_pins():
     from collections import Counter
 
-    from drug_criteria.contracts.ontology_checks import query_has_code
+    from drug_criteria.contracts.ontology_checks import Context, Fail, check_edge
 
     configured = os.environ.get("P3A_PINNED_RELATION_DIR")
     if not configured:
@@ -490,9 +493,19 @@ def test_real_relation_corpus_matches_s8_pins():
     assert not corpus_gate(rows[::-1], verification, raw_files=files)
     ids = {entry["id"] for entry in verification}
     assert Counter(row["kind"] for row in rows if row["id"] not in ids) == {"candidate": 565, "mentions": 217}
-    codes = {row["target"]["value"] for row in rows if row["target"]["type"] == "procedure_code"}
-    assert len(codes) == 822
-    assert all(query_has_code(code, code) for code in codes)
+    assert corpus_grammar_profile(rows) == read_json(GRAMMAR_FIXTURE)
+    ctx = Context({}, {}, set())
+    traversable = [row for row in rows if row["kind"] in {"references", "applies_mutatis_mutandis"}
+                   and row["review"]["status"] == "confirmed"]
+    assert len(traversable) == 1152
+    rejected = Counter()
+    for row in traversable:
+        try:
+            check_edge(ctx, row, None, row["interval"]["start"])
+        except Fail as failure:
+            rejected[failure.code] += 1
+    assert rejected == {"graph_interval": 6}
+
 
 
 def test_relation_id_recomputation_detects_extension_drift(monkeypatch):
@@ -633,6 +646,9 @@ def test_graph_seed_can_use_body_when_title_wins():
                  and grant["field"] == "title")
     proof.update(matched_on=matched, grant_ref=content_hash(grant))
     assert validate_wire(response, trusted) == []
+    rid = response["discovery"][0]["proof"]["matched_on"]["relation"]
+    trusted["relation_patch"] = {rid: {"attributes": {"scope": {"branch": ["2.", "2)"]}}}}
+    assert validate_wire(response, trusted) == []
     trusted["matches"].pop(1)
     assert validate_wire(response, trusted) == ["graph_scope"]
 
@@ -707,7 +723,7 @@ def test_semantic_overlay_cannot_demote_exact_title():
                               if content_hash(grant) == answer["proof"]["grant_ref"])}
     trusted["grants"].append(vector)
     trusted["matches"] = [trusted["matches"][0]]
-    trusted["matches"][0]["required_exact"] = False
+    trusted["matches"][0].update(source="semantic", required_exact=False)
     answer["proof"]["grant_ref"] = content_hash(vector)
     response["request"]["mode"] = "default"
     response["discovery"] = [{key: answer[key] for key in ("criterion", "proof", "revision_id")} | {"source": "semantic"}]
@@ -794,7 +810,20 @@ def test_product_alias_canary_blocks_exact_wire_row(case):
             "rendition": trusted["sources"][0]["rendition"], "grant_ref": alias["grant_ref"]},
     }])
     assert validate_wire(response, trusted) == ["alias_canary"]
-    alias["canaries"][0]["query"] = "다른 검색어"
+    keeper = trusted["aliases"][1]
+    assert alias["canaries"] == []
+    from drug_criteria.contracts.ontology_checks import Context, check_alias
+
+    ctx = Context(trusted, CORPUS, VERIFIED)
+    check_alias(ctx, keeper)
+    check_alias(ctx, alias)
+    source_name = trusted["sources"][0]["text"]
+    response["request"]["query"] = alias["name"] = source_name
+    assert validate_wire(response, trusted) == ["alias_canary"]
+    alternate = "노르에피네프린타르타르산염수화물" if case.startswith("norepinephrine") else "포르테점안액"
+    response["request"]["query"] = alias["name"] = alternate
+    assert validate_wire(response, trusted) == ["alias_canary"]
+    keeper["canaries"].clear()
     assert validate_wire(response, trusted) == []
 
 
@@ -856,7 +885,6 @@ def test_source_line_branch_matches_published_article_and_nested_labels():
 
     text = "제3조(기준)\n② 적용 범위\n2. 투여 대상\n1)-(2) 적용 범위\n  (가) 참조 기준 등.\n제4조(다음)\n실제 조항"
     record, trusted = build(EXAMPLES, {"base": "tavi"})
-    trusted.pop("branch_layout")
     trusted["renditions"][0]["fields"]["text"] = text
     ctx = Context(trusted, CORPUS, VERIFIED)
     span = {**record["span"], "start": text.index("참조"), "end": text.index("등.") + 2}
@@ -952,10 +980,12 @@ def test_dated_relation_uses_a_distinct_query_with_a_known_endpoint():
     response, trusted = golden_input("dated_relation_proof")
     conflicting, _ = golden_input("procedure_title_phrase")
     assert response["request"] != conflicting["request"]
-    proof = response["answers"][0]["proof"]
-    relation = CORPUS[proof["matched_on"]["relation"]]
+    title, reached = response["answers"]
+    relation = CORPUS[reached["proof"]["matched_on"]["relation"]]
     assert relation["target"]["type"] == "criterion"
-    assert response["request"]["query"] == relation["target"]["id"]
+    assert title["criterion"]["item_id"] == relation["target"]["id"]
+    assert title["tier"] == "title_alias" and reached["tier"] == "relation"
+    assert response["request"]["query"] == relation["target"]["label"]
     assert validate_wire(response, trusted) == []
 
 
@@ -965,3 +995,274 @@ def test_graph_reached_phrase_witness_preempts_graph_row():
     graph, _ = golden_input("one_hop_graph_discovery")
     graph["request"] = response["request"]
     assert validate_wire(graph, trusted) == ["exact_demoted"]
+
+
+@pytest.mark.parametrize(("text", "count", "unit", "per", "period", "expected"), [
+    ("1회 최대 2개까지 처방", "2", "개", None, "session", True),
+    ("매월 10회분(중증 환자)", "10", "회분", None, "month", True),
+    ("Level Ⅰ : 1개월 2회", "2", "회", None, "month", True),
+    ("회당 8개씩", "8", "개", None, "session", True),
+    ("8개/1개월", "8", "개", None, "month", True),
+    ("1개월당 8개", "8", "개", None, "month", True),
+    ("월간 8개", "8", "개", None, "month", True),
+    ("환자당 매월 8개를 인정한다", "8", "개", "환자", "month", True),
+    ("환자당 12월 8개를 지급했다", "8", "개", "환자", "month", False),
+    ("환자당 월 8개, 주사당 2개", "8", "개", "주사", "month", False),
+    ("환자당 월 8개, 주사당 2개", "2", "개", "주사", None, True),
+    ("-8개/월", "8", "개", None, "month", False),
+])
+def test_quantity_grammar_corpus_regressions(text, count, unit, per, period, expected):
+    from drug_criteria.contracts.quantity_terms import quantity_in_span
+
+    assert quantity_in_span({"count": count, "unit": unit, "per": per, "period": period}, text) == expected
+
+
+@pytest.mark.parametrize("query", ["자471가(2)-1", "자471가(2)-1까지", "자471가(2)‐1부터"])
+def test_post_parenthesis_child_is_one_code(query):
+    from drug_criteria.contracts.code_tokens import code_tokens, query_has_code
+
+    assert code_tokens(query) == ("자471가(2)-1",)
+    assert not query_has_code(query, "자471가(2)")
+    assert not query_has_code("자471가(2)의", "자471가(2)-1")
+
+
+def test_uppercase_product_alias_code_normalizes_with_assignment():
+    from drug_criteria.contracts.code_tokens import query_has_code
+
+    assert query_has_code("W03060121까지 확인", "W03060121")
+
+
+def test_unflagged_approved_alias_requires_answer():
+    response, trusted = golden_input("approved_alias")
+    trusted["matches"][0]["required_exact"] = False
+    assert validate_wire(as_no_match(response), trusted) == ["match_missing"]
+
+
+def test_snapshot_filters_proof_before_edition_start():
+    from drug_criteria.contracts.ontology_checks import adapted_member
+
+    day = "20261208"
+    feed = {"verified_through": day}
+    member = adapted_member("hira_drug", {"snapshot": True, "valid_from": "20261209"}, feed, day)
+    assert member["proof"] == []
+
+
+def test_open_fact_uses_earliest_feed_horizon():
+    record, trusted = build(EXAMPLES, {"base": "tavi"})
+    row = trusted["inventory"][0]
+    row["feeds"] = ["mohw_benefit", "additional"]
+    trusted["feeds"]["additional"] = {
+        **trusted["feeds"]["mohw_benefit"], "verified_through": "20261209",
+        "holes": [{"from": "20261209", "until": "20261209"}],
+    }
+    record["interval"]["end"] = None
+    assert run_example(ONTOLOGY, CORPUS, VERIFIED, record, trusted, overlay=OVERLAY) == []
+
+
+def test_tavi_adjacent_lineage_is_reassembled_in_rendition_order():
+    record, trusted = build(EXAMPLES, {"base": "tavi_lineage"})
+    current = trusted["renditions"][0]
+    region = current["lineage"]["text"][0]
+    first, second = region["pieces"]
+    middle = region["start"] + first["end"] - first["start"]
+    current["lineage"]["text"] = [
+        {"start": region["start"], "end": middle, "pieces": [first]},
+        {"start": middle, "end": region["end"], "pieces": [second]},
+    ]
+    assert run_example(ONTOLOGY, CORPUS, VERIFIED, record, trusted, overlay=OVERLAY) == []
+
+
+def test_graph_scope_requires_one_witness_to_satisfy_all_explicit_prefixes():
+    from drug_criteria.contracts.ontology_checks import Context, Fail, check_edge
+
+    response, trusted = golden_input("one_hop_graph_discovery")
+    seed = response["answers"][0]["proof"]["matched_on"]["span"]
+    entry = next(r for r in trusted["renditions"] if r["revision_id"] == seed["revision_id"])
+    entry["fields"]["text"] += " 급여인정 범위"
+    other = {**seed, "start": entry["fields"]["text"].rindex("급여인정 범위"), "end": len(entry["fields"]["text"])}
+    rid = response["discovery"][0]["proof"]["matched_on"]["relation"]
+    trusted["relation_patch"] = {rid: {"attributes": {"branch": ["2.", "2)"], "scope": {"branch": ["3."]}}}}
+    ctx = Context(trusted, CORPUS, VERIFIED)
+    assert ctx.branch_of(seed) == ["2.", "2)"]
+    assert ctx.branch_of(other) == ["3."]
+    with pytest.raises(Fail, match="graph_scope"):
+        check_edge(ctx, ctx.corpus[rid], seed, response["request"]["date"], other_spans=[other])
+    trusted["relation_patch"][rid]["attributes"]["scope"]["branch"] = ["2."]
+    ctx = Context(trusted, CORPUS, VERIFIED)
+    check_edge(ctx, ctx.corpus[rid], seed, response["request"]["date"], other_spans=[other])
+
+
+def test_expired_qualifier_cannot_count_or_shadow_an_active_fact():
+    from drug_criteria.contracts.ontology_checks import Context, Fail, check_ledger_qualifier, match_is_eligible, sha
+
+    fact, trusted = build(EXAMPLES, {"base": "tavi"})
+    row = trusted["inventory"][0]
+    row["ledger"]["applies_basis"] = "claim_date"
+    text = "1. 적용 기준 가. 청구분부터 적용"
+    trusted["renditions"][0]["fields"]["text"] = text
+    fact["span"].update(start=text.index("청구분"), end=len(text), field_sha256=sha(text),
+                        quote_sha256=sha("청구분부터 적용"))
+    fact.update(fact="applies_basis", value={"basis": "claim_date"})
+    value_grant = {**trusted["grants"][0], "field": "fact.applies_basis"}
+    trusted["grants"].append(value_grant)
+    fact["value_grant_ref"] = content_hash(value_grant)
+    expired = {**fact, "interval": {"start": "20260706", "end": "20261208"}}
+    trusted["branch_facts"] = [expired]
+    ctx = Context(trusted, CORPUS, VERIFIED)
+    check_ledger_qualifier(ctx, row, "20261207")
+    with pytest.raises(Fail, match="qualifier_missing"):
+        check_ledger_qualifier(ctx, row, "20261208")
+    response, wire = golden_input("child_code_navigation")
+    wire["inventory"][0]["ledger"]["applies_basis"] = "claim_date"
+    wire["grants"].extend(trusted["grants"])
+    wire["renditions"] = trusted["renditions"]
+    wire["branch_facts"] = [expired]
+    assert validate_wire(response, wire) == ["qualifier_missing"]
+    match = wire["matches"][0]
+    assert not match_is_eligible(Context(wire, CORPUS, VERIFIED), response["request"], match)
+    expired["value_grant_ref"] = "0" * 64
+    trusted["branch_facts"].append(fact)
+    check_ledger_qualifier(ctx, row, "20261208")
+    wire["branch_facts"].append(fact)
+    assert match_is_eligible(Context(wire, CORPUS, VERIFIED), response["request"], match)
+    assert validate_wire(response, wire) == []
+
+
+@pytest.mark.parametrize("with_lexical", [False, True])
+def test_discovery_keeps_the_best_source_per_work(with_lexical):
+    from drug_criteria.contracts.ontology_checks import sha
+
+    response, trusted = golden_input("lexical_only_excludes_semantic_candidate")
+    response["request"]["mode"] = "default"
+    semantic = trusted["matches"][1]
+    semantic["required_exact"] = True
+    rendition = trusted["renditions"][1]
+    query = response["request"]["query"]
+    text = f"급여기준 {query}"
+    rendition["fields"]["text"] = text
+    span = semantic["matched_on"]["span"]
+    span.update(start=text.index(query), end=len(text), field_sha256=sha(text), quote_sha256=sha(query))
+    vector = trusted["grants"][1]
+    if with_lexical:
+        lexical = {**vector, "use": "snippet", "transform": "excerpt", "destination": "snippet_view"}
+        trusted["grants"].append(lexical)
+        trusted["matches"].append({**semantic, "source": "lexical", "required_exact": False})
+    keys = {key: semantic[key] for key in ("series", "item_id", "revision_id", "matched_on")}
+    found = {"source": "semantic", "revision_id": semantic["revision_id"],
+             "criterion": {key: semantic[key] for key in ("series", "item_id")},
+             "proof": {**keys, "rendition": rendition["rendition"], "grant_ref": content_hash(vector)}}
+    response["discovery"] = [found]
+    response["sections"].append("discovery")
+    assert validate_wire(response, trusted) == (["discovery_order"] if with_lexical else [])
+    if with_lexical:
+        found.update(source="lexical")
+        found["proof"]["grant_ref"] = content_hash(lexical)
+        assert validate_wire(response, trusted) == []
+
+
+GRAMMAR_FIXTURE = ROOT / "tests" / "fixtures" / "ontology" / "corpus_grammar.json"
+
+
+def eval_documents():
+    yield EXAMPLES
+    yield GOLDEN
+    for name in ("queries_v1.jsonl", "public_search_v2.jsonl", "semantic_regression_v1.jsonl"):
+        yield from (json.loads(line) for line in (ROOT / "eval" / name).read_text(encoding="utf-8").splitlines())
+
+
+def grammar_strings(value, fields):
+    if isinstance(value, dict):
+        for key, member in value.items():
+            if key in fields and isinstance(member, str):
+                yield member
+            elif key == "fields" and isinstance(member, dict) and "text" in fields:
+                yield from (text for name, text in member.items() if name != "link" and isinstance(text, str))
+            else:
+                yield from grammar_strings(member, fields)
+    elif isinstance(value, list):
+        if len(value) == 4 and value[0] in ("record", "ctx") and isinstance(value[2], list):
+            path, replacement = value[2:]
+            if path and isinstance(path[-1], str) and path[-1] in fields and isinstance(replacement, str):
+                yield replacement
+        for member in value:
+            yield from grammar_strings(member, fields)
+
+
+def corpus_grammar_profile(rows):
+    from drug_criteria.contracts.code_tokens import code_tokens
+    from drug_criteria.contracts.quantity_terms import quantity_phrases
+
+    evals = list(eval_documents())
+    eval_titles = {title for entry in evals for title in grammar_strings(entry, {"title", "label"})}
+    eval_codes = {code.upper() for title in eval_titles for code in code_tokens(title)}
+    assigned_codes = {row["target"]["value"] for row in rows if row["target"]["type"] == "procedure_code"}
+    public = {text for entry in evals for text in grammar_strings(entry, {"quote", "text", "expected", "title"})}
+    restricted = set()
+    relation_codes = set(assigned_codes)
+    restricted_codes = set()
+    for row in rows:
+        for node in (row["subject"], row["target"]):
+            relation_codes.update(code.upper() for code in code_tokens(node.get("label", "")))
+        restricted.update(grammar_strings(row["attributes"], {"finding", "claim", "text", "quote"}))
+        for evidence in row["evidence"]:
+            quote = evidence.get("quote")
+            if quote is None:
+                continue
+            if evidence["publication"]["mode"] == "본문 게시 가능":
+                relation_codes.update(code.upper() for code in code_tokens(quote))
+                public.add(quote)
+            else:
+                restricted_codes.update(code.upper() for code in code_tokens(quote))
+                restricted.add(quote)
+    assert all(code_tokens(code) and code_tokens(code) == code_tokens(f"해당 {code}에서는 확인한다")
+               for code in restricted_codes)
+    classified = {}
+    for text in public:
+        for phrase, parts in quantity_phrases(text):
+            identity = json.dumps([phrase, parts], ensure_ascii=False, sort_keys=True)
+            classified[identity] = [phrase, parts]
+    closed = {json.dumps([phrase, parts], ensure_ascii=False, sort_keys=True)
+              for text in restricted for phrase, parts in quantity_phrases(text)}
+    return {
+        "assigned_procedure_codes": len(assigned_codes),
+        "relation_codes": sorted(relation_codes),
+        "eval_title_codes": sorted(eval_codes),
+        "restricted_relation_code_count": len(restricted_codes),
+        "restricted_relation_code_digest": content_hash(sorted(restricted_codes)),
+        "public_quantities": [classified[key] for key in sorted(classified)],
+        "restricted_quantity_count": len(closed),
+        "restricted_unclassified_count": sum(json.loads(entry)[1] is None for entry in closed),
+        "restricted_quantity_digest": content_hash(sorted(closed)),
+    }
+
+
+def test_corpus_code_tokens_round_trip_with_particles_and_children():
+    from drug_criteria.contracts.code_tokens import code_tokens, normalize_code, query_has_code
+
+    fixture = read_json(GRAMMAR_FIXTURE)
+    codes = set(fixture["relation_codes"]) | set(fixture["eval_title_codes"])
+    assert fixture["assigned_procedure_codes"] == 822
+    for code in codes:
+        expected = (normalize_code(code),)
+        assert code_tokens(code) == expected, code
+        for particle in ("이", "까지", "에서는", "의"):
+            assert code_tokens(f"해당 {code}{particle} 확인된다") == expected, (code, particle)
+        assert not query_has_code(f"{code}-1의", code), code
+        assert not query_has_code(code, f"{code}-1"), code
+    for child in codes:
+        for end in range(1, len(child)):
+            parent = child[:end]
+            if parent in codes:
+                assert not query_has_code(child, parent), (child, parent)
+                assert not query_has_code(parent, child), (parent, child)
+
+
+def test_corpus_quantity_phrases_round_trip():
+    from drug_criteria.contracts.quantity_terms import quantity_phrases
+
+    fixture = read_json(GRAMMAR_FIXTURE)
+    phrases = {}
+    for phrase, parts in fixture["public_quantities"]:
+        phrases.setdefault(phrase, []).append(parts)
+    for phrase, options in phrases.items():
+        assert list(quantity_phrases(phrase)) == [(phrase, parts) for parts in options], phrase
