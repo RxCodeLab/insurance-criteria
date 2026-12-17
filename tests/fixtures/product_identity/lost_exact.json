@@ -1,0 +1,297 @@
+[
+  {
+    "row": {
+      "gnlNmCd": "509101ACH",
+      "injcPthNm": "내복",
+      "itmNm": "디아코미트",
+      "mdsCd": "664000220",
+      "unit": "캡슐"
+    },
+    "query": "디아코미트",
+    "criterion": "[113]stiripentol경구제",
+    "route": "oral"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "650100171",
+      "gnlNmCd": "109930ALQ",
+      "injcPthNm": "내복",
+      "itmNm": "라미나지액(알긴산나트륨)(군납명:알긴산나트륨액)_(0.75g/15mL)",
+      "mdsCd": "650100171",
+      "unit": "mL/포"
+    },
+    "query": "라미나지액",
+    "criterion": "[232]sodiumalginate경구제",
+    "route": "oral"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "693400091",
+      "gnlNmCd": "517701APD",
+      "injcPthNm": "내복",
+      "itmNm": "렌벨라산0.8그램(세벨라머탄산염)_(0.8g/1포)",
+      "mdsCd": "652001351",
+      "unit": "포"
+    },
+    "query": "렌벨라산",
+    "criterion": "[219]sevelamercarbonate경구제",
+    "route": "oral"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "644700420",
+      "gnlNmCd": "183806CPO",
+      "injcPthNm": "외용",
+      "itmNm": "리도탑카타플라스마(리도카인)_(10X14㎠/1매)",
+      "mdsCd": "644700420",
+      "unit": "매"
+    },
+    "query": "리도탑카타플라스마",
+    "criterion": "[264]lidocaine패취제",
+    "route": "skin"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "650000261",
+      "gnlNmCd": "250001CSI",
+      "injcPthNm": "외용",
+      "itmNm": "리렌자로타디스크5밀리그람(자나미비르)_(0.1g/20포낭)",
+      "mdsCd": "650000261",
+      "unit": "포낭/통"
+    },
+    "query": "리렌자로타디스크",
+    "criterion": "[629]zanamivir외용제",
+    "route": "inhalation"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "654900070",
+      "gnlNmCd": "156030BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "리피오돌울트라액(아이오다이즈드오일)_(12.8g/10mL)",
+      "mdsCd": "654900071",
+      "unit": "mL/앰플"
+    },
+    "query": "리피오돌울트라액",
+    "criterion": "[721]ethylestersoftheiodisedfattyacidsofpoppyseedoil주사제",
+    "route": "injection"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "653403041",
+      "gnlNmCd": "228306ALQ",
+      "injcPthNm": "내복",
+      "itmNm": "마시본액(알렌드론산나트륨수화물)_(91.4mg/100mL)",
+      "mdsCd": "653403041",
+      "unit": "mL/병"
+    },
+    "query": "마시본액",
+    "criterion": "[399]sodiumalendronate시럽제",
+    "route": "oral"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "655300041",
+      "gnlNmCd": "169503BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "모노클레이트-피(건조 단클론항체 정제 사람혈액응고 제Ⅷ:C인자)_(500I.U)",
+      "mdsCd": "655300041",
+      "unit": "I.U/병"
+    },
+    "query": "모노클레이트-피",
+    "criterion": "[634]humanbloodcoagulationfactorviii주사제",
+    "route": "injection"
+  },
+  {
+    "row": {
+      "gnlNmCd": "459503ASY",
+      "injcPthNm": "내복",
+      "itmNm": "발싸이트액제용분말(발간시클로비르염산염)_(5.51g/1병)",
+      "mdsCd": "643309130",
+      "unit": "g/병"
+    },
+    "query": "발싸이트액제용분말",
+    "criterion": "[629]valganciclovir경구제",
+    "route": "oral"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "653500861",
+      "gnlNmCd": "503430CSI",
+      "injcPthNm": "외용",
+      "itmNm": "스피리바레스피맷(티오트로퓸브롬화물수화물)_(0.15mg/60회)",
+      "mdsCd": "653500861",
+      "unit": "회/통"
+    },
+    "query": "스피리바레스피맷",
+    "criterion": "[229]tiotropium흡입제",
+    "route": "inhalation"
+  },
+  {
+    "row": {
+      "gnlNmCd": "500431CSI",
+      "injcPthNm": "외용",
+      "itmNm": "아뉴이티100엘립타(플루티카손푸로에이트(미분화))_(0.1mg/30회)",
+      "mdsCd": "650003121",
+      "unit": "회/통"
+    },
+    "query": "아뉴이티100엘립타",
+    "criterion": "[222]fluticasonefuroate흡입제",
+    "route": "inhalation"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "643601311",
+      "gnlNmCd": "169930BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "아이비-글로불린에스주[말토즈첨가사람면역글로불린(pH4.25)][수출명:바바이오텍-아이비글로불린(인젝터블솔루션),글로부셀,휴먼인트라비너스이뮤노글로불린아이피/이피5%(100ml),감마벤,아이비-글로불린 에스 주,아이비아이쥐-에스 (이뮤노글로불리나 쥐 휴마나),아이비넥스 5000,노글로빈,감마렌]_(0.5g/10mL)",
+      "mdsCd": "643601311",
+      "unit": "mL/병"
+    },
+    "query": "아이비글로불린에스주",
+    "criterion": "[634]humanimmunoglobuling주사제",
+    "route": "injection"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "650700420",
+      "gnlNmCd": "119501CMS",
+      "injcPthNm": "외용",
+      "itmNm": "엔토코트(부데소니드(미분화))_(2.3mg/1정)",
+      "mdsCd": "641606380",
+      "unit": "정"
+    },
+    "query": "엔토코트",
+    "criterion": "[245]budesonide(micronized)",
+    "route": "unknown"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "A84950041",
+      "gnlNmCd": "299100AGN",
+      "injcPthNm": "내복",
+      "itmNm": "유로시트라씨산_(5g)",
+      "mdsCd": "659900150",
+      "unit": "g/포"
+    },
+    "query": "유로시트라씨산",
+    "criterion": "[259]potassiumcitrate,citricacid경구제",
+    "route": "oral"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "668901411",
+      "gnlNmCd": "348415BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "유트로핀플러스주 24mg (소마트로핀, 유전자재조합)_(24mg/1병)",
+      "mdsCd": "668901411",
+      "unit": "병"
+    },
+    "query": "유트로핀플러스주",
+    "criterion": "[241]somatropin서방형주사제(성장호르몬제)",
+    "route": "injection"
+  },
+  {
+    "row": {
+      "gnlNmCd": "644602BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "코센틱스센소레디펜(세쿠키누맙,유전자재조합)_(0.15g/1mL)",
+      "mdsCd": "653602641",
+      "unit": "mL/펜"
+    },
+    "query": "코센틱스센소레디펜",
+    "criterion": "[142]secukinumab주사제",
+    "route": "injection"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "626900441",
+      "gnlNmCd": "429130BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "코팍손프리필드주20mg/1ml(글라티라머아세트산염)_(20mg/1mL)",
+      "mdsCd": "626900441",
+      "unit": "mL/관"
+    },
+    "query": "코팍손프리필드주 20mg/1ml",
+    "criterion": "[119]glatirameracetate주사제",
+    "route": "injection"
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "697200020",
+      "chgBfMdsCd": "W21050011",
+      "gnlNmCd": "372504CDS",
+      "injcPthNm": "외용",
+      "itmNm": "큐탄플라스트스폰지(정제된특수처치젤라틴)",
+      "mdsCd": "674600010",
+      "unit": "mm/매"
+    },
+    "query": "큐탄플라스트스폰지",
+    "criterion": "[332]gelatinsponge외용제",
+    "route": "unknown"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "640002510",
+      "gnlNmCd": "459701AGN",
+      "injcPthNm": "내복",
+      "itmNm": "크레메진세립(구형흡착탄)_(2g/2g)",
+      "mdsCd": "640002511",
+      "unit": "g/포"
+    },
+    "query": "크레메진세립",
+    "criterion": "[392]구형흡착탄경구제",
+    "route": "oral"
+  },
+  {
+    "row": {
+      "gnlNmCd": "672200CSI",
+      "injcPthNm": "외용",
+      "itmNm": "트렐리지엘립타_(30회)",
+      "mdsCd": "650003141",
+      "unit": "회/통"
+    },
+    "query": "트렐리지엘립타",
+    "criterion": "[229]vilanteroltrifenatate+fluticasonefuroate+umeclidinium흡입제",
+    "route": "inhalation"
+  },
+  {
+    "row": {
+      "chgBfMdsCd": "670302180",
+      "gnlNmCd": "544200CSI",
+      "injcPthNm": "외용",
+      "itmNm": "포스터100/6 에이치에프에이_(120회)",
+      "mdsCd": "670302181",
+      "unit": "회/통"
+    },
+    "query": "포스터 100/6 에이치에프에이",
+    "criterion": "[미상]beclomethasonedipropionate+formoterol흡입제",
+    "route": "inhalation"
+  },
+  {
+    "row": {
+      "gnlNmCd": "754802ALQ",
+      "injcPthNm": "내복",
+      "itmNm": "핀테플라액(펜플루라민염산염)_(0.3g/120mL)",
+      "mdsCd": "654101101",
+      "unit": "mL/병"
+    },
+    "query": "핀테플라액",
+    "criterion": "[113]fenfluraminehydrochloride경구제",
+    "route": "oral"
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "651600895",
+      "chgBfMdsCd": "651600891",
+      "gnlNmCd": "205002APD",
+      "injcPthNm": "내복",
+      "itmNm": "헤파멜즈산(엘-아스파라긴산-엘-오르니친)_(3g/5g)",
+      "mdsCd": "651600891",
+      "unit": "g/포"
+    },
+    "query": "헤파멜즈산",
+    "criterion": "[391]l-ornithine-l-aspartate경구제",
+    "route": "oral"
+  }
+]

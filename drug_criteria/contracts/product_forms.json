@@ -1,0 +1,548 @@
+{
+  "version": 1,
+  "source": {
+    "notice": "보건복지부 고시 제2010-52호 별표 2",
+    "url": "https://www.thepharmacy.co.kr/wp-content/uploads/2021/10/%EC%A3%BC%EC%84%B1%EB%B6%84%EC%BD%94%EB%93%9C%EB%B6%80%EC%97%AC%EB%B0%A9%EB%B2%95.pdf",
+    "verification": "original_notice_reproduction",
+    "positions": {
+      "1-4": "ingredient_serial",
+      "5-6": "strength_serial_or_00_for_combination",
+      "7": "billing_route_code",
+      "8-9": "dosage_form"
+    }
+  },
+  "ingredient_code_grammar": {
+    "standard9": "[0-9]{4}[0-9A-Z]{2}[A-D][0-9A-Z]{2}",
+    "legacy8": "[A-Z][0-9]{7}",
+    "fallback": "other"
+  },
+  "route_tokens": [
+    {
+      "token": "에이치에프에이",
+      "route": "inhalation",
+      "billing_route": "외용",
+      "form": "SI"
+    },
+    {
+      "token": "에어로스피어",
+      "route": "inhalation",
+      "billing_route": "외용"
+    },
+    {
+      "token": "로타디스크",
+      "route": "inhalation",
+      "billing_route": "외용"
+    },
+    {
+      "token": "터부헬러",
+      "route": "inhalation",
+      "billing_route": "외용"
+    },
+    {
+      "token": "터뷰헬러",
+      "route": "inhalation",
+      "billing_route": "외용"
+    },
+    {
+      "token": "레스피맷",
+      "route": "inhalation",
+      "billing_route": "외용"
+    },
+    {
+      "token": "디스커스",
+      "route": "inhalation",
+      "billing_route": "외용"
+    },
+    {
+      "token": "질좌제",
+      "route": "vaginal",
+      "billing_route": "외용"
+    },
+    {
+      "token": "엘립타",
+      "route": "inhalation",
+      "billing_route": "외용"
+    },
+    {
+      "token": "안연고",
+      "route": "eye",
+      "billing_route": "외용"
+    },
+    {
+      "token": "치과용",
+      "route": "dental",
+      "billing_route": "외용"
+    },
+    {
+      "token": "질정",
+      "route": "vaginal",
+      "billing_route": "외용"
+    },
+    {
+      "token": "좌제",
+      "route": "rectal",
+      "billing_route": "외용"
+    },
+    {
+      "token": "관장",
+      "route": "rectal",
+      "billing_route": "외용"
+    },
+    {
+      "token": "흡입",
+      "route": "inhalation",
+      "billing_route": "외용"
+    },
+    {
+      "token": "관류",
+      "route": "irrigation",
+      "billing_route": "외용"
+    },
+    {
+      "token": "점안",
+      "route": "eye",
+      "billing_route": "외용"
+    },
+    {
+      "token": "점이",
+      "route": "ear",
+      "billing_route": "외용"
+    },
+    {
+      "token": "점비",
+      "route": "nasal",
+      "billing_route": "외용"
+    },
+    {
+      "token": "비강",
+      "route": "nasal",
+      "billing_route": "외용"
+    },
+    {
+      "token": "나잘",
+      "route": "nasal",
+      "billing_route": "외용"
+    },
+    {
+      "token": "주사",
+      "route": "injection",
+      "billing_route": "주사"
+    }
+  ],
+  "forms": {
+    "AE": {
+      "label": "에어로솔"
+    },
+    "AW": {
+      "label": "방향수제"
+    },
+    "CE": {
+      "label": "장용캡슐",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "CH": {
+      "label": "경질캡슐",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "CM": {
+      "label": "크림·겔·젤리",
+      "routes_by_unit": {
+        "외용": {
+          "매": "skin"
+        }
+      }
+    },
+    "CR": {
+      "label": "서방캡슐",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "CS": {
+      "label": "연질캡슐",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "DS": {
+      "label": "스폰지·드레싱"
+    },
+    "EL": {
+      "label": "엘릭서",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "EM": {
+      "label": "유제"
+    },
+    "EN": {
+      "label": "포말"
+    },
+    "EX": {
+      "label": "검사용"
+    },
+    "GE": {
+      "label": "장용과립",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "GN": {
+      "label": "과립·세립",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "GR": {
+      "label": "서방과립",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "IJ": {
+      "label": "주사제",
+      "routes": {
+        "주사": "injection"
+      }
+    },
+    "IM": {
+      "label": "이식제·체내장치"
+    },
+    "IS": {
+      "label": "관류액 등",
+      "routes": {
+        "주사": "injection",
+        "외용": "irrigation"
+      }
+    },
+    "LE": {
+      "label": "레모네이드",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "LN": {
+      "label": "리니멘트",
+      "routes": {
+        "외용": "skin"
+      }
+    },
+    "LQ": {
+      "label": "액제",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "LT": {
+      "label": "로션",
+      "routes": {
+        "외용": "skin"
+      }
+    },
+    "MS": {
+      "label": "기타"
+    },
+    "OM": {
+      "label": "연고",
+      "routes_by_unit": {
+        "외용": {
+          "매": "skin"
+        }
+      }
+    },
+    "OO": {
+      "label": "안연고·점안겔",
+      "routes": {
+        "외용": "eye"
+      }
+    },
+    "OS": {
+      "label": "점안액",
+      "routes": {
+        "외용": "eye"
+      }
+    },
+    "PA": {
+      "label": "페이스트",
+      "routes_by_unit": {
+        "외용": {
+          "매": "skin"
+        }
+      }
+    },
+    "PC": {
+      "label": "패취",
+      "routes": {
+        "외용": "skin"
+      }
+    },
+    "PD": {
+      "label": "산제",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "PI": {
+      "label": "환제",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "PL": {
+      "label": "경고·첩부제",
+      "routes": {
+        "외용": "skin"
+      }
+    },
+    "PO": {
+      "label": "카타플라스마",
+      "routes": {
+        "외용": "skin"
+      }
+    },
+    "SI": {
+      "label": "분무·흡입제",
+      "routes_by_unit": {
+        "외용": {
+          "포낭/통": "inhalation",
+          "캡슐/팩": "inhalation",
+          "캡슐/병": "inhalation"
+        }
+      }
+    },
+    "SP": {
+      "label": "좌제"
+    },
+    "SR": {
+      "label": "주정제"
+    },
+    "SS": {
+      "label": "현탁제·현탁액용정·현탁액용산",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "SY": {
+      "label": "시럽·건조시럽",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "TB": {
+      "label": "정제·저작정",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "TC": {
+      "label": "구강정",
+      "routes": {
+        "내복": "oromucosal",
+        "외용": "oromucosal"
+      }
+    },
+    "TD": {
+      "label": "분산·속붕·구강붕해정",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "TE": {
+      "label": "장용정",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "TL": {
+      "label": "설하정",
+      "routes": {
+        "내복": "oromucosal",
+        "외용": "oromucosal"
+      }
+    },
+    "TO": {
+      "label": "트로키",
+      "routes": {
+        "내복": "oromucosal",
+        "외용": "oromucosal"
+      }
+    },
+    "TR": {
+      "label": "서방정",
+      "routes": {
+        "내복": "oral"
+      }
+    },
+    "TS": {
+      "label": "경피흡수제",
+      "routes": {
+        "외용": "skin"
+      }
+    },
+    "TT": {
+      "label": "틴크"
+    },
+    "XD": {
+      "label": "건조엑스제"
+    },
+    "XL": {
+      "label": "유동엑스제"
+    },
+    "XS": {
+      "label": "연조엑스제"
+    }
+  },
+  "ambiguous_bulk_strength_forms": [
+    "CM",
+    "OM",
+    "LT",
+    "PO",
+    "DS",
+    "PA",
+    "TS",
+    "PC",
+    "PL"
+  ],
+  "label_strength_forms": [
+    "TB",
+    "TR",
+    "TE",
+    "TD",
+    "CH",
+    "CE",
+    "CR",
+    "CS",
+    "IJ"
+  ],
+  "strength_units": {
+    "mg": {
+      "mg": "1",
+      "밀리그램": "1",
+      "밀리그람": "1",
+      "g": "1000",
+      "그램": "1000",
+      "그람": "1000",
+      "μg": "0.001",
+      "mcg": "0.001",
+      "ug": "0.001",
+      "마이크로그램": "0.001"
+    },
+    "IU": {
+      "iu": "1",
+      "i.u": "1",
+      "i.u.": "1",
+      "단위": "1",
+      "만iu": "10000"
+    },
+    "mEq": {
+      "meq": "1"
+    },
+    "mmol": {
+      "mmol": "1"
+    },
+    "mCi": {
+      "mci": "1"
+    },
+    "MBq": {
+      "mbq": "1"
+    },
+    "units": {
+      "units": "1",
+      "unit": "1"
+    }
+  },
+  "denominator_units": {
+    "mL": {
+      "ml": "1",
+      "밀리리터": "1",
+      "l": "1000",
+      "리터": "1000"
+    },
+    "g": {
+      "g": "1",
+      "그램": "1",
+      "그람": "1",
+      "mg": "0.001"
+    },
+    "정": {
+      "정": "1"
+    },
+    "캡슐": {
+      "캡슐": "1",
+      "캅셀": "1",
+      "캡셀": "1"
+    },
+    "포": {
+      "포": "1"
+    },
+    "병": {
+      "병": "1"
+    },
+    "관": {
+      "관": "1"
+    },
+    "백": {
+      "백": "1"
+    },
+    "앰플": {
+      "앰플": "1"
+    },
+    "펜": {
+      "펜": "1"
+    },
+    "개": {
+      "개": "1"
+    },
+    "매": {
+      "매": "1"
+    },
+    "통": {
+      "통": "1"
+    },
+    "회": {
+      "회": "1",
+      "dose": "1"
+    },
+    "팩": {
+      "팩": "1"
+    },
+    "바이알": {
+      "바이알": "1"
+    },
+    "포낭": {
+      "포낭": "1"
+    }
+  },
+  "package_units_by_content": {
+    "mL": [
+      "병",
+      "관",
+      "백",
+      "앰플",
+      "펜",
+      "통",
+      "포",
+      "바이알",
+      "캔"
+    ],
+    "g": [
+      "병",
+      "포",
+      "통",
+      "관",
+      "개"
+    ],
+    "회": [
+      "통",
+      "병"
+    ],
+    "포낭": [
+      "통"
+    ]
+  }
+}

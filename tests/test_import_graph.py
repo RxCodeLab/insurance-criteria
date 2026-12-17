@@ -444,6 +444,7 @@ ALLOWED_IMPORTS = {
                         "contracts.coverage_dates", "contracts.criterion_codes", "search.names", "search.product_identity",
                         "search.product_membership", "search.query_shape"},
     "search.product_identity": {"contracts.criteria_constants", "contracts.hira_products", "contracts.product_names", "search.query_shape"},
+    "search.product_identity_normalize": {"search.product_membership"},
     "search.product_shards": {"contracts.hira_products", "search.query_shape"},
     "search.query_shape": {"contracts.coverage_dates", "contracts.criteria_constants", "contracts.criterion_codes",
                            "contracts.stage4b", "contracts.text_normalization"},

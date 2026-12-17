@@ -1,0 +1,44 @@
+[
+  {
+    "row": {
+      "gnlNmCd": "B0207801",
+      "injcPthNm": "주사",
+      "itmNm": "빈카민주",
+      "mdsCd": "A00301131",
+      "unit": "ML/A"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "664600111",
+      "chgBfMdsCd": "664600110",
+      "gnlNmCd": "203103BIJ",
+      "injcPthNm": "주사",
+      "itmNm": "노르핀주(주석산수소노르에피네프린)",
+      "mdsCd": "664600110",
+      "unit": "ml/앰플"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "649807530",
+      "chgBfMdsCd": "649807530",
+      "gnlNmCd": "159903ATB",
+      "injcPthNm": "내복",
+      "itmNm": "푸라칸정50밀리그램(플루코나졸)_(50mg/1정)",
+      "mdsCd": "649807530",
+      "unit": "정"
+    }
+  },
+  {
+    "row": {
+      "chgAfMdsCd": "653405560",
+      "chgBfMdsCd": "058800091",
+      "gnlNmCd": "616300APD",
+      "injcPthNm": "내복",
+      "itmNm": "크린프렙산_(2000mL)",
+      "mdsCd": "058800091",
+      "unit": "mL/통"
+    }
+  }
+]

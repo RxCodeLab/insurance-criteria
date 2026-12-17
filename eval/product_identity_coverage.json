@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "form_table_version": 1,
+  "catalogue_file": "data/hira_products/1f75834f4645161435cf4b3388dce5da7cfda40ef151b53113774f41576ceee5.json.gz",
+  "catalogue_sha256": "1f75834f4645161435cf4b3388dce5da7cfda40ef151b53113774f41576ceee5",
+  "catalogue_row_count": 94437,
+  "catalogue_fetched_on": "20261216",
+  "plan_row_count": 94437,
+  "row_count_difference": 0,
+  "moiety_evidence": {
+    "owner": "search.product_identity_normalize.catalogue_moiety_evidence",
+    "source": "data/mfds/items",
+    "permit_count": 43332,
+    "permit_fields_sha256": "f3f9a2777ad94a17c3f78bf165e6621eaee7b88fed7e03e705c58ba3e6f6f720"
+  },
+  "counts_by_payTpNm": {
+    "급여": {
+      "rows": 21035,
+      "unknown_route": 472,
+      "unknown_form": 0,
+      "unknown_strength": 5921,
+      "unknown_moieties": 54
+    },
+    "급여정지": {
+      "rows": 4,
+      "unknown_route": 0,
+      "unknown_form": 0,
+      "unknown_strength": 3,
+      "unknown_moieties": 3
+    },
+    "미생산": {
+      "rows": 3,
+      "unknown_route": 1,
+      "unknown_form": 0,
+      "unknown_strength": 3,
+      "unknown_moieties": 1
+    },
+    "보훈급여": {
+      "rows": 18,
+      "unknown_route": 0,
+      "unknown_form": 0,
+      "unknown_strength": 18,
+      "unknown_moieties": 6
+    },
+    "비급여": {
+      "rows": 7386,
+      "unknown_route": 181,
+      "unknown_form": 0,
+      "unknown_strength": 5451,
+      "unknown_moieties": 2475
+    },
+    "삭제": {
+      "rows": 65248,
+      "unknown_route": 6747,
+      "unknown_form": 2909,
+      "unknown_strength": 41260,
+      "unknown_moieties": 11150
+    },
+    "산정불가": {
+      "rows": 45,
+      "unknown_route": 39,
+      "unknown_form": 0,
+      "unknown_strength": 39,
+      "unknown_moieties": 0
+    },
+    "임의불가": {
+      "rows": 698,
+      "unknown_route": 4,
+      "unknown_form": 0,
+      "unknown_strength": 125,
+      "unknown_moieties": 1
+    }
+  }
+}

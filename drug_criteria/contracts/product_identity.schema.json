@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private HIRA product identity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record",
+    "insurance_code",
+    "raw",
+    "code_format",
+    "billing_route",
+    "clinical_route",
+    "form",
+    "strengths",
+    "moieties",
+    "code_successor"
+  ],
+  "properties": {
+    "record": {
+      "const": "product_identity"
+    },
+    "insurance_code": {
+      "type": "string",
+      "pattern": "^([0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z])$"
+    },
+    "raw": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ingredient_code",
+        "injcPthNm",
+        "name",
+        "unit"
+      ],
+      "properties": {
+        "ingredient_code": {
+          "type": "string"
+        },
+        "injcPthNm": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "chgBfMdsCd": {
+          "type": "string"
+        },
+        "chgAfMdsCd": {
+          "type": "string"
+        },
+        "meftDivNo": {
+          "type": "string"
+        }
+      }
+    },
+    "code_format": {
+      "enum": [
+        "standard9",
+        "legacy8",
+        "other"
+      ]
+    },
+    "billing_route": {
+      "enum": [
+        "내복",
+        "주사",
+        "외용",
+        "기타"
+      ]
+    },
+    "clinical_route": {
+      "enum": [
+        "oral",
+        "oromucosal",
+        "injection",
+        "inhalation",
+        "eye",
+        "ear",
+        "nasal",
+        "skin",
+        "rectal",
+        "vaginal",
+        "irrigation",
+        "dental",
+        "other",
+        "unknown"
+      ]
+    },
+    "form": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{2}$"
+        },
+        {
+          "const": "unknown"
+        }
+      ]
+    },
+    "strengths": {
+      "oneOf": [
+        {
+          "const": "unknown"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/strength"
+          }
+        }
+      ]
+    },
+    "moieties": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "code_successor": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "successor_reason": {
+      "enum": [
+        "self",
+        "chgAfMdsCd"
+      ]
+    },
+    "dangling": {
+      "type": "boolean"
+    },
+    "route_review": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "strength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "moiety",
+        "amount",
+        "unit",
+        "basis",
+        "certainty",
+        "source"
+      ],
+      "properties": {
+        "moiety": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "enum": [
+            "salt",
+            "base",
+            "unknown"
+          ]
+        },
+        "per": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "certainty": {
+          "enum": [
+            "parsed",
+            "reviewed"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
