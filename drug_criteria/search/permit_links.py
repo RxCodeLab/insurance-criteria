@@ -8,11 +8,11 @@ from unicodedata import normalize
 
 _NUMBER = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?"
 _ANNOTATION = re.compile(r"\(([^()]*)\)")
-_SUFFIX = re.compile(r"_\(([^()]*)\)$")
+_SUFFIX = re.compile(r"_\s*\((.*)\)$")
+_SUFFIX_START = re.compile(r"_\s*\(")
 _MAKER = re.compile(r"\((?:주|유)\)|주식회사|유한회사|\s+")
 _COMPONENT_START = re.compile(r"(?:^|[;|\n])\s*(?=(?:총량|성분명)\s*:)")
-_MATERIAL_FIELDS = re.compile(r"(?:^|\|)\s*(총량|성분명|분량|단위|규격|성분정보|비고)\s*:\s*")
-_BASIS = re.compile(r"^\(?\s*([^()|,:;]+?)(?:으로서|로서)\s*(.+?)\s*\)?$")
+_BASIS = re.compile(r"^\(?\s*([^()|,:;]+?)(?:\(으\)로서|으로서|로서)\s*(.+?)\s*\)?$")
 _DENOMINATOR_PREFIX = re.compile(r"^(?:이\s*약|본품|완제)\s*")
 _PERMIT_FIELDS = {
     "edi": "EDI_CODE", "maker": "ENTP_NAME", "name_core": "ITEM_NAME",
@@ -64,15 +64,39 @@ def compile_rules(rules, denominator_units):
            for canonical, units in denominator_units.items() for alias, factor in units.items()}
     unit = _pattern(amounts)
     count = _pattern(policy["count_units"])
+    route_policy = rules["route_policy"]
+    affirmative = route_policy["affirmative_administration"]
+    forms = sorted(((label, form) for form, labels in rules["form_labels"].items() for label in labels),
+                   key=lambda item: -len(item[0]))
+    chart_forms = [(label, form) for form, labels in rules["chart_form_phrases"].items() for label in labels]
+    chart_forms += [(label, form) for label, form in forms if len(label) > 1]
+    material_fields = ("총량", "성분명", "분량", "단위", "규격", "성분정보", "비고", policy["material_component_type_field"])
+    unit_spellings = {}
+    preferred_spellings = {}
+    for alias, dimension in amounts.items():
+        unit_spellings[alias] = preferred_spellings.setdefault(dimension, alias)
     return rules | {
         "amounts": amounts,
         "denominators": per,
         "quantity": re.compile(rf"(?<![\d.,/])({_NUMBER})\s*({unit})(?![a-z가-힣])"),
         "label_dose": re.compile(rf"(?<![\d.,/])({_NUMBER})\s*({unit})(?=$|\s*/|\s*(?:{count})$)"),
         "per": re.compile(rf"({_NUMBER})?\s*({_pattern(per)})(?![a-z])"),
-        "routes": {route: re.compile("|".join(patterns)) for route, patterns in rules["route_patterns"].items()},
-        "forms": sorted(((label, form) for form, labels in rules["form_labels"].items() for label in labels),
-                        key=lambda item: -len(item[0])),
+        "routes": {route: re.compile("|".join(f"(?:{pattern.replace('<affirmative>', affirmative)})(?![가-힣])"
+                                             for pattern in patterns))
+                   for route, patterns in rules["route_patterns"].items()},
+        "route_clause": re.compile(route_policy["clause_separator"]),
+        "route_prohibition": re.compile(route_policy["prohibition"]),
+        "oral_fallback": re.compile(route_policy["oral_fallback"]),
+        "forms": forms,
+        "chart_forms": [(re.compile(rf"(?<![a-z0-9가-힣]){re.escape(label)}(?![a-z0-9가-힣])"), form)
+                        for label, form in chart_forms],
+        "form_family": {form: name for name, members in rules["form_families"].items() for form in members},
+        "form_strength": re.compile(rf"{_NUMBER}(?:(?:\s*/\s*{_NUMBER})*\s*(?:{unit}|%)"
+                                    rf"(?:\s*/\s*{_NUMBER}\s*(?:{unit}))?)"),
+        "name_unit": re.compile(rf"(?<=[0-9])\s*({unit})(?![a-z])"),
+        "unit_spellings": unit_spellings,
+        "export_annotation": re.compile(rules["name_policy"]["export_annotation"]),
+        "material_fields": re.compile(rf"(?:^|\|)\s*({_pattern(material_fields)})\s*:\s*"),
         "gas": re.compile("|".join(rules["gas_names"])),
     }
 
@@ -86,12 +110,15 @@ def _label(value):
 
 
 def _name_core(value, moieties, aliases, rules):
-    prefix, opening, suffix = _label(value).partition("(")
+    label = rules["export_annotation"].sub("", _label(value)).strip()
+    prefix, opening, suffix = label.partition("(")
     qualifiers = opening + suffix
     if qualifiers.startswith("(") and qualifiers.endswith(")"):
         if aliases.get(_ingredient_key(qualifiers[1:-1])) in moieties:
             qualifiers = ""
-    return _key(rules["label_dose"].sub("", prefix.strip()) + qualifiers)
+    prefix = rules["label_dose"].sub("", prefix.strip())
+    prefix = rules["name_unit"].sub(lambda match: rules["unit_spellings"][match[1]], prefix)
+    return _key(prefix + qualifiers)
 
 
 def _maker(value):
@@ -100,19 +127,27 @@ def _maker(value):
 
 def _route(usage, rules):
     text = " ".join(_text(usage).split())
-    routes = [route for route, pattern in rules["routes"].items() if pattern.search(text)]
-    return routes[0] if len(routes) == 1 else None
+    clauses = [clause for clause in rules["route_clause"].split(text)
+               if not rules["route_prohibition"].search(clause)]
+    routes = [route for route, pattern in rules["routes"].items() if any(map(pattern.search, clauses))]
+    if routes:
+        return routes[0] if len(routes) == 1 else None
+    return "oral" if any(map(rules["oral_fallback"].search, clauses)) else None
 
 
 def _form(name, chart, rules):
-    label = _label(name)
+    label = rules["export_annotation"].sub("", _label(name))
     while (plain := _ANNOTATION.sub("", label)) != label:
         label = plain
-    label = rules["label_dose"].sub("", label).strip()
-    for word, form in rules["forms"]:
-        if label.endswith(word) or (len(word) > 1 and word in _text(chart)):
-            return form
-    return None
+    label = rules["form_strength"].sub("", label).strip()
+    named = next((form for word, form in rules["forms"] if label.endswith(word)), None)
+    chart_text = _text(chart)
+    described = list(dict.fromkeys(form for pattern, form in rules["chart_forms"] if pattern.search(chart_text)))
+    if named:
+        families = rules["form_family"]
+        conflict = named in families and any(form in families and families[form] != families[named] for form in described)
+        return named, conflict
+    return (described[0] if len(described) == 1 else None), False
 
 
 def _positive(value):
@@ -143,39 +178,46 @@ def _denominator(text, rules, *, permit=False):
     return _quantity(match[1] or "1", match[2], rules["denominators"])
 
 
-def _material_components(material, component_aliases, rules):
+def _basis(key, moiety, substance_keys, rules):
+    mode = "same_ingredient_key" if substance_keys.get(key, key) == _ingredient_key(moiety) else "distinct_aliased_ingredient_key"
+    return rules["strength"]["basis_policy"][mode]
+
+
+def _material_components(material, component_aliases, product_moieties, permit_moieties, aliases, substance_keys, rules):
     variants = defaultdict(set)
     denominator = None
+    unrecognized = False
+    policy = rules["strength"]
     for chunk in _COMPONENT_START.split(_text(material)):
-        fields = _MATERIAL_FIELDS.split(chunk)
+        fields = rules["material_fields"].split(chunk)
         fields = {key: value.strip() for key, value in zip(fields[1::2], fields[2::2], strict=True)}
         if "총량" in fields:
             denominator = _denominator(fields["총량"], rules, permit=True)
-        name = fields.get("성분명", "")
-        moiety = component_aliases.get(_ingredient_key(name))
-        if not moiety:
+        if "성분명" not in fields or fields.get(policy["material_component_type_field"]) in policy["excipient_types"]:
+            continue
+        key = _ingredient_key(fields["성분명"])
+        moiety = component_aliases.get(key) or aliases.get(key)
+        if moiety not in product_moieties or moiety not in permit_moieties:
+            unrecognized = True
             continue
         if not denominator or not (amount := _quantity(fields.get("분량", ""), fields.get("단위", ""), rules["amounts"])):
             variants[moiety].add(None)
             continue
-        strength_rules = rules["strength"]
-        salt = any(marker in name for marker in strength_rules["salt_markers"])
-        choices = {(amount, denominator, "salt" if salt else "base")}
-        info = fields.get("성분정보", "")
-        if statement := _BASIS.fullmatch(info):
-            name_as, stated = statement.groups()
-            alias = component_aliases.get(_ingredient_key(name_as))
-            if (salt and alias == moiety and _ingredient_key(name_as) != _ingredient_key(name)
-                    and _ingredient_key(name_as) not in strength_rules["non_base_basis"]
-                    and (match := rules["quantity"].fullmatch(stated))
-                    and (base := _quantity(match[1], match[2], rules["amounts"]))):
-                basis = "salt" if any(marker in name_as for marker in strength_rules["salt_markers"]) else "base"
-                choices.add((base, denominator, basis))
-        elif "로서" in info:
-            variants[moiety].add(None)
-        variants[moiety].add(frozenset(choices))
-    return {moiety: next(iter(choices)) for moiety, choices in variants.items()
-            if len(choices) == 1 and None not in choices}
+        choices = {(amount, denominator, _basis(key, moiety, substance_keys, rules))}
+        for info in (fields.get("성분정보", ""), fields.get("비고", "")):
+            if "로서" not in info:
+                continue
+            statement = _BASIS.fullmatch(info)
+            match = rules["quantity"].fullmatch(statement[2]) if statement else None
+            if not match or not (quantity := _quantity(match[1], match[2], rules["amounts"])):
+                variants[moiety].add(None)
+                continue
+            as_key = _ingredient_key(statement[1])
+            if aliases.get(as_key) == moiety:
+                choices.add((quantity, denominator, _basis(as_key, moiety, substance_keys, rules)))
+        variants[moiety].add((key, frozenset(choices)))
+    return {moiety: next(iter(choices))[1] for moiety, choices in variants.items()
+            if len(choices) == 1 and None not in choices}, unrecognized
 
 
 def _read_offer(value, moiety, rules, *, label=False, implicit=None):
@@ -206,18 +248,19 @@ def _product_offers(row, moieties, aliases, rules):
     implicit = None
     if billing_unit in rules["strength"]["count_units"] and _text(row.get("nomNm", "")) == "1":
         implicit = (billing_unit, Fraction(1))
-    offers, incomplete = defaultdict(list), False
+    offers, incomplete = defaultdict(list), suffix is None and bool(_SUFFIX_START.search(name))
     mono = moieties[0] if len(moieties) == 1 else None
     if mono and (offer := _read_offer(label, mono, rules, label=True, implicit=implicit)):
         offers[mono].append(offer)
     for component in re.split(r"\s*[+;]\s*", suffix[1]) if suffix else ():
-        if match := rules["quantity"].search(component):
+        match = rules["quantity"].search(component)
+        if match:
             substance = _ingredient_key(component[:match.start()].rstrip(" ,"))
             moiety = aliases.get(substance) if substance else mono
             if moiety in moieties and (offer := _read_offer(component, moiety, rules, implicit=implicit)):
                 offers[moiety].append(offer)
-            else:
-                incomplete = True
+                continue
+        incomplete = True
     return offers, incomplete
 
 
@@ -261,11 +304,9 @@ def _quantity_view(moiety, amount, denominator):
 def _strength_status(offers, components, moieties, source, rules):
     proven = []
     statuses = set()
-    for moiety in moieties:
+    for moiety, amounts in sorted(components.items()):
         candidates = offers.get(moiety, ())
-        amounts = components.get(moiety)
-        checks = [_amount_match(offer, amounts, rules) if offer and amounts else ("missing", None)
-                  for offer in candidates]
+        checks = [_amount_match(offer, amounts, rules) for offer in candidates]
         states = {state for state, _ in checks}
         if not checks or "disagree" in states:
             statuses.add("disagree" if checks else "missing")
@@ -303,17 +344,21 @@ def _validity(row, permit, catalogue_on, status):
     return {"valid_from": catalogue_on, "valid_through": catalogue_on, "source": locator}
 
 
-def classify_permit(row, identity, permit, catalogue_on, aliases, rules):
+def classify_permit(row, identity, permit, catalogue_on, aliases, rules, *, substance_keys=None):
     code = identity["insurance_code"]
     source = permit["source"]
     product_moieties = tuple(identity["moieties"])
     permit_moieties = tuple(permit["moieties"])
     shared_moieties = set(product_moieties).intersection(permit_moieties)
     route = _route(permit["usage"], rules)
-    form = _form(permit["item_name"], permit["chart"], rules)
+    form, form_conflict = _form(permit["item_name"], permit["chart"], rules)
     codes = edi_codes(permit["edi_code"])
-    offers, incomplete = _product_offers(row, product_moieties, aliases, rules)
-    components = _material_components(permit["material"], permit["component_aliases"], rules)
+    offers, unknown_product = _product_offers(row, product_moieties, aliases, rules)
+    components, unknown_permit = _material_components(
+        permit["material"], permit["component_aliases"], product_moieties, permit_moieties, aliases,
+        substance_keys or {}, rules,
+    )
+    incomplete = unknown_product or unknown_permit
     strength_state, strengths = _strength_status(offers, components, product_moieties, source + "#MATERIAL_NAME", rules)
     fields = {
         "edi": (code, codes, "agree" if code in codes else "disagree" if codes else "missing"),
@@ -322,13 +367,14 @@ def classify_permit(row, identity, permit, catalogue_on, aliases, rules):
                       _name_core(permit["item_name"], shared_moieties, aliases, rules), None),
         "moieties": (list(product_moieties), list(permit_moieties), None),
         "route": (identity["clinical_route"] if identity["clinical_route"] != "unknown" else None, route, None),
-        "form": (identity["form"] if identity["form"] != "unknown" else None, form, None),
+        "form": (identity["form"] if identity["form"] != "unknown" else None, form,
+                 "disagree" if form_conflict else None),
         "strengths": (
             [_quantity_view(moiety, offer[0], offer[1])
              for moiety, entries in sorted(offers.items()) for offer in entries if offer],
             [_quantity_view(moiety, amount, per) | {"basis": basis}
              for moiety, entries in sorted(components.items()) for amount, per, basis in sorted(entries)],
-            "missing" if incomplete and strength_state == "agree" else strength_state,
+            "missing" if incomplete else strength_state,
         ),
     }
     locators = _PERMIT_FIELDS if permit.get("evidence_kind") == "api" else _TRACKED_FIELDS
@@ -336,6 +382,11 @@ def classify_permit(row, identity, permit, catalogue_on, aliases, rules):
         locators = locators | {"route": usage_locator}
     comparisons = [_comparison(field, *fields[field], locators[field]) for field in rules["exact_fields"]]
     reasons = [f"{check['field']}_{check['state']}" for check in comparisons if check["state"] != "agree"]
+    reasons.extend(reason for present, reason in (
+        (unknown_product, "unrecognized_product_component"),
+        (unknown_permit, "unrecognized_permit_component"),
+        (form_conflict, "permit_form_sources_disagree"),
+    ) if present)
     status = "conflict" if any(check["state"] == "disagree" for check in comparisons) else "ambiguous" if reasons else "exact"
     return {
         "record": "permit_link", "insurance_code": code, "item_seq": permit["item_seq"], "status": status,
@@ -352,7 +403,7 @@ def classify_permit(row, identity, permit, catalogue_on, aliases, rules):
     }
 
 
-def link_product(row, identity, candidates, catalogue_on, aliases, rules):
+def link_product(row, identity, candidates, catalogue_on, aliases, rules, *, substance_keys=None):
     code = identity["insurance_code"]
     links = []
     if code in rules["historical_unresolved"]:
@@ -360,7 +411,8 @@ def link_product(row, identity, candidates, catalogue_on, aliases, rules):
     elif not candidates:
         status, reasons = "unlinked", ["no_edi_record"]
     else:
-        links = [classify_permit(row, identity, permit, catalogue_on, aliases, rules) for permit in candidates]
+        links = [classify_permit(row, identity, permit, catalogue_on, aliases, rules, substance_keys=substance_keys)
+                 for permit in candidates]
         if len(links) > 1:
             status, reasons = "ambiguous", ["multiple_permits"]
             for link in links:

@@ -2,16 +2,9 @@ import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 import json
-import os
 
-from drug_criteria.contracts.product_names import ingredient_parts
-from drug_criteria.infra.common import atomic_json
-from drug_criteria.search.permit_links import compile_rules, edi_codes, link_product
-from drug_criteria.search.product_identity import korean_ingredient_base
-from drug_criteria.search.product_identity_normalize import (
-    PRODUCT_FORMS, apply_permit_link, normalize_product_identity,
-)
-from drug_criteria.search.product_membership import ProductMembership, permit_composition, plain
+from drug_criteria.infra.common import atomic_json, require_mfds_service_key
+from drug_criteria.search.permit_crosswalk import ProductCrosswalk
 from drug_criteria.sources.mfds.client import collect_permit_link_details
 from drug_criteria.storage.hira_products import read_products
 from drug_criteria.storage.product_identity import DETAIL_CACHE, read_permit_link_inputs
@@ -23,79 +16,6 @@ STATUSES = ("exact", "conflict", "ambiguous", "unlinked")
 CHECK_CODES = frozenset({
     "650500091", "650500090", "A04950021", "641606380", "666800560", "664001681", "649806421", "073100270",
 })
-
-
-def _component_aliases(permit, moieties, aliases):
-    ingredients = ingredient_parts(permit["main_item_ingr"])
-    resolved = {}
-    for name in ingredients:
-        moiety = moieties[0] if len(moieties) == len(ingredients) == 1 else aliases.get(plain(name))
-        if moiety in moieties:
-            resolved[plain(name).casefold()] = moiety
-            if base := korean_ingredient_base(name):
-                resolved.setdefault(plain(base).casefold(), moiety)
-    return resolved
-
-
-def _by_ingredient_code(products, membership):
-    by_code = defaultdict(set)
-    labelled = {}
-    for row in products:
-        code = row["ingredient_code"]
-        labels = membership.label(row["name"])
-        if labels:
-            labelled[row["insurance_code"]] = next(iter(labels))
-            if code:
-                by_code[code].update(labels)
-    return labelled, {code: next(iter(found)) for code, found in by_code.items() if len(found) == 1}
-
-
-class ProductCrosswalk:
-    def __init__(self, data, *, detail_cache=None):
-        self.products, self.permits, self.inputs, rules = read_permit_link_inputs(data, detail_cache=detail_cache)
-        products = list(self.products.values())
-        membership = ProductMembership(products, list(self.permits.values()))
-        labelled, by_code = _by_ingredient_code(products, membership)
-        self.moieties = {
-            row["insurance_code"]: sorted(labelled.get(row["insurance_code"]) or by_code.get(row["ingredient_code"], ()))
-            for row in products
-        }
-        self.aliases = {**membership.core, **membership.exact}
-        self.by_edi = defaultdict(list)
-        for seq, permit in self.permits.items():
-            codes = sorted(set(edi_codes(permit["edi_code"])) & self.products.keys())
-            if not codes:
-                continue
-            moieties = (sorted(membership.moiety.identity(permit_composition(permit)) or ())
-                        if seq not in membership.mismatched else [])
-            evidence = permit | {"moieties": moieties,
-                                 "component_aliases": _component_aliases(permit, moieties, self.aliases)}
-            for code in codes:
-                self.by_edi[code].append(evidence)
-        self.rules = compile_rules(rules, PRODUCT_FORMS["denominator_units"])
-        self.link_aliases = {key.casefold(): value for key, value in self.aliases.items()}
-
-    def product(self, code):
-        row = self.products[code]["source_fields"]
-        identity = normalize_product_identity(
-            row, catalogue_codes=self.products.keys(), moieties=self.moieties[code], moiety_aliases=self.aliases,
-        )
-        outcome = link_product(row, identity, self.by_edi.get(code, ()), self.inputs["catalogue_on"],
-                               self.link_aliases, self.rules)
-        return apply_permit_link(identity, outcome), outcome
-
-
-def _service_key():
-    for name in ("DATA_GO_KEY", "DATA_GO_KR_KEY"):
-        if key := os.environ.get(name):
-            return key
-    path = Path.home() / ".config/drug-criteria/credentials.env"
-    if path.is_file():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            field, _, value = line.removeprefix("export ").partition("=")
-            if field.strip() in {"DATA_GO_KEY", "DATA_GO_KR_KEY"} and value.strip():
-                return value.strip().strip("\"'")
-    raise ValueError("Set DATA_GO_KEY or DATA_GO_KR_KEY to refresh the MFDS detail cache")
 
 
 def coverage_receipt(crosswalk, cohort):
@@ -169,9 +89,10 @@ def main():
     cache = args.detail_cache or args.data / DETAIL_CACHE
     if args.refresh_api:
         codes = {row["insurance_code"] for row in read_products(args.data, required=True)}
-        atomic_json(cache, collect_permit_link_details(_service_key(), codes))
+        atomic_json(cache, collect_permit_link_details(require_mfds_service_key(), codes))
     cohort = json.loads(COHORT.read_bytes())
-    atomic_json(args.output, coverage_receipt(ProductCrosswalk(args.data, detail_cache=cache), cohort))
+    crosswalk = ProductCrosswalk(*read_permit_link_inputs(args.data, detail_cache=cache))
+    atomic_json(args.output, coverage_receipt(crosswalk, cohort))
 
 
 if __name__ == "__main__":

@@ -362,3 +362,16 @@ def http_get(url: str, params: dict | None = None, retries: int = 3, *,
 def api_json(target_url: str, params: dict) -> dict:
     raw = http_get(target_url, params)
     return json.loads(raw.decode("utf-8"))
+
+
+def require_mfds_service_key():
+    for name in ("DATA_GO_KEY", "DATA_GO_KR_KEY"):
+        if key := os.environ.get(name):
+            return key
+    path = Path.home() / ".config/drug-criteria/credentials.env"
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            field, _, value = line.removeprefix("export ").partition("=")
+            if field.strip() in {"DATA_GO_KEY", "DATA_GO_KR_KEY"} and value.strip():
+                return value.strip().strip("\"'")
+    raise ValueError("Set DATA_GO_KEY or DATA_GO_KR_KEY to refresh the MFDS detail cache")

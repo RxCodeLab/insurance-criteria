@@ -1,0 +1,488 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private P2b permit artifacts",
+  "$defs": {
+    "pins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "observed_on",
+        "details"
+      ],
+      "properties": {
+        "source": {
+          "const": "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08"
+        },
+        "observed_on": {
+          "type": "string",
+          "pattern": "^[0-9]{8}$"
+        },
+        "details": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ITEM_SEQ",
+              "ITEM_NAME",
+              "ENTP_NAME",
+              "EDI_CODE",
+              "ITEM_PERMIT_DATE",
+              "CANCEL_DATE",
+              "MATERIAL_NAME",
+              "MAIN_ITEM_INGR",
+              "MAIN_INGR_ENG",
+              "PACK_UNIT",
+              "CHART",
+              "usage"
+            ],
+            "properties": {
+              "ITEM_SEQ": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "ITEM_NAME": {
+                "type": "string"
+              },
+              "ENTP_NAME": {
+                "type": "string"
+              },
+              "EDI_CODE": {
+                "type": "string"
+              },
+              "ITEM_PERMIT_DATE": {
+                "type": "string"
+              },
+              "CANCEL_DATE": {
+                "type": "string"
+              },
+              "MATERIAL_NAME": {
+                "type": "string"
+              },
+              "MAIN_ITEM_INGR": {
+                "type": "string"
+              },
+              "MAIN_INGR_ENG": {
+                "type": "string"
+              },
+              "PACK_UNIT": {
+                "type": "string"
+              },
+              "CHART": {
+                "type": "string"
+              },
+              "usage": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "inputs",
+        "rows",
+        "plan_rows",
+        "rows_by_status",
+        "rows_by_coverage_and_status",
+        "rows_by_status_and_reason",
+        "linked_rows",
+        "link_records",
+        "links_without_permit_record",
+        "dated_intervals",
+        "p2a_basis_cohort",
+        "review_cases"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "catalogue_sha256",
+            "catalogue_on",
+            "tracked_permits_sha256",
+            "tracked_permit_count",
+            "api_detail_cache_sha256",
+            "api_detail_count",
+            "api_detail_observed_dates",
+            "api_pins_sha256"
+          ],
+          "properties": {
+            "catalogue_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "catalogue_on": {
+              "type": "string",
+              "pattern": "^[0-9]{8}$"
+            },
+            "tracked_permits_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "tracked_permit_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "api_detail_cache_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "api_detail_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "api_detail_observed_dates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9]{8}$"
+              }
+            },
+            "api_pins_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "plan_rows": {
+          "const": 94437
+        },
+        "rows_by_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "exact",
+            "conflict",
+            "ambiguous",
+            "unlinked"
+          ],
+          "properties": {
+            "exact": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "conflict": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ambiguous": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unlinked": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "rows_by_coverage_and_status": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "급여",
+              "급여정지",
+              "미생산",
+              "보훈급여",
+              "비급여",
+              "삭제",
+              "산정불가",
+              "임의불가"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "exact": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "conflict": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ambiguous": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unlinked": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "rows_by_status_and_reason": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "exact",
+              "conflict",
+              "ambiguous",
+              "unlinked"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "edi_missing",
+                "edi_disagree",
+                "maker_missing",
+                "maker_disagree",
+                "name_core_missing",
+                "name_core_disagree",
+                "moieties_missing",
+                "moieties_disagree",
+                "route_missing",
+                "route_disagree",
+                "form_missing",
+                "form_disagree",
+                "strengths_missing",
+                "strengths_disagree",
+                "unrecognized_permit_component",
+                "unrecognized_product_component",
+                "permit_form_sources_disagree",
+                "multiple_permits",
+                "historical_edi_unproven",
+                "no_edi_record",
+                "no_eligible_strength_basis"
+              ]
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "linked_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "link_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "links_without_permit_record": {
+          "const": 0
+        },
+        "dated_intervals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p2a_basis_cohort": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicability",
+            "counts",
+            "unresolved_codes"
+          ],
+          "properties": {
+            "applicability": {
+              "enum": [
+                "pinned_catalogue",
+                "pinned_catalogue_moved"
+              ]
+            },
+            "counts": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "급여",
+                  "other"
+                ]
+              },
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "total",
+                  "resolved",
+                  "unknown",
+                  "base",
+                  "salt"
+                ],
+                "properties": {
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "resolved": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unknown": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "base": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "salt": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "unresolved_codes": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z])$"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "edi_missing",
+                    "edi_disagree",
+                    "maker_missing",
+                    "maker_disagree",
+                    "name_core_missing",
+                    "name_core_disagree",
+                    "moieties_missing",
+                    "moieties_disagree",
+                    "route_missing",
+                    "route_disagree",
+                    "form_missing",
+                    "form_disagree",
+                    "strengths_missing",
+                    "strengths_disagree",
+                    "unrecognized_permit_component",
+                    "unrecognized_product_component",
+                    "permit_form_sources_disagree",
+                    "multiple_permits",
+                    "historical_edi_unproven",
+                    "no_edi_record",
+                    "no_eligible_strength_basis"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "review_cases": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z])$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reasons",
+              "item_seqs",
+              "route",
+              "package",
+              "strength_basis"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "exact",
+                  "conflict",
+                  "ambiguous",
+                  "unlinked"
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "edi_missing",
+                    "edi_disagree",
+                    "maker_missing",
+                    "maker_disagree",
+                    "name_core_missing",
+                    "name_core_disagree",
+                    "moieties_missing",
+                    "moieties_disagree",
+                    "route_missing",
+                    "route_disagree",
+                    "form_missing",
+                    "form_disagree",
+                    "strengths_missing",
+                    "strengths_disagree",
+                    "unrecognized_permit_component",
+                    "unrecognized_product_component",
+                    "permit_form_sources_disagree",
+                    "multiple_permits",
+                    "historical_edi_unproven",
+                    "no_edi_record",
+                    "no_eligible_strength_basis"
+                  ]
+                }
+              },
+              "item_seqs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                }
+              },
+              "route": {
+                "type": "string"
+              },
+              "package": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "strength_basis": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "base",
+                    "salt"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

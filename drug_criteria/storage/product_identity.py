@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from subprocess import run
 
+from drug_criteria.contracts.hira_products import valid_product_date
 from drug_criteria.infra.common import validate_credential_fields
 from drug_criteria.storage.hira_products import read_products
 
@@ -54,10 +55,15 @@ def _read_details(path):
         return {}, None
     raw = path.read_bytes()
     cache = json.loads(raw)
+    pin_fields = {"source", "observed_on", "details"}
+    if not isinstance(cache, dict) or cache.keys() not in (pin_fields, pin_fields | {"universe_count"}):
+        raise ValueError(f"Invalid MFDS detail envelope {path.name}")
     details = cache.get("details")
     observed = cache.get("observed_on")
     if (cache.get("source") != DETAIL_ENDPOINT or not isinstance(details, dict)
-            or not isinstance(observed, str) or not observed.isascii() or not observed.isdigit() or len(observed) != 8):
+            or not isinstance(observed, str) or not valid_product_date(observed)
+            or ("universe_count" in cache and
+                (type(cache["universe_count"]) is not int or cache["universe_count"] < len(details)))):
         raise ValueError(f"Invalid MFDS detail evidence {path.name}")
     permits = {}
     for seq, detail in details.items():

@@ -3,10 +3,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, ValidationError
 import pytest
 
-from drug_criteria.cli.rebuild_permit_link_coverage import ProductCrosswalk, coverage_receipt
+from drug_criteria.cli.rebuild_permit_link_coverage import coverage_receipt
+from drug_criteria.search.permit_crosswalk import ProductCrosswalk
 from drug_criteria.search.permit_links import _number_text, compile_rules, link_product
 from drug_criteria.search.product_identity_normalize import (
     PRODUCT_FORMS, _amount_ratio, _matches_active_mass, apply_permit_link,
@@ -14,7 +15,7 @@ from drug_criteria.search.product_identity_normalize import (
 )
 from drug_criteria.sources.mfds import client
 from drug_criteria.storage.product_identity import (
-    CONTRACT, DETAIL_CACHE, DETAIL_PINS, _read_details,
+    CONTRACT, DETAIL_CACHE, DETAIL_PINS, _read_details, read_permit_link_inputs,
 )
 
 
@@ -25,6 +26,7 @@ CATALOGUE_DAY = "20261216"
 RULES = compile_rules(json.loads(CONTRACT.read_bytes()), PRODUCT_FORMS["denominator_units"])
 SCHEMA = json.loads(CONTRACT.with_name("permit_link.schema.json").read_bytes())
 VALIDATOR = Draft202012Validator(SCHEMA)
+ARTIFACT_SCHEMA = json.loads(CONTRACT.with_name("permit_link_artifacts.schema.json").read_bytes())
 FIXTURE = Path(__file__).with_name("fixtures") / "permit_links" / "meccol.json"
 MOIETY = "metoclopramide"
 ALIASES = {"메토클로프라미드염산염": MOIETY, "메토클로프라미드염산염수화물": MOIETY,
@@ -40,13 +42,14 @@ def meccol():
 
 
 def classify(row, permits, *, moieties=(MOIETY,), clinical=None, form=None, observed_on=CATALOGUE_DAY,
-             aliases=ALIASES):
+             aliases=ALIASES, substance_keys=None):
     identity = normalize_product_identity(row, catalogue_codes={row["mdsCd"]}, moieties=moieties)
     if clinical is not None:
         identity["clinical_route"] = clinical
     if form is not None:
         identity["form"] = form
-    outcome = link_product(row, identity, permits, observed_on, aliases, RULES)
+    keys = {"메토클로프라미드": MOIETY} if substance_keys is None else substance_keys
+    outcome = link_product(row, identity, permits, observed_on, aliases, RULES, substance_keys=keys)
     for link in outcome["links"]:
         VALIDATOR.validate(link)
     return apply_permit_link(identity, outcome), outcome
@@ -116,6 +119,15 @@ def test_price_start_alone_yields_no_validity_interval(meccol):
     assert result["links"][0]["validity"] is None
 
 
+def test_future_price_start_is_the_only_bar_to_an_interval(meccol):
+    row, permit = meccol
+    day = permit["observed_on"]
+    _, observed = classify(dict(row, adtStaDd=day), [permit], observed_on=day)
+    _, future = classify(dict(row, adtStaDd="20261218"), [permit], observed_on=day)
+    assert observed["links"][0]["validity"]["valid_from"] == day
+    assert future["status"] == "exact" and future["links"][0]["validity"] is None
+
+
 def test_validity_is_only_the_day_observed_on_both_sources(meccol):
     row, permit = meccol
     _, result = classify(row, [permit], observed_on=permit["observed_on"])
@@ -179,12 +191,177 @@ def test_every_component_needs_its_own_comparable_amount(meccol):
         assert result["status"] == status
 
 
-def test_unmatched_extra_product_component_never_produces_exactness(meccol):
+@pytest.mark.parametrize("extra", ["다른성분 15mg/2mL", "다른성분 5mEq", "다른성분"])
+def test_unmatched_extra_product_component_never_produces_exactness(meccol, extra):
     row, permit = meccol
-    row = dict(row, itmNm=row["itmNm"][:-1] + "+ 다른성분 15mg/2mL)")
+    row = dict(row, itmNm=row["itmNm"][:-1] + f"+ {extra})")
     _, result = classify(row, [permit])
     assert result["status"] == "ambiguous"
+    assert result["reasons"] == ["strengths_missing", "unrecognized_product_component"]
+
+
+def test_unrecognized_permit_component_needs_an_explicit_excipient_type(meccol):
+    row, permit = meccol
+    extra = ";총량 : 1mL 중|성분명 : 염화나트륨|분량 : 4|단위 : 밀리그램"
+    _, active = classify(row, [dict(permit, material=permit["material"] + extra)])
+    _, excipient = classify(row, [dict(permit, material=permit["material"] + extra + "|성분구분 : 첨가제")])
+    assert active["status"] == "ambiguous"
+    assert active["reasons"] == ["strengths_missing", "unrecognized_permit_component"]
+    assert not active["identity_updates"]
+    assert excipient["status"] == "exact"
+
+
+def test_two_positive_routes_leave_the_permit_route_unresolved(meccol):
+    row, permit = meccol
+    _, result = classify(row, [dict(permit, usage="정맥 주사한다. 경구로 투여하고 1일 1회 복용한다.")])
+    assert result["status"] == "ambiguous"
+    assert result["reasons"] == ["route_missing"]
+    assert result["links"][0]["permit_route"] is None
+
+
+@pytest.mark.parametrize("usage", [
+    "정맥 주사한다는 것은 잘못된 설명이다. 입으로 복용한다.",
+    "정맥 주사한다는 의미가 아니며 경구로 복용한다.",
+    "정맥 주사한다 (정맥 투여 금지); 경구로 투여해야 한다.",
+    "정맥 주사한다는 문구가 있어도 주사하지 말고; 식후 복용한다.",
+])
+def test_negated_and_incidental_route_clauses_do_not_match(meccol, usage):
+    row, permit = meccol
+    _, result = classify(row, [dict(permit, usage=usage)])
+    assert result["status"] == "conflict"
+    assert result["links"][0]["permit_route"] == "oral"
+    assert "route_disagree" in result["reasons"]
+
+
+def test_form_alone_does_not_prove_route(meccol):
+    row, permit = meccol
+    _, result = classify(row, [dict(permit, usage="1일 1회.")])
+    assert result["status"] == "ambiguous"
+    assert result["reasons"] == ["route_missing"]
+
+
+def test_explicit_injection_instruction_outranks_oral_fallback(meccol):
+    row, permit = meccol
+    _, result = classify(row, [dict(permit, usage="슬관절강내에 투여하고 관찰한다. 기타 약제를 복용한다.")])
+    assert result["status"] == "exact"
+
+
+def test_incompatible_chart_and_permit_name_keep_a_form_conflict(meccol):
+    row, permit = meccol
+    _, result = classify(row, [dict(permit, chart="흰색의 필름코팅정제")], form="TB")
+    assert result["status"] == "conflict"
+    assert "permit_form_sources_disagree" in result["reasons"]
+
+
+@pytest.mark.parametrize(("chart", "form"), [
+    ("흰색 필름코팅정제", "TR"),
+    ("과립이 들어있는 경질캡슐", "TR"),
+])
+def test_permit_name_decides_form_within_family(meccol, chart, form):
+    row, permit = meccol
+    name = "검토서방정10/1000밀리그램"
+    _, result = classify(dict(row, itmNm=name + "_(10mg/2mL)"),
+                         [dict(permit, item_name=name, chart=chart)], form=form)
+    assert result["status"] == "exact"
+
+
+@pytest.mark.parametrize("label", ["검토점안액0.1%", "검토점안액1밀리그램/1밀리리터"])
+def test_form_is_read_after_stripping_strength(label, meccol):
+    row, permit = meccol
+    _, result = classify(dict(row, itmNm=label + "_(10mg/2mL)"),
+                         [dict(permit, item_name=label, usage="결막낭에 점안한다.", chart="")],
+                         clinical="eye", form="OS")
+    check = next(check for check in result["links"][0]["compatibility"] if check["field"] == "form")
+    assert check["state"] == "agree"
+
+
+def test_unqualified_chart_substring_is_not_a_form(meccol):
+    row, permit = meccol
+    _, result = classify(dict(row, itmNm="검토제품_(10mg/2mL)"),
+                         [dict(permit, item_name="검토제품", chart="과립이 들어 있는 흰색의 내용물")], form="GN")
+    assert result["status"] == "ambiguous" and "form_missing" in result["reasons"]
+
+
+def test_name_core_normalizes_unit_spelling_and_explicit_export_annotation_only(meccol):
+    row, permit = meccol
+    product = "검토정40/12.5mg"
+    domestic = "검토정40/12.5밀리그램"
+    row = dict(row, itmNm=product + "_(10mg/2mL)")
+    for name, status in [(domestic + "[수출명: 검토정40/12.5mg(수출용)]", "exact"),
+                         (domestic + ", 두번째국내명", "conflict"),
+                         (domestic + "(알수없는염)", "conflict")]:
+        _, result = classify(row, [dict(permit, item_name=name, chart="정제")], form="TB")
+        assert result["status"] == status
+
+
+def test_two_distinct_permit_amount_variants_remain_unresolved(meccol):
+    row, permit = meccol
+    material = permit["material"]
+    other_variant = material.replace("분량 : 5", "분량 : 6")
+    _, result = classify(row, [dict(permit, material=f"{material};{other_variant}")])
+    assert result["status"] == "ambiguous"
     assert result["reasons"] == ["strengths_missing"]
+
+
+@pytest.mark.parametrize("wording", ["메토클로프라미드로서", "메토클로프라미드(으)로서"])
+def test_alternate_basis_uses_global_alias_and_named_ingredient_key(meccol, wording):
+    row, permit = meccol
+    material = f"총량 : 1mL 중|성분명 : 메토클로프라미드수화물|분량 : 5|단위 : 밀리그램|성분정보 : {wording} 4.231mg"
+    scoped = {"메토클로프라미드수화물": MOIETY}
+    permit = dict(permit, material=material, component_aliases=scoped)
+    labelled = dict(row, itmNm=row["itmNm"].replace("10mg/2mL", "8462μg/2mL"))
+    result, outcome = classify(labelled, [permit])
+    assert outcome["status"] == "exact" and result["strengths"][0]["basis"] == "base"
+    result, outcome = classify(row, [permit])
+    assert outcome["status"] == "exact" and result["strengths"][0]["basis"] == "salt"
+
+
+def test_equivalent_of_unrecognized_substance_cannot_prove_strength(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm=row["itmNm"].replace("10mg/2mL", "8462μg/2mL"))
+    for aliases in (ALIASES, ALIASES | {"다른성분": "other moiety"}):
+        material = permit["material"].replace("메토클로프라미드로서", "다른성분으로서")
+        _, result = classify(row, [dict(permit, material=material)], aliases=aliases)
+        assert result["reasons"] == ["strengths_disagree"]
+
+
+def test_unparsed_basis_statement_keeps_component_missing(meccol):
+    row, permit = meccol
+    material = permit["material"].replace("4.231mg", "수치 미상")
+    _, result = classify(row, [dict(permit, material=material)])
+    assert result["reasons"] == ["strengths_missing"]
+
+
+def test_equal_numeric_claims_on_two_bases_do_not_pick_a_basis(meccol):
+    row, permit = meccol
+    material = permit["material"].replace("4.231mg", "5mg")
+    _, result = classify(row, [dict(permit, material=material)])
+    assert result["reasons"] == ["strengths_missing"]
+    assert not result["identity_updates"]
+
+
+def test_single_moiety_cannot_agree_with_combination_permit(meccol):
+    row, permit = meccol
+    _, result = classify(row, [dict(permit, moieties=[MOIETY, "second component"])])
+    assert result["status"] == "conflict" and "moieties_disagree" in result["reasons"]
+
+
+def test_missing_permit_amount_for_second_component_blocks_strength_agreement(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm=row["itmNm"][:-1] + "+ 검토성분 20mg/2mL)")
+    moieties = (MOIETY, "second component")
+    _, result = classify(row, [dict(permit, moieties=list(moieties))],
+                         moieties=moieties, aliases=ALIASES | {"검토성분": moieties[1]})
+    assert result["reasons"] == ["strengths_missing"]
+
+
+def test_an_agreeing_suffix_does_not_hide_a_disagreeing_label_offer(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm="검토정20mg_(10mg/1정)", unit="정", nomNm="1")
+    permit = dict(permit, item_name="검토정", chart="정제",
+                  material="총량 : 1정 중|성분명 : 메토클로프라미드수화물|분량 : 10|단위 : 밀리그램")
+    _, result = classify(row, [permit], form="TB", aliases=ALIASES | {"메토클로프라미드수화물": MOIETY})
+    assert result["reasons"] == ["strengths_disagree"]
 
 
 def test_rectal_fallback_does_not_upgrade_route_agreement():
@@ -250,7 +427,10 @@ def test_receipt_reconciles_statuses_and_p2a_cohort():
 def test_receipt_rebuild_with_pinned_inputs():
     receipt = json.loads((EVAL / "permit_link_coverage.json").read_bytes())
     inputs = receipt["inputs"]
-    manifest = json.loads((DATA / "hira_products.manifest.json").read_bytes())
+    path = DATA / "hira_products.manifest.json"
+    if not path.is_file():
+        pytest.skip("P2b receipt pinned to earlier inputs (HIRA catalogue manifest missing)")
+    manifest = json.loads(path.read_bytes())
     moved = []
     if (manifest["sha256"], manifest["fetched_on"]) != (inputs["catalogue_sha256"], inputs["catalogue_on"]):
         moved.append("HIRA catalogue snapshot")
@@ -261,11 +441,43 @@ def test_receipt_rebuild_with_pinned_inputs():
             moved.append(name)
     if moved:
         pytest.skip("P2b receipt pinned to earlier inputs (" + ", ".join(moved) + ")")
-    crosswalk = ProductCrosswalk(DATA)
+    crosswalk = ProductCrosswalk(*read_permit_link_inputs(DATA))
     if crosswalk.inputs["tracked_permits_sha256"] != inputs["tracked_permits_sha256"]:
         pytest.skip("P2b receipt pinned to earlier inputs (tracked MFDS permit evidence)")
     cohort = json.loads((EVAL / "permit_link_basis_cohort.json").read_bytes())
     assert coverage_receipt(crosswalk, cohort) == receipt
+
+
+@pytest.mark.parametrize(("shape", "path"), [
+    ("pins", DATA / DETAIL_PINS),
+    ("receipt", EVAL / "permit_link_coverage.json"),
+])
+def test_tracked_artifact_has_a_closed_offline_schema(shape, path):
+    Draft202012Validator.check_schema(ARTIFACT_SCHEMA)
+    validator = Draft202012Validator(ARTIFACT_SCHEMA | {"$ref": f"#/$defs/{shape}"})
+    value = json.loads(path.read_bytes())
+    validator.validate(value)
+    with pytest.raises(ValidationError):
+        validator.validate(value | {"unexpected": {"mxCprc": "synthetic"}})
+    nested = next(iter(value["details"].values())) if shape == "pins" else value["inputs"]
+    nested["mxCprc"] = "synthetic"
+    with pytest.raises(ValidationError):
+        validator.validate(value)
+
+
+def test_reader_rejects_an_extra_pin_envelope_field(tmp_path):
+    pins = json.loads((DATA / DETAIL_PINS).read_bytes())
+    pins["unexpected"] = {"mxCprc": "synthetic"}
+    path = tmp_path / DETAIL_PINS.name
+    path.write_text(json.dumps(pins), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid MFDS detail envelope"):
+        _read_details(path)
+
+
+def test_absent_manifest_skips_pinned_replay_with_a_named_reason(tmp_path, monkeypatch):
+    monkeypatch.setitem(test_receipt_rebuild_with_pinned_inputs.__globals__, "DATA", tmp_path)
+    with pytest.raises(pytest.skip.Exception, match="HIRA catalogue manifest missing"):
+        test_receipt_rebuild_with_pinned_inputs()
 
 
 def test_detail_cache_page_overlap_is_rejected(monkeypatch):

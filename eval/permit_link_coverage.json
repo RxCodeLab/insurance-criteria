@@ -10,21 +10,21 @@
   "api_detail_observed_dates": [
    "20261217"
   ],
-  "api_pins_sha256": "487b5da52d0977524949c6adb64d9298d1432c358fd790b474a8e22e456e3af7"
+  "api_pins_sha256": "ae2d9b52dfd156cf7661f7de9f8094339bfabc3f62cfb423070e31a880f680ca"
  },
  "rows": 94437,
  "plan_rows": 94437,
  "rows_by_status": {
-  "exact": 4135,
-  "conflict": 4257,
-  "ambiguous": 13335,
+  "exact": 7147,
+  "conflict": 2667,
+  "ambiguous": 11913,
   "unlinked": 72710
  },
  "rows_by_coverage_and_status": {
   "급여": {
-   "conflict": 4139,
-   "ambiguous": 12836,
-   "exact": 3965,
+   "conflict": 2560,
+   "ambiguous": 11467,
+   "exact": 6913,
    "unlinked": 95
   },
   "급여정지": {
@@ -42,38 +42,43 @@
   },
   "삭제": {
    "unlinked": 65204,
-   "ambiguous": 19,
+   "ambiguous": 17,
    "conflict": 17,
-   "exact": 8
+   "exact": 10
   },
   "산정불가": {
    "conflict": 6,
    "ambiguous": 39
   },
   "임의불가": {
-   "ambiguous": 440,
-   "exact": 162,
-   "conflict": 95,
+   "ambiguous": 389,
+   "exact": 224,
+   "conflict": 84,
    "unlinked": 1
   }
  },
  "rows_by_status_and_reason": {
   "ambiguous": {
-   "route_missing": 10887,
-   "strengths_missing": 8019,
-   "form_missing": 1640,
-   "moieties_missing": 2110
+   "route_missing": 5665,
+   "strengths_missing": 7375,
+   "form_missing": 2454,
+   "moieties_missing": 2298,
+   "unrecognized_product_component": 5206,
+   "unrecognized_permit_component": 2444
   },
   "conflict": {
    "maker_disagree": 443,
-   "route_missing": 2641,
-   "moieties_missing": 491,
-   "form_missing": 204,
-   "strengths_missing": 1769,
-   "name_core_disagree": 998,
-   "form_disagree": 1917,
-   "strengths_disagree": 1259,
-   "route_disagree": 41,
+   "route_missing": 579,
+   "form_missing": 236,
+   "moieties_missing": 303,
+   "strengths_missing": 976,
+   "unrecognized_permit_component": 382,
+   "strengths_disagree": 594,
+   "name_core_disagree": 897,
+   "unrecognized_product_component": 596,
+   "route_disagree": 88,
+   "form_disagree": 780,
+   "permit_form_sources_disagree": 18,
    "moieties_disagree": 26
   },
   "exact": {},
@@ -91,10 +96,10 @@
   "counts": {
    "급여": {
     "total": 383,
-    "resolved": 252,
-    "unknown": 131,
-    "base": 7,
-    "salt": 245
+    "resolved": 254,
+    "unknown": 129,
+    "base": 249,
+    "salt": 5
    },
    "other": {
     "total": 659,
@@ -305,7 +310,6 @@
     "no_edi_record"
    ],
    "642902650": [
-    "route_missing",
     "form_missing",
     "strengths_missing"
    ],
@@ -479,11 +483,6 @@
    ],
    "643507911": [
     "no_edi_record"
-   ],
-   "643606521": [
-    "route_missing",
-    "form_missing",
-    "strengths_missing"
    ],
    "643702161": [
     "name_core_disagree"
@@ -733,12 +732,10 @@
     "no_edi_record"
    ],
    "645305851": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "645305891": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "645404061": [
     "no_edi_record"
@@ -801,19 +798,16 @@
     "no_edi_record"
    ],
    "648603451": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "648603452": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "648603471": [
     "no_edi_record"
    ],
    "648603611": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "648603621": [
     "no_edi_record"
@@ -822,6 +816,7 @@
     "no_edi_record"
    ],
    "648903041": [
+    "route_missing",
     "strengths_missing"
    ],
    "649001021": [
@@ -921,8 +916,7 @@
     "no_edi_record"
    ],
    "649506981": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "649507001": [
     "no_edi_record"
@@ -931,8 +925,7 @@
     "no_edi_record"
    ],
    "649507111": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "649507121": [
     "no_edi_record"
@@ -944,8 +937,7 @@
     "no_edi_record"
    ],
    "649507161": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "649507171": [
     "no_edi_record"
@@ -972,8 +964,7 @@
     "no_edi_record"
    ],
    "649507711": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "649507721": [
     "no_edi_record"
@@ -982,27 +973,22 @@
     "no_edi_record"
    ],
    "649508161": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "649508162": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "649508167": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "649508241": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "649508251": [
     "no_edi_record"
    ],
    "649508691": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "649602811": [
     "name_core_disagree"
@@ -1190,8 +1176,7 @@
     "no_edi_record"
    ],
    "650102861": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "650102871": [
     "no_edi_record"
@@ -1206,8 +1191,7 @@
     "no_edi_record"
    ],
    "650102911": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "650102921": [
     "no_edi_record"
@@ -1309,8 +1293,7 @@
     "no_edi_record"
    ],
    "651204601": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "651204611": [
     "no_edi_record"
@@ -1463,7 +1446,6 @@
     "no_edi_record"
    ],
    "655601970": [
-    "route_missing",
     "strengths_missing"
    ],
    "656500051": [
@@ -1477,7 +1459,9 @@
     "moieties_missing",
     "route_missing",
     "form_missing",
-    "strengths_missing"
+    "strengths_missing",
+    "unrecognized_product_component",
+    "unrecognized_permit_component"
    ],
    "656904842": [
     "route_missing",
@@ -1518,8 +1502,7 @@
     "no_edi_record"
    ],
    "657308511": [
-    "maker_disagree",
-    "form_missing"
+    "maker_disagree"
    ],
    "657401011": [
     "no_edi_record"
@@ -1665,8 +1648,9 @@
    "659900170": [
     "name_core_disagree",
     "moieties_missing",
-    "route_missing",
-    "strengths_missing"
+    "strengths_missing",
+    "unrecognized_product_component",
+    "unrecognized_permit_component"
    ],
    "661305611": [
     "no_edi_record"
@@ -1678,7 +1662,6 @@
     "no_edi_record"
    ],
    "662503091": [
-    "name_core_disagree",
     "route_missing",
     "strengths_missing"
    ],
@@ -1705,6 +1688,7 @@
    ],
    "664101331": [
     "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "664101610": [
@@ -2141,10 +2125,6 @@
    "678601781": [
     "no_edi_record"
    ],
-   "683100051": [
-    "name_core_disagree",
-    "route_missing"
-   ],
    "683100101": [
     "no_edi_record"
    ],
@@ -2287,8 +2267,7 @@
     "no_edi_record"
    ],
    "690300071": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "690300081": [
     "no_edi_record"
@@ -2351,8 +2330,7 @@
     "no_edi_record"
    ],
    "690302521": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "690302522": [
     "no_edi_record"
@@ -2442,8 +2420,7 @@
     "name_core_disagree"
    ],
    "694000991": [
-    "name_core_disagree",
-    "form_missing"
+    "name_core_disagree"
    ],
    "694001461": [
     "no_edi_record"
@@ -2562,17 +2539,15 @@
    "strength_basis": []
   },
   "073100270": {
-   "status": "ambiguous",
-   "reasons": [
-    "route_missing"
-   ],
+   "status": "exact",
+   "reasons": [],
    "item_seqs": [
     "200009061"
    ],
    "route": "oral",
    "package": null,
    "strength_basis": [
-    "base"
+    "salt"
    ]
   },
   "075300010": {
@@ -2601,7 +2576,9 @@
     "moieties_missing",
     "route_missing",
     "form_disagree",
-    "strengths_missing"
+    "strengths_missing",
+    "unrecognized_product_component",
+    "unrecognized_permit_component"
    ],
    "item_seqs": [
     "199504245"

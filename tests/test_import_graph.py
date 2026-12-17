@@ -94,8 +94,7 @@ UNSAFE_NAMES = {
 
 ALLOWED_IMPORTS = {
     "cli.rebuild_permit_link_coverage": {
-        "contracts.product_names", "infra.common", "search.permit_links", "search.product_identity",
-        "search.product_identity_normalize", "search.product_membership",
+        "infra.common", "search.permit_crosswalk",
         "sources.mfds.client", "storage.hira_products", "storage.product_identity",
     },
     "cli.rebuild_product_identity_coverage": {
@@ -463,6 +462,8 @@ ALLOWED_IMPORTS = {
     "search.product_identity": {"contracts.criteria_constants", "contracts.hira_products", "contracts.product_names", "search.query_shape"},
     "search.product_identity_normalize": {"search.product_membership"},
     "search.permit_links": set(),
+    "search.permit_crosswalk": {"contracts.product_names", "search.permit_links",
+                                 "search.product_identity_normalize", "search.product_membership"},
     "search.product_shards": {"contracts.hira_products", "search.query_shape"},
     "search.query_shape": {"contracts.coverage_dates", "contracts.criteria_constants", "contracts.criterion_codes",
                            "contracts.stage4b", "contracts.text_normalization"},
@@ -546,7 +547,7 @@ ALLOWED_IMPORTS = {
     "storage.mfds_db": {"contracts.criteria_constants", "storage.mfds", "storage.mfds_state"},
     "storage.mfds_public": {"contracts.source_authorization", "infra.common"},
     "storage.mfds_state": {"infra.common"},
-    "storage.product_identity": {"infra.common", "storage.hira_products"},
+    "storage.product_identity": {"contracts.hira_products", "infra.common", "storage.hira_products"},
     "storage.normalized": {"contracts.criteria_constants", "contracts.paths"},
     "storage.qa_sources": {"contracts.criteria_constants", "infra.checked_files", "infra.common"},
     "storage.hira_products": {"contracts.hira_products", "infra.checked_files", "infra.common"},
