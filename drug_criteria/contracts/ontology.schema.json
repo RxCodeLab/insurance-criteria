@@ -653,6 +653,7 @@
       "percent"
      ],
      "properties": {
+      "comparator": {"enum": ["≥", ">", "≤", "<", "="]},
       "percent": {
        "type": "string",
        "pattern": "^[0-9]+(\\.[0-9]+)?$"
@@ -666,6 +667,7 @@
       "basis"
      ],
      "properties": {
+      "comparator": {"enum": ["≥", ">", "≤", "<", "="]},
       "basis": {
        "type": "string",
        "minLength": 1
@@ -688,6 +690,7 @@
       "per"
      ],
      "properties": {
+      "comparator": {"enum": ["≥", ">", "≤", "<", "="]},
       "amount": {
        "type": "string",
        "pattern": "^[0-9]+(\\.[0-9]+)?$"
@@ -711,6 +714,7 @@
       "per"
      ],
      "properties": {
+      "comparator": {"enum": ["≥", ">", "≤", "<", "="]},
       "count": {
        "type": "string",
        "pattern": "^[0-9]+(\\.[0-9]+)?$"

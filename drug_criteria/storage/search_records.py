@@ -20,6 +20,62 @@ _COVERAGE_PATH = "coverage/phase1.json"
 _LOOKUP_PATH = "search-lookup.json"
 
 
+RESPONSE_CRITERION_FEEDS = ("mohw_drug", "mohw_benefit", "hira_drug", "hira_onc", "hira_guideline")
+
+
+def response_feed_coverage(coverage, collection, observations):
+    explicit = collection.get("feeds", {})
+    feeds = {}
+    for feed, dates in observations.items():
+        entry = explicit.get(feed)
+        if entry is not None:
+            first, checked = entry.get("first_covered"), entry.get("verified_through")
+            if first and checked and first <= checked:
+                feeds[feed] = {**entry, "observed_days": entry.get("observed_days", dates)}
+                continue
+        dates = sorted(set(dates))
+        if dates:
+            feeds[feed] = {"feed": feed, "scope": feed, "first_covered": dates[0], "verified_through": dates[-1],
+                           "holes": [], "historical": "unknown", "observed_days": dates, "last_success": dates[-1]}
+    if "mohw_drug" in feeds and (collected := collection.get("last_success_date")):
+        record = feeds["mohw_drug"]
+        if record["historical"] == "unknown" and collected <= (coverage.get("as_of") or collected):
+            observed = sorted(set(record["observed_days"]) | {collected})
+            feeds["mohw_drug"] = {**record, "first_covered": observed[0], "verified_through": observed[-1],
+                                 "observed_days": observed, "last_success": observed[-1]}
+    return feeds
+
+
+def _collection_record(path):
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def read_response_inputs(data, coverage):
+    collection = _collection_record(data / "collection.json")
+    observations = {}
+    rows = []
+    for feed in RESPONSE_CRITERION_FEEDS:
+        path = data / "items" / (feed + ".jsonl")
+        if not path.is_file():
+            continue
+        group = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        rows.extend(group)
+        if feed == "mohw_drug" and collection.get("last_success_date"):
+            observations[feed] = [collection["last_success_date"]]
+        elif feed == "mohw_benefit":
+            observations[feed] = [proof["checked_through"] for row in coverage.get("benefit_members", ())
+                                  for proof in row["proof"]]
+        else:
+            observations[feed] = [row["source"]["baseline_as_of"] for row in group
+                                  if row["source"].get("baseline_as_of")]
+    sync = _collection_record(data / "mfds" / "sync.json")
+    if (full := sync.get("last_full_run")) and len(full) >= 10:
+        observations["mfds"] = [full[:10].replace("-", "")]
+    return rows, response_feed_coverage(coverage, collection, observations)
+
+
 class SearchFallback(Enum):
     DATABASE_UNREADABLE = "database_unreadable"
     INDEX_UNPAIRED = "index_unpaired"

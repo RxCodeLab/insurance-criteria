@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator
 
 from .code_tokens import query_has_code
 from .coverage_dates import member_state, parse_date, proven_state, state_label
+from .lookup_text import lookup_words
 from .quantity_terms import quantity_in_span, token_in
 from .relations import relation_id, validate as validate_relation
 from .source_authorization import SOURCE_POLICY, FieldGrant, compile_field, content_hash, require_source_role
@@ -32,6 +33,8 @@ FORM_ROUTE = {(form, billing): route for form, billing, route in _SPEC["checker_
 FIELD_ORDER = {field: index for index, field in enumerate(_SPEC["work_winner"]["proof_order"][1]["order"])}
 CODE_FORMATS = _SPEC["checker_tables"]["code_formats"]
 CHECK_FIELDS = _SPEC["checker_tables"]["check_fields"]
+RESPONSE_SCHEMA_PATH = Path(__file__).with_name("response.schema.json")
+RESPONSE_SCHEMA = json.loads(RESPONSE_SCHEMA_PATH.read_text(encoding="utf-8"))
 
 
 class Fail(Exception):
@@ -238,7 +241,7 @@ class Context:
             changed["attributes"].update(patch.get("attributes", {}))
             self.corpus = {**self.corpus, rid: changed}
         self.verified = verified
-        self.feeds = raw.get("feeds", {})
+        self.feeds = {name: feed for name, feed in raw.get("feeds", {}).items() if feed is not None}
         self.rows = raw.get("inventory", [])
         self.inventory = {(row["series"], row["item_id"], row["revision_id"]): row for row in self.rows}
         self.renditions = {}
@@ -428,6 +431,9 @@ class Context:
         return [self.feeds[name] for name in names]
 
     def member(self, row, day=None):
+        if any(name not in self.feeds for name in self.feed_names(row)):
+            member = expected_member(row["series"], row["ledger"], {"verified_through": None})
+            return {**member, "kind": "snapshot"} if member is not None else None
         feeds = self.member_feeds(row)
         feed = feeds[0]
         if len(feeds) > 1:
@@ -500,7 +506,7 @@ def check_response_contract(schema, corpus, verified, response, raw, *, latest_r
             check_wire_row(ctx, row, request)
         sections = [key for key in _SPEC["sections"]["order"] if response[key]]
         need(response["sections"] == sections, "section_order")
-        if response["state"] == "uncovered":
+        if response["state"] == "uncovered" and response["reason"]["code"] == "outside_window":
             feeds = [item["feed"] for item in response["reason"]["feeds"]]
             need(len(feeds) == len(set(feeds)) and set(feeds) == set(response["uncovered_feeds"]), "uncovered_feeds")
         if not check_delivery(response, latest_request):
@@ -585,7 +591,7 @@ def match_is_eligible(ctx, request, match):
     return True
 
 
-def valid_match_proof(ctx, request, match, kind, answers=()):
+def match_proof(ctx, request, match, kind, answers=(), *, wire=False):
     series, item, revision = (match[field] for field in ("series", "item_id", "revision_id"))
     matched = match["matched_on"]
     key = {"series": series, "item_id": item, "revision_id": revision, "matched_on": matched}
@@ -596,19 +602,46 @@ def valid_match_proof(ctx, request, match, kind, answers=()):
                 series, item, revision)
             parts = relation_parts(ctx, relation, matched, seed[0], seed[2], series, revision)
             refs = match.get("receipt") or [ref for part in parts for ref in ctx.grants if ctx.matches_grant(ref, part)]
-            check_proof(ctx, request, {**key, "receipt": list(dict.fromkeys(refs))}, series, item, revision, kind, answers)
-            return True
+            proof = {**key, "receipt": list(dict.fromkeys(refs))}
+            if wire:
+                proof["rendition"] = matched["label_span"]["rendition"]
+                proof["output"] = dict(zip(("relation", "evidence", "title", "destination"),
+                                           (part["value"] for part in parts[:4]), strict=True))
+            check_proof(ctx, request, proof, series, item, revision, kind, answers)
+            return proof
         except Fail:
-            return False
+            return None
     refs = [match["grant_ref"]] if "grant_ref" in match else ctx.grants
     for ref in refs:
         try:
-            check_proof(ctx, request, {**key, "grant_ref": ref, "lineage_grants": match.get("lineage_grants", ())},
-                        series, item, revision, kind, answers)
-            return True
+            proof = {**key, "grant_ref": ref}
+            if match.get("lineage_grants"):
+                proof["lineage_grants"] = match["lineage_grants"]
+            check_proof(ctx, request, proof, series, item, revision, kind, answers)
+            if wire:
+                if "code" in matched:
+                    proof["rendition"] = assignment_for(ctx, matched, (series, item, revision), request["date"])["rendition"]
+                elif "alias_id" in matched:
+                    renditions = {content_hash(entry["rendition"]): entry["rendition"]
+                                  for entry in ctx.source_records(ctx.grants[ref]) if "rendition" in entry}
+                    need(len(renditions) == 1, "proof_rendition")
+                    proof["rendition"] = next(iter(renditions.values()))
+                else:
+                    proof["rendition"] = matched["span"]["rendition"]
+                row = {"proof": proof}
+                if "code" in matched:
+                    assignment = assignment_for(ctx, matched, (series, item, revision), request["date"])
+                    if "navigation" in assignment:
+                        row["navigation"] = assignment["navigation"]
+                check_wire_row(ctx, row, request)
+            return proof
         except Fail:
             continue
-    return False
+    return None
+
+
+def valid_match_proof(ctx, request, match, kind, answers=()):
+    return match_proof(ctx, request, match, kind, answers) is not None
 
 
 def valid_answer_witness(ctx, request, match):
@@ -750,15 +783,23 @@ def check_relation_answer(ctx, request, relation, matched, series, item_id, revi
     need(subject["type"] == "revision" and (subject["series"], subject["item_id"], subject["id"])
          == (series, item_id, revision_id), "relation_subject")
     names = {norm(str(target.get(key))) for key in ("id", "value", "label") if target.get(key)}
-    need(norm(request["query"]) in names, "relation_target")
-    check_edge(ctx, relation, matched["evidence_span"], day)
-    need(operative_or_proven(ctx.member(ctx.member_row(series, item_id, revision_id), day), day), "relation_endpoint")
     if target["type"] == "criterion":
         reached = ctx.operative_edition(target["series"], target["id"], day)
         need(reached is not None and member_state(ctx.member(
             ctx.member_row(target["series"], target["id"], reached), day), day) == "시행 중", "relation_endpoint")
+        for entry in ctx.renditions.values():
+            title = entry["fields"].get("title")
+            if entry["revision_id"] != reached or not title:
+                continue
+            part = {"source": SERIES_SOURCE[target["series"]], "edition": reached, "field": "title",
+                    "rendition": entry["rendition"], "use": "result_label", "destination": "result_row"}
+            if any(ctx.matches_grant(ref, part) for ref in ctx.grants):
+                names.add(norm(title_core(title)))
     else:
         need(dated_target(ctx, target, day) is not None, "relation_endpoint")
+    need(norm(request["query"]) in names, "relation_target")
+    check_edge(ctx, relation, matched["evidence_span"], day)
+    need(operative_or_proven(ctx.member(ctx.member_row(series, item_id, revision_id), day), day), "relation_endpoint")
     check_evidence_span(ctx, relation, matched, revision_id)
     ctx.span(matched["label_span"], revision_id)
     need(matched["label_span"]["field"] == "title", "span_field")
@@ -838,7 +879,9 @@ def check_proof(ctx, request, proof, series, item_id, revision_id, row_kind, ans
         if row_kind == "semantic":
             use, destination = "vector", "vector_index"
         else:
-            need(norm(request["query"]) in norm(text), "query_absent")
+            lexical = row_kind == "lexical" and item_id in ctx.raw.get("lexical_rank", ())
+            need(norm(request["query"]) in norm(text) or
+                 (lexical and bool(set(lookup_words(request["query"])) & set(lookup_words(text)))), "query_absent")
             use, destination = FIELD_USE[field_family(matched["field"])]
         compile_span(ctx, matched["span"], source, proof["grant_ref"], use, destination, revision_id,
                      proof.get("lineage_grants", ()))
@@ -908,14 +951,36 @@ def check_discovery_order(rows):
         need("lexical" not in sources[sources.index("graph"):], "discovery_order")
 
 
-def response_state(ctx, record, outside):
+def feed_availability(ctx, request):
+    explicit_series = request["filters"].get("series")
+    mapped_feeds = ctx.raw.get("series_feeds", {})
+    requested = set(ctx.raw.get("requested_feeds", ()))
+    for name in explicit_series or SERIES_SOURCE:
+        contributors = {feed for row in ctx.rows if row["series"] == name for feed in ctx.feed_names(row)}
+        contributors.update(mapped_feeds.get(name, ()))
+        if not contributors and (explicit_series or name in ctx.feeds):
+            contributors.add(name)
+        requested.update(contributors)
+    if not requested:
+        requested.update(name for name, source in SERIES_SOURCE.items() if source)
+    missing = sorted(requested - ctx.feeds.keys())
+    outside = sorted(name for name in requested & ctx.feeds.keys()
+                     if not covers(ctx.feeds[name], request["date"]))
+    return missing, outside
+
+
+def response_state(ctx, record, missing, outside):
     rows = record["answers"] + record["discovery"]
     state = record["state"]
     day = record["request"]["date"]
     if state == "uncovered":
         if rows:
             return ["uncovered_rows"]
-        if not outside:
+        if "uncovered_feeds" in record and sorted(record["uncovered_feeds"]) != sorted(missing + outside):
+            return ["uncovered_feeds"]
+        if missing:
+            return [] if record["reason"] == {"code": "feed_missing", "checked_through": None} else ["feed_unknown"]
+        if record["reason"].get("code", "outside_window") != "outside_window" or not outside:
             return ["uncovered_window"]
         listed = {entry["feed"]: entry for entry in record["reason"]["feeds"]}
         if set(listed) != set(outside):
@@ -924,18 +989,21 @@ def response_state(ctx, record, outside):
             feed, entry = ctx.feeds[name], listed[name]
             if entry["window"] != {"from": feed["first_covered"], "until": feed["verified_through"]}:
                 return ["uncovered_feeds"]
-            holes = [hole for hole in feed["holes"] if hole["from"] <= day <= hole["until"]]
+            holes = [{key: hole[key] for key in ("from", "until")}
+                     for hole in feed["holes"] if hole["from"] <= day <= hole["until"]]
             if entry.get("hole") not in (holes or [None]):
                 return ["uncovered_window"]
         return []
     if state == "answered":
         if not rows:
             return ["state_answered_empty"]
-        if sorted(record.get("uncovered_feeds", [])) != sorted(outside):
+        if sorted(record.get("uncovered_feeds", [])) != sorted(missing + outside):
             return ["uncovered_feeds"]
         return []
     if rows:
         return ["state_no_match_rows"]
+    if missing:
+        return ["feed_unknown"]
     return ["no_match_uncovered"] if outside else []
 
 
@@ -950,21 +1018,8 @@ def check_response(ctx, record):
     latest = ctx.raw.get("latest")
     if latest is None:
         codes.append("latest_missing")
-    explicit_series = request["filters"].get("series")
-    series = explicit_series or SERIES_SOURCE
-    mapped_feeds = ctx.raw.get("series_feeds", {})
-    requested = set()
-    for name in series:
-        contributors = {feed for row in ctx.rows if row["series"] == name for feed in ctx.feed_names(row)}
-        contributors.update(mapped_feeds.get(name, ()))
-        if not contributors and (explicit_series or name in ctx.feeds):
-            contributors.add(name)
-        requested.update(contributors)
-    requested = sorted(requested)
-    if any(name not in ctx.feeds for name in requested):
-        return codes + ["feed_unknown"]
-    outside = [name for name in requested if not covers(ctx.feeds[name], day)]
-    codes += response_state(ctx, record, outside)
+    missing, outside = feed_availability(ctx, request)
+    codes += response_state(ctx, record, missing, outside)
     seen, failed, order = [], set(), []
     for answer in record["answers"]:
         key = (answer["criterion"]["series"], answer["criterion"]["item_id"])
@@ -1098,7 +1153,9 @@ def fact_in_span(fact, value, text):
     if fact == "quantity_limit":
         return quantity_in_span(value, text)
     token = value_token(fact, value)
-    if token is not None and not token_in(text, token):
+    if token is None and value.get("comparator") is not None:
+        return False
+    if token is not None and not token_in(text, token, value.get("comparator")):
         return False
     if fact == "applies_basis":
         phrases = _SPEC["checker_tables"]["basis_phrases"]
@@ -1107,7 +1164,7 @@ def fact_in_span(fact, value, text):
     if fact == "unresolved_reference":
         return value["cited_text"] in text
     values = {key: item for key, item in value.items()
-              if key not in {"percent", "amount", "count", "unit"}}
+              if key not in {"percent", "amount", "count", "unit", "comparator"}}
     for item in values.values():
         for term in item if isinstance(item, list) else [item]:
             if term is not None:

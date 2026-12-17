@@ -1,0 +1,426 @@
+[
+  {
+    "feed": "mohw_drug",
+    "input_fixture": [
+      {
+        "collection": {
+          "feeds": {
+            "mohw_drug": {
+              "feed": "mohw_drug",
+              "scope": "mohw_drug",
+              "first_covered": "20261215",
+              "verified_through": "20261215",
+              "last_success": "20261216",
+              "holes": [],
+              "historical": "verified",
+              "observed_days": [
+                "20261215"
+              ],
+              "edition_watermark": "fixture:20261215"
+            }
+          }
+        },
+        "observations": {
+          "mohw_drug": [
+            "20261215"
+          ]
+        }
+      },
+      {
+        "collection": {
+          "feeds": {
+            "mohw_drug": {
+              "feed": "mohw_drug",
+              "scope": "mohw_drug",
+              "first_covered": "20261215",
+              "verified_through": "20261215",
+              "last_success": "20261216",
+              "holes": [],
+              "historical": "verified",
+              "observed_days": [
+                "20261215"
+              ],
+              "edition_watermark": "fixture:20261215"
+            }
+          }
+        },
+        "observations": {
+          "mohw_drug": []
+        }
+      },
+      {
+        "collection": {},
+        "observations": {}
+      }
+    ],
+    "expected": [
+      {
+        "records": [],
+        "coverage": {
+          "code": "outside_window",
+          "feeds": [
+            {
+              "feed": "mohw_drug",
+              "window": {
+                "from": "20261215",
+                "until": "20261215"
+              }
+            }
+          ]
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "no_match_uncovered"
+        ]
+      },
+      {
+        "records": [],
+        "coverage": {
+          "code": "outside_window",
+          "feeds": [
+            {
+              "feed": "mohw_drug",
+              "window": {
+                "from": "20261215",
+                "until": "20261215"
+              }
+            }
+          ]
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "no_match_uncovered"
+        ]
+      },
+      {
+        "records": [],
+        "coverage": {
+          "code": "feed_missing",
+          "checked_through": null
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "feed_unknown"
+        ]
+      }
+    ]
+  },
+  {
+    "feed": "mohw_benefit",
+    "input_fixture": [
+      {
+        "collection": {
+          "feeds": {
+            "mohw_benefit": {
+              "feed": "mohw_benefit",
+              "scope": "mohw_benefit",
+              "first_covered": "20261215",
+              "verified_through": "20261215",
+              "last_success": "20261216",
+              "holes": [],
+              "historical": "verified",
+              "observed_days": [
+                "20261215"
+              ],
+              "edition_watermark": "fixture:20261215"
+            }
+          }
+        },
+        "observations": {
+          "mohw_benefit": [
+            "20261215"
+          ]
+        }
+      },
+      {
+        "collection": {
+          "feeds": {
+            "mohw_benefit": {
+              "feed": "mohw_benefit",
+              "scope": "mohw_benefit",
+              "first_covered": "20261215",
+              "verified_through": "20261215",
+              "last_success": "20261216",
+              "holes": [],
+              "historical": "verified",
+              "observed_days": [
+                "20261215"
+              ],
+              "edition_watermark": "fixture:20261215"
+            }
+          }
+        },
+        "observations": {
+          "mohw_benefit": []
+        }
+      },
+      {
+        "collection": {},
+        "observations": {}
+      }
+    ],
+    "expected": [
+      {
+        "records": [],
+        "coverage": {
+          "code": "outside_window",
+          "feeds": [
+            {
+              "feed": "mohw_benefit",
+              "window": {
+                "from": "20261215",
+                "until": "20261215"
+              }
+            }
+          ]
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "no_match_uncovered"
+        ]
+      },
+      {
+        "records": [],
+        "coverage": {
+          "code": "outside_window",
+          "feeds": [
+            {
+              "feed": "mohw_benefit",
+              "window": {
+                "from": "20261215",
+                "until": "20261215"
+              }
+            }
+          ]
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "no_match_uncovered"
+        ]
+      },
+      {
+        "records": [],
+        "coverage": {
+          "code": "feed_missing",
+          "checked_through": null
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "feed_unknown"
+        ]
+      }
+    ]
+  },
+  {
+    "feed": "hira_onc",
+    "input_fixture": [
+      {
+        "collection": {
+          "feeds": {
+            "hira_onc": {
+              "feed": "hira_onc",
+              "scope": "hira_onc",
+              "first_covered": "20261215",
+              "verified_through": "20261215",
+              "last_success": "20261216",
+              "holes": [],
+              "historical": "unknown",
+              "observed_days": [
+                "20261215"
+              ],
+              "edition_watermark": "fixture:20261215"
+            }
+          }
+        },
+        "observations": {
+          "hira_onc": [
+            "20261215"
+          ]
+        }
+      },
+      {
+        "collection": {
+          "feeds": {
+            "hira_onc": {
+              "feed": "hira_onc",
+              "scope": "hira_onc",
+              "first_covered": "20261215",
+              "verified_through": "20261215",
+              "last_success": "20261216",
+              "holes": [],
+              "historical": "unknown",
+              "observed_days": [
+                "20261215"
+              ],
+              "edition_watermark": "fixture:20261215"
+            }
+          }
+        },
+        "observations": {
+          "hira_onc": []
+        }
+      },
+      {
+        "collection": {},
+        "observations": {}
+      }
+    ],
+    "expected": [
+      {
+        "records": [],
+        "coverage": {
+          "code": "outside_window",
+          "feeds": [
+            {
+              "feed": "hira_onc",
+              "window": {
+                "from": "20261215",
+                "until": "20261215"
+              }
+            }
+          ]
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "no_match_uncovered"
+        ]
+      },
+      {
+        "records": [],
+        "coverage": {
+          "code": "outside_window",
+          "feeds": [
+            {
+              "feed": "hira_onc",
+              "window": {
+                "from": "20261215",
+                "until": "20261215"
+              }
+            }
+          ]
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "no_match_uncovered"
+        ]
+      },
+      {
+        "records": [],
+        "coverage": {
+          "code": "feed_missing",
+          "checked_through": null
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "feed_unknown"
+        ]
+      }
+    ]
+  },
+  {
+    "feed": "mfds",
+    "input_fixture": [
+      {
+        "collection": {
+          "feeds": {
+            "mfds": {
+              "feed": "mfds",
+              "scope": "mfds",
+              "first_covered": "20261215",
+              "verified_through": "20261215",
+              "last_success": "20261216",
+              "holes": [],
+              "historical": "unknown",
+              "observed_days": [
+                "20261215"
+              ],
+              "edition_watermark": "fixture:20261215"
+            }
+          }
+        },
+        "observations": {
+          "mfds": [
+            "20261215"
+          ]
+        }
+      },
+      {
+        "collection": {
+          "feeds": {
+            "mfds": {
+              "feed": "mfds",
+              "scope": "mfds",
+              "first_covered": "20261215",
+              "verified_through": "20261215",
+              "last_success": "20261216",
+              "holes": [],
+              "historical": "unknown",
+              "observed_days": [
+                "20261215"
+              ],
+              "edition_watermark": "fixture:20261215"
+            }
+          }
+        },
+        "observations": {
+          "mfds": []
+        }
+      },
+      {
+        "collection": {},
+        "observations": {}
+      }
+    ],
+    "expected": [
+      {
+        "records": [],
+        "coverage": {
+          "code": "outside_window",
+          "feeds": [
+            {
+              "feed": "mfds",
+              "window": {
+                "from": "20261215",
+                "until": "20261215"
+              }
+            }
+          ]
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "no_match_uncovered"
+        ]
+      },
+      {
+        "records": [],
+        "coverage": {
+          "code": "outside_window",
+          "feeds": [
+            {
+              "feed": "mfds",
+              "window": {
+                "from": "20261215",
+                "until": "20261215"
+              }
+            }
+          ]
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "no_match_uncovered"
+        ]
+      },
+      {
+        "records": [],
+        "coverage": {
+          "code": "feed_missing",
+          "checked_through": null
+        },
+        "destination": "uncovered",
+        "rejected": [
+          "feed_unknown"
+        ]
+      }
+    ]
+  }
+]

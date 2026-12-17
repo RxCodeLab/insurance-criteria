@@ -1,5 +1,5 @@
 {
-  "spec_version": 1,
+  "spec_version": 2,
   "relation_fixture": "ontology_examples.json#/relation_fixture",
   "fixtures": {
     "parent_code_navigation": {
@@ -947,7 +947,7 @@
             "parser_version": "synthetic-1"
           },
           "fields": {
-            "title": "진정 내시경 환자관리료(나-799) 급여기준",
+            "title": "진정내시경 환자관리료 급여기준",
             "link": "/criteria/9e9e9e9e9e9e9e9e.html"
           }
         }
@@ -1106,10 +1106,10 @@
                 "parser_version": "synthetic-1"
               },
               "field": "title",
-              "field_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19",
+              "field_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d",
               "start": 0,
-              "end": 24,
-              "quote_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19"
+              "end": 16,
+              "quote_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d"
             }
           },
           "required_exact": false,
@@ -2076,7 +2076,7 @@
             "parser_version": "synthetic-1"
           },
           "fields": {
-            "title": "진정 내시경 환자관리료(나-799) 급여기준",
+            "title": "진정내시경 환자관리료 급여기준",
             "link": "/criteria/9e9e9e9e9e9e9e9e.html"
           }
         }
@@ -2249,10 +2249,10 @@
                 "parser_version": "synthetic-1"
               },
               "field": "title",
-              "field_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19",
+              "field_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d",
               "start": 0,
-              "end": 24,
-              "quote_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19"
+              "end": 16,
+              "quote_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d"
             }
           },
           "required_exact": false
@@ -3419,7 +3419,7 @@
             "parser_version": "synthetic-1"
           },
           "fields": {
-            "title": "진정 내시경 환자관리료(나-799) 급여기준",
+            "title": "진정내시경 환자관리료 급여기준",
             "link": "/criteria/9e9e9e9e9e9e9e9e.html"
           }
         }
@@ -3578,10 +3578,10 @@
                 "parser_version": "synthetic-1"
               },
               "field": "title",
-              "field_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19",
+              "field_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d",
               "start": 0,
-              "end": 24,
-              "quote_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19"
+              "end": 16,
+              "quote_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d"
             }
           },
           "required_exact": false,
@@ -3606,10 +3606,10 @@
                 "parser_version": "synthetic-1"
               },
               "field": "title",
-              "field_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19",
+              "field_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d",
               "start": 0,
-              "end": 6,
-              "quote_sha256": "740359d4e2d737705fb5268e7b3767f9d4221ed50ff280e448a4d9098009b05e"
+              "end": 5,
+              "quote_sha256": "f9d77939c9185cb3cebd23f8d1851d9586ba2752140095f8c8a21495d8458a7b"
             }
           }
         }
@@ -3687,7 +3687,7 @@
         ],
         "context_editions": [],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers"
@@ -3765,7 +3765,7 @@
         ],
         "context_editions": [],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers"
@@ -3852,7 +3852,7 @@
         "uncovered_feeds": [
           "mohw_drug"
         ],
-        "spec_version": 1,
+        "spec_version": 2,
         "sections": [
           "answers"
         ]
@@ -3905,7 +3905,7 @@
             }
           ]
         },
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [
           "mohw_drug"
         ],
@@ -4001,7 +4001,7 @@
         ],
         "context_editions": [],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers"
@@ -4085,7 +4085,7 @@
             }
           }
         ],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers"
@@ -4218,10 +4218,10 @@
                     "parser_version": "synthetic-1"
                   },
                   "field": "title",
-                  "field_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19",
+                  "field_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d",
                   "start": 0,
-                  "end": 24,
-                  "quote_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19"
+                  "end": 16,
+                  "quote_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d"
                 }
               },
               "receipt": [
@@ -4240,13 +4240,13 @@
               "output": {
                 "relation": "28d3b0dfa4b5e037de09",
                 "evidence": "- 단, 「진정 내시경 환자관리료(나-799) 급여기준」의 급여인정 범위에 한함.",
-                "title": "진정 내시경 환자관리료(나-799) 급여기준",
+                "title": "진정내시경 환자관리료 급여기준",
                 "destination": "/criteria/9e9e9e9e9e9e9e9e.html"
               }
             }
           }
         ],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers",
@@ -4318,7 +4318,7 @@
             }
           }
         ],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers"
@@ -4360,7 +4360,7 @@
         "answers": [],
         "context_editions": [],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": []
       }
@@ -4400,7 +4400,7 @@
         "answers": [],
         "context_editions": [],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": []
       }
@@ -4503,7 +4503,7 @@
           }
         ],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers",
@@ -4588,7 +4588,7 @@
         ],
         "context_editions": [],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers"
@@ -4667,7 +4667,7 @@
             ],
             "context_editions": [],
             "discovery": [],
-            "spec_version": 1,
+            "spec_version": 2,
             "uncovered_feeds": [],
             "sections": [
               "answers"
@@ -4730,7 +4730,7 @@
             ],
             "context_editions": [],
             "discovery": [],
-            "spec_version": 1,
+            "spec_version": 2,
             "uncovered_feeds": [],
             "sections": [
               "answers"
@@ -4745,7 +4745,7 @@
       "id": "dated_relation_proof",
       "fixture": "dated_relation_proof",
       "request": {
-        "query": "진정 내시경 환자관리료(나-799) 급여기준",
+        "query": "진정내시경 환자관리료 급여기준",
         "date": "20261208",
         "filters": {
           "series": [
@@ -4761,7 +4761,7 @@
       "expected": {
         "record": "response",
         "request": {
-          "query": "진정 내시경 환자관리료(나-799) 급여기준",
+          "query": "진정내시경 환자관리료 급여기준",
           "date": "20261208",
           "filters": {
             "series": [
@@ -4801,10 +4801,10 @@
                     "parser_version": "synthetic-1"
                   },
                   "field": "title",
-                  "field_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19",
+                  "field_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d",
                   "start": 0,
-                  "end": 24,
-                  "quote_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19"
+                  "end": 16,
+                  "quote_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d"
                 }
               },
               "rendition": {
@@ -4896,7 +4896,7 @@
           }
         ],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers",
@@ -5143,7 +5143,7 @@
         ],
         "context_editions": [],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [
           "mohw_drug"
         ],
@@ -5187,7 +5187,7 @@
         "discovery": [],
         "context_editions": [],
         "uncovered_feeds": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "sections": [],
         "record": "response"
       }
@@ -5227,7 +5227,7 @@
         "discovery": [],
         "context_editions": [],
         "uncovered_feeds": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "sections": [],
         "record": "response"
       }
@@ -5295,7 +5295,7 @@
         "discovery": [],
         "context_editions": [],
         "uncovered_feeds": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "sections": [
           "answers"
         ],
@@ -5407,7 +5407,7 @@
         "discovery": [],
         "context_editions": [],
         "uncovered_feeds": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "sections": [
           "answers"
         ],
@@ -5474,10 +5474,10 @@
                     "parser_version": "synthetic-1"
                   },
                   "field": "title",
-                  "field_sha256": "24cbc8101852bd746a57b684d80bcc8838643728ab77ef1e07d0fad000b8fb19",
+                  "field_sha256": "67131d625768a61347ee5837119acec4719aeb230ac5a5b8b118cb4cef40910d",
                   "start": 0,
-                  "end": 6,
-                  "quote_sha256": "740359d4e2d737705fb5268e7b3767f9d4221ed50ff280e448a4d9098009b05e"
+                  "end": 5,
+                  "quote_sha256": "f9d77939c9185cb3cebd23f8d1851d9586ba2752140095f8c8a21495d8458a7b"
                 }
               },
               "rendition": {
@@ -5543,7 +5543,7 @@
           }
         ],
         "discovery": [],
-        "spec_version": 1,
+        "spec_version": 2,
         "uncovered_feeds": [],
         "sections": [
           "answers",

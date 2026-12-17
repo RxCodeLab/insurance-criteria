@@ -209,6 +209,122 @@ def result_layout(stage_sections, groups, price_lead, price_other, price_archive
     return sections, ["#" + jump for jump in jumps]
 
 
+def render_response_details(response, trusted, permits=()):
+    from drug_criteria.contracts.ontology_checks import _SPEC
+
+    editions = {(row["series"], row["item_id"], row["revision_id"]): row for row in trusted["inventory"]}
+    lines = [_SPEC["labels"]["states"][response["state"]]]
+    for answer in response["answers"]:
+        criterion = answer["criterion"]
+        row = editions[(criterion["series"], criterion["item_id"], answer["revision_id"])]
+        ledger = row["ledger"]
+        code = answer["proof"]["matched_on"].get("code")
+        title = " ".join(row.get("title", criterion["item_id"]).split())
+        label = next(tier["label"] for tier in _SPEC["tiers"] if tier["id"] == answer["tier"])
+        lines.append(" · ".join(filter(None, (code, title, label, answer["label"]))))
+        if ledger.get("valid_from"):
+            marker = "종료일" if ledger.get("status") == "deleted" else "시행일"
+            lines.append(f"  {marker} {date_label(ledger['valid_from'])}")
+            if ledger.get("status") == "deleted":
+                earlier = [edition["ledger"]["valid_from"] for (series, item, _), edition in editions.items()
+                           if (series, item) == (criterion["series"], criterion["item_id"])
+                           and edition["ledger"].get("valid_to") == ledger["valid_from"]
+                           and edition["ledger"].get("valid_from")]
+                if earlier:
+                    lines.append(f"  이전 판 시행일 {date_label(max(earlier))}")
+        if ledger.get("valid_to"):
+            lines.append(f"  시행 종료 {date_label(ledger['valid_to'])}")
+    if permits:
+        lines.append("식약처 허가사항")
+        for item, observed, url in permits:
+            observation = f" · 확인일 {date_label(observed)}" if observed else ""
+            lines.append(f"  {item}{observation} · {url}")
+    return "\n".join(lines)
+
+
+def response_permits(phrase, permits, products, crosswalk):
+    from drug_criteria.search.mfds_indexes import PERMIT_URL
+
+    query, dose = product_query(phrase)
+    exact = {}
+    for code, product in products.items():
+        name = product["name"]
+        if code_key(phrase) != code and not (product_name_matches(name, query) and (
+                not dose or product_dose_matches(name, dose))):
+            continue
+        _, link = crosswalk.product(code)
+        if link["status"] == "exact":
+            for match in link["links"]:
+                item = match["item_seq"]
+                exact[item] = match["observations"]["permit_on"]
+    rows = {item: (item, exact.get(item), url) for item, _, url in permits}
+    return [(item, observed, rows.get(item, (None, None, PERMIT_URL + item))[2])
+            for item, observed in exact.items()] + [row for item, row in rows.items() if item not in exact]
+
+
+def response_relations(data, rows):
+    from drug_criteria.l1.drug_evidence import publication_drug_rows
+    from drug_criteria.verify.relation_publication import (
+        MANIFEST, RelationPublicationError, canonical_digest, input_digests, load_publication, pinned_failures, read_jsonl,
+    )
+
+    folder = data / "relations"
+    if not (folder / MANIFEST).is_file():
+        return {}, set()
+    claims = json.loads((DATA / "coverage" / "ledger_successions.json").read_bytes())
+    drug = publication_drug_rows(data, claims)
+    manifest = json.loads((folder / MANIFEST).read_bytes())
+    try:
+        released, _ = load_publication(folder, input_digests(data, drug), pinned_failures())
+    except RelationPublicationError as error:
+        print(f"경고: {error}", file=sys.stderr)
+        return {}, set()
+    verified = {row["id"] for row in released if row["status"] == "confirmed"}
+    raw = read_jsonl(folder / "relations.jsonl")
+    if canonical_digest(raw) != manifest["relations_sha256"]:
+        raise ValueError("관계 계층 파일이 매니페스트와 다릅니다.")
+    rows[:] = [row for row in rows if row["series"] != "mohw_drug"] + drug
+    return {row["id"]: row for row in raw if row["id"] in verified}, verified
+
+
+def run_dated_response(args, phrase):
+    from drug_criteria.contracts.coverage_dates import today_kst
+    from drug_criteria.contracts.source_authorization import content_hash
+    from drug_criteria.search.permit_crosswalk import ProductCrosswalk
+    from drug_criteria.search.response import assemble_response, criterion_evidence
+    from drug_criteria.storage.product_identity import read_permit_link_inputs
+
+    site = args.site or search_records.PUBLIC
+    data = args.response_data or DATA
+    coverage, _ = search_records.read_published_coverage(site)
+    parsed = parse_query(phrase, args.date or "")
+    day = parsed["day"] or coverage.get("as_of") or today_kst()
+    rows, feeds = search_records.read_response_inputs(data, coverage)
+    relations, verified = response_relations(data, rows)
+    published = search_records.read_published_indexes(site)
+    lookup = published_lookup(site, published[1]) if published else None
+    candidates = lookup_candidates(lookup, parsed["literal"])
+    series = tuple(dict.fromkeys(args.response_series or search_records.RESPONSE_CRITERION_FEEDS))
+    query = parsed["literal"] if parsed["inline"] or parsed["filters"] else phrase
+    request = {"query": query, "date": day,
+               "filters": {"series": list(series), "state": ["시행 중"] if args.in_force else []},
+               "mode": "lexical_only", "build": coverage.get("build_id") or content_hash(feeds),
+               "session": "cli", "generation": 1}
+    trusted = criterion_evidence(request, rows, feeds, relations=relations, verified=verified,
+                                 lexical_rank=candidates.semantic)
+    response = assemble_response(request, trusted, relations=relations, verified=verified)
+    print(json.dumps(response, ensure_ascii=False))
+    if args.response_details:
+        permits, _, _, _ = published_permits(site / "mfds/search-index.json", parsed["query"], {})
+        if permits and (data / "hira_products.manifest.json").is_file():
+            products, evidence, observations, rules = read_permit_link_inputs(data)
+            crosswalk = ProductCrosswalk(products, evidence, observations, rules)
+            permits = response_permits(parsed["query"], permits, products, crosswalk)
+        else:
+            permits = [(item, None, url) for item, _, url in permits]
+        print(render_response_details(response, trusted, permits), file=sys.stderr)
+
+
 class SearchArgumentParser(argparse.ArgumentParser):
     def error(self, message: str) -> None:
         self.exit(2, "오류: 명령줄 인수가 올바르지 않습니다. 사용법은 `python search.py --help`로 확인하세요.\n")
@@ -236,6 +352,11 @@ def main() -> None:
         options.add_argument("--" + facet, help=label)
     options.add_argument("--in-force", action="store_true", help="진료일에 시행이 확인된 급여기준")
     options.add_argument("--json", action="store_true", help="검색 결과를 JSON으로 출력")
+    options.add_argument("--response", action="store_true", help="진료일과 근거를 검증한 기준 응답을 JSON으로 출력")
+    options.add_argument("--response-data", type=Path, help="진료일 응답에 사용할 원장 및 수집 기록 경로")
+    options.add_argument("--response-series", action="append", choices=search_records.RESPONSE_CRITERION_FEEDS,
+                         help="진료일 응답에 포함할 기준 계열")
+    options.add_argument("--response-details", action="store_true", help="진료일 기준과 허가 조회를 표준 오류에 표시")
     args = parser.parse_args()
     if args.material_page is not None and args.material_page < 0:
         parser.error("--material-page")
@@ -247,6 +368,12 @@ def main() -> None:
     terms = [collapse_search_whitespace(" ".join(args.terms))]
     if not search_phrase(terms):
         parser.exit(2, "오류: 검색어가 필요합니다.\n")
+    if args.response:
+        try:
+            run_dated_response(args, terms[0])
+        except (OSError, ValueError) as error:
+            parser.exit(2, f"오류: {error}\n")
+        return
     try:
         if args.site:
             published = search_records.read_published_indexes(args.site)

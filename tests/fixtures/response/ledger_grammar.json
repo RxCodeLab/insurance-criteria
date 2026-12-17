@@ -1,0 +1,628 @@
+{
+  "bare_intervals": {
+    "년 1회": 3,
+    "연  1회": 1,
+    "연 1회": 44,
+    "연 2회": 28,
+    "연 4회": 2,
+    "연1회": 2,
+    "연3회": 1,
+    "주 1회": 36,
+    "주 2회": 18,
+    "주 3회": 5,
+    "주 4회": 1,
+    "주1회": 9,
+    "주2회": 5,
+    "주3회": 13,
+    "주4회": 1,
+    "주7회": 1
+  },
+  "hyphenated_assignments": [
+    [
+      "가9-나",
+      "가9나",
+      1
+    ],
+    [
+      "나725-다(2)",
+      "나725다(2)",
+      2
+    ],
+    [
+      "다210-다",
+      "다210다",
+      3
+    ],
+    [
+      "다401-가",
+      "다401가",
+      1
+    ],
+    [
+      "다409-나",
+      "다409나",
+      1
+    ],
+    [
+      "바-1-가",
+      "바-1가",
+      1
+    ],
+    [
+      "바-2-가(1)",
+      "바-2가(1)",
+      1
+    ],
+    [
+      "바-2-가(2)",
+      "바-2가(2)",
+      1
+    ],
+    [
+      "사116-가",
+      "사116가",
+      3
+    ],
+    [
+      "사123-다",
+      "사123다",
+      2
+    ],
+    [
+      "자16-가(1)",
+      "자16가(1)",
+      6
+    ],
+    [
+      "자200-나(1)",
+      "자200나(1)",
+      2
+    ],
+    [
+      "자504-사",
+      "자504사",
+      3
+    ],
+    [
+      "자567-가",
+      "자567가",
+      4
+    ],
+    [
+      "자803-나",
+      "자803나",
+      2
+    ],
+    [
+      "자93-1-가",
+      "자93-1가",
+      2
+    ],
+    [
+      "자93-1-나",
+      "자93-1나",
+      2
+    ],
+    [
+      "자93-1-나(1)",
+      "자93-1나(1)",
+      2
+    ],
+    [
+      "자93-1-나(2)",
+      "자93-1나(2)",
+      4
+    ],
+    [
+      "찬11-나",
+      "찬11나",
+      2
+    ]
+  ],
+  "period_bearing_counts": {
+    "1개월 2회": {
+      "occurrences": 3,
+      "value": {
+        "count": "2",
+        "per": "월",
+        "period": "month",
+        "unit": "회"
+      }
+    },
+    "1년에 1회": {
+      "occurrences": 1,
+      "value": {
+        "count": "1",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "1년에 2회": {
+      "occurrences": 1,
+      "value": {
+        "count": "2",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "1년에 6회": {
+      "occurrences": 3,
+      "value": {
+        "count": "6",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "1일 1개": {
+      "occurrences": 5,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "개"
+      }
+    },
+    "1일 1바이알": {
+      "occurrences": 1,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "바이알"
+      }
+    },
+    "1일 1회": {
+      "occurrences": 39,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1일 1회만": {
+      "occurrences": 6,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1일 2회": {
+      "occurrences": 36,
+      "value": {
+        "count": "2",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1일 2회까지": {
+      "occurrences": 3,
+      "value": {
+        "count": "2",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1일 3회": {
+      "occurrences": 8,
+      "value": {
+        "count": "3",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1일 4캡슐까지": {
+      "occurrences": 4,
+      "value": {
+        "count": "4",
+        "per": "일",
+        "period": "day",
+        "unit": "캡슐"
+      }
+    },
+    "1일 4회": {
+      "occurrences": 1,
+      "value": {
+        "count": "4",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1일 최대 3앰플": {
+      "occurrences": 2,
+      "value": {
+        "count": "3",
+        "per": "일",
+        "period": "day",
+        "unit": "앰플"
+      }
+    },
+    "1일2회까지": {
+      "occurrences": 1,
+      "value": {
+        "count": "2",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1일당 1회": {
+      "occurrences": 17,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1일당 1회만": {
+      "occurrences": 1,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1일당 1회에": {
+      "occurrences": 1,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1주 1회": {
+      "occurrences": 1,
+      "value": {
+        "count": "1",
+        "per": "주",
+        "period": "week",
+        "unit": "회"
+      }
+    },
+    "1주에 1회씩": {
+      "occurrences": 5,
+      "value": {
+        "count": "1",
+        "per": "주",
+        "period": "week",
+        "unit": "회"
+      }
+    },
+    "1회 2앰플": {
+      "occurrences": 1,
+      "value": {
+        "count": "2",
+        "per": "회",
+        "period": "session",
+        "unit": "앰플"
+      }
+    },
+    "1회/년": {
+      "occurrences": 47,
+      "value": {
+        "count": "1",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "1회/월": {
+      "occurrences": 4,
+      "value": {
+        "count": "1",
+        "per": "월",
+        "period": "month",
+        "unit": "회"
+      }
+    },
+    "1회/일": {
+      "occurrences": 2,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "1회/주": {
+      "occurrences": 9,
+      "value": {
+        "count": "1",
+        "per": "주",
+        "period": "week",
+        "unit": "회"
+      }
+    },
+    "1회당 1개": {
+      "occurrences": 6,
+      "value": {
+        "count": "1",
+        "per": "회",
+        "period": "session",
+        "unit": "개"
+      }
+    },
+    "1회당 2개에": {
+      "occurrences": 2,
+      "value": {
+        "count": "2",
+        "per": "회",
+        "period": "session",
+        "unit": "개"
+      }
+    },
+    "1회당 최대 5개": {
+      "occurrences": 1,
+      "value": {
+        "count": "5",
+        "per": "회",
+        "period": "session",
+        "unit": "개"
+      }
+    },
+    "2개/1년": {
+      "occurrences": 1,
+      "value": {
+        "count": "2",
+        "per": "연",
+        "period": "year",
+        "unit": "개"
+      }
+    },
+    "2회/년": {
+      "occurrences": 17,
+      "value": {
+        "count": "2",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "2회/주": {
+      "occurrences": 9,
+      "value": {
+        "count": "2",
+        "per": "주",
+        "period": "week",
+        "unit": "회"
+      }
+    },
+    "3개/주": {
+      "occurrences": 2,
+      "value": {
+        "count": "3",
+        "per": "주",
+        "period": "week",
+        "unit": "개"
+      }
+    },
+    "3회/년": {
+      "occurrences": 1,
+      "value": {
+        "count": "3",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "3회/주": {
+      "occurrences": 6,
+      "value": {
+        "count": "3",
+        "per": "주",
+        "period": "week",
+        "unit": "회"
+      }
+    },
+    "4개/주": {
+      "occurrences": 8,
+      "value": {
+        "count": "4",
+        "per": "주",
+        "period": "week",
+        "unit": "개"
+      }
+    },
+    "4회/년": {
+      "occurrences": 8,
+      "value": {
+        "count": "4",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "7개/주": {
+      "occurrences": 6,
+      "value": {
+        "count": "7",
+        "per": "주",
+        "period": "week",
+        "unit": "개"
+      }
+    },
+    "매월 10회분": {
+      "occurrences": 2,
+      "value": {
+        "count": "10",
+        "per": "월",
+        "period": "month",
+        "unit": "회분"
+      }
+    },
+    "매월 3회분": {
+      "occurrences": 1,
+      "value": {
+        "count": "3",
+        "per": "월",
+        "period": "month",
+        "unit": "회분"
+      }
+    },
+    "매월 7회분": {
+      "occurrences": 1,
+      "value": {
+        "count": "7",
+        "per": "월",
+        "period": "month",
+        "unit": "회분"
+      }
+    },
+    "매일 1회씩": {
+      "occurrences": 1,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "매일 2회": {
+      "occurrences": 1,
+      "value": {
+        "count": "2",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "매일 3회": {
+      "occurrences": 1,
+      "value": {
+        "count": "3",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    },
+    "매주 1회": {
+      "occurrences": 1,
+      "value": {
+        "count": "1",
+        "per": "주",
+        "period": "week",
+        "unit": "회"
+      }
+    },
+    "연간 12회": {
+      "occurrences": 3,
+      "value": {
+        "count": "12",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "연간 2개까지": {
+      "occurrences": 1,
+      "value": {
+        "count": "2",
+        "per": "연",
+        "period": "year",
+        "unit": "개"
+      }
+    },
+    "연간 4개까지": {
+      "occurrences": 1,
+      "value": {
+        "count": "4",
+        "per": "연",
+        "period": "year",
+        "unit": "개"
+      }
+    },
+    "연간 6회": {
+      "occurrences": 1,
+      "value": {
+        "count": "6",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "연간 6회의": {
+      "occurrences": 1,
+      "value": {
+        "count": "6",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "연간 최대 2회에": {
+      "occurrences": 1,
+      "value": {
+        "count": "2",
+        "per": "연",
+        "period": "year",
+        "unit": "회"
+      }
+    },
+    "월 1회": {
+      "occurrences": 2,
+      "value": {
+        "count": "1",
+        "per": "월",
+        "period": "month",
+        "unit": "회"
+      }
+    },
+    "월 2회": {
+      "occurrences": 6,
+      "value": {
+        "count": "2",
+        "per": "월",
+        "period": "month",
+        "unit": "회"
+      }
+    },
+    "월평균 3회": {
+      "occurrences": 2,
+      "value": {
+        "count": "3",
+        "per": "월",
+        "period": "month",
+        "unit": "회"
+      }
+    },
+    "주당 2회": {
+      "occurrences": 1,
+      "value": {
+        "count": "2",
+        "per": "주",
+        "period": "week",
+        "unit": "회"
+      }
+    },
+    "최대 3회/주": {
+      "occurrences": 1,
+      "value": {
+        "count": "3",
+        "per": "주",
+        "period": "week",
+        "unit": "회"
+      }
+    },
+    "하루 1회": {
+      "occurrences": 1,
+      "value": {
+        "count": "1",
+        "per": "일",
+        "period": "day",
+        "unit": "회"
+      }
+    }
+  }
+}

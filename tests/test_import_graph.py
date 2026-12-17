@@ -261,7 +261,7 @@ ALLOWED_IMPORTS = {
     "contracts.quantity_terms": set(),
     "contracts.ontology_checks": {
         "contracts.code_tokens", "contracts.coverage_dates", "contracts.quantity_terms",
-        "contracts.relations", "contracts.source_authorization",
+        "contracts.relations", "contracts.source_authorization", "contracts.lookup_text",
     },
     "ontology.relations": {"contracts.coverage_display", "contracts.ingredient_keys", "contracts.onc_titles", "contracts.relations"},
     "contracts.ingredient_keys": set(),
@@ -291,11 +291,12 @@ ALLOWED_IMPORTS = {
         "l1.hira_onc_notices", "parsing.documents", "verify.onc_notices",
     },
     "cli.search": {
-        "contracts.coverage_dates", "contracts.stage4b", "search.stage4b",
+        "contracts.coverage_dates", "contracts.stage4b", "search.stage4b", "contracts.source_authorization",
+        "contracts.ontology_checks", "search.response", "search.permit_crosswalk", "storage.product_identity",
         "contracts.hira_products", "contracts.paths", "contracts.site_series", "contracts.criterion_codes", "search.local",
         "search.drug_targets", "search.mfds_indexes", "search.products", "search.query_shape",
         "site.presentation.search_report",
-        "storage.search_records",
+        "storage.search_records", "verify.relation_publication", "l1.drug_evidence",
     },
     "cli.shadow_benefit": {
         "infra.checked_files", "infra.common", "l1.benefit_inputs", "l1.benefit_records",
@@ -459,6 +460,8 @@ ALLOWED_IMPORTS = {
     "search.indexes": {"contracts.criteria_constants", "contracts.criterion_text", "contracts.site_series", "contracts.criterion_codes"},
     "search.local": {"contracts.criteria_constants", "contracts.lookup_scoring", "contracts.lookup_text", "contracts.site_series",
                      "contracts.criterion_codes", "search.query_shape", "storage.search_records"},
+    "search.response": {"contracts.code_tokens", "contracts.coverage_dates", "contracts.ontology_checks",
+                        "contracts.source_authorization", "contracts.lookup_text"},
     "search.mfds_indexes": {"contracts.product_names", "search.names", "search.query_shape"},
     "search.mfds_match": set(),
     "search.products": {"contracts.criteria_constants", "contracts.hira_products", "contracts.ingredient_keys", "contracts.product_names",

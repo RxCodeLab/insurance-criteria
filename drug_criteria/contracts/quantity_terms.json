@@ -86,6 +86,9 @@
     "개소"
   ],
   "calendar_unit": "월",
+  "comparators": {"이상": "≥", "초과": ">", "이하": "≤", "미만": "<", "≥": "≥", ">": ">", "≤": "≤", "<": "<", "=": "="},
+  "denominator_aliases": {"환자 1인": "환자", "환자1인": "환자"},
+  "period_denominators": {"month": "월", "session": "회", "day": "일", "week": "주", "year": "연", "quarter": "분기", "half_year": "반기", "alternate_week": "격주"},
   "periods": {
     "month": [
       "매월",
@@ -201,6 +204,8 @@
     "kg",
     "기관",
     "방문",
+    "편측",
+    "내원",
     "입원",
     "외래"
   ]

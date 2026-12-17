@@ -505,6 +505,46 @@ def test_real_relation_corpus_matches_s8_pins():
         except Fail as failure:
             rejected[failure.code] += 1
     assert rejected == {"graph_interval": 6}
+    data = directory.parent / "items"
+    editions = {row["revision_id"]: row for path in (
+        data / "mohw_drug.jsonl", data / "mohw_benefit.jsonl", data / "hira_onc.jsonl",
+    ) if path.is_file() for line in path.read_bytes().splitlines() if (row := json.loads(line))}
+    for relation in traversable:
+        if not relation["interval"]["start"]:
+            continue
+        rid = relation["id"]
+        subject = relation["subject"]
+        ledger = editions.get(subject.get("id"))
+        if not ledger or not ledger.get("text"):
+            continue
+        text = ledger["text"]
+        evidence = next((entry for entry in relation["evidence"] if entry.get("revision_id") == subject["id"]
+                         and entry.get("field") == "text" and entry.get("quote")
+                         and entry["quote"] in text), None)
+        if evidence is None:
+            continue
+        quote = evidence["quote"]
+        start = text.index(quote)
+        rendition = {"kind": "ledger", "edition_id": subject["id"], "attachment": 1,
+                     "sha256": ledger["source"]["attachment_sha256"], "parser_version": "ledger-replay"}
+        span = {"rendition": rendition, "revision_id": subject["id"], "field": "text",
+                "start": start, "end": start + len(quote)}
+        entries = [{"rendition": rendition, "revision_id": subject["id"], "fields": {"text": text}}]
+        path = Context({"renditions": entries}, {}, set()).branch_of(span)
+        if not path:
+            continue
+        attributes = {"branch": path[:1], "scope": {"branch": path}}
+        for expected in (path, ["99."]):
+            attributes["scope"]["branch"] = expected
+            scoped = Context({"renditions": entries, "relation_patch": {rid: {"attributes": attributes}}}, {rid: relation}, set())
+            if expected == path:
+                check_edge(scoped, scoped.corpus[rid], span, relation["interval"]["start"])
+            else:
+                with pytest.raises(Fail, match="graph_scope"):
+                    check_edge(scoped, scoped.corpus[rid], span, relation["interval"]["start"])
+        break
+    else:
+        pytest.fail("The pinned relation snapshot did not resolve an explicitly testable ledger branch")
 
 
 
@@ -985,7 +1025,10 @@ def test_dated_relation_uses_a_distinct_query_with_a_known_endpoint():
     assert relation["target"]["type"] == "criterion"
     assert title["criterion"]["item_id"] == relation["target"]["id"]
     assert title["tier"] == "title_alias" and reached["tier"] == "relation"
-    assert response["request"]["query"] == relation["target"]["label"]
+    span = title["proof"]["matched_on"]["span"]
+    original = next(entry["fields"]["title"] for entry in trusted["renditions"]
+                    if entry["revision_id"] == span["revision_id"])
+    assert response["request"]["query"] == original == "진정내시경 환자관리료 급여기준"
     assert validate_wire(response, trusted) == []
 
 
@@ -1160,7 +1203,7 @@ def test_discovery_keeps_the_best_source_per_work(with_lexical):
         assert validate_wire(response, trusted) == []
 
 
-GRAMMAR_FIXTURE = ROOT / "tests" / "fixtures" / "ontology" / "corpus_grammar.json"
+GRAMMAR_FIXTURE = ROOT / "tests" / "fixtures" / "response" / "corpus_grammar_v2.json"
 
 
 def eval_documents():
