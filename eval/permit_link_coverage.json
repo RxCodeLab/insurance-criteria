@@ -15,16 +15,16 @@
  "rows": 94437,
  "plan_rows": 94437,
  "rows_by_status": {
-  "exact": 7636,
-  "conflict": 2571,
-  "ambiguous": 11520,
+  "exact": 8169,
+  "conflict": 2723,
+  "ambiguous": 10835,
   "unlinked": 72710
  },
  "rows_by_coverage_and_status": {
   "급여": {
-   "conflict": 2473,
-   "ambiguous": 11063,
-   "exact": 7404,
+   "conflict": 2618,
+   "ambiguous": 10387,
+   "exact": 7935,
    "unlinked": 95
   },
   "급여정지": {
@@ -42,44 +42,46 @@
   },
   "삭제": {
    "unlinked": 65204,
-   "ambiguous": 18,
-   "conflict": 16,
-   "exact": 10
+   "ambiguous": 16,
+   "conflict": 17,
+   "exact": 11
   },
   "산정불가": {
    "conflict": 6,
    "ambiguous": 39
   },
   "임의불가": {
-   "ambiguous": 399,
-   "exact": 222,
-   "conflict": 76,
+   "ambiguous": 392,
+   "exact": 223,
+   "conflict": 82,
    "unlinked": 1
   }
  },
  "rows_by_status_and_reason": {
   "ambiguous": {
-   "route_missing": 5266,
-   "strengths_missing": 7418,
-   "form_missing": 2158,
-   "moieties_missing": 2294,
-   "unrecognized_product_component": 5221,
-   "unrecognized_permit_component": 2389
+   "route_missing": 4982,
+   "strengths_missing": 7515,
+   "route_ambiguous": 282,
+   "moieties_missing": 2279,
+   "form_missing": 891,
+   "unrecognized_product_component": 5204,
+   "unrecognized_permit_component": 2374
   },
   "conflict": {
    "maker_disagree": 443,
-   "route_missing": 549,
-   "moieties_missing": 307,
-   "form_missing": 218,
-   "strengths_missing": 1018,
-   "unrecognized_permit_component": 344,
-   "strengths_disagree": 595,
+   "route_missing": 527,
+   "moieties_missing": 322,
+   "form_missing": 112,
+   "strengths_missing": 1023,
+   "unrecognized_permit_component": 359,
+   "strengths_disagree": 585,
    "name_core_disagree": 897,
-   "unrecognized_product_component": 581,
-   "route_disagree": 113,
-   "form_disagree": 654,
-   "permit_form_sources_disagree": 27,
-   "moieties_disagree": 26
+   "unrecognized_product_component": 601,
+   "route_disagree": 98,
+   "form_disagree": 853,
+   "permit_form_sources_disagree": 49,
+   "moieties_disagree": 26,
+   "route_ambiguous": 26
   },
   "exact": {},
   "unlinked": {
@@ -96,9 +98,9 @@
   "counts": {
    "급여": {
     "total": 383,
-    "resolved": 255,
-    "unknown": 128,
-    "base": 250,
+    "resolved": 254,
+    "unknown": 129,
+    "base": 249,
     "salt": 5
    },
    "other": {
@@ -243,7 +245,7 @@
     "no_edi_record"
    ],
    "628900841": [
-    "route_missing",
+    "route_ambiguous",
     "strengths_missing"
    ],
    "628901621": [
@@ -310,7 +312,6 @@
     "no_edi_record"
    ],
    "642902650": [
-    "form_missing",
     "strengths_missing"
    ],
    "642904421": [
@@ -745,6 +746,9 @@
    "645702691": [
     "no_edi_record"
    ],
+   "645905140": [
+    "route_disagree"
+   ],
    "645905960": [
     "no_edi_record"
    ],
@@ -775,7 +779,7 @@
     "no_edi_record"
    ],
    "647802471": [
-    "route_missing",
+    "route_ambiguous",
     "strengths_missing"
    ],
    "647804191": [
@@ -1376,11 +1380,11 @@
     "no_edi_record"
    ],
    "652600384": [
-    "route_missing",
+    "route_ambiguous",
     "strengths_missing"
    ],
    "652600394": [
-    "route_missing",
+    "route_ambiguous",
     "strengths_missing"
    ],
    "652903601": [
@@ -1656,7 +1660,7 @@
     "no_edi_record"
    ],
    "662503091": [
-    "route_missing",
+    "route_ambiguous",
     "strengths_missing"
    ],
    "662504261": [
@@ -1681,7 +1685,7 @@
     "no_edi_record"
    ],
    "664101331": [
-    "route_missing",
+    "route_ambiguous",
     "strengths_missing"
    ],
    "664101610": [
@@ -2530,10 +2534,8 @@
    "strength_basis": []
   },
   "073100270": {
-   "status": "ambiguous",
-   "reasons": [
-    "form_missing"
-   ],
+   "status": "exact",
+   "reasons": [],
    "item_seqs": [
     "200009061"
    ],

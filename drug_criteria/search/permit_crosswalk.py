@@ -1,9 +1,10 @@
 from collections import defaultdict
 
-from drug_criteria.contracts.ingredient_keys import CATIONS, base_key, korean_core
 from drug_criteria.contracts.moiety_synonyms import MOIETY_SYNONYMS, SUBSTANCE_SYNONYMS
 from drug_criteria.contracts.product_names import ingredient_parts
-from drug_criteria.search.permit_links import compile_rules, edi_codes, link_product, substance_form_key
+from drug_criteria.search.permit_links import (
+    compile_rules, edi_codes, has_chemical_aside, link_product, substance_form_key, substance_stem,
+)
 from drug_criteria.search.product_identity_normalize import (
     PRODUCT_FORMS, apply_permit_link, normalize_product_identity,
 )
@@ -25,16 +26,27 @@ def _named_substances(permits, mismatched, known, aliases, rules):
         name = korean[0]
         english_name = substance_form_key(next(iter(english)), rules)
         substance = SUBSTANCE_SYNONYMS.get(english_name, english_name)
-        keys[plain(english_name)] = substance
         exact_names = {plain(name).casefold(), plain(substance_form_key(name, rules))}
-        by_permit[seq] = dict.fromkeys(exact_names, substance)
+        if has_chemical_aside(permit["main_item_ingr_eng"], rules):
+            by_permit[seq] = dict.fromkeys(exact_names)
+            continue
+        korean_stem = plain(substance_stem(name, rules))
+        english_stem = substance_stem(english_name, rules)
+        keys[plain(english_name)] = substance
+        if korean_stem and english_stem and english_stem != english_name:
+            base = SUBSTANCE_SYNONYMS.get(english_stem, english_stem)
+            if korean_stem not in exact_names or rules["substance_stems"]["spellings"].get(
+                    english_name, {}).get("same_substance"):
+                if korean_stem in aliases:
+                    stems[korean_stem].add(base)
+                by_permit[seq] = {korean_stem: base}
+            else:
+                by_permit[seq] = {korean_stem: None}
+            exact_names.discard(korean_stem)
+        local = dict.fromkeys(exact_names, substance)
+        by_permit.setdefault(seq, {}).update(local)
         for key in exact_names:
             translations[key].add(substance)
-        korean_stem = korean_core(name)
-        leading, _, remainder = english_name.partition(" ")
-        english_stem = base_key(remainder if leading in CATIONS and remainder else english_name)
-        if korean_stem and english_stem and korean_stem in aliases:
-            stems[korean_stem].add(SUBSTANCE_SYNONYMS.get(english_stem, english_stem))
     keys.update((key, next(iter(values))) for key, values in stems.items()
                 if key not in translations and len(values) == 1)
     keys.update((key, next(iter(values))) for key, values in translations.items() if len(values) == 1)
@@ -75,7 +87,7 @@ class ProductCrosswalk:
             for row in products
         }
         self.aliases = {**membership.core, **membership.exact}
-        self.rules = compile_rules(rules, PRODUCT_FORMS["denominator_units"])
+        self.rules = compile_rules(rules, PRODUCT_FORMS["denominator_units"], PRODUCT_FORMS["strength_policy"]["salt_markers"])
         self.link_aliases = {key.casefold(): value for key, value in self.aliases.items()}
         self.link_aliases.update((plain(moiety).casefold(), moiety) for moiety in membership.known)
         self.link_aliases.update((plain(name).casefold(), member) for name, member in MOIETY_SYNONYMS.items())

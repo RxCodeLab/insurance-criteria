@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "sources": {
     "hira": "https://www.data.go.kr/data/15054445/openapi.do",
     "mfds": "https://www.data.go.kr/data/15095677/openapi.do"
@@ -72,13 +72,17 @@
       "경구\\s*투여<affirmative>",
       "경구로\\s*투여<affirmative>",
       "경구\\s*복용한다",
-      "경구복용한다"
+      "경구복용한다",
+      "입으로\\s*복용<affirmative>",
+      "^\\s*이\\s*약(?:은|을)\\s+[^,;]*?복용<affirmative>",
+      "경구로\\s*복용<affirmative>"
     ],
     "skin": [
       "환부에\\s*(?:이 약을\\s*)?(?:바른다|도포한다)"
     ],
     "oromucosal": [
-      "혀\\s*밑에\\s*(?:녹인다|투여<affirmative>)"
+      "혀\\s*밑에\\s*(?:녹인다|투여<affirmative>)",
+      "혀\\s*밑에서\\s*녹여\\s*사용한다"
     ]
   },
   "form_labels": {
@@ -233,9 +237,6 @@
     "affirmative_administration": "\\s*(?:한다|하고|하며|하나|하므로|가\\s*권장(?:된다)?|되어야|해야|할\\s*수\\s*있다)",
     "prohibition": "하지\\s*말|해서는\\s*안|금지|금기|피한다|않는다|않도록",
     "oral_fallback": "복용(?:\\s*(?:한다|하고|하며|해야|하도록|할\\s*수\\s*있다)(?![가-힣])|\\s*$)",
-    "subject": "(?<![a-z0-9가-힣])(?:(?P<self>이\\s*약|본제|본품)(?:은|는|을|를|이|가)?|(?P<other>대조약|(?:기타|다른)\\s*약제?)(?:은|는|을|를|이|가)?|(?P<name>[a-z가-힣]+?)(?:은|는|을|를|이|가)?)(?![a-z0-9가-힣])",
-    "prohibition_backref": "^\\s*(?:위|상기|앞서|이전|이)\\s*(?:의\\s*)?(?:방법|투여\\s*(?:방법|경로)?|경로|지시|주사)",
-    "backref_prohibition": "금기|하지\\s*말|해서는\\s*안",
     "question_marks": [
       "?",
       "？"
@@ -288,7 +289,11 @@
       "장방형정제",
       "원형필름코팅정",
       "타원형필름코팅정",
-      "장방형필름코팅정"
+      "장방형필름코팅정",
+      "당의정",
+      "코팅정",
+      "필름정",
+      "제피정"
     ],
     "IJ": [
       "액상주사제",
@@ -297,6 +302,9 @@
     "TR": [
       "서방성정제",
       "서방성 정제"
+    ],
+    "CS": [
+      "연질 캡슐"
     ]
   },
   "name_policy": {
@@ -305,8 +313,8 @@
   "substance_form_qualifiers": {
     "source": "MFDS 성분명 표기",
     "remove": [
-      "미분화|무정형|고체\\s*분산체|결정",
-      "\\b(?:micronized|amorphous|solid\\s+dispersion)\\b"
+      "미분화|무정형|결정",
+      "\\b(?:micronized|amorphous|crystalline)\\b"
     ],
     "extract_spellings": [
       [
@@ -314,10 +322,11 @@
         "엑스"
       ],
       [
-        "\\b(?:dried|dry|soft|fluid)\\s+extract\\b",
+        "\\b(?:dried|dry|soft|fluid)\\s+extracts?\\b",
         "extract"
       ]
-    ]
+    ],
+    "dispersion": "고체\\s*분산체|\\bsolid\\s+dispersions?\\b"
   },
   "chart_form_endings": [
     "제",
@@ -327,16 +336,25 @@
   ],
   "generic_name_forms": {
     "정": {
-      "family": "oral_solid"
+      "forms": [
+        "TB",
+        "TD",
+        "TE",
+        "TR"
+      ],
+      "default": "TB"
     },
     "캡슐": {
-      "family": "oral_solid",
       "forms": [
         "CE",
         "CH",
         "CR",
         "CS"
-      ]
+      ],
+      "refinements": [
+        "CS"
+      ],
+      "default": "CH"
     },
     "주": {
       "family": "injection",
@@ -361,5 +379,83 @@
     ],
     "contents_pattern": "과립|분말|가루|펠[렛릿]|내용물",
     "container_pattern": "캡슐(?:에\\s*(?:충전|든|들어)|\\s*안|가?제?(?:이다|으로)|[^\\n.]{0,14}내용물)|(?:충전|들어\\s*있|내용물|들어\\s*있는)[^\\n.]{0,45}캡슐"
+  },
+  "substance_stems": {
+    "source": "P2a product_forms.json strength_policy.salt_markers and the MFDS MAIN_ITEM_INGR / MAIN_INGR_ENG vocabulary",
+    "markers": [
+      "브롬화",
+      "구연산",
+      "주석산",
+      "초산",
+      "황산수소",
+      "황산",
+      "인산",
+      "타르타르산",
+      "말레인산",
+      "브롬화수소산",
+      "무수물",
+      "hydrate",
+      "hydrates",
+      "hemi",
+      "sesqui",
+      "dihydrate",
+      "hemihydrate",
+      "sesquihydrate",
+      "anhydrous",
+      "hcl",
+      "hbr",
+      "hydrobromide",
+      "potassium",
+      "magnesium",
+      "maleate",
+      "bitartrate",
+      "citrate",
+      "acetate",
+      "succinate",
+      "besylate",
+      "besilate",
+      "fumarate",
+      "mesylate",
+      "mesilate",
+      "tosilate",
+      "tosylate",
+      "sulfate",
+      "bisulfate",
+      "phosphate",
+      "bromide",
+      "trifenatate",
+      "xinafoate",
+      "dipropionate",
+      "furoate",
+      "oxalate",
+      "hydrogen",
+      "nitrate",
+      "esylate",
+      "benzoate",
+      "chloride",
+      "propionate",
+      "dihydrochloride"
+    ],
+    "korean_hydrates": "[일이삼사오육반무]?수화물|세스퀴수화물|세스키히드레이트|히드레이트",
+    "solvates": "\\b(?:solvates?|alcoholates?|ethanolates?|methanolates?|hemisolvates?)\\b",
+    "spellings": {
+      "osilodrostatphosphate": {
+        "stem": "osilodrostat",
+        "source": "moiety_synonyms.json and MFDS MAIN_INGR_ENG, EDI 077600040"
+      },
+      "hydrochrloride": {
+        "marker": "hydrochloride",
+        "source": "MFDS MAIN_INGR_ENG, EDI 653602160"
+      },
+      "isosorbide 5 mononitrate": {
+        "stem": "isosorbide mononitrate",
+        "source": "MFDS MAIN_INGR_ENG and MATERIAL_NAME, EDI 670301150",
+        "same_substance": true
+      },
+      "s암로디핀": {
+        "stem": "에스암로디핀",
+        "source": "MFDS MAIN_ITEM_INGR and MATERIAL_NAME, EDI 648104820"
+      }
+    }
   }
 }

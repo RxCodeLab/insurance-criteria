@@ -467,7 +467,7 @@ ALLOWED_IMPORTS = {
     "search.product_identity": {"contracts.criteria_constants", "contracts.hira_products", "contracts.product_names", "search.query_shape"},
     "search.product_identity_normalize": {"search.product_membership"},
     "search.permit_links": {"contracts.ingredient_keys"},
-    "search.permit_crosswalk": {"contracts.ingredient_keys", "contracts.moiety_synonyms",
+    "search.permit_crosswalk": {"contracts.moiety_synonyms",
                                  "contracts.product_names", "search.permit_links",
                                  "search.product_identity_normalize", "search.product_membership"},
     "search.product_shards": {"contracts.hira_products", "search.query_shape"},

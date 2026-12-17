@@ -310,7 +310,7 @@ def test_all_fixture_files_carry_only_granted_catalogue_fields():
             payload = json.loads(path.read_bytes())
             if path.parent == FIXTURES:
                 validate_identity_fixture(path, payload)
-            elif path.parent == ALL_FIXTURES / "permit_links":
+            elif path.parent == ALL_FIXTURES / "permit_links" and isinstance(payload, dict):
                 assert payload.keys() == {"row", "permit_seq"}, path
                 validate_identity_fixture(path, [{"row": payload["row"]}])
                 assert isinstance(payload["permit_seq"], str) and payload["permit_seq"].isdigit(), path

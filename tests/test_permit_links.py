@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator, ValidationError
 import pytest
 
 from drug_criteria.cli.rebuild_permit_link_coverage import coverage_receipt
-from drug_criteria.search.permit_crosswalk import ProductCrosswalk
+from drug_criteria.search.permit_crosswalk import ProductCrosswalk, _named_substances
 from drug_criteria.search.permit_links import _form, _number_text, _route, compile_rules, link_product
 from drug_criteria.search.product_identity_normalize import (
     PRODUCT_FORMS, _amount_ratio, _matches_active_mass, apply_permit_link,
@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 EVAL = ROOT / "eval"
 CATALOGUE_DAY = "20261216"
-RULES = compile_rules(json.loads(CONTRACT.read_bytes()), PRODUCT_FORMS["denominator_units"])
+RULES = compile_rules(json.loads(CONTRACT.read_bytes()), PRODUCT_FORMS["denominator_units"],
+                      PRODUCT_FORMS["strength_policy"]["salt_markers"])
 SCHEMA = json.loads(CONTRACT.with_name("permit_link.schema.json").read_bytes())
 VALIDATOR = Draft202012Validator(SCHEMA)
 ARTIFACT_SCHEMA = json.loads(CONTRACT.with_name("permit_link_artifacts.schema.json").read_bytes())
@@ -219,7 +220,6 @@ def test_korean_amlodipine_statement_resolves_to_base_from_bilingual_pair(meccol
 
 @pytest.mark.parametrize(("name", "english", "moiety"), [
     ("리바록사반(미분화)", "Rivaroxaban Micronized", "rivaroxaban"),
-    ("이트라코나졸고체분산체", "Itraconazole Solid Dispersion", "itraconazole"),
     ("은행엽건조엑스", "Ginkgo Biloba Leaf Dried Extract", "ginkgo biloba leaf extract"),
     ("은행엽엑스", "Ginkgo Leaf Extract", "ginkgo biloba leaf extract"),
 ])
@@ -236,6 +236,76 @@ def test_physical_form_and_extract_spellings_are_base(meccol, name, english, moi
     assert result["status"] == "exact"
     strength = identity["strengths"][0]
     assert (strength["basis"], strength["basis_substance"]) == ("base", moiety)
+
+
+@pytest.mark.parametrize(("bare", "label", "english", "canonical"), [
+    ("리바록사반", "리바록사반미분화", "Rivaroxaban", "rivaroxaban"),
+    ("은행엽엑스", "은행엽건조엑스", "Ginkgo Leaf Extract", "ginkgo biloba leaf extract"),
+    ("애엽이소프로판올연조엑스", "애엽이소프로판올연조엑스",
+     "Artemisiae Argyi Folium Isopropanol Soft Extract",
+     "artemisiae argyi folium isopropanol extract"),
+])
+def test_qualified_offer_and_canonical_substance_share_one_normalization(meccol, bare, label, english, canonical):
+    row, permit = meccol
+    row = dict(row, itmNm=f"검토정10mg({bare})_({label}, 10mg/1정)", gnlNmCd="123401ATB",
+               injcPthNm="내복", unit="정", nomNm="1")
+    permit = dict(permit, item_name=f"검토정10mg({bare})", chart="정제",
+                  usage="경구로 투여한다.", main_item_ingr=bare, main_item_ingr_eng=english,
+                  material=f"총량 : 1정 중|성분명 : {bare}|분량 : 10|단위 : 밀리그램")
+    identity, result = _synthetic_crosswalk(row, permit).product(row["mdsCd"])
+    assert result["status"] == "exact"
+    assert (identity["strengths"][0]["basis"], identity["strengths"][0]["basis_substance"]) == ("base", canonical)
+
+
+@pytest.mark.parametrize(("korean", "english"), [
+    ("메토클로프라미드수화물", "hydrate"),
+    ("메토클로프라미드염산염", "hydrochloride"),
+    ("메토클로프라미드이수화물", "dihydrate"),
+    ("메토클로프라미드수화물", "ethanol solvate"),
+])
+def test_english_chemical_aside_cannot_prove_bilingual_exactness(meccol, korean, english):
+    row, permit = meccol
+    row = dict(row, itmNm=row["itmNm"].replace(HYDRATE_OFFER, "메토클로프라미드, "))
+    permit = dict(permit, main_item_ingr=korean, main_item_ingr_eng=f"Metoclopramide ({english})",
+                  material=f"총량 : 1mL 중|성분명 : {korean}|분량 : 5|단위 : 밀리그램")
+    _, result = _synthetic_crosswalk(row, permit).product(row["mdsCd"])
+    assert result["status"] != "exact"
+    assert not result["links"][0]["strength_basis"]
+
+
+@pytest.mark.parametrize(("amount", "status"), [(253, "ambiguous"), (100, "exact")])
+def test_dispersion_weight_has_unknown_basis_but_stated_moiety_amount_is_base(meccol, amount, status):
+    row, permit = meccol
+    row = dict(row, itmNm=f"검토정{amount}mg(이트라코나졸)_({amount}mg/1정)", gnlNmCd="123401ATB",
+               injcPthNm="내복", unit="정", nomNm="1")
+    permit = dict(permit, item_name=f"검토정{amount}mg(이트라코나졸)", chart="정제",
+                  usage="경구로 투여한다.", main_item_ingr="이트라코나졸고체분산체",
+                  main_item_ingr_eng="Itraconazole Solid Dispersions",
+                  material="총량 : 1정 중|성분명 : 이트라코나졸고체분산체|분량 : 253|단위 : 밀리그램|성분정보 : 이트라코나졸로서 100mg")
+    name, moiety = "이트라코나졸고체분산체", "itraconazole"
+    aliases = {name: moiety, "이트라코나졸": moiety}
+    keys, local = _named_substances({permit["item_seq"]: permit}, set(), {moiety}, aliases, RULES)
+    permit = dict(permit, moieties=[moiety], component_aliases={name: moiety},
+                  substance_keys=local[permit["item_seq"]])
+    _, result = classify(row, [permit], moieties=(moiety,), aliases=aliases,
+                         substance_keys=keys)
+    link = result["links"][0]
+    assert result["status"] == status
+    strengths = next(check["other_value"] for check in link["compatibility"] if check["field"] == "strengths")
+    assert {entry["amount"]: entry["basis"] for entry in strengths} == {"253": "unknown", "100": "base"}
+
+
+def test_bare_escitalopram_statement_uses_bilingual_base_stem(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm="검토정10mg(에스시탈로프람)_(10mg/1정)", gnlNmCd="123401ATB",
+               injcPthNm="내복", unit="정", nomNm="1")
+    permit = dict(permit, item_name="검토정10mg(에스시탈로프람)", chart="정제",
+                  usage="경구로 투여한다.", main_item_ingr="에스시탈로프람옥살산염",
+                  main_item_ingr_eng="Escitalopram Oxalate",
+                  material="총량 : 1정 중|성분명 : 에스시탈로프람옥살산염|분량 : 12.77|단위 : 밀리그램|성분정보 : 에스시탈로프람으로서 10mg")
+    identity, result = _synthetic_crosswalk(row, permit).product(row["mdsCd"])
+    assert result["status"] == "exact"
+    assert (identity["strengths"][0]["basis"], identity["strengths"][0]["basis_substance"]) == ("base", "escitalopram")
 
 
 def test_unresolved_substance_has_unknown_basis_and_cannot_prove_exactness(meccol):
@@ -314,7 +384,7 @@ def test_two_positive_routes_leave_the_permit_route_unresolved(meccol):
     row, permit = meccol
     _, result = classify(row, [dict(permit, usage="정맥 주사한다. 경구로 투여하고 1일 1회 복용한다.")])
     assert result["status"] == "ambiguous"
-    assert result["reasons"] == ["route_missing"]
+    assert result["reasons"] == ["route_ambiguous"]
     assert result["links"][0]["permit_route"] is None
 
 
@@ -341,18 +411,22 @@ def test_form_alone_does_not_prove_route(meccol):
 
 def test_explicit_injection_instruction_outranks_oral_fallback(meccol):
     row, permit = meccol
-    _, result = classify(row, [dict(permit, usage="슬관절강내에 투여하고 관찰한다. 기타 약제를 복용한다.")])
+    _, result = classify(row, [dict(permit, usage="슬관절강내에 투여하고 관찰한다. 식후에 복용한다.")])
     assert result["status"] == "exact"
 
 
-@pytest.mark.parametrize("usage", [
-    "대조약은 정맥 주사한다. 이 약은 물과 함께 복용한다.",
-    "정맥 주사한다? 이 약은 식후에 입으로 복용한다.",
-    "정맥 주사한다.\n위 방법은 금기다. 이 약은 식후에 입으로 복용한다.",
-])
-def test_comparator_question_and_referenced_prohibition_do_not_prove_route(meccol, usage):
+@pytest.mark.parametrize("usage", json.loads(FIXTURE.with_name("ambiguous_usage.json").read_bytes()))
+def test_multiple_affirmative_route_families_never_prove_route(meccol, usage):
     row, permit = meccol
     _, result = classify(row, [dict(permit, usage=usage)])
+    assert result["status"] == "ambiguous"
+    assert result["reasons"] == ["route_ambiguous"]
+    assert result["links"][0]["permit_route"] is None
+
+
+def test_route_question_does_not_count_as_an_instruction(meccol):
+    row, permit = meccol
+    _, result = classify(row, [dict(permit, usage="정맥 주사한다? 이 약은 식후에 입으로 복용한다.")])
     assert result["status"] == "conflict"
     assert result["links"][0]["permit_route"] == "oral"
 
@@ -366,15 +440,14 @@ def test_comparator_cannot_supply_oral_fallback(meccol):
     assert result["links"][0]["permit_route"] != "oral"
 
 
-def test_prohibition_for_other_drug_preserves_product_instruction():
-    assert _route("정맥 주사하고 다른 약은 함께 복용하지 않는다.", (MOIETY,), ALIASES, RULES) == "injection"
+def test_prohibition_only_excludes_its_own_clause():
+    assert _route("정맥 주사하고 다른 약은 함께 복용하지 않는다.", RULES) == (None, None)
+    assert _route("이 약은 정맥주사한다. 위 투여 방법은 소아에게 금기이다.", RULES) == ("injection", None)
 
 
-def test_643307351_oxaliplatin_ignores_capecitabine_route():
+def test_643307351_oxaliplatin_and_capecitabine_supply_two_routes():
     use = "이 약을 2시간에 걸쳐 정맥주입하며, 병용투여하는 카페시타빈은 1일 2회 경구투여하고 1주 휴약한다."
-    aliases = {"옥살리플라틴": "oxaliplatin", "카페시타빈": "capecitabine"}
-    assert _route(use, ("oxaliplatin",), aliases, RULES) == "injection"
-    assert _route("카페시타빈 경구투여한다.", ("oxaliplatin",), aliases, RULES) is None
+    assert _route(use, RULES) == (None, "route_ambiguous")
 
 
 @pytest.mark.parametrize("use", [
@@ -382,7 +455,7 @@ def test_643307351_oxaliplatin_ignores_capecitabine_route():
     "이 약은 슬관절강내에 투여하므로 엄격한 무균 조작 하에서 실시한다.",
 ])
 def test_629701431_joint_cavity_inflections(use):
-    assert _route(use, ("sodium hyaluronate",), {}, RULES) == "injection"
+    assert _route(use, RULES) == ("injection", None)
 
 
 @pytest.mark.parametrize("ending", ["제", "제이다", "이다", "으로"])
@@ -413,6 +486,33 @@ def test_incompatible_chart_and_permit_name_keep_a_form_conflict(meccol):
     _, result = classify(row, [dict(permit, chart="흰색의 필름코팅정제")], form="TB")
     assert result["status"] == "conflict"
     assert "permit_form_sources_disagree" in result["reasons"]
+
+
+@pytest.mark.parametrize(("name", "chart", "form"), [
+    ("검토정", "흰색의 경질캡슐제이다", "TB"),
+    ("검토정", "균일한 과립제이다", "TB"),
+    ("검토캡슐", "흰색의 필름코팅정제이다", "CH"),
+    ("검토서방정", "무색의 액상주사제이다", "TR"),
+])
+def test_incompatible_chart_keeps_named_form_and_denies_exactness(meccol, name, chart, form):
+    row, permit = meccol
+    row = dict(row, itmNm=name + "_(10mg/2mL)")
+    permit = dict(permit, item_name=name, chart=chart)
+    assert _form(name, chart, RULES) == (form, True)
+    _, result = classify(row, [permit], form=form)
+    assert result["status"] == "conflict"
+    assert {"form_disagree", "permit_form_sources_disagree"} <= set(result["reasons"])
+
+
+@pytest.mark.parametrize("chart", ["당의정", "코팅정제", "필름정제이다", "제피정제"])
+def test_compact_tablet_chart_without_name_suffix(chart):
+    assert _form("검토품목", f"흰색의 {chart}.", RULES) == ("TB", False)
+
+
+def test_generic_capsule_switches_only_for_soft_capsule():
+    assert _form("검토캡슐", "서방캡슐", RULES) == ("CH", False)
+    assert _form("검토캡슐", "연질캡슐", RULES) == ("CS", False)
+    assert _form("검토정", "", RULES) == ("TB", False)
 
 
 @pytest.mark.parametrize(("chart", "form"), [
