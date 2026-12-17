@@ -1,0 +1,865 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dated search request and response v1",
+  "$ref": "#/$defs/response",
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^(19|20)[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "hex16": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "hex20": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{20}$"
+    },
+    "hex64": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "series": {
+      "enum": [
+        "mohw_drug",
+        "mohw_benefit",
+        "mohw_drug_price",
+        "hira_drug",
+        "hira_onc",
+        "hira_guideline",
+        "material"
+      ]
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "series",
+        "item_id"
+      ],
+      "properties": {
+        "series": {
+          "$ref": "#/$defs/series"
+        },
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rendition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "sequence",
+            "ordinal",
+            "sha256",
+            "parser_version"
+          ],
+          "properties": {
+            "kind": {
+              "const": "mohw"
+            },
+            "sequence": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "ordinal": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "$ref": "#/$defs/hex64"
+            },
+            "parser_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observed_on": {
+              "$ref": "#/$defs/date"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "sha256",
+            "locator",
+            "parser_version"
+          ],
+          "properties": {
+            "kind": {
+              "const": "hira"
+            },
+            "sha256": {
+              "$ref": "#/$defs/hex64"
+            },
+            "locator": {
+              "type": "object",
+              "minProperties": 1
+            },
+            "parser_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observed_on": {
+              "$ref": "#/$defs/date"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "edition_id",
+            "attachment",
+            "sha256",
+            "parser_version"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ledger"
+            },
+            "edition_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attachment": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "$ref": "#/$defs/hex64"
+            },
+            "parser_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observed_on": {
+              "$ref": "#/$defs/date"
+            }
+          }
+        }
+      ]
+    },
+    "field": {
+      "type": "string",
+      "pattern": "^(title|text|heading(\\.[0-9]+)*|tables\\.[0-9]+\\.cells\\.[0-9]+(\\.nested\\.[0-9]+\\.cells\\.[0-9]+)*\\.text)$"
+    },
+    "branch": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_id",
+        "rendition",
+        "field",
+        "field_sha256",
+        "start",
+        "end",
+        "quote_sha256"
+      ],
+      "properties": {
+        "revision_id": {
+          "$ref": "#/$defs/hex16"
+        },
+        "rendition": {
+          "$ref": "#/$defs/rendition"
+        },
+        "field": {
+          "$ref": "#/$defs/field"
+        },
+        "field_sha256": {
+          "$ref": "#/$defs/hex64"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote_sha256": {
+          "$ref": "#/$defs/hex64"
+        },
+        "branch": {
+          "$ref": "#/$defs/branch"
+        },
+        "lineage": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/lineage_piece"
+          }
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "query",
+        "date",
+        "filters",
+        "mode",
+        "build",
+        "session",
+        "generation"
+      ],
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{8}$"
+        },
+        "filters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "series": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/series"
+              },
+              "uniqueItems": true
+            },
+            "state": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "시행 중",
+                  "시행 전",
+                  "종료",
+                  "해당일 확인 불가",
+                  "이력 상충"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "kinds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "mode": {
+          "enum": [
+            "default",
+            "lexical_only"
+          ]
+        },
+        "build": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "matched_on": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "span"
+          ],
+          "properties": {
+            "field": {
+              "$ref": "#/$defs/field"
+            },
+            "span": {
+              "$ref": "#/$defs/span"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "assignment_locator"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assignment_locator": {
+              "type": "object",
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alias_id"
+          ],
+          "properties": {
+            "alias_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relation",
+            "evidence_span",
+            "label_span"
+          ],
+          "properties": {
+            "relation": {
+              "$ref": "#/$defs/hex20"
+            },
+            "evidence_span": {
+              "$ref": "#/$defs/span"
+            },
+            "label_span": {
+              "$ref": "#/$defs/span"
+            }
+          }
+        }
+      ]
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "series",
+        "item_id",
+        "revision_id",
+        "matched_on",
+        "rendition"
+      ],
+      "properties": {
+        "series": {
+          "$ref": "#/$defs/series"
+        },
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision_id": {
+          "$ref": "#/$defs/hex16"
+        },
+        "matched_on": {
+          "$ref": "#/$defs/matched_on"
+        },
+        "grant_ref": {
+          "$ref": "#/$defs/hex64"
+        },
+        "receipt": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/hex64"
+          },
+          "uniqueItems": true
+        },
+        "rendition": {
+          "$ref": "#/$defs/rendition"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "grant_ref"
+          ]
+        },
+        {
+          "required": [
+            "receipt"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "matched_on": {
+                "required": [
+                  "relation"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "receipt"
+            ]
+          },
+          "else": {
+            "required": [
+              "grant_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criterion",
+        "revision_id",
+        "tier",
+        "state",
+        "label",
+        "proof"
+      ],
+      "properties": {
+        "criterion": {
+          "$ref": "#/$defs/criterion"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/hex16"
+        },
+        "tier": {
+          "enum": [
+            "code",
+            "title_alias",
+            "phrase",
+            "relation"
+          ]
+        },
+        "state": {
+          "enum": [
+            "시행 중",
+            "시행 전",
+            "종료",
+            "해당일 확인 불가",
+            "이력 상충"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representative_of": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proof": {
+          "$ref": "#/$defs/proof"
+        },
+        "navigation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "matched_code",
+            "anchor"
+          ],
+          "properties": {
+            "matched_code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parent_code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "anchor": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "navigation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "tier": {
+                "const": "code"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "context_edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criterion",
+        "revision_id",
+        "label"
+      ],
+      "properties": {
+        "criterion": {
+          "$ref": "#/$defs/criterion"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/hex16"
+        },
+        "label": {
+          "enum": [
+            "대체된 고시",
+            "이전 판",
+            "이후 판"
+          ]
+        }
+      }
+    },
+    "discovery_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criterion",
+        "revision_id",
+        "source",
+        "proof"
+      ],
+      "properties": {
+        "criterion": {
+          "$ref": "#/$defs/criterion"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/hex16"
+        },
+        "source": {
+          "enum": [
+            "lexical",
+            "semantic",
+            "graph"
+          ]
+        },
+        "proof": {
+          "$ref": "#/$defs/proof"
+        }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "until"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/date"
+        },
+        "until": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "request",
+        "state",
+        "answers",
+        "context_editions",
+        "discovery",
+        "spec_version",
+        "uncovered_feeds",
+        "sections"
+      ],
+      "properties": {
+        "record": {
+          "const": "response"
+        },
+        "request": {
+          "$ref": "#/$defs/request"
+        },
+        "state": {
+          "enum": [
+            "answered",
+            "no_match",
+            "uncovered"
+          ]
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "feeds"
+          ],
+          "properties": {
+            "code": {
+              "const": "outside_window"
+            },
+            "feeds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "feed",
+                  "window"
+                ],
+                "properties": {
+                  "feed": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "window": {
+                    "$ref": "#/$defs/window"
+                  },
+                  "hole": {
+                    "$ref": "#/$defs/window"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "uncovered_feeds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/answer"
+          }
+        },
+        "context_editions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/context_edition"
+          }
+        },
+        "discovery": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/discovery_row"
+          }
+        },
+        "fallback": {
+          "enum": [
+            "lexical_only"
+          ]
+        },
+        "sections": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "answers",
+              "context_editions",
+              "discovery"
+            ]
+          }
+        },
+        "spec_version": {
+          "const": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "uncovered"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "answered"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "answers": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "discovery": {
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "properties": {
+              "answers": {
+                "maxItems": 0
+              },
+              "context_editions": {
+                "maxItems": 0
+              },
+              "discovery": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "uncovered"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uncovered_feeds": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "no_match"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uncovered_feeds": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "request": {
+                "properties": {
+                  "mode": {
+                    "const": "lexical_only"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "discovery": {
+                "items": {
+                  "properties": {
+                    "source": {
+                      "enum": [
+                        "lexical",
+                        "graph"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "lineage_piece": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rendition",
+        "field",
+        "field_sha256",
+        "start",
+        "end",
+        "quote_sha256"
+      ],
+      "properties": {
+        "rendition": {
+          "$ref": "#/$defs/rendition"
+        },
+        "field": {
+          "$ref": "#/$defs/field"
+        },
+        "field_sha256": {
+          "$ref": "#/$defs/hex64"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote_sha256": {
+          "$ref": "#/$defs/hex64"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/hex16"
+        }
+      }
+    }
+  }
+}

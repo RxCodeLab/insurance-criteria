@@ -1,0 +1,1757 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "contracts/ontology.schema.json",
+ "title": "Ontology companion records (revision 3.2)",
+ "oneOf": [
+  {
+   "$ref": "#/$defs/relation"
+  },
+  {
+   "$ref": "#/$defs/response"
+  },
+  {
+   "$ref": "#/$defs/branch_fact"
+  },
+  {
+   "$ref": "#/$defs/alias"
+  },
+  {
+   "$ref": "#/$defs/product_identity"
+  },
+  {
+   "$ref": "#/$defs/permit_link"
+  },
+  {
+   "$ref": "#/$defs/member_case"
+  }
+ ],
+ "$defs": {
+  "date": {
+   "type": "string",
+   "pattern": "^(19|20)[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])$"
+  },
+  "hex16": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{16}$"
+  },
+  "hex20": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{20}$"
+  },
+  "hex64": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "series": {
+   "enum": [
+    "mohw_drug",
+    "mohw_benefit",
+    "mohw_drug_price",
+    "hira_drug",
+    "hira_onc",
+    "hira_guideline",
+    "material"
+   ]
+  },
+  "criterion": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "series",
+    "item_id"
+   ],
+   "properties": {
+    "series": {
+     "$ref": "#/$defs/series"
+    },
+    "item_id": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "rendition": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "sequence",
+      "ordinal",
+      "sha256",
+      "parser_version"
+     ],
+     "properties": {
+      "kind": {
+       "const": "mohw"
+      },
+      "sequence": {
+       "type": "string",
+       "pattern": "^[0-9]+$"
+      },
+      "ordinal": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "sha256": {
+       "$ref": "#/$defs/hex64"
+      },
+      "parser_version": {
+       "type": "string",
+       "minLength": 1
+      },
+      "observed_on": {
+       "$ref": "#/$defs/date"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "sha256",
+      "locator",
+      "parser_version"
+     ],
+     "properties": {
+      "kind": {
+       "const": "hira"
+      },
+      "sha256": {
+       "$ref": "#/$defs/hex64"
+      },
+      "locator": {
+       "type": "object",
+       "minProperties": 1
+      },
+      "parser_version": {
+       "type": "string",
+       "minLength": 1
+      },
+      "observed_on": {
+       "$ref": "#/$defs/date"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "edition_id",
+      "attachment",
+      "sha256",
+      "parser_version"
+     ],
+     "properties": {
+      "kind": {
+       "const": "ledger"
+      },
+      "edition_id": {
+       "type": "string",
+       "minLength": 1
+      },
+      "attachment": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "sha256": {
+       "$ref": "#/$defs/hex64"
+      },
+      "parser_version": {
+       "type": "string",
+       "minLength": 1
+      },
+      "observed_on": {
+       "$ref": "#/$defs/date"
+      }
+     }
+    }
+   ]
+  },
+  "field": {
+   "type": "string",
+   "pattern": "^(title|text|heading(\\.[0-9]+)*|tables\\.[0-9]+\\.cells\\.[0-9]+(\\.nested\\.[0-9]+\\.cells\\.[0-9]+)*\\.text)$"
+  },
+  "branch": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "span": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "revision_id",
+    "rendition",
+    "field",
+    "field_sha256",
+    "start",
+    "end",
+    "quote_sha256"
+   ],
+   "properties": {
+    "revision_id": {
+     "$ref": "#/$defs/hex16"
+    },
+    "rendition": {
+     "$ref": "#/$defs/rendition"
+    },
+    "field": {
+     "$ref": "#/$defs/field"
+    },
+    "field_sha256": {
+     "$ref": "#/$defs/hex64"
+    },
+    "start": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "end": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "quote_sha256": {
+     "$ref": "#/$defs/hex64"
+    },
+    "branch": {
+     "$ref": "#/$defs/branch"
+    },
+    "lineage": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "$ref": "#/$defs/lineage_piece"
+     }
+    }
+   }
+  },
+  "relation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "subject",
+    "target",
+    "evidence",
+    "interval",
+    "method",
+    "review",
+    "attributes"
+   ],
+   "properties": {
+    "schema_version": {
+     "const": 2
+    },
+    "id": {
+     "$ref": "#/$defs/hex20"
+    },
+    "kind": {
+     "enum": [
+      "parent_of",
+      "succeeds",
+      "applies_to",
+      "applies_mutatis_mutandis",
+      "references",
+      "republishes",
+      "mentions",
+      "candidate"
+     ]
+    },
+    "subject": {
+     "type": "object"
+    },
+    "target": {
+     "type": "object"
+    },
+    "method": {
+     "type": "string"
+    },
+    "review": {
+     "type": "object"
+    },
+    "evidence": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "properties": {
+       "span": {
+        "$ref": "#/$defs/span"
+       }
+      }
+     }
+    },
+    "interval": {
+     "type": "object"
+    },
+    "attributes": {
+     "type": "object",
+     "properties": {
+      "scope": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "branch"
+       ],
+       "properties": {
+        "branch": {
+         "$ref": "#/$defs/branch"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "check": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "state",
+    "product_value",
+    "other_value",
+    "source"
+   ],
+   "properties": {
+    "state": {
+     "enum": [
+      "match",
+      "mismatch",
+      "unknown"
+     ]
+    },
+    "product_value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "other_value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "strength": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "moiety",
+    "amount",
+    "unit",
+    "basis",
+    "certainty",
+    "source"
+   ],
+   "properties": {
+    "moiety": {
+     "type": "string",
+     "minLength": 1
+    },
+    "amount": {
+     "type": "string",
+     "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "unit": {
+     "type": "string",
+     "minLength": 1
+    },
+    "basis": {
+     "enum": [
+      "salt",
+      "base",
+      "unknown"
+     ]
+    },
+    "per": {
+     "type": "string"
+    },
+    "package": {
+     "type": "string"
+    },
+    "certainty": {
+     "enum": [
+      "parsed",
+      "reviewed"
+     ]
+    },
+    "source": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "product_identity": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "record",
+    "insurance_code",
+    "raw",
+    "code_format",
+    "billing_route",
+    "clinical_route",
+    "form",
+    "strengths",
+    "moieties",
+    "code_successor"
+   ],
+   "properties": {
+    "record": {
+     "const": "product_identity"
+    },
+    "insurance_code": {
+     "type": "string",
+     "pattern": "^([0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z])$"
+    },
+    "raw": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "ingredient_code",
+      "injcPthNm",
+      "name",
+      "unit"
+     ],
+     "properties": {
+      "ingredient_code": {
+       "type": "string"
+      },
+      "injcPthNm": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "unit": {
+       "type": "string"
+      },
+      "chgBfMdsCd": {
+       "type": "string"
+      },
+      "chgAfMdsCd": {
+       "type": "string"
+      }
+     }
+    },
+    "code_format": {
+     "enum": [
+      "standard9",
+      "legacy8",
+      "other"
+     ]
+    },
+    "billing_route": {
+     "enum": [
+      "내복",
+      "주사",
+      "외용",
+      "기타"
+     ]
+    },
+    "clinical_route": {
+     "enum": [
+      "oral",
+      "oromucosal",
+      "injection",
+      "inhalation",
+      "eye",
+      "ear",
+      "nasal",
+      "skin",
+      "rectal",
+      "vaginal",
+      "irrigation",
+      "dental",
+      "other",
+      "unknown"
+     ]
+    },
+    "form": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "^[A-Z0-9]{2}$"
+      },
+      {
+       "const": "unknown"
+      }
+     ]
+    },
+    "strengths": {
+     "oneOf": [
+      {
+       "const": "unknown"
+      },
+      {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/strength"
+       }
+      }
+     ]
+    },
+    "moieties": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "code_successor": {
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "successor_reason": {
+     "const": "self"
+    },
+    "dangling": {
+     "type": "boolean"
+    },
+    "route_review": {
+     "type": "boolean"
+    }
+   }
+  },
+  "permit_link": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "record",
+    "item_seq",
+    "insurance_code",
+    "basis",
+    "checks",
+    "state",
+    "observed_on"
+   ],
+   "properties": {
+    "record": {
+     "const": "permit_link"
+    },
+    "item_seq": {
+     "type": "string",
+     "pattern": "^[0-9]+$"
+    },
+    "insurance_code": {
+     "type": "string"
+    },
+    "basis": {
+     "enum": [
+      "edi_code",
+      "reviewed"
+     ]
+    },
+    "checks": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "maker",
+      "name",
+      "moieties",
+      "route",
+      "form",
+      "strengths"
+     ],
+     "properties": {
+      "maker": {
+       "$ref": "#/$defs/check"
+      },
+      "name": {
+       "$ref": "#/$defs/check"
+      },
+      "moieties": {
+       "$ref": "#/$defs/check"
+      },
+      "route": {
+       "$ref": "#/$defs/check"
+      },
+      "form": {
+       "$ref": "#/$defs/check"
+      },
+      "strengths": {
+       "$ref": "#/$defs/check"
+      }
+     }
+    },
+    "state": {
+     "enum": [
+      "exact",
+      "conflict",
+      "ambiguous"
+     ]
+    },
+    "reason": {
+     "type": "string"
+    },
+    "observed_on": {
+     "$ref": "#/$defs/date"
+    },
+    "valid_from": {
+     "$ref": "#/$defs/date"
+    },
+    "valid_from_evidence": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "source",
+      "locator",
+      "date"
+     ],
+     "properties": {
+      "source": {
+       "type": "string",
+       "minLength": 1
+      },
+      "locator": {
+       "type": "object",
+       "minProperties": 1
+      },
+      "date": {
+       "$ref": "#/$defs/date"
+      }
+     }
+    }
+   }
+  },
+  "fact_value": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "percent"
+     ],
+     "properties": {
+      "percent": {
+       "type": "string",
+       "pattern": "^[0-9]+(\\.[0-9]+)?$"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "basis"
+     ],
+     "properties": {
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      },
+      "amount": {
+       "type": "string",
+       "pattern": "^[0-9]+(\\.[0-9]+)?$"
+      },
+      "unit": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "amount",
+      "unit",
+      "per"
+     ],
+     "properties": {
+      "amount": {
+       "type": "string",
+       "pattern": "^[0-9]+(\\.[0-9]+)?$"
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 1
+      },
+      "per": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "count",
+      "unit",
+      "per"
+     ],
+     "properties": {
+      "count": {
+       "type": "string",
+       "pattern": "^[0-9]+(\\.[0-9]+)?$"
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 1
+      },
+      "per": {
+       "type": "string",
+       "minLength": 1
+      },
+      "period": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "excluded"
+     ],
+     "properties": {
+      "excluded": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cited_text",
+      "candidate"
+     ],
+     "properties": {
+      "cited_text": {
+       "type": "string",
+       "minLength": 1
+      },
+      "candidate": {
+       "oneOf": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "applies_basis"
+     ],
+     "properties": {
+      "applies_basis": {
+       "enum": [
+        "care_date",
+        "claim_date",
+        "prescription_date"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "branch_fact": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "record",
+    "criterion",
+    "revision_id",
+    "branch",
+    "fact",
+    "value",
+    "interval",
+    "span",
+    "reviewed_on",
+    "grant_ref"
+   ],
+   "properties": {
+    "record": {
+     "const": "branch_fact"
+    },
+    "criterion": {
+     "$ref": "#/$defs/criterion"
+    },
+    "revision_id": {
+     "$ref": "#/$defs/hex16"
+    },
+    "branch": {
+     "$ref": "#/$defs/branch"
+    },
+    "fact": {
+     "enum": [
+      "patient_share",
+      "price_basis",
+      "ceiling",
+      "quantity_limit",
+      "exclusion",
+      "unresolved_reference",
+      "applies_basis"
+     ]
+    },
+    "value": {
+     "$ref": "#/$defs/fact_value"
+    },
+    "interval": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "start",
+      "end"
+     ],
+     "properties": {
+      "start": {
+       "oneOf": [
+        {
+         "type": "string",
+         "pattern": "^(19|20)[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])$"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "end": {
+       "oneOf": [
+        {
+         "type": "string",
+         "pattern": "^(19|20)[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])$"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     }
+    },
+    "carried_from": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "revision_id",
+      "span",
+      "grant_ref"
+     ],
+     "properties": {
+      "revision_id": {
+       "$ref": "#/$defs/hex16"
+      },
+      "span": {
+       "$ref": "#/$defs/span"
+      },
+      "grant_ref": {
+       "$ref": "#/$defs/hex64"
+      }
+     }
+    },
+    "inherits_from": {
+     "$ref": "#/$defs/branch"
+    },
+    "span": {
+     "$ref": "#/$defs/span"
+    },
+    "reviewed_on": {
+     "$ref": "#/$defs/date"
+    },
+    "grant_ref": {
+     "$ref": "#/$defs/hex64"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "fact": {
+        "const": "patient_share"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "value": {
+        "required": [
+         "percent"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "fact": {
+        "const": "price_basis"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "value": {
+        "required": [
+         "basis"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "fact": {
+        "const": "ceiling"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "value": {
+        "required": [
+         "per"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "fact": {
+        "const": "quantity_limit"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "value": {
+        "required": [
+         "count"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "fact": {
+        "const": "exclusion"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "value": {
+        "required": [
+         "excluded"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "fact": {
+        "const": "unresolved_reference"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "value": {
+        "required": [
+         "cited_text"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "fact": {
+        "const": "applies_basis"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "value": {
+        "required": [
+         "applies_basis"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "alias": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "record",
+    "id",
+    "name",
+    "resolves_to",
+    "grant_ref",
+    "reviewed_on",
+    "canaries"
+   ],
+   "properties": {
+    "record": {
+     "const": "alias"
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "resolves_to": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "type",
+      "id"
+     ],
+     "properties": {
+      "type": {
+       "enum": [
+        "criterion",
+        "target"
+       ]
+      },
+      "id": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "grant_ref": {
+     "$ref": "#/$defs/hex64"
+    },
+    "reviewed_on": {
+     "$ref": "#/$defs/date"
+    },
+    "interval": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "start",
+      "end"
+     ],
+     "properties": {
+      "start": {
+       "oneOf": [
+        {
+         "type": "string",
+         "pattern": "^(19|20)[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])$"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "end": {
+       "oneOf": [
+        {
+         "type": "string",
+         "pattern": "^(19|20)[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])$"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     }
+    },
+    "canaries": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "query",
+       "must_not_resolve_to"
+      ],
+      "properties": {
+       "query": {
+        "type": "string",
+        "minLength": 1
+       },
+       "must_not_resolve_to": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "type",
+         "id"
+        ],
+        "properties": {
+         "type": {
+          "enum": [
+           "criterion",
+           "target"
+          ]
+         },
+         "id": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "request": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "query",
+    "date",
+    "filters",
+    "mode",
+    "build",
+    "session",
+    "generation"
+   ],
+   "properties": {
+    "query": {
+     "type": "string",
+     "minLength": 1
+    },
+    "date": {
+     "type": "string",
+     "pattern": "^[0-9]{8}$"
+    },
+    "filters": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "series": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/series"
+       }
+      },
+      "state": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "시행 중",
+         "시행 전",
+         "종료",
+         "해당일 확인 불가",
+         "이력 상충"
+        ]
+       }
+      },
+      "kinds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "mode": {
+     "enum": [
+      "default",
+      "lexical_only"
+     ]
+    },
+    "build": {
+     "type": "string",
+     "minLength": 1
+    },
+    "session": {
+     "type": "string",
+     "minLength": 1
+    },
+    "generation": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "matched_on": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "field",
+      "span"
+     ],
+     "properties": {
+      "field": {
+       "$ref": "#/$defs/field"
+      },
+      "span": {
+       "$ref": "#/$defs/span"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "code",
+      "assignment_locator"
+     ],
+     "properties": {
+      "code": {
+       "type": "string",
+       "minLength": 1
+      },
+      "assignment_locator": {
+       "type": "object",
+       "minProperties": 1
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "alias_id"
+     ],
+     "properties": {
+      "alias_id": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "relation",
+      "evidence_span",
+      "label_span"
+     ],
+     "properties": {
+      "relation": {
+       "$ref": "#/$defs/hex20"
+      },
+      "evidence_span": {
+       "$ref": "#/$defs/span"
+      },
+      "label_span": {
+       "$ref": "#/$defs/span"
+      }
+     }
+    }
+   ]
+  },
+  "proof": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "series",
+    "item_id",
+    "revision_id",
+    "matched_on"
+   ],
+   "properties": {
+    "series": {
+     "$ref": "#/$defs/series"
+    },
+    "item_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "revision_id": {
+     "$ref": "#/$defs/hex16"
+    },
+    "matched_on": {
+     "$ref": "#/$defs/matched_on"
+    },
+    "grant_ref": {
+     "$ref": "#/$defs/hex64"
+    },
+    "receipt": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/hex64"
+     }
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "grant_ref"
+     ]
+    },
+    {
+     "required": [
+      "receipt"
+     ]
+    }
+   ]
+  },
+  "answer": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "criterion",
+    "revision_id",
+    "tier",
+    "state",
+    "label",
+    "proof"
+   ],
+   "properties": {
+    "criterion": {
+     "$ref": "#/$defs/criterion"
+    },
+    "revision_id": {
+     "$ref": "#/$defs/hex16"
+    },
+    "tier": {
+     "enum": [
+      "code",
+      "title_alias",
+      "phrase",
+      "relation"
+     ]
+    },
+    "state": {
+     "enum": [
+      "시행 중",
+      "시행 전",
+      "종료",
+      "해당일 확인 불가",
+      "이력 상충"
+     ]
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "representative_of": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "proof": {
+     "$ref": "#/$defs/proof"
+    }
+   }
+  },
+  "context_edition": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "criterion",
+    "revision_id",
+    "label"
+   ],
+   "properties": {
+    "criterion": {
+     "$ref": "#/$defs/criterion"
+    },
+    "revision_id": {
+     "$ref": "#/$defs/hex16"
+    },
+    "label": {
+     "enum": [
+      "대체된 고시",
+      "이전 판",
+      "이후 판"
+     ]
+    }
+   }
+  },
+  "discovery_row": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "criterion",
+    "revision_id",
+    "source",
+    "proof"
+   ],
+   "properties": {
+    "criterion": {
+     "$ref": "#/$defs/criterion"
+    },
+    "revision_id": {
+     "$ref": "#/$defs/hex16"
+    },
+    "source": {
+     "enum": [
+      "lexical",
+      "semantic",
+      "graph"
+     ]
+    },
+    "proof": {
+     "$ref": "#/$defs/proof"
+    }
+   }
+  },
+  "window": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "from",
+    "until"
+   ],
+   "properties": {
+    "from": {
+     "$ref": "#/$defs/date"
+    },
+    "until": {
+     "$ref": "#/$defs/date"
+    }
+   }
+  },
+  "response": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "record",
+    "request",
+    "state",
+    "answers",
+    "context_editions",
+    "discovery"
+   ],
+   "properties": {
+    "record": {
+     "const": "response"
+    },
+    "request": {
+     "$ref": "#/$defs/request"
+    },
+    "state": {
+     "enum": [
+      "answered",
+      "no_match",
+      "uncovered"
+     ]
+    },
+    "reason": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "code",
+      "feeds"
+     ],
+     "properties": {
+      "code": {
+       "const": "outside_window"
+      },
+      "feeds": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "feed",
+         "window"
+        ],
+        "properties": {
+         "feed": {
+          "type": "string",
+          "minLength": 1
+         },
+         "window": {
+          "$ref": "#/$defs/window"
+         },
+         "hole": {
+          "$ref": "#/$defs/window"
+         }
+        }
+       }
+      }
+     }
+    },
+    "uncovered_feeds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "answers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/answer"
+     }
+    },
+    "context_editions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/context_edition"
+     }
+    },
+    "discovery": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {
+      "$ref": "#/$defs/discovery_row"
+     }
+    },
+    "fallback": {
+     "enum": [
+      "lexical_only"
+     ]
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "state": {
+        "const": "uncovered"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "reason"
+      ]
+     }
+    }
+   ]
+  },
+  "lineage_piece": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "rendition",
+    "field",
+    "field_sha256",
+    "start",
+    "end",
+    "quote_sha256"
+   ],
+   "properties": {
+    "rendition": {
+     "$ref": "#/$defs/rendition"
+    },
+    "field": {
+     "$ref": "#/$defs/field"
+    },
+    "field_sha256": {
+     "$ref": "#/$defs/hex64"
+    },
+    "start": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "end": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "quote_sha256": {
+     "$ref": "#/$defs/hex64"
+    },
+    "revision_id": {
+     "$ref": "#/$defs/hex16"
+    }
+   }
+  },
+  "ledger": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "enum": [
+      "in_force",
+      "deleted"
+     ]
+    },
+    "valid_from": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/date"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "valid_to": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/date"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "unverified_from": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/date"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "start_unknown": {
+     "type": "boolean"
+    },
+    "known_from": {
+     "$ref": "#/$defs/date"
+    },
+    "end_unknown": {
+     "type": "boolean"
+    },
+    "ended_by": {
+     "enum": [
+      "deletion",
+      "successor",
+      null
+     ]
+    },
+    "observation_kind": {
+     "type": "string"
+    },
+    "partial": {
+     "type": "boolean"
+    },
+    "replaced": {
+     "type": "boolean"
+    },
+    "applies_from": {
+     "$ref": "#/$defs/date"
+    },
+    "applies_basis": {
+     "enum": [
+      "care_date",
+      "claim_date",
+      "prescription_date"
+     ]
+    },
+    "grace_until": {
+     "$ref": "#/$defs/date"
+    },
+    "conflicts": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "segments": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3
+     }
+    },
+    "snapshot": {
+     "type": "boolean"
+    },
+    "successor_from": {
+     "$ref": "#/$defs/date"
+    }
+   }
+  },
+  "member_case": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "record",
+    "series",
+    "ledger",
+    "feed",
+    "day",
+    "state"
+   ],
+   "properties": {
+    "record": {
+     "const": "member_case"
+    },
+    "series": {
+     "$ref": "#/$defs/series"
+    },
+    "ledger": {
+     "$ref": "#/$defs/ledger"
+    },
+    "feed": {
+     "type": "object",
+     "required": [
+      "verified_through"
+     ]
+    },
+    "day": {
+     "type": "string",
+     "pattern": "^[0-9]{8}$"
+    },
+    "state": {
+     "enum": [
+      "시행 중",
+      "시행 전",
+      "종료",
+      "해당일 확인 불가",
+      "이력 상충",
+      "none"
+     ]
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "row": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

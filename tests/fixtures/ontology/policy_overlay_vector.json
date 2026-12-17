@@ -1,0 +1,4 @@
+{
+ "note": "Test-only overlay for S7 fixtures. P9 adds the vector use to the real policy with its decoder; this file is never read outside check_examples.py.",
+ "roles": {"mohw_drug": {"body": ["vector"], "title": ["vector"]}}
+}

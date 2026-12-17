@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "normalization": {
+    "text": ["NFKC", "unicode_casefold", "remove_whitespace"],
+    "title_core": "remove_trailing_품명_parenthetical_before_normalizing",
+    "code": "exact_parsed_query_code",
+    "span_offsets": "unicode_code_point_half_open",
+    "within_tier_match_order": "apply_tier_match_order_before_date_and_series",
+    "rendition_digest": "sha256_of_source_authorization_canonical_json"
+  },
+  "tiers": [
+    {
+      "id": "code",
+      "label": "코드 일치",
+      "proof": [
+        "code"
+      ],
+      "rule": "query_assignment_code_equals",
+      "match_order": []
+    },
+    {
+      "id": "title_alias",
+      "label": "기준명·별칭 일치",
+      "proof": [
+        "title_span",
+        "approved_alias"
+      ],
+      "rule": "normalized_query_equals_normalized_title_or_approved_alias",
+      "match_order": [
+        "named_composition",
+        "target_drug_list",
+        "class"
+      ]
+    },
+    {
+      "id": "phrase",
+      "label": "문구 일치",
+      "proof": [
+        "span",
+        "approved_alias"
+      ],
+      "rule": "normalized_field_contains_normalized_query",
+      "match_order": [
+        "title_or_alias",
+        "other_field"
+      ]
+    },
+    {
+      "id": "relation",
+      "label": "검증 관계",
+      "proof": [
+        "relation"
+      ],
+      "rule": "confirmed_verified_eligible_edge",
+      "match_order": []
+    }
+  ],
+  "within_tier": [
+    {
+      "key": "state",
+      "order": [
+        "시행 중",
+        "해당일 확인 불가",
+        "시행 전",
+        "종료",
+        "이력 상충"
+      ]
+    },
+    {
+      "key": "valid_from",
+      "order": "descending",
+      "missing": "last",
+      "source": "dated_inventory"
+    },
+    {
+      "key": "series",
+      "order": [
+        "mohw_drug",
+        "mohw_benefit",
+        "hira_drug",
+        "hira_onc",
+        "hira_guideline",
+        "material",
+        "mohw_drug_price"
+      ]
+    },
+    {
+      "key": "item_id",
+      "order": "unicode_code_point_ascending"
+    }
+  ],
+  "work_winner": {
+    "key": [
+      "series",
+      "item_id"
+    ],
+    "edition_order": [
+      "in_force",
+      "unknown_proven_in_force",
+      "latest_started",
+      "earliest_future"
+    ],
+    "edition_tie_break": "revision_id_unicode_code_point_ascending",
+    "proof_order": [
+      {
+        "key": "tier",
+        "order": "tiers"
+      },
+      {
+        "key": "field",
+        "order": [
+          "title",
+          "heading",
+          "text",
+          "tables"
+        ],
+        "missing": "first"
+      },
+      {
+        "key": "start",
+        "order": "ascending",
+        "missing": "first"
+      },
+      {
+        "key": "end",
+        "order": "ascending",
+        "missing": "first"
+      },
+      {
+        "key": "proof_key",
+        "order": "unicode_code_point_ascending"
+      }
+    ],
+    "required_identity": [
+      "tier",
+      "series",
+      "item_id",
+      "revision_id",
+      "proof_key"
+    ],
+    "proof_keys": {
+      "code": [
+        "code"
+      ],
+      "alias": [
+        "alias_id"
+      ],
+      "relation": [
+        "relation"
+      ],
+      "span": [
+        "rendition_digest",
+        "field",
+        "start",
+        "end"
+      ]
+    },
+    "other_editions": "context_editions"
+  },
+  "filters": {
+    "apply_before_ranking": [
+      "series",
+      "state",
+      "kinds"
+    ]
+  },
+  "request_identity": {
+    "fields": [
+      "query",
+      "date",
+      "filters",
+      "mode",
+      "build",
+      "session",
+      "generation"
+    ],
+    "on_mismatch": "drop"
+  },
+  "date_adapter": {
+    "owner": "storage/date_inventory.py",
+    "interface": "state(member, day, feeds)",
+    "delegates_to": "contracts.coverage_dates.member_state",
+    "inputs": {
+      "member": {
+        "type": "coverage_dates member",
+        "feed_keys": "contributing feed ids supplied by the dated inventory"
+      },
+      "day": {
+        "type": "YYYYMMDD",
+        "basis": "care_date"
+      },
+      "feeds": {
+        "type": "map",
+        "key": "feed id",
+        "value": "R6 feed coverage record with observed_days for snapshot feeds"
+      }
+    },
+    "outputs": {
+      "state": "member_state label",
+      "label": "coverage_dates.state_label for the adapted member",
+      "proven_state": "coverage_dates.proven_state for the adapted member or null"
+    },
+    "coverage_checks": [
+      "between_first_covered_and_verified_through_inclusive",
+      "outside_all_inclusive_holes",
+      "verified_history_or_observed_snapshot_day"
+    ],
+    "uncovered_member_state": "해당일 확인 불가",
+    "label_through_day": "covered_proof_day_only",
+    "observation": "context_only",
+    "shared_eligibility": [
+      "answer",
+      "discovery",
+      "graph",
+      "semantic"
+    ],
+    "response_state": {
+      "rows": "answered",
+      "no_rows_all_covered": "no_match",
+      "no_rows_any_uncovered": "uncovered"
+    }
+  },
+  "graph": {
+    "hops": 1,
+    "verification": "confirmed_with_passing_verification",
+    "seed_states": [
+      "시행 중",
+      "unknown_proven_in_force"
+    ],
+    "reached_states": [
+      "시행 중"
+    ],
+    "interval": "start_inclusive_end_exclusive",
+    "scope": "seed_span_branch_has_edge_branch_prefix",
+    "reached_edition": "operative_on_request_date",
+    "traversal": {
+      "references": "forward",
+      "applies_mutatis_mutandis": "forward",
+      "succeeds": "both",
+      "parent_of": "reverse_label_only"
+    },
+    "relation_tier_kinds": [
+      "applies_to",
+      "references",
+      "applies_mutatis_mutandis"
+    ],
+    "cycles": "exclude"
+  },
+  "discovery": {
+    "label": "유사 기준",
+    "cap": 10,
+    "after": "relation",
+    "deduplicate": "work_winner.key",
+    "sources_by_mode": {
+      "default": [
+        "lexical",
+        "graph",
+        "semantic"
+      ],
+      "lexical_only": [
+        "lexical",
+        "graph"
+      ]
+    },
+    "exclude_before_ranking": {
+      "lexical_only": [
+        "semantic"
+      ]
+    },
+    "lexical": {
+      "scoring": "lookup_scoring.json",
+      "order": [
+        "score_descending",
+        "within_tier"
+      ]
+    },
+    "graph": {
+      "enabled_by": "P8",
+      "position": "after_lexical",
+      "cap": 1
+    },
+    "semantic": {
+      "enabled_by": "P9",
+      "eligibility_order": [
+        "date_adapter",
+        "source_authorization",
+        "score"
+      ],
+      "fusion": "requires_versioned_preregistration"
+    }
+  },
+  "authorization": {
+    "role": "contracts.source_authorization.require_source_role",
+    "grant": "contracts.source_authorization.FieldGrant",
+    "compile": "contracts.source_authorization.compile_field",
+    "derived_fields": "compile_each_with_every_contributing_grant_then_independently_decode",
+    "missing_grant": "exclude"
+  },
+  "labels": {
+    "states": {
+      "answered": "급여기준",
+      "no_match": "일치하는 기준 없음",
+      "uncovered": "해당일 확인 불가"
+    },
+    "context_editions": {
+      "replaced": "대체된 고시",
+      "prior": "이전 판",
+      "future": "이후 판"
+    },
+    "discovery_sources": {
+      "lexical": "유사 기준",
+      "graph": "관련 기준",
+      "semantic": "유사 기준"
+    }
+  },
+  "sections": {
+    "order": [
+      "answers",
+      "context_editions",
+      "discovery"
+    ],
+    "jump_order": [
+      "answers",
+      "context_editions",
+      "discovery"
+    ],
+    "definitions": {
+      "answers": {
+        "label": "급여기준",
+        "anchor": "sec-criteria"
+      },
+      "context_editions": {
+        "label": "다른 판본",
+        "anchor": "sec-context-editions"
+      },
+      "discovery": {
+        "label": "유사 기준",
+        "anchor": "similar-criteria"
+      }
+    },
+    "include": "nonempty_only"
+  }
+}

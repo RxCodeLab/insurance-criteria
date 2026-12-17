@@ -246,6 +246,7 @@ ALLOWED_IMPORTS = {
     "cli.relations": {"contracts.ingredient_keys", "contracts.onc_titles", "contracts.paths", "contracts.relations",
                       "l1.drug_evidence", "ontology.relations", "verify.relation_publication", "verify.relations"},
     "contracts.relations": set(),
+    "contracts.ontology_checks": {"contracts.coverage_dates", "contracts.relations", "contracts.source_authorization"},
     "ontology.relations": {"contracts.coverage_display", "contracts.ingredient_keys", "contracts.onc_titles", "contracts.relations"},
     "contracts.ingredient_keys": set(),
     "search.drug_targets": {"contracts.criterion_codes", "contracts.ingredient_keys", "contracts.moiety_synonyms",
