@@ -235,3 +235,22 @@ def test_connection_is_recovered_or_reused_with_one_fetch_attempt(monkeypatch, m
         else:
             assert common.http_get("https://pool.example.test/two", retries=1) == b"ok"
     assert len(connections) == expected_connections
+
+
+def test_handled_benefit_failure_is_recorded_with_its_class(tmp_path, monkeypatch):
+    from drug_criteria.infra.collection_outcome import run_fetch
+
+    listing = configure_benefit(tmp_path, monkeypatch)
+    listing["items"] = [law_item(number) for number in range(1, 4)]
+    failures = tmp_path / "failures.txt"
+    monkeypatch.setenv("COLLECTION_FAILURES", str(failures))
+
+    def detail(item):
+        if item["행정규칙일련번호"] == "2":
+            raise TimeoutError("fixture timeout")
+        return [pair(int(item["행정규칙일련번호"]))]
+
+    monkeypatch.setattr(benefit, "detail_attachments", detail)
+    with pytest.raises(SystemExit):
+        run_fetch(fetch_law_benefit.main)
+    assert failures.read_text(encoding="utf-8") == "transient\n"
