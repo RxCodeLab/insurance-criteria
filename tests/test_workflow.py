@@ -246,8 +246,12 @@ def test_upstream_failures_block_publication_and_are_reported():
     sources = ("law", "mfds", "benefit", "hira", "hira_products")
     gate = _step("build", "Require successful collection")
     assert gate["if"] == f"{COLLECTION_ONLY} && (" + " || ".join(
-        f"steps.fetch_{source}.outcome != 'success'" for source in sources
+        f"steps.fetch_{source}.outcome != 'success'" for source in sources if source != "hira_products"
     ) + ")"
+    fallback = _step("build", "Require restored HIRA publication cache")
+    assert fallback["if"] == "github.event_name == 'push' || steps.fetch_hira_products.outcome != 'success'"
+    marker = _step("build", "Record last successful collection date")
+    assert all(f"steps.fetch_{source}.outcome == 'success'" in marker["if"] for source in sources)
     assert gate["run"] == "exit 1"
     assert jobs["report-upstream"]["if"] == f"always() && !cancelled() && {COLLECTION_ONLY} && (" + " || ".join(
         f"needs.build.outputs.{source}_fetch == 'failure'" for source in sources
@@ -528,7 +532,7 @@ def test_push_requires_hira_cache_before_normalizing(tmp_path):
     from drug_criteria.storage.hira_products import store_products
 
     guard = _step("build", "Require restored HIRA publication cache")
-    assert guard["if"] == "github.event_name == 'push'" and not guard.get("continue-on-error")
+    assert guard["if"] == "github.event_name == 'push' || steps.fetch_hira_products.outcome != 'success'" and not guard.get("continue-on-error")
     names = [step.get("name") for step in _steps("build")]
     assert names.index(guard["name"]) < names.index("Normalize benefit and HIRA series")
     command = ["bash", "-e", "-c", guard["run"].replace("python -", '"$TEST_PYTHON" -')]
@@ -778,6 +782,20 @@ def test_upstream_failure_opens_or_updates_issue():
     assert "gh issue comment" not in run
     assert "GITHUB_STEP_SUMMARY" in run
     assert "exit 1" not in run
+
+
+def test_price_only_failure_reports_publication_with_previous_catalogue():
+    run = _step("report-upstream", "Report stale upstream data")["run"]
+    selection = run[run.index("if [ \"$LAW_FETCH\""):run.index("body=")] + 'printf %s "$summary"'
+    sources = ("LAW_FETCH", "MFDS_FETCH", "BENEFIT_FETCH", "HIRA_FETCH", "HIRA_PRODUCTS_FETCH")
+
+    def summary(failed):
+        env = {**os.environ, **{name: "failure" if name in failed else "success" for name in sources}}
+        return subprocess.run(["bash", "-e", "-c", selection], env=env, capture_output=True, text=True, check=True).stdout
+
+    assert "직전에 검증된 약가 목록으로" in summary({"HIRA_PRODUCTS_FETCH"})
+    assert "게시를 중단했습니다" in summary({"HIRA_PRODUCTS_FETCH", "MFDS_FETCH"})
+    assert "게시를 중단했습니다" in summary({"LAW_FETCH"})
 
 
 def test_pages_deploy_does_not_wait_for_data_commit():

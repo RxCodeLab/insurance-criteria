@@ -307,10 +307,10 @@ jobs:
           HIRA_DATA_GO_KEY: ${{ secrets.HIRA_DATA_GO_KEY }}
         run: python -m drug_criteria.cli.fetch_hira_products
       - name: Require successful collection
-        if: github.event_name != 'push' && (steps.fetch_law.outcome != 'success' || steps.fetch_mfds.outcome != 'success' || steps.fetch_benefit.outcome != 'success' || steps.fetch_hira.outcome != 'success' || steps.fetch_hira_products.outcome != 'success')
+        if: github.event_name != 'push' && (steps.fetch_law.outcome != 'success' || steps.fetch_mfds.outcome != 'success' || steps.fetch_benefit.outcome != 'success' || steps.fetch_hira.outcome != 'success')
         run: exit 1
       - name: Require restored HIRA publication cache
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || steps.fetch_hira_products.outcome != 'success'
         env:
           PREVIOUS_PUBLISHED_COMMIT: ${{ github.event.before }}
         run: |
@@ -739,8 +739,13 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           today="$(TZ=Asia/Seoul date +%Y-%m-%d)"
+          if [ "$LAW_FETCH" = success ] && [ "$MFDS_FETCH" = success ] && [ "$BENEFIT_FETCH" = success ] && [ "$HIRA_FETCH" = success ]; then
+            summary="심평원 약가기준 수집이 실패해 직전에 검증된 약가 목록으로 이번 실행의 자료를 게시했습니다."
+          else
+            summary="상위 데이터 수집이 실패해 이번 실행의 자료 게시를 중단했습니다."
+          fi
           body="$(printf '%s\n' \
-            "상위 데이터 수집이 실패해 이번 실행의 자료 게시를 중단했습니다." \
+            "$summary" \
             "" \
             "- 실행일(KST): $today" \
             "- 법제처 고시: $LAW_FETCH" \
@@ -749,7 +754,7 @@ jobs:
             "- 심평원 항암요법·심사지침: $HIRA_FETCH" \
             "- 심평원 약가기준: $HIRA_PRODUCTS_FETCH" \
             "- 로그: $RUN_URL")"
-          echo "::warning::상위 데이터 수집이 실패해 이번 실행의 자료 게시를 중단했습니다."
+          echo "::warning::$summary"
           { echo "## 상위 데이터 수집 실패"; echo; echo "$body"; } >> "$GITHUB_STEP_SUMMARY"
           gh label create upstream-failure --color d73a4a --description "상위 데이터 수집 실패" --force
           existing="$(gh issue list --label upstream-failure --state open --limit 1 --json number --jq '.[0].number // empty')"
