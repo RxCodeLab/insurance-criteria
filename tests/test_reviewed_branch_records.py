@@ -87,7 +87,7 @@ def test_tavi_boundary_names_revisions_and_destinations(coverage, projected, day
     assert ("team_branch_excluding_ma5" in claims) == (child == TAVI_NEW)
     if child == TAVI_NEW:
         team = claims["team_branch_excluding_ma5"]
-        assert "마.4" in team["label"] and "마.5 재논의 제외" in team["label"]
+        assert all(part in team["label"] for part in ("마. 전체 적용", "마.4", "마.5 재논의 제외"))
         assert team["source"][3:5] == [4, 4]
         assert team["related_source"][3:5] == [4, 3]
     assert sum("related_source" in claim for claim in claims.values()) == (child == TAVI_NEW)
@@ -301,3 +301,50 @@ def test_new_group_and_scope_reach_cli_response(coverage, records):
     group = SimpleNamespace(records=[record], matched=None, representative=None, tier="exact", match_type=None)
     response = rendered_group(group, "example", {"date": "20260706"})
     assert [(claim["scope"], claim["group"]) for claim in response["members"][0]["claims"]][-1] == ("new_scope", "새 분류")
+
+
+@pytest.mark.parametrize(("revision", "scope", "before", "after"), [
+    (TAVI_NEW, "age_branch", "이상", "미만"),
+    (SEEG_NEW, "seeg", "불가", "가능"),
+])
+def test_display_only_drift_stops_loader_build_and_decoder(tmp_path, monkeypatch, coverage, revision, scope, before, after):
+    from drug_criteria.contracts import reviewed_branch_records as registry
+    from drug_criteria.site.build import project_output
+    from drug_criteria.site.inputs import SiteInputs
+
+    data = load_reviewed_branch_records()
+    claims = reviewed_claims(coverage)
+    receipts = json.loads(manifest(coverage, b"[]"))["receipts"]
+    emitted = deepcopy(claims)
+    published = next(row for row in emitted[revision] if row["scope"] == scope)
+    assert before in published["label"]
+    published["label"] = published["label"].replace(before, after)
+    with pytest.raises(ValueError, match="published claim disagrees"):
+        verify_reviewed_claims(coverage, receipts, enabled=True, claims=emitted)
+
+    reviewed = next(row for row in data["records"][revision]["claims"] if row["scope"] == scope)
+    reviewed["label"] = published["label"]
+    path = tmp_path / "registry.json"
+    path.write_bytes(encoded(data))
+    monkeypatch.setattr(registry, "_RECORDS_PATH", path)
+    inputs = SiteInputs([], [], {}, {}, "20261218", None, stage4b=object(), coverage=encoded(coverage))
+    for run in (load_reviewed_branch_records,
+                lambda: project_output(inputs, lambda *_: pytest.fail("emitted before rejecting wording")),
+                lambda: verify_reviewed_claims(coverage, receipts, enabled=True, claims=emitted)):
+        with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{revision}.*displayed wording.*{scope}"):
+            run()
+
+
+def test_follow_up_date_is_bound_to_registered_assignment(tmp_path, monkeypatch):
+    from drug_criteria.contracts import reviewed_branch_records as registry
+
+    data = load_reviewed_branch_records()
+    note = data["procedure_notes"]["자658주1"]
+    assert note["follow_revision"] == TAVI_NEW
+    assert note["follow_from"] == data["records"][TAVI_NEW]["effective"] == "20260706"
+    note["follow_from"] = "20260705"
+    path = tmp_path / "registry.json"
+    path.write_bytes(encoded(data))
+    monkeypatch.setattr(registry, "_RECORDS_PATH", path)
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{TAVI_NEW}.*follow-up date"):
+        load_reviewed_branch_records()
