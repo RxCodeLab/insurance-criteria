@@ -5,7 +5,6 @@ from pathlib import Path
 
 import pytest
 
-from drug_criteria.contracts.public_search import TAVI_NEW, TAVI_OLD, reviewed_claims
 from drug_criteria.search.local import Candidates, rank_published
 from drug_criteria.search.query_shape import parse_query
 from drug_criteria.site.source_manifest import encoded, manifest
@@ -47,27 +46,6 @@ def test_group_filters_keep_independent_editions_and_the_representative():
                                 assignments={}, qualifies=lambda row: row is mixed, code="")
     assert filtered.records == [mixed, active, unknown]
     assert filtered.representative is active and filtered.matched is mixed
-
-
-def test_tavi_carried_facts_require_both_source_cells():
-    from drug_criteria.contracts.public_search import REVIEWED_CELLS
-
-    def member(identifier):
-        notice, ordinal, checksum, table, row = REVIEWED_CELLS[identifier]
-        return {"revision_id": identifier, "notice_number": notice, "official_url": "https://www.law.go.kr/",
-                "proof": [{"attachment_ordinal": ordinal, "attachment_sha256": checksum,
-                           "locator": {"new": {"table": table, "rows": [row, row]}}}]}
-
-    revision, prior = member(TAVI_NEW), member(TAVI_OLD)
-    assert not reviewed_claims({"benefit_members": [revision]})
-    claims = reviewed_claims({"benefit_members": [revision, prior]})[TAVI_NEW]
-    assert len(claims) == 7
-    assert next(claim for claim in claims if claim["kind"] == "team_reference")["value"] is None
-    assert {claim["scope"] for claim in claims if claim["source"][0] == "2025-23"} == {
-        "first_procedure", "protection_device", "guide_wire",
-    }
-    prior["proof"][0]["locator"]["new"]["rows"] = [7, 7]
-    assert not reviewed_claims({"benefit_members": [revision, prior]})
 
 
 @pytest.mark.parametrize("mutation", [{"body": "제한된 원문"}, {"aliases": "권한 없는 별칭"},
@@ -430,25 +408,6 @@ def test_network_reference_uses_the_same_data_and_candidate_publication_date(tmp
         assert database.execute("SELECT value FROM example").fetchone() == ("candidate",)
 
 
-def test_source_manifest_rejects_synthetic_typed_claim_text():
-    from drug_criteria.contracts.public_search import REVIEWED_CELLS
-
-    def member(identifier):
-        notice, ordinal, checksum, table, row = REVIEWED_CELLS[identifier]
-        return dict(revision_id=identifier, title_display="검토한 기준", notice_number=notice,
-                    official_url="https://www.law.go.kr/admRulInfoP.do?admRulSeq=1", proof=[{
-                        "attachment_ordinal": ordinal, "attachment_sha256": checksum,
-                        "checked_through": "20261212", "locator": {"new": {"table": table, "rows": [row, row]}},
-                    }])
-
-    coverage = {"build_id": "b", "benefit_members": [member(TAVI_NEW), member(TAVI_OLD)], "sources": []}
-    coverage["reviewed_claims"] = reviewed_claims(coverage)
-    approved = json.loads(manifest(coverage, b"[]"))["receipts"]
-    assert {item["role"] for item in approved.values()} == {"title", "proof", "claim"}
-    coverage["reviewed_claims"][TAVI_NEW][0]["label"] = "SYNTHETIC_RULE_GLOSS"
-    with pytest.raises(ValueError, match="검토한 셀"):
-        manifest(coverage, b"[]")
-
 
 def test_publication_cache_audit_verifies_both_current_vector_purposes(tmp_path):
     import sqlite3
@@ -630,13 +589,10 @@ def test_publication_entry_rejects_index_field_mutation(monkeypatch, projected_f
 
 @pytest.mark.parametrize("path", ["/unreviewed.do?admRulSeq=1", "/admRulInfoP.do?service" + "Key=fixture"])
 def test_finished_source_manifest_rejects_unapproved_notice_urls(path):
-    from drug_criteria.contracts.public_search import REVIEWED_CELLS
-
-    notice, ordinal, checksum, table, row = REVIEWED_CELLS[TAVI_NEW]
-    member = {"revision_id": TAVI_NEW, "title_display": "검토한 기준", "notice_number": notice,
+    member = {"revision_id": "f9f0963e3b28811d", "title_display": "검토한 기준", "notice_number": "2026-144",
               "official_url": "https://www.law.go.kr" + path, "proof": [{
-                  "attachment_ordinal": ordinal, "attachment_sha256": checksum,
-                  "checked_through": "20261212", "locator": {"new": {"table": table, "rows": [row, row]}},
+                  "attachment_ordinal": 1, "attachment_sha256": "a" * 64,
+                  "checked_through": "20261212", "locator": {"new": {"table": 4, "rows": [4, 4], "cells": [[4, 5]]}},
               }]}
     with pytest.raises(ValueError, match="게시 출처"):
         manifest({"build_id": "build", "benefit_members": [member], "sources": []}, b"[]")

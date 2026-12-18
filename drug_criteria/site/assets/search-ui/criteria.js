@@ -157,31 +157,16 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
     revision.append(history);
   }
   if(state?.dataset.steps)coverageDates.paintState(state);
-  if(record.coverageMember?.claims&&careState(record)==='시행 중'){
-    revision.append(lazyDetails(el('summary','확인된 산정 근거'),details=>{
-      const rows=record.coverageMember.claims;
-      const tavi=rows.some(claim=>claim.scope==='child_service');
-      const groups=tavi?[
-        ['자658주1 행위',rows.filter(claim=>claim.scope==='child_service')],
-        ['급여대상 · 다음 중 하나',rows.filter(claim=>['age_branch','sts_branch','team_branch_excluding_ma5'].includes(claim.scope))],
-        ['인정 횟수와 별도 산정',rows.filter(claim=>['first_procedure','protection_device','guide_wire'].includes(claim.scope))],
-      ]:[['',rows]];
-      for(const [title,group] of groups){
-        if(!group.length)continue;
-        if(title)details.append(el('p',title,'claim-heading'));
-        const claims=el('ul',undefined,'reviewed-claims');
-        for(const claim of group){
-          const [notice,attachment,,table,row,url]=claim.source;
-          const label=claim.kind==='team_reference'?'심장통합진료팀 전원 동의 · 참조 조항 확인 불가 · 마.5 제외':claim.label;
-          const item=el('li',label+' · ');
-          item.dataset.claim=JSON.stringify(claim);
-          item.append(pinnedTargetLink(`제${notice}호 · 첨부 ${attachment} · 표 ${table} · 행 ${row}`,url));
-          if(tavi&&notice==='2025-23'){
-            item.append(' (현행 판에 이어진 문구 · ',pinnedTargetLink('제2026-144호 해당 조항',rows[0].source[5]),')');
-          }
-          claims.append(item);
-        }
-        details.append(claims);
+  const pin=data.coverage.reviewedClaims;
+  if(pin?.revisions.includes(member?.revision_id)&&careState(record)==='시행 중'){
+    revision.append(lazyDetails(el('summary','확인된 산정 근거'),async details=>{
+      try{
+        const {renderClaims}=await import(`./coverage/reviewed-claims.js?v=${pin.sha256}`);
+        await renderClaims(details,member,pin,loadPinned,el,pinnedTargetLink);
+      }catch(error){
+        details.dataset.claimLoad='failed';
+        details.append(el('p','산정 근거를 불러오지 못했습니다.'));
+        console.error(error);
       }
     }));
   }
@@ -539,10 +524,11 @@ async function loadBenefitMembers(){
   if(view.schema_version!==1)throw new Error('수록 범위 자료 형식을 확인할 수 없습니다.');
   data.coverage.sources=view.sources||[];
   data.coverage.build=view.build_id;
-  return new Map([...view.benefit_members,...(view.date_members||[])].map(member=>{
-    const claims=view.reviewed_claims?.[member.revision_id];
-    return [CoverageDate.memberKey(member.item_id,member.revision_id,member.attachment_ordinal),claims?{...member,claims}:member];
-  }));
+  const claims=document.querySelector('meta[name="reviewed-claims"]');
+  if(claims)data.coverage.reviewedClaims={sha256:claims.dataset.sha256,revisions:claims.dataset.revisions.split(' ')};
+  return new Map([...view.benefit_members,...(view.date_members||[])].map(member=>[
+    CoverageDate.memberKey(member.item_id,member.revision_id,member.attachment_ordinal),member
+  ]));
 }
 function applyCriteria(){
   const {raw}=data.criteria;

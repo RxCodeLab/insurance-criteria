@@ -70,17 +70,18 @@ async function capturePublicSearch(fixture){
       for(const more=members.querySelector('button.more');more&&!more.hidden;)more.click();
     }
   }
-  const groups=[...document.querySelectorAll('#sec-criteria > article.criterion')].map(node=>{
+  const groups=await Promise.all([...document.querySelectorAll('#sec-criteria > article.criterion')].map(async node=>{
     for(const older of node.querySelectorAll('details.older'))revealDetails(older);
-    for(const detail of node.querySelectorAll('.criterion-revision > details')){
-      if(plain(detail.firstElementChild?.textContent)==='확인된 산정 근거')revealDetails(detail);
-    }
+    const evidence=[...node.querySelectorAll('.criterion-revision > details')]
+      .filter(detail=>plain(detail.firstElementChild?.textContent)==='확인된 산정 근거');
+    await Promise.all(evidence.map(revealDetails));
+    if(evidence.some(detail=>detail.dataset.claimLoad==='failed'))throw new Error('산정 근거 읽기 실패');
     const members=[...node.querySelectorAll('.criterion-revision')].map(member);
     return {tier:node.dataset.tier,representative:members.find(item=>item.id===node.dataset.representative),
       matched:members.find(item=>item.id===node.dataset.matched),match:node.dataset.matchType||(node.dataset.tier==='semantic'?'유사 기준':''),
       members,heading_badge:Boolean(node.querySelector('h3 .match-tier')),summary:plain(node.querySelector('.evidence-summary')?.firstChild?.textContent),
       path:href(node.querySelector('h3 a'))};
-  });
+  }));
   const routes=[...document.querySelectorAll('#results > section > ul.target-matches > li[data-namespace]')].map(route);
   const scopeNode=document.querySelector('#sec-stage4b-scope');
   const scope=scopeNode?{dependency:scopeNode.dataset.dependency,state:scopeNode.dataset.state,

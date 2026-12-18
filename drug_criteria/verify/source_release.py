@@ -18,10 +18,11 @@ from drug_criteria.contracts.source_authorization import (
     SEARCH_SOURCES, SOURCE_POLICY, artifact_grant, content_hash, encoded, field_policy_digest,
     require_booklet_fields, require_source_role,
 )
+from drug_criteria.contracts.reviewed_branch_records import reviewed_claims, reviewed_claims_pin
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS
 from drug_criteria.infra.common import file_sha256, validate_credential_urls
-from drug_criteria.verify.source_artifacts import PINNED_FAMILIES, verify_pinned_format, verify_public_payload
+from drug_criteria.verify.source_artifacts import PINNED_FAMILIES, valid_reviewed_claim, verify_pinned_format, verify_public_payload
 from drug_criteria.verify.source_lookup import verified_lookup_metadata, verify_permit_aliases
 from drug_criteria.verify.source_shards import verify_shards
 from drug_criteria.verify.source_targets import verify_target_routes, verify_targets
@@ -32,6 +33,7 @@ FIELD_DECODERS = {
     "lookup": "lookup",
     "source-editions": "source-editions",
     "release-pointer": "release-pointer",
+    "reviewed-claims": "reviewed-claims",
     "exact": "exact",
     "exact-shards": "exact",
     "target-routes": "target-routes",
@@ -152,7 +154,10 @@ def verify_source_release(site, audit, *, files):
     verify_target_routes(site, files, authorization.get("target-routes"), targets, read_json)
     covered.update(path for path in files if path == "targets/index.json" or path.startswith("targets/codes/"))
     if has_stage4b:
-        covered.update(verify_shards(site, files, authorization, read_json))
+        covered.update(verify_shards(site, files, authorization, read_json, coverage=coverage, receipts=value["receipts"]))
+    claims_files, claims = read_reviewed_claims_asset(site, files, coverage)
+    covered.update(claims_files)
+    verify_reviewed_claims(coverage, value["receipts"], enabled=has_stage4b, claims=claims)
     payload = {path: identity for path, identity in files.items() if path != RELEASE_POINTER}
     proof = {"version": 3, **tree_identity(payload), "build_id": value["build_id"],
              "policy_sha256": value["policy_sha256"], "field_policy_sha256": field_policy_digest(),
@@ -168,6 +173,50 @@ def verify_source_release(site, audit, *, files):
     if required != covered:
         raise ValueError("게시 필드 계열에 검증하지 않은 파일이 있습니다.")
     return proof
+
+
+def read_reviewed_claims_asset(site, files, coverage):
+    path, script = policy.REVIEWED_CLAIMS_PATH, policy.REVIEWED_CLAIMS_SCRIPT
+    home = (site / "index.html").read_bytes() if "index.html" in files else b""
+    pins = re.findall(rb'<meta name="reviewed-claims"[^>]*>', home)
+    expected = {path, script} if pins else set()
+    if (len(pins) > 1 or expected != {path, script}.intersection(files)
+            or coverage.get("reviewed_claims") or (pins and "reviewed_claims" in coverage)):
+        raise ValueError("공개 산정 근거 파일의 인가 범위가 일치하지 않습니다.")
+    if not pins:
+        return set(), None
+    raw = (site / path).read_bytes()
+    claims = read_json(raw)
+    if not isinstance(claims, dict) or not claims or raw != encoded(claims):
+        raise ValueError("공개 산정 근거의 형식이 일치하지 않습니다.")
+    pin = reviewed_claims_pin(claims)
+    revisions = " ".join(pin["revisions"])
+    expected_pin = (f'<meta name="reviewed-claims" content="{path}" '
+                    f'data-sha256="{pin["sha256"]}" data-revisions="{revisions}">')
+    if pins != [expected_pin.encode()]:
+        raise ValueError("공개 산정 근거의 지문 또는 개정 목록이 일치하지 않습니다.")
+    return {path}, claims
+
+
+def verify_reviewed_claims(coverage, receipts, *, enabled, claims=None):
+    if claims is None:
+        claims = coverage.get("reviewed_claims", {})
+    expected = reviewed_claims(coverage) if enabled else {}
+    if claims != expected:
+        raise ValueError("공개 산정 근거가 검토한 범위 또는 첨부와 일치하지 않습니다.")
+    require_source_role("mohw_benefit", "claim", "typed_evidence")
+    granted = Counter((row["member"], row["edition"], row["artifact_sha256"], tuple(row["locator"]),
+                       row["url"], row["field_sha256"])
+                      for row in receipts.values() if row["source"] == "mohw_benefit" and row["role"] == "claim")
+    seen = Counter()
+    for revision, rows in claims.items():
+        for row in rows:
+            if not valid_reviewed_claim(row):
+                raise ValueError("공개 산정 근거에 인가되지 않은 필드가 있습니다.")
+            notice, attachment, checksum, table, number, url = row["source"]
+            seen[revision, notice, checksum, (attachment, table, number), url, content_hash(row)] += 1
+    if seen != granted:
+        raise ValueError("공개 산정 근거의 인가 영수증이 일치하지 않습니다.")
 
 
 def verify_artifact_paths(site, files, receipts):

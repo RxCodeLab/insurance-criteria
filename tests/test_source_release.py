@@ -141,7 +141,7 @@ def test_public_pointer_must_bind_canonical_detached_receipt_bytes(release_pair)
 def test_pinned_family_membership_is_explicit():
     assert {policy.family for policy in ARTIFACT_GRANTS if policy.grant == "pinned"} == {
         "annex-pages", "criterion-pages", "coverage-json", "coverage-page", "changes", "home", "crawler",
-        "static", "exact-shells", "exact-scripts", "mfds-index", "product-index",
+        "static", "exact-shells", "exact-scripts", "mfds-index", "product-index", "reviewed-claims-script",
     }
     assert artifact_grant("criteria/annex-1234567812345678.html").family == "annex-pages"
     assert all(policy.owner for policy in ARTIFACT_GRANTS)
