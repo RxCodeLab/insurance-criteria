@@ -5,7 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 
 
-from drug_criteria.contracts.source_authorization import REVIEWED_CLAIM_FIELDS
+from drug_criteria.contracts.source_authorization import valid_reviewed_claim
 
 
 PINNED_FAMILIES = frozenset({
@@ -129,20 +129,6 @@ def coverage_locator(locator):
     return all(isinstance(region, dict) and region.keys() == {"cells", "rows", "table"}
                and array(region["cells"], coordinates) and coordinates(region["rows"]) and natural(region["table"])
                for region in locator.values())
-
-
-def valid_reviewed_claim(claim):
-    if not isinstance(claim, dict) or claim.keys() != REVIEWED_CLAIM_FIELDS:
-        return False
-    value, source = claim["value"], claim["source"]
-    return (all(string(claim[key]) and claim[key] for key in ("kind", "scope", "label"))
-            and (claim["unit"] is None or string(claim["unit"]))
-            and (value is None or natural(value) or array(value, string))
-            and isinstance(source, list) and len(source) == 6
-            and string(source[0]) and re.fullmatch(r"[0-9]{4}-[0-9]+", source[0])
-            and natural(source[1]) and source[1] > 0 and digest(source[2])
-            and natural(source[3]) and natural(source[4])
-            and string(source[5]) and re.fullmatch(r"https://www\.law\.go\.kr/admRulInfoP\.do\?admRulSeq=[0-9]+", source[5]))
 
 
 def valid_coverage(data):

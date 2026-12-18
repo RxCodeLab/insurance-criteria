@@ -530,12 +530,14 @@ def browse_assets(assets, corpora):
     return modes
 
 
-def target_shell(page, checksum, collected):
+def target_shell(page, checksum, collected, procedure_notes=None):
     title = PAGE_NAMES[page]
+    notes = escape(compact(procedure_notes).decode()) if procedure_notes is not None else None
+    metadata = f'<meta name="reviewed-procedure-notes" content="{notes}">' if notes is not None else ""
     return (f'<!doctype html><html lang="ko"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<meta name="search-stage4b" content="../{MANIFEST_PATH}" data-sha256="{checksum}">'
-            f'<title>{title}</title>{icon_links("../")}'
+            f'{metadata}<title>{title}</title>{icon_links("../")}'
             f'<style>{compact_css("site.css")}{compact_css("stage4b.css")}</style>{coverage_style()}</head>'
             f'<body class="stage4b-page"><main><nav><a href="../index.html" data-coverage-link>급여기준 검색</a> '
             f'<a href="material.html" data-coverage-link>치료재료 품명 찾기</a></nav>'
@@ -598,9 +600,10 @@ def stage4b_output(data, coverage, relations, benefit_checked, emit):
     routes = sorted({f"{member['page_path']}#revision-{member['revision_id']}"
                      for items in rows.values() for row in items if isinstance(row, dict)
                      for member in row.get("revisions", ())})
+    registry = load_reviewed_branch_records()
     metadata = {
         "version": MANIFEST_VERSION, "collected": collected, "windows": windows, "material": receipt,
-        "compound_references": load_reviewed_branch_records()["compound_references"],
+        "compound_references": registry["compound_references"],
         "procedure_witnesses": [[operation, code, cls, day, notice]
                                 for operation, code, cls, _, _, day, notice, *_ in data.witness_rows],
         "material_lookup": MATERIAL_LOOKUP, "fee_lookup": FEE_LOOKUP,
@@ -617,6 +620,7 @@ def stage4b_output(data, coverage, relations, benefit_checked, emit):
     for name in ("stage4b-core.js", "stage4b-page.js"):
         assets.write("targets/" + name, (ASSETS / name).read_bytes())
     for page in PAGE_NAMES:
-        assets.write(f"targets/{page}.html", target_shell(page, checksum, checked[page]).encode())
+        notes = registry["procedure_notes"] if page == "procedure" else None
+        assets.write(f"targets/{page}.html", target_shell(page, checksum, checked[page], notes).encode())
     assets.check_first_wave()
     return checksum, assets

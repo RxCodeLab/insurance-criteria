@@ -123,3 +123,38 @@ def attachment_groups(attachments):
         return _normalized_stem(a["original_name"])
     for _, group in groupby(sorted(candidates, key=stem), key=stem):
         yield sorted(group, key=lambda a: (RANK.get(a["format"], 9), a["ordinal"]))
+
+
+def verify_reviewed_source_cells(data, records):
+    versions = {row["행정규칙일련번호"]: row for row in
+                json.loads((data / "versions_benefit.json").read_text(encoding="utf-8"))}
+    parsed = {}
+
+    def verify(revision, source, spans):
+        sequence = source["url"].rsplit("=", 1)[1]
+        try:
+            if sequence not in parsed:
+                version = versions[sequence]
+                parsed[sequence] = (source_for(version), parse_notice(
+                    version, data / "raw_benefit", require_verified=True)["entries"])
+            notice, entries = parsed[sequence]
+            location = {"table": source["table"], "rows": [source["row"]] * 2,
+                        "cells": [tuple(cell) for cell in source["cells"]]}
+            matches = [entry for entry in entries
+                       if entry["source"]["attachment_sha256"] == source["sha256"]
+                       and entry["source"]["attachment_ordinal"] == source["attachment"]
+                       and entry["locator"]["new"] == location]
+            entry, = matches
+            text = " ".join((entry["제목"] + " " + entry["new_text"]).split())
+            if notice["notice_no"] != source["notice"] or any(" ".join(span.split()) not in text for span in spans):
+                raise ValueError("quoted span or notice differs from the verified attachment")
+        except (KeyError, OSError, TypeError, ValueError) as error:
+            raise ValueError(f"ReviewedBranchRecordError ({revision}): {error}") from error
+
+    for revision, record in records.items():
+        source = record["source"]
+        verify(revision, source, [source["quoted_span"], *(
+            claim.get("carry_span", claim["quoted_span"]) for claim in record["claims"])])
+        for claim in record["claims"]:
+            if related := claim.get("related_source"):
+                verify(revision, related, [related["quoted_span"]])

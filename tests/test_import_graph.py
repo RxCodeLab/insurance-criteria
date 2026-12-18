@@ -218,6 +218,7 @@ ALLOWED_IMPORTS = {
         "rules.ontology", "sources.law.adjacent", "storage.rule_audit", "storage.rule_review",
     },
     "cli.build_site": {
+        "contracts.reviewed_branch_records", "l1.benefit_inputs",
         "contracts.paths", "contracts.publication", "contracts.site_series", "infra.common", "ingest.publication", "site.build",
         "contracts.ledger", "contracts.stage4b", "l1.selective_target_classes", "l1.target_cost_special", "storage.stage4b",
         "site.inputs", "site.publish", "storage.criteria_db", "storage.fingerprints", "storage.normalized", "storage.qa_sources",

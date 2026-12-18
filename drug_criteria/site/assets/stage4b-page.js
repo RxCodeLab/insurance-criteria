@@ -282,7 +282,8 @@
     const sections=[];
     const reference=block('분류번호로 확인한 보건복지부 기준');
     const parent=code.match(/^[가-힣][0-9]{1,4}(?:-[0-9]+)?/)?.[0];
-    const canFollow=parent&&parent!==code&&code!=='자658주1'&&code!=='자658주2';
+    const note=JSON.parse(document.querySelector('meta[name="reviewed-procedure-notes"]')?.content||'{}')[code];
+    const canFollow=parent&&parent!==code&&!note?.direct_only;
     if(criteria.length||canFollow){
       reference.append(elem('p','고시의 분류번호를 기준으로 찾은 참고 기준입니다. 진료·한방 등 운영 영역의 적용 여부는 고시에서 확인하세요.','meta'));
       if(criteria.length){
@@ -300,7 +301,7 @@
           meta.append(link(row.notice?`보건복지부 고시 제${row.notice}호`:'보건복지부 고시 원문',row.official_url));
           meta.append(` · ${row.domain} · `,row.effective?elem('span',iso(row.effective)+' 시행','stage4b-token'):'',
             ' · ',elem('span',status(row)),row.current_notice?' · 기준 그대로':'');
-          if(code==='자658주1'&&row.state!=='시행 중')meta.prepend('이전 대상 연결 근거 · ');
+          if(note?.history_label&&row.state!=='시행 중')meta.prepend(note.history_label);
           item.append(link(row.label,row.path));
           if(!leadPlaced&&row.current_notice&&CoverageDate.valid(row.checked_through)){
             item.append(elem('p',CoverageDate.currentNoticeLine(row.checked_through),'meta'));
@@ -313,9 +314,9 @@
         }
         reference.append(list);
       }
-      if(code==='자658주1'&&day>='20260706'){
+      if(note?.follow_from&&day>=note.follow_from){
         const independent=elem('p','고시 기준 검색에서 후속 개정을 확인할 수 있습니다. 대상 연결은 검증 범위까지만 표시합니다. ','meta');
-        independent.append(link('자658주1 급여기준 검색',
+        independent.append(link(code+' 급여기준 검색',
           Stage4b.dated('index.html?q='+encodeURIComponent(code)+'#sec-criteria',day)));
         reference.append(independent);
       }

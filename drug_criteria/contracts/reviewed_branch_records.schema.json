@@ -6,7 +6,8 @@
     "version",
     "compound_references",
     "records",
-    "excluded_class_roots"
+    "excluded_class_roots",
+    "procedure_notes"
   ],
   "properties": {
     "version": {
@@ -57,62 +58,7 @@
               "pattern": "^[0-9]{8}$"
             },
             "source": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "notice",
-                "attachment",
-                "sha256",
-                "table",
-                "row",
-                "cells",
-                "url",
-                "quoted_span"
-              ],
-              "properties": {
-                "notice": {
-                  "type": "string",
-                  "pattern": "^[0-9]{4}-[0-9]+$"
-                },
-                "attachment": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "sha256": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
-                },
-                "table": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "row": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "cells": {
-                  "type": "array",
-                  "items": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer",
-                      "minimum": 0
-                    },
-                    "minItems": 2,
-                    "maxItems": 2
-                  },
-                  "minItems": 1,
-                  "uniqueItems": true
-                },
-                "url": {
-                  "type": "string",
-                  "pattern": "^https://www\\.law\\.go\\.kr/admRulInfoP\\.do\\?admRulSeq=[0-9]+$"
-                },
-                "quoted_span": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              }
+              "$ref": "#/$defs/source"
             },
             "aliases": {
               "type": "array",
@@ -145,7 +91,8 @@
                   "unit",
                   "scope",
                   "label",
-                  "quoted_span"
+                  "quoted_span",
+                  "group"
                 ],
                 "properties": {
                   "kind": {
@@ -158,7 +105,6 @@
                       "frequency",
                       "quantity",
                       "price_divisor",
-                      "ceiling_unverified",
                       "excluded_combination"
                     ]
                   },
@@ -211,6 +157,12 @@
                   "carry_span": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "group": {
+                    "type": "string"
+                  },
+                  "related_source": {
+                    "$ref": "#/$defs/source"
                   }
                 },
                 "dependentRequired": {
@@ -242,6 +194,92 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "procedure_notes": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[가-힣][0-9]+주[0-9]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "direct_only"
+        ],
+        "properties": {
+          "direct_only": {
+            "type": "boolean"
+          },
+          "history_label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "follow_from": {
+            "type": "string",
+            "pattern": "^[0-9]{8}$"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notice",
+        "attachment",
+        "sha256",
+        "table",
+        "row",
+        "cells",
+        "url",
+        "quoted_span"
+      ],
+      "properties": {
+        "notice": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]+$"
+        },
+        "attachment": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "table": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://www\\.law\\.go\\.kr/admRulInfoP\\.do\\?admRulSeq=[0-9]+$"
+        },
+        "quoted_span": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }

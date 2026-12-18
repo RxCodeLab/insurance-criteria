@@ -159,15 +159,10 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
   if(state?.dataset.steps)coverageDates.paintState(state);
   const pin=data.coverage.reviewedClaims;
   if(pin?.revisions.includes(member?.revision_id)&&careState(record)==='시행 중'){
-    revision.append(lazyDetails(el('summary','확인된 산정 근거'),async details=>{
-      try{
-        const {renderClaims}=await import(`./coverage/reviewed-claims.js?v=${pin.sha256}`);
-        await renderClaims(details,member,pin,loadPinned,el,pinnedTargetLink);
-      }catch(error){
-        details.dataset.claimLoad='failed';
-        details.append(el('p','산정 근거를 불러오지 못했습니다.'));
-        console.error(error);
-      }
+    const loadRenderer=reviewedClaimLoader(pin.sha256);
+    revision.append(reviewedClaimDisclosure(async content=>{
+      const {renderClaims}=await loadRenderer();
+      await renderClaims(content,member,pin,loadPinned,el,pinnedTargetLink);
     }));
   }
   if(record.link_only){if(filterHost&&primary&&attachment)revision.append(attachment);return revision;}
@@ -514,6 +509,39 @@ function updateCriteria(){
     startSupportingSearch(view);
   }else showStage4b(view);
 }
+function reviewedClaimLoader(checksum,load=url=>import(url)){
+  let renderer, failureCount=0;
+  return async()=>{
+    if(!renderer){
+      const retry=failureCount?`&retry=${failureCount}`:'';
+      try{renderer=await load(`./coverage/reviewed-claims.js?v=${checksum}${retry}`);}
+      catch(error){failureCount++;throw error;}
+    }
+    return renderer;
+  };
+}
+
+function reviewedClaimDisclosure(load){
+  const summary=el('summary','확인된 산정 근거');
+  async function build(details){
+    details.replaceChildren(summary);
+    delete details.dataset.claimLoad;
+    const content=el('div');
+    try{
+      await load(content);
+      const show=()=>details.append(...content.children);
+      if(details.open)show();
+      else detailBuilders.set(details,show);
+    }catch(error){
+      details.dataset.claimLoad='failed';
+      details.append(el('p','산정 근거를 불러오지 못했습니다. 다시 열어 시도하세요.'));
+      detailBuilders.set(details,()=>build(details));
+      console.error(error);
+    }
+  }
+  return lazyDetails(summary,build);
+}
+
 async function loadBenefitMembers(){
   if(!coveragePin)return null;
   const response=await fetch(coveragePin.content);

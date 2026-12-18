@@ -9,6 +9,8 @@ from pathlib import Path
 
 from drug_criteria.contracts.paths import BASE, DATA, LEDGER_SUCCESSIONS
 from drug_criteria.contracts.site_series import SERIES_LABELS
+from drug_criteria.contracts.reviewed_branch_records import load_reviewed_branch_records
+from drug_criteria.l1.benefit_inputs import verify_reviewed_source_cells
 from drug_criteria.contracts.source_authorization import AUDIT_NAME, RELEASE_NAME, RELEASE_POINTER, encoded
 from drug_criteria.contracts.publication import (
     HiraPublicationError, PublicationInputError, PublicationRecords, SourceParagraphError,
@@ -140,6 +142,7 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
             approved_spans = approved_criterion_spans(inputs, as_of) if phase1 else None
             lookup = lookup_builder(semantic_cache, semantic_threads, as_of, approved_spans)
         if phase1 and (include_series or (data_root / STAGE4B_DIRECTORY).exists()):
+            verify_reviewed_source_cells(data_root, load_reviewed_branch_records()["records"])
             ledger = ledger_from_json(**read_json(data_root / "ledgers" / "selective_benefit_43592.json"))
             cost_ledger = ledger_from_json(**read_json(data_root / "ledgers" / "copay_exception_36368.json"))
             inputs = replace(inputs, stage4b=load_stage4b(data_root, selective_target_classes(ledger),

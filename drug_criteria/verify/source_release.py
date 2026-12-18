@@ -18,7 +18,7 @@ from drug_criteria.contracts.source_authorization import (
     SEARCH_SOURCES, SOURCE_POLICY, artifact_grant, content_hash, encoded, field_policy_digest,
     require_booklet_fields, require_source_role,
 )
-from drug_criteria.contracts.reviewed_branch_records import reviewed_claims, reviewed_claims_pin
+from drug_criteria.contracts.reviewed_branch_records import attested_members, load_reviewed_branch_records, reviewed_claims_pin, review_error
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS
 from drug_criteria.infra.common import file_sha256, validate_credential_urls
@@ -201,8 +201,10 @@ def read_reviewed_claims_asset(site, files, coverage):
 def verify_reviewed_claims(coverage, receipts, *, enabled, claims=None):
     if claims is None:
         claims = coverage.get("reviewed_claims", {})
-    expected = reviewed_claims(coverage) if enabled else {}
-    if claims != expected:
+    records = load_reviewed_branch_records()["records"] if enabled else {}
+    members = attested_members(coverage, records, complete=True) if enabled else {}
+    expected = {revision for revision in members if records[revision]["claims"]}
+    if claims.keys() != expected:
         raise ValueError("공개 산정 근거가 검토한 범위 또는 첨부와 일치하지 않습니다.")
     require_source_role("mohw_benefit", "claim", "typed_evidence")
     granted = Counter((row["member"], row["edition"], row["artifact_sha256"], tuple(row["locator"]),
@@ -210,11 +212,31 @@ def verify_reviewed_claims(coverage, receipts, *, enabled, claims=None):
                       for row in receipts.values() if row["source"] == "mohw_benefit" and row["role"] == "claim")
     seen = Counter()
     for revision, rows in claims.items():
-        for row in rows:
+        reviewed_rows = records[revision]["claims"]
+        if not isinstance(rows, list) or len(rows) != len(reviewed_rows):
+            raise review_error(revision, "published claims inventory drifted")
+        for row, reviewed in zip(rows, reviewed_rows, strict=True):
             if not valid_reviewed_claim(row):
                 raise ValueError("공개 산정 근거에 인가되지 않은 필드가 있습니다.")
-            notice, attachment, checksum, table, number, url = row["source"]
-            seen[revision, notice, checksum, (attachment, table, number), url, content_hash(row)] += 1
+            prior_id = reviewed.get("carried_from")
+            if prior_id:
+                prior = members.get(prior_id)
+                if not prior or prior["valid_to"] != members[revision]["valid_from"] or prior.get("unverified_from"):
+                    raise review_error(revision, "carried coverage is missing or discontinuous")
+            origin = records[prior_id or revision]["source"]
+            citations = {"source": origin}
+            if related := reviewed.get("related_source"):
+                citations["related_source"] = related
+            fields = ("kind", "value", "unit", "scope", "label", "group")
+            if (set(row) != set(fields) | citations.keys()
+                    or any(row[field] != reviewed[field] for field in fields)):
+                raise review_error(revision, "published claim disagrees with its reviewed statement")
+            for key, citation in citations.items():
+                notice, attachment, checksum, table, number, url = row[key]
+                if (notice, attachment, checksum, table, number, url) != tuple(
+                        citation[field] for field in ("notice", "attachment", "sha256", "table", "row", "url")):
+                    raise review_error(revision, "published claim cites a different source cell")
+                seen[revision, notice, checksum, (attachment, table, number), url, content_hash(row)] += 1
     if seen != granted:
         raise ValueError("공개 산정 근거의 인가 영수증이 일치하지 않습니다.")
 

@@ -131,6 +131,8 @@ def rendered_group(group, phrase, context):
                     "intervals": notice.get("intervals") or [],
                 } if notice else None,
                 "claims": coverage.get("claims", []) if state == "시행 중" else [],
+                **({"claims_state": "unavailable"}
+                   if state == "시행 중" and coverage.get("claims_state") == "unavailable" else {}),
                 "facets": criterion_facets(record)}
 
     heading = group.records[0]
@@ -596,9 +598,15 @@ def main() -> None:
             if "care_state" in record:
                 print(f"  진료일 상태 · {record['care_state']}")
                 if record["care_state"] == "시행 중":
+                    if record.get("coverageMember", {}).get("claims_state") == "unavailable":
+                        print("      검토한 산정 근거를 불러오지 못했습니다.")
                     for claim in record.get("coverageMember", {}).get("claims", []):
                         notice, attachment, _, table, row, url = claim["source"]
                         print(f"    {claim['label']} · 제{notice}호 · 첨부 {attachment} · 표 {table} · 행 {row} · {url}")
+                        if source := claim.get("related_source"):
+                            related_notice, related_attachment, _, related_table, related_row, related_url = source
+                            print(f"      참조 조항 · 제{related_notice}호 · 첨부 {related_attachment} · "
+                                  f"표 {related_table} · 행 {related_row} · {related_url}")
             if record.get("series"):
                 facts = [revision_date(record), notice_heading(record), *series_evidence(record, date_label)]
                 if record.get("notice_url"):

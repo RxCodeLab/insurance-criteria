@@ -578,14 +578,15 @@ def manifest(coverage, criteria_bytes, *, index=(), stage=None, faq=(), relation
                      member["official_url"], cell, cell["checked_through"])
     if stage is not None:
         provider_receipts(stage, save)
-    claims = reviewed_claims(coverage)
+    claims = reviewed_claims(coverage, complete=stage is not None)
     if "reviewed_claims" in coverage and claims != coverage["reviewed_claims"]:
         raise ValueError("구조화한 청구 근거가 검토한 셀과 일치하지 않습니다.")
     for member, rows in claims.items():
         for row in rows:
-            edition, attachment, checksum, table, number, url = row["source"]
-            save("mohw_benefit", checksum, edition, [attachment, table, number], member,
-                 "claim", url, row, None)
+            for citation in (row["source"], *([row["related_source"]] if "related_source" in row else [])):
+                edition, attachment, checksum, table, number, url = citation
+                save("mohw_benefit", checksum, edition, [attachment, table, number], member,
+                     "claim", url, row, None)
     if stage is not None:
         records = load_reviewed_branch_records()["records"]
         for member in coverage["benefit_members"]:
@@ -598,7 +599,7 @@ def manifest(coverage, criteria_bytes, *, index=(), stage=None, faq=(), relation
             for alias in branch["aliases"]:
                 save("mohw_benefit", source["sha256"], source["notice"],
                      [source["attachment"], source["table"], source["row"]], revision,
-                     "link", source["url"], [exact_key(alias), destination], None)
+                     "reviewed_alias", source["url"], [exact_key(alias), destination], None)
     for (code, revision), member in approved_assignments(coverage, relations).items():
         for proof in member["proof"]:
             if cell := proof_cell(member, proof):

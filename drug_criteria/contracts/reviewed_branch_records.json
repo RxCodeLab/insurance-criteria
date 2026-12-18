@@ -86,7 +86,8 @@
           "unit": "%",
           "scope": "child_service",
           "label": "행위 본인부담률 80%",
-          "quoted_span": "본인부담률 80%로 적용함."
+          "quoted_span": "본인부담률 80%로 적용함.",
+          "group": "행위 본인부담률"
         },
         {
           "kind": "age_minimum",
@@ -94,7 +95,8 @@
           "unit": "세",
           "scope": "age_branch",
           "label": "80세 이상",
-          "quoted_span": "80세 이상"
+          "quoted_span": "80세 이상",
+          "group": "급여대상 · 다음 중 하나"
         },
         {
           "kind": "sts_above",
@@ -102,7 +104,8 @@
           "unit": "%",
           "scope": "sts_branch",
           "label": "STS 점수 8% 초과",
-          "quoted_span": "STS score > 8%인 수술 고위험군"
+          "quoted_span": "STS score > 8%인 수술 고위험군",
+          "group": "급여대상 · 다음 중 하나"
         },
         {
           "kind": "eligibility",
@@ -110,7 +113,8 @@
           "unit": null,
           "scope": "surgical_ineligibility_branch",
           "label": "참여 심장혈관흉부외과 전문의 전원이 수술 불가능으로 판단",
-          "quoted_span": "심장통합진료*에 참여한 심장혈관흉부외과 전문의 전원이 수술 불가능하다고 판단한 환자"
+          "quoted_span": "심장통합진료*에 참여한 심장혈관흉부외과 전문의 전원이 수술 불가능하다고 판단한 환자",
+          "group": "급여대상 · 다음 중 하나"
         },
         {
           "kind": "frequency",
@@ -118,7 +122,8 @@
           "unit": "회",
           "scope": "first_procedure",
           "label": "최초 시술 1회",
-          "quoted_span": "나. 급여 횟수는 최초 시행 시 1회 인정함."
+          "quoted_span": "나. 급여 횟수는 최초 시행 시 1회 인정함.",
+          "group": "인정 횟수와 별도 산정"
         },
         {
           "kind": "quantity",
@@ -126,7 +131,8 @@
           "unit": "개",
           "scope": "protection_device",
           "label": "방어기구 1개 별도 산정",
-          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정"
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
+          "group": "인정 횟수와 별도 산정"
         },
         {
           "kind": "quantity",
@@ -134,7 +140,8 @@
           "unit": "개",
           "scope": "guide_wire",
           "label": "가이드 와이어 1개 별도 산정",
-          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정"
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
+          "group": "인정 횟수와 별도 산정"
         }
       ],
       "title": "자658 ‘주’의 필터형 뇌색전 방어기구 거치술 급여기준",
@@ -174,7 +181,8 @@
           "unit": "%",
           "scope": "child_service",
           "label": "행위 본인부담률 80%",
-          "quoted_span": "본인부담률 80%로 적용함."
+          "quoted_span": "본인부담률 80%로 적용함.",
+          "group": "행위 본인부담률"
         },
         {
           "kind": "age_minimum",
@@ -182,7 +190,8 @@
           "unit": "세",
           "scope": "age_branch",
           "label": "80세 이상",
-          "quoted_span": "80세 이상"
+          "quoted_span": "80세 이상",
+          "group": "급여대상 · 다음 중 하나"
         },
         {
           "kind": "sts_above",
@@ -190,15 +199,40 @@
           "unit": "%",
           "scope": "sts_branch",
           "label": "STS 점수 8% 초과",
-          "quoted_span": "STS score > 8%인 수술 고위험군"
+          "quoted_span": "STS score > 8%인 수술 고위험군",
+          "group": "급여대상 · 다음 중 하나"
         },
         {
           "kind": "team_reference",
           "value": null,
           "unit": null,
           "scope": "team_branch_excluding_ma5",
-          "label": "심장통합진료팀 전원 동의 · 참조 조항 확인 불가 · 마.5 제외",
-          "quoted_span": "심장통합진료팀 전원이 시술의 필요성에 동의한 경우* * 「자658 경피적 대동맥판 삽입 급여기준」 세부인정사항란의 마. 적용. 단, 마. 5)의 재논의의 경우는 해당하지 않음."
+          "label": "마.4에 따른 심장통합진료팀 전원 동의 · 마.5 재논의 제외",
+          "quoted_span": "심장통합진료팀 전원이 시술의 필요성에 동의한 경우* * 「자658 경피적 대동맥판 삽입 급여기준」 세부인정사항란의 마. 적용. 단, 마. 5)의 재논의의 경우는 해당하지 않음.",
+          "group": "급여대상 · 다음 중 하나",
+          "related_source": {
+            "notice": "2026-144",
+            "attachment": 1,
+            "sha256": "ac6f5c26de0f39b60a482036c90caa3a83ec74827efdec0b337bb75f82cd3371",
+            "table": 4,
+            "row": 3,
+            "cells": [
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000281858",
+            "quoted_span": "4) 심장통합진료팀 전원이 동 시술의 시행에 동의한 경우 동 시술을 시행할 수 있음. 5) 심장통합진료팀은 심장통합진료팀 전원이 동 시술의 시행에 동의하지 않은 경우 재논의를 거쳐 합의된 치료방침을 결정해야 함."
+          }
         },
         {
           "kind": "frequency",
@@ -208,7 +242,8 @@
           "label": "최초 시술 1회",
           "quoted_span": "나. 급여 횟수는 최초 시행 시 1회 인정함.",
           "carried_from": "bfdc1ac50b785697",
-          "carry_span": "나. <현행과 같음>"
+          "carry_span": "나. <현행과 같음>",
+          "group": "인정 횟수와 별도 산정"
         },
         {
           "kind": "quantity",
@@ -218,7 +253,8 @@
           "label": "방어기구 1개 별도 산정",
           "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
           "carried_from": "bfdc1ac50b785697",
-          "carry_span": "2.~3. <현행과 같음>"
+          "carry_span": "2.~3. <현행과 같음>",
+          "group": "인정 횟수와 별도 산정"
         },
         {
           "kind": "quantity",
@@ -228,7 +264,8 @@
           "label": "가이드 와이어 1개 별도 산정",
           "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
           "carried_from": "bfdc1ac50b785697",
-          "carry_span": "2.~3. <현행과 같음>"
+          "carry_span": "2.~3. <현행과 같음>",
+          "group": "인정 횟수와 별도 산정"
         }
       ],
       "title": "자658주1 필터형 뇌색전 방어기구 거치술 급여기준",
@@ -268,15 +305,8 @@
           "unit": null,
           "scope": "cable_actual_acquisition",
           "label": "Cable · 실구입가를 4로 나누어 산정",
-          "quoted_span": "Cable은 실구입가의 1/4 인정"
-        },
-        {
-          "kind": "ceiling_unverified",
-          "value": null,
-          "unit": "원",
-          "scope": "cable_item_ceiling",
-          "label": "Cable · 품목별 급여상한금액은 별도 확인",
-          "quoted_span": "Cable은 실구입가의 1/4 인정"
+          "quoted_span": "Cable은 실구입가의 1/4 인정",
+          "group": ""
         },
         {
           "kind": "excluded_combination",
@@ -287,8 +317,9 @@
           ],
           "unit": null,
           "scope": "seeg",
-          "label": "Cortical Electrode, Foramen ovale Electrode, Depth Electrode 병용 불가",
-          "quoted_span": "Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없으며 상기 수술시 실사용량으로 인정함."
+          "label": "SEEG는 Cortical Electrode, Foramen ovale Electrode, Depth Electrode 각각과 병용 불가",
+          "quoted_span": "약물치료에 불응하는 난치성 뇌전증 환자에게 사용하는 SEEG Electrode 및 Cable, Anchor는 다음과 같은 경우에 요양급여를 인정함. - 다 음 - 가. 급여대상 자473가(1)(다) 뇌전증수술-진단을 위한 전극삽입 및 제거-전극삽입술-입체뇌파전극삽입 나. 급여개수 Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없으며 상기 수술시 실사용량으로 인정함.",
+          "group": ""
         }
       ],
       "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
@@ -328,15 +359,8 @@
           "unit": null,
           "scope": "cable_actual_acquisition",
           "label": "Cable · 실구입가를 4로 나누어 산정",
-          "quoted_span": "실구입가의 1/4 산정함."
-        },
-        {
-          "kind": "ceiling_unverified",
-          "value": null,
-          "unit": "원",
-          "scope": "cable_item_ceiling",
-          "label": "Cable · 품목별 급여상한금액은 별도 확인",
-          "quoted_span": "실구입가의 1/4 산정함."
+          "quoted_span": "실구입가의 1/4 산정함.",
+          "group": ""
         },
         {
           "kind": "excluded_combination",
@@ -347,8 +371,9 @@
           ],
           "unit": null,
           "scope": "seeg",
-          "label": "Cortical Electrode, Foramen ovale Electrode, Depth Electrode 병용 불가",
-          "quoted_span": "Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없음."
+          "label": "SEEG는 Cortical Electrode, Foramen ovale Electrode, Depth Electrode 각각과 병용 불가",
+          "quoted_span": "상기 수술시 SEEG Electrode 및 Cable, Anchor는 실사용량으로 인정하며, Guiding Stylet은 수술 당 1회 인정함. 단, Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없음.",
+          "group": ""
         },
         {
           "kind": "frequency",
@@ -356,7 +381,8 @@
           "unit": "회",
           "scope": "guiding_stylet_per_surgery",
           "label": "Guiding Stylet · 수술당 1회 인정",
-          "quoted_span": "Guiding Stylet은 수술 당 1회 인정함."
+          "quoted_span": "Guiding Stylet은 수술 당 1회 인정함.",
+          "group": ""
         }
       ],
       "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
@@ -432,5 +458,15 @@
     "자658주",
     "자658주1",
     "자658주2"
-  ]
+  ],
+  "procedure_notes": {
+    "자658주1": {
+      "direct_only": true,
+      "history_label": "이전 대상 연결 근거 · ",
+      "follow_from": "20260706"
+    },
+    "자658주2": {
+      "direct_only": true
+    }
+  }
 }
