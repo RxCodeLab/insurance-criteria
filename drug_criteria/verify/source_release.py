@@ -18,7 +18,10 @@ from drug_criteria.contracts.source_authorization import (
     SEARCH_SOURCES, SOURCE_POLICY, artifact_grant, content_hash, encoded, field_policy_digest,
     require_booklet_fields, require_source_role,
 )
-from drug_criteria.contracts.reviewed_branch_records import attested_members, load_reviewed_branch_records, reviewed_claims_pin, review_error
+from drug_criteria.contracts.reviewed_branch_records import (
+    attested_members, load_reviewed_branch_records, normalized_claim_label, reviewed_claims_pin,
+    reviewed_heading, review_error,
+)
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS
 from drug_criteria.infra.common import file_sha256, validate_credential_urls
@@ -227,9 +230,11 @@ def verify_reviewed_claims(coverage, receipts, *, enabled, claims=None):
             citations = {"source": origin}
             if related := reviewed.get("related_source"):
                 citations["related_source"] = related
-            fields = ("kind", "value", "unit", "scope", "label", "group")
-            if (set(row) != set(fields) | citations.keys()
-                    or any(row[field] != reviewed[field] for field in fields)):
+            fields = ("kind", "value", "unit", "scope")
+            if (set(row) != set(fields) | citations.keys() | {"label", "group"}
+                    or any(row[field] != reviewed[field] for field in fields)
+                    or row["label"] != normalized_claim_label(reviewed)
+                    or row["group"] != reviewed_heading(records[revision], reviewed)):
                 raise review_error(revision, "published claim disagrees with its reviewed statement")
             for key, citation in citations.items():
                 notice, attachment, checksum, table, number, url = row[key]

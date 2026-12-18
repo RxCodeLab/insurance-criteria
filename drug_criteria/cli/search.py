@@ -600,7 +600,12 @@ def main() -> None:
                 if record["care_state"] == "시행 중":
                     if record.get("coverageMember", {}).get("claims_state") == "unavailable":
                         print("      검토한 산정 근거를 불러오지 못했습니다.")
+                    heading = ""
                     for claim in record.get("coverageMember", {}).get("claims", []):
+                        group_heading = claim.get("group", "")
+                        if group_heading and group_heading != heading:
+                            print(f"    {group_heading}")
+                        heading = group_heading
                         notice, attachment, _, table, row, url = claim["source"]
                         print(f"    {claim['label']} · 제{notice}호 · 첨부 {attachment} · 표 {table} · 행 {row} · {url}")
                         if source := claim.get("related_source"):

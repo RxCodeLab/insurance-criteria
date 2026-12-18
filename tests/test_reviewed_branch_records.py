@@ -84,10 +84,15 @@ def test_tavi_boundary_names_revisions_and_destinations(coverage, projected, day
         assert destination.fragment == f"revision-{row['member_id']}"
     claims = {r["scope"]: r for r in reviewed_claims(coverage)[child]}
     assert (claims["child_service"]["value"], claims["child_service"]["unit"]) == (80, "%")
+    assert {claim["group"] for claim in claims.values() if claim["group"]} == {
+        "급여대상: 1)~3) 중 어느 하나에 해당하는 경우",
+    }
     assert ("team_branch_excluding_ma5" in claims) == (child == TAVI_NEW)
     if child == TAVI_NEW:
         team = claims["team_branch_excluding_ma5"]
-        assert all(part in team["label"] for part in ("마. 전체 적용", "마.4", "마.5 재논의 제외"))
+        assert team["label"].startswith("심장통합진료팀 전원이 시술의 필요성에 동의한 경우")
+        assert "「자658 경피적 대동맥판 삽입 급여기준」 세부인정사항란의 마. 적용." in team["label"]
+        assert team["label"].endswith("마. 5)의 재논의의 경우는 해당하지 않음.")
         assert team["source"][3:5] == [4, 4]
         assert team["related_source"][3:5] == [4, 3]
     assert sum("related_source" in claim for claim in claims.values()) == (child == TAVI_NEW)
@@ -183,6 +188,40 @@ def test_reviewed_claims_sidecar_has_a_pinned_inventory(coverage, tmp_path):
     assert read_published_coverage(tmp_path) == (view, members)
 
 
+@pytest.mark.parametrize("mutation", ["duplicate_revision", "float", "exponent", "float_attachment"])
+def test_cli_rejects_digest_matching_invalid_claim_pin_or_number(coverage, tmp_path, mutation):
+    from hashlib import sha256
+
+    from drug_criteria.storage.search_records import read_published_coverage
+
+    coverage["schema_version"] = 1
+    claims = reviewed_claims(coverage)
+    payload = encoded(claims)
+    revisions = sorted(claims)
+    if mutation == "duplicate_revision":
+        revisions.append(TAVI_NEW)
+    elif mutation == "float_attachment":
+        payload = payload.replace(b'"2026-144",1,', b'"2026-144",1.0,')
+    elif mutation == "float":
+        payload = payload.replace(b'"value":80', b'"value":80.0')
+    else:
+        payload = payload.replace(b'"value":80', b'"value":8e1')
+    assert mutation == "duplicate_revision" or payload != encoded(claims)
+
+    (tmp_path / "coverage").mkdir()
+    (tmp_path / REVIEWED_CLAIMS_PATH).write_bytes(payload)
+    raw = encoded(coverage)
+    (tmp_path / "coverage/phase1.json").write_bytes(raw)
+    (tmp_path / "index.html").write_text(
+        f'<meta name="coverage-phase1" content="coverage/phase1.json" data-sha256="{sha256(raw).hexdigest()}">\n'
+        f'<meta name="reviewed-claims" content="{REVIEWED_CLAIMS_PATH}" '
+        f'data-sha256="{sha256(payload).hexdigest()}" data-revisions="{" ".join(revisions)}">')
+    _, members = read_published_coverage(tmp_path)
+    tavi = next(member for member in members.values() if member["revision_id"] == TAVI_NEW)
+    assert tavi["claims_state"] == "unavailable"
+    assert "claims" not in tavi
+
+
 def test_withheld_carried_cell_rejected_by_decoder(coverage):
     origin = next(member for member in coverage["benefit_members"] if member["revision_id"] == TAVI_OLD)
     coverage["reviewed_claims"] = reviewed_claims(coverage)
@@ -246,8 +285,12 @@ def test_reviewed_route_grants_reject_changed_destination_and_withheld_seeg(cove
 
 @pytest.mark.parametrize("revision", [TAVI_ROOT, TAVI_OLD, TAVI_NEW, SEEG_OLD, SEEG_NEW,
                                       "e6d2fb0c03ea9180", "9cbc11e411fcba17"])
-def test_quoted_spans_are_in_verified_original_source(records, revision):
+def test_quoted_spans_are_in_verified_original_source(records, coverage, revision):
     verify_reviewed_source_cells(DATA, {revision: records[revision]})
+    for published, claim in zip(reviewed_claims(coverage).get(revision, []), records[revision]["claims"], strict=True):
+        assert published["label"] in " ".join(claim["quoted_span"].split())
+        if published["group"]:
+            assert published["group"] == records[revision]["eligibility_heading"]["quoted_span"]
 
 
 @pytest.mark.parametrize("electrode", ["Cortical Electrode", "Foramen ovale Electrode", "Depth Electrode"])
@@ -255,7 +298,7 @@ def test_seeg_excludes_each_pairing(coverage, electrode):
     for revision in (SEEG_OLD, SEEG_NEW):
         claim = next(row for row in reviewed_claims(coverage)[revision] if row["kind"] == "excluded_combination")
         assert electrode in claim["value"]
-        assert claim["label"].startswith("SEEG는 ") and "각각과 병용 불가" in claim["label"]
+        assert all(word in claim["label"] for word in ("SEEG", electrode, "병용하여 사용할 수 없"))
 
 
 @pytest.mark.parametrize("revision", [TAVI_NEW, SEEG_NEW])
@@ -289,23 +332,24 @@ def test_cited_span_must_support_its_value_or_statement(tmp_path, monkeypatch, r
         load_reviewed_branch_records()
 
 
-def test_new_group_and_scope_reach_cli_response(coverage, records):
+def test_sourced_group_and_scope_reach_cli_response(coverage, records):
     from drug_criteria.cli.search import rendered_group
 
     modified = deepcopy(records)
-    new = {**modified[TAVI_NEW]["claims"][0], "scope": "new_scope", "group": "새 분류"}
+    new = {**modified[TAVI_NEW]["claims"][1], "scope": "new_scope"}
     modified[TAVI_NEW]["claims"].append(new)
     claims = reviewed_claims(coverage, modified)[TAVI_NEW]
     record = {"sequence": TAVI_NEW, "key": "example", "effective_date": "20260706", "title": "example",
               "care_state": "시행 중", "coverageMember": {"claims": claims}}
     group = SimpleNamespace(records=[record], matched=None, representative=None, tier="exact", match_type=None)
     response = rendered_group(group, "example", {"date": "20260706"})
-    assert [(claim["scope"], claim["group"]) for claim in response["members"][0]["claims"]][-1] == ("new_scope", "새 분류")
+    assert response["members"][0]["claims"][-1]["scope"] == "new_scope"
+    assert response["members"][0]["claims"][-1]["group"] == records[TAVI_NEW]["eligibility_heading"]["quoted_span"]
 
 
 @pytest.mark.parametrize(("revision", "scope", "before", "after"), [
     (TAVI_NEW, "age_branch", "이상", "미만"),
-    (SEEG_NEW, "seeg", "불가", "가능"),
+    (SEEG_NEW, "seeg", "사용할 수 없음", "사용할 수 있음"),
 ])
 def test_display_only_drift_stops_loader_build_and_decoder(tmp_path, monkeypatch, coverage, revision, scope, before, after):
     from drug_criteria.contracts import reviewed_branch_records as registry
@@ -331,8 +375,55 @@ def test_display_only_drift_stops_loader_build_and_decoder(tmp_path, monkeypatch
     for run in (load_reviewed_branch_records,
                 lambda: project_output(inputs, lambda *_: pytest.fail("emitted before rejecting wording")),
                 lambda: verify_reviewed_claims(coverage, receipts, enabled=True, claims=emitted)):
-        with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{revision}.*displayed wording.*{scope}"):
+        with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{revision}.*label"):
             run()
+
+
+@pytest.mark.parametrize(("rule", "field", "replacement"), [
+    ("protection_device", "subject", "가이드 와이어"),
+    ("acquisition_divisor", "subject", "Guiding Stylet"),
+    ("sts", "subject", "EuroSCORE"),
+    ("team_reference", "exception", "마.6 설명"),
+    ("team_reference", "condition", "마.7 수술 우선 권고"),
+    ("age", "template", "$value$unit 이상 제외"),
+    ("age", "template", "$value$unit 이상 $unknown"),
+    ("age", "comparator", "above"),
+    ("age", "comparator", "below"),
+    ("seeg_exclusion", "polarity", "recognized"),
+    ("age", "source_pattern", "{value}{unit} {comparator} {unknown}"),
+    ("age", "source_pattern", "{value}{unit} {comparator} $unknown"),
+])
+def test_reviewer_rule_mutations_stop_with_named_error(tmp_path, monkeypatch, rule, field, replacement):
+    from drug_criteria.contracts import reviewed_branch_records as registry
+
+    data = load_reviewed_branch_records()
+    data["claim_evidence"][rule][field] = replacement
+    path = tmp_path / "registry.json"
+    path.write_bytes(encoded(data))
+    monkeypatch.setattr(registry, "_RECORDS_PATH", path)
+    with pytest.raises(ValueError, match="ReviewedBranchRecordError"):
+        load_reviewed_branch_records()
+
+
+@pytest.mark.parametrize("wording", ["급여대상 · 다음을 모두 충족", "급여대상 · 모두 충족"])
+def test_authored_and_source_heading_flips_stop_loader_and_decoder(tmp_path, monkeypatch, coverage, wording):
+    from drug_criteria.contracts import reviewed_branch_records as registry
+
+    data = load_reviewed_branch_records()
+    claims = reviewed_claims(coverage)
+    record = data["records"][TAVI_NEW]
+    path = tmp_path / "registry.json"
+    monkeypatch.setattr(registry, "_RECORDS_PATH", path)
+    record["claims"][1]["group"] = wording
+    path.write_bytes(encoded(data))
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{TAVI_NEW}.*group"):
+        load_reviewed_branch_records()
+
+    del record["claims"][1]["group"]
+    record["eligibility_heading"]["quoted_span"] = wording
+    path.write_bytes(encoded(data))
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{TAVI_NEW}.*connective"):
+        verify_reviewed_claims(coverage, {}, enabled=True, claims=claims)
 
 
 def test_follow_up_date_is_bound_to_registered_assignment(tmp_path, monkeypatch):

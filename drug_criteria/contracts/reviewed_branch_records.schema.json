@@ -8,7 +8,7 @@
     "records",
     "excluded_class_roots",
     "procedure_notes",
-    "wording"
+    "claim_evidence"
   ],
   "properties": {
     "version": {
@@ -91,10 +91,8 @@
                   "value",
                   "unit",
                   "scope",
-                  "label",
                   "quoted_span",
-                  "group",
-                  "wording"
+                  "evidence_rule"
                 ],
                 "properties": {
                   "kind": {
@@ -144,10 +142,6 @@
                     "type": "string",
                     "pattern": "^[a-z][a-z_0-9]+$"
                   },
-                  "label": {
-                    "type": "string",
-                    "minLength": 1
-                  },
                   "quoted_span": {
                     "type": "string",
                     "minLength": 1
@@ -160,13 +154,10 @@
                     "type": "string",
                     "minLength": 1
                   },
-                  "group": {
-                    "type": "string"
-                  },
                   "related_source": {
                     "$ref": "#/$defs/source"
                   },
-                  "wording": {
+                  "evidence_rule": {
                     "type": "string",
                     "minLength": 1
                   }
@@ -189,6 +180,25 @@
             "destination": {
               "type": "string",
               "pattern": "^criteria/mohw-benefit-[a-f0-9]{24}\\.html$"
+            },
+            "eligibility_heading": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "connective",
+                "quoted_span"
+              ],
+              "properties": {
+                "connective": {
+                  "enum": [
+                    "any_one"
+                  ]
+                },
+                "quoted_span": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
             }
           }
         }
@@ -240,7 +250,7 @@
         }
       }
     },
-    "wording": {
+    "claim_evidence": {
       "type": "object",
       "minProperties": 1,
       "additionalProperties": {
@@ -248,18 +258,12 @@
         "additionalProperties": false,
         "required": [
           "kind",
-          "subject",
           "value_type",
           "unit",
-          "template",
           "source_pattern"
         ],
         "properties": {
           "kind": {
-            "type": "string",
-            "minLength": 1
-          },
-          "subject": {
             "type": "string",
             "minLength": 1
           },
@@ -275,10 +279,6 @@
               "string",
               "null"
             ]
-          },
-          "template": {
-            "type": "string",
-            "minLength": 1
           },
           "source_pattern": {
             "type": "string",
@@ -298,14 +298,6 @@
               "prohibited",
               "recognized"
             ]
-          },
-          "condition": {
-            "type": "string",
-            "minLength": 1
-          },
-          "exception": {
-            "type": "string",
-            "minLength": 1
           },
           "related_pattern": {
             "type": "string",

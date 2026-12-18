@@ -279,9 +279,11 @@ def read_published_coverage(public: Path) -> tuple[dict, dict]:
         pass
     unavailable = set()
     if parser.pin is not None:
-        revisions = set((parser.pin.get("data-revisions") or "").split())
+        pinned_revisions = (parser.pin.get("data-revisions") or "").split()
+        revisions = set(pinned_revisions)
         claims, problem = _read_search_asset(public, "reviewed-claims", REVIEWED_CLAIMS_PATH, pin=parser.pin)
-        if (problem is not None or not isinstance(claims, dict) or claims.keys() != revisions
+        if (problem is not None or len(revisions) != len(pinned_revisions)
+                or not isinstance(claims, dict) or claims.keys() != revisions
                 or not all(isinstance(rows, list) and rows and all(map(valid_reviewed_claim, rows)) for rows in claims.values())):
             claims_by_revision = {}
             unavailable = revisions

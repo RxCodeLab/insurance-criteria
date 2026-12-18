@@ -586,7 +586,8 @@ test("TAVI evidence stays unloaded until requested and groups each carried citat
     callsToLoad++;
     assert.equal(request.content,'coverage/reviewed-claims.json');
     assert.equal(request.dataset.sha256,pin.sha256);
-    return validate({child:facts});
+    const asset={child:facts};
+    return validate(asset,JSON.stringify(asset));
   };
   const el=run('el'),link=run('pinnedTargetLink');
   await Promise.all([renderClaims(details,member,pin,load,el,link),
@@ -599,7 +600,7 @@ test("TAVI evidence stays unloaded until requested and groups each carried citat
   assert.equal((lists[2].textContent.match(/현행 판에 이어진 문구/g)||[]).length,3);
 });
 
-test('reviewed-claims renderer rejects a digest-matching extra field and a wrong inventory',async()=>{
+test('reviewed-claims renderer rejects invalid digest-matching fields, inventories and number tokens',async()=>{
   const {createHash}=require('node:crypto');
   const {renderClaims}=await import('../drug_criteria/site/assets/reviewed-claims.js');
   const {run}=page();
@@ -608,13 +609,21 @@ test('reviewed-claims renderer rejects a digest-matching extra field and a wrong
   const revision='f9f0963e3b28811d';
   const valid={kind:'copay',scope:'child_service',value:80,unit:'%',label:'행위 본인부담률 80%',
     source:['2026-144',1,'a'.repeat(64),4,4,'https://www.law.go.kr/admRulInfoP.do?admRulSeq=1']};
-  for(const claims of [{[revision]:[valid,{...valid,unexpected_field:'test'}]}, {other:[valid]}]){
-    const bytes=JSON.stringify(claims);
+  const validBytes=JSON.stringify({[revision]:[valid]});
+  const invalidAssets=[
+    [JSON.stringify({[revision]:[valid,{...valid,unexpected_field:'test'}]}),[revision]],
+    [JSON.stringify({other:[valid]}),[revision]],
+    [validBytes,[revision,revision]],
+    [validBytes.replace('"value":80','"value":80.0'),[revision]],
+    [validBytes.replace('"value":80','"value":8e1'),[revision]],
+    [validBytes.replace('"2026-144",1','"2026-144",1.0'),[revision]],
+  ];
+  for(const [bytes,revisions] of invalidAssets){
     const sha256=createHash('sha256').update(bytes).digest('hex');
     const host=el('details');
-    await assert.rejects(renderClaims(host,{revision_id:revision},{sha256,revisions:[revision]},async (pin,validate)=>{
+    await assert.rejects(renderClaims(host,{revision_id:revision},{sha256,revisions},async (pin,validate)=>{
       assert.equal(createHash('sha256').update(bytes).digest('hex'),pin.dataset.sha256);
-      return validate(JSON.parse(bytes));
+      return validate(JSON.parse(bytes),bytes);
     },el,link), /개정 목록 또는 필드/);
     assert.equal(host.children.length,0);
   }
