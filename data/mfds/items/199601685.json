@@ -17,10 +17,12 @@
    "revision_id": "199601685-0485ae96",
    "content_sha256": "0485ae96fc66d8aa3633c57e9f9576f0a5eebf1276a85279f7c408896bee2f61",
    "ee_text": "피로하기 쉽고 요량감소, 다뇨 또는 목마름이 있는 다음 증상 : 배뇨곤란, 빈뇨, 부종, 가려움",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601685/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:16Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601685/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:21:22Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0485ae96fc66d8aa3633c57e9f9576f0a5eebf1276a85279f7c408896bee2f61",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601685/EE"
  ]
 }

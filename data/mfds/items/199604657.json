@@ -12,16 +12,18 @@
  "edi_code": "650000990",
  "atc_code": "N02CC01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199604657",
- "history_fetched_at": "2026-08-27T12:32:53Z",
+ "history_fetched_at": "2026-12-18T17:52:46Z",
  "revisions": [
   {
    "revision_id": "199604657-b4093235",
    "content_sha256": "b409323562e1f5c804d0035e5db2c07697710859f085e20e6f80773370d7a1dc",
    "ee_text": "1. 전조증상을 수반하거나 수반하지 않는 편두통의 조속한 완화 2. 여성의 생리주기와 관련한 편두통의 조속한 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604657/EE",
+   "ee_doc_id": "13",
    "first_observed_at": "2026-08-27T12:32:53Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604657/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b409323562e1f5c804d0035e5db2c07697710859f085e20e6f80773370d7a1dc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604657/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199601585-6ff79616",
    "content_sha256": "6ff79616c95d2286d9ca3be932f20617259bfa6da6c38875f47b60088bda7a55",
    "ee_text": "칠정(기쁨, 노함, 근심, 생각, 슬픔, 공포, 놀람)이 과도한 경우의 대·소변 통리시켜 맑고 상쾌하게 한다.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601585/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601585/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:20:43Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6ff79616c95d2286d9ca3be932f20617259bfa6da6c38875f47b60088bda7a55",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601585/EE"
  ]
 }

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "202603752",
- "item_name": "아이포에이연질캡슐",
+ "item_name": "레티시온연질캡슐",
  "entp_name": "(주)서흥",
  "permit_date": "20261209",
  "cancel_date": "",
@@ -17,10 +17,12 @@
    "revision_id": "202603752-febd7afa",
    "content_sha256": "febd7afa4f099e636ac60d81124f649951353f4416e1b4840f73721486deafab",
    "ee_text": "○ 다음경우의 비타민 A, B1, B2의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ눈의 건조감의 완화 ㆍ야맹증(밤에 잘 못보는 증상) ○ 아연의 보급",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603752/EE",
+   "ee_doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:49Z",
-   "last_observed_at": "2026-12-13T05:27:49Z"
+   "last_observed_at": "2026-12-18T02:12:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603752/EE",
+   "official_revision_date": "2026-12-09"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:27:49Z",
    "last_observed_at": "2026-12-13T05:27:49Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:12:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "febd7afa4f099e636ac60d81124f649951353f4416e1b4840f73721486deafab",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603752/EE"
  ]
 }

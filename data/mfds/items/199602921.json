@@ -17,10 +17,12 @@
    "revision_id": "199602921-44099c8f",
    "content_sha256": "44099c8f166c73bb4e66a11627502224bcccf4d92d2d893ec5ef6b0166acb050",
    "ee_text": "기침, 천식",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602921/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602921/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:50:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "44099c8f166c73bb4e66a11627502224bcccf4d92d2d893ec5ef6b0166acb050",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602921/EE"
  ]
 }

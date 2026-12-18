@@ -28,10 +28,18 @@
    "revision_id": "202201281-d5b0613d",
    "content_sha256": "d5b0613d7e7c606769bb2627365eb6f80af4a4be38c48044d3376c2b8a66db26",
    "text": "성인 : 4 ∼ 6시간마다 1회 1 ∼ 2정씩 복용한다. 1일 최대 8정을 초과하여 복용하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201281/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:18Z",
-   "last_observed_at": "2026-12-13T05:27:18Z"
+   "last_observed_at": "2026-12-13T05:27:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201281/UD",
+   "official_revision_date": "20220331"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T18:05:53Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "d5b0613d7e7c606769bb2627365eb6f80af4a4be38c48044d3376c2b8a66db26",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201281/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199600616-3d6adb77",
    "content_sha256": "3d6adb77a3440544669411d39d0452122997e864c8df426a27317f00d98ebd7c",
    "ee_text": "<삭제> ※ 제출된 임상시험 결과가 유효성을 입증하지 못함",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600616/EE",
+   "ee_doc_id": "27",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:07Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600616/EE",
+   "official_revision_date": "2024-01-04"
   },
   {
    "revision_id": "199600616-361275e2",
@@ -53,5 +55,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:14:45Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3d6adb77a3440544669411d39d0452122997e864c8df426a27317f00d98ebd7c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600616/EE"
  ]
 }

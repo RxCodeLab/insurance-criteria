@@ -2,8 +2,8 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "202603771",
- "item_name": "타로딘주(타우로리딘)",
- "entp_name": "(주)에이프로젠바이오로직스",
+ "item_name": "종근당타우로리딘주2%",
+ "entp_name": "(주)종근당",
  "permit_date": "20261210",
  "cancel_date": "",
  "status": "정상",
@@ -17,10 +17,12 @@
    "revision_id": "202603771-61845ce2",
    "content_sha256": "61845ce29e6088fedd5b225af452de3880fde75e9e44e6f7b0bed98371014f70",
    "ee_text": "1. 화농성ㆍ숙변성ㆍ세균성 또는 기타 원인에 의한 국소적 또는 광범위 복부(복막염) 수술의 감염예방목적의 보조 치료 2. 뼈와 연조직 손상 3. 흉막강 농양",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603771/EE",
+   "ee_doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:49Z",
-   "last_observed_at": "2026-12-13T05:27:49Z"
+   "last_observed_at": "2026-12-18T02:12:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603771/EE",
+   "official_revision_date": "2026-12-10"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:27:49Z",
    "last_observed_at": "2026-12-13T05:27:49Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:12:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "61845ce29e6088fedd5b225af452de3880fde75e9e44e6f7b0bed98371014f70",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603771/EE"
  ]
 }

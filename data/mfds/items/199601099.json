@@ -17,10 +17,12 @@
    "revision_id": "199601099-4f8f4f46",
    "content_sha256": "4f8f4f46cd0f865b93c16730679573f6fa049c8f13c1051b880f4bd5e3378051",
    "ee_text": "자양강장, 허약체질, 육체피로, 병중병후(병을 앓는 동안이나 회복 후), 식욕부진, 영양장애, 발열성ㆍ소모성 질환, 임신ㆍ수유기등의 영양보급",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601099/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601099/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:17:33Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4f8f4f46cd0f865b93c16730679573f6fa049c8f13c1051b880f4bd5e3378051",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601099/EE"
  ]
 }

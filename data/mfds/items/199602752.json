@@ -17,10 +17,12 @@
    "revision_id": "199602752-ba8a3fe2",
    "content_sha256": "ba8a3fe28671653c14c21dde77764425e90f93a7b0f098a97fbc2e0909493a15",
    "ee_text": "1. 주효능 효과 위.십이지장궤양, 비스테로이드성 소염진통제 투여로 인한 위.십이지장염 및 위.십이지장 궤양의 예방과 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602752/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:25Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602752/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:49:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ba8a3fe28671653c14c21dde77764425e90f93a7b0f098a97fbc2e0909493a15",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602752/EE"
  ]
 }

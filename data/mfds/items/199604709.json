@@ -17,10 +17,12 @@
    "revision_id": "199604709-3087e1f6",
    "content_sha256": "3087e1f6f4d2b485316866a8c93d301b951c72aa9b6ec57a5bd7e7b6c18831e2",
    "ee_text": "파킨슨증후군(약물로 인한 파킨슨병 제외)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604709/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:32Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604709/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:53:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3087e1f6f4d2b485316866a8c93d301b951c72aa9b6ec57a5bd7e7b6c18831e2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604709/EE"
  ]
 }

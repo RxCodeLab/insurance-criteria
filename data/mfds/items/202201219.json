@@ -28,10 +28,18 @@
    "revision_id": "202201219-7d495560",
    "content_sha256": "7d495560dd2d3df117641074acbf15752e391c67baa36ead517b9b6f2ed7441b",
    "text": "1일 1회 1매를 식사 후 취침 전에 개별 포장에서 꺼낸 직후에 바로 혀 위에 놓고, 녹여서 물 없이 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201219/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:18Z",
-   "last_observed_at": "2026-12-13T05:27:18Z"
+   "last_observed_at": "2026-12-13T05:27:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201219/UD",
+   "official_revision_date": "20220328"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T18:04:31Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "7d495560dd2d3df117641074acbf15752e391c67baa36ead517b9b6f2ed7441b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201219/UD"
  ]
 }

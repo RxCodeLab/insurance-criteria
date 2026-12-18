@@ -17,10 +17,12 @@
    "revision_id": "199601391-7f046bff",
    "content_sha256": "7f046bff9a28af077188faa8495901fecd3bfab5b7523163f36095c7589f8bcb",
    "ee_text": "과음으로 인한 소화기능장애, 음주로 인한 구토, 목마름, 두통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601391/EE",
+   "ee_doc_id": "18",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601391/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:18:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7f046bff9a28af077188faa8495901fecd3bfab5b7523163f36095c7589f8bcb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601391/EE"
  ]
 }

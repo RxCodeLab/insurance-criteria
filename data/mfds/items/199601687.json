@@ -17,10 +17,12 @@
    "revision_id": "199601687-72deac09",
    "content_sha256": "72deac099d94c77a264db67caf57a83594f27913f784c6d3169016928a952af3",
    "ee_text": "피부의 색과 윤기가 좋지 않고 상기(기혈이 머리 쪽으로 치밀어 오름)가 있는 사람의 다음 증상 : 월경불순, 월경곤란, 갱년기장애, 신경과민",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601687/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601687/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:21:23Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "72deac099d94c77a264db67caf57a83594f27913f784c6d3169016928a952af3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601687/EE"
  ]
 }

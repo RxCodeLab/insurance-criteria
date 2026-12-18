@@ -17,10 +17,12 @@
    "revision_id": "199600919-a702c205",
    "content_sha256": "a702c205e6348a295b5df1c9ebd543a5ad418cd92c0951b0219a60c5a6550dae",
    "ee_text": "1. 주효능 효과 과민성대장증후군(복통, 변비, 설사, 복부팽만감, 식후 속이 답답한 증상) 및 위장관의 기질적 병변에 수반되는 2차적인 과민성대장증후군",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600919/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:10Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600919/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:15:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a702c205e6348a295b5df1c9ebd543a5ad418cd92c0951b0219a60c5a6550dae",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600919/EE"
  ]
 }

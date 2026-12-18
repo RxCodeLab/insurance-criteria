@@ -17,10 +17,12 @@
    "revision_id": "199600908-65ae8803",
    "content_sha256": "65ae8803f1378320b704586bb563c077ff757537322f38db6349495b552b3a4b",
    "ee_text": "ㆍ계절성 및 다년성의 다음 비염 : 알레르기성 비염, 혈관운동성 비염 ㆍ비용종의 치료 및 절개술 후 재발 방지",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600908/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600908/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:15:54Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "65ae8803f1378320b704586bb563c077ff757537322f38db6349495b552b3a4b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600908/EE"
  ]
 }

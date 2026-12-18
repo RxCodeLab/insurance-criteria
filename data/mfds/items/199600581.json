@@ -17,10 +17,12 @@
    "revision_id": "199600581-84f48f38",
    "content_sha256": "84f48f38166cc853864eb790596a225c439cb2dec1da7c92365d38aba1de6ed7",
    "ee_text": "-다음 경우의 비타민 B2, B6, C, E의 보급: 육체피로, 임신, 수유기, 병중병후(병을 앓는 동안이나 회복 후)의 체력저하 시, 노년기 -다음 증상의 완화: 햇볕 피부병 등에 의한 색소침착(기미, 주근깨) -잇몸출혈, 비출혈(코피) 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600581/EE",
+   "ee_doc_id": "16",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600581/EE",
+   "official_revision_date": "2019-12-02"
   },
   {
    "revision_id": "199600581-48b33adf",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:14:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "84f48f38166cc853864eb790596a225c439cb2dec1da7c92365d38aba1de6ed7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600581/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199602669-3f3d312d",
    "content_sha256": "3f3d312d0147768e46b73147710880bd2b5574e246cdcfcfc20260b602b518b6",
    "ee_text": "편두통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602669/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602669/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:49:23Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3f3d312d0147768e46b73147710880bd2b5574e246cdcfcfc20260b602b518b6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602669/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199602001-26900168",
    "content_sha256": "2690016853e1fc0359d02e85539a4aa1bb8f1bc0397b2ad3fdefc1ac31b473e7",
    "ee_text": "육체(肉滯)로 인한 위부불쾌감",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602001/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602001/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:46:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2690016853e1fc0359d02e85539a4aa1bb8f1bc0397b2ad3fdefc1ac31b473e7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602001/EE"
  ]
 }

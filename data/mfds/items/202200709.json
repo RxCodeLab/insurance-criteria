@@ -28,10 +28,18 @@
    "revision_id": "202200709-515d5e91",
    "content_sha256": "515d5e913d8a2304debae0451e35602bf3b7daaabb3f1f5e49c9c2fe99621518",
    "text": "<중심 정맥 투여> • 성인 : 보통 1 일 400 ~ 800mL (총 아미노산으로서 40 ~ 80 g 해당)를 고칼로리수액법에 따라 중심 정맥 내에 지속 점적주사한다. 연령, 증상, 체중에 따라 적절히 증감한다. <말초 정맥 투여> • 성인 : 1 회 200 ~ 400mL (총 아미노산으로서 20 ~ 40 g 해당)를 서서히 점적 정맥 주사한다. • 투여 속도 : 60분간에 총 아미노산으로서 10g 정도의 농도가 바람직하다. 보통 성인 100mL 당 약 60 분을 기준으로 하며 소아, 고령자, 중증 환자는 주입 속도를 낮춰 투입한다. 연령, 증상, 체중에 따라 적절히 증감한다. 이 약은 비경구 영양요법으로 칼로리를 적절하게 공급할 수 있는 포도당 등과 함께 투여한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200709/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:17Z",
-   "last_observed_at": "2026-12-13T05:27:17Z"
+   "last_observed_at": "2026-12-13T05:27:17Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200709/UD",
+   "official_revision_date": "20220215"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T17:57:03Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "515d5e913d8a2304debae0451e35602bf3b7daaabb3f1f5e49c9c2fe99621518",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200709/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199603130-88332641",
    "content_sha256": "88332641054e5aa2c8cca69baecaac18043d86a238df9d602585e38f06ff05d7",
    "ee_text": "간기능 저하로 인한 소화불량의 보조치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603130/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603130/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:51:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "88332641054e5aa2c8cca69baecaac18043d86a238df9d602585e38f06ff05d7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603130/EE"
  ]
 }

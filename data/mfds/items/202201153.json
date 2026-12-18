@@ -28,10 +28,18 @@
    "revision_id": "202201153-b4b45b3d",
    "content_sha256": "b4b45b3de6d085c51aef2a185ef4f1cc629a04baaf8c95a7cc03d9b00b668f89",
    "text": "16세 이상 1회 1정(10mg), 1일 2정(20mg)까지 복용할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201153/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:18Z",
-   "last_observed_at": "2026-12-13T05:27:18Z"
+   "last_observed_at": "2026-12-13T05:27:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201153/UD",
+   "official_revision_date": "20220323"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T18:03:27Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "b4b45b3de6d085c51aef2a185ef4f1cc629a04baaf8c95a7cc03d9b00b668f89",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201153/UD"
  ]
 }

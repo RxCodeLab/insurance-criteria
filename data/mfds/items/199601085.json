@@ -17,10 +17,12 @@
    "revision_id": "199601085-a9c38d8c",
    "content_sha256": "a9c38d8c7c6ff444c2a2dafe46cd902e66bea640525e1cb8a8d0cdd5fdcae3c9",
    "ee_text": "다음과 같은 알러지성 질환의 제증상 치료 : 비염 또는 알러지성 결막염, 만성 담마진, 알러지성 피부염.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601085/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:12Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601085/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:17:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a9c38d8c7c6ff444c2a2dafe46cd902e66bea640525e1cb8a8d0cdd5fdcae3c9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601085/EE"
  ]
 }

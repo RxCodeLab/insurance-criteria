@@ -29,10 +29,18 @@
    "revision_id": "202200793-bd6ec095",
    "content_sha256": "bd6ec0953bd9c0dbbc6daf94ff187d88066624832831af0f66d705082c8f3897",
    "text": "만 15세 이상 및 성인: 1일 1~3회, 1회 1캡슐 공복(빈 속)시를 피하여 복용한다. 복용간격은 4시간 이상으로 한다. (1일 3회 복용 시) 복용간격은 6시간 이상으로 한다. (1일 2회 복용 시)",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200793/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:17Z",
-   "last_observed_at": "2026-12-13T05:27:17Z"
+   "last_observed_at": "2026-12-13T05:27:17Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200793/UD",
+   "official_revision_date": "20220221"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T17:58:02Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "bd6ec0953bd9c0dbbc6daf94ff187d88066624832831af0f66d705082c8f3897",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200793/UD"
  ]
 }

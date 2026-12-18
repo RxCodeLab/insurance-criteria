@@ -17,10 +17,12 @@
    "revision_id": "199604632-54d75062",
    "content_sha256": "54d750626ad3a7d6b06e129aee6ae46083056e59e6c0d85a7debac1b78a7f1c5",
    "ee_text": "1. 1도, 2도 화상 및 기타 비감염성 피부상처 2. 방사선 치료에 의한 2차적 홍반(붉은 반점)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604632/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:31Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604632/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:52:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "54d750626ad3a7d6b06e129aee6ae46083056e59e6c0d85a7debac1b78a7f1c5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604632/EE"
  ]
 }

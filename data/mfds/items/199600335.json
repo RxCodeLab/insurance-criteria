@@ -17,10 +17,12 @@
    "revision_id": "199600335-43041db8",
    "content_sha256": "43041db8e92ffddb2c9cc9d0e71dbed7a16e9ef02369e3fa498af2c0086feb67",
    "ee_text": "경막외마취, 전달마취",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600335/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:04Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600335/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:12:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "43041db8e92ffddb2c9cc9d0e71dbed7a16e9ef02369e3fa498af2c0086feb67",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600335/EE"
  ]
 }

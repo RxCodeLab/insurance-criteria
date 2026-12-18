@@ -17,10 +17,12 @@
    "revision_id": "199601592-8fd1bb49",
    "content_sha256": "8fd1bb4994d238e6986c0c53be0b3a95ef633d8bef080f046d5a129e66a88539",
    "ee_text": "어혈이 있는 사람의 다음 증상 : 타박상, 배뇨곤란, 배변곤란, 명치와 배의 팽만감",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601592/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601592/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:20:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8fd1bb4994d238e6986c0c53be0b3a95ef633d8bef080f046d5a129e66a88539",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601592/EE"
  ]
 }

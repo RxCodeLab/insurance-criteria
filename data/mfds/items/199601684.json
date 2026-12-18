@@ -17,10 +17,12 @@
    "revision_id": "199601684-990db5fc",
    "content_sha256": "990db5fc26c657b27727249f7a1a5d93fb54b41cb9cda9dccb372600db4ac369",
    "ee_text": "살색이 희고, 피로하기 쉬우며, 땀이 잘 나는 경향이 있는 다음 증상 : 비만(근육에 긴장감이 없고 물살찐), 관절통, 부종",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601684/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601684/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:21:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "990db5fc26c657b27727249f7a1a5d93fb54b41cb9cda9dccb372600db4ac369",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601684/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202200972-5ffa971d",
    "content_sha256": "5ffa971dfdec744ad96616cd58e351d15eeee4beba83730fd6125709f6d1f5e7",
    "text": "성인 : 탄산수소나트륨으로서 1회 0.5-1g, 1일 3-5g을 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200972/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:18Z",
-   "last_observed_at": "2026-12-13T05:27:18Z"
+   "last_observed_at": "2026-12-13T05:27:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200972/UD",
+   "official_revision_date": "20220307"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T18:00:48Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5ffa971dfdec744ad96616cd58e351d15eeee4beba83730fd6125709f6d1f5e7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200972/UD"
  ]
 }

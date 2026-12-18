@@ -17,10 +17,12 @@
    "revision_id": "199604920-db1318eb",
    "content_sha256": "db1318ebd9d9dce18d6f6f2fb157edc451955946bb9bb1d203371b2f033db8ae",
    "ee_text": "불임 여성에서 체외수정시술 및 수정란 이식에서 성선호르몬 (사람폐경 생식샘자극호르몬(hMG), 난포자극호르몬(FSH), 사람융모성 생식샘자극호르몬(hCG))과 병행하여 배란을 유도하기 위한 보조적 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604920/EE",
+   "ee_doc_id": "20",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:33Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604920/EE",
+   "official_revision_date": "2024-12-20"
   },
   {
    "revision_id": "199604920-430eb549",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:53:50Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "db1318ebd9d9dce18d6f6f2fb157edc451955946bb9bb1d203371b2f033db8ae",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604920/EE"
  ]
 }

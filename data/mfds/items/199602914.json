@@ -17,10 +17,12 @@
    "revision_id": "199602914-e2c709d8",
    "content_sha256": "e2c709d82270214573542d99f83f4b7ddce54f5d5704525cbb8158279b423814",
    "ee_text": "° 선천성 허약체질, 무력감, 만성병에 의한 체력저하 ° 간기능저하로 인한 어지러움, 두통, 만성피로, 월경이상",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602914/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602914/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:49:57Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e2c709d82270214573542d99f83f4b7ddce54f5d5704525cbb8158279b423814",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602914/EE"
  ]
 }

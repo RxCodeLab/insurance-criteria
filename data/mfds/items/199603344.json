@@ -17,10 +17,12 @@
    "revision_id": "199603344-0c5e0635",
    "content_sha256": "0c5e063592aba4c9b8f0df5ba14935f5f9c788cd77d35a8ae49d420dbf78e2e8",
    "ee_text": "1. 주효능 효과 장내균총이상(항생물질, 화학요법제 투여등)에 의한 여러증상의 개선 : 정장, 변비, 묽은변, 복부팽만가, 장내이상발효",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603344/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:29Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603344/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:51:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0c5e063592aba4c9b8f0df5ba14935f5f9c788cd77d35a8ae49d420dbf78e2e8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603344/EE"
  ]
 }

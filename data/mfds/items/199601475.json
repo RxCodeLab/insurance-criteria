@@ -17,10 +17,12 @@
    "revision_id": "199601475-8decc895",
    "content_sha256": "8decc8954d659385ea0ae7ce7d488a9c6b948e96827ff307406f3575366a4def",
    "ee_text": "말초성 신경장애",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601475/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601475/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:18:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8decc8954d659385ea0ae7ce7d488a9c6b948e96827ff307406f3575366a4def",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601475/EE"
  ]
 }

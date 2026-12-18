@@ -17,10 +17,12 @@
    "revision_id": "199600462-5639eeb4",
    "content_sha256": "5639eeb4abf2f0e08d2a7a65d469dfc1f306138daf05c950664466fa2e2c55fa",
    "ee_text": "식체(위체), 소화불량의 경향이 있는 다음 증상 : 급·만성위카타르, 위무력, 소화불량, 식욕감퇴(식욕부진)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600462/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600462/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:13:42Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5639eeb4abf2f0e08d2a7a65d469dfc1f306138daf05c950664466fa2e2c55fa",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600462/EE"
  ]
 }

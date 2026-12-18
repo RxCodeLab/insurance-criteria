@@ -17,10 +17,12 @@
    "revision_id": "199603311-7f78eb30",
    "content_sha256": "7f78eb300c81277e24f11c2567bc614b748f15a6eb9702d03e70cb3ee4c287ed",
    "ee_text": "1. 주효능 효과 변비, 장내용물의 배설",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603311/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603311/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:51:05Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7f78eb300c81277e24f11c2567bc614b748f15a6eb9702d03e70cb3ee4c287ed",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603311/EE"
  ]
 }

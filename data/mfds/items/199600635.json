@@ -17,10 +17,12 @@
    "revision_id": "199600635-78e6ce1c",
    "content_sha256": "78e6ce1c70321b5c3556c149920c82e7ad9b66aab2fbb714f086329ca44a642c",
    "ee_text": "노인성 백내장 초기증상으로서의 렌즈혼탁",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600635/EE",
+   "ee_doc_id": "26",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600635/EE",
+   "official_revision_date": "2023-08-24"
   },
   {
    "revision_id": "199600635-07374039",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:14:48Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "78e6ce1c70321b5c3556c149920c82e7ad9b66aab2fbb714f086329ca44a642c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600635/EE"
  ]
 }

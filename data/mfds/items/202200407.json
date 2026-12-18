@@ -29,10 +29,18 @@
    "revision_id": "202200407-e2477b97",
    "content_sha256": "e2477b97fef5547941035dc2c25e8526ae19a55e5c260da62f3eed02fdff065c",
    "text": "12세 이상의 소아 및 성인: 매 8시간마다 2정씩 복용 24시간 동안 6정을 초과하지 말 것",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200407/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:17Z",
-   "last_observed_at": "2026-12-13T05:27:17Z"
+   "last_observed_at": "2026-12-13T05:27:17Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200407/UD",
+   "official_revision_date": "20220125"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T02:24:49Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "e2477b97fef5547941035dc2c25e8526ae19a55e5c260da62f3eed02fdff065c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200407/UD"
  ]
 }

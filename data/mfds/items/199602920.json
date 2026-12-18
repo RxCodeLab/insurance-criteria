@@ -17,10 +17,12 @@
    "revision_id": "199602920-68fc14b9",
    "content_sha256": "68fc14b9910d983a5e0318d11d7867ded7cceeadca75dee2fe1b24160fe5546a",
    "ee_text": "중풍의 조리약",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602920/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602920/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:50:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "68fc14b9910d983a5e0318d11d7867ded7cceeadca75dee2fe1b24160fe5546a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602920/EE"
  ]
 }

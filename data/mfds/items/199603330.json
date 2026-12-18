@@ -17,10 +17,12 @@
    "revision_id": "199603330-cb59e13d",
    "content_sha256": "cb59e13dc45185fdcefea201eb4be5f4ec7189f6ceaf5f0282868b273d66e58c",
    "ee_text": "1. 주효능 효과 소화불량, 구역, 구토, 변비 등의 증상치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603330/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:28Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603330/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:51:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cb59e13dc45185fdcefea201eb4be5f4ec7189f6ceaf5f0282868b273d66e58c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603330/EE"
  ]
 }

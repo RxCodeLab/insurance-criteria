@@ -29,10 +29,18 @@
    "revision_id": "202201265-d0912088",
    "content_sha256": "d0912088b9fe9a17527c7fd815ba36cf54dcd3b6c6a776dd03416fe8cf376163",
    "text": "이 약은 1일 1회 1정을 식사와 관계없이 물과 함께 복용한다. 가능하면 매일 같은 시간(예 : 아침)에 복용하는 것이 권장된다. 이 약을 투여하기 전에 개개의 성분(피마사르탄칼륨과 암로디핀의 단독요법 또는 복합요법)으로 용량을 조절할 것이 권장된다. 피마사르탄칼륨/암로디핀의 복합요법으로 혈압이 조절되지 않는 환자에게 이 약 30/5/12.5밀리그램을 투여하며, 환자의 혈압 반응을 고려하여 2주 이상의 간격을 두고 용량을 조절한다. 이 약의 최대 투여용량은 60/10/25밀리그램이다. 피마사르탄칼륨/암로디핀 복합제와 히드로클로로티아지드 단일제를 병용하고 있는 환자의 경우, 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201265/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:18Z",
-   "last_observed_at": "2026-12-13T05:27:18Z"
+   "last_observed_at": "2026-12-13T05:27:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201265/UD",
+   "official_revision_date": "20220331"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T18:05:49Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "d0912088b9fe9a17527c7fd815ba36cf54dcd3b6c6a776dd03416fe8cf376163",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201265/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199600921-e2c34f69",
    "content_sha256": "e2c34f69bef4f1a112bcba7754f98d976ebfd55d369dbb19927bc96ed5148ef7",
    "ee_text": "(점안액 0.02%) 외안부의 염증성 질환(안검염, 결막염, 각막염, 공막염, 상공막염 등) (점안액 0.1%) 외안부 및 전안부의 염증성 질환(안검염, 결막염, 각막염, 공막염, 상공막염, 홍채염, 홍채모양체염, 포도막염, 수술후 염증 등)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600921/EE",
+   "ee_doc_id": "19",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:10Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600921/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:15:58Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e2c34f69bef4f1a112bcba7754f98d976ebfd55d369dbb19927bc96ed5148ef7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600921/EE"
  ]
 }

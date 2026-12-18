@@ -17,10 +17,12 @@
    "revision_id": "199601574-c3acbcea",
    "content_sha256": "c3acbcea735d6f34119f711fbf5b196eade371e079cbdfed10404a2d0b03865e",
    "ee_text": "위장이 허약한 사람의 불면증·신경과민",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601574/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601574/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:19:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c3acbcea735d6f34119f711fbf5b196eade371e079cbdfed10404a2d0b03865e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601574/EE"
  ]
 }

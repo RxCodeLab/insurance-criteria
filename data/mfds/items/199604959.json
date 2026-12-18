@@ -17,10 +17,12 @@
    "revision_id": "199604959-d4bfb66e",
    "content_sha256": "d4bfb66e461668e2295d1e9adefe834488dee5fe8b236aada570d841ebb85f83",
    "ee_text": "화상또는 상처",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604959/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:34Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604959/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:53:52Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d4bfb66e461668e2295d1e9adefe834488dee5fe8b236aada570d841ebb85f83",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604959/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199600803-66b8b34c",
    "content_sha256": "66b8b34c10276fbbea2f022324424d8febcfd95882f7f523c39589c010bc29f9",
    "ee_text": "1. 표면마취와 윤활작용 1) 방광경검사, 카테터 삽입, 소식자법, 기타 요도내 수술시 남성ㆍ여성의 요도 2) 위내시경, 기관지경과 같은 내시경 검사시 비강 및 인두강 3) 직장경 검사시 4) 삽관시 2. 방광염 및 요도염의 통증 경감",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600803/EE",
+   "ee_doc_id": "15",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600803/EE",
+   "official_revision_date": "2018-04-18"
   },
   {
    "revision_id": "199600803-7e10977d",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:15:22Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "66b8b34c10276fbbea2f022324424d8febcfd95882f7f523c39589c010bc29f9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600803/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199603121-58c716f8",
    "content_sha256": "58c716f8c77b87bbc367934960c99f7dec6db11e6293f4114c4bd280d670a61f",
    "ee_text": "다음 질환에 의한 말초순환장애 : 레이노병 및 레이노증후군, 간헐성파행, 폐색성혈전 혈관염(버거병), 홍청색증, 맥관저의 경련",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603121/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:27Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603121/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:51:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "58c716f8c77b87bbc367934960c99f7dec6db11e6293f4114c4bd280d670a61f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603121/EE"
  ]
 }

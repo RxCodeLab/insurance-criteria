@@ -17,10 +17,12 @@
    "revision_id": "199601855-77660b30",
    "content_sha256": "77660b30d7fda5b7010eb562e571c8a7a0393ca3589dff012b7330f5eb99cf5f",
    "ee_text": "(연고제)(크림제) 습진ㆍ피부염군(진행성 지장각피증, 만성단순태선, 광피부염을 포함), 양진군(구진두드러기를 포함), 손ㆍ발바닥농포증, 건선 (액제) 주로 두부의 피부질환(습진ㆍ피부염군, 건선)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601855/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:17Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601855/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:22:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "77660b30d7fda5b7010eb562e571c8a7a0393ca3589dff012b7330f5eb99cf5f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601855/EE"
  ]
 }

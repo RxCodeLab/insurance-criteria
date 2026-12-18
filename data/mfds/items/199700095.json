@@ -17,10 +17,12 @@
    "revision_id": "199700095-b50b0b4c",
    "content_sha256": "b50b0b4c2c0654ca97c5edae35b9c9132e9741269da084ce15933e56fcdc8154",
    "ee_text": "1. 혈관조영 : 관상동맥조영, 흉부대동맥조영, 복부대동맥조영, 심장혈관조영, 선택적 내장동맥조영, 말초동맥조영 2. 정맥요로조영(IVP) 3. CT 조영증강",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700095/EE",
+   "ee_doc_id": "23",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:36Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700095/EE",
+   "official_revision_date": "2023-12-28"
   },
   {
    "revision_id": "199700095-38d5e1a6",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:55:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b50b0b4c2c0654ca97c5edae35b9c9132e9741269da084ce15933e56fcdc8154",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700095/EE"
  ]
 }

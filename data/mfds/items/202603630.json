@@ -2,8 +2,8 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "202603630",
- "item_name": "블러덤크림(아젤라산)",
- "entp_name": "삼진제약(주)",
+ "item_name": "더마젤라크림(아젤라산)",
+ "entp_name": "현대약품(주)",
  "permit_date": "20261127",
  "cancel_date": "",
  "status": "정상",
@@ -17,10 +17,12 @@
    "revision_id": "202603630-acdb17bd",
    "content_sha256": "acdb17bd87a80739e792f02a68074312933eb1b5877b83d235996897fd07a885",
    "ee_text": "심상성여드름(보통여드름)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603630/EE",
+   "ee_doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-28T21:18:20Z",
-   "last_observed_at": "2026-12-13T05:27:49Z"
+   "last_observed_at": "2026-12-18T02:12:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603630/EE",
+   "official_revision_date": "2026-11-27"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:27:49Z",
    "last_observed_at": "2026-12-13T05:27:49Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:12:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "acdb17bd87a80739e792f02a68074312933eb1b5877b83d235996897fd07a885",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603630/EE"
  ]
 }

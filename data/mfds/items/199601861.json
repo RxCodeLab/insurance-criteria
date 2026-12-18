@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "N03AG01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199601861",
- "history_fetched_at": "2026-08-27T13:42:30Z",
+ "history_fetched_at": "2026-12-18T02:22:27Z",
  "revisions": [
   {
    "revision_id": "199601861-6fe278e1",
    "content_sha256": "6fe278e1a1247f11511fb5351e8ed9eb5771cfb27284e8cc67831bf614d4a51a",
    "ee_text": "1. 간질[결신발작(소발작), 부분발작(초점발작), 정신운동성발작 및 혼합발작)]과 간질에뒤따르는 성격, 행동장애의 예방과 치료 2. 수술후 및 외상후의 발작",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601861/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-27T13:42:30Z",
    "last_observed_at": "2026-11-28T21:15:09Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601861/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6fe278e1a1247f11511fb5351e8ed9eb5771cfb27284e8cc67831bf614d4a51a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601861/EE"
  ]
 }

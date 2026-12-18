@@ -17,10 +17,12 @@
    "revision_id": "199700166-b482c0d0",
    "content_sha256": "b482c0d0e08a0f0fc2049d54cfd4eef9b42f99c2786ba3574fc8dd81e6bd7afc",
    "ee_text": "* 주효능효과 류마티스양관절염, 골관절염, 강직성 척추염, 건염, 활액낭염, 급성통풍, 골격근장애(염좌, 좌상, 외상, 요천통포함) * 다음 질환의 동통완화의 목적에 사용할 수 있다. 수술후 동통, 편두통, 발치후 동통, 월경곤란증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700166/EE",
+   "ee_doc_id": "24",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700166/EE",
+   "official_revision_date": "2025-11-13"
   },
   {
    "revision_id": "199700166-004ed16b",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:55:36Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b482c0d0e08a0f0fc2049d54cfd4eef9b42f99c2786ba3574fc8dd81e6bd7afc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700166/EE"
  ]
 }

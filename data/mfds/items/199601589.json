@@ -17,10 +17,12 @@
    "revision_id": "199601589-a4cfe965",
    "content_sha256": "a4cfe9652a891ea27d28488199ebec21eb13749d9b0a66b8dbe0da8450668cda",
    "ee_text": "관절통, 근육통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601589/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601589/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:20:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a4cfe9652a891ea27d28488199ebec21eb13749d9b0a66b8dbe0da8450668cda",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601589/EE"
  ]
 }

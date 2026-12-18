@@ -17,10 +17,12 @@
    "revision_id": "199602442-fe2fae4b",
    "content_sha256": "fe2fae4bd2fc2560dca6f4885560583949da45031d4c605e1196cf6c35042013",
    "ee_text": "성인 : 체중감소, 영양장애, 노인의 단백질이 부족한 식사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602442/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602442/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:48:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fe2fae4bd2fc2560dca6f4885560583949da45031d4c605e1196cf6c35042013",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602442/EE"
  ]
 }

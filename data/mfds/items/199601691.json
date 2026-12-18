@@ -17,10 +17,12 @@
    "revision_id": "199601691-997e123b",
    "content_sha256": "997e123baf2a3ab4825ecb6fc9df4e368ca92bbb0e013b89861893c1abb645a3",
    "ee_text": "목이 건조하고 가래가 잘 나오지 않고 심하게 기침하는 증상",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601691/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601691/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:21:24Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "997e123baf2a3ab4825ecb6fc9df4e368ca92bbb0e013b89861893c1abb645a3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601691/EE"
  ]
 }

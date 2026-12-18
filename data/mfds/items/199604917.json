@@ -17,10 +17,12 @@
    "revision_id": "199604917-f931f553",
    "content_sha256": "f931f55365135f3225ea5e4f00b1a0302df89ab173ce9478913ba14f942aac9a",
    "ee_text": "녹내장, 진단 또는 치료를 목적으로 하는 축동",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604917/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:32Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604917/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:53:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f931f55365135f3225ea5e4f00b1a0302df89ab173ce9478913ba14f942aac9a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604917/EE"
  ]
 }

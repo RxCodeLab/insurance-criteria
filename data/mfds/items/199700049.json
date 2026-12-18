@@ -17,10 +17,12 @@
    "revision_id": "199700049-67dad37e",
    "content_sha256": "67dad37e409e0b320e1ab1a6b30e909ee974571277cc968d0a34438def29502a",
    "ee_text": "○ 유효균종 결핵균 ○ 적응증 폐결핵 및 기타 결핵증의 치료 및 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700049/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:36Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700049/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:54:58Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "67dad37e409e0b320e1ab1a6b30e909ee974571277cc968d0a34438def29502a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700049/EE"
  ]
 }

@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "R06AE05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199602310",
- "history_fetched_at": "2026-08-27T12:48:38Z",
+ "history_fetched_at": "2026-12-18T17:47:42Z",
  "revisions": [
   {
    "revision_id": "199602310-a2430e11",
    "content_sha256": "a2430e11ae729697fb01cf047ea9206d1bf28d946c98c80356834c7903826cae",
    "ee_text": "1. 주효능.효과 멀미에 의한 구역·구토·어지러움 2. 다음 질환에도 사용할 수 있다. 미로염·메니에르증후군·방사선 숙취에 따르는 구역, 구토, 어지러움",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602310/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-27T12:48:38Z",
    "last_observed_at": "2026-11-28T21:15:09Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602310/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a2430e11ae729697fb01cf047ea9206d1bf28d946c98c80356834c7903826cae",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602310/EE"
  ]
 }

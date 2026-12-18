@@ -28,10 +28,18 @@
    "revision_id": "202200702-ce8353b1",
    "content_sha256": "ce8353b1a34f862931534a4d5f31390b4a46f1fce3dee7a51f043d71e3db641c",
    "text": "투여량은 의사의 판단에 따라 환자 개인별로 정하여야 한다. ◌ 15세 이상 청소년 및 성인 : 피리독신염산염으로서 성인 1일 150 ~ 300 mg 을 복용한다. ◌ 이 약을 5개월 이상 투여해서는 안된다. 신경학적 부작용(말초감각 신경병증, 감각이상)의 위험은 치료기간 및 용량에 의존적이다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200702/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:17Z",
-   "last_observed_at": "2026-12-13T05:27:17Z"
+   "last_observed_at": "2026-12-13T05:27:17Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200702/UD",
+   "official_revision_date": "20220214"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T17:56:30Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "ce8353b1a34f862931534a4d5f31390b4a46f1fce3dee7a51f043d71e3db641c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200702/UD"
  ]
 }

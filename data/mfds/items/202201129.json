@@ -28,10 +28,18 @@
    "revision_id": "202201129-952275de",
    "content_sha256": "952275de29f83e4148589a5fb7decda79ee0639a8aac51eb5d9808c8cfe5731b",
    "text": "일반적으로 피나스테리드로서 1일 1회 1.3mg을 경구투여하며, 식사와 관계없이 투여할 수 있다. 용량을 증량하면 유효성이 증대된다는 근거가 없다. 일반적으로 3개월 이상 복용해야 치료효과를 볼 수 있으며, 치료효과 유지를 위해 지속적으로 복용할 것을 권장한다. 치료 기간과 유효성을 지속적으로 평가해야 한다. 복용을 중단하면 12개월 내에 치료효과는 사라지게 된다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201129/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:18Z",
-   "last_observed_at": "2026-12-13T05:27:18Z"
+   "last_observed_at": "2026-12-13T05:27:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201129/UD",
+   "official_revision_date": "20220321"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T18:03:22Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "952275de29f83e4148589a5fb7decda79ee0639a8aac51eb5d9808c8cfe5731b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201129/UD"
  ]
 }

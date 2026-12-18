@@ -28,10 +28,18 @@
    "revision_id": "202200514-4bcc9046",
    "content_sha256": "4bcc9046106a9e3524091a439045d4a26017c82e19f02abafd0f35d1ba9493ab",
    "text": "위궤양, 십이지장궤양 : 증상에 따라 1일 1회 20/800 mg을 경구 투여한다. 통상 위궤양에는 8주까지, 십이지장궤양에는 6주까지 투여한다. 미란성 또는 궤양성 위식도역류질환 : 1일 1회 20/800 mg을 4 ∼ 8주간 투여한다. 프로톤펌프억제제(PPI, proton pump inhibitor)를 8주간 투여 후에도 치료되지 않은 경우, 추가로 8주간 20/800 mg을 1일 2회 경구 투여할 수 있다. 단, 20/800 mg 1일 2회 투여는 중증의 점막 손상이 확인된 환자에 한한다. 위식도역류질환의 장기간 유지요법 : 환자에 따라 1일 20/800 mg을 경구 투여한다. ◯ 간장애 환자 간경변 환자에서 간성뇌증의 이상반응이 보고되었다. 따라서 신중히 투여하여야 한다. ◯ 소아 소아에 대한 안전성이 확립되어 있지 않다. ◯ 고령자 간기능이 저하되어 있는 경우가 많으므로 신중히 투여한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200514/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:17Z",
-   "last_observed_at": "2026-12-13T05:27:17Z"
+   "last_observed_at": "2026-12-13T05:27:17Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200514/UD",
+   "official_revision_date": "20220128"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T02:28:18Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "4bcc9046106a9e3524091a439045d4a26017c82e19f02abafd0f35d1ba9493ab",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200514/UD"
  ]
 }

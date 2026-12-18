@@ -17,10 +17,12 @@
    "revision_id": "199604597-bfb0e405",
    "content_sha256": "bfb0e405250444701ef347c8f939c42f39dd2e87d5524e224aa73f46e77dd52a",
    "ee_text": "1. 소독제 또는 항생물질로 국소 또는 전신치료후 데데를라인균총의 정상화 2. 폐경기후의 질 세균총의 정상화 (예로서 에스트로겐 대용제 사용할 때 병용요법제로 사용) 3. 가드네렐라균 또는 칸디다 알비칸스에 의한 질염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604597/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:31Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604597/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:52:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bfb0e405250444701ef347c8f939c42f39dd2e87d5524e224aa73f46e77dd52a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604597/EE"
  ]
 }

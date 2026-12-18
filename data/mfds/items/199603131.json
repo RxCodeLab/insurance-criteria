@@ -17,10 +17,12 @@
    "revision_id": "199603131-3306e2e2",
    "content_sha256": "3306e2e2652ffc3dd5dc253f77fb2fcca0eedeaa9361738d104375ce2552cadc",
    "ee_text": "1. 간염, 호흡기 질환 등 세균 및 바이러스성 감염질환의 보조치료 2. 면역결핍증의 보조치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603131/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:28Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603131/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:51:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3306e2e2652ffc3dd5dc253f77fb2fcca0eedeaa9361738d104375ce2552cadc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603131/EE"
  ]
 }

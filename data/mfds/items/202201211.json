@@ -28,10 +28,18 @@
    "revision_id": "202201211-2348157c",
    "content_sha256": "2348157c5966d82f1fbee14d7ce445b8f76906e6021ac9adc560d2cb671dd4a6",
    "text": "1일 2회 크림을 도포한 후 멸균 거즈로 덮는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201211/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:18Z",
-   "last_observed_at": "2026-12-13T05:27:18Z"
+   "last_observed_at": "2026-12-13T05:27:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201211/UD",
+   "official_revision_date": "20220328"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T18:04:02Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2348157c5966d82f1fbee14d7ce445b8f76906e6021ac9adc560d2cb671dd4a6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201211/UD"
  ]
 }

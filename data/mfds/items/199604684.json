@@ -17,10 +17,12 @@
    "revision_id": "199604684-69351c0a",
    "content_sha256": "69351c0a79ffc33766278801d28eea2cf20a1679193fd11c8017f1ff2dc48688",
    "ee_text": "소세포폐암, 악성림프종, 급성백혈병, 고환종양, 방광암, 융모성질환",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604684/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:31Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604684/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:53:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "69351c0a79ffc33766278801d28eea2cf20a1679193fd11c8017f1ff2dc48688",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199604684/EE"
  ]
 }

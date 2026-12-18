@@ -17,10 +17,12 @@
    "revision_id": "199601069-5994f4c1",
    "content_sha256": "5994f4c18fd348c52ed64bce0d3b444683ac09393aef76efaca0479b2736f68f",
    "ee_text": "무좀, 완선(사타구니백선(증)), 체부백선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601069/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601069/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:17:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5994f4c18fd348c52ed64bce0d3b444683ac09393aef76efaca0479b2736f68f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601069/EE"
  ]
 }

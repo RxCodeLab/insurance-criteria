@@ -7,8 +7,8 @@
  "permit_date": "20260421",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M113810]스코폴리아 엑스10배산|[M223064]비스무트차질산염|[M223039]베르베린염화물수화물|[M223110]아크리놀수화물",
- "main_item_ingr_eng": "Acrinol Hydrate/Berberine Chloride Hydrate/Bismuth Subnitrate/Scopolia Extract Powder 10%",
+ "main_item_ingr": "[M110224]스코폴리아 엑스|[M223039]베르베린염화물수화물|[M223064]비스무트차질산염|[M223110]아크리놀수화물",
+ "main_item_ingr_eng": "Acrinol Hydrate/Berberine Chloride Hydrate/Bismuth Subnitrate/Scopolia Extract",
  "edi_code": "",
  "atc_code": "A07BB",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202601156",
@@ -17,21 +17,48 @@
    "revision_id": "202601156-5916d099",
    "content_sha256": "5916d0991cd72dfbbe011a9a4ee03fffa37b5cadb89ab6a552b2620939ce7ce4",
    "ee_text": "설사, 복통(배 아픔)을 수반하는 설사, 체함, 묽은 변, 토사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601156/EE",
+   "ee_doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:48:03Z",
-   "last_observed_at": "2026-12-13T05:27:45Z"
+   "last_observed_at": "2026-12-18T02:12:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601156/EE",
+   "official_revision_date": "2026-04-21"
   }
  ],
  "usage_revisions": [
   {
+   "revision_id": "202601156-bc419130",
+   "content_sha256": "bc419130f11eded126582473673abffe005f02e21d9a9ceac8746c0b66d4285b",
+   "text": "만15세 이상 및 성인 : 1회 2캡슐을 1일 3회 식후에 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "doc_id": "2",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-18T02:12:32Z",
+   "last_observed_at": "2026-12-18T02:12:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601156/UD",
+   "official_revision_date": "20261217"
+  },
+  {
    "revision_id": "202601156-202110e6",
    "content_sha256": "202110e6867f2fe5b9776127152c06fc414ba93d6cdd93c23605fd1a7b831d6d",
    "text": "성인 : 1회 2캡슐을 1일 3회 식후에 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601156/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:45Z",
-   "last_observed_at": "2026-12-13T05:27:45Z"
+   "last_observed_at": "2026-12-13T05:27:45Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601156/UD",
+   "official_revision_date": "20260421"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:12:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5916d0991cd72dfbbe011a9a4ee03fffa37b5cadb89ab6a552b2620939ce7ce4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601156/EE"
+ ],
+ "usage_history_fetched_at": "2026-12-18T02:12:32Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "bc419130f11eded126582473673abffe005f02e21d9a9ceac8746c0b66d4285b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202601156/UD"
  ]
 }

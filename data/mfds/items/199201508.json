@@ -7,7 +7,7 @@
  "permit_date": "19921027",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M100297]셀룰라제|[M227778]디메티콘|[M268886]우담즙건조엑스|[M040678]판크레아틴|[M100297]셀룰라제|[M227778]디메티콘|[M268886]우담즙건조엑스|[M040678]판크레아틴|[M100297]셀룰라제|[M227778]디메티콘|[M268886]우담즙건조엑스|[M040678]판크레아틴",
+ "main_item_ingr": "[M040678]판크레아틴|[M040678]판크레아틴|[M040678]판크레아틴|[M040678]판크레아틴|[M100297]셀룰라제|[M100297]셀룰라제|[M100297]셀룰라제|[M100297]셀룰라제|[M227778]디메티콘|[M227778]디메티콘|[M227778]디메티콘|[M227778]디메티콘|[M268886]우담즙건조엑스|[M268886]우담즙건조엑스|[M268886]우담즙건조엑스|[M273864]우담즙 건조엑스",
  "main_item_ingr_eng": "Cellulase/Dimethicone/Ox Bile Dried Extract/Pancreatin",
  "edi_code": "",
  "atc_code": "A09AA",
@@ -17,10 +17,12 @@
    "revision_id": "199201508-9d32e30d",
    "content_sha256": "9d32e30df111c6075da50774f130e9ef5ed98aa35dc213585cb3d96f7ca3d03a",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 식체(위체), 소화촉진, 소화불량으로 인한 위부팽만감",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201508/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:23:44Z",
-   "last_observed_at": "2026-12-13T05:25:09Z",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-18T02:12:31Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201508/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:09Z",
    "last_observed_at": "2026-12-13T05:25:09Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:12:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9d32e30df111c6075da50774f130e9ef5ed98aa35dc213585cb3d96f7ca3d03a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199201508/EE"
  ]
 }

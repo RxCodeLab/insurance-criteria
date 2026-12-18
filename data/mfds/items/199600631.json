@@ -17,10 +17,12 @@
    "revision_id": "199600631-2e357a03",
    "content_sha256": "2e357a0313c9fd713338387cbea8e332f424d5b540cb922c9d46eea62116afff",
    "ee_text": "정신분열병, 수술전·후의 구토, 메니에르증후군에 의한 어지러움, 이명",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600631/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:07Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600631/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:14:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2e357a0313c9fd713338387cbea8e332f424d5b540cb922c9d46eea62116afff",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600631/EE"
  ]
 }

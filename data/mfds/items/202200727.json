@@ -29,10 +29,18 @@
    "revision_id": "202200727-a3396ea3",
    "content_sha256": "a3396ea3c1176918a524d51e1b5dfe1a9cc065588e3d23fe299d1aaf5d5dd577",
    "text": "만 8세 이상 및 성인 : 1일 1회, 1회 2정을 식후 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200727/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:17Z",
-   "last_observed_at": "2026-12-13T05:27:17Z"
+   "last_observed_at": "2026-12-13T05:27:17Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200727/UD",
+   "official_revision_date": "20220216"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T17:57:37Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "a3396ea3c1176918a524d51e1b5dfe1a9cc065588e3d23fe299d1aaf5d5dd577",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200727/UD"
  ]
 }

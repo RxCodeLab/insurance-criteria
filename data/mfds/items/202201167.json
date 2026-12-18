@@ -28,10 +28,18 @@
    "revision_id": "202201167-f0f6deca",
    "content_sha256": "f0f6deca79da66735e2fd174321155c48cab0173a608396cefb73bfe3fe962bb",
    "text": "사용 전 잘 흔들어 적당량을 젖은 모발 및 두피에 도포 및 마사지 후 헹구어 낸다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201167/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:18Z",
-   "last_observed_at": "2026-12-13T05:27:18Z"
+   "last_observed_at": "2026-12-13T05:27:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201167/UD",
+   "official_revision_date": "20220323"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T18:03:57Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f0f6deca79da66735e2fd174321155c48cab0173a608396cefb73bfe3fe962bb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201167/UD"
  ]
 }

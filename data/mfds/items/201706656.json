@@ -12,16 +12,18 @@
  "edi_code": "665002340",
  "atc_code": "N02BE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201706656",
- "history_fetched_at": "2026-08-27T13:01:19Z",
+ "history_fetched_at": "2026-12-18T02:12:31Z",
  "revisions": [
   {
    "revision_id": "201706656-aaf8e34d",
    "content_sha256": "aaf8e34dc51fcc8cb9c0ead716699f4933810b8012785fdc95b5d6883149dc42",
    "ee_text": "해열 및 감기에 의한 동통(통증)과 두통, 치통, 근육통, 허리동통(통증), 생리통, 관절통의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706656/EE",
+   "ee_doc_id": "2",
    "first_observed_at": "2026-08-27T13:01:19Z",
    "last_observed_at": "2026-11-28T21:15:23Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706656/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:26:20Z",
    "last_observed_at": "2026-12-13T05:26:20Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "aaf8e34dc51fcc8cb9c0ead716699f4933810b8012785fdc95b5d6883149dc42",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201706656/EE"
  ]
 }

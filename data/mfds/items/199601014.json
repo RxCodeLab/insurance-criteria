@@ -17,10 +17,12 @@
    "revision_id": "199601014-364513d6",
    "content_sha256": "364513d677f8aeb9fe5431a70caf7c34ca1fb5946e514629ef95f45ac9d75a3d",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 치주질환[치아지지조직질환, 치은염, 치주증(유년형 치주염)]",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601014/EE",
+   "ee_doc_id": "21",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:11Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601014/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:16:58Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "364513d677f8aeb9fe5431a70caf7c34ca1fb5946e514629ef95f45ac9d75a3d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601014/EE"
  ]
 }

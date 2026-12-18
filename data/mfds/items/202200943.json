@@ -28,10 +28,18 @@
    "revision_id": "202200943-648a7046",
    "content_sha256": "648a70468bd5329fe89bbb3106d382265ad1a169018973f03ea7b9f0d6444d01",
    "text": "용법은 1일 3회 식후 30분에 복용하는 것으로 한다. 다만, 매 식후 및 필요한 경우는 취침시에 복용하는 것으로 하고 원칙적으로 복용간격은 4시간으로 한다. 만 15세 이상 30 mL 만 11세 이상 – 만 15세 미만 20 mL 만 7세 이상 – 만 11세 미만 15 mL 만 3세 이상 – 만 7세 미만 10 mL 만 2세 이상 – 만 3세 미만 7.5 mL 만2세 미만의 영·유아를 대상으로 하는 용법은 인정하지 아니한다. 다만, 꼭 필요할 경우 의사의 진료를 받는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200943/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:18Z",
-   "last_observed_at": "2026-12-13T05:27:18Z"
+   "last_observed_at": "2026-12-13T05:27:18Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200943/UD",
+   "official_revision_date": "20220304"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T18:00:15Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "648a70468bd5329fe89bbb3106d382265ad1a169018973f03ea7b9f0d6444d01",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200943/UD"
  ]
 }

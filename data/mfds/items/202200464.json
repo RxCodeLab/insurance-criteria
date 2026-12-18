@@ -28,10 +28,18 @@
    "revision_id": "202200464-7c4ab930",
    "content_sha256": "7c4ab9306446625f197158913f0aad75706622fbefb87fc1b80fbf6d9a228471",
    "text": "1일 1～수회(여러 차례) 환부(질환 부위)를 씻은 다음 이 약을 바른 후 충분히 문지른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200464/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:17Z",
-   "last_observed_at": "2026-12-13T05:27:17Z"
+   "last_observed_at": "2026-12-13T05:27:17Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200464/UD",
+   "official_revision_date": "20220127"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T02:25:56Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "7c4ab9306446625f197158913f0aad75706622fbefb87fc1b80fbf6d9a228471",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200464/UD"
  ]
 }

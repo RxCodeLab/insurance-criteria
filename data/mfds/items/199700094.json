@@ -17,10 +17,12 @@
    "revision_id": "199700094-f9b42d1a",
    "content_sha256": "f9b42d1a4ac264db8d4f6b714bd35bc80ffc65c5caba979e647f936c14d3e0b7",
    "ee_text": "(주사제 300 mgI/mL) 1. 뇌수조조영 2. 척수조영 3. 혈관조영 : 동맥조영, 정맥조영 4. 정맥요로조영(IVP) 5. CT 조영증강",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700094/EE",
+   "ee_doc_id": "23",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:36Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700094/EE",
+   "official_revision_date": "2023-12-28"
   },
   {
    "revision_id": "199700094-38d5e1a6",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:55:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f9b42d1a4ac264db8d4f6b714bd35bc80ffc65c5caba979e647f936c14d3e0b7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700094/EE"
  ]
 }

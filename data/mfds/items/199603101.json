@@ -17,10 +17,12 @@
    "revision_id": "199603101-af8f66aa",
    "content_sha256": "af8f66aa1e7318c2a1cc921ac2c797ae159c8a53864654c03d137bc0746053b5",
    "ee_text": "○ 유효균종 황색포도구균, 용혈연쇄구균, 폐렴연쇄구균, 대장균, 클레브시엘라, 프로테우스 미라빌리스, 인플루엔자균 ○ 적응증 - 인두염, 편도염 - 신우신염, 방광염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603101/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:25Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603101/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:50:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "af8f66aa1e7318c2a1cc921ac2c797ae159c8a53864654c03d137bc0746053b5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199603101/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199600905-18ccb27b",
    "content_sha256": "18ccb27bbd51d2c7cf3a056b74211f2ba6f3b39581997b4edfde450e3654808c",
    "ee_text": "눈물 분비 부족 및 점액 부족에 의한 눈의 건조",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600905/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:09Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600905/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:15:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "18ccb27bbd51d2c7cf3a056b74211f2ba6f3b39581997b4edfde450e3654808c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600905/EE"
  ]
 }

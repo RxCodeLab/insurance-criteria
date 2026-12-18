@@ -17,10 +17,12 @@
    "revision_id": "199601995-bca3b34a",
    "content_sha256": "bca3b34a2e0da934d5cc526f9247dac679338d0fcf53fd67cb1ff5c8b01f6b71",
    "ee_text": "월경불순, 자궁허냉, 대하, 적탁(赤濁, 소변이 혼탁한 적색을 띠는 증상), 백탁(白濁, 소변이 혼탁한 백색을 띠는 증상), 월경시 요통, 복통, 두통, 어지러움, 손·발의 차가움, 소화불량, 혈액부족, 쇠약, 건망, 정충(怔忡, 심계항진), 빈뇨, 구역, 구토, 히스테리, 냉적, 혈적, 생리기능 장애",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601995/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601995/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:46:14Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bca3b34a2e0da934d5cc526f9247dac679338d0fcf53fd67cb1ff5c8b01f6b71",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601995/EE"
  ]
 }

@@ -12,16 +12,18 @@
  "edi_code": "644309560",
  "atc_code": "A07AA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202006034",
- "history_fetched_at": "2026-08-27T12:25:37Z",
+ "history_fetched_at": "2026-12-18T02:12:31Z",
  "revisions": [
   {
    "revision_id": "202006034-ce6a7718",
    "content_sha256": "ce6a7718cd5aea0c433144c251e75df02394e5c4371c18dd0afee2b50c95781e",
    "ee_text": "포도구균에 의한 소장결장염 및 클로스트리듐 다이피셀에 의한 항생물질 관련 위막성대장염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006034/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T12:25:37Z",
    "last_observed_at": "2026-11-28T21:15:29Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006034/EE",
+   "official_revision_date": "2020-08-27"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:27:01Z",
    "last_observed_at": "2026-12-13T05:27:01Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ce6a7718cd5aea0c433144c251e75df02394e5c4371c18dd0afee2b50c95781e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202006034/EE"
  ]
 }

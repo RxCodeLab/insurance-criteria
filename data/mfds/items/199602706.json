@@ -17,10 +17,12 @@
    "revision_id": "199602706-249b6c88",
    "content_sha256": "249b6c88ca8dfe088f43ed6769abb1121aff788df9edbfca1a21322e7adb2b86",
    "ee_text": "1. 초기 파킨슨증후군의 단독요법(레보도파 치료시작 시기 연장) 2. 레보도파 제제와 병용투여 시 레보도파의 효과를 증가, 지속(레보도파 감량 가능)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602706/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:23Z",
-   "last_observed_at": "2026-12-13T05:25:11Z"
+   "last_observed_at": "2026-12-13T05:25:11Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602706/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T17:49:25Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "249b6c88ca8dfe088f43ed6769abb1121aff788df9edbfca1a21322e7adb2b86",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199602706/EE"
  ]
 }

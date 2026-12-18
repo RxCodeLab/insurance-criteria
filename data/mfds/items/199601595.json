@@ -17,10 +17,12 @@
    "revision_id": "199601595-e32130dc",
    "content_sha256": "e32130dc0a150f7f7019ac261927610a226cb5ea10dcf5c48ab2cb6165be22e6",
    "ee_text": "쉰 목소리, 인후불쾌감",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601595/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:47Z",
    "last_observed_at": "2026-12-13T05:25:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601595/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:20:48Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e32130dc0a150f7f7019ac261927610a226cb5ea10dcf5c48ab2cb6165be22e6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199601595/EE"
  ]
 }

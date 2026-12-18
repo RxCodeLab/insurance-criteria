@@ -17,10 +17,12 @@
    "revision_id": "201501015-ea404931",
    "content_sha256": "ea40493156464fe46c2a0b375dee5680a487910c6c287173ad92b4f46d927c0a",
    "ee_text": "대상 동물 효능ㆍ효과 적 응 증 개, 고양이, 야생동물 (1) 개, 고양이와 야생동물의 마취 보정, 검진 및 소수술, 대수술 (2) 사용량에 따라 20~60분간 마취됨.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501015/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:48:32Z",
-   "last_observed_at": "2026-12-13T05:25:59Z"
+   "last_observed_at": "2026-12-13T05:25:59Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501015/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:59Z",
    "last_observed_at": "2026-12-13T05:25:59Z"
   }
+ ],
+ "history_fetched_at": "2026-12-18T02:12:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ea40493156464fe46c2a0b375dee5680a487910c6c287173ad92b4f46d927c0a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201501015/EE"
  ]
 }
