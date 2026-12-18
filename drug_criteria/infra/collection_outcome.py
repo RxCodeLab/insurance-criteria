@@ -5,6 +5,10 @@ from urllib.error import HTTPError
 from drug_criteria.infra.common import TransportError
 
 
+class CollectionFailuresRecorded(ValueError):
+    """The collector already classified the underlying failures."""
+
+
 def failure_class(error: BaseException) -> str:
     while error is not None:
         if isinstance(error, HTTPError):
@@ -29,7 +33,9 @@ def run_fetch(main):
         return main()
     except (Exception, SystemExit) as exc:
         if not isinstance(exc, SystemExit) or exc.code not in (0, None):
+            cause = (exc.__cause__ or exc.__context__) if isinstance(exc, SystemExit) else exc
+            summarized = cause is None or isinstance(cause, CollectionFailuresRecorded)
             path = os.environ.get("COLLECTION_FAILURES")
-            if path and not Path(path).exists():
-                note_failure(exc)
+            if path and (not summarized or not Path(path).exists()):
+                note_failure(cause if cause is not None else exc)
         raise

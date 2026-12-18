@@ -532,7 +532,7 @@ def stage4b_coverage(sources, data):
 
 
 def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_count=0, as_of=None,
-                      drug_rows=(), collected_through=None, hira_reviewed_through=None,
+                      drug_rows=(), drug_collected_through=None, benefit_collected_through=None, hira_reviewed_through=None,
                       reviewed_conflicts=None, reviewed_successions=None, reviewed_renames=None, product_codes=(), stage4b=None):
     sources = load_registry()
     as_of = as_of or today_kst()
@@ -547,9 +547,9 @@ def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_
             if entry["class_no"]:
                 key = entry["block_identity"], doc["version"]["행정규칙일련번호"]
                 drug_sources[key].append((entry["attachment_ordinal"], entry.get("attachment_sha256")))
-    if collected_through:
-        parse_date(collected_through)
-    drug_horizon = min(as_of, collected_through) if collected_through else max(
+    if drug_collected_through:
+        parse_date(drug_collected_through)
+    drug_horizon = min(as_of, drug_collected_through) if drug_collected_through else max(
         (str(doc["version"].get("발령일자") or "") for doc in publication.documents), default="")
     date_members = [member for member in drug_date_members(drug_rows, drug_horizon)
                     if drug_sources.get((member["item_id"], member["revision_id"]), [])
@@ -574,7 +574,9 @@ def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_
         checked_through = benefit_note["checked_through"]
         if parse_date(first) > parse_date(checked_through):
             raise ValueError("보험급여 고시의 수록 범위를 확인할 수 없습니다.")
-        horizon = min(as_of, max(checked_through, collected_through or checked_through))
+        if benefit_collected_through:
+            parse_date(benefit_collected_through)
+        horizon = min(as_of, benefit_collected_through or checked_through)
     by_series = {series: [] for series in BOOKS}
     for document in series_documents:
         for entry in document["entries"]:

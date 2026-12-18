@@ -122,7 +122,7 @@ def revision_title_errors(documents: Iterable[dict]) -> list[str]:
     return sorted(errors)
 
 
-def _notice_list_errors(metas: dict[str, dict], data: Path) -> list[str]:
+def notice_list_errors(metas: dict[str, dict], data: Path) -> list[str]:
     path = data / "versions.json"
     errors = []
     try:
@@ -272,7 +272,7 @@ def validate_law(
 
     if reviews.keys() - metas.keys():
         errors.append("이용 검토 기록의 연결 고시가 없습니다")
-    errors.extend(_notice_list_errors(metas, data))
+    errors.extend(notice_list_errors(metas, data))
     normalized: dict[str, dict] = {}
     for path in sorted(normalized_path.glob("*.json")) if normalized_path.exists() else []:
         try:

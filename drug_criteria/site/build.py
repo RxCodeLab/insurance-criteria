@@ -85,13 +85,13 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     compiled = None
     if source_guard:
         permit_grants = {row["item_seq"]: search_join_grant(
-            "mfds", "alias", row, inputs.mfds_checked_through or inputs.last_success_date or row["permit_date"],
+            "mfds", "alias", row, inputs.mfds_checked_through or inputs.source_dates.get("mfds") or row["permit_date"],
             [row["item_seq"], "item_name", "main_item_ingr", "main_item_ingr_eng", "permit_date", "status"])
             for row in summaries}
         alias_grants = {key: tuple(permit_grants[seq] for seq in matches) for key, matches in name_witnesses.items()}
         citation_grants = {row["insurance_code"].lower(): search_join_grant(
             "hira-product-catalogue", "code", row,
-            inputs.hira_products_fetched_on or inputs.last_success_date or row["effective_date"],
+            inputs.hira_products_fetched_on or inputs.source_dates.get("hira_products") or row["effective_date"],
             [row["insurance_code"], "insurance_code"]) for row in inputs.hira_products}
         compiled = compile_search_projection(public_documents, names, inputs.class_headings, paths=new_paths,
                                              drug_editions=drug_editions, product_codes=product_codes,
@@ -135,7 +135,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     if coverage is not None:
         emit("coverage/phase1.json", inputs.coverage)
 
-    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date, inputs.stale_sources)
+    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.latest_collected, inputs.stale_sources)
     target_digest, target_entries = "", []
     target_authorizations = {}
     target_routes = None
@@ -175,7 +175,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                                        products=inputs.hira_products, permits=permits, faq=faq,
                                        fetched_on=inputs.hira_products_fetched_on,
                                        mfds_checked=inputs.mfds_checked_through, footer=footer,
-                                       collected=inputs.last_success_date, newest_notices=inputs.newest_notices):
+                                       collected=inputs.latest_collected, newest_notices=inputs.newest_notices):
             if source_guard:
                 target_heading_receipt(page, headings.get(path))
             content = page.encode()
@@ -183,13 +183,13 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             emit(path, content)
             target_entries.append(path)
     book_pages = approved_book_pages(books, inputs, members) if books is not None else {}
-    for path, page in criterion_pages(groups, catalog, footer, names, members, inputs.last_success_date,
+    for path, page in criterion_pages(groups, catalog, footer, names, members, inputs.latest_collected,
                                       inputs.newest_notices):
         emit(path, book_pages.pop(path, page).encode())
     if book_pages:
         raise ValueError("심평원 책자 이력 페이지의 허용 목록이 일치하지 않습니다.")
     for path, page in annex_pages(annex_documents(criteria_documents), footer, coverage=coverage is not None,
-                                  collected=inputs.last_success_date):
+                                  collected=inputs.latest_collected):
         emit(path, page.encode())
     for path, page in page_redirects(catalog, inputs.redirects):
         emit(path, page.encode())
@@ -206,7 +206,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     if shared:
         emit("coverage/index.html", shared[1])
     stage4b_digest, stage4b_assets = (
-        stage4b_output(inputs.stage4b, coverage, inputs.relations, inputs.last_success_date, emit)
+        stage4b_output(inputs.stage4b, coverage, inputs.relations, inputs.latest_collected, emit)
         if inputs.stage4b is not None else ("", None)
     )
     if books is None:
@@ -214,7 +214,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                                  series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
                                  coverage=coverage, coverage_bytes=inputs.coverage, target_digest=target_digest,
                                  stage4b_digest=stage4b_digest, notice_grams=grams,
-                                 collected=inputs.last_success_date, newest_notices=inputs.newest_notices)
+                                 collected=inputs.latest_collected, newest_notices=inputs.newest_notices)
         home = (home + "\n").encode()
     else:
         home = approved_home(inputs, books, mfds_build, lookup_bytes=lookup_bytes, product_digest=product_digest,
@@ -320,7 +320,7 @@ def approved_book_pages(books: dict, inputs: SiteInputs, members: dict | None = 
         groups[row["page_path"]].append({
             **row, "notice_date": notice_date, "class_no": row["series_label"],
         })
-    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date, inputs.stale_sources)
+    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.latest_collected, inputs.stale_sources)
     paths = {row["key"]: row["page_path"].removeprefix("criteria/") for row, _ in books.values()}
     pages = {}
     for path, records in groups.items():
@@ -328,7 +328,7 @@ def approved_book_pages(books: dict, inputs: SiteInputs, members: dict | None = 
         newest = records[0]
         page = criteria_page(newest, records, path, heading=f'{newest["title"]} · {newest["series_label"]}',
                              class_label=newest["class_header"], coverage_members=members or {}, notice_paths=paths,
-                             collected=inputs.last_success_date)
+                             collected=inputs.latest_collected)
         pages[unquote(path)] = page.replace(FOOTER_LABEL_PLACEHOLDER, footer) + "\n"
     return pages
 
@@ -364,11 +364,11 @@ def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
     catalog.extend({"series": series, "title": row["title"], "class_header": row["class_header"],
                     "path": row["page_path"]} for (series, _), (_, row) in book_revisions.items())
     catalog.sort(key=lambda row: row["title"].casefold())
-    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date, inputs.stale_sources)
+    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.latest_collected, inputs.stale_sources)
     home = render_index_page(catalog, footer, inputs.documents, latest_notice_date(inputs.documents), mfds_build,
                              series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
                              coverage=json.loads(inputs.coverage), coverage_bytes=inputs.coverage,
                              target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=notice_grams,
-                             collected=inputs.last_success_date,
+                             collected=inputs.latest_collected,
                              newest_notices=inputs.newest_notices)
     return (home + "\n").encode()

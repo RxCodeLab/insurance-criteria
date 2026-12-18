@@ -110,7 +110,7 @@ def test_last_success_label_reads_state_file_and_omits_failure_detail(tmp_path, 
 
     state.write_text(json.dumps({"last_success_date": "20260906"}), encoding="utf-8")
     label = metadata.last_success_label(inputs.read_last_success_date(state))
-    assert label == '<span class="footer-date">마지막 수집 성공: 2026-09-06</span> · '
+    assert label == '<span class="footer-date">최근 수집: 2026-09-06</span> · '
     assert "실패" not in label and "시도" not in label and "warn" not in label
 
     state.write_text("not json", encoding="utf-8")
@@ -142,7 +142,7 @@ def test_index_footer_shows_last_success_date_without_failure_markup(tmp_path, m
     for content in (page, detail):
         section = footer(content)
         assert "수록 고시 중 최근 발령일: 2024-12-31" in section
-        assert "마지막 수집 성공: 2026-09-06" in section
+        assert "최근 수집: 2026-09-06" in section
         assert "실패" not in section and "시도" not in section and "warn" not in section
 
 
@@ -154,16 +154,25 @@ def test_site_footer_names_only_sources_with_older_collection_dates(tmp_path, si
     (normalized / "seq-1.json").write_text(json.dumps(normalized_document()), encoding="utf-8")
     public = tmp_path / "public"
     state = {"last_success_date": "20261215", "source_dates": dict.fromkeys(SOURCES, "20261218")}
-    state["source_dates"].update(mfds="20261215", hira="20261217")
+    state["source_dates"].update(law="20261216", mfds="20261215", hira="20261217")
     (tmp_path / "collection.json").write_text(json.dumps(state), encoding="utf-8")
     publication_cli.publish(tmp_path, public)
 
     for page in (public / "index.html", next((public / "criteria").glob("*.html"))):
         footer = page.read_text().split("<footer>", 1)[1].split("</footer>", 1)[0]
-        assert '<span class="footer-date">식약처 허가정보 20261215 수집분</span>' in footer
-        assert '<span class="footer-date">심평원 항암요법·심사지침 20261217 수집분</span>' in footer
-        assert "마지막 수집 성공: 2026-12-15" in footer
-        assert footer.count("수집분") == 2
+        assert '<span class="footer-date">식약처 허가정보 2026-12-15 수집분</span>' in footer
+        assert '<span class="footer-date">심평원 항암요법·심사지침 2026-12-17 수집분</span>' in footer
+        assert '<span class="footer-date">보건복지부 약제 고시 2026-12-16 수집분</span>' in footer
+        assert "최근 수집: 2026-12-18" in footer
+        assert footer.count("수집분") == 3
+
+
+@pytest.mark.parametrize("dates", [[], {"law": "20260230"}, {"hira": None}])
+def test_invalid_source_dates_raise_the_collection_file_error(tmp_path, dates):
+    state = tmp_path / "collection.json"
+    state.write_text(json.dumps({"last_success_date": "20261215", "source_dates": dates}))
+    with pytest.raises(RuntimeError, match="수집 상태 파일 형식"):
+        inputs.read_collection_status(state)
 
 
 def test_identity_slug_is_stable_across_title_changes(tmp_path, monkeypatch, site_class_names):
@@ -413,7 +422,7 @@ def test_notice_dates_are_escaped_in_published_markup(tmp_path, monkeypatch, sit
     detail = next((public / "criteria").glob("*.html")).read_text()
     for page in (index, detail):
         assert "최근 발령일: &lt;b&gt;2-02-61" in page
-        assert "마지막 수집 성공: &lt;u&gt;2-02-61" in page
+        assert "최근 수집: &lt;u&gt;2-02-61" in page
     assert "&lt;b&gt;2-02-61 시행" in detail
     assert "고시 제&lt;i&gt;시험호" in detail
     assert "<b>" not in index + detail and "<u>" not in index + detail

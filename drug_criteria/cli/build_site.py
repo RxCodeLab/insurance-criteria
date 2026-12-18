@@ -174,7 +174,9 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                     print(f'분류 기준 대상 검토 {node} → {", ".join(keys)}', file=sys.stderr)
             coverage, books = assemble_coverage(publication, series_documents, series_notes, page_slugs,
                                                 mfds_count=len(inputs.mfds_items or ()), as_of=as_of, drug_rows=drug_rows,
-                                                collected_through=inputs.last_success_date, stage4b=inputs.stage4b,
+                                                drug_collected_through=inputs.source_dates.get("law"),
+                                                benefit_collected_through=inputs.source_dates.get("benefit"),
+                                                stage4b=inputs.stage4b,
                                                 hira_reviewed_through=inputs.hira_reviewed_through,
                                                 product_codes={row["insurance_code"].lower() for row in inputs.hira_products})
             published_text = set(restricted.fingerprints)

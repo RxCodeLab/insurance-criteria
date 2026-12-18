@@ -329,6 +329,7 @@ ALLOWED_IMPORTS = {
     "contracts.mfds_paths": {"contracts.paths"},
     "contracts.paths": set(),
     "contracts.product_names": set(),
+    "contracts.collection": set(),
     "contracts.coverage_dates": set(),
     "contracts.coverage_display": {"contracts.text_normalization"},
     "contracts.public_paths": set(),
@@ -505,12 +506,12 @@ ALLOWED_IMPORTS = {
     "site.data": {"contracts.criterion_text", "contracts.site_series"},
     "site.home": {"contracts.stage4b", "contracts.criteria_constants", "contracts.hira_products", "contracts.site_series", "search.drug_targets", "search.names", "site.assets", "site.coverage", "site.metadata", "site.urls"},
     "site.inputs": {
-        "storage.collection",
+        "contracts.collection", "storage.collection",
         "storage.stage4b",
         "contracts.publication", "storage.class_names", "storage.hira_products", "storage.hira_snapshot", "storage.mfds_public",
         "storage.mfds_state",
     },
-    "site.metadata": {"storage.collection", "search.names", "site.assets", "site.urls"},
+    "site.metadata": {"contracts.collection", "search.names", "site.assets", "site.urls"},
     "site.presentation.body": {
         "contracts.criteria_constants", "contracts.table_records", "site.presentation.criterion",
         "site.presentation.tables",
@@ -564,7 +565,7 @@ ALLOWED_IMPORTS = {
         "sources.mfds.history_html",
     },
     "storage.class_names": {"contracts.paths"},
-    "storage.collection": {"contracts.coverage_dates", "infra.common"},
+    "storage.collection": {"contracts.collection", "contracts.coverage_dates", "infra.common"},
     "storage.criteria_db": {"infra.common"},
     "storage.fingerprints": {"infra.common"},
     "storage.hira_snapshot": {"infra.common"},
@@ -605,6 +606,8 @@ ALLOWED_IMPORTS = {
         "verify.db", "verify.law", "verify.mfds", "verify.outline", "verify.tables",
     },
     "verify.book_text": {"contracts.lookup_scoring", "contracts.table_records"},
+    "verify.collection_fallbacks": {"contracts.collection", "contracts.coverage_dates", "infra.common",
+                                    "sources.law.benefit", "sources.law.drug", "verify.law"},
     "verify.coverage": {"contracts.coverage_dates", "contracts.coverage_display", "contracts.hira_products", "contracts.paths", "contracts.public_search",
                         "contracts.onc_titles", "contracts.site_series", "infra.common", "l1.benefit_succession",
                         "contracts.criterion_codes", "contracts.ledger_successions", "verify.series"},
@@ -751,6 +754,15 @@ def test_project_import_graph(import_graph):
         tuple(TopologicalSorter(import_graph).static_order())
     except CycleError as exc:
         pytest.fail("순환 import: " + " → ".join(exc.args[1]))
+
+
+def test_site_metadata_does_not_import_collection_storage():
+    subprocess.run([
+        sys.executable, "-c",
+        "import sys; import drug_criteria.site.metadata; "
+        "assert 'drug_criteria.storage.collection' not in sys.modules; "
+        "assert 'drug_criteria.infra.common' not in sys.modules",
+    ], cwd=ROOT, check=True)
 
 
 def test_cross_layer_imports(import_graph):

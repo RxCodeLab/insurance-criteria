@@ -2,6 +2,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from drug_criteria.contracts.collection import SOURCES
 from drug_criteria.contracts.publication import HiraPublicationError, PublicationInputError, PublicationRecords, hira_document
 from drug_criteria.storage.class_names import CLASS_NAMES_PATH, resolve_class_headings
 from drug_criteria.storage.collection import read_collection, source_date, stale_source_dates
@@ -34,6 +35,11 @@ class SiteInputs:
     newest_notices: dict = field(default_factory=dict)
     stage4b: Stage4bInputs | None = None
     stale_sources: dict[str, str] = field(default_factory=dict)
+    source_dates: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def latest_collected(self) -> str:
+        return max(self.source_dates.values(), default="") or self.last_success_date
 
 
 def read_collection_status(path: Path) -> dict:
@@ -79,6 +85,7 @@ def load_site_inputs(data_root: Path, *, publication: PublicationRecords | None 
             "": source_date(collection, "law"), "mohw_benefit": source_date(collection, "benefit"),
         }),
         stale_sources=stale_source_dates(collection),
+        source_dates={source: source_date(collection, source) for source in SOURCES},
     )
 
 

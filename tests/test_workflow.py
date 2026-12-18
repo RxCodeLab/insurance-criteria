@@ -210,27 +210,25 @@ def test_material_audit_is_a_merge_check_independent_of_publication(tmp_path):
         assert output.read_text().splitlines()[-1] == f"changed={expected}", path
         base = head
 
-def test_supplement_collection_failure_blocks_publication():
-    steps = [step.get("name") for step in _steps("build")]
-    supplement = "Check ministry supplementary attachments"
-    assert steps.index("Fetch law notices") < steps.index(supplement) < steps.index("Normalize and build SQLite")
-    step = _step("build", supplement)
-    assert not step.get("continue-on-error", False)
-    assert "mohw --new" in step["run"]
-    reviewed = _step("build", "Restore reviewed supplementary attachments")
-    assert "if" not in reviewed and not reviewed.get("continue-on-error")
-    assert reviewed["env"]["OFFLINE"] == "${{ github.event_name == 'push' }}"
-    assert 'if [ "$OFFLINE" = true ]; then args+=(--offline); fi' in reviewed["run"]
-    assert 'args=(--cache "$RUNNER_TEMP/qa-cache")' in reviewed["run"]
-    assert 'fetch_qa_sources restore "${args[@]}"' in reviewed["run"]
-    restore = _step("build", "Restore reviewed supplement cache")
-    save = _step("build", "Save verified supplement cache")
-    ordered = ("Restore reviewed supplement cache", supplement, reviewed["name"], "Save verified supplement cache")
-    assert [steps.index(name) for name in ordered] == sorted(steps.index(name) for name in ordered)
-    assert restore["uses"].startswith("actions/cache/restore@") and save["uses"].startswith("actions/cache/save@")
-    assert restore["with"]["path"] == save["with"]["path"] == "${{ runner.temp }}/qa-cache"
-    assert "hashFiles('data/qa_publication.json')" in restore["with"]["key"]
-    assert save["if"] == f"{COLLECTION_ONLY} && steps.qa_cache.outputs.cache-hit != 'true'"
+def test_auxiliary_fetch_failures_are_reported_without_skipping_offline_verification(tmp_path):
+    names = [step.get("name") for step in _steps("build")]
+    steps = [_step("build", name) for name in (
+        "Check ministry supplementary attachments", "Download missing reviewed supplementary attachments",
+        "Refresh treatment material observation",
+    )]
+    assert all(step["continue-on-error"] for step in steps)
+    assert "mohw --new" in steps[0]["run"]
+    assert "steps.supplement_discovery.outcome == 'success'" in _step("build", AUDIT)["env"]["QA_REVIEW_PATH"]
+    reviewed = _step("build", "Verify reviewed supplementary attachments offline")
+    assert not reviewed.get("continue-on-error") and "restore --offline" in reviewed["run"]
+    assert names.index(steps[1]["name"]) < names.index(reviewed["name"]) < names.index("Normalize and build SQLite")
+    report = _step("build", "Report auxiliary collection failures")
+    summary = tmp_path / "summary"
+    subprocess.run(["bash", "-e", "-c", report["run"]], check=True,
+                   env={**os.environ, "GITHUB_STEP_SUMMARY": str(summary), "DISCOVERY": "failure",
+                        "DOWNLOAD": "failure", "MATERIAL": "failure"})
+    for label in ("보충 첨부 후보 수집 실패", "검토 첨부 다운로드 실패", "치료재료 관측판 갱신 실패"):
+        assert label in summary.read_text()
 
 
 def test_upstream_failures_block_publication_and_are_reported():
@@ -251,9 +249,13 @@ def test_upstream_failures_block_publication_and_are_reported():
     assert gate["if"] == COLLECTION_ONLY and not gate.get("continue-on-error")
     assert set(gate["env"]) >= {f"{source.upper()}_FETCH" for source in sources}
     assert _step("build", "Record last successful collection date")["if"] == COLLECTION_ONLY
-    assert jobs["report-upstream"]["if"] == f"always() && !cancelled() && {COLLECTION_ONLY} && (" + " || ".join(
-        f"needs.build.outputs.{source}_fetch == 'failure'" for source in sources
-    ) + ")"
+    report_gate = jobs["report-upstream"]["if"]
+    assert report_gate.startswith(f"always() && !cancelled() && {COLLECTION_ONLY} &&")
+    for source in sources:
+        assert f"needs.build.outputs.{source}_fetch == 'failure'" in report_gate
+        assert f"needs.build.outputs.{source}_fetch == 'success'" in report_gate
+    assert "${source^^}" not in gate["run"]
+    assert "from drug_criteria.verify.collection_fallbacks import verify_fallbacks" in gate["run"]
 
 
 def test_secret_audit_is_a_fail_closed_step_before_publication():
@@ -732,14 +734,14 @@ def test_build_site_no_longer_receives_collection_status():
     ]
 
 
-def test_collection_marker_runs_after_candidate_verification_and_before_site():
+def test_collection_marker_runs_before_candidate_verification_and_site():
     record_name = "Record last successful collection date"
     record = _step("build", record_name)
     assert record["if"] == COLLECTION_ONLY
     assert record["env"]["SUCCESSFUL_SOURCES"] == "${{ steps.collect.outputs.succeeded }}"
     names = [step.get("name") for step in _steps("build")]
     order = [names.index(name) for name in
-             (SOURCE_GATE, HIRA_GUARD, "Verify candidate publication", record_name, "Build static search")]
+             (SOURCE_GATE, HIRA_GUARD, record_name, "Verify candidate publication", "Build static search")]
     assert order == sorted(order)
 
 
@@ -795,7 +797,7 @@ def collection_runner(tmp_path, benefit_candidate):
         )
         (hira / f"{folder}.json").write_text(json.dumps([row | {"html": f"{folder}/1.html"}]))
         listings["guideline_search" if folder == "guideline_amendment" else folder] = [row]
-    (hira / "listings.json").write_text(json.dumps(listings))
+    (hira / "listings.json").write_text(json.dumps(listings | {"onc_board_checked_on": "20261214"}))
 
     receipt = repo / "data/hira_products.manifest.json"
     shutil.copyfile(receipt, data / receipt.name)
@@ -807,15 +809,20 @@ def collection_runner(tmp_path, benefit_candidate):
 
     (tmp_path / "drug_criteria").symlink_to(repo / "drug_criteria", target_is_directory=True)
     (tmp_path / ".github").symlink_to(repo / ".github", target_is_directory=True)
-    binaries = tmp_path / "bin"
-    binaries.mkdir()
-    git = binaries / "git"
-    # The checkout's Git comparison is a separate guard. Exercise the real checkpoint validator here.
-    git.write_text('#!/bin/sh\n[ "$*" = "diff --quiet HEAD -- data/mfds" ]\n')
-    git.chmod(0o755)
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    stream = BytesIO()
+    stream.write(b"commit refs/heads/fixture\ncommitter Fixture <fixture@example.test> 0 +0000\ndata 0\n")
+    for item in sorted((data / "mfds").rglob("*.json")):
+        body = item.read_bytes()
+        stream.write(f"M 100644 inline {item.relative_to(tmp_path)}\ndata {len(body)}\n".encode())
+        stream.write(body + b"\n")
+    stream.write(b"\n")
+    subprocess.run(["git", "fast-import", "--quiet"], cwd=tmp_path, input=stream.getvalue(), check=True)
+    subprocess.run(["git", "symbolic-ref", "HEAD", "refs/heads/fixture"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "read-tree", "HEAD"], cwd=tmp_path, check=True)
     env = {**os.environ, "GITHUB_WORKSPACE": str(tmp_path), "RUNNER_TEMP": str(tmp_path),
            "GITHUB_OUTPUT": str(tmp_path / "output"), "PYTHONPATH": str(repo), "TEST_PYTHON": sys.executable,
-           "PATH": f"{binaries}{os.pathsep}{os.environ['PATH']}", "FIXTURE_BOOK_SHA": sha256(book).hexdigest(),
+           "FIXTURE_BOOK_SHA": sha256(book).hexdigest(),
            "LAW_OC": "", "DATA_GO_KEY": "", "PREVIOUS_PUBLISHED_COMMIT": ""}
     result = _run_source_step("Prepare isolated source collection", tmp_path, env)
     assert result.returncode == 0, result.stderr
@@ -850,7 +857,8 @@ def test_each_source_requires_verified_fallback_and_keeps_failed_files(collectio
     result = _run_source_step(SOURCE_GATE, root, env)
     if result.returncode == 0 and failed in {"hira", "hira_products"}:
         env.update(CHECK_HIRA=str(failed == "hira").lower(), CHECK_PRICES=str(failed == "hira_products").lower(),
-                   HIRA_FALLBACK=str(failed == "hira").lower(), HIRA_CACHE_RESTORED="true")
+                   HIRA_FALLBACK=str(failed == "hira").lower(), PRICES_FALLBACK=str(failed == "hira_products").lower(),
+                   HIRA_CACHE_RESTORED="true")
         result = _run_source_step(HIRA_GUARD, root, env, hira_fixture=True)
     assert (result.returncode != 0) is corrupt, result.stdout + result.stderr
     assert prior.read_bytes() == originals[failed]
@@ -859,13 +867,19 @@ def test_each_source_requires_verified_fallback_and_keeps_failed_files(collectio
         assert "source_dates" not in json.loads(state.read_bytes())
         return
     assert all((data / paths[name]).read_bytes() == b"fresh" for name in paths if name != failed)
-    succeeded = next(line.partition("=")[2] for line in (root / "output").read_text().splitlines()
-                     if line.startswith("succeeded="))
-    result = _run_source_step("Record last successful collection date", root, env | {"SUCCESSFUL_SOURCES": succeeded})
+    outputs = dict(line.split("=", 1) for line in (root / "output").read_text().splitlines())
+    result = _run_source_step("Record last successful collection date", root, env | {
+        "SUCCESSFUL_SOURCES": outputs["succeeded"], "HIRA_FALLBACK_DATE": outputs.get("hira_date", ""),
+        "PRICES_FALLBACK_DATE": outputs.get("prices_date", ""),
+    })
     assert result.returncode == 0, result.stderr
     record = json.loads(state.read_bytes())
     assert record["last_success_date"] == "20261215" and record["feeds"] == {}
-    assert record["source_dates"] == {name: "20261215" if name == failed else today_kst() for name in paths}
+    fallback_date = {
+        "hira": "20261214",
+        "hira_products": json.loads(originals["hira_products"])["fetched_on"],
+    }.get(failed, "20261215")
+    assert record["source_dates"] == {name: fallback_date if name == failed else today_kst() for name in paths}
 
 
 def test_all_sources_failed_stops_publication_even_with_previous_data(collection_runner):
@@ -874,6 +888,47 @@ def test_all_sources_failed_stops_publication_even_with_previous_data(collection
                               env | {f"{name.upper()}_FETCH": "failure" for name in SOURCES})
     assert result.returncode and "모든 출처" in result.stderr
     assert not (data.parent / "output").exists()
+
+
+def test_mfds_staging_failure_is_an_independent_source_failure(tmp_path):
+    stage = _step("build", "Apply verified MFDS checkpoint")
+    fetch = _step("build", "Fetch MFDS permit data")
+    assert stage["continue-on-error"] and fetch["continue-on-error"]
+    assert fetch["env"]["MFDS_STAGE"] == "${{ steps.stage_mfds.outcome }}"
+    (tmp_path / "collect-source.sh").write_text("fetch_staged() { echo unexpected-fetch; }\n")
+    result = _run_source_step(fetch["name"], tmp_path, {
+        **os.environ, "TEST_PYTHON": sys.executable, "RUNNER_TEMP": str(tmp_path),
+        "GITHUB_OUTPUT": str(tmp_path / "output"), "MFDS_STAGE": "failure", "DATA_GO_KEY": "fixture",
+    })
+    assert result.returncode and "unexpected-fetch" not in result.stdout
+    assert (tmp_path / "output").read_text() == "failure_class=structural\n"
+
+
+def test_mfds_fallback_rejects_untracked_permit_even_when_git_diff_is_clean(collection_runner):
+    data, _, env = collection_runner
+    from drug_criteria.sources.mfds.merge import merge_item
+
+    merge_item({"ITEM_SEQ": "43", "ITEM_NAME": "미검증"}, data / "mfds/items", "2026-12-15T00:00:00Z")
+    subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "data/mfds"], cwd=data.parent, check=True)
+    result = _run_source_step(SOURCE_GATE, data.parent, env | {
+        f"{source.upper()}_FETCH": "failure" if source == "mfds" else "success" for source in SOURCES
+    })
+    assert result.returncode and "식약처 허가정보 이전 검증 자료" in result.stderr
+
+
+@pytest.mark.parametrize("restored", ["false", "true"])
+def test_hira_fallback_requires_a_restored_cache_and_prefers_its_receipt(collection_runner, restored):
+    data, _, env = collection_runner
+    receipt = data / "raw_hira/collection-receipt.json"
+    receipt.write_text('{"collected_on":"20261213"}')
+    env.update(CHECK_HIRA="true", CHECK_PRICES="false", HIRA_FALLBACK="true", HIRA_CACHE_RESTORED=restored)
+    result = _run_source_step(HIRA_GUARD, data.parent, env, hira_fixture=True)
+    if restored == "true":
+        assert result.returncode == 0, result.stderr
+        assert "hira_date=20261213" in (data.parent / "output").read_text()
+    else:
+        assert result.returncode and "이전 검증 자료" in result.stderr
+        assert not (data.parent / "output").exists()
 
 
 def test_all_sources_succeed_and_advance_the_legacy_collection_date(tmp_path):
@@ -916,6 +971,42 @@ def test_collection_failure_uses_typed_cause(tmp_path, monkeypatch, status, expe
     assert output.read_text() == expected + "\n"
 
 
+@pytest.mark.parametrize("wrapper", [False, True])
+def test_terminating_structural_failure_is_recorded_after_a_timeout(tmp_path, monkeypatch, wrapper):
+    from drug_criteria.infra.collection_outcome import note_failure, run_fetch
+
+    output = tmp_path / "failures"
+    monkeypatch.setenv("COLLECTION_FAILURES", str(output))
+
+    def fetch():
+        note_failure(TimeoutError())
+        if not wrapper:
+            raise KeyError("첨부파일")
+        try:
+            raise KeyError("첨부파일")
+        except KeyError:
+            raise SystemExit("수집 실패") from None
+
+    with pytest.raises(SystemExit if wrapper else KeyError):
+        run_fetch(fetch)
+    assert output.read_text().splitlines() == ["transient", "structural"]
+
+
+def test_reported_transport_budget_failure_is_not_reclassified(tmp_path, monkeypatch):
+    from drug_criteria.infra.collection_outcome import CollectionFailuresRecorded, note_failure, run_fetch
+
+    output = tmp_path / "failures"
+    monkeypatch.setenv("COLLECTION_FAILURES", str(output))
+
+    def fetch():
+        note_failure(TimeoutError())
+        raise SystemExit("수집 실패") from CollectionFailuresRecorded("전송 한도 초과")
+
+    with pytest.raises(SystemExit):
+        run_fetch(fetch)
+    assert output.read_text().splitlines() == ["transient"]
+
+
 def test_upstream_failure_opens_or_updates_issue():
     report = _workflow()["jobs"]["report-upstream"]
     assert report["permissions"]["issues"] == "write"
@@ -938,7 +1029,7 @@ def test_upstream_report_names_and_classifies_each_failure(tmp_path, existing, p
     summary = tmp_path / "summary"
     calls = tmp_path / "calls"
     env = {**os.environ, "PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}", "GITHUB_STEP_SUMMARY": str(summary),
-           "ISSUE_CALLS": str(calls), "EXISTING": existing, "DATA_PUBLISHED": str(published).lower(),
+           "ISSUE_CALLS": str(calls), "EXISTING": existing, "RUN_ID": "12", "DATA_PUBLISHED": str(published).lower(),
            "PAGES_DEPLOYED": str(published).lower(), "RUN_URL": "https://example.test/run",
            "LAW_FETCH": "success", "MFDS_FETCH": "failure", "MFDS_FAILURE_CLASS": "structural",
            "BENEFIT_FETCH": "failure", "BENEFIT_FAILURE_CLASS": "transient",
@@ -952,6 +1043,37 @@ def test_upstream_report_names_and_classifies_each_failure(tmp_path, existing, p
         assert "식약처 허가정보 · 구조적 실패 (structural)" in body
         assert "보건복지부 보험급여 · 일시적 실패 (transient)" in body
         assert ("이전 검증 자료로 데이터 및 Pages 게시" if published else "미게시") in body
+
+
+def test_issue_escalates_consecutive_transient_runs_and_separates_source_labels(tmp_path):
+    gh = tmp_path / "gh"
+    gh.write_text('#!/bin/sh\ncase "$2" in\nlist) echo 17 ;;\nview) printf "%s\\n" "$PREVIOUS" ;;\n'
+                  'edit|close) printf "%s\\n" "$@" > "$CALLS" ;;\nesac\n')
+    gh.chmod(0o755)
+    calls = tmp_path / "calls"
+    env = {**os.environ, "PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}", "CALLS": str(calls),
+           "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"), "RUN_URL": "https://example.test/run",
+           "DATA_PUBLISHED": "true", "PAGES_DEPLOYED": "true",
+           **{f"{name.upper()}_FETCH": "success" for name in SOURCES}}
+    command = _step("report-upstream", "Report stale upstream data")["run"]
+
+    def issue(run, previous, **overrides):
+        subprocess.run(["bash", "-e", "-c", command], check=True,
+                       env=env | {"RUN_ID": run, "PREVIOUS": previous} | overrides)
+        return calls.read_text()
+
+    failures = {"MFDS_FETCH": "failure", "BENEFIT_FETCH": "failure",
+                "MFDS_FAILURE_CLASS": "transient", "BENEFIT_FAILURE_CLASS": "transient"}
+    first = issue("12", "", **failures)
+    assert "연속 실패" not in first
+    repeated = issue("13", first, **failures)
+    assert "연속 실패 식약처 허가정보, 보건복지부 보험급여" in repeated
+    assert "연속 실패 식약처 허가정보, 보건복지부 보험급여" in issue("13", repeated, **failures)
+    assert "연속 실패" not in issue("12", first, **failures)
+    structural = issue("14", "", **(failures | {"MFDS_FAILURE_CLASS": "structural",
+                                                "BENEFIT_FAILURE_CLASS": "structural"}))
+    assert "식약처 허가정보, 보건복지부 보험급여" in structural
+    assert "close\n17" in issue("15", structural)
 
 
 def test_pages_deploy_does_not_wait_for_data_commit():
@@ -1063,6 +1185,7 @@ def test_mfds_fetch_branches_execute_expected_argv(tmp_path):
             "DATA_GO_KEY": "dummy-key",
             "MFDS_CHANGES_SINCE": changes_since,
             "MFDS_FULL_SWEEP": full_sweep,
+            "MFDS_STAGE": "success",
         }
         result = subprocess.run(["bash", "-e", "-c", script], capture_output=True, text=True, env=env, check=True)
         return result.stdout.strip()

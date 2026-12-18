@@ -6,7 +6,7 @@ from pathlib import Path
 
 from drug_criteria.contracts.research_paths import HIRA_RAW
 from drug_criteria.infra.checked_files import write_manifest
-from drug_criteria.infra.collection_outcome import note_failure, run_fetch
+from drug_criteria.infra.collection_outcome import CollectionFailuresRecorded, note_failure, run_fetch
 from drug_criteria.infra.common import today_kst
 from drug_criteria.parsing.hira_guideline_pdf import GUIDELINE_BOOK, GUIDELINE_DIGEST, GUIDELINE_URL
 from drug_criteria.parsing.hira_onc_history import COMPILATION, COMPILATION_URL, ONC_DIGEST, compilation_history
@@ -175,7 +175,7 @@ def collect(cache):
                     or (any(a.get("missing") for a in entry["attachments"])
                         and not any(a.get("format") for a in entry["attachments"]))
                 ):
-                    raise ValueError(f"심평원 필수 첨부 수집 실패 ({folder}/{row['id']})")
+                    raise CollectionFailuresRecorded(f"심평원 필수 첨부 수집 실패 ({folder}/{row['id']})")
             if folder == "onc":
                 entry = apply_history(entry, history)
                 if entry.get("attachments") and not entry.get("effective_dates"):
@@ -188,7 +188,7 @@ def collect(cache):
             cache.attachments.check_limit("심평원")
         except ValueError as exc:
             note_failure(exc, classification="transient")
-            raise
+            raise CollectionFailuresRecorded(str(exc)) from exc
     for folder, entries in manifests.items():
         write_manifest(cache.root / f"{folder}.json", entries)
     listings = update_faq(cache, {"onc": onc_rows, "guideline": guide_rows, "guideline_search": amendment_rows,

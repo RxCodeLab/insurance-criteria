@@ -57,7 +57,11 @@ def test_atom_limits_effective_dates_and_entry_count_without_trimming_html():
     assert change_page(history).count(b"<time ") == 302
 
 
-def test_publication_binds_drug_revision_to_the_corrected_attachment(tmp_path, monkeypatch, site_class_names):
+@pytest.mark.parametrize("collection", [
+    {"last_success_date": "20260409"},
+    {"last_success_date": "20260330", "source_dates": {"law": "20260409", "benefit": "20260407"}},
+])
+def test_publication_binds_drug_revision_to_the_corrected_attachment(tmp_path, monkeypatch, site_class_names, collection):
     document = search_db_document()
     document["complete"] = True
     document["attachments"].append({
@@ -71,7 +75,7 @@ def test_publication_binds_drug_revision_to_the_corrected_attachment(tmp_path, m
     normalized.mkdir()
     (normalized / f'{version["행정규칙일련번호"]}.json').write_text(json.dumps(document))
     (tmp_path / "versions.json").write_text(json.dumps([version]))
-    (tmp_path / "collection.json").write_text('{"last_success_date":"20260409"}')
+    (tmp_path / "collection.json").write_text(json.dumps(collection))
     monkeypatch.setattr(publication_cli, "prepare_publication",
                         lambda *args, **kwargs: PublicationRecords([document], []))
     public = tmp_path / "public"
@@ -79,6 +83,7 @@ def test_publication_binds_drug_revision_to_the_corrected_attachment(tmp_path, m
     view = json.loads((public / "coverage/phase1.json").read_bytes())
     revision, = view["date_members"]
     assert revision["attachment_ordinal"] == 3
+    assert revision["proof"][0]["checked_through"] == "20260409"
     assert member_state(revision, "20100101") == "해당일 확인 불가"
     assert member_state(revision, "20260401") == "시행 중"
     rows = json.loads((public / "search-index.json").read_bytes())
@@ -195,6 +200,15 @@ def test_benefit_deletion_has_checked_evidence(series_inputs):
     assert member["proof"][0]["checked_through"] == "20261130"
     assert member_state(member, "20260831") == "종료"
     assert member_state(member, "20260901") == "해당일 확인 불가"
+
+
+def test_benefit_proof_has_its_own_collection_horizon(series_inputs):
+    _, _, inputs, _ = series_inputs
+    content, _ = assemble_coverage(PublicationRecords([], []), inputs.series_documents[:1], inputs.series_notes,
+                                   page_slugs, as_of="20261218", drug_collected_through="20261218",
+                                   benefit_collected_through="20261214", reviewed_conflicts=[], reviewed_successions=[])
+    member, = json.loads(content)["benefit_members"]
+    assert member["proof"][0]["checked_through"] == "20261214"
 
 
 def test_display_aliases_are_scoped_to_series_and_parent():

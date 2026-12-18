@@ -1,10 +1,10 @@
 import json
 from html import escape as html_escape
 
+from drug_criteria.contracts.collection import SOURCES
 from drug_criteria.search.names import iso_date
 from drug_criteria.site.assets import ASSETS, OG_IMAGE
 from drug_criteria.site.urls import SITE_URL, SITE_NAME
-from drug_criteria.storage.collection import SOURCES
 
 
 FOOTER_LABEL_PLACEHOLDER = "__FOOTER_LABEL__"
@@ -26,10 +26,9 @@ def latest_notice_label(documents: list[dict]) -> str:
 def last_success_label(raw_date: str, stale_sources: dict[str, str] | None = None) -> str:
     labels = []
     if raw_date:
-        date = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}"
-        labels.append(f'<span class="footer-date">마지막 수집 성공: {html_escape(date)}</span> · ')
+        labels.append(f'<span class="footer-date">최근 수집: {html_escape(iso_date(raw_date))}</span> · ')
     for source, date in (stale_sources or {}).items():
-        labels.append(f'<span class="footer-date">{SOURCES[source]} {html_escape(date)} 수집분</span> · ')
+        labels.append(f'<span class="footer-date">{SOURCES[source]} {html_escape(iso_date(date))} 수집분</span> · ')
     return "".join(labels)
 
 
