@@ -13,6 +13,7 @@ from drug_criteria.contracts.research_paths import BENEFIT_RAW
 from drug_criteria.infra.attachment_refresh import AttachmentRefresh
 from drug_criteria.infra.attachment_urls import validate_attachment_file
 from drug_criteria.infra.checked_files import write_bytes, write_checked_json
+from drug_criteria.infra.collection_outcome import note_failure
 from drug_criteria.infra.common import (
     DATA, TransportError, api_json, credential_free_url, has_credential_query, http_get, require_oc,
     validate_credential_fields,
@@ -369,7 +370,8 @@ def fetch_versions(versions, *, offline, refresh):
     def fetch(item, stats, **options):
         try:
             return _fetch_version(item, offline=offline, refresh=stats, **options)
-        except handled_errors:
+        except handled_errors as exc:
+            note_failure(exc)
             return None
 
     session = current_session()
@@ -394,7 +396,8 @@ def fetch_versions(versions, *, offline, refresh):
                 try:
                     for commit in commits:
                         commit()
-                except handled_errors:
+                except handled_errors as exc:
+                    note_failure(exc)
                     attachments = None
                 refresh.merge(stats)
                 yield item, attachments

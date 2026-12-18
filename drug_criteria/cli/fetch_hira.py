@@ -6,6 +6,7 @@ from pathlib import Path
 
 from drug_criteria.contracts.research_paths import HIRA_RAW
 from drug_criteria.infra.checked_files import write_manifest
+from drug_criteria.infra.collection_outcome import note_failure, run_fetch
 from drug_criteria.infra.common import today_kst
 from drug_criteria.parsing.hira_guideline_pdf import GUIDELINE_BOOK, GUIDELINE_DIGEST, GUIDELINE_URL
 from drug_criteria.parsing.hira_onc_history import COMPILATION, COMPILATION_URL, ONC_DIGEST, compilation_history
@@ -183,7 +184,11 @@ def collect(cache):
             print(f"심평원 수집: {folder} {entry['id']}", flush=True)
 
     if cache.publication and not cache.offline:
-        cache.attachments.check_limit("심평원")
+        try:
+            cache.attachments.check_limit("심평원")
+        except ValueError as exc:
+            note_failure(exc, classification="transient")
+            raise
     for folder, entries in manifests.items():
         write_manifest(cache.root / f"{folder}.json", entries)
     listings = update_faq(cache, {"onc": onc_rows, "guideline": guide_rows, "guideline_search": amendment_rows,
@@ -214,4 +219,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run_fetch(main)

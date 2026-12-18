@@ -5,6 +5,7 @@ from functools import partial
 from html import unescape
 from urllib.parse import parse_qs, urlencode, urlsplit
 
+from drug_criteria.infra.collection_outcome import note_failure
 from drug_criteria.infra.pagination import checked_pages
 from drug_criteria.parsing.hira_dates import DATE, first_date, notice_no
 from drug_criteria.parsing.hira_drug import Popup
@@ -201,6 +202,8 @@ def save_attachment(cache, folder, row, attachment, detail_hash=None):
     except RuntimeError as exc:
         if blocked(exc):
             raise
+        if cache.publication and folder != "faq":
+            note_failure(exc)
         return {**attachment, "error": str(exc)}
     fmt = format_of(body)
     file = {**attachment, "file": path, "format": fmt,
@@ -209,6 +212,8 @@ def save_attachment(cache, folder, row, attachment, detail_hash=None):
         return file
     if folder == "guideline_amendment" and missing_attachment(decode_cache_text(body)):
         return {**file, "missing": True}
+    if cache.publication and folder != "faq":
+        note_failure(ValueError("첨부 응답의 파일 형식 확인 실패"))
     return {**file, "error": "첨부 응답의 파일 형식 확인 실패"}
 
 

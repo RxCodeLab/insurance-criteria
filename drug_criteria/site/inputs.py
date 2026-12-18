@@ -4,6 +4,7 @@ from pathlib import Path
 
 from drug_criteria.contracts.publication import HiraPublicationError, PublicationInputError, PublicationRecords, hira_document
 from drug_criteria.storage.class_names import CLASS_NAMES_PATH, resolve_class_headings
+from drug_criteria.storage.collection import read_collection, source_date, stale_source_dates
 from drug_criteria.storage.hira_products import products_fetched_on, read_products
 from drug_criteria.storage.hira_snapshot import digest, read_snapshot
 from drug_criteria.storage.mfds_public import iter_mfds_records
@@ -32,15 +33,18 @@ class SiteInputs:
     hira_faq: list[dict] = field(default_factory=list)
     newest_notices: dict = field(default_factory=dict)
     stage4b: Stage4bInputs | None = None
+    stale_sources: dict[str, str] = field(default_factory=dict)
+
+
+def read_collection_status(path: Path) -> dict:
+    try:
+        return read_collection(path)
+    except (ValueError, KeyError, TypeError):
+        raise RuntimeError(f"수집 상태 파일 형식이 올바르지 않습니다: {path}") from None
 
 
 def read_last_success_date(path: Path) -> str:
-    if not path.is_file():
-        return ""
-    try:
-        return str(json.loads(path.read_text(encoding="utf-8"))["last_success_date"])
-    except (ValueError, KeyError, TypeError):
-        raise RuntimeError(f"수집 상태 파일 형식이 올바르지 않습니다: {path}") from None
+    return str(read_collection_status(path).get("last_success_date", ""))
 
 
 def load_site_inputs(data_root: Path, *, publication: PublicationRecords | None = None,
@@ -59,7 +63,8 @@ def load_site_inputs(data_root: Path, *, publication: PublicationRecords | None 
     redirects_path = data_root / "page_redirects.json"
     redirects = json.loads(redirects_path.read_text(encoding="utf-8")) if redirects_path.exists() else {}
     items = data_root / "mfds" / "items"
-    collected = read_last_success_date(data_root / "collection.json")
+    collection = read_collection_status(data_root / "collection.json")
+    collected = str(collection.get("last_success_date", ""))
     return SiteInputs(
         publication.documents, publication.hira_documents,
         resolve_class_headings(publication.documents, names), redirects,
@@ -70,21 +75,25 @@ def load_site_inputs(data_root: Path, *, publication: PublicationRecords | None 
         hira_products_fetched_on=products_fetched_on(data_root),
         mfds_checked_through=str((MfdsState(sync_path=data_root / "mfds" / "sync.json").load_sync() or {})
                                  .get("last_change_date") or ""),
-        newest_notices=read_newest_notices(data_root, collected),
+        newest_notices=read_newest_notices(data_root, collected, {
+            "": source_date(collection, "law"), "mohw_benefit": source_date(collection, "benefit"),
+        }),
+        stale_sources=stale_source_dates(collection),
     )
 
 
 NOTICE_VERSIONS = {"": "versions.json", "mohw_benefit": "versions_benefit.json"}
 
 
-def read_newest_notices(data_root: Path, as_of: str = "") -> dict[str, str]:
+def read_newest_notices(data_root: Path, as_of: str = "", source_dates=None) -> dict[str, str]:
     newest = {}
     for series, name in NOTICE_VERSIONS.items():
         path = data_root / name
         if not path.is_file():
             continue
+        checked = (source_dates or {}).get(series, as_of)
         versions = [row for row in json.loads(path.read_text(encoding="utf-8"))
-                    if not as_of or row.get("시행일자", "") <= as_of]
+                    if not checked or row.get("시행일자", "") <= checked]
         if versions:
             latest = max(versions, key=lambda row: (row["발령일자"], int(row["발령번호"].split("-")[-1])))
             newest[series] = latest["행정규칙일련번호"]

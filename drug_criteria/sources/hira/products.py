@@ -49,9 +49,9 @@ def fetch_page(key: str, page: int, size: int, filters: dict) -> tuple[int, int,
             raw = http_get(f"{API_BASE}/{OPERATION}", params, retries=1, timeout=60)
             return checked_page(parse_page(raw), page, size)
         except (RuntimeError, TypeError, ValueError, ElementTree.ParseError):
-            if attempt < 3:
-                time.sleep(2 ** (attempt + 1))
-    raise RuntimeError(f"약가기준 API {page}쪽을 수집하지 못했습니다.") from None
+            if attempt == 3:
+                raise RuntimeError(f"약가기준 API {page}쪽을 수집하지 못했습니다.") from None
+            time.sleep(2 ** (attempt + 1))
 
 
 def fetch_catalog_page(key: str, page: int, size: int) -> tuple[int, int, list[dict]]:

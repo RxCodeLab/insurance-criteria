@@ -7,6 +7,7 @@ from drug_criteria.contracts.ledger import ledger_from_json
 from drug_criteria.contracts.onc_scope import BASELINE_NOTICE, additions, item_caps, resolutions
 from drug_criteria.contracts.onc_titles import item_parts
 from drug_criteria.infra.common import validate_credential_fields
+from drug_criteria.storage.collection import read_collection, source_date
 
 
 LEDGER_NAME = "ledgers/hira_onc_notices.json"
@@ -44,7 +45,7 @@ def board_notices(path):
 
 
 def collected_on(path):
-    return str(json.loads(path.read_text(encoding="utf-8"))["last_success_date"]) if path.is_file() else None
+    return source_date(read_collection(path), "hira") or None
 
 
 def reconciliation(path, as_of, board=()):

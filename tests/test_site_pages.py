@@ -146,6 +146,26 @@ def test_index_footer_shows_last_success_date_without_failure_markup(tmp_path, m
         assert "실패" not in section and "시도" not in section and "warn" not in section
 
 
+def test_site_footer_names_only_sources_with_older_collection_dates(tmp_path, site_class_names):
+    from drug_criteria.storage.collection import SOURCES
+
+    normalized = tmp_path / "normalized"
+    normalized.mkdir()
+    (normalized / "seq-1.json").write_text(json.dumps(normalized_document()), encoding="utf-8")
+    public = tmp_path / "public"
+    state = {"last_success_date": "20261215", "source_dates": dict.fromkeys(SOURCES, "20261218")}
+    state["source_dates"].update(mfds="20261215", hira="20261217")
+    (tmp_path / "collection.json").write_text(json.dumps(state), encoding="utf-8")
+    publication_cli.publish(tmp_path, public)
+
+    for page in (public / "index.html", next((public / "criteria").glob("*.html"))):
+        footer = page.read_text().split("<footer>", 1)[1].split("</footer>", 1)[0]
+        assert '<span class="footer-date">식약처 허가정보 20261215 수집분</span>' in footer
+        assert '<span class="footer-date">심평원 항암요법·심사지침 20261217 수집분</span>' in footer
+        assert "마지막 수집 성공: 2026-12-15" in footer
+        assert footer.count("수집분") == 2
+
+
 def test_identity_slug_is_stable_across_title_changes(tmp_path, monkeypatch, site_class_names):
     """같은 항목의 최신 품명이 바뀌어도 상세 페이지 URL은 그대로여야 한다(기존 URL 404 방지)."""
     normalized = tmp_path / "normalized"

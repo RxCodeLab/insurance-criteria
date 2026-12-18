@@ -135,7 +135,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     if coverage is not None:
         emit("coverage/phase1.json", inputs.coverage)
 
-    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date)
+    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date, inputs.stale_sources)
     target_digest, target_entries = "", []
     target_authorizations = {}
     target_routes = None
@@ -320,7 +320,7 @@ def approved_book_pages(books: dict, inputs: SiteInputs, members: dict | None = 
         groups[row["page_path"]].append({
             **row, "notice_date": notice_date, "class_no": row["series_label"],
         })
-    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date)
+    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date, inputs.stale_sources)
     paths = {row["key"]: row["page_path"].removeprefix("criteria/") for row, _ in books.values()}
     pages = {}
     for path, records in groups.items():
@@ -364,7 +364,7 @@ def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
     catalog.extend({"series": series, "title": row["title"], "class_header": row["class_header"],
                     "path": row["page_path"]} for (series, _), (_, row) in book_revisions.items())
     catalog.sort(key=lambda row: row["title"].casefold())
-    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date)
+    footer = latest_notice_label(inputs.documents) + last_success_label(inputs.last_success_date, inputs.stale_sources)
     home = render_index_page(catalog, footer, inputs.documents, latest_notice_date(inputs.documents), mfds_build,
                              series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
                              coverage=json.loads(inputs.coverage), coverage_bytes=inputs.coverage,

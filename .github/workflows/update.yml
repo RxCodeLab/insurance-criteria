@@ -82,15 +82,14 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           python - <<'PY'
-          import json
           import os
-          from datetime import datetime, timedelta, timezone
-          from pathlib import Path
+          from drug_criteria.contracts.coverage_dates import today_kst
+          from drug_criteria.storage.collection import read_collection
           run = "true"
           if os.environ.get("SCHEDULE") == "23 14 * * 1-6":
-              today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
+              today = today_kst()
               try:
-                  last = json.loads(Path("data/collection.json").read_text(encoding="utf-8")).get("last_success_date")
+                  last = read_collection().get("last_success_date")
               except (OSError, ValueError):
                   last = None
               if last == today:
@@ -108,10 +107,15 @@ jobs:
       data_candidate: ${{ steps.data_candidate.outcome }}
       pages_upload: ${{ steps.pages_upload.outcome }}
       law_fetch: ${{ steps.fetch_law.outcome }}
+      law_failure_class: ${{ steps.fetch_law.outputs.failure_class }}
       mfds_fetch: ${{ steps.fetch_mfds.outcome }}
+      mfds_failure_class: ${{ steps.fetch_mfds.outputs.failure_class }}
       benefit_fetch: ${{ steps.fetch_benefit.outcome }}
+      benefit_failure_class: ${{ steps.fetch_benefit.outputs.failure_class }}
       hira_fetch: ${{ steps.fetch_hira.outcome }}
+      hira_failure_class: ${{ steps.fetch_hira.outputs.failure_class }}
       hira_products_fetch: ${{ steps.fetch_hira_products.outcome }}
+      hira_products_failure_class: ${{ steps.fetch_hira_products.outputs.failure_class }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -139,6 +143,69 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt pytest pyyaml jsonschema
+      - name: Prepare isolated source collection
+        if: github.event_name != 'push'
+        shell: bash
+        run: |
+          mkdir "$GITHUB_WORKSPACE/.collection"
+          cat > "$RUNNER_TEMP/collect-source.sh" <<'BASH'
+          collection_root="$GITHUB_WORKSPACE/.collection"
+
+          source_paths() {
+            case "$1" in
+              law) paths=(data/raw data/versions.json) ;;
+              mfds) paths=(data/mfds data/cautions) ;;
+              benefit) paths=(data/raw_benefit data/versions_benefit.json data/lineage_benefit.json) ;;
+              hira) paths=(data/raw_hira) ;;
+              hira_products) paths=(data/hira_products data/hira_products.json data/hira_products.manifest.json) ;;
+              *) return 2 ;;
+            esac
+          }
+
+          stage_collection() {
+            local source="$1" stage="$collection_root/$1" path
+            source_paths "$source"
+            mkdir -p "$stage/data"
+            cp -a "$GITHUB_WORKSPACE/drug_criteria" "$stage/"
+            for path in "${paths[@]}"; do
+              if [[ -e "$GITHUB_WORKSPACE/$path" ]]; then
+                cp -a "$GITHUB_WORKSPACE/$path" "$stage/data/"
+              fi
+            done
+          }
+
+          fetch_staged() {
+            local source="$1" status=0 classification=structural
+            shift
+            local stage="$collection_root/$source"
+            local failures="$stage/failures"
+            (
+              cd "$stage" || exit
+              export COLLECTION_FAILURES="$failures"
+              "$@"
+            ) || status=$?
+            if (( status != 0 )); then
+              if [[ -f "$failures" ]] && grep -Fxq structural "$failures"; then
+                classification=structural
+              elif (( status == 124 || status == 137 )) || { [[ -f "$failures" ]] && grep -Fxq transient "$failures"; }; then
+                classification=transient
+              fi
+              printf 'failure_class=%s\n' "$classification" >> "$GITHUB_OUTPUT"
+            fi
+            return "$status"
+          }
+
+          promote_source() {
+            local source="$1" stage="$collection_root/$1" path
+            source_paths "$source"
+            for path in "${paths[@]}"; do
+              if [[ -e "$stage/$path" ]]; then
+                if [[ -d "$path" ]]; then mv "$path" "$stage/previous-$(basename "$path")"; fi
+                mv "$stage/$path" "$path"
+              fi
+            done
+          }
+          BASH
       - name: Fetch law notices
         if: github.event_name != 'push'
         id: fetch_law
@@ -147,38 +214,15 @@ jobs:
           LAW_OC: ${{ secrets.LAW_OC }}
           LAW_CHANGES_SINCE: ${{ inputs.law_changes_since }}
         run: |
-          test -n "$LAW_OC" || { echo "LAW_OC repository secret is required"; exit 1; }
+          source "$RUNNER_TEMP/collect-source.sh"
+          stage_collection law
+          test -n "$LAW_OC" || { echo "failure_class=structural" >> "$GITHUB_OUTPUT"; echo "LAW_OC repository secret is required"; exit 1; }
           law_changes_since="${LAW_CHANGES_SINCE}"
           if [ -n "$law_changes_since" ]; then
-            python -m drug_criteria.cli.fetch_law --changes-since "$law_changes_since"
+            fetch_staged law python -m drug_criteria.cli.fetch_law --changes-since "$law_changes_since"
           else
-            python -m drug_criteria.cli.fetch_law
+            fetch_staged law python -m drug_criteria.cli.fetch_law
           fi
-      - name: Restore reviewed supplement cache
-        id: qa_cache
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: ${{ runner.temp }}/qa-cache
-          key: qa-reviewed-v1-${{ hashFiles('data/qa_publication.json') }}
-          restore-keys: |
-            qa-reviewed-v1-
-      - name: Check ministry supplementary attachments
-        if: github.event_name != 'push'
-        run: python -m drug_criteria.cli.fetch_qa_sources mohw --new --output "$RUNNER_TEMP/qa-review"
-      - name: Restore reviewed supplementary attachments
-        env:
-          OFFLINE: ${{ github.event_name == 'push' }}
-        shell: bash
-        run: |
-          args=(--cache "$RUNNER_TEMP/qa-cache")
-          if [ "$OFFLINE" = true ]; then args+=(--offline); fi
-          python -m drug_criteria.cli.fetch_qa_sources restore "${args[@]}"
-      - name: Save verified supplement cache
-        if: github.event_name != 'push' && steps.qa_cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: ${{ runner.temp }}/qa-cache
-          key: ${{ steps.qa_cache.outputs.cache-primary-key }}
       - name: Identify MFDS checkpoint base
         if: github.event_name != 'push'
         id: mfds_checkpoint_base
@@ -196,12 +240,19 @@ jobs:
           restore-keys: |
             mfds-checkpoint-v1-${{ steps.mfds_checkpoint_base.outputs.tree }}-
       - name: Apply verified MFDS checkpoint
-        if: github.event_name != 'push' && steps.mfds_checkpoint.outcome == 'success'
+        if: github.event_name != 'push'
         env:
+          CHECKPOINT_AVAILABLE: ${{ steps.mfds_checkpoint.outcome == 'success' }}
           DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
           LAW_OC: ${{ secrets.LAW_OC }}
           PYTHONPATH: .
-        run: python .github/scripts/mfds_checkpoint.py restore "$RUNNER_TEMP/mfds-checkpoint.zip"
+        run: |
+          source "$RUNNER_TEMP/collect-source.sh"
+          stage_collection mfds
+          if [ "$CHECKPOINT_AVAILABLE" = true ]; then
+            cd "$collection_root/mfds"
+            python "$GITHUB_WORKSPACE/.github/scripts/mfds_checkpoint.py" restore "$RUNNER_TEMP/mfds-checkpoint.zip"
+          fi
       - name: Fetch MFDS permit data
         if: github.event_name != 'push'
         id: fetch_mfds
@@ -213,14 +264,15 @@ jobs:
           PYTHONUNBUFFERED: '1'
           MFDS_FULL_SWEEP: ${{ github.event.schedule == '23 12 * * 6' || inputs.full_sweep }}
         run: |
-          test -n "$DATA_GO_KEY" || { echo "DATA_GO_KEY repository secret is required"; exit 1; }
+          source "$RUNNER_TEMP/collect-source.sh"
+          test -n "$DATA_GO_KEY" || { echo "failure_class=structural" >> "$GITHUB_OUTPUT"; echo "DATA_GO_KEY repository secret is required"; exit 1; }
           mfds_changes_since="${MFDS_CHANGES_SINCE}"
           if [ "$MFDS_FULL_SWEEP" = "true" ]; then
-            timeout --kill-after=10s 89m python -m drug_criteria.cli.fetch_mfds --full
+            fetch_staged mfds timeout --kill-after=10s 89m python -m drug_criteria.cli.fetch_mfds --full
           elif [ -n "$mfds_changes_since" ]; then
-            timeout --kill-after=10s 89m python -m drug_criteria.cli.fetch_mfds --changes-since "$mfds_changes_since"
+            fetch_staged mfds timeout --kill-after=10s 89m python -m drug_criteria.cli.fetch_mfds --changes-since "$mfds_changes_since"
           else
-            timeout --kill-after=10s 89m python -m drug_criteria.cli.fetch_mfds
+            fetch_staged mfds timeout --kill-after=10s 89m python -m drug_criteria.cli.fetch_mfds
           fi
       - name: Validate MFDS collection checkpoint
         id: prepare_mfds_checkpoint
@@ -232,7 +284,11 @@ jobs:
           PYTHONPATH: .
         run: |
           checkpoint="$RUNNER_TEMP/mfds-checkpoint.zip"
-          python .github/scripts/mfds_checkpoint.py save "$checkpoint"
+          source "$RUNNER_TEMP/collect-source.sh"
+          export GIT_DIR="$(git rev-parse --absolute-git-dir)"
+          export GIT_WORK_TREE="$collection_root/mfds"
+          cd "$GIT_WORK_TREE"
+          python "$GITHUB_WORKSPACE/.github/scripts/mfds_checkpoint.py" save "$checkpoint"
           if [ -s "$checkpoint" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
       - name: Save verified MFDS checkpoint
         if: always() && !cancelled() && github.event_name != 'push' && steps.prepare_mfds_checkpoint.outputs.ready == 'true' && steps.mfds_checkpoint.outputs.cache-hit != 'true'
@@ -248,8 +304,10 @@ jobs:
         env:
           LAW_OC: ${{ secrets.LAW_OC }}
         run: |
-          test -n "$LAW_OC" || { echo "LAW_OC repository secret is required"; exit 1; }
-          python -m drug_criteria.cli.fetch_law_benefit
+          source "$RUNNER_TEMP/collect-source.sh"
+          stage_collection benefit
+          test -n "$LAW_OC" || { echo "failure_class=structural" >> "$GITHUB_OUTPUT"; echo "LAW_OC repository secret is required"; exit 1; }
+          fetch_staged benefit python -m drug_criteria.cli.fetch_law_benefit
       - name: Check HIRA cache configuration
         id: hira_cache_config
         shell: bash
@@ -269,6 +327,7 @@ jobs:
           restore-keys: |
             hira-raw-v2-${{ runner.os }}-
       - name: Open HIRA cache
+        id: open_hira_cache
         if: steps.hira_cache.outcome == 'success'
         continue-on-error: true
         shell: bash
@@ -288,6 +347,7 @@ jobs:
               python .github/scripts/restore_hira_cache.py "$staging/archive.tar.gz" "$staging" 3<&- &&
               [ -d "$staging/raw_hira" ]; then
             mv "$staging/raw_hira" data/raw_hira 3<&-
+            echo "restored=true" >> "$GITHUB_OUTPUT"
           else
             if [ "$OFFLINE" != true ]; then
               echo "심평원 캐시 복원 실패. 원본을 다시 수집합니다."
@@ -298,20 +358,113 @@ jobs:
         if: github.event_name != 'push'
         id: fetch_hira
         continue-on-error: true
-        run: python -m drug_criteria.cli.fetch_hira --publication
+        run: |
+          source "$RUNNER_TEMP/collect-source.sh"
+          stage_collection hira
+          fetch_staged hira python -m drug_criteria.cli.fetch_hira --publication
       - name: Fetch HIRA product prices
         if: github.event_name != 'push'
         id: fetch_hira_products
         continue-on-error: true
         env:
           HIRA_DATA_GO_KEY: ${{ secrets.HIRA_DATA_GO_KEY }}
-        run: python -m drug_criteria.cli.fetch_hira_products
-      - name: Require successful collection
-        if: github.event_name != 'push' && (steps.fetch_law.outcome != 'success' || steps.fetch_mfds.outcome != 'success' || steps.fetch_benefit.outcome != 'success' || steps.fetch_hira.outcome != 'success')
-        run: exit 1
-      - name: Require restored HIRA publication cache
-        if: github.event_name == 'push' || steps.fetch_hira_products.outcome != 'success'
+        run: |
+          source "$RUNNER_TEMP/collect-source.sh"
+          stage_collection hira_products
+          fetch_staged hira_products python -m drug_criteria.cli.fetch_hira_products
+      - name: Verify source fallbacks and promote fresh collections
+        if: github.event_name != 'push'
+        id: collect
         env:
+          LAW_OC: ${{ secrets.LAW_OC }}
+          DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
+          LAW_FETCH: ${{ steps.fetch_law.outcome }}
+          MFDS_FETCH: ${{ steps.fetch_mfds.outcome }}
+          BENEFIT_FETCH: ${{ steps.fetch_benefit.outcome }}
+          HIRA_FETCH: ${{ steps.fetch_hira.outcome }}
+          HIRA_PRODUCTS_FETCH: ${{ steps.fetch_hira_products.outcome }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import runpy
+          import subprocess
+          from pathlib import Path
+
+          from drug_criteria.infra.common import validate_credential_fields, validate_notice_dates
+          from drug_criteria.sources.law.benefit import benefit_publication_paths
+          from drug_criteria.sources.law.drug import completed_meta_valid
+          from drug_criteria.storage.collection import SOURCES
+          from drug_criteria.verify.law import _notice_list_errors
+
+          def law():
+              data = Path("data")
+              metas = {}
+              for path in (data / "raw").glob("*/meta.json"):
+                  meta = json.loads(path.read_bytes())
+                  version = meta["version"]
+                  sequence = version["행정규칙일련번호"]
+                  validate_notice_dates(version)
+                  if sequence in metas or not completed_meta_valid(path, version):
+                      raise ValueError()
+                  metas[sequence] = meta
+              if _notice_list_errors(metas, data):
+                  raise ValueError()
+
+          def mfds():
+              if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "data/mfds"]).returncode:
+                  raise ValueError()
+              checkpoint = runpy.run_path(".github/scripts/mfds_checkpoint.py")
+              root = Path.cwd()
+              secrets = checkpoint["secret_forms"]()
+              items = sorted(Path("data/mfds/items").glob("*.json"))
+              if not items:
+                  raise ValueError()
+              state = [name for name in checkpoint["STATE_PATHS"] if Path(name).exists()]
+              cautions = checkpoint["CAUTIONS"]
+              for name in {checkpoint["SYNC"], *state, *map(str, items)}:
+                  if not checkpoint["allowed"](name):
+                      raise ValueError()
+                  checkpoint["validate"](root, name, secrets)
+              if Path(cautions).exists():
+                  checkpoint["validate"](root, cautions, secrets)
+
+          def benefit():
+              data = Path("data")
+              versions = validate_credential_fields(json.loads((data / "versions_benefit.json").read_bytes()))
+              related = validate_credential_fields(json.loads((data / "lineage_benefit.json").read_bytes()))
+              if not isinstance(versions, list) or not isinstance(related, list):
+                  raise ValueError()
+              for item in versions:
+                  validate_notice_dates(item)
+              for _ in benefit_publication_paths(versions, data / "raw_benefit"):
+                  pass
+
+          succeeded = [source for source in SOURCES if os.environ[source.upper() + "_FETCH"] == "success"]
+          if not succeeded:
+              raise SystemExit("::error::모든 출처의 수집에 실패해 게시할 수 없습니다.")
+          guards = {"law": law, "mfds": mfds, "benefit": benefit}
+          for source, guard in guards.items():
+              if source not in succeeded:
+                  try:
+                      guard()
+                  except (OSError, KeyError, AttributeError, TypeError, ValueError):
+                      raise SystemExit(f"::error::{SOURCES[source]} 이전 검증 자료를 확인할 수 없습니다.") from None
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("succeeded=" + " ".join(succeeded) + "\n")
+          PY
+          source "$RUNNER_TEMP/collect-source.sh"
+          for source in law mfds benefit hira hira_products; do
+            outcome="${source^^}_FETCH"
+            if [ "${!outcome}" = success ]; then promote_source "$source"; fi
+          done
+      - name: Require restored HIRA publication cache
+        if: github.event_name == 'push' || steps.fetch_hira.outcome != 'success' || steps.fetch_hira_products.outcome != 'success'
+        env:
+          CHECK_HIRA: ${{ github.event_name == 'push' || steps.fetch_hira.outcome != 'success' }}
+          CHECK_PRICES: ${{ github.event_name == 'push' || steps.fetch_hira_products.outcome != 'success' }}
+          HIRA_FALLBACK: ${{ github.event_name != 'push' && steps.fetch_hira.outcome != 'success' }}
+          HIRA_CACHE_RESTORED: ${{ steps.open_hira_cache.outputs.restored }}
           PREVIOUS_PUBLISHED_COMMIT: ${{ github.event.before }}
         run: |
           if [[ "$PREVIOUS_PUBLISHED_COMMIT" =~ ^[a-f0-9]{40}$ && "$PREVIOUS_PUBLISHED_COMMIT" != 0000000000000000000000000000000000000000 ]] &&
@@ -327,16 +480,32 @@ jobs:
           from drug_criteria.contracts.hira_products import (
               CATALOGUE_BASELINE_COUNT, CATALOGUE_SCHEMA_VERSION, CATALOGUE_TRANSPORT, PROVENANCE_FILE,
           )
-          from drug_criteria.parsing.hira_guideline_pdf import GUIDELINE_BOOK
-          from drug_criteria.parsing.hira_onc_history import COMPILATION
+          from drug_criteria.parsing.hira_guideline_pdf import GUIDELINE_BOOK, GUIDELINE_DIGEST
+          from drug_criteria.parsing.hira_onc_history import COMPILATION, ONC_DIGEST
           from drug_criteria.storage.hira_products import read_products
 
           required = ("onc.json", "guideline.json", "guideline_amendment.json", "listings.json", COMPILATION, GUIDELINE_BOOK)
-          for name in required:
-              path = Path("data/raw_hira") / name
-              if not path.is_file() or not path.stat().st_size:
-                  print(f"::error::심평원 게시 원본 캐시를 확인할 수 없습니다 ({name}). 예약 또는 수동 수집을 먼저 실행하세요.")
-                  raise SystemExit(1)
+          if os.environ.get("CHECK_HIRA", "true") == "true":
+              for name in required:
+                  path = Path("data/raw_hira") / name
+                  if not path.is_file() or not path.stat().st_size:
+                      print(f"::error::심평원 게시 원본 캐시를 확인할 수 없습니다 ({name}). 예약 또는 수동 수집을 먼저 실행하세요.")
+                      raise SystemExit(1)
+          if os.environ.get("HIRA_FALLBACK") == "true":
+              from drug_criteria.verify.series import hira_origins, verified_book
+
+              try:
+                  if os.environ.get("HIRA_CACHE_RESTORED") != "true":
+                      raise ValueError()
+                  data = Path("data")
+                  verified_book(data / "raw_hira", COMPILATION, ONC_DIGEST)
+                  verified_book(data / "raw_hira", GUIDELINE_BOOK, GUIDELINE_DIGEST)
+                  hira_origins(data, "hira_onc")
+                  hira_origins(data, "hira_guideline")
+              except (OSError, KeyError, AttributeError, TypeError, ValueError):
+                  raise SystemExit("::error::심평원 이전 검증 자료를 확인할 수 없습니다.") from None
+          if os.environ.get("CHECK_PRICES", "true") != "true":
+              raise SystemExit(0)
           try:
               previous_count = CATALOGUE_BASELINE_COUNT
               previous = os.environ.get("PREVIOUS_PUBLISHED_COMMIT", "")
@@ -353,6 +522,31 @@ jobs:
           except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
               raise SystemExit("::error::약가기준 수집 자료와 매니페스트를 확인하세요.") from None
           PY
+      - name: Restore reviewed supplement cache
+        id: qa_cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/qa-cache
+          key: qa-reviewed-v1-${{ hashFiles('data/qa_publication.json') }}
+          restore-keys: |
+            qa-reviewed-v1-
+      - name: Check ministry supplementary attachments
+        if: github.event_name != 'push' && steps.fetch_law.outcome == 'success'
+        run: python -m drug_criteria.cli.fetch_qa_sources mohw --new --output "$RUNNER_TEMP/qa-review"
+      - name: Restore reviewed supplementary attachments
+        env:
+          OFFLINE: ${{ github.event_name == 'push' }}
+        shell: bash
+        run: |
+          args=(--cache "$RUNNER_TEMP/qa-cache")
+          if [ "$OFFLINE" = true ]; then args+=(--offline); fi
+          python -m drug_criteria.cli.fetch_qa_sources restore "${args[@]}"
+      - name: Save verified supplement cache
+        if: github.event_name != 'push' && steps.qa_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/qa-cache
+          key: ${{ steps.qa_cache.outputs.cache-primary-key }}
       - name: Refresh treatment material observation
         if: github.event_name != 'push'
         env:
@@ -376,16 +570,16 @@ jobs:
           python -m drug_criteria.cli.build_mfds_db --output data/mfds.db --current-full-verified \
             --release-notes "$RUNNER_TEMP/mfds-release.md"
       - name: Record last successful collection date
-        if: github.event_name != 'push' && steps.fetch_law.outcome == 'success' && steps.fetch_mfds.outcome == 'success' && steps.fetch_benefit.outcome == 'success' && steps.fetch_hira.outcome == 'success' && steps.fetch_hira_products.outcome == 'success'
+        if: github.event_name != 'push'
+        env:
+          SUCCESSFUL_SOURCES: ${{ steps.collect.outputs.succeeded }}
         run: |
           python - <<'PY'
-          import json
-          from pathlib import Path
-          from datetime import datetime, timezone, timedelta
-          path = Path("data/collection.json")
-          path.parent.mkdir(parents=True, exist_ok=True)
-          today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
-          path.write_text(json.dumps({"last_success_date": today}, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+          import os
+          from drug_criteria.contracts.coverage_dates import today_kst
+          from drug_criteria.storage.collection import COLLECTION_PATH, record_collection
+
+          record_collection(COLLECTION_PATH, today_kst(), set(os.environ["SUCCESSFUL_SOURCES"].split()))
           PY
       - name: Audit research caches
         env:
@@ -395,7 +589,7 @@ jobs:
       - name: Audit collected data for leaked secrets
         env:
           PREPARE_CANDIDATE: ${{ github.event_name != 'push' }}
-          QA_REVIEW_PATH: ${{ github.event_name != 'push' && format('{0}/qa-review/qa-review.json', runner.temp) || '' }}
+          QA_REVIEW_PATH: ${{ steps.fetch_law.outcome == 'success' && format('{0}/qa-review/qa-review.json', runner.temp) || '' }}
           LAW_OC: ${{ secrets.LAW_OC }}
           DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
@@ -721,7 +915,7 @@ jobs:
           gh release edit mfds-latest --notes-file candidate/mfds-release.md
 
   report-upstream:
-    needs: build
+    needs: [build, publish-data, deploy-pages]
     if: always() && !cancelled() && github.event_name != 'push' && (needs.build.outputs.law_fetch == 'failure' || needs.build.outputs.mfds_fetch == 'failure' || needs.build.outputs.benefit_fetch == 'failure' || needs.build.outputs.hira_fetch == 'failure' || needs.build.outputs.hira_products_fetch == 'failure')
     runs-on: ubuntu-latest
     permissions:
@@ -732,37 +926,55 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           LAW_FETCH: ${{ needs.build.outputs.law_fetch }}
+          LAW_FAILURE_CLASS: ${{ needs.build.outputs.law_failure_class }}
           MFDS_FETCH: ${{ needs.build.outputs.mfds_fetch }}
+          MFDS_FAILURE_CLASS: ${{ needs.build.outputs.mfds_failure_class }}
           BENEFIT_FETCH: ${{ needs.build.outputs.benefit_fetch }}
+          BENEFIT_FAILURE_CLASS: ${{ needs.build.outputs.benefit_failure_class }}
           HIRA_FETCH: ${{ needs.build.outputs.hira_fetch }}
+          HIRA_FAILURE_CLASS: ${{ needs.build.outputs.hira_failure_class }}
           HIRA_PRODUCTS_FETCH: ${{ needs.build.outputs.hira_products_fetch }}
+          HIRA_PRODUCTS_FAILURE_CLASS: ${{ needs.build.outputs.hira_products_failure_class }}
+          DATA_PUBLISHED: ${{ needs.publish-data.result == 'success' || needs.publish-data.outputs.changed == 'true' }}
+          PAGES_DEPLOYED: ${{ needs.deploy-pages.result == 'success' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           today="$(TZ=Asia/Seoul date +%Y-%m-%d)"
-          if [ "$LAW_FETCH" = success ] && [ "$MFDS_FETCH" = success ] && [ "$BENEFIT_FETCH" = success ] && [ "$HIRA_FETCH" = success ]; then
-            summary="심평원 약가기준 수집이 실패해 직전에 검증된 약가 목록으로 이번 실행의 자료를 게시했습니다."
-          else
-            summary="상위 데이터 수집이 실패해 이번 실행의 자료 게시를 중단했습니다."
+          labels=("법제처 고시" "식약처 허가정보" "보건복지부 보험급여" "심평원 항암요법·심사지침" "심평원 약가기준")
+          sources=(LAW MFDS BENEFIT HIRA HIRA_PRODUCTS)
+          failed=()
+          structural=()
+          published="미게시"
+          if [ "$DATA_PUBLISHED" = true ] && [ "$PAGES_DEPLOYED" = true ]; then
+            published="이전 검증 자료로 데이터 및 Pages 게시"
+          elif [ "$DATA_PUBLISHED" = true ]; then
+            published="이전 검증 자료로 데이터 게시 · Pages 미배포"
+          elif [ "$PAGES_DEPLOYED" = true ]; then
+            published="이전 검증 자료로 Pages 게시 · 데이터 미게시"
           fi
-          body="$(printf '%s\n' \
-            "$summary" \
-            "" \
-            "- 실행일(KST): $today" \
-            "- 법제처 고시: $LAW_FETCH" \
-            "- 식약처 허가정보: $MFDS_FETCH" \
-            "- 보건복지부 보험급여: $BENEFIT_FETCH" \
-            "- 심평원 항암요법·심사지침: $HIRA_FETCH" \
-            "- 심평원 약가기준: $HIRA_PRODUCTS_FETCH" \
-            "- 로그: $RUN_URL")"
-          echo "::warning::$summary"
+          for i in "${!sources[@]}"; do
+            outcome="${sources[$i]}_FETCH"
+            classification="${sources[$i]}_FAILURE_CLASS"
+            if [ "${!outcome}" != failure ]; then continue; fi
+            if [ "${!classification}" = transient ]; then
+              kind="일시적 실패 (transient)"
+            else
+              kind="구조적 실패 (structural)"
+              structural+=("${labels[$i]}")
+            fi
+            failed+=("- ${labels[$i]} · $kind · $published")
+          done
+          title="[수집 실패] $today"
+          if (( ${#structural[@]} )); then title="[구조적 수집 실패] $today · ${structural[*]}"; fi
+          body="$(printf '%s\n' "- 실행일(KST) $today" "${failed[@]}" "- 로그 $RUN_URL")"
           { echo "## 상위 데이터 수집 실패"; echo; echo "$body"; } >> "$GITHUB_STEP_SUMMARY"
           gh label create upstream-failure --color d73a4a --description "상위 데이터 수집 실패" --force
           existing="$(gh issue list --label upstream-failure --state open --limit 1 --json number --jq '.[0].number // empty')"
           if [ -n "$existing" ]; then
             # 장애가 길어지면 매일 댓글이 쌓여 알림 피로만 남는다. 열린 issue 본문을 최신 실패로 갱신한다.
-            gh issue edit "$existing" --body "$body"
+            gh issue edit "$existing" --title "$title" --body "$body"
           else
-            gh issue create --title "[수집 실패] $today" --label upstream-failure --body "$body"
+            gh issue create --title "$title" --label upstream-failure --body "$body"
           fi
 
   deploy-pages:

@@ -13,6 +13,7 @@ from drug_criteria.contracts.stage4b import MANIFEST_VERSION
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS, ROLE_ORDER
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, product_route, product_shard_path
 from drug_criteria.contracts.paths import BASE, DB_PATH
+from drug_criteria.storage.collection import read_collection, source_date
 from drug_criteria.storage.fingerprints import file_sha256, matches_ingest_run
 from drug_criteria.storage.hira_snapshot import digest
 
@@ -39,7 +40,7 @@ def response_feed_coverage(coverage, collection, observations):
                 if valid_feed_window(feed, entry):
                     feeds[feed] = dict(entry)
             continue
-        if feed == "mohw_drug" and (collected := collection.get("last_success_date")):
+        if feed == "mohw_drug" and (collected := source_date(collection, "law")):
             if collected <= (coverage.get("as_of") or collected):
                 try:
                     parse_date(collected)
@@ -53,12 +54,6 @@ def response_feed_coverage(coverage, collection, observations):
             if valid_feed_window(feed, entry):
                 feeds[feed] = entry
     return feeds
-
-
-def _collection_record(path):
-    if not path.is_file():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _reviewed_hira_rows(snapshot):
@@ -76,7 +71,7 @@ def _reviewed_hira_rows(snapshot):
 
 
 def read_response_inputs(data, coverage, *, reviewed_hira=None):
-    collection = _collection_record(data / "collection.json")
+    collection = read_collection(data / "collection.json")
     observations = {}
     rows = []
     for feed in RESPONSE_CRITERION_FEEDS:
@@ -88,7 +83,8 @@ def read_response_inputs(data, coverage, *, reviewed_hira=None):
             continue
         rows.extend(group)
         observations[feed] = [reviewed_hira[1]["as_of"]] if feed == "hira_drug" else []
-    sync = _collection_record(data / "mfds" / "sync.json")
+    sync_path = data / "mfds" / "sync.json"
+    sync = json.loads(sync_path.read_text(encoding="utf-8")) if sync_path.is_file() else {}
     if (full := sync.get("last_full_run")) and len(full) >= 10:
         observed = full[:10].replace("-", "")
         try:

@@ -11,6 +11,7 @@ import zipfile
 from xml.etree.ElementTree import iterparse, ParseError
 from pathlib import Path
 
+from drug_criteria.infra.collection_outcome import note_failure
 from drug_criteria.infra.common import (
     LAW_ATTACHMENT_FORMAT_RANK, RAW, RULE_NAME, api_json, atomic_json, attachment_role,
     checked_validators, credential_free_url, http_get, is_official_https_url, parse_changes_since, parse_url_query,
@@ -349,6 +350,7 @@ def main() -> None:
         try:
             fetch_version(it, reconcile=reconcile)
         except Exception as e:  # noqa: BLE001
+            note_failure(e)
             failures.append(it)
             print(f"[실패] {it['시행일자']} {it['발령번호']}: {redact_text(str(e))}", file=sys.stderr)
     if failures:

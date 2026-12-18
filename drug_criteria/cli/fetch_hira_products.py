@@ -4,6 +4,7 @@ from pathlib import Path
 
 from drug_criteria.contracts.hira_products import CATALOGUE_BASELINE_COUNT
 from drug_criteria.contracts.paths import DATA
+from drug_criteria.infra.collection_outcome import run_fetch
 from drug_criteria.infra.common import today_kst
 from drug_criteria.sources.hira.products import PAGE_SIZE, fetch_products
 from drug_criteria.storage.hira_products import store_products
@@ -33,4 +34,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    run_fetch(main)

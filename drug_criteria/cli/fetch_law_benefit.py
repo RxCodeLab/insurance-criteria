@@ -5,6 +5,7 @@ from contextlib import closing, nullcontext
 from drug_criteria.contracts.research_paths import BENEFIT_LINEAGE, BENEFIT_VERSIONS
 from drug_criteria.infra.attachment_refresh import AttachmentRefresh
 from drug_criteria.infra.checked_files import write_checked_json
+from drug_criteria.infra.collection_outcome import note_failure, run_fetch
 from drug_criteria.sources.law.benefit import (
     fetch_portal, fetch_session, fetch_versions, list_versions, previous_benefit_versions, verify_lineage,
 )
@@ -52,6 +53,7 @@ def collect(args):
         try:
             refresh.check_limit("보험급여")
         except ValueError as exc:
+            note_failure(exc, classification="transient")
             raise SystemExit(str(exc)) from None
     if failed:
         raise SystemExit(f"수집 실패 {failed}건")
@@ -61,4 +63,4 @@ def collect(args):
 
 
 if __name__ == "__main__":
-    main()
+    run_fetch(main)

@@ -23,6 +23,7 @@ from threading import Lock
 from time import perf_counter
 
 from drug_criteria.contracts.criteria_constants import EE, UD, DocSpec, term_groups_from_titles
+from drug_criteria.infra.collection_outcome import note_failure
 from drug_criteria.infra.common import DATA, today_kst
 from drug_criteria.parsing.mfds_text import NORMALIZER_VERSION, content_sha256, normalize_ee
 from drug_criteria.sources.mfds.client import (
@@ -192,6 +193,7 @@ def collect(args, state) -> int:
             if not universe:
                 raise RuntimeError("MFDS 전량 열거 결과가 비어 있습니다")
         except RuntimeError as exc:
+            note_failure(exc)
             print(f"전량 열거 실패: {exc}")
             return 1
         print(f"전량 열거 {len(universe)}건", flush=True)
@@ -224,6 +226,7 @@ def collect(args, state) -> int:
                 service_key, start_date, range_end, args.page_size,
             )
         except RuntimeError as exc:
+            note_failure(exc)
             print(f"변경분 조회 실패({start_date}~{range_end}): {exc}")
             return False
         eligible = []

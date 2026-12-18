@@ -1,5 +1,6 @@
 import argparse
 
+from drug_criteria.infra.collection_outcome import run_fetch
 from drug_criteria.infra.common import parse_changes_since
 from drug_criteria.sources.mfds.collector import (
     DEFAULT_HISTORY_BACKFILL_LIMIT,
@@ -46,4 +47,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run_fetch(main))
