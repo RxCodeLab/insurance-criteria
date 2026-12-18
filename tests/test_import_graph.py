@@ -811,6 +811,10 @@ def test_pure_modules_have_no_io(modules):
             permitted_stdlib |= {"difflib"}
         if name in {"contracts.ontology_checks", "contracts.reviewed_branch_records"}:
             permitted_stdlib |= {"jsonschema"}
+        if name == "contracts.reviewed_branch_records":
+            permitted_stdlib |= {"string"}
+        if name == "contracts.reviewed_branch_records":
+            permitted_stdlib |= {"string"}
         assert standard <= permitted_stdlib, (module, standard - permitted_stdlib)
         project = set(project_imports(imports)) & modules.keys()
         resources = f"{PACKAGE}.storage.rule_defaults"

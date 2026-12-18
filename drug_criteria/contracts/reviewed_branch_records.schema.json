@@ -7,7 +7,8 @@
     "compound_references",
     "records",
     "excluded_class_roots",
-    "procedure_notes"
+    "procedure_notes",
+    "wording"
   ],
   "properties": {
     "version": {
@@ -92,7 +93,8 @@
                   "scope",
                   "label",
                   "quoted_span",
-                  "group"
+                  "group",
+                  "wording"
                 ],
                 "properties": {
                   "kind": {
@@ -163,6 +165,10 @@
                   },
                   "related_source": {
                     "$ref": "#/$defs/source"
+                  },
+                  "wording": {
+                    "type": "string",
+                    "minLength": 1
                   }
                 },
                 "dependentRequired": {
@@ -218,6 +224,101 @@
           "follow_from": {
             "type": "string",
             "pattern": "^[0-9]{8}$"
+          },
+          "follow_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          }
+        },
+        "dependentRequired": {
+          "follow_revision": [
+            "follow_from"
+          ],
+          "follow_from": [
+            "follow_revision"
+          ]
+        }
+      }
+    },
+    "wording": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "subject",
+          "value_type",
+          "unit",
+          "template",
+          "source_pattern"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_type": {
+            "enum": [
+              "integer",
+              "list",
+              "none"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "template": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_pattern": {
+            "type": "string",
+            "minLength": 1
+          },
+          "comparator": {
+            "enum": [
+              "at_least",
+              "above"
+            ]
+          },
+          "polarity": {
+            "enum": [
+              "surgically_ineligible",
+              "applies",
+              "separate",
+              "prohibited",
+              "recognized"
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exception": {
+            "type": "string",
+            "minLength": 1
+          },
+          "related_pattern": {
+            "type": "string",
+            "minLength": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
           }
         }
       }

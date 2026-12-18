@@ -566,7 +566,7 @@ test("TAVI evidence stays unloaded until requested and groups each carried citat
       ["copay","new_scope","새 범위","2026-144"],
     ].map(([kind,scope,label,notice],i)=>({kind,scope,label,
       group:i===0?"행위 본인부담률":i<4?"급여대상 · 다음 중 하나":i<7?"인정 횟수와 별도 산정":"새 분류",
-      source:[notice,1,"sha",4,4,notice==="2026-144"?url:url+"25"]}));
+      unit:null,value:null,source:[notice,1,"a".repeat(64),4,4,notice==="2026-144"?url:url+"25"]}));
     const member={revision_id:"child",kind:"operative",valid_from:"20260706",notice_number:"2026-144",
       official_url:url,proof:[{checked_through:"20261212"}]};
     const pin={sha256:"test",revisions:["child"]};
@@ -582,11 +582,11 @@ test("TAVI evidence stays unloaded until requested and groups each carried citat
   assert.ok(!calls.some(call=>call.url.includes('reviewed-claims')));
   const {renderClaims}=await import('../drug_criteria/site/assets/reviewed-claims.js');
   let callsToLoad=0;
-  const load=async request=>{
+  const load=async (request,validate)=>{
     callsToLoad++;
     assert.equal(request.content,'coverage/reviewed-claims.json');
     assert.equal(request.dataset.sha256,pin.sha256);
-    return {child:facts};
+    return validate({child:facts});
   };
   const el=run('el'),link=run('pinnedTargetLink');
   await Promise.all([renderClaims(details,member,pin,load,el,link),
@@ -597,6 +597,27 @@ test("TAVI evidence stays unloaded until requested and groups each carried citat
   assert.match(details.textContent,/새 분류새 범위/);
   assert.match(details.textContent,/급여대상 · 다음 중 하나.*만 80세 이상.*STS 8% 초과.*마.5 제외/);
   assert.equal((lists[2].textContent.match(/현행 판에 이어진 문구/g)||[]).length,3);
+});
+
+test('reviewed-claims renderer rejects a digest-matching extra field and a wrong inventory',async()=>{
+  const {createHash}=require('node:crypto');
+  const {renderClaims}=await import('../drug_criteria/site/assets/reviewed-claims.js');
+  const {run}=page();
+  const el=run('el');
+  const link=run('pinnedTargetLink');
+  const revision='f9f0963e3b28811d';
+  const valid={kind:'copay',scope:'child_service',value:80,unit:'%',label:'행위 본인부담률 80%',
+    source:['2026-144',1,'a'.repeat(64),4,4,'https://www.law.go.kr/admRulInfoP.do?admRulSeq=1']};
+  for(const claims of [{[revision]:[valid,{...valid,unexpected_field:'test'}]}, {other:[valid]}]){
+    const bytes=JSON.stringify(claims);
+    const sha256=createHash('sha256').update(bytes).digest('hex');
+    const host=el('details');
+    await assert.rejects(renderClaims(host,{revision_id:revision},{sha256,revisions:[revision]},async (pin,validate)=>{
+      assert.equal(createHash('sha256').update(bytes).digest('hex'),pin.dataset.sha256);
+      return validate(JSON.parse(bytes));
+    },el,link), /개정 목록 또는 필드/);
+    assert.equal(host.children.length,0);
+  }
 });
 
 test('reviewed renderer import retries a failed module URL',async()=>{
