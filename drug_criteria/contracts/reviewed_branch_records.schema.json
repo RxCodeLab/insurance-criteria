@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "compound_references",
+    "records",
+    "excluded_class_roots"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "compound_references": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 1
+    },
+    "records": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[0-9a-f]{16}$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "item_id",
+            "effective",
+            "source",
+            "aliases",
+            "assignment",
+            "claims",
+            "title",
+            "destination"
+          ],
+          "properties": {
+            "item_id": {
+              "type": "string",
+              "pattern": "^mohw_benefit:[a-f0-9]{24}$"
+            },
+            "effective": {
+              "type": "string",
+              "pattern": "^[0-9]{8}$"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "notice",
+                "attachment",
+                "sha256",
+                "table",
+                "row",
+                "cells",
+                "url",
+                "quoted_span"
+              ],
+              "properties": {
+                "notice": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]+$"
+                },
+                "attachment": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "table": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "cells": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://www\\.law\\.go\\.kr/admRulInfoP\\.do\\?admRulSeq=[0-9]+$"
+                },
+                "quoted_span": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "aliases": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "assignment": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "value",
+                  "unit",
+                  "scope",
+                  "label",
+                  "quoted_span"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "copay",
+                      "age_minimum",
+                      "sts_above",
+                      "team_reference",
+                      "eligibility",
+                      "frequency",
+                      "quantity",
+                      "price_divisor",
+                      "ceiling_unverified",
+                      "excluded_combination"
+                    ]
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "enum": [
+                      null,
+                      "%",
+                      "세",
+                      "회",
+                      "개",
+                      "원"
+                    ]
+                  },
+                  "scope": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z_0-9]+$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "quoted_span": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "carried_from": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{16}$"
+                  },
+                  "carry_span": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "dependentRequired": {
+                  "carried_from": [
+                    "carry_span"
+                  ],
+                  "carry_span": [
+                    "carried_from"
+                  ]
+                }
+              },
+              "minItems": 0
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "destination": {
+              "type": "string",
+              "pattern": "^criteria/mohw-benefit-[a-f0-9]{24}\\.html$"
+            }
+          }
+        }
+      }
+    },
+    "excluded_class_roots": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

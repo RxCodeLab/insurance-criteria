@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "compound_references": [
+    [
+      [
+        "자658주1",
+        "v193"
+      ],
+      [
+        "250650",
+        "250651"
+      ]
+    ]
+  ],
+  "records": {
+    "99cb79bca4cd6c13": {
+      "item_id": "mohw_benefit:8af4d66ebb22ad3522d1c136",
+      "effective": "20240101",
+      "source": {
+        "notice": "2023-293",
+        "attachment": 1,
+        "sha256": "24e2fc8b0f343aa85010d7be7a7f59488f0ab11863c4e7d3e7966983d2936217",
+        "table": 66,
+        "row": 51,
+        "cells": [
+          [
+            51,
+            4
+          ],
+          [
+            51,
+            6
+          ],
+          [
+            51,
+            8
+          ]
+        ],
+        "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000234074",
+        "quoted_span": "자658 경피적 대동맥판삽입 급여기준"
+      },
+      "aliases": [
+        "TAVI"
+      ],
+      "assignment": null,
+      "claims": [],
+      "title": "자658 경피적 대동맥판삽입 급여기준",
+      "destination": "criteria/mohw-benefit-8af4d66ebb22ad3522d1c136.html"
+    },
+    "bfdc1ac50b785697": {
+      "item_id": "mohw_benefit:0ebc4b61a2ae0aae6b158ebc",
+      "effective": "20250201",
+      "source": {
+        "notice": "2025-23",
+        "attachment": 3,
+        "sha256": "63174ad682caa2a64ef57672c9ca6ff567f29da3efe2355a3ce4395f4810935b",
+        "table": 6,
+        "row": 6,
+        "cells": [
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000254104",
+        "quoted_span": "자658 ‘주’의 필터형 뇌색전 방어기구 거치술 급여기준"
+      },
+      "aliases": [
+        "TAVI",
+        "자658",
+        "자658주1"
+      ],
+      "assignment": null,
+      "claims": [
+        {
+          "kind": "copay",
+          "value": 80,
+          "unit": "%",
+          "scope": "child_service",
+          "label": "행위 본인부담률 80%",
+          "quoted_span": "본인부담률 80%로 적용함."
+        },
+        {
+          "kind": "age_minimum",
+          "value": 80,
+          "unit": "세",
+          "scope": "age_branch",
+          "label": "80세 이상",
+          "quoted_span": "80세 이상"
+        },
+        {
+          "kind": "sts_above",
+          "value": 8,
+          "unit": "%",
+          "scope": "sts_branch",
+          "label": "STS 점수 8% 초과",
+          "quoted_span": "STS score > 8%인 수술 고위험군"
+        },
+        {
+          "kind": "eligibility",
+          "value": null,
+          "unit": null,
+          "scope": "surgical_ineligibility_branch",
+          "label": "참여 심장혈관흉부외과 전문의 전원이 수술 불가능으로 판단",
+          "quoted_span": "심장통합진료*에 참여한 심장혈관흉부외과 전문의 전원이 수술 불가능하다고 판단한 환자"
+        },
+        {
+          "kind": "frequency",
+          "value": 1,
+          "unit": "회",
+          "scope": "first_procedure",
+          "label": "최초 시술 1회",
+          "quoted_span": "나. 급여 횟수는 최초 시행 시 1회 인정함."
+        },
+        {
+          "kind": "quantity",
+          "value": 1,
+          "unit": "개",
+          "scope": "protection_device",
+          "label": "방어기구 1개 별도 산정",
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정"
+        },
+        {
+          "kind": "quantity",
+          "value": 1,
+          "unit": "개",
+          "scope": "guide_wire",
+          "label": "가이드 와이어 1개 별도 산정",
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정"
+        }
+      ],
+      "title": "자658 ‘주’의 필터형 뇌색전 방어기구 거치술 급여기준",
+      "destination": "criteria/mohw-benefit-0ebc4b61a2ae0aae6b158ebc.html"
+    },
+    "f9f0963e3b28811d": {
+      "item_id": "mohw_benefit:0ebc4b61a2ae0aae6b158ebc",
+      "effective": "20260706",
+      "source": {
+        "notice": "2026-144",
+        "attachment": 1,
+        "sha256": "ac6f5c26de0f39b60a482036c90caa3a83ec74827efdec0b337bb75f82cd3371",
+        "table": 4,
+        "row": 4,
+        "cells": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000281858",
+        "quoted_span": "자658주1 필터형 뇌색전 방어기구 거치술 급여기준"
+      },
+      "aliases": [
+        "TAVI",
+        "자658"
+      ],
+      "assignment": "자658주1",
+      "claims": [
+        {
+          "kind": "copay",
+          "value": 80,
+          "unit": "%",
+          "scope": "child_service",
+          "label": "행위 본인부담률 80%",
+          "quoted_span": "본인부담률 80%로 적용함."
+        },
+        {
+          "kind": "age_minimum",
+          "value": 80,
+          "unit": "세",
+          "scope": "age_branch",
+          "label": "80세 이상",
+          "quoted_span": "80세 이상"
+        },
+        {
+          "kind": "sts_above",
+          "value": 8,
+          "unit": "%",
+          "scope": "sts_branch",
+          "label": "STS 점수 8% 초과",
+          "quoted_span": "STS score > 8%인 수술 고위험군"
+        },
+        {
+          "kind": "team_reference",
+          "value": null,
+          "unit": null,
+          "scope": "team_branch_excluding_ma5",
+          "label": "심장통합진료팀 전원 동의 · 참조 조항 확인 불가 · 마.5 제외",
+          "quoted_span": "심장통합진료팀 전원이 시술의 필요성에 동의한 경우* * 「자658 경피적 대동맥판 삽입 급여기준」 세부인정사항란의 마. 적용. 단, 마. 5)의 재논의의 경우는 해당하지 않음."
+        },
+        {
+          "kind": "frequency",
+          "value": 1,
+          "unit": "회",
+          "scope": "first_procedure",
+          "label": "최초 시술 1회",
+          "quoted_span": "나. 급여 횟수는 최초 시행 시 1회 인정함.",
+          "carried_from": "bfdc1ac50b785697",
+          "carry_span": "나. <현행과 같음>"
+        },
+        {
+          "kind": "quantity",
+          "value": 1,
+          "unit": "개",
+          "scope": "protection_device",
+          "label": "방어기구 1개 별도 산정",
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
+          "carried_from": "bfdc1ac50b785697",
+          "carry_span": "2.~3. <현행과 같음>"
+        },
+        {
+          "kind": "quantity",
+          "value": 1,
+          "unit": "개",
+          "scope": "guide_wire",
+          "label": "가이드 와이어 1개 별도 산정",
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
+          "carried_from": "bfdc1ac50b785697",
+          "carry_span": "2.~3. <현행과 같음>"
+        }
+      ],
+      "title": "자658주1 필터형 뇌색전 방어기구 거치술 급여기준",
+      "destination": "criteria/mohw-benefit-0ebc4b61a2ae0aae6b158ebc.html"
+    },
+    "9b092549b9c0a395": {
+      "item_id": "mohw_benefit:86a46d2b60af8092bfc736dd",
+      "effective": "20220901",
+      "source": {
+        "notice": "2022-204",
+        "attachment": 1,
+        "sha256": "9c7493a2e1afa8cfe3dec5f0893ee45bff81a83088087a88de21ad13e2d8ad1d",
+        "table": 10,
+        "row": 15,
+        "cells": [
+          [
+            15,
+            3
+          ],
+          [
+            15,
+            5
+          ]
+        ],
+        "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000214140",
+        "quoted_span": "자473가(1)(다)"
+      },
+      "aliases": [
+        "SEEG",
+        "SEEG 전극"
+      ],
+      "assignment": "자473가(1)(다)",
+      "claims": [
+        {
+          "kind": "price_divisor",
+          "value": 4,
+          "unit": null,
+          "scope": "cable_actual_acquisition",
+          "label": "Cable · 실구입가를 4로 나누어 산정",
+          "quoted_span": "Cable은 실구입가의 1/4 인정"
+        },
+        {
+          "kind": "ceiling_unverified",
+          "value": null,
+          "unit": "원",
+          "scope": "cable_item_ceiling",
+          "label": "Cable · 품목별 급여상한금액은 별도 확인",
+          "quoted_span": "Cable은 실구입가의 1/4 인정"
+        },
+        {
+          "kind": "excluded_combination",
+          "value": [
+            "Cortical Electrode",
+            "Foramen ovale Electrode",
+            "Depth Electrode"
+          ],
+          "unit": null,
+          "scope": "seeg",
+          "label": "Cortical Electrode, Foramen ovale Electrode, Depth Electrode 병용 불가",
+          "quoted_span": "Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없으며 상기 수술시 실사용량으로 인정함."
+        }
+      ],
+      "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
+      "destination": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html"
+    },
+    "8732d8065f91e8cb": {
+      "item_id": "mohw_benefit:86a46d2b60af8092bfc736dd",
+      "effective": "20221101",
+      "source": {
+        "notice": "2022-248",
+        "attachment": 1,
+        "sha256": "4bee906aa2e89193082c61bd3e8f5b3a9d2bbcfdb98bfbfeab3d823d0374e953",
+        "table": 2,
+        "row": 4,
+        "cells": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000215506",
+        "quoted_span": "자473가(1)(다)"
+      },
+      "aliases": [
+        "SEEG",
+        "SEEG 전극"
+      ],
+      "assignment": "자473가(1)(다)",
+      "claims": [
+        {
+          "kind": "price_divisor",
+          "value": 4,
+          "unit": null,
+          "scope": "cable_actual_acquisition",
+          "label": "Cable · 실구입가를 4로 나누어 산정",
+          "quoted_span": "실구입가의 1/4 산정함."
+        },
+        {
+          "kind": "ceiling_unverified",
+          "value": null,
+          "unit": "원",
+          "scope": "cable_item_ceiling",
+          "label": "Cable · 품목별 급여상한금액은 별도 확인",
+          "quoted_span": "실구입가의 1/4 산정함."
+        },
+        {
+          "kind": "excluded_combination",
+          "value": [
+            "Cortical Electrode",
+            "Foramen ovale Electrode",
+            "Depth Electrode"
+          ],
+          "unit": null,
+          "scope": "seeg",
+          "label": "Cortical Electrode, Foramen ovale Electrode, Depth Electrode 병용 불가",
+          "quoted_span": "Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없음."
+        },
+        {
+          "kind": "frequency",
+          "value": 1,
+          "unit": "회",
+          "scope": "guiding_stylet_per_surgery",
+          "label": "Guiding Stylet · 수술당 1회 인정",
+          "quoted_span": "Guiding Stylet은 수술 당 1회 인정함."
+        }
+      ],
+      "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
+      "destination": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html"
+    },
+    "e6d2fb0c03ea9180": {
+      "item_id": "mohw_benefit:8af4d66ebb22ad3522d1c136",
+      "effective": "20220501",
+      "source": {
+        "notice": "2022-113",
+        "attachment": 1,
+        "sha256": "6d0b686e2422c553dd3ffad18ea6c48fda45031d0052a869d442a45ef298be73",
+        "table": 2,
+        "row": 14,
+        "cells": [
+          [
+            14,
+            3
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            14,
+            5
+          ]
+        ],
+        "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000211062",
+        "quoted_span": "경피적 대동맥판삽입 급여기준"
+      },
+      "aliases": [
+        "TAVI"
+      ],
+      "assignment": null,
+      "claims": [],
+      "title": "경피적 대동맥판삽입 급여기준",
+      "destination": "criteria/mohw-benefit-8af4d66ebb22ad3522d1c136.html"
+    },
+    "9cbc11e411fcba17": {
+      "item_id": "mohw_benefit:86a46d2b60af8092bfc736dd",
+      "effective": "20211201",
+      "source": {
+        "notice": "2021-285",
+        "attachment": 1,
+        "sha256": "a8b7f5ed01f5e9f5f028ceb381bd2ccdb7bdde65f7a479f2d0732280c8448b29",
+        "table": 1,
+        "row": 4,
+        "cells": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000206550",
+        "quoted_span": "뇌전증 진단용 SEEG ELECTRODE 등의 급여기준"
+      },
+      "aliases": [
+        "SEEG",
+        "SEEG 전극"
+      ],
+      "assignment": null,
+      "claims": [],
+      "title": "뇌전증 진단용 SEEG ELECTRODE 등의 급여기준",
+      "destination": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html"
+    }
+  },
+  "excluded_class_roots": [
+    "자658주",
+    "자658주1",
+    "자658주2"
+  ]
+}

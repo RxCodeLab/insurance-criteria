@@ -11,6 +11,9 @@ LEGACY_AUDIT_PATH = "coverage/stage5-sources.json"
 AUDIT_NAME = "stage5-source-audit.json"
 RELEASE_NAME = "stage5-release.json"
 RELEASE_POINTER = "coverage/release-receipt.json"
+REVIEWED_CLAIMS_PATH = "coverage/reviewed-claims.json"
+REVIEWED_CLAIMS_SCRIPT = "coverage/reviewed-claims.js"
+REVIEWED_CLAIM_FIELDS = frozenset({"kind", "label", "scope", "source", "unit", "value"})
 HIRA_LINK_SERIES = {"hira_onc": "hira-oncology", "hira_guideline": "hira-guideline"}
 SOURCE_POLICY = {
     "version": 4,
@@ -251,6 +254,8 @@ ARTIFACT_GRANTS = (
     ArtifactGrant("target-routes", r"targets/(?:index|codes/[a-z0-9]{3})\.json", "약제 대상", "fields", "target-routes"),
     ArtifactGrant("target-page", r"targets/drug/[a-z0-9-]+\.html", "약제 대상", "fields-and-pin", "target-page"),
     ArtifactGrant("coverage-json", r"coverage/phase1\.json", "원장 수록 범위", "pinned"),
+    ArtifactGrant("reviewed-claims", r"coverage/reviewed-claims\.json", "검토 산정 근거", "fields", "reviewed-claims"),
+    ArtifactGrant("reviewed-claims-script", r"coverage/reviewed-claims\.js", "검토 산정 근거", "pinned"),
     ArtifactGrant("coverage-page", r"coverage/index\.html", "원장 수록 범위", "pinned"),
     ArtifactGrant("annex-pages", r"criteria/annex-[a-f0-9]{16}\.html", "공식 고시 별지", "pinned"),
     ArtifactGrant("criterion-pages", r"criteria/(?!annex-)[^/]+\.html", "급여기준 원장", "pinned"),

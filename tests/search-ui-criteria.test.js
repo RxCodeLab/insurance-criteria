@@ -551,30 +551,47 @@ test('document search starts while coverage loads and coverage failure supports 
   assert.equal(calls.filter(call=>call.url==='documents-index.json').length,1);
 });
 
-test("TAVI eligibility lists alternatives and identifies every carried citation",()=>{
-  const {run}=page("",()=>[],{controller:{current:()=>"20260706",paintState(){}}});
-  const response=run(`(()=>{
+test("TAVI evidence stays unloaded until requested and groups each carried citation",async()=>{
+  const {run,calls}=page("",()=>[],{controller:{current:()=>"20260706",paintState(){}}});
+  const {details,member,facts,pin}=run(`(()=>{
     const url="https://www.law.go.kr/admRulInfoP.do?admRulSeq=1";
     const facts=[
       ["copay","child_service","본인부담률 80%","2026-144"],
       ["age_minimum","age_branch","만 80세 이상","2026-144"],
       ["sts_above","sts_branch","STS 8% 초과","2026-144"],
-      ["team_reference","team_branch_excluding_ma5","팀 동의","2026-144"],
+      ["team_reference","team_branch_excluding_ma5","팀 동의 · 참조 조항 확인 불가 · 마.5 제외","2026-144"],
       ["frequency","first_procedure","최초 시술 1회","2025-23"],
       ["quantity","protection_device","방어기구 1개","2025-23"],
       ["quantity","guide_wire","가이드와이어 1개","2025-23"],
-    ].map(([kind,scope,label,notice])=>({kind,scope,label,source:[notice,1,"sha",4,4,url]}));
+    ].map(([kind,scope,label,notice])=>({kind,scope,label,source:[notice,1,"sha",4,4,notice==="2026-144"?url:url+"25"]}));
+    const member={revision_id:"child",kind:"operative",valid_from:"20260706",notice_number:"2026-144",
+      official_url:url,proof:[{checked_through:"20261212"}]};
+    const pin={sha256:"test",revisions:["child"]};
+    data.coverage.reviewedClaims=pin;
     const record={title:"자658주1",key:"tavi",body:"",sequence:"1",notice_number:"2026-144",
-      effective_date:"20260706",action:"변경",coverageMember:{kind:"operative",valid_from:"20260706",
-        proof:[{checked_through:"20261212"}],claims:facts}};
+      effective_date:"20260706",action:"변경",coverageMember:member};
     const revision=revisionNode(record,true,true);
     const details=revision.children.find(node=>node.firstElementChild?.textContent==="확인된 산정 근거");
-    revealDetails(details);
-    return details;
+    return {details,member,facts,pin};
   })()`);
-  const lists=response.children.filter(node=>node.className==="reviewed-claims");
+  assert.ok(details);
+  assert.equal(details.children.length,1);
+  assert.ok(!calls.some(call=>call.url.includes('reviewed-claims')));
+  const {renderClaims}=await import('../drug_criteria/site/assets/reviewed-claims.js');
+  let callsToLoad=0;
+  const load=async request=>{
+    callsToLoad++;
+    assert.equal(request.content,'coverage/reviewed-claims.json');
+    assert.equal(request.dataset.sha256,pin.sha256);
+    return {child:facts};
+  };
+  const el=run('el'),link=run('pinnedTargetLink');
+  await Promise.all([renderClaims(details,member,pin,load,el,link),
+    renderClaims(el('details'),member,pin,load,el,link)]);
+  assert.equal(callsToLoad,1);
+  const lists=details.children.filter(node=>node.className==="reviewed-claims");
   assert.deepEqual(lists.map(node=>node.children.length),[1,3,3]);
-  assert.match(response.textContent,/급여대상 · 다음 중 하나.*만 80세 이상.*STS 8% 초과.*마.5 제외/);
+  assert.match(details.textContent,/급여대상 · 다음 중 하나.*만 80세 이상.*STS 8% 초과.*마.5 제외/);
   assert.equal((lists[2].textContent.match(/현행 판에 이어진 문구/g)||[]).length,3);
 });
 

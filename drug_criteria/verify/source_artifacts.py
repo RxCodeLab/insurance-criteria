@@ -5,9 +5,12 @@ from hashlib import sha256
 from pathlib import Path
 
 
+from drug_criteria.contracts.source_authorization import REVIEWED_CLAIM_FIELDS
+
+
 PINNED_FAMILIES = frozenset({
     "annex-pages", "criterion-pages", "coverage-json", "coverage-page", "changes", "home", "crawler",
-    "static", "exact-shells", "exact-scripts", "mfds-index", "product-index",
+    "static", "exact-shells", "exact-scripts", "mfds-index", "product-index", "reviewed-claims-script",
 })
 RECEIPT_IDENTIFIER = re.compile(rb"(?<![a-z0-9])[a-f0-9]{64}(?![a-z0-9])", re.I)
 ENCODED_RUN = re.compile(rb"(?<![A-Za-z0-9+/_=-])[A-Za-z0-9+/_=-]{96,}")
@@ -128,6 +131,20 @@ def coverage_locator(locator):
                for region in locator.values())
 
 
+def valid_reviewed_claim(claim):
+    if not isinstance(claim, dict) or claim.keys() != REVIEWED_CLAIM_FIELDS:
+        return False
+    value, source = claim["value"], claim["source"]
+    return (all(string(claim[key]) and claim[key] for key in ("kind", "scope", "label"))
+            and (claim["unit"] is None or string(claim["unit"]))
+            and (value is None or natural(value) or array(value, string))
+            and isinstance(source, list) and len(source) == 6
+            and string(source[0]) and re.fullmatch(r"[0-9]{4}-[0-9]+", source[0])
+            and natural(source[1]) and source[1] > 0 and digest(source[2])
+            and natural(source[3]) and natural(source[4])
+            and string(source[5]) and re.fullmatch(r"https://www\.law\.go\.kr/admRulInfoP\.do\?admRulSeq=[0-9]+", source[5]))
+
+
 def valid_coverage(data):
     members = {"item_id", "kind", "known_from", "notice_number", "official_url", "proof", "revision_id",
                "unverified_from", "valid_from", "valid_to", "successor", "predecessor"}
@@ -158,7 +175,7 @@ def valid_coverage(data):
                     or any(not coverage_locator(item.get("locator", {})) for item in proof)):
                 return False
     return mapping(data.get("reviewed_claims", {}),
-                   lambda claims: known_records(claims, {"kind", "label", "scope", "source", "unit", "value"}))
+                   lambda claims: array(claims, valid_reviewed_claim))
 
 
 def verify_pinned_format(path, family, raw, read_json):

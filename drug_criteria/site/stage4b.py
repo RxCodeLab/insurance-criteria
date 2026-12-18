@@ -3,7 +3,8 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 from html import escape
 
-from drug_criteria.contracts.public_search import ALIAS_ITEMS, SEEG_ITEM, TAVI_ITEMS, TAVI_NEW, TAVI_OLD, WART_ITEM, verified_cell
+from drug_criteria.contracts.public_search import ALIAS_ITEMS, WART_ITEM
+from drug_criteria.contracts.reviewed_branch_records import attested_branch, load_reviewed_branch_records
 from drug_criteria.contracts.source_authorization import SCOPED_ROLES, encoded, require_source_role
 from drug_criteria.contracts.stage4b import (
     CLASS_PATTERN, FEE_LOOKUP, FEE_STATISTICS, FIRST_WAVE_GZIP, MANIFEST_PATH, MANIFEST_VERSION, MATERIAL_FIELDS,
@@ -446,6 +447,8 @@ def criterion_assets(coverage, relations, rows):
     if not coverage:
         return
     members = {member["revision_id"]: member for member in coverage["benefit_members"]}
+    registry = load_reviewed_branch_records()
+    records = registry["records"]
     codes_by_member = defaultdict(set)
     for relation in relations or ():
         subject, target = relation["subject"], relation["target"]
@@ -453,32 +456,27 @@ def criterion_assets(coverage, relations, rows):
                 or relation["kind"] != "applies_to" or relation["status"] != "confirmed"):
             continue
         code = target["id"]
-        reviewed_seeg = subject.get("item_id") == SEEG_ITEM and code == "자473가(1)(다)"
-        if CLASS_PATTERN.fullmatch(code) and (relation["method"] == "title_code" or reviewed_seeg):
+        if (CLASS_PATTERN.fullmatch(code) and relation["method"] == "title_code"
+                and code not in records.get(subject["id"], {}).get("aliases", ())):
             codes_by_member[subject["id"]].add(code)
     groups = defaultdict(lambda: defaultdict(list))
     for revision, member in members.items():
         item = member["item_id"]
-        keys = set(codes_by_member.get(revision, ()))
-        if revision == TAVI_NEW and member["valid_from"] == "20260706" and verified_cell(member, TAVI_NEW):
-            keys.add("자658주1")
-        if revision == TAVI_OLD and "자658주" in keys:
-            keys.add("자658주1")
-        issued = {exact_key(code) for code in keys}
-        if item in TAVI_ITEMS and ("자658주1" in issued or "자658주" in issued):
-            keys.add("자658")
-        keys.update(class_root(code) for code in list(keys) if code not in {"자658주", "자658주1", "자658주2"})
+        codes = codes_by_member[revision]
+        branch = attested_branch(member, records)
+        if branch and branch["assignment"]:
+            codes.add(branch["assignment"])
+        issued = {exact_key(code) for code in codes}
+        keys = codes | {class_root(code) for code in codes.difference(registry["excluded_class_roots"])}
+        if branch:
+            keys.update(branch["aliases"])
         if "Detachable coil" in member["title_display"]:
             keys.add("Detachable coil")
         if item == WART_ITEM:
             keys.add("사마귀제거술")
-        if item in TAVI_ITEMS:
-            keys.add("TAVI")
         keys.update(alias for alias, identifier in ALIAS_ITEMS.items() if item == identifier)
-        for key in keys:
-            normalized = exact_key(key)
-            direct = (normalized in issued and not (revision == TAVI_OLD and key == "자658주1")
-                      and ("build_id" not in coverage or permit_assignment(member)))
+        for normalized in {exact_key(key) for key in keys}:
+            direct = normalized in issued and ("build_id" not in coverage or permit_assignment(member))
             groups[normalized][item].append({**member, **({"issued_code": normalized} if direct else {})})
     for key, items in sorted(groups.items()):
         for item, revisions in sorted(items.items()):
@@ -602,7 +600,7 @@ def stage4b_output(data, coverage, relations, benefit_checked, emit):
                      for member in row.get("revisions", ())})
     metadata = {
         "version": MANIFEST_VERSION, "collected": collected, "windows": windows, "material": receipt,
-        "compound_references": [[["자658주1", "v193"], ["250650", "250651"]]],
+        "compound_references": load_reviewed_branch_records()["compound_references"],
         "procedure_witnesses": [[operation, code, cls, day, notice]
                                 for operation, code, cls, _, _, day, notice, *_ in data.witness_rows],
         "material_lookup": MATERIAL_LOOKUP, "fee_lookup": FEE_LOOKUP,
