@@ -123,7 +123,7 @@ function quantityInterpreter() {
                 const [start, end] = m.indices.groups[name];
                 if (name === 'comparator_prefix') value = terms.comparator_prefixes[marker];
                 else if (name === 'comparator_prefix_bracket') value = terms.comparator_prefixes[marker] || terms.comparators[marker];
-                else value = formPatterns.find(([,pattern]) => pattern.test(marker))?.[0] || terms.comparators[marker];
+                else if (!symbol.test(marker)) value = formPatterns.find(([,pattern]) => pattern.test(marker))?.[0] || terms.comparators[marker];
                 const opener = group[name + '_open'];
                 classified = !!value && (!opener || terms.comparator_brackets[opener] === group[name + '_close'])
                     && inClause.every(found => found.index >= start && found.index + found[0].length <= end);

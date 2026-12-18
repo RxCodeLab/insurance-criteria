@@ -7,7 +7,7 @@ from enum import Enum
 from html.parser import HTMLParser
 from pathlib import Path
 
-from drug_criteria.contracts.coverage_dates import parse_date
+from drug_criteria.contracts.coverage_dates import parse_date, valid_feed_window
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES
 from drug_criteria.contracts.stage4b import MANIFEST_VERSION
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS, ROLE_ORDER
@@ -25,17 +25,6 @@ _LOOKUP_PATH = "search-lookup.json"
 RESPONSE_CRITERION_FEEDS = ("mohw_drug", "mohw_benefit", "hira_drug", "hira_onc", "hira_guideline")
 
 
-def _valid_window(entry):
-    try:
-        first, checked = parse_date(entry["first_covered"]), parse_date(entry["verified_through"])
-        return (first <= checked and entry["historical"] in {"verified", "unknown"}
-                and all(first <= parse_date(hole["from"]) <= parse_date(hole["until"]) <= checked
-                        for hole in entry["holes"])
-                and all(first <= parse_date(day) <= checked for day in entry.get("observed_days", ())))
-    except (KeyError, TypeError, ValueError):
-        return False
-
-
 def response_feed_coverage(coverage, collection, observations):
     explicit = collection.get("feeds", {})
     feeds = {}
@@ -43,9 +32,12 @@ def response_feed_coverage(coverage, collection, observations):
         dates = sorted(set(observations.get(feed, ())))
         if feed in explicit:
             entry = explicit[feed]
-            if _valid_window(entry) and entry.get("feed", feed) == feed:
-                feeds[feed] = {**entry, "observed_days": entry.get("observed_days", [
-                    day for day in dates if entry["first_covered"] <= day <= entry["verified_through"]])}
+            if isinstance(entry, dict):
+                first, checked = entry.get("first_covered"), entry.get("verified_through")
+                if "observed_days" not in entry and isinstance(first, str) and isinstance(checked, str):
+                    entry = {**entry, "observed_days": [day for day in dates if first <= day <= checked]}
+                if valid_feed_window(feed, entry):
+                    feeds[feed] = dict(entry)
             continue
         if feed == "mohw_drug" and (collected := collection.get("last_success_date")):
             if collected <= (coverage.get("as_of") or collected):
@@ -56,8 +48,10 @@ def response_feed_coverage(coverage, collection, observations):
                 else:
                     dates = sorted(set(dates) | {collected})
         if dates:
-            feeds[feed] = {"feed": feed, "scope": feed, "first_covered": dates[0], "verified_through": dates[-1],
-                           "holes": [], "historical": "unknown", "observed_days": dates, "last_success": dates[-1]}
+            entry = {"feed": feed, "scope": feed, "first_covered": dates[0], "verified_through": dates[-1],
+                     "holes": [], "historical": "unknown", "observed_days": dates, "last_success": dates[-1]}
+            if valid_feed_window(feed, entry):
+                feeds[feed] = entry
     return feeds
 
 

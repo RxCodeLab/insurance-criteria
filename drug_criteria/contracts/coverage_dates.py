@@ -12,6 +12,26 @@ def parse_date(value: str) -> date:
     return date.fromisoformat(value)
 
 
+def valid_feed_window(feed, entry):
+    try:
+        if entry["feed"] != feed:
+            return False
+        first = parse_date(entry["first_covered"])
+        checked = parse_date(entry["verified_through"])
+        history = entry["historical"]
+        holes = entry["holes"]
+        observed = entry.get("observed_days", ())
+        return (first <= checked and history in {"verified", "unknown"}
+                and isinstance(holes, (list, tuple))
+                and all(first <= parse_date(hole["from"]) <= parse_date(hole["until"]) <= checked
+                        for hole in holes)
+                and isinstance(observed, (list, tuple))
+                and (history == "verified" or bool(observed))
+                and all(first <= parse_date(day) <= checked for day in observed))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def serialize_date(value: date) -> str:
     return value.isoformat().replace("-", "")
 

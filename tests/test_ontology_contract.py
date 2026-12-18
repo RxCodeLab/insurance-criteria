@@ -325,6 +325,7 @@ def test_discovery_policy_enforces_graph_order_and_cap():
 def test_joint_feed_coverage_and_last_common_day():
     response, trusted = golden_input("one_work_one_winning_witness")
     feed = deepcopy(trusted["feeds"]["mohw_drug"])
+    feed["feed"] = "second_feed"
     feed["holes"] = [{"from": "20261208", "until": "20261208"}]
     trusted["feeds"]["second_feed"] = feed
     trusted["inventory"][0]["feeds"] = ["mohw_drug", "second_feed"]
@@ -654,7 +655,9 @@ def test_joint_horizon_respects_the_edition_ledger(ledger, expected):
     row = trusted["inventory"][0]
     row["ledger"] = ledger
     row["feeds"] = ["mohw_drug", "second_feed"]
-    trusted["feeds"]["second_feed"] = {**trusted["feeds"]["mohw_drug"], "verified_through": "20261207"}
+    trusted["feeds"]["second_feed"] = {
+        **trusted["feeds"]["mohw_drug"], "feed": "second_feed", "verified_through": "20261207",
+    }
     day = response["request"]["date"]
     member = Context(trusted, CORPUS, VERIFIED).member(row, day)
     assert state_label(member, day) == expected
@@ -775,11 +778,11 @@ def test_semantic_overlay_cannot_demote_exact_title():
 def test_joint_feeds_must_all_cover_the_requested_day(snapshot):
     response, trusted = golden_input("one_work_one_winning_witness")
     day = response["request"]["date"]
-    second = {**trusted["feeds"]["mohw_drug"]}
+    second = {**trusted["feeds"]["mohw_drug"], "feed": "second_feed"}
     trusted["feeds"]["second_feed"] = second
     trusted["inventory"][0]["feeds"] = ["mohw_drug", "second_feed"]
     if snapshot:
-        second.update(historical="snapshot", observed_days=["20261201"])
+        second.update(historical="unknown", observed_days=["20261201"])
     else:
         second.update(first_covered="20261209", verified_through="20261209")
     response["uncovered_feeds"] = ["second_feed"]
@@ -797,7 +800,9 @@ def test_graph_cannot_traverse_from_a_future_seed_when_a_feed_lags():
     row = trusted["inventory"][0]
     row["feeds"] = ["mohw_drug", "second_feed"]
     row["ledger"]["valid_from"] = "20261209"
-    trusted["feeds"]["second_feed"] = {**trusted["feeds"]["mohw_drug"], "verified_through": "20261207"}
+    trusted["feeds"]["second_feed"] = {
+        **trusted["feeds"]["mohw_drug"], "feed": "second_feed", "verified_through": "20261207",
+    }
     response["uncovered_feeds"] = ["second_feed"]
     response["answers"][0].update(state="해당일 확인 불가", label="해당일 확인 불가")
     assert validate_wire(response, trusted) == ["graph_seed"]
@@ -1095,7 +1100,7 @@ def test_open_fact_uses_earliest_feed_horizon():
     row = trusted["inventory"][0]
     row["feeds"] = ["mohw_benefit", "additional"]
     trusted["feeds"]["additional"] = {
-        **trusted["feeds"]["mohw_benefit"], "verified_through": "20261209",
+        **trusted["feeds"]["mohw_benefit"], "feed": "additional", "verified_through": "20261209",
         "holes": [{"from": "20261209", "until": "20261209"}],
     }
     record["interval"]["end"] = None

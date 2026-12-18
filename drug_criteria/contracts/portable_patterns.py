@@ -8,7 +8,8 @@ def expand(template, **parts):
 
 
 def python_pattern(pattern):
-    return pattern.replace("(?<", "(?P<").replace("(?P<=", "(?<=").replace("(?P<!", "(?<!")
+    pattern = pattern.replace("(?<", "(?P<").replace("(?P<=", "(?<=").replace("(?P<!", "(?<!")
+    return re.sub(r"\\k<([A-Za-z_]\w*)>", r"(?P=\1)", pattern)
 
 
 def compile_pattern(pattern, flags=0):

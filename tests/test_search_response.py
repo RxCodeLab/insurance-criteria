@@ -263,7 +263,7 @@ def test_cli_json_and_renderer_show_deleted_assignment(tmp_path):
     (data / "items").mkdir(parents=True)
     (data / "items" / "mohw_benefit.jsonl").write_text(
         "\n".join(json.dumps(row, ensure_ascii=False) for row in _ledger_fixture()))
-    feed = {"first_covered": "20210101", "verified_through": DAY, "historical": "verified", "holes": []}
+    feed = _window("mohw_benefit")
     (data / "collection.json").write_text(json.dumps({"feeds": {"mohw_benefit": feed}}))
     command = [sys.executable, "-m", "drug_criteria.cli.search", "--response", "--response-details",
                "--response-data", str(data), "--site", str(tmp_path), "--response-series", "mohw_benefit",
@@ -312,19 +312,19 @@ def _request(*, series=None, query="확인 대상", day=DAY):
             "mode": "lexical_only", "build": "fixture", "session": "pytest", "generation": 1}
 
 
-def _window(first="20210101", end=DAY, **fields):
-    return {"first_covered": first, "verified_through": end, "historical": "verified", "holes": [], **fields}
+def _window(feed, first="20210101", end=DAY, **fields):
+    return {"feed": feed, "first_covered": first, "verified_through": end, "historical": "verified", "holes": [], **fields}
 
 
 @pytest.mark.parametrize("series", [None, []])
 def test_partial_feed_coverage_cannot_prove_definitive_absence(series):
     names = ranking_spec()["filters"]["criterion_feeds"]
     request = _request(series=series)
-    partial = {"feeds": {"mohw_drug": _window()}}
+    partial = {"feeds": {"mohw_drug": _window("mohw_drug")}}
     result = assemble_response(request, partial)
     assert result["reason"] == {"code": "feed_missing", "checked_through": None}
     assert result["uncovered_feeds"] == sorted(set(names) - {"mohw_drug"})
-    full = {"feeds": {name: _window() for name in names}}
+    full = {"feeds": {name: _window(name) for name in names}}
     assert assemble_response(request, full)["state"] == "no_match"
 
 
@@ -334,7 +334,7 @@ def test_collection_marker_cannot_cover_empty_or_missing_ledger(tmp_path, empty_
     if empty_file:
         (tmp_path / "items" / "mohw_drug.jsonl").write_text("\n")
     (tmp_path / "collection.json").write_text(json.dumps({
-        "last_success_date": DAY, "feeds": {"mohw_drug": _window()}}))
+        "last_success_date": DAY, "feeds": {"mohw_drug": _window("mohw_drug")}}))
     rows, feeds = read_response_inputs(tmp_path, {})
     assert rows == []
     assert feeds["mohw_drug"]["verified_through"] == DAY
@@ -347,7 +347,7 @@ def test_collection_marker_cannot_cover_empty_or_missing_ledger(tmp_path, empty_
 def test_required_canonical_feeds_cannot_be_substituted(series, mapping):
     names = ranking_spec()["filters"]["criterion_feeds"]
     request = _request(series=series)
-    trusted = {"feeds": {name: _window() for name in names if name != "hira_onc"}}
+    trusted = {"feeds": {name: _window(name) for name in names if name != "hira_onc"}}
     if mapping == "series":
         trusted["series_feeds"] = {"hira_onc": ["mohw_drug", "added_feed"]}
     else:
@@ -356,7 +356,7 @@ def test_required_canonical_feeds_cannot_be_substituted(series, mapping):
     response = assemble_response(request, trusted)
     assert response["uncovered_feeds"] == ["added_feed", "hira_onc"]
     assert response["reason"]["code"] == "feed_missing"
-    trusted["feeds"].update({"hira_onc": _window(), "added_feed": _window()})
+    trusted["feeds"].update({"hira_onc": _window("hira_onc"), "added_feed": _window("added_feed")})
     assert assemble_response(request, trusted)["state"] == "no_match"
 
 
@@ -380,7 +380,7 @@ def test_misfiled_rows_cannot_extend_another_feeds_coverage(tmp_path, valid_row_
 ])
 def test_malformed_explicit_hole_cannot_prove_no_match(hole):
     names = ranking_spec()["filters"]["criterion_feeds"]
-    windows = {name: _window(end="20261231") for name in names}
+    windows = {name: _window(name, end="20261231") for name in names}
     windows["mohw_benefit"]["holes"] = [hole]
     feeds = response_feed_coverage({}, {"feeds": windows}, {})
     result = assemble_response(_request(), {"feeds": feeds})
@@ -389,7 +389,7 @@ def test_malformed_explicit_hole_cannot_prove_no_match(hole):
 
 
 def test_retained_window_survives_missing_ledger_and_is_checked(tmp_path):
-    (tmp_path / "collection.json").write_text(json.dumps({"feeds": {"mohw_drug": _window(end="20261215")}}))
+    (tmp_path / "collection.json").write_text(json.dumps({"feeds": {"mohw_drug": _window("mohw_drug", end="20261215")}}))
     _, feeds = read_response_inputs(tmp_path, {})
     trusted = {"feeds": feeds}
     response = assemble_response(_request(series=["mohw_drug"]), trusted)
@@ -397,6 +397,56 @@ def test_retained_window_survives_missing_ledger_and_is_checked(tmp_path):
     assert response["reason"] == {"code": "feed_missing", "checked_through": "20261215"}
     response["reason"]["checked_through"] = DAY
     assert wire(response, trusted) == ["feed_unknown"]
+
+
+@pytest.mark.parametrize("fields", [
+    {"feed": "hira_onc"},
+    {"feed": None},
+    {"first_covered": "20261217"},
+    {"historical": "unknown", "observed_days": ["20261217"]},
+], ids=["mislabeled", "missing_label", "reversed_bounds", "observation_outside_window"])
+def test_invalid_direct_feed_window_cannot_prove_absence(fields):
+    feed = "mohw_drug"
+    request = _request(series=[feed])
+    valid = _window(feed)
+    definitive = assemble_response(request, {"feeds": {feed: valid}})
+    trusted = {"feeds": {feed: {**valid, **fields}}}
+    response = assemble_response(request, trusted)
+    assert response["state"] == "uncovered"
+    assert response["uncovered_feeds"] == [feed]
+    assert response["reason"] == {"code": "feed_missing", "checked_through": None}
+    assert wire(response, trusted) == []
+    assert wire(definitive, trusted) == ["feed_unknown"]
+
+
+@pytest.mark.parametrize("fields", [
+    {"holes": [{"from": "20261215", "until": "20261214"}]},
+    {"historical": "unknown"},
+], ids=["reversed_hole", "unknown_without_observations"])
+def test_invalid_retained_feed_window_cannot_supply_a_horizon(fields):
+    feed = "mohw_drug"
+    request = _request(series=[feed])
+    valid = _window(feed, end="20261215", ledger_missing=True)
+    with_horizon = assemble_response(request, {"feeds": {feed: valid}})
+    trusted = {"feeds": {feed: {**valid, **fields}}}
+    response = assemble_response(request, trusted)
+    assert response["state"] == "uncovered"
+    assert response["uncovered_feeds"] == [feed]
+    assert response["reason"] == {"code": "feed_missing", "checked_through": None}
+    assert wire(response, trusted) == []
+    assert wire(with_horizon, trusted) == ["feed_unknown"]
+
+
+def test_mislabeled_collection_window_blocks_observation_fallback(tmp_path):
+    feed = "mohw_benefit"
+    collection = {"feeds": {feed: _window("mohw_drug")}}
+    (tmp_path / "collection.json").write_text(json.dumps(collection))
+    _, feeds = read_response_inputs(tmp_path, {})
+    assert feeds == response_feed_coverage({}, collection, {feed: [DAY]}) == {}
+    response = assemble_response(_request(series=[feed]), {"feeds": feeds})
+    assert response["state"] == "uncovered"
+    assert response["uncovered_feeds"] == [feed]
+    assert response["reason"] == {"code": "feed_missing", "checked_through": None}
 
 
 def test_member_proof_cannot_cover_benefit_or_oncology_feed(tmp_path):
@@ -414,7 +464,7 @@ def test_member_proof_cannot_cover_benefit_or_oncology_feed(tmp_path):
 
 
 def test_valid_window_survives_absent_observations_and_invalid_window_stops_fallback():
-    options = {"feeds": {"mohw_drug": _window()}}
+    options = {"feeds": {"mohw_drug": _window("mohw_drug")}}
     assert response_feed_coverage({}, options, {})["mohw_drug"]["verified_through"] == DAY
     options["feeds"]["mohw_drug"]["first_covered"] = "20260230"
     assert response_feed_coverage({}, options, {"mohw_drug": [DAY]}) == {}
@@ -505,7 +555,7 @@ def test_invalid_grouping_never_proves_the_tail():
 
 def test_missing_feed_reason_cannot_be_replaced_with_another_window():
     request = _request(series=["mohw_drug", "mohw_benefit"])
-    trusted = {"feeds": {"mohw_drug": _window(end="20261215")}}
+    trusted = {"feeds": {"mohw_drug": _window("mohw_drug", end="20261215")}}
     response = assemble_response(request, trusted)
     response["reason"] = {"code": "outside_window", "feeds": [
         {"feed": "mohw_drug", "window": {"from": "20210101", "until": "20261215"}},
@@ -535,7 +585,7 @@ def test_missing_feed_cannot_use_an_ended_interval_as_proof():
 
 def test_assembled_outside_response_reports_the_actual_hole():
     hole = {"from": "20261210", "until": DAY, "evidence": "fixture"}
-    trusted = {"feeds": {"mohw_drug": _window(holes=[hole])}}
+    trusted = {"feeds": {"mohw_drug": _window("mohw_drug", holes=[hole])}}
     result = assemble_response(_request(series=["mohw_drug"]), trusted)
     assert result["reason"]["feeds"][0]["hole"] == {"from": "20261210", "until": DAY}
 
@@ -592,7 +642,7 @@ def test_cli_filters_echo_and_apply_oncology_facets(tmp_path, query, flags, canc
                path=["Ⅰ. 항암요법", "주요 암종별 항암요법", "1. 소세포폐암", "투여단계: 1차"])
     row["source"]["locator"] = {"artifact": "fixture"}
     (data / "items" / "hira_onc.jsonl").write_text(json.dumps(row, ensure_ascii=False))
-    (data / "collection.json").write_text(json.dumps({"feeds": {"hira_onc": _window()}}))
+    (data / "collection.json").write_text(json.dumps({"feeds": {"hira_onc": _window("hira_onc")}}))
     command = [sys.executable, "-m", "drug_criteria.cli.search", "--response", "--response-data", str(data),
                "--site", str(tmp_path), "--response-series", "hira_onc", "--date", DAY, *flags, query]
     run = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=True)
@@ -729,6 +779,15 @@ def test_comparators_before_lab_threshold_and_parentheses():
     assert fact_in_span("ceiling", {"amount": "200", "unit": "mg", "comparator": "≥"}, "≥ 200mg")
     assert fact_in_span("quantity_limit", {"count": "5", "unit": "시간", "comparator": "<"}, "5시간(미만)")
     assert fact_in_span("quantity_limit", {"count": "5", "unit": "시간", "comparator": "<"}, "(미만) 5시간")
+
+
+def test_mohw_drug_infix_symbol_does_not_prove_patient_share():
+    text = "‘45% ≦\nForced Vital Capacity(FVC) < 80%’인 경우"
+    for comparator in (None, "≤", "≥"):
+        value = {"percent": "45"}
+        if comparator is not None:
+            value["comparator"] = comparator
+        assert not fact_in_span("patient_share", value, text)
 
 
 def test_ledger_comparator_clauses_are_never_bare():

@@ -9,7 +9,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from .code_tokens import query_has_code
-from .coverage_dates import member_state, parse_date, proven_state, state_label
+from .coverage_dates import member_state, parse_date, proven_state, state_label, valid_feed_window
 from .lookup_text import lookup_words
 from .portable_patterns import expand, python_pattern
 from .quantity_terms import quantity_in_span, token_in
@@ -254,10 +254,9 @@ class Context:
             changed["attributes"].update(patch.get("attributes", {}))
             self.corpus = {**self.corpus, rid: changed}
         self.verified = verified
-        self.retained_feeds = {name: feed for name, feed in raw.get("feeds", {}).items()
-                               if feed is not None and feed.get("ledger_missing")}
-        self.feeds = {name: feed for name, feed in raw.get("feeds", {}).items()
-                      if feed is not None and name not in self.retained_feeds}
+        windows = {name: feed for name, feed in raw.get("feeds", {}).items() if valid_feed_window(name, feed)}
+        self.retained_feeds = {name: feed for name, feed in windows.items() if feed.get("ledger_missing")}
+        self.feeds = {name: feed for name, feed in windows.items() if name not in self.retained_feeds}
         self.rows = raw.get("inventory", [])
         self.inventory = {(row["series"], row["item_id"], row["revision_id"]): row for row in self.rows}
         self.renditions = {}
@@ -992,16 +991,7 @@ def feed_availability(ctx, request):
 
 
 def missing_feed_reason(ctx, missing):
-    horizons = []
-    for name in missing:
-        if name not in ctx.retained_feeds:
-            continue
-        window = ctx.retained_feeds[name]
-        try:
-            if parse_date(window["first_covered"]) <= parse_date(window["verified_through"]):
-                horizons.append(window["verified_through"])
-        except (KeyError, ValueError):
-            continue
+    horizons = (ctx.retained_feeds[name]["verified_through"] for name in missing if name in ctx.retained_feeds)
     return {"code": "feed_missing", "checked_through": min(horizons, default=None)}
 
 

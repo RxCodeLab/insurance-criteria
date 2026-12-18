@@ -69,7 +69,7 @@
       "leading": "(?<!{alnum})",
       "subitem": "\\((?:[0-9]+|{letter})\\)(?:[0-9]+\\))?",
       "suffix": "(?:{letter}|{note}[0-9]*|{subitem}|-[0-9]+|{hyphen_letter})*",
-      "token": "{leading}(?<code>(?:{prefix}-?[0-9]+{suffix}|(?:{product})(?:-[0-9]+)*))(?:{particles})?{end}"
+      "token": "{leading}(?<code>(?:{prefix}-?[0-9]+(?=(?<atomic_suffix>{suffix}))\\k<atomic_suffix>|(?:{product})(?:-[0-9]+)*))(?:{particles})?{end}"
     }
   },
   "tiers": [

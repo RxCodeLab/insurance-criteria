@@ -105,6 +105,8 @@ class ComparisonClauses:
             elif name == "comparator_prefix_bracket":
                 value = _RULES["comparator_prefixes"].get(marker, _COMPARATORS.get(marker))
             else:
+                if _SYMBOL_PREFIX.match(marker):
+                    return None, False
                 value = next((value for value, pattern in _FORM_PATTERNS if pattern.fullmatch(marker)),
                              _COMPARATORS.get(marker))
             qualifiers.append((start, end, value))
