@@ -184,5 +184,7 @@ summary.ingredient-summary::after{display:none}
 .criterion-facts>:is(.criterion-source,.criterion-area,.revision)::after{content:" ·";color:var(--muted)}
 
 .nowrap{white-space:nowrap}.claim-heading{font-weight:600}
+.claim-citations{display:flex;flex-wrap:wrap;gap:4px 12px}
+.claim-citations a{display:block;min-height:44px;max-width:100%;align-content:center}
 @media (max-width:600px){#search-filters .filter-apply{background:var(--accent,#12529e);color:#fff;border-color:transparent;min-height:44px}#search-filters .filter-cancel{border-color:transparent;min-height:44px}}
 .scope-citation{display:block}

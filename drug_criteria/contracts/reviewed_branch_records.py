@@ -2,7 +2,6 @@ import json
 import re
 from datetime import date
 from pathlib import Path
-from string import Template
 
 from drug_criteria.contracts.source_authorization import content_hash
 
@@ -11,15 +10,16 @@ _RECORDS_PATH = Path(__file__).with_suffix(".json")
 _SCHEMA_PATH = Path(__file__).with_suffix(".schema.json")
 
 
-_COMPARATORS = {"at_least": ("이상", "이상"), "above": ("초과", ">")}
+_COMPARATORS = {"at_least": "이상", "above": ">"}
 _POLARITIES = {
-    "surgically_ineligible": ("불가능으로", "불가능하다고"),
-    "applies": ("적용", "적용"),
-    "separate": ("별도 산정", "별도 산정"),
-    "prohibited": ("불가", "없"),
-    "recognized": ("인정", "인정"),
+    "surgically_ineligible": "불가능하다고",
+    "applies": "적용",
+    "separate": "별도 산정",
+    "prohibited": "없",
+    "recognized": "인정",
 }
-
+_CONNECTIVES = {"any_one": "중 어느 하나에 해당"}
+_ELIGIBILITY_KINDS = {"eligibility", "age_minimum", "sts_above", "team_reference"}
 
 def unique_fields(pairs):
     value = dict(pairs)
@@ -32,49 +32,54 @@ def review_error(revision, reason):
     return ValueError(f"ReviewedBranchRecordError ({revision}): {reason}")
 
 
-def validate_claim_span(revision, claim, rules):
-    rule = rules.get(claim["wording"])
+def source_text(span):
+    return " ".join(span.split())
+
+
+def normalized_claim_label(claim):
+    return re.sub(r"^(?:[가-힣]\.|[0-9]+[.)]) ", "", source_text(claim["quoted_span"]))
+
+
+def reviewed_heading(record, claim):
+    if claim["kind"] in _ELIGIBILITY_KINDS:
+        return source_text(record["eligibility_heading"]["quoted_span"])
+    return ""
+
+
+def validate_claim_span(revision, claim, rule):
+    scope = claim["scope"]
     value = claim["value"]
+    span = source_text(claim["quoted_span"])
     if not rule or (claim["kind"], claim["unit"]) != (rule["kind"], rule["unit"]):
-        raise review_error(revision, f"wording rule disagrees with {claim['scope']}")
+        raise review_error(revision, f"evidence rule disagrees with {scope}")
     value_matches = {
         "integer": type(value) is int,
-        "list": (isinstance(value, list) and value == rule.get("items")
-                 and all(item in claim["quoted_span"] for item in value)),
+        "list": isinstance(value, list) and value == rule.get("items") and all(item in span for item in value),
         "none": value is None,
     }
+    fields = {}
+    if rule["value_type"] == "integer":
+        fields["value"] = value
+    if rule["unit"] is not None:
+        fields["unit"] = rule["unit"]
+    for key, vocabulary in (("comparator", _COMPARATORS), ("polarity", _POLARITIES)):
+        if key in rule:
+            fields[key] = vocabulary[rule[key]]
+
+    placeholders = re.compile(r"\{([a-z_][a-z_0-9]*)\}|\$\{?([a-z_][a-z_0-9]*)")
+    pattern = rule["source_pattern"]
+    if {match.group(1) for match in placeholders.finditer(pattern)} != fields.keys():
+        raise review_error(revision, f"unknown or unbound evidence placeholder for {scope}")
+    pattern = placeholders.sub(lambda match: re.escape(str(fields[match.group(1)])), pattern)
     related = claim.get("related_source")
     related_pattern = rule.get("related_pattern")
-    required = {"subject"}
-    if rule["value_type"] != "none":
-        required.add("value")
-    if rule["unit"] is not None:
-        required.add("unit")
-    template = Template(rule["template"])
-    pattern = rule["source_pattern"]
-    source_fields = required - {"subject"}
-    if rule["value_type"] == "list":
-        source_fields.discard("value")
-    if (not required <= set(template.get_identifiers())
-            or any("{" + field + "}" not in pattern for field in source_fields)):
-        raise review_error(revision, f"wording omits a verified field for {claim['scope']}")
-    pattern = pattern.replace("{value}", re.escape(str(value))).replace("{unit}", re.escape(str(rule["unit"])))
-    display = dict(rule)
-    for field, vocabulary in (("comparator", _COMPARATORS), ("polarity", _POLARITIES)):
-        if field in rule:
-            token = "{" + field + "}"
-            if token not in pattern or field not in template.get_identifiers():
-                raise review_error(revision, f"wording does not bind {field} for {claim['scope']}")
-            display[field], source_token = vocabulary[rule[field]]
-            pattern = pattern.replace(token, re.escape(source_token))
-    if (not value_matches[rule["value_type"]] or not re.search(pattern, claim["quoted_span"])
-            or bool(related) != bool(related_pattern)
-            or (related and not re.search(related_pattern, related["quoted_span"]))):
-        raise review_error(revision, f"cited span does not support {claim['scope']}")
-    display_value = ", ".join(value) if isinstance(value, list) else value
-    label = template.substitute(display, value=display_value)
-    if claim["label"] != label:
-        raise review_error(revision, f"displayed wording disagrees with {claim['scope']}")
+    try:
+        matches = re.fullmatch(pattern, span) and (
+            not related or related_pattern and re.fullmatch(related_pattern, source_text(related["quoted_span"])))
+    except re.error as error:
+        raise review_error(revision, f"invalid evidence pattern for {scope}: {error}") from error
+    if not value_matches[rule["value_type"]] or not matches or bool(related) != bool(related_pattern):
+        raise review_error(revision, f"cited span does not support {scope}")
 
 
 def load_reviewed_branch_records():
@@ -87,6 +92,7 @@ def load_reviewed_branch_records():
         path = ".".join(map(str, error.absolute_path)) or "registry"
         raise review_error(path, error.message)
     records = registry["records"]
+    rules = registry["claim_evidence"]
     for revision, record in records.items():
         try:
             date.fromisoformat(record["effective"])
@@ -96,9 +102,15 @@ def load_reviewed_branch_records():
         code = record["assignment"]
         if code and code not in source["quoted_span"]:
             raise ValueError(f"검토 기록에 고시 분류번호의 인용이 없습니다 ({revision}).")
+        heading = record.get("eligibility_heading")
+        grouped = any(claim["kind"] in _ELIGIBILITY_KINDS for claim in record["claims"])
+        if bool(heading) != grouped or (heading and not re.fullmatch(
+                r"급여대상: [0-9]+\)~[0-9]+\) " + re.escape(_CONNECTIVES[heading["connective"]]) + r"하는 경우",
+                source_text(heading["quoted_span"]))):
+            raise review_error(revision, "cited heading does not support the eligibility connective")
         scopes = set()
         for claim in record["claims"]:
-            validate_claim_span(revision, claim, registry["wording"])
+            validate_claim_span(revision, claim, rules.get(claim["evidence_rule"]))
             if related := claim.get("related_source"):
                 if (any(related[key] != source[key] for key in ("notice", "attachment", "sha256", "table", "url"))
                         or related["row"] == source["row"]
@@ -112,7 +124,7 @@ def load_reviewed_branch_records():
                 if (not prior or prior["item_id"] != record["item_id"] or prior["effective"] >= record["effective"]
                         or not any(row["scope"] == claim["scope"] and row["quoted_span"] == claim["quoted_span"]
                                    and "carried_from" not in row
-                                   and all(row[field] == claim[field] for field in ("kind", "value", "unit", "wording"))
+                                   and all(row[field] == claim[field] for field in ("kind", "value", "unit", "evidence_rule"))
                                    for row in prior["claims"])):
                     raise ValueError(f"검토 기록의 선행 조항 출처가 일치하지 않습니다 ({revision}).")
         if any(row != source["row"] for row, _ in source["cells"]):
@@ -161,8 +173,9 @@ def attested_members(coverage, records, *, complete):
 
 
 def reviewed_claims(coverage, records=None, *, complete=True):
+    registry = load_reviewed_branch_records()
     if records is None:
-        records = load_reviewed_branch_records()["records"]
+        records = registry["records"]
     members = attested_members(coverage, records, complete=complete)
     result = {}
     for revision in members:
@@ -176,7 +189,9 @@ def reviewed_claims(coverage, records=None, *, complete=True):
                 if prior["valid_to"] != record["effective"] or prior.get("unverified_from"):
                     raise review_error(revision, f"carried source {origin} is not contiguous")
             source = records[origin]["source"]
-            row = {field: claim[field] for field in ("kind", "value", "unit", "scope", "label", "group")}
+            row = {field: claim[field] for field in ("kind", "value", "unit", "scope")}
+            row["label"] = normalized_claim_label(claim)
+            row["group"] = reviewed_heading(record, claim)
             fields = ("notice", "attachment", "sha256", "table", "row", "url")
             row["source"] = [source[key] for key in fields]
             if related := claim.get("related_source"):

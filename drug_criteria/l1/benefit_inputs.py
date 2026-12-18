@@ -153,8 +153,10 @@ def verify_reviewed_source_cells(data, records):
 
     for revision, record in records.items():
         source = record["source"]
-        verify(revision, source, [source["quoted_span"], *(
-            claim.get("carry_span", claim["quoted_span"]) for claim in record["claims"])])
+        spans = [source["quoted_span"], *(claim.get("carry_span", claim["quoted_span"]) for claim in record["claims"])]
+        if heading := record.get("eligibility_heading"):
+            spans.append(heading["quoted_span"])
+        verify(revision, source, spans)
         for claim in record["claims"]:
             if related := claim.get("related_source"):
                 verify(revision, related, [related["quoted_span"]])

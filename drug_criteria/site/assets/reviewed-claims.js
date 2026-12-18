@@ -26,8 +26,16 @@ function validClaim(claim) {
     validCitation(source) && (!Object.hasOwn(claim, 'related_source') || validCitation(claim.related_source));
 }
 
-function checkedClaims(claims, revisions) {
-  if (!object(claims) || !Array.isArray(revisions) ||
+function hasFractionalNumberToken(text) {
+  const tokens = /"(?:[^"\\]|\\.)*"|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g;
+  for (const [, number] of text.matchAll(tokens)) {
+    if (number && /[.eE]/.test(number)) return true;
+  }
+  return false;
+}
+
+function checkedClaims(claims, revisions, text) {
+  if (!object(claims) || !Array.isArray(revisions) || hasFractionalNumberToken(text) ||
       Object.keys(claims).length !== revisions.length || new Set(revisions).size !== revisions.length ||
       !revisions.every(revision => Object.hasOwn(claims, revision) &&
         Array.isArray(claims[revision]) && claims[revision].length && claims[revision].every(validClaim))) {
@@ -40,7 +48,7 @@ function loadClaims(pin, loadPinned) {
   const key = JSON.stringify([pin.sha256, pin.revisions]);
   if (!claimsByChecksum.has(key)) {
     const request = {content: 'coverage/reviewed-claims.json', dataset: {sha256: pin.sha256}};
-    const pending = loadPinned(request, value => checkedClaims(value, pin.revisions)).catch(error => {
+    const pending = loadPinned(request, (value, text) => checkedClaims(value, pin.revisions, text)).catch(error => {
       claimsByChecksum.delete(key);
       throw error;
     });
@@ -54,31 +62,35 @@ export async function renderClaims(details, member, pin, loadPinned, el, link) {
   const rows = claims[member.revision_id];
   if (!Array.isArray(rows) || !rows.length) throw new Error('개정의 산정 근거를 확인할 수 없습니다.');
 
-  const groups = new Map();
-  for (const row of rows) {
-    const group = row.group || '';
-    if (!groups.has(group)) groups.set(group, []);
-    groups.get(group).push(row);
-  }
-  for (const [title, group] of groups) {
-    if (title) details.append(el('p', title, 'claim-heading'));
-    const list = el('ul', undefined, 'reviewed-claims');
-    for (const claim of group) {
-      const item = el('li', claim.label + ' · ');
-      item.dataset.claim = JSON.stringify(claim);
-      item.append(citationLink(claim.source, link));
-      if (claim.related_source) {
-        item.append(' · 참조 조항 ', citationLink(claim.related_source, link));
-      }
-      if (claim.source[0] !== member.notice_number && member.official_url && claim.source[5] !== member.official_url) {
-        item.append(' (현행 판에 이어진 문구 · ', link(`제${member.notice_number}호 해당 조항`, member.official_url), ')');
-      }
-      list.append(item);
+  let heading, list;
+  for (const claim of rows) {
+    const title = claim.group || '';
+    if (heading !== title) {
+      heading = title;
+      if (title) details.append(el('p', title, 'claim-heading'));
+      list = el('ul', undefined, 'reviewed-claims');
+      details.append(list);
     }
-    details.append(list);
+    const item = el('li', claim.label);
+    item.dataset.claim = JSON.stringify(claim);
+    const citations = el('div', undefined, 'claim-citations');
+    citations.append(citationLink(claim.source, el, link));
+    if (claim.related_source) {
+      citations.append(citationLink(claim.related_source, el, link, '참조 조항 '));
+    }
+    if (claim.source[0] !== member.notice_number && member.official_url && claim.source[5] !== member.official_url) {
+      const carried = link('현행 판에 이어진 문구 · ', member.official_url);
+      carried.append(el('span', `제${member.notice_number}호`, 'nowrap'), ' 해당 조항');
+      citations.append(carried);
+    }
+    item.append(citations);
+    list.append(item);
   }
 }
 
-function citationLink([notice, attachment, , table, row, url], link) {
-  return link(`제${notice}호 · 첨부 ${attachment} · 표 ${table} · 행 ${row}`, url);
+function citationLink([notice, attachment, , table, row, url], el, link, prefix = '') {
+  const anchor = link(prefix, url);
+  anchor.append(el('span', `제${notice}호`, 'nowrap'), ' · ', el('span', `첨부 ${attachment}`, 'nowrap'),
+    ' · ', el('span', `표 ${table}`, 'nowrap'), ' · ', el('span', `행 ${row}`, 'nowrap'));
+  return anchor;
 }
