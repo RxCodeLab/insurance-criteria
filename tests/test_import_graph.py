@@ -286,7 +286,7 @@ ALLOWED_IMPORTS = {
     "contracts.moiety_synonyms": set(),
     "contracts.instruction_placements": set(),
     "site.targets": {"contracts.coverage_dates", "contracts.hira_products", "contracts.site_series", "search.drug_targets",
-                     "search.names", "site.assets", "site.coverage", "site.criterion", "site.metadata", "site.urls"},
+                     "search.names", "site.assets", "site.coverage", "site.criterion", "site.data", "site.metadata", "site.urls"},
     "verify.relation_publication": {"contracts.paths", "contracts.relations", "contracts.site_series", "sources.hira.boards"},
     "verify.relations": {"contracts.relations", "parsing.documents", "parsing.hira_drug"},
     "cli.outline_export": {"ingest.outline_export"},
@@ -491,7 +491,7 @@ ALLOWED_IMPORTS = {
     "search.query_shape": {"contracts.coverage_dates", "contracts.criteria_constants", "contracts.criterion_codes",
                            "contracts.stage4b", "contracts.text_normalization"},
     "search.names": {"contracts.criteria_constants", "contracts.permit_names", "contracts.product_names", "search.mfds_match"},
-    "site.annex": {"contracts.public_paths", "site.criterion", "site.metadata"},
+    "site.annex": {"contracts.public_paths", "site.criterion", "site.data", "site.metadata"},
     "site.assets": set(),
     "site.build": {
         "contracts.criterion_codes", "contracts.hira_products", "contracts.source_authorization",
@@ -502,7 +502,7 @@ ALLOWED_IMPORTS = {
     },
     "site.changes": {"contracts.coverage_dates", "contracts.site_series", "search.names", "site.assets", "site.urls"},
     "site.coverage": {"contracts.coverage_display", "site.assets"},
-    "site.criterion": {"contracts.coverage_dates", "contracts.site_series", "search.names", "site.assets", "site.coverage", "site.metadata", "site.presentation.body", "site.urls"},
+    "site.criterion": {"contracts.coverage_dates", "contracts.site_series", "search.names", "site.assets", "site.coverage", "site.data", "site.metadata", "site.presentation.body", "site.urls"},
     "site.data": {"contracts.criterion_text", "contracts.site_series"},
     "site.home": {"contracts.stage4b", "contracts.criteria_constants", "contracts.hira_products", "contracts.site_series", "search.drug_targets", "search.names", "site.assets", "site.coverage", "site.metadata", "site.urls"},
     "site.inputs": {

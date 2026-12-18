@@ -59,7 +59,7 @@ def test_atom_limits_effective_dates_and_entry_count_without_trimming_html():
 
 @pytest.mark.parametrize("collection", [
     {"last_success_date": "20260409"},
-    {"last_success_date": "20260330", "source_dates": {"law": "20260409", "benefit": "20260407"}},
+    {"last_success_date": "20260330", "source_dates": {"law": "20260401", "mfds": "20260409"}},
 ])
 def test_publication_binds_drug_revision_to_the_corrected_attachment(tmp_path, monkeypatch, site_class_names, collection):
     document = search_db_document()
@@ -83,7 +83,8 @@ def test_publication_binds_drug_revision_to_the_corrected_attachment(tmp_path, m
     view = json.loads((public / "coverage/phase1.json").read_bytes())
     revision, = view["date_members"]
     assert revision["attachment_ordinal"] == 3
-    assert revision["proof"][0]["checked_through"] == "20260409"
+    law_day = collection.get("source_dates", {}).get("law", collection["last_success_date"])
+    assert revision["proof"][0]["checked_through"] == law_day
     assert member_state(revision, "20100101") == "해당일 확인 불가"
     assert member_state(revision, "20260401") == "시행 중"
     rows = json.loads((public / "search-index.json").read_bytes())
@@ -93,10 +94,13 @@ def test_publication_binds_drug_revision_to_the_corrected_attachment(tmp_path, m
                 if 'id="care-date-control"' in path.read_text(encoding="utf-8")}
     assert "index.html" in controls and any(path.startswith("criteria/") for path in controls)
     for page in controls.values():
-        assert 'id="care-date-control" data-collected="20260409" hidden>' in page
-        assert '<p id="care-date-stale" hidden>자료는 2026-04-09까지 확인 · ' in page
+        assert f'id="care-date-control" data-collected="{law_day}" hidden>' in page
+        assert f'<p id="care-date-stale" hidden>자료는 2026-04-{law_day[-2:]}까지 확인 · ' in page
         assert '<button id="care-date-today" type="button" hidden>오늘로 보기</button>' in page
         assert "care-date-stale-use" not in page and "기준으로 보기" not in page
+        if "source_dates" in collection:
+            assert "최근 수집: 2026-04-09" in page
+            assert "보건복지부 약제 고시 2026-04-01 수집분" in page
 
 
 def test_reviewed_drug_reference_gap_stops_positive_evidence_at_cutoff():
@@ -337,6 +341,20 @@ def stage_fixture(staged, content, books, inputs):
     approved = approved_output(inputs, books)
     build_output(staged, inputs)
     return approved
+
+
+def test_mixed_search_and_source_specific_series_pages_use_verified_dates(tmp_path, series_inputs):
+    content, books, inputs, _ = series_inputs
+    inputs = replace(inputs, last_success_date="20261126", source_dates={
+        "benefit": "20261130", "hira": "20261202", "law": "20261203", "mfds": "20261127",
+    })
+    staged = tmp_path / "public"
+    stage_fixture(staged, content, books, inputs)
+    assert 'data-collected="20261130"' in (staged / "index.html").read_text()
+    benefit, = json.loads(content)["benefit_members"]
+    assert 'data-collected="20261130"' in (staged / benefit["page_path"]).read_text()
+    for row, _ in books.values():
+        assert 'data-collected="20261202"' in (staged / row["page_path"]).read_text()
 
 
 def test_build_preserves_legacy_indexes_and_withholds_book_body(tmp_path, series_inputs):

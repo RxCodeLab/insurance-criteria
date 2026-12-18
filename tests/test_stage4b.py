@@ -125,6 +125,14 @@ def preview(tmp_path_factory, reviewed_inputs):
     return root
 
 
+def test_stage4b_uses_the_oldest_relevant_date_in_the_manifest_and_target_pages(preview, reviewed_inputs):
+    manifest = json.loads((preview / MANIFEST_PATH).read_bytes())
+    assert manifest["collected"] == "20261207"
+    for page, day in {"material": "20261207", "material-class": "20261207",
+                      "procedure": "20261209", "selective-material": "20261208"}.items():
+        assert f'data-collected="{day}"' in (preview / f"targets/{page}.html").read_text()
+
+
 @pytest.mark.parametrize(("query", "day", "revision", "state"), [
     ("티눈제거술", "20261206", "c4f39aa09c4dae7c", "시행 중"),
     ("자14‑1", "20261206", "c4f39aa09c4dae7c", "시행 중"),
@@ -641,10 +649,11 @@ def test_publication_rejects_unauthorized_stage4b_fields(monkeypatch, mutation):
 
     data = SimpleNamespace(
         material_locators={0: ("2020-99", 1, "a" * 64, "표", 4, 1)},
+        material_receipt={"fetched_on_kst": "20261212"},
         observed_materials=[("D0001010", "카테터")],
         historical_materials={"D0001010": [("20200501", "20200601", "active", {"name": ["카테터", 0], "class_code": ["250140", 0],
                                       "class_name": ["감시용 탐침", 0]}, 0)]},
-        december_materials={}, fee_rows=[("diagnosis", "10100")],
+        december_materials={}, december_checked="20261212", fee_rows=[("diagnosis", "10100")],
         fee_receipt={"fetched_on_kst": "20261212", "operations": [{"scope": "diagnosis", "endpoint": "/getFee"}]},
         statistic_rows=[], statistics={}, witness_rows=[], special={}, selective_classes={},
     )

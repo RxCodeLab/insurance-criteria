@@ -13,6 +13,7 @@ from drug_criteria.search.names import iso_date
 from drug_criteria.site.assets import ASSETS, compact_css, icon_links
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
 from drug_criteria.site.criterion import CURRENT_NOTE, kind_date, record_source, source_name, stale_notice
+from drug_criteria.site.data import criterion_collection_source
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, json_ld, social_meta
 from drug_criteria.site.urls import REPO_URL, SITE_URL
 
@@ -419,14 +420,27 @@ def target_links(identifiers: list[str], slugs: dict, labels: dict) -> str:
 def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permits: dict, hira_records: dict,
                 fetched_on: str, mfds_checked: str, collected: str = "", slugs: dict | None = None,
                 labels: dict | None = None, day: str = "", faq: list[dict] | None = None,
-                newest_notices: dict | None = None) -> tuple[str, str]:
+                newest_notices: dict | None = None, checked_through=None) -> tuple[str, str]:
     label, level = target["label"], TARGET_TYPES[target["type"]]
     path = target_path(slug)
-    day = day or today_kst()
     revisions = []
     for record in sorted(target["applies"], key=lambda record: (record["subject"]["valid_from"] or "", record["id"])):
         if found := lookup.get(record["subject"]["id"]):
             revisions.append(found)
+    if checked_through:
+        sources = {criterion_collection_source(row) for row, _, _ in revisions}
+        for relation in (*target["related"], *target["candidates"]):
+            for node in (relation["subject"], relation["target"]):
+                if node["type"] in {"criterion", "revision", "regimen"}:
+                    sources.add(criterion_collection_source(node))
+        if target["regimens"] or any(item in hira_records for item in target["hira"]) or faq:
+            sources.add("hira")
+        if target["products"]:
+            sources.add("hira_products")
+        if target["permits"]:
+            sources.add("mfds")
+        collected = checked_through(*sources)
+    day = day or (min(today_kst(), collected) if collected else today_kst())
     seen, current = set(), []
     for criterion, member, link_path in revisions:
         if link_path not in seen:
@@ -437,7 +451,8 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
     by_regimen = defaultdict(list)
     for record in target["regimens"]:
         by_regimen[(record["subject"].get("series"), record["subject"]["id"])].append(record)
-    regimen_rows = [regimen_row(records, lookup, collected) for _, records in sorted(by_regimen.items())]
+    hira_checked = checked_through("hira") if checked_through else collected
+    regimen_rows = [regimen_row(records, lookup, hira_checked) for _, records in sorted(by_regimen.items())]
     related_rows = list({row[0]: row for row in (relation_row(record, lookup) for record in
                                                  sorted(target["related"], key=lambda record: record["id"]))}.values())
     candidate_rows = list(dict.fromkeys(relation_row(record, lookup, candidate=True)[0] for record in
@@ -545,7 +560,7 @@ def history_groups(entries: list[tuple], newest_notices: dict | None) -> tuple[l
 
 def target_pages(targets: dict, slugs: dict, *, groups, catalog, members, products, permits,
                  fetched_on: str, mfds_checked: str, footer: str, collected: str = "", faq: dict | None = None,
-                 newest_notices: dict | None = None):
+                 newest_notices: dict | None = None, checked_through=None):
     lookup = record_lookup(groups, catalog, members or {})
     by_code = {row["insurance_code"]: row for row in products}
     by_seq = {item["item_seq"]: item for item in permits}
@@ -558,10 +573,9 @@ def target_pages(targets: dict, slugs: dict, *, groups, catalog, members, produc
             hira_records[newest["identity"]] = (
                 newest, member, f'{ROOT}{paths[newest["identity"]]}#{revision_fragment(newest, member)}')
     labels = {identifier: target["label"] for identifier, target in targets.items()}
-    day = min(today_kst(), collected) if collected else today_kst()
     for identifier, target in sorted(targets.items()):
         path, page = target_page(target, slugs[identifier], lookup=lookup, products=by_code, permits=by_seq,
                                  hira_records=hira_records, fetched_on=fetched_on, mfds_checked=mfds_checked,
-                                 collected=collected, slugs=slugs, labels=labels, day=day,
+                                 collected=collected, slugs=slugs, labels=labels, checked_through=checked_through,
                                  faq=(faq or {}).get(identifier), newest_notices=newest_notices)
         yield path, page.replace(FOOTER_LABEL_PLACEHOLDER, footer) + "\n"

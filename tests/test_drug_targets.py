@@ -286,7 +286,7 @@ def test_price_list_rows_prove_only_their_fetch_day(coverage, day, state):
     assert member_state(product_member(product("1", "품목", coverage=coverage), "20241208"), day) == state
 
 
-def page_inputs():
+def page_inputs(**kwargs):
     targets, products, permits = assembled()
     record = {"identity": "[119]pregabalin경구제", "sequence": "2100000000001", "attachment_ordinal": 1,
               "attachment_sha256": DIGEST, "title": "Pregabalin 경구제", "effective_date": "20240201",
@@ -298,8 +298,23 @@ def page_inputs():
     members = {(record["identity"], "2100000000001", 1): member}
     pages = dict(target_pages(targets, target_slugs(targets), groups=[[record]], catalog=catalog, members=members,
                               products=products, permits=permits, fetched_on="20241208", mfds_checked="20241208",
-                              footer="바닥글"))
+                              footer="바닥글", **kwargs))
     return pages
+
+
+def test_target_uses_only_its_sources_and_the_oldest_for_its_default_date(monkeypatch):
+    from drug_criteria.site import targets as site_targets
+    from drug_criteria.site.inputs import SiteInputs
+
+    monkeypatch.setattr(site_targets, "today_kst", lambda: "20241212")
+    inputs = SiteInputs([], [], {}, {}, "20241201", None, source_dates={
+        "law": "20241208", "mfds": "20241209", "hira_products": "20241210",
+        "benefit": "20241130", "hira": "20241212",
+    })
+    page = page_inputs(checked_through=inputs.checked_through)["targets/drug/pregabalin.html"]
+    assert 'data-collected="20241208"' in page
+    assert '<p id="care-date-stale" hidden>자료는 2024-12-08까지 확인' in page
+    assert 'data-block-summary>시행 중 1건</span>' in page.split('id="target-criteria"', 1)[1].split("</section>", 1)[0]
 
 
 def test_target_page_has_every_block_with_row_states_and_sources():

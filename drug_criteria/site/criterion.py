@@ -13,6 +13,7 @@ from drug_criteria.contracts.site_series import (
 from drug_criteria.search.names import HANGUL, iso_date, title_head
 from drug_criteria.site.assets import ASSETS, compact_css, icon_links
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
+from drug_criteria.site.data import criterion_collection_source
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, json_ld, social_meta
 from drug_criteria.site.presentation.body import criterion_body_html
 from drug_criteria.site.urls import REPO_URL, SITE_NAME, SITE_URL, official_hira_url, page_slugs
@@ -409,7 +410,8 @@ def criterion_history(groups, catalog):
     return pages, revisions
 
 
-def criterion_pages(groups, entries, footer_label, names, coverage_members, collected="", newest_notices=None):
+def criterion_pages(groups, entries, footer_label, names, coverage_members, collected="", newest_notices=None,
+                    *, checked_through=None):
     titles = unique_titles([items for items in groups if not items[0].get("series")], names)
     by_class: dict[str, list[dict]] = collections.defaultdict(list)
     for entry in entries:
@@ -425,8 +427,10 @@ def criterion_pages(groups, entries, footer_label, names, coverage_members, coll
                    if not entry.get("series") and other is not entry and f"{GENERAL_CLASS} {' '.join(other['title'].split())}" in body]
         siblings = [(other["title"], own(other)) for other in by_class[entry["class_no"]]
                     if not entry.get("series") and entry["class_no"] != "미상" and other is not entry]
+        page_checked = (checked_through(*(criterion_collection_source(record) for record in items))
+                        if checked_through else collected)
         page = criteria_page(newest, items, entry["path"], names.get(entry["identity"]), related, siblings,
                              (f'{entry["title"]} · {newest["series_label"]}' if entry.get("series")
                               else titles[entry["identity"]]), entry["class_header"], coverage_members=coverage_members,
-                             notice_paths=paths, collected=collected, newest_notices=newest_notices)
+                             notice_paths=paths, collected=page_checked, newest_notices=newest_notices)
         yield unquote(entry["path"]), page.replace(FOOTER_LABEL_PLACEHOLDER, footer_label) + "\n"

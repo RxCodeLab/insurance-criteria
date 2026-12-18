@@ -66,7 +66,7 @@ def verify_fallbacks(root: Path, succeeded: set[str], checkpoint: dict) -> None:
         if source not in succeeded:
             try:
                 verify(*args)
-            except (OSError, KeyError, AttributeError, TypeError, ValueError, subprocess.CalledProcessError):
+            except (OSError, KeyError, AttributeError, TypeError, ValueError, RuntimeError, subprocess.CalledProcessError):
                 raise ValueError(f"{SOURCES[source]} 이전 검증 자료를 확인할 수 없습니다.") from None
 
 

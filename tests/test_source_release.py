@@ -426,7 +426,7 @@ def stage():
         material_locators={0: ("2020-99", 1, "a" * 64, "표", 4, 1)},
         observed_materials=[("D0001010", "카테터")],
         historical_materials={"D0001010": [("20200501", "20200601", "active", {"name": ["카테터", 0]}, 0)]},
-        december_materials={}, fee_rows=[("diagnosis", "10100")],
+        december_materials={}, december_checked="20261212", fee_rows=[("diagnosis", "10100")],
         fee_receipt={"fetched_on_kst": "20261212", "operations": [{"scope": "diagnosis", "endpoint": "/getFee"}]},
         material_receipt={"source": "3074384", "fetched_on_kst": "20261212", "official_lookup": MATERIAL_SOURCE,
                           "rights": "공식 출처", "ordered_page_receipts_sha256": "b" * 64,

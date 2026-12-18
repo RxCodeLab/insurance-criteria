@@ -41,6 +41,10 @@ class SiteInputs:
     def latest_collected(self) -> str:
         return max(self.source_dates.values(), default="") or self.last_success_date
 
+    def checked_through(self, *sources: str) -> str:
+        return min((self.source_dates.get(source, self.last_success_date) for source in sources),
+                   default=self.last_success_date)
+
 
 def read_collection_status(path: Path) -> dict:
     try:

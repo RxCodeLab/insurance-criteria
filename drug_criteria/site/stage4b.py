@@ -548,7 +548,26 @@ def target_shell(page, checksum, collected):
             '<script src="stage4b-page.js" defer></script></body></html>')
 
 
-def stage4b_output(data, coverage, relations, collected, emit):
+def last_projected_day(groups):
+    end = max((end for spans in groups.values() for _, _, end, _ in spans), default="")
+    return (date.fromisoformat(end) - timedelta(days=1)).strftime("%Y%m%d") if end else ""
+
+
+def stage4b_dates(data, benefit_checked):
+    material_checked = data.material_receipt["fetched_on_kst"]
+    procedure_checked = data.fee_receipt["fetched_on_kst"]
+    return {
+        "material": min(data.december_checked, material_checked),
+        "material-class": data.december_checked,
+        "procedure": min(benefit_checked, procedure_checked),
+        "selective-material": last_projected_day(data.selective_classes) or benefit_checked,
+        "copay-exception": last_projected_day(data.special) or benefit_checked,
+    }
+
+
+def stage4b_output(data, coverage, relations, benefit_checked, emit):
+    checked = stage4b_dates(data, benefit_checked)
+    collected = min(checked.values())
     assets = Assets(emit)
     rows = defaultdict(list)
     sources = MaterialSources(data.material_locators)
@@ -600,6 +619,6 @@ def stage4b_output(data, coverage, relations, collected, emit):
     for name in ("stage4b-core.js", "stage4b-page.js"):
         assets.write("targets/" + name, (ASSETS / name).read_bytes())
     for page in PAGE_NAMES:
-        assets.write(f"targets/{page}.html", target_shell(page, checksum, collected).encode())
+        assets.write(f"targets/{page}.html", target_shell(page, checksum, checked[page]).encode())
     assets.check_first_wave()
     return checksum, assets

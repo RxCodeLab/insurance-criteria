@@ -1073,7 +1073,20 @@ def test_issue_escalates_consecutive_transient_runs_and_separates_source_labels(
     structural = issue("14", "", **(failures | {"MFDS_FAILURE_CLASS": "structural",
                                                 "BENEFIT_FAILURE_CLASS": "structural"}))
     assert "식약처 허가정보, 보건복지부 보험급여" in structural
+    assert issue("15", structural, PAGES_DEPLOYED="false") == structural
+    assert issue("15", structural, DATA_PUBLISHED="false") == structural
     assert "close\n17" in issue("15", structural)
+
+
+def test_fallback_runtime_error_uses_the_source_message(tmp_path, monkeypatch):
+    from drug_criteria.verify import collection_fallbacks
+
+    def fail(_):
+        raise RuntimeError("internal guard details")
+
+    monkeypatch.setattr(collection_fallbacks, "verify_law", fail)
+    with pytest.raises(ValueError, match="^보건복지부 약제 고시 이전 검증 자료를 확인할 수 없습니다.$"):
+        collection_fallbacks.verify_fallbacks(tmp_path, set(SOURCES) - {"law"}, {})
 
 
 def test_pages_deploy_does_not_wait_for_data_commit():

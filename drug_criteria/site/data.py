@@ -4,6 +4,15 @@ from drug_criteria.contracts.criterion_text import criterion_text
 from drug_criteria.contracts.site_series import SERIES_FIELDS
 
 
+def criterion_collection_source(record: dict) -> str:
+    series = record.get("series")
+    if series == "mohw_benefit":
+        return "benefit"
+    if series in {"hira_onc", "hira_guideline", "hira_drug"} or record.get("hira_url"):
+        return "hira"
+    return "law"
+
+
 def annex_documents(documents: list[dict]) -> list[dict]:
     prepared = []
     for document in documents:

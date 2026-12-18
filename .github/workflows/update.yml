@@ -980,7 +980,7 @@ jobs:
             failed+=("- ${labels[$i]} · $kind · $published")
           done
           if [ "${#failed[@]}" -eq 0 ]; then
-            if [ -n "$existing" ]; then gh issue close "$existing"; fi
+            if [ -n "$existing" ] && [ "$DATA_PUBLISHED" = true ] && [ "$PAGES_DEPLOYED" = true ]; then gh issue close "$existing"; fi
             exit 0
           fi
           join_labels() {
