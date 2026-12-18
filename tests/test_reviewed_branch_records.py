@@ -9,7 +9,7 @@ import pytest
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.reviewed_branch_records import load_reviewed_branch_records, reviewed_claims, reviewed_claims_pin
 from drug_criteria.contracts.source_authorization import REVIEWED_CLAIMS_PATH, REVIEWED_CLAIMS_SCRIPT, encoded
-from drug_criteria.l1.benefit_inputs import parse_notice
+from drug_criteria.l1.benefit_inputs import verify_reviewed_source_cells
 from drug_criteria.search.stage4b import resolve_rows
 from drug_criteria.site.source_manifest import manifest
 from drug_criteria.site.stage4b import criterion_assets
@@ -39,6 +39,8 @@ def coverage(records):
         (TAVI_NEW, None, None, "행위"),
         (SEEG_OLD, "20221101", None, "치료재료"),
         (SEEG_NEW, None, None, "치료재료"),
+        ("e6d2fb0c03ea9180", "20240101", None, "행위"),
+        ("9cbc11e411fcba17", "20220901", None, "치료재료"),
     ):
         record = records[revision]
         source = record["source"]
@@ -82,10 +84,13 @@ def test_tavi_boundary_names_revisions_and_destinations(coverage, projected, day
         assert destination.fragment == f"revision-{row['member_id']}"
     claims = {r["scope"]: r for r in reviewed_claims(coverage)[child]}
     assert (claims["child_service"]["value"], claims["child_service"]["unit"]) == (80, "%")
-    unresolved = {scope for scope, claim in claims.items() if "참조 조항 확인 불가" in claim["label"]}
-    assert unresolved == ({"team_branch_excluding_ma5"} if child == TAVI_NEW else set())
-    if unresolved:
-        assert "마.5 제외" in claims["team_branch_excluding_ma5"]["label"]
+    assert ("team_branch_excluding_ma5" in claims) == (child == TAVI_NEW)
+    if child == TAVI_NEW:
+        team = claims["team_branch_excluding_ma5"]
+        assert "마.4" in team["label"] and "마.5 재논의 제외" in team["label"]
+        assert team["source"][3:5] == [4, 4]
+        assert team["related_source"][3:5] == [4, 3]
+    assert sum("related_source" in claim for claim in claims.values()) == (child == TAVI_NEW)
 
 
 @pytest.mark.parametrize(("day", "revision", "notice", "stylet"), [
@@ -98,7 +103,7 @@ def test_seeg_boundary_acquisition_ceiling_stylet_and_exclusions(coverage, proje
     assert projected.get("자473가(2)(다)") is None
     claims = {claim["scope"]: claim for claim in reviewed_claims(coverage)[revision]}
     assert (claims["cable_actual_acquisition"]["value"], claims["cable_actual_acquisition"]["unit"]) == (4, None)
-    assert (claims["cable_item_ceiling"]["value"], claims["cable_item_ceiling"]["unit"]) == (None, "원")
+    assert "cable_item_ceiling" not in claims
     assert claims["seeg"]["kind"] == "excluded_combination"
     assert claims["seeg"]["value"] == ["Cortical Electrode", "Foramen ovale Electrode", "Depth Electrode"]
     assert ("guiding_stylet_per_surgery" in claims) is stylet
@@ -167,8 +172,15 @@ def test_reviewed_claims_sidecar_has_a_pinned_inventory(coverage, tmp_path):
     claims_path.write_bytes(encoded(claims))
     with pytest.raises(ValueError, match="지문"):
         read_reviewed_claims_asset(tmp_path, files, coverage)
-    with pytest.raises(ValueError, match="버전"):
-        read_published_coverage(tmp_path)
+    view, members = read_published_coverage(tmp_path)
+    assert view["build_id"] == "fixture"
+    tavi = members[coverage["benefit_members"][2]["item_id"], TAVI_NEW, None]
+    assert "claims" not in tavi and tavi["claims_state"] == "unavailable"
+    assert tavi["valid_from"] == "20260706"
+    root = members[coverage["benefit_members"][0]["item_id"], TAVI_ROOT, None]
+    assert "claims_state" not in root and root["unverified_from"] == "20260706"
+    claims_path.unlink()
+    assert read_published_coverage(tmp_path) == (view, members)
 
 
 def test_withheld_carried_cell_rejected_by_decoder(coverage):
@@ -180,11 +192,10 @@ def test_withheld_carried_cell_rejected_by_decoder(coverage):
     receipts = json.loads(manifest(coverage, b"[]"))["receipts"]
     verify_reviewed_claims(coverage, receipts, enabled=True)
     origin["proof"].clear()
-    with pytest.raises(ValueError, match="검토한 범위"):
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{TAVI_OLD}"):
         verify_reviewed_claims(coverage, receipts, enabled=True)
-    assert {row["scope"] for row in reviewed_claims(coverage)[TAVI_NEW]} == {
-        "child_service", "age_branch", "sts_branch", "team_branch_excluding_ma5",
-    }
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{TAVI_OLD}"):
+        reviewed_claims(coverage)
 
 
 def test_extra_seeg_field_rejected_by_grant_and_decoder(coverage):
@@ -196,7 +207,7 @@ def test_extra_seeg_field_rejected_by_grant_and_decoder(coverage):
     assert not valid_coverage(coverage)
     with pytest.raises(ValueError, match="검토한 셀"):
         manifest(coverage, b"[]")
-    with pytest.raises(ValueError, match="검토한 범위"):
+    with pytest.raises(ValueError, match="인가되지 않은 필드"):
         verify_reviewed_claims(coverage, receipts, enabled=True)
 
 
@@ -212,6 +223,12 @@ def test_reviewed_route_grants_reject_changed_destination_and_withheld_seeg(cove
             for member in row["revisions"]:
                 routes[member["revision_id"]][key] = deepcopy(member)
     verify_reviewed_routes(routes, coverage, receipts, records)
+    aliases_limited_to_labels = {
+        key: {**value, "allowed_artifacts": ["result_label"]} if value["role"] == "reviewed_alias" else value
+        for key, value in receipts.items()
+    }
+    with pytest.raises(ValueError, match="목적지 인가 영수증"):
+        verify_reviewed_routes(routes, coverage, aliases_limited_to_labels, records)
     without_assignment = {key: value for key, value in receipts.items()
                           if (value["role"], value["member"]) != ("assignment", SEEG_NEW)}
     with pytest.raises(ValueError, match="인가 영수증"):
@@ -223,22 +240,64 @@ def test_reviewed_route_grants_reject_changed_destination_and_withheld_seeg(cove
     next(member for member in coverage["benefit_members"] if member["revision_id"] == SEEG_NEW)["proof"].clear()
     for member in routes[SEEG_NEW].values():
         member["proof"].clear()
-    with pytest.raises(ValueError, match="원천이 확인되지 않은"):
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{SEEG_NEW}"):
         verify_reviewed_routes(routes, coverage, receipts, records)
 
 
-@pytest.mark.parametrize("revision", [TAVI_ROOT, TAVI_OLD, TAVI_NEW, SEEG_OLD, SEEG_NEW])
+@pytest.mark.parametrize("revision", [TAVI_ROOT, TAVI_OLD, TAVI_NEW, SEEG_OLD, SEEG_NEW,
+                                      "e6d2fb0c03ea9180", "9cbc11e411fcba17"])
 def test_quoted_spans_are_in_verified_original_source(records, revision):
-    record = records[revision]
-    source = record["source"]
-    version = next(row for row in json.loads((DATA / "versions_benefit.json").read_text())
-                   if row["행정규칙일련번호"] == source["url"].split("=")[-1])
-    parsed = json.loads(json.dumps(parse_notice(version, DATA / "raw_benefit", require_verified=True)))
-    entries = [entry for entry in parsed["entries"] if entry["source"]["attachment_sha256"] == source["sha256"]
-               and entry["source"]["attachment_ordinal"] == source["attachment"]
-               and entry["locator"]["new"] == {"table": source["table"], "rows": [source["row"]] * 2,
-                                               "cells": source["cells"]}]
-    entry, = entries
-    assert source["quoted_span"] in " ".join((entry["제목"] + " " + entry["new_text"]).split())
-    for claim in record["claims"]:
-        assert claim.get("carry_span", claim["quoted_span"]) in " ".join(entry["new_text"].split())
+    verify_reviewed_source_cells(DATA, {revision: records[revision]})
+
+
+@pytest.mark.parametrize("electrode", ["Cortical Electrode", "Foramen ovale Electrode", "Depth Electrode"])
+def test_seeg_excludes_each_pairing(coverage, electrode):
+    for revision in (SEEG_OLD, SEEG_NEW):
+        claim = next(row for row in reviewed_claims(coverage)[revision] if row["kind"] == "excluded_combination")
+        assert electrode in claim["value"]
+        assert claim["label"].startswith("SEEG는 ") and "각각과 병용 불가" in claim["label"]
+
+
+@pytest.mark.parametrize("revision", [TAVI_NEW, SEEG_NEW])
+def test_title_drift_from_reviewer_probe_stops_producer_and_decoders(coverage, records, revision):
+    member = next(m for m in coverage["benefit_members"] if m["revision_id"] == revision)
+    member["title_display"] += " "
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{revision}"):
+        reviewed_claims(coverage)
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{revision}"):
+        criterion_assets(coverage, [], defaultdict(list))
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{revision}"):
+        verify_reviewed_claims(coverage, {}, enabled=True, claims={})
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{revision}"):
+        verify_reviewed_routes({}, coverage, {}, records)
+
+
+@pytest.mark.parametrize(("revision", "scope", "span"), [
+    (TAVI_NEW, "child_service", "본인부담률 70%로 적용함."),
+    (SEEG_NEW, "seeg", "SEEG Electrode는 수술시 실사용량으로 인정함."),
+])
+def test_cited_span_must_support_its_value_or_statement(tmp_path, monkeypatch, revision, scope, span):
+    from drug_criteria.contracts import reviewed_branch_records as registry
+
+    data = load_reviewed_branch_records()
+    claim = next(row for row in data["records"][revision]["claims"] if row["scope"] == scope)
+    claim["quoted_span"] = span
+    path = tmp_path / "registry.json"
+    path.write_bytes(encoded(data))
+    monkeypatch.setattr(registry, "_RECORDS_PATH", path)
+    with pytest.raises(ValueError, match=f"ReviewedBranchRecordError.*{revision}.*{scope}"):
+        load_reviewed_branch_records()
+
+
+def test_new_group_and_scope_reach_cli_response(coverage, records):
+    from drug_criteria.cli.search import rendered_group
+
+    modified = deepcopy(records)
+    new = {**modified[TAVI_NEW]["claims"][0], "scope": "new_scope", "group": "새 분류"}
+    modified[TAVI_NEW]["claims"].append(new)
+    claims = reviewed_claims(coverage, modified)[TAVI_NEW]
+    record = {"sequence": TAVI_NEW, "key": "example", "effective_date": "20260706", "title": "example",
+              "care_state": "시행 중", "coverageMember": {"claims": claims}}
+    group = SimpleNamespace(records=[record], matched=None, representative=None, tier="exact", match_type=None)
+    response = rendered_group(group, "example", {"date": "20260706"})
+    assert [(claim["scope"], claim["group"]) for claim in response["members"][0]["claims"]][-1] == ("new_scope", "새 분류")

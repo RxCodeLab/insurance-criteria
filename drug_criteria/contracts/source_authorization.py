@@ -14,6 +14,32 @@ RELEASE_POINTER = "coverage/release-receipt.json"
 REVIEWED_CLAIMS_PATH = "coverage/reviewed-claims.json"
 REVIEWED_CLAIMS_SCRIPT = "coverage/reviewed-claims.js"
 REVIEWED_CLAIM_FIELDS = frozenset({"kind", "label", "scope", "source", "unit", "value"})
+
+def valid_reviewed_claim(claim):
+    if (not isinstance(claim, dict) or not REVIEWED_CLAIM_FIELDS <= claim.keys()
+            or claim.keys() - REVIEWED_CLAIM_FIELDS - {"group", "related_source"}):
+        return False
+
+    def citation(source):
+        if not isinstance(source, list) or len(source) != 6:
+            return False
+        notice, attachment, checksum, table, row, url = source
+        return (isinstance(notice, str) and re.fullmatch(r"[0-9]{4}-[0-9]+", notice)
+                and type(attachment) is int and attachment > 0
+                and isinstance(checksum, str) and re.fullmatch(r"[0-9a-f]{64}", checksum)
+                and all(type(number) is int and number >= 0 for number in (table, row))
+                and isinstance(url, str) and re.fullmatch(r"https://www\.law\.go\.kr/admRulInfoP\.do\?admRulSeq=[0-9]+", url))
+
+    value = claim["value"]
+    return (all(isinstance(claim[key], str) and claim[key] for key in ("kind", "scope", "label"))
+            and isinstance(claim.get("group", ""), str)
+            and (claim["unit"] is None or isinstance(claim["unit"], str))
+            and (value is None or type(value) is int and value > 0
+                 or isinstance(value, list) and bool(value) and all(isinstance(item, str) and item for item in value))
+            and bool(citation(claim["source"]))
+            and ("related_source" not in claim or bool(citation(claim["related_source"]))))
+
+
 HIRA_LINK_SERIES = {"hira_onc": "hira-oncology", "hira_guideline": "hira-guideline"}
 SOURCE_POLICY = {
     "version": 4,
@@ -21,7 +47,7 @@ SOURCE_POLICY = {
         "reuse": "저작권법 제7조제2호",
         "roles": {"title": ["lexical", "result_label"], "assignment": ["exact_route"],
                   "proof": ["date_state", "result_label"], "body": ["lexical", "snippet", "download"],
-                  "claim": ["typed_evidence"], "heading": ["result_label"], "link": ["result_label"],
+                  "claim": ["typed_evidence"], "reviewed_alias": ["reviewed_exact_alias"], "heading": ["result_label"], "link": ["result_label"],
                   "table": ["snippet"], "citation": ["lexical"]},
     },
     "mohw_drug": {"reuse": "저작권법 제7조제2호", "roles": {

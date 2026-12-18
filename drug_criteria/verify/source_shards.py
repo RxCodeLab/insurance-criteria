@@ -1,8 +1,9 @@
 from collections import Counter, defaultdict
 from hashlib import sha256
+from html import unescape
 import re
 
-from drug_criteria.contracts.reviewed_branch_records import attested_branch, load_reviewed_branch_records
+from drug_criteria.contracts.reviewed_branch_records import attested_members, load_reviewed_branch_records
 from drug_criteria.contracts.source_authorization import SCOPED_ROLES, SOURCE_POLICY, content_hash, require_source_role
 from drug_criteria.contracts.stage4b import (
     FEE_LOOKUP, MANIFEST_PATH, MANIFEST_VERSION, MATERIAL_FIELDS, MATERIAL_LOOKUP, compact, digest, exact_key, name_key,
@@ -41,6 +42,10 @@ def verify_shards(site, files, authority, read_json, *, coverage=None, receipts=
             or manifest["compound_references"] != registry["compound_references"]
             or manifest["material_lookup"] != MATERIAL_LOOKUP or manifest["fee_lookup"] != FEE_LOOKUP):
         raise ValueError("정확 조회 매니페스트의 필드가 인가 목록과 일치하지 않습니다.")
+    shell = (site / "targets/procedure.html").read_text(encoding="utf-8")
+    notes = re.findall(r'<meta name="reviewed-procedure-notes" content="([^"]*)">', shell)
+    if len(notes) != 1 or read_json(unescape(notes[0]).encode()) != registry["procedure_notes"]:
+        raise ValueError("행위 대상 안내가 검토 기록의 인가 목록과 일치하지 않습니다.")
     if compact(manifest["windows"]) != compact(authority["windows"]):
         raise ValueError("품명 조회의 시행 구간이 인가 목록과 일치하지 않습니다.")
     sources = manifest["material_sources"]
@@ -124,13 +129,13 @@ def verify_shards(site, files, authority, read_json, *, coverage=None, receipts=
 
 
 def verify_reviewed_routes(routes, coverage, receipts, records):
-    require_source_role("mohw_benefit", "link", "result_label")
+    require_source_role("mohw_benefit", "reviewed_alias", "reviewed_exact_alias")
     require_source_role("mohw_benefit", "assignment", "exact_route")
     expected = Counter()
     assignments = {(row["member"], row["edition"], row["artifact_sha256"], row["url"], row["field_sha256"])
                    for row in receipts.values()
                    if row["source"] == "mohw_benefit" and row["role"] == "assignment"}
-    members = {row["revision_id"]: row for row in coverage["benefit_members"] if row["revision_id"] in records}
+    members = attested_members(coverage, records, complete=True)
     if routes.keys() - members.keys():
         raise ValueError("검토한 기준 조회에 원장 개정이 없습니다.")
     for revision, member in members.items():
@@ -143,12 +148,7 @@ def verify_reviewed_routes(routes, coverage, receipts, records):
         aliases = {exact_key(alias) for alias in registered["aliases"]}
         assignment = registered["assignment"]
         code = exact_key(assignment) if assignment else None
-        branch = attested_branch(member, records)
-        if branch is None:
-            if aliases.intersection(routed) or code in routed:
-                raise ValueError("원천이 확인되지 않은 검토 기준의 조회 경로가 있습니다.")
-            continue
-        source = branch["source"]
+        source = registered["source"]
         destination = f"{member['page_path']}#revision-{revision}"
         if aliases - routed.keys():
             raise ValueError("검토한 기준의 승인된 조회어가 누락되었습니다.")
@@ -169,7 +169,8 @@ def verify_reviewed_routes(routes, coverage, receipts, records):
     actual = Counter((row["member"], row["edition"], row["artifact_sha256"], *row["locator"],
                       row["url"], row["field_sha256"])
                      for row in receipts.values()
-                     if row["source"] == "mohw_benefit" and row["role"] == "link")
+                     if row["source"] == "mohw_benefit" and row["role"] == "reviewed_alias"
+                     and "reviewed_exact_alias" in row["allowed_artifacts"])
     if actual != expected:
         raise ValueError("검토한 기준 조회의 목적지 인가 영수증이 일치하지 않습니다.")
 

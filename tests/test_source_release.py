@@ -555,7 +555,7 @@ def test_exact_source_compiler_rejects_mutations_before_snapshot(tmp_path, monke
                               "20261212", lambda path, raw: write(tmp_path, path, raw))
 
 
-@pytest.mark.parametrize("mutation", ["metadata", "routes"])
+@pytest.mark.parametrize("mutation", ["metadata", "routes", "procedure_notes"])
 def test_manifest_fields_and_routes_need_more_than_emitted_checksums(tmp_path, monkeypatch, stage, mutation):
     original_add = stage4b.Assets.add
     original_compact = stage4b.compact
@@ -574,6 +574,9 @@ def test_manifest_fields_and_routes_need_more_than_emitted_checksums(tmp_path, m
     monkeypatch.setattr(stage4b, "compact", compact)
     _, assets = stage4b.stage4b_output(stage, {"build_id": "fixture", "benefit_members": []}, [],
                                      "20261212", lambda path, raw: write(tmp_path, path, raw))
+    if mutation == "procedure_notes":
+        shell = tmp_path / "targets/procedure.html"
+        shell.write_text(shell.read_text().replace("20260706", "20260707"))
     with pytest.raises(ValueError, match="인가 목록"):
         verify_shards(tmp_path, tree_files(tmp_path), assets.authorization, read_json)
 

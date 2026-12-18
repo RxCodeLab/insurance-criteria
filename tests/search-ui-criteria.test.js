@@ -556,11 +556,14 @@ test("TAVI evidence stays unloaded until requested and groups each carried citat
       ["copay","child_service","본인부담률 80%","2026-144"],
       ["age_minimum","age_branch","만 80세 이상","2026-144"],
       ["sts_above","sts_branch","STS 8% 초과","2026-144"],
-      ["team_reference","team_branch_excluding_ma5","팀 동의 · 참조 조항 확인 불가 · 마.5 제외","2026-144"],
+      ["team_reference","team_branch_excluding_ma5","팀 동의 · 마.5 제외","2026-144"],
       ["frequency","first_procedure","최초 시술 1회","2025-23"],
       ["quantity","protection_device","방어기구 1개","2025-23"],
       ["quantity","guide_wire","가이드와이어 1개","2025-23"],
-    ].map(([kind,scope,label,notice])=>({kind,scope,label,source:[notice,1,"sha",4,4,notice==="2026-144"?url:url+"25"]}));
+      ["copay","new_scope","새 범위","2026-144"],
+    ].map(([kind,scope,label,notice],i)=>({kind,scope,label,
+      group:i===0?"행위 본인부담률":i<4?"급여대상 · 다음 중 하나":i<7?"인정 횟수와 별도 산정":"새 분류",
+      source:[notice,1,"sha",4,4,notice==="2026-144"?url:url+"25"]}));
     const member={revision_id:"child",kind:"operative",valid_from:"20260706",notice_number:"2026-144",
       official_url:url,proof:[{checked_through:"20261212"}]};
     const pin={sha256:"test",revisions:["child"]};
@@ -587,9 +590,47 @@ test("TAVI evidence stays unloaded until requested and groups each carried citat
     renderClaims(el('details'),member,pin,load,el,link)]);
   assert.equal(callsToLoad,1);
   const lists=details.children.filter(node=>node.className==="reviewed-claims");
-  assert.deepEqual(lists.map(node=>node.children.length),[1,3,3]);
+  assert.deepEqual(lists.map(node=>node.children.length),[1,3,3,1]);
+  assert.match(details.textContent,/새 분류새 범위/);
   assert.match(details.textContent,/급여대상 · 다음 중 하나.*만 80세 이상.*STS 8% 초과.*마.5 제외/);
   assert.equal((lists[2].textContent.match(/현행 판에 이어진 문구/g)||[]).length,3);
+});
+
+test('reviewed renderer import retries a failed module URL',async()=>{
+  const {run}=page();
+  const urls=[], module={};
+  const load=run('reviewedClaimLoader')('hash',async url=>{
+    urls.push(url);
+    if(urls.length===1)throw new Error('transient');
+    return module;
+  });
+  await assert.rejects(load(),/transient/);
+  assert.equal(await load(),module);
+  assert.equal(await load(),module);
+  assert.deepEqual(urls,['./coverage/reviewed-claims.js?v=hash','./coverage/reviewed-claims.js?v=hash&retry=1']);
+});
+
+test('reviewed disclosure retries a failed load and defers late content until reopened',async()=>{
+  const {run}=page();
+  const render=run('reviewedClaimDisclosure'),reveal=run('revealDetails'),el=run('el');
+  let calls=0,resolve;
+  const details=render(async content=>{
+    if(++calls===1)throw new Error('transient');
+    await new Promise(done=>{resolve=done;});
+    content.append(el('p','검토한 근거'));
+  });
+  await reveal(details);
+  assert.equal(details.dataset.claimLoad,'failed');
+  details.open=false;
+  const pending=reveal(details);
+  assert.equal(details.dataset.claimLoad,undefined);
+  details.open=false;
+  resolve();
+  await pending;
+  assert.equal(details.children.length,1);
+  await reveal(details);
+  assert.equal(calls,2);
+  assert.match(details.textContent,/검토한 근거/);
 });
 
 

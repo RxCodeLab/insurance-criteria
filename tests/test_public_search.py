@@ -566,6 +566,8 @@ def test_failed_public_search_logs_only_public_check_identifiers(tmp_path, monke
 def test_publication_entry_rejects_index_field_mutation(monkeypatch, projected_field):
     from drug_criteria.site import build
     from drug_criteria.site.inputs import SiteInputs
+
+    monkeypatch.setattr(build, "reviewed_claims", lambda *_: {})
     from tests.site_test_support import normalized_document
 
     document = normalized_document()
@@ -784,6 +786,8 @@ def test_conversion_evaluator_rejects_numeric_dom_text():
 def test_target_missing_title_proof_blocks_publication(tmp_path, monkeypatch):
     from drug_criteria.site import build
     from drug_criteria.site.inputs import SiteInputs
+
+    monkeypatch.setattr(build, "reviewed_claims", lambda *_: {})
 
     coverage = {"build_id": "test", "benefit_members": [], "sources": []}
     inputs = SiteInputs([], [], {}, {}, "20261212", None, coverage=encoded(coverage),
