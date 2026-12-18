@@ -14,6 +14,7 @@ from pathlib import Path
 from ssl import SSLCertVerificationError
 
 from drug_criteria.contracts.paths import BASE, DATA, DB_PATH, RAW
+from drug_criteria.infra.http import open_request
 
 
 OC = os.environ.get("LAW_OC")
@@ -345,7 +346,8 @@ def http_get(url: str, params: dict | None = None, retries: int = 3, *,
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": "https://www.law.go.kr/",
                                                         **(conditional or {})})
-            with urllib.request.urlopen(req, timeout=timeout if timeout is not None else HTTP_TIMEOUT_SECONDS) as r:
+            with open_request(req, timeout=timeout if timeout is not None else HTTP_TIMEOUT_SECONDS,
+                              fallback=urllib.request.urlopen) as r:
                 body = r.read()
                 return (body, response_validators(r.headers)) if include_validators else body
         except Exception as e:  # noqa: BLE001

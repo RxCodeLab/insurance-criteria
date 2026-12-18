@@ -6,7 +6,9 @@ import re
 import time
 from calendar import monthrange
 from collections import defaultdict
+from contextlib import closing
 from datetime import date
+from functools import partial
 from http.client import HTTPException
 from urllib.parse import urlsplit
 from urllib.error import HTTPError
@@ -22,6 +24,7 @@ from drug_criteria.infra.common import (
     HTTP_TIMEOUT_SECONDS, UA, TransportError, checked_validators, response_validators, today_kst,
     transport_error, validate_credential_urls,
 )
+from drug_criteria.infra.http import FetchSession, current_session, open_request
 from drug_criteria.parsing.hira_drug import (
     HANDBOOK_CITATION,
     LIST_NOTICE,
@@ -137,7 +140,8 @@ def http_get(address, retries=3, *, conditional=None, include_validators=False):
     headers = {"User-Agent": UA, **(conditional or {})}
     for attempt in range(retries):
         try:
-            with urlopen(Request(address, headers=headers), timeout=HTTP_TIMEOUT_SECONDS) as response:
+            with open_request(Request(address, headers=headers), timeout=HTTP_TIMEOUT_SECONDS,
+                              fallback=urlopen) as response:
                 result = response.read(), response.headers.get_content_charset()
                 if include_validators:
                     return (*result, response_validators(response.headers))
@@ -180,6 +184,69 @@ def validate_cache_payload(body, charset=None, *, patterns=None):
     return text
 
 
+def fetch_session():
+    return FetchSession(lambda _address: 1, hosts={"www.hira.or.kr"})
+
+
+def _apply_now(operation, *args, **kwargs):
+    operation(*args, **kwargs)
+
+
+class _PendingNotice:
+    """Read and validate one detail with the same cache rules as a serial read."""
+
+    publication = True
+
+    def __init__(self, cache):
+        self.cache = cache
+        self.effects = []
+
+    def refresh_notice(self, row):
+        return self.cache.refresh_notice(row)
+
+    def defer(self, operation, *args, **kwargs):
+        self.effects.append(partial(operation, *args, **kwargs))
+
+    def html(self, address, name, **options):
+        body, charset = self.cache._get(address, name, effect=self.defer, **options)
+        return decode_cache_text(body, charset)
+
+    def collect(self, enrich, job):
+        try:
+            self.entry = enrich(self, job)
+            self.error = None
+        except Exception as error:
+            self.error = error
+        return self
+
+    def finish(self):
+        for effect in self.effects:
+            effect()
+        if self.error is not None:
+            raise self.error
+        return self.entry
+
+
+def _finish_notice(future):
+    return future.result().finish()
+
+
+def notice_jobs(cache, enrich, jobs):
+    session = current_session()
+    if session is None or cache.offline or not cache.publication:
+        for job in jobs:
+            yield job, partial(enrich, cache, job)
+        return
+
+    def prepare(job):
+        return _PendingNotice(cache).collect(enrich, job)
+
+    # The main thread can make attachment requests while these details load.
+    with closing(session.jobs(prepare, jobs, workers=3)) as pending:
+        for job, future in pending:
+            yield job, partial(_finish_notice, future)
+
+
 class Cache:
     def __init__(self, root=HIRA_RAW, *, offline=False, publication=False):
         self.root = root
@@ -199,16 +266,19 @@ class Cache:
         return (not posted or posted >= self.cutoff.strftime("%Y%m%d")
                 or int(hashlib.sha256(identity.encode()).hexdigest(), 16) % 7 == self.rotation)
 
-    def get(self, address, name, *, revision=None, refresh=False, validate=None, missing_ok=False,
-            attachment_date=None, pinned_sha256=None, force=False, notice_id=None):
+    def get(self, address, name, **options):
+        return self._get(address, name, **options)[0]
+
+    def _get(self, address, name, *, revision=None, refresh=False, validate=None, missing_ok=False,
+             attachment_date=None, pinned_sha256=None, force=False, notice_id=None, effect=_apply_now):
         if not safe_url(address) or urlsplit(address).netloc != "www.hira.or.kr":
             raise ValueError("허용되지 않는 HIRA 주소")
         path = self.root / name
         charset_path = path.with_suffix(path.suffix + ".charset.json")
         receipt_path = path.with_suffix(path.suffix + ".cache.json")
-        self.served[name] = "cache"
+        effect(self.served.__setitem__, name, "cache")
         if not self.publication and path.exists():
-            return path.read_bytes()
+            return path.read_bytes(), None
 
         attachment = attachment_date is not None or pinned_sha256 is not None
 
@@ -244,19 +314,21 @@ class Cache:
                         reason = ("changed" if revision_changed else
                                   self.attachments.reason(f"hira/{name}/{address}", attachment_date, conditional))
                     if not revision_changed and (self.offline or not (refresh or force or conditional or reason)):
-                        return body
+                        return body, charset
             except (OSError, AttributeError, TypeError, ValueError):
                 conditional = {}
 
         if self.offline:
             raise FileNotFoundError(f"HIRA 원본 캐시가 없거나 검증에 실패했습니다 ({name})")
         detail_refresh = notice_id is not None and cached is not None
-        self.attachments.details += detail_refresh
-        self.attachments.requested(reason)
+        if detail_refresh:
+            effect(self._count_detail)
+        effect(self.attachments.requested, reason)
         rejected = None
         for attempt in range(3 if self.publication else 1):
-            time.sleep(max(0, self.next_request - time.monotonic()))
-            self.next_request = time.monotonic() + 1
+            if current_session() is None:
+                time.sleep(max(0, self.next_request - time.monotonic()))
+                self.next_request = time.monotonic() + 1
             try:
                 response = (http_get(address, conditional=conditional, include_validators=True)
                             if self.publication else http_get(address))
@@ -264,20 +336,20 @@ class Cache:
                 if detail_refresh or reason:
                     fallback = attempt == 0 and not revision_changed
                     identity = f"심평원 상세 {notice_id}" if detail_refresh else f"심평원 첨부 {name}"
-                    self.attachments.transport_failed(identity, exc, fallback=fallback)
+                    effect(self.attachments.transport_failed, identity, exc, fallback=fallback)
                     if fallback:
-                        return body
+                        return body, charset
                 if rejected is not None:
                     raise rejected from None
                 raise
             if response is None and conditional:
-                self.served[name] = "revalidated"
-                return body
+                effect(self.served.__setitem__, name, "revalidated")
+                return body, charset
             if isinstance(response, tuple):
                 incoming, encoding, *validators = response
             else:
                 incoming, encoding, validators = response, None, []
-            self.attachments.received(reason, len(incoming))
+            effect(self.attachments.received, reason, len(incoming))
             try:
                 encoding = checked(incoming, encoding)
                 metadata = self.receipt(address, revision, incoming, encoding)
@@ -292,17 +364,20 @@ class Cache:
         if pinned_sha256 and metadata["sha256"] != pinned_sha256:
             raise ValueError(f"심평원 책자 원본이 검토된 해시와 달라 재검토가 필요합니다 ({name})")
         if cached is not None and attachment and cached["sha256"] != metadata["sha256"]:
-            print(f"심평원 첨부 원본 변경 ({name})", flush=True)
+            effect(print, f"심평원 첨부 원본 변경 ({name})", flush=True)
         if cached is None or cached["sha256"] != metadata["sha256"]:
-            write_bytes(path, incoming)
+            effect(write_bytes, path, incoming)
         if encoding:
-            write_checked_json(charset_path, encoding)
+            effect(write_checked_json, charset_path, encoding)
         else:
-            charset_path.unlink(missing_ok=True)
+            effect(charset_path.unlink, missing_ok=True)
         if self.publication:
-            write_checked_json(receipt_path, metadata)
-        self.served[name] = "network"
-        return incoming
+            effect(write_checked_json, receipt_path, metadata)
+        effect(self.served.__setitem__, name, "network")
+        return incoming, encoding
+
+    def _count_detail(self):
+        self.attachments.details += 1
 
     @staticmethod
     def receipt(address, revision, body, charset):

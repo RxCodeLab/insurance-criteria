@@ -2,6 +2,7 @@ import hashlib
 import os
 import sys
 from collections import Counter
+from copy import copy
 from datetime import date, timedelta
 
 from drug_criteria.infra.common import today_kst
@@ -21,6 +22,34 @@ class AttachmentRefresh:
         self.details = 0
         self.transport_failures = 0
         self.fallbacks = 0
+        self.messages = None
+
+    def deferred(self):
+        refresh = copy(self)
+        refresh.requests = Counter()
+        refresh.downloads = Counter()
+        refresh.bytes = Counter()
+        refresh.details = 0
+        refresh.transport_failures = 0
+        refresh.fallbacks = 0
+        refresh.messages = []
+        return refresh
+
+    def merge(self, refresh):
+        self.requests.update(refresh.requests)
+        self.downloads.update(refresh.downloads)
+        self.bytes.update(refresh.bytes)
+        self.details += refresh.details
+        self.transport_failures += refresh.transport_failures
+        self.fallbacks += refresh.fallbacks
+        for message, warning in refresh.messages:
+            self.log(message, warning=warning)
+
+    def log(self, message, *, warning=False):
+        if self.messages is None:
+            print(message, file=sys.stderr if warning else sys.stdout, flush=True)
+        else:
+            self.messages.append((message, warning))
 
     def reason(self, identity, issued, validators):
         if validators:
@@ -44,8 +73,7 @@ class AttachmentRefresh:
         self.transport_failures += 1
         if fallback:
             self.fallbacks += 1
-            print(f"경고: {identity} 갱신 실패 ({error.reason}), 검증된 캐시 사용",
-                  file=sys.stderr, flush=True)
+            self.log(f"경고: {identity} 갱신 실패 ({error.reason}), 검증된 캐시 사용", warning=True)
 
     def check_limit(self, source):
         total = self.details + self.requests.total()

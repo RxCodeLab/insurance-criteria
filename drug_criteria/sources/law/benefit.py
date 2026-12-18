@@ -3,6 +3,7 @@ import os
 import re
 import time
 from collections import Counter, defaultdict
+from contextlib import closing
 from datetime import datetime
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -14,6 +15,7 @@ from drug_criteria.infra.common import (
     DATA, TransportError, api_json, credential_free_url, has_credential_query, http_get, require_oc,
     validate_credential_fields,
 )
+from drug_criteria.infra.http import FetchSession, current_session
 from drug_criteria.sources.law.drug import (
     LIST_URL,
     SVC_URL,
@@ -141,8 +143,15 @@ def version_dir(item, raw_dir=None):
 
 def paused_json(address, params):
     payload = api_json(address, params)
-    time.sleep(PAUSE)
+    if current_session() is None:
+        time.sleep(PAUSE)
     return payload
+
+
+def fetch_session():
+    # Attachment downloads previously waited another 0.30 seconds per request.
+    return FetchSession(lambda parts: PAUSE if parts.path.startswith("/DRF/") else PAUSE + 0.30,
+                        hosts={"law.go.kr", "www.law.go.kr"})
 
 
 def list_versions():
@@ -310,7 +319,8 @@ def fetch_version(item, *, offline=False, refresh=None):
                     raise
                 result = None
             finally:
-                time.sleep(PAUSE)
+                if current_session() is None:
+                    time.sleep(PAUSE)
             if result is None:
                 metadata.append(existing)
                 continue
@@ -328,13 +338,37 @@ def fetch_version(item, *, offline=False, refresh=None):
             if existing and existing["stored_name"] == attachment["stored_name"]:
                 if existing["sha256"] == attachment["sha256"]:
                     continue
-                print(f"보험급여 첨부 원본 변경 ({seq}/{attachment['ordinal']})", flush=True)
+                refresh.log(f"보험급여 첨부 원본 변경 ({seq}/{attachment['ordinal']})")
             os.replace(temporary, directory / attachment["stored_name"])
         write_checked_json(meta_path, manifest)
         return metadata
     finally:
         for _, temporary in staged:
             temporary.unlink(missing_ok=True)
+
+
+def fetch_versions(versions, *, offline, refresh):
+    def fetch(item, stats):
+        try:
+            return fetch_version(item, offline=offline, refresh=stats)
+        except (OSError, ValueError, RuntimeError, TypeError):
+            return None
+
+    session = current_session()
+    if session is None or offline:
+        for item in versions:
+            yield item, fetch(item, refresh)
+        return
+
+    def job(item):
+        stats = refresh.deferred()
+        return fetch(item, stats), stats
+
+    with closing(session.jobs(job, versions)) as pending:
+        for item, future in pending:
+            attachments, stats = future.result()
+            refresh.merge(stats)
+            yield item, attachments
 
 
 def verify_lineage(previous, versions, related):

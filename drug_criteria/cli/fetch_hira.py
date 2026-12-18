@@ -1,6 +1,7 @@
 import argparse
 import json
 import sys
+from contextlib import closing, nullcontext
 from pathlib import Path
 
 from drug_criteria.contracts.research_paths import HIRA_RAW
@@ -22,7 +23,7 @@ from drug_criteria.sources.hira.boards import (
     url,
     validate_detail,
 )
-from drug_criteria.sources.hira.cache import Cache
+from drug_criteria.sources.hira.cache import Cache, fetch_session, notice_jobs
 from drug_criteria.sources.hira.guideline import collect_guideline_list, guideline_address
 from drug_criteria.sources.hira.onc import apply_history, attachment_dates, ledger_renditions
 
@@ -60,7 +61,7 @@ def previous_board_check(cache):
 FAQ_DOCUMENTS = ("hwp", "hwpx", "pdf")
 
 
-def faq_entry(cache, row):
+def faq_detail(cache, row):
     path = f"faq/{row['id']}.html"
     options = {}
     if cache.publication:
@@ -70,8 +71,13 @@ def faq_entry(cache, row):
     html = cache.html(row["url"], path, revision=revision, **options)
     validate_detail(html, row, "faq")
     detail_hash = notice_detail_hash(html, "faq")
+    return path, revision, detail_hash, list(attachments(html))
+
+
+def faq_entry(cache, row, *, detail=None):
+    path, revision, detail_hash, items = faq_detail(cache, row) if detail is None else detail
     files = [save_attachment(cache, "faq", revision, item, detail_hash) if item["hint"] in FAQ_DOCUMENTS else item
-             for item in attachments(html)]
+             for item in items]
     return {**row, "html": path, "detail_sha256": detail_hash, "attachments": files}
 
 
@@ -81,9 +87,10 @@ def collect_faq(cache):
             ONC, pgmid=FAQ_MENU, pageUnit=30, pageIndex=page, pageIndex2=page
         ), rows_of=faq_rows)
         entries = []
-        for row in rows:
-            entries.append(faq_entry(cache, row))
-            print(f"심평원 수집: faq {row['id']}", flush=True)
+        with closing(notice_jobs(cache, faq_detail, rows)) as pending:
+            for row, finish in pending:
+                entries.append(faq_entry(cache, row, detail=finish()))
+                print(f"심평원 수집: faq {row['id']}", flush=True)
     except (OSError, RuntimeError, ValueError, KeyError, IndexError, AttributeError, TypeError) as exc:
         print(f"경고: 심평원 항암제 FAQ 수집 실패, 마지막으로 수집한 목록을 씁니다 ({exc})", file=sys.stderr, flush=True)
         return None
@@ -125,15 +132,22 @@ def collect(cache):
               and row["id"] not in candidate_ids]
     priority_ids = candidate_ids | {row["id"] for row in recent}
     rest = [row for row in onc_rows[1:] if row["id"] not in priority_ids]
-    for folder, rows in (("onc", onc_rows[:1] + baseline_candidates + recent),
-                         ("guideline", guide_rows), ("onc", rest), ("guideline_amendment", amendment_rows)):
-        for row in rows:
-            prior = previous[folder].get(row["id"])
+    groups = (("onc", onc_rows[:1] + baseline_candidates + recent),
+              ("guideline", guide_rows), ("onc", rest), ("guideline_amendment", amendment_rows))
+
+    def detail_job(reader, job):
+        folder, row, prior = job
+        prior_files = prior.get("attachments", []) if prior else []
+        return enrich(reader, row, folder, min_attachments=len(prior_files))
+
+    jobs = ((folder, row, previous[folder].get(row["id"])) for folder, rows in groups for row in rows)
+    with closing(notice_jobs(cache, detail_job, jobs)) as pending:
+        for (folder, row, prior), finish in pending:
             prior_detail = prior.get("detail_sha256") if prior else None
             prior_files = prior.get("attachments", []) if prior else []
             required_files = {item["url"] for item in prior_files if item.get("file")}
             try:
-                entry = enrich(cache, row, folder, min_attachments=len(prior_files))
+                entry = finish()
             except RuntimeError as exc:
                 if cache.publication or blocked(exc):
                     raise
@@ -187,10 +201,11 @@ def main():
     args = parser.parse_args()
     cache = Cache(args.raw_dir, offline=args.offline, publication=args.publication)
     try:
-        if args.publication:
-            cache.get(GUIDELINE_URL, GUIDELINE_BOOK, revision=GUIDELINE_DIGEST,
-                      pinned_sha256=GUIDELINE_DIGEST, attachment_date="20260811")
-        collect(cache)
+        with (fetch_session() if args.publication and not args.offline else nullcontext()):
+            if args.publication:
+                cache.get(GUIDELINE_URL, GUIDELINE_BOOK, revision=GUIDELINE_DIGEST,
+                          pinned_sha256=GUIDELINE_DIGEST, attachment_date="20260811")
+            collect(cache)
     except (OSError, RuntimeError, ValueError) as exc:
         raise SystemExit(str(exc)) from None
     finally:
