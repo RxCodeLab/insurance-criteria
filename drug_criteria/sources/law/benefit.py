@@ -3,8 +3,10 @@ import os
 import re
 import time
 from collections import Counter, defaultdict
-from contextlib import closing
+from contextlib import ExitStack, closing
 from datetime import datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from drug_criteria.contracts.research_paths import BENEFIT_RAW
@@ -149,9 +151,7 @@ def paused_json(address, params):
 
 
 def fetch_session():
-    # Attachment downloads previously waited another 0.30 seconds per request.
-    return FetchSession(lambda parts: PAUSE if parts.path.startswith("/DRF/") else PAUSE + 0.30,
-                        hosts={"law.go.kr", "www.law.go.kr"})
+    return FetchSession(lambda _address: 1, hosts={"law.go.kr", "www.law.go.kr"})
 
 
 def list_versions():
@@ -267,6 +267,10 @@ def checked_detail_attachments(item, previous):
 
 
 def fetch_version(item, *, offline=False, refresh=None):
+    return _fetch_version(item, offline=offline, refresh=refresh)
+
+
+def _fetch_version(item, *, offline=False, refresh=None, staging=None, commits=None):
     directory = version_dir(item)
     meta_path = directory / "meta.json"
     if directory.is_symlink() or directory.parent.is_symlink():
@@ -291,10 +295,11 @@ def fetch_version(item, *, offline=False, refresh=None):
         [(entry.get("ordinal"), entry["original_name"], entry["source_url"]) for entry in previous]
         != [(ordinal, name, clean_attachment_url(url)) for ordinal, url, name in pairs]
     )
-    directory.mkdir(parents=True, exist_ok=True)
+    if staging is None:
+        directory.mkdir(parents=True, exist_ok=True)
     staged = []
     metadata = []
-    try:
+    with ExitStack() as cleanup:
         for ordinal, url, name in pairs:
             existing = cached.get(ordinal)
             source_url = clean_attachment_url(url)
@@ -309,7 +314,8 @@ def fetch_version(item, *, offline=False, refresh=None):
                 metadata.append(existing)
                 continue
             try:
-                result = download_attachment(directory, ordinal, url, name, extra_formats=EXTRA_FORMATS,
+                result = download_attachment(staging if staging is not None else directory, ordinal, url, name,
+                                             extra_formats=EXTRA_FORMATS,
                                              refresh=refresh, reason=reason, conditional=validators)
             except TransportError as exc:
                 fallback = reason in ("conditional", "recent", "rotation") and manifest_current
@@ -325,6 +331,7 @@ def fetch_version(item, *, offline=False, refresh=None):
                 metadata.append(existing)
                 continue
             attachment, temporary = result
+            cleanup.callback(temporary.unlink, missing_ok=True)
             staged.append((attachment, temporary))
             validate_attachment_file(temporary)
             attachment["source_url"] = source_url
@@ -333,25 +340,36 @@ def fetch_version(item, *, offline=False, refresh=None):
             return metadata
         manifest = {"schema_version": 1, "complete": True, "version": version_metadata(item), "attachments": metadata}
         validate_credential_fields(manifest)
-        for attachment, temporary in staged:
-            existing = cached.get(attachment["ordinal"])
-            if existing and existing["stored_name"] == attachment["stored_name"]:
-                if existing["sha256"] == attachment["sha256"]:
-                    continue
-                refresh.log(f"보험급여 첨부 원본 변경 ({seq}/{attachment['ordinal']})")
-            os.replace(temporary, directory / attachment["stored_name"])
-        write_checked_json(meta_path, manifest)
+        staged_files = cleanup.pop_all()
+
+        def commit():
+            with staged_files:
+                if directory.is_symlink() or directory.parent.is_symlink():
+                    raise ValueError("보험급여 원본에는 심볼릭 링크를 사용할 수 없습니다")
+                directory.mkdir(parents=True, exist_ok=True)
+                for attachment, temporary in staged:
+                    existing = cached.get(attachment["ordinal"])
+                    if existing and existing["stored_name"] == attachment["stored_name"]:
+                        if existing["sha256"] == attachment["sha256"]:
+                            continue
+                        refresh.log(f"보험급여 첨부 원본 변경 ({seq}/{attachment['ordinal']})")
+                    os.replace(temporary, directory / attachment["stored_name"])
+                write_checked_json(meta_path, manifest)
+
+        if commits is None:
+            commit()
+        else:
+            commits.append(commit)
         return metadata
-    finally:
-        for _, temporary in staged:
-            temporary.unlink(missing_ok=True)
 
 
 def fetch_versions(versions, *, offline, refresh):
-    def fetch(item, stats):
+    handled_errors = (OSError, ValueError, RuntimeError, TypeError)
+
+    def fetch(item, stats, **options):
         try:
-            return fetch_version(item, offline=offline, refresh=stats)
-        except (OSError, ValueError, RuntimeError, TypeError):
+            return _fetch_version(item, offline=offline, refresh=stats, **options)
+        except handled_errors:
             return None
 
     session = current_session()
@@ -360,15 +378,26 @@ def fetch_versions(versions, *, offline, refresh):
             yield item, fetch(item, refresh)
         return
 
-    def job(item):
-        stats = refresh.deferred()
-        return fetch(item, stats), stats
+    def job(entry):
+        item, stats = entry
+        commits = []
+        return fetch(item, stats, staging=Path(scratch), commits=commits), stats, commits
 
-    with closing(session.jobs(job, versions)) as pending:
-        for item, future in pending:
-            attachments, stats = future.result()
-            refresh.merge(stats)
-            yield item, attachments
+    # Prepared bodies stay outside notice directories until their ordered commit.
+    # The scratch directory outlives the pool so an abort discards all later work.
+    BENEFIT_RAW.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".benefit-fetch-", dir=BENEFIT_RAW.parent) as scratch:
+        inputs = ((item, refresh.deferred()) for item in versions)
+        with closing(session.jobs(job, inputs)) as pending:
+            for (item, _), future in pending:
+                attachments, stats, commits = future.result()
+                try:
+                    for commit in commits:
+                        commit()
+                except handled_errors:
+                    attachments = None
+                refresh.merge(stats)
+                yield item, attachments
 
 
 def verify_lineage(previous, versions, related):

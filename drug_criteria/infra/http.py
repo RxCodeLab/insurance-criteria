@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from contextvars import ContextVar
 from itertools import islice
-from threading import Lock, local
+from threading import Event, Lock, local
 from urllib.error import URLError
 from urllib.parse import urlsplit
 
@@ -39,8 +39,8 @@ class _PacedHTTPHandler(urllib.request.HTTPHandler):
         self.session = session
 
     def http_open(self, request):
-        self.session.pace(request.full_url)
-        return super().http_open(request)
+        with self.session.pace(request.full_url):
+            return super().http_open(request)
 
 
 class _PooledHTTPSHandler(urllib.request.HTTPSHandler):
@@ -53,8 +53,8 @@ class _PooledHTTPSHandler(urllib.request.HTTPSHandler):
         # The standard opener still handles proxies, redirects and HTTP errors.
         if (request._tunnel_host or request.get_method() != "GET"
                 or request.host not in self.session.hosts):
-            self.session.pace(request.full_url)
-            return super().https_open(request)
+            with self.session.pace(request.full_url):
+                return super().https_open(request)
         connection = self.connections.get(request.host)
         if connection is None:
             connection = http.client.HTTPSConnection(request.host, timeout=request.timeout,
@@ -70,7 +70,9 @@ class _PooledHTTPSHandler(urllib.request.HTTPSHandler):
             # A server can close an idle socket between requests. Retry this
             # GET once on a fresh connection using the same host pacing.
             response = self._request(connection, request)
-        if not 200 <= response.status < 300:
+        if response.status == 304:
+            response.close()  # 304 has no body, so the connection remains reusable.
+        elif not 200 <= response.status < 300:
             # urllib may leave an error response unread. Detach this socket as
             # the standard opener does, leaving its response stream readable.
             if connection.sock is not None:
@@ -86,12 +88,13 @@ class _PooledHTTPSHandler(urllib.request.HTTPSHandler):
         try:
             try:
                 if connection.sock is None:
-                    self.session.pace(request.full_url, connecting=True)
+                    with self.session.pace(request.full_url, connecting=True):
+                        pass
                     connection.connect()
                 else:
                     connection.sock.settimeout(request.timeout)
-                self.session.pace(request.full_url)
-                connection.request("GET", request.selector, headers=dict(request.header_items()))
+                with self.session.pace(request.full_url):
+                    connection.request("GET", request.selector, headers=dict(request.header_items()))
             except OSError as exc:
                 raise URLError(exc) from exc
             return connection.getresponse()
@@ -107,6 +110,7 @@ class FetchSession:
         self.tls = ssl.create_default_context()
         self.tls.set_alpn_protocols(["http/1.1"])
         self._next_request = {}
+        self._gates = {}
         self._lock = Lock()
         self._local = local()
         self._connections = []
@@ -121,18 +125,22 @@ class FetchSession:
             for connection in connections.values():
                 connection.close()
 
+    @contextmanager
     def pace(self, address, *, connecting=False):
         parts = urlsplit(address)
         key = (parts.hostname.removeprefix("www."), connecting)
         delay = self.pacing(parts)
-        while True:
-            with self._lock:
-                now = time.monotonic()
-                wait = self._next_request.get(key, 0) - now
-                if wait <= 0:
-                    self._next_request[key] = now + delay
-                    return
-            time.sleep(wait)
+        with self._lock:
+            gate = self._gates.setdefault(key, Lock())
+        # Hold the host gate through the send, so a thread delayed after
+        # admission cannot start next to another thread on the same host.
+        with gate:
+            while (wait := self._next_request.get(key, 0) - time.monotonic()) > 0:
+                time.sleep(wait)
+            try:
+                yield
+            finally:
+                self._next_request[key] = time.monotonic() + delay
 
     @contextmanager
     def open(self, request, timeout):
@@ -152,21 +160,33 @@ class FetchSession:
 
     def jobs(self, function, items, *, workers=4):
         """Yield futures in input order with a bounded submission window."""
+        failed = Event()
+
         def run(item):
             token = _active.set(self)
             try:
                 return function(item)
+            except BaseException:
+                failed.set()
+                raise
             finally:
                 _active.reset(token)
 
         with ThreadPoolExecutor(max_workers=workers) as executor:
             remaining = iter(items)
-            pending = deque((item, executor.submit(run, item)) for item in islice(remaining, workers))
+            pending = deque()
+
+            def submit(count):
+                for item in islice(remaining, count):
+                    if failed.is_set():
+                        return
+                    pending.append((item, executor.submit(run, item)))
+
             try:
+                submit(workers)
                 while pending:
                     yield pending.popleft()
-                    for item in islice(remaining, 1):
-                        pending.append((item, executor.submit(run, item)))
+                    submit(1)
             finally:
                 for _, future in pending:
                     future.cancel()

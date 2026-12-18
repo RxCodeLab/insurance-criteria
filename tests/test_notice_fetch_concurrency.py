@@ -76,6 +76,46 @@ def test_parallel_benefit_detects_changes_without_waiting_on_first_detail(
     assert completions == ["1", "2"]
 
 
+@pytest.mark.parametrize("failed", [1, 2])
+def test_uncaught_benefit_failure_leaves_only_the_serial_prefix(failed, tmp_path, monkeypatch, capsys):
+    listing = configure_benefit(tmp_path, monkeypatch)
+    items = listing["items"] = [law_item(number) for number in range(1, 7)]
+    later_downloaded = Event()
+    download = benefit.download_attachment
+    seen = []
+
+    def detail(item):
+        number = int(item["행정규칙일련번호"])
+        seen.append(number)
+        if number == failed:
+            assert later_downloaded.wait(5), "the later job must have a body ready"
+            raise KeyError("fixture programming error")
+        return [pair(number)]
+
+    def stage(directory, ordinal, *args, **kwargs):
+        result = download(directory, ordinal, *args, **kwargs)
+        if ordinal == 3:
+            later_downloaded.set()
+        return result
+
+    monkeypatch.setattr(benefit, "detail_attachments", detail)
+    monkeypatch.setattr(benefit, "download_attachment", stage)
+    with pytest.raises(KeyError, match="fixture programming error"):
+        fetch_law_benefit.main()
+
+    assert 3 in seen
+    # Once the failure becomes the first result, nothing beyond the first
+    # window can start. With a preceding success one refill may race the failure.
+    assert set(seen) <= set(range(1, failed + 4))
+    assert set(tmp_path.iterdir()) == ({tmp_path / "raw"} if failed == 2 else set())
+    assert set((tmp_path / "raw").glob("*")) == {
+        benefit.version_dir(item) for item in items[:failed - 1]}
+    assert [json.loads(path.read_bytes())["version"] for path in (tmp_path / "raw").glob("*/meta.json")] == (
+        [drug.version_metadata(item) for item in items[:failed - 1]])
+    completions = [line.split()[1] for line in capsys.readouterr().out.splitlines() if line.startswith("[완료]")]
+    assert completions == [str(number) for number in range(1, failed)]
+
+
 def test_hira_parallel_failure_preserves_verified_fallback_and_order(tmp_path, monkeypatch, capsys):
     reader = cache.Cache(tmp_path, publication=True)
     names = ["cached", "new", "unconsumed"]
@@ -158,9 +198,13 @@ def test_pool_overlaps_four_requests_and_paces_real_http_attempts(monkeypatch):
     assert all(connection.sock is None for connection in connected)
 
 
-def test_stale_idle_connection_is_replaced_without_spending_a_fetch_retry(monkeypatch):
+@pytest.mark.parametrize("middle, expected_connections", [
+    pytest.param(b"", 2, id="stale-socket"),
+    pytest.param(b"HTTP/1.1 304 Not Modified\r\n\r\n", 1, id="not-modified"),
+])
+def test_connection_is_recovered_or_reused_with_one_fetch_attempt(monkeypatch, middle, expected_connections):
     ok = b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
-    replies = iter([ok, b"", ok])
+    replies = iter([ok, middle, ok])
     connections = []
 
     class Socket:
@@ -184,5 +228,10 @@ def test_stale_idle_connection_is_replaced_without_spending_a_fetch_retry(monkey
     monkeypatch.setattr("urllib.request.getproxies", lambda: {})
     with FetchSession(lambda _parts: 0, hosts={"pool.example.test"}):
         assert common.http_get("https://pool.example.test/one", retries=1) == b"ok"
-        assert common.http_get("https://pool.example.test/two", retries=1) == b"ok"
-    assert len(connections) == 2
+        if middle:
+            assert common.http_get("https://pool.example.test/two", retries=1,
+                                   conditional={"If-None-Match": '"old"'}) is None
+            assert common.http_get("https://pool.example.test/three", retries=1) == b"ok"
+        else:
+            assert common.http_get("https://pool.example.test/two", retries=1) == b"ok"
+    assert len(connections) == expected_connections
