@@ -20,6 +20,11 @@ _POLARITIES = {
 }
 _CONNECTIVES = {"any_one": "중 어느 하나에 해당"}
 _ELIGIBILITY_KINDS = {"eligibility", "age_minimum", "sts_above", "team_reference"}
+_CATEGORY_HEADINGS = {"frequency": "산정 횟수", "quantity": "치료재료"}
+_OUTLINE_MARKER = re.compile(
+    r"^(?P<marker>[가-힣][.)]|[0-9]+\)(?:~[0-9]+\))?|[0-9]+\.(?:~[0-9]+\.)?)(?= |$)",
+    re.MULTILINE,
+)
 
 def unique_fields(pairs):
     value = dict(pairs)
@@ -36,14 +41,113 @@ def source_text(span):
     return " ".join(span.split())
 
 
+def source_outline_text(span):
+    return "\n".join(source_text(line) for line in span.splitlines() if line.strip())
+
+
 def normalized_claim_label(claim):
-    return re.sub(r"^(?:[가-힣]\.|[0-9]+[.)]) ", "", source_text(claim["quoted_span"]))
+    text = source_outline_text(claim["quoted_span"].replace("*", ""))
+    if "\n- 다 음 -\n" in text:
+        return text.replace("\n- 다 음 -\n", "\n", 1)
+    label = source_text(text)
+    return re.sub(r"^(?:[가-힣]\.|[0-9]+[.)]) ", "", label)
 
 
 def reviewed_heading(record, claim):
     if claim["kind"] in _ELIGIBILITY_KINDS:
         return source_text(record["eligibility_heading"]["quoted_span"])
-    return ""
+    return _CATEGORY_HEADINGS.get(claim["kind"], "")
+
+
+def outlined_items(revision, span):
+    span = source_outline_text(span)
+    markers = list(_OUTLINE_MARKER.finditer(span))
+    items = {}
+    parent = ""
+    for index, marker in enumerate(markers):
+        end = markers[index + 1].start() if index + 1 < len(markers) else len(span)
+        key = marker.group("marker")
+        if key.endswith(")") and key[0].isdigit():
+            parent = key
+        elif key.endswith(")"):
+            key = f"{parent}/{key}" if parent else key
+        else:
+            parent = ""
+        if "~" in key:
+            punctuation = key[-1]
+            first, last = (int(bound[:-1]) for bound in key.split("~"))
+            if last < first:
+                raise review_error(revision, f"reversed cited list range {key}")
+            keys = [f"{ordinal}{punctuation}" for ordinal in range(first, last + 1)]
+        else:
+            keys = [key]
+        for item in keys:
+            if item in items:
+                raise review_error(revision, f"duplicate cited list item {item}")
+            items[item] = source_text(span[marker.start():end])
+    return items
+
+
+def checked_outline(revision, span, reviewed_items, claims, *, related=False):
+    items = outlined_items(revision, span)
+    if items.keys() != reviewed_items.keys():
+        missing = ", ".join(sorted(items.keys() ^ reviewed_items.keys()))
+        raise review_error(revision, f"cited list inventory drifted at {missing}")
+    by_scope = {claim["scope"]: claim for claim in claims}
+    if len(by_scope) != len(claims):
+        raise review_error(revision, "duplicate claim scope in cited list inventory")
+    covered = set()
+    for marker, scopes in reviewed_items.items():
+        if isinstance(scopes, str):
+            if not scopes.strip():
+                raise review_error(revision, f"cited list item {marker} has no exclusion reason")
+            continue
+        for scope in scopes:
+            if scope not in by_scope or scope in covered:
+                raise review_error(revision, f"cited list item {marker} must cover {scope} once")
+            claim = by_scope[scope]
+            if not related:
+                span = claim.get("carry_span", claim["quoted_span"])
+                if source_text(span) not in items[marker]:
+                    supporting_item = outlined_items(revision, span).get(marker)
+                    if not supporting_item or supporting_item not in items[marker]:
+                        raise review_error(revision, f"cited list item {marker} does not support {scope}")
+            covered.add(scope)
+    if missing := by_scope.keys() - covered:
+        raise review_error(revision, f"claims outside reviewed list inventory: {', '.join(sorted(missing))}")
+
+
+def validate_claim_inventory(revision, record, *, published=None):
+    claims = record["claims"]
+    inventory = record["claim_inventory"]
+    if inventory is not None:
+        checked_outline(revision, inventory["quoted_span"], inventory["items"], claims)
+    elif claims:
+        raise review_error(revision, "missing cited claim inventory")
+
+    heading = record.get("eligibility_heading")
+    eligibility = {claim["scope"] for claim in claims if claim["kind"] in _ELIGIBILITY_KINDS}
+    if heading:
+        heading_span = source_text(heading["quoted_span"])
+        bounds = re.fullmatch(
+            r"급여대상: ([0-9]+)\)~([0-9]+)\) " + re.escape(_CONNECTIVES[heading["connective"]]) + r"하는 경우",
+            heading_span)
+        if not bounds or inventory is None or heading_span not in source_text(inventory["quoted_span"]):
+            raise review_error(revision, "cited heading does not support the eligibility connective")
+        first, last = map(int, bounds.groups())
+        branches = [inventory["items"].get(f"{index})") for index in range(first, last + 1)]
+        if (not branches or any(not isinstance(item, list) or len(item) != 1 for item in branches)
+                or {item[0] for item in branches} != eligibility or len(branches) != len(eligibility)):
+            raise review_error(revision, "cited eligibility range does not match the numbered branch claims")
+    elif eligibility:
+        raise review_error(revision, "missing cited eligibility heading")
+
+    for claim in claims:
+        if related := claim.get("related_source"):
+            checked_outline(revision, related["quoted_span"], claim["related_inventory"], [claim], related=True)
+    if published is not None and sorted(claim["scope"] for claim in claims) != sorted(
+            row.get("scope", "") for row in published):
+        raise review_error(revision, "published claims inventory drifted from the cited list")
 
 
 def validate_claim_span(revision, claim, rule):
@@ -62,6 +166,8 @@ def validate_claim_span(revision, claim, rule):
         fields["value"] = value
     if rule["unit"] is not None:
         fields["unit"] = rule["unit"]
+    if "item_span" in claim:
+        fields["item"] = source_text(claim["item_span"])
     for key, vocabulary in (("comparator", _COMPARATORS), ("polarity", _POLARITIES)):
         if key in rule:
             fields[key] = vocabulary[rule[key]]
@@ -102,12 +208,6 @@ def load_reviewed_branch_records():
         code = record["assignment"]
         if code and code not in source["quoted_span"]:
             raise ValueError(f"검토 기록에 고시 분류번호의 인용이 없습니다 ({revision}).")
-        heading = record.get("eligibility_heading")
-        grouped = any(claim["kind"] in _ELIGIBILITY_KINDS for claim in record["claims"])
-        if bool(heading) != grouped or (heading and not re.fullmatch(
-                r"급여대상: [0-9]+\)~[0-9]+\) " + re.escape(_CONNECTIVES[heading["connective"]]) + r"하는 경우",
-                source_text(heading["quoted_span"]))):
-            raise review_error(revision, "cited heading does not support the eligibility connective")
         scopes = set()
         for claim in record["claims"]:
             validate_claim_span(revision, claim, rules.get(claim["evidence_rule"]))
@@ -117,18 +217,20 @@ def load_reviewed_branch_records():
                         or any(row != related["row"] for row, _ in related["cells"])):
                     raise review_error(revision, "related source must identify a separate row in the same attachment")
             if claim["scope"] in scopes:
-                raise ValueError(f"검토 기록에 중복 산정 범위가 있습니다 ({revision}).")
+                raise review_error(revision, f"duplicate claim scope {claim['scope']}")
             scopes.add(claim["scope"])
             if prior_id := claim.get("carried_from"):
                 prior = records.get(prior_id)
                 if (not prior or prior["item_id"] != record["item_id"] or prior["effective"] >= record["effective"]
                         or not any(row["scope"] == claim["scope"] and row["quoted_span"] == claim["quoted_span"]
                                    and "carried_from" not in row
-                                   and all(row[field] == claim[field] for field in ("kind", "value", "unit", "evidence_rule"))
+                                   and all(row.get(field) == claim.get(field)
+                                           for field in ("kind", "value", "unit", "evidence_rule", "item_span"))
                                    for row in prior["claims"])):
                     raise ValueError(f"검토 기록의 선행 조항 출처가 일치하지 않습니다 ({revision}).")
         if any(row != source["row"] for row, _ in source["cells"]):
             raise ValueError(f"검토 기록의 셀 위치가 일치하지 않습니다 ({revision}).")
+        validate_claim_inventory(revision, record)
     for code, note in registry["procedure_notes"].items():
         if revision := note.get("follow_revision"):
             record = records.get(revision)
@@ -180,6 +282,7 @@ def reviewed_claims(coverage, records=None, *, complete=True):
     result = {}
     for revision in members:
         record = records[revision]
+        validate_claim_inventory(revision, record)
         for claim in record["claims"]:
             origin = claim.get("carried_from", revision)
             if origin not in members:
@@ -192,6 +295,8 @@ def reviewed_claims(coverage, records=None, *, complete=True):
             row = {field: claim[field] for field in ("kind", "value", "unit", "scope")}
             row["label"] = normalized_claim_label(claim)
             row["group"] = reviewed_heading(record, claim)
+            if item := claim.get("item_span"):
+                row["item"] = source_text(item)
             fields = ("notice", "attachment", "sha256", "table", "row", "url")
             row["source"] = [source[key] for key in fields]
             if related := claim.get("related_source"):

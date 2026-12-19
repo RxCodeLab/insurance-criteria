@@ -158,7 +158,7 @@ def _read_search_asset(public: Path | None, name: str, filename: str, *, pin=Non
         content = (public / filename).read_bytes()
         if pin.get("data-sha256") != hashlib.sha256(content).hexdigest():
             return None, LookupProblem.CHECKSUM
-        return json.loads(content), None
+        return json.loads(content.decode("utf-8-sig")), None
     except (OSError, ValueError):
         return None, LookupProblem.UNREADABLE
 

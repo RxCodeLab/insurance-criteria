@@ -20,7 +20,7 @@ from drug_criteria.contracts.source_authorization import (
 )
 from drug_criteria.contracts.reviewed_branch_records import (
     attested_members, load_reviewed_branch_records, normalized_claim_label, reviewed_claims_pin,
-    reviewed_heading, review_error,
+    reviewed_heading, review_error, source_text, validate_claim_inventory,
 )
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS
@@ -208,7 +208,8 @@ def verify_reviewed_claims(coverage, receipts, *, enabled, claims=None):
     members = attested_members(coverage, records, complete=True) if enabled else {}
     expected = {revision for revision in members if records[revision]["claims"]}
     if claims.keys() != expected:
-        raise ValueError("공개 산정 근거가 검토한 범위 또는 첨부와 일치하지 않습니다.")
+        revisions = ", ".join(sorted(claims.keys() ^ expected))
+        raise review_error(revisions, "published claim revisions disagree with the reviewed inventory")
     require_source_role("mohw_benefit", "claim", "typed_evidence")
     granted = Counter((row["member"], row["edition"], row["artifact_sha256"], tuple(row["locator"]),
                        row["url"], row["field_sha256"])
@@ -218,9 +219,10 @@ def verify_reviewed_claims(coverage, receipts, *, enabled, claims=None):
         reviewed_rows = records[revision]["claims"]
         if not isinstance(rows, list) or len(rows) != len(reviewed_rows):
             raise review_error(revision, "published claims inventory drifted")
+        if not all(map(valid_reviewed_claim, rows)):
+            raise ValueError("공개 산정 근거에 인가되지 않은 필드가 있습니다.")
+        validate_claim_inventory(revision, records[revision], published=rows)
         for row, reviewed in zip(rows, reviewed_rows, strict=True):
-            if not valid_reviewed_claim(row):
-                raise ValueError("공개 산정 근거에 인가되지 않은 필드가 있습니다.")
             prior_id = reviewed.get("carried_from")
             if prior_id:
                 prior = members.get(prior_id)
@@ -231,8 +233,13 @@ def verify_reviewed_claims(coverage, receipts, *, enabled, claims=None):
             if related := reviewed.get("related_source"):
                 citations["related_source"] = related
             fields = ("kind", "value", "unit", "scope")
-            if (set(row) != set(fields) | citations.keys() | {"label", "group"}
+            expected_fields = set(fields) | citations.keys() | {"label", "group"}
+            item = source_text(reviewed["item_span"]) if "item_span" in reviewed else None
+            if item is not None:
+                expected_fields.add("item")
+            if (row.keys() != expected_fields
                     or any(row[field] != reviewed[field] for field in fields)
+                    or row.get("item") != item
                     or row["label"] != normalized_claim_label(reviewed)
                     or row["group"] != reviewed_heading(records[revision], reviewed)):
                 raise review_error(revision, "published claim disagrees with its reviewed statement")

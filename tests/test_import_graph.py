@@ -375,7 +375,8 @@ ALLOWED_IMPORTS = {
     },
     "l1.benefit_effective": {"l1.benefit_patch", "l1.benefit_records", "parsing.benefit"},
     "l1.benefit_inputs": {
-        "contracts.instruction_placements", "infra.common", "parsing.benefit", "parsing.documents", "sources.law.benefit",
+        "contracts.instruction_placements", "contracts.reviewed_branch_records", "infra.common",
+        "parsing.benefit", "parsing.documents", "sources.law.benefit",
         "sources.law.renditions",
     },
     "l1.benefit_patch": {"l1.benefit_records", "parsing.benefit"},

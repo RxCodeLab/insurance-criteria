@@ -34,7 +34,7 @@ async function fetchPinned(pin,check,cache){
     const hash=await crypto.subtle.digest('SHA-256',bytes);
     const hex=Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('');
     if(hex!==pin.dataset.sha256)throw new LookupMismatch('유사 기준 자료의 버전이 다릅니다.');
-    const text=new TextDecoder().decode(bytes);
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
     return check(JSON.parse(text),text);
   };
   try{

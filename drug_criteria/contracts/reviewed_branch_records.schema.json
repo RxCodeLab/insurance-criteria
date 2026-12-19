@@ -47,7 +47,8 @@
             "assignment",
             "claims",
             "title",
-            "destination"
+            "destination",
+            "claim_inventory"
           ],
           "properties": {
             "item_id": {
@@ -160,6 +161,13 @@
                   "evidence_rule": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "item_span": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "related_inventory": {
+                    "$ref": "#/$defs/outline_items"
                   }
                 },
                 "dependentRequired": {
@@ -168,6 +176,12 @@
                   ],
                   "carry_span": [
                     "carried_from"
+                  ],
+                  "related_source": [
+                    "related_inventory"
+                  ],
+                  "related_inventory": [
+                    "related_source"
                   ]
                 }
               },
@@ -199,6 +213,30 @@
                   "minLength": 1
                 }
               }
+            },
+            "claim_inventory": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "quoted_span",
+                    "items"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "quoted_span": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "items": {
+                      "$ref": "#/$defs/outline_items"
+                    }
+                  }
+                }
+              ]
             }
           }
         }
@@ -374,6 +412,30 @@
           "minLength": 1
         }
       }
+    },
+    "outline_items": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^(?:(?:[0-9]+\\)/)?[가-힣][.)]|[0-9]+[.)])$": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

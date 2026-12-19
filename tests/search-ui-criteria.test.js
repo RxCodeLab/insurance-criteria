@@ -556,12 +556,12 @@ test("TAVI evidence stays unloaded until requested and groups each carried citat
       ["copay","child_service","본인부담률 80%","2026-144"],
       ["age_minimum","age_branch","만 80세 이상","2026-144"],
       ["sts_above","sts_branch","STS 8% 초과","2026-144"],
-      ["team_reference","team_branch_excluding_ma5","팀 동의 · 마.5 제외","2026-144"],
+      ["team_reference","team_branch_excluding_ma5","팀 동의 · 마. 5) 제외","2026-144"],
       ["frequency","first_procedure","최초 시술 1회","2025-23"],
-      ["quantity","protection_device","방어기구 1개","2025-23"],
-      ["quantity","guide_wire","가이드와이어 1개","2025-23"],
+      ["quantity","protection_device","각 1개 · 해당 행위의 본인부담률을 적용함.","2025-23","방어기구"],
+      ["quantity","guide_wire","각 1개 · 해당 행위의 본인부담률을 적용함.","2025-23","가이드와이어"],
       ["copay","new_scope","새 범위","2026-144"],
-    ].map(([kind,scope,label,notice],i)=>({kind,scope,label,
+    ].map(([kind,scope,label,notice,item],i)=>({kind,scope,label,...(item ? {item} : {}),
       group:i===0?"행위 본인부담률":i<4?"급여대상 · 다음 중 하나":i<7?"인정 횟수와 별도 산정":"새 분류",
       unit:null,value:null,source:[notice,1,"a".repeat(64),4,4,notice==="2026-144"?url:url+"25"]}));
     const member={revision_id:"child",kind:"operative",valid_from:"20260706",notice_number:"2026-144",
@@ -591,10 +591,36 @@ test("TAVI evidence stays unloaded until requested and groups each carried citat
     renderClaims(el('details'),member,pin,load,el,link)]);
   assert.equal(callsToLoad,1);
   const lists=details.children.filter(node=>node.className==="reviewed-claims");
-  assert.deepEqual(lists.map(node=>node.children.length),[1,3,3,1]);
+  assert.deepEqual(lists.map(node=>node.children.length),[1,3,2,1]);
   assert.match(details.textContent,/새 분류새 범위/);
-  assert.match(details.textContent,/급여대상 · 다음 중 하나.*만 80세 이상.*STS 8% 초과.*마.5 제외/);
-  assert.equal((lists[2].textContent.match(/현행 판에 이어진 문구/g)||[]).length,3);
+  assert.match(details.textContent,/급여대상 · 다음 중 하나.*만 80세 이상.*STS 8% 초과.*마\. 5\) 제외/);
+  const teamText = lists[1].children[2].children[0];
+  assert.equal(teamText.children.find(child => child.className === 'nowrap').textContent, '마. 5)');
+  const materialItems = lists[2].children[1].children[1].children;
+  assert.deepEqual(materialItems.map(node => JSON.parse(node.dataset.claim).item), ['방어기구', '가이드와이어']);
+  assert.equal((lists[2].textContent.match(/해당 행위의 본인부담률을 적용함/g)||[]).length,1);
+  assert.equal((lists[2].textContent.match(/현행 판에 이어진 문구/g)||[]).length,2);
+});
+
+test('reviewed claim pins split on Unicode whitespace runs',async()=>{
+  const {createHash}=require('node:crypto');
+  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[]}));
+  const {nodes,run}=page('',()=>[],{
+    pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
+    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer}),
+  });
+  nodes.set('meta[name="reviewed-claims"]',{dataset:{sha256:'claims',revisions:'  first\t \u00a0second\u0085third  '}});
+  await run('loadBenefitMembers()');
+  assert.deepEqual(JSON.parse(run('JSON.stringify(data.coverage.reviewedClaims.revisions)')),['first','second','third']);
+});
+
+test('the pinned claims fetch rejects malformed UTF-8 after a matching digest',async()=>{
+  const {createHash}=require('node:crypto');
+  const bytes=Uint8Array.from(Buffer.concat([Buffer.from('{"label":"'),Buffer.from([255]),Buffer.from('"}')]));
+  const pin={content:'coverage/reviewed-claims.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}};
+  const {run}=page('',()=>[],{},{lookup:{pin,fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer})}});
+  await assert.rejects(run('loadPinned({content:lookupPin.content,dataset:lookupPin.dataset}, value=>value)'),
+    /encoded data|encoding|UTF-8/i);
 });
 
 test('reviewed-claims renderer rejects invalid digest-matching fields, inventories and number tokens',async()=>{
