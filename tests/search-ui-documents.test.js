@@ -206,3 +206,75 @@ test('supporting requests start when the core index bytes arrive, before the cri
   assert.equal(run("data.criteria.state"),'ready');
   assert.equal(run("appliedWith"),'loading');
 });
+
+const phasedCoverage=()=>{
+  const {createHash}=require('node:crypto');
+  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[],date_members:[]}));
+  return {pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
+    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer}),controller:{current:()=>'20261206',refreshLinks(){}}};
+};
+const mekcoolPermit={
+  build:'current',item_seq:[199500497],item_name:['멕쿨주(메토클로프라미드염산염)'],content_group:[1],
+  detail_version:['v1'],revision_count:[0],entp_name:[0],main_item_ingr:[0],main_item_ingr_eng:[0],
+  permit_date:[0],withdrawn:[0],dicts:{entp_name:['제조사'],main_item_ingr:['메토클로프라미드염산염수화물'],
+    main_item_ingr_eng:['Metoclopramide'],permit_date:['19950408'],withdrawn:['']},
+};
+const permutations=items=>items.length<2?[items]:items.flatMap((item,i)=>
+  permutations([...items.slice(0,i),...items.slice(i+1)]).map(rest=>[item,...rest]));
+
+test('whether documents open on their own does not depend on the order the sources arrive',async()=>{
+  const outcomes=new Map();
+  for(const order of permutations(['index','lookup','documents','permits'])){
+    const lookup=lookupFixture({...require('./fixtures/lookup_tiers.json').lookup,terms:{}});
+    lookup.hold=true;
+    const gates={},held=name=>new Promise(resolve=>{gates[name]=resolve});
+    const responses={index:held('index'),documents:held('documents'),permits:held('permits')};
+    const record={...criterion,title:'공식 문서',body:'멕쿨 관련 설명',role:'notice',ordinal:1};
+    const postings=Array.from({length:81},(_,i)=>i);
+    const {run,document}=page(`?q=${encodeURIComponent('멕쿨')}`,url=>{
+      if(url==='search-index.json')return responses.index;
+      if(url==='documents-index.json')return responses.documents;
+      if(url.startsWith('mfds/grams/'))return responses.permits;
+      if(url.startsWith('mfds/search-index'))return mekcoolPermit;
+      return [];
+    },phasedCoverage(),{filters:true,stage4b:{pinned:()=>({})},lookup});
+    run("showStage4b=current=>{current.stage4bState='ready'}");
+    run('console').error=()=>{};
+    const release={index:()=>gates.index([]),documents:()=>gates.documents([record]),
+      permits:()=>gates.permits({build:'current',grams:{'멕쿨':postings}}),lookup:()=>{lookup.hold=false;lookup.release()}};
+    for(const name of order){
+      release[name]();
+      for(let i=0;i<5;i++)await settled();
+    }
+    for(let i=0;i<400&&!run('countsComplete()');i++)await settled();
+    assert.ok(run('countsComplete()'),order.join(','));
+    assert.equal(run('view.products.state'),'ready',order.join(','));
+    assert.ok(run('view.products.matches.length')>0,order.join(','));
+    outcomes.set(order.join(','),document.getElementById('sec-docs')?.open);
+  }
+  assert.deepEqual([...new Set(outcomes.values())],[true],JSON.stringify([...outcomes]));
+});
+
+test('a permit term the query alone decides starts permits before HIRA products arrive, and others wait',async()=>{
+  for(const [query,early] of [['캡슐',true],['타이레놀정',false]]){
+    const products=lookupFixture({version:1,aliases:{},names:{},rows:[],links:{},criteria:{}});
+    products.pin.content='search-products.json';
+    products.hold=true;
+    const {run,calls}=page(`?q=${encodeURIComponent(query)}`,url=>
+      url==='search-index.json'?[]:url.startsWith('mfds/grams/')?{build:'current',grams:{}}:[],
+      phasedCoverage(),{filters:true,stage4b:{pinned:()=>({})},products});
+    run("showStage4b=current=>{current.stage4bState='ready'}");
+    run('console').error=()=>{};
+    for(let i=0;i<20;i++)await settled();
+    assert.equal(run('data.hiraProducts.state'),'loading',query);
+    const grams=()=>calls.filter(call=>call.url.startsWith('mfds/grams/')).length;
+    assert.equal(grams()>0,early,query);
+    const before=grams();
+    products.hold=false;
+    products.release();
+    for(let i=0;i<400&&run("view.products.state")!=='ready';i++)await settled();
+    assert.equal(run('view.products.state'),'ready',query);
+    if(early)assert.equal(grams(),before,query);
+    else assert.ok(grams()>0,query);
+  }
+});

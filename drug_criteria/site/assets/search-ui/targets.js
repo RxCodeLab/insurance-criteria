@@ -180,6 +180,7 @@ function stage4bSection(id,title,matches){
   section.append(list);
   return section;
 }
+const stage4bRankKey=criteria=>criteria.flatMap(group=>group.map(record=>record.sequence.split(':').at(-1))).sort().join(' ');
 async function showStage4b(current){
   if(!stage4bSite||!current)return;
   const day=coverageDates?.current(),inForce=coverageDates?.inForceOnly();
@@ -224,7 +225,8 @@ async function showStage4b(current){
   function place(rows,complete){
     if(!active())return;
     clear();
-    const ranked=new Set(current.criteria.flatMap(group=>group.map(record=>record.sequence.split(':').at(-1))));
+    const key=stage4bRankKey(current.criteria),ranked=new Set(key.split(' '));
+    current.stage4bReplace=[key,()=>place(rows,complete)];
     const byArea=rows.filter(row=>(!activeFilters.area||row.area===activeFilters.area)&&
       !activeFilters.cancer&&!activeFilters.line&&(!inForce||row.state==='시행 중')&&
       (!activeFilters.type||row.namespace==='criterion'&&[ALL_CRITERIA,'급여기준 · 보건복지부 보험급여 고시'].includes(activeFilters.type)));

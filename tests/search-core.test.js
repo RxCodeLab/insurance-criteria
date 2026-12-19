@@ -725,3 +725,20 @@ test('published criterion codes work with the semantic lookup unavailable', () =
   }
   assert.deepEqual(core.lookupCandidates(null, ['B5801'], postings).codes, []);
 });
+
+test('permitTermFixed holds only when no alias table can change the permit search term', () => {
+  const cases = {
+    '캡슐': true, '정': true, '타이레놀': true, '멕쿨': true, 'aspirin': true, 'sglt2': true,
+    '타이레놀정 500mg': true, 'Ab 10mg': true,
+    '타이레놀정': false, 'Aspirin': false, 'SGLT2': false, '타이 레놀': false, '아스피린장용정': false,
+  };
+  for (const [phrase, fixed] of Object.entries(cases)) {
+    assert.strictEqual(core.permitTermFixed(phrase), fixed, phrase);
+    const [name] = core.productQuery(phrase);
+    const base = name.replace(/(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|주|정)$/, '');
+    const tables = [{}, {[name]: 'x'}, ...(base ? [{[name]: 'x', [base]: 'x'}, {[name]: 'x', [base]: 'y'}] : [])];
+    const terms = new Set(tables.map(aliases => core.permitSearchTerm(phrase, aliases)));
+    if (fixed) assert.strictEqual(terms.size, 1, phrase);
+    else assert.ok(terms.size > 1, phrase);
+  }
+});

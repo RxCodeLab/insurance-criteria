@@ -51,6 +51,11 @@ async function loadHiraProducts(reload=false){
   if(!phasedSearch||view.supporting&&!searchLanes(view).oncology)showTargets(view);
   const mfdsTerms=mfdsSearchTerms([view.query]);
   if(!phasedSearch&&mfdsTerms.length&&view.products.terms&&view.products.terms!==mfdsTerms.join(' '))showProducts(view,mfdsTerms);
+  if(view.permitsBeforeHira&&view.permitsBeforeHira!==mfdsTerms.join(' ')){
+    view.products={state:'deferred'};
+    placeSection('sec-mfds',null);
+    startPermitSearch(view,searchLanes(view));
+  }
   if(data.documents.state==='ready'&&view.documentTerms!==effectiveSearchTerms([view.query]).join(' '))refreshDocuments();
   updateCriteria();
 }

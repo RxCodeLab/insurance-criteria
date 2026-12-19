@@ -203,19 +203,21 @@ function startSupportingSearch(current){
   if(!phasedSearch||!current?.supporting||current!==view)return;
   const lanes=searchLanes(current);
   const direct=current.criteria.some(group=>group.tier!=='semantic');
-  showStage4b(current);
+  const lane=start=>{try{start()}catch(error){console.error(error)}};
+  lane(()=>showStage4b(current));
   if(!lanes.oncology){
-    showTargets(current);
-    loadHiraProducts();
-  }else if(!direct&&data.hiraProducts.state==='idle')loadHiraProducts();
-  ensureDocuments();
-  loadLookup();
-  startPermitSearch(current,lanes);
+    lane(()=>showTargets(current));
+    lane(loadHiraProducts);
+  }else if(!direct&&data.hiraProducts.state==='idle')lane(loadHiraProducts);
+  lane(ensureDocuments);
+  lane(loadLookup);
+  lane(()=>startPermitSearch(current,lanes));
 }
 function startPermitSearch(current,lanes){
-  if(!lanes.products||current.products.state!=='deferred'||
-     (!hiraProductsSettled()&&!/^[a-z0-9]+$/i.test(current.query)))return;
+  const early=!hiraProductsSettled()&&!/^[a-z0-9]+$/i.test(current.query);
+  if(!lanes.products||current.products.state!=='deferred'||early&&!SearchCore.permitTermFixed(current.query))return;
   const terms=mfdsSearchTerms([current.query]);
+  current.permitsBeforeHira=early&&terms.join(' ');
   if(terms.length)showProducts(current,terms);
   else{
     current.products={state:current.query.length<2?'short':'none'};
@@ -291,8 +293,10 @@ function renderStatus(){
   const direct=view.criteria.filter(items=>items.tier!=='semantic');
   const stageMatches=view.stage4bCounts||[];
   const stageSettled=!view.stage4bState||['idle','ready'].includes(view.stage4bState);
-  const documentsOnly=stageSettled&&!stageMatches.length&&!provisional&&documentCount&&!view.criteria.length&&
-    !productCount&&!hiraCount&&(complete||phasedSearch&&lookupSettled());
+  const criteriaSettled=data.criteria.state!=='loading';
+  const lead=stageSettled&&!stageMatches.length&&!provisional&&documentCount&&!view.criteria.length&&!hiraCount;
+  const documentsOnly=lead&&!productCount&&(complete||phasedSearch&&criteriaSettled&&lookupSettled());
+  const documentsLead=phasedSearch?lead&&criteriaSettled&&hiraProductsSettled()&&lookupSettled():documentsOnly;
   const count=(n,label,unit,id,destinationLabel)=>{
     if(!n)return null;
     const shortcut=documentsOnly&&id==='sec-docs';
@@ -327,5 +331,6 @@ function renderStatus(){
   }
   const empty=stageSettled&&complete&&!coveragePending&&!links.length&&!document.getElementById('sec-stage4b-scope');
   setStatus(links,empty);
-  updateDocumentScope(documentsOnly&&!Object.keys(activeFilters).length,complete);
+  const unfiltered=!Object.keys(activeFilters).length;
+  updateDocumentScope(documentsOnly&&unfiltered,complete,documentsLead&&unfiltered);
 }

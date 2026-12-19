@@ -679,3 +679,67 @@ test('the historical-match jump keeps the selected-day and earlier-edition count
   assert.equal(links.length,1);
   assert.equal(links[0].textContent,'해당 진료일 일치 1개 · 과거 개정 일치 1개');
 });
+
+const phasedCoverage=()=>{
+  const {createHash}=require('node:crypto');
+  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,sources:[],benefit_members:[]}));
+  return {pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
+    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes}),controller:{current:()=>'',refreshLinks(){}}};
+};
+const waitUntil=async(run,expression)=>{
+  for(let count=0;count<200&&!run(expression);count++)await new Promise(resolve=>setTimeout(resolve,2));
+  assert.ok(run(expression),expression);
+};
+
+test('a supporting lane that throws leaves a good criteria index ready and the other lanes running',async()=>{
+  const {run,document}=page('?q=Alpha',url=>url==='search-index.json'?[criterion]:url.startsWith('mfds/grams/')?{build:'current',grams:{}}:[],
+    phasedCoverage(),{filters:true,stage4b:{pinned:()=>({})}});
+  run("showStage4b=current=>{current.stage4bState='ready'};ensureDocuments=()=>{throw new Error('fixture lane failure')}");
+  const errors=[];
+  run('console').error=error=>errors.push(String(error));
+  await waitUntil(run,"data.criteria.state!=='loading'&&view.products.state!=='deferred'");
+  assert.equal(run("data.criteria.state"),'ready');
+  assert.equal(run("data.criteria.rows.length"),1);
+  assert.ok(document.getElementById('sec-criteria'));
+  assert.ok(errors.some(error=>error.includes('fixture lane failure')));
+});
+
+test('an unreadable criteria body fails closed and a retry waits for its own body',async()=>{
+  let body=()=>({toJSON:()=>undefined}),release;
+  const {run,document}=page('?q=Alpha',url=>url==='search-index.json'?body():[],
+    phasedCoverage(),{filters:true,stage4b:{pinned:()=>({})}});
+  run("showStage4b=current=>{current.stage4bState='ready'}");
+  run('console').error=()=>{};
+  await waitUntil(run,"data.criteria.state==='failed'");
+  assert.ok(!run("data.criteria.rows"));
+  assert.equal(run("view.criteria.length"),0);
+  assert.equal(document.getElementById('sec-criteria'),null);
+  assert.match(run("recovery.textContent"),/급여기준을 불러오지 못했습니다/);
+  body=()=>new Promise(resolve=>{release=resolve});
+  run('loadCriteria()');
+  await waitUntil(run,"data.criteria.state==='loading'");
+  assert.equal(run("data.criteria.received"),false);
+  release([criterion]);
+  await waitUntil(run,"data.criteria.state==='ready'");
+  assert.equal(run("data.criteria.rows.length"),1);
+});
+
+test('stage4b rows are de-duplicated against the final criteria ranking whatever the arrival order',async()=>{
+  const outcome=async criteriaLate=>{
+    const coverage={...phasedCoverage(),controller:{current:()=>'20261206',inForceOnly:()=>false,refreshLinks(){}}};
+    const row={namespace:'criterion',area:'행위',member_id:'1',item_id:'a',state:'시행 중',label:'Alpha 기준'};
+    const {run,document}=page('?q=Alpha',url=>url==='search-index.json'?[criterion]:url.startsWith('mfds/grams/')?{build:'current',grams:{}}:[],
+      coverage,{filters:true,stage4b:{pinned:()=>({})}});
+    run('console').error=()=>{};
+    run(`var placed=0;stage4bSite.manifest=async()=>({});Stage4b.scopeStatus=()=>null;Stage4b.resolve=async()=>{placed++;return [${JSON.stringify(row)}]}`);
+    if(criteriaLate)run("{const apply=applyCriteria;applyCriteria=()=>{const wait=()=>view?.stage4bState==='ready'?(globalThis.shownBeforeCriteria??=Boolean(document.getElementById('sec-stage4b-procedure')),apply()):setTimeout(wait,1);wait()}}");
+    await waitUntil(run,"data.criteria.state==='ready'&&view.stage4bState==='ready'");
+    await settled();
+    assert.ok(run('placed')>0);
+    if(criteriaLate)assert.equal(run('globalThis.shownBeforeCriteria'),true);
+    return {criteria:Boolean(document.getElementById('sec-criteria')),stage:Boolean(document.getElementById('sec-stage4b-procedure'))};
+  };
+  const early=await outcome(false),late=await outcome(true);
+  assert.deepEqual(early,{criteria:true,stage:false});
+  assert.deepEqual(late,early);
+});

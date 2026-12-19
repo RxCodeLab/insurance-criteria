@@ -521,6 +521,8 @@ function updateCriteria(){
     if(view.criteria.length){root.append(criteriaNode(view.criteria));orderSections();}
   }
   updateMfdsNotice();
+  const [ranked,place]=view.stage4bReplace||[];
+  if(place&&ranked!==stage4bRankKey(view.criteria))place();
   renderStatus();
   if(phasedSearch){
     scheduleSearchSources(view);
@@ -584,10 +586,11 @@ async function loadCoverage(){
 }
 function loadCriteria(){
   data.criteria.state='loading';
+  data.criteria.received=false;
   if(view)renderStatus();else setStatus();
   return fetch('search-index.json').then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.text()}).then(text=>{
     data.criteria.received=true;
-    if(view)scheduleSearchSources(view,true);
+    if(view)try{scheduleSearchSources(view,true)}catch(error){console.error(error)}
     data.criteria.raw=JSON.parse(text);
     applyCriteria();
   }).catch(error=>{data.criteria.state='failed';console.error(error);updateCriteria()});

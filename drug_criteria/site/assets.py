@@ -1,3 +1,4 @@
+import re
 import shutil
 from pathlib import Path
 
@@ -34,4 +35,5 @@ def static_files(site_files: Path):
 
 def search_script() -> str:
     files = (ASSETS / "search-ui" / "order.txt").read_text(encoding="utf-8").splitlines()
-    return "".join((ASSETS / name).read_text(encoding="utf-8") for name in files).strip()
+    script = "".join((ASSETS / name).read_text(encoding="utf-8") for name in files)
+    return re.sub(r"(?m)^[ \t]*//[^\n]*\n", "", script).strip()
