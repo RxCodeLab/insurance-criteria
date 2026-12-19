@@ -550,12 +550,13 @@ async function loadBenefitMembers(){
   const hash=await crypto.subtle.digest('SHA-256',bytes);
   const hex=Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('');
   if(hex!==coveragePin.dataset.sha256)throw new Error('수록 범위 자료의 버전이 다릅니다.');
-  const view=JSON.parse(new TextDecoder().decode(bytes));
+  const view=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   if(view.schema_version!==1)throw new Error('수록 범위 자료 형식을 확인할 수 없습니다.');
   data.coverage.sources=view.sources||[];
   data.coverage.build=view.build_id;
   const claims=document.querySelector('meta[name="reviewed-claims"]');
-  if(claims)data.coverage.reviewedClaims={sha256:claims.dataset.sha256,revisions:claims.dataset.revisions.split(' ')};
+  if(claims)data.coverage.reviewedClaims={sha256:claims.dataset.sha256,
+    revisions:(claims.dataset.revisions||'').split(/[\p{White_Space}\u001c-\u001f]+/u).filter(Boolean)};
   return new Map([...view.benefit_members,...(view.date_members||[])].map(member=>[
     CoverageDate.memberKey(member.item_id,member.revision_id,member.attachment_ordinal),member
   ]));

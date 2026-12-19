@@ -17,7 +17,7 @@ REVIEWED_CLAIM_FIELDS = frozenset({"kind", "label", "scope", "source", "unit", "
 
 def valid_reviewed_claim(claim):
     if (not isinstance(claim, dict) or not REVIEWED_CLAIM_FIELDS <= claim.keys()
-            or claim.keys() - REVIEWED_CLAIM_FIELDS - {"group", "related_source"}):
+            or claim.keys() - REVIEWED_CLAIM_FIELDS - {"group", "related_source", "item"}):
         return False
 
     def citation(source):
@@ -33,6 +33,7 @@ def valid_reviewed_claim(claim):
     value = claim["value"]
     return (all(isinstance(claim[key], str) and claim[key] for key in ("kind", "scope", "label"))
             and isinstance(claim.get("group", ""), str)
+            and ("item" not in claim or isinstance(claim["item"], str) and bool(claim["item"]))
             and (claim["unit"] is None or isinstance(claim["unit"], str))
             and (value is None or type(value) is int and value > 0
                  or isinstance(value, list) and bool(value) and all(isinstance(item, str) and item for item in value))

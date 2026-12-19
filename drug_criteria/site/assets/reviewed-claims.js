@@ -1,7 +1,7 @@
 const claimsByChecksum = new Map();
 
 const requiredFields = ['kind', 'scope', 'label', 'unit', 'value', 'source'];
-const allowedFields = new Set([...requiredFields, 'group', 'related_source']);
+const allowedFields = new Set([...requiredFields, 'group', 'related_source', 'item']);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.length > 0;
 const natural = value => Number.isInteger(value) && value >= 0;
@@ -21,6 +21,7 @@ function validClaim(claim) {
   const {kind, scope, label, unit, value, source} = claim;
   return [kind, scope, label].every(nonempty) &&
     (!Object.hasOwn(claim, 'group') || typeof claim.group === 'string') &&
+    (!Object.hasOwn(claim, 'item') || nonempty(claim.item)) &&
     (unit === null || typeof unit === 'string') &&
     (value === null || natural(value) && value > 0 || Array.isArray(value) && value.length > 0 && value.every(nonempty)) &&
     validCitation(source) && (!Object.hasOwn(claim, 'related_source') || validCitation(claim.related_source));
@@ -63,7 +64,8 @@ export async function renderClaims(details, member, pin, loadPinned, el, link) {
   if (!Array.isArray(rows) || !rows.length) throw new Error('개정의 산정 근거를 확인할 수 없습니다.');
 
   let heading, list;
-  for (const claim of rows) {
+  for (let index = 0; index < rows.length;) {
+    const claim = rows[index++];
     const title = claim.group || '';
     if (heading !== title) {
       heading = title;
@@ -71,8 +73,24 @@ export async function renderClaims(details, member, pin, loadPinned, el, link) {
       list = el('ul', undefined, 'reviewed-claims');
       details.append(list);
     }
-    const item = el('li', claim.label);
-    item.dataset.claim = JSON.stringify(claim);
+    const item = el('li');
+    item.append(claimLabel(claim.label, el));
+    if (claim.item) {
+      const items = el('ul');
+      const key = sharedSentenceKey(claim);
+      let material = claim;
+      do {
+        const entry = el('li', material.item);
+        entry.dataset.claim = JSON.stringify(material);
+        items.append(entry);
+        material = rows[index];
+        if (!material?.item || sharedSentenceKey(material) !== key) break;
+        index++;
+      } while (material);
+      item.append(items);
+    } else {
+      item.dataset.claim = JSON.stringify(claim);
+    }
     const citations = el('div', undefined, 'claim-citations');
     citations.append(citationLink(claim.source, el, link));
     if (claim.related_source) {
@@ -86,6 +104,18 @@ export async function renderClaims(details, member, pin, loadPinned, el, link) {
     item.append(citations);
     list.append(item);
   }
+}
+
+function sharedSentenceKey({group, label, source, related_source}) {
+  return JSON.stringify([group, label, source, related_source]);
+}
+
+function claimLabel(text, el) {
+  const label = el('span', undefined, 'claim-label');
+  for (const [index, part] of text.split(/([가-힣]\. [0-9]+\))/u).entries()) {
+    label.append(index % 2 ? el('span', part, 'nowrap') : part);
+  }
+  return label;
 }
 
 function citationLink([notice, attachment, , table, row, url], el, link, prefix = '') {

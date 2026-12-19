@@ -45,7 +45,8 @@
       "assignment": null,
       "claims": [],
       "title": "자658 경피적 대동맥판삽입 급여기준",
-      "destination": "criteria/mohw-benefit-8af4d66ebb22ad3522d1c136.html"
+      "destination": "criteria/mohw-benefit-8af4d66ebb22ad3522d1c136.html",
+      "claim_inventory": null
     },
     "bfdc1ac50b785697": {
       "item_id": "mohw_benefit:0ebc4b61a2ae0aae6b158ebc",
@@ -125,16 +126,18 @@
           "value": 1,
           "unit": "개",
           "scope": "protection_device",
-          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
-          "evidence_rule": "protection_device"
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정하며, 해당 행위의 본인부담률을 적용함.",
+          "evidence_rule": "protection_device",
+          "item_span": "경피적 뇌색전방어기구 거치술용 기구"
         },
         {
           "kind": "quantity",
           "value": 1,
           "unit": "개",
           "scope": "guide_wire",
-          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
-          "evidence_rule": "guide_wire"
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정하며, 해당 행위의 본인부담률을 적용함.",
+          "evidence_rule": "guide_wire",
+          "item_span": "경피적 뇌색전 방어기구 거치술용 GUIDE WIRE"
         }
       ],
       "title": "자658 ‘주’의 필터형 뇌색전 방어기구 거치술 급여기준",
@@ -142,6 +145,32 @@
       "eligibility_heading": {
         "connective": "any_one",
         "quoted_span": "급여대상: 1)~3) 중 어느 하나에 해당하는 경우"
+      },
+      "claim_inventory": {
+        "quoted_span": "1. 경피적 대동맥판 삽입술 시 필터형 뇌색전 방어기구 거치술을 실시할 경우「선별급여 지정 및 실시 등에 관한 기준」에 따라 본인부담률 80%로 적용함.\n- 다 음 -\n가. 급여대상: 1)~3) 중 어느 하나에 해당하는 경우\n1) STS score > 8%인 수술 고위험군\n2) 80세 이상\n3) 심장통합진료*에 참여한 심장혈관흉부외과 전문의 전원이 수술 불가능하다고 판단한 환자\n* 심장통합진료에는 순환기내과 분과전문의 2인 이상(한국심초음파학회에서 인정한 심초음파 인증의 1인 포함), 심장혈관흉부외과 전문의 2인 이상, 마취통증의학과 전문의 1인 이상, 영상의학과 전문의 1인 이상이 대면으로 참여하되 부득이한 경우 화상으로 참여할 수 있음. 다만, 마취통증의학과와 영상의학과는 별도의 협진으로 대신할 수 있음.\n나. 급여 횟수는 최초 시행 시 1회 인정함.\n2. 상기 1. 급여대상 및 횟수를 초과하는 경우 비급여 함.\n3. 다만, 동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정하며, 해당 행위의 본인부담률을 적용함.",
+        "items": {
+          "1.": [
+            "child_service"
+          ],
+          "가.": "Eligibility heading introducing the three alternatives.",
+          "1)": [
+            "sts_branch"
+          ],
+          "2)": [
+            "age_branch"
+          ],
+          "3)": [
+            "surgical_ineligibility_branch"
+          ],
+          "나.": [
+            "first_procedure"
+          ],
+          "2.": "The separately cited procedure rule covers non-benefit treatment outside the reviewed eligibility and frequency.",
+          "3.": [
+            "protection_device",
+            "guide_wire"
+          ]
+        }
       }
     },
     "f9f0963e3b28811d": {
@@ -223,9 +252,28 @@
               ]
             ],
             "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000281858",
-            "quoted_span": "마. 심장통합진료는 아래와 같이 실시하되 관련 분야 전문의들이 내과적 시술 및 외과적 수술의 위험과 편익을 종합적으로 고려하여 환자의 치료방침을 결정하여야 함. 1) 심장통합진료팀은 다음의 전문의를 반드시 포함하여 구성해야 함. 가) 순환기내과 분과전문의 2인 이상. 이 경우 순환기내과 분과전문의에는 한국심초음파학회에서 인정하는 심초음파 인증의 1인이 포함되어야 함. 나) 심장혈관흉부외과 전문의 2인 이상(단, 전문의 자격 취득 후 10년 이상의 심혈관 수술 경험이 있는 경우에는 1인 이상) 2) 심장통합진료팀은 마. 1)의 전문의 이외에 마취통증의학과 전문의, 영상의학과 전문의 등 필요한 인력을 포함하여 구성할 수 있음. 3) 심장통합진료팀은 심장통합진료에 대면으로 참여하되, 부득이한 경우에는 화상으로 참여할 수 있음. 다만, 마. 2)의 전문의는 별도의 협진으로 대면 및 화상 참여를 대신할 수 있음. 4) 심장통합진료팀 전원이 동 시술의 시행에 동의한 경우 동 시술을 시행할 수 있음. 5) 심장통합진료팀은 심장통합진료팀 전원이 동 시술의 시행에 동의하지 않은 경우 재논의를 거쳐 합의된 치료방침을 결정해야 함. 이 경우 재논의에는 환자 담당 전문의(주치의)와 시술 담당 전문의가 반드시 참여해야 함. 6) 순환기내과 전문의와 심장혈관흉부외과 전문의는 마. 1)의 심장통합진료 이전 또는 마. 5)의 재논의 이전에 환자 또는 보호자에게 각 치료법의 위험과 편익을 충분히 설명하여야 하며, 재논의에 참여한 환자 담당 전문의는 의료진의 최종 결정사항을 환자 또는 보호자에게 충분히 설명하여야 함. 7) 아래 가) ~ 라)는 수술을 우선 권고하되 수술 위험도, 연령 등을 고려하여 심장통합진료팀 전원이 동의한 경우(단, 마. 5)의 재논의의 경우는 해당하지 않음) 동 시술에 대한 요양급여를 인정하며, 이 경우 가. 1) ~ 5)에 따른 본인부담률을 적용함. 가) 상행 대동맥 또는 대동맥 궁의 움직이는 혈전성 플라크(plaque) 나) 이엽성(bicuspid) 대동맥판 다) 상행 대동맥류 45mm 이상 라) 혈역학적으로 의미 있는 좌심실 유출로 협착을 동반한 심실중격비대증(septal hypertrophy with left ventricular outflow tract obstruction)으로 근절제술(myectomy) 필요 8) 심초음파, 관상동맥 CT 조영술(Coronary CT angiogram) 등 필수적인 검사결과를 구비한 후에 심장통합진료를 실시하여야 하며, 별지 제40호 서식에 심장통합진료 시간 및 장소, 참여 전문의 성명 및 서명, 치료방침 및 결정사유 등을 기재하여 요양급여비용 청구 시 서식을 첨부하여야 함."
+            "quoted_span": "마. 심장통합진료는 아래와 같이 실시하되 관련 분야 전문의들이 내과적 시술 및 외과적 수술의 위험과 편익을 종합적으로 고려하여 환자의 치료방침을 결정하여야 함.\n1) 심장통합진료팀은 다음의 전문의를 반드시 포함하여 구성해야 함.\n가) 순환기내과 분과전문의 2인 이상. 이 경우 순환기내과 분과전문의에는 한국심초음파학회에서 인정하는 심초음파 인증의 1인이 포함되어야 함.\n나) 심장혈관흉부외과 전문의 2인 이상(단, 전문의 자격 취득 후 10년 이상의 심혈관 수술 경험이 있는 경우에는 1인 이상)\n2) 심장통합진료팀은 마. 1)의 전문의 이외에 마취통증의학과 전문의, 영상의학과 전문의 등 필요한 인력을 포함하여 구성할 수 있음.\n3) 심장통합진료팀은 심장통합진료에 대면으로 참여하되, 부득이한 경우에는 화상으로 참여할 수 있음. 다만, 마. 2)의 전문의는 별도의 협진으로 대면 및 화상 참여를 대신할 수 있음.\n4) 심장통합진료팀 전원이 동 시술의 시행에 동의한 경우 동 시술을 시행할 수 있음.\n5) 심장통합진료팀은 심장통합진료팀 전원이 동 시술의 시행에 동의하지 않은 경우 재논의를 거쳐 합의된 치료방침을 결정해야 함. 이 경우 재논의에는 환자 담당 전문의(주치의)와 시술 담당 전문의가 반드시 참여해야 함.\n6) 순환기내과 전문의와 심장혈관흉부외과 전문의는 마. 1)의 심장통합진료 이전 또는 마. 5)의 재논의 이전에 환자 또는 보호자에게 각 치료법의 위험과 편익을 충분히 설명하여야 하며, 재논의에 참여한 환자 담당 전문의는 의료진의 최종 결정사항을 환자 또는 보호자에게 충분히 설명하여야 함.\n7) 아래 가) ~ 라)는 수술을 우선 권고하되 수술 위험도, 연령 등을 고려하여 심장통합진료팀 전원이 동의한 경우(단, 마. 5)의 재논의의 경우는 해당하지 않음) 동 시술에 대한 요양급여를 인정하며, 이 경우 가. 1) ~ 5)에 따른 본인부담률을 적용함.\n가) 상행 대동맥 또는 대동맥 궁의 움직이는 혈전성 플라크(plaque)\n나) 이엽성(bicuspid) 대동맥판\n다) 상행 대동맥류 45mm 이상\n라) 혈역학적으로 의미 있는 좌심실 유출로 협착을 동반한 심실중격비대증(septal hypertrophy with left ventricular outflow tract obstruction)으로 근절제술(myectomy) 필요\n8) 심초음파, 관상동맥 CT 조영술(Coronary CT angiogram) 등 필수적인 검사결과를 구비한 후에 심장통합진료를 실시하여야 하며, 별지 제40호 서식에 심장통합진료 시간 및 장소, 참여 전문의 성명 및 서명, 치료방침 및 결정사유 등을 기재하여 요양급여비용 청구 시 서식을 첨부하여야 함."
           },
-          "evidence_rule": "team_reference"
+          "evidence_rule": "team_reference",
+          "related_inventory": {
+            "마.": "Introduces the parent criterion consulted by this branch.",
+            "1)": "Team composition stays in the cited parent criterion.",
+            "2)": "Additional team membership stays in the cited parent criterion.",
+            "3)": "Participation rules stay in the cited parent criterion.",
+            "4)": [
+              "team_branch_excluding_ma5"
+            ],
+            "5)": "Re-deliberation is expressly excluded by the child criterion.",
+            "6)": "Patient explanation requirements stay in the cited parent criterion.",
+            "7)": "Surgery-first guidance stays in the cited parent criterion.",
+            "8)": "Tests and documentation stay in the cited parent criterion.",
+            "1)/가)": "Cardiology team composition stays in the parent criterion.",
+            "1)/나)": "Cardiothoracic team composition stays in the parent criterion.",
+            "7)/가)": "The aortic plaque condition stays in the parent criterion.",
+            "7)/나)": "The bicuspid valve condition stays in the parent criterion.",
+            "7)/다)": "The ascending aortic aneurysm condition stays in the parent criterion.",
+            "7)/라)": "The outflow obstruction condition stays in the parent criterion."
+          }
         },
         {
           "kind": "frequency",
@@ -242,20 +290,22 @@
           "value": 1,
           "unit": "개",
           "scope": "protection_device",
-          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정하며, 해당 행위의 본인부담률을 적용함.",
           "carried_from": "bfdc1ac50b785697",
           "carry_span": "2.~3. <현행과 같음>",
-          "evidence_rule": "protection_device"
+          "evidence_rule": "protection_device",
+          "item_span": "경피적 뇌색전방어기구 거치술용 기구"
         },
         {
           "kind": "quantity",
           "value": 1,
           "unit": "개",
           "scope": "guide_wire",
-          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정",
+          "quoted_span": "동 행위에 사용되는 치료재료는 각 1개씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 별도 산정하며, 해당 행위의 본인부담률을 적용함.",
           "carried_from": "bfdc1ac50b785697",
           "carry_span": "2.~3. <현행과 같음>",
-          "evidence_rule": "guide_wire"
+          "evidence_rule": "guide_wire",
+          "item_span": "경피적 뇌색전 방어기구 거치술용 GUIDE WIRE"
         }
       ],
       "title": "자658주1 필터형 뇌색전 방어기구 거치술 급여기준",
@@ -263,6 +313,32 @@
       "eligibility_heading": {
         "connective": "any_one",
         "quoted_span": "급여대상: 1)~3) 중 어느 하나에 해당하는 경우"
+      },
+      "claim_inventory": {
+        "quoted_span": "1. 경피적 대동맥판 삽입술 시 필터형 뇌색전 방어기구 거치술을 실시할 경우「선별급여 지정 및 실시 등에 관한 기준」에 따라 본인부담률 80%로 적용함.\n- 다 음 -\n가. 급여대상: 1)~3) 중 어느 하나에 해당하는 경우\n1) STS score > 8%인 수술 고위험군\n2) 80세 이상\n3) 심장통합진료팀 전원이 시술의 필요성에 동의한 경우*\n* 「자658 경피적 대동맥판 삽입 급여기준」 세부인정사항란의 마. 적용. 단, 마. 5)의 재논의의 경우는 해당하지 않음.\n나. <현행과 같음>\n2.~3. <현행과 같음>",
+        "items": {
+          "1.": [
+            "child_service"
+          ],
+          "가.": "Eligibility heading introducing the three alternatives.",
+          "1)": [
+            "sts_branch"
+          ],
+          "2)": [
+            "age_branch"
+          ],
+          "3)": [
+            "team_branch_excluding_ma5"
+          ],
+          "나.": [
+            "first_procedure"
+          ],
+          "2.": "The amendment carries the non-benefit rule outside reviewed eligibility and frequency.",
+          "3.": [
+            "protection_device",
+            "guide_wire"
+          ]
+        }
       }
     },
     "9b092549b9c0a395": {
@@ -310,12 +386,22 @@
           ],
           "unit": null,
           "scope": "seeg",
-          "quoted_span": "약물치료에 불응하는 난치성 뇌전증 환자에게 사용하는 SEEG Electrode 및 Cable, Anchor는 다음과 같은 경우에 요양급여를 인정함. - 다 음 - 가. 급여대상 자473가(1)(다) 뇌전증수술-진단을 위한 전극삽입 및 제거-전극삽입술-입체뇌파전극삽입 나. 급여개수 Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없으며 상기 수술시 실사용량으로 인정함.",
+          "quoted_span": "약물치료에 불응하는 난치성 뇌전증 환자에게 사용하는 SEEG Electrode 및 Cable, Anchor는 다음과 같은 경우에 요양급여를 인정함.\n- 다 음 -\n가. 급여대상\n자473가(1)(다) 뇌전증수술-진단을 위한 전극삽입 및 제거-전극삽입술-입체뇌파전극삽입\n나. 급여개수\nCortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없으며 상기 수술시 실사용량으로 인정함.",
           "evidence_rule": "seeg_exclusion"
         }
       ],
       "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
-      "destination": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html"
+      "destination": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html",
+      "claim_inventory": {
+        "quoted_span": "약물치료에 불응하는 난치성 뇌전증 환자에게 사용하는 SEEG Electrode 및 Cable, Anchor는 다음과 같은 경우에 요양급여를 인정함.\n- 다 음 -\n가. 급여대상\n자473가(1)(다) 뇌전증수술-진단을 위한 전극삽입 및 제거-전극삽입술-입체뇌파전극삽입\n나. 급여개수\nCortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없으며 상기 수술시 실사용량으로 인정함. (단, Cable은 실구입가의 1/4 인정)",
+        "items": {
+          "가.": "The procedure assignment is published with the criterion route.",
+          "나.": [
+            "seeg",
+            "cable_actual_acquisition"
+          ]
+        }
+      }
     },
     "8732d8065f91e8cb": {
       "item_id": "mohw_benefit:86a46d2b60af8092bfc736dd",
@@ -362,7 +448,7 @@
           ],
           "unit": null,
           "scope": "seeg",
-          "quoted_span": "상기 수술시 SEEG Electrode 및 Cable, Anchor는 실사용량으로 인정하며, Guiding Stylet은 수술 당 1회 인정함. 단, Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없음.",
+          "quoted_span": "단, Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없음.",
           "evidence_rule": "seeg_exclusion"
         },
         {
@@ -375,7 +461,20 @@
         }
       ],
       "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
-      "destination": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html"
+      "destination": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html",
+      "claim_inventory": {
+        "quoted_span": "약물치료에 불응하는 난치성 뇌전증 환자에게 사용하는 SEEG Electrode 및 Cable, Anchor, Guiding Stylet은 다음과 같은 경우에 요양급여를 인정함.\n- 다 음 -\n가. 급여대상\n자473가(1)(다) 뇌전증수술-진단을 위한 전극삽입 및 제거-전극삽입술-입체뇌파전극삽입\n나. 급여개수\n상기 수술시 SEEG Electrode 및 Cable, Anchor는 실사용량으로 인정하며, Guiding Stylet은 수술 당 1회 인정함.\n단, Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 없음.\n다. Cable 산정방법\n실구입가의 1/4 산정함.",
+        "items": {
+          "가.": "The procedure assignment is published with the criterion route.",
+          "나.": [
+            "seeg",
+            "guiding_stylet_per_surgery"
+          ],
+          "다.": [
+            "cable_actual_acquisition"
+          ]
+        }
+      }
     },
     "e6d2fb0c03ea9180": {
       "item_id": "mohw_benefit:8af4d66ebb22ad3522d1c136",
@@ -409,7 +508,8 @@
       "assignment": null,
       "claims": [],
       "title": "경피적 대동맥판삽입 급여기준",
-      "destination": "criteria/mohw-benefit-8af4d66ebb22ad3522d1c136.html"
+      "destination": "criteria/mohw-benefit-8af4d66ebb22ad3522d1c136.html",
+      "claim_inventory": null
     },
     "9cbc11e411fcba17": {
       "item_id": "mohw_benefit:86a46d2b60af8092bfc736dd",
@@ -440,7 +540,8 @@
       "assignment": null,
       "claims": [],
       "title": "뇌전증 진단용 SEEG ELECTRODE 등의 급여기준",
-      "destination": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html"
+      "destination": "criteria/mohw-benefit-86a46d2b60af8092bfc736dd.html",
+      "claim_inventory": null
     }
   },
   "excluded_class_roots": [
@@ -505,14 +606,14 @@
       "kind": "quantity",
       "value_type": "integer",
       "unit": "개",
-      "source_pattern": "동 행위에 사용되는 치료재료는 각 {value}{unit}씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 {polarity}",
+      "source_pattern": "동 행위에 사용되는 치료재료는 각 {value}{unit}씩 인정하고 경피적 대동맥판 삽입술에서의 {item}, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 {polarity}하며, 해당 행위의 본인부담률을 적용함\\.",
       "polarity": "separate"
     },
     "guide_wire": {
       "kind": "quantity",
       "value_type": "integer",
       "unit": "개",
-      "source_pattern": "동 행위에 사용되는 치료재료는 각 {value}{unit}씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 경피적 뇌색전 방어기구 거치술용 GUIDE WIRE는 {polarity}",
+      "source_pattern": "동 행위에 사용되는 치료재료는 각 {value}{unit}씩 인정하고 경피적 대동맥판 삽입술에서의 경피적 뇌색전방어기구 거치술용 기구, 경피적 대동맥판 삽입술에서의 {item}는 {polarity}하며, 해당 행위의 본인부담률을 적용함\\.",
       "polarity": "separate"
     },
     "acquisition_divisor": {
@@ -525,7 +626,7 @@
       "kind": "excluded_combination",
       "value_type": "list",
       "unit": null,
-      "source_pattern": "(?:약물치료에 불응하는 난치성 뇌전증 환자에게 사용하는 |상기 수술시 )SEEG Electrode 및 Cable, Anchor.* Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 {polarity}(?:으며 상기 수술시 실사용량으로 인정함|음)\\.",
+      "source_pattern": "(?:약물치료에 불응하는 난치성 뇌전증 환자에게 사용하는 SEEG Electrode 및 Cable, Anchor.* |단, )Cortical Electrode, Foramen ovale Electrode 및 Depth Electrode와 병용하여 사용할 수 {polarity}(?:으며 상기 수술시 실사용량으로 인정함|음)\\.",
       "polarity": "prohibited",
       "items": [
         "Cortical Electrode",
