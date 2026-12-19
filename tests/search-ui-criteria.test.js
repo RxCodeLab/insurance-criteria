@@ -522,7 +522,7 @@ test('removing a committed facet-only chip removes its source words before the n
   assert.deepEqual(JSON.parse(run('JSON.stringify(activeFilters)')),{cancer:'소세포폐암'});
 });
 
-test('document search starts while coverage loads and coverage failure supports retry',async()=>{
+test('coverage failure after criteria still starts document-only search and supports retry',async()=>{
   const {createHash}=require('node:crypto');
   const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,sources:[],benefit_members:[]}));
   const hold=[];
@@ -535,12 +535,9 @@ test('document search starts while coverage loads and coverage failure supports 
   run("showStage4b=current=>{current.stage4bState='ready'}");
   await settled();
   assert.equal(run("data.criteria.state"),'ready');
-  for(let count=0;count<50&&run("data.documents.state")!=='ready';count++)
-    await new Promise(resolve=>setTimeout(resolve,2));
-  assert.equal(run("data.coverage.state"),'loading');
-  assert.equal(calls.filter(call=>call.url==='documents-index.json').length,1);
+  assert.equal(calls.some(call=>call.url==='documents-index.json'),false);
   hold.shift()({ok:false,status:503});
-  for(let count=0;count<50&&run("data.coverage.state")==='loading';count++)
+  for(let count=0;count<50&&run("data.documents.state")!=='ready';count++)
     await new Promise(resolve=>setTimeout(resolve,2));
   assert.equal(run("data.coverage.state"),'failed');
   assert.equal(run("view.documents[0]?.key"),'notice');
@@ -551,145 +548,31 @@ test('document search starts while coverage loads and coverage failure supports 
   assert.equal(calls.filter(call=>call.url==='documents-index.json').length,1);
 });
 
-test("TAVI evidence stays unloaded until requested and groups each carried citation",async()=>{
-  const {run,calls}=page("",()=>[],{controller:{current:()=>"20260706",paintState(){}}});
-  const {details,member,facts,pin}=run(`(()=>{
+test("TAVI eligibility lists alternatives and identifies every carried citation",()=>{
+  const {run}=page("",()=>[],{controller:{current:()=>"20260706",paintState(){}}});
+  const response=run(`(()=>{
     const url="https://www.law.go.kr/admRulInfoP.do?admRulSeq=1";
     const facts=[
       ["copay","child_service","본인부담률 80%","2026-144"],
       ["age_minimum","age_branch","만 80세 이상","2026-144"],
       ["sts_above","sts_branch","STS 8% 초과","2026-144"],
-      ["team_reference","team_branch_excluding_ma5","팀 동의 · 마. 5) 제외","2026-144"],
+      ["team_reference","team_branch_excluding_ma5","팀 동의","2026-144"],
       ["frequency","first_procedure","최초 시술 1회","2025-23"],
-      ["quantity","protection_device","각 1개 · 해당 행위의 본인부담률을 적용함.","2025-23","방어기구"],
-      ["quantity","guide_wire","각 1개 · 해당 행위의 본인부담률을 적용함.","2025-23","가이드와이어"],
-      ["copay","new_scope","새 범위","2026-144"],
-    ].map(([kind,scope,label,notice,item],i)=>({kind,scope,label,...(item ? {item} : {}),
-      group:i===0?"행위 본인부담률":i<4?"급여대상 · 다음 중 하나":i<7?"인정 횟수와 별도 산정":"새 분류",
-      unit:null,value:null,source:[notice,1,"a".repeat(64),4,4,notice==="2026-144"?url:url+"25"]}));
-    const member={revision_id:"child",kind:"operative",valid_from:"20260706",notice_number:"2026-144",
-      official_url:url,proof:[{checked_through:"20261212"}]};
-    const pin={sha256:"test",revisions:["child"]};
-    data.coverage.reviewedClaims=pin;
+      ["quantity","protection_device","방어기구 1개","2025-23"],
+      ["quantity","guide_wire","가이드와이어 1개","2025-23"],
+    ].map(([kind,scope,label,notice])=>({kind,scope,label,source:[notice,1,"sha",4,4,url]}));
     const record={title:"자658주1",key:"tavi",body:"",sequence:"1",notice_number:"2026-144",
-      effective_date:"20260706",action:"변경",coverageMember:member};
+      effective_date:"20260706",action:"변경",coverageMember:{kind:"operative",valid_from:"20260706",
+        proof:[{checked_through:"20261212"}],claims:facts}};
     const revision=revisionNode(record,true,true);
     const details=revision.children.find(node=>node.firstElementChild?.textContent==="확인된 산정 근거");
-    return {details,member,facts,pin};
+    revealDetails(details);
+    return details;
   })()`);
-  assert.ok(details);
-  assert.equal(details.children.length,1);
-  assert.ok(!calls.some(call=>call.url.includes('reviewed-claims')));
-  const {renderClaims}=await import('../drug_criteria/site/assets/reviewed-claims.js');
-  let callsToLoad=0;
-  const load=async (request,validate)=>{
-    callsToLoad++;
-    assert.equal(request.content,'coverage/reviewed-claims.json');
-    assert.equal(request.dataset.sha256,pin.sha256);
-    const asset={child:facts};
-    return validate(asset,JSON.stringify(asset));
-  };
-  const el=run('el'),link=run('pinnedTargetLink');
-  await Promise.all([renderClaims(details,member,pin,load,el,link),
-    renderClaims(el('details'),member,pin,load,el,link)]);
-  assert.equal(callsToLoad,1);
-  const lists=details.children.filter(node=>node.className==="reviewed-claims");
-  assert.deepEqual(lists.map(node=>node.children.length),[1,3,2,1]);
-  assert.match(details.textContent,/새 분류새 범위/);
-  assert.match(details.textContent,/급여대상 · 다음 중 하나.*만 80세 이상.*STS 8% 초과.*마\. 5\) 제외/);
-  const teamText = lists[1].children[2].children[0];
-  assert.equal(teamText.children.find(child => child.className === 'nowrap').textContent, '마. 5)');
-  const materialItems = lists[2].children[1].children[1].children;
-  assert.deepEqual(materialItems.map(node => JSON.parse(node.dataset.claim).item), ['방어기구', '가이드와이어']);
-  assert.equal((lists[2].textContent.match(/해당 행위의 본인부담률을 적용함/g)||[]).length,1);
-  assert.equal((lists[2].textContent.match(/현행 판에 이어진 문구/g)||[]).length,2);
-});
-
-test('reviewed claim pins split on Unicode whitespace runs',async()=>{
-  const {createHash}=require('node:crypto');
-  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[]}));
-  const {nodes,run}=page('',()=>[],{
-    pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
-    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer}),
-  });
-  nodes.set('meta[name="reviewed-claims"]',{dataset:{sha256:'claims',revisions:'  first\t \u00a0second\u0085third  '}});
-  await run('loadBenefitMembers()');
-  assert.deepEqual(JSON.parse(run('JSON.stringify(data.coverage.reviewedClaims.revisions)')),['first','second','third']);
-});
-
-test('the pinned claims fetch rejects malformed UTF-8 after a matching digest',async()=>{
-  const {createHash}=require('node:crypto');
-  const bytes=Uint8Array.from(Buffer.concat([Buffer.from('{"label":"'),Buffer.from([255]),Buffer.from('"}')]));
-  const pin={content:'coverage/reviewed-claims.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}};
-  const {run}=page('',()=>[],{},{lookup:{pin,fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer})}});
-  await assert.rejects(run('loadPinned({content:lookupPin.content,dataset:lookupPin.dataset}, value=>value)'),
-    /encoded data|encoding|UTF-8/i);
-});
-
-test('reviewed-claims renderer rejects invalid digest-matching fields, inventories and number tokens',async()=>{
-  const {createHash}=require('node:crypto');
-  const {renderClaims}=await import('../drug_criteria/site/assets/reviewed-claims.js');
-  const {run}=page();
-  const el=run('el');
-  const link=run('pinnedTargetLink');
-  const revision='f9f0963e3b28811d';
-  const valid={kind:'copay',scope:'child_service',value:80,unit:'%',label:'행위 본인부담률 80%',
-    source:['2026-144',1,'a'.repeat(64),4,4,'https://www.law.go.kr/admRulInfoP.do?admRulSeq=1']};
-  const validBytes=JSON.stringify({[revision]:[valid]});
-  const invalidAssets=[
-    [JSON.stringify({[revision]:[valid,{...valid,unexpected_field:'test'}]}),[revision]],
-    [JSON.stringify({other:[valid]}),[revision]],
-    [validBytes,[revision,revision]],
-    [validBytes.replace('"value":80','"value":80.0'),[revision]],
-    [validBytes.replace('"value":80','"value":8e1'),[revision]],
-    [validBytes.replace('"2026-144",1','"2026-144",1.0'),[revision]],
-  ];
-  for(const [bytes,revisions] of invalidAssets){
-    const sha256=createHash('sha256').update(bytes).digest('hex');
-    const host=el('details');
-    await assert.rejects(renderClaims(host,{revision_id:revision},{sha256,revisions},async (pin,validate)=>{
-      assert.equal(createHash('sha256').update(bytes).digest('hex'),pin.dataset.sha256);
-      return validate(JSON.parse(bytes),bytes);
-    },el,link), /개정 목록 또는 필드/);
-    assert.equal(host.children.length,0);
-  }
-});
-
-test('reviewed renderer import retries a failed module URL',async()=>{
-  const {run}=page();
-  const urls=[], module={};
-  const load=run('reviewedClaimLoader')('hash',async url=>{
-    urls.push(url);
-    if(urls.length===1)throw new Error('transient');
-    return module;
-  });
-  await assert.rejects(load(),/transient/);
-  assert.equal(await load(),module);
-  assert.equal(await load(),module);
-  assert.deepEqual(urls,['./coverage/reviewed-claims.js?v=hash','./coverage/reviewed-claims.js?v=hash&retry=1']);
-});
-
-test('reviewed disclosure retries a failed load and defers late content until reopened',async()=>{
-  const {run}=page();
-  const render=run('reviewedClaimDisclosure'),reveal=run('revealDetails'),el=run('el');
-  let calls=0,resolve;
-  const details=render(async content=>{
-    if(++calls===1)throw new Error('transient');
-    await new Promise(done=>{resolve=done;});
-    content.append(el('p','검토한 근거'));
-  });
-  await reveal(details);
-  assert.equal(details.dataset.claimLoad,'failed');
-  details.open=false;
-  const pending=reveal(details);
-  assert.equal(details.dataset.claimLoad,undefined);
-  details.open=false;
-  resolve();
-  await pending;
-  assert.equal(details.children.length,1);
-  await reveal(details);
-  assert.equal(calls,2);
-  assert.match(details.textContent,/검토한 근거/);
+  const lists=response.children.filter(node=>node.className==="reviewed-claims");
+  assert.deepEqual(lists.map(node=>node.children.length),[1,3,3]);
+  assert.match(response.textContent,/급여대상 · 다음 중 하나.*만 80세 이상.*STS 8% 초과.*마.5 제외/);
+  assert.equal((lists[2].textContent.match(/현행 판에 이어진 문구/g)||[]).length,3);
 });
 
 
@@ -792,68 +675,4 @@ test('the historical-match jump keeps the selected-day and earlier-edition count
   const links=nodes.get('#result-counts').children.filter(node=>node.href==='#sec-criteria');
   assert.equal(links.length,1);
   assert.equal(links[0].textContent,'해당 진료일 일치 1개 · 과거 개정 일치 1개');
-});
-
-const phasedCoverage=()=>{
-  const {createHash}=require('node:crypto');
-  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,sources:[],benefit_members:[]}));
-  return {pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
-    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes}),controller:{current:()=>'',refreshLinks(){}}};
-};
-const waitUntil=async(run,expression)=>{
-  for(let count=0;count<200&&!run(expression);count++)await new Promise(resolve=>setTimeout(resolve,2));
-  assert.ok(run(expression),expression);
-};
-
-test('a supporting lane that throws leaves a good criteria index ready and the other lanes running',async()=>{
-  const {run,document}=page('?q=Alpha',url=>url==='search-index.json'?[criterion]:url.startsWith('mfds/grams/')?{build:'current',grams:{}}:[],
-    phasedCoverage(),{filters:true,stage4b:{pinned:()=>({})}});
-  run("showStage4b=current=>{current.stage4bState='ready'};ensureDocuments=()=>{throw new Error('fixture lane failure')}");
-  const errors=[];
-  run('console').error=error=>errors.push(String(error));
-  await waitUntil(run,"data.criteria.state!=='loading'&&view.products.state!=='deferred'");
-  assert.equal(run("data.criteria.state"),'ready');
-  assert.equal(run("data.criteria.rows.length"),1);
-  assert.ok(document.getElementById('sec-criteria'));
-  assert.ok(errors.some(error=>error.includes('fixture lane failure')));
-});
-
-test('an unreadable criteria body fails closed and a retry waits for its own body',async()=>{
-  let body=()=>({toJSON:()=>undefined}),release;
-  const {run,document}=page('?q=Alpha',url=>url==='search-index.json'?body():[],
-    phasedCoverage(),{filters:true,stage4b:{pinned:()=>({})}});
-  run("showStage4b=current=>{current.stage4bState='ready'}");
-  run('console').error=()=>{};
-  await waitUntil(run,"data.criteria.state==='failed'");
-  assert.ok(!run("data.criteria.rows"));
-  assert.equal(run("view.criteria.length"),0);
-  assert.equal(document.getElementById('sec-criteria'),null);
-  assert.match(run("recovery.textContent"),/급여기준을 불러오지 못했습니다/);
-  body=()=>new Promise(resolve=>{release=resolve});
-  run('loadCriteria()');
-  await waitUntil(run,"data.criteria.state==='loading'");
-  assert.equal(run("data.criteria.received"),false);
-  release([criterion]);
-  await waitUntil(run,"data.criteria.state==='ready'");
-  assert.equal(run("data.criteria.rows.length"),1);
-});
-
-test('stage4b rows are de-duplicated against the final criteria ranking whatever the arrival order',async()=>{
-  const outcome=async criteriaLate=>{
-    const coverage={...phasedCoverage(),controller:{current:()=>'20261206',inForceOnly:()=>false,refreshLinks(){}}};
-    const row={namespace:'criterion',area:'행위',member_id:'1',item_id:'a',state:'시행 중',label:'Alpha 기준'};
-    const {run,document}=page('?q=Alpha',url=>url==='search-index.json'?[criterion]:url.startsWith('mfds/grams/')?{build:'current',grams:{}}:[],
-      coverage,{filters:true,stage4b:{pinned:()=>({})}});
-    run('console').error=()=>{};
-    run(`var placed=0;stage4bSite.manifest=async()=>({});Stage4b.scopeStatus=()=>null;Stage4b.resolve=async()=>{placed++;return [${JSON.stringify(row)}]}`);
-    if(criteriaLate)run("{const apply=applyCriteria;applyCriteria=()=>{const wait=()=>view?.stage4bState==='ready'?(globalThis.shownBeforeCriteria??=Boolean(document.getElementById('sec-stage4b-procedure')),apply()):setTimeout(wait,1);wait()}}");
-    await waitUntil(run,"data.criteria.state==='ready'&&view.stage4bState==='ready'");
-    await settled();
-    assert.ok(run('placed')>0);
-    if(criteriaLate)assert.equal(run('globalThis.shownBeforeCriteria'),true);
-    return {criteria:Boolean(document.getElementById('sec-criteria')),stage:Boolean(document.getElementById('sec-stage4b-procedure'))};
-  };
-  const early=await outcome(false),late=await outcome(true);
-  assert.deepEqual(early,{criteria:true,stage:false});
-  assert.deepEqual(late,early);
 });

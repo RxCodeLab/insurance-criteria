@@ -34,21 +34,6 @@ def test_search_script_inlines_core_before_ui_with_no_placeholders_left():
     assert "const SearchCore=" in page and "}=SearchCore;" in page
 
 
-def test_search_script_drops_whole_line_comments_and_keeps_every_code_line():
-    files = (assets.ASSETS / "search-ui" / "order.txt").read_text(encoding="utf-8").splitlines()
-    source = "".join((assets.ASSETS / name).read_text(encoding="utf-8") for name in files)
-    code = [line for line in source.splitlines() if not re.match(r"[ \t]*//", line)]
-    assert len(code) < len(source.splitlines())
-    assert assets.search_script().splitlines() == "\n".join(code).strip().splitlines()
-
-
-def test_search_script_strips_no_line_inside_a_template_literal():
-    files = (assets.ASSETS / "search-ui" / "order.txt").read_text(encoding="utf-8").splitlines()
-    source = "".join((assets.ASSETS / name).read_text(encoding="utf-8") for name in files)
-    for match in re.finditer(r"(?m)^[ \t]*//[^\n]*\n", source):
-        assert source[: match.start()].count("`") % 2 == 0, source[match.start() : match.end()]
-
-
 def test_static_page_has_footer_and_no_disclaimer(tmp_path, monkeypatch, site_class_names):
     normalized = tmp_path / "normalized"
     public = tmp_path / "public"

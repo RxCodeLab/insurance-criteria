@@ -7,10 +7,9 @@ from urllib.parse import quote, unquote
 
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
-from drug_criteria.contracts.reviewed_branch_records import reviewed_claims, reviewed_claims_pin
 from drug_criteria.contracts.source_authorization import MANIFEST_PATH as SOURCE_MANIFEST_PATH
 from drug_criteria.contracts.source_authorization import (
-    FieldGrant, REVIEWED_CLAIMS_PATH, REVIEWED_CLAIMS_SCRIPT, SOURCE_POLICY, compile_field, content_hash, encoded, public_sources, require_source_role, search_join_grant,
+    FieldGrant, SOURCE_POLICY, compile_field, content_hash, encoded, public_sources, require_source_role, search_join_grant,
 )
 from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_grams, document_index_bytes
 from drug_criteria.search.mfds_indexes import product_summary, project_mfds
@@ -23,7 +22,7 @@ from drug_criteria.search.hira_faq import faq_links
 from drug_criteria.search.products import product_index
 from drug_criteria.search.product_shards import product_shards
 from drug_criteria.site.annex import annex_pages
-from drug_criteria.site.assets import ASSETS, SITE_FILES, copy_static_files, static_files
+from drug_criteria.site.assets import SITE_FILES, copy_static_files, static_files
 from drug_criteria.site.changes import FEED, PAGE, atom_feed, change_page, revision_changes
 from drug_criteria.site.coverage import coverage_page
 from drug_criteria.site.criterion import criteria_page, criterion_catalog, criterion_pages
@@ -83,8 +82,6 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         new_paths = {entry["block_identity"]: f"criteria/{quote(slugs[entry['block_identity']])}.html"
                      for document in inputs.series_documents for entry in document["entries"] if entry["class_no"]}
     coverage = json.loads(inputs.coverage) if inputs.coverage is not None else None
-    claims = reviewed_claims(coverage) if source_guard else {}
-    claims_pin = reviewed_claims_pin(claims)
     members = None
     drug_editions = set()
     if coverage:
@@ -149,9 +146,6 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         emit(PRODUCT_INDEX_FILE, product_bytes)
     if coverage is not None:
         emit("coverage/phase1.json", inputs.coverage)
-        if claims_pin:
-            emit(REVIEWED_CLAIMS_PATH, encoded(claims))
-            emit(REVIEWED_CLAIMS_SCRIPT, (ASSETS / "reviewed-claims.js").read_bytes())
 
     footer = latest_notice_label(inputs.documents) + last_success_label(inputs.latest_collected, inputs.stale_sources)
     target_digest, target_entries = "", []
@@ -232,13 +226,13 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         home = render_index_page(catalog, footer, inputs.documents, latest_notice, mfds_build,
                                  series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
                                  coverage=coverage, coverage_bytes=inputs.coverage, target_digest=target_digest,
-                                 stage4b_digest=stage4b_digest, notice_grams=grams, claims_pin=claims_pin,
+                                 stage4b_digest=stage4b_digest, notice_grams=grams,
                                  collected=search_collected, newest_notices=inputs.newest_notices)
         home = (home + "\n").encode()
     else:
         home = approved_home(inputs, books, mfds_build, lookup_bytes=lookup_bytes, product_digest=product_digest,
                              target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=grams,
-                             collected=search_collected, claims_pin=claims_pin)
+                             collected=search_collected)
     if stage4b_assets is not None:
         stage4b_assets.check_home(home, *shared)
         if report_size:
@@ -355,8 +349,7 @@ def approved_book_pages(books: dict, inputs: SiteInputs, members: dict | None = 
 
 def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
                   lookup_bytes: bytes | None = None, product_digest: str = "", target_digest: str = "",
-                  stage4b_digest: str = "", notice_grams: str = "", collected: str = "",
-                  claims_pin: dict | None = None) -> bytes:
+                  stage4b_digest: str = "", notice_grams: str = "", collected: str = "") -> bytes:
     drug_documents = [*inputs.documents, *inputs.hira_documents]
     newest = {}
     for document in drug_documents:
@@ -391,5 +384,5 @@ def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
                              coverage=json.loads(inputs.coverage), coverage_bytes=inputs.coverage,
                              target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=notice_grams,
                              collected=collected,
-                             newest_notices=inputs.newest_notices, claims_pin=claims_pin)
+                             newest_notices=inputs.newest_notices)
     return (home + "\n").encode()

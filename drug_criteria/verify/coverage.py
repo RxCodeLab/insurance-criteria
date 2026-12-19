@@ -695,6 +695,10 @@ def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_
         stage4b_coverage(sources, stage4b)
     view = {"schema_version": 1, "as_of": as_of, "sources": sources,
             "benefit_members": [members[key] for key in sorted(members)], "date_members": date_members}
+    if stage4b is not None:
+        from drug_criteria.contracts.public_search import reviewed_claims
+
+        view["reviewed_claims"] = reviewed_claims(view)
     view["build_id"] = sha256(canonical_json([view, [books[key] for key in sorted(books)]])).hexdigest()
     validate_credential_fields(view)
     return canonical_json(view), books

@@ -1,12 +1,10 @@
-from collections import Counter, defaultdict
+from collections import defaultdict
 from hashlib import sha256
-from html import unescape
 import re
 
-from drug_criteria.contracts.reviewed_branch_records import attested_members, load_reviewed_branch_records
 from drug_criteria.contracts.source_authorization import SCOPED_ROLES, SOURCE_POLICY, content_hash, require_source_role
 from drug_criteria.contracts.stage4b import (
-    FEE_LOOKUP, MANIFEST_PATH, MANIFEST_VERSION, MATERIAL_FIELDS, MATERIAL_LOOKUP, compact, digest, exact_key, name_key,
+    FEE_LOOKUP, MANIFEST_PATH, MANIFEST_VERSION, MATERIAL_FIELDS, MATERIAL_LOOKUP, compact, digest, name_key,
 )
 
 
@@ -14,7 +12,7 @@ FOLDERS = ("exact", "material-history", "class-members", "procedure-statistics",
            "browse-rows", "browse-pages", "browse-directory", "routes")
 
 
-def verify_shards(site, files, authority, read_json, *, coverage=None, receipts=None):
+def verify_shards(site, files, authority, read_json):
     public_paths = {path for path in files if path.startswith(tuple(f"targets/{folder}/" for folder in FOLDERS))}
     visited = set()
     decoded = {}
@@ -29,7 +27,6 @@ def verify_shards(site, files, authority, read_json, *, coverage=None, receipts=
             visited.add(path)
         return decoded[path]
 
-    registry = load_reviewed_branch_records()
     manifest = read_json((site / MANIFEST_PATH).read_bytes())
     expected_fields = {"version", "collected", "exact", "browse", "windows", "material", "material_sources",
                        "compound_references", "procedure_witnesses", "material_lookup", "fee_lookup", "criterion_routes"}
@@ -39,13 +36,9 @@ def verify_shards(site, files, authority, read_json, *, coverage=None, receipts=
             or manifest["version"] != MANIFEST_VERSION or manifest["collected"] != authority["collected"]
             or manifest["material"] != dict(zip(material_fields, authority["material-receipt"], strict=True))
             or manifest["procedure_witnesses"] != authority["procedure-witnesses"]
-            or manifest["compound_references"] != registry["compound_references"]
+            or manifest["compound_references"] != [[["자658주1", "v193"], ["250650", "250651"]]]
             or manifest["material_lookup"] != MATERIAL_LOOKUP or manifest["fee_lookup"] != FEE_LOOKUP):
         raise ValueError("정확 조회 매니페스트의 필드가 인가 목록과 일치하지 않습니다.")
-    shell = (site / "targets/procedure.html").read_text(encoding="utf-8")
-    notes = re.findall(r'<meta name="reviewed-procedure-notes" content="([^"]*)">', shell)
-    if len(notes) != 1 or read_json(unescape(notes[0]).encode()) != registry["procedure_notes"]:
-        raise ValueError("행위 대상 안내가 검토 기록의 인가 목록과 일치하지 않습니다.")
     if compact(manifest["windows"]) != compact(authority["windows"]):
         raise ValueError("품명 조회의 시행 구간이 인가 목록과 일치하지 않습니다.")
     sources = manifest["material_sources"]
@@ -54,8 +47,6 @@ def verify_shards(site, files, authority, read_json, *, coverage=None, receipts=
 
     exact, histories, classes = {}, {}, {}
     routes = set()
-    reviewed_routes = defaultdict(dict)
-    records = registry["records"]
     for bucket, reference in manifest["exact"].items():
         row_number = 0
         for key, rows in read_reference("exact", reference).items():
@@ -89,20 +80,13 @@ def verify_shards(site, files, authority, read_json, *, coverage=None, receipts=
                             raise ValueError("치료재료 분류 선택자가 중복되었습니다.")
                         classes[selector] = digest(compact(members[selector]))
                 elif isinstance(row, dict) and row["namespace"] == "criterion":
-                    for member in row["revisions"]:
-                        revision = member["revision_id"]
-                        routes.add(f"{member['page_path']}#revision-{revision}")
-                        if revision in records:
-                            if key in reviewed_routes[revision] or row["item_id"] != member["item_id"]:
-                                raise ValueError("검토한 기준 조회의 개정 또는 대상이 중복되거나 잘못되었습니다.")
-                            reviewed_routes[revision][key] = member
+                    routes.update(f"{member['page_path']}#revision-{member['revision_id']}"
+                                  for member in row["revisions"])
                 elif isinstance(row, dict) and "detail" in row:
                     if row["namespace"] not in {"15077713", "43592"}:
                         raise ValueError("인가되지 않은 상세 조회의 출처입니다.")
                     folder = "procedure-statistics" if row["namespace"] == "15077713" else "selective"
                     read_reference(folder, row["detail"])
-    if coverage is not None:
-        verify_reviewed_routes(reviewed_routes, coverage, receipts, records)
     if exact != authority["exact"] or classes != authority["class-members"]:
         raise ValueError("정확 조회의 필드 또는 분류 상세가 인가 목록과 일치하지 않습니다.")
     if {code: history_digest(history, sources) for code, history in histories.items()} != authority["material-history"]:
@@ -126,53 +110,6 @@ def verify_shards(site, files, authority, read_json, *, coverage=None, receipts=
     if visited != public_paths:
         raise ValueError("인가 목록에 연결되지 않은 공개 조각이 있습니다.")
     return visited | {MANIFEST_PATH}
-
-
-def verify_reviewed_routes(routes, coverage, receipts, records):
-    require_source_role("mohw_benefit", "reviewed_alias", "reviewed_exact_alias")
-    require_source_role("mohw_benefit", "assignment", "exact_route")
-    expected = Counter()
-    assignments = {(row["member"], row["edition"], row["artifact_sha256"], row["url"], row["field_sha256"])
-                   for row in receipts.values()
-                   if row["source"] == "mohw_benefit" and row["role"] == "assignment"}
-    members = attested_members(coverage, records, complete=True)
-    if routes.keys() - members.keys():
-        raise ValueError("검토한 기준 조회에 원장 개정이 없습니다.")
-    for revision, member in members.items():
-        routed = routes.get(revision, {})
-        for key, result in routed.items():
-            if ({field: value for field, value in result.items() if field != "issued_code"} != member
-                    or ("issued_code" in result and result["issued_code"] != key)):
-                raise ValueError("검토한 기준 조회가 원장 개정 또는 목적지와 일치하지 않습니다.")
-        registered = records[revision]
-        aliases = {exact_key(alias) for alias in registered["aliases"]}
-        assignment = registered["assignment"]
-        code = exact_key(assignment) if assignment else None
-        source = registered["source"]
-        destination = f"{member['page_path']}#revision-{revision}"
-        if aliases - routed.keys():
-            raise ValueError("검토한 기준의 승인된 조회어가 누락되었습니다.")
-        if any("issued_code" in routed[alias] for alias in aliases - {code}):
-            raise ValueError("검토한 기준의 조회어에 발행 분류번호 인가가 없습니다.")
-        for alias in aliases:
-            expected[revision, source["notice"], source["sha256"], source["attachment"],
-                     source["table"], source["row"], source["url"], content_hash([alias, destination])] += 1
-        if code:
-            fields = ({"code": code, "effective": [member["valid_from"], member["valid_to"]],
-                       "unverified_from": member["unverified_from"], "locator": proof["locator"]}
-                      for proof in member["proof"] if proof.get("attachment_sha256") == source["sha256"]
-                      and proof.get("attachment_ordinal") == source["attachment"])
-            if (routed.get(code, {}).get("issued_code") != code
-                    or not any((revision, source["notice"], source["sha256"], source["url"], content_hash(value))
-                               in assignments for value in fields)):
-                raise ValueError("검토한 기준의 고시 분류번호 또는 인가 영수증이 일치하지 않습니다.")
-    actual = Counter((row["member"], row["edition"], row["artifact_sha256"], *row["locator"],
-                      row["url"], row["field_sha256"])
-                     for row in receipts.values()
-                     if row["source"] == "mohw_benefit" and row["role"] == "reviewed_alias"
-                     and "reviewed_exact_alias" in row["allowed_artifacts"])
-    if actual != expected:
-        raise ValueError("검토한 기준 조회의 목적지 인가 영수증이 일치하지 않습니다.")
 
 
 def history_digest(packed, sources):

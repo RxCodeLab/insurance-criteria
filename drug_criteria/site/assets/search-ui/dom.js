@@ -42,7 +42,7 @@ function revealDetails(details){
   details.open=true;
   const build=detailBuilders.get(details);
   detailBuilders.delete(details);
-  return build?.();
+  build?.();
 }
 const bodyText=record=>record.body+(record.truncated?TRUNCATED:'');
 function paged(section,count,limit,drawOne,moreLabel,list=section,onProgress){

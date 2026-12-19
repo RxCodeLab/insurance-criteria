@@ -15,7 +15,6 @@ import pytest
 from drug_criteria.cli.search import print_stage4b_target
 from drug_criteria.contracts.ledger import ledger_from_json
 from drug_criteria.contracts.paths import DATA
-from drug_criteria.contracts.reviewed_branch_records import load_reviewed_branch_records
 from drug_criteria.contracts.stage4b import (
     FIRST_WAVE_GZIP, MANIFEST_PATH, MAX_FILES, MAX_RAW_BYTES, browse_mode, compact, decode_material_history, digest,
     exact_key, name_key,
@@ -63,15 +62,6 @@ def criterion_fixture():
     add("root", "99cb79bca4cd6c13", "자658 경피적 대동맥판삽입", "20240101", "자658", unverified="20260706")
     add("note", "bfdc1ac50b785697", "자658 ‘주’ 급여기준", "20250201", "자658주", end="20260706")
     add("note", "f9f0963e3b28811d", "자658주1 급여기준", "20260706", "자658주1")
-    records = load_reviewed_branch_records()["records"]
-    for member in members:
-        if branch := records.get(member["revision_id"]):
-            source = branch["source"]
-            member.update(item_id=branch["item_id"], title_display=branch["title"], page_path=branch["destination"],
-                          notice_number=source["notice"], official_url=source["url"])
-            member["proof"][0].update(attachment_ordinal=source["attachment"], attachment_sha256=source["sha256"],
-                                      locator={"new": {"table": source["table"], "rows": [source["row"]] * 2,
-                                                       "cells": source["cells"]}})
     old, new = "cc6b80bb09bea8ed", "15004de20c70c07f"
     add("old-coil", old, "Detachable coil", "20190801", end="20191101",
         successor={"page_path": f"criteria/{new}.html#revision-{new}", "effective": "20191101",
@@ -120,16 +110,14 @@ def preview(tmp_path_factory, reviewed_inputs):
 
     coverage, relations = criterion_fixture()
     records = json.loads(Path(__file__).with_name("fixtures").joinpath("stage4b-criteria.json").read_bytes())
-    by_page = {}
     for member in coverage["benefit_members"]:
-        by_page.setdefault(member["page_path"], []).append(member)
-    for path, members in by_page.items():
-        rendered = [{**records[m["revision_id"]], "key": m["item_id"]} for m in members if m["revision_id"] in records]
-        if rendered:
-            html = criteria_page(rendered[-1], rendered, path,
-                                 coverage_members={(m["item_id"], m["revision_id"]): m for m in members})
+        revision = member["revision_id"]
+        path = member["page_path"]
+        if revision in records:
+            record = {**records[revision], "key": member["item_id"]}
+            html = criteria_page(record, [record], path, coverage_members={(member["item_id"], revision): member})
         else:
-            html = "".join(f'<main id="revision-{m["revision_id"]}">{m["title_display"]}</main>' for m in members)
+            html = f'<main id="revision-{revision}">{member["title_display"]}</main>'
         emit(path, html.encode())
     checksum, assets = stage4b_output(data, coverage, relations, "20261211", emit)
     assert assets.check_first_wave() <= FIRST_WAVE_GZIP
@@ -166,9 +154,7 @@ def test_criterion_routes(preview, query, day, revision, state):
     criteria = [row for row in rows if row["namespace"] == "criterion"]
     actual, = [row for row in criteria if row["path"].endswith(f"#revision-{revision}")]
     assert actual["state"] == state
-    registry = load_reviewed_branch_records()["records"]
-    path = registry.get(revision, {}).get("destination", f"criteria/{revision}.html")
-    assert actual["path"] == f"{path}?date={day}#revision-{revision}"
+    assert actual["path"] == f"criteria/{revision}.html?date={day}#revision-{revision}"
     if query == "Detachable coil":
         operative, = [row for row in criteria if row["state"] == "시행 중"]
         assert operative["domain"] == ("행위" if day == "20191031" else "치료재료")

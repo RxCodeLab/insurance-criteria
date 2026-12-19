@@ -182,7 +182,7 @@ function searchLanes(current){
   return {oncology,products:!oncology&&!procedure&&matchesFilters(productFacets),
     documents:!oncology&&matchesFilters(documentFacets)&&needsDocuments(current),stage:!oncology};
 }
-function scheduleSearchSources(current,immediate){
+function scheduleSearchSources(current){
   if(!phasedSearch||current!==view)return;
   const lanes=searchLanes(current);
   if(!lanes.stage||current.supporting||current.queryShapeCache.codes.length)showStage4b(current);
@@ -190,34 +190,42 @@ function scheduleSearchSources(current,immediate){
     loadHiraProducts();
     return;
   }
-  if(current.supportingScheduled||(lanes.oncology?!searchCoreReady():!data.criteria.received&&data.criteria.state==='loading'))return;
+  if(current.supportingScheduled||!searchCoreReady())return;
   current.supportingScheduled=true;
-  const start=()=>{
+  setTimeout(()=>{
     if(current!==view)return;
     current.supporting=true;
     startSupportingSearch(current);
-  };
-  if(immediate)start();else setTimeout(start,0);
+  },0);
 }
 function startSupportingSearch(current){
   if(!phasedSearch||!current?.supporting||current!==view)return;
   const lanes=searchLanes(current);
   const direct=current.criteria.some(group=>group.tier!=='semantic');
-  const lane=start=>{try{start()}catch(error){console.error(error)}};
-  lane(()=>showStage4b(current));
+  showStage4b(current);
   if(!lanes.oncology){
-    lane(()=>showTargets(current));
-    lane(loadHiraProducts);
-  }else if(!direct&&data.hiraProducts.state==='idle')lane(loadHiraProducts);
-  lane(ensureDocuments);
-  lane(loadLookup);
-  lane(()=>startPermitSearch(current,lanes));
+    showTargets(current);
+    loadHiraProducts();
+  }else if(!direct&&data.hiraProducts.state==='idle')loadHiraProducts();
+  ensureDocuments();
+  loadLookup();
+  startPermitSearch(current,lanes);
 }
+const documentPermitDelay=1200;
 function startPermitSearch(current,lanes){
-  const early=!hiraProductsSettled()&&!/^[a-z0-9]+$/i.test(current.query);
-  if(!lanes.products||current.products.state!=='deferred'||early&&!SearchCore.permitTermFixed(current.query))return;
+  if(!lanes.products||current.products.state!=='deferred'||
+     (!hiraProductsSettled()&&!/^[a-z0-9]+$/i.test(current.query)))return;
+  if(lanes.documents&&data.documents.state==='loading'&&!current.criteria.length&&!current.hiraRows?.length&&
+     !current.permitWaitExpired){
+    current.permitWait??=setTimeout(()=>{
+      if(current!==view)return;
+      current.permitWaitExpired=true;
+      startPermitSearch(current,searchLanes(current));
+    },documentPermitDelay);
+    return;
+  }
+  clearTimeout(current.permitWait);
   const terms=mfdsSearchTerms([current.query]);
-  current.permitsBeforeHira=early&&terms.join(' ');
   if(terms.length)showProducts(current,terms);
   else{
     current.products={state:current.query.length<2?'short':'none'};
@@ -293,10 +301,8 @@ function renderStatus(){
   const direct=view.criteria.filter(items=>items.tier!=='semantic');
   const stageMatches=view.stage4bCounts||[];
   const stageSettled=!view.stage4bState||['idle','ready'].includes(view.stage4bState);
-  const criteriaSettled=data.criteria.state!=='loading';
-  const lead=stageSettled&&!stageMatches.length&&!provisional&&documentCount&&!view.criteria.length&&!hiraCount;
-  const documentsOnly=lead&&!productCount&&(complete||phasedSearch&&criteriaSettled&&lookupSettled());
-  const documentsLead=phasedSearch?lead&&criteriaSettled&&hiraProductsSettled()&&lookupSettled():documentsOnly;
+  const documentsOnly=stageSettled&&!stageMatches.length&&!provisional&&documentCount&&!view.criteria.length&&
+    !productCount&&!hiraCount&&(complete||phasedSearch&&lookupSettled());
   const count=(n,label,unit,id,destinationLabel)=>{
     if(!n)return null;
     const shortcut=documentsOnly&&id==='sec-docs';
@@ -331,6 +337,5 @@ function renderStatus(){
   }
   const empty=stageSettled&&complete&&!coveragePending&&!links.length&&!document.getElementById('sec-stage4b-scope');
   setStatus(links,empty);
-  const unfiltered=!Object.keys(activeFilters).length;
-  updateDocumentScope(documentsOnly&&unfiltered,complete,documentsLead&&unfiltered);
+  updateDocumentScope(documentsOnly&&!Object.keys(activeFilters).length,complete);
 }

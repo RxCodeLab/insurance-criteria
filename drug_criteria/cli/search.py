@@ -3,7 +3,6 @@ import json
 import re
 import sys
 import webbrowser
-from itertools import groupby
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
@@ -132,8 +131,6 @@ def rendered_group(group, phrase, context):
                     "intervals": notice.get("intervals") or [],
                 } if notice else None,
                 "claims": coverage.get("claims", []) if state == "시행 중" else [],
-                **({"claims_state": "unavailable"}
-                   if state == "시행 중" and coverage.get("claims_state") == "unavailable" else {}),
                 "facets": criterion_facets(record)}
 
     heading = group.records[0]
@@ -599,9 +596,9 @@ def main() -> None:
             if "care_state" in record:
                 print(f"  진료일 상태 · {record['care_state']}")
                 if record["care_state"] == "시행 중":
-                    if record.get("coverageMember", {}).get("claims_state") == "unavailable":
-                        print("      검토한 산정 근거를 불러오지 못했습니다.")
-                    print_reviewed_claims(record.get("coverageMember", {}).get("claims", []))
+                    for claim in record.get("coverageMember", {}).get("claims", []):
+                        notice, attachment, _, table, row, url = claim["source"]
+                        print(f"    {claim['label']} · 제{notice}호 · 첨부 {attachment} · 표 {table} · 행 {row} · {url}")
             if record.get("series"):
                 facts = [revision_date(record), notice_heading(record), *series_evidence(record, date_label)]
                 if record.get("notice_url"):
@@ -669,29 +666,6 @@ def main() -> None:
             webbrowser.open(out.as_uri())
         except Exception:
             pass
-
-
-def print_reviewed_claims(claims):
-    def sentence_key(row):
-        return (row.get("group", ""), row["label"], row["source"], row.get("related_source"),
-                None if "item" in row else row["scope"])
-
-    heading = ""
-    for (group_title, label, citation, related, _), rows in groupby(claims, key=sentence_key):
-        if group_title and group_title != heading:
-            print(f"    {group_title}")
-        heading = group_title
-        notice, attachment, _, table, row, url = citation
-        statement = "\n    ".join(label.splitlines())
-        print(f"    {statement}")
-        for claim in rows:
-            if item := claim.get("item"):
-                print(f"      - {item}")
-        print(f"      제{notice}호 · 첨부 {attachment} · 표 {table} · 행 {row} · {url}")
-        if related:
-            related_notice, related_attachment, _, related_table, related_row, related_url = related
-            print(f"      참조 조항 · 제{related_notice}호 · 첨부 {related_attachment} · "
-                  f"표 {related_table} · 행 {related_row} · {related_url}")
 
 
 def print_stage4b_target(root, target):

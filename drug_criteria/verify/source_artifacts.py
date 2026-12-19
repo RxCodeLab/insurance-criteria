@@ -5,12 +5,9 @@ from hashlib import sha256
 from pathlib import Path
 
 
-from drug_criteria.contracts.source_authorization import valid_reviewed_claim
-
-
 PINNED_FAMILIES = frozenset({
     "annex-pages", "criterion-pages", "coverage-json", "coverage-page", "changes", "home", "crawler",
-    "static", "exact-shells", "exact-scripts", "mfds-index", "product-index", "reviewed-claims-script",
+    "static", "exact-shells", "exact-scripts", "mfds-index", "product-index",
 })
 RECEIPT_IDENTIFIER = re.compile(rb"(?<![a-z0-9])[a-f0-9]{64}(?![a-z0-9])", re.I)
 ENCODED_RUN = re.compile(rb"(?<![A-Za-z0-9+/_=-])[A-Za-z0-9+/_=-]{96,}")
@@ -161,7 +158,7 @@ def valid_coverage(data):
                     or any(not coverage_locator(item.get("locator", {})) for item in proof)):
                 return False
     return mapping(data.get("reviewed_claims", {}),
-                   lambda claims: array(claims, valid_reviewed_claim))
+                   lambda claims: known_records(claims, {"kind", "label", "scope", "source", "unit", "value"}))
 
 
 def verify_pinned_format(path, family, raw, read_json):

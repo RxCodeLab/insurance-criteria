@@ -34,8 +34,7 @@ async function fetchPinned(pin,check,cache){
     const hash=await crypto.subtle.digest('SHA-256',bytes);
     const hex=Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('');
     if(hex!==pin.dataset.sha256)throw new LookupMismatch('유사 기준 자료의 버전이 다릅니다.');
-    const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-    return check(JSON.parse(text),text);
+    return check(JSON.parse(new TextDecoder().decode(bytes)));
   };
   try{
     return await Promise.race([read(),expired]);
@@ -63,7 +62,9 @@ async function loadLookup(reload=false){
     console.error(error);
   }
   if(!view)return;
-  if(data.lookup.state==='ready'&&data.documents.state==='ready'&&view.documentTerms!==effectiveSearchTerms([view.query]).join(' '))refreshDocuments();
-  if(data.lookup.state==='ready'&&data.criteria.state==='ready')updateCriteria();
+  if(data.lookup.state==='ready'&&data.criteria.state==='ready'){
+    if(data.documents.state==='ready'&&view.documentTerms!==effectiveSearchTerms([view.query]).join(' '))refreshDocuments();
+    updateCriteria();
+  }
   else renderStatus();
 }

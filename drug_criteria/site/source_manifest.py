@@ -12,8 +12,7 @@ from drug_criteria.contracts.criterion_text import criterion_text
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS, HIRA_BOOK_URLS, SERIES_FIELDS
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.contracts.public_paths import annex_page_path
-from drug_criteria.contracts.public_search import ALIAS_ITEMS, WART_ITEM
-from drug_criteria.contracts.reviewed_branch_records import attested_branch, load_reviewed_branch_records, reviewed_claims
+from drug_criteria.contracts.public_search import ALIAS_ITEMS, SEEG_ITEM, TAVI_ITEMS, TAVI_NEW, TAVI_OLD, WART_ITEM, reviewed_claims, verified_cell
 from drug_criteria.contracts.source_authorization import (
     BOOK_SEARCH_FIELDS, FieldGrant, HIRA_BOOK, HIRA_LINK_SERIES, SEARCH_FIELDS, SEARCH_SOURCES, SEARCH_USES,
     SEARCH_PROOF_FIELDS, SOURCE_POLICY, artifact_grant, compile_field, content_hash,
@@ -347,51 +346,51 @@ def verify_search_projection(compiled, rows, *, criteria, source_documents):
 def approved_assignments(coverage, relations):
     authorized = {}
     members = {member["revision_id"]: member for member in coverage["benefit_members"]}
-    records = load_reviewed_branch_records()["records"]
     for row in relations or ():
         subject, target = row["subject"], row["target"]
         code = target["id"]
         if (subject.get("series") == "mohw_benefit" and target.get("type") == "procedure_code"
-                and row["kind"] == "applies_to" and row["status"] == "confirmed"
-                and subject["id"] in members and CLASS_PATTERN.fullmatch(code) and row["method"] == "title_code"
-                and code not in records.get(subject["id"], {}).get("aliases", ())):
+                and row["kind"] == "applies_to" and row["status"] == "confirmed" and subject["id"] in members
+                and CLASS_PATTERN.fullmatch(code) and (row["method"] == "title_code" or
+                    subject.get("item_id") == "mohw_benefit:86a46d2b60af8092bfc736dd" and code == "자473가(1)(다)")):
             member = members[subject["id"]]
             if permit_assignment(member):
                 authorized[exact_key(code), member["revision_id"]] = member
-    for revision, member in members.items():
-        branch = attested_branch(member, records)
-        if branch and branch["assignment"] and permit_assignment(member):
-            authorized[exact_key(branch["assignment"]), revision] = member
+    child = members.get(TAVI_NEW)
+    if child and child.get("valid_from") == "20260706" and verified_cell(child, TAVI_NEW) and permit_assignment(child):
+        authorized["자658주1", TAVI_NEW] = child
+    authorized.pop(("자658주1", TAVI_OLD), None)
     return authorized
 
 
 def expected_criterion_routes(members, relations, issued):
-    registry = load_reviewed_branch_records()
-    records = registry["records"]
     direct = defaultdict(set)
     for relation in relations or ():
         subject, target = relation["subject"], relation["target"]
         code = target["id"]
         if (subject.get("series") == "mohw_benefit" and target.get("type") == "procedure_code"
                 and relation["kind"] == "applies_to" and relation["status"] == "confirmed"
-                and CLASS_PATTERN.fullmatch(code) and relation["method"] == "title_code"
-                and code not in records.get(subject["id"], {}).get("aliases", ())):
+                and CLASS_PATTERN.fullmatch(code)
+                and (relation["method"] == "title_code" or (subject.get("item_id"), code) == (SEEG_ITEM, "자473가(1)(다)"))):
             direct[subject["id"]].add(code)
     expected = defaultdict(list)
     for member in members:
         revision, item = member["revision_id"], member["item_id"]
-        codes = direct[revision]
+        codes = direct[revision].copy()
+        if revision == TAVI_NEW and member["valid_from"] == "20260706" and verified_cell(member, TAVI_NEW):
+            codes.add("자658주1")
         keys = {alias for alias, target in ALIAS_ITEMS.items() if target == item}
-        branch = attested_branch(member, records)
-        if branch:
-            keys.update(branch["aliases"])
-            if branch["assignment"]:
-                codes.add(branch["assignment"])
         if item == WART_ITEM:
             keys.add("사마귀제거술")
+        if item in TAVI_ITEMS:
+            keys.add("TAVI")
+            if codes.intersection({"자658주", "자658주1"}):
+                keys.add("자658")
+        if revision == TAVI_OLD and "자658주" in codes:
+            keys.add("자658주1")
         if "Detachable coil" in member["title_display"]:
             keys.add("Detachable coil")
-        keys.update(class_root(code) for code in codes.difference(registry["excluded_class_roots"]))
+        keys.update(class_root(code) for code in codes - {"자658주", "자658주1", "자658주2"})
         for key in {exact_key(code) for code in keys | codes}:
             expected[key, item].append({**member, **({"issued_code": key} if (key, revision) in issued else {})})
     return {key: {"namespace": "criterion", "area": members[0]["domain"], "item_id": key[1], "revisions": members}
@@ -578,28 +577,14 @@ def manifest(coverage, criteria_bytes, *, index=(), stage=None, faq=(), relation
                      member["official_url"], cell, cell["checked_through"])
     if stage is not None:
         provider_receipts(stage, save)
-    claims = reviewed_claims(coverage, complete=stage is not None)
-    if "reviewed_claims" in coverage and claims != coverage["reviewed_claims"]:
+    claims = reviewed_claims(coverage)
+    if claims != coverage.get("reviewed_claims", {}):
         raise ValueError("구조화한 청구 근거가 검토한 셀과 일치하지 않습니다.")
     for member, rows in claims.items():
         for row in rows:
-            for citation in (row["source"], *([row["related_source"]] if "related_source" in row else [])):
-                edition, attachment, checksum, table, number, url = citation
-                save("mohw_benefit", checksum, edition, [attachment, table, number], member,
-                     "claim", url, row, None)
-    if stage is not None:
-        records = load_reviewed_branch_records()["records"]
-        for member in coverage["benefit_members"]:
-            branch = attested_branch(member, records)
-            if branch is None:
-                continue
-            source = branch["source"]
-            revision = member["revision_id"]
-            destination = f"{member['page_path']}#revision-{revision}"
-            for alias in branch["aliases"]:
-                save("mohw_benefit", source["sha256"], source["notice"],
-                     [source["attachment"], source["table"], source["row"]], revision,
-                     "reviewed_alias", source["url"], [exact_key(alias), destination], None)
+            edition, attachment, checksum, table, number, url = row["source"]
+            save("mohw_benefit", checksum, edition, [attachment, table, number], member,
+                 "claim", url, row, None)
     for (code, revision), member in approved_assignments(coverage, relations).items():
         for proof in member["proof"]:
             if cell := proof_cell(member, proof):

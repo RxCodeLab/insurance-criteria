@@ -11,36 +11,6 @@ LEGACY_AUDIT_PATH = "coverage/stage5-sources.json"
 AUDIT_NAME = "stage5-source-audit.json"
 RELEASE_NAME = "stage5-release.json"
 RELEASE_POINTER = "coverage/release-receipt.json"
-REVIEWED_CLAIMS_PATH = "coverage/reviewed-claims.json"
-REVIEWED_CLAIMS_SCRIPT = "coverage/reviewed-claims.js"
-REVIEWED_CLAIM_FIELDS = frozenset({"kind", "label", "scope", "source", "unit", "value"})
-
-def valid_reviewed_claim(claim):
-    if (not isinstance(claim, dict) or not REVIEWED_CLAIM_FIELDS <= claim.keys()
-            or claim.keys() - REVIEWED_CLAIM_FIELDS - {"group", "related_source", "item"}):
-        return False
-
-    def citation(source):
-        if not isinstance(source, list) or len(source) != 6:
-            return False
-        notice, attachment, checksum, table, row, url = source
-        return (isinstance(notice, str) and re.fullmatch(r"[0-9]{4}-[0-9]+", notice)
-                and type(attachment) is int and attachment > 0
-                and isinstance(checksum, str) and re.fullmatch(r"[0-9a-f]{64}", checksum)
-                and all(type(number) is int and number >= 0 for number in (table, row))
-                and isinstance(url, str) and re.fullmatch(r"https://www\.law\.go\.kr/admRulInfoP\.do\?admRulSeq=[0-9]+", url))
-
-    value = claim["value"]
-    return (all(isinstance(claim[key], str) and claim[key] for key in ("kind", "scope", "label"))
-            and isinstance(claim.get("group", ""), str)
-            and ("item" not in claim or isinstance(claim["item"], str) and bool(claim["item"]))
-            and (claim["unit"] is None or isinstance(claim["unit"], str))
-            and (value is None or type(value) is int and value > 0
-                 or isinstance(value, list) and bool(value) and all(isinstance(item, str) and item for item in value))
-            and bool(citation(claim["source"]))
-            and ("related_source" not in claim or bool(citation(claim["related_source"]))))
-
-
 HIRA_LINK_SERIES = {"hira_onc": "hira-oncology", "hira_guideline": "hira-guideline"}
 SOURCE_POLICY = {
     "version": 4,
@@ -48,7 +18,7 @@ SOURCE_POLICY = {
         "reuse": "저작권법 제7조제2호",
         "roles": {"title": ["lexical", "result_label"], "assignment": ["exact_route"],
                   "proof": ["date_state", "result_label"], "body": ["lexical", "snippet", "download"],
-                  "claim": ["typed_evidence"], "reviewed_alias": ["reviewed_exact_alias"], "heading": ["result_label"], "link": ["result_label"],
+                  "claim": ["typed_evidence"], "heading": ["result_label"], "link": ["result_label"],
                   "table": ["snippet"], "citation": ["lexical"]},
     },
     "mohw_drug": {"reuse": "저작권법 제7조제2호", "roles": {
@@ -281,8 +251,6 @@ ARTIFACT_GRANTS = (
     ArtifactGrant("target-routes", r"targets/(?:index|codes/[a-z0-9]{3})\.json", "약제 대상", "fields", "target-routes"),
     ArtifactGrant("target-page", r"targets/drug/[a-z0-9-]+\.html", "약제 대상", "fields-and-pin", "target-page"),
     ArtifactGrant("coverage-json", r"coverage/phase1\.json", "원장 수록 범위", "pinned"),
-    ArtifactGrant("reviewed-claims", r"coverage/reviewed-claims\.json", "검토 산정 근거", "fields", "reviewed-claims"),
-    ArtifactGrant("reviewed-claims-script", r"coverage/reviewed-claims\.js", "검토 산정 근거", "pinned"),
     ArtifactGrant("coverage-page", r"coverage/index\.html", "원장 수록 범위", "pinned"),
     ArtifactGrant("annex-pages", r"criteria/annex-[a-f0-9]{16}\.html", "공식 고시 별지", "pinned"),
     ArtifactGrant("criterion-pages", r"criteria/(?!annex-)[^/]+\.html", "급여기준 원장", "pinned"),

@@ -6,7 +6,6 @@ from hashlib import sha256
 from html import escape as html_escape
 
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, SOURCE_CREDIT, SOURCE_PAGE
-from drug_criteria.contracts.source_authorization import REVIEWED_CLAIMS_PATH
 from drug_criteria.contracts.stage4b import MANIFEST_PATH
 from drug_criteria.search.drug_targets import TARGET_INDEX
 from drug_criteria.contracts.criteria_constants import ACTION_LABELS, FORM_SUFFIX, ROLE_ORDER
@@ -147,8 +146,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
                       latest_notice: str = "", mfds_build: str = "", *, product_suffixes: tuple[str, ...] = PRODUCT_STRIPPED,
                       lookup_bytes: bytes | None = None, series_notes: dict[str, dict] | None = None,
                       coverage: dict | None = None, coverage_bytes: bytes | None = None, product_digest: str = "",
-                      target_digest: str = "", stage4b_digest: str = "", notice_grams: str = "", collected: str = "", newest_notices: dict | None = None,
-                      claims_pin: dict | None = None) -> str:
+                      target_digest: str = "", stage4b_digest: str = "", notice_grams: str = "", collected: str = "", newest_notices: dict | None = None) -> str:
     notes = series_notes or {}
     role_ranks = {role: rank for rank, role in enumerate(ROLE_ORDER)}
     head = index_head(latest_notice)
@@ -162,10 +160,6 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
     if lookup_bytes is not None:
         digest = sha256(lookup_bytes).hexdigest()
         head += f'\n<meta name="search-lookup" content="search-lookup.json" data-sha256="{digest}">'
-    if claims_pin:
-        revisions = " ".join(claims_pin["revisions"])
-        head += (f'\n<meta name="reviewed-claims" content="{REVIEWED_CLAIMS_PATH}" '
-                 f'data-sha256="{claims_pin["sha256"]}" data-revisions="{revisions}">')
     if product_digest:
         head += f'\n<meta name="search-products" content="{PRODUCT_INDEX_FILE}" data-sha256="{product_digest}">'
     if stage4b_digest:

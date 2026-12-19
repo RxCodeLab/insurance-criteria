@@ -77,7 +77,7 @@ PURE_MODULES = {
     "search.mfds_match", "site.data", "site.presentation.criterion", "site.presentation.tables", "contracts.table_text",
     "search.permit_links", "search.permit_crosswalk", "search.product_identity_normalize",
     "search.product_membership", "contracts.moiety_synonyms",
-    "contracts.reviewed_branch_records", "contracts.product_names", "contracts.public_paths", "search.names", "contracts.relations",
+    "contracts.product_names", "contracts.public_paths", "search.names", "contracts.relations",
     "verify.site_links",
     "search.response", "contracts.code_tokens", "contracts.ontology_checks",
     "contracts.quantity_terms", "contracts.source_authorization",
@@ -85,7 +85,6 @@ PURE_MODULES = {
 }
 PURE_STDLIB = {"decimal", "fractions", "itertools", "json", "operator", "__future__", "bisect", "collections", "collections.abc", "copy", "dataclasses", "hashlib", "re", "typing", "unicodedata", "xml.etree.ElementTree", "html", "html.parser", "datetime", "urllib.parse", "functools"}
 PURE_CONTRACT_READERS = {
-    "contracts.reviewed_branch_records": {"_RECORDS_PATH", "_SCHEMA_PATH"},
     "contracts.code_tokens": {"RANKING_SPEC_PATH"},
     "contracts.ontology_checks": {"RANKING_SPEC_PATH", "RESPONSE_SCHEMA_PATH"},
     "contracts.quantity_terms": {"RANKING_SPEC_PATH", "TERMS_PATH"},
@@ -120,15 +119,14 @@ ALLOWED_IMPORTS = {
     "l1.selective_target_classes": {"l1.selective_benefit"},
     "l1.target_cost_special": {"l1.copay_exception"},
     "contracts.public_search": set(),
-    "contracts.reviewed_branch_records": {"contracts.source_authorization"},
     "search.stage4b": {"contracts.coverage_dates", "contracts.stage4b", "search.query_shape", "storage.search_records", "storage.stage4b"},
-    "site.stage4b": {"contracts.reviewed_branch_records", "contracts.public_search", "contracts.source_authorization", "contracts.stage4b", "site.assets", "site.coverage", "site.source_manifest"},
+    "site.stage4b": {"contracts.public_search", "contracts.source_authorization", "contracts.stage4b", "site.assets", "site.coverage", "site.source_manifest"},
     "contracts.source_authorization": set(),
     "contracts.lookup_text": set(),
     "contracts.permit_names": set(),
     "site.source_manifest": {"contracts.criterion_codes", "contracts.criteria_constants", "contracts.criterion_text",
                              "contracts.public_paths", "contracts.source_authorization", "contracts.table_records",
-                             "contracts.site_series", "contracts.onc_titles", "contracts.public_search", "contracts.reviewed_branch_records", "contracts.stage4b", "infra.common"},
+                             "contracts.site_series", "contracts.onc_titles", "contracts.public_search", "contracts.stage4b", "infra.common"},
     "sources.hira.material_observation": {"contracts.coverage_dates", "contracts.stage4b"},
     "storage.material_observation": {"contracts.coverage_dates", "contracts.stage4b"},
     "storage.stage4b": {"contracts.coverage_dates", "contracts.stage4b", "infra.common", "storage.material_observation"},
@@ -218,7 +216,6 @@ ALLOWED_IMPORTS = {
         "rules.ontology", "sources.law.adjacent", "storage.rule_audit", "storage.rule_review",
     },
     "cli.build_site": {
-        "contracts.reviewed_branch_records", "l1.benefit_inputs",
         "contracts.paths", "contracts.publication", "contracts.site_series", "infra.common", "ingest.publication", "site.build",
         "contracts.ledger", "contracts.stage4b", "l1.selective_target_classes", "l1.target_cost_special", "storage.stage4b",
         "site.inputs", "site.publish", "storage.criteria_db", "storage.fingerprints", "storage.normalized", "storage.qa_sources",
@@ -226,13 +223,13 @@ ALLOWED_IMPORTS = {
         "verify.relation_publication", "search.product_membership",
         "site.semantic.publication", "contracts.source_authorization", "site.source_manifest", "verify.hira_faq", "verify.source_release",
     },
-    "verify.source_release": {"contracts.reviewed_branch_records", "infra.common", "contracts.criterion_codes", "contracts.lookup_scoring", "contracts.onc_titles",
+    "verify.source_release": {"infra.common", "contracts.criterion_codes", "contracts.lookup_scoring", "contracts.onc_titles",
                               "contracts.site_series", "contracts.source_authorization", "contracts.lookup_text",
                               "verify.source_artifacts", "verify.source_lookup", "verify.source_shards", "verify.source_targets"},
-    "verify.source_artifacts": {"contracts.source_authorization"},
+    "verify.source_artifacts": set(),
     "verify.source_lookup": {"contracts.lookup_scoring", "contracts.lookup_text", "contracts.onc_titles",
                              "contracts.permit_names", "contracts.product_names"},
-    "verify.source_shards": {"contracts.reviewed_branch_records", "contracts.source_authorization", "contracts.stage4b"},
+    "verify.source_shards": {"contracts.source_authorization", "contracts.stage4b"},
     "verify.source_targets": {"contracts.source_authorization"},
     "cli.consolidate_benefit": {
         "contracts.paths", "contracts.research_paths", "l1.benefit_audit", "sources.law.benefit", "storage.l1",
@@ -375,8 +372,7 @@ ALLOWED_IMPORTS = {
     },
     "l1.benefit_effective": {"l1.benefit_patch", "l1.benefit_records", "parsing.benefit"},
     "l1.benefit_inputs": {
-        "contracts.instruction_placements", "contracts.reviewed_branch_records", "infra.common",
-        "parsing.benefit", "parsing.documents", "sources.law.benefit",
+        "contracts.instruction_placements", "infra.common", "parsing.benefit", "parsing.documents", "sources.law.benefit",
         "sources.law.renditions",
     },
     "l1.benefit_patch": {"l1.benefit_records", "parsing.benefit"},
@@ -498,7 +494,7 @@ ALLOWED_IMPORTS = {
     "site.annex": {"contracts.public_paths", "site.criterion", "site.data", "site.metadata"},
     "site.assets": set(),
     "site.build": {
-        "contracts.criterion_codes", "contracts.hira_products", "contracts.reviewed_branch_records", "contracts.source_authorization",
+        "contracts.criterion_codes", "contracts.hira_products", "contracts.source_authorization",
         "search.drug_targets", "search.indexes", "search.mfds_indexes", "search.names",
         "search.products", "search.product_shards", "search.hira_faq", "site.annex", "site.assets", "site.criterion",
         "site.changes", "site.coverage", "site.data", "site.home", "site.inputs", "site.metadata", "site.presentation.tables",
@@ -508,7 +504,7 @@ ALLOWED_IMPORTS = {
     "site.coverage": {"contracts.coverage_display", "site.assets"},
     "site.criterion": {"contracts.coverage_dates", "contracts.site_series", "search.names", "site.assets", "site.coverage", "site.data", "site.metadata", "site.presentation.body", "site.urls"},
     "site.data": {"contracts.criterion_text", "contracts.site_series"},
-    "site.home": {"contracts.source_authorization", "contracts.stage4b", "contracts.criteria_constants", "contracts.hira_products", "contracts.site_series", "search.drug_targets", "search.names", "site.assets", "site.coverage", "site.metadata", "site.urls"},
+    "site.home": {"contracts.stage4b", "contracts.criteria_constants", "contracts.hira_products", "contracts.site_series", "search.drug_targets", "search.names", "site.assets", "site.coverage", "site.metadata", "site.urls"},
     "site.inputs": {
         "contracts.collection", "storage.collection",
         "storage.stage4b",
@@ -584,7 +580,7 @@ ALLOWED_IMPORTS = {
     "storage.hira_products": {"contracts.hira_products", "infra.checked_files", "infra.common"},
     "storage.search_records": {
         "storage.collection",
-        "contracts.source_authorization", "contracts.stage4b",
+        "contracts.stage4b",
         "contracts.coverage_dates", "storage.hira_snapshot",
         "contracts.coverage_display", "contracts.criteria_constants", "contracts.hira_products", "contracts.paths", "storage.fingerprints",
     },
@@ -612,7 +608,7 @@ ALLOWED_IMPORTS = {
     "verify.book_text": {"contracts.lookup_scoring", "contracts.table_records"},
     "verify.collection_fallbacks": {"contracts.collection", "contracts.coverage_dates", "infra.common",
                                     "sources.law.benefit", "sources.law.drug", "verify.law"},
-    "verify.coverage": {"contracts.coverage_dates", "contracts.coverage_display", "contracts.hira_products", "contracts.paths",
+    "verify.coverage": {"contracts.coverage_dates", "contracts.coverage_display", "contracts.hira_products", "contracts.paths", "contracts.public_search",
                         "contracts.onc_titles", "contracts.site_series", "infra.common", "l1.benefit_succession",
                         "contracts.criterion_codes", "contracts.ledger_successions", "verify.series"},
     "verify.onc_notices": {"storage.collection", "contracts.coverage_dates", "contracts.ledger", "contracts.onc_scope", "contracts.onc_titles",
@@ -810,7 +806,7 @@ def test_pure_modules_have_no_io(modules):
         permitted_stdlib = PURE_STDLIB | ({"pathlib"} if contract_paths else set())
         if name == "search.product_membership":
             permitted_stdlib |= {"difflib"}
-        if name in {"contracts.ontology_checks", "contracts.reviewed_branch_records"}:
+        if name == "contracts.ontology_checks":
             permitted_stdlib |= {"jsonschema"}
         assert standard <= permitted_stdlib, (module, standard - permitted_stdlib)
         project = set(project_imports(imports)) & modules.keys()

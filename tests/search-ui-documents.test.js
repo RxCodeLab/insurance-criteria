@@ -57,7 +57,7 @@ test('completed document-only results open once per query and leave attachments 
   assert.equal(document.getElementById('sec-docs').open, true);
 });
 
-test('documents-only search requests permits while the document download runs', async () => {
+test('documents-only search finishes the document download before requesting permits', async () => {
   const {createHash}=require('node:crypto');
   const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[],date_members:[]}));
   const coverage={
@@ -87,7 +87,8 @@ test('documents-only search requests permits while the document download runs', 
     while(!run(expression)&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,5));
     assert.ok(run(expression),expression);
   };
-  await waitFor("data.documents.state==='loading'&&data.lookup.state==='loading'&&view.products.state==='loading'");
+  await waitFor("data.documents.state==='loading'&&data.lookup.state==='loading'");
+  assert.equal(run('view.products.state'),'deferred');
   finishDocuments([record]);
   await waitFor("data.documents.state==='ready'&&view.products.state==='loading'");
   let documents=document.getElementById('sec-docs');
@@ -115,7 +116,7 @@ test('documents-only search requests permits while the document download runs', 
   assert.equal(documents.children[2],notice);
 });
 
-for(const outcome of ['stall','failure'])test(`permit search does not wait for documents that ${outcome==='stall'?'stall':'fail'}`,async()=>{
+for(const outcome of ['stall','failure'])test('permit search starts when documents '+outcome,async()=>{
   const {createHash}=require('node:crypto');
   const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[],date_members:[]}));
   const coverage={
@@ -134,7 +135,9 @@ for(const outcome of ['stall','failure'])test(`permit search does not wait for d
     }
     return [];
   },coverage,{filters:true,stage4b:{pinned:()=>({})}});
-  run("showStage4b=current=>{current.stage4bState='ready'}");
+  run("showStage4b=current=>{current.stage4bState='ready'};"+
+    "const schedule=setTimeout;let expire;setTimeout=(callback,delay)=>"+
+    "delay===1200?(expire=callback,null):schedule(callback,delay)");
   await settled();
   const query=nodes.get('#q');
   query.value='SGLT2';
@@ -145,12 +148,15 @@ for(const outcome of ['stall','failure'])test(`permit search does not wait for d
     while(!run(expression)&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,5));
     assert.ok(run(expression),expression);
   };
-  await waitFor("data.documents.state==='loading'&&view.products.state==='ready'");
+  await waitFor("data.documents.state==='loading'&&typeof expire==='function'");
+  assert.equal(permitStarted,0);
+  if(outcome==='stall')run('expire()');
+  else rejectDocuments(Error('fixture document failure'));
+  await waitFor("view.products.state==='ready'");
   assert.ok(permitStarted>0);
+  assert.equal(run('data.documents.state'),outcome==='stall'?'loading':'failed');
   const started=permitStarted;
-  if(outcome==='failure')rejectDocuments(Error('fixture document failure'));
-  await waitFor(outcome==='stall'?"data.documents.state==='loading'":"data.documents.state==='failed'");
-  assert.equal(run("view.products.state"),'ready');
+  run('expire()');
   assert.equal(permitStarted,started);
 });
 
@@ -187,94 +193,4 @@ test('document headers identify duplicate files and show the matching text or me
   assert.match(run(`documentMatch(${indexed},['20260101']).textContent`), /시행일 2026-01-01 일치/);
   assert.match(run(`documentMatch(${indexed},['2026-1']).textContent`), /고시번호 제2026-1호 일치/);
   assert.match(run(`documentMatch(${indexed},['hwpx']).textContent`), /파일명 일치/);
-});
-
-test('supporting requests start when the core index bytes arrive, before the criteria are parsed',async()=>{
-  const {createHash}=require('node:crypto');
-  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[],date_members:[]}));
-  const coverage={
-    pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
-    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer}),
-    controller:{current:()=> '20261206',refreshLinks(){}},
-  };
-  const {run}=page('?q=torsades',url=>url==='search-index.json'?new Promise(resolve=>setTimeout(()=>resolve([criterion]),5)):[],
-    coverage,{filters:true,stage4b:{pinned:()=>({})}});
-  run("var appliedWith=null;const applyFirst=applyCriteria;applyCriteria=()=>{appliedWith??=data.documents.state;applyFirst()}");
-  run("showStage4b=current=>{current.stage4bState='ready'}");
-  const deadline=Date.now()+1000;
-  while(run("data.criteria.state")!=='ready'&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,2));
-  assert.equal(run("data.criteria.state"),'ready');
-  assert.equal(run("appliedWith"),'loading');
-});
-
-const phasedCoverage=()=>{
-  const {createHash}=require('node:crypto');
-  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[],date_members:[]}));
-  return {pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
-    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer}),controller:{current:()=>'20261206',refreshLinks(){}}};
-};
-const mekcoolPermit={
-  build:'current',item_seq:[199500497],item_name:['멕쿨주(메토클로프라미드염산염)'],content_group:[1],
-  detail_version:['v1'],revision_count:[0],entp_name:[0],main_item_ingr:[0],main_item_ingr_eng:[0],
-  permit_date:[0],withdrawn:[0],dicts:{entp_name:['제조사'],main_item_ingr:['메토클로프라미드염산염수화물'],
-    main_item_ingr_eng:['Metoclopramide'],permit_date:['19950408'],withdrawn:['']},
-};
-const permutations=items=>items.length<2?[items]:items.flatMap((item,i)=>
-  permutations([...items.slice(0,i),...items.slice(i+1)]).map(rest=>[item,...rest]));
-
-test('whether documents open on their own does not depend on the order the sources arrive',async()=>{
-  const outcomes=new Map();
-  for(const order of permutations(['index','lookup','documents','permits'])){
-    const lookup=lookupFixture({...require('./fixtures/lookup_tiers.json').lookup,terms:{}});
-    lookup.hold=true;
-    const gates={},held=name=>new Promise(resolve=>{gates[name]=resolve});
-    const responses={index:held('index'),documents:held('documents'),permits:held('permits')};
-    const record={...criterion,title:'공식 문서',body:'멕쿨 관련 설명',role:'notice',ordinal:1};
-    const postings=Array.from({length:81},(_,i)=>i);
-    const {run,document}=page(`?q=${encodeURIComponent('멕쿨')}`,url=>{
-      if(url==='search-index.json')return responses.index;
-      if(url==='documents-index.json')return responses.documents;
-      if(url.startsWith('mfds/grams/'))return responses.permits;
-      if(url.startsWith('mfds/search-index'))return mekcoolPermit;
-      return [];
-    },phasedCoverage(),{filters:true,stage4b:{pinned:()=>({})},lookup});
-    run("showStage4b=current=>{current.stage4bState='ready'}");
-    run('console').error=()=>{};
-    const release={index:()=>gates.index([]),documents:()=>gates.documents([record]),
-      permits:()=>gates.permits({build:'current',grams:{'멕쿨':postings}}),lookup:()=>{lookup.hold=false;lookup.release()}};
-    for(const name of order){
-      release[name]();
-      for(let i=0;i<5;i++)await settled();
-    }
-    for(let i=0;i<400&&!run('countsComplete()');i++)await settled();
-    assert.ok(run('countsComplete()'),order.join(','));
-    assert.equal(run('view.products.state'),'ready',order.join(','));
-    assert.ok(run('view.products.matches.length')>0,order.join(','));
-    outcomes.set(order.join(','),document.getElementById('sec-docs')?.open);
-  }
-  assert.deepEqual([...new Set(outcomes.values())],[true],JSON.stringify([...outcomes]));
-});
-
-test('a permit term the query alone decides starts permits before HIRA products arrive, and others wait',async()=>{
-  for(const [query,early] of [['캡슐',true],['타이레놀정',false]]){
-    const products=lookupFixture({version:1,aliases:{},names:{},rows:[],links:{},criteria:{}});
-    products.pin.content='search-products.json';
-    products.hold=true;
-    const {run,calls}=page(`?q=${encodeURIComponent(query)}`,url=>
-      url==='search-index.json'?[]:url.startsWith('mfds/grams/')?{build:'current',grams:{}}:[],
-      phasedCoverage(),{filters:true,stage4b:{pinned:()=>({})},products});
-    run("showStage4b=current=>{current.stage4bState='ready'}");
-    run('console').error=()=>{};
-    for(let i=0;i<20;i++)await settled();
-    assert.equal(run('data.hiraProducts.state'),'loading',query);
-    const grams=()=>calls.filter(call=>call.url.startsWith('mfds/grams/')).length;
-    assert.equal(grams()>0,early,query);
-    const before=grams();
-    products.hold=false;
-    products.release();
-    for(let i=0;i<400&&run("view.products.state")!=='ready';i++)await settled();
-    assert.equal(run('view.products.state'),'ready',query);
-    if(early)assert.equal(grams(),before,query);
-    else assert.ok(grams()>0,query);
-  }
 });

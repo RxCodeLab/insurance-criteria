@@ -3,7 +3,6 @@ import json
 from itertools import groupby
 
 from drug_criteria.contracts.instruction_placements import INSTRUCTION_PLACEMENTS
-from drug_criteria.contracts.reviewed_branch_records import source_outline_text, validate_claim_inventory
 from drug_criteria.infra.common import has_credential_query
 from drug_criteria.parsing.benefit import (
     PARSER_VERSION,
@@ -124,47 +123,3 @@ def attachment_groups(attachments):
         return _normalized_stem(a["original_name"])
     for _, group in groupby(sorted(candidates, key=stem), key=stem):
         yield sorted(group, key=lambda a: (RANK.get(a["format"], 9), a["ordinal"]))
-
-
-def verify_reviewed_source_cells(data, records):
-    versions = {row["행정규칙일련번호"]: row for row in
-                json.loads((data / "versions_benefit.json").read_text(encoding="utf-8"))}
-    parsed = {}
-
-    def verify(revision, source, spans, *, inventory=None, related_outline=None):
-        sequence = source["url"].rsplit("=", 1)[1]
-        try:
-            if sequence not in parsed:
-                version = versions[sequence]
-                parsed[sequence] = (source_for(version), parse_notice(
-                    version, data / "raw_benefit", require_verified=True)["entries"])
-            notice, entries = parsed[sequence]
-            location = {"table": source["table"], "rows": [source["row"]] * 2,
-                        "cells": [tuple(cell) for cell in source["cells"]]}
-            matches = [entry for entry in entries
-                       if entry["source"]["attachment_sha256"] == source["sha256"]
-                       and entry["source"]["attachment_ordinal"] == source["attachment"]
-                       and entry["locator"]["new"] == location]
-            entry, = matches
-            text = " ".join((entry["제목"] + " " + entry["new_text"]).split())
-            if notice["notice_no"] != source["notice"] or any(" ".join(span.split()) not in text for span in spans):
-                raise ValueError("quoted span or notice differs from the verified attachment")
-            source_outline = source_outline_text(entry["new_text"])
-            if inventory is not None and source_outline_text(inventory["quoted_span"]) != source_outline:
-                raise ValueError("reviewed list does not match the complete verified cell")
-            if related_outline is not None and "\n" + source_outline_text(related_outline) + "\n" not in (
-                    "\n" + source_outline + "\n"):
-                raise ValueError("reviewed related list does not match the verified cell outline")
-        except (KeyError, OSError, TypeError, ValueError) as error:
-            raise ValueError(f"ReviewedBranchRecordError ({revision}): {error}") from error
-
-    for revision, record in records.items():
-        source = record["source"]
-        spans = [source["quoted_span"], *(claim.get("carry_span", claim["quoted_span"]) for claim in record["claims"])]
-        if heading := record.get("eligibility_heading"):
-            spans.append(heading["quoted_span"])
-        verify(revision, source, spans, inventory=record["claim_inventory"])
-        validate_claim_inventory(revision, record)
-        for claim in record["claims"]:
-            if related := claim.get("related_source"):
-                verify(revision, related, [related["quoted_span"]], related_outline=related["quoted_span"])

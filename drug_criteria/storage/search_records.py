@@ -10,7 +10,6 @@ from pathlib import Path
 from drug_criteria.contracts.coverage_dates import parse_date, valid_feed_window
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES
 from drug_criteria.contracts.stage4b import MANIFEST_VERSION
-from drug_criteria.contracts.source_authorization import REVIEWED_CLAIMS_PATH, valid_reviewed_claim
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS, ROLE_ORDER
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, product_route, product_shard_path
 from drug_criteria.contracts.paths import BASE, DB_PATH
@@ -141,24 +140,22 @@ def _pinned_bytes(public: Path, name: str, path: str) -> bytes | None:
     return content if parser.pin.get("data-sha256") == hashlib.sha256(content).hexdigest() else None
 
 
-def _read_search_asset(public: Path | None, name: str, filename: str, *, pin=None) -> tuple[object | None, LookupProblem | None]:
+def _read_search_asset(public: Path | None, name: str, filename: str) -> tuple[object | None, LookupProblem | None]:
     public = PUBLIC if public is None else public
-    if pin is None:
-        parser = _PinParser(name)
-        try:
-            parser.feed((public / "index.html").read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            return None, None
-        pin = parser.pin
-    if pin is None:
+    parser = _PinParser(name)
+    try:
+        parser.feed((public / "index.html").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, None
+    if parser.pin is None:
         return None, None
     try:
-        if pin.get("content") != filename:
+        if parser.pin.get("content") != filename:
             return None, LookupProblem.UNREADABLE
         content = (public / filename).read_bytes()
-        if pin.get("data-sha256") != hashlib.sha256(content).hexdigest():
+        if parser.pin.get("data-sha256") != hashlib.sha256(content).hexdigest():
             return None, LookupProblem.CHECKSUM
-        return json.loads(content.decode("utf-8-sig")), None
+        return json.loads(content), None
     except (OSError, ValueError):
         return None, LookupProblem.UNREADABLE
 
@@ -271,33 +268,11 @@ def read_published_coverage(public: Path) -> tuple[dict, dict]:
         return {}, {}
     if not isinstance(view, dict) or view.get("schema_version") != 1:
         raise ValueError("수록 범위 색인 형식을 확인할 수 없습니다.")
-    claims_by_revision = view.get("reviewed_claims", {})
-    parser = _PinParser("reviewed-claims")
-    try:
-        parser.feed((public / "index.html").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        pass
-    unavailable = set()
-    if parser.pin is not None:
-        pinned_revisions = (parser.pin.get("data-revisions") or "").split()
-        revisions = set(pinned_revisions)
-        claims, problem = _read_search_asset(public, "reviewed-claims", REVIEWED_CLAIMS_PATH, pin=parser.pin)
-        if (problem is not None or len(revisions) != len(pinned_revisions)
-                or not isinstance(claims, dict) or claims.keys() != revisions
-                or not all(isinstance(rows, list) and rows and all(map(valid_reviewed_claim, rows)) for rows in claims.values())):
-            claims_by_revision = {}
-            unavailable = revisions
-        else:
-            claims_by_revision = claims
     members = {}
     for member in (*view["benefit_members"], *view.get("date_members", ())):
         key = member["item_id"], member["revision_id"]
-        claims = claims_by_revision.get(key[1])
-        if claims:
-            member = {**member, "claims": claims}
-        elif key[1] in unavailable:
-            member = {**member, "claims_state": "unavailable"}
-        members[(*key, member.get("attachment_ordinal"))] = member
+        claims = view.get("reviewed_claims", {}).get(key[1])
+        members[(*key, member.get("attachment_ordinal"))] = {**member, "claims": claims} if claims else member
     return view, members
 
 

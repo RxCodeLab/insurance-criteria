@@ -121,7 +121,7 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
       if (lookup && url.split('?')[0] === lookup.pin.content) return lookup.fetch(url, options);
       if (products && (url.split('?')[0] === products.pin.content || (products.shards && url.startsWith('search-products/')))) return products.fetch(url, options);
       if (targets && url.startsWith('targets/')) return targets.fetch(url, options);
-      return { ok: true, json: async () => respond(url, options), text: async () => JSON.stringify(await respond(url, options)) };
+      return { ok: true, json: async () => respond(url, options) };
     },
     setTimeout: (callback, delay, ...args) => setTimeout(callback, delay, ...args).unref(), clearTimeout, matchMedia: query => ({ matches: query.includes('coarse') || (mobile && query.includes('max-width')) }), console,
   });
