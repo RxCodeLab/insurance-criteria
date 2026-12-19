@@ -522,7 +522,7 @@ test('removing a committed facet-only chip removes its source words before the n
   assert.deepEqual(JSON.parse(run('JSON.stringify(activeFilters)')),{cancer:'소세포폐암'});
 });
 
-test('coverage failure after criteria still starts document-only search and supports retry',async()=>{
+test('document search starts while coverage loads and coverage failure supports retry',async()=>{
   const {createHash}=require('node:crypto');
   const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,sources:[],benefit_members:[]}));
   const hold=[];
@@ -535,9 +535,12 @@ test('coverage failure after criteria still starts document-only search and supp
   run("showStage4b=current=>{current.stage4bState='ready'}");
   await settled();
   assert.equal(run("data.criteria.state"),'ready');
-  assert.equal(calls.some(call=>call.url==='documents-index.json'),false);
-  hold.shift()({ok:false,status:503});
   for(let count=0;count<50&&run("data.documents.state")!=='ready';count++)
+    await new Promise(resolve=>setTimeout(resolve,2));
+  assert.equal(run("data.coverage.state"),'loading');
+  assert.equal(calls.filter(call=>call.url==='documents-index.json').length,1);
+  hold.shift()({ok:false,status:503});
+  for(let count=0;count<50&&run("data.coverage.state")==='loading';count++)
     await new Promise(resolve=>setTimeout(resolve,2));
   assert.equal(run("data.coverage.state"),'failed');
   assert.equal(run("view.documents[0]?.key"),'notice');

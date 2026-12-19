@@ -110,7 +110,7 @@ function needsDocuments(current){
   return effectiveSearchTerms([current.query]).some(term=>SearchCore.documentMayMatch(noticeGrams,term));
 }
 function ensureDocuments(){
-  if(!view||data.criteria.state==='loading'||data.documents.state!=='idle'||data.mfds.state==='loading')return;
+  if(!view||!phasedSearch&&data.criteria.state==='loading'||data.documents.state!=='idle'||data.mfds.state==='loading')return;
   if(phasedSearch&&(!view.supporting||!searchLanes(view).documents))return;
   data.documents.state='loading';
   renderStatus();

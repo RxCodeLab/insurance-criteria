@@ -182,7 +182,7 @@ function searchLanes(current){
   return {oncology,products:!oncology&&!procedure&&matchesFilters(productFacets),
     documents:!oncology&&matchesFilters(documentFacets)&&needsDocuments(current),stage:!oncology};
 }
-function scheduleSearchSources(current){
+function scheduleSearchSources(current,immediate){
   if(!phasedSearch||current!==view)return;
   const lanes=searchLanes(current);
   if(!lanes.stage||current.supporting||current.queryShapeCache.codes.length)showStage4b(current);
@@ -190,13 +190,14 @@ function scheduleSearchSources(current){
     loadHiraProducts();
     return;
   }
-  if(current.supportingScheduled||!searchCoreReady())return;
+  if(current.supportingScheduled||(lanes.oncology?!searchCoreReady():!data.criteria.received&&data.criteria.state==='loading'))return;
   current.supportingScheduled=true;
-  setTimeout(()=>{
+  const start=()=>{
     if(current!==view)return;
     current.supporting=true;
     startSupportingSearch(current);
-  },0);
+  };
+  if(immediate)start();else setTimeout(start,0);
 }
 function startSupportingSearch(current){
   if(!phasedSearch||!current?.supporting||current!==view)return;
@@ -211,20 +212,9 @@ function startSupportingSearch(current){
   loadLookup();
   startPermitSearch(current,lanes);
 }
-const documentPermitDelay=1200;
 function startPermitSearch(current,lanes){
   if(!lanes.products||current.products.state!=='deferred'||
      (!hiraProductsSettled()&&!/^[a-z0-9]+$/i.test(current.query)))return;
-  if(lanes.documents&&data.documents.state==='loading'&&!current.criteria.length&&!current.hiraRows?.length&&
-     !current.permitWaitExpired){
-    current.permitWait??=setTimeout(()=>{
-      if(current!==view)return;
-      current.permitWaitExpired=true;
-      startPermitSearch(current,searchLanes(current));
-    },documentPermitDelay);
-    return;
-  }
-  clearTimeout(current.permitWait);
   const terms=mfdsSearchTerms([current.query]);
   if(terms.length)showProducts(current,terms);
   else{

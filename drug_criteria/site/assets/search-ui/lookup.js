@@ -62,9 +62,7 @@ async function loadLookup(reload=false){
     console.error(error);
   }
   if(!view)return;
-  if(data.lookup.state==='ready'&&data.criteria.state==='ready'){
-    if(data.documents.state==='ready'&&view.documentTerms!==effectiveSearchTerms([view.query]).join(' '))refreshDocuments();
-    updateCriteria();
-  }
+  if(data.lookup.state==='ready'&&data.documents.state==='ready'&&view.documentTerms!==effectiveSearchTerms([view.query]).join(' '))refreshDocuments();
+  if(data.lookup.state==='ready'&&data.criteria.state==='ready')updateCriteria();
   else renderStatus();
 }

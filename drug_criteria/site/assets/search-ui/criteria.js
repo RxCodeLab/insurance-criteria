@@ -585,8 +585,10 @@ async function loadCoverage(){
 function loadCriteria(){
   data.criteria.state='loading';
   if(view)renderStatus();else setStatus();
-  return getJson('search-index.json').then(raw=>{
-    data.criteria.raw=raw;
+  return fetch('search-index.json').then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.text()}).then(text=>{
+    data.criteria.received=true;
+    if(view)scheduleSearchSources(view,true);
+    data.criteria.raw=JSON.parse(text);
     applyCriteria();
   }).catch(error=>{data.criteria.state='failed';console.error(error);updateCriteria()});
 }
