@@ -118,6 +118,11 @@ function stateNotes(empty,localFailures){
       (!phasedSearch||searchLanes(view).documents)))message('documents-loading','관련 문서 검색 자료를 불러오는 중…');
   if(view&&data.hiraProducts.state==='loading')message('hira-products-loading','약가기준 품목을 불러오는 중…');
   if(view&&data.lookup.state==='loading')message('lookup-loading','유사 기준 자료를 불러오는 중…');
+  const dated=view?activeDatedResponse:null,withheld=criteriaWithheld();
+  if(withheld){
+    message('dated-search-failed',withheld);
+    empty=false;
+  }
   for(const failure of localFailures){
     if(failure.id==='mfds'){
       notes.push(['failed:mfds',()=>{
@@ -153,6 +158,11 @@ function stateNotes(empty,localFailures){
     }
     return empty;
   }]);
+  if(['uncovered','partial'].includes(dated?.state)){
+    const line=SearchCore.responseEmptyLine(dated.empty,data.coverage.responseView.response_spec,
+      data.coverage.responseView.response_feeds);
+    message(`dated-search-${dated.state}`,line);
+  }
   return notes;
 }
 const syncUrl=()=>{

@@ -1,0 +1,2303 @@
+{
+ "records": [
+  {
+   "action": "변경",
+   "attachment_ordinal": 2,
+   "body": "",
+   "cited_codes": [
+    "2022-160"
+   ],
+   "class_header": "[119] 기타의 중추신경용약",
+   "class_no": "119",
+   "coverage_ordinal": 2,
+   "effective_date": "20220701",
+   "key": "[119]donepezil경구제",
+   "notice_number": "2022-160",
+   "sequence": "2100000212524",
+   "source_name": "별지. 신설 및 변경 급여기준 등.hwp",
+   "title": "Donepezil 경구제 (품명: 아리셉트정 등)"
+  },
+  {
+   "action": "변경",
+   "attachment_ordinal": 2,
+   "body": "",
+   "cited_codes": [
+    "2022-181"
+   ],
+   "class_header": "[119] 기타의 중추신경용약",
+   "class_no": "119",
+   "coverage_ordinal": 2,
+   "effective_date": "20220801",
+   "key": "[119]donepezil경구제",
+   "notice_number": "2022-181",
+   "sequence": "2100000213326",
+   "source_name": "별지. 신설 및 변경 급여기준 등.hwp",
+   "title": "Donepezil 경구제(품명: 아리셉트정 등), 패취제(품명: 도네리온패취 등)"
+  },
+  {
+   "action": "변경",
+   "attachment_ordinal": 3,
+   "body": "",
+   "cited_codes": [
+    "2023-165"
+   ],
+   "class_header": "[119] 기타의 중추신경용약",
+   "class_no": "119",
+   "coverage_ordinal": 3,
+   "effective_date": "20230901",
+   "key": "[119]donepezil경구제",
+   "notice_number": "2023-165",
+   "sequence": "2100000228778",
+   "source_name": "별지. 신설 및 변경 급여기준.hwp",
+   "title": "Donepezil 경구제(품명: 아리셉트정 등), 패취제(품명: 도네리온패취 등)"
+  },
+  {
+   "action": "변경",
+   "attachment_ordinal": 3,
+   "body": "",
+   "cited_codes": [
+    "2025-73"
+   ],
+   "class_header": "[119] 기타의 중추신경용약",
+   "class_no": "119",
+   "coverage_ordinal": 3,
+   "effective_date": "20250501",
+   "key": "[119]donepezil경구제",
+   "notice_number": "2025-73",
+   "sequence": "2100000258300",
+   "source_name": "별지. 신설 및 변경 급여기준.hwpx",
+   "title": "Donepezil 경구제(품명: 아리셉트정 등), 패취제(품명: 도네리온패취 등)"
+  },
+  {
+   "action": "변경",
+   "aliases": "부데소니드\n풀미코트터부헬러, 풀미코트레스퓰분무용현탁액, 데소나비액",
+   "attachment_ordinal": 2,
+   "body": "",
+   "cited_codes": [
+    "2022-160"
+   ],
+   "class_header": "[245] 부신호르몬제",
+   "class_no": "245",
+   "effective_date": "20220701",
+   "key": "[245]budesonide(micronized)",
+   "notice_number": "2022-160",
+   "sequence": "2100000212524",
+   "source_name": "별지. 신설 및 변경 급여기준 등.hwp",
+   "title": "Budesonide (micronized) 2.3mg 제제(품명: 엔토코트)"
+  },
+  {
+   "action": "기준",
+   "attachment_ordinal": 1,
+   "attribution": {
+    "credit": "건강보험심사평가원 보험인정기준 · 관련근거 보건복지부 고시 제2013-151호(약제)",
+    "terms": "",
+    "url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20131001&mtgMtrRegSno=0008&sno=1"
+   },
+   "body": "",
+   "cited_codes": [
+    "2013-151"
+   ],
+   "class_header": "[325] 단백아미노산제제",
+   "class_no": "325",
+   "effective_date": "20131001",
+   "hira_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20131001&mtgMtrRegSno=0008&sno=1",
+   "key": "[325]단백아미노산제제",
+   "notice_number": "2013-151",
+   "sequence": "hira-1d0b14afd79b7ad2",
+   "source_name": "건강보험심사평가원 보험인정기준",
+   "title": "단백아미노산 제제"
+  },
+  {
+   "action": "기준",
+   "aliases": "카르베딜롤\n딜라트렌정, 카르베롤정, 원베롤정",
+   "attachment_ordinal": 1,
+   "attribution": {
+    "credit": "건강보험심사평가원 보험인정기준 · 관련근거 보건복지부 고시 제2015-205호(약제)",
+    "terms": "",
+    "url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20151201&mtgMtrRegSno=0005&sno=1"
+   },
+   "body": "",
+   "cited_codes": [
+    "2015-205"
+   ],
+   "class_header": "[미상]",
+   "class_no": "미상",
+   "effective_date": "20151201",
+   "hira_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20151201&mtgMtrRegSno=0005&sno=1",
+   "key": "[미상]carvedilol6.25mg경구제",
+   "notice_number": "2015-205",
+   "sequence": "hira-7815135e6383691b",
+   "source_name": "건강보험심사평가원 보험인정기준",
+   "title": "Carvedilol 6.25mg 경구제(품명: 딜라트렌정 6.25mg 등)",
+   "valid_to": "20151201"
+  },
+  {
+   "action": "수록 기준",
+   "attachment_ordinal": 1,
+   "baseline_date": "20251001",
+   "body": "",
+   "book_pages": [
+    17,
+    17
+   ],
+   "class_header": "항암요법",
+   "class_no": "HIRA 항암요법",
+   "effective_date": "",
+   "end_unknown": true,
+   "hira_url": "https://www.hira.or.kr/ebooksc/2026/01/BZ202601052750163.pdf#page=50",
+   "key": "hira_onc:05eb6ed7085931ec24810b4f",
+   "link_only": true,
+   "notice_label": "공고",
+   "notice_number": "",
+   "page_path": "criteria/hira-onc-05eb6ed7085931ec24810b4f.html",
+   "sequence": ":d4a163ccfc10bcbd",
+   "series": "hira_onc",
+   "series_label": "HIRA 항암요법",
+   "source_name": "HIRA 항암요법",
+   "source_url": "https://www.hira.or.kr/ebooksc/2026/01/BZ202601052750163.pdf#page=50",
+   "status": "snapshot",
+   "title": "주요 암종별 항암요법",
+   "valid_to": ""
+  },
+  {
+   "action": "수록 기준",
+   "attachment_ordinal": 1,
+   "baseline_date": "20251001",
+   "body": "",
+   "book_pages": [
+    112,
+    112
+   ],
+   "class_header": "Ⅰ. 항암요법 › 주요 암종별 항암요법 › 28. 비호지킨림프종(Non-Hodgkin's Lymphoma) › [투여대상･투여단계･투여요법이 명시된 항암요법]",
+   "class_no": "HIRA 항암요법",
+   "effective_date": "",
+   "end_unknown": true,
+   "hira_url": "https://www.hira.or.kr/ebooksc/2026/01/BZ202601052750163.pdf#page=145",
+   "key": "hira_onc:Ⅰ/28/대상·단계 명시/1",
+   "link_only": true,
+   "notice_label": "공고",
+   "notice_number": "",
+   "page_path": "criteria/hira-onc-i-28-%EB%8C%80%EC%83%81-%EB%8B%A8%EA%B3%84-%EB%AA%85%EC%8B%9C-1.html",
+   "partial": true,
+   "sequence": ":d4a163ccfc10bcbd",
+   "series": "hira_onc",
+   "series_label": "HIRA 항암요법",
+   "source_name": "HIRA 항암요법",
+   "source_url": "https://www.hira.or.kr/ebooksc/2026/01/BZ202601052750163.pdf#page=145",
+   "status": "snapshot",
+   "title": "rituximab",
+   "valid_to": ""
+  },
+  {
+   "action": "수록 기준",
+   "attachment_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "attachment_ordinal": 1,
+   "body": "",
+   "cited_codes": [
+    "2023-56"
+   ],
+   "class_header": "I. 행위 › 제9장 처치 및 수술료 등",
+   "class_no": "보험급여",
+   "effective_date": "",
+   "key": "mohw_benefit:00198043f78c7ba0fe37ebbc",
+   "notice_label": "고시",
+   "notice_number": "2023-56",
+   "page_path": "criteria/mohw-benefit-00198043f78c7ba0fe37ebbc.html",
+   "sequence": "2100000221352:e604d8074067ace8",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "cells": [
+     [
+      167,
+      0
+     ],
+     [
+      167,
+      1
+     ],
+     [
+      167,
+      2
+     ]
+    ],
+    "rows": [
+     167,
+     167
+    ],
+    "table": 120
+   },
+   "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+   "status": "in_force",
+   "title": "당뇨병성 족부병변시 포비돈요오드액 담금처치의 급여기준",
+   "valid_to": "20230329"
+  },
+  {
+   "action": "변경",
+   "attachment_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "attachment_ordinal": 1,
+   "body": "",
+   "cited_codes": [
+    "2023-56"
+   ],
+   "class_header": "I. 행위 › 제9장 처치 및 수술료 등",
+   "class_no": "보험급여",
+   "effective_date": "20230329",
+   "key": "mohw_benefit:00198043f78c7ba0fe37ebbc",
+   "notice_label": "고시",
+   "notice_number": "2023-56",
+   "page_path": "criteria/mohw-benefit-00198043f78c7ba0fe37ebbc.html",
+   "sequence": "2100000221352:782f9afd16530bde",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "comparison": {
+     "cells": [
+      [
+       167,
+       0
+      ],
+      [
+       167,
+       1
+      ],
+      [
+       167,
+       2
+      ],
+      [
+       167,
+       3
+      ],
+      [
+       167,
+       5
+      ],
+      [
+       167,
+       7
+      ]
+     ],
+     "rows": [
+      167,
+      167
+     ],
+     "table": 120
+    },
+    "new": {
+     "cells": [
+      [
+       167,
+       3
+      ],
+      [
+       167,
+       5
+      ],
+      [
+       167,
+       7
+      ]
+     ],
+     "rows": [
+      167,
+      167
+     ],
+     "table": 120
+    },
+    "old": {
+     "cells": [
+      [
+       167,
+       0
+      ],
+      [
+       167,
+       1
+      ],
+      [
+       167,
+       2
+      ]
+     ],
+     "rows": [
+      167,
+      167
+     ],
+     "table": 120
+    }
+   },
+   "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+   "status": "in_force",
+   "title": "당뇨병발에 포비돈요오드액 담금처치 실시 시 급여기준",
+   "valid_to": ""
+  },
+  {
+   "action": "수록 기준",
+   "attachment_name": "(제2021-342호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정.hwp",
+   "attachment_ordinal": 2,
+   "body": "",
+   "cited_codes": [
+    "2021-342"
+   ],
+   "class_header": "Ⅶ. 호스피스 <신 설> › 제3장 호스피스 급여 별도산정",
+   "class_no": "보험급여",
+   "effective_date": "",
+   "key": "mohw_benefit:035657828fc10eec3e324cac",
+   "notice_label": "고시",
+   "notice_number": "2021-342",
+   "page_path": "criteria/mohw-benefit-035657828fc10eec3e324cac.html",
+   "partial": true,
+   "sequence": "2100000207629:d6599cea7ab264fd",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "cells": [
+     [
+      32,
+      0
+     ],
+     [
+      32,
+      1
+     ],
+     [
+      32,
+      2
+     ]
+    ],
+    "rows": [
+     32,
+     32
+    ],
+    "table": 22
+   },
+   "source_name": "(제2021-342호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정.hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000207629",
+   "status": "in_force",
+   "title": "가정형 호스피스전문기관 인력 기준",
+   "valid_to": "20220101"
+  },
+  {
+   "action": "삭제",
+   "attachment_name": "(제2021-342호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정.hwp",
+   "attachment_ordinal": 2,
+   "body": "",
+   "cited_codes": [
+    "2021-342"
+   ],
+   "class_header": "Ⅶ. 호스피스 <신 설> › 제3장 호스피스 급여 별도산정",
+   "class_no": "보험급여",
+   "effective_date": "20220101",
+   "key": "mohw_benefit:035657828fc10eec3e324cac",
+   "notice_label": "고시",
+   "notice_number": "2021-342",
+   "page_path": "criteria/mohw-benefit-035657828fc10eec3e324cac.html",
+   "sequence": "2100000207629:b41f23cb793611df",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "comparison": {
+     "cells": [
+      [
+       32,
+       0
+      ],
+      [
+       32,
+       1
+      ],
+      [
+       32,
+       2
+      ],
+      [
+       32,
+       3
+      ],
+      [
+       32,
+       4
+      ],
+      [
+       32,
+       5
+      ]
+     ],
+     "rows": [
+      32,
+      32
+     ],
+     "table": 22
+    },
+    "new": {
+     "cells": [
+      [
+       32,
+       3
+      ],
+      [
+       32,
+       4
+      ],
+      [
+       32,
+       5
+      ]
+     ],
+     "rows": [
+      32,
+      36
+     ],
+     "table": 22
+    },
+    "old": {
+     "cells": [
+      [
+       32,
+       0
+      ],
+      [
+       32,
+       1
+      ],
+      [
+       32,
+       2
+      ]
+     ],
+     "rows": [
+      32,
+      32
+     ],
+     "table": 22
+    }
+   },
+   "source_name": "(제2021-342호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정.hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000207629",
+   "status": "deleted",
+   "title": "가정형 호스피스전문기관 인력 기준",
+   "valid_to": ""
+  },
+  {
+   "action": "신설",
+   "attachment_name": "(2021-21호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정(2월시행).hwp",
+   "attachment_ordinal": 2,
+   "body": "",
+   "cited_codes": [
+    "2021-21"
+   ],
+   "class_header": "I. 행위 › 제2장 검사료",
+   "class_no": "보험급여",
+   "effective_date": "20210201",
+   "key": "mohw_benefit:037e6684b8d447c2ec4edc8c",
+   "notice_label": "고시",
+   "notice_number": "2021-21",
+   "page_path": "criteria/mohw-benefit-037e6684b8d447c2ec4edc8c.html",
+   "sequence": "2100000197530:eb0b264850170b06",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "comparison": {
+     "cells": [
+      [
+       19,
+       0
+      ],
+      [
+       19,
+       1
+      ],
+      [
+       19,
+       4
+      ],
+      [
+       19,
+       8
+      ],
+      [
+       19,
+       10
+      ],
+      [
+       19,
+       11
+      ]
+     ],
+     "rows": [
+      19,
+      19
+     ],
+     "table": 15
+    },
+    "new": {
+     "cells": [
+      [
+       19,
+       8
+      ],
+      [
+       19,
+       10
+      ],
+      [
+       19,
+       11
+      ]
+     ],
+     "rows": [
+      19,
+      19
+     ],
+     "table": 15
+    },
+    "old": {
+     "cells": [
+      [
+       19,
+       0
+      ],
+      [
+       19,
+       1
+      ],
+      [
+       19,
+       4
+      ]
+     ],
+     "rows": [
+      19,
+      19
+     ],
+     "table": 15
+    }
+   },
+   "source_name": "(2021-21호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정(2월시행).hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000197530",
+   "status": "in_force",
+   "title": "누641나(1) 주. Toxoplasma IgG 항체 결합력 검사의 급여기준",
+   "valid_to": "20210701"
+  },
+  {
+   "action": "변경",
+   "attachment_name": "(2021-183호,'21.6.29.발령)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정안(7월시행)_최종.hwp",
+   "attachment_ordinal": 1,
+   "body": "",
+   "cited_codes": [
+    "2021-183"
+   ],
+   "class_header": "I. 행위 › 제2장 검사료",
+   "class_no": "보험급여",
+   "effective_date": "20210701",
+   "key": "mohw_benefit:037e6684b8d447c2ec4edc8c",
+   "notice_label": "고시",
+   "notice_number": "2021-183",
+   "page_path": "criteria/mohw-benefit-037e6684b8d447c2ec4edc8c.html",
+   "sequence": "2100000202405:e10f2b4cbf2a7c69",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "comparison": {
+     "cells": [
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "rows": [
+      6,
+      6
+     ],
+     "table": 11
+    },
+    "new": {
+     "cells": [
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "rows": [
+      6,
+      6
+     ],
+     "table": 11
+    },
+    "old": {
+     "cells": [
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       3
+      ]
+     ],
+     "rows": [
+      6,
+      6
+     ],
+     "table": 11
+    }
+   },
+   "source_name": "(2021-183호,'21.6.29.발령)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정안(7월시행)_최종.hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000202405",
+   "status": "in_force",
+   "title": "누641나(1)주Toxoplasma IgG 항체 결합력 \n검사의 \n급여기준",
+   "valid_to": ""
+  },
+  {
+   "action": "수록 기준",
+   "attachment_name": "(제2023-102호) 요양급여의 적용기준 및 방법에 관한 세부사항_일부개정.hwp",
+   "attachment_ordinal": 1,
+   "body": "",
+   "cited_codes": [
+    "2023-102"
+   ],
+   "class_header": "I. 행위 › 제7장 이학요법료",
+   "class_no": "보험급여",
+   "effective_date": "",
+   "end_unknown": true,
+   "key": "mohw_benefit:05e8cd73d76657ee8d1f9f66",
+   "notice_label": "고시",
+   "notice_number": "2023-102",
+   "page_path": "criteria/mohw-benefit-05e8cd73d76657ee8d1f9f66.html",
+   "partial": true,
+   "sequence": "2100000224676:4c892317fe0bc5d9",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "cells": [
+     [
+      17,
+      0
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      17,
+      2
+     ]
+    ],
+    "rows": [
+     17,
+     17
+    ],
+    "table": 27
+   },
+   "source_name": "(제2023-102호) 요양급여의 적용기준 및 방법에 관한 세부사항_일부개정.hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000224676",
+   "status": "in_force",
+   "title": "심장재활 급여기준",
+   "unverified_from": "20230601",
+   "valid_to": ""
+  },
+  {
+   "action": "수록 기준",
+   "attachment_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "attachment_ordinal": 1,
+   "body": "",
+   "cited_codes": [
+    "2023-56"
+   ],
+   "class_header": "Ⅲ. 치료재료 › 제3장 마취료",
+   "class_no": "보험급여",
+   "effective_date": "",
+   "key": "mohw_benefit:261fe4d9f8021958713c90f1",
+   "notice_label": "고시",
+   "notice_number": "2023-56",
+   "page_path": "criteria/mohw-benefit-261fe4d9f8021958713c90f1.html",
+   "sequence": "2100000221352:df6c82b8bba65606",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "cells": [
+     [
+      9,
+      0
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      10,
+      1
+     ]
+    ],
+    "rows": [
+     9,
+     10
+    ],
+    "table": 121
+   },
+   "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+   "status": "in_force",
+   "title": "경막외 신경차단술 중 피하매몰 저장기펌프 \n삽입술에 의한 방법 시 \n사용하는 지속적 \n경막외블록크용(PORT& CATHETER)\n치료재료 급여기준",
+   "valid_to": "20230329"
+  },
+  {
+   "action": "변경",
+   "attachment_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "attachment_ordinal": 1,
+   "body": "",
+   "cited_codes": [
+    "2023-56"
+   ],
+   "class_header": "Ⅲ. 치료재료 › 제3장 마취료",
+   "class_no": "보험급여",
+   "effective_date": "20230329",
+   "key": "mohw_benefit:261fe4d9f8021958713c90f1",
+   "notice_label": "고시",
+   "notice_number": "2023-56",
+   "page_path": "criteria/mohw-benefit-261fe4d9f8021958713c90f1.html",
+   "sequence": "2100000221352:3f767b9b04b72195",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "comparison": {
+     "cells": [
+      [
+       9,
+       0
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       9,
+       3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       10,
+       3
+      ]
+     ],
+     "rows": [
+      9,
+      10
+     ],
+     "table": 121
+    },
+    "new": {
+     "cells": [
+      [
+       9,
+       2
+      ],
+      [
+       9,
+       3
+      ],
+      [
+       10,
+       3
+      ]
+     ],
+     "rows": [
+      9,
+      10
+     ],
+     "table": 121
+    },
+    "old": {
+     "cells": [
+      [
+       9,
+       0
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "rows": [
+      9,
+      10
+     ],
+     "table": 121
+    }
+   },
+   "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+   "status": "in_force",
+   "title": "지속적 경막외블록크용(PORT& CATHETER)\n치료재료의 급여기준",
+   "valid_to": ""
+  },
+  {
+   "action": "수록 기준",
+   "attachment_name": "(제2021-291호) 요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(12월시행).hwp",
+   "attachment_ordinal": 1,
+   "body": "",
+   "cited_codes": [
+    "2021-291",
+    "자654",
+    "자654-1"
+   ],
+   "class_header": "I. 행위 › 제9장 처치 및 수술료 등",
+   "class_no": "보험급여",
+   "effective_date": "",
+   "key": "mohw_benefit:3c60cfd7fe1a20a47f52d736",
+   "notice_label": "고시",
+   "notice_number": "2021-291",
+   "page_path": "criteria/mohw-benefit-3c60cfd7fe1a20a47f52d736.html",
+   "partial": true,
+   "sequence": "2100000206546:d6426662a8fde28f",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "cells": [
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      2
+     ],
+     [
+      40,
+      3
+     ]
+    ],
+    "rows": [
+     40,
+     40
+    ],
+    "table": 10
+   },
+   "source_name": "(제2021-291호) 요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(12월시행).hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000206546",
+   "status": "in_force",
+   "title": "부정맥\n고주파절제술(RFA) 또는 냉각절제술을 각각 2 부위 이상의 병변에 시행시 수기료\n산정방법",
+   "valid_to": "20211201"
+  },
+  {
+   "action": "변경",
+   "attachment_name": "(제2021-291호) 요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(12월시행).hwp",
+   "attachment_ordinal": 1,
+   "body": "",
+   "cited_codes": [
+    "2021-291",
+    "자654",
+    "자654-1"
+   ],
+   "class_header": "I. 행위 › 제9장 처치 및 수술료 등",
+   "class_no": "보험급여",
+   "effective_date": "20211201",
+   "key": "mohw_benefit:3c60cfd7fe1a20a47f52d736",
+   "notice_label": "고시",
+   "notice_number": "2021-291",
+   "page_path": "criteria/mohw-benefit-3c60cfd7fe1a20a47f52d736.html",
+   "sequence": "2100000206546:68eae501ac968662",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "comparison": {
+     "cells": [
+      [
+       40,
+       0
+      ],
+      [
+       40,
+       2
+      ],
+      [
+       40,
+       3
+      ],
+      [
+       40,
+       5
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       40,
+       7
+      ]
+     ],
+     "rows": [
+      40,
+      40
+     ],
+     "table": 10
+    },
+    "new": {
+     "cells": [
+      [
+       40,
+       5
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       40,
+       7
+      ]
+     ],
+     "rows": [
+      40,
+      40
+     ],
+     "table": 10
+    },
+    "old": {
+     "cells": [
+      [
+       40,
+       0
+      ],
+      [
+       40,
+       2
+      ],
+      [
+       40,
+       3
+      ]
+     ],
+     "rows": [
+      40,
+      40
+     ],
+     "table": 10
+    }
+   },
+   "source_name": "(제2021-291호) 요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(12월시행).hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000206546",
+   "status": "in_force",
+   "title": "부정맥\n고주파절제술(RFA) 또는 냉각절제술을 각각 2 부위 이상의 병변에 시행시 수기료\n산정방법",
+   "valid_to": "20230329"
+  },
+  {
+   "action": "변경",
+   "attachment_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "attachment_ordinal": 1,
+   "body": "",
+   "cited_codes": [
+    "2023-56",
+    "자654",
+    "자654-1"
+   ],
+   "class_header": "I. 행위 › 제9장 처치 및 수술료 등",
+   "class_no": "보험급여",
+   "effective_date": "20230329",
+   "key": "mohw_benefit:3c60cfd7fe1a20a47f52d736",
+   "notice_label": "고시",
+   "notice_number": "2023-56",
+   "page_path": "criteria/mohw-benefit-3c60cfd7fe1a20a47f52d736.html",
+   "sequence": "2100000221352:4d04f957ac7f7ebc",
+   "series": "mohw_benefit",
+   "series_label": "보험급여",
+   "source_locator": {
+    "comparison": {
+     "cells": [
+      [
+       315,
+       0
+      ],
+      [
+       315,
+       1
+      ],
+      [
+       315,
+       2
+      ],
+      [
+       315,
+       3
+      ],
+      [
+       315,
+       5
+      ],
+      [
+       315,
+       7
+      ],
+      [
+       316,
+       2
+      ],
+      [
+       316,
+       7
+      ]
+     ],
+     "rows": [
+      315,
+      316
+     ],
+     "table": 120
+    },
+    "new": {
+     "cells": [
+      [
+       315,
+       3
+      ],
+      [
+       315,
+       5
+      ],
+      [
+       315,
+       7
+      ],
+      [
+       316,
+       7
+      ]
+     ],
+     "rows": [
+      315,
+      316
+     ],
+     "table": 120
+    },
+    "old": {
+     "cells": [
+      [
+       315,
+       0
+      ],
+      [
+       315,
+       1
+      ],
+      [
+       315,
+       2
+      ],
+      [
+       316,
+       2
+      ]
+     ],
+     "rows": [
+      315,
+      316
+     ],
+     "table": 120
+    }
+   },
+   "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
+   "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+   "status": "in_force",
+   "title": "자654 부정맥의 고주파절제술\n(RFA) 또는 자654-1 부정맥의 냉각절제술을 각각 2부위 이상의 병변에 시행 시 \n수가 산정방법",
+   "valid_to": "20260501"
+  }
+ ],
+ "origins": [
+  {
+   "artifact_sha256": "528cc6985d40def09b8f95334ed64ccd0ed7c00895dd457c1b25f84f2289dcf2",
+   "attachment_ordinal": 2,
+   "source": "mohw_drug"
+  },
+  {
+   "artifact_sha256": "e59c59e64c142823b11bd8d0071b2b85574c412422b47e828a7b9316bcf01c6f",
+   "attachment_ordinal": 2,
+   "source": "mohw_drug"
+  },
+  {
+   "artifact_sha256": "68d1ac6d39ad817ad89ee5009515f6f75b398418b996dae143e08b9b3f737ca9",
+   "attachment_ordinal": 3,
+   "source": "mohw_drug"
+  },
+  {
+   "artifact_sha256": "fb54c5e744c8c1f77f2d0125022a174187441b7c902f375d17b6280ab81f8a9a",
+   "attachment_ordinal": 3,
+   "source": "mohw_drug"
+  },
+  {
+   "artifact_sha256": "528cc6985d40def09b8f95334ed64ccd0ed7c00895dd457c1b25f84f2289dcf2",
+   "attachment_ordinal": 2,
+   "source": "mohw_drug"
+  },
+  {
+   "artifact_sha256": "ba9581d5b80d34dfa887e4db80158f76e726e2ab7d5e90c8c88c98bff54df9f5",
+   "attachment_ordinal": 1,
+   "source": "hira_drug"
+  },
+  {
+   "artifact_sha256": "89a48a7d47fdf172ee657e0c626452742acd9b4009d854cff26dd70dd876aaea",
+   "attachment_ordinal": 1,
+   "source": "hira_drug"
+  },
+  {
+   "artifact_sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+   "attachment_ordinal": 1,
+   "source": "hira_onc"
+  },
+  {
+   "artifact_sha256": "d4a163ccfc10bcbd339aca5fe07863011d4ecab3dabd8e78e807cb91a1e8cc53",
+   "attachment_ordinal": 1,
+   "source": "hira_onc"
+  },
+  {
+   "artifact_sha256": "6f5e1bc19bf297054e7602a4b02d48f56c044c3922f6aade3725621223a9007d",
+   "attachment_ordinal": 1,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "6f5e1bc19bf297054e7602a4b02d48f56c044c3922f6aade3725621223a9007d",
+   "attachment_ordinal": 1,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "d9c0bf191346cb913fb3277e71276831e822047de29641faee43a3b378ba340a",
+   "attachment_ordinal": 2,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "d9c0bf191346cb913fb3277e71276831e822047de29641faee43a3b378ba340a",
+   "attachment_ordinal": 2,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "78d0e048bd39819dca7dfffb7cd918c9cc283453518a24ac2cf17a06fff18d31",
+   "attachment_ordinal": 2,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "2f8f331e7d75226b419bfb4eaf49c78b25cb1a9908ceaef8b8bb430674d3664e",
+   "attachment_ordinal": 1,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "bcfc0f2907d9395968e94573a56a818c7da5622edf981d80e8e383b89a30c6b8",
+   "attachment_ordinal": 1,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "6f5e1bc19bf297054e7602a4b02d48f56c044c3922f6aade3725621223a9007d",
+   "attachment_ordinal": 1,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "6f5e1bc19bf297054e7602a4b02d48f56c044c3922f6aade3725621223a9007d",
+   "attachment_ordinal": 1,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "16da7a8975ac3a2dbad556bb58b5b677fd83b8a5add79cc3c3b7c6b6c84ee4e9",
+   "attachment_ordinal": 1,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "16da7a8975ac3a2dbad556bb58b5b677fd83b8a5add79cc3c3b7c6b6c84ee4e9",
+   "attachment_ordinal": 1,
+   "source": "mohw_benefit"
+  },
+  {
+   "artifact_sha256": "6f5e1bc19bf297054e7602a4b02d48f56c044c3922f6aade3725621223a9007d",
+   "attachment_ordinal": 1,
+   "source": "mohw_benefit"
+  }
+ ],
+ "coverage": {
+  "benefit_members": [
+   {
+    "domain": "행위",
+    "item_id": "mohw_benefit:00198043f78c7ba0fe37ebbc",
+    "kind": "operative",
+    "known_from": "20230329",
+    "notice_number": "2023-56",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+    "page_path": "criteria/mohw-benefit-00198043f78c7ba0fe37ebbc.html",
+    "path_display": [
+     "행위",
+     "제9장 처치 및 수술료 등"
+    ],
+    "proof": [
+     {
+      "attachment_ordinal": 1,
+      "attachment_sha256": "6f5e1bc19bf297054e7602a4b02d48f56c044c3922f6aade3725621223a9007d",
+      "checked_through": "20261219",
+      "locator": {
+       "comparison": {
+        "cells": [
+         [
+          167,
+          0
+         ],
+         [
+          167,
+          1
+         ],
+         [
+          167,
+          2
+         ],
+         [
+          167,
+          3
+         ],
+         [
+          167,
+          5
+         ],
+         [
+          167,
+          7
+         ]
+        ],
+        "rows": [
+         167,
+         167
+        ],
+        "table": 120
+       },
+       "new": {
+        "cells": [
+         [
+          167,
+          3
+         ],
+         [
+          167,
+          5
+         ],
+         [
+          167,
+          7
+         ]
+        ],
+        "rows": [
+         167,
+         167
+        ],
+        "table": 120
+       },
+       "old": {
+        "cells": [
+         [
+          167,
+          0
+         ],
+         [
+          167,
+          1
+         ],
+         [
+          167,
+          2
+         ]
+        ],
+        "rows": [
+         167,
+         167
+        ],
+        "table": 120
+       }
+      }
+     }
+    ],
+    "revision_id": "782f9afd16530bde",
+    "title_display": "당뇨병발에 포비돈요오드액 담금처치 실시 시 급여기준",
+    "unverified_from": null,
+    "valid_from": "20230329",
+    "valid_to": null
+   },
+   {
+    "domain": "행위",
+    "item_id": "mohw_benefit:00198043f78c7ba0fe37ebbc",
+    "kind": "observation",
+    "known_from": null,
+    "notice_number": "2023-56",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+    "page_path": "criteria/mohw-benefit-00198043f78c7ba0fe37ebbc.html",
+    "path_display": [
+     "행위",
+     "제9장 처치 및 수술료 등"
+    ],
+    "proof": [],
+    "revision_id": "e604d8074067ace8",
+    "title_display": "당뇨병성 족부병변시 포비돈요오드액 담금처치의 급여기준",
+    "unverified_from": null,
+    "valid_from": null,
+    "valid_to": "20230329"
+   },
+   {
+    "domain": "호스피스",
+    "item_id": "mohw_benefit:035657828fc10eec3e324cac",
+    "kind": "deletion",
+    "known_from": "20220101",
+    "notice_number": "2021-342",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000207629",
+    "page_path": "criteria/mohw-benefit-035657828fc10eec3e324cac.html",
+    "path_display": [
+     "호스피스",
+     "<신 설>",
+     "제3장 호스피스 급여 별도산정"
+    ],
+    "proof": [
+     {
+      "attachment_ordinal": 2,
+      "attachment_sha256": "d9c0bf191346cb913fb3277e71276831e822047de29641faee43a3b378ba340a",
+      "checked_through": "20261219",
+      "locator": {
+       "comparison": {
+        "cells": [
+         [
+          32,
+          0
+         ],
+         [
+          32,
+          1
+         ],
+         [
+          32,
+          2
+         ],
+         [
+          32,
+          3
+         ],
+         [
+          32,
+          4
+         ],
+         [
+          32,
+          5
+         ]
+        ],
+        "rows": [
+         32,
+         32
+        ],
+        "table": 22
+       },
+       "new": {
+        "cells": [
+         [
+          32,
+          3
+         ],
+         [
+          32,
+          4
+         ],
+         [
+          32,
+          5
+         ]
+        ],
+        "rows": [
+         32,
+         36
+        ],
+        "table": 22
+       },
+       "old": {
+        "cells": [
+         [
+          32,
+          0
+         ],
+         [
+          32,
+          1
+         ],
+         [
+          32,
+          2
+         ]
+        ],
+        "rows": [
+         32,
+         32
+        ],
+        "table": 22
+       }
+      }
+     }
+    ],
+    "revision_id": "b41f23cb793611df",
+    "title_display": "가정형 호스피스전문기관 인력 기준",
+    "unverified_from": null,
+    "valid_from": "20220101",
+    "valid_to": null
+   },
+   {
+    "domain": "호스피스",
+    "item_id": "mohw_benefit:035657828fc10eec3e324cac",
+    "kind": "observation",
+    "known_from": null,
+    "notice_number": "2021-342",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000207629",
+    "page_path": "criteria/mohw-benefit-035657828fc10eec3e324cac.html",
+    "path_display": [
+     "호스피스",
+     "<신 설>",
+     "제3장 호스피스 급여 별도산정"
+    ],
+    "proof": [],
+    "revision_id": "d6599cea7ab264fd",
+    "title_display": "가정형 호스피스전문기관 인력 기준",
+    "unverified_from": null,
+    "valid_from": null,
+    "valid_to": "20220101"
+   },
+   {
+    "domain": "행위",
+    "item_id": "mohw_benefit:037e6684b8d447c2ec4edc8c",
+    "kind": "operative",
+    "notice_number": "2021-183",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000202405",
+    "page_path": "criteria/mohw-benefit-037e6684b8d447c2ec4edc8c.html",
+    "path_display": [
+     "행위",
+     "제2장 검사료"
+    ],
+    "proof": [
+     {
+      "attachment_ordinal": 1,
+      "attachment_sha256": "2f8f331e7d75226b419bfb4eaf49c78b25cb1a9908ceaef8b8bb430674d3664e",
+      "checked_through": "20261219",
+      "locator": {
+       "comparison": {
+        "cells": [
+         [
+          6,
+          0
+         ],
+         [
+          6,
+          1
+         ],
+         [
+          6,
+          3
+         ],
+         [
+          6,
+          5
+         ],
+         [
+          6,
+          6
+         ],
+         [
+          6,
+          7
+         ]
+        ],
+        "rows": [
+         6,
+         6
+        ],
+        "table": 11
+       },
+       "new": {
+        "cells": [
+         [
+          6,
+          5
+         ],
+         [
+          6,
+          6
+         ],
+         [
+          6,
+          7
+         ]
+        ],
+        "rows": [
+         6,
+         6
+        ],
+        "table": 11
+       },
+       "old": {
+        "cells": [
+         [
+          6,
+          0
+         ],
+         [
+          6,
+          1
+         ],
+         [
+          6,
+          3
+         ]
+        ],
+        "rows": [
+         6,
+         6
+        ],
+        "table": 11
+       }
+      }
+     }
+    ],
+    "revision_id": "e10f2b4cbf2a7c69",
+    "title_display": "누641나(1)주Toxoplasma IgG 항체 결합력 검사의 급여기준",
+    "unverified_from": null,
+    "valid_from": "20210701",
+    "valid_to": null
+   },
+   {
+    "domain": "행위",
+    "item_id": "mohw_benefit:037e6684b8d447c2ec4edc8c",
+    "kind": "operative",
+    "notice_number": "2021-21",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000197530",
+    "page_path": "criteria/mohw-benefit-037e6684b8d447c2ec4edc8c.html",
+    "path_display": [
+     "행위",
+     "제2장 검사료"
+    ],
+    "proof": [
+     {
+      "attachment_ordinal": 2,
+      "attachment_sha256": "78d0e048bd39819dca7dfffb7cd918c9cc283453518a24ac2cf17a06fff18d31",
+      "checked_through": "20261219",
+      "locator": {
+       "comparison": {
+        "cells": [
+         [
+          19,
+          0
+         ],
+         [
+          19,
+          1
+         ],
+         [
+          19,
+          4
+         ],
+         [
+          19,
+          8
+         ],
+         [
+          19,
+          10
+         ],
+         [
+          19,
+          11
+         ]
+        ],
+        "rows": [
+         19,
+         19
+        ],
+        "table": 15
+       },
+       "new": {
+        "cells": [
+         [
+          19,
+          8
+         ],
+         [
+          19,
+          10
+         ],
+         [
+          19,
+          11
+         ]
+        ],
+        "rows": [
+         19,
+         19
+        ],
+        "table": 15
+       },
+       "old": {
+        "cells": [
+         [
+          19,
+          0
+         ],
+         [
+          19,
+          1
+         ],
+         [
+          19,
+          4
+         ]
+        ],
+        "rows": [
+         19,
+         19
+        ],
+        "table": 15
+       }
+      }
+     }
+    ],
+    "revision_id": "eb0b264850170b06",
+    "title_display": "누641나(1) 주. Toxoplasma IgG 항체 결합력 검사의 급여기준",
+    "unverified_from": null,
+    "valid_from": "20210201",
+    "valid_to": "20210701"
+   },
+   {
+    "domain": "행위",
+    "item_id": "mohw_benefit:05e8cd73d76657ee8d1f9f66",
+    "kind": "observation",
+    "known_from": null,
+    "notice_number": "2023-102",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000224676",
+    "page_path": "criteria/mohw-benefit-05e8cd73d76657ee8d1f9f66.html",
+    "path_display": [
+     "행위",
+     "제7장 이학요법료"
+    ],
+    "proof": [],
+    "revision_id": "4c892317fe0bc5d9",
+    "title_display": "심장재활 급여기준",
+    "unverified_from": "20230601",
+    "valid_from": null,
+    "valid_to": null
+   },
+   {
+    "conflicts": [
+     [
+      "20230329",
+      "20261201"
+     ]
+    ],
+    "domain": "치료재료",
+    "item_id": "mohw_benefit:261fe4d9f8021958713c90f1",
+    "kind": "operative",
+    "known_from": "20230329",
+    "notice_number": "2023-56",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+    "page_path": "criteria/mohw-benefit-261fe4d9f8021958713c90f1.html",
+    "path_display": [
+     "치료재료",
+     "제3장 마취료"
+    ],
+    "proof": [
+     {
+      "attachment_ordinal": 1,
+      "attachment_sha256": "6f5e1bc19bf297054e7602a4b02d48f56c044c3922f6aade3725621223a9007d",
+      "checked_through": "20261130",
+      "locator": {
+       "comparison": {
+        "cells": [
+         [
+          9,
+          0
+         ],
+         [
+          9,
+          1
+         ],
+         [
+          9,
+          2
+         ],
+         [
+          9,
+          3
+         ],
+         [
+          10,
+          1
+         ],
+         [
+          10,
+          3
+         ]
+        ],
+        "rows": [
+         9,
+         10
+        ],
+        "table": 121
+       },
+       "new": {
+        "cells": [
+         [
+          9,
+          2
+         ],
+         [
+          9,
+          3
+         ],
+         [
+          10,
+          3
+         ]
+        ],
+        "rows": [
+         9,
+         10
+        ],
+        "table": 121
+       },
+       "old": {
+        "cells": [
+         [
+          9,
+          0
+         ],
+         [
+          9,
+          1
+         ],
+         [
+          10,
+          1
+         ]
+        ],
+        "rows": [
+         9,
+         10
+        ],
+        "table": 121
+       }
+      }
+     }
+    ],
+    "revision_id": "3f767b9b04b72195",
+    "title_display": "지속적 경막외블록크용(PORT& CATHETER) 치료재료의 급여기준",
+    "unverified_from": "20261201",
+    "valid_from": "20230329",
+    "valid_to": null
+   },
+   {
+    "domain": "치료재료",
+    "item_id": "mohw_benefit:261fe4d9f8021958713c90f1",
+    "kind": "observation",
+    "known_from": null,
+    "notice_number": "2023-56",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+    "page_path": "criteria/mohw-benefit-261fe4d9f8021958713c90f1.html",
+    "path_display": [
+     "치료재료",
+     "제3장 마취료"
+    ],
+    "proof": [],
+    "revision_id": "df6c82b8bba65606",
+    "title_display": "경막외 신경차단술 중 피하매몰 저장기펌프 삽입술에 의한 방법 시 사용하는 지속적 경막외블록크용(PORT& CATHETER) 치료재료 급여기준",
+    "unverified_from": null,
+    "valid_from": null,
+    "valid_to": "20230329"
+   },
+   {
+    "domain": "행위",
+    "item_id": "mohw_benefit:3c60cfd7fe1a20a47f52d736",
+    "kind": "operative",
+    "known_from": "20230329",
+    "notice_number": "2023-56",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
+    "page_path": "criteria/mohw-benefit-3c60cfd7fe1a20a47f52d736.html",
+    "path_display": [
+     "행위",
+     "제9장 처치 및 수술료 등"
+    ],
+    "proof": [
+     {
+      "attachment_ordinal": 1,
+      "attachment_sha256": "6f5e1bc19bf297054e7602a4b02d48f56c044c3922f6aade3725621223a9007d",
+      "checked_through": "20261219",
+      "locator": {
+       "comparison": {
+        "cells": [
+         [
+          315,
+          0
+         ],
+         [
+          315,
+          1
+         ],
+         [
+          315,
+          2
+         ],
+         [
+          315,
+          3
+         ],
+         [
+          315,
+          5
+         ],
+         [
+          315,
+          7
+         ],
+         [
+          316,
+          2
+         ],
+         [
+          316,
+          7
+         ]
+        ],
+        "rows": [
+         315,
+         316
+        ],
+        "table": 120
+       },
+       "new": {
+        "cells": [
+         [
+          315,
+          3
+         ],
+         [
+          315,
+          5
+         ],
+         [
+          315,
+          7
+         ],
+         [
+          316,
+          7
+         ]
+        ],
+        "rows": [
+         315,
+         316
+        ],
+        "table": 120
+       },
+       "old": {
+        "cells": [
+         [
+          315,
+          0
+         ],
+         [
+          315,
+          1
+         ],
+         [
+          315,
+          2
+         ],
+         [
+          316,
+          2
+         ]
+        ],
+        "rows": [
+         315,
+         316
+        ],
+        "table": 120
+       }
+      }
+     }
+    ],
+    "revision_id": "4d04f957ac7f7ebc",
+    "successor": {
+     "domain": "행위",
+     "effective": "20260501",
+     "item_id": "mohw_benefit:726462cca4226f2e028cca20",
+     "page_path": "criteria/mohw-benefit-726462cca4226f2e028cca20.html#revision-db50c997472ad03a",
+     "revision_id": "db50c997472ad03a",
+     "title_display": "자654 부정맥의 고주파 절제술 (RFA), 자654-1 부정맥의 냉각절제술 또는 자654-2 심방세동의 펄스장 절제술을 각각 2부위 이상의 병변에 시행 시 수가 산정방법"
+    },
+    "title_display": "자654 부정맥의 고주파절제술 (RFA) 또는 자654-1 부정맥의 냉각절제술을 각각 2부위 이상의 병변에 시행 시 수가 산정방법",
+    "unverified_from": null,
+    "valid_from": "20230329",
+    "valid_to": "20260501"
+   },
+   {
+    "domain": "행위",
+    "item_id": "mohw_benefit:3c60cfd7fe1a20a47f52d736",
+    "kind": "operative",
+    "known_from": "20211201",
+    "notice_number": "2021-291",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000206546",
+    "page_path": "criteria/mohw-benefit-3c60cfd7fe1a20a47f52d736.html",
+    "path_display": [
+     "행위",
+     "제9장 처치 및 수술료 등"
+    ],
+    "proof": [
+     {
+      "attachment_ordinal": 1,
+      "attachment_sha256": "16da7a8975ac3a2dbad556bb58b5b677fd83b8a5add79cc3c3b7c6b6c84ee4e9",
+      "checked_through": "20261219",
+      "locator": {
+       "comparison": {
+        "cells": [
+         [
+          40,
+          0
+         ],
+         [
+          40,
+          2
+         ],
+         [
+          40,
+          3
+         ],
+         [
+          40,
+          5
+         ],
+         [
+          40,
+          6
+         ],
+         [
+          40,
+          7
+         ]
+        ],
+        "rows": [
+         40,
+         40
+        ],
+        "table": 10
+       },
+       "new": {
+        "cells": [
+         [
+          40,
+          5
+         ],
+         [
+          40,
+          6
+         ],
+         [
+          40,
+          7
+         ]
+        ],
+        "rows": [
+         40,
+         40
+        ],
+        "table": 10
+       },
+       "old": {
+        "cells": [
+         [
+          40,
+          0
+         ],
+         [
+          40,
+          2
+         ],
+         [
+          40,
+          3
+         ]
+        ],
+        "rows": [
+         40,
+         40
+        ],
+        "table": 10
+       }
+      }
+     }
+    ],
+    "revision_id": "68eae501ac968662",
+    "title_display": "부정맥 고주파절제술(RFA) 또는 냉각절제술을 각각 2 부위 이상의 병변에 시행시 수기료 산정방법",
+    "unverified_from": null,
+    "valid_from": "20211201",
+    "valid_to": "20230329"
+   },
+   {
+    "domain": "행위",
+    "item_id": "mohw_benefit:3c60cfd7fe1a20a47f52d736",
+    "kind": "observation",
+    "known_from": null,
+    "notice_number": "2021-291",
+    "official_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000206546",
+    "page_path": "criteria/mohw-benefit-3c60cfd7fe1a20a47f52d736.html",
+    "path_display": [
+     "행위",
+     "제9장 처치 및 수술료 등"
+    ],
+    "proof": [],
+    "revision_id": "d6426662a8fde28f",
+    "title_display": "부정맥 고주파절제술(RFA) 또는 냉각절제술을 각각 2 부위 이상의 병변에 시행시 수기료 산정방법",
+    "unverified_from": null,
+    "valid_from": null,
+    "valid_to": "20211201"
+   }
+  ],
+  "date_members": [
+   {
+    "action": "변경",
+    "attachment_ordinal": 2,
+    "item_id": "[119]donepezil경구제",
+    "kind": "operative",
+    "known_from": "20220701",
+    "ledger_revision_id": "4d94f79ad522a453",
+    "notice_number": "2022-160",
+    "official_url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000212524",
+    "predecessor": {
+     "domain": "약제",
+     "effective": "20220701",
+     "item_id": "[119]donepezil경구제(구강붕해정포함)",
+     "page_path": "criteria/119-donepezil%EA%B2%BD%EA%B5%AC%EC%A0%9C-%EA%B5%AC%EA%B0%95%EB%B6%95%ED%95%B4%EC%A0%95%ED%8F%AC%ED%95%A8.html#revision-ce01546058a4b17a",
+     "revision_id": "ce01546058a4b17a",
+     "title_display": "Donepezil 경구제(구강붕해정 포함) (품명: 아리셉트정 등, 아리셉트에비스정 등)"
+    },
+    "proof": [
+     {
+      "checked_through": "20261219"
+     }
+    ],
+    "revision_id": "2100000212524",
+    "supersedes": null,
+    "unverified_from": null,
+    "valid_from": "20220701",
+    "valid_to": "20220801"
+   },
+   {
+    "action": "변경",
+    "attachment_ordinal": 2,
+    "item_id": "[119]donepezil경구제",
+    "kind": "observation",
+    "known_from": "20220701",
+    "ledger_revision_id": "39f625fc23f09930",
+    "notice_number": "2022-181",
+    "official_url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000213326",
+    "partial": true,
+    "proof": [],
+    "revision_id": "2100000213326",
+    "supersedes": "4d94f79ad522a453",
+    "unverified_from": null,
+    "valid_from": "20220801",
+    "valid_to": "20230901"
+   },
+   {
+    "action": "변경",
+    "attachment_ordinal": 3,
+    "item_id": "[119]donepezil경구제",
+    "kind": "operative",
+    "known_from": "20220701",
+    "ledger_revision_id": "06dcef76ed2d0c40",
+    "notice_number": "2023-165",
+    "official_url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000228778",
+    "proof": [
+     {
+      "checked_through": "20261219"
+     }
+    ],
+    "revision_id": "2100000228778",
+    "supersedes": "39f625fc23f09930",
+    "unverified_from": null,
+    "valid_from": "20230901",
+    "valid_to": "20250501"
+   },
+   {
+    "action": "변경",
+    "attachment_ordinal": 3,
+    "item_id": "[119]donepezil경구제",
+    "kind": "operative",
+    "known_from": "20220701",
+    "ledger_revision_id": "66edfd8a52f197ed",
+    "notice_number": "2025-73",
+    "official_url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000258300",
+    "proof": [
+     {
+      "checked_through": "20261219"
+     }
+    ],
+    "revision_id": "2100000258300",
+    "supersedes": "06dcef76ed2d0c40",
+    "unverified_from": null,
+    "valid_from": "20250501",
+    "valid_to": null
+   },
+   {
+    "item_id": "[325]단백아미노산제제",
+    "kind": "snapshot",
+    "proof": [
+     {
+      "checked_through": "20261203"
+     }
+    ],
+    "revision_id": "hira-1d0b14afd79b7ad2",
+    "unverified_from": null,
+    "valid_from": "20261203",
+    "valid_to": null
+   },
+   {
+    "earlier_unknown": true,
+    "item_id": "[미상]carvedilol6.25mg경구제",
+    "kind": "operative",
+    "proof": [],
+    "revision_id": "hira-7815135e6383691b",
+    "unverified_from": null,
+    "valid_from": "20151201",
+    "valid_to": "20151201"
+   }
+  ],
+  "response_feeds": {
+   "hira_drug": {
+    "feed": "hira_drug",
+    "first_covered": "20261203",
+    "historical": "unknown",
+    "holes": [],
+    "last_success": "20261203",
+    "observed_days": [
+     "20261203"
+    ],
+    "scope": "hira_drug",
+    "verified_through": "20261203"
+   },
+   "hira_guideline": {
+    "feed": "hira_guideline",
+    "first_covered": "20261219",
+    "historical": "unknown",
+    "holes": [],
+    "last_success": "20261219",
+    "observed_days": [
+     "20261219"
+    ],
+    "scope": "심평원 항암요법·심사지침",
+    "unplaced": 121,
+    "verified_through": "20261219"
+   },
+   "hira_onc": {
+    "feed": "hira_onc",
+    "first_covered": "20261219",
+    "historical": "unknown",
+    "holes": [],
+    "last_success": "20261219",
+    "observed_days": [
+     "20261219"
+    ],
+    "scope": "심평원 항암요법·심사지침",
+    "unplaced": 284,
+    "verified_through": "20261219"
+   },
+   "mfds": {
+    "feed": "mfds",
+    "first_covered": "20261213",
+    "historical": "unknown",
+    "holes": [],
+    "last_success": "20261213",
+    "observed_days": [
+     "20261213"
+    ],
+    "scope": "mfds",
+    "verified_through": "20261213"
+   },
+   "mohw_benefit": {
+    "feed": "mohw_benefit",
+    "first_covered": "20150630",
+    "historical": "verified",
+    "holes": [],
+    "last_success": "20261219",
+    "observed_days": [],
+    "scope": "보건복지부 보험급여",
+    "unplaced": 1506,
+    "verified_through": "20261219"
+   },
+   "mohw_drug": {
+    "feed": "mohw_drug",
+    "first_covered": "20180101",
+    "historical": "verified",
+    "holes": [],
+    "last_success": "20261219",
+    "observed_days": [],
+    "scope": "보건복지부 약제 고시",
+    "unplaced": 317,
+    "verified_through": "20261219"
+   }
+  }
+ },
+ "days": [
+  "20150701",
+  "20180101",
+  "20201231",
+  "20230101",
+  "20250601",
+  "20261203",
+  "20261216",
+  "20261219",
+  "20261220"
+ ],
+ "expected_states": [
+  "시행 전",
+  "시행 중",
+  "이력 상충",
+  "종료",
+  "해당일 확인 불가"
+ ]
+}

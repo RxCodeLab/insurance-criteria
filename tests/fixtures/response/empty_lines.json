@@ -1,0 +1,138 @@
+{
+ "feeds": {
+  "hira_onc": {
+   "feed": "hira_onc",
+   "first_covered": "20261216",
+   "verified_through": "20261219",
+   "historical": "unknown",
+   "holes": [],
+   "observed_days": [
+    "20261216",
+    "20261219"
+   ]
+  },
+  "hira_guideline": {
+   "feed": "hira_guideline",
+   "first_covered": "20261201",
+   "verified_through": "20261219",
+   "historical": "unknown",
+   "holes": [],
+   "observed_days": [
+    "20261201",
+    "20261205",
+    "20261210",
+    "20261216",
+    "20261219"
+   ]
+  },
+  "hira_drug": {
+   "feed": "hira_drug",
+   "first_covered": "20261203",
+   "verified_through": "20261203",
+   "historical": "unknown",
+   "holes": [],
+   "observed_days": [
+    "20261203"
+   ]
+  },
+  "mohw_drug": {
+   "feed": "mohw_drug",
+   "first_covered": "20180101",
+   "verified_through": "20261216",
+   "historical": "verified",
+   "holes": [
+    {
+     "from": "20200101",
+     "until": "20200301"
+    }
+   ]
+  },
+  "mohw_benefit": {
+   "feed": "mohw_benefit",
+   "first_covered": "20150630",
+   "verified_through": "20261216",
+   "historical": "verified",
+   "holes": []
+  }
+ },
+ "cases": [
+  {
+   "empty": {
+    "state": "uncovered",
+    "uncovered_feeds": [
+     "hira_drug",
+     "hira_guideline",
+     "hira_onc",
+     "mohw_benefit"
+    ],
+    "reason": {
+     "code": "outside_window",
+     "feeds": [
+      {
+       "feed": "hira_drug",
+       "window": {
+        "from": "20261203",
+        "until": "20261203"
+       }
+      },
+      {
+       "feed": "hira_guideline",
+       "window": {
+        "from": "20261201",
+        "until": "20261219"
+       }
+      },
+      {
+       "feed": "hira_onc",
+       "window": {
+        "from": "20261216",
+        "until": "20261219"
+       }
+      },
+      {
+       "feed": "mohw_benefit",
+       "window": {
+        "from": "20150630",
+        "until": "20261216"
+       }
+      }
+     ]
+    }
+   },
+   "line": "확인한 자료에서 일치하는 급여기준 없음 · 이날 확인하지 못한 자료: 심평원 약제 기준(2026-12-03 자료만 확인), 심평원 심사지침(2026-12-01~2026-12-19 중 5일 자료만 확인), 심평원 항암요법(2026-12-16·2026-12-19 자료만 확인), 보건복지부 보험급여 고시(2015-06-30~2026-12-16만 확인)"
+  },
+  {
+   "empty": {
+    "state": "uncovered",
+    "uncovered_feeds": [
+     "hira_onc",
+     "mohw_drug"
+    ],
+    "reason": {
+     "code": "outside_window",
+     "feeds": [
+      {
+       "feed": "hira_onc",
+       "window": {
+        "from": "20261216",
+        "until": "20261219"
+       }
+      },
+      {
+       "feed": "mohw_drug",
+       "window": {
+        "from": "20180101",
+        "until": "20261216"
+       },
+       "hole": {
+        "from": "20200101",
+        "until": "20200301"
+       }
+      }
+     ]
+    }
+   },
+   "line": "확인한 자료에서 일치하는 급여기준 없음 · 이날 확인하지 못한 자료: 심평원 항암요법(2026-12-16·2026-12-19 자료만 확인), 보건복지부 약제 고시(2020-01-01~2020-03-01 확인 중단)"
+  }
+ ]
+}

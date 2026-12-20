@@ -1,6 +1,7 @@
 import gzip
 import json
 from collections import defaultdict
+from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import quote, unquote
@@ -10,8 +11,10 @@ from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
 from drug_criteria.contracts.reviewed_branch_records import reviewed_claims, reviewed_claims_pin
 from drug_criteria.contracts.source_authorization import MANIFEST_PATH as SOURCE_MANIFEST_PATH
 from drug_criteria.contracts.source_authorization import (
-    FieldGrant, REVIEWED_CLAIMS_PATH, REVIEWED_CLAIMS_SCRIPT, SOURCE_POLICY, compile_field, content_hash, encoded, public_sources,
-    require_product_permit_grant, require_source_role, search_join_grant,
+    FieldGrant, COVERAGE_CONTRACT_FIELDS, LOOKUP_RESPONSE_ORIGIN_FIELDS, REVIEWED_CLAIMS_PATH, REVIEWED_CLAIMS_SCRIPT,
+    RESPONSE_DEFAULT_META, RESPONSE_ORIGINS_PATH, SOURCE_POLICY, compile_field, content_hash, encoded, public_sources,
+    require_product_permit_grant, require_source_role, response_build_id, response_feed_runs, response_page_spec,
+    search_join_grant,
 )
 from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_grams, document_index_bytes
 from drug_criteria.search.mfds_indexes import product_summary, project_mfds
@@ -43,6 +46,13 @@ from drug_criteria.site.urls import SITE_URL, crawler_files, page_redirects, pag
 
 
 LOOKUP_PATH = "search-lookup.json"
+DATED_RESPONSE_DEFAULT = True
+
+
+def response_default_meta(enabled, source_guard, coverage, lookup_bytes) -> str:
+    ready = (bool(enabled and source_guard) and lookup_bytes is not None
+             and {"response_feeds", "response_feed_runs", "response_origins_sha256"} <= (coverage or {}).keys())
+    return RESPONSE_DEFAULT_META if ready else ""
 
 
 def search_checked_through(inputs: SiteInputs, groups) -> str:
@@ -55,6 +65,27 @@ def search_checked_through(inputs: SiteInputs, groups) -> str:
         stages = stage4b_dates(inputs.stage4b, inputs.checked_through("benefit"))
         return min(inputs.checked_through(*sources), *stages.values()) if sources else min(stages.values())
     return inputs.checked_through(*sources)
+
+
+def coverage_contract_fields():
+    directory = Path(__file__).parents[1] / "contracts"
+    return {field: response_page_spec(json.loads((directory / name).read_bytes()))
+            for field, name in COVERAGE_CONTRACT_FIELDS.items()}
+
+
+def response_origins(criteria_bytes, bindings):
+    by_fields = defaultdict(set)
+    for receipt, fields in bindings:
+        source, _, digest, locator, _, _ = receipt
+        ordinal = locator[0]
+        require_source_role(source, "proof", "result_label")
+        by_fields[content_hash({field: proof[0] for field, proof in fields.items()})].add((source, digest, ordinal))
+    origins = []
+    for row in json.loads(criteria_bytes):
+        witnesses = by_fields[content_hash({field: content_hash(value) for field, value in row.items()})]
+        origins.append(dict(zip(LOOKUP_RESPONSE_ORIGIN_FIELDS, next(iter(witnesses)), strict=True))
+                       if len(witnesses) == 1 else None)
+    return origins
 
 
 def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepared=None, report_size=False, audit=None):
@@ -121,8 +152,18 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             record["page_path"] = new_paths[record["key"]]
     criteria_bytes = criteria_index_bytes(index, product_codes)
     document_bytes = document_index_bytes(index)
+    origins = None
     if source_guard:
         bindings = verify_search_projection(compiled, index, criteria=criteria_bytes, source_documents=document_bytes)
+        if lookup is not None:
+            origins = encoded(response_origins(criteria_bytes, bindings["search-index.json"]))
+            if coverage is not None and "response_feeds" in coverage:
+                spec = coverage_contract_fields()["response_spec"]
+                fields = {"response_spec": spec, "response_index_sha256": sha256(criteria_bytes).hexdigest(),
+                          "response_origins_sha256": sha256(origins).hexdigest(),
+                          "response_feed_runs": response_feed_runs(json.loads(origins), spec["filters"]["criterion_feeds"])}
+                coverage = {**coverage, **fields, "build_id": response_build_id(coverage["build_id"], fields)}
+                inputs = replace(inputs, coverage=encoded(coverage))
         source = source_manifest(coverage, criteria_bytes, index=index, stage=inputs.stage4b, faq=inputs.hira_faq,
                                  relations=inputs.relations or (), field_bindings=bindings)
     mfds_rows, mfds_build = project_mfds(inputs.mfds_items, lambda path, content: emit(f"mfds/{path}", content))
@@ -138,7 +179,10 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             authority["authorize"] = lookup_authority.update
         lookup_bytes = lookup(drug_groups, catalog, index, index_digest, **authority)
     if lookup_bytes is not None:
+        if origins is not None:
+            emit(RESPONSE_ORIGINS_PATH, origins)
         emit(LOOKUP_PATH, lookup_bytes)
+    response_meta = response_default_meta(DATED_RESPONSE_DEFAULT, source_guard, coverage, lookup_bytes)
     product_digest = ""
     products = None
     if inputs.hira_products or inputs.mfds_items:
@@ -236,12 +280,13 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                                  series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
                                  coverage=coverage, coverage_bytes=inputs.coverage, target_digest=target_digest,
                                  stage4b_digest=stage4b_digest, notice_grams=grams, claims_pin=claims_pin,
-                                 collected=search_collected, newest_notices=inputs.newest_notices)
+                                 collected=search_collected, newest_notices=inputs.newest_notices,
+                                 response_meta=response_meta)
         home = (home + "\n").encode()
     else:
         home = approved_home(inputs, books, mfds_build, lookup_bytes=lookup_bytes, product_digest=product_digest,
                              target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=grams,
-                             collected=search_collected, claims_pin=claims_pin)
+                             collected=search_collected, claims_pin=claims_pin, response_meta=response_meta)
     if stage4b_assets is not None:
         stage4b_assets.check_home(home, *shared)
         if report_size:
@@ -361,7 +406,7 @@ def approved_book_pages(books: dict, inputs: SiteInputs, members: dict | None = 
 def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
                   lookup_bytes: bytes | None = None, product_digest: str = "", target_digest: str = "",
                   stage4b_digest: str = "", notice_grams: str = "", collected: str = "",
-                  claims_pin: dict | None = None) -> bytes:
+                  claims_pin: dict | None = None, response_meta: str = "") -> bytes:
     drug_documents = [*inputs.documents, *inputs.hira_documents]
     newest = {}
     for document in drug_documents:
@@ -396,5 +441,5 @@ def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
                              coverage=json.loads(inputs.coverage), coverage_bytes=inputs.coverage,
                              target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=notice_grams,
                              collected=collected,
-                             newest_notices=inputs.newest_notices, claims_pin=claims_pin)
+                             newest_notices=inputs.newest_notices, claims_pin=claims_pin, response_meta=response_meta)
     return (home + "\n").encode()

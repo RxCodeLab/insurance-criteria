@@ -42,6 +42,20 @@ from drug_criteria.verify.relation_publication import input_digests, load_public
 from drug_criteria.verify.series import book_page_texts, load_series, notice_name
 from drug_criteria.verify.source_release import check_detached_path, source_release
 from drug_criteria.storage.qa_sources import validate_public_qa
+from drug_criteria.storage.search_records import (
+    collection_window_mismatches, feed_coverage_gaps, response_feed_windows,
+)
+from drug_criteria.verify.hira_snapshot import REVIEWED_AS_OF
+
+
+FEED_GAP_LABELS = {
+    "no_window": "확인된 수집 범위 없음",
+    "ledger_missing": "게시 원장 없음",
+    "before_window": "수록 시작일 이전",
+    "hole": "수집 공백 기간",
+    "after_window": "마지막 확인일 이후",
+    "not_observed": "관측일이 아님",
+}
 
 
 class FingerprintWriteError(RuntimeError):
@@ -180,13 +194,27 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                           file=sys.stderr)
                 for node, keys in (target_inputs["classes"] if target_inputs else {}).items():
                     print(f'분류 기준 대상 검토 {node} → {", ".join(keys)}', file=sys.stderr)
+            response_feeds = None
+            if inputs.stage4b is not None:
+                present = {document["entries"][0]["series"] for document in series_documents if document["entries"]}
+                present.update(name for name, documents in (("mohw_drug", publication.documents),
+                                                            ("hira_drug", publication.hira_documents)) if documents)
+                reviewed = inputs.hira_reviewed_through if inputs.hira_reviewed_through == REVIEWED_AS_OF else None
+                response_feeds = response_feed_windows(data_root, {"as_of": as_of}, present,
+                                                       hira_reviewed_through=reviewed)
+                for feed in collection_window_mismatches(data_root):
+                    print(f"수집 기록의 확인 범위가 추적 자료와 달라 제외 {feed}", file=sys.stderr)
+                for feed, (reason, checked) in feed_coverage_gaps(response_feeds, as_of).items():
+                    print(f"진료일 검색 수록 범위 밖 {feed}: {FEED_GAP_LABELS[reason]}"
+                          f"{f' (확인 {checked})' if checked else ''}", file=sys.stderr)
             coverage, books = assemble_coverage(publication, series_documents, series_notes, page_slugs,
                                                 mfds_count=len(inputs.mfds_items or ()), as_of=as_of, drug_rows=drug_rows,
                                                 drug_collected_through=inputs.source_dates.get("law"),
                                                 benefit_collected_through=inputs.source_dates.get("benefit"),
                                                 stage4b=inputs.stage4b,
                                                 hira_reviewed_through=inputs.hira_reviewed_through,
-                                                product_codes={row["insurance_code"].lower() for row in inputs.hira_products})
+                                                product_codes={row["insurance_code"].lower() for row in inputs.hira_products},
+                                                response_feeds=response_feeds)
             published_text = set(restricted.fingerprints)
             faq_text, faq_owners = faq_guard(inputs.hira_faq, [*publication.documents, *publication.hira_documents,
                                                                *series_documents])

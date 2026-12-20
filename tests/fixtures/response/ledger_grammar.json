@@ -598,6 +598,7 @@
     },
     "월평균 3회": {
       "occurrences": 2,
+      "unclassified": true,
       "value": {
         "count": "3",
         "per": "월",

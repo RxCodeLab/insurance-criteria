@@ -9,7 +9,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from .code_tokens import query_has_code
-from .coverage_dates import member_state, parse_date, proven_state, state_label, valid_feed_window
+from .coverage_dates import feed_horizon, member_state, parse_date, proven_state, state_label, valid_feed_window
 from .lookup_text import lookup_words
 from .portable_patterns import expand, python_pattern
 from .quantity_terms import quantity_in_span, token_in
@@ -139,6 +139,8 @@ def expected_member(series, ledger, feed, day=None):
         member["valid_from"] = ledger["applies_from"]
     if ledger.get("start_unknown"):
         member.update(earlier_unknown=True, known_from=ledger["known_from"])
+    elif ledger.get("known_from"):
+        member["known_from"] = ledger["known_from"]
     end = member["valid_to"]
     if segments:
         member.update(valid_from=min(segment[0] for segment in segments), valid_to=None,
@@ -411,16 +413,16 @@ class Context:
         tables = _SPEC["checker_tables"]
         if span["field"] == "title":
             return []
-        inline = "\n" not in text
+        inline = all(separator not in text for separator in "\r\n\u2028\u2029")
         classes = _SPEC["normalization"]["regex_classes"]
         patterns = tables["branch_patterns"]
         prefix = expand(patterns["inline_start" if inline else "line_start"], **classes)
         boundary = expand(patterns["inline_end" if inline else "line_end"], **classes)
         enumerator = python_pattern(f"{prefix}(?:{tables['branch_enumerator']}){boundary}")
         markers = [(match.start(match.lastgroup), match.lastgroup, match[match.lastgroup])
-                   for match in re.finditer(enumerator, text, 0 if inline else re.MULTILINE)]
+                   for match in re.finditer(enumerator, text)]
         article = expand(tables["branch_article"], **classes)
-        markers.extend((match.start(1), "article", match[1]) for match in re.finditer(article, text, re.MULTILINE))
+        markers.extend((match.start(1), "article", match[1]) for match in re.finditer(article, text))
         composite = expand(tables["branch_composite"], **classes)
         for match in re.finditer(composite, text):
             markers.extend([
@@ -975,7 +977,7 @@ def check_discovery_order(rows):
         need("lexical" not in sources[sources.index("graph"):], "discovery_order")
 
 
-def feed_availability(ctx, request):
+def requested_feeds(ctx, request):
     explicit_series = request["filters"].get("series")
     mapped_feeds = ctx.raw.get("series_feeds", {})
     requested = set(ctx.raw.get("requested_feeds", ()))
@@ -984,6 +986,20 @@ def feed_availability(ctx, request):
         contributors = {feed for row in ctx.rows if row["series"] == name for feed in ctx.feed_names(row)}
         contributors.update(mapped_feeds.get(name, ()))
         requested.update(contributors)
+    return requested
+
+
+def unplaced_reason(ctx, request):
+    counts = {name: ctx.feeds[name].get("unplaced", 0) for name in requested_feeds(ctx, request) if name in ctx.feeds}
+    feeds = sorted(name for name, count in counts.items() if count != 0)
+    if not feeds:
+        return None
+    known = [counts[name] for name in feeds]
+    return {"code": "unplaced_revisions", "count": None if None in known else sum(known), "feeds": feeds}
+
+
+def feed_availability(ctx, request):
+    requested = requested_feeds(ctx, request)
     missing = sorted(requested - ctx.feeds.keys())
     outside = sorted(name for name in requested & ctx.feeds.keys()
                      if not covers(ctx.feeds[name], request["date"]))
@@ -991,8 +1007,8 @@ def feed_availability(ctx, request):
 
 
 def missing_feed_reason(ctx, missing):
-    horizons = (ctx.retained_feeds[name]["verified_through"] for name in missing if name in ctx.retained_feeds)
-    return {"code": "feed_missing", "checked_through": min(horizons, default=None)}
+    horizons = [feed_horizon(ctx.retained_feeds[name]) for name in missing if name in ctx.retained_feeds]
+    return {"code": "feed_missing", "checked_through": None if None in horizons else min(horizons, default=None)}
 
 
 def response_state(ctx, record, missing, outside):
@@ -1030,7 +1046,12 @@ def response_state(ctx, record, missing, outside):
         return ["state_no_match_rows"]
     if missing:
         return ["feed_unknown"]
-    return ["no_match_uncovered"] if outside else []
+    if outside:
+        return ["no_match_uncovered"]
+    unplaced = unplaced_reason(ctx, record["request"])
+    if state == "partial":
+        return [] if unplaced is not None and record.get("reason") == unplaced else ["partial_unplaced"]
+    return ["no_match_unplaced"] if unplaced is not None else []
 
 
 def check_response(ctx, record):

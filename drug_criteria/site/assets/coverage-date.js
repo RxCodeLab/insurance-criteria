@@ -109,6 +109,7 @@ const CoverageDate=(()=>{
     const stale=document.getElementById('care-date-stale'),todayUse=document.getElementById('care-date-today');
     const unchecked=document.getElementById('care-date-unchecked');
     const originalHrefs=new WeakMap(),listeners=[];
+    let stateResolver=null;
     function carry(anchor){
       if(!anchor||anchor.hasAttribute('data-pinned-care-date'))return;
       const raw=originalHrefs.get(anchor)??anchor.getAttribute('href');
@@ -128,9 +129,10 @@ const CoverageDate=(()=>{
       const {kind,start,end,unverified,checked,conflicts,knownFrom,points,intervals,earlierUnknown}=element.dataset;
       const member={kind,valid_from:start,valid_to:end,unverified_from:unverified,known_from:knownFrom,earlier_unknown:earlierUnknown==='true',
                         conflicts:JSON.parse(conflicts||'[]'),intervals:JSON.parse(intervals||'[]'),proof:(points||checked||'').split(',').filter(Boolean).map(checked_through=>({checked_through}))};
-      const text=state(member,current());
-      const last=text==='해당일 확인 불가'?proven(member,current()):null;
-      element.textContent=last?`${iso(last.date)}까지 ${last.state} 확인`:text;
+      const resolved=stateResolver?.(element,current());
+      const text=resolved?resolved.state:state(member,current());
+      const last=!resolved&&text==='해당일 확인 불가'?proven(member,current()):null;
+      element.textContent=resolved?resolved.label:last?`${iso(last.date)}까지 ${last.state} 확인`:text;
       element.dataset.status=text;
       element.dataset.provenState=last?.state||'';
       element.dataset.provenDate=last?.date||'';
@@ -273,6 +275,7 @@ const CoverageDate=(()=>{
     document.addEventListener('auxclick',onLink,true);
     paint();
     return {paintState,refreshLinks,refreshCurrentLead,carry,current,inForceOnly:()=>Boolean(inForceOnly?.checked),
+      resolveStates:resolver=>{stateResolver=resolver;paint(false)},
       select:value=>{
         if(!input||!valid(value))return;
         input.value=iso(value);

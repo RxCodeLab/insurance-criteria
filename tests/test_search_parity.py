@@ -503,6 +503,8 @@ def test_python_rejects_the_same_malformed_lookups_as_the_browser():
         {**valid, "scoring": {**scoring, "terms": {**scoring["terms"], "expand_length": 0}}},
         {**valid, "scoring": {**scoring, "forms": {"injection": {"query": [], "title": [], "brand_suffix": []}}}},
         {**valid, "scoring": {**scoring, "classes": {"ending": ""}}},
+        {**valid, "response_spec": {}}, {**valid, "quantity_terms": {}}, {**valid, "response_origins_sha256": "a" * 64},
+        {**valid, "response_feed_runs": [[0, 1]]}, {**valid, "response_index_sha256": "a" * 64},
     ):
         with pytest.raises(ValueError, match="유사 기준 자료 형식"):
             search.checked_lookup(broken)

@@ -1,0 +1,242 @@
+{
+ "day": "20261216",
+ "records": [
+  {
+   "key": "apixaban",
+   "sequence": "201",
+   "title": "Apixaban 경구제",
+   "body": "비판막성 심방세동 환자",
+   "series": "mohw_drug",
+   "class_header": "약제",
+   "class_no": "100",
+   "notice_number": "2026-1",
+   "action": "변경",
+   "effective_date": "20240101",
+   "aliases": "아픽사반\n엘리퀴스정"
+  },
+  {
+   "key": "removed",
+   "sequence": "202:aaaaaaaaaaaaaaaa",
+   "title": "다277 가상 행위",
+   "body": "",
+   "series": "mohw_benefit",
+   "class_header": "약제",
+   "class_no": "100",
+   "notice_number": "2026-1",
+   "action": "변경",
+   "effective_date": "20210101"
+  },
+  {
+   "key": "removed",
+   "sequence": "203:bbbbbbbbbbbbbbbb",
+   "title": "다277 가상 행위",
+   "body": "",
+   "series": "mohw_benefit",
+   "class_header": "약제",
+   "class_no": "100",
+   "notice_number": "2026-1",
+   "action": "삭제",
+   "effective_date": "20261112"
+  },
+  {
+   "key": "stated",
+   "sequence": "204",
+   "title": "Edoxaban 경구제",
+   "body": "",
+   "series": "mohw_drug",
+   "class_header": "약제",
+   "class_no": "100",
+   "notice_number": "2026-1",
+   "action": "변경",
+   "effective_date": "20261116"
+  },
+  {
+   "key": "mentioned",
+   "sequence": "205",
+   "title": "가상 기준",
+   "body": "Edoxaban 참조",
+   "series": "mohw_drug",
+   "class_header": "약제",
+   "class_no": "100",
+   "notice_number": "2026-1",
+   "action": "변경",
+   "effective_date": "20261201"
+  },
+  {
+   "key": "lookup-only",
+   "sequence": "206",
+   "title": "가상 항목",
+   "body": "가상 본문",
+   "series": "mohw_drug",
+   "class_header": "약제",
+   "class_no": "100",
+   "notice_number": "2026-1",
+   "action": "변경",
+   "effective_date": "20250101"
+  }
+ ],
+ "benefit_members": [
+  {
+   "item_id": "removed",
+   "revision_id": "aaaaaaaaaaaaaaaa",
+   "kind": "operative",
+   "valid_from": "20210101",
+   "valid_to": "20261112",
+   "unverified_from": null,
+   "proof": [
+    {
+     "attachment_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "attachment_ordinal": 1,
+     "locator": "가상 원천",
+     "checked_through": "20261216"
+    }
+   ]
+  },
+  {
+   "item_id": "removed",
+   "revision_id": "bbbbbbbbbbbbbbbb",
+   "kind": "deletion",
+   "valid_from": "20261112",
+   "valid_to": null,
+   "unverified_from": null,
+   "proof": [
+    {
+     "attachment_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "attachment_ordinal": 1,
+     "locator": "가상 원천",
+     "checked_through": "20261216"
+    }
+   ]
+  }
+ ],
+ "response_feeds": {
+  "mohw_drug": {
+   "feed": "mohw_drug",
+   "first_covered": "20210101",
+   "verified_through": "20261216",
+   "holes": [],
+   "historical": "verified",
+   "unplaced": 0
+  },
+  "mohw_benefit": {
+   "feed": "mohw_benefit",
+   "first_covered": "20210101",
+   "verified_through": "20261216",
+   "holes": [],
+   "historical": "verified",
+   "unplaced": 3
+  },
+  "hira_drug": {
+   "feed": "hira_drug",
+   "first_covered": "20210101",
+   "verified_through": "20261216",
+   "holes": [],
+   "historical": "verified",
+   "unplaced": 0
+  },
+  "hira_onc": {
+   "feed": "hira_onc",
+   "first_covered": "20210101",
+   "verified_through": "20261216",
+   "holes": [],
+   "historical": "verified",
+   "unplaced": 0
+  },
+  "hira_guideline": {
+   "feed": "hira_guideline",
+   "first_covered": "20210101",
+   "verified_through": "20261216",
+   "holes": [],
+   "historical": "verified",
+   "unplaced": 0
+  }
+ },
+ "origin_digits": "abcdef",
+ "lookup": {
+  "targets": [
+   [
+    "lookup-only",
+    "20250101"
+   ]
+  ],
+  "terms": {
+   "사바이사": [
+    1000,
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "cases": [
+  {
+   "query": "아픽사반",
+   "date": "20261216",
+   "first": [
+    "exact_title_alias",
+    "apixaban",
+    "시행 중"
+   ],
+   "state": "answered"
+  },
+  {
+   "query": "엘리퀴스정",
+   "date": "20261216",
+   "first": [
+    "exact_title_alias",
+    "apixaban",
+    "시행 중"
+   ],
+   "state": "answered"
+  },
+  {
+   "query": "사바이사",
+   "date": "20261216",
+   "first": [
+    "semantic",
+    "lookup-only",
+    "시행 중"
+   ],
+   "state": "answered"
+  },
+  {
+   "query": "다277",
+   "date": "20261216",
+   "first": [
+    "whole_phrase",
+    "removed",
+    "종료"
+   ],
+   "state": "answered"
+  },
+  {
+   "query": "edoxaban",
+   "date": "20261216",
+   "first": [
+    "whole_phrase",
+    "stated",
+    "시행 중"
+   ],
+   "state": "answered"
+  },
+  {
+   "query": "존재하지않는검색어",
+   "date": "20261216",
+   "first": null,
+   "state": "partial",
+   "reason": {
+    "code": "unplaced_revisions",
+    "count": 3,
+    "feeds": [
+     "mohw_benefit"
+    ]
+   }
+  },
+  {
+   "query": "존재하지않는검색어",
+   "date": "20201231",
+   "first": null,
+   "state": "uncovered"
+  }
+ ]
+}

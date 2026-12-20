@@ -81,7 +81,7 @@ PURE_MODULES = {
     "contracts.reviewed_branch_records", "contracts.product_names", "contracts.public_paths", "search.names", "contracts.relations",
     "verify.site_links",
     "search.response", "contracts.code_tokens", "contracts.ontology_checks",
-    "contracts.quantity_terms", "contracts.source_authorization",
+    "contracts.quantity_terms", "contracts.list_markers", "contracts.source_authorization",
     "contracts.portable_patterns",
 }
 PURE_STDLIB = {"decimal", "fractions", "itertools", "json", "operator", "__future__", "bisect", "collections", "collections.abc", "copy", "dataclasses", "hashlib", "re", "typing", "unicodedata", "xml.etree.ElementTree", "html", "html.parser", "datetime", "urllib.parse", "functools"}
@@ -90,6 +90,7 @@ PURE_CONTRACT_READERS = {
     "contracts.code_tokens": {"RANKING_SPEC_PATH"},
     "contracts.ontology_checks": {"RANKING_SPEC_PATH", "RESPONSE_SCHEMA_PATH"},
     "contracts.quantity_terms": {"RANKING_SPEC_PATH", "TERMS_PATH"},
+    "contracts.list_markers": {"RANKING_SPEC_PATH"},
     "contracts.moiety_synonyms": {"SYNONYM_PATH", "CLASS_PATH", "CORRECTION_PATH"},
     "search.product_identity_normalize": {"CONTRACT_PATH", "REVIEWED_PATH"},
 }
@@ -227,6 +228,7 @@ ALLOWED_IMPORTS = {
         "l1.drug_evidence", "parsing.documents", "storage.l1", "verify.book_text", "verify.hira_audit", "verify.hira_snapshot", "verify.series", "verify.coverage", "site.urls",
         "verify.relation_publication", "search.product_membership",
         "search.permit_crosswalk", "site.semantic.publication", "contracts.source_authorization", "site.source_manifest", "verify.hira_faq", "verify.source_release",
+        "storage.search_records",
     },
     "verify.source_release": {"contracts.reviewed_branch_records", "infra.common", "contracts.criterion_codes", "contracts.lookup_scoring", "contracts.onc_titles",
                               "contracts.site_series", "contracts.source_authorization", "contracts.lookup_text",
@@ -272,7 +274,8 @@ ALLOWED_IMPORTS = {
                       "l1.drug_evidence", "ontology.relations", "verify.relation_publication", "verify.relations"},
     "contracts.relations": set(),
     "contracts.code_tokens": {"contracts.portable_patterns"},
-    "contracts.quantity_terms": {"contracts.portable_patterns"},
+    "contracts.quantity_terms": {"contracts.list_markers", "contracts.portable_patterns"},
+    "contracts.list_markers": set(),
     "contracts.portable_patterns": set(),
     "contracts.ontology_checks": {
         "contracts.code_tokens", "contracts.coverage_dates", "contracts.quantity_terms",
@@ -446,7 +449,7 @@ ALLOWED_IMPORTS = {
     "parsing.hira_onc_notices": {"parsing.documents", "parsing.hira_dates", "parsing.hira_onc"},
     "parsing.hira_onc_pdf": {"contracts.hira_records", "contracts.onc_titles", "parsing.hira_onc", "parsing.hira_onc_history"},
     "parsing.mfds_text": {"contracts.criteria_constants"},
-    "parsing.outline": {"contracts.criteria_constants", "contracts.table_records", "contracts.table_text"},
+    "parsing.outline": {"contracts.list_markers", "contracts.table_records", "contracts.table_text"},
     "parsing.shared_qa": {
         "contracts.table_records", "contracts.text_normalization", "parsing.outline", "parsing.table_placement",
     },
@@ -481,9 +484,9 @@ ALLOWED_IMPORTS = {
     "contracts.criterion_codes": {"contracts.hira_products"},
     "search.indexes": {"contracts.criteria_constants", "contracts.criterion_text", "contracts.site_series", "contracts.criterion_codes"},
     "search.local": {"contracts.criteria_constants", "contracts.lookup_scoring", "contracts.lookup_text", "contracts.site_series",
-                     "contracts.criterion_codes", "search.query_shape", "storage.search_records"},
+                     "contracts.criterion_codes", "contracts.source_authorization", "search.query_shape", "storage.search_records"},
     "search.response": {"contracts.code_tokens", "contracts.coverage_dates", "contracts.ontology_checks",
-                        "contracts.source_authorization", "contracts.lookup_text"},
+                        "contracts.site_series", "contracts.source_authorization", "contracts.lookup_text"},
     "search.mfds_indexes": {"contracts.mfds_permits", "contracts.product_names", "search.names", "search.query_shape"},
     "search.mfds_match": set(),
     "search.products": {"contracts.criteria_constants", "contracts.hira_products", "contracts.ingredient_keys", "contracts.product_names",
@@ -588,7 +591,7 @@ ALLOWED_IMPORTS = {
     "storage.qa_sources": {"contracts.criteria_constants", "infra.checked_files", "infra.common"},
     "storage.hira_products": {"contracts.hira_products", "infra.checked_files", "infra.common"},
     "storage.search_records": {
-        "storage.collection",
+        "contracts.collection", "storage.collection",
         "contracts.source_authorization", "contracts.stage4b",
         "contracts.coverage_dates", "storage.hira_snapshot",
         "contracts.coverage_display", "contracts.criteria_constants", "contracts.hira_products", "contracts.paths", "storage.fingerprints",
@@ -619,7 +622,7 @@ ALLOWED_IMPORTS = {
                                     "sources.law.benefit", "sources.law.drug", "verify.law"},
     "verify.coverage": {"contracts.coverage_dates", "contracts.coverage_display", "contracts.hira_products", "contracts.paths",
                         "contracts.onc_titles", "contracts.site_series", "infra.common", "l1.benefit_succession",
-                        "contracts.criterion_codes", "contracts.ledger_successions", "verify.series"},
+                        "contracts.criterion_codes", "contracts.ledger_successions", "contracts.source_authorization", "verify.series"},
     "verify.onc_notices": {"storage.collection", "contracts.coverage_dates", "contracts.ledger", "contracts.onc_scope", "contracts.onc_titles",
                            "infra.common"},
     "verify.series": {

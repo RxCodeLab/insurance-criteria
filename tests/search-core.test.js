@@ -610,6 +610,8 @@ test('the lookup is checked before use and its words fold like the build', () =>
     {...valid, scoring: {...valid.scoring, classes: {ending: ''}}},
     {...valid, forms: {injection: [99]}}, {...valid, forms: {unknown: [0]}}, {...valid, formless: undefined},
     {...valid, generic: [1]}, {...valid, targets: [['a', 20260101]]},
+    {...valid, response_spec: {}}, {...valid, quantity_terms: {}}, {...valid, response_origins_sha256: 'a'.repeat(64)},
+    {...valid, response_feed_runs: [[0, 1]]}, {...valid, response_index_sha256: 'a'.repeat(64)},
   ]) assert.throws(() => core.checkedLookup(broken), /유사 기준 자료 형식/);
   assert.strictEqual(core.checkedLookup(valid), valid);
 });
@@ -724,4 +726,15 @@ test('published criterion codes work with the semantic lookup unavailable', () =
     assert.deepEqual(core.lookupCandidates(null, [query], postings).codes, ['rule']);
   }
   assert.deepEqual(core.lookupCandidates(null, ['B5801'], postings).codes, []);
+});
+
+test('the empty line names the observed days of a feed without verified history, as the CLI does', () => {
+  const fixture = JSON.parse(require('node:fs').readFileSync(require.resolve('./fixtures/response/empty_lines.json'), 'utf8'));
+  const spec = JSON.parse(require('node:fs').readFileSync(require.resolve('../drug_criteria/contracts/ranking_spec.json'), 'utf8'));
+  for (const {empty, line} of fixture.cases) assert.strictEqual(core.responseEmptyLine(empty, spec, fixture.feeds), line);
+});
+
+test('the request gate keys replies by the request identity fields of the ranking contract', () => {
+  const spec = JSON.parse(require('node:fs').readFileSync(require.resolve('../drug_criteria/contracts/ranking_spec.json'), 'utf8'));
+  assert.deepStrictEqual(core.responseIdentityFields, spec.request_identity.fields);
 });

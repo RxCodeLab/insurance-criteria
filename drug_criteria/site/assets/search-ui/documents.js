@@ -126,14 +126,20 @@ function updateDocumentScope(lead,complete){
   const documents=view.documentsSection;
   if(!documents)return;
   documents.className=lead?'block related documents-only':'block related';
-  if(!lead)return;
-  if(!view.documentsOpened){
+  let note=[...documents.children].find(child=>child.className==='meta document-scope');
+  const label=view.products.state==='ready'?'급여기준·허가 품목은':'급여기준은';
+  const text=lead?criteriaWithheld()??(complete?`일치하는 ${label} 없습니다. 급여 적용 여부는 공식 고시 또는 심평원에서 확인하세요.`:null):null;
+  if(lead&&!view.documentsOpened){
     view.documentsOpened=true;
     revealDetails(documents);
   }
-  if(complete&&documents.children[1]?.tagName!=='P'){
-    const label=view.products.state==='ready'?'급여기준·허가 품목은':'급여기준은';
-    const note=el('p',`일치하는 ${label} 없습니다. 급여 적용 여부는 공식 고시 또는 심평원에서 확인하세요.`,'meta document-scope');
+  if(!text){
+    note?.remove();
+    return;
+  }
+  if(!note){
+    note=el('p',undefined,'meta document-scope');
     documents.insertBefore(note,documents.children[1]||null);
   }
+  if(note.textContent!==text)note.textContent=text;
 }

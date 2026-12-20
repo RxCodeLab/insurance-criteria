@@ -32,7 +32,7 @@ from drug_criteria.site.source_manifest import (
 )
 from drug_criteria.verify.source_release import (
     read_json, search_source, source_release, tree_files, verified_archived_inventory, verified_release,
-    verify_decoder_policy, verify_lookup, verify_mfds_item,
+    verify_coverage_response, verify_decoder_policy, verify_lookup, verify_mfds_item,
 )
 from drug_criteria.verify.source_shards import verify_shards
 from drug_criteria.verify.source_targets import verify_targets
@@ -395,10 +395,14 @@ def test_search_decoder_rejects_forged_unknown_field_with_null_transform(release
         source_release(site, audit)
 
 
-@pytest.mark.parametrize("mutation", ["term", "posting", "alias", "unknown_field"])
+@pytest.mark.parametrize("mutation", ["term", "posting", "alias", "unknown_field", "response_spec", "quantity_terms",
+                                       "origin", "origin_locator", "origin_type", "origin_pin", "feed_rows"])
 def test_lookup_decoder_rejects_fields_and_postings_outside_the_approved_view(mutation):
     from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS, packed_terms
+    from drug_criteria.site.build import coverage_contract_fields
     from drug_criteria.verify.source_lookup import verified_lookup_metadata
+
+    spec = coverage_contract_fields()["response_spec"]
 
     date, digest = "20261212", "0" * 64
     common = {"effective_date": date, "sequence": "1", "action": "", "body": "", "class_header": ""}
@@ -407,21 +411,43 @@ def test_lookup_decoder_rejects_fields_and_postings_outside_the_approved_view(mu
     dynamic = verified_lookup_metadata(criteria, date)
     assert dynamic["aliases"] == {"검토된 별칭": [0]}
     authority = {"terms": {"검토된 용어": [0]}}
+    bindings = [
+        [["mohw_drug", str(index), digit * 64, [1, "비공개 원천 위치"], "발행기관", "출처"],
+         {name: [content_hash(content)] for name, content in row.items()}]
+        for index, (row, digit) in enumerate(zip(criteria, "ab", strict=True), 1)
+    ]
+    origins = [{"source": "mohw_drug", "artifact_sha256": digit * 64, "attachment_ordinal": 1} for digit in "ab"]
     value = {**dynamic, "version": LOOKUP_VERSION, "as_of": date, "model": MODEL, "commit": COMMIT,
              "onnx_sha256": FILE_HASHES[WEIGHTS], "index_sha256": digest, "scoring": SCORING, "codes": {},
              "relations": {}, "terms": packed_terms({"검토된 용어": [693, [0]]})}
-    verify_lookup(value, authority, as_of=date, index_sha256=digest, criteria=criteria)
+    verify_lookup(value, authority, as_of=date, index_sha256=digest, criteria=criteria, search_bindings=bindings,
+                  origins=encoded(origins))
     if mutation == "term":
         value["terms"] = packed_terms({"승인되지 않은 용어": [693, [0]]})
     elif mutation == "posting":
         value["terms"] = packed_terms({"검토된 용어": [693, [1]]})
     elif mutation == "alias":
         value["aliases"] = {"승인되지 않은 별칭": [0]}
+    elif mutation == "response_spec":
+        value["response_spec"] = spec
+    elif mutation == "quantity_terms":
+        value["quantity_terms"] = {}
+    elif mutation == "origin":
+        origins.reverse()
+    elif mutation == "origin_locator":
+        origins[0]["locator"] = "비공개 원천 위치"
+    elif mutation == "origin_type":
+        origins[0]["attachment_ordinal"] = True
+    elif mutation == "origin_pin":
+        value["response_origins_sha256"] = content_hash(origins)
+    elif mutation == "feed_rows":
+        value["response_feed_runs"] = [[0, 2]]
     else:
         value["additional"] = "승인되지 않은 내용"
         authority["metadata"] = content_hash({key: row for key, row in value.items() if key != "terms"})
     with pytest.raises(ValueError, match="인가 목록"):
-        verify_lookup(value, authority, as_of=date, index_sha256=digest, criteria=criteria)
+        verify_lookup(value, authority, as_of=date, index_sha256=digest, criteria=criteria, search_bindings=bindings,
+                      origins=encoded(origins))
 
 
 def test_index_table_cells_are_checked_in_utf16_locations_against_the_source():
@@ -436,6 +462,29 @@ def test_index_table_cells_are_checked_in_utf16_locations_against_the_source():
     projection["table_views"][0][4][0][0][0] = "인가되지 않은 셀"
     with pytest.raises(ValueError, match="셀이|셀 내용"):
         verify_index_tables(entry, body, projection)
+
+
+def test_lookup_response_origins_are_bound_to_the_authorized_criterion_row():
+    from drug_criteria.site.build import response_origins
+    from drug_criteria.verify.source_release import verified_response_origins
+
+    rows = [{"title": "가상 기준", "sequence": "201"},
+            {"title": "가상 기준", "sequence": "202"}]
+    bindings = [
+        [["mohw_drug", f"고시 {index}", digit * 64, [index, "비공개 경로"], "발행기관", "표시"],
+         {field: [content_hash(value)] for field, value in row.items()}]
+        for index, (row, digit) in enumerate(zip(rows, "ab", strict=True), 1)
+    ]
+    origins = response_origins(encoded(rows), bindings[::-1])
+    assert origins == verified_response_origins(rows, bindings)
+    assert origins[0] == {"source": "mohw_drug", "artifact_sha256": "a" * 64, "attachment_ordinal": 1}
+    assert "비공개 경로" not in json.dumps(origins, ensure_ascii=False)
+
+    other = [*bindings[0][0]]
+    other[2] = "c" * 64
+    conflicting = [*bindings, [other, bindings[0][1]]]
+    assert response_origins(encoded(rows), conflicting)[0] is None
+    assert verified_response_origins(rows, conflicting)[0] is None
 
 
 @pytest.fixture
@@ -797,3 +846,156 @@ def test_target_decoder_rejects_source_role_revoked_after_snapshot(tmp_path, mon
     monkeypatch.delitem(SOURCE_POLICY[source]["roles"], role)
     with pytest.raises(ValueError, match="원천 역할"):
         verify_targets(tmp_path, files, {path: authority})
+
+
+def test_coverage_decoder_accepts_recorded_feed_windows_and_rejects_withheld_fields(tmp_path):
+    from drug_criteria.storage.collection import SOURCES, record_collection
+    from drug_criteria.storage.search_records import response_feed_windows
+    from drug_criteria.verify.source_artifacts import valid_coverage
+
+    for name, raw in (("versions.json", "raw"), ("versions_benefit.json", "raw_benefit")):
+        (tmp_path / name).write_text(json.dumps([{"시행일자": "20180101", "행정규칙일련번호": "1"}]))
+        (tmp_path / raw / "20180101").mkdir(parents=True)
+        (tmp_path / raw / "20180101" / "meta.json").write_text(
+            json.dumps({"complete": True, "version": {"행정규칙일련번호": "1"}}))
+    record_collection(tmp_path / "collection.json", "20261219", set(SOURCES))
+    feeds = response_feed_windows(tmp_path, {}, {"mohw_drug", "hira_drug", "hira_onc"}, hira_reviewed_through="20261203")
+    assert {"mohw_drug", "mohw_benefit", "hira_drug", "hira_onc", "hira_guideline"} == feeds.keys()
+    assert valid_coverage({"build_id": "fixture", "response_feeds": feeds})
+    assert all(feeds[name]["unplaced"] is None for name in ("mohw_drug", "mohw_benefit", "hira_onc", "hira_guideline"))
+    assert "unplaced" not in feeds["hira_drug"]
+    assert valid_coverage({"response_feeds": {**feeds, "mohw_drug": {**feeds["mohw_drug"], "unplaced": 317}}})
+    for name, change in (("mohw_drug", {"evidence_url": "https://example.test/?key=1"}),
+                         ("mohw_drug", {"last_success": "20261218"}),
+                         ("hira_onc", {"observed_days": ["20261220"]}),
+                         ("hira_guideline", {"ledger_missing": False}),
+                         ("mohw_benefit", {"feed": "mohw_drug"}),
+                         ("mohw_drug", {"unplaced": -1}),
+                         ("mohw_drug", {"unplaced": "3"}),
+                         ("mohw_drug", {"unplaced": True})):
+        assert not valid_coverage({"response_feeds": {**feeds, name: {**feeds[name], **change}}}), change
+    assert not valid_coverage({"response_feeds": {**feeds, "added_feed": feeds["mohw_drug"]}})
+
+
+def test_pinned_coverage_decoder_rejects_a_withheld_feed_window_field(release_pair):
+    site, _, source = release_pair
+    window = {"feed": "mohw_drug", "first_covered": "20180101", "verified_through": "20261219", "holes": [],
+              "historical": "verified", "collector_token": "withheld"}
+    write(site, "coverage/phase1.json", encoded({"benefit_members": [], "response_feeds": {"mohw_drug": window}}))
+    with pytest.raises(ValueError, match="고정 게시 자료의 형식"):
+        source_release(site, rebound(site, source))
+
+
+def test_guarded_build_publishes_feed_windows_and_names_uncovered_feeds(tmp_path, monkeypatch, capsys, release_pair):
+    from drug_criteria.cli import build_site
+    from drug_criteria.contracts.publication import PublicationRecords
+    from drug_criteria.site.inputs import SiteInputs
+    from drug_criteria.storage.collection import SOURCES, record_collection
+
+    built, _, source = release_pair
+    (built / RELEASE_POINTER).unlink()
+    coverage = (built / "coverage/phase1.json").read_bytes()
+    approved = {path: checksum for path, (checksum, _) in tree_files(built).items()}
+    for name, raw in (("versions.json", "raw"), ("versions_benefit.json", "raw_benefit")):
+        (tmp_path / name).write_text(json.dumps([{"시행일자": "20180101", "행정규칙일련번호": "1"}]))
+        (tmp_path / raw / "20180101").mkdir(parents=True)
+        (tmp_path / raw / "20180101" / "meta.json").write_text(
+            json.dumps({"complete": True, "version": {"행정규칙일련번호": "1"}}))
+    record_collection(tmp_path / "collection.json", "20261219", set(SOURCES))
+    inputs = SiteInputs([], [], {}, {}, "20261219", None, stage4b=object(), hira_reviewed_through="20261203")
+    captured = {}
+    monkeypatch.setattr(build_site, "today_kst", lambda: "20261219")
+    monkeypatch.setattr(build_site, "prepare_publication",
+                        lambda *args, **kwargs: PublicationRecords([{"entries": []}], [{"entries": []}], frozenset()))
+    monkeypatch.setattr(build_site, "load_normalized", lambda path: [])
+    monkeypatch.setattr(build_site, "load_site_inputs", lambda *args, **kwargs: inputs)
+    monkeypatch.setattr(build_site, "publication_drug_rows", lambda *args: [])
+    monkeypatch.setattr(build_site, "assemble_coverage",
+                        lambda *args, **kwargs: captured.update(kwargs) or (coverage, {}))
+    monkeypatch.setattr(build_site, "approved_output", lambda *args, **kwargs: approved)
+    monkeypatch.setattr(build_site, "validate_staged", lambda *args, **kwargs: set())
+
+    def build(site, inputs, *, audit):
+        shutil.copytree(built, site)
+        audit(encoded(source), {}, {})
+        return 1, 0, 0, 0
+
+    monkeypatch.setattr(build_site, "build_output", build)
+    build_site.publish(tmp_path, tmp_path / "public", phase1=True, audit_dir=tmp_path / "audit")
+    feeds = captured["response_feeds"]
+    assert feeds["mohw_drug"]["first_covered"] == "20180101" and feeds["mohw_drug"]["verified_through"] == "20261219"
+    assert (feeds["hira_drug"]["verified_through"], feeds["hira_onc"].get("ledger_missing")) == ("20261203", True)
+    lines = [line for line in capsys.readouterr().err.splitlines() if line.startswith("진료일 검색 수록 범위 밖")]
+    assert lines == ["진료일 검색 수록 범위 밖 mohw_benefit: 게시 원장 없음 (확인 20261219)",
+                     "진료일 검색 수록 범위 밖 hira_drug: 마지막 확인일 이후 (확인 20261203)",
+                     "진료일 검색 수록 범위 밖 hira_onc: 게시 원장 없음 (확인 20261219)",
+                     "진료일 검색 수록 범위 밖 hira_guideline: 게시 원장 없음 (확인 20261219)"]
+
+
+@pytest.mark.parametrize("home", ["meta", "twice", "variant"])
+def test_release_decoder_rejects_a_dated_default_without_its_verified_inputs(release_pair, home):
+    from drug_criteria.contracts.source_authorization import RESPONSE_DEFAULT_META
+
+    site, _, source = release_pair
+    marker = {"meta": RESPONSE_DEFAULT_META, "twice": RESPONSE_DEFAULT_META * 2,
+              "variant": '<meta name="search-response" content="legacy">'}[home]
+    write(site, "index.html", f"<html><head>{marker}</head></html>".encode())
+    with pytest.raises(ValueError, match="진료일 검색 기본값"):
+        source_release(site, rebound(site, source))
+
+
+@pytest.mark.parametrize("mutation", [None, "runs", "spec", "full_spec", "index", "pin", "partial", "no_origins"])
+def test_coverage_carries_the_dated_lane_inputs_only_as_derived(tmp_path, mutation):
+    from drug_criteria.contracts.source_authorization import RESPONSE_ORIGINS_PATH, response_feed_runs
+    from drug_criteria.site.build import coverage_contract_fields
+
+    spec = coverage_contract_fields()["response_spec"]
+    origins = [{"source": "mohw_drug", "artifact_sha256": "a" * 64, "attachment_ordinal": 1}, None]
+    (tmp_path / "coverage").mkdir()
+    (tmp_path / RESPONSE_ORIGINS_PATH).write_bytes(encoded(origins))
+    coverage = {"response_feeds": {}, "response_spec": spec, "response_index_sha256": "b" * 64,
+                "response_origins_sha256": content_hash(origins),
+                "response_feed_runs": response_feed_runs(origins, spec["filters"]["criterion_feeds"])}
+    if mutation is None:
+        verify_coverage_response(tmp_path, coverage, True, "b" * 64)
+        verify_coverage_response(tmp_path, {"response_feeds": {}}, False, "b" * 64)
+        return
+    if mutation == "runs":
+        coverage["response_feed_runs"] = [[0, 2]]
+    elif mutation == "spec":
+        coverage["response_spec"] = {**spec, "withheld": "승인되지 않은 내용"}
+    elif mutation == "full_spec":
+        from drug_criteria.contracts.ontology_checks import ranking_spec
+
+        coverage["response_spec"] = ranking_spec()
+    elif mutation == "index":
+        coverage["response_index_sha256"] = "c" * 64
+    elif mutation == "pin":
+        coverage["response_origins_sha256"] = "c" * 64
+    elif mutation == "partial":
+        del coverage["response_index_sha256"]
+    with pytest.raises(ValueError, match="인가 목록"):
+        verify_coverage_response(tmp_path, coverage, mutation != "no_origins", "b" * 64)
+
+
+def test_coverage_decoder_accepts_the_dated_lane_inputs_only_whole_and_well_formed():
+    from drug_criteria.verify.source_artifacts import valid_coverage
+
+    base = {"schema_version": 1, "as_of": "20261219", "build_id": "fixture", "sources": [], "benefit_members": [],
+            "response_feeds": {}}
+    whole = {**base, "response_spec": {}, "response_index_sha256": "a" * 64, "response_origins_sha256": "b" * 64,
+             "response_feed_runs": [[0, 2], [-1, 1]]}
+    assert valid_coverage(base) and valid_coverage(whole)
+    for broken in ({**whole, "response_feed_runs": [[0, 0]]}, {**whole, "response_feed_runs": [[-2, 1]]},
+                   {**whole, "response_index_sha256": "A" * 64}, {**whole, "response_spec": []},
+                   {key: value for key, value in whole.items() if key != "response_origins_sha256"},
+                   {key: value for key, value in whole.items() if key != "response_feeds"},
+                   {key: value for key, value in whole.items() if key != "response_index_sha256"}):
+        assert not valid_coverage(broken)
+
+
+def test_the_independent_coverage_decoder_names_the_same_dated_lane_fields_as_the_contract():
+    from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELDS
+    from drug_criteria.verify.source_artifacts import RESPONSE_FIELDS
+
+    assert RESPONSE_FIELDS == RESPONSE_COVERAGE_FIELDS

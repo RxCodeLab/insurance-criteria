@@ -1133,3 +1133,87 @@ def test_rows_past_their_horizon_show_the_last_proven_state_with_its_date():
         member = {"conflicts": [], **member}
         assert state_label(member, value) == expected, (member, value)
         assert member_state(member, value) == (expected if "까지" not in expected else "해당일 확인 불가")
+
+
+@pytest.mark.parametrize("change", ["response", "other", "partial", "same_build", "spec"])
+def test_staged_coverage_may_add_only_the_dated_lane_inputs(tmp_path, series_inputs, change):
+    from hashlib import sha256
+
+    from drug_criteria.contracts.source_authorization import response_build_id
+
+    content, books, inputs, _ = series_inputs
+    staged = tmp_path / "staged"
+    approved = stage_fixture(staged, content, books, inputs)
+    published = json.loads(content)
+    added = {"response_spec": {}, "response_index_sha256": "a" * 64, "response_origins_sha256": "b" * 64,
+             "response_feed_runs": [[0, 1]]}
+    if change == "other":
+        added = {**added, "as_of": "19990101"}
+    elif change == "partial":
+        added.pop("response_spec")
+    build = response_build_id(published["build_id"], added) if change != "partial" else published["build_id"]
+    if change == "same_build":
+        build = published["build_id"]
+    elif change == "spec":
+        added = {**added, "response_spec": {"filters": {}}}
+    emitted = json.dumps({**published, **added, "build_id": build}).encode()
+    home = (staged / "index.html").read_text(encoding="utf-8").replace(
+        sha256(content).hexdigest(), sha256(emitted).hexdigest())
+    (staged / "coverage" / "phase1.json").write_bytes(emitted)
+    (staged / "index.html").write_text(home, encoding="utf-8")
+    approved = {**approved, "coverage/phase1.json": sha256(emitted).hexdigest(),
+                "index.html": sha256(home.encode()).hexdigest()}
+    if change == "response":
+        validate_staged(staged, content, books, approved, restricted=BookText())
+        return
+    with pytest.raises(ValueError, match="게시된 수록 범위"):
+        validate_staged(staged, content, books, approved, restricted=BookText())
+
+
+def test_published_lookup_is_the_lookup_builder_output_unchanged(tmp_path, series_inputs):
+    content, books, inputs, _ = series_inputs
+    inputs = replace(inputs, coverage=content)
+    data = _lookup_bytes(1_000)
+    site = tmp_path / "site"
+    build_output(site, inputs, lookup=lambda *args: data)
+    assert (site / "search-lookup.json").read_bytes() == data
+    published = json.loads((site / "coverage" / "phase1.json").read_bytes())
+    assert not {key for key in json.loads(data)} & {"response_spec", "quantity_terms", "response_origins_sha256"}
+    assert inputs.stage4b is None or "response_feeds" not in published or "response_origins_sha256" in published
+
+
+def test_response_build_id_changes_with_each_dated_lane_input():
+    from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELDS, response_build_id
+
+    fields = {"response_spec": {"filters": {"criterion_feeds": ["mohw_drug"]}}, "response_index_sha256": "a" * 64,
+              "response_origins_sha256": "b" * 64, "response_feed_runs": [[0, 1]]}
+    base = response_build_id("c" * 64, fields)
+    assert response_build_id("d" * 64, fields) != base
+    changed = {"response_spec": {"filters": {"criterion_feeds": []}}, "response_index_sha256": "e" * 64,
+               "response_origins_sha256": "f" * 64, "response_feed_runs": [[0, 2]]}
+    assert set(changed) == RESPONSE_COVERAGE_FIELDS
+    for key, value in changed.items():
+        assert response_build_id("c" * 64, {**fields, key: value}) != base
+
+
+def test_the_build_publishes_a_build_id_that_covers_the_dated_lane_inputs(monkeypatch):
+    from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELDS, encoded, response_build_id
+
+    assembled = {"schema_version": 1, "as_of": "20261219", "build_id": "c" * 64, "sources": [],
+                 "benefit_members": [], "response_feeds": {}}
+    inputs = SiteInputs([], [], {}, {}, "20261219", None, coverage=encoded(assembled), stage4b=object())
+    captured = {}
+
+    class Stop(Exception):
+        pass
+
+    def manifest(coverage, *args, **kwargs):
+        captured.update(coverage)
+        raise Stop
+
+    monkeypatch.setattr(site_build, "source_manifest", manifest)
+    monkeypatch.setattr(site_build, "reviewed_claims", lambda *_: {})
+    with pytest.raises(Stop):
+        site_build.project_output(inputs, lambda path, content: None, lookup=lambda *args, **kwargs: b"{}")
+    assert RESPONSE_COVERAGE_FIELDS <= captured.keys()
+    assert captured["build_id"] == response_build_id(assembled["build_id"], captured) != assembled["build_id"]

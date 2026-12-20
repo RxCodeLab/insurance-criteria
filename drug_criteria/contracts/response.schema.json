@@ -733,7 +733,8 @@
           "enum": [
             "answered",
             "no_match",
-            "uncovered"
+            "uncovered",
+            "partial"
           ]
         },
         "reason": {
@@ -782,6 +783,16 @@
               "properties": {
                 "code": {"const": "feed_missing"},
                 "checked_through": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/date"}]}
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "count", "feeds"],
+              "properties": {
+                "code": {"const": "unplaced_revisions"},
+                "count": {"oneOf": [{"type": "null"}, {"type": "integer", "minimum": 1}]},
+                "feeds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
               }
             }
           ]
@@ -838,7 +849,7 @@
           "if": {
             "properties": {
               "state": {
-                "const": "uncovered"
+                "enum": ["uncovered", "partial"]
               }
             }
           },
@@ -915,7 +926,7 @@
           "if": {
             "properties": {
               "state": {
-                "const": "no_match"
+                "enum": ["no_match", "partial"]
               }
             }
           },

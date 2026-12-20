@@ -52,7 +52,7 @@ async function capturePublicSearch(fixture){
   render();
   updateCriteria();
   let first=null;
-  while(!countsComplete()||view?.stage4bState!=='ready'||
+  while(!countsComplete()||view?.stage4bState!=='ready'||typeof responsePin!=='undefined'&&responsePin&&datedStatus()==='loading'||
         targetPin&&!searchLanes(view).oncology&&view.targetState!=='ready'){
     if(first===null&&document.querySelector('#sec-stage4b-exact li,#sec-criteria article:not([data-tier=semantic])'))first=elapsed();
     if(elapsed()>15000)throw new Error('검색 완료 지연');

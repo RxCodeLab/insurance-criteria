@@ -29,6 +29,8 @@ if(initialQuery!==null){q.value=initialQuery;ownedQuery=SearchCore.parseQuery(q.
 let committedQuery=q.value,composing=false;
 const controlsFilters=()=>({...manualFilters,...ownedFilters});
 function applyQuery(explicit){
+  invalidateHostedCandidates();
+  invalidateDatedResponse();
   const parsed=SearchCore.parseQuery(q.value,coverageDates?.current?.(),coverageDates?.select?CoverageDate.valid:undefined);
   const inline=Object.keys(parsed.filters).length>0;
   const key=parsed.literal||parsed.query;
@@ -54,7 +56,12 @@ const productQueries=new Map();
 if(initialQuery!==null&&coverageDates?.select)commitInput();
 if(queryTerms().length)render();
 else if(initialQuery!==null)syncUrl();
-coverageDates?.onChange?.(day=>{if(view){updateHiraPriceDates(day);updateCriteria()}});
+if(responsePin)coverageDates?.resolveStates?.((element,day)=>datedBadges.has(element)&&datedStatus()==='ready'?datedEntry(datedBadges.get(element),day):undefined);
+coverageDates?.onChange?.(day=>{
+  invalidateHostedCandidates();
+  invalidateDatedResponse();
+  if(view){updateHiraPriceDates(day);updateCriteria()}
+});
 loadCriteria().then(ensureDocuments);
 if(coveragePin)loadCoverage();
 const handleInput=()=>{applyQuery(false);scheduleRender()};

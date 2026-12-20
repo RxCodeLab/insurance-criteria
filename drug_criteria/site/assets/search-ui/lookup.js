@@ -1,17 +1,120 @@
 const lookupPin=document.querySelector('meta[name="search-lookup"]');
-const hostedCandidates=new Map();
+let hostedCandidates=null,hostedGate=null,hostedSession=0;
+const responsePin=document.querySelector('meta[name="search-response"]');
+let activeDatedResponse=null,datedStates=null,datedIndex=null,datedPainted=null;
+function criteriaWithheld(){
+  return view&&activeDatedResponse?.state==='failed'?'진료일 검색 자료를 확인할 수 없어 급여기준 결과를 표시하지 않습니다.':null;
+}
+function invalidateDatedResponse(){
+  activeDatedResponse=null;
+}
+function hashCriteria(bytes){
+  if(!responsePin)return;
+  datedIndex={bytes,hex:null};
+  crypto.subtle.digest('SHA-256',bytes).then(hash=>{
+    if(datedIndex?.bytes!==bytes)return;
+    datedIndex.hex=Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('');
+  }).catch(error=>{
+    if(datedIndex?.bytes!==bytes)return;
+    datedIndex.hex='';
+    console.error(error);
+  }).then(()=>{
+    datedStates=null;
+    if(view&&data.criteria.state==='ready')updateCriteria();
+  });
+}
+function datedStatus(){
+  const sources=[data.coverage.state,data.criteria.state];
+  if(sources.includes('failed'))return 'failed';
+  if(sources.some(state=>state!=='ready'))return 'loading';
+  const coverage=data.coverage.responseView,raw=data.criteria.raw,runs=coverage?.response_feed_runs;
+  if(!coverage||!Object.hasOwn(coverage,'response_feeds')||!coverage.response_spec||!SearchCore.validFeedRuns(runs)||
+      !/^[a-f0-9]{64}$/.test(coverage.response_index_sha256??'')||!Array.isArray(raw)||
+      runs.reduce((total,[,count])=>total+count,0)!==raw.length||!data.criteria.responseBytes||
+      datedIndex?.bytes!==data.criteria.responseBytes)return 'failed';
+  if(datedIndex.hex===null)return 'loading';
+  return datedIndex.hex===coverage.response_index_sha256?'ready':'failed';
+}
+function repaintDatedStates(){
+  const status=responsePin?datedStatus():null;
+  if(status===datedPainted)return;
+  datedPainted=status;
+  if(coverageDates)for(const element of document.querySelectorAll('[data-coverage-state]'))coverageDates.paintState(element);
+}
+function datedLane(day){
+  const filters=JSON.stringify(activeFilters),rows=data.criteria.rows;
+  if(datedStates?.day!==day||datedStates.rows!==rows||datedStates.filters!==filters){
+    const coverage=data.coverage.responseView,spec=coverage.response_spec;
+    const origins=SearchCore.responseFeedOrigins(coverage.response_feed_runs,spec.filters.criterion_feeds);
+    const allowed=Object.keys(activeFilters).length?(record,index)=>matchesFilters(criterionFacets(rows[index])):null;
+    const result=SearchCore.publishedDatedStates(data.criteria.raw,origins,coverage,spec,CoverageDate,day,allowed);
+    const states=new Map();
+    rows.forEach((row,index)=>{
+      const value=result.states.get(index);
+      if(value)states.set(row,value);
+    });
+    datedStates={day,rows,filters,states,empty:result.empty};
+  }
+  return datedStates;
+}
+function datedEntry(record,day){
+  const uncovered=data.coverage.responseView?.response_spec?.date_adapter?.uncovered_member_state??'해당일 확인 불가';
+  if(!CoverageDate.valid(day)||datedStatus()!=='ready')return {state:uncovered,label:uncovered};
+  return datedLane(day).states.get(record)??{state:uncovered,label:uncovered};
+}
+function datedState(record,day){
+  return datedEntry(record,day).state;
+}
+function datedCriteria(){
+  if(!responsePin)return null;
+  const status=datedStatus();
+  if(status==='failed'||status==='ready'&&!CoverageDate.valid(coverageDates?.current?.())){
+    activeDatedResponse={state:'failed'};
+    return [];
+  }
+  return null;
+}
+function settleDatedCriteria(groups){
+  if(!responsePin)return groups;
+  if(datedStatus()!=='ready'){
+    activeDatedResponse=null;
+    return groups;
+  }
+  const {empty}=datedLane(coverageDates.current());
+  activeDatedResponse=groups.length?{state:'answered',empty}:{state:empty.state,empty};
+  return groups;
+}
+function hostedRequest(){
+  const lookup=data.lookup.value;
+  return {query:view?.query,date:coverageDates?.current?.()??lookup?.as_of??null,
+    filters:{...activeFilters,state:coverageDates?.inForceOnly?.()?['시행 중']:[]},
+    mode:'default',build:data.coverage.build??lookup?.index_sha256??null,session:String(hostedSession)};
+}
+function invalidateHostedCandidates(){
+  hostedCandidates=null;
+  hostedGate?.invalidate();
+}
+function beginHostedCandidates(){
+  if(!view)return null;
+  if(!hostedGate){
+    hostedGate=SearchCore.responseRequestGate();
+    hostedSession++;
+  }
+  hostedCandidates=null;
+  return hostedGate.submit(hostedRequest());
+}
 function criterionRecordsOf(key){
   return (data.criteria.byKey.get(key)||[]).filter(record=>matchesFilters(criterionFacets(record)));
 }
 function criteriaCandidates(terms){
   const candidates=lookupCandidates(data.lookup.value,terms,data.criteria.codes);
-  const hosted=hostedCandidates.get(terms.join(' '))||[];
+  const hosted=hostedCandidates?.request.query===terms.join(' ')&&
+    hostedGate.accepts(hostedCandidates.request,hostedRequest())?hostedCandidates.keys:[];
   return {...candidates,semantic:[...candidates.semantic,...hosted]};
 }
-function receiveHostedCandidates(query,keys){
-  if(!view||view.query!==query||!Array.isArray(keys))return false;
-  hostedCandidates.clear();
-  hostedCandidates.set(query,keys.filter(key=>typeof key==='string'));
+function receiveHostedCandidates(request,keys){
+  if(!view||!hostedGate?.accepts(request,hostedRequest())||!Array.isArray(keys))return false;
+  hostedCandidates={request,keys:keys.filter(key=>typeof key==='string')};
   updateCriteria();
   return true;
 }
@@ -56,7 +159,8 @@ async function loadLookup(reload=false){
   data.lookup.state='loading';
   if(view)renderStatus();
   try{
-    data.lookup.value=await loadPinned(lookupPin,checkedLookup,reload);
+    const lookup=await loadPinned(lookupPin,checkedLookup,reload);
+    data.lookup.value=lookup;
     data.lookup.state='ready';
   }catch(error){
     data.lookup.state='failed';
@@ -67,5 +171,6 @@ async function loadLookup(reload=false){
     if(data.documents.state==='ready'&&view.documentTerms!==effectiveSearchTerms([view.query]).join(' '))refreshDocuments();
     updateCriteria();
   }
+  else if(responsePin&&data.criteria.state==='ready')updateCriteria();
   else renderStatus();
 }

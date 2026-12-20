@@ -710,9 +710,9 @@
      "additionalProperties": false,
      "required": [
       "count",
-      "unit",
-      "per"
+      "unit"
      ],
+     "anyOf": [{"required": ["per"]}, {"required": ["period"]}],
      "properties": {
       "comparator": {"enum": ["≥", ">", "≤", "<", "="]},
       "count": {
@@ -728,7 +728,8 @@
        "minLength": 1
       },
       "period": {
-       "type": "string"
+       "type": "string",
+       "minLength": 1
       }
      }
     },

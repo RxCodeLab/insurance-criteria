@@ -3,12 +3,12 @@ const vm = require('node:vm');
 const core = require('../drug_criteria/site/assets/search-core.js');
 
 const script = fs.readFileSync(require.resolve('../drug_criteria/site/assets/search-ui/order.txt'), 'utf8')
-  .trim().split('\n').slice(1)
+  .trim().split('\n').filter(name => !['search-core.js', 'search-response.js'].includes(name))
   .map(name => fs.readFileSync(require.resolve('../drug_criteria/site/assets/' + name), 'utf8')).join('')
   .replace('__ACTION_LABELS__', '{}').replace('__ROLE_RANKS__', '{}')
   .replace('__PRODUCT_SUFFIXES__', '[]').replace('__MFDS_BUILD__', '"current"');
 
-function page(search = '', respond = () => [], coverage = {}, {filters = false, mobile = false, lookup = null, products = null, targets = null, stage4b = null} = {}) {
+function page(search = '', respond = () => [], coverage = {}, {filters = false, mobile = false, lookup = null, products = null, targets = null, stage4b = null, criteriaIndex = null, responseOrigins = null, responseDefault = false, digestDelay = 0} = {}) {
   const nodes = new Map(), calls = [], urls = [];
   const descendants = node => node.children.flatMap(child => typeof child === 'object' ? [child, ...descendants(child)] : []);
   const document = {
@@ -63,6 +63,10 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
         if (selector === ':scope>.empty') return this.children.find(child => child.className === 'empty');
         return null;
       },
+      querySelectorAll(selector) {
+        const classes = selector.split(',').map(part => part.trim().replace(/^\./, ''));
+        return descendants(this).filter(node => String(node.className ?? '').split(' ').some(name => classes.includes(name)));
+      },
       addEventListener(type, listener, options = {}) { (listeners[type] ??= []).push({ listener, once: options.once }); },
       fire(type, event = {}) {
         const entries = listeners[type] || [];
@@ -97,6 +101,7 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
   element('body').append(guidance, nodes.get('#intro'), main, resources);
   if (coverage.pin) nodes.set('meta[name="coverage-phase1"]', coverage.pin);
   if (lookup) nodes.set('meta[name="search-lookup"]', lookup.pin);
+  if (responseDefault) nodes.set('meta[name="search-response"]', {content: 'dated'});
   if (products) nodes.set('meta[name="search-products"]', products.pin);
   if (targets) nodes.set('meta[name="search-targets"]', targets.pin);
   if (stage4b) nodes.set('meta[name="search-stage4b"]', {dataset:{sha256:'test'}});
@@ -107,7 +112,9 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
     SearchCore: core, Stage4b: stage4b, document, URL, URLSearchParams, AbortController, TextDecoder, TextEncoder,
     CoverageDate: require('../drug_criteria/site/assets/coverage-date.js'),
     coverageDate: coverage.controller,
-    crypto: require('node:crypto').webcrypto,
+    crypto: digestDelay ? {subtle: {digest: (name, bytes) => new Promise(resolve => setTimeout(
+      () => resolve(require('node:crypto').webcrypto.subtle.digest(name, bytes)),
+      bytes.byteLength === criteriaIndex?.byteLength ? digestDelay : 0))}} : require('node:crypto').webcrypto,
     ResizeObserver: class {
       constructor(callback) { resize = callback; }
       observe(node) { observed.push(node); }
@@ -118,6 +125,10 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
     fetch: async (url, options) => {
       calls.push({ url, options });
       if (url === coverage.pin?.content) return coverage.fetch();
+      if (url === 'search-index.json' && criteriaIndex) return {ok: true, arrayBuffer: async () => criteriaIndex.slice().buffer};
+      if (responseOrigins && url.startsWith('coverage/search-response-origins.json?')) {
+        return {ok: true, arrayBuffer: async () => responseOrigins.slice().buffer};
+      }
       if (lookup && url.split('?')[0] === lookup.pin.content) return lookup.fetch(url, options);
       if (products && (url.split('?')[0] === products.pin.content || (products.shards && url.startsWith('search-products/')))) return products.fetch(url, options);
       if (targets && url.startsWith('targets/')) return targets.fetch(url, options);

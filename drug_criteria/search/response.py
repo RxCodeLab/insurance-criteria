@@ -1,18 +1,156 @@
 import re
 from copy import deepcopy
 
-from drug_criteria.contracts.code_tokens import code_tokens, query_has_code
-from drug_criteria.contracts.coverage_dates import member_state, parse_date, state_label
+from drug_criteria.contracts.code_tokens import code_tokens, normalize_code, query_has_code
+from drug_criteria.contracts.coverage_dates import member_state, parse_date, revision_member, state_label
 from drug_criteria.contracts.lookup_text import lookup_words
 from drug_criteria.contracts.ontology_checks import (
     Context, Fail, RESPONSE_SCHEMA, SERIES_ORDER, STATE_RANK, TIER_RANK,
     assignment_for, check_response_contract, feed_availability, known_future, match_is_eligible, missing_feed_reason,
-    match_order, match_proof, norm, ranking_spec, relation_source, rendition_locator, sha, supported, title_core, witness_rank,
+    match_order, match_proof, norm, ranking_spec, relation_source, rendition_locator, sha, supported, title_core,
+    covers, unplaced_reason, witness_rank,
 )
+from drug_criteria.contracts.site_series import notice_member
 from drug_criteria.contracts.source_authorization import content_hash, require_source_role
 
 
 _SPEC = ranking_spec()
+
+
+def published_response_inputs(criteria, coverage, origins):
+    members = {}
+    for member in [*coverage.get("benefit_members", ()), *coverage.get("date_members", ())]:
+        identity = member["item_id"], member["revision_id"]
+        key = (*identity, member["attachment_ordinal"]) if "attachment_ordinal" in member else identity
+        members[key] = member
+    rows = []
+    for position, (record, origin) in enumerate(zip(criteria, origins, strict=True)):
+        if origin is None or origin["source"] not in _SPEC["filters"]["criterion_feeds"]:
+            continue
+        series, item_id, sequence = origin["source"], record["key"], record["sequence"]
+        digest, ordinal = origin["artifact_sha256"], origin["attachment_ordinal"]
+        member = revision_member({**record, "series": series, "attachment_ordinal": record.get("coverage_ordinal")}, members)
+        if not member and series == "hira_onc":
+            if record.get("notice_deleted") and not record.get("effective_date"):
+                member = {"kind": "deletion", "valid_from": record["notice_deleted"]}
+            elif record.get("notice_checked_through") and record.get("effective_date"):
+                member = {"kind": "operative", "valid_from": record["effective_date"], "valid_to": record.get("valid_to"),
+                          "earlier_unknown": record.get("notice_earlier_unknown"), "intervals": record.get("notice_intervals")}
+        member = member or {}
+        revision = member.get("ledger_revision_id")
+        if not revision and series == "mohw_benefit" and re.fullmatch(r"[a-f0-9]{16}", sequence.rsplit(":", 1)[-1]):
+            revision = sequence.rsplit(":", 1)[-1]
+        if not revision:
+            revision = content_hash([series, item_id, sequence, ordinal, digest])[:16]
+        source = {"attachment_sha256": digest, "parser_version": "published-index"}
+        if series.startswith("mohw_"):
+            sequence_number = sequence.split(":", 1)[0]
+            if not re.fullmatch(r"[0-9]+", sequence_number):
+                continue
+            source.update(sequence=sequence_number, attachment_ordinal=ordinal)
+        else:
+            source["locator"] = {"sequence": sequence, "attachment_ordinal": ordinal}
+        if series == "mohw_benefit" and member.get("kind") in {"operative", "deletion"} and any(
+                proof.get("attachment_sha256") == digest and proof.get("attachment_ordinal") == ordinal
+                and proof.get("locator") for proof in member.get("proof", ())):
+            codes = code_tokens(record["title"])
+            if codes and normalize_code(record["title"].lstrip()).startswith(codes[0]):
+                source["item"] = codes[0]
+        start, end = member.get("valid_from", record.get("effective_date") or None), member.get("valid_to", record.get("valid_to"))
+        if member.get("kind") == "snapshot":
+            source["snapshot"] = True
+        if member.get("earlier_unknown"):
+            source.update(start_unknown=True, known_from=member.get("known_from", start))
+        elif member.get("known_from"):
+            source["known_from"] = member["known_from"]
+        if member.get("unverified_from"):
+            source["unverified_from"] = member["unverified_from"]
+        if member.get("conflicts"):
+            source["conflicts"] = member["conflicts"]
+        if member.get("partial") or member.get("kind") == "observation":
+            source["partial"] = True
+        if not member:
+            if record.get("partial"):
+                source["partial"] = True
+            if record.get("end_unknown"):
+                source["end_unknown"] = True
+            if record.get("unverified_from"):
+                source["unverified_from"] = record["unverified_from"]
+        if intervals := member.get("intervals"):
+            active = [span for span in intervals if len(span) == 2]
+            if any(len(span) > 2 for span in intervals):
+                end = active[-1][1] if active else None
+            elif active:
+                source["segments"] = active
+        rows.append({"series": series, "item_id": item_id, "revision_id": revision, "title": record["title"],
+                     "text": record.get("body", ""), "valid_from": start, "valid_to": end,
+                     "status": "deleted" if member.get("kind") == "deletion" or not member and record.get("status") == "deleted"
+                     else "in_force", "source": source, "index": position,
+                     "published_record": {**record, "coverageMember": member}})
+    return rows, coverage.get("response_feeds", {})
+
+
+def _ended_observation(ctx, entry, day):
+    end = entry["ledger"].get("valid_to")
+    names = ctx.feed_names(entry)
+    return (entry["role"] == "observation" and bool(end) and end <= day
+            and all(name in ctx.feeds and covers(ctx.feeds[name], day) for name in names))
+
+
+def published_dated_states(request, rows, feeds, allowed=None):
+    if allowed is not None:
+        series = {row["series"] for row in rows if allowed(row["published_record"])}
+        names = [name for name in _SPEC["filters"]["criterion_feeds"] if name in series]
+        request = {**request, "filters": {**request["filters"], "series": names}}
+    inventory = [_inventory_row(row) for row in rows]
+    ctx = Context({"feeds": feeds, "inventory": inventory}, {}, ())
+    day = request["date"]
+    states = {}
+    for row, entry in zip(rows, inventory, strict=True):
+        member = ctx.member(entry, day)
+        if member is None and _ended_observation(ctx, entry, day):
+            states[row["index"]] = "종료", "종료"
+            continue
+        if row["series"] == "hira_onc" and not all(
+                name in ctx.feeds and covers(ctx.feeds[name], day) for name in ctx.feed_names(entry)):
+            member = notice_member(row["published_record"])
+        state = member_state(member, day) if member else _SPEC["date_adapter"]["uncovered_member_state"]
+        states[row["index"]] = state, state_label(member, day) if member else state
+    if not request["filters"]["series"]:
+        return states, {"state": "no_match", "uncovered_feeds": []}
+    return states, empty_state(ctx, request)
+
+
+def empty_state_line(empty, feeds):
+    labels = _SPEC["labels"]["feeds"]
+    names = lambda values: ", ".join(labels.get(name, "기타 자료") for name in values)
+    iso = lambda value: f"{value[:4]}-{value[4:6]}-{value[6:]}"
+    reason = empty.get("reason", {})
+    if empty["state"] == "partial":
+        count = f"{reason['count']:,}건" if reason["count"] is not None else "(건수 미상)"
+        return f"일치하는 급여기준 없음 · 시점을 확정하지 못한 개정 {count}은 확인하지 못함 ({names(reason['feeds'])})"
+    if empty["state"] != "uncovered":
+        return "일치하는 급여기준 없음"
+    entries = {entry["feed"]: entry for entry in reason.get("feeds", ())}
+    parts = []
+    for name in empty["uncovered_feeds"]:
+        entry = entries.get(name)
+        window = entry and entry["window"]
+        observed = None if entry is None or feeds[name].get("historical") == "verified" else feeds[name].get("observed_days")
+        if entry is None:
+            detail = "확인 기록 없음"
+        elif "hole" in entry:
+            detail = f"{iso(entry['hole']['from'])}~{iso(entry['hole']['until'])} 확인 중단"
+        elif window["from"] == window["until"]:
+            detail = f"{iso(window['from'])} 자료만 확인"
+        elif observed is not None and len(observed) <= 3:
+            detail = f"{'·'.join(iso(value) for value in observed)} 자료만 확인"
+        elif observed is not None:
+            detail = f"{iso(window['from'])}~{iso(window['until'])} 중 {len(observed)}일 자료만 확인"
+        else:
+            detail = f"{iso(window['from'])}~{iso(window['until'])}만 확인"
+        parts.append(f"{names([name])}({detail})")
+    return f"확인한 자료에서 일치하는 급여기준 없음 · 이날 확인하지 못한 자료: {', '.join(parts)}"
 
 
 def _identity(match):
@@ -110,6 +248,27 @@ def _discovery(ctx, request, candidates, answers, displayed):
                     break
 
 
+def empty_state(ctx, request):
+    missing, outside = feed_availability(ctx, request)
+    state = {"state": "no_match", "uncovered_feeds": sorted(missing + outside)}
+    if missing:
+        return {**state, "state": "uncovered", "reason": missing_feed_reason(ctx, missing)}
+    if outside:
+        day = request["date"]
+        feeds = []
+        for name in outside:
+            feed = ctx.feeds[name]
+            entry = {"feed": name, "window": {"from": feed["first_covered"], "until": feed["verified_through"]}}
+            hole = next((hole for hole in feed["holes"] if hole["from"] <= day <= hole["until"]), None)
+            if hole is not None:
+                entry["hole"] = {key: hole[key] for key in ("from", "until")}
+            feeds.append(entry)
+        return {**state, "state": "uncovered", "reason": {"code": "outside_window", "feeds": feeds}}
+    if (unplaced := unplaced_reason(ctx, request)) is not None:
+        return {**state, "state": "partial", "reason": unplaced}
+    return state
+
+
 def assemble_response(request, trusted, *, relations=None, verified=(), overlay=None):
     parse_date(request["date"])
     relations = {} if relations is None else relations
@@ -122,27 +281,14 @@ def assemble_response(request, trusted, *, relations=None, verified=(), overlay=
         discovery.append(row)
         if len(discovery) == _SPEC["discovery"]["cap"]:
             break
-    missing, outside = feed_availability(ctx, request)
+    empty = empty_state(ctx, request)
     response = {
-        "record": "response", "request": request, "state": "answered" if displayed else "no_match",
-        "uncovered_feeds": sorted(missing + outside), "answers": answers, "discovery": discovery,
+        "record": "response", "request": request, "state": "answered" if displayed else empty["state"],
+        "uncovered_feeds": empty["uncovered_feeds"], "answers": answers, "discovery": discovery,
         "context_editions": list(_other_editions(ctx, request, displayed)), "spec_version": _SPEC["version"],
     }
-    if not displayed and (missing or outside):
-        response["state"] = "uncovered"
-        if missing:
-            response["reason"] = missing_feed_reason(ctx, missing)
-        else:
-            day = request["date"]
-            feeds = []
-            for name in outside:
-                feed = ctx.feeds[name]
-                entry = {"feed": name, "window": {"from": feed["first_covered"], "until": feed["verified_through"]}}
-                hole = next((hole for hole in feed["holes"] if hole["from"] <= day <= hole["until"]), None)
-                if hole is not None:
-                    entry["hole"] = {key: hole[key] for key in ("from", "until")}
-                feeds.append(entry)
-            response["reason"] = {"code": "outside_window", "feeds": feeds}
+    if not displayed and "reason" in empty:
+        response["reason"] = empty["reason"]
     response["sections"] = [name for name in _SPEC["sections"]["order"] if response[name]]
     errors = check_response_contract(RESPONSE_SCHEMA, relations, verified, response, trusted,
                                      latest_request=request, overlay=overlay)

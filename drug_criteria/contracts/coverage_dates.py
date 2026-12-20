@@ -21,6 +21,11 @@ def valid_feed_window(feed, entry):
         history = entry["historical"]
         holes = entry["holes"]
         observed = entry.get("observed_days", ())
+        if "last_success" in entry and parse_date(entry["last_success"]) < checked:
+            return False
+        unplaced = entry.get("unplaced", 0)
+        if unplaced is not None and (type(unplaced) is not int or unplaced < 0):
+            return False
         return (first <= checked and history in {"verified", "unknown"}
                 and isinstance(holes, (list, tuple))
                 and all(first <= parse_date(hole["from"]) <= parse_date(hole["until"]) <= checked
@@ -30,6 +35,18 @@ def valid_feed_window(feed, entry):
                 and all(first <= parse_date(day) <= checked for day in observed))
     except (KeyError, TypeError, ValueError):
         return False
+
+
+def feed_horizon(entry):
+    holes = [(hole["from"], hole["until"]) for hole in entry["holes"]]
+    if entry["historical"] != "verified":
+        return max((day for day in entry.get("observed_days", ())
+                    if entry["first_covered"] <= day <= entry["verified_through"]
+                    and not any(first <= day <= last for first, last in holes)), default=None)
+    day = entry["verified_through"]
+    while hole := next(((first, last) for first, last in holes if first <= day <= last), None):
+        day = serialize_date(parse_date(hole[0]) - timedelta(days=1))
+    return day if day >= entry["first_covered"] else None
 
 
 def serialize_date(value: date) -> str:

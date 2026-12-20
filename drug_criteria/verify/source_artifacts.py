@@ -1,6 +1,7 @@
 import binascii
 import re
 from base64 import b64decode
+from datetime import date
 from hashlib import sha256
 from pathlib import Path
 
@@ -16,6 +17,7 @@ RECEIPT_IDENTIFIER = re.compile(rb"(?<![a-z0-9])[a-f0-9]{64}(?![a-z0-9])", re.I)
 ENCODED_RUN = re.compile(rb"(?<![A-Za-z0-9+/_=-])[A-Za-z0-9+/_=-]{96,}")
 DICTIONARY_FIELDS = ("entp_name", "main_item_ingr", "main_item_ingr_eng", "permit_date", "withdrawn")
 MFDS_FIELDS = {"build", "content_group", "detail_version", "item_name", "item_seq", "revision_count", *DICTIONARY_FIELDS}
+RESPONSE_FIELDS = frozenset({"response_feed_runs", "response_index_sha256", "response_origins_sha256", "response_spec"})
 
 
 def audit_copy(raw, identifiers):
@@ -163,6 +165,40 @@ def coverage_locator(locator):
                for region in locator.values())
 
 
+RESPONSE_FEED_NAMES = {"mohw_drug", "mohw_benefit", "hira_drug", "hira_onc", "hira_guideline", "mfds"}
+RESPONSE_FEED_FIELDS = {"feed", "scope", "first_covered", "verified_through", "last_success", "holes", "historical",
+                        "observed_days", "ledger_missing", "unplaced"}
+
+
+def calendar_day(value):
+    if not string(value) or re.fullmatch(r"[0-9]{8}", value) is None:
+        return False
+    try:
+        date(int(value[:4]), int(value[4:6]), int(value[6:]))
+    except ValueError:
+        return False
+    return True
+
+
+def response_feed(name, window):
+    if (name not in RESPONSE_FEED_NAMES or not isinstance(window, dict) or window.keys() - RESPONSE_FEED_FIELDS
+            or window.get("feed") != name):
+        return False
+    first, last = window.get("first_covered"), window.get("verified_through")
+    holes, observed = window.get("holes"), window.get("observed_days", [])
+    if not (calendar_day(first) and calendar_day(last) and first <= last and array(observed, calendar_day)
+            and known_records(holes, {"from", "until"})):
+        return False
+    return (window.get("historical") in ("verified", "unknown") and string(window.get("scope", ""))
+            and window.get("ledger_missing", True) is True
+            and (window.get("unplaced") is None or type(window["unplaced"]) is int and window["unplaced"] >= 0)
+            and ("last_success" not in window or calendar_day(window["last_success"]) and last <= window["last_success"])
+            and all(calendar_day(hole.get("from")) and calendar_day(hole.get("until"))
+                    and first <= hole["from"] <= hole["until"] <= last for hole in holes)
+            and all(first <= day <= last for day in observed)
+            and (window["historical"] == "verified" or bool(observed)))
+
+
 def valid_coverage(data):
     members = {"item_id", "kind", "known_from", "notice_number", "official_url", "proof", "revision_id",
                "unverified_from", "valid_from", "valid_to", "successor", "predecessor"}
@@ -176,7 +212,19 @@ def valid_coverage(data):
         "date_members": members | {"action", "attachment_ordinal", "earlier_unknown", "ledger_revision_id", "partial", "supersedes"},
         "sources": sources,
     }
-    if data.keys() - fields.keys() - {"as_of", "build_id", "reviewed_claims", "schema_version"}:
+    response = RESPONSE_FIELDS
+    if data.keys() - fields.keys() - response - {"as_of", "build_id", "response_feeds", "reviewed_claims", "schema_version"}:
+        return False
+    if data.keys() & response and not (
+            data.keys() >= response | {"response_feeds"} and isinstance(data["response_spec"], dict)
+            and all(isinstance(data[key], str) and re.fullmatch(r"[a-f0-9]{64}", data[key])
+                    for key in ("response_index_sha256", "response_origins_sha256"))
+            and isinstance(data["response_feed_runs"], list) and all(
+                isinstance(run, list) and len(run) == 2 and all(type(value) is int for value in run)
+                and run[0] >= -1 and run[1] > 0 for run in data["response_feed_runs"])):
+        return False
+    feeds = data.get("response_feeds", {})
+    if not isinstance(feeds, dict) or not all(response_feed(name, window) for name, window in feeds.items()):
         return False
     if not all(known_records(data.get(key, []), allowed) for key, allowed in fields.items()):
         return False

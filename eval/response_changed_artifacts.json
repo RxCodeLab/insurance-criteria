@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "path": "search-lookup.json",
+      "expected_behavior": "Unchanged from main: the build publishes the lookup builder's bytes as they are, and the decoder rejects a lookup that carries the ranking spec, the quantity grammar, the origin pin or feed runs. The dated lane does not read the lookup, so the page requests it only after the first criteria rows are painted, as before."
+    },
+    {
+      "path": "coverage/search-response-origins.json",
+      "expected_behavior": "Each unambiguous criterion index row is bound to its authorized source, attachment digest, and ordinal. The independent decoder rejects other values and additional locator fields. The coverage file pins it by SHA-256; the CLI reads it and checks it against that pin and the coverage feed runs; the browser does not request it."
+    },
+    {
+      "path": "coverage/source-editions.json",
+      "expected_behavior": "The field-policy digest includes the approval and decoder for edition origins."
+    },
+    {
+      "path": "index.html",
+      "expected_behavior": "The lookup pin binds the generated lookup to the page. The inline script carries only the dated-lane code the page runs (row states, the empty line and the request gate); the quantity grammar and the full response builder live under tests/ for the CLI parity tests. Criteria rows render when the index arrives, ranked as on main, and supporting lanes start as on main; the dated states and order replace them once the coverage file and the index digest are checked. The search-response meta appears only when the build flag is on and the build has verified feed windows, the response spec and the pinned feed runs; the release decoder rejects any other form. With the meta, the criteria lane keeps every published tier and order, and every row badge shows the row's date state, the same state the CLI prints. A failed coverage or index check replaces the rows with the error state, and the notices panel shows the same withheld state instead of a no-match line. An oncology regimen row whose feed window does not cover the day takes its state from its own notice period and notice check date, as the published coverage records it; the feed window still decides whether an empty answer can be claimed. Within a tier, rows the date state confirms in force rank first; any other row whose feed window does not cover the day shows the confirmation-unavailable state and ranks by its published membership state, so the leader on past dates is the one in force by the published notices. An empty answer keeps the official-source panel and then names, in Korean, each source that could not be confirmed on that day, listing the observed days of a source without verified history (or their count above three); the empty state follows the active filters. An observation row whose recorded end has passed reads 종료 when its feed covers the day. Replies affect the view only while the complete request and generation are current."
+    },
+    {
+      "path": "coverage/phase1.json",
+      "expected_behavior": "Every build, push builds included, derives the per-feed windows from the registry version lists, the collected versions and the collection markers, with the function the scheduled collection uses; a cached window that disagrees with the derivation is dropped and named in the build log. A window starts after the newest registry-listed version that was not collected, and a feed whose in-force version is uncollected has no window. A feed without a collection marker, or an unknown feed name, has no window; hira_drug is only the reviewed snapshot day. Each criterion feed except hira_drug carries the count of ledger revisions without a placed date, or null when the ledger is absent. An uncovered day produces the confirmation-unavailable state; an empty answer with unplaced revisions is partial, with the count. In a guarded build with feed windows the file also carries the parts of the response ranking spec that the page reads (the criterion feeds, the uncovered-member state and the feed labels) with the SHA-256 of the whole packaged spec, the SHA-256 of the criteria index, the SHA-256 of the origin file, and the feed of each criterion index row as run lengths; build_id covers all four. The release check derives all four from the contract, the published index and the origin file, staging checks the derived build_id, and the decoder accepts them only together. The CLI ranks with the packaged spec and refuses a site whose published parts or spec digest differ from it. The page reads the dated lane's inputs from this file and the criteria index only, so the first criteria rows need no other request."
+    },
+    {
+      "path": "coverage/release-receipt.json",
+      "expected_behavior": "The receipt binds the changed HTML and lookup to the same verified release tree."
+    }
+  ],
+  "network_growth": {
+    "reference": "0f52ea12bf56749415474d511ffa787ceced7707",
+    "measured_on": "push-style build of the tracked data; public-search-timing.cjs --network-only, 16 cases, desktop and mobile, cold cache",
+    "observed_growth_bytes": {
+      "index.html": 6401,
+      "coverage/phase1.json": 862,
+      "total": 7263
+    },
+    "requests_added": 0,
+    "first_window": "no failure; search-lookup.json is byte-identical to the reference",
+    "proposed_deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 6600
+      },
+      "coverage/phase1.json": {
+        "requests": 0,
+        "bytes": 1000
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 7600
+      }
+    },
+    "status": "not yet approved; the entry in public_search_reference_overrides.json must be keyed to the commit that lands this change"
+  }
+}

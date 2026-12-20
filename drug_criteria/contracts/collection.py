@@ -6,3 +6,13 @@ SOURCES = {
     "hira_products": "심평원 약가기준",
 }
 HIRA_COLLECTION_RECEIPT = "collection-receipt.json"
+FEED_SOURCES = {
+    "mohw_drug": "law",
+    "mohw_benefit": "benefit",
+    "hira_onc": "hira",
+    "hira_guideline": "hira",
+}
+FEED_HISTORY_FILES = {
+    "mohw_drug": ("versions.json", "raw"),
+    "mohw_benefit": ("versions_benefit.json", "raw_benefit"),
+}

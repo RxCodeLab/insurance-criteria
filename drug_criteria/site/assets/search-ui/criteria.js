@@ -3,6 +3,7 @@ const revisionKey=record=>JSON.stringify([record.key,record.sequence,record.effe
 const criterionParts=new WeakMap();
 const baseCriteria=new WeakMap();
 const careStates=new WeakMap();
+const datedBadges=new WeakMap();
 function officialHiraUrl(url){
   if(typeof url!=='string'||/[\\\x00-\x20\x7f]/.test(url)||!/^https:\/\/[a-z.]+(?::[0-9]*)?(?:[/?#]|$)/i.test(url))return '';
   try{
@@ -39,10 +40,19 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
       revision.dataset.noticeScope='';
     }
     if(member.kind==='snapshot')state.dataset.points=member.proof.map(item=>item.checked_through).join(',');
+    if(responsePin)datedBadges.set(state,record);
     coverageDates.paintState(state);
     badges.append(state);
   }
-  if(filterHost&&!member){
+  if(!member&&responsePin){
+    const status=el('span',undefined,'coverage-state');
+    status.dataset.coverageState='';
+    datedBadges.set(status,record);
+    if(coverageDates)coverageDates.paintState(status);
+    else{const {state,label}=datedEntry(record,'');status.textContent=label;status.dataset.status=state}
+    badges.append(status);
+  }
+  else if(filterHost&&!member){
     const status=el('span','해당일 확인 불가','coverage-state');
     badges.append(status);
   }
@@ -293,6 +303,14 @@ function activeOnCareDate(record){
 }
 function careState(record){
   const day=coverageDates?.current?.();
+  if(responsePin&&datedStatus()==='ready')return datedState(record,day);
+  return memberCareState(record,day);
+}
+function rankState(record){
+  const state=careState(record);
+  return responsePin&&state==='해당일 확인 불가'?memberCareState(record,coverageDates?.current?.()):state;
+}
+function memberCareState(record,day){
   const cached=careStates.get(record);
   if(cached&&cached.day===day)return cached.state;
   const member=careDateMember(record);
@@ -312,6 +330,11 @@ function effectiveSearchTerms(terms){
 }
 let lexicalMatch;
 function filteredCriteria(terms){
+  const dated=datedCriteria();
+  if(dated!==null)return dated;
+  return settleDatedCriteria(rankedCriteria(terms));
+}
+function rankedCriteria(terms){
   const effective=effectiveSearchTerms(terms);
   const brand=brandQuery(data.hiraProducts.value,terms[0]||'');
   const key=JSON.stringify([effective,brand?.[0]??null]);
@@ -334,7 +357,7 @@ function filteredCriteria(terms){
     const assignments=view?.assignmentDay===coverageDates.current()?view.assignments:new Map();
     const navigational=view?.assignmentDay===coverageDates.current()?view.navigational:new Map();
     return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
-      {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:careState,navigational});
+      {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational});
   }
   const exactEditions=new Map();
   if(coverageDates?.inForceOnly?.()){
@@ -500,6 +523,7 @@ function updateCriteria(){
     view.criteriaList=null;
     if(view.criteria.length){root.append(criteriaNode(view.criteria));orderSections();}
   }
+  repaintDatedStates();
   updateMfdsNotice();
   renderStatus();
   if(phasedSearch){
@@ -552,6 +576,7 @@ async function loadBenefitMembers(){
   if(view.schema_version!==1)throw new Error('수록 범위 자료 형식을 확인할 수 없습니다.');
   data.coverage.sources=view.sources||[];
   data.coverage.build=view.build_id;
+  data.coverage.responseView=view;
   const claims=document.querySelector('meta[name="reviewed-claims"]');
   if(claims)data.coverage.reviewedClaims={sha256:claims.dataset.sha256,
     revisions:(claims.dataset.revisions||'').split(/[\p{White_Space}\u001c-\u001f]+/u).filter(Boolean)};
@@ -592,6 +617,7 @@ async function loadCoverage(){
     console.error(error);
   }
   if(data.coverage.state==='ready'&&data.criteria.state==='ready')applyCriteria();
+  else if(view&&responsePin&&data.criteria.state==='ready')updateCriteria();
   else if(view){
     renderStatus();
     scheduleSearchSources(view);
@@ -600,7 +626,14 @@ async function loadCoverage(){
 function loadCriteria(){
   data.criteria.state='loading';
   if(view)renderStatus();else setStatus();
-  return getJson('search-index.json').then(raw=>{
+  return fetch('search-index.json').then(async response=>{
+    if(!response.ok)throw new Error('급여기준 검색 자료를 불러오지 못했습니다.');
+    if(typeof response.arrayBuffer!=='function')return response.json();
+    const bytes=await response.arrayBuffer();
+    data.criteria.responseBytes=bytes;
+    hashCriteria(bytes);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }).then(raw=>{
     data.criteria.raw=raw;
     applyCriteria();
   }).catch(error=>{data.criteria.state='failed';console.error(error);updateCriteria()});

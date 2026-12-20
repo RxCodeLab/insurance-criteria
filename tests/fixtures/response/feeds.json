@@ -4,6 +4,7 @@
     "input_fixture": [
       {
         "collection": {
+          "last_success_date": "20261215",
           "feeds": {
             "mohw_drug": {
               "feed": "mohw_drug",
@@ -28,6 +29,7 @@
       },
       {
         "collection": {
+          "last_success_date": "20261215",
           "feeds": {
             "mohw_drug": {
               "feed": "mohw_drug",
@@ -108,6 +110,7 @@
     "input_fixture": [
       {
         "collection": {
+          "last_success_date": "20261215",
           "feeds": {
             "mohw_benefit": {
               "feed": "mohw_benefit",
@@ -132,6 +135,7 @@
       },
       {
         "collection": {
+          "last_success_date": "20261215",
           "feeds": {
             "mohw_benefit": {
               "feed": "mohw_benefit",
@@ -212,6 +216,7 @@
     "input_fixture": [
       {
         "collection": {
+          "last_success_date": "20261215",
           "feeds": {
             "hira_onc": {
               "feed": "hira_onc",
@@ -236,6 +241,7 @@
       },
       {
         "collection": {
+          "last_success_date": "20261215",
           "feeds": {
             "hira_onc": {
               "feed": "hira_onc",
@@ -316,21 +322,7 @@
     "input_fixture": [
       {
         "collection": {
-          "feeds": {
-            "mfds": {
-              "feed": "mfds",
-              "scope": "mfds",
-              "first_covered": "20261215",
-              "verified_through": "20261215",
-              "last_success": "20261216",
-              "holes": [],
-              "historical": "unknown",
-              "observed_days": [
-                "20261215"
-              ],
-              "edition_watermark": "fixture:20261215"
-            }
-          }
+          "last_success_date": "20261215"
         },
         "observations": {
           "mfds": [
@@ -340,23 +332,13 @@
       },
       {
         "collection": {
-          "feeds": {
-            "mfds": {
-              "feed": "mfds",
-              "scope": "mfds",
-              "first_covered": "20261215",
-              "verified_through": "20261215",
-              "last_success": "20261216",
-              "holes": [],
-              "historical": "unknown",
-              "observed_days": [
-                "20261215"
-              ],
-              "edition_watermark": "fixture:20261215"
-            }
-          }
+          "last_success_date": "20261215"
         },
-        "observations": {}
+        "observations": {
+          "mfds": [
+            "20261215"
+          ]
+        }
       },
       {
         "collection": {},

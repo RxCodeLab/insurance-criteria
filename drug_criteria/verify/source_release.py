@@ -16,7 +16,8 @@ from drug_criteria.contracts.mfds_permits import cancelled_permit, permit_detail
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.source_authorization import (
     AUDIT_NAME, BOOK_SEARCH_FIELDS, HIRA_BOOK, HIRA_LINK_SERIES, LEGACY_AUDIT_PATH, MANIFEST_PATH, RELEASE_NAME,
-    MFDS_PUBLIC_ITEM_FIELDS, MFDS_PUBLIC_REVISION_FIELDS, RELEASE_POINTER, SEARCH_FIELDS, SEARCH_PROOF_FIELDS,
+    MFDS_PUBLIC_ITEM_FIELDS, MFDS_PUBLIC_REVISION_FIELDS, RELEASE_POINTER, RESPONSE_DEFAULT_META, RESPONSE_ORIGINS_PATH,
+    SEARCH_FIELDS, SEARCH_PROOF_FIELDS,
     SEARCH_SOURCES, SOURCE_POLICY, artifact_grant, content_hash, encoded, field_policy_digest,
     require_booklet_fields, require_source_role,
 )
@@ -40,6 +41,7 @@ from drug_criteria.verify.source_targets import verify_target_routes, verify_tar
 FIELD_DECODERS = {
     "search": "search",
     "lookup": "lookup",
+    "response-origins": "lookup",
     "source-editions": "source-editions",
     "release-pointer": "release-pointer",
     "reviewed-claims": "reviewed-claims",
@@ -121,6 +123,33 @@ def source_release(site, audit, *, files=None, data_root=DATA, permit_replay=Non
         raise ValueError("게시 트리 또는 출처 감사 목록의 구조를 해석할 수 없습니다.") from None
 
 
+def verify_coverage_response(site, coverage, has_lookup, criteria_sha256):
+    fields = policy.RESPONSE_COVERAGE_FIELDS
+    if not coverage.keys() & fields:
+        return
+    contracts = Path(__file__).parents[1] / "contracts"
+    spec = policy.response_page_spec(read_json((contracts / policy.COVERAGE_CONTRACT_FIELDS["response_spec"]).read_bytes()))
+    raw = (site / RESPONSE_ORIGINS_PATH).read_bytes() if has_lookup else None
+    origins = read_json(raw) if raw is not None else None
+    if (not coverage.keys() >= fields or origins is None or encoded(coverage["response_spec"]) != encoded(spec)
+            or coverage["response_index_sha256"] != criteria_sha256
+            or coverage["response_origins_sha256"] != sha256(raw).hexdigest()
+            or coverage["response_feed_runs"] != policy.response_feed_runs(origins, spec["filters"]["criterion_feeds"])):
+        raise ValueError("수록 범위의 진료일 검색 자료가 인가 목록과 일치하지 않습니다.")
+
+
+def verify_response_default(site, files, coverage, has_lookup):
+    home = (site / "index.html").read_text(encoding="utf-8") if "index.html" in files else ""
+    count = home.count(RESPONSE_DEFAULT_META)
+    if count > 1 or home.count('<meta name="search-response"') != count:
+        raise ValueError("홈의 진료일 검색 기본값 표시 형식이 올바르지 않습니다.")
+    if not count:
+        return
+    if not (has_lookup and coverage.keys() >= {"response_feeds", "response_feed_runs", "response_origins_sha256",
+                                                "response_spec"}):
+        raise ValueError("홈의 진료일 검색 기본값이 검증된 수록 범위와 맞지 않습니다.")
+
+
 def verify_source_release(site, audit, *, files, data_root, permit_replay):
     verify_decoder_policy()
     files = tree_files(site) if files is None else files
@@ -154,12 +183,17 @@ def verify_source_release(site, audit, *, files, data_root, permit_replay):
     has_lookup = "search-lookup.json" in files
     has_stage4b = "targets/stage4b.json" in files
     if (has_lookup != ("lookup" in authorization) or has_stage4b != ("exact" in authorization)
+            or has_lookup != (RESPONSE_ORIGINS_PATH in files)
             or (not has_stage4b and any(artifact_grant(path).family == "exact-shards" for path in files))):
         raise ValueError("인가된 검색 파일 또는 해당 필드 목록이 누락되었습니다.")
     if has_lookup:
         verify_lookup(read_json((site / "search-lookup.json").read_bytes()), authorization["lookup"],
-                      as_of=coverage["as_of"], index_sha256=value["criteria_sha256"], criteria=criteria)
-        covered.add("search-lookup.json")
+                      as_of=coverage["as_of"], index_sha256=value["criteria_sha256"], criteria=criteria,
+                      search_bindings=value["field_bindings"]["search-index.json"],
+                      origins=(site / RESPONSE_ORIGINS_PATH).read_bytes())
+        covered.update(("search-lookup.json", RESPONSE_ORIGINS_PATH))
+    verify_coverage_response(site, coverage, has_lookup, value["criteria_sha256"])
+    verify_response_default(site, files, coverage, has_lookup)
     targets = value.get("target_authorizations", {})
     verify_targets(site, files, targets)
     covered.update(targets)
@@ -491,12 +525,34 @@ def lookup_terms(rows):
     return terms
 
 
-def verify_lookup(value, authority, *, as_of, index_sha256, criteria):
+def verified_response_origins(criteria, bindings):
+    witnesses = {}
+    for (source, _, digest, locator, _, _), fields in bindings:
+        require_source_role(source, "proof", "result_label")
+        if not isinstance(locator, list) or not locator or type(locator[0]) is not int or locator[0] < 1:
+            raise ValueError("진료일 검색 판본의 첨부 위치를 확인할 수 없습니다.")
+        key = encoded({field: proof[0] for field, proof in fields.items()})
+        witnesses.setdefault(key, set()).add((source, digest, locator[0]))
+    outcomes = []
+    for row in criteria:
+        key = encoded({field: content_hash(content) for field, content in row.items()})
+        allowed = witnesses.get(key, set())
+        if len(allowed) != 1:
+            outcomes.append(None)
+        else:
+            source, digest, ordinal = next(iter(allowed))
+            outcomes.append({"source": source, "artifact_sha256": digest, "attachment_ordinal": ordinal})
+    return outcomes
+
+
+def verify_lookup(value, authority, *, as_of, index_sha256, criteria, search_bindings=None, origins=None):
     fixed = {
         "version": LOOKUP_VERSION, "as_of": as_of, "model": MODEL, "commit": COMMIT,
         "onnx_sha256": FILE_HASHES[WEIGHTS], "index_sha256": index_sha256,
         "scoring": SCORING, "codes": {}, "relations": {},
     }
+    if origins is not None and encoded(read_json(origins)) != encoded(verified_response_origins(criteria, search_bindings)):
+        raise ValueError("진료일 검색 판본 출처가 인가 목록과 일치하지 않습니다.")
     derived = {"targets", "aliases", "title_terms", "generic", "forms", "formless"}
     if (value.keys() != fixed.keys() | derived | {"terms"} or authority.keys() != {"terms"}
             or any(encoded(value[key]) != encoded(allowed) for key, allowed in fixed.items())):

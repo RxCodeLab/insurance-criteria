@@ -1,3 +1,4 @@
+search-response.js
 search-core.js
 search-ui/dom.js
 search-ui/filters.js

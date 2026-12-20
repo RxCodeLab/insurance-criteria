@@ -1,7 +1,6 @@
 import ast
 import json
 import os
-from bisect import bisect_right
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
@@ -14,6 +13,7 @@ from jsonschema import Draft202012Validator
 
 from drug_criteria.cli.search import render_response_details, response_permits
 from drug_criteria.contracts.code_tokens import code_tokens, query_has_code
+from drug_criteria.contracts.collection import FEED_SOURCES
 from drug_criteria.contracts.ontology_checks import (
     Context, Fail, RESPONSE_SCHEMA, build, check_relation_answer, check_response_contract, fact_in_span,
     ranking_spec, relation_source, run_example, sha,
@@ -23,7 +23,9 @@ from drug_criteria.contracts.source_authorization import content_hash
 from drug_criteria.search.permit_crosswalk import ProductCrosswalk
 from drug_criteria.search.response import assemble_response, criterion_evidence
 from drug_criteria.storage.product_identity import CONTRACT, DETAIL_PINS, _read_details
-from drug_criteria.storage.search_records import read_response_inputs, response_feed_coverage
+from drug_criteria.storage.search_records import (
+    RESPONSE_CRITERION_FEEDS, feed_coverage_gaps, read_response_inputs, response_feed_coverage, response_feed_windows,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -223,8 +225,11 @@ def test_feed_replay_after_last_check_and_when_missing(case):
     if feed != "mfds":
         request["filters"]["series"] = [feed]
     for input_case, expected in zip(case["input_fixture"], case["expected"], strict=True):
-        others = {name: [DAY] for name in criterion_feeds} if feed == "mfds" else {}
-        feeds = response_feed_coverage({}, input_case["collection"], {**others, **input_case["observations"]})
+        collection, others = input_case["collection"], {}
+        if feed == "mfds":
+            collection = {"last_success_date": DAY, "feeds": {name: _window(name) for name in FEED_SOURCES}}
+            others = {"hira_drug": [DAY]}
+        feeds = response_feed_coverage({}, collection, {**others, **input_case["observations"]})
         trusted = {"feeds": feeds, "requested_feeds": [feed]}
         response = assemble_response(request, trusted)
         assert response["state"] == expected["destination"]
@@ -263,8 +268,7 @@ def test_cli_json_and_renderer_show_deleted_assignment(tmp_path):
     (data / "items").mkdir(parents=True)
     (data / "items" / "mohw_benefit.jsonl").write_text(
         "\n".join(json.dumps(row, ensure_ascii=False) for row in _ledger_fixture()))
-    feed = _window("mohw_benefit")
-    (data / "collection.json").write_text(json.dumps({"feeds": {"mohw_benefit": feed}}))
+    (data / "collection.json").write_text(json.dumps(_registry_feed(data, "mohw_benefit")))
     command = [sys.executable, "-m", "drug_criteria.cli.search", "--response", "--response-details",
                "--response-data", str(data), "--site", str(tmp_path), "--response-series", "mohw_benefit",
                "--date", DAY, "다277"]
@@ -313,7 +317,8 @@ def test_ranked_lexical_candidate_is_not_promoted_to_phrase_answer():
     work = original["item_id"]
     request = {"query": "간장 치료", "date": DAY, "filters": {"series": ["mohw_benefit"]}, "mode": "lexical_only",
                "build": "fixture", "session": "pytest", "generation": 1}
-    feeds = response_feed_coverage({}, {}, {"mohw_benefit": [DAY]})
+    collection = {"last_success_date": DAY, "feeds": {"mohw_benefit": _window("mohw_benefit")}}
+    feeds = response_feed_coverage({}, collection, {"mohw_benefit": [DAY]})
     trusted = criterion_evidence(request, [original], feeds, lexical_rank=[work])
     actual = assemble_response(request, trusted)
     assert actual["answers"] == []
@@ -329,6 +334,18 @@ def _request(*, series=None, query="확인 대상", day=DAY):
 
 def _window(feed, first="20210101", end=DAY, **fields):
     return {"feed": feed, "first_covered": first, "verified_through": end, "historical": "verified", "holes": [], **fields}
+
+
+def _registry_feed(data, feed, first="20210101", end=DAY):
+    from drug_criteria.contracts.collection import FEED_HISTORY_FILES
+
+    name, raw = FEED_HISTORY_FILES[feed]
+    data.mkdir(parents=True, exist_ok=True)
+    (data / name).write_text(json.dumps([{"시행일자": first, "행정규칙일련번호": feed}]))
+    (data / raw / first).mkdir(parents=True)
+    (data / raw / first / "meta.json").write_text(json.dumps({"complete": True, "version": {"행정규칙일련번호": feed}}))
+    return {"source_dates": {"law": "", "benefit": "", "mfds": "", "hira": "", "hira_products": "",
+                             FEED_SOURCES[feed]: end}}
 
 
 @pytest.mark.parametrize("series", [None, []])
@@ -348,8 +365,7 @@ def test_collection_marker_cannot_cover_empty_or_missing_ledger(tmp_path, empty_
     (tmp_path / "items").mkdir()
     if empty_file:
         (tmp_path / "items" / "mohw_drug.jsonl").write_text("\n")
-    (tmp_path / "collection.json").write_text(json.dumps({
-        "last_success_date": DAY, "feeds": {"mohw_drug": _window("mohw_drug")}}))
+    (tmp_path / "collection.json").write_text(json.dumps(_registry_feed(tmp_path, "mohw_drug")))
     rows, feeds = read_response_inputs(tmp_path, {})
     assert rows == []
     assert feeds["mohw_drug"]["verified_through"] == DAY
@@ -384,7 +400,7 @@ def test_misfiled_rows_cannot_extend_another_feeds_coverage(tmp_path, valid_row_
     (items / "mohw_drug.jsonl").write_text("\n".join(json.dumps(entry) for entry in rows))
     (tmp_path / "collection.json").write_text(json.dumps({"last_success_date": DAY}))
     rows, feeds = read_response_inputs(tmp_path, {})
-    assert rows == [] and feeds == {}
+    assert rows == [] and "mohw_drug" not in feeds
     request = _request(series=["mohw_drug"])
     assert assemble_response(request, {"feeds": feeds})["reason"] == {"code": "feed_missing", "checked_through": None}
 
@@ -397,14 +413,14 @@ def test_malformed_explicit_hole_cannot_prove_no_match(hole):
     names = ranking_spec()["filters"]["criterion_feeds"]
     windows = {name: _window(name, end="20261231") for name in names}
     windows["mohw_benefit"]["holes"] = [hole]
-    feeds = response_feed_coverage({}, {"feeds": windows}, {})
+    feeds = response_feed_coverage({}, {"last_success_date": "20261231", "feeds": windows}, {"hira_drug": [DAY]})
     result = assemble_response(_request(), {"feeds": feeds})
     assert result["reason"] == {"code": "feed_missing", "checked_through": None}
     assert result["uncovered_feeds"] == ["mohw_benefit"]
 
 
 def test_retained_window_survives_missing_ledger_and_is_checked(tmp_path):
-    (tmp_path / "collection.json").write_text(json.dumps({"feeds": {"mohw_drug": _window("mohw_drug", end="20261215")}}))
+    (tmp_path / "collection.json").write_text(json.dumps(_registry_feed(tmp_path, "mohw_drug", end="20261215")))
     _, feeds = read_response_inputs(tmp_path, {})
     trusted = {"feeds": feeds}
     response = assemble_response(_request(series=["mohw_drug"]), trusted)
@@ -452,6 +468,132 @@ def test_invalid_retained_feed_window_cannot_supply_a_horizon(fields):
     assert wire(with_horizon, trusted) == ["feed_unknown"]
 
 
+CONTRADICTION_DAY = "20261216"
+
+
+@pytest.mark.parametrize("last_success", ["20261214", None])
+def test_window_past_its_own_last_success_cannot_prove_absence(last_success):
+    feed = "mohw_drug"
+    request = _request(series=[feed], day=CONTRADICTION_DAY)
+    valid = _window(feed, end="20261217", last_success="20261217")
+    definitive = assemble_response(request, {"feeds": {feed: valid}})
+    assert definitive["state"] == "no_match"
+    trusted = {"feeds": {feed: {**valid, "last_success": last_success}}}
+    response = assemble_response(request, trusted)
+    assert response["state"] == "uncovered"
+    assert response["reason"] == {"code": "feed_missing", "checked_through": None}
+    assert wire(response, trusted) == []
+    assert wire(definitive, trusted) == ["feed_unknown"]
+
+
+@pytest.mark.parametrize(("marker", "kept"), [("20261214", False), ("20261217", True)])
+def test_window_past_the_collection_marker_of_its_root_is_dropped(tmp_path, marker, kept):
+    feed = "mohw_drug"
+    window = _window(feed, end="20261217", last_success="20261217")
+    collection = {"last_success_date": marker, "feeds": {feed: window}}
+    feeds = response_feed_coverage({}, collection, {feed: [], "mohw_benefit": []})
+    assert (feed in feeds) is kept
+    from drug_criteria.storage.collection import feed_window
+
+    dates = _registry_feed(tmp_path, feed, end=marker)
+    cached = feed_window(tmp_path, feed, "20261217", None)
+    (tmp_path / "collection.json").write_text(json.dumps({**dates, "feeds": {feed: cached}}))
+    assert (feed in response_feed_windows(tmp_path, {}, {feed})) is kept
+    response = assemble_response(_request(series=[feed], day=CONTRADICTION_DAY), {"feeds": feeds})
+    assert response["state"] == ("no_match" if kept else "uncovered")
+
+
+@pytest.mark.parametrize(("fields", "checked"), [
+    ({"historical": "unknown", "observed_days": ["20261214"],
+      "holes": [{"from": "20261214", "until": "20261214"}]}, None),
+    ({"historical": "unknown", "observed_days": ["20261214"]}, "20261214"),
+    ({"historical": "unknown", "observed_days": ["20261214", "20261216"],
+      "holes": [{"from": "20261216", "until": "20261217"}]}, "20261214"),
+    ({"holes": [{"from": "20261215", "until": "20261217"}]}, "20261214"),
+    ({"first_covered": "20261215", "holes": [{"from": "20261215", "until": "20261217"}]}, None),
+], ids=["point_in_hole", "point", "later_point_in_hole", "verified_tail_hole", "verified_all_hole"])
+def test_retained_window_reports_only_its_last_covered_day(fields, checked):
+    feed = "mohw_drug"
+    window = {**_window(feed, first="20261214", end="20261217", ledger_missing=True), **fields}
+    trusted = {"feeds": {feed: window}}
+    response = assemble_response(_request(series=[feed]), trusted)
+    assert response["reason"] == {"code": "feed_missing", "checked_through": checked}
+    assert wire(response, trusted) == []
+    if checked is None:
+        response["reason"]["checked_through"] = "20261217"
+        assert wire(response, trusted) == ["feed_unknown"]
+
+
+def test_one_retained_feed_without_a_covered_day_hides_the_other_horizons():
+    point = {**_window("mohw_drug", first="20261214", end="20261217", ledger_missing=True), "historical": "unknown",
+             "observed_days": ["20261214"], "holes": [{"from": "20261214", "until": "20261214"}]}
+    other = _window("mohw_benefit", end="20261215", ledger_missing=True)
+    trusted = {"feeds": {"mohw_drug": point, "mohw_benefit": other}}
+    response = assemble_response(_request(series=["mohw_drug", "mohw_benefit"]), trusted)
+    assert response["reason"] == {"code": "feed_missing", "checked_through": None}
+    assert wire(response, trusted) == []
+    response["reason"]["checked_through"] = "20261215"
+    assert wire(response, trusted) == ["feed_unknown"]
+    del trusted["feeds"]["mohw_drug"]
+    assert assemble_response(_request(series=["mohw_benefit"]), trusted)["reason"]["checked_through"] == "20261215"
+
+
+def test_hira_drug_window_ends_at_the_reviewed_snapshot():
+    window = _window("hira_drug", end="20261219", last_success="20261219")
+    collection = {"last_success_date": "20261219", "feeds": {"hira_drug": window}}
+    assert response_feed_coverage({}, collection, {"hira_drug": ["20261203"]})["hira_drug"]["verified_through"] == "20261203"
+    assert "hira_drug" not in response_feed_coverage({}, collection, {})
+    point = response_feed_coverage({}, {"last_success_date": "20261219"}, {"hira_drug": ["20261203"]})["hira_drug"]
+    assert (point["verified_through"], point["observed_days"]) == ("20261203", ["20261203"])
+    snapshot = {**window, "verified_through": "20261203", "last_success": "20261203"}
+    kept = response_feed_coverage({}, {"feeds": {"hira_drug": snapshot}}, {"hira_drug": ["20261203"]})
+    assert kept["hira_drug"]["verified_through"] == "20261203"
+
+
+def test_recorded_collection_names_each_feed_it_cannot_cover(tmp_path):
+    from drug_criteria.storage.collection import SOURCES, record_collection
+
+    for name, raw, day in (("versions.json", "raw", "20180101"), ("versions_benefit.json", "raw_benefit", "20150630")):
+        (tmp_path / name).write_text(json.dumps([{"시행일자": day, "행정규칙일련번호": name}]))
+        (tmp_path / raw / day).mkdir(parents=True)
+        (tmp_path / raw / day / "meta.json").write_text(json.dumps({"complete": True, "version": {"행정규칙일련번호": name}}))
+    (tmp_path / "collection.json").write_text(json.dumps({
+        "last_success_date": "20261208", "source_dates": {**dict.fromkeys(SOURCES, "20261208"), "hira": ""}}))
+    record_collection(tmp_path / "collection.json", "20261219", set(SOURCES) - {"hira"},
+                      fallback_dates={"hira": "20261208"})
+    present = {"mohw_drug", "mohw_benefit", "hira_drug", "hira_onc"}
+    feeds = response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+    assert {name: (feed["first_covered"], feed["verified_through"]) for name, feed in feeds.items()} == {
+        "mohw_drug": ("20180101", "20261219"), "mohw_benefit": ("20150630", "20261219"),
+        "hira_drug": ("20261203", "20261203")}
+    assert feed_coverage_gaps(feeds, "20261219") == {
+        "hira_drug": ("after_window", "20261203"), "hira_onc": ("no_window", None),
+        "hira_guideline": ("no_window", None)}
+    assert feed_coverage_gaps(feeds, "20171231")["mohw_drug"] == ("before_window", "20180101")
+    record_collection(tmp_path / "collection.json", "20261220", set(SOURCES))
+    feeds = response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+    assert feed_coverage_gaps(feeds, "20261220") == {
+        "hira_drug": ("after_window", "20261203"), "hira_guideline": ("ledger_missing", "20261220")}
+    assert feed_coverage_gaps(feeds, "20261219")["hira_onc"] == ("before_window", "20261220")
+    record_collection(tmp_path / "collection.json", "20261222", set(SOURCES))
+    feeds = response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+    assert feed_coverage_gaps(feeds, "20261221")["hira_onc"] == ("not_observed", "20261222")
+    assert "mohw_drug" not in feed_coverage_gaps(feeds, "20261221")
+    response = assemble_response(_request(series=["mohw_drug"], day="20261220"), {"feeds": feeds})
+    assert response["state"] == "partial"
+    assert response["reason"] == {"code": "unplaced_revisions", "count": None, "feeds": ["mohw_drug"]}
+    (tmp_path / "items").mkdir()
+    (tmp_path / "items" / "mohw_drug.unplaced.jsonl").write_text("")
+    feeds = response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+    assert feeds["mohw_drug"]["unplaced"] == 0
+    response = assemble_response(_request(series=["mohw_drug"], day="20261220"), {"feeds": feeds})
+    assert response["state"] == "no_match"
+    (tmp_path / "items" / "mohw_drug.unplaced.jsonl").write_text('{"title": "a"}\n\n{"title": "b"}\n')
+    feeds = response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+    response = assemble_response(_request(series=["mohw_drug"], day="20261220"), {"feeds": feeds})
+    assert response["reason"] == {"code": "unplaced_revisions", "count": 2, "feeds": ["mohw_drug"]}
+
+
 def test_mislabeled_collection_window_blocks_observation_fallback(tmp_path):
     feed = "mohw_benefit"
     collection = {"feeds": {feed: _window("mohw_drug")}}
@@ -479,18 +621,18 @@ def test_member_proof_cannot_cover_benefit_or_oncology_feed(tmp_path):
 
 
 def test_valid_window_survives_absent_observations_and_invalid_window_stops_fallback():
-    options = {"feeds": {"mohw_drug": _window("mohw_drug")}}
+    options = {"last_success_date": DAY, "feeds": {"mohw_drug": _window("mohw_drug")}}
     assert response_feed_coverage({}, options, {})["mohw_drug"]["verified_through"] == DAY
     options["feeds"]["mohw_drug"]["first_covered"] = "20260230"
     assert response_feed_coverage({}, options, {"mohw_drug": [DAY]}) == {}
 
 
-def test_legacy_observations_never_bridge_dates_or_go_past_site_date():
+def test_ledger_observations_never_open_a_registry_feed_window():
     observed = {"mohw_drug": ["20261210"], "mohw_benefit": ["20261210", "20261220"]}
     feeds = response_feed_coverage({"as_of": "20261215"}, {"last_success_date": DAY}, observed)
-    assert feeds["mohw_drug"]["verified_through"] == "20261210"
+    assert not feeds.keys() & {"mohw_drug", "mohw_benefit"}
     response = assemble_response(_request(series=["mohw_benefit"]), {"feeds": feeds})
-    assert response["reason"]["code"] == "outside_window"
+    assert response["reason"] == {"code": "feed_missing", "checked_through": None}
 
 
 def test_real_reviewed_hira_snapshot_reaches_response():
@@ -527,7 +669,7 @@ def test_rejected_hira_snapshot_marks_feed_missing(tmp_path):
 @pytest.mark.parametrize(("phrase", "comparator"), [
     ("8개이상인 경우", "≥"), ("8개이상이면", "≥"), ("8개 이상이고", "≥"),
     ("8개 미만인", "<"), ("8개 초과하는", ">"), ("8개를 초과하는", ">"),
-    ("8개이하인", "≤"), ("최소 8개", "≥"), ("8개 이내", "≤"),
+    ("8개이하인", "≤"), ("최소 8개", "≥"), ("8개 이내", "≤"), ("최대 8개까지", "≤"),
 ])
 def test_comparator_keeps_all_inflections(phrase, comparator):
     value = {"count": "8", "unit": "개"}
@@ -737,7 +879,7 @@ def test_permit_without_observation_prints_unknown_date():
     ("<8개/환자", "<"), ("＞8개/환자", ">"), ("＜8개/환자", "<"),
     ("≧8개/환자", "≥"), ("≦8개/환자", "≤"),
     ("환자당 8개를 넘는 경우", ">"), ("환자당 8개 넘게", ">"),
-    ("환자당 8개를 넘지 않는 경우", "≤"), ("환자당 8개(이상)", "≥"),
+    ("환자당 8개(이상)", "≥"),
     ("환자당 8개 (미만)", "<"), ("환자당 8개 以上", "≥"),
     ("환자당 8개까지", "≤"),
 ])
@@ -751,7 +893,8 @@ def test_attached_comparators_require_their_typed_value(phrase, comparator):
     "환자당 8개 이하가 아닌 경우", "환자당 8개 미만이 아닌 경우", "환자당 8개 이하가 아니면",
     "환자당 8개를 넘- 경우", "환자당 8개 또는 그 이상", "환자당 8개 한도",
     "환자당 8개 상한", "환자당 8개 하한", "환자당 최대 8개 이하", "환자당 8개 이상 이상",
-    "환자당 8개 (이상", "환자당 8개 ≥≤", "환자당 최대 8개까지",
+    "환자당 8개 (이상", "환자당 8개 ≥≤",
+    "환자당 8개를 넘지 않는 경우",
 ])
 def test_unconsumed_or_ambiguous_clause_markers_prove_nothing(phrase):
     value = {"count": "8", "unit": "개", "per": "환자"}
@@ -805,8 +948,8 @@ def test_mohw_drug_infix_symbol_does_not_prove_patient_share():
         assert not fact_in_span("patient_share", value, text)
 
 
-def test_ledger_comparator_clauses_are_never_bare():
-    from drug_criteria.contracts.quantity_terms import _BOUNDARIES, _SCAN, classified_quantities
+def test_ledger_attached_comparators_are_never_bare():
+    from drug_criteria.contracts.quantity_terms import _INTERVENING_COMPARATOR, classified_quantities
 
     directory = Path(os.environ.get("P3B_LEDGER_DIR", ROOT / "data" / "items"))
     paths = [directory / f"{name}.jsonl" for name in ("mohw_drug", "mohw_benefit")]
@@ -817,16 +960,22 @@ def test_ledger_comparator_clauses_are_never_bare():
         for line in path.read_text(encoding="utf-8").splitlines():
             record = json.loads(line)
             text = record.get("text") or ""
-            boundaries = [0, *(match.end() for match in _BOUNDARIES.finditer(text)), len(text)]
-            clauses = {index for index, (start, end) in enumerate(zip(boundaries, boundaries[1:]))
-                       if any(match["marker"] for match in _SCAN.finditer(text, start, end))}
             for match, parts in classified_quantities(text):
-                index = bisect_right(boundaries, match.start("count")) - 1
-                if index in clauses:
+                after_parenthesis = _INTERVENING_COMPARATOR.match(text[match.end():])
+                if after_parenthesis or any(match.groupdict().get(key) for key in (
+                        "comparator_prefix", "comparator_prefix_bracket", "comparator", "comparator_after")):
                     counts["unclassified" if parts is None else "typed" if parts.get("comparator") else "bare"] += 1
     assert counts["typed"] and counts["unclassified"]
     assert counts["bare"] == 0, counts
     print(dict(counts))
+
+
+def test_typed_interval_proves_only_the_attested_period():
+    value = {"count": "1", "unit": "회", "period": "6개월"}
+    ontology = ROOT / "drug_criteria" / "contracts" / "ontology.schema.json"
+    assert Draft202012Validator(json.loads(ontology.read_bytes())["$defs"]["fact_value"]).is_valid(value)
+    assert fact_in_span("quantity_limit", value, "6개월에 1회 인정")
+    assert not fact_in_span("quantity_limit", {**value, "period": "3개월"}, "6개월에 1회 인정")
 
 
 def test_portable_shared_grammar_examples():
@@ -839,10 +988,13 @@ def test_portable_shared_grammar_examples():
             assert query_has_code(text, assignment) is allowed
     for text, expected in fixture["quantities"]:
         assert [list(entry) for entry in quantity_phrases(text)] == expected
+    for text, forbidden in fixture["withheld_quantities"]:
+        parts = {tuple(value[key] for key in ("count", "unit")) for _, value in quantity_phrases(text) if value}
+        assert not parts.intersection(map(tuple, forbidden)), text
     spec = ranking_spec()
     for name, text, expected in fixture["checker"]:
         regex = expand(spec["checker_tables"][name], **spec["normalization"]["regex_classes"])
-        found = compile_pattern(regex, re.MULTILINE if name == "branch_article" else 0).search(text)
+        found = compile_pattern(regex).search(text)
         assert (found[0] if found else None) == expected
 
 
@@ -889,3 +1041,95 @@ def test_regex_patterns_are_loaded_instead_of_inlined():
                     and node.func.value.id == "re" else None)
                 if function in regex_use:
                     assert not literal_pattern(node.args[0]), (module, node.lineno)
+
+
+def test_push_build_derives_the_scheduled_windows_from_tracked_inputs(tmp_path):
+    from drug_criteria.storage.collection import SOURCES, derived_feed_windows, read_collection, record_collection
+
+    for feed in ("mohw_drug", "mohw_benefit"):
+        _registry_feed(tmp_path, feed, first="20180101")
+    path = tmp_path / "collection.json"
+    path.write_text(json.dumps({"last_success_date": "20261216"}))
+    present = set(RESPONSE_CRITERION_FEEDS)
+    pushed = response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+    record_collection(path, "20261216", set(SOURCES))
+    scheduled = response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+    assert pushed == scheduled
+    assert {name: (feed["first_covered"], feed["verified_through"], feed["historical"]) for name, feed in pushed.items()} == {
+        "mohw_drug": ("20180101", "20261216", "verified"), "mohw_benefit": ("20180101", "20261216", "verified"),
+        "hira_drug": ("20261203", "20261203", "unknown"), "hira_onc": ("20261216", "20261216", "unknown"),
+        "hira_guideline": ("20261216", "20261216", "unknown")}
+    record = read_collection(path)
+    assert derived_feed_windows(tmp_path, record) == (record["feeds"], set())
+    for change in ({"first_covered": "20100101"}, {"verified_through": "20261217", "last_success": "20261217"}):
+        damaged = {**record, "feeds": {**record["feeds"], "mohw_drug": {**record["feeds"]["mohw_drug"], **change}}}
+        path.write_text(json.dumps(damaged))
+        assert derived_feed_windows(tmp_path, damaged)[1] == {"mohw_drug"}
+        assert "mohw_drug" not in response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+    hand_kept = {**_window("hira_drug", first="20180101", end="20261203"), "scope": "x", "last_success": "20261203"}
+    path.write_text(json.dumps({**record, "feeds": {**record["feeds"], "hira_drug": hand_kept, "added_feed": hand_kept}}))
+    feeds = response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+    assert "added_feed" not in feeds and feeds["hira_drug"]["observed_days"] == ["20261203"]
+    path.write_text(json.dumps({**record, "source_dates": {**record["source_dates"], "law": ""}}))
+    assert "mohw_drug" not in response_feed_windows(tmp_path, {}, present, hira_reviewed_through="20261203")
+
+
+def test_window_without_a_collection_marker_is_rejected():
+    window = {**_window("mohw_drug", end="20991231"), "scope": "x"}
+    assert response_feed_coverage({}, {"feeds": {"mohw_drug": window}}, {"mohw_drug": []}) == {}
+    collection = {"source_dates": dict.fromkeys(("law", "mfds", "benefit", "hira", "hira_products"), ""),
+                  "feeds": {"mohw_drug": window, "mfds": window}}
+    assert response_feed_coverage({}, collection, {"mohw_drug": []}) == {}
+
+
+def test_uncollected_in_force_version_leaves_the_feed_uncovered(tmp_path):
+    from drug_criteria.storage.collection import SOURCES, record_collection
+
+    (tmp_path / "versions.json").write_text(json.dumps([
+        {"시행일자": "20260101", "행정규칙일련번호": "1"}, {"시행일자": "20261201", "행정규칙일련번호": "2"}]))
+    (tmp_path / "raw" / "1").mkdir(parents=True)
+    (tmp_path / "raw" / "1" / "meta.json").write_text(json.dumps({"complete": True, "version": {"행정규칙일련번호": "1"}}))
+    path = tmp_path / "collection.json"
+    path.write_text(json.dumps({"last_success_date": "20261219"}))
+    assert "mohw_drug" not in response_feed_windows(tmp_path, {}, {"mohw_drug"})
+    record_collection(path, "20261219", set(SOURCES))
+    assert "mohw_drug" not in json.loads(path.read_bytes())["feeds"]
+    response = assemble_response(_request(series=["mohw_drug"], day="20261219"),
+                                 {"feeds": response_feed_windows(tmp_path, {}, {"mohw_drug"})})
+    assert response["state"] == "uncovered"
+
+
+def test_first_scheduled_run_keeps_the_window_a_push_build_derived_for_a_failed_source(tmp_path):
+    from drug_criteria.storage.collection import SOURCES, read_collection, record_collection
+
+    _registry_feed(tmp_path, "mohw_drug", first="20180101")
+    path = tmp_path / "collection.json"
+    path.write_text(json.dumps({"last_success_date": "20261216"}))
+    pushed = response_feed_windows(tmp_path, {}, {"mohw_drug"})["mohw_drug"]
+    record_collection(path, "20261219", set(SOURCES) - {"law"})
+    kept = read_collection(path)["feeds"]["mohw_drug"]
+    assert (kept["first_covered"], kept["verified_through"]) == ("20180101", "20261216")
+    assert response_feed_windows(tmp_path, {}, {"mohw_drug"})["mohw_drug"] == pushed
+
+
+def test_build_names_a_cached_window_that_disagrees_with_the_tracked_inputs(tmp_path):
+    from drug_criteria.storage.collection import SOURCES, read_collection, record_collection
+    from drug_criteria.storage.search_records import collection_window_mismatches
+
+    _registry_feed(tmp_path, "mohw_drug", first="20180101")
+    path = tmp_path / "collection.json"
+    path.write_text(json.dumps({"last_success_date": "20261216"}))
+    record_collection(path, "20261219", set(SOURCES))
+    assert collection_window_mismatches(tmp_path) == []
+    record = read_collection(path)
+    record["feeds"]["mohw_drug"]["first_covered"] = "20100101"
+    path.write_text(json.dumps(record))
+    assert collection_window_mismatches(tmp_path) == ["mohw_drug"]
+
+
+def test_empty_line_names_the_observed_days_of_a_feed_without_verified_history():
+    from drug_criteria.search.response import empty_state_line
+
+    fixture = json.loads((Path(__file__).with_name("fixtures") / "response" / "empty_lines.json").read_text(encoding="utf-8"))
+    for case in fixture["cases"]:
+        assert empty_state_line(case["empty"], fixture["feeds"]) == case["line"]

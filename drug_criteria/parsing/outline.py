@@ -2,60 +2,16 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
-from drug_criteria.contracts.criteria_constants import KOREAN_MARKERS
+from drug_criteria.contracts.list_markers import SPECIAL_MARKERS, is_separator as _is_separator, list_marker as _marker
 from drug_criteria.contracts.table_text import llm_view
 from drug_criteria.contracts.table_records import view_ranges
 
 
-SPECIAL_MARKERS = "□○-ㆍ·※"
 FORM_FIELD_RANK = 8
 _REFERENCE_PAGES = re.compile(r"\b(?:19|20)\d{2};\s*\d+(?:\(\d+\))?:\s*\d+\s*[-–]\s*\d*$")
 _INEQUALITY_CONTINUATION = re.compile(r"\d+\)이\s")
 _PAGE_NUMBER = re.compile(r"-\s*\d+\s*-")
 _RANGE_SEPARATOR = re.compile(r"\s*(?:[.．]?\s*[~〜～∼–-]|,)\s*")
-
-
-def _is_separator(line):
-    return "".join(line.split()) in ("-다음-", "-아래-")
-
-
-def _marker(line):
-    if not line:
-        return None
-    first = line[0]
-    if first in SPECIAL_MARKERS:
-        if first == "-" and _is_separator(line):
-            return None
-        return first, None, None
-    if "①" <= first <= "⑳":
-        return first, 6, ord(first) - ord("①") + 1
-    if "㉮" <= first <= "㉻":
-        return first, 7, ord(first) - ord("㉮") + 1
-
-    opening = first in "(（"
-    token = line[1:] if opening else line
-    end = 0
-    if token and token[0] in KOREAN_MARKERS:
-        end = 1
-        index = KOREAN_MARKERS.index(token[0]) + 1
-        korean = True
-    else:
-        while end < len(token) and "0" <= token[end] <= "9":
-            end += 1
-        if not end:
-            return None
-        index = int(token[:end])
-        korean = False
-    punctuation = token[end:end + 1]
-    if punctuation in (")", "）"):
-        rank = (4 if opening else 2) + korean
-    elif punctuation in (".", "．") and not opening:
-        if not korean and token[end + 1:end + 2].isdigit():
-            return None
-        rank = int(korean)
-    else:
-        return None
-    return line[:end + 1 + opening], rank, index
 
 
 def heading_path(body):

@@ -286,6 +286,7 @@ class ArtifactGrant:
 ARTIFACT_GRANTS = (
     ArtifactGrant("search", r"(?:search|documents)-index\.json", "검색 색인", "fields", "search"),
     ArtifactGrant("lookup", r"search-lookup\.json", "유사 기준 조회", "fields", "lookup"),
+    ArtifactGrant("response-origins", r"coverage/search-response-origins\.json", "진료일 검색 판본", "fields", "lookup"),
     ArtifactGrant("source-editions", r"coverage/source-editions\.json", "출처 인가", "fields", "source-editions"),
     ArtifactGrant("release-pointer", r"coverage/release-receipt\.json", "출처 인가", "fields", "release-pointer"),
     ArtifactGrant("exact", r"targets/stage4b\.json", "정확 조회", "fields", "exact"),
@@ -309,6 +310,34 @@ ARTIFACT_GRANTS = (
     ArtifactGrant("product-index", r"search-products(?:|/codes/[a-z0-9]{3}|/names/[0-9]+|/groups/[a-f0-9]{64})\.json", "약가기준정보조회·의약품안전나라", "fields-and-pin", "product-index"),
 )
 ARTIFACT_PATTERNS = tuple((re.compile(grant.pattern), grant) for grant in ARTIFACT_GRANTS)
+COVERAGE_CONTRACT_FIELDS = {"response_spec": "ranking_spec.json"}
+RESPONSE_PAGE_SPEC = {"date_adapter": ("uncovered_member_state",), "filters": ("criterion_feeds",), "labels": ("feeds",)}
+LOOKUP_RESPONSE_ORIGIN_FIELDS = ("source", "artifact_sha256", "attachment_ordinal")
+RESPONSE_ORIGINS_PATH = "coverage/search-response-origins.json"
+RESPONSE_DEFAULT_META = '<meta name="search-response" content="dated">'
+
+
+RESPONSE_COVERAGE_FIELDS = frozenset({"response_feed_runs", "response_index_sha256", "response_origins_sha256", "response_spec"})
+
+
+def response_build_id(build_id, fields):
+    return content_hash([build_id, {key: fields[key] for key in sorted(RESPONSE_COVERAGE_FIELDS)}])
+
+
+def response_page_spec(spec):
+    return {**{section: {key: spec[section][key] for key in keys} for section, keys in RESPONSE_PAGE_SPEC.items()},
+            "sha256": content_hash(spec)}
+
+
+def response_feed_runs(origins, feeds):
+    runs = []
+    for origin in origins:
+        code = feeds.index(origin["source"]) if origin and origin["source"] in feeds else -1
+        if runs and runs[-1][0] == code:
+            runs[-1][1] += 1
+        else:
+            runs.append([code, 1])
+    return runs
 
 
 def artifact_grant(path):
@@ -324,6 +353,8 @@ def field_policy_digest():
         "search_fields": SEARCH_FIELDS, "book_search_fields": BOOK_SEARCH_FIELDS,
         "search_proof_fields": {source: sorted(fields) for source, fields in SEARCH_PROOF_FIELDS.items()},
         "target_row_policy": TARGET_ROW_POLICY,
+        "coverage_contract_fields": COVERAGE_CONTRACT_FIELDS, "response_page_spec": RESPONSE_PAGE_SPEC,
+        "lookup_response_origin_fields": LOOKUP_RESPONSE_ORIGIN_FIELDS,
         "mfds_item_fields": MFDS_PUBLIC_ITEM_FIELDS, "mfds_revision_fields": MFDS_PUBLIC_REVISION_FIELDS,
         "product_permits": ["permits", "product-permit-link", PRODUCT_PERMIT_GRANTS, PERMIT_DETAIL_URL],
         "artifacts": [(item.family, item.pattern, item.owner, item.grant, item.decoder) for item in ARTIFACT_GRANTS],

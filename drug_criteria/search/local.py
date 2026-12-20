@@ -5,6 +5,7 @@ from drug_criteria.contracts.criteria_constants import ROLE_ORDER
 from drug_criteria.contracts.lookup_scoring import LOOKUP_VERSION, unpack_terms
 from drug_criteria.contracts.lookup_text import form_bases, lookup_words, query_forms
 from drug_criteria.contracts.site_series import notice_heading
+from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELDS
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.query_shape import (
     collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
@@ -191,6 +192,7 @@ def checked_lookup(lookup: object) -> dict:
         and all(_index_list(value, size) for value in lookup["forms"].values())
         and _index_list(lookup.get("formless"), size)
         and _strings(lookup.get("generic"))
+        and not lookup.keys() & (RESPONSE_COVERAGE_FIELDS | {"quantity_terms"})
     )
     if not valid:
         raise ValueError(message)
@@ -371,7 +373,8 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
     def member_key(record):
         member = record.get("coverageMember", {})
         effective = member.get("valid_from") if member.get("kind") != "snapshot" else None
-        return (record.get("care_state") != "시행 중", -int(effective or record["effective_date"] or 0),
+        state = record.get("rank_state", record.get("care_state"))
+        return (state != "시행 중", -int(effective or record["effective_date"] or 0),
                 record["key"], record["sequence"], record.get("attachment_ordinal") or 0)
 
     def match(record):

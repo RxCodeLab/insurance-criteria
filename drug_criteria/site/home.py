@@ -148,7 +148,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
                       lookup_bytes: bytes | None = None, series_notes: dict[str, dict] | None = None,
                       coverage: dict | None = None, coverage_bytes: bytes | None = None, product_digest: str = "",
                       target_digest: str = "", stage4b_digest: str = "", notice_grams: str = "", collected: str = "", newest_notices: dict | None = None,
-                      claims_pin: dict | None = None) -> str:
+                      claims_pin: dict | None = None, response_meta: str = "") -> str:
     notes = series_notes or {}
     role_ranks = {role: rank for rank, role in enumerate(ROLE_ORDER)}
     head = index_head(latest_notice)
@@ -162,6 +162,8 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
     if lookup_bytes is not None:
         digest = sha256(lookup_bytes).hexdigest()
         head += f'\n<meta name="search-lookup" content="search-lookup.json" data-sha256="{digest}">'
+        if response_meta:
+            head += "\n" + response_meta
     if claims_pin:
         revisions = " ".join(claims_pin["revisions"])
         head += (f'\n<meta name="reviewed-claims" content="{REVIEWED_CLAIMS_PATH}" '

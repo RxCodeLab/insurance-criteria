@@ -17,6 +17,7 @@ import yaml
 
 from drug_criteria.infra import common
 from drug_criteria.sources.law.benefit import RULE_NAME, version_dir
+from drug_criteria.contracts.collection import FEED_SOURCES
 from drug_criteria.storage.collection import SOURCES
 
 WORKFLOW = Path(__file__).parents[1] / ".github" / "workflows" / "update.yml"
@@ -891,7 +892,10 @@ def test_each_source_requires_verified_fallback_and_keeps_failed_files(collectio
     })
     assert result.returncode == 0, result.stderr
     record = json.loads(state.read_bytes())
-    assert record["last_success_date"] == "20261215" and record["feeds"] == {}
+    assert record["last_success_date"] == "20261215"
+    assert record["feeds"].keys() == {feed for feed, source in FEED_SOURCES.items() if source != failed}
+    assert all(window["verified_through"] == window["last_success"] == today_kst()
+               for window in record["feeds"].values())
     fallback_date = {
         "hira": "20261214",
         "hira_products": json.loads(originals["hira_products"])["fetched_on"],
@@ -954,10 +958,70 @@ def test_all_sources_succeed_and_advance_the_legacy_collection_date(tmp_path):
     path = tmp_path / "collection.json"
     path.write_text(json.dumps({"last_success_date": "20261215", "feeds": {"fixture_feed": {}}}))
     record_collection(path, "20261218", set(SOURCES))
-    assert json.loads(path.read_bytes()) == {
-        "last_success_date": "20261218", "source_dates": dict.fromkeys(SOURCES, "20261218"),
-        "feeds": {"fixture_feed": {}},
-    }
+    record = json.loads(path.read_bytes())
+    assert record["last_success_date"] == "20261218"
+    assert record["source_dates"] == dict.fromkeys(SOURCES, "20261218")
+    assert record["feeds"] == {feed: {
+        "feed": feed, "scope": SOURCES[source], "first_covered": "20261218", "verified_through": "20261218",
+        "last_success": "20261218", "holes": [], "historical": "unknown", "observed_days": ["20261218"],
+    } for feed, source in FEED_SOURCES.items() if feed.startswith("hira_")}
+
+
+def _registry(data, name, raw, rows, collected):
+    (data / name).write_text(json.dumps([{"시행일자": day, "행정규칙일련번호": sequence} for day, sequence in rows]))
+    for day, sequence in rows:
+        folder = data / raw / f"{day}_{sequence}"
+        folder.mkdir(parents=True, exist_ok=True)
+        meta = {"complete": sequence in collected, "version": {"행정규칙일련번호": sequence}}
+        (folder / "meta.json").write_text(json.dumps(meta))
+
+
+def test_collection_extends_verified_history_and_keeps_failed_feed_windows(tmp_path):
+    from drug_criteria.storage.collection import read_collection, record_collection
+
+    path = tmp_path / "collection.json"
+    _registry(tmp_path, "versions.json", "raw", [("20180101", "1"), ("20261220", "2")], {"1"})
+    path.write_text(json.dumps({"last_success_date": "20261215"}))
+    record_collection(path, "20261216", set(SOURCES))
+    record_collection(path, "20261218", set(SOURCES) - {"law", "hira"}, fallback_dates={"hira": "20261216"})
+    record_collection(path, "20261219", set(SOURCES) - {"law"})
+    feeds = read_collection(path)["feeds"]
+    assert feeds["mohw_drug"] == {
+        "feed": "mohw_drug", "scope": SOURCES["law"], "first_covered": "20180101", "verified_through": "20261216",
+        "last_success": "20261216", "holes": [], "historical": "verified"}
+    assert "mohw_benefit" not in feeds
+    assert feeds["hira_onc"]["observed_days"] == ["20261215", "20261216", "20261219"]
+    assert "hira_drug" not in feeds
+
+
+@pytest.mark.parametrize(("collected", "start"), [
+    ({"a", "b", "c", "d"}, "20150630"),
+    ({"c", "d"}, "20180401"),
+    ({"a", "c", "d"}, "20180401"),
+    ({"a", "b", "c"}, None),
+    (set(), None),
+])
+def test_verified_window_starts_after_the_newest_uncollected_registry_version(tmp_path, collected, start):
+    from drug_criteria.storage.collection import read_collection, record_collection
+
+    path = tmp_path / "collection.json"
+    _registry(tmp_path, "versions_benefit.json", "raw_benefit",
+              [("20150630", "a"), ("20171001", "b"), ("20180401", "c"), ("20180501", "d"), ("20270101", "e")], collected)
+    record_collection(path, "20261220", set(SOURCES))
+    window = read_collection(path)["feeds"].get("mohw_benefit")
+    if start is None:
+        assert window is None
+    else:
+        assert (window["historical"], window["first_covered"]) == ("verified", start)
+
+
+def test_collection_rejects_a_malformed_feed_record(tmp_path):
+    from drug_criteria.storage.collection import read_collection
+
+    path = tmp_path / "collection.json"
+    path.write_text(json.dumps({"last_success_date": "20261215", "feeds": []}))
+    with pytest.raises(ValueError):
+        read_collection(path)
 
 
 @pytest.mark.parametrize(("status", "expected"), [

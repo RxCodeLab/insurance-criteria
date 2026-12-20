@@ -7,14 +7,15 @@ from enum import Enum
 from html.parser import HTMLParser
 from pathlib import Path
 
-from drug_criteria.contracts.coverage_dates import parse_date, valid_feed_window
+from drug_criteria.contracts.coverage_dates import feed_horizon, parse_date, valid_feed_window
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES
 from drug_criteria.contracts.stage4b import MANIFEST_VERSION
 from drug_criteria.contracts.source_authorization import REVIEWED_CLAIMS_PATH, valid_reviewed_claim
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS, ROLE_ORDER
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, product_route, product_shard_path
 from drug_criteria.contracts.paths import BASE, DB_PATH
-from drug_criteria.storage.collection import read_collection, source_date
+from drug_criteria.contracts.collection import FEED_SOURCES
+from drug_criteria.storage.collection import derived_feed_windows, read_collection, source_date
 from drug_criteria.storage.fingerprints import file_sha256, matches_ingest_run
 from drug_criteria.storage.hira_snapshot import digest
 
@@ -30,26 +31,19 @@ RESPONSE_CRITERION_FEEDS = ("mohw_drug", "mohw_benefit", "hira_drug", "hira_onc"
 def response_feed_coverage(coverage, collection, observations):
     explicit = collection.get("feeds", {})
     feeds = {}
-    for feed in sorted(explicit.keys() | observations.keys()):
-        dates = sorted(set(observations.get(feed, ())))
-        if feed in explicit:
-            entry = explicit[feed]
-            if isinstance(entry, dict):
-                first, checked = entry.get("first_covered"), entry.get("verified_through")
-                if "observed_days" not in entry and isinstance(first, str) and isinstance(checked, str):
-                    entry = {**entry, "observed_days": [day for day in dates if first <= day <= checked]}
-                if valid_feed_window(feed, entry):
-                    feeds[feed] = dict(entry)
+    for feed, source in FEED_SOURCES.items():
+        entry = explicit.get(feed)
+        marker = source_date(collection, source)
+        if not isinstance(entry, dict) or not marker:
             continue
-        if feed == "mohw_drug" and (collected := source_date(collection, "law")):
-            if collected <= (coverage.get("as_of") or collected):
-                try:
-                    parse_date(collected)
-                except ValueError:
-                    pass
-                else:
-                    dates = sorted(set(dates) | {collected})
-        if dates:
+        first, checked = entry.get("first_covered"), entry.get("verified_through")
+        if "observed_days" not in entry and isinstance(first, str) and isinstance(checked, str):
+            dates = sorted(set(observations.get(feed, ())))
+            entry = {**entry, "observed_days": [day for day in dates if first <= day <= checked]}
+        if valid_feed_window(feed, entry) and checked <= marker:
+            feeds[feed] = dict(entry)
+    for feed in ("hira_drug", "mfds"):
+        if dates := sorted(set(observations.get(feed, ()))):
             entry = {"feed": feed, "scope": feed, "first_covered": dates[0], "verified_through": dates[-1],
                      "holes": [], "historical": "unknown", "observed_days": dates, "last_success": dates[-1]}
             if valid_feed_window(feed, entry):
@@ -72,9 +66,8 @@ def _reviewed_hira_rows(snapshot):
 
 
 def read_response_inputs(data, coverage, *, reviewed_hira=None):
-    collection = read_collection(data / "collection.json")
-    observations = {}
     rows = []
+    present = set()
     for feed in RESPONSE_CRITERION_FEEDS:
         path = data / "items" / (feed + ".jsonl")
         group = (_reviewed_hira_rows(reviewed_hira) if feed == "hira_drug" else
@@ -83,7 +76,16 @@ def read_response_inputs(data, coverage, *, reviewed_hira=None):
         if not group or any(row.get("series") != feed for row in group):
             continue
         rows.extend(group)
-        observations[feed] = [reviewed_hira[1]["as_of"]] if feed == "hira_drug" else []
+        present.add(feed)
+    reviewed = reviewed_hira[1]["as_of"] if reviewed_hira is not None else None
+    return rows, response_feed_windows(data, coverage, present, hira_reviewed_through=reviewed)
+
+
+def response_feed_windows(data, coverage, present, *, hira_reviewed_through=None):
+    collection = read_collection(data / "collection.json")
+    observations = {feed: [] for feed in present if feed != "hira_drug"}
+    if "hira_drug" in present and hira_reviewed_through:
+        observations["hira_drug"] = [hira_reviewed_through]
     sync_path = data / "mfds" / "sync.json"
     sync = json.loads(sync_path.read_text(encoding="utf-8")) if sync_path.is_file() else {}
     if (full := sync.get("last_full_run")) and len(full) >= 10:
@@ -94,10 +96,44 @@ def read_response_inputs(data, coverage, *, reviewed_hira=None):
             pass
         else:
             observations["mfds"] = [observed]
-    feeds = response_feed_coverage(coverage, collection, observations)
+    derived, _ = derived_feed_windows(data, collection)
+    feeds = response_feed_coverage(coverage, {**collection, "feeds": derived}, observations)
     for feed in feeds.keys() - observations.keys():
         feeds[feed]["ledger_missing"] = True
-    return rows, feeds
+    for feed in feeds.keys() & set(RESPONSE_CRITERION_FEEDS) - {"hira_drug"}:
+        feeds[feed]["unplaced"] = unplaced_revisions(data, feed)
+    return feeds
+
+
+def collection_window_mismatches(data):
+    return sorted(derived_feed_windows(data, read_collection(data / "collection.json"))[1])
+
+
+def unplaced_revisions(data, feed):
+    try:
+        with (data / "items" / f"{feed}.unplaced.jsonl").open(encoding="utf-8") as rows:
+            return sum(1 for line in rows if line.strip())
+    except OSError:
+        return None
+
+
+def feed_coverage_gaps(feeds, day, names=RESPONSE_CRITERION_FEEDS):
+    gaps = {}
+    for name in names:
+        feed = feeds.get(name)
+        if feed is None:
+            gaps[name] = ("no_window", None)
+        elif feed.get("ledger_missing"):
+            gaps[name] = ("ledger_missing", feed_horizon(feed))
+        elif day < feed["first_covered"]:
+            gaps[name] = ("before_window", feed["first_covered"])
+        elif any(hole["from"] <= day <= hole["until"] for hole in feed["holes"]):
+            gaps[name] = ("hole", feed_horizon(feed))
+        elif day > feed["verified_through"]:
+            gaps[name] = ("after_window", feed_horizon(feed))
+        elif feed["historical"] != "verified" and day not in feed.get("observed_days", ()):
+            gaps[name] = ("not_observed", feed_horizon(feed))
+    return gaps
 
 
 class SearchFallback(Enum):
@@ -120,16 +156,31 @@ class SearchSnapshot:
 
 
 class _PinParser(HTMLParser):
-    def __init__(self, name: str) -> None:
+    def __init__(self, name: str | None) -> None:
         super().__init__()
         self.name = name
         self.pin: dict[str, str | None] | None = None
+        self.collected = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag == "meta" and self.pin is None:
+        if tag == "meta" and self.name is not None and self.pin is None:
             attributes = dict(reversed(attrs))
             if attributes.get("name") == self.name:
                 self.pin = attributes
+        if tag == "div" and self.name is None and not self.collected:
+            attributes = dict(reversed(attrs))
+            if attributes.get("id") == "care-date-control":
+                self.collected = attributes.get("data-collected") or ""
+
+
+def published_request_day(public: Path, today: str) -> str:
+    parser = _PinParser(None)
+    parser.feed((public / "index.html").read_text(encoding="utf-8"))
+    try:
+        parse_date(parser.collected)
+    except ValueError:
+        return today
+    return min(today, parser.collected)
 
 
 def _pinned_bytes(public: Path, name: str, path: str) -> bytes | None:

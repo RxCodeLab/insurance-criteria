@@ -48,6 +48,24 @@ def test_group_filters_keep_independent_editions_and_the_representative():
     assert filtered.representative is active and filtered.matched is mixed
 
 
+def test_uncovered_rows_rank_by_their_published_membership_in_both_runtimes():
+    rows = [{"key": key, "sequence": key, "title": "pembrolizumab", "body": "", "aliases": "", "effective_date": day,
+             "care_state": "해당일 확인 불가", "rank_state": rank}
+            for key, day, rank in (("newer", "20261001", "해당일 확인 불가"), ("older", "20260402", "시행 중"))]
+    groups = rank_published(rows, "pembrolizumab", Candidates(), lambda key: [row for row in rows if row["key"] == key],
+                            brand=None, assignments={}, qualifies=lambda row: True, code="")
+    assert [group.records[0]["key"] for group in groups] == ["older", "newer"]
+    probe = (
+        "const s=require('./drug_criteria/site/assets/search-core.js');"
+        "const rows=JSON.parse(process.argv[1]);"
+        "const groups=s.rankPublished(rows,'pembrolizumab',{codes:[],relations:[],semantic:[]},"
+        "key=>rows.filter(row=>row.key===key),{brand:null,assignments:new Map(),qualifies:()=>true,code:'',"
+        "state:row=>row.rank_state});"
+        "console.log(JSON.stringify(groups.map(group=>group[0].key)));"
+    )
+    assert json.loads(subprocess.check_output(["node", "-e", probe, json.dumps(rows)], text=True)) == ["older", "newer"]
+
+
 @pytest.mark.parametrize("mutation", [{"body": "제한된 원문"}, {"aliases": "권한 없는 별칭"},
                                       {"cited_codes": ["자292"]}, {"link_only": False}])
 def test_source_manifest_rejects_restricted_search_fields(mutation):

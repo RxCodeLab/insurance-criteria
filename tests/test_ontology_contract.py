@@ -784,7 +784,7 @@ def test_joint_feeds_must_all_cover_the_requested_day(snapshot):
     if snapshot:
         second.update(historical="unknown", observed_days=["20261201"])
     else:
-        second.update(first_covered="20261209", verified_through="20261209")
+        second.update(first_covered="20261209", verified_through="20261209", last_success="20261209")
     response["uncovered_feeds"] = ["second_feed"]
     assert validate_wire(response, trusted) == ["date_state"]
     if snapshot:
@@ -1101,7 +1101,7 @@ def test_open_fact_uses_earliest_feed_horizon():
     row["feeds"] = ["mohw_benefit", "additional"]
     trusted["feeds"]["additional"] = {
         **trusted["feeds"]["mohw_benefit"], "feed": "additional", "verified_through": "20261209",
-        "holes": [{"from": "20261209", "until": "20261209"}],
+        "last_success": "20261209", "holes": [{"from": "20261209", "until": "20261209"}],
     }
     record["interval"]["end"] = None
     assert run_example(ONTOLOGY, CORPUS, VERIFIED, record, trusted, overlay=OVERLAY) == []

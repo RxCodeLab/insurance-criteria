@@ -13,6 +13,7 @@ from drug_criteria.contracts.coverage_display import BENEFIT_SERIES, benefit_pat
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.onc_titles import public_title_unknown
 from drug_criteria.contracts.site_series import SERIES_FIELDS
+from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELDS, response_build_id
 from drug_criteria.infra.common import file_sha256, validate_credential_fields
 from drug_criteria.l1.benefit_succession import CriterionFact, SourceLocator, compare_succession, succession_acceptance
 from drug_criteria.contracts.criterion_codes import criterion_citations, published_citations
@@ -533,7 +534,8 @@ def stage4b_coverage(sources, data):
 
 def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_count=0, as_of=None,
                       drug_rows=(), drug_collected_through=None, benefit_collected_through=None, hira_reviewed_through=None,
-                      reviewed_conflicts=None, reviewed_successions=None, reviewed_renames=None, product_codes=(), stage4b=None):
+                      reviewed_conflicts=None, reviewed_successions=None, reviewed_renames=None, product_codes=(), stage4b=None,
+                      response_feeds=None):
     sources = load_registry()
     as_of = as_of or today_kst()
     parse_date(as_of)
@@ -695,6 +697,8 @@ def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_
         stage4b_coverage(sources, stage4b)
     view = {"schema_version": 1, "as_of": as_of, "sources": sources,
             "benefit_members": [members[key] for key in sorted(members)], "date_members": date_members}
+    if stage4b is not None and response_feeds is not None:
+        view["response_feeds"] = response_feeds
     view["build_id"] = sha256(canonical_json([view, [books[key] for key in sorted(books)]])).hexdigest()
     validate_credential_fields(view)
     return canonical_json(view), books
@@ -742,7 +746,15 @@ def validate_staged(staged, coverage: bytes, books: dict, approved: dict[str, st
     for path, digest in approved.items():
         if file_sha256(staged / path) != digest:
             raise ValueError(f"게시 파일 내용이 검증한 입력과 일치하지 않습니다 ({path}).")
-    digest = sha256(coverage).hexdigest()
+    emitted = (staged / "coverage/phase1.json").read_bytes()
+    published, assembled = json.loads(emitted), json.loads(coverage)
+    response = published.keys() & RESPONSE_COVERAGE_FIELDS
+    expected = {**assembled, **{key: published[key] for key in response}}
+    if response == RESPONSE_COVERAGE_FIELDS:
+        expected["build_id"] = response_build_id(assembled.get("build_id"), published)
+    if published != expected or response not in (set(), RESPONSE_COVERAGE_FIELDS) or assembled.keys() & response:
+        raise ValueError("게시된 수록 범위가 검증한 수록 범위와 일치하지 않습니다.")
+    digest = sha256(emitted).hexdigest()
     pin = f'<meta name="coverage-phase1" content="coverage/phase1.json" data-sha256="{digest}">'
     home = (staged / "index.html").read_text(encoding="utf-8")
     if pin not in home:
