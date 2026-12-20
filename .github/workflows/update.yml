@@ -64,6 +64,7 @@ concurrency:
 
 permissions:
   contents: read
+  deployments: read
 
 jobs:
   gate:
@@ -122,6 +123,25 @@ jobs:
           ref: ${{ github.event_name != 'schedule' && github.sha || 'refs/heads/main' }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Find the published commit
+        id: published
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[] | "\(.id) \(.sha)"' |
+            while read -r id sha; do
+              if [ "$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=1" --jq '.[0].state')" = success ]; then
+                echo "$sha"
+                break
+              fi
+            done)
+          if [[ ! "$commit" =~ ^[a-f0-9]{40}$ ]]; then
+            echo "::error::마지막으로 게시된 커밋을 확인할 수 없습니다."
+            exit 1
+          fi
+          git cat-file -e "$commit^{commit}" 2>/dev/null || git fetch --no-tags origin "$commit"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
       - name: Install rhwp
         shell: bash
         run: |
@@ -422,7 +442,7 @@ jobs:
           HIRA_FALLBACK: ${{ github.event_name != 'push' && steps.fetch_hira.outcome != 'success' }}
           PRICES_FALLBACK: ${{ github.event_name != 'push' && steps.fetch_hira_products.outcome != 'success' }}
           HIRA_CACHE_RESTORED: ${{ steps.open_hira_cache.outputs.restored }}
-          PREVIOUS_PUBLISHED_COMMIT: ${{ github.event.before }}
+          PREVIOUS_PUBLISHED_COMMIT: ${{ steps.published.outputs.commit }}
         run: |
           if [[ "$PREVIOUS_PUBLISHED_COMMIT" =~ ^[a-f0-9]{40}$ && "$PREVIOUS_PUBLISHED_COMMIT" != 0000000000000000000000000000000000000000 ]] &&
             ! git cat-file -e "$PREVIOUS_PUBLISHED_COMMIT^{commit}"; then
@@ -707,7 +727,7 @@ jobs:
         id: network_reference
         if: github.event_name == 'push'
         env:
-          PREVIOUS_PUBLISHED_COMMIT: ${{ github.event.before }}
+          PREVIOUS_PUBLISHED_COMMIT: ${{ steps.published.outputs.commit }}
         run: |
           PYTHONPATH=. python .github/scripts/build-public-search-reference.py --before "$PREVIOUS_PUBLISHED_COMMIT" \
             --candidate public --semantic-cache "$RUNNER_TEMP/semantic-cache" \

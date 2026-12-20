@@ -387,6 +387,23 @@ def test_page_release_gates_cannot_block_the_audited_data_candidate():
         assert '--reference-revision "$SEARCH_REFERENCE"' in step["run"]
 
 
+def test_push_checks_compare_against_the_last_published_commit():
+    assert "github.event.before" not in WORKFLOW.read_text(encoding="utf-8")
+    assert _workflow()["permissions"] == {"contents": "read", "deployments": "read"}
+    steps = _steps("build")
+    published = _step("build", "Find the published commit")
+    assert published["id"] == "published" and published["if"] == "github.event_name == 'push'"
+    assert "environment=github-pages" in published["run"] and "= success" in published["run"]
+    assert "exit 1" in published["run"]
+    for name in ("Build the network reference from current publication inputs",):
+        step = _step("build", name)
+        assert step["env"]["PREVIOUS_PUBLISHED_COMMIT"] == "${{ steps.published.outputs.commit }}"
+        assert steps.index(published) < steps.index(step)
+    users = [step for step in steps if step.get("env", {}).get("PREVIOUS_PUBLISHED_COMMIT")]
+    assert len(users) == 2
+    assert all(step["env"]["PREVIOUS_PUBLISHED_COMMIT"] == "${{ steps.published.outputs.commit }}" for step in users)
+
+
 def test_pages_audit_is_independent_of_the_data_candidate(tmp_path, monkeypatch, capsys):
     marker = "fixture-pages-only-secret"
     monkeypatch.chdir(tmp_path)
