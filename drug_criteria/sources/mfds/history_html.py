@@ -6,7 +6,6 @@ from drug_criteria.contracts.criteria_constants import EE, DocSpec
 from drug_criteria.parsing.mfds_text import NORMALIZER_VERSION, content_sha256, normalize_ee
 
 
-DETAIL_URL = "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail"
 HISTORY_TABLE_ID = "hist_list"
 HISTORY_ONCLICK = re.compile(r"detailHist\(\s*'([^']+)'\s*,\s*'(\d{4}-\d{2}-\d{2})'")
 

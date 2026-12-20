@@ -547,9 +547,14 @@ def test_failed_public_search_logs_only_public_check_identifiers(tmp_path, monke
     browser.write_text("{}")
     monkeypatch.setattr(sys, "argv", ["evaluate-public-search.py", "--site", str(tmp_path),
                                       "--audit-dir", str(tmp_path / "audit"), "--browser", str(browser),
-                                      "--receipt", str(receipt)])
+                                      "--receipt", str(receipt), "--data-dir", str(tmp_path / "inputs")])
     monkeypatch.setitem(namespace, "site_identity", lambda *_: {})
-    monkeypatch.setitem(namespace, "read_sources", lambda *_: ({"build_id": "test"}, "source"))
+
+    def read_sources(site, audit_dir, files, *, data_root):
+        assert data_root == tmp_path / "inputs"
+        return {"build_id": "test"}, "source"
+
+    monkeypatch.setitem(namespace, "read_sources", read_sources)
     monkeypatch.setitem(namespace, "implementation_identity", lambda: "code")
     monkeypatch.setitem(namespace, "read_oracle", lambda: [{"id": "A001", "query": "fixture text"}])
     failed = [["A001", "browser", "coverage", "assertion/0"]]

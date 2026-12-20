@@ -10,6 +10,7 @@ import pytest
 
 from drug_criteria.cli.fetch_hira_products import collect_products
 from drug_criteria.contracts.hira_products import API_FIELDS, PRODUCTS_FILE, PRODUCT_FIELDS, PROVENANCE_FILE, product_route, product_shard_path
+from drug_criteria.infra.common import redact_text
 from drug_criteria.contracts.criterion_codes import cited_codes, code_key, criterion_code_postings
 from drug_criteria.search.indexes import criteria_index_bytes
 from drug_criteria.search.local import lookup_candidates, rank_criteria
@@ -492,7 +493,10 @@ def test_live_hira_api():
     key = os.environ.get("HIRA_DATA_GO_KEY")
     if not key:
         pytest.skip("HIRA_DATA_GO_KEY required for the live API")
-    page, count, rows = products.fetch_page(key, 1, 1, {"mdsCd": "073400340"})
+    try:
+        page, count, rows = products.fetch_page(key, 1, 1, {"mdsCd": "073400340"})
+    except Exception as exc:
+        pytest.fail(f"live HIRA API: {type(exc).__name__}: {redact_text(str(exc), secret=key)}", pytrace=False)
     assert (page, count, rows[0]["insurance_code"]) == (1, 1, "073400340")
 
 

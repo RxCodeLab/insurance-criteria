@@ -12,7 +12,7 @@ from drug_criteria.contracts.criteria_constants import (
 )
 from drug_criteria.infra.common import DATE_YYYYMMDD, atomic_json
 from drug_criteria.parsing.mfds_text import NORMALIZER_VERSION, content_sha256, normalize_ee
-from drug_criteria.sources.mfds.history_html import DETAIL_URL
+from drug_criteria.contracts.mfds_permits import permit_detail_url
 from drug_criteria.infra.clock import now_utc
 
 
@@ -23,6 +23,12 @@ def revision_key(text: str) -> str:
 
 
 LISTED_FIELDS = {"main_item_ingr": "|", "main_item_ingr_eng": "/"}
+PERMIT_DETAIL_FIELDS = {"material_name": "MATERIAL_NAME", "pack_unit": "PACK_UNIT", "chart": "CHART"}
+
+
+def permit_detail_fields(item: dict) -> dict:
+    return {field: str(item.get(api_field) or "").strip()
+            for field, api_field in PERMIT_DETAIL_FIELDS.items() if api_field in item}
 
 
 def _normalizer_version(revision: dict) -> int:
@@ -52,7 +58,7 @@ def scalar_fields(item: dict, seq: str) -> dict:
         "edi_code": str(item.get("EDI_CODE") or "").strip(),
         "atc_code": str(item.get("ATC_CODE") or "").strip(),
         **({"class_no": str(number).strip()} if (number := item.get("CLASS_NO")) else {}),
-        "source_url": f"{DETAIL_URL}?itemSeq={seq}",
+        "source_url": permit_detail_url(seq),
     }
 
 
@@ -124,9 +130,12 @@ def merge_item_docs(item: dict, items_dir: Path, observed_at: str) -> dict[str, 
         record["class_no"] = previous["class_no"]
     for key, separator in LISTED_FIELDS.items():
         stored = str(previous.get(key) or "")
-        if stored != record[key] and sorted(stored.split(separator)) == sorted(record[key].split(separator)):
+        if stored != record[key] and sorted(part.strip() for part in stored.split(separator)) == sorted(
+                part.strip() for part in record[key].split(separator)):
             record[key] = stored
     metadata_changed = any(previous.get(key) != value for key, value in record.items())
+    record.update({key: previous[key] for key in PERMIT_DETAIL_FIELDS if key in previous})
+    record.update(permit_detail_fields(item))
     statuses: dict[str, str] = {}
     for spec in DOC_SPECS:
         old_revisions = previous.get(spec.revisions) or []

@@ -3,7 +3,7 @@ import io
 import json
 import math
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from urllib.parse import urlsplit
 from hashlib import sha256
 from pathlib import Path
@@ -12,6 +12,8 @@ from drug_criteria.contracts import source_authorization as policy
 from drug_criteria.contracts.criterion_codes import criterion_citations, insurance_code
 from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS
 from drug_criteria.contracts.lookup_text import POSTINGS
+from drug_criteria.contracts.mfds_permits import cancelled_permit, permit_detail_url
+from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.source_authorization import (
     AUDIT_NAME, BOOK_SEARCH_FIELDS, HIRA_BOOK, HIRA_LINK_SERIES, LEGACY_AUDIT_PATH, MANIFEST_PATH, RELEASE_NAME,
     MFDS_PUBLIC_ITEM_FIELDS, MFDS_PUBLIC_REVISION_FIELDS, RELEASE_POINTER, SEARCH_FIELDS, SEARCH_PROOF_FIELDS,
@@ -25,7 +27,11 @@ from drug_criteria.contracts.reviewed_branch_records import (
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS
 from drug_criteria.infra.common import file_sha256, validate_credential_urls
-from drug_criteria.verify.source_artifacts import PINNED_FAMILIES, valid_reviewed_claim, verify_pinned_format, verify_public_payload
+from drug_criteria.storage.product_identity import read_permit_link_inputs
+from drug_criteria.verify.source_artifacts import (
+    PINNED_FAMILIES, authorized_product_permits, valid_reviewed_claim, verify_pinned_format, verify_product_permits,
+    verify_public_payload,
+)
 from drug_criteria.verify.source_lookup import verified_lookup_metadata, verify_permit_aliases
 from drug_criteria.verify.source_shards import verify_shards
 from drug_criteria.verify.source_targets import verify_target_routes, verify_targets
@@ -42,6 +48,7 @@ FIELD_DECODERS = {
     "target-routes": "target-routes",
     "target-page": "target-page",
     "mfds-items": "mfds-items",
+    "product-index": "product-index",
 }
 
 
@@ -107,14 +114,14 @@ def check_detached_path(site, audit_dir):
         raise ValueError("출처 영수증은 게시 디렉터리 밖에 있어야 합니다.")
 
 
-def source_release(site, audit, *, files=None):
+def source_release(site, audit, *, files=None, data_root=DATA, permit_replay=None):
     try:
-        return verify_source_release(site, audit, files=files)
+        return verify_source_release(site, audit, files=files, data_root=data_root, permit_replay=permit_replay)
     except (AttributeError, IndexError, KeyError, OSError, TypeError):
         raise ValueError("게시 트리 또는 출처 감사 목록의 구조를 해석할 수 없습니다.") from None
 
 
-def verify_source_release(site, audit, *, files):
+def verify_source_release(site, audit, *, files, data_root, permit_replay):
     verify_decoder_policy()
     files = tree_files(site) if files is None else files
     audit_sha = sha256(audit).hexdigest()
@@ -126,7 +133,10 @@ def verify_source_release(site, audit, *, files):
         raise ValueError("원천 전용 자료 또는 별도 인가가 필요한 파일이 게시 트리에 있습니다.")
     validate_credential_urls(audit.decode("utf-8"))
     value = read_json(audit)
-    covered, permits = verify_artifact_paths(site, files, value["receipts"])
+    authorization = value.get("authorization", {})
+    product_permits = authorization.get("product-permits", {})
+    covered, permits = verify_artifact_paths(site, files, value["receipts"], product_permits, data_root=data_root,
+                                             permit_replay=permit_replay)
     public = read_json((site / MANIFEST_PATH).read_bytes())
     coverage = read_json((site / "coverage/phase1.json").read_bytes())
     if (value["version"] != 2 or value["build_id"] != coverage["build_id"]
@@ -141,7 +151,6 @@ def verify_source_release(site, audit, *, files):
     verify_pinned_artifacts(files, value)
     criteria = verify_search_index(site, value["field_bindings"], coverage, value["receipts"], permits=permits)
     covered.update(("search-index.json", "documents-index.json"))
-    authorization = value.get("authorization", {})
     has_lookup = "search-lookup.json" in files
     has_stage4b = "targets/stage4b.json" in files
     if (has_lookup != ("lookup" in authorization) or has_stage4b != ("exact" in authorization)
@@ -253,10 +262,12 @@ def verify_reviewed_claims(coverage, receipts, *, enabled, claims=None):
         raise ValueError("공개 산정 근거의 인가 영수증이 일치하지 않습니다.")
 
 
-def verify_artifact_paths(site, files, receipts):
+def verify_artifact_paths(site, files, receipts, permit_proofs, *, data_root=DATA, permit_replay=None):
+    product_permits = authorized_product_permits(permit_proofs)
     identifiers = {key.encode() for key in receipts}
     covered = set()
     permits = {}
+    published_links = {}
     for path, _ in files.items():
         grant = artifact_grant(path)
         raw = (site / path).read_bytes()
@@ -268,7 +279,10 @@ def verify_artifact_paths(site, files, receipts):
         if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
             raw = raw.decode("utf-16").encode()
         verify_public_payload(path, raw, identifiers)
-        verify_pinned_format(path, grant.family, raw, read_json)
+        data = verify_pinned_format(path, grant.family, raw, read_json)
+        if grant.family == "product-index":
+            published_links.update(verify_product_permits(data, product_permits))
+            covered.add(path)
         if grant.family == "mfds-items":
             permit = read_json(raw)
             verify_mfds_item(path, permit)
@@ -276,7 +290,45 @@ def verify_artifact_paths(site, files, receipts):
                 "item_name", "main_item_ingr", "main_item_ingr_eng", "permit_date", "status", "cancel_date",
             )}
             covered.add(path)
+    if published_links != product_permits:
+        raise ValueError("인가한 약가기준 품목의 허가 주소가 게시 자료에 없습니다.")
+    verify_permit_sources(data_root, published_links)
+    if published_links:
+        if permit_replay is None or permit_replay(read_permit_link_inputs(data_root), published_links) != permit_proofs:
+            raise ValueError("약가기준 품목의 허가 근거가 원천과 일치하지 않습니다.")
     return covered, permits
+
+
+def verify_permit_sources(data_root, links):
+    items = data_root / "mfds/items"
+    if not links:
+        return
+    active = defaultdict(set)
+    selected = set(links.values())
+    observed = {}
+    for path in sorted(items.glob("*.json")):
+        if not path.is_file() or path.is_symlink():
+            continue
+        permit = read_json(path.read_bytes())
+        if permit.get("item_seq") != path.stem or cancelled_permit(permit):
+            if path.stem in selected:
+                observed[path.stem] = False
+            continue
+        if path.stem in selected:
+            observed[path.stem] = True
+        for code in (part.strip().upper() for part in (permit.get("edi_code") or "").split(",")):
+            if code in links:
+                active[code].add(path.stem)
+
+    for code, seq in links.items():
+        if seq not in observed:
+            raise ValueError(f"약가기준 품목의 허가 원천이 없습니다 ({code} → {seq}).")
+        if not observed[seq]:
+            raise ValueError(f"약가기준 품목의 허가 원천이 유효하지 않습니다 ({code} → {seq}).")
+        if seq not in active[code]:
+            raise ValueError(f"약가기준 품목의 허가 원천에 보험코드가 없습니다 ({code} → {seq}).")
+        if active[code] != {seq}:
+            raise ValueError(f"약가기준 품목에 활성 허가 원천이 여러 개 있습니다 ({code} → {seq}).")
 
 
 def verify_mfds_item(path, value):
@@ -286,7 +338,7 @@ def verify_mfds_item(path, value):
     if (not isinstance(value, dict) or value.keys() - fields or value.get("item_seq") != Path(path).stem
             or value.get("complete") is not True or not value.get("revisions")):
         raise ValueError("식약처 품목에 인가되지 않은 필드 또는 품목 위치가 있습니다.")
-    official = f"https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq={value['item_seq']}"
+    official = permit_detail_url(value["item_seq"])
     if "source_url" in value and value["source_url"] != official:
         raise ValueError("식약처 품목의 공식 출처 주소가 일치하지 않습니다.")
     revision_fields = set(MFDS_PUBLIC_REVISION_FIELDS)
@@ -468,7 +520,7 @@ def verify_lookup(value, authority, *, as_of, index_sha256, criteria):
             raise ValueError("유사 기준 조회 용어의 사용 위치가 인가 목록과 일치하지 않습니다.")
 
 
-def verified_release(site, audit_dir, *, files=None):
+def verified_release(site, audit_dir, *, files=None, data_root=DATA, permit_replay=None):
     check_detached_path(site, audit_dir)
     inventory, receipt = audit_dir / AUDIT_NAME, audit_dir / RELEASE_NAME
     if not inventory.is_file() or not receipt.is_file() or inventory.is_symlink() or receipt.is_symlink():
@@ -479,7 +531,7 @@ def verified_release(site, audit_dir, *, files=None):
     receipt_bytes = receipt.read_bytes()
     if (site / RELEASE_POINTER).read_bytes() != encoded({"sha256": sha256(receipt_bytes).hexdigest()}):
         raise ValueError("공개 출처 릴리스 영수증 지문이 일치하지 않습니다.")
-    proof = source_release(site, inventory.read_bytes(), files=files)
+    proof = source_release(site, inventory.read_bytes(), files=files, data_root=data_root, permit_replay=permit_replay)
     if receipt_bytes != encoded(proof):
         raise ValueError("게시 트리의 비공개 출처 릴리스 영수증이 일치하지 않습니다.")
     return proof

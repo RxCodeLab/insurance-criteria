@@ -165,6 +165,38 @@ test('the parity receipt captures rendered numeric and alphanumeric HIRA insuran
 });
 
 
+test('price cards open only the permit assigned to their insurance code', () => {
+  const {run} = page();
+  const render = run('(row, index) => hiraProductRow(row, index)');
+  const row = ['650500091', ...cardData.rows[0].slice(1)];
+  const approved = {...cardData, permits: {'650500091': '199500497'}};
+  const link = render(row, approved).children.at(-1).children[0];
+  assert.equal(link.textContent, '식약처 허가 원문');
+  assert.equal(link.getAttribute('aria-label'), `${row[1]} 식약처 허가 원문`);
+  assert.equal(link.href, 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500497');
+  for (const index of [cardData, {...cardData, permits: {'650500090': '199500497'}},
+    {...cardData, permits: {'650500091': {item_seq: '199500497', status: 'conflict'}}}]) {
+    assert.doesNotMatch(render(row, index).textContent, /식약처 허가 원문/);
+  }
+});
+
+
+test('parity records a criterion destination separately from the permit destination', () => {
+  const source = readFileSync(require.resolve('../eval/public_search_browser.js'), 'utf8');
+  const criterion = runInNewContext(source + '\nrenderedHiraCriterion');
+  const permit = {href: 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199500497'};
+  const covered = {href: 'criteria/example.html'};
+  function card(links) {
+    return {querySelector(selector) {
+      const matches = selector === 'a[href^="criteria/"]' ? links.filter(link => link.href.startsWith('criteria/')) : links;
+      return matches[0] ?? null;
+    }};
+  }
+  assert.equal(criterion(card([permit])), null);
+  assert.equal(criterion(card([permit, covered])), covered);
+});
+
+
 for (const mobile of [false, true]) {
   test(`멕쿨 leads with the named price and permit and folds archived rows at ${mobile ? 390 : 1280}`, async () => {
     const row = (code, name, coverage, group = 'injection') =>

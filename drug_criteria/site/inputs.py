@@ -4,12 +4,14 @@ from pathlib import Path
 
 from drug_criteria.contracts.collection import SOURCES
 from drug_criteria.contracts.publication import HiraPublicationError, PublicationInputError, PublicationRecords, hira_document
+from drug_criteria.search.permit_crosswalk import audited_exact_links
 from drug_criteria.storage.class_names import CLASS_NAMES_PATH, resolve_class_headings
 from drug_criteria.storage.collection import read_collection, source_date, stale_source_dates
 from drug_criteria.storage.hira_products import products_fetched_on, read_products
 from drug_criteria.storage.hira_snapshot import digest, read_snapshot
 from drug_criteria.storage.mfds_public import iter_mfds_records
 from drug_criteria.storage.mfds_state import MfdsState
+from drug_criteria.storage.product_identity import read_permit_link_inputs
 from drug_criteria.storage.stage4b import Stage4bInputs
 
 
@@ -36,6 +38,8 @@ class SiteInputs:
     stage4b: Stage4bInputs | None = None
     stale_sources: dict[str, str] = field(default_factory=dict)
     source_dates: dict[str, str] = field(default_factory=dict)
+    permit_links: dict = field(default_factory=dict)
+    permit_route_drift: list = field(default_factory=list)
 
     @property
     def latest_collected(self) -> str:
@@ -75,13 +79,17 @@ def load_site_inputs(data_root: Path, *, publication: PublicationRecords | None 
     items = data_root / "mfds" / "items"
     collection = read_collection_status(data_root / "collection.json")
     collected = str(collection.get("last_success_date", ""))
+    products = read_products(data_root)
+    permit_links, permit_route_drift = {}, []
+    if products and items.is_dir():
+        permit_links, permit_route_drift = audited_exact_links(read_permit_link_inputs(data_root, products=products))
     return SiteInputs(
         publication.documents, publication.hira_documents,
         resolve_class_headings(publication.documents, names), redirects,
         collected,
         tuple(iter_mfds_records(items)) if items.is_dir() else None,
         series_documents or [], series_notes or {},
-        hira_reviewed_through=snapshot[1]["as_of"] if snapshot else "", hira_products=read_products(data_root),
+        hira_reviewed_through=snapshot[1]["as_of"] if snapshot else "", hira_products=products,
         hira_products_fetched_on=products_fetched_on(data_root),
         mfds_checked_through=str((MfdsState(sync_path=data_root / "mfds" / "sync.json").load_sync() or {})
                                  .get("last_change_date") or ""),
@@ -90,6 +98,8 @@ def load_site_inputs(data_root: Path, *, publication: PublicationRecords | None 
         }),
         stale_sources=stale_source_dates(collection),
         source_dates={source: source_date(collection, source) for source in SOURCES},
+        permit_links=permit_links,
+        permit_route_drift=permit_route_drift,
     )
 
 

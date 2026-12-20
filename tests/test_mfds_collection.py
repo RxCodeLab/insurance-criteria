@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+from pathlib import Path
 
 import pytest
 
@@ -583,3 +584,46 @@ def test_reordered_ingredient_list_keeps_the_stored_order(tmp_path):
     changed = {**stored, "MAIN_ITEM_INGR": "[M040426]염화나트륨"}
     fetch_mfds.merge_item_docs(changed, tmp_path, observed)
     assert json.loads((tmp_path / "7.json").read_bytes())["main_item_ingr"] == "[M040426]염화나트륨"
+
+
+def test_permit_detail_backfill_and_chart_change_preserve_document_history(tmp_path):
+    first = "2026-12-17T00:00:00Z"
+    later = "2026-12-18T00:00:00Z"
+    row = api_item(7, UD_DOC_DATA="용법")
+    fetch_mfds.merge_item_docs(row, tmp_path, first)
+    for spec in (fetch_mfds.EE, fetch_mfds.UD):
+        fetch_mfds.merge_history("7", [], tmp_path, first, spec)
+    path = tmp_path / "7.json"
+    original = json.loads(path.read_bytes())
+
+    row.update(MATERIAL_NAME=" 성분 정보 ", PACK_UNIT=" 10정 ", CHART=" 흰색 정제 ")
+    assert set(fetch_mfds.merge_item_docs(row, tmp_path, later).values()) == {"unchanged"}
+    backfilled = original | {"material_name": "성분 정보", "pack_unit": "10정", "chart": "흰색 정제"}
+    assert json.loads(path.read_bytes()) == backfilled
+
+    changed = row | {"CHART": "노란색 정제"}
+    assert client._conflicting_rows(changed, row, "7", ("EE", "UD"))
+    assert set(fetch_mfds.merge_item_docs(changed, tmp_path, later).values()) == {"unchanged"}
+    assert json.loads(path.read_bytes()) == backfilled | {"chart": "노란색 정제"}
+
+
+
+def test_real_ingredient_reorder_ignores_whitespace_without_changing_the_store(tmp_path):
+    fixture = Path(__file__).with_name("fixtures") / "permit_links/reordered_200009525.json"
+    original, reordered = json.loads(fixture.read_bytes())
+    row = api_item(200009525, MAIN_ITEM_INGR=original)
+    fetch_mfds.merge_item_docs(row, tmp_path, "2026-12-17T00:00:00Z")
+    path = tmp_path / "200009525.json"
+    before = path.read_bytes()
+    fetch_mfds.merge_item_docs(row | {"MAIN_ITEM_INGR": reordered}, tmp_path, "2026-12-18T00:00:00Z")
+    assert path.read_bytes() == before
+
+
+
+def test_missing_detail_keys_retain_last_observed_values(tmp_path):
+    row = api_item(7, MATERIAL_NAME="성분정보", PACK_UNIT="10정", CHART="흰색 정제")
+    fetch_mfds.merge_item_docs(row, tmp_path, "2026-12-17T00:00:00Z")
+    path = tmp_path / "7.json"
+    stored = path.read_bytes()
+    fetch_mfds.merge_item_docs(api_item(7), tmp_path, "2026-12-18T00:00:00Z")
+    assert path.read_bytes() == stored

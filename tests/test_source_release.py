@@ -141,11 +141,29 @@ def test_public_pointer_must_bind_canonical_detached_receipt_bytes(release_pair)
 def test_pinned_family_membership_is_explicit():
     assert {policy.family for policy in ARTIFACT_GRANTS if policy.grant == "pinned"} == {
         "annex-pages", "criterion-pages", "coverage-json", "coverage-page", "changes", "home", "crawler",
-        "static", "exact-shells", "exact-scripts", "mfds-index", "product-index", "reviewed-claims-script",
+        "static", "exact-shells", "exact-scripts", "mfds-index", "reviewed-claims-script",
     }
     assert artifact_grant("criteria/annex-1234567812345678.html").family == "annex-pages"
     assert all(policy.owner for policy in ARTIFACT_GRANTS)
     verify_decoder_policy()
+
+
+def test_product_index_grant_and_manifest_format_are_exact():
+    from drug_criteria.verify.source_artifacts import verify_pinned_format
+
+    for path in ("search-products.json", "search-products/codes/073.json", "search-products/names/11.json",
+                 f"search-products/groups/{'a' * 64}.json"):
+        assert artifact_grant(path).family == "product-index"
+    for path in ("search-products/codes.json", "search-products/names.json", "search-products/new/1.json",
+                 "search-products/codes/0734.json", f"search-products/groups/{'a' * 63}.json"):
+        with pytest.raises(ValueError, match="인가가 없는 경로"):
+            artifact_grant(path)
+    manifest = {"version": 2, "routes": {"codes/073": "a" * 64, "names/11": "b" * 64}}
+    assert verify_pinned_format("search-products.json", "product-index", encoded(manifest), read_json) == manifest
+    for broken in ({**manifest, "version": 3}, {**manifest, "extra": {}}, {"version": 2},
+                   {"version": 2, "routes": {"codes/073": "a" * 63}}):
+        with pytest.raises(ValueError, match="인가된 구조"):
+            verify_pinned_format("search-products.json", "product-index", encoded(broken), read_json)
 
 
 def rebound(site, source):

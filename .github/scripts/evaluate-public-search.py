@@ -11,7 +11,9 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 
 from jsonschema import Draft202012Validator
 
+from drug_criteria.search.permit_crosswalk import replay_product_permits
 from drug_criteria.contracts.coverage_dates import member_state, parse_date
+from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.source_authorization import SOURCE_POLICY, content_hash
 from drug_criteria.search.evaluation import inventory_digest, release_inventory
 from drug_criteria.search.indexes import document_grams
@@ -89,7 +91,7 @@ def site_identity(site, files):
     return {**identity, "lookup_gzip_bytes": lookup_size}
 
 
-def read_sources(site, audit_dir, files):
+def read_sources(site, audit_dir, files, *, data_root=DATA):
     coverage_bytes = (site / "coverage/phase1.json").read_bytes()
     coverage = json.loads(coverage_bytes)
     home = (site / "index.html").read_text()
@@ -98,7 +100,7 @@ def read_sources(site, audit_dir, files):
     grams = document_grams((site / "documents-index.json").read_bytes())
     if f'<meta name="document-grams" content="{grams}">' not in home:
         raise ValueError("검색 페이지의 관련 문서 조회 범위가 문서 색인과 다릅니다.")
-    proof = verified_release(site, audit_dir, files=files)
+    proof = verified_release(site, audit_dir, files=files, data_root=data_root, permit_replay=replay_product_permits)
     return coverage, content_hash(proof)
 
 
@@ -435,6 +437,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--site", type=Path, required=True)
     parser.add_argument("--audit-dir", type=Path, required=True)
+    parser.add_argument("--data-dir", type=Path, default=DATA)
     parser.add_argument("--browser", type=Path)
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--verify", action="store_true")
@@ -442,7 +445,7 @@ def main():
     args = parser.parse_args()
     files = tree_files(args.site)
     identity = site_identity(args.site, files)
-    coverage, release_digest = read_sources(args.site, args.audit_dir, files)
+    coverage, release_digest = read_sources(args.site, args.audit_dir, files, data_root=args.data_dir)
     binding = {**identity, "build_id": coverage["build_id"], "oracle_sha256": PINS[ORACLE],
                "source_release_sha256": release_digest,
                "browser_adapter_sha256": checksum(Path("eval/public_search_browser.js").read_bytes()),

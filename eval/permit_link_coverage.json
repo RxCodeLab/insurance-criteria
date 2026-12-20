@@ -3,29 +3,26 @@
  "inputs": {
   "catalogue_sha256": "1f75834f4645161435cf4b3388dce5da7cfda40ef151b53113774f41576ceee5",
   "catalogue_on": "20261216",
-  "tracked_permits_sha256": "3b36026df2aff5b7e578ee388b4dfd695a37324af4178956aab77eac6c9f8301",
+  "tracked_permits_sha256": "e25b18c726313cba14ee1531413f8c875d13f6cca2514768ab564cd5452a17c7",
   "tracked_permit_count": 43332,
-  "api_detail_cache_sha256": "a274c14322e9fe51aa44f31bc3fbde9d0fd58c86237983bf6ee21347742e168b",
-  "api_detail_count": 20447,
-  "api_detail_observed_dates": [
-   "20261217"
-  ],
-  "api_pins_sha256": "ae2d9b52dfd156cf7661f7de9f8094339bfabc3f62cfb423070e31a880f680ca"
+  "api_detail_cache_sha256": null,
+  "api_detail_count": 0,
+  "api_detail_observed_dates": [],
+  "api_pins_sha256": null
  },
  "rows": 94437,
  "plan_rows": 94437,
  "rows_by_status": {
-  "exact": 8169,
-  "conflict": 2723,
-  "ambiguous": 10835,
-  "unlinked": 72710
+  "exact": 0,
+  "conflict": 1296,
+  "ambiguous": 20427,
+  "unlinked": 72714
  },
  "rows_by_coverage_and_status": {
   "급여": {
-   "conflict": 2618,
-   "ambiguous": 10387,
-   "exact": 7935,
-   "unlinked": 95
+   "conflict": 1230,
+   "ambiguous": 19706,
+   "unlinked": 99
   },
   "급여정지": {
    "ambiguous": 1,
@@ -42,55 +39,46 @@
   },
   "삭제": {
    "unlinked": 65204,
-   "ambiguous": 16,
-   "conflict": 17,
-   "exact": 11
+   "ambiguous": 28,
+   "conflict": 16
   },
   "산정불가": {
    "conflict": 6,
    "ambiguous": 39
   },
   "임의불가": {
-   "ambiguous": 392,
-   "exact": 223,
-   "conflict": 82,
+   "ambiguous": 653,
+   "conflict": 44,
    "unlinked": 1
   }
  },
  "rows_by_status_and_reason": {
   "ambiguous": {
-   "route_missing": 4982,
-   "strengths_missing": 7515,
-   "route_ambiguous": 282,
-   "moieties_missing": 2279,
-   "form_missing": 891,
-   "unrecognized_product_component": 5204,
-   "unrecognized_permit_component": 2374
+   "route_missing": 20427,
+   "form_missing": 20427,
+   "strengths_missing": 20427,
+   "moieties_missing": 2344,
+   "unrecognized_product_component": 5293,
+   "permit_cancelled": 163
   },
   "conflict": {
    "maker_disagree": 443,
-   "route_missing": 527,
-   "moieties_missing": 322,
-   "form_missing": 112,
-   "strengths_missing": 1023,
-   "unrecognized_permit_component": 359,
-   "strengths_disagree": 585,
+   "route_missing": 1296,
+   "form_missing": 1296,
+   "strengths_missing": 1296,
+   "moieties_missing": 257,
    "name_core_disagree": 897,
-   "unrecognized_product_component": 601,
-   "route_disagree": 98,
-   "form_disagree": 853,
-   "permit_form_sources_disagree": 49,
-   "moieties_disagree": 26,
-   "route_ambiguous": 26
+   "unrecognized_product_component": 507,
+   "permit_cancelled": 10,
+   "moieties_disagree": 26
   },
-  "exact": {},
   "unlinked": {
-   "no_edi_record": 72708,
+   "no_edi_record": 72712,
    "historical_edi_unproven": 2
   }
  },
- "linked_rows": 21727,
- "link_records": 21727,
+ "linked_rows": 21723,
+ "link_records": 21723,
  "links_without_permit_record": 0,
  "dated_intervals": 0,
  "p2a_basis_cohort": {
@@ -98,10 +86,10 @@
   "counts": {
    "급여": {
     "total": 383,
-    "resolved": 254,
-    "unknown": 129,
-    "base": 249,
-    "salt": 5
+    "resolved": 0,
+    "unknown": 383,
+    "base": 0,
+    "salt": 0
    },
    "other": {
     "total": 659,
@@ -117,6 +105,11 @@
    ],
    "052400881": [
     "no_edi_record"
+   ],
+   "053300131": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "053700021": [
     "no_edi_record"
@@ -136,8 +129,18 @@
    "054800651": [
     "no_edi_record"
    ],
+   "054801321": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "055100661": [
     "no_edi_record"
+   ],
+   "055100751": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "055100801": [
     "no_edi_record"
@@ -145,8 +148,25 @@
    "055100802": [
     "no_edi_record"
    ],
+   "055100931": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "055101471": [
     "no_edi_record"
+   ],
+   "058200661": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing",
+    "permit_cancelled"
+   ],
+   "058200681": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing",
+    "permit_cancelled"
    ],
    "058200701": [
     "no_edi_record"
@@ -163,14 +183,55 @@
    "058800491": [
     "no_edi_record"
    ],
+   "059000401": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "059000411": [
     "no_edi_record"
    ],
+   "059600501": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "073100270": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "080900111": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "080900121": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "080900131": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "080900141": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "080900151": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "080900171": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "620500081": [
     "no_edi_record"
@@ -203,22 +264,72 @@
     "no_edi_record"
    ],
    "622803851": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "622803861": [
     "no_edi_record"
    ],
+   "622803871": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "622803881": [
     "no_edi_record"
+   ],
+   "622803891": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "622803901": [
     "no_edi_record"
    ],
+   "622804491": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "622805411": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "623005521": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "623900111": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "625201681": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "625201701": [
     "no_edi_record"
+   ],
+   "625500011": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "625500015": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "625501021": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "625800561": [
     "no_edi_record"
@@ -229,11 +340,32 @@
    "628801281": [
     "no_edi_record"
    ],
+   "628801611": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "628801621": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "628801641": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "628801681": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "628801781": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "628900321": [
     "no_edi_record"
@@ -244,8 +376,14 @@
    "628900326": [
     "no_edi_record"
    ],
+   "628900470": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "628900841": [
-    "route_ambiguous",
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "628901621": [
@@ -253,6 +391,11 @@
    ],
    "628901622": [
     "no_edi_record"
+   ],
+   "628902050": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "629700921": [
     "no_edi_record"
@@ -269,6 +412,16 @@
    "629701371": [
     "no_edi_record"
    ],
+   "629701431": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "629701790": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "629701951": [
     "no_edi_record"
    ],
@@ -277,6 +430,11 @@
    ],
    "640903151": [
     "no_edi_record"
+   ],
+   "640903331": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "640903611": [
     "no_edi_record"
@@ -293,11 +451,56 @@
    "641607161": [
     "no_edi_record"
    ],
+   "641701581": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "641701590": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "641702570": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "641705000": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "641806351": [
     "no_edi_record"
    ],
+   "641807211": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "641903451": [
     "no_edi_record"
+   ],
+   "641906891": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "642102911": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "642201290": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "642306991": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "642404101": [
     "no_edi_record"
@@ -312,13 +515,23 @@
     "no_edi_record"
    ],
    "642902650": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "642904421": [
     "no_edi_record"
    ],
    "642904521": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "642904651": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "642904761": [
     "no_edi_record"
@@ -330,7 +543,10 @@
     "no_edi_record"
    ],
    "642905881": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "642905891": [
     "no_edi_record"
@@ -342,16 +558,30 @@
     "no_edi_record"
    ],
    "642906233": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "642906243": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643101961": [
     "no_edi_record"
    ],
    "643101962": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643101964": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643103601": [
     "no_edi_record"
@@ -368,8 +598,26 @@
    "643104271": [
     "no_edi_record"
    ],
+   "643104281": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643104301": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643104311": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643104451": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643104511": [
     "no_edi_record"
@@ -431,6 +679,26 @@
    "643203051": [
     "no_edi_record"
    ],
+   "643306471": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643306501": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643306504": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643306871": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643307151": [
     "no_edi_record"
    ],
@@ -443,6 +711,11 @@
    "643307591": [
     "no_edi_record"
    ],
+   "643307851": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643307861": [
     "no_edi_record"
    ],
@@ -452,8 +725,18 @@
    "643307881": [
     "no_edi_record"
    ],
+   "643307891": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643307921": [
     "no_edi_record"
+   ],
+   "643307931": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643307941": [
     "no_edi_record"
@@ -473,6 +756,41 @@
    "643308071": [
     "no_edi_record"
    ],
+   "643504021": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643504022": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643504031": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643504831": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643505641": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643505841": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643506201": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643506301": [
     "no_edi_record"
    ],
@@ -482,20 +800,61 @@
    "643506821": [
     "no_edi_record"
    ],
+   "643506941": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643506942": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643507901": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643507911": [
     "no_edi_record"
    ],
+   "643507991": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643606521": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643702161": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643702163": [
     "no_edi_record"
    ],
    "643702164": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643703371": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643703471": [
     "no_edi_record"
+   ],
+   "643703501": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643703701": [
     "no_edi_record"
@@ -557,8 +916,21 @@
    "643704301": [
     "no_edi_record"
    ],
+   "643704311": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643704561": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643704571": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643704581": [
     "no_edi_record"
@@ -566,17 +938,43 @@
    "643704591": [
     "no_edi_record"
    ],
+   "643704601": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643705051": [
     "no_edi_record"
    ],
    "643705061": [
     "no_edi_record"
    ],
+   "643705111": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643705371": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643802331": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "643802341": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643802342": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643802541": [
     "no_edi_record"
@@ -597,13 +995,22 @@
     "no_edi_record"
    ],
    "643802801": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643802871": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643803361": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "643803362": [
     "no_edi_record"
@@ -612,6 +1019,18 @@
     "no_edi_record"
    ],
    "643900052": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643900171": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643900172": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "643900173": [
@@ -619,6 +1038,16 @@
    ],
    "643901521": [
     "no_edi_record"
+   ],
+   "643903071": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "643903791": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "644003691": [
     "no_edi_record"
@@ -650,8 +1079,28 @@
    "644603420": [
     "no_edi_record"
    ],
+   "644802450": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "644913491": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "645104061": [
     "no_edi_record"
+   ],
+   "645104181": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "645104182": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645104183": [
     "no_edi_record"
@@ -665,11 +1114,28 @@
    "645104571": [
     "no_edi_record"
    ],
+   "645104581": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "645104781": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "645200241": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "645301781": [
     "no_edi_record"
+   ],
+   "645301791": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645301801": [
     "no_edi_record"
@@ -678,10 +1144,16 @@
     "no_edi_record"
    ],
    "645303151": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645303152": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645303271": [
     "no_edi_record"
@@ -690,7 +1162,10 @@
     "no_edi_record"
    ],
    "645304441": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645304491": [
     "no_edi_record"
@@ -704,14 +1179,27 @@
    "645305321": [
     "no_edi_record"
    ],
+   "645305331": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "645305341": [
     "no_edi_record"
    ],
    "645305351": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645305371": [
     "no_edi_record"
+   ],
+   "645305381": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645305561": [
     "no_edi_record"
@@ -732,13 +1220,35 @@
     "no_edi_record"
    ],
    "645305851": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645305891": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645404061": [
     "no_edi_record"
+   ],
+   "645404581": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "645604351": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "645604760": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing",
+    "permit_cancelled"
    ],
    "645605411": [
     "no_edi_record"
@@ -746,13 +1256,35 @@
    "645702691": [
     "no_edi_record"
    ],
+   "645702831": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "645902031": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "645902041": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "645905140": [
-    "route_disagree"
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "645905960": [
     "no_edi_record"
    ],
    "646601660": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "646801120": [
     "route_missing",
     "form_missing",
     "strengths_missing"
@@ -778,8 +1310,44 @@
    "647800370": [
     "no_edi_record"
    ],
+   "647802150": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "647802460": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "647802471": [
-    "route_ambiguous",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "647803511": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "647803521": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "647803531": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "647803541": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "647803551": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "647804191": [
@@ -787,6 +1355,36 @@
    ],
    "647804201": [
     "no_edi_record"
+   ],
+   "648103691": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "648200960": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "648201051": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "648504231": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "648504241": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "648504251": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "648504252": [
     "no_edi_record"
@@ -797,36 +1395,72 @@
    "648601131": [
     "no_edi_record"
    ],
+   "648602981": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "648603451": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "648603452": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "648603461": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "648603471": [
     "no_edi_record"
    ],
    "648603611": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "648603621": [
     "no_edi_record"
    ],
+   "648903001": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "648903002": [
     "no_edi_record"
    ],
+   "648903003": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "648903041": [
     "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "649001021": [
     "no_edi_record"
    ],
    "649001022": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649001023": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649001751": [
     "no_edi_record"
@@ -835,7 +1469,30 @@
     "no_edi_record"
    ],
    "649001781": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "649001801": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "649001971": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "649002411": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "649002631": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649100730": [
     "no_edi_record"
@@ -844,10 +1501,16 @@
     "no_edi_record"
    ],
    "649103801": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649103802": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649103811": [
     "no_edi_record"
@@ -865,13 +1528,19 @@
     "no_edi_record"
    ],
    "649401314": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649401315": [
     "no_edi_record"
    ],
    "649404861": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649404961": [
     "no_edi_record"
@@ -885,11 +1554,29 @@
    "649405081": [
     "no_edi_record"
    ],
+   "649405091": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "649405101": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649405221": [
     "no_edi_record"
+   ],
+   "649502611": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "649502612": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649502613": [
     "no_edi_record"
@@ -916,7 +1603,10 @@
     "no_edi_record"
    ],
    "649506981": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649507001": [
     "no_edi_record"
@@ -925,7 +1615,10 @@
     "no_edi_record"
    ],
    "649507111": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649507121": [
     "no_edi_record"
@@ -937,7 +1630,10 @@
     "no_edi_record"
    ],
    "649507161": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649507171": [
     "no_edi_record"
@@ -964,7 +1660,10 @@
     "no_edi_record"
    ],
    "649507711": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649507721": [
     "no_edi_record"
@@ -972,32 +1671,71 @@
    "649507751": [
     "no_edi_record"
    ],
+   "649507761": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "649507771": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "649508161": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649508162": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649508167": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "649508191": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649508241": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649508251": [
     "no_edi_record"
    ],
    "649508691": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649602811": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649602812": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649602813": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649602814": [
     "no_edi_record"
@@ -1029,6 +1767,11 @@
    "649604731": [
     "no_edi_record"
    ],
+   "649604741": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "649604751": [
     "no_edi_record"
    ],
@@ -1045,7 +1788,10 @@
     "no_edi_record"
    ],
    "649604801": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649604811": [
     "no_edi_record"
@@ -1057,10 +1803,18 @@
     "no_edi_record"
    ],
    "649604861": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649604881": [
     "no_edi_record"
+   ],
+   "649604981": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649605115": [
     "no_edi_record"
@@ -1075,13 +1829,19 @@
     "no_edi_record"
    ],
    "649605491": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649605492": [
     "no_edi_record"
    ],
    "649605493": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "649605711": [
     "no_edi_record"
@@ -1095,6 +1855,11 @@
    "649605751": [
     "no_edi_record"
    ],
+   "649605761": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "649605771": [
     "no_edi_record"
    ],
@@ -1107,6 +1872,21 @@
    "649800621": [
     "no_edi_record"
    ],
+   "649802240": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "649805341": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "649806111": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "649806421": [
     "no_edi_record"
    ],
@@ -1117,10 +1897,12 @@
     "no_edi_record"
    ],
    "650100174": [
+    "route_missing",
     "form_missing",
     "strengths_missing"
    ],
    "650100175": [
+    "route_missing",
     "form_missing",
     "strengths_missing"
    ],
@@ -1145,6 +1927,16 @@
    "650102601": [
     "no_edi_record"
    ],
+   "650102611": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "650102612": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "650102613": [
     "no_edi_record"
    ],
@@ -1156,6 +1948,11 @@
    ],
    "650102734": [
     "no_edi_record"
+   ],
+   "650102736": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "650102791": [
     "no_edi_record"
@@ -1176,7 +1973,10 @@
     "no_edi_record"
    ],
    "650102861": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "650102871": [
     "no_edi_record"
@@ -1191,7 +1991,10 @@
     "no_edi_record"
    ],
    "650102911": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "650102921": [
     "no_edi_record"
@@ -1217,12 +2020,26 @@
    "650301320": [
     "no_edi_record"
    ],
+   "650302981": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "651201751": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "651202191": [
     "name_core_disagree",
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "651202192": [
     "name_core_disagree",
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "651202193": [
@@ -1247,7 +2064,10 @@
     "no_edi_record"
    ],
    "651204171": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "651204381": [
     "no_edi_record"
@@ -1284,6 +2104,8 @@
    ],
    "651204571": [
     "name_core_disagree",
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "651204581": [
@@ -1293,7 +2115,10 @@
     "no_edi_record"
    ],
    "651204601": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "651204611": [
     "no_edi_record"
@@ -1302,7 +2127,10 @@
     "no_edi_record"
    ],
    "651204631": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "651204641": [
     "no_edi_record"
@@ -1311,16 +2139,25 @@
     "no_edi_record"
    ],
    "651204661": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "651204761": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "651204762": [
     "no_edi_record"
    ],
    "651204763": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "651204891": [
     "no_edi_record"
@@ -1358,6 +2195,16 @@
    "651205161": [
     "no_edi_record"
    ],
+   "651205201": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "651205231": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "651205241": [
     "no_edi_record"
    ],
@@ -1365,6 +2212,8 @@
     "no_edi_record"
    ],
    "651503471": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "651503701": [
@@ -1373,28 +2222,70 @@
    "651503703": [
     "no_edi_record"
    ],
+   "651601741": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "652000410": [
     "no_edi_record"
    ],
    "652301231": [
     "no_edi_record"
    ],
+   "652400671": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "652600384": [
-    "route_ambiguous",
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "652600394": [
-    "route_ambiguous",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "652600510": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "652604261": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "652903601": [
     "no_edi_record"
+   ],
+   "652904071": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "652904460": [
     "no_edi_record"
    ],
    "653004261": [
     "no_edi_record"
+   ],
+   "653005660": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "653005691": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "653102931": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "653103231": [
     "no_edi_record"
@@ -1411,8 +2302,53 @@
    "653103271": [
     "no_edi_record"
    ],
+   "653401271": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "653401281": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "653404441": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "653405031": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "653700240": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "653702060": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "653702110": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "653801400": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "653804961": [
     "no_edi_record"
+   ],
+   "653805641": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "654001751": [
     "no_edi_record"
@@ -1420,11 +2356,41 @@
    "654001752": [
     "no_edi_record"
    ],
+   "654004381": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "654004551": [
     "no_edi_record"
    ],
+   "654004620": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "654004731": [
     "no_edi_record"
+   ],
+   "654005221": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "654005271": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "654005481": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "654005941": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "654302711": [
     "no_edi_record"
@@ -1438,6 +2404,21 @@
    "654305010": [
     "no_edi_record"
    ],
+   "654305660": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "654801851": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "654802201": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "655500570": [
     "no_edi_record"
    ],
@@ -1445,29 +2426,40 @@
     "no_edi_record"
    ],
    "655601970": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "656500051": [
     "no_edi_record"
    ],
    "656900871": [
+    "route_missing",
     "form_missing",
     "strengths_missing"
    ],
    "656900881": [
     "moieties_missing",
+    "route_missing",
     "form_missing",
     "strengths_missing",
-    "unrecognized_product_component",
-    "unrecognized_permit_component"
+    "unrecognized_product_component"
    ],
    "656904842": [
     "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "657203931": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "657307431": [
     "maker_disagree",
-    "route_missing"
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "657307491": [
     "no_edi_record"
@@ -1477,21 +2469,36 @@
    ],
    "657307511": [
     "maker_disagree",
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "657307521": [
     "maker_disagree",
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "657307522": [
     "maker_disagree",
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "657307651": [
-    "maker_disagree"
+    "maker_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "657307661": [
-    "maker_disagree"
+    "maker_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "657307681": [
     "no_edi_record"
@@ -1500,25 +2507,64 @@
     "no_edi_record"
    ],
    "657308511": [
-    "maker_disagree"
+    "maker_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "657401011": [
     "no_edi_record"
    ],
+   "657401371": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "657503601": [
     "no_edi_record"
+   ],
+   "657805161": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "657805901": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "657806441": [
     "no_edi_record"
    ],
    "657807081": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "657807082": [
     "no_edi_record"
    ],
+   "657807161": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "657807181": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "657807191": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "657807201": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "658107331": [
     "no_edi_record"
@@ -1542,7 +2588,10 @@
     "no_edi_record"
    ],
    "658200972": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "658200974": [
     "no_edi_record"
@@ -1551,7 +2600,10 @@
     "no_edi_record"
    ],
    "658203001": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "658203501": [
     "no_edi_record"
@@ -1583,6 +2635,11 @@
    "658203691": [
     "no_edi_record"
    ],
+   "658203701": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "658203711": [
     "no_edi_record"
    ],
@@ -1604,8 +2661,31 @@
    "658600691": [
     "no_edi_record"
    ],
+   "658600692": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "658601921": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "658603141": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "658603320": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "658603451": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "658603452": [
     "no_edi_record"
@@ -1616,14 +2696,32 @@
    "658603531": [
     "no_edi_record"
    ],
+   "658603541": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "658603581": [
     "no_edi_record"
    ],
+   "658603601": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "658603611": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "658603621": [
     "no_edi_record"
+   ],
+   "658603631": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "658604471": [
     "no_edi_record"
@@ -1646,9 +2744,30 @@
    "659900170": [
     "name_core_disagree",
     "moieties_missing",
+    "route_missing",
+    "form_missing",
     "strengths_missing",
-    "unrecognized_product_component",
-    "unrecognized_permit_component"
+    "unrecognized_product_component"
+   ],
+   "659902011": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "659902021": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "659902211": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "660703041": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "661305611": [
     "no_edi_record"
@@ -1659,8 +2778,24 @@
    "661604351": [
     "no_edi_record"
    ],
+   "661904221": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "662503091": [
-    "route_ambiguous",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "662503330": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "662503831": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "662504261": [
@@ -1672,26 +2807,83 @@
    "662504391": [
     "no_edi_record"
    ],
+   "662505201": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "662505261": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "662505262": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "662505291": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "662505301": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "662505302": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "662505311": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "662505331": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "662505343": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "663605992": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "663607061": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "663607671": [
     "no_edi_record"
    ],
    "664101331": [
-    "route_ambiguous",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "664101341": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "664101610": [
     "no_edi_record"
    ],
    "664102371": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "664200012": [
@@ -1703,6 +2895,11 @@
    "664400040": [
     "no_edi_record"
    ],
+   "664400111": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "664400281": [
     "no_edi_record"
    ],
@@ -1712,12 +2909,19 @@
    "664901511": [
     "no_edi_record"
    ],
+   "665002101": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "665002771": [
     "no_edi_record"
    ],
    "665502130": [
     "maker_disagree",
-    "route_missing"
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "665505071": [
     "no_edi_record"
@@ -1727,14 +2931,21 @@
    ],
    "665506143": [
     "maker_disagree",
-    "route_missing"
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "665506145": [
     "maker_disagree",
-    "route_missing"
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "665506551": [
-    "maker_disagree"
+    "maker_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "665507741": [
     "no_edi_record"
@@ -1748,6 +2959,26 @@
    "665600071": [
     "no_edi_record"
    ],
+   "665600121": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "665600201": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "665600271": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "665600281": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "666200041": [
     "no_edi_record"
    ],
@@ -1760,7 +2991,14 @@
    "667400171": [
     "no_edi_record"
    ],
+   "668500091": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "668901291": [
+    "route_missing",
+    "form_missing",
     "strengths_missing"
    ],
    "668901301": [
@@ -1772,11 +3010,21 @@
    "668902181": [
     "no_edi_record"
    ],
+   "668902981": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "668903081": [
     "no_edi_record"
    ],
    "668903171": [
     "no_edi_record"
+   ],
+   "669700231": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "669700232": [
     "no_edi_record"
@@ -1784,11 +3032,26 @@
    "669803351": [
     "no_edi_record"
    ],
+   "669804221": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "669804800": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "669902660": [
     "no_edi_record"
    ],
    "669906630": [
     "no_edi_record"
+   ],
+   "669907351": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "669907381": [
     "no_edi_record"
@@ -1796,14 +3059,29 @@
    "670101760": [
     "no_edi_record"
    ],
+   "670103141": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "670103146": [
     "no_edi_record"
+   ],
+   "670103621": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "670103771": [
     "no_edi_record"
    ],
    "670103860": [
     "no_edi_record"
+   ],
+   "670104312": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "670104751": [
     "no_edi_record"
@@ -1821,10 +3099,16 @@
     "no_edi_record"
    ],
    "670400432": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "670400433": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "670401541": [
     "no_edi_record"
@@ -1848,7 +3132,10 @@
     "no_edi_record"
    ],
    "670401741": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "670401761": [
     "no_edi_record"
@@ -1864,6 +3151,16 @@
    ],
    "670401811": [
     "no_edi_record"
+   ],
+   "670401891": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "670401901": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "670401911": [
     "no_edi_record"
@@ -1889,6 +3186,16 @@
    "670606050": [
     "no_edi_record"
    ],
+   "670606111": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "670606121": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "670606381": [
     "no_edi_record"
    ],
@@ -1898,11 +3205,19 @@
    "670606681": [
     "no_edi_record"
    ],
+   "670607220": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "670607371": [
     "no_edi_record"
    ],
    "670607381": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "670607391": [
     "no_edi_record"
@@ -1911,10 +3226,23 @@
     "no_edi_record"
    ],
    "670607411": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "670607641": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "670607651": [
     "no_edi_record"
+   ],
+   "670607661": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "670607901": [
     "no_edi_record"
@@ -1925,14 +3253,35 @@
    "670607931": [
     "no_edi_record"
    ],
+   "670607941": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "670608491": [
     "no_edi_record"
    ],
+   "670608501": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "671703921": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "671704261": [
-    "maker_disagree"
+    "maker_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "671704262": [
-    "maker_disagree"
+    "maker_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "671704301": [
     "no_edi_record"
@@ -1971,28 +3320,68 @@
     "no_edi_record"
    ],
    "671705611": [
-    "maker_disagree"
+    "maker_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "671705621": [
-    "maker_disagree"
+    "maker_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "671705631": [
     "no_edi_record"
    ],
    "671705681": [
     "maker_disagree",
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "671706281": [
     "maker_disagree",
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "671706282": [
     "maker_disagree",
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "671706340": [
     "no_edi_record"
+   ],
+   "671805551": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "671806671": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "671806673": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "671806950": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "671806991": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "672200031": [
     "no_edi_record"
@@ -2010,10 +3399,16 @@
     "no_edi_record"
    ],
    "674100671": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "674100672": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "674100803": [
     "no_edi_record"
@@ -2033,6 +3428,11 @@
    "674101031": [
     "no_edi_record"
    ],
+   "674101041": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "674101051": [
     "no_edi_record"
    ],
@@ -2042,6 +3442,11 @@
    "674101071": [
     "no_edi_record"
    ],
+   "674101081": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "674101091": [
     "no_edi_record"
    ],
@@ -2050,6 +3455,11 @@
    ],
    "674101111": [
     "no_edi_record"
+   ],
+   "674101121": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "674101131": [
     "no_edi_record"
@@ -2061,7 +3471,10 @@
     "no_edi_record"
    ],
    "674101161": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "674101301": [
     "no_edi_record"
@@ -2099,6 +3512,11 @@
    "678601441": [
     "no_edi_record"
    ],
+   "678601451": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "678601461": [
     "no_edi_record"
    ],
@@ -2111,6 +3529,11 @@
    "678601491": [
     "no_edi_record"
    ],
+   "678601751": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "678601761": [
     "no_edi_record"
    ],
@@ -2119,6 +3542,51 @@
    ],
    "678601781": [
     "no_edi_record"
+   ],
+   "678900231": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "678900721": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "678900731": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "678900791": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "681100501": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "681100541": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "683100051": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "683100061": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "683100071": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "683100101": [
     "no_edi_record"
@@ -2145,7 +3613,10 @@
     "no_edi_record"
    ],
    "683100911": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "683100921": [
     "no_edi_record"
@@ -2175,7 +3646,10 @@
     "no_edi_record"
    ],
    "683101011": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "683101021": [
     "no_edi_record"
@@ -2220,10 +3694,31 @@
     "no_edi_record"
    ],
    "683101211": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "683101212": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "683101421": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "684500871": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "684501173": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "684501381": [
     "no_edi_record"
@@ -2233,6 +3728,11 @@
    ],
    "684501870": [
     "no_edi_record"
+   ],
+   "684501921": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "684501941": [
     "no_edi_record"
@@ -2262,13 +3762,21 @@
     "no_edi_record"
    ],
    "690300071": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "690300081": [
     "no_edi_record"
    ],
    "690300091": [
     "no_edi_record"
+   ],
+   "690300221": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "690300251": [
     "no_edi_record"
@@ -2291,8 +3799,18 @@
    "690300421": [
     "no_edi_record"
    ],
+   "690300441": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "690300751": [
     "no_edi_record"
+   ],
+   "690300941": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "690301291": [
     "no_edi_record"
@@ -2324,8 +3842,16 @@
    "690302471": [
     "no_edi_record"
    ],
+   "690302481": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "690302521": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "690302522": [
     "no_edi_record"
@@ -2354,6 +3880,11 @@
    "693201581": [
     "no_edi_record"
    ],
+   "693201761": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "693201871": [
     "no_edi_record"
    ],
@@ -2363,6 +3894,11 @@
    "693201891": [
     "no_edi_record"
    ],
+   "693201901": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "693201921": [
     "no_edi_record"
    ],
@@ -2371,6 +3907,11 @@
    ],
    "693201941": [
     "no_edi_record"
+   ],
+   "693201951": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "693202011": [
     "no_edi_record"
@@ -2383,6 +3924,11 @@
    ],
    "693202041": [
     "no_edi_record"
+   ],
+   "693202051": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "693202061": [
     "no_edi_record"
@@ -2402,6 +3948,11 @@
    "693901741": [
     "no_edi_record"
    ],
+   "693902140": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "693902811": [
     "no_edi_record"
    ],
@@ -2412,10 +3963,16 @@
     "no_edi_record"
    ],
    "694000951": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "694000991": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "694001461": [
     "no_edi_record"
@@ -2424,7 +3981,10 @@
     "no_edi_record"
    ],
    "694001481": [
-    "name_core_disagree"
+    "name_core_disagree",
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "694001491": [
     "no_edi_record"
@@ -2441,14 +4001,29 @@
    "694002291": [
     "no_edi_record"
    ],
+   "694002431": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "694205791": [
     "no_edi_record"
+   ],
+   "694800021": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "694800031": [
     "no_edi_record"
    ],
    "696600660": [
     "no_edi_record"
+   ],
+   "697100871": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "698000551": [
     "no_edi_record"
@@ -2459,14 +4034,34 @@
    "698002452": [
     "no_edi_record"
    ],
+   "698002453": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "698002454": [
     "no_edi_record"
+   ],
+   "698002770": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "698003371": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "698003631": [
     "no_edi_record"
    ],
    "698003641": [
     "no_edi_record"
+   ],
+   "698003651": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
    ],
    "698003661": [
     "no_edi_record"
@@ -2504,6 +4099,16 @@
    "698003981": [
     "no_edi_record"
    ],
+   "698004291": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
+   "698503251": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "698503981": [
     "no_edi_record"
    ],
@@ -2534,16 +4139,18 @@
    "strength_basis": []
   },
   "073100270": {
-   "status": "exact",
-   "reasons": [],
+   "status": "ambiguous",
+   "reasons": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "item_seqs": [
     "200009061"
    ],
    "route": "oral",
    "package": null,
-   "strength_basis": [
-    "salt"
-   ]
+   "strength_basis": []
   },
   "075300010": {
    "status": "unlinked",
@@ -2566,19 +4173,18 @@
    "strength_basis": []
   },
   "641606380": {
-   "status": "conflict",
+   "status": "ambiguous",
    "reasons": [
     "moieties_missing",
     "route_missing",
-    "form_disagree",
+    "form_missing",
     "strengths_missing",
-    "unrecognized_product_component",
-    "unrecognized_permit_component"
+    "unrecognized_product_component"
    ],
    "item_seqs": [
     "199504245"
    ],
-   "route": "rectal",
+   "route": "unknown",
    "package": null,
    "strength_basis": []
   },
@@ -2603,16 +4209,18 @@
    "strength_basis": []
   },
   "650500091": {
-   "status": "exact",
-   "reasons": [],
+   "status": "ambiguous",
+   "reasons": [
+    "route_missing",
+    "form_missing",
+    "strengths_missing"
+   ],
    "item_seqs": [
     "199500497"
    ],
    "route": "injection",
    "package": "2 mL/앰플",
-   "strength_basis": [
-    "salt"
-   ]
+   "strength_basis": []
   },
   "664001681": {
    "status": "unlinked",

@@ -3,6 +3,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
+from drug_criteria.contracts.mfds_permits import PERMIT_DETAIL_URL
 from drug_criteria.contracts.source_authorization import (
     HIRA_BOOK, SOURCE_POLICY, TARGET_ROW_POLICY, content_hash, require_source_role,
 )
@@ -72,7 +73,7 @@ class TargetFields(HTMLParser):
             fields = [" ".join("".join(heading).split()), " ".join("".join(meta).split()), links, status]
             self.row_sections[self.section].append(content_hash(fields))
             if self.section == "target-permits":
-                official = r"https://nedrug\.mfds\.go\.kr/pbp/CCBBB01/getItemDetail\?itemSeq=([0-9]{9})"
+                official = re.escape(PERMIT_DETAIL_URL) + r"[0-9]{9}"
                 if len(links) != 1 or re.fullmatch(official, links[0]) is None:
                     raise ValueError("약제 대상 품목 허가의 공식 위치가 올바르지 않습니다.")
             self.row = None

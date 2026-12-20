@@ -4,6 +4,7 @@ from datetime import timedelta
 from html import escape
 from urllib.parse import quote
 
+from drug_criteria.contracts.mfds_permits import permit_detail_url
 from drug_criteria.contracts.coverage_dates import (member_state, proven_state, parse_date, revision_fragment, revision_member,
                                                     serialize_date, today_kst)
 from drug_criteria.contracts.hira_products import SOURCE_CREDIT, SOURCE_PAGE
@@ -30,7 +31,7 @@ RELATION_VERBS = {"references": "참조", "applies_mutatis_mutandis": "준용"}
 CIRCLED = "①②③④⑤⑥⑦⑧⑨"
 WORD_BREAK = re.compile(r"(?<=[가-힣])(?=\d)|(?<=·)(?=\S)")
 CANDIDATE_LABELS = {"regimen_title": "항암요법 이름이 같은 후보", "title_match": "제목이 이어지는 기준 후보"}
-NEDRUG = "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq="
+
 BODY_MODE = "본문 게시 가능"
 EVIDENCE_LABELS = {"본문 게시 가능": "원문", "쪽 링크만": "책자", "번호·날짜·링크만": "원문 링크"}
 LATER = ("시행 전", "종료", "이력 상충", "해당일 확인 불가")
@@ -256,7 +257,7 @@ def permit_row(item: dict, checked: str) -> tuple[str, dict | None]:
     ended = f'{status} {iso_date(item["cancel_date"])}' if item.get("cancel_date") else status if status != "정상" else ""
     meta = [f'품목기준코드 {item["item_seq"]}', item.get("entp_name", ""),
             f'허가일 {iso_date(item.get("permit_date") or "")}', ended]
-    url = NEDRUG + quote(item["item_seq"])
+    url = permit_detail_url(quote(item["item_seq"]))
     member = permit_member(item, checked)
     return (f'<li data-target-row>{name_markup(item["item_name"])}'
             f'<p class="meta">{" · ".join(escape(part) for part in meta if part)} · '

@@ -247,7 +247,7 @@ def render_response_details(response, trusted, permits=()):
 
 
 def response_permits(phrase, permits, products, crosswalk):
-    from drug_criteria.search.mfds_indexes import PERMIT_URL
+    from drug_criteria.contracts.mfds_permits import permit_detail_url
 
     query, dose = product_query(phrase)
     exact = {}
@@ -262,7 +262,7 @@ def response_permits(phrase, permits, products, crosswalk):
                 item = match["item_seq"]
                 exact[item] = match["observations"]["permit_on"]
     rows = {item: (item, exact.get(item), url) for item, _, url in permits}
-    return [(item, observed, rows.get(item, (None, None, PERMIT_URL + item))[2])
+    return [(item, observed, rows.get(item, (None, None, permit_detail_url(item)))[2])
             for item, observed in exact.items()] + [row for item, row in rows.items() if item not in exact]
 
 

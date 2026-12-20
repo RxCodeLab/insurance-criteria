@@ -2,9 +2,9 @@ from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
-from subprocess import run
 
 from drug_criteria.contracts.hira_products import valid_product_date
+from drug_criteria.contracts.mfds_permits import permit_detail_url
 from drug_criteria.infra.common import validate_credential_fields
 from drug_criteria.storage.hira_products import read_products
 
@@ -13,7 +13,7 @@ CONTRACT = Path(__file__).resolve().parents[1] / "contracts" / "permit_link_rule
 DETAIL_CACHE = Path("raw/mfds/permit_link_details.json")
 DETAIL_PINS = Path("mfds/permit_link_pins.json")
 DETAIL_ENDPOINT = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08"
-TRACKED_PERMITS = Path("mfds/items")
+PERMIT_ITEMS = Path("mfds/items")
 _DETAIL_FIELDS = {
     "item_seq": "ITEM_SEQ", "item_name": "ITEM_NAME", "entp_name": "ENTP_NAME",
     "edi_code": "EDI_CODE", "permit_date": "ITEM_PERMIT_DATE", "cancel_date": "CANCEL_DATE",
@@ -22,12 +22,9 @@ _DETAIL_FIELDS = {
 }
 
 
-def tracked_permits(data, codes):
-    result = run(["git", "-C", str(data), "ls-files", "--cached", "-z", "--",
-                  f":(glob){TRACKED_PERMITS.as_posix()}/*.json"], capture_output=True, check=True)
+def stored_permits(data, codes):
     fields = {field for field in _DETAIL_FIELDS if field not in {"material", "package", "chart", "usage"}}
-    for entry in sorted(set(result.stdout.split(b"\0")) - {b""}):
-        path = data / entry.decode("utf-8")
+    for path in sorted((data / PERMIT_ITEMS).glob("*.json")):
         doc = json.loads(path.read_bytes())
         if doc.get("item_seq") != path.stem:
             raise ValueError(f"MFDS item identifier differs from filename {path.name}")
@@ -43,10 +40,12 @@ def tracked_permits(data, codes):
                     usage = revision.get("text") or ""
                     usage_locator = f"usage_revisions/{revision['revision_id']}/text"
         yield {key: doc.get(key) or "" for key in fields} | {
-            "material": "", "package": "", "chart": "", "usage": usage, "usage_on": usage_on,
+            "material": doc.get("material_name") or "", "package": doc.get("pack_unit") or "",
+            "chart": doc.get("chart") or "", "usage": usage, "usage_on": usage_on,
             "usage_locator": usage_locator,
-            "source": f"https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq={path.stem}",
+            "source": permit_detail_url(path.stem),
             "observed_on": None, "evidence_kind": "tracked",
+            "status": doc.get("status") or "",
         }
 
 
@@ -77,30 +76,42 @@ def _read_details(path):
     return permits, sha256(raw).hexdigest()
 
 
-def read_permit_link_inputs(data, *, detail_cache=None):
+def read_permit_link_inputs(data, *, products=None):
     data = Path(data)
     manifest = json.loads((data / "hira_products.manifest.json").read_bytes())
-    products = read_products(data, required=True)
+    if products is None:
+        products = read_products(data, required=True)
     by_code = {row["insurance_code"]: row for row in products}
     if len(by_code) != len(products):
         raise ValueError("Duplicate HIRA product code in permit crosswalk")
-    tracked = {permit["item_seq"]: permit for permit in tracked_permits(data, by_code.keys())}
+    tracked = {permit["item_seq"]: permit for permit in stored_permits(data, by_code.keys())}
     if not tracked:
-        raise ValueError("No tracked MFDS permit records")
+        raise ValueError("No stored MFDS permit records")
     digest = sha256()
     for permit in tracked.values():
         digest.update(json.dumps(permit, sort_keys=True, ensure_ascii=False).encode("utf-8"))
     tracked_sha256 = digest.hexdigest()
-    pins, pins_sha256 = _read_details(data / DETAIL_PINS)
-    details, cache_sha256 = _read_details(detail_cache or data / DETAIL_CACHE)
-    permit_observed_dates = sorted({permit["observed_on"] for permit in details.values()})
-    return by_code, tracked | pins | details, {
+    return by_code, tracked, {
         "catalogue_sha256": manifest["sha256"],
         "catalogue_on": manifest["fetched_on"],
         "tracked_permits_sha256": tracked_sha256,
         "tracked_permit_count": len(tracked),
+        "api_detail_cache_sha256": None,
+        "api_detail_count": 0,
+        "api_detail_observed_dates": [],
+        "api_pins_sha256": None,
+    }, json.loads(CONTRACT.read_bytes())
+
+
+def read_permit_link_replay_inputs(data, detail_cache):
+    products, tracked, observations, rules = read_permit_link_inputs(data)
+    pins, pins_sha256 = _read_details(Path(data) / DETAIL_PINS)
+    details, cache_sha256 = _read_details(detail_cache)
+    if cache_sha256 is None:
+        raise ValueError(f"MFDS audit replay cache is missing: {detail_cache.name}")
+    return products, tracked | pins | details, observations | {
         "api_detail_cache_sha256": cache_sha256,
         "api_detail_count": len(details),
-        "api_detail_observed_dates": permit_observed_dates,
+        "api_detail_observed_dates": sorted({permit["observed_on"] for permit in details.values()}),
         "api_pins_sha256": pins_sha256,
-    }, json.loads(CONTRACT.read_bytes())
+    }, rules

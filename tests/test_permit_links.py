@@ -1,22 +1,32 @@
 from fractions import Fraction
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, ValidationError
 import pytest
 
 from drug_criteria.cli.rebuild_permit_link_coverage import coverage_receipt
-from drug_criteria.search.permit_crosswalk import ProductCrosswalk, _named_substances
-from drug_criteria.search.permit_links import _form, _number_text, _route, compile_rules, link_product
+from drug_criteria.search.permit_crosswalk import (
+    PermitRouteEvidenceError, ProductCrosswalk, _named_substances, audited_exact_links, replay_product_permits,
+)
+from drug_criteria.search.permit_links import _form, _number_text, _usage_directions, compile_rules, link_product, substance_stem
+from drug_criteria.search.permit_route_audit import marker_failures, route_evidence, route_evidence_review
 from drug_criteria.search.product_identity_normalize import (
     PRODUCT_FORMS, _amount_ratio, _matches_active_mass, apply_permit_link,
     normalize_product_identity,
 )
-from drug_criteria.sources.mfds import client
-from drug_criteria.storage.product_identity import (
-    CONTRACT, DETAIL_CACHE, DETAIL_PINS, _read_details, read_permit_link_inputs,
+from drug_criteria.search.product_identity import (
+    criterion_routes, matches_route, matches_strengths, product_route_and_form, product_strengths,
 )
+from drug_criteria.search.products import form_matches, product_index
+from drug_criteria.storage.hira_products import read_products
+from drug_criteria.storage.product_identity import (
+    CONTRACT, DETAIL_CACHE, DETAIL_PINS, _read_details, read_permit_link_inputs, read_permit_link_replay_inputs,
+)
+from drug_criteria.verify import source_release
+from drug_criteria.verify.source_release import tree_files, verify_artifact_paths
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +57,8 @@ HYDRATE_OFFER = "메토클로프라미드염산염수화물, "
 def meccol():
     case = json.loads(FIXTURE.read_bytes())
     pins, _ = _read_details(DATA / DETAIL_PINS)
-    permit = pins[case["permit_seq"]] | {"moieties": [MOIETY], "component_aliases": ALIASES}
+    permit = pins[case["permit_seq"]] | {"moieties": [MOIETY], "component_aliases": ALIASES,
+                                          "chart": "무색 투명한 주사액"}
     return case["row"], permit
 
 
@@ -72,9 +83,109 @@ def test_exact_meccol_link_requires_all_compatibility_checks(meccol):
     assert outcome["status"] == "exact" and link["item_seq"] == "199500497"
     assert {check["state"] for check in link["compatibility"]} == {"agree"}
     assert identity["strengths"][0]["basis"] == "salt"
-    assert link["observations"]["catalogue_on"] == "20261216"
-    assert link["observations"]["permit_on"] == "20261217"
-    assert link["validity"] is None
+
+
+def test_matching_uses_exact_permit_and_preserves_heuristics_for_conflict(meccol):
+    row, permit = meccol
+    exact = classify(row, [permit])[1]["links"][0]
+    withheld = classify(row, [dict(permit, entp_name="다른 제조사")])[1]["links"][0]
+    assert exact["status"] == "exact"
+    assert withheld["status"] == "conflict"
+    assert product_route_and_form("검토정", exact)[0] == "injection"
+    assert product_route_and_form("검토정", withheld)[0] == "oral"
+    names = {}
+    assert product_strengths("검토정", {MOIETY}, names, exact) == {MOIETY: frozenset({("mg/ml", Fraction(5))})}
+    assert product_strengths("검토정", {MOIETY}, names, withheld) == {}
+
+
+def store_fixture_permit(data, detail):
+    seq = detail["item_seq"]
+    path = data / f"mfds/items/{seq}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    record = {key: detail[key] for key in (
+        "item_seq", "item_name", "entp_name", "edi_code", "permit_date",
+        "cancel_date", "main_item_ingr", "main_item_ingr_eng", "chart",
+    )} | {"material_name": detail["material"], "pack_unit": detail["package"], "status": "정상"}
+    record["usage_revisions"] = [{"revision_id": "fixture", "text": detail["usage"],
+                                    "last_observed_at": "2026-12-17T20:00:00Z"}]
+    path.write_text(json.dumps(record))
+    return path, record
+
+
+@pytest.mark.parametrize(
+    ("mutation", "error"),
+    [("clean", None), ("extra", "인가"), ("status", "정확 연결 인가"),
+     ("reason", "정확 연결 인가"), ("wrong_destination", "주소가 정확 연결"),
+     ("swapped_both", "원천에 보험코드"), ("missing_item", "허가 원천이 없습니다"),
+     ("cancelled", "허가 원천이 유효하지"), ("cancelled_by_status", "허가 원천이 유효하지"),
+     ("wrong_edi", "원천에 보험코드"), ("wrong_route", "연결 근거"),
+     ("duplicate", "활성 허가 원천이 여러 개"), ("coherent_duplicate_swap", "활성 허가 원천이 여러 개"),
+     ("identity", "허가 근거가 원천"), ("missing_replay", "허가 근거가 원천"),
+     ("omitted_permit", "주소가 정확 연결"),
+     ("omitted_shard", "주소가 게시 자료에 없습니다")],
+)
+def test_price_permit_decoder_requires_an_authorized_exact_link(meccol, tmp_path, monkeypatch, mutation, error):
+    row, permit = meccol
+    code = row["mdsCd"]
+    source = tmp_path / "data"
+    source_path, record = store_fixture_permit(source, permit)
+    (source / "hira_products.manifest.json").write_text(json.dumps({"sha256": "fixture", "fetched_on": CATALOGUE_DAY}))
+    product = {"insurance_code": code, "name": row["itmNm"], "ingredient_code": row["gnlNmCd"],
+               "source_fields": row, "coverage": "급여", "effective_date": CATALOGUE_DAY}
+
+    def read_fixture(data_root):
+        return read_permit_link_inputs(data_root, products=[product])
+
+    monkeypatch.setattr(source_release, "read_permit_link_inputs", read_fixture)
+    link = replay_product_permits(read_fixture(source), {code})[code]
+    if mutation == "status":
+        link["status"] = "conflict"
+    if mutation == "reason":
+        link["reasons"] = ["route_ambiguous"]
+    if mutation in {"swapped_both", "coherent_duplicate_swap"}:
+        link["item_seq"] = "199500498"
+    if mutation in {"swapped_both", "duplicate", "coherent_duplicate_swap"}:
+        second = record | {"item_seq": "199500498", "item_name": "다른 주사액"}
+        if mutation == "swapped_both":
+            second["edi_code"] = "650500090"
+        source_path.with_name("199500498.json").write_text(json.dumps(second))
+    if mutation == "wrong_route":
+        link["permit_route"] = "oral"
+    if mutation == "identity":
+        link["compatibility"][1].update(product_value="다른제조사", other_value="다른제조사")
+    if mutation == "wrong_edi":
+        record["edi_code"] = "650500090"
+    if mutation == "cancelled":
+        record["cancel_date"] = "20261217"
+    if mutation == "cancelled_by_status":
+        record["status"] = "취소"
+    if mutation == "missing_item":
+        source_path.unlink()
+    else:
+        source_path.write_text(json.dumps(record))
+    site = tmp_path / "public"
+    path = site / "search-products/codes/650.json"
+    path.parent.mkdir(parents=True)
+    body = {"rows": [[code, *([""] * 11)]], "links": {}, "criteria": {},
+            "permits": {code: "199500498" if mutation == "wrong_destination" else link["item_seq"]}}
+    if mutation == "extra":
+        body["permit_route"] = "injection"
+    if mutation in {"omitted_permit", "omitted_shard"}:
+        body.pop("permits")
+    if mutation == "omitted_shard":
+        body["rows"][0][0] = "650500090"
+    path.write_text(json.dumps(body))
+    (path.parent / "654.json").write_text(json.dumps({
+        "rows": [["654000250", *([""] * 11)]], "links": {}, "criteria": {},
+    }))
+
+    replay = None if mutation == "missing_replay" else replay_product_permits
+    if error:
+        with pytest.raises(ValueError, match=error):
+            verify_artifact_paths(site, tree_files(site), {}, {code: link}, data_root=source, permit_replay=replay)
+    else:
+        covered, _ = verify_artifact_paths(site, tree_files(site), {}, {code: link}, data_root=source, permit_replay=replay)
+        assert covered == {"search-products/codes/650.json", "search-products/codes/654.json"}
 
 
 @pytest.mark.parametrize("code", ["650500090", "A04950021"])
@@ -197,11 +308,11 @@ def test_permit_bilingual_pair_resolves_a_named_offer_despite_global_variant(mec
     assert identity["strengths"][0]["basis_substance"] == local["메토클로프라미드염산염수화물"]
 
 
-def _synthetic_crosswalk(row, permit):
+def _synthetic_crosswalk(row, permit, *references):
     code = row["mdsCd"]
     product = {"insurance_code": code, "name": row["itmNm"], "ingredient_code": row["gnlNmCd"],
                "source_fields": row, "coverage": "급여", "effective_date": CATALOGUE_DAY}
-    return ProductCrosswalk({code: product}, {permit["item_seq"]: permit},
+    return ProductCrosswalk({code: product}, {item["item_seq"]: item for item in (permit, *references)},
                             {"catalogue_on": CATALOGUE_DAY}, json.loads(CONTRACT.read_bytes()))
 
 
@@ -209,7 +320,7 @@ def test_korean_amlodipine_statement_resolves_to_base_from_bilingual_pair(meccol
     row, permit = meccol
     row = dict(row, itmNm="검토정5mg(암로디핀베실산염)_(6.944mg/1정)", gnlNmCd="123401ATB",
                injcPthNm="내복", unit="정", nomNm="1")
-    permit = dict(permit, item_name="검토정5mg(암로디핀베실산염)", chart="흰색의 정제",
+    permit = dict(permit, item_name="검토정5mg(암로디핀베실산염)", chart="흰색의 필름코팅정",
                   usage="경구로 투여한다.", main_item_ingr="암로디핀베실산염",
                   main_item_ingr_eng="Amlodipine Besylate",
                   material="총량 : 1정 중|성분명 : 암로디핀베실산염|분량 : 6.944|단위 : 밀리그램|성분정보 : 암로디핀으로서 5mg")
@@ -228,7 +339,7 @@ def test_physical_form_and_extract_spellings_are_base(meccol, name, english, moi
     label = name.partition("(")[0]
     row = dict(row, itmNm=f"검토정10mg({label})_(10mg/1정)", gnlNmCd="123401ATB",
                injcPthNm="내복", unit="정", nomNm="1")
-    permit = dict(permit, item_name=row["itmNm"].split("_(")[0], chart="정제",
+    permit = dict(permit, item_name=row["itmNm"].split("_(")[0], chart="필름코팅정",
                   usage="경구로 투여한다.", main_item_ingr=name, main_item_ingr_eng=english,
                   material=f"총량 : 1정 중|성분명 : {name}|분량 : 10|단위 : 밀리그램")
     crosswalk = _synthetic_crosswalk(row, permit)
@@ -249,7 +360,7 @@ def test_qualified_offer_and_canonical_substance_share_one_normalization(meccol,
     row, permit = meccol
     row = dict(row, itmNm=f"검토정10mg({bare})_({label}, 10mg/1정)", gnlNmCd="123401ATB",
                injcPthNm="내복", unit="정", nomNm="1")
-    permit = dict(permit, item_name=f"검토정10mg({bare})", chart="정제",
+    permit = dict(permit, item_name=f"검토정10mg({bare})", chart="필름코팅정",
                   usage="경구로 투여한다.", main_item_ingr=bare, main_item_ingr_eng=english,
                   material=f"총량 : 1정 중|성분명 : {bare}|분량 : 10|단위 : 밀리그램")
     identity, result = _synthetic_crosswalk(row, permit).product(row["mdsCd"])
@@ -262,13 +373,21 @@ def test_qualified_offer_and_canonical_substance_share_one_normalization(meccol,
     ("메토클로프라미드염산염", "hydrochloride"),
     ("메토클로프라미드이수화물", "dihydrate"),
     ("메토클로프라미드수화물", "ethanol solvate"),
+    ("메토클로프라미드오수화물", "pentahydrate"),
+    ("메토클로프라미드칠수화물", "heptahydrate"),
+    ("메토클로프라미드수화물", "unclassified chemical derivative"),
 ])
 def test_english_chemical_aside_cannot_prove_bilingual_exactness(meccol, korean, english):
     row, permit = meccol
     row = dict(row, itmNm=row["itmNm"].replace(HYDRATE_OFFER, "메토클로프라미드, "))
     permit = dict(permit, main_item_ingr=korean, main_item_ingr_eng=f"Metoclopramide ({english})",
                   material=f"총량 : 1mL 중|성분명 : {korean}|분량 : 5|단위 : 밀리그램")
-    _, result = _synthetic_crosswalk(row, permit).product(row["mdsCd"])
+    free = dict(permit, item_seq="199500498", edi_code="", main_item_ingr="메토클로프라미드",
+                main_item_ingr_eng="Metoclopramide")
+    control = dict(free, edi_code=row["mdsCd"],
+                   material="총량 : 1mL 중|성분명 : 메토클로프라미드|분량 : 5|단위 : 밀리그램")
+    assert _synthetic_crosswalk(row, control).product(row["mdsCd"])[1]["status"] == "exact"
+    _, result = _synthetic_crosswalk(row, permit, free).product(row["mdsCd"])
     assert result["status"] != "exact"
     assert not result["links"][0]["strength_basis"]
 
@@ -278,7 +397,7 @@ def test_dispersion_weight_has_unknown_basis_but_stated_moiety_amount_is_base(me
     row, permit = meccol
     row = dict(row, itmNm=f"검토정{amount}mg(이트라코나졸)_({amount}mg/1정)", gnlNmCd="123401ATB",
                injcPthNm="내복", unit="정", nomNm="1")
-    permit = dict(permit, item_name=f"검토정{amount}mg(이트라코나졸)", chart="정제",
+    permit = dict(permit, item_name=f"검토정{amount}mg(이트라코나졸)", chart="필름코팅정",
                   usage="경구로 투여한다.", main_item_ingr="이트라코나졸고체분산체",
                   main_item_ingr_eng="Itraconazole Solid Dispersions",
                   material="총량 : 1정 중|성분명 : 이트라코나졸고체분산체|분량 : 253|단위 : 밀리그램|성분정보 : 이트라코나졸로서 100mg")
@@ -299,13 +418,62 @@ def test_bare_escitalopram_statement_uses_bilingual_base_stem(meccol):
     row, permit = meccol
     row = dict(row, itmNm="검토정10mg(에스시탈로프람)_(10mg/1정)", gnlNmCd="123401ATB",
                injcPthNm="내복", unit="정", nomNm="1")
-    permit = dict(permit, item_name="검토정10mg(에스시탈로프람)", chart="정제",
+    permit = dict(permit, item_name="검토정10mg(에스시탈로프람)", chart="필름코팅정",
                   usage="경구로 투여한다.", main_item_ingr="에스시탈로프람옥살산염",
                   main_item_ingr_eng="Escitalopram Oxalate",
                   material="총량 : 1정 중|성분명 : 에스시탈로프람옥살산염|분량 : 12.77|단위 : 밀리그램|성분정보 : 에스시탈로프람으로서 10mg")
     identity, result = _synthetic_crosswalk(row, permit).product(row["mdsCd"])
     assert result["status"] == "exact"
     assert (identity["strengths"][0]["basis"], identity["strengths"][0]["basis_substance"]) == ("base", "escitalopram")
+
+
+@pytest.mark.parametrize("field", ["성분정보", "비고"])
+def test_dispersion_named_in_equivalent_stays_unknown(meccol, field):
+    row, permit = meccol
+    name, moiety = "이트라코나졸고체분산체", "itraconazole"
+    row = dict(row, itmNm=f"검토정({name})_(253mg/1정)", gnlNmCd="123401ATB", injcPthNm="내복",
+               unit="정", nomNm="1")
+    permit = dict(permit, item_name=f"검토정({name})", chart="필름코팅정", usage="경구로 투여한다.",
+                  moieties=[moiety], component_aliases={"이트라코나졸": moiety},
+                  material=f"총량 : 1정 중|성분명 : 이트라코나졸|분량 : 100|단위 : 밀리그램|{field} : {name}로서 253mg")
+    aliases = {name: moiety, "이트라코나졸": moiety}
+    keys = {name: "itraconazole solid dispersion", "이트라코나졸": moiety}
+    _, result = classify(row, [permit], moieties=(moiety,), aliases=aliases, substance_keys=keys)
+    assert result["status"] == "ambiguous"
+    strengths = next(check["other_value"] for check in result["links"][0]["compatibility"]
+                     if check["field"] == "strengths")
+    assert {entry["amount"]: entry["basis"] for entry in strengths} == {"253": "unknown", "100": "base"}
+
+
+@pytest.mark.parametrize(("name", "expected"), [
+    ("메게스트롤아세테이트", "메게스트롤"),
+    ("플루티카손프로피오네이트", "플루티카손"),
+    ("모메타손푸로에이트", "모메타손"),
+    ("이매티닙메실레이트", "이매티닙"),
+    ("소라페닙토실레이트", "소라페닙"),
+    ("클린다마이신포스페이트", "클린다마이신"),
+    ("염화석사메토늄", "석사메토늄"),
+    ("포수클로랄", "클로랄"),
+    ("오데빅시바트1.5수화물", "오데빅시바트"),
+    ("nilotinib hydrochrloride", "nilotinib"),
+])
+def test_reviewed_substance_stem_spellings(name, expected):
+    assert substance_stem(name, RULES) == expected
+
+
+def test_bilingual_stem_registry_preserves_strength_basis():
+    permits = {
+        "acetate": {"main_item_ingr": "메게스트롤아세테이트", "main_item_ingr_eng": "Megestrol Acetate"},
+        "bare_with_hydrate": {"main_item_ingr": "가도부트롤", "main_item_ingr_eng": "Gadobutrol Hydrate"},
+        "same_substance": {"main_item_ingr": "일질산이소소르비드", "main_item_ingr_eng": "Isosorbide 5 Mononitrate"},
+    }
+    aliases = {"메게스트롤": "megestrol", "가도부트롤": "gadobutrol",
+               "일질산이소소르비드": "isosorbide mononitrate"}
+    global_keys, local = _named_substances(permits, set(), set(aliases.values()), aliases, RULES)
+    assert global_keys["메게스트롤"] == local["acetate"]["메게스트롤"] == "megestrol"
+    assert local["acetate"]["메게스트롤아세테이트"] == "megestrol acetate"
+    assert local["bare_with_hydrate"]["가도부트롤"] is None
+    assert local["same_substance"]["일질산이소소르비드"] == "isosorbide mononitrate"
 
 
 def test_unresolved_substance_has_unknown_basis_and_cannot_prove_exactness(meccol):
@@ -322,7 +490,7 @@ def test_canonical_key_can_itself_be_a_salt(meccol):
     row, permit = meccol
     row = dict(row, itmNm="검토정70mg(알렌드론산나트륨수화물)_(91.37mg/1정)", gnlNmCd="123401ATB",
                injcPthNm="내복", unit="정", nomNm="1")
-    permit = dict(permit, item_name=row["itmNm"].split("_(")[0], chart="정제", usage="경구로 투여한다.",
+    permit = dict(permit, item_name=row["itmNm"].split("_(")[0], chart="필름코팅정", usage="경구로 투여한다.",
                   main_item_ingr="알렌드론산나트륨수화물", main_item_ingr_eng="Sodium Alendronate Hydrate",
                   material="총량 : 1정 중|성분명 : 알렌드론산나트륨수화물|분량 : 91.37|단위 : 밀리그램|성분정보 : 알렌드론산으로서 70mg")
     identity, result = _synthetic_crosswalk(row, permit).product(row["mdsCd"])
@@ -388,66 +556,129 @@ def test_two_positive_routes_leave_the_permit_route_unresolved(meccol):
     assert result["links"][0]["permit_route"] is None
 
 
-@pytest.mark.parametrize("usage", [
-    "정맥 주사한다는 것은 잘못된 설명이다. 입으로 복용한다.",
-    "정맥 주사한다는 의미가 아니며 경구로 복용한다.",
-    "정맥 주사한다 (정맥 투여 금지); 경구로 투여해야 한다.",
-    "정맥 주사한다는 문구가 있어도 주사하지 말고; 식후 복용한다.",
-])
-def test_negated_and_incidental_route_clauses_do_not_match(meccol, usage):
+def test_either_affirmative_disjunct_can_veto_a_finished_form(meccol):
     row, permit = meccol
-    _, result = classify(row, [dict(permit, usage=usage)])
-    assert result["status"] == "conflict"
-    assert result["links"][0]["permit_route"] == "oral"
-    assert "route_disagree" in result["reasons"]
+    permit = dict(permit, item_name="검토정", chart="필름코팅정",
+                  usage="이 약은 정맥주사 또는 경구 투여한다.")
+    row = dict(row, itmNm="검토정_(10mg/2mL)")
+    _, outcome = classify(row, [permit], clinical="oral", form="TB")
+    assert outcome["status"] == "ambiguous"
+    assert outcome["reasons"] == ["route_ambiguous"]
 
 
-def test_form_alone_does_not_prove_route(meccol):
+def test_dialysis_solution_is_not_an_injection_chart(meccol):
     row, permit = meccol
-    _, result = classify(row, [dict(permit, usage="1일 1회.")])
+    row = dict(row, itmNm="검토복막투석액_(10mg/2mL)")
+    permit = dict(permit, item_name="검토복막투석액", chart="무색 투명한 액이 들어있는 백",
+                  usage="복강 내에 주입하고 4시간 저류시킨다.")
+    _, outcome = classify(row, [permit], clinical="peritoneal_dialysis", form="IJ")
+    assert outcome["status"] == "ambiguous"
+    assert {"form_missing", "route_missing"} <= set(outcome["reasons"])
+    assert outcome["links"][0]["permit_route"] is None
+
+
+def test_inhalation_capsule_chart_does_not_authorize_oral_route(meccol):
+    row, permit = meccol
+    row = dict(row, itmNm="검토캡슐_(10mg/2mL)")
+    permit = dict(permit, item_name="검토캡슐", chart="무색 투명한 흡입용 경질캡슐", usage="")
+    _, outcome = classify(row, [permit], clinical="oral", form="CH")
+    assert outcome["status"] == "ambiguous"
+    assert outcome["reasons"] == ["route_ambiguous"]
+    assert outcome["links"][0]["permit_route"] is None
+
+
+def test_finished_chart_supplies_route_without_usage_and_requires_hira_agreement(meccol):
+    row, permit = meccol
+    _, exact = classify(row, [dict(permit, usage="")])
+    assert exact["status"] == "exact"
+    assert exact["links"][0]["permit_route"] == "injection"
+    _, mismatch = classify(row, [dict(permit, usage="")], clinical="oral")
+    assert mismatch["status"] == "conflict" and "route_disagree" in mismatch["reasons"]
+
+
+def test_cancelled_permit_keeps_an_explicit_reason_even_when_fields_agree(meccol):
+    row, permit = meccol
+    _, result = classify(row, [dict(permit, cancel_date="20261217")])
+    assert result["reasons"] == ["permit_cancelled"]
     assert result["status"] == "ambiguous"
-    assert result["reasons"] == ["route_missing"]
 
 
-def test_explicit_injection_instruction_outranks_oral_fallback(meccol):
+def test_unnamed_preparation_section_cannot_lift_the_route_veto(meccol):
     row, permit = meccol
-    _, result = classify(row, [dict(permit, usage="슬관절강내에 투여하고 관찰한다. 식후에 복용한다.")])
-    assert result["status"] == "exact"
+    row = dict(row, itmNm="검토정_(10mg/2mL)")
+    usage = "(정제) 이 약은 경구투여한다. (주사제) 이 약은 정맥주사한다."
+    _, outcome = classify(row, [dict(permit, item_name="검토정", chart="필름코팅정", usage=usage)],
+                          clinical="oral", form="TB")
+    assert outcome["status"] == "ambiguous"
+    assert outcome["reasons"] == ["route_ambiguous"]
 
 
-@pytest.mark.parametrize("usage", json.loads(FIXTURE.with_name("ambiguous_usage.json").read_bytes()))
-def test_multiple_affirmative_route_families_never_prove_route(meccol, usage):
+@pytest.mark.parametrize("usage", [
+    "슬관절강내에 투여하고 관찰한다. 식후에 복용한다.",
+    "정맥 주사한다. 위 투여 방법은 사용하지 않는다. 이 약은 식후, 1정 복용한다.",
+])
+def test_explicit_injection_and_oral_fallback_withhold_route(meccol, usage):
     row, permit = meccol
     _, result = classify(row, [dict(permit, usage=usage)])
     assert result["status"] == "ambiguous"
     assert result["reasons"] == ["route_ambiguous"]
-    assert result["links"][0]["permit_route"] is None
 
 
-def test_route_question_does_not_count_as_an_instruction(meccol):
+def test_comparator_route_alone_does_not_prove_the_permit_route(meccol):
     row, permit = meccol
-    _, result = classify(row, [dict(permit, usage="정맥 주사한다? 이 약은 식후에 입으로 복용한다.")])
-    assert result["status"] == "conflict"
-    assert result["links"][0]["permit_route"] == "oral"
+    usage = "비교약은 정맥 주사한다. 이 약은 1일 1회 사용한다."
+    _, result = classify(row, [dict(permit, usage=usage, chart="무색의 액")])
+    assert result["status"] == "ambiguous"
+    assert {"route_missing", "form_missing"} <= set(result["reasons"])
+
+
+@pytest.mark.parametrize(("usage", "expected"), [
+    ("복강 내에 주입하고 4시간 저류시킨다.", {"peritoneal_dialysis"}),
+    ("복강 내에 주입한다.", {"injection"}),
+    ("덱사메타손을 정맥 또는 경구 투여하고 4일간 감량한다.", {"injection", "oral"}),
+])
+def test_peritoneal_and_disjunctive_routes(usage, expected):
+    assert _usage_directions(usage, RULES) == expected
+
+
+@pytest.mark.parametrize(("usage", "expected"), [
+    (usage, {"oral"} if index in {2, 4} else {"injection", "oral"})
+    for index, usage in enumerate(json.loads(FIXTURE.with_name("ambiguous_usage.json").read_bytes())[:-1])
+])
+def test_only_an_explicit_named_subject_can_lift_a_usage_veto(usage, expected):
+    aliases = {"sodium chloride": "sodium chloride", "카페시타빈": "capecitabine"}
+    assert _usage_directions(usage, RULES, aliases=aliases, own=(MOIETY,)) == expected
+
+
+def test_unresolved_reference_does_not_hide_two_affirmative_directions():
+    usage = json.loads(FIXTURE.with_name("ambiguous_usage.json").read_bytes())[-1]
+    assert _usage_directions(usage, RULES) == {"injection", "oral"}
+    assert _usage_directions("위 투여 방법을 따른다. 이 약은 입안에 붙인다.", RULES) == {"oromucosal"}
+
+
+def test_route_question_cannot_prove_an_instruction():
+    assert _usage_directions("정맥 주사한다?", RULES) == set()
+    assert _usage_directions("정맥 주사한다? 이 약은 식후에 입으로 복용한다.", RULES) == {"oral"}
 
 
 def test_comparator_cannot_supply_oral_fallback(meccol):
     row, permit = meccol
     row = dict(row, itmNm="검토정_(10mg/2mL)")
     usage = "앞서 사용하던 기타 약제를 복용한다. 이 약은 혀 밑에서 녹여 사용한다."
-    _, result = classify(row, [dict(permit, item_name="검토정", chart="정제", usage=usage)], clinical="oral", form="TB")
+    _, result = classify(row, [dict(permit, item_name="검토정", chart="필름코팅정", usage=usage)], clinical="oral", form="TB")
     assert result["status"] != "exact"
-    assert result["links"][0]["permit_route"] != "oral"
+    assert result["links"][0]["permit_route"] is None
 
 
-def test_prohibition_only_excludes_its_own_clause():
-    assert _route("정맥 주사하고 다른 약은 함께 복용하지 않는다.", RULES) == (None, None)
-    assert _route("이 약은 정맥주사한다. 위 투여 방법은 소아에게 금기이다.", RULES) == ("injection", None)
+def test_prohibition_only_affects_route_evidence_in_scope():
+    assert _usage_directions("정맥 주사하고 다른 약은 함께 복용하지 않는다.", RULES) == {"injection"}
+    assert _usage_directions("이 약은 정맥주사한다. 위 투여 방법은 소아에게 금기이다.", RULES) == {"injection"}
+    assert _usage_directions("이 약은 정맥주사한다. 소아에게 금기이다.", RULES) == {"injection"}
 
 
-def test_643307351_oxaliplatin_and_capecitabine_supply_two_routes():
+def test_643307351_companion_capecitabine_does_not_contest_oxaliplatin_route():
     use = "이 약을 2시간에 걸쳐 정맥주입하며, 병용투여하는 카페시타빈은 1일 2회 경구투여하고 1주 휴약한다."
-    assert _route(use, RULES) == (None, "route_ambiguous")
+    assert _usage_directions(use, RULES, aliases={"카페시타빈": "capecitabine"}) == {"injection"}
 
 
 @pytest.mark.parametrize("use", [
@@ -455,7 +686,7 @@ def test_643307351_oxaliplatin_and_capecitabine_supply_two_routes():
     "이 약은 슬관절강내에 투여하므로 엄격한 무균 조작 하에서 실시한다.",
 ])
 def test_629701431_joint_cavity_inflections(use):
-    assert _route(use, RULES) == ("injection", None)
+    assert _usage_directions(use, RULES) == {"injection"}
 
 
 @pytest.mark.parametrize("ending", ["제", "제이다", "이다", "으로"])
@@ -474,7 +705,6 @@ def test_chart_capsule_container_takes_precedence_over_its_granules(meccol):
 @pytest.mark.parametrize(("name", "chart", "expected"), [
     ("나제론오디정", "엷은 적황색 구강붕해정", "TD"),
     ("실로스탄씨알정", "원형의 서방정", "TR"),
-    ("검토서방정", "흰색의 필름코팅정제", "TR"),
     ("검토정", "흰색의 원형정제이다.", "TB"),
 ])
 def test_specific_chart_refines_generic_name_within_family(name, chart, expected):
@@ -510,28 +740,39 @@ def test_compact_tablet_chart_without_name_suffix(chart):
 
 
 def test_generic_capsule_switches_only_for_soft_capsule():
-    assert _form("검토캡슐", "서방캡슐", RULES) == ("CH", False)
+    assert _form("검토캡슐", "서방캡슐", RULES) == ("CH", True)
+    assert _form("검토캡슐", "장용캡슐", RULES) == ("CH", True)
     assert _form("검토캡슐", "연질캡슐", RULES) == ("CS", False)
-    assert _form("검토정", "", RULES) == ("TB", False)
+    assert _form("검토정", "", RULES) == (None, False)
+
+
+@pytest.mark.parametrize(("name", "chart", "form"), [
+    pytest.param(name, chart, form, id=f"{code}-{seq}")
+    for code, seq, name, chart, form in json.loads(FIXTURE.with_name("finished_forms.json").read_bytes())
+])
+def test_finished_form_wins_over_capsule_contents_and_injectable_suspensions(name, chart, form):
+    disagrees = form == "CR" and "경질" in chart
+    assert _form(name, chart, RULES) == (form, disagrees)
 
 
 @pytest.mark.parametrize(("chart", "form"), [
     ("흰색 필름코팅정제", "TR"),
     ("과립이 들어있는 경질캡슐", "TR"),
 ])
-def test_permit_name_decides_form_within_family(meccol, chart, form):
+def test_permit_name_cannot_replace_chart_form_within_family(meccol, chart, form):
     row, permit = meccol
     name = "검토서방정10/1000밀리그램"
     _, result = classify(dict(row, itmNm=name + "_(10mg/2mL)"),
                          [dict(permit, item_name=name, chart=chart)], form=form)
-    assert result["status"] == "exact"
+    assert result["status"] != "exact"
+    assert "form_disagree" in result["reasons"]
 
 
 @pytest.mark.parametrize("label", ["검토점안액0.1%", "검토점안액1밀리그램/1밀리리터"])
 def test_form_is_read_after_stripping_strength(label, meccol):
     row, permit = meccol
     _, result = classify(dict(row, itmNm=label + "_(10mg/2mL)"),
-                         [dict(permit, item_name=label, usage="결막낭에 점안한다.", chart="")],
+                         [dict(permit, item_name=label, usage="결막낭에 점안한다.", chart="무색의 점안액")],
                          clinical="eye", form="OS")
     check = next(check for check in result["links"][0]["compatibility"] if check["field"] == "form")
     assert check["state"] == "agree"
@@ -552,7 +793,7 @@ def test_name_core_normalizes_unit_spelling_and_explicit_export_annotation_only(
     for name, status in [(domestic + "[수출명: 검토정40/12.5mg(수출용)]", "exact"),
                          (domestic + ", 두번째국내명", "conflict"),
                          (domestic + "(알수없는염)", "conflict")]:
-        _, result = classify(row, [dict(permit, item_name=name, chart="정제")], form="TB")
+        _, result = classify(row, [dict(permit, item_name=name, chart="필름코팅정", usage="")], clinical="oral", form="TB")
         assert result["status"] == status
 
 
@@ -620,9 +861,9 @@ def test_missing_permit_amount_for_second_component_blocks_strength_agreement(me
 def test_an_agreeing_suffix_does_not_hide_a_disagreeing_label_offer(meccol):
     row, permit = meccol
     row = dict(row, itmNm="검토정20mg_(10mg/1정)", unit="정", nomNm="1")
-    permit = dict(permit, item_name="검토정", chart="정제",
+    permit = dict(permit, item_name="검토정", chart="필름코팅정", usage="",
                   material="총량 : 1정 중|성분명 : 메토클로프라미드수화물|분량 : 10|단위 : 밀리그램")
-    _, result = classify(row, [permit], form="TB", aliases=ALIASES | {"메토클로프라미드수화물": MOIETY})
+    _, result = classify(row, [permit], form="TB", clinical="oral", aliases=ALIASES | {"메토클로프라미드수화물": MOIETY})
     assert result["reasons"] == ["strengths_disagree"]
 
 
@@ -632,7 +873,7 @@ def test_rectal_fallback_does_not_upgrade_route_agreement():
     row = {"mdsCd": "641606380", "itmNm": permit["item_name"], "mnfEntpNm": permit["entp_name"],
            "gnlNmCd": "119501CMS", "injcPthNm": "외용"}
     identity, result = classify(row, [permit], moieties=("budesonide",))
-    assert identity["clinical_route"] == "rectal"
+    assert identity["clinical_route"] == "unknown"
     assert result["status"] != "exact" and "route_missing" in result["reasons"]
 
 
@@ -696,18 +937,260 @@ def test_receipt_rebuild_with_pinned_inputs():
     moved = []
     if (manifest["sha256"], manifest["fetched_on"]) != (inputs["catalogue_sha256"], inputs["catalogue_on"]):
         moved.append("HIRA catalogue snapshot")
-    for path, field, name in [(DATA / DETAIL_CACHE, "api_detail_cache_sha256", "private MFDS API cache"),
-                              (DATA / DETAIL_PINS, "api_pins_sha256", "MFDS API pins")]:
-        digest = sha256(path.read_bytes()).hexdigest() if path.is_file() else None
-        if digest != inputs[field]:
-            moved.append(name)
+    if inputs["api_detail_cache_sha256"] is not None:
+        for path, field, name in [(DATA / DETAIL_CACHE, "api_detail_cache_sha256", "private MFDS API cache"),
+                                  (DATA / DETAIL_PINS, "api_pins_sha256", "MFDS API pins")]:
+            digest = sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+            if digest != inputs[field]:
+                moved.append(name)
     if moved:
         pytest.skip("P2b receipt pinned to earlier inputs (" + ", ".join(moved) + ")")
-    crosswalk = ProductCrosswalk(*read_permit_link_inputs(DATA))
+    replay = (read_permit_link_replay_inputs(DATA, DATA / DETAIL_CACHE)
+              if inputs["api_detail_cache_sha256"] is not None else read_permit_link_inputs(DATA))
+    crosswalk = ProductCrosswalk(*replay)
     if crosswalk.inputs["tracked_permits_sha256"] != inputs["tracked_permits_sha256"]:
         pytest.skip("P2b receipt pinned to earlier inputs (tracked MFDS permit evidence)")
     cohort = json.loads((EVAL / "permit_link_basis_cohort.json").read_bytes())
     assert coverage_receipt(crosswalk, cohort) == receipt
+
+
+def test_crosswalk_reads_standalone_details_and_ignores_private_cache_and_pins(tmp_path, meccol):
+    row, detail = meccol
+    seq, code = detail["item_seq"], row["mdsCd"]
+    item_path = tmp_path / f"mfds/items/{seq}.json"
+    item_path.parent.mkdir(parents=True)
+    stored = {key: detail[key] for key in ("item_seq", "item_name", "entp_name", "edi_code", "permit_date",
+                                           "cancel_date", "main_item_ingr", "main_item_ingr_eng")}
+    stored.update(material_name=detail["material"], pack_unit=detail["package"], chart=detail["chart"],
+                  usage_revisions=[{"revision_id": "observed-usage", "text": detail["usage"],
+                                    "last_observed_at": "2026-12-17T20:00:00Z"}])
+    item_path.write_text(json.dumps(stored))
+    (tmp_path / "hira_products.manifest.json").write_text(json.dumps({"sha256": "fixture", "fetched_on": CATALOGUE_DAY}))
+    (tmp_path / DETAIL_PINS).write_text("invalid")
+    (tmp_path / DETAIL_CACHE).parent.mkdir(parents=True)
+    (tmp_path / DETAIL_CACHE).write_text("invalid")
+
+    product = {"insurance_code": code, "name": row["itmNm"], "ingredient_code": row["gnlNmCd"],
+               "source_fields": row, "coverage": "급여", "effective_date": CATALOGUE_DAY}
+    products, permits, inputs, rules = read_permit_link_inputs(tmp_path, products=[product])
+    assert list(permits) == [seq]
+    assert permits[seq]["chart"] == detail["chart"]
+    assert permits[seq]["package"] == detail["package"]
+    assert permits[seq]["usage_on"] == "20261218"
+    assert inputs["api_detail_cache_sha256"] is inputs["api_pins_sha256"] is None
+    link = dict(ProductCrosswalk(products, permits, inputs, rules).exact_links())[code]
+    assert link["item_seq"] == seq
+    assert link["validity"] is None
+    assert link["strength_basis"][0]["source"].endswith("#material_name")
+
+    second = "199500498"
+    item_path.with_name(f"{second}.json").write_text(json.dumps(stored | {"item_seq": second}))
+    second_crosswalk = ProductCrosswalk(*read_permit_link_inputs(tmp_path, products=[product]))
+    assert set(second_crosswalk.permits) == {seq, second}
+    assert not dict(second_crosswalk.exact_links())
+
+
+@pytest.mark.parametrize("usage", [
+    "정맥 주사한다. 다만 상기 투여 방법은 사용하지 않는다.",
+    "정맥 주사한다. 위의 투여 방법은 사용하지 않는다.",
+    "정맥 주사한다. 정맥으로 투여하는 것은 금지한다.",
+    "정맥 주사한다. 정맥 내 투여는 절대 금기이다.",
+    "정맥 주사한다. 이 약은 정맥 주입하면 안 된다.",
+    "위약을 정맥 주사한다. 이 약은 용량을 조절한다.",
+    "위약 투여군은 정맥 주사한다. 이 약은 용량을 조절한다.",
+    "대조약물은 경구 투여한다.",
+    "비교 약물은 경구 투여한다.",
+    "디기톡신은 경구 투여한다.",
+])
+def test_usage_cannot_supply_route_without_a_qualified_chart(meccol, usage):
+    row, permit = meccol
+    _, outcome = classify(row, [dict(permit, usage=usage, chart="무색의 액")])
+    assert outcome["status"] != "exact"
+    assert {"route_missing", "form_missing"} <= set(outcome["reasons"])
+    assert outcome["links"][0]["permit_route"] is None
+
+
+@pytest.mark.parametrize("usage", [
+    "정맥 주사한다는 것은 잘못된 설명이다. 입으로 복용한다.",
+    "정맥 주사한다는 의미가 아니며 경구로 복용한다.",
+    "정맥 주사한다는 문구가 있어도 주사하지 말고; 식후 복용한다.",
+])
+def test_quoted_or_rejected_injection_does_not_displace_own_oral_route(usage):
+    assert _usage_directions(usage, RULES) == {"oral"}
+
+
+@pytest.mark.parametrize("usage", [
+    "위약군에는 정맥 주사한다. 이 약은 입안에 붙인다.",
+    "위약군에는 정맥 주사한다, 이 약은 입안에 붙인다.",
+    "비교약은 정맥 주사한다. 이 약은 입안에 붙인다.",
+])
+def test_placebo_route_cannot_hide_a_buccal_conflict(meccol, usage):
+    row, permit = meccol
+    _, outcome = classify(row, [dict(permit, usage=usage)])
+    assert outcome["status"] == "ambiguous"
+    assert outcome["reasons"] == ["route_ambiguous"]
+    assert outcome["links"][0]["permit_route"] is None
+
+
+@pytest.mark.parametrize(("usage", "expected"), [
+    ("점이 많고 이 약은 복용한다.", {"oral"}),
+    ("이 약은 복용한다. 나누거나, 으깨거나 씹어서 복용하지 않는다.", {"oral"}),
+    ("이 약은 복용한다. 취침 직전에는 복용하지 않도록 한다.", {"oral"}),
+    ("이 약은 경구투여한다. 이 약을 개봉한 후 씹거나 부순 후 복용해서는 안 된다.", {"oral"}),
+    ("캡슐을 물과 함께 복용하여야 하며 캡슐을 열거나 씹어 복용해서는 안 된다.", {"oral"}),
+    ("이 약을 정맥주사한다. 프레드니솔론은 이 약을 투여하는 동안 경구투여한다.", {"injection"}),
+    ("이 약의 적용은 점막주사를 이용해야 하며, 정맥투여하지 말아야 한다.", {"injection"}),
+    ("근육주사한다. 경막외 또는 수막강내로 투여하지 않는다.", {"injection"}),
+    ("이 약은 근육주사한다. 이전에 복용하고 있던 용량에서 조절하여 경구용 아리피프라졸(10mg)을 계속하여 복용한다.", {"injection", "oral"}),
+    ("이 약은 근육주사한다. 다른 경구용 항정신병약물에 안정화된 환자는 이 약 투여 시작 후 복용하고 있는 항정신병약물을 계속 복용한다.", {"injection", "oral"}),
+    ("이 약은 경구투여한다. 예정 시각이 가까우면, 누락된 용량을 복용해서는 안 된다.", {"oral"}),
+    ("이 약은 정맥주사한다. 환자의 상태를 관찰한다. 이 방법은 효과적이다.", {"injection"}),
+    ("이 약은 경구 투여한다. 이 약을 정맥주사하지 말 것.", {"oral"}),
+    ("이 약을 정맥주사하지 말 것.", set()),
+    ("이 약은 병용 시에도 정맥주입한다.", {"injection"}),
+    ("이 약은 정맥주사한다. 병용약은 정맥 투여가 금지된다.", {"injection"}),
+    ("이 약을 정맥주사한다. 리도카인 용액은 정맥주사하지 않는다.", {"injection"}),
+    ("이 약을 경구투여한다. 보르테조밉의 초기 용량은 피하주사로 투여한다.", {"injection", "oral"}),
+])
+def test_route_scopes_affirmative_directions(usage, expected):
+    aliases = {"리도카인": "lidocaine", "보르테조밉": "bortezomib", "프레드니솔론": "prednisolone"}
+    assert _usage_directions(usage, RULES, aliases=aliases, own=(MOIETY,)) == expected
+
+
+@pytest.mark.parametrize("usage", [
+    "(정제) 이 약은 경구투여한다. (주사제) 성인은 정맥주사한다.",
+    "(정제 250, 500 mg) 이 약은 경구투여한다. 용량조절 할 필요 없음 (주사제) ○ 성인은 정맥주사한다.",
+    "(경구 : 정제, 엘릭실제) 1. 성인 디곡신으로서 경구투여한다. (주사제) 1. 성인은 정맥주사한다.",
+    "(정제) 이 약은 경구투여한다 (주사제) ○ 성인은 정맥주사한다.",
+])
+def test_unnamed_preparation_sections_do_not_establish_subject(usage):
+    assert _usage_directions(usage, RULES) == {"oral", "injection"}
+
+
+def test_elixir_chart_does_not_scope_usage_sections():
+    usage = "(경구 : 정제, 엘릭실제) 1. 경구투여한다. (주사제) 1. 정맥주사한다."
+    assert _form("카데프엘릭서(디곡신)", "미황색의 엘릭서제", RULES) == ("EL", False)
+    assert _usage_directions(usage, RULES) == {"oral", "injection"}
+
+
+def test_unequivocal_injection_subroute_prohibition_keeps_the_allowed_subroute():
+    usage = "이 약은 정맥주사한다. 이 약은 근육주사로 투여해서는 안 된다."
+    assert _usage_directions(usage, RULES) == {"injection"}
+    assert _usage_directions("정맥주사한다. 정맥 또는 피하로 투여해서는 안 된다.", RULES) == {"injection"}
+
+
+@pytest.mark.parametrize("usage", ["위장관독성이 있는 경우 비경구투여한다.", "다른 조치는 비 경구 투여한다."])
+def test_parenteral_mentions_cannot_stand_in_for_oral_administration(usage):
+    assert _usage_directions(usage, RULES) == set()
+
+
+ROUTE_V2_CASES = json.loads(FIXTURE.with_name("route_v2.json").read_bytes())
+
+
+@pytest.fixture(scope="module")
+def route_v2_crosswalk():
+    permits = {case["permit"]["item_seq"]: case["permit"] for case in ROUTE_V2_CASES}
+    codes = {code for permit in permits.values() for code in permit["edi_code"].split(",")}
+    products = {row["insurance_code"]: row for row in read_products(DATA, required=True)
+                if row["insurance_code"] in codes}
+    return ProductCrosswalk(products, permits, {"catalogue_on": CATALOGUE_DAY}, json.loads(CONTRACT.read_bytes()))
+
+
+@pytest.mark.parametrize("case", ROUTE_V2_CASES, ids=[case["reason"] for case in ROUTE_V2_CASES])
+def test_reviewed_labels_use_finished_chart_evidence(case, route_v2_crosswalk):
+    for code in case["permit"]["edi_code"].split(","):
+        _, outcome = route_v2_crosswalk.product(code)
+        link, = outcome["links"]
+        seq = case["permit"]["item_seq"]
+        assert link["item_seq"] == seq
+        if seq == "202102237":
+            assert outcome["status"] == "ambiguous" and "form_missing" in outcome["reasons"]
+            assert link["permit_route"] is None
+        elif seq == "201700875":
+            assert outcome["status"] == "conflict" and "form_disagree" in outcome["reasons"]
+        else:
+            assert outcome["status"] == "exact"
+            assert link["permit_route"] == case["route"]
+
+
+REVIEWED_PERMITS = json.loads(FIXTURE.with_name("chart_and_routes.json").read_bytes())
+
+
+@pytest.fixture(scope="module")
+def reviewed_catalogue_rows():
+    codes = {code for code, _ in REVIEWED_PERMITS}
+    return {row["insurance_code"]: row["source_fields"] for row in read_products(DATA, required=True)
+            if row["insurance_code"] in codes}
+
+
+@pytest.mark.parametrize(("code", "stored"), REVIEWED_PERMITS, ids=[row[0] for row in REVIEWED_PERMITS])
+def test_real_permit_chart_and_route_evidence(code, stored, meccol, reviewed_catalogue_rows):
+    _, base = meccol
+    row = reviewed_catalogue_rows[code]
+    permit = base | stored
+    if code == "645700681":
+        _, complete = classify(row, [permit], moieties=(), clinical="oral", form="SY")
+        assert "permit_form_sources_disagree" in complete["reasons"]
+        _, partial = classify(row, [dict(permit, chart="")], moieties=(), clinical="oral", form="SY")
+        form = next(check for check in partial["links"][0]["compatibility"] if check["field"] == "form")
+        assert form["state"] == "missing"
+        assert partial["status"] != "exact"
+    elif code == "650003241":
+        _, outcome = classify(row, [permit], moieties=(), clinical="injection")
+        assert outcome["links"][0]["permit_route"] is None
+        assert "route_ambiguous" in outcome["reasons"]
+    else:
+        _, outcome = classify(row, [permit], moieties=(), clinical="skin")
+        assert outcome["links"][0]["permit_route"] == "skin"
+        assert "route_disagree" not in outcome["reasons"]
+
+
+@pytest.mark.parametrize(("usage", "route"), [
+    ("성인에게 권장되는 투여량은 1회 3mL(600mg) 근육 주사이다.", "injection"),
+    ("이 약은 손상되지 않은 피부에 부착하여야 한다.", "skin"),
+])
+def test_own_dosage_instructions_supply_route(usage, route):
+    assert _usage_directions(usage, RULES) == {route}
+
+
+@pytest.mark.parametrize(("head", "name"), [
+    ("메만틴 extended release 경구제", "Foo extended-release 정"),
+    ("검토 transdermal patch", "검토 transdermal patch 제제"),
+])
+def test_product_form_fallback_requires_exact_evidence_to_override(head, name):
+    row = {"name": name}
+    assert form_matches(head, row)
+    for status in ("conflict", "ambiguous", "unlinked"):
+        assert form_matches(head, row | {"permit_link": {"status": status}})
+    exact = {"status": "exact", "permit_route": "oral", "compatibility": [{"field": "form", "other_value": "TB"}]}
+    assert not form_matches(head, row | {"permit_link": exact})
+
+
+def test_product_index_does_not_publish_a_conflict(meccol):
+    source, permit = meccol
+    code = source["mdsCd"]
+    product = {"insurance_code": code, "name": source["itmNm"], "manufacturer": source["mnfEntpNm"],
+               "ingredient_code": source["gnlNmCd"], "coverage": source["payTpNm"], "ceiling_price": "447",
+               "effective_date": source["adtStaDd"], "prescription": "전문", "unit": source["unit"]}
+    original = product_index([product], [permit], [], [])
+    exact, = classify(source, [permit])[1]["links"]
+    linked = product_index([product], [permit], [], [], permit_links={code: exact})
+    withheld = product_index([product], [permit], [], [], permit_links={code: exact | {"status": "conflict"}})
+    assert linked["permits"] == {code: permit["item_seq"]}
+    assert withheld == original
+
+
+@pytest.mark.parametrize(("amount", "required"), [("0.5", "0.05"), ("5", "0.5")])
+def test_eye_permit_converts_concentration_to_criterion_percentage(meccol, amount, required):
+    row, permit = meccol
+    eye_row = dict(row, itmNm=f"검토점안액_({amount}mg/1mL)", nomNm="1")
+    eye_permit = dict(permit, item_name="검토점안액", chart="무색의 점안액",
+                      usage="결막낭에 점안한다.", material=f"총량 : 1mL 중|성분명 : 메토클로프라미드염산염수화물|분량 : {amount}|단위 : 밀리그램")
+    link = classify(eye_row, [eye_permit], clinical="eye", form="OS")[1]["links"][0]
+    assert link["status"] == "exact"
+    offered = product_strengths(eye_row["itmNm"], {MOIETY}, {}, link)
+    assert matches_strengths({MOIETY: {("%", Fraction(required))}}, offered)
+    assert not matches_strengths({MOIETY: {("%", Fraction(required) / 10)}}, offered)
 
 
 @pytest.mark.parametrize(("shape", "path"), [
@@ -742,10 +1225,315 @@ def test_absent_manifest_skips_pinned_replay_with_a_named_reason(tmp_path, monke
         test_receipt_rebuild_with_pinned_inputs()
 
 
-def test_detail_cache_page_overlap_is_rejected(monkeypatch):
-    monkeypatch.setattr(client, "UNIVERSE_PAGE_SIZE", 1)
-    monkeypatch.setattr(client, "fetch_page", lambda *_, **__: {
-        "totalCount": 2, "items": [{"ITEM_SEQ": "200000001", "EDI_CODE": "650500091"}],
-    })
-    with pytest.raises(RuntimeError, match="repeated"):
-        client.collect_permit_link_details("fake-key", {"650500091"})
+@pytest.mark.parametrize(("name", "chart", "form", "route"), [
+    ("검토정", "질 삽입용 흰색 필름코팅정", "TB", "oral"),
+    ("검토정", "질용 흰색 필름코팅정", "TB", "oral"),
+    ("검토정", "협측 부착용 흰색 필름코팅정", "TB", "oral"),
+    ("검토정", "설하 투여용 흰색 필름코팅정", "TB", "oral"),
+    ("검토정", "구강 부착용 흰색 필름코팅정", "TB", "oral"),
+    ("검토 질정", "흰색 필름코팅정", "TB", "oral"),
+    ("검토캡슐", "피하 이식용 흰색 경질캡슐", "CH", "oral"),
+    ("검토이식용캡슐", "흰색 경질캡슐", "CH", "oral"),
+    ("검토흡입용캡슐", "흰색 경질캡슐", "CH", "oral"),
+    ("검토주", "복막투석용 무색 주사액", "IJ", "injection"),
+    ("검토관류용주", "무색 주사액", "IJ", "injection"),
+    ("검토주", "점안용 무색 주사액", "IJ", "injection"),
+    ("검토주", "점이용 무색 주사액", "IJ", "injection"),
+    ("검토주", "직장 적용 무색 주사액", "IJ", "injection"),
+    ("검토점이용점안액", "무색 점안액", "OS", "eye"),
+])
+def test_site_in_either_permit_field_vetoes_an_otherwise_qualified_chart(meccol, name, chart, form, route):
+    row, permit = meccol
+    _, result = classify(dict(row, itmNm=name + "_(10mg/2mL)"),
+                         [dict(permit, item_name=name, chart=chart, usage="")], clinical=route, form=form)
+    assert result["reasons"] == ["route_ambiguous"]
+    assert result["links"][0]["permit_route"] is None
+
+
+@pytest.mark.parametrize(("name", "chart", "route", "form", "usage"), [
+    ("검토주", "무색 주사액", "injection", "IJ", "이 약은 입 안에 붙인다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "다른 약물 요법을 받지 않은 경우 이 약으로서 정맥 주사한다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "카페시타빈이 효과가 없는 경우 정맥 주사한다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "카페시타빈이 효과가 없으면 정맥 주사한다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "카페시타빈을 투여 중인 환자는 정맥 주사한다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "카페시타빈은 이전에 복용했다. 정맥 주사한다."),
+])
+def test_usage_conflict_survives_spacing_and_conditions(meccol, name, chart, route, form, usage):
+    row, permit = meccol
+    _, result = classify(dict(row, itmNm=name + "_(10mg/2mL)"),
+                         [dict(permit, item_name=name, chart=chart, usage=usage)], clinical=route, form=form,
+                         aliases=ALIASES | {"카페시타빈": "capecitabine"})
+    assert result["reasons"] == ["route_ambiguous"]
+
+
+def test_specific_enteric_name_conflicts_with_its_sustained_release_chart(meccol):
+    row, permit = meccol
+    name = "검토장용정"
+    _, result = classify(dict(row, itmNm=name + "_(10mg/2mL)"),
+                         [dict(permit, item_name=name, chart="흰색 서방정", usage="")], clinical="oral", form="TR")
+    assert result["status"] == "conflict"
+    assert {"form_disagree", "permit_form_sources_disagree"} <= set(result["reasons"])
+
+
+def test_missing_chart_key_withholds(meccol):
+    row, permit = meccol
+    permit.pop("chart")
+    _, result = classify(row, [permit])
+    assert {"route_missing", "form_missing"} <= set(result["reasons"])
+
+
+@pytest.fixture(scope="module")
+def vaginal_token_controls():
+    rows = json.loads(FIXTURE.with_name("route_vaginal_tokens.json").read_bytes())
+    permits = {permit["item_seq"]: permit for permit in rows}
+    codes = {permit["edi_code"] for permit in rows}
+    products = {row["insurance_code"]: row for row in read_products(DATA, required=True)
+                if row["insurance_code"] in codes}
+    return ProductCrosswalk(products, permits, {"catalogue_on": CATALOGUE_DAY}, json.loads(CONTRACT.read_bytes())), rows
+
+
+def test_real_donepezil_and_cefprozil_permit_names_retain_chart_route(vaginal_token_controls):
+    crosswalk, permits = vaginal_token_controls
+    for permit in permits:
+        _, result = crosswalk.product(permit["edi_code"])
+        assert result["links"][0]["item_seq"] == permit["item_seq"]
+        assert result["links"][0]["permit_route"] == "oral"
+
+
+def test_electrolyte_solution_and_spots_in_chart_are_not_site_markers(meccol):
+    row, permit = meccol
+    chart = "반점이 있는 용기에 든 무색의 전해질 용액인 주사액"
+    _, result = classify(row, [dict(permit, chart=chart)])
+    assert result["status"] == "exact"
+
+
+def test_finished_form_and_site_evidence_is_rederived_from_stored_inputs(meccol, tmp_path):
+    row, permit = meccol
+    catalogue = {"insurance_code": row["mdsCd"], "source_fields": row}
+    store_fixture_permit(tmp_path, permit)
+    store_fixture_permit(tmp_path, dict(permit, item_seq="199500498", chart="복막투석용 경질캡슐",
+                                       item_name="검토흡입용캡슐"))
+    manifest = {"sha256": "fixture", "fetched_on": CATALOGUE_DAY}
+    (tmp_path / "hira_products.manifest.json").write_text(json.dumps(manifest))
+    products, permits, _, rules = read_permit_link_inputs(tmp_path, products=[catalogue])
+    marked = permits["199500498"]
+    expected = {"IJ": {"route": "injection", "backfill_permits": {"injection": 1}},
+                "CH": {"route": "oral", "backfill_permits": {"oral": 1}}}
+    routes = rules | {"finished_form_chart_requirements": {"IJ": None, "CH": None}}
+    oral_code = "642003510"
+    oral_row = dict(row, mdsCd=oral_code, gnlNmCd="148703ACH", injcPthNm="내복", itmNm="검토캡슐")
+    products[oral_code] = {"insurance_code": oral_code, "source_fields": oral_row}
+    permits["199500499"] = dict(marked, item_seq="199500499", edi_code=oral_code,
+                               chart="흰색 경질캡슐", item_name="검토캡슐")
+    evidence = route_evidence(products, permits, routes)
+    counts = {marker: {"chart": 0, "name": 0} for marker in rules["route_site_markers"]}
+    counts["투석"]["chart"] = counts["복막"]["chart"] = counts["흡입"]["name"] = 1
+    assert evidence["form_fixes_route"] == expected
+    assert evidence["route_site_marker_counts"] == counts
+    pinned = routes | {"form_fixes_route": expected, "route_site_marker_counts": counts}
+    assert route_evidence_review(products, permits, pinned)["drift"] == []
+    drifted = route_evidence_review(products, permits, pinned | {"route_site_marker_counts": {}})
+    assert drifted["failures"] == [] and {entry[0] for entry in drifted["drift"]} == {"marker_count"}
+
+
+ROUTE_STORE = FIXTURE.with_name("route_evidence_store.json")
+
+
+@pytest.fixture(scope="module")
+def route_store():
+    permits = {permit["item_seq"]: permit for permit in json.loads(ROUTE_STORE.read_bytes())}
+    codes = {code for permit in permits.values() for code in permit["edi_code"].split(",") if code}
+    codes.add("642001040")
+    products = {row["insurance_code"]: row for row in read_products(DATA, required=True)
+                if row["insurance_code"] in codes}
+    return products, permits, json.loads(CONTRACT.read_bytes())
+
+
+def _store_with(store, **changes):
+    products, permits, contract = store
+    permits = dict(permits)
+    for seq, permit in changes.items():
+        permits[seq] = dict(permits.get(seq, {}), **permit)
+    return products, permits, contract
+
+
+def test_route_evidence_gate_passes_on_real_charted_permits(route_store):
+    products, permits, contract = route_store
+    review = route_evidence_review(products, permits, contract)
+    assert review["failures"] == []
+    assert set(review["evidence"]["form_fixes_route"]) == set(contract["form_fixes_route"])
+    assert {entry[0] for entry in review["drift"]} <= {"backfill_permits", "marker_count"}
+
+
+def test_route_evidence_gate_passes_on_the_tracked_store():
+    products, permits, _, contract = read_permit_link_inputs(DATA)
+    review = route_evidence_review(products, permits, contract)
+    assert review["failures"] == []
+
+
+def _contract_with(contract, path, value):
+    contract = json.loads(json.dumps(contract))
+    target = contract
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
+    return contract
+
+
+@pytest.mark.parametrize(("path", "value", "failure"), [
+    (("form_fixes_route", "TB", "route"), "injection", "form_route_changed"),
+    (("route_site_markers", "협측", "pattern"), "(?!)", "marker_stopped_withholding"),
+    (("route_site_markers", "부착용", "pattern"), "(?!)", "marker_stopped_withholding"),
+    (("route_site_markers", "투석", "compatible_routes"), ["oral", "injection", "eye", "skin"], "marker_stopped_withholding"),
+    (("ambiguous_route_site_names", "질 삽입·질용", "pattern"), "(?!)", "marker_stopped_withholding"),
+    (("route_site_marker_witnesses", "트로키"), [], "marker_without_witness"),
+])
+def test_route_evidence_gate_fails_when_a_rule_stops_holding(route_store, path, value, failure):
+    products, permits, contract = route_store
+    review = route_evidence_review(products, permits, _contract_with(contract, path, value))
+    assert failure in {entry[0] for entry in review["failures"]}
+
+
+def test_route_evidence_gate_fails_on_an_admitted_permit_with_a_conflicting_reference(route_store):
+    products, permits, contract = route_store
+    seq = next(seq for seq, permit in sorted(permits.items())
+               if permit["chart"] and "필름코팅" in permit["chart"] and permit["edi_code"] in products)
+    changed = _store_with(route_store, **{seq: {"edi_code": permits[seq]["edi_code"] + ",642001040"}})
+    failures = route_evidence_review(*changed)["failures"]
+    assert ["incompatible_admitted_reference", "TB", seq, ["oral", "vaginal"]] in failures
+
+
+def test_route_evidence_count_drift_is_reported_without_failing(route_store):
+    products, permits, contract = route_store
+    seq = next(seq for seq, permit in sorted(permits.items())
+               if permit["chart"] and "필름코팅" in permit["chart"] and permit["edi_code"] in products)
+    changed = _store_with(route_store, **{"299900001": dict(permits[seq], item_seq="299900001", edi_code="")})
+    before = route_evidence_review(products, permits, contract)
+    after = route_evidence_review(*changed)
+    assert after["failures"] == []
+    tb = lambda review: next(entry for entry in review["drift"] if entry[:2] == ["backfill_permits", "TB"])[3]
+    assert tb(after).get("no_reference", 0) == tb(before).get("no_reference", 0) + 1
+
+
+def test_publication_links_fail_closed_on_route_evidence_failures(route_store):
+    products, permits, contract = route_store
+    links, drift = audited_exact_links((products, permits, {"catalogue_on": CATALOGUE_DAY}, contract))
+    assert isinstance(links, dict) and all(entry[0] != "form_route_changed" for entry in drift)
+    broken = _contract_with(contract, ("route_site_markers", "협측", "pattern"), "(?!)")
+    with pytest.raises(PermitRouteEvidenceError, match="허가 경로 근거 검사 실패"):
+        audited_exact_links((products, permits, {"catalogue_on": CATALOGUE_DAY}, broken))
+
+
+def test_contract_marker_witnesses_still_withhold():
+    assert marker_failures(json.loads(CONTRACT.read_bytes())) == []
+
+
+def test_glued_vaginal_names_carry_the_marker_when_hira_says_vaginal(route_store):
+    products, permits, contract = route_store
+    crosswalk = ProductCrosswalk(products, {"199604597": permits["199604597"]}, {"catalogue_on": CATALOGUE_DAY}, contract)
+    _, result = crosswalk.product("642001040")
+    assert result["status"] != "exact" and result["links"][0]["permit_route"] is None
+    pairs = ((("vaginal", "TB"),))
+    assert "질 삽입·질용" in RULES_AMBIGUOUS("지노프로질정", "oral", pairs)
+    assert not RULES_AMBIGUOUS("아리페질정10밀리그램(도네페질염산염수화물)", "oral", (("oral", "TB"),))
+    evidence = route_evidence(products, permits, contract)
+    assert evidence["route_site_marker_counts"]["질 삽입·질용"]["name"] >= 1
+
+
+def RULES_AMBIGUOUS(name, route, pairs):
+    from drug_criteria.search.permit_links import _ambiguous_name_markers
+    return _ambiguous_name_markers(name, route, pairs, RULES)
+
+
+@pytest.mark.parametrize(("name", "chart", "clinical", "form", "usage"), [
+    ("검토질정", "흰색 필름코팅정", "oral", "TB", "1일 1회 1정을 질내 깊숙이 삽입한다."),
+    ("검토질정", "흰색 필름코팅정", "vaginal", "TB", ""),
+    ("검토질정", "흰색 필름코팅정", "unknown", "unknown", ""),
+    ("검토질연질캡슐", "노란색 연질캡슐", "vaginal", "CS", ""),
+    ("검토질연질캡슐", "노란색 연질캡슐", "oral", "SY", ""),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "취침 전 질에 삽입한다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "1회 1정을 질 내 깊숙이 삽입한다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "질안으로 깊숙히 삽입하며 1일 1회 사용한다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "1일 2회 직장내 깊이 삽입한다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "직장내 삽입한다."),
+    ("검토트로키", "흰색 필름코팅정", "oral", "TB", ""),
+    ("검토박칼정", "흰색 필름코팅정", "oral", "TB", ""),
+    ("검토나잘스프레이주", "무색 주사액", "injection", "IJ", ""),
+    ("검토주", "무색 점비액이 든 주사액", "injection", "IJ", ""),
+])
+def test_synthetic_vaginal_and_site_probes_are_withheld(meccol, name, chart, clinical, form, usage):
+    row, permit = meccol
+    _, result = classify(dict(row, itmNm=name + "_(10mg/2mL)"),
+                         [dict(permit, item_name=name, chart=chart, usage=usage)], clinical=clinical, form=form)
+    assert result["status"] != "exact"
+    assert result["links"][0]["permit_route"] is None
+
+
+@pytest.mark.parametrize(("name", "chart", "route", "form", "usage"), [
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "전해질 내 삽입 여부를 확인한다. 1일 1회 경구 투여한다."),
+    ("검토정", "흰색 필름코팅정", "oral", "TB", "세포질에 투여하는 실험에서 확인되었다."),
+    ("검토정", "흰색의 수직 장방형 필름코팅정", "oral", "TB", ""),
+    ("유나잘탄정", "흰색 필름코팅정", "oral", "TB", ""),
+    ("검토구강용해필름", "흰색 구강붕해정", "oral", "TD", ""),
+    ("검토정", "구강 내에서 붕해되는 흰색 구강붕해정", "oral", "TD", ""),
+])
+def test_whole_token_markers_and_usage_do_not_over_withhold(meccol, name, chart, route, form, usage):
+    row, permit = meccol
+    _, result = classify(dict(row, itmNm=name + "_(10mg/2mL)"),
+                         [dict(permit, item_name=name, chart=chart, usage=usage)], clinical=route, form=form)
+    assert result["status"] == "exact"
+    assert result["links"][0]["permit_route"] == route
+
+
+@pytest.mark.parametrize(("usage", "exact"), [
+    ("보르테조밉은 1, 4, 8, 11일에 피하주사로 투여한다.", True),
+    ("보르테조밉은 1일과 4일에 피하주사로 투여한다.", True),
+    ("1, 4, 8, 11일에 피하주사로 투여한다.", False),
+    ("보르테조밉은 10mg, 피하주사로 투여한다.", False),
+])
+def test_number_list_commas_keep_the_named_subject_scope(meccol, usage, exact):
+    row, permit = meccol
+    _, result = classify(dict(row, itmNm="검토정_(10mg/2mL)"),
+                         [dict(permit, item_name="검토정", chart="흰색 필름코팅정", usage=usage)],
+                         clinical="oral", form="TB", aliases=ALIASES | {"보르테조밉": "bortezomib"})
+    assert (result["status"] == "exact") is exact
+
+
+def test_real_ibuprofen_tablet_with_a_rectal_section_is_withheld(route_store):
+    products, permits, contract = route_store
+    crosswalk = ProductCrosswalk(products, {"198800776": permits["198800776"]}, {"catalogue_on": CATALOGUE_DAY}, contract)
+    _, result = crosswalk.product("644801570")
+    assert result["reasons"] == ["route_ambiguous"] and result["links"][0]["permit_route"] is None
+
+
+@pytest.fixture(scope="module")
+def glued_vaginal_rows():
+    rows = read_products(DATA, required=True)
+    return [row for row in rows
+            if "질정" in row["name"] or "질연질" in row["name"]]
+
+
+def _hira(row):
+    return row["source_fields"].get("injcPthNm", ""), row["ingredient_code"]
+
+
+def test_reimbursed_donepezil_tablets_match_the_oral_criterion_route(glued_vaginal_rows):
+    donepezil = [row for row in glued_vaginal_rows
+                 if row["ingredient_code"].startswith("1486") and row["coverage"] == "급여"]
+    assert len(donepezil) >= 13 and "642100910" in {row["insurance_code"] for row in donepezil}
+    routes = criterion_routes("donepezil경구제")
+    for row in donepezil:
+        assert product_route_and_form(row["name"], hira=_hira(row))[0] == "oral"
+        assert matches_route(row["name"], routes, None, _hira(row))
+
+
+def test_glued_vaginal_label_follows_the_hira_dosage_form(glued_vaginal_rows):
+    by_billing = {}
+    for row in glued_vaginal_rows:
+        by_billing.setdefault(row["source_fields"]["injcPthNm"], set()).add(
+            product_route_and_form(row["name"], hira=_hira(row))[0])
+    assert by_billing["외용"] == {"suppository"}
+    assert by_billing["내복"] == {"oral"}
+    assert product_route_and_form("검토질정_(1정)", hira=("", ""))[0] == ""
+    assert product_route_and_form("검토 질정_(1정)", hira=("내복", "148601ATB"))[0] == "suppository"
+    assert product_route_and_form("로맥신질연질캅셀200mg", hira=("외용", "158402CCS"))[0] == "suppository"

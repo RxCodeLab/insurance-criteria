@@ -285,11 +285,26 @@ def test_meccol_own_permit_precedes_alternatives_with_observation_day():
     products = {code: {"name": row["itmNm"], "insurance_code": code, "ingredient_code": row["gnlNmCd"],
                        "source_fields": row}}
     evidence, _ = _read_details(ROOT / "data" / DETAIL_PINS)
+    contract = json.loads(CONTRACT.read_bytes())
+    permits = [("199500498", "", "alternative"), ("199500497", "", "own")]
+    proven = {**evidence["199500497"], "chart": "무색 투명한 앰플에 든 무색-담황색의 등명한 주사제"}
+    crosswalk = ProductCrosswalk(products, {"199500497": proven}, {"catalogue_on": DAY}, contract)
+    assert response_permits("멕쿨", permits, products, crosswalk) == [
+        ("199500497", "20261217", "own"), ("199500498", None, "alternative")]
+
+
+def test_meccol_permit_without_a_finished_form_in_its_chart_is_not_promoted():
+    fixture = json.loads((ROOT / "tests" / "fixtures" / "permit_links" / "meccol.json").read_bytes())
+    row = fixture["row"]
+    code = row["mdsCd"]
+    products = {code: {"name": row["itmNm"], "insurance_code": code, "ingredient_code": row["gnlNmCd"],
+                       "source_fields": row}}
+    evidence, _ = _read_details(ROOT / "data" / DETAIL_PINS)
     crosswalk = ProductCrosswalk(products, {"199500497": evidence["199500497"]},
                                  {"catalogue_on": DAY}, json.loads(CONTRACT.read_bytes()))
     permits = [("199500498", "", "alternative"), ("199500497", "", "own")]
-    rows = response_permits("멕쿨", permits, products, crosswalk)
-    assert rows == [("199500497", "20261217", "own"), ("199500498", None, "alternative")]
+    assert response_permits("멕쿨", permits, products, crosswalk) == [
+        ("199500498", None, "alternative"), ("199500497", None, "own")]
 
 
 def test_ranked_lexical_candidate_is_not_promoted_to_phrase_answer():

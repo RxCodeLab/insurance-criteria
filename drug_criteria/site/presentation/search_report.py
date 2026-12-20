@@ -4,6 +4,7 @@ import urllib.parse
 
 from drug_criteria.contracts.criteria_constants import ACTION_LABELS
 from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, SOURCE_CREDIT, SOURCE_PAGE
+from drug_criteria.contracts.mfds_permits import permit_detail_url
 from drug_criteria.contracts.stage4b import OPERATIONS
 from drug_criteria.contracts.site_series import (
     attachment_label, book_page_label, notice_heading, notice_history_lines, series_evidence, series_revision_date,
@@ -74,6 +75,8 @@ def product_markup(groups: list[tuple[str, list[dict]]]) -> list[str]:
         if product.get("criterion_path"):
             path = html.escape(SITE_URL + product["criterion_path"], quote=True)
             text += f'<p>급여기준 <a href="{path}">{html.escape(product["criterion_title"])}</a></p>'
+        if re.fullmatch(r"[0-9]{9}", product.get("permit_seq", "")):
+            text += f'<p><a href="{permit_detail_url(product["permit_seq"])}">식약처 허가 원문</a></p>'
         return text
 
     parts = []

@@ -6,6 +6,7 @@ import re
 from unicodedata import normalize
 
 from drug_criteria.contracts.ingredient_keys import ingredient_key
+from drug_criteria.contracts.mfds_permits import cancelled_permit
 
 
 _NUMBER = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?"
@@ -18,8 +19,8 @@ _BASIS = re.compile(r"^\(?\s*([^()|,:;]+?)(?:\(으\)로서|으로서|로서)\s*(
 _DENOMINATOR_PREFIX = re.compile(r"^(?:이\s*약|본품|완제)\s*")
 _PERMIT_FIELDS = {
     "edi": "EDI_CODE", "maker": "ENTP_NAME", "name_core": "ITEM_NAME",
-    "moieties": "MAIN_ITEM_INGR,MAIN_INGR_ENG", "route": "UD_DOC_DATA",
-    "form": "ITEM_NAME,CHART", "strengths": "MATERIAL_NAME",
+    "moieties": "MAIN_ITEM_INGR,MAIN_INGR_ENG", "route": "CHART",
+    "form": "CHART", "strengths": "MATERIAL_NAME",
 }
 _PRODUCT_FIELDS = {
     "edi": "mdsCd", "maker": "mnfEntpNm", "name_core": "itmNm",
@@ -28,8 +29,8 @@ _PRODUCT_FIELDS = {
 }
 _TRACKED_FIELDS = {
     "edi": "edi_code", "maker": "entp_name", "name_core": "item_name",
-    "moieties": "main_item_ingr,main_item_ingr_eng", "route": "usage_revisions",
-    "form": "item_name", "strengths": "MATERIAL_NAME",
+    "moieties": "main_item_ingr,main_item_ingr_eng", "route": "chart",
+    "form": "chart", "strengths": "material_name",
 }
 
 
@@ -77,7 +78,8 @@ def compile_rules(rules, denominator_units, salt_markers):
     qualifiers = rules["substance_form_qualifiers"]
     stems = rules["substance_stems"]
     spellings = stems["spellings"]
-    markers = set(salt_markers) | set(stems["markers"]) | {word for word, entry in spellings.items() if "marker" in entry}
+    markers = (set(salt_markers) | set(stems["markers"]) | set(stems["korean_transliterations"]["markers"])
+               | {word for word, entry in spellings.items() if "marker" in entry})
     korean = {word for word in markers if not word.isascii()}
     english = _pattern(markers - korean)
     korean_end = _pattern(korean | {word + "염" for word in korean if word.endswith("산") or word in {"나트륨", "칼륨", "칼슘", "마그네슘"}})
@@ -97,8 +99,20 @@ def compile_rules(rules, denominator_units, salt_markers):
                                              for pattern in patterns))
                    for route, patterns in rules["route_patterns"].items()},
         "route_clause": re.compile(route_policy["clause_separator"]),
-        "route_prohibition": re.compile(route_policy["prohibition"]),
-        "oral_fallback": re.compile(route_policy["oral_fallback"]),
+        **{key: re.compile(route_policy[key]) for key in (
+            "route_prohibition", "route_instruction_context",
+            "route_self", "route_subject_boundary", "oral_fallback", "administration_modifier",
+            "named_subject", "subject_condition", "route_technique_limits", "shared_route_instruction", "compact_route_instruction",
+        )},
+        "route_site_patterns": {
+            marker: re.compile(entry["pattern"]) for marker, entry in rules["route_site_markers"].items()
+        },
+        "ambiguous_name_patterns": {
+            marker: re.compile(entry["pattern"]) for marker, entry in rules["ambiguous_route_site_names"].items()
+        },
+        "route_mentions": {route: re.compile(pattern) for route, pattern in route_policy["route_mentions"].items()},
+        "peritoneal_infusion": re.compile(route_policy["peritoneal_infusion"].replace("<affirmative>", affirmative)),
+        "peritoneal_dialysis_context": re.compile(route_policy["peritoneal_dialysis_context"]),
         "forms": forms,
         "specific_forms": [(label, form) for label, form in forms if label not in generic_forms],
         "chart_forms": [(re.compile(rf"(?<![a-z0-9가-힣]){re.escape(label)}(?:{chart_endings})?(?![a-z0-9가-힣])"), form)
@@ -109,7 +123,6 @@ def compile_rules(rules, denominator_units, salt_markers):
         "dispersion": re.compile(qualifiers["dispersion"]),
         "stem_affixes": re.compile(rf"^(?:{english})\s+|\s+(?:{english})$|^(?:{_pattern(korean)})"
                                    rf"|(?:{stems['korean_hydrates']}|{korean_end})$"),
-        "chemical_aside": re.compile(rf"\b(?:{english}|(?:mono|di|tri|tetra|hemi|sesqui)?hydrates?)\b|{stems['solvates']}"),
         "stem_spellings": {word: entry["stem"] for word, entry in spellings.items() if "stem" in entry},
         "extract_spellings": [(re.compile(pattern), value) for pattern, value in qualifiers["extract_spellings"]],
         "form_family": {form: name for name, members in rules["form_families"].items() for form in members},
@@ -147,42 +160,159 @@ def _maker(value):
     return _MAKER.sub("", _text(value))
 
 
-def _route(usage, rules):
-    parts = rules["route_clause"].split(" ".join(_text(usage).split()))
-    questions = rules["route_policy"]["question_marks"]
-    clauses = [clause for clause, end in zip(parts[::2], [*parts[1::2], ""], strict=True)
-               if end not in questions and not rules["route_prohibition"].search(clause)]
-    routes = [route for route, pattern in rules["routes"].items() if any(map(pattern.search, clauses))]
-    if len(routes) > 1:
-        return None, "route_ambiguous"
-    if routes:
-        return routes[0], None
-    return ("oral" if any(map(rules["oral_fallback"].search, clauses)) else None), None
+def _route_mentions(clause, rules, peritoneal_route):
+    weak = [(peritoneal_route if route == "peritoneal" else route, match)
+            for route, pattern in rules["route_mentions"].items() for match in pattern.finditer(clause)]
+    affirmative = [(route, match) for route, pattern in rules["routes"].items() for match in pattern.finditer(clause)]
+    affirmative.extend(("oral", match) for match in rules["oral_fallback"].finditer(clause))
+    affirmative.extend((peritoneal_route, match) for match in rules["peritoneal_infusion"].finditer(clause))
+    proven = set()
+    for route, match in affirmative:
+        anchors = [anchor for family, anchor in weak if family == route
+                   and match.start() <= anchor.start() < match.end()]
+        if anchors:
+            proven.update((route, anchor.start(), anchor.end()) for anchor in anchors)
+        else:
+            proven.add((route, match.start(), match.end()))
+    spans = proven | {(route, match.start(), match.end()) for route, match in weak}
+    return sorted((start, end, route, (route, start, end) in proven) for route, start, end in spans)
 
 
-def _form(name, chart, rules):
+def _named_subjects(clause, rules, aliases, own):
+    subjects = [(match.end(), False) for match in rules["route_self"].finditer(clause)]
+    local_aliases = rules["route_policy"]["agent_aliases"]
+    for match in rules["named_subject"].finditer(clause):
+        name = match["name"]
+        names = name.split()
+        for start in range(len(names)):
+            phrase = " ".join(names[start:])
+            agent = local_aliases.get(phrase) or aliases.get(phrase) or aliases.get(_ingredient_key(phrase))
+            if agent:
+                subjects.append((match.end(), agent not in own))
+                break
+    return sorted(subjects)
+
+
+def _prohibited_route(clause, start, end, rules):
+    before, after = clause[:start], clause[end:]
+    context = rules["route_subject_boundary"].split(before)[-1]
+    prohibition = rules["route_prohibition"].match(after)
+    if (not prohibition or rules["route_instruction_context"].search(context)
+            or rules["route_technique_limits"].search(before)):
+        return False
+    return not (clause[start:end] == "복용" and rules["administration_modifier"].search(before))
+
+
+
+def _usage_directions(usage, rules, *, aliases=None, own=()):
+    usage = " ".join(_text(usage).split())
+    parts = rules["route_clause"].split(usage)
+    clauses = zip(parts[::2], [*parts[1::2], ""], strict=True)
+    peritoneal = ("peritoneal_dialysis" if rules["peritoneal_dialysis_context"].search(usage)
+                  else "injection")
+    affirmed = set()
+    for clause, end in clauses:
+        if end in rules["route_policy"]["question_marks"]:
+            continue
+        mentions = _route_mentions(clause, rules, peritoneal)
+        agents = _named_subjects(clause, rules, aliases or {}, own) if mentions else ()
+        for start, stop, family, affirmative in mentions:
+            scope = rules["route_subject_boundary"].split(clause[:start])[-1]
+            scoped = [(offset, foreign) for offset, foreign in agents if start - len(scope) < offset <= start]
+            if scoped:
+                offset, foreign = scoped[-1]
+                if foreign and not rules["subject_condition"].search(clause, offset, start):
+                    continue
+            if _prohibited_route(clause, start, stop, rules):
+                continue
+            shared = any(later_affirmative and rules["shared_route_instruction"].fullmatch(clause[stop:later_start])
+                         for later_start, _, _, later_affirmative in mentions if later_start > stop)
+            if affirmative or shared or rules["compact_route_instruction"].fullmatch(clause):
+                affirmed.add(family)
+    return affirmed
+
+
+def _form_label(name, rules):
     label = rules["export_annotation"].sub("", _label(name))
     while (plain := _ANNOTATION.sub("", label)) != label:
         label = plain
-    label = rules["form_strength"].sub("", label).strip()
-    named = next((form for word, form in rules["specific_forms"] if label.endswith(word)), None)
-    chart_text = _text(chart)
+    return rules["form_strength"].sub("", label).strip()
+
+
+def _chart_forms(chart, rules):
+    chart_text = " ".join(_text(chart).split())
     described = list(dict.fromkeys(form for pattern, form in rules["chart_forms"] if pattern.search(chart_text)))
     capsule = rules["chart_capsule_contents"]
     if rules["capsule_contents"].search(chart_text) and rules["capsule_container"].search(chart_text):
         described = [form for form in described if form in capsule["forms"]]
+    return described
+
+
+def _form(name, chart, rules):
+    label = _form_label(name, rules)
+    named = next((form for word, form in rules["specific_forms"] if label.endswith(word)), None)
+    if not _text(chart):
+        return None, False
+    described = _chart_forms(chart, rules)
     families = rules["form_family"]
     if named:
-        conflict = named in families and any(form in families and families[form] != families[named] for form in described)
+        conflict = any(form != named for form in described)
         return named, conflict
     generic = next((entry for suffix, entry in rules["generic_name_forms"].items() if label.endswith(suffix)), None)
     if generic:
         allowed = generic.get("forms") or {key for key, family in families.items() if family == generic["family"]}
-        refinements = generic.get("refinements", allowed)
+        refinements = set(generic.get("refinements", allowed))
         compatible = [form for form in described if form in refinements and form != generic.get("default")]
-        conflict = bool(generic.get("default")) and any(form not in allowed for form in described)
-        return (compatible[0] if len(compatible) == 1 else generic.get("default")), conflict
+        default = generic.get("default")
+        compatible_descriptions = refinements | {default} | set(generic.get("description_only", ()))
+        conflict = bool(default) and not set(described) <= compatible_descriptions
+        form = compatible[0] if len(compatible) == 1 else default if not compatible else None
+        return form, conflict
     return (described[0] if len(described) == 1 else None), False
+
+
+def _qualified_chart(form, chart, rules):
+    requirements = rules["finished_form_chart_requirements"]
+    if form not in requirements:
+        return False
+    required = requirements[form]
+    return not required or bool(re.search(required, _text(chart)))
+
+
+def _route_site_conflicts(text, route, rules):
+    text = _text(text)
+    return {marker for marker, pattern in rules["route_site_patterns"].items()
+            if route not in rules["route_site_markers"][marker]["compatible_routes"] and pattern.search(text)}
+
+
+def _ambiguous_name_markers(name, route, references, rules):
+    label = _label(name)
+    found = set()
+    for marker, entry in rules["ambiguous_route_site_names"].items():
+        if not rules["ambiguous_name_patterns"][marker].search(label):
+            continue
+        resolved = (route in entry["resolved_routes"] and references
+                    and all(hira_route == route and hira_form in entry["resolved_forms"]
+                            for hira_route, hira_form in references))
+        if not resolved:
+            found.add(marker)
+    return found
+
+
+def _finished_route(permit, form, conflicted, aliases, moieties, rules, references=()):
+    chart = permit.get("chart")
+    entry = rules["form_fixes_route"].get(form)
+    if conflicted or entry is None or not _qualified_chart(form, chart, rules):
+        return None, None
+    route = entry["route"]
+    if (_route_site_conflicts(chart, route, rules)
+            or _route_site_conflicts(_label(permit["item_name"]), route, rules)
+            or _ambiguous_name_markers(permit["item_name"], route, references, rules)):
+        return None, "route_ambiguous"
+    directions = _usage_directions(permit["usage"], rules, aliases=aliases, own=moieties)
+    if directions - {route}:
+        return None, "route_ambiguous"
+    return route, None
 
 
 def _positive(value):
@@ -229,7 +359,8 @@ def substance_stem(name, rules):
 
 
 def has_chemical_aside(name, rules):
-    return any(rules["chemical_aside"].search(part) for part in re.findall(r"\(([^)]*)\)", _text(name)))
+    return any(rules["substance_qualifiers"].sub("", part).strip()
+               for part in _ANNOTATION.findall(_text(name)))
 
 
 def _substance_key(name, substance_keys, rules):
@@ -247,6 +378,12 @@ def _basis(substance, canonical_moiety, rules):
         return "unknown"
     mode = "same_ingredient_key" if substance == canonical_moiety else "distinct_aliased_ingredient_key"
     return rules["strength"]["basis_policy"][mode]
+
+
+def _material_basis(name, substance, canonical, rules):
+    if rules["dispersion"].search(name) or rules["dispersion"].search(substance or ""):
+        return "unknown"
+    return _basis(substance, canonical, rules)
 
 
 def _material_components(material, component_aliases, product_moieties, permit_moieties, aliases, substance_keys, rules):
@@ -272,10 +409,7 @@ def _material_components(material, component_aliases, product_moieties, permit_m
             continue
         canonical = _substance_key(moiety, substance_keys, rules) or substance_form_key(moiety, rules)
         substance = _substance_key(ingredient, substance_keys, rules)
-        dispersion = rules["dispersion"]
-        basis = "unknown" if dispersion.search(ingredient) or dispersion.search(substance or "") else _basis(
-            substance, canonical, rules,
-        )
+        basis = _material_basis(ingredient, substance, canonical, rules)
         choices = {(amount, denominator, basis, substance or "")}
         for info in (fields.get("성분정보", ""), fields.get("비고", "")):
             if "로서" not in info:
@@ -287,7 +421,8 @@ def _material_components(material, component_aliases, product_moieties, permit_m
                 continue
             equivalent = _substance_key(statement[1], substance_keys, rules)
             if (equivalent == canonical or _substance_moiety(statement[1], aliases, rules) == moiety):
-                choices.add((quantity, denominator, _basis(equivalent, canonical, rules), equivalent or ""))
+                basis = _material_basis(statement[1], equivalent, canonical, rules)
+                choices.add((quantity, denominator, basis, equivalent or ""))
         variants[moiety].add((substance or key, frozenset(choices)))
     return {moiety: next(iter(choices))[1] for moiety, choices in variants.items()
             if len(choices) == 1 and None not in choices}, unrecognized
@@ -430,8 +565,11 @@ def classify_permit(row, identity, permit, catalogue_on, aliases, rules, *, subs
     permit_moieties = tuple(permit["moieties"])
     shared_moieties = set(product_moieties).intersection(permit_moieties)
     substance_keys = ChainMap(permit.get("substance_keys", {}), substance_keys or {})
-    route, route_reason = _route(permit["usage"], rules)
-    form, form_conflict = _form(permit["item_name"], permit["chart"], rules)
+    _, form_conflict = _form(permit["item_name"], permit.get("chart"), rules)
+    described = _chart_forms(permit.get("chart"), rules)
+    form = described[0] if len(described) == 1 else None
+    route, route_reason = _finished_route(permit, form, form_conflict, aliases, permit_moieties, rules,
+                                          ((identity["clinical_route"], identity["form"]),))
     codes = edi_codes(permit["edi_code"])
     offers, unknown_product = _product_offers(row, product_moieties, aliases, substance_keys, rules)
     components, unknown_permit = _material_components(
@@ -439,7 +577,10 @@ def classify_permit(row, identity, permit, catalogue_on, aliases, rules, *, subs
         substance_keys, rules,
     )
     incomplete = unknown_product or unknown_permit
-    strength_state, strengths = _strength_status(offers, components, product_moieties, source + "#MATERIAL_NAME", rules)
+    locators = _PERMIT_FIELDS if permit.get("evidence_kind") == "api" else _TRACKED_FIELDS
+    strength_state, strengths = _strength_status(
+        offers, components, product_moieties, source + "#" + locators["strengths"], rules,
+    )
     fields = {
         "edi": (code, codes, "agree" if code in codes else "disagree" if codes else "missing"),
         "maker": (_maker(row.get("mnfEntpNm")), _maker(permit["entp_name"]), None),
@@ -457,9 +598,6 @@ def classify_permit(row, identity, permit, catalogue_on, aliases, rules, *, subs
             "missing" if incomplete else strength_state,
         ),
     }
-    locators = _PERMIT_FIELDS if permit.get("evidence_kind") == "api" else _TRACKED_FIELDS
-    if usage_locator := permit.get("usage_locator"):
-        locators = locators | {"route": usage_locator}
     comparisons = [_comparison(field, *fields[field], locators[field]) for field in rules["exact_fields"]]
     reasons = [
         route_reason if check["field"] == "route" and route_reason else f"{check['field']}_{check['state']}"
@@ -469,6 +607,7 @@ def classify_permit(row, identity, permit, catalogue_on, aliases, rules, *, subs
         (unknown_product, "unrecognized_product_component"),
         (unknown_permit, "unrecognized_permit_component"),
         (form_conflict, "permit_form_sources_disagree"),
+        (cancelled_permit(permit), "permit_cancelled"),
     ) if present)
     status = "conflict" if any(check["state"] == "disagree" for check in comparisons) else "ambiguous" if reasons else "exact"
     return {

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "sources": {
     "hira": "https://www.data.go.kr/data/15054445/openapi.do",
     "mfds": "https://www.data.go.kr/data/15095677/openapi.do"
@@ -28,10 +28,12 @@
     "rectal": [
       "항문을 통해 직장\\s*내에\\s*(?:이 약을\\s*)?투여<affirmative>",
       "직장\\s*내(?:로|에)\\s*(?:이 약을\\s*)?(?:투여<affirmative>|주입한다)",
-      "직장에\\s*(?:삽입한다|투여<affirmative>)"
+      "직장(?:\\s*내)?에\\s*(?:삽입한다|투여<affirmative>|주입한다)",
+      "(?<![가-힣])직장\\s*(?:내\\s*)?(?:에|로|으로)?\\s*(?:깊(?:숙|이|게)[가-힣]*\\s*)?삽입<affirmative>"
     ],
     "vaginal": [
-      "질\\s*내(?:에|로)\\s*(?:삽입한다|투여<affirmative>)"
+      "질\\s*내(?:에|로)\\s*(?:삽입한다|투여<affirmative>)",
+      "(?<![가-힣])질\\s*(?:(?:내|안)\\s*(?:에|로|으로)?|에|로)\\s*(?:깊(?:숙|이|게)[가-힣]*\\s*)?(?:삽입|투여)<affirmative>"
     ],
     "hemodialysis": [
       "혈액\\s*투석(?:용\\s*투석액으로|에)\\s*사용한다",
@@ -63,26 +65,36 @@
     "injection": [
       "(?:정맥주사|근육주사|피하주사)(?:\\s*또는\\s*(?:정맥주사|근육주사|피하주사))*로\\s*투여할 수 있다",
       "(?:정맥|근육|피하|관절강\\s*내)(?:\\s*내)?(?:에|로)?\\s*(?:주사<affirmative>|주입<affirmative>|투여<affirmative>)",
-      "(?:정맥|근육|피하)\\s*주사<affirmative>",
+      "점막\\s*주사(?:로\\s*투여|를\\s*이용)<affirmative>",
+      "(?:정맥|근육|피하)\\s*주사(?:이다|<affirmative>|로\\s*(?:[0-9]+개월\\s*마다\\s*)?투여<affirmative>)",
       "(?:슬|견|고|주|족|완)?관절(?:강|내)?\\s*(?:\\([^()]*\\)\\s*)?(?:내\\s*)?(?:에|로)?\\s*(?:이 약(?:을|은)\\s*)?(?:주사<affirmative>|주입<affirmative>|투여<affirmative>)",
-      "(?:복강|흉강|척수강|경막외강)\\s*(?:내\\s*)?(?:에|로)?\\s*(?:직접\\s*)?(?:주사<affirmative>|주입<affirmative>|투여<affirmative>)",
-      "(?:정맥|근육|피하)\\s*(?:내\\s*)?(?:에|로)?\\s*(?:주사|주입)<affirmative>"
+      "(?:복강|흉강|척수강|경막외강)\\s*(?:내\\s*)?(?:에|로)?\\s*(?:직접\\s*)?주사<affirmative>",
+      "(?:흉강|척수강|경막외강)\\s*(?:내\\s*)?(?:에|로)?\\s*(?:직접\\s*)?(?:주입<affirmative>|투여<affirmative>)",
+      "정맥\\s*(?:내\\s*)?(?:또는|및)\\s*경구\\s*투여<affirmative>",
+      "(?:정맥|근육|피하)\\s*(?:내\\s*)?(?:에|로)?\\s*(?:주사|주입)<affirmative>",
+      "(?:정맥|근육|피하)\\s*(?:내\\s*)?(?:주사|주입)로(?:만)?\\s*투여<affirmative>",
+      "근육\\s*내\\s*주사로\\s*[^.;]{0,30}주사<affirmative>",
+      "(?:수막강|경막외)\\s*(?:내)?\\s*주입용으로만\\s*사용한다",
+      "^\\s*투여법\\s*\\d+\\)\\s*정맥투여\\s*(?=:)"
     ],
     "oral": [
-      "경구\\s*투여<affirmative>",
-      "경구로\\s*투여<affirmative>",
-      "경구\\s*복용한다",
-      "경구복용한다",
+      "(?<!비)(?<!비\\s)경구\\s*투여<affirmative>",
+      "(?<!비)(?<!비\\s)경구로\\s*투여<affirmative>",
+      "(?<!비)(?<!비\\s)경구\\s*복용한다",
+      "(?<!비)(?<!비\\s)경구복용한다",
       "입으로\\s*복용<affirmative>",
       "^\\s*이\\s*약(?:은|을)\\s+[^,;]*?복용<affirmative>",
-      "경구로\\s*복용<affirmative>"
+      "(?<!비)(?<!비\\s)경구로\\s*복용<affirmative>",
+      "(?<!비)(?<!비\\s)경구\\s*투여\\s*(?:한\\s*)?후[^.;]{0,28}휴약한다"
     ],
     "skin": [
-      "환부에\\s*(?:이 약을\\s*)?(?:바른다|도포한다)"
+      "환부에\\s*(?:이 약을\\s*)?(?:바른다|도포한다)",
+      "피부에\\s*부착(?:한다|하며|하고|해야 한다|하여야 한다)"
     ],
     "oromucosal": [
       "혀\\s*밑에\\s*(?:녹인다|투여<affirmative>)",
-      "혀\\s*밑에서\\s*녹여\\s*사용한다"
+      "혀\\s*밑에서\\s*녹여\\s*사용한다",
+      "입\\s*안에\\s*붙인다"
     ]
   },
   "form_labels": {
@@ -106,13 +118,18 @@
       "장용캡슐"
     ],
     "CR": [
-      "서방캡슐"
+      "서방캡슐",
+      "서방성캡슐"
     ],
     "CS": [
       "연질캡슐"
     ],
     "CH": [
       "경질캡슐"
+    ],
+    "EL": [
+      "엘릭서",
+      "엘릭실제"
     ],
     "SY": [
       "건조시럽",
@@ -232,11 +249,128 @@
     "price_start": "event only",
     "deletion": "event only"
   },
+  "route_site_markers": {
+    "질 삽입·질용": {"pattern": "(?<![a-z가-힣])질\\s*(?:삽입|내\\s*(?:삽입|투여)|용(?!액)|정(?:제)?(?![a-z가-힣])|연질\\s*(?:캡슐|캅셀))|질좌제", "compatible_routes": []},
+    "협측": {"pattern": "협\\s*측|박칼", "compatible_routes": []},
+    "설하": {"pattern": "설\\s*하(?:정|용|투여|[에로]|\\b)|혀\\s*밑", "compatible_routes": []},
+    "구강": {"pattern": "구\\s*강(?!\\s*(?:붕해|용해|내\\s*(?:에서\\s*)?(?:붕해|용해)))(?:\\s*(?:내|용|부착|점막|흡수|삽입|정|[에로])|\\b)", "compatible_routes": []},
+    "부착용": {"pattern": "부착\\s*용", "compatible_routes": ["skin"]},
+    "이식용": {"pattern": "이식\\s*(?:용|제|정)|피하\\s*이식", "compatible_routes": []},
+    "흡입": {"pattern": "흡\\s*입(?:용|제|분말|액|기|캡슐|[하로해]|\\b)", "compatible_routes": []},
+    "투석": {"pattern": "투\\s*석(?:용|액|제|[에로]|\\b)|씨에이피디|(?<![a-z])capd(?![a-z])", "compatible_routes": []},
+    "복막": {"pattern": "복\\s*막|복강\\s*(?:내\\s*)?(?:용|[에로]\\s*(?:투여|주입))", "compatible_routes": []},
+    "관류": {"pattern": "관\\s*류", "compatible_routes": []},
+    "점안": {"pattern": "점\\s*안(?:용|제|액|하|할|\\b)|결막\\s*낭", "compatible_routes": ["eye"]},
+    "점이": {"pattern": "점\\s*이(?:용|제|액|하|할|$)|외이도", "compatible_routes": []},
+    "직장": {"pattern": "(?<![가-힣])직\\s*장|항문|(?<![a-z가-힣])좌\\s*제(?![a-z가-힣])", "compatible_routes": []},
+    "비강": {"pattern": "비\\s*강|비\\s*분무|(?<![가-힣])점비|점비(?:액|제|용|분말|[에로하])|나잘(?=\\s*(?:스프레이|액|겔|연고|워시|분무))", "compatible_routes": []},
+    "트로키": {"pattern": "트로키|트로치", "compatible_routes": []},
+    "경구": {"pattern": "(?<!비)(?<!비\\s)경\\s*구(?:용|투여|[로에]|\\b)", "compatible_routes": ["oral"]},
+    "주사": {"pattern": "주\\s*사(?:용|제|액|하|\\b)|정맥\\s*(?:용|내|주입)|근육\\s*(?:용|내)|피하\\s*(?:용|주사)", "compatible_routes": ["injection"]},
+    "피부": {"pattern": "피부\\s*(?:용|에|로|부착)|경피", "compatible_routes": ["skin"]}
+  },
+  "ambiguous_route_site_names": {
+    "질 삽입·질용": {"pattern": "(?<=[a-z가-힣])질\\s*(?:정(?:제)?|연질\\s*(?:캡슐|캅셀))(?![a-z가-힣])", "resolved_routes": ["oral"], "resolved_forms": ["TB", "TD", "TE", "TR", "CE", "CR", "CS", "CH"]}
+  },
+  "route_site_marker_counts": {
+    "질 삽입·질용": {"chart": 0, "name": 2},
+    "협측": {"chart": 0, "name": 0},
+    "설하": {"chart": 0, "name": 15},
+    "구강": {"chart": 0, "name": 1},
+    "부착용": {"chart": 0, "name": 0},
+    "이식용": {"chart": 0, "name": 0},
+    "흡입": {"chart": 0, "name": 0},
+    "투석": {"chart": 0, "name": 0},
+    "복막": {"chart": 0, "name": 0},
+    "관류": {"chart": 0, "name": 0},
+    "점안": {"chart": 0, "name": 0},
+    "점이": {"chart": 0, "name": 0},
+    "직장": {"chart": 0, "name": 0},
+    "비강": {"chart": 0, "name": 0},
+    "트로키": {"chart": 0, "name": 0},
+    "경구": {"chart": 0, "name": 0},
+    "주사": {"chart": 0, "name": 0},
+    "피부": {"chart": 0, "name": 0}
+  },
+  "route_site_marker_witnesses": {
+    "질 삽입·질용": [{"item_seq": "198400020", "field": "chart", "text": "백색 장방형 질정.", "route": "oral"}, {"item_seq": "200003117", "field": "name", "text": "노원질좌제100밀리그램(노녹시놀9)", "route": "oral"}],
+    "협측": [{"item_seq": "201307775", "field": "name", "text": "펜토라박칼정800마이크로그램(펜타닐시트르산염)", "route": "oral"}, {"item_seq": "201307775", "field": "chart", "text": "흰색의 편평한 원형 박칼정", "route": "oral"}],
+    "설하": [{"item_seq": "198601406", "field": "name", "text": "명문니트로글리세린0.6밀리그램설하정", "route": "oral"}, {"item_seq": "199501649", "field": "chart", "text": "흰색의 원형 설하정", "route": "oral"}],
+    "구강": [{"item_seq": "200410457", "field": "chart", "text": "담황색 연고제로 구강용 시린지에 충전되어 있음", "route": "oral"}, {"item_seq": "200600306", "field": "name", "text": "입안애구강점막스프레이(벤지다민염산염)", "route": "oral"}],
+    "부착용": [{"item_seq": null, "field": "chart", "text": "구강 부착용 흰색 필름코팅정", "route": "oral", "source": "synthetic"}],
+    "이식용": [{"item_seq": "200109263", "field": "name", "text": "임플라논엔엑스티이식제(에토노게스트렐)", "route": "oral"}, {"item_seq": "200109263", "field": "chart", "text": "-이식제 : 백색 내지 미황색 또는 연한갈색", "route": "oral"}],
+    "흡입": [{"item_seq": "199304302", "field": "name", "text": "아트로벤트흡입액유디비(이프라트로퓸브롬화물수화물)", "route": "oral"}, {"item_seq": "199304302", "field": "chart", "text": " 든 무색 또는 거의 무색의 투명한 흡입용 액제", "route": "oral"}],
+    "투석": [{"item_seq": "199403156", "field": "chart", "text": "밀봉한 상태이다. \n5l/백(자동복막투석)은 복막 투석 용액백에 주입선, 속", "route": "oral"}, {"item_seq": "200009100", "field": "name", "text": "씨에이피디4밸런스복강투석액", "route": "oral"}],
+    "복막": [{"item_seq": "199403156", "field": "chart", "text": "어 밀봉한 상태이다. \n5l/백(자동복막투석)은 복막 투석 용액백에 주입선,", "route": "oral"}, {"item_seq": "201902588", "field": "name", "text": "도당1.5% 칼슘1.75mmol/l 복막투석액", "route": "oral"}],
+    "관류": [{"item_seq": "199200308", "field": "name", "text": "중외관류용멸균증류수", "route": "oral"}, {"item_seq": "199700269", "field": "chart", "text": "플라스틱 재질의 플라스틱 용기에 든 관류제", "route": "oral"}],
+    "점안": [{"item_seq": "198200057", "field": "name", "text": "알레크롬점안액(크로모글리크산나트륨)", "route": "oral"}, {"item_seq": "198700401", "field": "chart", "text": "무색내지 미황색의 점안액", "route": "oral"}],
+    "점이": [{"item_seq": "200511396", "field": "name", "text": "세트락살플러스점이액", "route": "oral"}, {"item_seq": "202402463", "field": "chart", "text": " 분말이 충전된 무색 투명한 바이알 점이제", "route": "oral"}],
+    "직장": [{"item_seq": "200003117", "field": "chart", "text": "흰색의 포탄형 좌제.", "route": "oral"}],
+    "비강": [{"item_seq": "198900833", "field": "name", "text": "나리스타에스점비액(수출명:듀라존점비액,나소존점비액)", "route": "oral"}, {"item_seq": "200908495", "field": "chart", "text": " 일정량씩 분무되는 갈색 용기에 든 점비제", "route": "oral"}],
+    "트로키": [{"item_seq": "197600539", "field": "name", "text": "세가톤트로키(염화세칠피리디늄)", "route": "oral"}, {"item_seq": "197600539", "field": "chart", "text": "황색의 원형 트로키제임.", "route": "oral"}],
+    "경구": [{"item_seq": "200707228", "field": "name", "text": "로타텍액[경구용 약독화 로타생바이러스백신(사람-소 ", "route": "injection"}, {"item_seq": "200808555", "field": "chart", "text": "알루피늄포에 든 연한 담갈색의 경구용 액제", "route": "injection"}],
+    "주사": [{"item_seq": "195500006", "field": "name", "text": "중외5%포도당주사액", "route": "oral"}, {"item_seq": "195700007", "field": "chart", "text": "리염화비닐제 다층필름플라스틱제) 수성주사제 용기", "route": "oral"}],
+    "피부": [{"item_seq": "198200353", "field": "chart", "text": " 전포한 것으로 적색 점착면이 있고 피부에 부착되기 쉽다.", "route": "oral"}, {"item_seq": "200804907", "field": "name", "text": "경피용건조비씨지백신(일본균주)", "route": "oral"}]
+  },
+  "ambiguous_route_site_name_witnesses": {
+    "질 삽입·질용": [{"item_seq": "198400399", "field": "name", "text": "카마졸질정(클로트리마졸)", "route": "oral", "references": [["vaginal", "TB"]]}]
+  },
+  "finished_form_chart_requirements": {
+    "TB": "필름\\s*코팅|당의정|제피정|코팅정|경구",
+    "CH": null,
+    "CS": null,
+    "TD": null,
+    "TE": null,
+    "TR": null,
+    "IJ": null,
+    "OS": null,
+    "OO": null,
+    "PC": null,
+    "LT": null
+  },
+  "form_fixes_route": {
+    "TB": {"route": "oral", "backfill_permits": {"no_reference": 7266, "oral": 9463}},
+    "CH": {"route": "oral", "backfill_permits": {"no_reference": 1452, "oral": 1464}},
+    "CS": {"route": "oral", "backfill_permits": {"no_reference": 1472, "oral": 249}},
+    "TD": {"route": "oral", "backfill_permits": {"no_reference": 44, "oral": 138}},
+    "TE": {"route": "oral", "backfill_permits": {"no_reference": 5, "oral": 2}},
+    "TR": {"route": "oral", "backfill_permits": {"no_reference": 43, "oral": 191}},
+    "IJ": {"route": "injection", "backfill_permits": {"injection": 964, "no_reference": 1696}},
+    "OS": {"route": "eye", "backfill_permits": {"eye": 201, "no_reference": 143}},
+    "OO": {"route": "eye", "backfill_permits": {"eye": 18, "no_reference": 13}},
+    "PC": {"route": "skin", "backfill_permits": {"no_reference": 73, "skin": 45}},
+    "LT": {"route": "skin", "backfill_permits": {"no_reference": 25, "skin": 57}}
+  },
   "route_policy": {
     "clause_separator": "([;!?。！？]|\\.(?!\\d)|(?<!\\d)\\.)",
-    "affirmative_administration": "\\s*(?:한다|하고|하며|하나|하므로|가\\s*권장(?:된다)?|되어야|해야|할\\s*수\\s*있다)",
-    "prohibition": "하지\\s*말|해서는\\s*안|금지|금기|피한다|않는다|않도록",
-    "oral_fallback": "복용(?:\\s*(?:한다|하고|하며|해야|하도록|할\\s*수\\s*있다)(?![가-힣])|\\s*$)",
+    "affirmative_administration": "\\s*(?:한다|하고|하며|하나|하므로|가\\s*권장(?:된다)?|되어야|해야|하여야\\s*한다|할\\s*수\\s*있다)",
+    "route_prohibition": "(?:\\s*(?:으?로|[을를은는이가]))?\\s*(?:(?:투여|사용|실시|시행|주입|부착|복용)\\s*)?(?:하지\\s*(?:말|않(?:다|는다|도록|아야|으며))|해서는?\\s*안|해선\\s*안|하여서는?\\s*안|금지|금기)",
+    "route_technique_limits": "단회\\s*투여로|근육주사용으로\\s*조제",
+    "route_instruction_context": "(?:빠른|급속|신속|천천히|서서히|반복(?:적)?|과량|한꺼번에|추가(?:로)?|두\\s*배|2\\s*배|\\d+(?:\\.\\d+)?\\s*(?:mg|ml|μg|g|정|회|일|시간|주|개월)|소아(?:에게|에는|에서는)|환자에게|환자의\\s*경우|(?:상처|홍반|자극|열상)[^.;]{0,25}피부|(?:상처|홍반|자극|열상)[^.;]{0,10}(?:의|있는)|식[전후]|취침\\s*전|기상\\s*전|(?:아침|다음날|저녁|취침)\\s*(?:에|에만)|미만인\\s*환자는|영아|응급\\s*상황에서는|기저치|세정맥에는|절대 금기|신속하게|bolus|단회(?:\\s*투여)?|혼합하여|주사액\\s*그대로)",
+    "route_self": "(?:이\\s*약|본품|본\\s*제(?:제)?)\\s*(?:으로[서써]|[은는이가을를의]|(?=\\d|직접|사용한다|투여한다))(?!\\s*투여하는\\s*동안)",
+    "route_subject_boundary": "(?<![0-9])[,，]|[,，](?!\\s*[0-9])|:|(?:반면|하지만|그러나|다만|대신)\\s+",
+    "administration_modifier": "(?:씹(?:어서|어|거나|지)|절단|열거나|으깨|부수|분쇄|녹여|나누|분할|고용량|놓친|잊은|바로 그 날|추가 용량|두 번째 용량|취침\\s*(?:직전|전)|기상\\s*전|복용\\s*후\\s*구토|처방\\s*용량|초과하여|자몽|음료수|동시에|두\\s*용량|\\d+분\\s*이내|삼켜서|음식과 함께|목적으로|감량된 용량|부서지|온전하지|토한 경우|다시 복용|같은 날|누락|잊었|개봉|부순|그\\s*외의\\s*용법|계속|예정된\\s*다음\\s*용량)",
+    "subject_condition": "(?:않은|없는|받은|중인|있던|사용한|투여한|복용한)\\s*(?:경우|환자)|(?:환자|경우)[은는이가]|(?:으면|한다면|라면|없다면|않다면)(?![가-힣])|(?:[은는이가])\\s*(?:없는|있는)\\s*경우",
+    "named_subject": "(?<![a-z0-9가-힣])(?P<name>[a-z가-힣][a-z0-9가-힣-]*?(?: +[a-z][a-z0-9-]*){0,3}?)(?:\\s+(?:용액|정제|캡슐|주사제))?\\s*[은는이가](?![가-힣])",
+    "agent_aliases": {"ufh": "heparin", "프레드니손": "prednisone", "디기톡신": "digitoxin", "s-1": "tegafur combination", "퀴닌": "quinine", "간시클로버": "ganciclovir", "엽산": "folic acid", "리툭시맙": "rituximab", "치오구아닌": "thioguanine", "팔보시클립": "palbociclib", "헤로인": "heroin", "칼슘": "calcium supplement", "비타민d": "vitamin d", "vit d": "vitamin d"},
+    "shared_route_instruction": "\\s*(?:또는|혹은|및)\\s*",
+    "compact_route_instruction": "\\s*(?:경구로 투여|[0-9]+회 [^.;]{0,35}점안)\\s*",
+    "route_mentions": {
+      "injection": "(?:점적\\s*)?(?:정맥|근육|피하|점막|척수강|수막강|경막외강|흉강)(?:\\s*내)?\\s*(?:에|로)?\\s*(?:점적\\s*)?(?:주사|주입|투여)",
+      "oral": "(?<!비)(?<!비\\s)경구(?:로)?\\s*(?:투여|복용)|복용(?=\\s|[.,;()]|$|하|할|한|해|했|을)",
+      "oromucosal": "혀\\s*밑(?:에|에서)|입\\s*안에\\s*붙",
+      "eye": "점안|결막낭에",
+      "ear": "점이(?:하|할|해|한)|외이도에",
+      "nasal": "비강\\s*내에|각\\s*비공에",
+      "inhalation": "흡입(?:하여\\s*투여|기로|\\s*투여)|경구\\s*흡입",
+      "rectal": "직장(?:\\s*내)?(?:에|로)|(?<![가-힣])직장\\s*내",
+      "vaginal": "질\\s*내(?:에|로)|(?<![가-힣])질\\s*(?:내|안)|(?<![가-힣])질(?:에|로)(?![가-힣])",
+      "skin": "(?:피부|환부)에\\s*(?:바르|바른|도포|부착)",
+      "peritoneal": "복강\\s*내\\s*(?:에|로)?\\s*(?:직접\\s*)?(?:주입|투여|주사)"
+    },
+    "oral_fallback": "복용(?:\\s*(?:한다|하고|하며|해야|하여야\\s*(?:한다|하며)|하도록|할\\s*수\\s*있다)(?![가-힣])|\\s*$)",
+    "peritoneal_infusion": "복강\\s*내\\s*(?:에|로)?\\s*(?:직접\\s*)?(?:주입|투여)<affirmative>",
+    "peritoneal_dialysis_context": "복막\\s*투석|투석액|저류|씨에이피디|\\bcapd\\b",
     "question_marks": [
       "?",
       "？"
@@ -256,6 +390,7 @@
       "GN"
     ],
     "oral_liquid": [
+      "EL",
       "SY"
     ],
     "injection": [
@@ -305,6 +440,11 @@
     ],
     "CS": [
       "연질 캡슐"
+    ],
+    "CH": [
+      "경질 캅셀",
+      "경질캅셀",
+      "경질 캡슐"
     ]
   },
   "name_policy": {
@@ -358,7 +498,8 @@
     },
     "주": {
       "family": "injection",
-      "default": "IJ"
+      "default": "IJ",
+      "description_only": ["SS"]
     },
     "액": {
       "forms": [
@@ -377,8 +518,8 @@
       "CR",
       "CS"
     ],
-    "contents_pattern": "과립|분말|가루|펠[렛릿]|내용물",
-    "container_pattern": "캡슐(?:에\\s*(?:충전|든|들어)|\\s*안|가?제?(?:이다|으로)|[^\\n.]{0,14}내용물)|(?:충전|들어\\s*있|내용물|들어\\s*있는)[^\\n.]{0,45}캡슐"
+    "contents_pattern": "과립|분말|가루|펠[렛릿]|내용물|정제",
+    "container_pattern": "(?:캡슐|캅셀)(?:에\\s*(?:충[전진]|든|들어)|\\s*안|[^.]{0,14}내용물)|(?:충[전진]|들어\\s*있|내용물|[이가]\\s*든|함유\\s*하는)[^.]{0,75}(?:캡슐|캅셀)"
   },
   "substance_stems": {
     "source": "P2a product_forms.json strength_policy.salt_markers and the MFDS MAIN_ITEM_INGR / MAIN_INGR_ENG vocabulary",
@@ -436,8 +577,11 @@
       "propionate",
       "dihydrochloride"
     ],
-    "korean_hydrates": "[일이삼사오육반무]?수화물|세스퀴수화물|세스키히드레이트|히드레이트",
-    "solvates": "\\b(?:solvates?|alcoholates?|ethanolates?|methanolates?|hemisolvates?)\\b",
+    "korean_hydrates": "(?:[일이삼사오육칠팔구십반무]|[0-9]+(?:\\s+[0-9]+)?)?수화물|세스퀴수화물|세스키히드레이트|히드레이트",
+    "korean_transliterations": {
+      "source": "MFDS MAIN_ITEM_INGR for EDI 641905681, 690301102 and the P2b round 4 substance review",
+      "markers": ["아세테이트", "프로피오네이트", "푸로에이트", "메실레이트", "토실레이트", "포스페이트", "염화", "포수"]
+    },
     "spellings": {
       "osilodrostatphosphate": {
         "stem": "osilodrostat",

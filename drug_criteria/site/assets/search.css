@@ -139,7 +139,7 @@ summary.ingredient-summary::after{display:none}
 @media(max-width:600px){
   #result-counts a,#status a[href="#recovery-mfds"]{display:inline-flex;align-items:center;min-height:44px}
   .revision-source a{padding-block:.6rem}
-  .group-source a,.search-failure a,.rev>a,.catalog li a,footer a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+  .group-source a,.search-failure a,.rev>a,.catalog li a,footer a,.hira-permit-source{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
   .matched-products a,.mfds-notice a{display:inline-flex;align-items:center;min-height:44px}
   .matched-products li{align-items:center;padding-block:.125rem}
   .mfds-notice a{display:flex;width:fit-content}

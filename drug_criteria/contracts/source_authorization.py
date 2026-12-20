@@ -6,6 +6,9 @@ from hashlib import sha256
 from html import unescape
 from urllib.parse import unquote
 
+from drug_criteria.contracts.mfds_permits import PERMIT_DETAIL_URL
+
+
 MANIFEST_PATH = "coverage/source-editions.json"
 LEGACY_AUDIT_PATH = "coverage/stage5-sources.json"
 AUDIT_NAME = "stage5-source-audit.json"
@@ -41,6 +44,10 @@ def valid_reviewed_claim(claim):
             and ("related_source" not in claim or bool(citation(claim["related_source"]))))
 
 
+PRODUCT_PERMIT_GRANTS = (
+    ("hira-product-catalogue", "code", "exact_route"),
+    ("mfds", "item", "permit-detail"),
+)
 HIRA_LINK_SERIES = {"hira_onc": "hira-oncology", "hira_guideline": "hira-guideline"}
 SOURCE_POLICY = {
     "version": 4,
@@ -141,6 +148,11 @@ SCOPED_ROLES = {"15077713": "statistics", "43592": "notice", "36723": "notice", 
 def require_source_role(source, role, use):
     if not isinstance(source, str) or use not in SOURCE_POLICY.get(source, {}).get("roles", {}).get(role, ()):
         raise ValueError("원천 역할에 해당하는 게시 인가가 없습니다.")
+
+
+def require_product_permit_grant():
+    for source, role, permission in PRODUCT_PERMIT_GRANTS:
+        require_source_role(source, role, permission)
 
 
 def encoded(value):
@@ -294,7 +306,7 @@ ARTIFACT_GRANTS = (
     ArtifactGrant("exact-scripts", r"targets/stage4b-(?:core|page)\.js", "정확 조회", "pinned"),
     ArtifactGrant("mfds-index", r"mfds/(?:search-index|(?:blocks|grams)/[0-9]+)\.json", "식품의약품안전처", "pinned"),
     ArtifactGrant("mfds-items", r"mfds/items/[0-9]{9}\.json", "식품의약품안전처", "fields-and-pin", "mfds-items"),
-    ArtifactGrant("product-index", r"search-products(?:|/codes/[a-z0-9]{3}|/names/[0-9]+|/groups/[a-f0-9]{64})\.json", "약가기준정보조회·의약품안전나라", "pinned"),
+    ArtifactGrant("product-index", r"search-products(?:|/codes/[a-z0-9]{3}|/names/[0-9]+|/groups/[a-f0-9]{64})\.json", "약가기준정보조회·의약품안전나라", "fields-and-pin", "product-index"),
 )
 ARTIFACT_PATTERNS = tuple((re.compile(grant.pattern), grant) for grant in ARTIFACT_GRANTS)
 
@@ -313,6 +325,7 @@ def field_policy_digest():
         "search_proof_fields": {source: sorted(fields) for source, fields in SEARCH_PROOF_FIELDS.items()},
         "target_row_policy": TARGET_ROW_POLICY,
         "mfds_item_fields": MFDS_PUBLIC_ITEM_FIELDS, "mfds_revision_fields": MFDS_PUBLIC_REVISION_FIELDS,
+        "product_permits": ["permits", "product-permit-link", PRODUCT_PERMIT_GRANTS, PERMIT_DETAIL_URL],
         "artifacts": [(item.family, item.pattern, item.owner, item.grant, item.decoder) for item in ARTIFACT_GRANTS],
     })
 

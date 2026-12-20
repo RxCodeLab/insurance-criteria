@@ -3,11 +3,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import json
 
-from drug_criteria.infra.common import atomic_json, require_mfds_service_key
+from drug_criteria.infra.common import atomic_json
 from drug_criteria.search.permit_crosswalk import ProductCrosswalk
-from drug_criteria.sources.mfds.client import collect_permit_link_details
-from drug_criteria.storage.hira_products import read_products
-from drug_criteria.storage.product_identity import DETAIL_CACHE, read_permit_link_inputs
+from drug_criteria.storage.product_identity import read_permit_link_inputs, read_permit_link_replay_inputs
 
 
 PLAN_COUNT = 94_437
@@ -83,15 +81,12 @@ def main():
     parser = argparse.ArgumentParser(prog="python -m drug_criteria.cli.rebuild_permit_link_coverage")
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--output", type=Path, default=Path("eval/permit_link_coverage.json"))
-    parser.add_argument("--detail-cache", type=Path)
-    parser.add_argument("--refresh-api", action="store_true")
+    parser.add_argument("--detail-cache", type=Path, help="Replay private API detail evidence for audit")
     args = parser.parse_args()
-    cache = args.detail_cache or args.data / DETAIL_CACHE
-    if args.refresh_api:
-        codes = {row["insurance_code"] for row in read_products(args.data, required=True)}
-        atomic_json(cache, collect_permit_link_details(require_mfds_service_key(), codes))
     cohort = json.loads(COHORT.read_bytes())
-    crosswalk = ProductCrosswalk(*read_permit_link_inputs(args.data, detail_cache=cache))
+    inputs = (read_permit_link_replay_inputs(args.data, args.detail_cache) if args.detail_cache
+              else read_permit_link_inputs(args.data))
+    crosswalk = ProductCrosswalk(*inputs)
     atomic_json(args.output, coverage_receipt(crosswalk, cohort))
 
 

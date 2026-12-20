@@ -57,7 +57,7 @@ _TITLE_ROUTES = {
 _LABEL_ROUTES = (
     (r"점안|안연고", "eye"), (r"흡입|터부헬러|터뷰헬러", "inhalation"), (r"비강|나잘", "nasal"),
     (rf"주사|일회용\s*펜|{_PEN_DEVICE}|(?:주|앰플|바이알|프리필드(?:시린지|펜))(?=\s*(?:[0-9]|$))", "injection"),
-    (r"좌약|좌제|질정|질연질캡슐", "suppository"),
+    (r"좌약|좌제|(?<![가-힣a-z])질(?:정|연질캡슐|연질캅셀)", "suppository"),
     (r"(?:크림|연고|패취|패치|겔|로션)(?=\s*(?:[0-9]|$))", "skin"),
     (r"(?:정|캡슐|캅셀|캡셀|시럽|현탁액|과립)(?=\s*(?:[0-9]|$))", "oral"),
 )
@@ -67,6 +67,10 @@ _UNITS = {
     "ug": ("mg", "0.001"), "마이크로그램": ("mg", "0.001"), "밀리그램": ("mg", 1),
     "밀리그람": ("mg", 1), "단위": ("iu", 1),
 }
+_GLUED_VAGINAL = re.compile(r"(?<=[가-힣a-z])질(?:정|연질캡슐|연질캅셀)(?![가-힣a-z])")
+_ORAL_SOLID_FORMS = {"TB", "TD", "TE", "TR", "CE", "CR", "CS", "CH"}
+_PERMIT_ROUTES = {"rectal": "suppository", "vaginal": "suppository"}
+_PERMIT_FORMS = {"TR": "서방", "CR": "서방", "TD": "구강붕해", "CE": "장용", "TE": "장용", "PC": "패취"}
 
 
 def evidence_text(text):
@@ -306,15 +310,29 @@ def criterion_routes(text):
     return {route for label, routes in _TITLE_ROUTES.items() if label in text for route in routes}
 
 
-def matches_route(name, allowed):
+def matches_route(name, allowed, permit=None, hira=None):
     if not allowed:
         return True
-    return product_route_and_form(name)[0] in allowed
+    return product_route_and_form(name, permit, hira)[0] in allowed
 
 
-def product_route_and_form(name):
+def _label_route(label, hira):
+    if _GLUED_VAGINAL.search(label):
+        billing, ingredient_code = hira or ("", "")
+        if billing == "외용":
+            return "suppository"
+        if billing != "내복" or len(ingredient_code) != 9 or ingredient_code[-2:] not in _ORAL_SOLID_FORMS:
+            return ""
+    return next((route for pattern, route in _LABEL_ROUTES if re.search(pattern, label)), "")
+
+
+def product_route_and_form(name, permit=None, hira=None):
+    if permit is not None and permit.get("status") == "exact":
+        form = next(check["other_value"] for check in permit["compatibility"] if check["field"] == "form")
+        route = permit["permit_route"]
+        return _PERMIT_ROUTES.get(route, route), _PERMIT_FORMS.get(form, form)
     label = evidence_text(re.sub(r"\([^()]*\)", "", name.split("_(", 1)[0]))
-    route = next((route for pattern, route in _LABEL_ROUTES if re.search(pattern, label)), "")
+    route = _label_route(label, hira)
     forms = {
         "oral": r"(?:구강붕해|서방|장용|설하|츄어블)(?=(?:형|코팅)?(?:정|캡슐)\s*(?:\d|$))"
                 r"|(?:캡슐|캅셀|캡셀|시럽|현탁액|과립|정)(?=\s*(?:\d|$))",
@@ -331,7 +349,36 @@ def product_route_and_form(name):
                    "일회용펜": "프리필드펜"}.get(form, form)
 
 
-def product_strengths(name, members, names):
+def permit_strengths(permit, members, moiety):
+    by_moiety = {moiety(member): member for member in members}
+    offered = defaultdict(set)
+    for entry in permit["strength_basis"]:
+        member = by_moiety.get(entry["moiety"])
+        if member is not None:
+            scale, denominator = entry["per"].split(" ", 1)
+            unit = entry["unit"].lower()
+            if denominator == "mL":
+                unit += "/ml"
+            elif denominator == "g":
+                unit += "/g"
+            offered[member].add((unit, Fraction(entry["amount"]) / Fraction(scale)))
+    if permit["permit_route"] == "eye":
+        amounts = next(check["other_value"] for check in permit["compatibility"] if check["field"] == "strengths")
+        base = {entry["moiety"] for entry in amounts if entry["basis"] == "base"}
+        for entry in amounts:
+            member = by_moiety.get(entry["moiety"])
+            if (member is None or entry["unit"] != "mg" or entry["basis"] == "unknown"
+                    or (entry["moiety"] in base and entry["basis"] != "base")):
+                continue
+            scale, denominator = entry["per"].split(" ", 1)
+            if denominator == "mL":
+                offered[member].add(("%", Fraction(entry["amount"]) / Fraction(scale) / 10))
+    return {member: frozenset(values) for member, values in offered.items()}
+
+
+def product_strengths(name, members, names, permit=None, moiety=active_form):
+    if permit is not None and permit.get("status") == "exact":
+        return permit_strengths(permit, members, moiety)
     text = evidence_text(name)
     label, _, package = text.partition("_(")
     if len(members) == 1:
@@ -354,4 +401,8 @@ def product_strengths(name, members, names):
 
 
 def matches_strengths(required, offered):
-    return all(not values or offered.get(member) in values for member, values in required.items())
+    for member, values in required.items():
+        actual = offered.get(member)
+        if values and not (values.intersection(actual) if isinstance(actual, frozenset) else actual in values):
+            return False
+    return True

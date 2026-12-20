@@ -208,10 +208,12 @@ def read_published_products(public: Path | None = None, *, key="", route="", exa
         canonical, base, group, codes = result["queries"][selected]
         data = read(f"groups/{group}", group) if group else {"rows": [], "links": {}, "criteria": {}}
         wanted = set(codes)
+        permits = {**data.get("permits", {}), **result.get("permits", {})}
         return {
             "version": 1, "aliases": {key: canonical, base: canonical}, "names": {key: codes, base: codes},
             "rows": [*data["rows"], *(row for row in result["rows"] if row[0] in wanted)],
             "links": {**data["links"], **result["links"]}, "criteria": {**data["criteria"], **result["criteria"]},
+            **({"permits": permits} if permits else {}),
         }, None
     except ProductChecksumError:
         return None, LookupProblem.CHECKSUM

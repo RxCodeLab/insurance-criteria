@@ -31,7 +31,8 @@ async function hiraQuery(phrase,reload){
   const wanted=new Set(codes);
   return checkedProducts({version:1,aliases:{[key]:canonical,[base]:canonical},names:{[key]:codes,[base]:codes},
     rows:[...data.rows,...shard.rows.filter(row=>wanted.has(row[0]))],
-    links:{...data.links,...shard.links},criteria:{...data.criteria,...shard.criteria}});
+    links:{...data.links,...shard.links},criteria:{...data.criteria,...shard.criteria},
+    permits:{...data.permits,...shard.permits}});
 }
 async function loadHiraProducts(reload=false){
   if(!hiraProductPin||!view||['loading','ready'].includes(data.hiraProducts.state))return;
@@ -81,6 +82,14 @@ function hiraProductRow(row,index,titled=true){
     const a=el('a',criterion[0]);a.href=criterion[1];
     const line=el('p','급여기준 ');line.append(a);card.append(line);
     if(!document.getElementById('product-criterion')){line.id='product-criterion';line.tabIndex=-1;}
+  }
+  const permit=index.permits?.[code];
+  if(typeof permit==='string'&&/^[0-9]{9}$/.test(permit)){
+    const label='식약처 허가 원문';
+    const link=el('a',label,'hira-permit-source');
+    link.href=SearchCore.MFDS_DETAIL_URL+permit;
+    link.setAttribute('aria-label',`${name} ${label}`);
+    const line=el('p');line.append(link);card.append(line);
   }
   return card;
 }

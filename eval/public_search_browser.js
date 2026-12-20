@@ -2,6 +2,10 @@ function renderedHiraProductCode(text){
   return text?.match(/^보험코드 ([0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z])(?=\s|$)/i)?.[1]||null;
 }
 
+function renderedHiraCriterion(card){
+  return card.querySelector('a[href^="criteria/"]');
+}
+
 async function capturePublicSearch(fixture){
   const plain=value=>value?.replace(/\s+/g,' ').trim()||'';
   const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -99,7 +103,7 @@ async function capturePublicSearch(fixture){
     hira_products:[...document.querySelectorAll('#sec-hira-products:not([hidden]) .hira-product-row,#sec-hira-other:not([hidden]) .hira-product-row')].map(node=>{
       const code=renderedHiraProductCode(node.querySelector('.meta')?.textContent);
       const name=node.querySelector('h4')?.textContent||node.closest('article').querySelector('h3').textContent;
-      return [code,Boolean(dose&&SearchCore.productDoseMatches(name,dose)),href(node.querySelector('a'))];
+      return [code,Boolean(dose&&SearchCore.productDoseMatches(name,dose)),href(renderedHiraCriterion(node))];
     }),
     documents:[...document.querySelectorAll('#sec-docs:not([hidden]) [data-document-role]')].map(node=>
       [node.dataset.documentSequence,node.dataset.documentRole,Number(node.dataset.documentOrdinal),

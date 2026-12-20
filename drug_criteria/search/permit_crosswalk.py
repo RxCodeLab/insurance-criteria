@@ -5,6 +5,7 @@ from drug_criteria.contracts.product_names import ingredient_parts
 from drug_criteria.search.permit_links import (
     compile_rules, edi_codes, has_chemical_aside, link_product, substance_form_key, substance_stem,
 )
+from drug_criteria.search.permit_route_audit import route_evidence_review
 from drug_criteria.search.product_identity_normalize import (
     PRODUCT_FORMS, apply_permit_link, normalize_product_identity,
 )
@@ -115,3 +116,35 @@ class ProductCrosswalk:
         outcome = link_product(row, identity, self.by_edi.get(code, ()), self.inputs["catalogue_on"],
                                self.link_aliases, self.rules, substance_keys=self.substance_keys)
         return apply_permit_link(identity, outcome), outcome
+
+    def exact_links(self):
+        for code, permits in self.by_edi.items():
+            if len(permits) == 1 and permits[0]["material"]:
+                _, outcome = self.product(code)
+                if outcome["status"] == "exact":
+                    yield code, outcome["links"][0]
+
+
+class PermitRouteEvidenceError(ValueError):
+    def __init__(self, failures):
+        self.failures = failures
+        super().__init__("허가 경로 근거 검사 실패: " + "; ".join(" ".join(map(str, failure)) for failure in failures))
+
+
+def audited_exact_links(inputs):
+    products, permits, _, rules = inputs
+    review = route_evidence_review(products, permits, rules)
+    if review["failures"]:
+        raise PermitRouteEvidenceError(review["failures"])
+    return dict(ProductCrosswalk(*inputs).exact_links()), review["drift"]
+
+
+def replay_product_permits(inputs, codes):
+    crosswalk = ProductCrosswalk(*inputs)
+    proofs = {}
+    for code in codes:
+        if code in crosswalk.products:
+            _, outcome = crosswalk.product(code)
+            if outcome["status"] == "exact":
+                proofs[code] = outcome["links"][0]
+    return proofs

@@ -10,7 +10,8 @@ from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
 from drug_criteria.contracts.reviewed_branch_records import reviewed_claims, reviewed_claims_pin
 from drug_criteria.contracts.source_authorization import MANIFEST_PATH as SOURCE_MANIFEST_PATH
 from drug_criteria.contracts.source_authorization import (
-    FieldGrant, REVIEWED_CLAIMS_PATH, REVIEWED_CLAIMS_SCRIPT, SOURCE_POLICY, compile_field, content_hash, encoded, public_sources, require_source_role, search_join_grant,
+    FieldGrant, REVIEWED_CLAIMS_PATH, REVIEWED_CLAIMS_SCRIPT, SOURCE_POLICY, compile_field, content_hash, encoded, public_sources,
+    require_product_permit_grant, require_source_role, search_join_grant,
 )
 from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_grams, document_index_bytes
 from drug_criteria.search.mfds_indexes import product_summary, project_mfds
@@ -141,9 +142,11 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     product_digest = ""
     products = None
     if inputs.hira_products or inputs.mfds_items:
+        if inputs.permit_links:
+            require_product_permit_grant()
         prepared = prepared or prepare_targets(inputs)
         products = product_index(inputs.hira_products, [item for _, item in inputs.mfds_items or ()], index, catalog,
-                                 membership=prepared["membership"] if prepared else None)
+                                 membership=prepared["membership"] if prepared else None, permit_links=inputs.permit_links)
         product_bytes = product_shards(products, emit)
         product_digest = sha256(product_bytes).hexdigest()
         emit(PRODUCT_INDEX_FILE, product_bytes)
@@ -252,6 +255,8 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                 authorization["lookup"] = lookup_authority
             if target_routes is not None:
                 authorization["target-routes"] = target_routes
+            if products is not None and products.get("permits"):
+                authorization["product-permits"] = {code: inputs.permit_links[code] for code in products["permits"]}
             audit(source, authorization, target_authorizations)
     return (len(index), len(mfds_rows), len(catalog), len(names)), drug_groups, catalog
 

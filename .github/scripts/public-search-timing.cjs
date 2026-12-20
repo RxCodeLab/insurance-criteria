@@ -364,7 +364,8 @@ function requestCounts(row,deltas){
 }
 
 const firstAllowance={
-  shell:[1,16*1024],core:[1,64*1024],'drug-targets':[1,24*1024],stage4b:[1,16*1024],total:[2,96*1024],
+  shell:[1,16*1024],core:[1,64*1024],'drug-targets':[1,24*1024],'hira-products':[0,256],stage4b:[1,16*1024],
+  total:[2,96*1024],
 };
 function firstCounts(row){
   const first=tally(row.requests,row.marks.origin+row.marks.first);

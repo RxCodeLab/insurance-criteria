@@ -6,6 +6,7 @@ import json
 import re
 from dataclasses import dataclass
 
+from drug_criteria.contracts.mfds_permits import permit_detail_url
 from drug_criteria.contracts.product_names import ingredient_parts
 from drug_criteria.search.names import brand_name, withdrawal_label
 from drug_criteria.search.query_shape import (compact_name, incomplete_combination_dose, normalize_query_text, permit_base, permit_label,
@@ -19,7 +20,7 @@ MFDS_INDEX_FIELDS = (
 MFDS_INDEX_DICT_FIELDS = ("entp_name", "main_item_ingr", "main_item_ingr_eng", "permit_date", "withdrawn")
 PERMIT_FORMS = {"정", "필름코팅정", "캡슐", "경질캡슐", "연질캡슐", "산", "과립", "시럽", "액", "내복액",
                 "현탁액", "주", "주사", "주사액", "점안액", "점비액", "크림", "연고", "겔", "패취", "패치", "좌약"}
-PERMIT_URL = "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq="
+
 PERMIT_NOTICE = re.compile(r"(?:\d{4}-\d{2}-\d{2}|\d{8}|(?:고시 )?제?\d{4}-\d+호?)\Z")
 
 
@@ -42,7 +43,7 @@ def published_permits(path, phrase, aliases):
                 break
     matches.sort()
     labels = [permit_label(names[row]) for _, row in matches]
-    permits = [[str(index["item_seq"][row]), dose, PERMIT_URL + str(index["item_seq"][row])]
+    permits = [[str(index["item_seq"][row]), dose, permit_detail_url(index["item_seq"][row])]
                for (_, row), (_, dose) in zip(matches, labels, strict=True)]
     name, wanted = product_query(phrase)
     if not wanted:

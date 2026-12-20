@@ -393,6 +393,24 @@ def test_build_preserves_legacy_indexes_and_withholds_book_body(tmp_path, series
     assert "이 날짜 기준으로 시행 여부 표시" in (staged / Path(member["page_path"])).read_text()
 
 
+def test_staged_home_must_pin_the_published_product_manifest(tmp_path, series_inputs):
+    from drug_criteria.sources.hira import products
+
+    content, books, inputs, _ = series_inputs
+    _, _, [row] = products.parse_page((Path(__file__).parent / "fixtures/hira-products/lipitor.xml").read_bytes())
+    staged = tmp_path / "staged"
+    approved = stage_fixture(staged, content, books, replace(inputs, hira_products=[row]))
+    digest = approved["search-products.json"]
+    pin = f'<meta name="search-products" content="search-products.json" data-sha256="{digest}">'
+    home = staged / "index.html"
+    assert pin in home.read_text(encoding="utf-8")
+    validate_staged(staged, content, books, approved, restricted=BookText())
+    home.write_text(home.read_text(encoding="utf-8").replace(pin, ""), encoding="utf-8")
+    approved["index.html"] = sha256(home.read_bytes()).hexdigest()
+    with pytest.raises(ValueError, match="약가기준 품목 지문"):
+        validate_staged(staged, content, books, approved, restricted=BookText())
+
+
 def test_staged_index_matches_the_projection_of_a_notice_only_oncology_row(tmp_path, series_inputs):
     from drug_criteria.verify.series import apply_notice_dates
 

@@ -1,4 +1,5 @@
 import argparse
+import json
 import shutil
 import sys
 import tempfile
@@ -7,6 +8,7 @@ from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
 
+from drug_criteria.search.permit_crosswalk import replay_product_permits
 from drug_criteria.contracts.paths import BASE, DATA, LEDGER_SUCCESSIONS
 from drug_criteria.contracts.site_series import SERIES_LABELS
 from drug_criteria.contracts.reviewed_branch_records import load_reviewed_branch_records
@@ -134,6 +136,9 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
             series_documents.extend(additions)
         inputs = load_site_inputs(data_root, publication=publication, include_hira=include_hira,
                                   series_documents=series_documents, series_notes=series_notes)
+        for kind, subject, *values in inputs.permit_route_drift:
+            print(f'허가 경로 근거 변동 {kind} {subject}: {" → ".join(json.dumps(value, ensure_ascii=False) for value in values)}',
+                  file=sys.stderr)
         lookup = None
         as_of = today_kst() if phase1 or semantic_cache is not None else None
         if semantic_cache is not None:
@@ -213,7 +218,7 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                 if "audit" in options:
                     if audit is None:
                         raise ValueError("비공개 출처 감사 목록을 생성하지 못했습니다.")
-                    release = source_release(staged, audit)
+                    release = source_release(staged, audit, data_root=data_root, permit_replay=replay_product_permits)
                     if audit_dir is not None:
                         (staged / RELEASE_POINTER).write_bytes(
                             encoded({"sha256": sha256(encoded(release)).hexdigest()})

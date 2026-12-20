@@ -120,6 +120,20 @@ test('moving the document download before the first result fails despite identic
   assert.deepEqual(failures[0].counts,[1,1,1200000]);
 });
 
+test('product manifest pin noise may grow 256 B before the first result, never a request',()=>{
+  const product=(path,wire,start)=>({path,url:`http://localhost/${path}`,complete:true,failed:false,status:200,
+    wire,start,end:start+5,cached:false,type:'Fetch',samples:[[start+2,wire]]});
+  const reference=receipt('reference');
+  reference.requests.push(product('search-products.json',54665,1010));
+  const first=candidate=>checkNetwork([candidate,reference]).filter(row=>row.window==='first');
+  for(const [growth,extra,failing] of [[200,false,[]],[300,false,['hira-products']],[0,true,['hira-products']]]){
+    const candidate=receipt();
+    candidate.requests.push(product('search-products.json',54665+growth,1010));
+    if(extra)candidate.requests.push(product('search-products/names/1.json',1,1012));
+    assert.deepEqual(first(candidate).map(row=>row.resource),failing,`growth ${growth}, extra request ${extra}`);
+  }
+});
+
 test('verification binds the receipt transfer size to the compressed current file',async()=>{
   const root=await mkdtemp(join(tmpdir(),'public-search-wire-'));
   try{

@@ -10,6 +10,7 @@ from drug_criteria.contracts.criterion_codes import criterion_citations, insuran
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS
 from drug_criteria.contracts.criterion_text import criterion_text
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS, HIRA_BOOK_URLS, SERIES_FIELDS
+from drug_criteria.contracts.mfds_permits import permit_detail_url
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.contracts.public_paths import annex_page_path
 from drug_criteria.contracts.public_search import ALIAS_ITEMS, WART_ITEM
@@ -675,7 +676,7 @@ def compile_target_fields(target, *, products, permits, faq, fetched, checked, f
                          unverified="" if end or permit_status in {"", "정상"} else start)
                   if checked and re.fullmatch(r"[0-9]{8}", start) else None)
         meta = " · ".join(filter(None, parts)) + (" 해당일 확인 불가" if fields is None else "")
-        url = "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=" + quote(seq)
+        url = permit_detail_url(quote(seq))
         permit_rows.append(authorize(
             (row["item_name"], meta, [url], fields), "mfds", checked or start,
             content_hash(row), [seq, "item_name", "entp_name", "permit_date", "status", "cancel_date"],

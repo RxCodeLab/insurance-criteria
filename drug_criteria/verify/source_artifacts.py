@@ -4,13 +4,13 @@ from base64 import b64decode
 from hashlib import sha256
 from pathlib import Path
 
-
-from drug_criteria.contracts.source_authorization import valid_reviewed_claim
+from drug_criteria.contracts.hira_products import insurance_code
+from drug_criteria.contracts.source_authorization import require_product_permit_grant, valid_reviewed_claim
 
 
 PINNED_FAMILIES = frozenset({
     "annex-pages", "criterion-pages", "coverage-json", "coverage-page", "changes", "home", "crawler",
-    "static", "exact-shells", "exact-scripts", "mfds-index", "product-index", "reviewed-claims-script",
+    "static", "exact-shells", "exact-scripts", "mfds-index", "reviewed-claims-script",
 })
 RECEIPT_IDENTIFIER = re.compile(rb"(?<![a-z0-9])[a-f0-9]{64}(?![a-z0-9])", re.I)
 ENCODED_RUN = re.compile(rb"(?<![A-Za-z0-9+/_=-])[A-Za-z0-9+/_=-]{96,}")
@@ -92,10 +92,42 @@ def valid_product_index(path, data, raw):
         return data.keys() == {"routes", "version"} and data["version"] == 2 and mapping(data["routes"], digest)
     family = path.split("/")[1]
     fields = {"rows", "links", "criteria"} | ({"queries"} if family == "names" else set())
-    return (data.keys() == fields and array(data["rows"], lambda row: strings(row, 12))
+    return (data.keys() - {"permits"} == fields and array(data["rows"], lambda row: strings(row, 12))
             and mapping(data["criteria"], lambda row: strings(row, 2)) and mapping(data["links"], product_link)
+            and ("permits" not in data or (bool(data["permits"]) and mapping(data["permits"], permit_seq)))
             and (family != "names" or mapping(data["queries"], product_query))
             and (family != "groups" or sha256(raw).hexdigest() == Path(path).stem))
+
+
+def permit_seq(value):
+    return isinstance(value, str) and bool(re.fullmatch(r"[0-9]{9}", value))
+
+
+def authorized_product_permits(authority):
+    require_product_permit_grant()
+    fields = ("edi", "maker", "name_core", "moieties", "route", "form", "strengths")
+    approved = {}
+    for code, link in authority.items():
+        if (not insurance_code(code) or link["insurance_code"] != code or link["record"] != "permit_link"
+                or link["status"] != "exact" or link["reasons"] != [] or not permit_seq(link["item_seq"])):
+            raise ValueError("약가기준 품목의 허가 연결이 정확 연결 인가와 일치하지 않습니다.")
+        checks = link["compatibility"]
+        if (tuple(check["field"] for check in checks) != fields or any(check["state"] != "agree" for check in checks)
+                or checks[0]["product_value"] != code or code not in checks[0]["other_value"]
+                or any(not check["other_value"] or check["product_value"] != check["other_value"] for check in checks[1:-1])
+                or link["permit_route"] != checks[4]["other_value"]
+                or not link["strength_basis"]
+                or any(entry["basis"] not in {"base", "salt"} for entry in link["strength_basis"])):
+            raise ValueError("약가기준 품목의 허가 연결 근거가 인가와 일치하지 않습니다.")
+        approved[code] = link["item_seq"]
+    return approved
+
+
+def verify_product_permits(data, approved):
+    allowed = {row[0]: approved[row[0]] for row in data.get("rows", ()) if row[0] in approved}
+    if data.get("permits", {}) != allowed:
+        raise ValueError("약가기준 품목의 허가 주소가 정확 연결 인가와 일치하지 않습니다.")
+    return allowed
 
 
 def valid_mfds_index(path, data):
@@ -183,3 +215,4 @@ def verify_pinned_format(path, family, raw, read_json):
         if not valid:
             label = "약가기준 검색 품목 그룹의 형식" if family == "product-index" else "고정 게시 자료의 형식"
             raise ValueError(f"{label}이 인가된 구조와 일치하지 않습니다.")
+        return data

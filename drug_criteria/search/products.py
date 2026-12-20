@@ -195,12 +195,16 @@ def explicit_compositions(body, names, routes):
                 yield frozenset(required), citation
 
 
+def hira_form(row):
+    return (row.get("source_fields") or {}).get("injcPthNm", ""), row.get("ingredient_code") or ""
+
+
 def newer_listed_link(link, row, members, successors, current, class_brands):
     if not link or not members:
         return link
     older = current[link[0]]["effective_date"]
     applicable = [(candidate, evidence) for candidate, evidence, routes, scope, head in successors.get(members, ())
-                  if candidate["effective_date"] > older and matches_route(row["name"], routes)
+                  if candidate["effective_date"] > older and matches_route(row["name"], routes, row.get("permit_link"), hira_form(row))
                   and scope_matches(row, scope, class_brands, False) and form_matches(head, row)]
     if applicable:
         newest = max(candidate["effective_date"] for candidate, _ in applicable)
@@ -215,7 +219,8 @@ def newer_listed_link(link, row, members, successors, current, class_brands):
 def verified_link(row, members, names, options, class_brands, *, require_brand=False):
     if not members or members not in options:
         return None
-    offered = product_strengths(row["name"], members, names)
+    permit = row.get("permit_link")
+    offered = product_strengths(row["name"], members, names, permit, row.get("permit_moiety", active_form))
     exact, literal = {}, {}
     product = row["name"]
     for key, required, direct, head, brands, routes, scope in options[members]:
@@ -224,7 +229,7 @@ def verified_link(row, members, names, options, class_brands, *, require_brand=F
             continue
         if not scope_matches(row, scope, class_brands, brand_match, named_scope=bool(brands)):
             continue
-        if not matches_strengths(required, offered) or not matches_route(product, routes) or not form_matches(head, row, brand_match):
+        if not matches_strengths(required, offered) or not matches_route(product, routes, permit, hira_form(row)) or not form_matches(head, row, brand_match):
             continue
         if direct:
             exact[key] = [key, "ingredient_title_or_alias", sorted(members)]
@@ -247,20 +252,22 @@ def scope_matches(row, scope, class_brands, brand_match, *, named_scope=False):
         if (actual_class and actual_class != limited_class or known_classes and limited_class not in known_classes
                 or not actual_class and limited_class not in known_classes and not brand_match):
             return False
-    return not any(excludes_product(exclusion, row["name"]) for exclusion in exclusions)
+    return not any(excludes_product(exclusion, row["name"], row.get("permit_link"), hira_form(row)) for exclusion in exclusions)
 
 
 def form_matches(head, row, brand_match=False):
     name = row["name"]
     unit = row.get("unit", "")
-    route, form = product_route_and_form(name)
-    modified = form == "서방" or bool(_EXTENDED.search(name))
+    permit = row.get("permit_link")
+    route, form = product_route_and_form(name, permit, hira_form(row))
+    exact = permit is not None and permit.get("status") == "exact"
+    modified = form == "서방" or (not exact and bool(_EXTENDED.search(name)))
     if (_EXTENDED.search(head) and not modified) or ("일반형" in head and modified):
         return False
     if _PREFILLED.search(head) and not (form.startswith("프리필드") or _PREFILLED.search(name)
             or brand_match and route == "injection" and unit.endswith("/관") and form not in {"바이알", "앰플"}):
         return False
-    if _PATCH.search(head) and not _PATCH.search(name):
+    if _PATCH.search(head) and not (form == "패취" or (not exact and _PATCH.search(name))):
         return False
     if not (_SINGLE_USE.search(head) or _MULTI_DOSE.search(head)):
         return True
@@ -293,10 +300,12 @@ def body_brand(body, name):
 
 def mentioned_link(row, members, names, options, class_brands):
     hits = {}
+    permit = row.get("permit_link")
     for key, required, head, brands, routes, scope, body in options.get(members, ()):
-        if not matches_route(row["name"], routes) or not form_matches(head, row, criterion_brand_matches(brands, row["name"])):
+        if not matches_route(row["name"], routes, permit, hira_form(row)) or not form_matches(head, row, criterion_brand_matches(brands, row["name"])):
             continue
-        if not matches_strengths(required, product_strengths(row["name"], members, names)):
+        if not matches_strengths(required, product_strengths(
+                row["name"], members, names, permit, row.get("permit_moiety", active_form))):
             continue
         evidence = body_brand(body, row["name"])
         if not evidence and len(members) > 1 and "등" in brands and "허가사항 범위" in body:
@@ -309,20 +318,20 @@ def mentioned_link(row, members, names, options, class_brands):
     return unique(hits.values()) or None
 
 
-def excludes_product(exclusion, product):
+def excludes_product(exclusion, product, permit=None, hira=None):
     if brand := re.search(r"품명\s*:\s*([^()]+)", exclusion):
         return criterion_brand_matches(brand[1], product)
     subject = exclusion.strip(" ※")
     if criterion_brand_matches(subject, product):
         return True
     routes = criterion_routes(subject)
-    if not routes or not matches_route(product, routes):
+    if not routes or not matches_route(product, routes, permit, hira):
         return False
     modifier = _FORM_MODIFIERS.search(subject)
     return not modifier or compact_name(modifier[0].removesuffix("형")) in compact_name(product_label(product))
 
 
-def product_index(products, permits, records, catalog, membership=None):
+def product_index(products, permits, records, catalog, membership=None, *, permit_links=None):
     codes = set()
     for row in products:
         validate_product(row)
@@ -351,11 +360,15 @@ def product_index(products, permits, records, catalog, membership=None):
         if members and ingredient and code not in held:
             members_by_edi[code] = members
     links, catalog_links, rows = {}, {}, []
+    permits_by_product = {}
     product_names, product_cards = defaultdict(set), defaultdict(set)
     running_cards, current_cards = defaultdict(set), defaultdict(set)
     for row in by_edi.values():
         code = row["insurance_code"]
         scoped_row = row | {"permit_class": classes[code]} if code in classes else row
+        if permit_links and (permit := permit_links.get(code)) and permit["status"] == "exact":
+            scoped_row = scoped_row | {"permit_link": permit, "permit_moiety": shared.moiety}
+            permits_by_product[code] = permit["item_seq"]
         ingredient = row["ingredient_code"]
         members = named_members.get(code) if code in held else membership.get(code)
         if not members and code not in held and (fallback := members_by_edi.get(code)):
@@ -364,7 +377,7 @@ def product_index(products, permits, records, catalog, membership=None):
             canonical = " + ".join(sorted({base_ingredient(member) for member in members}))
         else:
             canonical = "" if code in held else base_ingredient(unique(code_names.get(ingredient, ())))
-        route, form = product_route_and_form(row["name"])
+        route, form = product_route_and_form(row["name"], hira=hira_form(row))
         group = f"{route}/{form}:" + " + ".join(sorted(members)) if route and members else ingredient or code
         names = name_variants(row["name"])
         for name in names:
@@ -402,7 +415,8 @@ def product_index(products, permits, records, catalog, membership=None):
                 else unique({named_cards[value] for value in values}) for name, values in aliases.items()}
     return {"version": 1, "aliases": dict(sorted(resolved.items())),
             "names": {name: sorted(codes) for name, codes in sorted(product_names.items())},
-            "rows": rows, "links": links, "criteria": catalog_links}
+            "rows": rows, "links": links, "criteria": catalog_links,
+            **({"permits": permits_by_product} if permits_by_product else {})}
 
 
 def product_results(index, phrase):
@@ -428,6 +442,8 @@ def product_results(index, phrase):
         if code in index["links"]:
             identity = index["links"][code][0]
             result["criterion_title"], result["criterion_path"] = index["criteria"][identity]
+        if seq := index.get("permits", {}).get(code):
+            result["permit_seq"] = seq
         matched.append(result)
     def rank(row):
         dose = product_dose_matches(row["name"], wanted)

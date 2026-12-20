@@ -18,6 +18,7 @@ def gzip_size(content):
 def product_shards(index, emit, *, limit=PRODUCT_GZIP_LIMIT):
     manifest, sizes, dependencies = {}, {}, {}
     rows = {row[0]: row for row in index["rows"]}
+    permit_links = index.get("permits", {})
     by_ingredient, by_code = defaultdict(set), defaultdict(set)
     for row in rows.values():
         if row[9]:
@@ -29,8 +30,10 @@ def product_shards(index, emit, *, limit=PRODUCT_GZIP_LIMIT):
     def payload(codes):
         selected = sorted(codes)
         links = {code: index["links"][code] for code in selected if code in index["links"]}
+        permits = {code: permit_links[code] for code in selected if code in permit_links}
         return {"rows": [rows[code] for code in selected], "links": links,
-                "criteria": {link[0]: index["criteria"][link[0]] for link in links.values()}}
+                "criteria": {link[0]: index["criteria"][link[0]] for link in links.values()},
+                **({"permits": permits} if permits else {})}
 
     groups = {}
     for ingredient, codes in sorted(by_ingredient.items()):
