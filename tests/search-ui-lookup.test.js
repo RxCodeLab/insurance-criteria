@@ -142,6 +142,21 @@ test('rows and supporting lanes do not wait for the dated lane, which adds its s
   assert.equal(run('activeDatedResponse.state'), 'answered');
 });
 
+test('a digest that leaves the painted dated status unchanged does not render the criteria again', async () => {
+  const {run} = datedPage('아픽사반', datedDefault.day, {realDates: true, options: {stage4b: {pinned: () => ({})}}});
+  await ready(run);
+  for (let attempt = 0; attempt < 400 && run('datedPainted') !== 'ready'; attempt++) await settled();
+  await datedSettled(run);
+  for (let attempt = 0; attempt < 20; attempt++) await settled();
+  assert.equal(run('datedPainted'), 'ready');
+  run(`globalThis.updates=0;const original=updateCriteria;updateCriteria=(...args)=>{updates++;return original(...args)};
+    hashCriteria(data.criteria.responseBytes);`);
+  for (let attempt = 0; attempt < 400 && run('datedIndex.hex') === null; attempt++) await settled();
+  for (let attempt = 0; attempt < 5; attempt++) await settled();
+  assert.equal(run('datedStatus()'), 'ready');
+  assert.equal(run('updates'), 0);
+});
+
 test('the dated default shows partial and uncovered states and never falls back to the legacy ranking', async () => {
   const partial = datedPage('존재하지않는검색어', datedDefault.day);
   await datedSettled(partial.run);

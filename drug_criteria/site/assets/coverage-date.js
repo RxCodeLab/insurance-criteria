@@ -275,7 +275,7 @@ const CoverageDate=(()=>{
     document.addEventListener('auxclick',onLink,true);
     paint();
     return {paintState,refreshLinks,refreshCurrentLead,carry,current,inForceOnly:()=>Boolean(inForceOnly?.checked),
-      resolveStates:resolver=>{stateResolver=resolver;paint(false)},
+      resolveStates:resolver=>{stateResolver=resolver},
       select:value=>{
         if(!input||!valid(value))return;
         input.value=iso(value);

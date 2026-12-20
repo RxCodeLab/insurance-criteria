@@ -1,7 +1,7 @@
 const lookupPin=document.querySelector('meta[name="search-lookup"]');
 let hostedCandidates=null,hostedGate=null,hostedSession=0;
 const responsePin=document.querySelector('meta[name="search-response"]');
-let activeDatedResponse=null,datedStates=null,datedIndex=null,datedPainted=null;
+let activeDatedResponse=null,datedStates=null,datedRows=null,datedIndex=null,datedPainted=null;
 function criteriaWithheld(){
   return view&&activeDatedResponse?.state==='failed'?'진료일 검색 자료를 확인할 수 없어 급여기준 결과를 표시하지 않습니다.':null;
 }
@@ -19,8 +19,7 @@ function hashCriteria(bytes){
     datedIndex.hex='';
     console.error(error);
   }).then(()=>{
-    datedStates=null;
-    if(view&&data.criteria.state==='ready')updateCriteria();
+    if(view&&data.criteria.state==='ready'&&datedPainted!==datedStatus())updateCriteria();
   });
 }
 function datedStatus(){
@@ -38,8 +37,9 @@ function datedStatus(){
 function repaintDatedStates(){
   const status=responsePin?datedStatus():null;
   if(status===datedPainted)return;
+  const resolved=(status==='ready')!==(datedPainted==='ready');
   datedPainted=status;
-  if(coverageDates)for(const element of document.querySelectorAll('[data-coverage-state]'))coverageDates.paintState(element);
+  if(resolved&&coverageDates)for(const element of document.querySelectorAll('[data-coverage-state]'))coverageDates.paintState(element);
 }
 function datedLane(day){
   const filters=JSON.stringify(activeFilters),rows=data.criteria.rows;
@@ -47,20 +47,19 @@ function datedLane(day){
     const coverage=data.coverage.responseView,spec=coverage.response_spec;
     const origins=SearchCore.responseFeedOrigins(coverage.response_feed_runs,spec.filters.criterion_feeds);
     const allowed=Object.keys(activeFilters).length?(record,index)=>matchesFilters(criterionFacets(rows[index])):null;
-    const result=SearchCore.publishedDatedStates(data.criteria.raw,origins,coverage,spec,CoverageDate,day,allowed);
-    const states=new Map();
-    rows.forEach((row,index)=>{
-      const value=result.states.get(index);
-      if(value)states.set(row,value);
-    });
-    datedStates={day,rows,filters,states,empty:result.empty};
+    const reader=SearchCore.datedStateReader(data.criteria.raw,origins,coverage,spec,CoverageDate,day);
+    if(datedRows?.rows!==rows)datedRows={rows,indexes:new Map(rows.map((row,index)=>[row,index]))};
+    const {indexes}=datedRows;
+    let empty=null;
+    datedStates={day,rows,filters,state:row=>indexes.has(row)?reader.state(indexes.get(row)):undefined,
+      get empty(){return empty??=reader.empty(allowed)}};
   }
   return datedStates;
 }
 function datedEntry(record,day){
   const uncovered=data.coverage.responseView?.response_spec?.date_adapter?.uncovered_member_state??'해당일 확인 불가';
   if(!CoverageDate.valid(day)||datedStatus()!=='ready')return {state:uncovered,label:uncovered};
-  return datedLane(day).states.get(record)??{state:uncovered,label:uncovered};
+  return datedLane(day).state(record)??{state:uncovered,label:uncovered};
 }
 function datedState(record,day){
   return datedEntry(record,day).state;

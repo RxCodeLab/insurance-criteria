@@ -39,35 +39,63 @@ function createSearchResponse({compareValues}){
       }
     };
   }
+  const coverageMembers=new WeakMap();
+  function datedStateReader(records,origins,coverage,spec,dates,day){
+    if(!coverageMembers.has(coverage))coverageMembers.set(coverage,new Map([...(coverage.benefit_members??[]),...(coverage.date_members??[])].map(member=>
+      [dates.memberKey(member.item_id,member.revision_id,member.attachment_ordinal),member])));
+    const members=coverageMembers.get(coverage),feeds=coverage.response_feeds??{},rows=new Map(),states=new Map();
+    const context=responseContext({feeds},spec,dates,day),uncovered=spec.date_adapter.uncovered_member_state;
+    function inventoryRow(index){
+      if(rows.has(index))return rows.get(index);
+      const record=records[index],origin=origins[index];
+      let row=null;
+      if(origin&&spec.filters.criterion_feeds.includes(origin.source)&&
+          !(origin.source.startsWith('mohw_')&&!/^[0-9]+$/.test(record.sequence.split(':')[0]))){
+        const ledger=ledgerOf(record,dates.forRecord(record,members)??dates.noticeMember(record));
+        row={series:origin.source,item_id:record.key,revision_id:String(index),ledger,
+          role:ledger.partial?'observation':'operative',title:record.title,index};
+      }
+      rows.set(index,row);
+      return row;
+    }
+    function state(index){
+      if(states.has(index))return states.get(index);
+      const row=inventoryRow(index);
+      let value;
+      if(row){
+        const member=context.member(row),rowState=member?dates.state(member,day):null;
+        const own=row.series==='hira_onc'&&!(Object.hasOwn(feeds,row.series)&&covers(feeds[row.series],day))?
+          dates.noticeMember(records[index]):null;
+        if(row.role==='observation'&&!rowState&&row.ledger.valid_to&&row.ledger.valid_to<=day&&
+            Object.hasOwn(feeds,row.series)&&covers(feeds[row.series],day))value={state:'종료',label:'종료'};
+        else if(own)value={state:dates.state(own,day),label:dates.label(own,day)};
+        else value={state:rowState??uncovered,label:(member?dates.label(member,day):null)??rowState??uncovered};
+      }
+      states.set(index,value);
+      return value;
+    }
+    function empty(allowed=null){
+      let names=spec.filters.criterion_feeds;
+      if(allowed){
+        const series=new Set();
+        records.forEach((record,index)=>{
+          const row=inventoryRow(index);
+          if(row&&allowed(record,index))series.add(row.series);
+        });
+        names=names.filter(name=>series.has(name));
+      }
+      if(!names.length)return {state:'no_match',uncovered_feeds:[]};
+      return responseEmptyState(responseInventory({date:day,filters:{series:names}},{inventory:[],feeds},spec,dates));
+    }
+    return {state,empty};
+  }
   function publishedDatedStates(records,origins,coverage,spec,dates,day,allowed=null){
-    const members=new Map([...(coverage.benefit_members??[]),...(coverage.date_members??[])].map(member=>
-      [dates.memberKey(member.item_id,member.revision_id,member.attachment_ordinal),member]));
-    const inventory=[];
+    const reader=datedStateReader(records,origins,coverage,spec,dates,day),states=new Map();
     records.forEach((record,index)=>{
-      const origin=origins[index];
-      if(!origin||!spec.filters.criterion_feeds.includes(origin.source))return;
-      if(origin.source.startsWith('mohw_')&&!/^[0-9]+$/.test(record.sequence.split(':')[0]))return;
-      const member=dates.forRecord(record,members)??dates.noticeMember(record);
-      const ledger=ledgerOf(record,member);
-      inventory.push({series:origin.source,item_id:record.key,revision_id:String(index),ledger,
-        role:ledger.partial?'observation':'operative',title:record.title,index});
+      const value=reader.state(index);
+      if(value)states.set(index,value);
     });
-    const series=allowed?new Set(inventory.filter(row=>allowed(records[row.index],row.index)).map(row=>row.series)):null;
-    const request={date:day,filters:{series:series?spec.filters.criterion_feeds.filter(name=>series.has(name)):spec.filters.criterion_feeds}};
-    const evidence=responseInventory(request,{inventory,feeds:coverage.response_feeds??{}},spec,dates);
-    const uncovered=spec.date_adapter.uncovered_member_state;
-    const feeds=coverage.response_feeds??{};
-    const ended=row=>row.role==='observation'&&!row.state&&row.ledger.valid_to&&row.ledger.valid_to<=day&&
-      Object.hasOwn(feeds,row.series)&&covers(feeds[row.series],day);
-    const own=row=>row.series==='hira_onc'&&!(Object.hasOwn(feeds,row.series)&&covers(feeds[row.series],day))?
-      dates.noticeMember(records[row.index]):null;
-    const states=new Map(evidence.inventory.map(row=>{
-      if(ended(row))return [row.index,{state:'종료',label:'종료'}];
-      const member=own(row);
-      return [row.index,member?{state:dates.state(member,day),label:dates.label(member,day)}:
-        {state:row.state??uncovered,label:row.label??row.state??uncovered}];
-    }));
-    return {states,empty:request.filters.series.length?responseEmptyState(evidence):{state:'no_match',uncovered_feeds:[]}};
+    return {states,empty:reader.empty(allowed)};
   }
   function responseEmptyLine(empty,spec,feeds){
     const labels=spec.labels.feeds,names=feeds=>feeds.map(name=>labels[name]??'기타 자료').join(', ');
@@ -102,8 +130,7 @@ function createSearchResponse({compareValues}){
   const covers=(feed,value)=>feed.first_covered<=value&&value<=feed.verified_through&&
     !feed.holes.some(hole=>hole.from<=value&&value<=hole.until)&&
     (feed.historical==='verified'||feed.observed_days?.includes(value));
-  function responseInventory(request,trusted,spec,dates){
-    const day=request.date;
+  function responseContext(trusted,spec,dates,day){
     const feeds=new Map(),retained=new Map();
     const names=row=>row.feeds?.length?row.feeds:[row.feed??row.series];
     const shift=(value,step)=>{
@@ -186,6 +213,11 @@ function createSearchResponse({compareValues}){
       const end=base.valid_to;
       return {...base,intervals:end?[[base.valid_from,end],[end,null,'ended']]:[[base.valid_from,null]]};
     }
+    return {feeds,retained,names,member,retainedHorizon};
+  }
+  function responseInventory(request,trusted,spec,dates){
+    const day=request.date;
+    const {feeds,retained,names,member,retainedHorizon}=responseContext(trusted,spec,dates,day);
     const inventory=(trusted.inventory??[]).map(row=>{
       const value=member(row);
       return {...row,state:value?dates.state(value,day):null,label:value?dates.label(value,day):null,member:value};
@@ -216,7 +248,7 @@ function createSearchResponse({compareValues}){
       counts.reduce((total,[,count])=>total+count,0),feeds:counts.map(([name])=>name)}:null;
     return {inventory,missing,outside,unplaced,retainedThrough:horizons.includes(null)?null:horizons.sort()[0]??null};
   }
-  return {responseIdentityFields,ledgerOf,publishedDatedStates,responseEmptyLine,responseEmptyState,responseIdentityValue,responseInventory,
+  return {responseIdentityFields,ledgerOf,datedStateReader,publishedDatedStates,responseEmptyLine,responseEmptyState,responseIdentityValue,responseInventory,
     responseRequestGate};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=createSearchResponse;

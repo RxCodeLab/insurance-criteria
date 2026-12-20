@@ -416,3 +416,16 @@ test('one lead sentence above the first eligible row and a marker on every eligi
   assert.equal(placed.at(-1).textContent,"법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(2026-12-08 확인).");
 });
 
+
+test('registering a state resolver repaints nothing and the next paint uses it',()=>{
+  const page=datePage('?date=20261205');
+  const text=page.badges[0].textContent;
+  let queries=0;
+  const original=page.document.querySelectorAll;
+  page.document.querySelectorAll=function(selector){queries++;return original.call(this,selector)};
+  page.controller.resolveStates(()=>({state:'해당일 확인 불가',label:'확인 필요'}));
+  assert.equal(queries,0);
+  assert.equal(page.badges[0].textContent,text);
+  page.controller.paintState(page.badges[0]);
+  assert.equal(page.badges[0].textContent,'확인 필요');
+});

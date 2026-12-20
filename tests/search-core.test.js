@@ -738,3 +738,23 @@ test('the request gate keys replies by the request identity fields of the rankin
   const spec = JSON.parse(require('node:fs').readFileSync(require.resolve('../drug_criteria/contracts/ranking_spec.json'), 'utf8'));
   assert.deepStrictEqual(core.responseIdentityFields, spec.request_identity.fields);
 });
+
+test('the dated state reader reads only the records it is asked about and agrees with the full lane', () => {
+  const fixture = require('./fixtures/response/published_date_members.json');
+  const spec = JSON.parse(require('node:fs').readFileSync(require.resolve('../drug_criteria/contracts/ranking_spec.json'), 'utf8'));
+  const dates = require('../drug_criteria/site/assets/coverage-date.js');
+  const {records, origins, coverage, days} = fixture;
+  for (const day of days) {
+    const full = core.publishedDatedStates(records, origins, coverage, spec, dates, day);
+    const touched = [];
+    const counting = {...dates, forRecord: (record, members) => { touched.push(record); return dates.forRecord(record, members); }};
+    const reader = core.datedStateReader(records, origins, coverage, spec, counting, day);
+    const index = [...full.states.keys()].at(-1);
+    assert.deepStrictEqual(reader.state(index), full.states.get(index));
+    assert.deepStrictEqual(touched, [records[index]]);
+    reader.state(index);
+    assert.equal(touched.length, 1);
+    records.forEach((record, position) => assert.deepStrictEqual(reader.state(position), full.states.get(position)));
+    assert.deepStrictEqual(reader.empty(), full.empty);
+  }
+});
