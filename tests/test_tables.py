@@ -385,6 +385,7 @@ def annex_publication(tmp_path, monkeypatch):
     monkeypatch.setattr(verify, "NORMALIZED", normalized)
     monkeypatch.setattr(verify, "DATA", tmp_path)
     monkeypatch.setattr(verify, "validate_mfds_items", lambda: [])
+    monkeypatch.setattr(verify, "CAUTIONS_PATH", tmp_path / "cautions.jsonl")
     monkeypatch.setattr(verify, "_published_hira_rows", lambda *_: ([], []))
     monkeypatch.setattr(verify, "validate_class_names", lambda *_: [])
     monkeypatch.setattr(ingest, "DB_PATH", tmp_path / "criteria.db")
