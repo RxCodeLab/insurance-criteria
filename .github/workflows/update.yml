@@ -712,7 +712,13 @@ jobs:
           "$RUNNER_TEMP/public-search/node_modules/.bin/playwright" install --with-deps chromium
       - name: Evaluate public search candidate
         run: |
-          python -m http.server 8765 --bind 127.0.0.1 --directory public > "$RUNNER_TEMP/public-search-http.log" 2>&1 &
+          python - > "$RUNNER_TEMP/public-search-http.log" 2>&1 <<'PY' &
+          import functools
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          class Server(ThreadingHTTPServer):
+              request_queue_size = 128
+          Server(("127.0.0.1", 8765), functools.partial(SimpleHTTPRequestHandler, directory="public")).serve_forever()
+          PY
           server=$!
           trap 'kill "$server"' EXIT
           NODE_PATH="$RUNNER_TEMP/public-search/node_modules" node .github/scripts/public-search-browser.cjs \
