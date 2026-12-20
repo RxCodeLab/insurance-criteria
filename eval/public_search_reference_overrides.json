@@ -59,5 +59,28 @@
         "bytes": 102
       }
     }
+  },
+  {
+    "commit": "c33e49f48f61240c42550e38984233cc0064c425",
+    "reference": "53e8f5c7961c07338a99dd7ea05c03b309ff9349",
+    "reason": "식약처 허가 품목 정확 연결에 따른 첫 페이지, 품목 색인과 품목명 조각 하나의 전송량 증가. 요청 수는 같고 첫 결과 전 전송량은 늘지 않음. 직전 승인(875cab9c9d) 뒤 CI 빌드에서 품목명 조각 128번이 1바이트 더 커서 다시 승인하고, 테스트만 바꾼 커밋을 함께 올림.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 88
+      },
+      "search-products.json": {
+        "requests": 0,
+        "bytes": 14
+      },
+      "search-products/names/128.json": {
+        "requests": 0,
+        "bytes": 1
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 103
+      }
+    }
   }
 ]
