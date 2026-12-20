@@ -101,7 +101,6 @@ function refreshDocuments(){
   view.documentsSection=documentsNode(view.documents,effective);
   if(wasOpen&&view.documentsSection)revealDetails(view.documentsSection);
   placeSection('sec-docs',view.documentsSection);
-  if(view.supporting)startPermitSearch(view,searchLanes(view));
 }
 const documentGramPin=document.querySelector('meta[name="document-grams"]');
 let noticeGrams;

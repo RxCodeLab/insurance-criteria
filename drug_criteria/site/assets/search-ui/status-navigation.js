@@ -211,20 +211,9 @@ function startSupportingSearch(current){
   loadLookup();
   startPermitSearch(current,lanes);
 }
-const documentPermitDelay=1200;
 function startPermitSearch(current,lanes){
   if(!lanes.products||current.products.state!=='deferred'||
      (!hiraProductsSettled()&&!/^[a-z0-9]+$/i.test(current.query)))return;
-  if(lanes.documents&&data.documents.state==='loading'&&!current.criteria.length&&!current.hiraRows?.length&&
-     !current.permitWaitExpired){
-    current.permitWait??=setTimeout(()=>{
-      if(current!==view)return;
-      current.permitWaitExpired=true;
-      startPermitSearch(current,searchLanes(current));
-    },documentPermitDelay);
-    return;
-  }
-  clearTimeout(current.permitWait);
   const terms=mfdsSearchTerms([current.query]);
   if(terms.length)showProducts(current,terms);
   else{

@@ -57,7 +57,7 @@ test('completed document-only results open once per query and leave attachments 
   assert.equal(document.getElementById('sec-docs').open, true);
 });
 
-test('documents-only search finishes the document download before requesting permits', async () => {
+test('documents-only search requests permits while the document download runs', async () => {
   const {createHash}=require('node:crypto');
   const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[],date_members:[]}));
   const coverage={
@@ -87,8 +87,7 @@ test('documents-only search finishes the document download before requesting per
     while(!run(expression)&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,5));
     assert.ok(run(expression),expression);
   };
-  await waitFor("data.documents.state==='loading'&&data.lookup.state==='loading'");
-  assert.equal(run('view.products.state'),'deferred');
+  await waitFor("data.documents.state==='loading'&&data.lookup.state==='loading'&&view.products.state==='loading'");
   finishDocuments([record]);
   await waitFor("data.documents.state==='ready'&&view.products.state==='loading'");
   let documents=document.getElementById('sec-docs');
@@ -116,7 +115,7 @@ test('documents-only search finishes the document download before requesting per
   assert.equal(documents.children[2],notice);
 });
 
-for(const outcome of ['stall','failure'])test('permit search starts when documents '+outcome,async()=>{
+for(const outcome of ['stall','failure'])test(`permit search does not wait for documents that ${outcome==='stall'?'stall':'fail'}`,async()=>{
   const {createHash}=require('node:crypto');
   const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,benefit_members:[],date_members:[]}));
   const coverage={
@@ -135,9 +134,7 @@ for(const outcome of ['stall','failure'])test('permit search starts when documen
     }
     return [];
   },coverage,{filters:true,stage4b:{pinned:()=>({})}});
-  run("showStage4b=current=>{current.stage4bState='ready'};"+
-    "const schedule=setTimeout;let expire;setTimeout=(callback,delay)=>"+
-    "delay===1200?(expire=callback,null):schedule(callback,delay)");
+  run("showStage4b=current=>{current.stage4bState='ready'}");
   await settled();
   const query=nodes.get('#q');
   query.value='SGLT2';
@@ -148,15 +145,12 @@ for(const outcome of ['stall','failure'])test('permit search starts when documen
     while(!run(expression)&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,5));
     assert.ok(run(expression),expression);
   };
-  await waitFor("data.documents.state==='loading'&&typeof expire==='function'");
-  assert.equal(permitStarted,0);
-  if(outcome==='stall')run('expire()');
-  else rejectDocuments(Error('fixture document failure'));
-  await waitFor("view.products.state==='ready'");
+  await waitFor("data.documents.state==='loading'&&view.products.state==='ready'");
   assert.ok(permitStarted>0);
-  assert.equal(run('data.documents.state'),outcome==='stall'?'loading':'failed');
   const started=permitStarted;
-  run('expire()');
+  if(outcome==='failure')rejectDocuments(Error('fixture document failure'));
+  await waitFor(outcome==='stall'?"data.documents.state==='loading'":"data.documents.state==='failed'");
+  assert.equal(run("view.products.state"),'ready');
   assert.equal(permitStarted,started);
 });
 
