@@ -5,8 +5,8 @@
  "item_name": "라모진정25mg(라모트리진)",
  "entp_name": "이연제약(주)",
  "permit_date": "20090303",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261214",
+ "status": "취하",
  "main_item_ingr": "[M085586]라모트리진",
  "main_item_ingr_eng": "Lamotrigine",
  "edi_code": "",
@@ -20,7 +20,7 @@
    "ee_text": "1. 뇌전증 1) 단독요법 및 부가요법 : 부분발작 및 전신 강직간대발작 2) 부가요법 : 레녹스-가스토 증후군에 의한 발작 2. 양극성 1형 장애 환자에서의 우울삽화의 재발 방지",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200901637/EE",
    "first_observed_at": "2026-08-27T10:27:26Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
+   "last_observed_at": "2026-12-20T01:50:43Z",
    "normalizer_version": 3
   }
  ],

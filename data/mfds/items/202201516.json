@@ -28,10 +28,18 @@
    "revision_id": "202201516-65a49f3d",
    "content_sha256": "65a49f3da777e9422284e43fdfd01047a15975aa997e67b811121d8fe22553db",
    "text": "○ 성인 및 12세 이상의 소아 : 브로멜라인으로서 1회 100mg, 1일 2회 복용한다. 식사 30분 전에 물과 함께 복용한다. 체내에서의 작용기전은 아직 해명되지 않은 점이 많고 용량, 효과관계도 밝혀진 것이 아니므로 목적 없이 투여하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201516/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:20Z",
-   "last_observed_at": "2026-12-13T05:27:20Z"
+   "last_observed_at": "2026-12-13T05:27:20Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201516/UD",
+   "official_revision_date": "20220411"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:05:08Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "65a49f3da777e9422284e43fdfd01047a15975aa997e67b811121d8fe22553db",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201516/UD"
  ]
 }

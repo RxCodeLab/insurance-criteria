@@ -17,10 +17,12 @@
    "revision_id": "199702371-eac312a5",
    "content_sha256": "eac312a56821485a9b8ead1808824628de9afd6952acfb28558f6c853b104219",
    "ee_text": "(경구 : 정제) 고혈압, 협심증을 수반한 고혈압, 임신성고혈압 (주사제) 임신성고혈압을 포함한 응급성고혈압, 급성심근경색에 의한 고혈압, 마취시 혈압강하",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702371/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:17Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702371/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T02:00:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "eac312a56821485a9b8ead1808824628de9afd6952acfb28558f6c853b104219",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702371/EE"
  ]
 }

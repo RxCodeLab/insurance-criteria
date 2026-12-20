@@ -17,10 +17,12 @@
    "revision_id": "199701010-0d46cc68",
    "content_sha256": "0d46cc6846a12a8b1098669558c659415c3e27bb5e72f90e882188084990b0ab",
    "ee_text": "기관지 천식, 알레르기성비염, 두드러기, 습진, 피부염, 아토피성 피부염, 피부소양증, 가려움",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701010/EE",
+   "ee_doc_id": "17",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701010/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:46:59Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0d46cc6846a12a8b1098669558c659415c3e27bb5e72f90e882188084990b0ab",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701010/EE"
  ]
 }

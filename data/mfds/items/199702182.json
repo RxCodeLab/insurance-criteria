@@ -17,10 +17,12 @@
    "revision_id": "199702182-0383e520",
    "content_sha256": "0383e520c41d370b694163f1481b9e17daab2b8a9a07b0a207063aba26c7c2a6",
    "ee_text": "골관절증(퇴행관절질환), 류마티스관절염의 증상 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702182/EE",
+   "ee_doc_id": "29",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:15Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702182/EE",
+   "official_revision_date": "2011-03-21"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:59:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0383e520c41d370b694163f1481b9e17daab2b8a9a07b0a207063aba26c7c2a6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702182/EE"
  ]
 }

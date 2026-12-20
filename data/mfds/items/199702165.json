@@ -17,10 +17,12 @@
    "revision_id": "199702165-e7a25a5a",
    "content_sha256": "e7a25a5ae5fd32160a46f1b36f1e9b6af640162ffcad69e3ec6a82298ef9026d",
    "ee_text": "○ 유효균종 포도구균, 폐렴연쇄구균, 인플루엔자균, 대장균, 프로테우스 미라빌리스, 클레브시엘라, 연쇄구균 ○ 적응증 - 편도염, 인두염, 대엽성폐렴, 기관지염 - 방광염, 신우신염, 요도염, 전립선염 - 농양(고름집), 연조직염, 종기, 농가진(고름딱지증) - 중이(가운데귀)염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702165/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:15Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702165/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:59:51Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e7a25a5ae5fd32160a46f1b36f1e9b6af640162ffcad69e3ec6a82298ef9026d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702165/EE"
  ]
 }

@@ -1,1 +1,10 @@
-{"last_success_date": "20261216"}
+{
+ "last_success_date": "20261220",
+ "source_dates": {
+  "law": "20261220",
+  "mfds": "20261220",
+  "benefit": "20261220",
+  "hira": "20261220",
+  "hira_products": "20261220"
+ }
+}

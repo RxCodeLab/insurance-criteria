@@ -17,10 +17,12 @@
    "revision_id": "199701525-d08e926a",
    "content_sha256": "d08e926a4e8684c9bbf1eb736d9ac3f36ce4dd525dcf6143477b736b4781719b",
    "ee_text": "1. 다음 질환 및 증상의 소염·진통 : 만성 류마티스관절염, 골관절염(퇴행관절염), 요통, 견관절주위염, 경견완증후군 2. 수술후, 외상후 및 발치 후의 소염·진통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701525/EE",
+   "ee_doc_id": "19",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:03Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701525/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:55:52Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d08e926a4e8684c9bbf1eb736d9ac3f36ce4dd525dcf6143477b736b4781719b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701525/EE"
  ]
 }

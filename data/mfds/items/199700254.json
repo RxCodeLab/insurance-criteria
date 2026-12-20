@@ -17,10 +17,12 @@
    "revision_id": "199700254-4972a6e9",
    "content_sha256": "4972a6e9cc5178a9961f26e6256149e41c11b6d40ba9508ede53a6408294cacb",
    "ee_text": "급성울혈성심부전의 단기치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700254/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:40Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700254/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:39:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4972a6e9cc5178a9961f26e6256149e41c11b6d40ba9508ede53a6408294cacb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700254/EE"
  ]
 }

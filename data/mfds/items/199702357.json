@@ -17,10 +17,12 @@
    "revision_id": "199702357-d1ceea17",
    "content_sha256": "d1ceea17c8f6937bf108a4b227ff9813fe56ac861775af5b274b90f4cbb3886c",
    "ee_text": "(주사제 : 0.25%, 0.5%) 전달마취, 경막외마취 (주사제 : 0.75%) 외과수술시 요추 경막외 마취 (0.5% 부피바카인염산염포도당주사액) 수술(예 : 2-3시간이 소요되는 요로기계 및 하지 수술, 45-60분이 소요되는 복부수술)시 척추마취",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702357/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:16Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702357/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T02:00:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d1ceea17c8f6937bf108a4b227ff9813fe56ac861775af5b274b90f4cbb3886c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702357/EE"
  ]
 }

@@ -5,8 +5,8 @@
  "item_name": "바이오탑디포르테세립",
  "entp_name": "한올바이오파마(주)",
  "permit_date": "20211215",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261215",
+ "status": "유효기간만료",
  "main_item_ingr": "[M253700]클로스트리듐부티리쿰토아균|[M080610]바실루스서브틸리스균|[M249960]사카로마이세스보울라르디균",
  "main_item_ingr_eng": "Bacillus Subtilis/Clostridium Butyricum Toa/Saccharomyces Boulardii",
  "edi_code": "",
@@ -20,8 +20,14 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107978/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:00:53Z",
-   "last_observed_at": "2026-12-13T05:27:15Z"
+   "last_observed_at": "2026-12-20T01:52:13Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-15T11:59:54Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "08ce4ff47137bc9228ca1a38d2da1959ded282f0173d06c7d2ca45d854a0e474",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107978/UD"
  ],
  "usage_revisions": [
   {
@@ -35,11 +41,5 @@
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107978/UD",
    "official_revision_date": "20211215"
   }
- ],
- "usage_history_fetched_at": "2026-12-15T11:59:54Z",
- "usage_history_fetched_at_verified": true,
- "usage_history_revision": [
-  "08ce4ff47137bc9228ca1a38d2da1959ded282f0173d06c7d2ca45d854a0e474",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202107978/UD"
  ]
 }

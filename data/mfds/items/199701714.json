@@ -17,10 +17,12 @@
    "revision_id": "199701714-c81d2995",
    "content_sha256": "c81d2995ed5aeed65139beb23da20ad4e93e8fea90501c7b17cf8aa0433d2e61",
    "ee_text": "＊다음 질환의 보조치료 : 만성 간질환, 독성 간질환",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701714/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701714/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:57:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c81d2995ed5aeed65139beb23da20ad4e93e8fea90501c7b17cf8aa0433d2e61",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701714/EE"
  ]
 }

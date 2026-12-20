@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603818",
+ "item_name": "피타오디정4밀리그램(피타바스타틴칼슘수화물)",
+ "entp_name": "한국프라임제약(주)",
+ "permit_date": "20261217",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M269365]피타바스타틴칼슘수화물",
+ "main_item_ingr_eng": "Pitavastatin Calcium Hydrate",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603818",
+ "revisions": [
+  {
+   "revision_id": "202603818-17feeadb",
+   "content_sha256": "17feeadba0083f05a0f2c22b12d6081d4c83c585ed86281abb7f54a94b394642",
+   "ee_text": "원발성 고콜레스테롤혈증(이형접합 가족형 및 비가족형, Fredrickson type lla) 및 혼합형 이상지질혈증 환자(Fredrickson type llb)의 상승된 총 콜레스테롤, LDL-콜레스테롤, 아포-B 단백 및 트리글리세라이드치를 감소시키고 HDL-콜레스테롤을 증가시키는 식이요법의 보조제",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603818/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-20T01:52:45Z",
+   "last_observed_at": "2026-12-20T01:52:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603818-a1859d99",
+   "content_sha256": "a1859d9977996a8c7ade4ecaa20cc4c80eae8a3383376cb773da2a5bb17b3f8c",
+   "text": "이 약을 투여전 및 투여중인 환자는 반드시 표준 콜레스테롤 저하식을 해야 한다. 혀 위에 놓고 녹여서 물 없이 복용한다. 성인의 경우 통상 초회용량으로 피타바스타틴칼슘으로서 1회 2밀리그램을 1일 1회 복용하며, LDL-콜레스테롤치의 저하효과가 충분하지 않은 경우 1일 최대 4밀리그램까지 증량할 수 있다. LDL-콜레스테롤치, 치료목표 및 환자의 반응에 따라 4주 또는 그 이상의 간격을 두고 용량을 적절히 증감하며, 이 약의 치료효과는 지속적인 투여로 유지된다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603818/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-20T01:52:45Z",
+   "last_observed_at": "2026-12-20T01:52:45Z"
+  }
+ ]
+}

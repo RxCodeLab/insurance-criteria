@@ -28,10 +28,18 @@
    "revision_id": "202201632-9ac7a9e5",
    "content_sha256": "9ac7a9e5d4b71cd30f448d88b4930100fc54188f104514182b109464cdf2701f",
    "text": "1. 트롬빈동결건조분말5000단위(트롬빈) 통상 국소출혈부위에 생리식염액으로 녹인 용액(트롬빈으로서 50～1,000 단위/mL)을 분무, 관주 또는 분말 그대로 산포한다. 출혈부위 및 정도에 따라 적절히 증감한다. 2. 유착방지피복재 가. 사용 전 준비사항 (1) 사용하기 직전까지 포장을 뜯지 않도록 주의한다. (2) 사용 시 포장은 반드시 멸균된 장소에서 개봉해야 한다. 나. 사용방법 (1) 모든 세척액을 흡인기로 빨아들여 제거하고, 수술 후 지혈을 위해 채워 넣었던 모든 팩과 스펀지를 제거한다. (2) 상처 부위에 완전히 지혈이 이루어진 것을 확인한다. (3) 반드시 멸균된 장소에서 본 제품의 포장을 뜯고, 주사기의 마개를 제거한 다음, 카 테터를 돌려 끼운다. (4) 적용부위에 완전히 도포될 수 있도록 충분히 투여한다. (5) 투여 후 남은 용액은 폐기한다. 다. 사용 후의 보관 및 관리방법 (1) 1회용이므로, 투여 후 남은 용액은 반드시 폐기할 것. (2) 절대로 재 멸균하여 사용하지 말 것.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201632/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:20Z",
-   "last_observed_at": "2026-12-13T05:27:20Z"
+   "last_observed_at": "2026-12-13T05:27:20Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201632/UD",
+   "official_revision_date": "20220420"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:06:39Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9ac7a9e5d4b71cd30f448d88b4930100fc54188f104514182b109464cdf2701f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201632/UD"
  ]
 }

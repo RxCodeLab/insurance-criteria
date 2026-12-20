@@ -5,8 +5,8 @@
  "item_name": "겜신주200mg(젬시타빈염산염)",
  "entp_name": "이연제약(주)",
  "permit_date": "20070306",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261214",
+ "status": "취하",
  "main_item_ingr": "[M243857]젬시타빈염산염",
  "main_item_ingr_eng": "Gemcitabine Hydrochloride",
  "edi_code": "",
@@ -20,7 +20,7 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200702746/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:41:12Z",
-   "last_observed_at": "2026-12-13T05:25:29Z"
+   "last_observed_at": "2026-12-20T01:50:36Z"
   }
  ],
  "usage_revisions": [

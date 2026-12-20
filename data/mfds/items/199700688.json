@@ -17,10 +17,12 @@
    "revision_id": "199700688-4fb1dfc6",
    "content_sha256": "4fb1dfc662e55f3e98d6fdf7b8ba3a5ab18ca7969229873098e4fc16d257bd92",
    "ee_text": "주요우울증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700688/EE",
+   "ee_doc_id": "21",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:47Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700688/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:43:45Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4fb1dfc662e55f3e98d6fdf7b8ba3a5ab18ca7969229873098e4fc16d257bd92",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700688/EE"
  ]
 }

@@ -5,8 +5,8 @@
  "item_name": "클로스피린캡슐(클로피도그렐황산염, 아스피린장용펠렛)",
  "entp_name": "이연제약(주)",
  "permit_date": "20171221",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261214",
+ "status": "취하",
  "main_item_ingr": "[M250716]클로피도그렐황산염|[M253914]아스피린장용펠렛",
  "main_item_ingr_eng": "Aspirin Enteric Pellets/Clopidogrel Bisulfate",
  "edi_code": "",
@@ -20,7 +20,7 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201708499/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:45:54Z",
-   "last_observed_at": "2026-12-13T05:26:22Z"
+   "last_observed_at": "2026-12-20T01:51:24Z"
   }
  ],
  "usage_revisions": [

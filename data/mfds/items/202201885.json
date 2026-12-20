@@ -28,10 +28,18 @@
    "revision_id": "202201885-a4bf5859",
    "content_sha256": "a4bf585974605d2400181773033d48660c8e5d5c01546cd302e7df86f7b27427",
    "text": "성인 이 약은 1일 3회 식사와 함께 또는 식사 직후 복용하여야 한다. 이 약의 초기 권장 용량은 1일 4 g이다. 목표 혈청 인산 농도에 도달할 때까지 혈청 인산 농도에 따라 용량을 1 g(2캡슐)씩 용량을 조절하고, 그 이후 정기적으로 모니터링해야 한다. 1주 또는 그 이상의 간격으로 투여량을 조절한다. 이 약의 최대 투여량은 1일 6 g이다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201885/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
-   "last_observed_at": "2026-12-13T05:27:21Z"
+   "last_observed_at": "2026-12-13T05:27:21Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201885/UD",
+   "official_revision_date": "20220509"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:11:57Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "a4bf585974605d2400181773033d48660c8e5d5c01546cd302e7df86f7b27427",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201885/UD"
  ]
 }

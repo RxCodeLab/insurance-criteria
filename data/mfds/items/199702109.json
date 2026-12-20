@@ -17,10 +17,12 @@
    "revision_id": "199702109-325eab0b",
    "content_sha256": "325eab0b3e5a79bc2546848ddeb8b5d536f6f5c7fefc758d5633a95acade3f3c",
    "ee_text": "이질성 설사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702109/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:13Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702109/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:59:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "325eab0b3e5a79bc2546848ddeb8b5d536f6f5c7fefc758d5633a95acade3f3c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702109/EE"
  ]
 }

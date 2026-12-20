@@ -17,10 +17,12 @@
    "revision_id": "199701200-a9e6438d",
    "content_sha256": "a9e6438dd06fd3d0973ca5889ade758597d3c2ec975c6a7eccb608a4d8858c62",
    "ee_text": "항진된 모세혈관 파열과 투과장애를 수반하는 혈관손상, 당뇨병성모세혈관장애, 당뇨병성망막병증, 정맥기능부전, 혈전후증후군, 말초울혈성부종, 치질",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701200/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:56Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701200/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:49:09Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a9e6438dd06fd3d0973ca5889ade758597d3c2ec975c6a7eccb608a4d8858c62",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701200/EE"
  ]
 }

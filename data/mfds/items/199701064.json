@@ -17,10 +17,12 @@
    "revision_id": "199701064-b825dd31",
    "content_sha256": "b825dd317e318535a91354f762250625d37ac5f7be56ed7dc56c80edd1a96687",
    "ee_text": "정신분열병",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701064/EE",
+   "ee_doc_id": "18",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:53Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701064/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:47:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b825dd317e318535a91354f762250625d37ac5f7be56ed7dc56c80edd1a96687",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701064/EE"
  ]
 }

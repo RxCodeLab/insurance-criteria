@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603815",
+ "item_name": "쎈콜노즈시럽",
+ "entp_name": "(주)보령",
+ "permit_date": "20261217",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M264046]DL-메틸에페드린염산염|[M203364]슈도에페드린염산염|[M247022]브롬페니라민말레산염|[M040353]아세트아미노펜",
+ "main_item_ingr_eng": "Acetaminophen/Brompheniramine Maleate/DL-Methylephedrine Hydrochloride/Pseudoephedrine Hydrochloride",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603815",
+ "revisions": [
+  {
+   "revision_id": "202603815-322de244",
+   "content_sha256": "322de24465f741816b6905f8f9d18a3e45aa59569d509e8931e74ca2b9660bf3",
+   "ee_text": "감기의 제증상(콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)의 완화",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603815/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-20T01:52:45Z",
+   "last_observed_at": "2026-12-20T01:52:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603815-2400dcc6",
+   "content_sha256": "2400dcc68f4c0b4759ff519382548a5987a26a0d0e36c141d334c126a1741183",
+   "text": "다음의 1회 용량을 1일 3회 식후 30분 복용한다. 만 15세 이상 1회 1포(20 mL) 만 11세 이상 ~ 만 15세 미만 1회 2/3포 만 7세 이상 ~ 만 11세 미만 1회 1/2포 만 3세 이상 ~ 만 7세 미만 1회 1/3포 만 2세 이상 ~ 만 3세 미만 1회 1/4포 만2세 미만의 영·유아를 대상으로 하는 용법은 인정하지 아니한다. 다만, 꼭 필요할 경우 의사의 진료를 받는다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603815/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-20T01:52:45Z",
+   "last_observed_at": "2026-12-20T01:52:45Z"
+  }
+ ]
+}

@@ -28,10 +28,18 @@
    "revision_id": "202201759-9ed408d7",
    "content_sha256": "9ed408d775f6fe42fa00e99ab1d1cf16e0291afb8130c90fc3b19db0a8f109c9",
    "text": "단독요법 또는 병용요법 시 이 약의 권장 용량은 1일 1회 20 mg 이다. 식사와 관계없이 복용할 수 있다. 설포닐우레아와 병용투여 시에는 저혈당발생의 위험을 감소시키기 위해 설포닐우레아의 감량을 고려할 수 있다. 신장애 환자에서 용법·용량 조절이 필요하지 않다. 경증에서 중등증의 간장애 환자에서 용법·용량 조절이 필요하지 않다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201759/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:20Z",
-   "last_observed_at": "2026-12-13T05:27:20Z"
+   "last_observed_at": "2026-12-13T05:27:20Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201759/UD",
+   "official_revision_date": "20220429"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:09:01Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9ed408d775f6fe42fa00e99ab1d1cf16e0291afb8130c90fc3b19db0a8f109c9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201759/UD"
  ]
 }

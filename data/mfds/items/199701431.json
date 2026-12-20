@@ -17,10 +17,12 @@
    "revision_id": "199701431-14712123",
    "content_sha256": "1471212333deb6474b2593ed6c61c3c44c55c9f561e0b3facecad5825f6fe2e8",
    "ee_text": "1. 중증의 난치성편두통 2. 전정계의 기능성장애에 의한 어지러움",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701431/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:01Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701431/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:54:49Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1471212333deb6474b2593ed6c61c3c44c55c9f561e0b3facecad5825f6fe2e8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701431/EE"
  ]
 }

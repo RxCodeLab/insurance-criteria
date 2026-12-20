@@ -28,10 +28,18 @@
    "revision_id": "202201921-ded49c95",
    "content_sha256": "ded49c9570be7ee4a538eb8353067289d9e7cb31f927dbd39d190df086b3f9ee",
    "text": "1회 1-2방울 1일 4-5회 점안한다. 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201921/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
-   "last_observed_at": "2026-12-13T05:27:21Z"
+   "last_observed_at": "2026-12-13T05:27:21Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201921/UD",
+   "official_revision_date": "20220511"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:12:45Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "ded49c9570be7ee4a538eb8353067289d9e7cb31f927dbd39d190df086b3f9ee",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201921/UD"
  ]
 }

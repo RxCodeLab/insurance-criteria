@@ -17,10 +17,12 @@
    "revision_id": "199701737-1260e994",
    "content_sha256": "1260e994301f7a0472a537d3897e2a0d13ab759e1e10663f34dd21b71fbcf9c7",
    "ee_text": "다음 질환의 자각적 및 타각적 증상의 완화 : 만성림프성백혈병, 만성골수성백혈병, 위암, 장암ㆍ직장암, 폐암, 췌장암, 간암, 자궁경부암, 유방암, 두경부종양, 방광종양",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701737/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:07Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701737/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:57:22Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1260e994301f7a0472a537d3897e2a0d13ab759e1e10663f34dd21b71fbcf9c7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701737/EE"
  ]
 }

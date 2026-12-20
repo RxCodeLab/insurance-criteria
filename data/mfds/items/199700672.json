@@ -17,10 +17,12 @@
    "revision_id": "199700672-f8780b59",
    "content_sha256": "f8780b59755c5a18e173b050daf980a64a1b99bba3cc68567f55a33e8d7e7637",
    "ee_text": "기관지천식, 기관지염, 묽은 가래를 수반하는 기침",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700672/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700672/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:43:42Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f8780b59755c5a18e173b050daf980a64a1b99bba3cc68567f55a33e8d7e7637",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700672/EE"
  ]
 }

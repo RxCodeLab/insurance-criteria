@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "item_seq": "202603803",
+ "item_name": "니어에이드점안액1.2%(필로카르핀염산염)(1회용)",
+ "entp_name": "(주)대웅제약",
+ "permit_date": "20261215",
+ "cancel_date": "",
+ "status": "정상",
+ "main_item_ingr": "[M223342]필로카르핀염산염",
+ "main_item_ingr_eng": "Pilocarpine Hydrochloride",
+ "edi_code": "",
+ "atc_code": "",
+ "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202603803",
+ "revisions": [
+  {
+   "revision_id": "202603803-c64a616a",
+   "content_sha256": "c64a616ac56f4e8e1db0a633448a12d1958e47f0e66f713533f815e2987fb43f",
+   "ee_text": "노안을 지닌 성인에서의 시력 개선",
+   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603803/EE",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-20T01:52:45Z",
+   "last_observed_at": "2026-12-20T01:52:45Z"
+  }
+ ],
+ "usage_revisions": [
+  {
+   "revision_id": "202603803-7fc711d8",
+   "content_sha256": "7fc711d8ead2c5f7b1d03dabfb93b0a202a309d5b6621c5b664573875050d31d",
+   "text": "1일 1회, 1회 1 방울씩 양쪽 눈에 점안한다. 점안 후 남은 액과 용기는 바로 버린다.",
+   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603803/UD",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-20T01:52:45Z",
+   "last_observed_at": "2026-12-20T01:52:45Z"
+  }
+ ]
+}

@@ -17,10 +17,12 @@
    "revision_id": "199700756-4bac36fc",
    "content_sha256": "4bac36fc23666a2dfb20d1ac52f3c1997e87dbe4de927b3e389603b993df6fa1",
    "ee_text": "○ 다음경우의 비타민 E, B1, B2, B6, C의 보급 - 육체피로 - 임신ㆍ수유기 - 병중ㆍ병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ 비타민B2 (리보플라빈) ㆍ 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 ㆍ 비타민C (아스코르브산97%과립) ㆍ 햇빛ㆍ피부병 등에 의한 색소침착(기미, 주근깨)의 완화 ㆍ 잇몸출혈ㆍ비출혈(코피) 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700756/EE",
+   "ee_doc_id": "16",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700756/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:44:50Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4bac36fc23666a2dfb20d1ac52f3c1997e87dbe4de927b3e389603b993df6fa1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700756/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202201650-1b351f42",
    "content_sha256": "1b351f421cebc302ca5d2a67972ad57e5260949bf5557b5265eefe4c5c93bb65",
    "text": "성인 및 만 15세 이상의 환자 : 이 약 1일 1회 1정을 복용한다. 24시간 안에 2정 이상을 복용하지 마십시오.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201650/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:20Z",
-   "last_observed_at": "2026-12-13T05:27:20Z"
+   "last_observed_at": "2026-12-13T05:27:20Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201650/UD",
+   "official_revision_date": "20220421"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:06:41Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "1b351f421cebc302ca5d2a67972ad57e5260949bf5557b5265eefe4c5c93bb65",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201650/UD"
  ]
 }

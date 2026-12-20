@@ -5,8 +5,8 @@
  "item_name": "아빅신알파주(싸이모신알파1)",
  "entp_name": "구주제약(주)",
  "permit_date": "20200227",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261214",
+ "status": "취하",
  "main_item_ingr": "[M110977]싸이모신-알파1",
  "main_item_ingr_eng": "Thymosin-Alpha 1",
  "edi_code": "",
@@ -20,7 +20,7 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202001395/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:57:56Z",
-   "last_observed_at": "2026-12-13T05:26:51Z"
+   "last_observed_at": "2026-12-20T01:51:51Z"
   }
  ],
  "usage_revisions": [

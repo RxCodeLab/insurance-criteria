@@ -17,10 +17,12 @@
    "revision_id": "199701771-b00dc0bc",
    "content_sha256": "b00dc0bc9d0a5dbb1849a7faf7f07b8a76cab620d3a2d3d0ca6f86fe4be796d7",
    "ee_text": "자양강장, 허약체질, 육체피로, 벙중.병후, 발열성 소모성 질환, 임신, 수유기 등의 영양보급",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701771/EE",
+   "ee_doc_id": "3",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:08Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701771/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:57:52Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b00dc0bc9d0a5dbb1849a7faf7f07b8a76cab620d3a2d3d0ca6f86fe4be796d7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701771/EE"
  ]
 }

@@ -5,8 +5,8 @@
  "item_name": "알지스탑구강붕해필름(로라타딘)",
  "entp_name": "(주)씨엘팜",
  "permit_date": "20161215",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261215",
+ "status": "유효기간만료",
  "main_item_ingr": "[M082724]로라타딘",
  "main_item_ingr_eng": "Loratadine",
  "edi_code": "",
@@ -20,7 +20,7 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201607109/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:51:22Z",
-   "last_observed_at": "2026-12-13T05:26:15Z"
+   "last_observed_at": "2026-12-20T01:51:17Z"
   }
  ],
  "usage_revisions": [

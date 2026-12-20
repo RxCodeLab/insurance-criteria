@@ -5,8 +5,8 @@
  "item_name": "코미나티주0.1mg/mL(토지나메란)(사스코로나바이러스-2 mRNA 백신)",
  "entp_name": "한국화이자제약(주)",
  "permit_date": "20220128",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261216",
+ "status": "취하",
  "main_item_ingr": "[M280550]사스 코로나바이러스-2 스파이크 단백질 발현 메신저 리보핵산(토지나메란)(숙주: DH10B, 벡터: pST4-1525)",
  "main_item_ingr_eng": "SARS-CoV-2 Spike Protein encoded messenger Ribonucleic Acid(tozinameran)(Host: DH10B, Vector: pST4-1525)",
  "edi_code": "",
@@ -20,8 +20,14 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200516/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:01:01Z",
-   "last_observed_at": "2026-12-13T05:27:17Z"
+   "last_observed_at": "2026-12-20T01:52:15Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-18T02:28:19Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2329e88892fdf4beef6d2cae47dc6329e7c60038d95274f750098a2f9f2d3cf4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200516/UD"
  ],
  "usage_revisions": [
   {
@@ -45,11 +51,5 @@
    "first_observed_at": "2026-12-18T02:28:19Z",
    "last_observed_at": "2026-12-18T02:28:19Z"
   }
- ],
- "usage_history_fetched_at": "2026-12-18T02:28:19Z",
- "usage_history_fetched_at_verified": true,
- "usage_history_revision": [
-  "2329e88892fdf4beef6d2cae47dc6329e7c60038d95274f750098a2f9f2d3cf4",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202200516/UD"
  ]
 }

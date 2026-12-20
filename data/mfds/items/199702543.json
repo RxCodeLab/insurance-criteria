@@ -17,10 +17,12 @@
    "revision_id": "199702543-55e134e4",
    "content_sha256": "55e134e4d90a1a761d4d84adeb3cc25a0ab62b4952351fb28c2277222dba7daf",
    "ee_text": "소화불량, 식욕감퇴(식욕부진), 과식, 식체(위체), 소화촉진, 소화불량으로 인한 위부팽만감, 방사선검사전의 가스제거.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702543/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702543/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T02:01:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "55e134e4d90a1a761d4d84adeb3cc25a0ab62b4952351fb28c2277222dba7daf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702543/EE"
  ]
 }

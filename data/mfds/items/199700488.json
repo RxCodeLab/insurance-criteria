@@ -17,10 +17,12 @@
    "revision_id": "199700488-2721905a",
    "content_sha256": "2721905a8f81ceb4b8f33ed6620991050b258c3887faed72f8d0cf170ae9f59c",
    "ee_text": "○다음 질환의 보조 치료 : 담즙분비 부전으로 오는 간질환, 담도(담관, 담낭)계 질환 ○만성 간질환의 간기능 개선 ○소장절제 후유증 및 염증성 소장 질환의 소화불량 ○담석증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700488/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:43Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700488/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:42:02Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2721905a8f81ceb4b8f33ed6620991050b258c3887faed72f8d0cf170ae9f59c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700488/EE"
  ]
 }

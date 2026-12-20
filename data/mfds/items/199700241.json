@@ -17,10 +17,12 @@
    "revision_id": "199700241-bd6eb922",
    "content_sha256": "bd6eb922d2a097db548091ff4d4bcf434cde940a461b698e2a31f00a7ae5ac6d",
    "ee_text": "1. 진동병에서 말초혈행장애에 수반하는 자각증상의 개선 및 말초순환·신경·운동기능장애의 회복(점적 정맥주사) 2. 혈행재건술 후의 혈류유지(점적 정맥주사) 3. 만성동맥폐색증[폐색성혈전혈관염(버거병), 폐색성동맥경화증]에 의한 사지궤양 및 안정시 동통의 개선(동맥주사 또는 동맥주사가 부적당한 경우에는 점적 정맥주사)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700241/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:12Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700241/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:39:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bd6eb922d2a097db548091ff4d4bcf434cde940a461b698e2a31f00a7ae5ac6d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700241/EE"
  ]
 }

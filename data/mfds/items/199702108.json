@@ -17,10 +17,12 @@
    "revision_id": "199702108-f816b996",
    "content_sha256": "f816b99628b7fe15218520f2d9e040597f124c64b81b6ea1c4f1b23ad195e785",
    "ee_text": "노인성 변비",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702108/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702108/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:59:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f816b99628b7fe15218520f2d9e040597f124c64b81b6ea1c4f1b23ad195e785",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702108/EE"
  ]
 }

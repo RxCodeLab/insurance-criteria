@@ -17,10 +17,12 @@
    "revision_id": "199702230-64f69c48",
    "content_sha256": "64f69c484a48338b376fb769f9eb07b6dabc03a0820721a2911f1bc65b65b019",
    "ee_text": "(캡슐제)(건조시럽제)(주사제) ○ 유효균종 포도구균, 폐렴연쇄구균, 인플루엔자균, 대장균, 프로테우스 미라빌리스, 클레브시엘라, 연쇄구균 ○ 적응증 (캡슐제)(건조시럽제) - 편도염, 인두염, 대엽성폐렴, 기관지염 - 방광염, 신우신염, 요도염, 전립선염 - 농양, 연조직염, 종기, 농가진 - 중이염 (주사제) - 편도염, 인두염, 대엽성 폐렴, 기관지염 - 방광염, 신우신염, 요도염, 전립선염 - 농양, 연조직염, 종기, 농가진 - 중이염 - 골감염증 - 패혈증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702230/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:15Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702230/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T02:00:07Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "64f69c484a48338b376fb769f9eb07b6dabc03a0820721a2911f1bc65b65b019",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702230/EE"
  ]
 }

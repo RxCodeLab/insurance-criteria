@@ -17,10 +17,12 @@
    "revision_id": "199701054-aa2351b1",
    "content_sha256": "aa2351b107c957346a08289e5a0fd8c3a4d5c8a9904171174e50cdbd284f12d1",
    "ee_text": "기침",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701054/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:53Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701054/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:47:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "aa2351b107c957346a08289e5a0fd8c3a4d5c8a9904171174e50cdbd284f12d1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701054/EE"
  ]
 }

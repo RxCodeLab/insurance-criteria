@@ -17,10 +17,12 @@
    "revision_id": "199700694-86841e2a",
    "content_sha256": "86841e2a1e18f27eec62f7cac9ea4a9ef008e028add4706fb655a7323b9d8dd4",
    "ee_text": "다음 질환의 자각적, 타각적 증상의 완화 : 두경부암, 위암, 결장ㆍ직장암, 간암, 담낭ㆍ담관암, 췌장암, 폐암, 유방암, 방광암, 전립선암, 자궁경부암",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700694/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:48Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700694/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:44:15Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "86841e2a1e18f27eec62f7cac9ea4a9ef008e028add4706fb655a7323b9d8dd4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700694/EE"
  ]
 }

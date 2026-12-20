@@ -28,10 +28,18 @@
    "revision_id": "202201683-65b68e52",
    "content_sha256": "65b68e52e170f9fa6bdc41cb6f476ed62cf36e6e89c79ed49b9f4e6e81ca15bc",
    "text": "만 15세 이상 및 성인 : 1회 1캡슐, 1일 3회 매 식후에 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201683/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:20Z",
-   "last_observed_at": "2026-12-13T05:27:20Z"
+   "last_observed_at": "2026-12-13T05:27:20Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201683/UD",
+   "official_revision_date": "20220425"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:07:01Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "65b68e52e170f9fa6bdc41cb6f476ed62cf36e6e89c79ed49b9f4e6e81ca15bc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201683/UD"
  ]
 }

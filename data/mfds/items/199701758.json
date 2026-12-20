@@ -17,10 +17,12 @@
    "revision_id": "199701758-f025683f",
    "content_sha256": "f025683f9a9604638a912ed251774fee55860c83d1e4da89554fd07b44c8f10b",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 다음 질환에서의 객담배출곤란 : 급·만성기관지염, 부비강염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701758/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:07Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701758/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:57:24Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f025683f9a9604638a912ed251774fee55860c83d1e4da89554fd07b44c8f10b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701758/EE"
  ]
 }

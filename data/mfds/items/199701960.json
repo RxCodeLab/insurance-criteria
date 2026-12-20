@@ -17,10 +17,12 @@
    "revision_id": "199701960-180570fa",
    "content_sha256": "180570fa2c0c9cfd7aafbb666e5a1b0e4ecbe28005e658606f93955b901408ad",
    "ee_text": "1. 관동맥심질환(만성안정형협심증, 이형협심증) 2. 고혈압(고혈압성발증 포함) 3. 레이노병 및 레이노증후군",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701960/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:11Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701960/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:58:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "180570fa2c0c9cfd7aafbb666e5a1b0e4ecbe28005e658606f93955b901408ad",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701960/EE"
  ]
 }

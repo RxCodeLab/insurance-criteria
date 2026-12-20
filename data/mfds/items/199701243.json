@@ -17,10 +17,12 @@
    "revision_id": "199701243-9e5b3dcc",
    "content_sha256": "9e5b3dccdcc692667194e281af5769bd93783b928f404862915042bb6a1b7ead",
    "ee_text": "세균성 또는 진균성 감염 또는 감염이 우려되는 코르티코이드 반응성 피부질환 : 알레르기피부염, 접촉피부염, 아토피피부염, 지루피부염, 습진, 간찰진, 박탈피부염, 만성단순태선(신경피부염)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701243/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701243/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:52:51Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9e5b3dccdcc692667194e281af5769bd93783b928f404862915042bb6a1b7ead",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701243/EE"
  ]
 }

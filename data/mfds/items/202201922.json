@@ -43,6 +43,22 @@
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
    "last_observed_at": "2026-12-13T05:27:21Z"
+  },
+  {
+   "revision_id": "202201922-8e1007a8",
+   "content_sha256": "8e1007a8968a0a7b4960aa5270c5ff42618c0ebe811e671a2928c3b7e5e4aee2",
+   "text": "치과영역 : 적당량을 마취하고자 하는 부위에 도포한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20220511",
+   "first_observed_at": "2026-12-20T02:12:45Z",
+   "last_observed_at": "2026-12-20T02:12:45Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:12:45Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "c8e2c876d277ffca7bf9e87e4e074e705af8c384befc0f29fde68ead093c422c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201922/UD"
  ]
 }

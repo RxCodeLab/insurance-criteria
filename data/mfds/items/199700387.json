@@ -17,10 +17,12 @@
    "revision_id": "199700387-191d5d0d",
    "content_sha256": "191d5d0d115e7bfcc25eb23c71d8f8745e5f010f98c40ece2427374e5a8abc19",
    "ee_text": "급ㆍ만성 간장애에 의한 뇌증의 개선, 간장애 환자의 아미노산 보급",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700387/EE",
+   "ee_doc_id": "13",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700387/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:40:52Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "191d5d0d115e7bfcc25eb23c71d8f8745e5f010f98c40ece2427374e5a8abc19",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700387/EE"
  ]
 }

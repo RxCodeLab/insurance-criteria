@@ -17,10 +17,12 @@
    "revision_id": "199701917-52dfdce2",
    "content_sha256": "52dfdce2cb0b42fa8b1fbf583e89f102a96d4354d848195055c1111b018d7ba0",
    "ee_text": "다음 질환에 의한 두통, 두중감, 권태감, 심계항진, 발한 등의 자율신경 증상 : 자율신경불균형, 두부·경부 손상, 갱년기장애·난소기능상실 증상",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701917/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:09Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701917/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:58:18Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "52dfdce2cb0b42fa8b1fbf583e89f102a96d4354d848195055c1111b018d7ba0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701917/EE"
  ]
 }

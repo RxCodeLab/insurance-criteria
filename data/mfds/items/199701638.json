@@ -17,10 +17,12 @@
    "revision_id": "199701638-2f9d4b74",
    "content_sha256": "2f9d4b74c05a9788e44dae351ad34d86f302d359bcaed66e0fe2b82d2f0a1e6e",
    "ee_text": "지속적으로 SGTP가 상승되어있는 만성, 활동성B형간염, 간경화증, 약물로 인한 간염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701638/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:05Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701638/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:56:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2f9d4b74c05a9788e44dae351ad34d86f302d359bcaed66e0fe2b82d2f0a1e6e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701638/EE"
  ]
 }

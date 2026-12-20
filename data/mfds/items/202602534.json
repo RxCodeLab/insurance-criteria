@@ -7,7 +7,7 @@
  "permit_date": "20260831",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M244708]포비돈요오드",
+ "main_item_ingr": "[M244708]포비돈요오드|[M244708]포비돈요오드",
  "main_item_ingr_eng": "Povidone Iodine",
  "edi_code": "",
  "atc_code": "D08AG02",
@@ -20,7 +20,7 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602534/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:05:42Z",
-   "last_observed_at": "2026-12-13T05:27:48Z"
+   "last_observed_at": "2026-12-20T01:52:44Z"
   }
  ],
  "usage_revisions": [

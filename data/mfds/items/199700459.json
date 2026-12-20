@@ -17,10 +17,12 @@
    "revision_id": "199700459-0cdb2c99",
    "content_sha256": "0cdb2c99066b5793066900244e83a5683bef1763103568b1950262680d0d68f9",
    "ee_text": "1. 관동맥심질환(협심증, 심근경색등) 2. 울혈성심부전의 보조요법(강심배당체 또는 이뇨제와 병용)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700459/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:41Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700459/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:41:28Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0cdb2c99066b5793066900244e83a5683bef1763103568b1950262680d0d68f9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700459/EE"
  ]
 }

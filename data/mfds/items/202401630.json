@@ -5,8 +5,8 @@
  "item_name": "코미나티바이밸런트주(토지나메란,팜토지나메란)(사스코로나바이러스-2 mRNA백신)",
  "entp_name": "한국화이자제약(주)",
  "permit_date": "20240703",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261216",
+ "status": "취하",
  "main_item_ingr": "[M280550]사스 코로나바이러스-2 스파이크 단백질 발현 메신저 리보핵산(토지나메란)(숙주: DH10B, 벡터: pST4-1525)|[M283219]사스 코로나바이러스-2 스파이크 단백질 발현 메신저 리보핵산(팜토지나메란)(숙주: DH10B, 벡터: pVV-00880)",
  "main_item_ingr_eng": "SARS-CoV-2 Spike Protein encoded messenger Ribonucleic Acid(famtozinameran)/SARS-CoV-2 Spike Protein encoded messenger Ribonucleic Acid(tozinameran)(Host: DH10B, Vector: pST4-1525)",
  "edi_code": "",
@@ -20,7 +20,7 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401630/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:08Z",
-   "last_observed_at": "2026-12-13T05:27:35Z"
+   "last_observed_at": "2026-12-20T01:52:32Z"
   }
  ],
  "usage_revisions": [

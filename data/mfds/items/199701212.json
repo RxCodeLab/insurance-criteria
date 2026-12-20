@@ -17,10 +17,12 @@
    "revision_id": "199701212-1885664a",
    "content_sha256": "1885664ade711ceaec5e309184f93f4708efe08a9e2ae1cd19fa31bab2bfeeae",
    "ee_text": "∙ 다음 경우의 비타민 A, B1, B2의 보급 - 육체피로 - 임신, 수유기 - 병중, 병후(병을 앓는 동안이나 회복 후)의 체력저하시 ∙ 눈의 건조감의 완화 ∙ 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등) ∙ 각기 ∙ 야맹증 ∙ 눈의 피로",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701212/EE",
+   "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701212/EE",
+   "official_revision_date": "2017-09-23"
   },
   {
    "revision_id": "199701212-b52cd216",
@@ -41,5 +43,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:52:45Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1885664ade711ceaec5e309184f93f4708efe08a9e2ae1cd19fa31bab2bfeeae",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701212/EE"
  ]
 }

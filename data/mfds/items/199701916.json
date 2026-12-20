@@ -17,10 +17,12 @@
    "revision_id": "199701916-0fc6f62a",
    "content_sha256": "0fc6f62a07553a47890be7d07597881f54837379d74c6466d9f6cb59497a0269",
    "ee_text": "1. 활동성 십이지장궤양의 단기치료 2. 활동성 양성 위궤양의 단기치료 3. 십이지장궤양 재발방지를 위한 헬리코박터필로리의 박멸 4. 십이지장궤양의 치료후 유지요법 5. 비스테로이드소염진통제 유발성 위궤양의 치료 6. 비스테로이드소염진통제 유발성 위궤양의 발생위험 감소 7. 위식도 역류질환 관련 증상의 단기치료 8. 미란성 역류식도염의 단기치료 9. 미란성 역류식도염의 치료후 유지요법 10. 졸링거 엘리슨 증후군을 포함한 병리학적 과분비 상태",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701916/EE",
+   "ee_doc_id": "16",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:09Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701916/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:58:18Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0fc6f62a07553a47890be7d07597881f54837379d74c6466d9f6cb59497a0269",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701916/EE"
  ]
 }

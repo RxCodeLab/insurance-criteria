@@ -17,10 +17,12 @@
    "revision_id": "199700474-f947c876",
    "content_sha256": "f947c8767f8b312986c493a4fbd45ba31ea225fa94767cd9af8029c965cc639b",
    "ee_text": "1. 뇌혈전증·뇌경색(증상 발현후 5일 이내로서 컴퓨터단층촬영 결과 출혈이 나타나지 않을 때) 2. 말초동·정맥폐색증 3. 급성심근경색 4. 폐색전증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700474/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:42Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700474/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:41:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f947c8767f8b312986c493a4fbd45ba31ea225fa94767cd9af8029c965cc639b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700474/EE"
  ]
 }

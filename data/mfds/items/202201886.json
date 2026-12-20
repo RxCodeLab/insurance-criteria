@@ -28,10 +28,18 @@
    "revision_id": "202201886-81a79ab7",
    "content_sha256": "81a79ab736eb971a251963abc5ce6c8e0ceaf28633b476fcffc0f7b51d785931",
    "text": "보통 성인 1포(15mL) 또는 1병(15mL)을 1일 1회 식간에(식사때와 식사때 사이에) 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201886/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
-   "last_observed_at": "2026-12-13T05:27:21Z"
+   "last_observed_at": "2026-12-13T05:27:21Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201886/UD",
+   "official_revision_date": "20220510"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:11:58Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "81a79ab736eb971a251963abc5ce6c8e0ceaf28633b476fcffc0f7b51d785931",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201886/UD"
  ]
 }

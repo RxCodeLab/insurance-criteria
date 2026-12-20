@@ -17,10 +17,12 @@
    "revision_id": "199701274-50442248",
    "content_sha256": "50442248c0edc21f29676b9d31705106ee70a3d2a6ae5678ee938efe70200181",
    "ee_text": "습진, 피부염, 옻 등에 의한 피부염, 가려움, 미란(진무름), 벌레물린데, 두드러기, 땀띠",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701274/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701274/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T01:53:23Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "50442248c0edc21f29676b9d31705106ee70a3d2a6ae5678ee938efe70200181",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199701274/EE"
  ]
 }

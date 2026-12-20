@@ -28,10 +28,18 @@
    "revision_id": "202201698-1ce145d0",
    "content_sha256": "1ce145d072b7ccf97c7d36a0b0afa212addc487b852ca0d4b48808b9aa2b894c",
    "text": "○ 만 8세 이상의 어린이 또는 성인 : 1일 2회, 1회 1포 ○ 만 12개월 이상 ~ 만 8세 미만 : 1일 1회, 1회 1포",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201698/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:20Z",
-   "last_observed_at": "2026-12-13T05:27:20Z"
+   "last_observed_at": "2026-12-13T05:27:20Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201698/UD",
+   "official_revision_date": "20220426"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-20T02:08:01Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "1ce145d072b7ccf97c7d36a0b0afa212addc487b852ca0d4b48808b9aa2b894c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201698/UD"
  ]
 }

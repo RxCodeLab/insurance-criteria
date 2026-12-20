@@ -17,10 +17,12 @@
    "revision_id": "199700384-09c4ed6c",
    "content_sha256": "09c4ed6cf1b7fc42c35e66329e21051815cd4f489599564bbc97c271cb6ea3c4",
    "ee_text": "알레르기성 결막염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700384/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:41Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700384/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:40:51Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "09c4ed6cf1b7fc42c35e66329e21051815cd4f489599564bbc97c271cb6ea3c4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700384/EE"
  ]
 }

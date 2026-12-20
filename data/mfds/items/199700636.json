@@ -17,10 +17,12 @@
    "revision_id": "199700636-3f67c4ee",
    "content_sha256": "3f67c4ee94505b2ced09406314289a8f65d86e93b4fd0fc416d788e17d2972f4",
    "ee_text": "ㆍ다음 경우의 국소치료 : 칸디다성 질염, 트리코모나스성 질염, 비특이성 및 혼합감염에 의한 질염, 산부인과 수술전 처치 ㆍ살균성 질세정, 국소세척 및 방취(질세정액에 한함)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700636/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:30:46Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700636/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:43:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3f67c4ee94505b2ced09406314289a8f65d86e93b4fd0fc416d788e17d2972f4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700636/EE"
  ]
 }

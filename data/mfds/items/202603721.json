@@ -2,8 +2,8 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "202603721",
- "item_name": "코포움에스시럽",
- "entp_name": "(주)제뉴파마",
+ "item_name": "코데닝에스시럽",
+ "entp_name": "(주)종근당",
  "permit_date": "20261207",
  "cancel_date": "",
  "status": "정상",
@@ -20,7 +20,7 @@
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202603721/EE",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:49Z",
-   "last_observed_at": "2026-12-13T05:27:49Z"
+   "last_observed_at": "2026-12-20T01:52:45Z"
   }
  ],
  "usage_revisions": [

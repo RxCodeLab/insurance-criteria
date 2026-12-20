@@ -17,10 +17,22 @@
    "revision_id": "199702589-cbf3d004",
    "content_sha256": "cbf3d004ddd79d0e908043748e97cb4349f0c2f9c8f3ae2e549696571a72e554",
    "ee_text": "1. 구강내 소독 2. 발치수술 또는 구강수술 후의 소독·살균",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702589/EE",
+   "ee_doc_id": "35",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702589/EE",
+   "official_revision_date": "2022-10-02"
+  },
+  {
+   "revision_id": "199702589-76bfa596",
+   "content_sha256": "76bfa596b60c333be2309f3ef1eaa63bcfdffb2abd0578c5abf95e9ff9dd2f99",
+   "ee_text": "1. 구강내 소독 2. 발치수술 또는 구강수술 후의 소독·살균 및 충치의 예방",
+   "ee_doc_id": "25",
+   "normalizer_version": 3,
+   "official_revision_date": "2017-09-23",
+   "first_observed_at": "2026-12-20T02:02:21Z",
+   "last_observed_at": "2026-12-20T02:02:21Z"
   }
  ],
  "usage_revisions": [
@@ -33,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-20T02:02:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cbf3d004ddd79d0e908043748e97cb4349f0c2f9c8f3ae2e549696571a72e554",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702589/EE"
  ]
 }

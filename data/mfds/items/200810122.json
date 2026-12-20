@@ -5,8 +5,8 @@
  "item_name": "쎄레브로민주(돼지뇌펩티드)",
  "entp_name": "구주제약(주)",
  "permit_date": "20081002",
- "cancel_date": "",
- "status": "정상",
+ "cancel_date": "20261214",
+ "status": "취하",
  "main_item_ingr": "[M247478]돼지뇌펩티드",
  "main_item_ingr_eng": "Cerebrolysin",
  "edi_code": "",
@@ -20,7 +20,7 @@
    "ee_text": "다음 질환의 증상개선 - 노인성 치매(알츠하이머 및 혈관성 치매) - 뇌졸중 후 뇌기능 장애 - 외상성 뇌손상(뇌진탕, 뇌좌상)",
    "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200810122/EE",
    "first_observed_at": "2026-08-27T11:08:27Z",
-   "last_observed_at": "2026-11-28T21:15:16Z",
+   "last_observed_at": "2026-12-20T01:50:43Z",
    "normalizer_version": 3
   },
   {

@@ -12,16 +12,18 @@
  "edi_code": "645400200",
  "atc_code": "N07BB04",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199700692",
- "history_fetched_at": "2026-08-27T12:44:23Z",
+ "history_fetched_at": "2026-12-19T18:43:46Z",
  "revisions": [
   {
    "revision_id": "199700692-536342e8",
    "content_sha256": "536342e849d271e0642a83469dc6c531545871cdad874d7c4054d30ce5ad0a15",
    "ee_text": "적정 관리 프로그램과 병행하여 알코올 의존성 치료 및 외인성 아편류의 효과 차단",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700692/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-27T12:44:23Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700692/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "536342e849d271e0642a83469dc6c531545871cdad874d7c4054d30ce5ad0a15",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700692/EE"
  ]
 }

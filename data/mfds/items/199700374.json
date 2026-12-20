@@ -17,10 +17,12 @@
    "revision_id": "199700374-1ffbf672",
    "content_sha256": "1ffbf672a7f16ed750ec3fb6e4ff9e9d9fb0818fbeb4d21df02051b5067a33cb",
    "ee_text": "1. 동맥경화증, 신경성 심장질환 2. 정신적, 신체적 스트레스에 기인한 활력감퇴 3. 동맥경화증에 기인한 무기력, 피로, 집중력 장애등의 개선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700374/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:48Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700374/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-19T18:40:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1ffbf672a7f16ed750ec3fb6e4ff9e9d9fb0818fbeb4d21df02051b5067a33cb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199700374/EE"
  ]
 }

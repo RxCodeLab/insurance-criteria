@@ -12,7 +12,7 @@
  "edi_code": "653801720",
  "atc_code": "A11HA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702527",
- "history_fetched_at": "2026-12-04T22:00:42Z",
+ "history_fetched_at": "2026-12-20T02:01:37Z",
  "history_revision": [
   "8bf30357cfa962df32155bc6c852bf7a9b08994a53fa8f2e13f0f9a68f8bd0bc",
   "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702527/EE"
@@ -48,5 +48,6 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
- ]
+ ],
+ "history_fetched_at_verified": true
 }
