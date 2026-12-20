@@ -444,10 +444,6 @@ jobs:
           HIRA_CACHE_RESTORED: ${{ steps.open_hira_cache.outputs.restored }}
           PREVIOUS_PUBLISHED_COMMIT: ${{ steps.published.outputs.commit }}
         run: |
-          if [[ "$PREVIOUS_PUBLISHED_COMMIT" =~ ^[a-f0-9]{40}$ && "$PREVIOUS_PUBLISHED_COMMIT" != 0000000000000000000000000000000000000000 ]] &&
-            ! git cat-file -e "$PREVIOUS_PUBLISHED_COMMIT^{commit}"; then
-            git fetch --no-tags origin "$PREVIOUS_PUBLISHED_COMMIT"
-          fi
           python - <<'PY'
           import json
           import os

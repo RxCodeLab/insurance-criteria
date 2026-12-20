@@ -47,13 +47,13 @@ def git(*args, root=ROOT):
 
 def select_reference(before, candidate, root=ROOT):
     if not all(COMMIT.fullmatch(value) and value != "0" * 40 for value in (before, candidate)):
-        raise ValueError("푸시 전후 커밋을 확인할 수 없습니다.")
+        raise ValueError("게시된 커밋과 푸시 커밋을 확인할 수 없습니다.")
     if any(git("cat-file", "-e", f"{value}^{{commit}}", root=root).returncode for value in (before, candidate)):
-        raise ValueError("푸시 전후 커밋이 체크아웃에 없습니다.")
+        raise ValueError("게시된 커밋 또는 푸시 커밋이 체크아웃에 없습니다.")
     result = git("merge-base", before, candidate, root=root)
     revision = result.stdout.strip()
     if result.returncode or not COMMIT.fullmatch(revision):
-        raise ValueError("이전 main과 푸시 커밋의 공통 조상이 없습니다.")
+        raise ValueError("게시된 커밋과 푸시 커밋의 공통 조상이 없습니다.")
     return revision
 
 
