@@ -3,6 +3,7 @@ import json
 import re
 import sys
 import webbrowser
+from dataclasses import dataclass
 from hashlib import sha256
 from itertools import groupby
 from pathlib import Path
@@ -325,7 +326,16 @@ def response_facets(row):
     })
 
 
-def published_dated_inputs(site):
+@dataclass(frozen=True)
+class PublishedDatedInputs:
+    coverage: dict
+    members: dict
+    lookup: dict
+    criteria: list[dict]
+    origins: list[dict | None]
+
+
+def published_dated_inputs(site) -> PublishedDatedInputs | None:
     from drug_criteria.contracts.source_authorization import (
         RESPONSE_DEFAULT_META, RESPONSE_ORIGINS_PATH, response_feed_runs, response_page_spec,
     )
@@ -337,11 +347,12 @@ def published_dated_inputs(site):
     if RESPONSE_DEFAULT_META not in home:
         return None
     try:
-        coverage, _ = search_records.read_published_coverage(site)
+        coverage, members = search_records.read_published_coverage(site)
         if "response_feeds" not in coverage:
             raise ValueError
         index = (site / "search-index.json").read_bytes()
-        lookup = published_lookup(site, {"search-index.json": sha256(index).hexdigest()})
+        index_digest = sha256(index).hexdigest()
+        lookup = published_lookup(site, {"search-index.json": index_digest})
         if lookup is None:
             raise ValueError
         origins = (site / RESPONSE_ORIGINS_PATH).read_bytes()
@@ -353,7 +364,7 @@ def published_dated_inputs(site):
     origins = json.loads(origins)
     if not isinstance(criteria, list) or not isinstance(origins, list) or len(criteria) != len(origins):
         raise ValueError("진료일 검색의 판본 목록이 색인과 일치하지 않습니다.")
-    if coverage.get("response_index_sha256") != sha256(index).hexdigest():
+    if coverage.get("response_index_sha256") != index_digest:
         raise ValueError("진료일 검색의 수록 범위·색인 자료를 확인할 수 없어 결과를 표시하지 않습니다.")
     from drug_criteria.contracts.ontology_checks import ranking_spec
 
@@ -362,14 +373,13 @@ def published_dated_inputs(site):
         raise ValueError("게시된 진료일 검색 규칙이 현재 실행기의 규칙과 일치하지 않습니다.")
     if coverage.get("response_feed_runs") != response_feed_runs(origins, spec["filters"]["criterion_feeds"]):
         raise ValueError("진료일 검색 판본의 기준 자료 구분이 판본 출처와 일치하지 않습니다.")
-    return coverage, {**lookup, "response_spec": spec, "response_origins": origins}, criteria
+    return PublishedDatedInputs(coverage, members, lookup, criteria, origins)
 
 
 def dated_lane(published_inputs, day, filters=None):
     from drug_criteria.search.response import published_dated_states, published_response_inputs
 
-    coverage, lookup, criteria = published_inputs
-    rows, feeds = published_response_inputs(criteria, coverage, lookup["response_origins"])
+    rows, feeds = published_response_inputs(published_inputs.criteria, published_inputs.coverage, published_inputs.origins)
     request = {"date": day, "filters": {"series": list(search_records.RESPONSE_CRITERION_FEEDS)}}
 
     def allowed(record):
@@ -396,13 +406,13 @@ def run_dated_response(args, phrase, *, published_inputs=None):
 
     site = args.site or search_records.PUBLIC
     data = args.response_data or DATA
-    coverage = published_inputs[0] if published_inputs else search_records.read_published_coverage(site)[0]
+    coverage = published_inputs.coverage if published_inputs else search_records.read_published_coverage(site)[0]
     parsed = parse_query(phrase, args.date or "")
     day = parsed["day"] or (search_records.published_request_day(site, today_kst()) if published_inputs
                             else coverage.get("as_of") or today_kst())
     if published_inputs:
-        _, lookup, criteria = published_inputs
-        rows, feeds = published_response_inputs(criteria, coverage, lookup["response_origins"])
+        lookup = published_inputs.lookup
+        rows, feeds = published_response_inputs(published_inputs.criteria, coverage, published_inputs.origins)
         relations, verified = {}, ()
     else:
         try:
@@ -503,7 +513,8 @@ def main() -> None:
         return
     try:
         if args.site or published_inputs:
-            published = search_records.read_published_indexes(args.site or search_records.PUBLIC)
+            published = search_records.read_published_indexes(
+                args.site or search_records.PUBLIC, coverage=published_inputs.coverage if published_inputs else None)
             if published is None:
                 raise RuntimeError("지정한 경로의 게시 색인을 읽을 수 없습니다.")
             source, everything = "게시 색인", published[0]
@@ -517,7 +528,7 @@ def main() -> None:
             index_hashes = snapshot.index_hashes
     except RuntimeError as exc:
         parser.exit(2, f"오류: {exc}\n")
-    lookup = published_lookup(args.site, index_hashes)
+    lookup = published_inputs.lookup if published_inputs else published_lookup(args.site, index_hashes)
     phrase = search_phrase(terms)
     parsed = parse_query(phrase, args.date or "")
     target_root = args.site or search_records.PUBLIC
@@ -528,7 +539,10 @@ def main() -> None:
         target_day, stage4b_targets = "", []
         print("경고: 치료재료·행위 대상 자료를 확인할 수 없습니다.", file=sys.stderr)
     try:
-        coverage, members = search_records.read_published_coverage(target_root)
+        if published_inputs:
+            coverage, members = published_inputs.coverage, published_inputs.members
+        else:
+            coverage, members = search_records.read_published_coverage(target_root)
     except (OSError, ValueError, KeyError, TypeError):
         if args.json:
             parser.exit(2, "오류: 수록 범위 자료를 확인할 수 없습니다.\n")
@@ -539,8 +553,8 @@ def main() -> None:
     filters = {**{key: getattr(args, key) for key in ("area", "type", "cancer", "line") if getattr(args, key)},
                **parsed["filters"]}
     if published_inputs:
-        criteria = published_inputs[2]
-        if index_hashes.get("search-index.json") != published_inputs[1]["index_sha256"]:
+        criteria = published_inputs.criteria
+        if index_hashes.get("search-index.json") != published_inputs.lookup["index_sha256"]:
             parser.exit(2, "오류: 진료일 검색 색인이 판본 출처와 일치하지 않습니다.\n")
         try:
             states, empty = dated_lane(published_inputs, target_day, filters)
@@ -678,7 +692,7 @@ def main() -> None:
           f"관련 문서 {len(documents)}건" + (f" · 약가기준 품목 {len(products)}개" if products else ""))
     if empty is not None and not criterion_groups:
         from drug_criteria.search.response import empty_state_line
-        print(f"\n{empty_state_line(empty, published_inputs[0]['response_feeds'])}")
+        print(f"\n{empty_state_line(empty, published_inputs.coverage['response_feeds'])}")
     for position, group in enumerate(criterion_groups):
         items = group.records
         newest = items[0]

@@ -302,12 +302,13 @@ class ProductChecksumError(ValueError):
     pass
 
 
-def _coverage_classes(public: Path) -> dict[tuple[str, str], str]:
+def _coverage_classes(public: Path, view: dict | None = None) -> dict[tuple[str, str], str]:
     try:
-        content = (public / _COVERAGE_PATH).read_bytes()
-        if _pinned_bytes(public, "coverage-phase1", _COVERAGE_PATH) != content:
-            return {}
-        view = json.loads(content)
+        if view is None:
+            content = _pinned_bytes(public, "coverage-phase1", _COVERAGE_PATH)
+            if content is None:
+                return {}
+            view = json.loads(content)
         if not isinstance(view, dict) or view.get("schema_version") != 1:
             return {}
         members = view.get("benefit_members")
@@ -391,7 +392,7 @@ def indexes_match_database(database_hash: str, index_hashes: dict[str, str]) -> 
     return build == {"db_sha256": database_hash, "index_sha256": index_hashes}
 
 
-def read_published_indexes(public: Path | None = None) -> tuple[list[dict], dict[str, str]] | None:
+def read_published_indexes(public: Path | None = None, *, coverage: dict | None = None) -> tuple[list[dict], dict[str, str]] | None:
     public = PUBLIC if public is None else public
     try:
         directory = public.stat()
@@ -419,7 +420,7 @@ def read_published_indexes(public: Path | None = None) -> tuple[list[dict], dict
                 return None
             records.extend(rows)
             hashes[filename] = hashlib.sha256(contents).hexdigest()
-        _apply_coverage_classes(records, _coverage_classes(public))
+        _apply_coverage_classes(records, _coverage_classes(public, coverage))
         current_directory = public.stat()
         if (directory.st_dev, directory.st_ino) != (current_directory.st_dev, current_directory.st_ino):
             return None
