@@ -952,3 +952,33 @@ process.stdout.write(JSON.stringify(output));
     for query in ("라믹탈정 25mg", "라믹탈정 50mg"):
         assert browser[query]["exact"][0][1] == "mg:25,mg:50,mg:100"
         assert [row[:2] for row in browser[query]["similar"]] == [["15", ""]]
+
+
+def test_parallel_cli_keeps_oracle_order_and_propagates_timeouts(monkeypatch):
+    from threading import Event
+
+    responses = runpy.run_path(".github/scripts/evaluate-public-search.py")["cli_responses"]
+    second = Event()
+
+    def fake(site, label):
+        if label == 1:
+            assert second.wait(5)
+        if label == 2:
+            second.set()
+        if label == 5:
+            raise subprocess.TimeoutExpired("search", 30)
+        return label
+
+    monkeypatch.setitem(responses.__globals__, "cli_response", fake)
+    assert list(responses(None, [1, 2, 3, 4], 2)) == [1, 2, 3, 4]
+    with pytest.raises(subprocess.TimeoutExpired):
+        list(responses(None, [3, 5], 3))
+
+
+def test_public_edition_rank_requires_matching_edition_and_counts_groups():
+    rank = runpy.run_path(".github/scripts/evaluate-public-search.py")["public_edition_rank"]
+    wanted = {"target": "benefit:item", "member": "reviewed"}
+    other = {"target": "benefit:item", "id": "1:old"}
+    surface = {"groups": [{"members": [other]}, {"members": [other, dict(other, id="2:reviewed")]}]}
+    assert rank(surface, wanted) == 2
+    assert rank(surface, dict(wanted, member="missing")) is None

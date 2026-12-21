@@ -4,7 +4,8 @@ import json
 import re
 import subprocess
 import sys
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urlsplit
@@ -129,6 +130,22 @@ def cli_response(site, label):
         surface['material_browse'] = [browse_rendering(material_browse_receipt(site, 'catheter', day, mode), day)
                                       for day, mode in [('20210115', 'dated'), ('20261211', 'all')]]
     return surface
+
+
+def cli_responses(site, labels, workers):
+    """Keep subprocess timeouts and oracle order, bounding buffered responses."""
+    if workers == 1:
+        for label in labels:
+            yield cli_response(site, label)
+        return
+    pending = deque()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for label in labels:
+            pending.append(pool.submit(cli_response, site, label))
+            if len(pending) == workers:
+                yield pending.popleft().result()
+        while pending:
+            yield pending.popleft().result()
 
 
 def edition(member):
@@ -369,10 +386,18 @@ def check_surface(surface, label, coverage, check_id, witness):
     return any(member_identity(row, witness["target"], witness["member"]) for row in members)
 
 
-def evaluate(site, browser, labels, coverage, *, cli_only=False):
+def public_edition_rank(surface, projection):
+    for rank, group in enumerate(surface["groups"], 1):
+        if any(member_identity(row, projection["target"], projection["member"]) for row in group["members"]):
+            return rank
+    return None
+
+
+def evaluate(site, browser, labels, coverage, *, cli_only=False, cli_workers=1):
     opportunities, failures = Counter(), Counter()
     discovery, discovered = Counter(), Counter()
     encountered, problems = [], []
+    edition_ranks = defaultdict(list)
 
     def check(ok, gate, label, adapter, check_id):
         opportunities[gate] += 1
@@ -384,9 +409,8 @@ def evaluate(site, browser, labels, coverage, *, cli_only=False):
 
     if not cli_only and set(browser) != {label["id"] for label in labels}:
         raise ValueError("브라우저 평가 행 목록이 다릅니다.")
-    for label in labels:
+    for label, local in zip(labels, cli_responses(site, labels, cli_workers), strict=True):
         identifier = label["id"]
-        local = cli_response(site, label)
         views = {"cli": local} if cli_only else {"cli": local, "browser": browser[identifier]}
         valid = {}
         for adapter, surface in views.items():
@@ -398,9 +422,13 @@ def evaluate(site, browser, labels, coverage, *, cli_only=False):
             for projection in label["discovery"]:
                 cell = adapter, label["area"], label["intent"], projection["projection"]
                 discovery[cell] += 1
-                reviewed_id = projection["member"] if projection["projection"] == "P" else None
-                if valid[adapter] and any(member_identity(row, projection["target"], reviewed_id)
-                                          for row in all_members(surface)):
+                if projection["projection"] == "P":
+                    rank = public_edition_rank(surface, projection) if valid[adapter] else None
+                    edition_ranks[adapter].append(rank)
+                    found = rank is not None
+                else:
+                    found = valid[adapter] and any(member_identity(row, projection["target"]) for row in all_members(surface))
+                if found:
                     discovered[cell] += 1
         if not cli_only:
             check(all(valid.values()) and (identifier != 'A133' or all(view.get('material_browse') for view in views.values()))
@@ -414,6 +442,10 @@ def evaluate(site, browser, labels, coverage, *, cli_only=False):
     success = not failures and all(opportunities[name] for name in HARD_GATES)
     return {"success": success, "mode": "cli-only" if cli_only else "paired", "gates": gates, "problems": problems,
             "inventory": expected, "fixture_count": len(labels),
+            "public_editions": {
+                adapter: {"total": len(ranks), "first": ranks.count(1), "missing": ranks.count(None),
+                          "top_five": sum(rank is not None and rank <= 5 for rank in ranks)}
+                for adapter, ranks in edition_ranks.items()},
             "discovery": [[*cell, discovered[cell], discovery[cell]] for cell in sorted(discovery)]}
 
 
@@ -442,6 +474,7 @@ def main():
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--cli-only", action="store_true")
+    parser.add_argument("--cli-workers", type=int, choices=range(1, 5), default=1)
     args = parser.parse_args()
     files = tree_files(args.site)
     identity = site_identity(args.site, files)
@@ -457,9 +490,11 @@ def main():
     if args.cli_only == bool(args.browser):
         parser.error("--cli-only 또는 --browser 중 하나가 필요합니다.")
     result = evaluate(args.site, {} if args.cli_only else json.loads(args.browser.read_bytes()), labels, coverage,
-                      cli_only=args.cli_only)
+                      cli_only=args.cli_only, cli_workers=args.cli_workers)
     args.receipt.write_text(json.dumps({"binding": binding, **result}, ensure_ascii=False, indent=2) + "\n")
     summary = {"gates": result["gates"], "success": result["success"]}
+    if result.get("public_editions"):
+        summary["public_editions"] = result["public_editions"]
     if not result["success"]:
         summary["problems"] = result["problems"]
     print(json.dumps(summary, ensure_ascii=False))
