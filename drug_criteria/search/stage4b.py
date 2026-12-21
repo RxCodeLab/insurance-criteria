@@ -8,7 +8,7 @@ from drug_criteria.contracts.stage4b import (
 )
 from drug_criteria.storage.search_records import read_published_stage4b
 from drug_criteria.storage.stage4b import read_asset
-from drug_criteria.search.query_shape import parse_query
+from drug_criteria.search.query_shape import parse_query, procedure_name
 
 
 def exact_rows(site, manifest, query):
@@ -143,7 +143,7 @@ def exact_input(query, day):
     return text, day
 
 
-def resolve_published(site: Path, phrase: str, day: str = ""):
+def resolve_published(site: Path, phrase: str, day: str = "", *, lookup=None):
     manifest, problem = read_published_stage4b(site, MANIFEST_PATH)
     if problem is not None:
         raise ValueError("치료재료·행위 대상 색인을 확인할 수 없습니다.")
@@ -153,7 +153,9 @@ def resolve_published(site: Path, phrase: str, day: str = ""):
     parsed = parse_query(phrase, picked)
     text, selected = parsed["query"], parsed["day"]
     parse_date(selected)
-    return text, selected, resolve_query(site, manifest, text, selected, parsed)
+    if pair := procedure_name(text, lookup):
+        parsed = parse_query(pair[1], selected)
+    return text, selected, resolve_query(site, manifest, parsed["query"], selected, parsed)
 
 
 def target_identity(row):

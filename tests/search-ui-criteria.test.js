@@ -790,3 +790,25 @@ test('the historical-match jump keeps the selected-day and earlier-edition count
   assert.equal(links.length,1);
   assert.equal(links[0].textContent,'해당 진료일 일치 1개 · 과거 개정 일치 1개');
 });
+
+test('a late procedure lookup refreshes the exact route without changing the input',async()=>{
+  const controller={current:()=>'20261220',inForceOnly:()=>false,onChange(){},refreshLinks(){}};
+  const {run,nodes}=page('',()=>[],{controller},{filters:true,stage4b:{}});
+  const requests=run(`const routesSeen=[];
+    stage4bSite.manifest=async()=>({exact:{},compound_references:[]});
+    Stage4b.resolve=async(site,manifest,text)=>{routesSeen.push(text);return []};
+    routesSeen`);
+  await settled();
+  const q=nodes.get('#q');
+  q.value='Removal of Pressure Corn';
+  q.fire('input');
+  q.fire('keydown',{key:'Enter'});
+  await settled();
+  assert.equal(requests.at(-1),'removal of pressure corn');
+  const raw=require('./fixtures/lookup_tiers.json').lookup;
+  const lookup={...raw,procedure_names:[[q.value,'티눈제거술']]};
+  run(`data.lookup.value=SearchCore.checkedLookup(${JSON.stringify(lookup)});updateCriteria()`);
+  await settled();
+  assert.equal(requests.at(-1),'티눈제거술');
+  assert.equal(q.value,'Removal of Pressure Corn');
+});

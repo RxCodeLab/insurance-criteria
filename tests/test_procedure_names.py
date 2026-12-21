@@ -62,3 +62,21 @@ def test_review_holds_contextual_labels_and_lost_hits():
     assert not result["candidates"]
     groups["root planing"].append(dict(key="차25", korean="다른행위", english="Root-Planing"))
     assert review(groups, [record], None)["ambiguous"] == ["root planing"]
+
+
+def test_exact_route_keeps_original_query_and_care_date(monkeypatch, tmp_path):
+    from drug_criteria.search import stage4b
+
+    pair = ["Removal of Pressure Corn", "티눈제거술"]
+    raw = json.loads((Path(__file__).parent / "fixtures/lookup_tiers.json").read_text())["lookup"]
+    lookup = checked_lookup(dict(raw, procedure_names=[pair]))
+    monkeypatch.setattr(stage4b, "read_published_stage4b", lambda *_: ({"collected": "20261220"}, None))
+
+    def resolve(site, manifest, text, day, parsed):
+        assert parsed["query"] == text and parsed["day"] == day
+        return ["criterion"] if text == pair[1] else []
+
+    monkeypatch.setattr(stage4b, "resolve_query", resolve)
+    phrase = "Removal of Pressure Corn 20261219"
+    assert stage4b.resolve_published(tmp_path, phrase, lookup=lookup) == (pair[0].lower(), "20261219", ["criterion"])
+    assert stage4b.resolve_published(tmp_path, phrase) == (pair[0].lower(), "20261219", [])

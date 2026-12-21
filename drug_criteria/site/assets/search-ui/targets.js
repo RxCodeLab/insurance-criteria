@@ -186,7 +186,9 @@ async function showStage4b(current){
   const chosen=new URLSearchParams(location.search).get('mode')||sessionStorage.getItem('stage4b-material-mode')||'';
   const lanes=phasedSearch?searchLanes(current):{stage:true};
   const reportsScope=/치료재료|환산지수|38049/.test(current.query);
-  const identity=JSON.stringify([current.query,day,activeFilters,inForce,chosen,
+  const procedure=SearchCore.procedureName(current.query,data.lookup.value);
+  const routeQuery=procedure?SearchCore.parseQuery(procedure[1]).query:current.query;
+  const identity=JSON.stringify([current.query,routeQuery,day,activeFilters,inForce,chosen,
     reportsScope?data.coverage.build:null,stage4bPin.dataset.sha256,lanes.stage]);
   if(current.stage4b===identity)return;
   current.stage4b=identity;
@@ -270,8 +272,8 @@ async function showStage4b(current){
   try{
     const manifest=await stage4bSite.manifest();
     if(!active())return;
-    const parsed=SearchCore.parseQuery(current.query,day,CoverageDate.valid);
-    const rows=await Stage4b.resolve(stage4bSite,manifest,current.query,day,
+    const parsed=SearchCore.parseQuery(routeQuery,day,CoverageDate.valid);
+    const rows=await Stage4b.resolve(stage4bSite,manifest,routeQuery,day,
       {active,codes:parsed.codes,routes:parsed.routes,partial:rows=>place(rows,false)});
     if(!active())return;
     current.assignmentDay=day;

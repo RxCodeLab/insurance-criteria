@@ -533,7 +533,7 @@ def main() -> None:
     parsed = parse_query(phrase, args.date or "")
     target_root = args.site or search_records.PUBLIC
     try:
-        phrase, target_day, stage4b_targets = resolve_published(target_root, phrase, args.date or "")
+        phrase, target_day, stage4b_targets = resolve_published(target_root, phrase, args.date or "", lookup=lookup)
         terms = [phrase]
     except (OSError, ValueError, KeyError, TypeError):
         target_day, stage4b_targets = "", []
