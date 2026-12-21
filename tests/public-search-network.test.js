@@ -5,10 +5,10 @@ const {mkdir,mkdtemp,writeFile,rm}=require('node:fs/promises');
 const {join}=require('node:path');
 const {tmpdir}=require('node:os');
 const {gzipSync}=require('node:zlib');
-const {category,checkNetwork,legacySearchReference,networkWindows,requestLedger,responseWire,validateTrials,verifyWires}=require('../.github/scripts/public-search-timing.cjs');
+const {category,checkNetwork,legacySearchReference,navigationTimes,networkWindows,requestLedger,responseWire,validateTrials,verifyWires}=require('../.github/scripts/public-search-timing.cjs');
 
 function receipt(arm='candidate'){
-  const row={arm,profile:'desktop',fixture:'exact',cache:'cold',round:0,first:10,settled:30,observation_ms:150,
+  const row={arm,profile:'desktop',fixture:'exact',cache:'cold',round:0,first:30,settled:50,observation_ms:150,
     marks:{start:20,first:30,end:50,origin:1000,witnesses:['criterion','stage'],identities:['자658주1'],lanesReady:true,lanes:{criteria:'ready',coverage:'ready',stage:'ready'}},
     requests:['index.html','search-index.json','coverage/phase1.json'].map((path,index)=>({
       path,url:`http://localhost/${path}`,complete:true,failed:false,status:200,wire:100,start:1000+index,end:1020+index,cached:false,
@@ -17,6 +17,15 @@ function receipt(arm='candidate'){
   row.windows=networkWindows(row);
   return row;
 }
+
+test('timings count from navigation start, so a late driver start mark does not change them',()=>{
+  const early=receipt(),late=receipt();
+  late.marks={...late.marks,start:28};
+  assert.deepEqual(navigationTimes(late.marks),navigationTimes(early.marks));
+  assert.deepEqual(navigationTimes(late.marks),{first:30,settled:50});
+  assert.deepEqual(networkWindows(late),networkWindows(early));
+  assert.throws(()=>networkWindows({...late,first:late.marks.first-late.marks.start,settled:late.marks.end-late.marks.start}));
+});
 
 test('each default-search asset and optional request belongs to its own category',()=>{
   assert.equal(category('targets/names/97.json'),'drug-targets');
@@ -216,10 +225,10 @@ test('headless Chromium can emit header-only byte samples after Document loading
   const row=receipt();
   row.requests[0]={...request,path:'index.html',wire:request.bytes};
   row.marks={...row.marks,start:760,first:772,end:783};
-  Object.assign(row,{first:12,settled:23});
+  Object.assign(row,{first:772,settled:783});
   assert.deepEqual(networkWindows(row).settled.shell,[1,251186,0]);
   row.marks.first=765;
-  row.first=5;
+  row.first=765;
   assert.deepEqual(networkWindows(row).first.shell,[1,251186,0]);
 });
 

@@ -16,6 +16,8 @@ const passiveShell=new Set(['favicon.ico','favicon-32.png','apple-touch-icon.png
 const pause=duration=>new Promise(done=>setTimeout(done,duration));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const frozenTree='b0d62717ba7eb1c1a529311c5f84a077c11c5e030fa221c3cf9b93d9d65211f8';
+const timingBasis='navigation';
+const navigationTimes=marks=>({first:marks.first,settled:marks.end});
 const types={html:'text/html; charset=utf-8',json:'application/json',js:'text/javascript; charset=utf-8',
   css:'text/css; charset=utf-8',png:'image/png',ico:'image/x-icon',xml:'application/xml'};
 const profiles=[
@@ -234,7 +236,7 @@ function networkWindows(row,legacyReference=false){
   if(!Array.isArray(requests)||!requests.length||!marks||
      ![marks.start,marks.first,marks.end,marks.origin].every(Number.isFinite)||
      marks.start<0||marks.start>marks.first||marks.first>marks.end||
-     row.first!==marks.first-marks.start||row.settled!==marks.end-marks.start||
+     row.first!==navigationTimes(marks).first||row.settled!==navigationTimes(marks).settled||
      !Number.isFinite(row.observation_ms)||row.observation_ms<terminalObservationMs||
      !Array.isArray(marks.identities)||!fixtureIdentities[role]?.[row.fixture]?.every(id=>marks.identities.includes(id))||
      !witnessNames[role]?.[row.fixture]?.every(name=>marks.witnesses?.includes(name))||marks.lanesReady!==true)
@@ -324,7 +326,7 @@ async function trial(browser,server,arm,profile,fixture,round,driver,{networkOnl
         return {...request,path,wire};
       });
       const row={arm,profile:profile.id,fixture:fixture.id,cache,round,marks,requests,observation_ms,
-        first:marks.first-marks.start,settled:marks.end-marks.start};
+        ...navigationTimes(marks)};
       rows.push({...row,windows:networkWindows(row,legacyReference)});
     }
     return rows;
@@ -520,7 +522,7 @@ async function main(){
   if(values.verify){
     const receipt=JSON.parse(await readFile(values.output));
     validateTrials(receipt.rows,fixtures,rounds,Object.keys(roots),legacyReference);
-    if(receipt.version!==5||!receipt.success||receipt.mode!=='network-only'||receipt.network.length||
+    if(receipt.version!==5||receipt.timing_basis!==timingBasis||!receipt.success||receipt.mode!=='network-only'||receipt.network.length||
        receipt.digests.candidate!==digests.candidate||receipt.digests.reference!==digests.reference||
        receipt.reference_revision!==revision||receipt.reference_decision_sha256!==decisionDigest||
        receipt.legacy_reference!==legacyReference||receipt.compression!==process.versions.zlib||
@@ -553,7 +555,7 @@ async function main(){
     const network=networkOnly?checkNetwork(rows,deltas):[];
     const timings=networkOnly?[]:compareTiming(rows);
     const success=network.length===0&&lookup<=lookupLimit&&timings.every(row=>row.pass);
-    const receipt={version:5,digests,browser:browser.version(),compression:process.versions.zlib,profiles,
+    const receipt={version:5,timing_basis:timingBasis,digests,browser:browser.version(),compression:process.versions.zlib,profiles,
       mode:networkOnly?'network-only':values.unthrottled?'unthrottled':'paired',
       reference_revision:revision,reference_decision_sha256:decisionDigest,legacy_reference:legacyReference,
       baseline_sha256:baselineDigest,driver_sha256:driverDigest,harness_sha256:harnessDigest,
@@ -571,7 +573,7 @@ async function main(){
   }
 }
 
-module.exports={assetPath,category,checkNetwork,legacySearchReference,networkWindows,requestLedger,
+module.exports={assetPath,category,checkNetwork,legacySearchReference,navigationTimes,networkWindows,requestLedger,
   responseWire,startServer,validateTrials,verifyWires};
 if(require.main===module)main().catch(error=>{
   process.stderr.write(error.message+'\n');
