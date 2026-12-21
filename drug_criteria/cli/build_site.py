@@ -4,6 +4,8 @@ import shutil
 import sys
 import tempfile
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
@@ -97,10 +99,49 @@ def prepare_publication(data_root: Path, documents: list[dict], *, paired: bool,
                               frozenset(row["popup_id"] for row, _ in excluded))
 
 
+def _read_series_part(task):
+    data_root, series, mode, phase1, pages = task
+    restricted = BookText() if phase1 and series != "mohw_benefit" else None
+    if pages:
+        for text in book_page_texts(data_root, series):
+            restricted.add(text)
+        return series, None, restricted
+    options = {"hira_book_mode": mode}
+    if restricted is not None:
+        options["record_book_text"] = restricted.add
+    return series, load_series(data_root, series, **options), restricted
+
+
+def publication_series(data_root, include_series, mode, phase1, workers):
+    if workers < 1:
+        raise ValueError("원장 읽기 프로세스 수는 1 이상이어야 합니다.")
+    tasks = []
+    for series in SERIES_LABELS:
+        if series not in include_series and not (data_root / "items" / f"{series}.jsonl").exists():
+            continue
+        if phase1 and series != "mohw_benefit":
+            tasks.append((data_root, series, mode, phase1, True))
+        tasks.append((data_root, series, mode, phase1, False))
+
+    documents, notes = [], {}
+    restricted = BookText() if phase1 else None
+    # Consume results in source order even if a later book finishes first.
+    count = min(workers, len(tasks))
+    with (ProcessPoolExecutor(max_workers=count) if count > 1 else nullcontext()) as pool:
+        run = pool.map if pool else map
+        for series, result, book in run(_read_series_part, tasks):
+            if book is not None:
+                restricted.include(book)
+            if result is not None:
+                rows, notes[series] = result
+                documents.extend(rows)
+    return documents, notes, restricted
+
+
 def publish(data_root: Path, public: Path, *, include_hira: bool = False, replace_output: bool = True,
             include_series: tuple[str, ...] = (), hira_book_mode: str = "links",
             semantic_cache: Path | None = None, semantic_threads: int = 4, phase1: bool = False,
-            audit_dir: Path | None = None) -> None:
+            audit_dir: Path | None = None, series_workers: int = 1) -> None:
     if phase1 and hira_book_mode != "links":
         raise ValueError("수록 범위 게시에는 심평원 책자 링크 방식이 필요합니다.")
     if hira_book_mode == "body":
@@ -136,18 +177,8 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
         if paired and (snapshot != database_snapshot(database)
                        or not matches_ingest_run(database, normalized, snapshot)):
             raise IngestedWrapsError()
-        series_documents, series_notes = [], {}
-        restricted = BookText() if phase1 else None
-        for series in SERIES_LABELS:
-            if series not in include_series and not (data_root / "items" / f"{series}.jsonl").exists():
-                continue
-            options = {"hira_book_mode": hira_book_mode}
-            if restricted is not None and series != "mohw_benefit":
-                for text in book_page_texts(data_root, series):
-                    restricted.add(text)
-                options["record_book_text"] = restricted.add
-            additions, series_notes[series] = load_series(data_root, series, **options)
-            series_documents.extend(additions)
+        series_documents, series_notes, restricted = publication_series(
+            data_root, include_series, hira_book_mode, phase1, series_workers)
         inputs = load_site_inputs(data_root, publication=publication, include_hira=include_hira,
                                   series_documents=series_documents, series_notes=series_notes)
         for kind, subject, *values in inputs.permit_route_drift:
@@ -363,6 +394,7 @@ def main() -> None:
     parser.add_argument("--include-hira", action="store_true", help="HIRA 스냅샷이 없으면 빌드를 중단")
     parser.add_argument("--semantic-cache", type=Path,
                         help="이 경로의 고정 임베딩 모델로 유사 기준 조회를 만들고 추론 캐시를 저장")
+    parser.add_argument("--series-workers", type=int, default=1, help="원장과 심평원 책자를 읽을 최대 프로세스 수")
     parser.add_argument("--semantic-threads", type=int, default=4, help="임베딩 추론에 사용할 CPU 스레드 수")
     parser.add_argument("--require-series", action="store_true", help="보험급여·항암요법·심사지침 원장 필수")
     parser.add_argument("--hira-book-mode", choices=("links", "body"), default="links",
@@ -384,7 +416,7 @@ def main() -> None:
         publish(args.data_dir, output, include_hira=args.include_hira, replace_output=args.output is None,
                 include_series=selected, hira_book_mode=args.hira_book_mode,
                 semantic_cache=args.semantic_cache, semantic_threads=args.semantic_threads,
-                phase1=args.hira_book_mode == "links", audit_dir=args.audit_dir)
+                phase1=args.hira_book_mode == "links", audit_dir=args.audit_dir, series_workers=args.series_workers)
     except (FingerprintWriteError, HiraPublicationError, IngestedWrapsError, PublicationInputError,
             SourceParagraphError, OSError, ValueError, TypeError, KeyError) as error:
         raise SystemExit(str(error)) from None
