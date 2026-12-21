@@ -28,10 +28,18 @@
    "revision_id": "202202007-7a5b8bce",
    "content_sha256": "7a5b8bce922bcd7e9a40efef668aac006bb0ecda7a5a1cf9413ae1e5a68501f3",
    "text": "성인 1일 1-4캡슐을 개봉하지 않고 물과 함께 삼킨다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202007/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
-   "last_observed_at": "2026-12-13T05:27:21Z"
+   "last_observed_at": "2026-12-13T05:27:21Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202007/UD",
+   "official_revision_date": "20220513"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T21:23:27Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "7a5b8bce922bcd7e9a40efef668aac006bb0ecda7a5a1cf9413ae1e5a68501f3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202007/UD"
  ]
 }

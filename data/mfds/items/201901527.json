@@ -2,7 +2,7 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "201901527",
- "item_name": "뉴만틴정(메만틴염산염)",
+ "item_name": "뉴만틴정10밀리그램(메만틴염산염)",
  "entp_name": "한국프라임제약(주)",
  "permit_date": "20190312",
  "cancel_date": "",
@@ -12,15 +12,20 @@
  "edi_code": "663607660",
  "atc_code": "N06DX01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201901527",
+ "material_name": "총량 : 1정257.5밀리그램|성분명 : 메만틴염산염|분량 : 10|단위 : 밀리그램|규격 : USP|성분정보 : 메만틴으로서 8.31mg",
+ "pack_unit": "30정/병,100정/병",
+ "chart": "흰색의 장방형 필름코팅정제",
  "revisions": [
   {
    "revision_id": "201901527-4e0bf075",
    "content_sha256": "4e0bf075792576c8168dadb448bd5f4352609483edf18a5f590886ef4dde9a5a",
    "ee_text": "중등도에서 중증의 알츠하이머병 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901527/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-28T13:25:05Z",
-   "last_observed_at": "2026-12-13T05:26:32Z",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-21T21:10:00Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901527/EE",
+   "official_revision_date": "2019-03-12"
   }
  ],
  "usage_revisions": [
@@ -33,5 +38,11 @@
    "first_observed_at": "2026-12-13T05:26:32Z",
    "last_observed_at": "2026-12-13T05:26:32Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:10:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4e0bf075792576c8168dadb448bd5f4352609483edf18a5f590886ef4dde9a5a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201901527/EE"
  ]
 }

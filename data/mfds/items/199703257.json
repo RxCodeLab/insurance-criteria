@@ -17,10 +17,12 @@
    "revision_id": "199703257-77475a39",
    "content_sha256": "77475a39c64e41bcefcb28cdc8c32464fedcdbe773263c370915c0c370b82d21",
    "ee_text": "1. 주효능 효과 다음 질환 및 증상에 있어서 제산효과 : 위.십이지장궤양, 위산과다, 급.만성 위염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703257/EE",
+   "ee_doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:24Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703257/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:13:23Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "77475a39c64e41bcefcb28cdc8c32464fedcdbe773263c370915c0c370b82d21",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703257/EE"
  ]
 }

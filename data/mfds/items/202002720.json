@@ -2,7 +2,7 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "202002720",
- "item_name": "탐스웰서방정0.4밀리그램(탐스로신염산염)",
+ "item_name": "시워날서방정0.4밀리그램(탐스로신염산염)",
  "entp_name": "대원제약(주)",
  "permit_date": "20200417",
  "cancel_date": "",
@@ -12,16 +12,21 @@
  "edi_code": "671807660",
  "atc_code": "G04CA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202002720",
- "history_fetched_at": "2026-08-27T13:23:17Z",
+ "material_name": "총량 : 1정232.145밀리그램|성분명 : 탐스로신염산염|분량 : 0.4|단위 : 밀리그램|규격 : EP|성분정보 :",
+ "pack_unit": "30정/병,100정/병",
+ "chart": "흰색의 원형 서방성 필름코팅정",
+ "history_fetched_at": "2026-12-21T21:10:00Z",
  "revisions": [
   {
    "revision_id": "202002720-0747867b",
    "content_sha256": "0747867b0dc6df1e1a84615fada25aefd3386ec3c82fbe8af46fc82ae103189f",
    "ee_text": "양성 전립샘비대증에 따른 배뇨장애",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002720/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T13:23:17Z",
-   "last_observed_at": "2026-11-28T21:15:28Z",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-21T21:10:00Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002720/EE",
+   "official_revision_date": "2020-04-17"
   }
  ],
  "usage_revisions": [
@@ -34,5 +39,10 @@
    "first_observed_at": "2026-12-13T05:26:54Z",
    "last_observed_at": "2026-12-13T05:26:54Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0747867b0dc6df1e1a84615fada25aefd3386ec3c82fbe8af46fc82ae103189f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202002720/EE"
  ]
 }

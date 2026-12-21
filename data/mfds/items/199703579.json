@@ -17,10 +17,12 @@
    "revision_id": "199703579-e992e107",
    "content_sha256": "e992e107f54ee1c9811c98b00177763d3b71b4e91a303dce2a8d05067ed8a8ba",
    "ee_text": "협심증.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703579/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:31Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703579/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:15:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e992e107f54ee1c9811c98b00177763d3b71b4e91a303dce2a8d05067ed8a8ba",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703579/EE"
  ]
 }

@@ -12,27 +12,56 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202100736",
- "history_fetched_at": "2026-08-27T13:03:23Z",
+ "material_name": "총량 : 1캡슐1,120밀리그램|성분명 : 아세트아미노펜|분량 : 200.00|단위 : 밀리그램|규격 : USP|성분정보 : ;총량 : 1캡슐1,120밀리그램|성분명 : 슈도에페드린염산염|분량 : 15.00|단위 : 밀리그램|규격 : USP|성분정보 : ;총량 : 1캡슐1,120밀리그램|성분명 : dl-메틸에페드린염산염|분량 : 12.50|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 1캡슐1,120밀리그램|성분명 : 클로르페니라민말레산염|분량 : 1.25|단위 : 밀리그램|규격 : KP|성분정보 :",
+ "pack_unit": "내수용 - 12캡슐/피티피,수출용 - 10캡슐/피티피",
+ "chart": "미황색(연노랑) 내지 엷은 주황색의 투명한 내용물을 함유한 주황색의 투명한 타원형 연질캡슐",
+ "history_fetched_at": "2026-12-21T21:10:01Z",
  "revisions": [
   {
    "revision_id": "202100736-caf21171",
    "content_sha256": "caf21171efa2acaa522d6648a00a94a032671aedf15a25de08d009366348abe3",
    "ee_text": "감기의 제증상(여러증상)(콧물, 코막힘, 재채기, 인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100736/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T13:03:23Z",
    "last_observed_at": "2026-11-28T21:15:29Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100736/EE",
+   "official_revision_date": "2021-01-25"
   }
  ],
  "usage_revisions": [
   {
+   "revision_id": "202100736-82a97db8",
+   "content_sha256": "82a97db8197f85a312f77f7ebf1f5b17c58cffc26c9d3f0bbddb2bedf1189bb5",
+   "text": "만 8세 이상 및 만 15세 미만 : 1일 3회, 1회 1캡슐 식후 30분에 복용 만 15세 이상 및 성인 : 1일 3회, 1회 2캡슐 식후 30분에 복용",
+   "doc_id": "16",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-21T21:10:01Z",
+   "last_observed_at": "2026-12-21T21:10:01Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100736/UD",
+   "official_revision_date": "20261221"
+  },
+  {
    "revision_id": "202100736-a0fcada5",
    "content_sha256": "a0fcada5b83bf3c75078b5821e0002fc264ea7ea59797afbcf6fccb9e0d3fc1e",
    "text": "만 15세 이상 및 성인 : 1일 3회, 1회 2캡슐 식후 30분에 복용",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100736/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:05Z",
-   "last_observed_at": "2026-12-13T05:27:05Z"
+   "last_observed_at": "2026-12-13T05:27:05Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100736/UD",
+   "official_revision_date": "20210125"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "caf21171efa2acaa522d6648a00a94a032671aedf15a25de08d009366348abe3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100736/EE"
+ ],
+ "usage_history_fetched_at": "2026-12-21T21:10:01Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "82a97db8197f85a312f77f7ebf1f5b17c58cffc26c9d3f0bbddb2bedf1189bb5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202100736/UD"
  ]
 }

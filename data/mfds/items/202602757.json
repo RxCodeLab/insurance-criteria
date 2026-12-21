@@ -2,7 +2,7 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "202602757",
- "item_name": "데이원액(삼두해정탕)",
+ "item_name": "알쎈액(삼두해정탕)",
  "entp_name": "경남제약(주)",
  "permit_date": "20260914",
  "cancel_date": "",
@@ -12,15 +12,20 @@
  "edi_code": "",
  "atc_code": "",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202602757",
+ "material_name": "총량 : 1병75밀리리터|성분명 : 흑두|분량 : 2.500|단위 : 그램|규격 : 생규|성분정보 : ;총량 : 1병75밀리리터|성분명 : 택사|분량 : 0.625|단위 : 그램|규격 : KP|성분정보 : ;총량 : 1병75밀리리터|성분명 : 건강|분량 : 0.375|단위 : 그램|규격 : KP|성분정보 : ;총량 : 1병75밀리리터|성분명 : 갈근|분량 : 2.500|단위 : 그램|규격 : KP|성분정보 : 푸에라린(으)로서 70.0 밀리그램;총량 : 1병75밀리리터|성분명 : 녹두|분량 : 2.500|단위 : 그램|규격 : 생규|성분정보 : ;총량 : 1병75밀리리터|성분명 : 적소두|분량 : 2.500|단위 : 그램|규격 : 생규|성분정보 : ;총량 : 1병75밀리리터|성분명 : 창출|분량 : 1.880|단위 : 그램|규격 : KP|성분정보 : ;총량 : 1병75밀리리터|성분명 : 진피(陳皮)|분량 : 1.250|단위 : 그램|규격 : KP|성분정보 : 헤스피리딘(으)로서 50.0 밀리그램;총량 : 1병75밀리리터|성분명 : 복령|분량 : 1.250|단위 : 그램|규격 : KP|성분정보 : ;총량 : 1병75밀리리터|성분명 : 모과|분량 : 1.250|단위 : 그램|규격 : 생규|성분정보 : ;총량 : 1병75밀리리터|성분명 : 반하|분량 : 1.250|단위 : 그램|규격 : KP|성분정보 : ;총량 : 1병75밀리리터|성분명 : 신곡|분량 : 0.875|단위 : 그램|규격 : 생규|성분정보 :",
+ "pack_unit": "75밀리리터/병",
+ "chart": "갈색 유리병에 든 특이한 방향성이 있는 갈색의 불투명한 액제",
  "revisions": [
   {
    "revision_id": "202602757-7f046bff",
    "content_sha256": "7f046bff9a28af077188faa8495901fecd3bfab5b7523163f36095c7589f8bcb",
    "ee_text": "과음으로 인한 소화기능장애, 음주로 인한 구토, 목마름, 두통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602757/EE",
+   "ee_doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-26T17:31:23Z",
-   "last_observed_at": "2026-12-13T05:27:48Z"
+   "last_observed_at": "2026-12-21T21:10:01Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602757/EE",
+   "official_revision_date": "2026-09-14"
   }
  ],
  "usage_revisions": [
@@ -33,5 +38,11 @@
    "first_observed_at": "2026-12-13T05:27:48Z",
    "last_observed_at": "2026-12-13T05:27:48Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:10:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7f046bff9a28af077188faa8495901fecd3bfab5b7523163f36095c7589f8bcb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202602757/EE"
  ]
 }

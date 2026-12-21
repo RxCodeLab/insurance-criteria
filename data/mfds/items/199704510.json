@@ -17,10 +17,12 @@
    "revision_id": "199704510-755df466",
    "content_sha256": "755df466f70e081f5372e3076e02adff4771372504465d0550184a15939ac9cd",
    "ee_text": "알레르기성천식,알레르기성비염등 알레르기성 질환의 치료제(원인 치료제)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704510/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:32Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704510/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:16:23Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "755df466f70e081f5372e3076e02adff4771372504465d0550184a15939ac9cd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704510/EE"
  ]
 }

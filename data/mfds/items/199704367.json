@@ -17,10 +17,12 @@
    "revision_id": "199704367-66750a40",
    "content_sha256": "66750a40e80a10bd085adf04ff2e73b35ccca30f7b4d35903948220a2394fff5",
    "ee_text": "성인 : 수술시 마취 유도 및 유지 유아 및 소아 : 수술시 마취의 유지",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704367/EE",
+   "ee_doc_id": "15",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:32Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704367/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:16:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "66750a40e80a10bd085adf04ff2e73b35ccca30f7b4d35903948220a2394fff5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704367/EE"
  ]
 }

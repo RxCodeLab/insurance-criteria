@@ -17,10 +17,12 @@
    "revision_id": "199703205-27b0af7d",
    "content_sha256": "27b0af7de2dfff87c06d6ac110d2e602b8636d917de3d527b677ac9850e6e621",
    "ee_text": "(정제)(산제) 다음 경우의 칼슘과 인의 보급 1. 골다공증(뼈엉성증), 골(뼈)절치유 촉진 2. 임신ㆍ수유부",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703205/EE",
+   "ee_doc_id": "22",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:24Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703205/EE",
+   "official_revision_date": "2021-05-18"
   },
   {
    "revision_id": "199703205-951c6945",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:13:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "27b0af7de2dfff87c06d6ac110d2e602b8636d917de3d527b677ac9850e6e621",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703205/EE"
  ]
 }

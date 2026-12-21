@@ -17,10 +17,12 @@
    "revision_id": "199703373-522047f9",
    "content_sha256": "522047f9978b1d35ac54145a3a369befc6a25663c704ab60da3b48c947cc6990",
    "ee_text": "정신분열증, 기타의 정신병, 조증, 구역·구토, 딸꾹질, 인공동면, 정신병적 장애에서의 증상으로 나타나는 불안·긴장·흥분",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703373/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:26Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703373/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:13:59Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "522047f9978b1d35ac54145a3a369befc6a25663c704ab60da3b48c947cc6990",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703373/EE"
  ]
 }

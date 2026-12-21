@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702798",
- "history_fetched_at": "2026-08-27T13:34:40Z",
+ "history_fetched_at": "2026-12-21T21:10:03Z",
  "revisions": [
   {
    "revision_id": "199702798-40b74e90",
    "content_sha256": "40b74e90f4c818b9754b3fc2c54361a5bd0d8f8f200b2750c26d185677e04399",
    "ee_text": "1. 말초동맥 순환장애(간헐성 파행증(이따금 절뚝거림))의 치료 2. 어지러움, 혈관성 및 퇴행성 이명(귀울림) 3. 이명(귀울림), 두통, 기억력감퇴, 집중력장애, 우울감, 어지러움 등의 치매성 증상을 수반하는 기질성 뇌기능장애의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702798/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-27T13:34:40Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702798/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "40b74e90f4c818b9754b3fc2c54361a5bd0d8f8f200b2750c26d185677e04399",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702798/EE"
  ]
 }

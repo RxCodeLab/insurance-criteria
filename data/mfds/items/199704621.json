@@ -17,10 +17,12 @@
    "revision_id": "199704621-240f8144",
    "content_sha256": "240f8144935ce3ccf91ccabcf6656ffaf77fda45b40efd827f580ff13bcd54e2",
    "ee_text": "1. 심한 통증의 완화 2. 심한 기침발작의 진정 3. 전신마취의 보조",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704621/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:35Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704621/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:17:30Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "240f8144935ce3ccf91ccabcf6656ffaf77fda45b40efd827f580ff13bcd54e2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704621/EE"
  ]
 }

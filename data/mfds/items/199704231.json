@@ -17,10 +17,12 @@
    "revision_id": "199704231-96506551",
    "content_sha256": "96506551e53893c568044eec7ba35234fd8f5b97fb1830c2ecd0c23fcec68080",
    "ee_text": "1. 정신분열병 2. 양극성장애 - 양극성장애 I형과 관련된 조증 및 혼재삽화의 치료 - 올란자핀 투여로 조증삽화에 반응을 보인 환자들에 있어서 양극성 장애의 재발방지 - 양극성장애 I형과 관련된 우울삽화의 급성 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704231/EE",
+   "ee_doc_id": "28",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:31Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704231/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:16:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "96506551e53893c568044eec7ba35234fd8f5b97fb1830c2ecd0c23fcec68080",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704231/EE"
  ]
 }

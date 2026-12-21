@@ -17,10 +17,12 @@
    "revision_id": "199703029-f1b3a0b9",
    "content_sha256": "f1b3a0b9ad12a38abaa45e6d2dfe3431558abbd9ccdc5730135ddda4ba3db973",
    "ee_text": "* 에스포젠주, 에스포젠프리필드주 제제에 한함 1. 만성신부전 환자에게 나타나는 빈혈 1) 증후성 빈혈 2) 수혈이 필요한 빈혈",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703029/EE",
+   "ee_doc_id": "17",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:23Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703029/EE",
+   "official_revision_date": "2020-12-21"
   },
   {
    "revision_id": "199703029-599dcaf2",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:12:17Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f1b3a0b9ad12a38abaa45e6d2dfe3431558abbd9ccdc5730135ddda4ba3db973",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703029/EE"
  ]
 }

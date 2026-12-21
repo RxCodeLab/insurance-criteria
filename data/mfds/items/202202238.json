@@ -28,10 +28,18 @@
    "revision_id": "202202238-f2dcba5a",
    "content_sha256": "f2dcba5a5aca4562264fbfe6dac5a83b6ef36af0388abd8c279b0f44d738cb50",
    "text": "⓵ 위궤양, 십이지장궤양, 문합부궤양, 상부소화관출혈(소화성궤양, 급성스트레스성궤양, 출혈성위염에 의한), 역류성식도염, 졸링거-엘리슨증후군 : 보통 성인에게 파모티딘으로서 1회 20mg을 1일 2회(아침식사후, 저녁식사후 또는 취침전) 경구투여한다. 또한 1회 40mg을 1일 1회(취침전) 경구투여할 수 있다. 연령·증상에 따라 적절히 증감한다. 단, 상부소화관출혈의 경우에는 보통 주사제로 치료를 개시하고, 내복이 가능하게 된 후에는 경구투여로 바꾼다. ⓶ 하기질환의 위점막병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성증악기 : 보통 성인에게 파모티딘으로서 1회 10mg을 1일 2회(아침식사후, 저녁식사후 또는 취침전) 경구투여한다. 또한 1회 20mg을 1일 1회(취침전) 경구투여할 수 있다. 연령·증상에 따라 적절히 증감한다. <용법·용량과 관련한 사용상의 주의사항> 신기능 저하 환자에 대한 투여 방법 : 파모티딘은 주로 신장에서 미변화체로 배설된다. 신기능저하환자에게 파모티딘을 투여할 경우, 신기능 저하와 함께 혈중미변화체농도가 상승하고, 뇨중 배설이 감소하므로 다음 투여방법을 참고로 할 것. <1일 20mg 1일 2회 투여를 기준으로 하는 경우> Creatinine Clearance (mL/min) 투여방법 Ccr ≥ 60 1회 20mg, 1일 2회 60 > Ccr > 30 1회 20mg, 1일 1회 1회 10mg, 1일 2회 30 ≥ Ccr 1회 20mg, 2~3일 1회 1회 10mg, 1일 1회 투석환자 1회 20mg, 투석후 1회 1회 10mg, 1일 1회",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202238/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
-   "last_observed_at": "2026-12-13T05:27:21Z"
+   "last_observed_at": "2026-12-13T05:27:21Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202238/UD",
+   "official_revision_date": "20220526"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T21:29:16Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f2dcba5a5aca4562264fbfe6dac5a83b6ef36af0388abd8c279b0f44d738cb50",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202238/UD"
  ]
 }

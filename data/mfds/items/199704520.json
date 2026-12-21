@@ -17,10 +17,12 @@
    "revision_id": "199704520-686696a5",
    "content_sha256": "686696a586c2c1458d8b8946129c6fdd46cc87b053d1e4adaa0748823eec3069",
    "ee_text": "궤양성 대장염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704520/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:33Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704520/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:16:54Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "686696a586c2c1458d8b8946129c6fdd46cc87b053d1e4adaa0748823eec3069",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704520/EE"
  ]
 }

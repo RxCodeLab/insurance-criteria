@@ -12,15 +12,20 @@
  "edi_code": "642404021,642404023",
  "atc_code": "R05FA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201505486",
+ "material_name": "총량 : 100밀리리터|성분명 : 디히드로코데인타르타르산염|분량 : 50|단위 : 밀리그램|규격 : EP|성분정보 : ;총량 : 100밀리리터|성분명 : dl-메틸에페드린염산염|분량 : 131|단위 : 밀리그램|규격 : JP|성분정보 : ;총량 : 100밀리리터|성분명 : 클로르페니라민말레산염|분량 : 15|단위 : 밀리그램|규격 : EP|성분정보 : ;총량 : 100밀리리터|성분명 : 염화암모늄|분량 : 1000|단위 : 밀리그램|규격 : EP|성분정보 :",
+ "pack_unit": "20포/상자[20mL/포 X 20]",
+ "chart": "알루미늄 호일 파우치에 든 엷은 빨강색의 오렌지향을 가지는 시럽제",
  "revisions": [
   {
    "revision_id": "201505486-da6ae941",
    "content_sha256": "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
    "ee_text": "기침, 가래",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505486/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:24:45Z",
    "last_observed_at": "2026-12-13T05:26:04Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505486/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +38,11 @@
    "first_observed_at": "2026-12-13T05:26:04Z",
    "last_observed_at": "2026-12-13T05:26:04Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:10:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "da6ae941bfe4a46693189cf70b524d3fd9a3cebea6e5f19f12abf6f835dc98da",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201505486/EE"
  ]
 }
