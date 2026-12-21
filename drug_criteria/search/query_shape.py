@@ -4,6 +4,7 @@ import unicodedata
 from drug_criteria.contracts.criteria_constants import PUMMYEONG
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.coverage_dates import parse_date
+from drug_criteria.contracts.procedure_names import name_key
 from drug_criteria.contracts.stage4b import exact_key, known_code
 from drug_criteria.contracts.text_normalization import compact_name
 
@@ -248,10 +249,18 @@ def query_shape(phrase: str, names=(), product_codes=(), citations=()) -> str:
     return "product" if product_query(phrase)[0] in names else "general"
 
 
+def procedure_name(phrase: str, lookup: dict | None):
+    names = lookup and lookup.get("procedure_map")
+    return names.get(name_key(phrase)) if names else None
+
+
 def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
     key, _ = product_query(phrase)
     if canonical := aliases.get(key):
         return canonical
+    if pair := procedure_name(phrase, lookup):
+        phrase = normalize_query_text(pair[1])
+        key, _ = product_query(phrase)
     if lookup and korean_phrase(phrase) and (key in lookup["terms"] or key in lookup["title_terms"]):
         return key
     return phrase

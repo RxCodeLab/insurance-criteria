@@ -15,6 +15,7 @@ PACKAGE = "drug_criteria"
 ROOT_SHIMS = {"build_site", "ingest", "search"}
 CLI_MODULES = {
     f"{PACKAGE}.cli.{name}" for name in (
+        "procedure_names",
         "adjacent",
         "audit_attachment_cache",
         "audit_hira_drug",
@@ -67,6 +68,7 @@ IMPLEMENTATION_ENTRIES = {
     "sources.law.drug",
 }
 PURE_MODULES = {
+    "contracts.procedure_names", "parsing.fee_list",
     "contracts.lookup_text", "contracts.permit_names",
     "ontology.aliases", "rules.compare", "rules.evaluate", "l1.benefit_succession", "l1.ledger_schedule",
     "contracts.coverage_dates", "contracts.coverage_display", "contracts.ledger",
@@ -107,6 +109,10 @@ UNSAFE_NAMES = {
 }
 
 ALLOWED_IMPORTS = {
+    "sources.law.fee_list": {"sources.law.drug"},
+    "cli.procedure_names": {"contracts.criterion_codes", "contracts.procedure_names", "infra.common",
+                            "parsing.documents", "parsing.fee_list", "search.local", "search.query_shape",
+                            "sources.law.fee_list", "storage.search_records", "storage.stage4b", "verify.coverage"},
     "cli.check_permit_route_evidence": {"search.permit_route_audit", "storage.product_identity"},
     "cli.rebuild_permit_link_coverage": {
         "infra.common", "search.permit_crosswalk", "storage.product_identity",
@@ -482,8 +488,10 @@ ALLOWED_IMPORTS = {
     "storage.rule_review": {"contracts.paths", "storage.rule_defaults"},
     "storage.semantic": {"infra.common"},
     "contracts.criterion_codes": {"contracts.hira_products"},
+    "contracts.procedure_names": set(),
+    "parsing.fee_list": set(),
     "search.indexes": {"contracts.criteria_constants", "contracts.criterion_text", "contracts.site_series", "contracts.criterion_codes"},
-    "search.local": {"contracts.criteria_constants", "contracts.lookup_scoring", "contracts.lookup_text", "contracts.site_series",
+    "search.local": {"contracts.procedure_names", "contracts.criteria_constants", "contracts.lookup_scoring", "contracts.lookup_text", "contracts.site_series",
                      "contracts.criterion_codes", "contracts.source_authorization", "search.query_shape", "storage.search_records"},
     "search.response": {"contracts.code_tokens", "contracts.coverage_dates", "contracts.ontology_checks",
                         "contracts.site_series", "contracts.source_authorization", "contracts.lookup_text"},
@@ -500,7 +508,7 @@ ALLOWED_IMPORTS = {
                                  "contracts.product_names", "search.permit_links", "search.permit_route_audit",
                                  "search.product_identity_normalize", "search.product_membership"},
     "search.product_shards": {"contracts.hira_products", "search.query_shape"},
-    "search.query_shape": {"contracts.coverage_dates", "contracts.criteria_constants", "contracts.criterion_codes",
+    "search.query_shape": {"contracts.procedure_names", "contracts.coverage_dates", "contracts.criteria_constants", "contracts.criterion_codes",
                            "contracts.stage4b", "contracts.text_normalization"},
     "search.names": {"contracts.criteria_constants", "contracts.permit_names", "contracts.product_names", "search.mfds_match"},
     "site.annex": {"contracts.public_paths", "site.criterion", "site.data", "site.metadata"},

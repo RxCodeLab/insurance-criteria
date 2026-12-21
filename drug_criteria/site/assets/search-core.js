@@ -145,9 +145,18 @@ function queryShape(phrase,names={},productCodes=new Set(),citations={}){
   if(code&&(productCodes.has(code)||own(citations,code)))return 'code';
   return own(names,productQuery(phrase)[0])?'product':'general';
 }
+const nameKey=text=>normalizeSearchText(text).replace(/[- ]+/g,' ').trim();
+function procedureName(phrase,lookup){
+  return lookup?.procedureMap?.get(nameKey(phrase))??null;
+}
 function criteriaPhrase(phrase,aliases,lookup){
-  const [key]=productQuery(phrase);
+  let [key]=productQuery(phrase);
   if(own(aliases,key)&&aliases[key])return aliases[key];
+  const pair=procedureName(phrase,lookup);
+  if(pair){
+    phrase=normalizeSearchText(pair[1]);
+    [key]=productQuery(phrase);
+  }
   if(lookup&&koreanPhrase(phrase)&&(own(lookup.terms,key)||own(lookup.title_terms,key)))return key;
   return phrase;
 }
@@ -359,7 +368,18 @@ function checkedLookup(lookup){
     Object.values(lookup.forms).every(list=>isIndexList(list,size))&&isIndexList(lookup.formless,size)&&isStrings(lookup.generic)&&
     !['response_feed_runs','response_index_sha256','response_origins_sha256','response_spec','quantity_terms'].some(name=>own(lookup,name));
   if(!valid)throw new Error('유사 기준 자료 형식을 확인할 수 없습니다.');
-  return lookup;
+  if(!own(lookup,"procedure_names")&&!own(lookup,"procedureMap"))return lookup;
+  const pairs=own(lookup,'procedure_names')?lookup.procedure_names:[];
+  const procedureMap=new Map();
+  if(!Array.isArray(pairs))throw new Error('영문 행위명 목록 형식이 잘못되었습니다.');
+  for(const pair of pairs){
+    if(!Array.isArray(pair)||pair.length!==2||typeof pair[0]!=='string'||typeof pair[1]!=='string'||
+       !/^[A-Za-z][ -~]*$/.test(pair[0])||!/[A-Za-z]{3}/.test(pair[0])||pair[0]!==pair[0].trim()||
+       !/[가-힣]/.test(pair[1])||pair[1]!==pair[1].replace(/\s+/g,' ').trim()||/\[[^\]]*\]|\([^)]*\)/.test(pair[1])||
+       procedureMap.has(nameKey(pair[0])))throw new Error('영문 행위명 또는 한글 대응명이 잘못되었습니다.');
+    procedureMap.set(nameKey(pair[0]),pair);
+  }
+  return {...lookup,procedureMap};
 }
 function validFeedRuns(runs){
   return Array.isArray(runs)&&runs.every(run=>
@@ -849,6 +869,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

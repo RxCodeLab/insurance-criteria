@@ -2,6 +2,7 @@ import re
 from dataclasses import dataclass
 
 from drug_criteria.contracts.criteria_constants import ROLE_ORDER
+from drug_criteria.contracts.procedure_names import procedure_map
 from drug_criteria.contracts.lookup_scoring import LOOKUP_VERSION, unpack_terms
 from drug_criteria.contracts.lookup_text import form_bases, lookup_words, query_forms
 from drug_criteria.contracts.site_series import notice_heading
@@ -196,7 +197,10 @@ def checked_lookup(lookup: object) -> dict:
     )
     if not valid:
         raise ValueError(message)
-    return lookup
+    # Older v3 sites have no procedure table. Never trust a precomputed map from the wire.
+    if "procedure_names" not in lookup and "procedure_map" not in lookup:
+        return lookup
+    return {**lookup, "procedure_map": procedure_map(lookup.get("procedure_names", []))}
 
 
 def _ranked(lookup: dict, scores: dict[int, tuple[int, ...]]) -> list[tuple[int, tuple[int, ...]]]:

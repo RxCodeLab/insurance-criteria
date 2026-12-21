@@ -758,3 +758,19 @@ test('the dated state reader reads only the records it is asked about and agrees
     assert.deepStrictEqual(reader.empty(), full.empty);
   }
 });
+
+test('whole procedure names preserve product precedence and legacy lookups',()=>{
+  const raw=lookupFixture.lookup,pair=['Root Planing','치근활택술'];
+  const lookup=core.checkedLookup({...raw,procedure_names:[pair]});
+  assert.equal(core.criteriaPhrase('root planing',{},core.checkedLookup(raw)),'root planing');
+  for(const term of ['ROOT  Planing','root-planing','Root–Planing','Ｒｏｏｔ Ｐｌａｎｉｎｇ','Root Planing']){
+    assert.equal(core.criteriaPhrase(term,{},lookup),'치근활택술');
+  }
+  for(const term of ['ct','test','mri','planing','root planning','root planing scaling']){
+    assert.equal(core.criteriaPhrase(term,{},lookup),term);
+  }
+  assert.equal(core.criteriaPhrase('root planing',{[core.productQuery('root planing')[0]]:'제품'},lookup),'제품');
+  for(const pairs of [null,{},[pair,['root-planing','다른이름']],[['Root Planing','']],[['Ｒoot','치근']]]){
+    assert.throws(()=>core.checkedLookup({...raw,procedure_names:pairs}));
+  }
+});
