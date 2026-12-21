@@ -747,7 +747,7 @@ def test_build_site_no_longer_receives_collection_status():
     assert {"COLLECTION_STATUS", "LAW_FETCH"}.isdisjoint(build.get("env", {}))
     command = build["run"].replace("\\\n", "").split()
     assert command == [
-        "time", "python", "-m", "drug_criteria.cli.build_site", "--require-series", "--hira-book-mode", "links",
+        "time", "python", "-m", "drug_criteria.cli.build_site", "--require-series", "--hira-book-mode", "links", "--series-workers", "3",
         "--semantic-cache", '"$RUNNER_TEMP/semantic-cache"', "--audit-dir", '"$RUNNER_TEMP/publication-source"',
     ]
 
@@ -1874,3 +1874,26 @@ def test_secret_audit_distinguishes_pinned_schema_regex_from_a_credential_url(tm
     with pytest.raises(SystemExit) as failure:
         exec(compile(script, str(WORKFLOW), "exec"), {})
     assert failure.value.code == 1
+
+
+@pytest.mark.parametrize("failure", ["", "parse_benefit", "consolidate_benefit", "parse_hira_onc",
+                                    "hira_onc_notices", "parse_hira_guideline"])
+def test_series_normalization_waits_for_every_writer_and_fails_closed(tmp_path, failure):
+    script = _step("build", "Normalize benefit and HIRA series")["run"]
+    stub = """
+    python() {
+        name=${2##*.}
+        echo "$name" >> calls
+        test "$name" != "$FAIL"
+    }
+    """
+    result = subprocess.run(["bash", "-e", "-c", stub + script], cwd=tmp_path, env={**os.environ, "FAIL": failure})
+    assert (result.returncode == 0) == (not failure)
+    calls = (tmp_path / "calls").read_text().splitlines()
+    assert "parse_hira_guideline" in calls
+    for first, second in [("parse_benefit", "consolidate_benefit"), ("parse_hira_onc", "hira_onc_notices")]:
+        assert first in calls
+        if failure == first:
+            assert second not in calls
+        else:
+            assert calls.index(first) < calls.index(second)

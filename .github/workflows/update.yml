@@ -577,11 +577,20 @@ jobs:
           PY
       - name: Normalize benefit and HIRA series
         run: |
-          python -m drug_criteria.cli.parse_benefit
-          python -m drug_criteria.cli.consolidate_benefit
-          python -m drug_criteria.cli.parse_hira_onc
-          python -m drug_criteria.cli.hira_onc_notices build
-          python -m drug_criteria.cli.parse_hira_guideline
+          # Each series owns its output files. Join all writers before ingest.
+          (python -m drug_criteria.cli.parse_benefit &&
+           python -m drug_criteria.cli.consolidate_benefit) &
+          benefit=$!
+          (python -m drug_criteria.cli.parse_hira_onc &&
+           python -m drug_criteria.cli.hira_onc_notices build) &
+          oncology=$!
+          python -m drug_criteria.cli.parse_hira_guideline &
+          guideline=$!
+          failed=0
+          for pid in "$benefit" "$oncology" "$guideline"; do
+            wait "$pid" || failed=1
+          done
+          exit "$failed"
       - name: Normalize and build SQLite
         run: python -m drug_criteria.cli.ingest
       - name: Verify candidate publication
@@ -702,7 +711,7 @@ jobs:
           PY
       - name: Build static search
         run: >-
-          time python -m drug_criteria.cli.build_site --require-series --hira-book-mode links --semantic-cache "$RUNNER_TEMP/semantic-cache"
+          time python -m drug_criteria.cli.build_site --require-series --hira-book-mode links --series-workers 3 --semantic-cache "$RUNNER_TEMP/semantic-cache"
           --audit-dir "$RUNNER_TEMP/publication-source"
       - name: Check target page links
         run: python -m drug_criteria.cli.check_site_links public
@@ -724,7 +733,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/public-search/node_modules" node .github/scripts/public-search-browser.cjs \
             http://127.0.0.1:8765/ "$RUNNER_TEMP/public-search-browser.json"
           PYTHONPATH=. python .github/scripts/evaluate-public-search.py --site public --audit-dir "$RUNNER_TEMP/publication-source" \
-            --browser "$RUNNER_TEMP/public-search-browser.json" --receipt "$RUNNER_TEMP/public-search-verdict.json"
+            --cli-workers 3 --browser "$RUNNER_TEMP/public-search-browser.json" --receipt "$RUNNER_TEMP/public-search-verdict.json"
       - name: Build the network reference from current publication inputs
         id: network_reference
         if: github.event_name == 'push'
