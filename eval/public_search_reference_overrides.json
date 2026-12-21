@@ -82,5 +82,24 @@
         "bytes": 103
       }
     }
+  },
+  {
+    "commit": "8d419e992ebacb76140886785023b3d438af1765",
+    "reference": "73a95f687b87b59cd1cc17450fe3740a8d9d00a1",
+    "reason": "진료일 기준 응답을 첫 페이지 스크립트와 수록 범위 파일에 더해 생긴 전송량 증가. 요청 수는 같다. 로컬 CI 재현 측정은 첫 페이지 +6,479 B, 수록 범위 +787 B이며, 로컬과 CI 빌드의 작은 차이를 감안해 약 2% 여유를 둔다.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 6600
+      },
+      "coverage/phase1.json": {
+        "requests": 0,
+        "bytes": 850
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 7450
+      }
+    }
   }
 ]
