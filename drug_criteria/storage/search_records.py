@@ -162,6 +162,15 @@ class _PinParser(HTMLParser):
         self.pin: dict[str, str | None] | None = None
         self.collected = ""
 
+    def read(self, public: Path) -> None:
+        # Pins usually precede the full catalogue and embedded scripts. Keep
+        # HTMLParser state across the split for older pages and partial tags.
+        home = (public / "index.html").read_text(encoding="utf-8")
+        prefix = 8192
+        self.feed(home[:prefix])
+        if self.pin is None and not self.collected and len(home) > prefix:
+            self.feed(home[prefix:])
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "meta" and self.name is not None and self.pin is None:
             attributes = dict(reversed(attrs))
@@ -175,7 +184,7 @@ class _PinParser(HTMLParser):
 
 def published_request_day(public: Path, today: str) -> str:
     parser = _PinParser(None)
-    parser.feed((public / "index.html").read_text(encoding="utf-8"))
+    parser.read(public)
     try:
         parse_date(parser.collected)
     except ValueError:
@@ -185,7 +194,7 @@ def published_request_day(public: Path, today: str) -> str:
 
 def _pinned_bytes(public: Path, name: str, path: str) -> bytes | None:
     parser = _PinParser(name)
-    parser.feed((public / "index.html").read_text(encoding="utf-8"))
+    parser.read(public)
     if parser.pin is None or parser.pin.get("content") != path:
         return None
     content = (public / path).read_bytes()
@@ -197,7 +206,7 @@ def _read_search_asset(public: Path | None, name: str, filename: str, *, pin=Non
     if pin is None:
         parser = _PinParser(name)
         try:
-            parser.feed((public / "index.html").read_text(encoding="utf-8"))
+            parser.read(public)
         except (OSError, ValueError):
             return None, None
         pin = parser.pin
@@ -327,7 +336,7 @@ def read_published_coverage(public: Path) -> tuple[dict, dict]:
     claims_by_revision = view.get("reviewed_claims", {})
     parser = _PinParser("reviewed-claims")
     try:
-        parser.feed((public / "index.html").read_text(encoding="utf-8"))
+        parser.read(public)
     except (OSError, ValueError):
         pass
     unavailable = set()
