@@ -149,6 +149,10 @@ def resolve_published(site: Path, phrase: str, day: str = "", *, lookup=None):
         raise ValueError("치료재료·행위 대상 색인을 확인할 수 없습니다.")
     if not manifest:
         return phrase, "", []
+    return resolve_with_manifest(site, manifest, phrase, day, lookup=lookup)
+
+
+def resolve_with_manifest(site, manifest, phrase, day, *, lookup=None):
     picked = day or min(filter(None, [manifest.get("collected"), today_kst()]))
     parsed = parse_query(phrase, picked)
     text, selected = parsed["query"], parsed["day"]

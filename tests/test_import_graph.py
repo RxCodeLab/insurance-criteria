@@ -110,7 +110,7 @@ UNSAFE_NAMES = {
 
 ALLOWED_IMPORTS = {
     "sources.law.fee_list": {"sources.law.drug"},
-    "cli.procedure_names": {"contracts.criterion_codes", "contracts.procedure_names", "infra.common",
+    "cli.procedure_names": {"contracts.stage4b", "search.stage4b", "contracts.criterion_codes", "contracts.procedure_names", "infra.common",
                             "parsing.documents", "parsing.fee_list", "search.local", "search.query_shape",
                             "sources.law.fee_list", "storage.search_records", "storage.stage4b", "verify.coverage"},
     "cli.check_permit_route_evidence": {"search.permit_route_audit", "storage.product_identity"},

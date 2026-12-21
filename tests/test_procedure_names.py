@@ -80,3 +80,84 @@ def test_exact_route_keeps_original_query_and_care_date(monkeypatch, tmp_path):
     phrase = "Removal of Pressure Corn 20261219"
     assert stage4b.resolve_published(tmp_path, phrase, lookup=lookup) == (pair[0].lower(), "20261219", ["criterion"])
     assert stage4b.resolve_published(tmp_path, phrase) == (pair[0].lower(), "20261219", [])
+
+
+def test_current_witnesses_are_sorted_and_keep_prefix_matches_separate():
+    from drug_criteria.contracts.procedure_names import current_evidence
+
+    assert current_evidence("하지", {"하지2매", "하지1매", "하지[일반]", "[하지]", "상지"}) == {
+        "exact": ["하지[일반]"], "prefix": ["하지1매", "하지2매"],
+    }
+
+
+def test_review_cannot_write_under_site(tmp_path, monkeypatch, capsys):
+    import sys
+    from drug_criteria.cli.procedure_names import main
+
+    site = tmp_path / "site"
+    site.mkdir()
+    alias = tmp_path / "alias"
+    alias.symlink_to(site)
+    monkeypatch.setattr(sys, "argv", ["procedure_names", "--site", str(site), "--output-dir", str(alias / "review")])
+    with pytest.raises(SystemExit):
+        main()
+    assert "게시 경로 밖" in capsys.readouterr().err
+    assert not list(site.iterdir())
+
+
+def test_failed_refresh_only_removes_its_own_download(tmp_path, monkeypatch):
+    from drug_criteria.cli import procedure_names
+
+    existing = tmp_path / "attachment.hwp"
+    existing.write_bytes(b"original")
+
+    def fetch(folder):
+        target = folder / existing.name
+        target.write_bytes(b"bad")
+        return target
+
+    monkeypatch.setattr(procedure_names, "fetch_fee_list", fetch)
+    with pytest.raises(ValueError, match="첨부 크기"):
+        procedure_names.read_tables(tmp_path, None)
+    assert list(tmp_path.iterdir()) == [existing]
+    assert existing.read_bytes() == b"original"
+
+
+def test_product_collision_review_reads_each_verified_shard_once(tmp_path, monkeypatch):
+    from hashlib import sha256
+    from drug_criteria.storage import search_records as records
+
+    route = records.product_route("root")
+    shard = tmp_path / records.product_shard_path(route)
+    shard.parent.mkdir(parents=True)
+    shard.write_text(json.dumps({"queries": {"root": [], "rootplaning": []}}))
+    manifest = {"version": 2, "routes": {route: sha256(shard.read_bytes()).hexdigest()}}
+    monkeypatch.setattr(records, "_read_search_asset", lambda *args: (manifest, None))
+    reads = []
+    original = records._product_shard
+
+    def read(public, name, digest):
+        reads.append(name)
+        return original(public, name, digest)
+
+    monkeypatch.setattr(records, "_product_shard", read)
+    names = ["root", "roster", "rootplaning"]
+    assert records.published_product_key_hits(tmp_path, names) == {"root", "rootplaning"}
+    assert reads == [route]
+    shard.write_text("{}")
+    with pytest.raises(records.ProductChecksumError):
+        records.published_product_key_hits(tmp_path, names)
+
+
+def test_procedure_review_detects_route_or_product_conflicts(tmp_path, monkeypatch):
+    from drug_criteria.cli import procedure_names as refresh
+
+    pair = ["Root Planing", "치근활택술"]
+    raw = json.loads((Path(__file__).parent / "fixtures/lookup_tiers.json").read_text())["lookup"]
+    monkeypatch.setattr(refresh, "read_published_stage4b", lambda *_: ({"version": 2}, None))
+    monkeypatch.setattr(refresh, "published_product_key_hits", lambda site, keys: keys)
+    assert refresh.route_conflicts(tmp_path, raw, [pair]) == {pair[0]: "product"}
+    monkeypatch.setattr(refresh, "published_product_key_hits", lambda *_: set())
+    monkeypatch.setattr(refresh, "resolve_with_manifest",
+                        lambda site, manifest, text, day, lookup: (text, day, [text]))
+    assert refresh.route_conflicts(tmp_path, raw, [pair]) == {pair[0]: "route"}

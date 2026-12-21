@@ -4,6 +4,7 @@ import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
 from enum import Enum
+from functools import partial
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -234,18 +235,38 @@ def read_published_lookup(public: Path | None = None) -> tuple[object | None, Lo
     return _read_search_asset(public, "search-lookup", _LOOKUP_PATH)
 
 
+def _product_shard(public, shard, digest):
+    content = (public / product_shard_path(shard)).read_bytes()
+    if hashlib.sha256(content).hexdigest() != digest:
+        raise ProductChecksumError()
+    return json.loads(content)
+
+
+def published_product_key_hits(public, keys):
+    """Read only the verified name buckets touched by this review batch."""
+    index, problem = _read_search_asset(public, "search-products", PRODUCT_INDEX_FILE)
+    if problem or not isinstance(index, dict) or index.get("version") != 2 or not isinstance(index.get("routes"), dict):
+        raise ValueError("약가 품목 색인을 확인할 수 없습니다.")
+    buckets = {}
+    for key in keys:
+        buckets.setdefault(product_route(key), set()).add(key)
+    hits = set()
+    for route, names in buckets.items():
+        if route in index["routes"]:
+            section = _product_shard(public, route, index["routes"][route])
+            if not isinstance(section, dict) or not isinstance(section.get("queries"), dict):
+                raise ValueError("약가 품목 이름 자료를 확인할 수 없습니다.")
+            hits.update(names.intersection(section["queries"]))
+    return hits
+
+
 def read_published_products(public: Path | None = None, *, key="", route="", exact_key="") -> tuple[object | None, LookupProblem | None]:
     index, problem = _read_search_asset(public, "search-products", PRODUCT_INDEX_FILE)
     if not isinstance(index, dict) or index.get("version") != 2:
         return index, problem
     public = PUBLIC if public is None else public
 
-    def read(shard, digest):
-        content = (public / product_shard_path(shard)).read_bytes()
-        if hashlib.sha256(content).hexdigest() != digest:
-            raise ProductChecksumError()
-        return json.loads(content)
-
+    read = partial(_product_shard, public)
     try:
         if not route:
             return None, None

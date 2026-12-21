@@ -32,13 +32,25 @@ def split_cell(cell: str) -> tuple[str, str] | None:
     return None
 
 
-def matches_current(korean: str, current: list[str]) -> bool:
+def current_evidence(korean, current):
+    """Keep the original witnesses and distinguish partial label agreement."""
     def compact(text):
         return re.sub(r"[\s·,]", "", query_name(text))
 
     old = compact(korean)
-    return bool(old and any(new and (new.startswith(old) or old.startswith(new))
-                            for new in map(compact, current)))
+    exact, prefix = [], []
+    if old:
+        for label in sorted(current):
+            new = compact(label)
+            if new == old:
+                exact.append(label)
+            elif new and (new.startswith(old) or old.startswith(new)):
+                prefix.append(label)
+    return {"exact": exact, "prefix": prefix}
+
+
+def matches_current(korean, current) -> bool:
+    return any(current_evidence(korean, current).values())
 
 
 def procedure_map(pairs: list) -> dict:
