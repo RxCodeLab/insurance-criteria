@@ -1897,3 +1897,30 @@ def test_series_normalization_waits_for_every_writer_and_fails_closed(tmp_path, 
             assert second not in calls
         else:
             assert calls.index(first) < calls.index(second)
+
+
+def test_scheduled_data_promotes_against_the_actual_build_revision(tmp_path):
+    jobs = _workflow()["jobs"]
+    build = jobs["build"]
+    revision = _step("build", "Record the checked out revision")
+    assert build["steps"][1] == revision and revision["id"] == "revision"
+    assert build["outputs"]["build_revision"] == "${{ steps.revision.outputs.sha }}"
+    publish = jobs["publish-data"]["steps"]
+    verify = _step("publish-data", "Verify data candidate base")
+    assert publish[1] == verify
+    assert publish[0]["with"]["ref"] == verify["env"]["BUILD_REVISION"] == "${{ needs.build.outputs.build_revision }}"
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    def commit():
+        subprocess.run(["git", "-c", "user.email=test@example.com", "-c", "user.name=test",
+                        "commit", "--allow-empty", "-qm", "data"], cwd=tmp_path, check=True)
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True).strip()
+
+    trigger, built = commit(), commit()
+    output = tmp_path / "outputs"
+    subprocess.run(["bash", "-e", "-c", revision["run"]], cwd=tmp_path, check=True,
+                   env={**os.environ, "GITHUB_OUTPUT": str(output), "GITHUB_SHA": trigger})
+    assert output.read_text().strip() == f"sha={built}"
+    for sha in (built, trigger, ""):
+        result = subprocess.run(["bash", "-e", "-c", verify["run"]], cwd=tmp_path,
+                                env={**os.environ, "BUILD_REVISION": sha})
+        assert (result.returncode == 0) == (sha == built)
