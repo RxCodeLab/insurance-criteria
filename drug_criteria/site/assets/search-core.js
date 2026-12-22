@@ -340,6 +340,14 @@ function validScoring(scoring){
     typeof terms.bigrams==='boolean'&&positiveCounts(Object.fromEntries(counted.map(name=>[name,terms[name]])),counted)&&
     Array.isArray(terms.coverage)&&terms.coverage.length===2&&terms.coverage.every(part=>Number.isInteger(part)&&part>0);
 }
+const postingDigits='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function unpackTargets(value){
+  if(typeof value!=='string')return value;
+  if(!value.length||value.length%2||/[^A-Za-z0-9_-]/.test(value))throw Error('압축 대상 번호 오류');
+  const targets=[];
+  for(let i=0;i<value.length;i+=2)targets.push(postingDigits.indexOf(value[i])*64+postingDigits.indexOf(value[i+1]));
+  return targets;
+}
 function unpackTerms(rows){
   const terms=Object.create(null);
   let previous='';
@@ -351,7 +359,7 @@ function unpackTerms(rows){
     const [prefix,suffix,weight,targets]=row;
     const term=letters.slice(0,prefix).join('')+suffix;
     if(own(terms,term))throw new Error('유사 기준 자료 형식을 확인할 수 없습니다.');
-    terms[term]=[weight,targets];
+    terms[term]=[weight,unpackTargets(targets)];
     previous=term;
   }
   return terms;

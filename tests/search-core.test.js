@@ -790,3 +790,10 @@ test('benefit candidates require rare terms in the same in-force edition',()=>{
   assert.deepStrictEqual(run('특수장치 시술',{...pair,searchFields:['특수장치','']}),original.semantic);
   assert.deepStrictEqual(run('특수장치 시술',{...pair,series:'hira_drug'}),original.semantic);
 });
+
+test('packed term ids retain posting order and reject partial pairs',()=>{
+  const read=ids=>core.checkedLookup({...lookupFixture.lookup,terms:[[0,'한글',27,ids]]}).terms['한글'];
+  assert.deepStrictEqual(read('ACAAAB'),[27,[2,0,1]]);
+  assert.deepStrictEqual(read([2,0,1]),[27,[2,0,1]]);
+  for(const invalid of ['', 'A','A!','가나','__'])assert.throws(()=>read(invalid));
+});
