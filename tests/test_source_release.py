@@ -395,7 +395,7 @@ def test_search_decoder_rejects_forged_unknown_field_with_null_transform(release
         source_release(site, audit)
 
 
-@pytest.mark.parametrize("mutation", ["term", "posting", "alias", "unknown_field", "response_spec", "quantity_terms",
+@pytest.mark.parametrize("mutation", ["term", "posting", "alias", "change_name", "remove_name", "extra_name", "unknown_field", "response_spec", "quantity_terms",
                                        "origin", "origin_locator", "origin_type", "origin_pin", "feed_rows"])
 def test_lookup_decoder_rejects_fields_and_postings_outside_the_approved_view(mutation):
     from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS, packed_terms
@@ -417,12 +417,19 @@ def test_lookup_decoder_rejects_fields_and_postings_outside_the_approved_view(mu
         for index, (row, digit) in enumerate(zip(criteria, "ab", strict=True), 1)
     ]
     origins = [{"source": "mohw_drug", "artifact_sha256": digit * 64, "attachment_ordinal": 1} for digit in "ab"]
-    value = {**dynamic, "version": LOOKUP_VERSION, "as_of": date, "model": MODEL, "commit": COMMIT,
+    from drug_criteria.contracts.procedure_names import lookup_procedure_names
+    value = {**dynamic, "procedure_names": lookup_procedure_names(), "version": LOOKUP_VERSION, "as_of": date, "model": MODEL, "commit": COMMIT,
              "onnx_sha256": FILE_HASHES[WEIGHTS], "index_sha256": digest, "scoring": SCORING, "codes": {},
              "relations": {}, "terms": packed_terms({"검토된 용어": [693, [0]]})}
     verify_lookup(value, authority, as_of=date, index_sha256=digest, criteria=criteria, search_bindings=bindings,
                   origins=encoded(origins))
-    if mutation == "term":
+    if mutation == "change_name":
+        value["procedure_names"][0][1] += "변경"
+    elif mutation == "remove_name":
+        value["procedure_names"].pop()
+    elif mutation == "extra_name":
+        value["procedure_names"].append(["Extra", "추가"])
+    elif mutation == "term":
         value["terms"] = packed_terms({"승인되지 않은 용어": [693, [0]]})
     elif mutation == "posting":
         value["terms"] = packed_terms({"검토된 용어": [693, [1]]})

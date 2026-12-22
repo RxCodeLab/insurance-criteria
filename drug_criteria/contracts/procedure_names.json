@@ -1,0 +1,3769 @@
+{
+  "version": 1,
+  "source": {
+    "scheme": "36723",
+    "notice": "2018-50",
+    "sequence": "2100000118314",
+    "effective": "20180401",
+    "notice_url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000118314",
+    "attachment": {
+      "flSeq": 33854858,
+      "name": "(2018-50, 18.3.26)건강보험 행위 급여 비급여 목록표 및 급여 상대가치점수.hwp",
+      "bytes": 2686976,
+      "sha256": "a9a01dcb86e6146189fcc1ec265e7e08d927762926a190ecf2e65cc1333b134b"
+    },
+    "reader": "rhwp 0.8.4 export-tables"
+  },
+  "current_names": {
+    "dataset": "15077713",
+    "blob_sha256": "c6dbc2e2fb9674f5becdd76949d5c59191856402603a7eb7deb30bbbf3cdbce7"
+  },
+  "membership": "cited or Korean title/body match in 565e7c008952f23a08088c2f42ff56e1cfa37faa0c0320356b8a99cf13c2bb57",
+  "rows": [
+    {
+      "classification": "사-124",
+      "code": "MM114",
+      "cell": "일상생활동작 훈련치료 [1일당] \nActivities of Daily Living Training",
+      "table": 23,
+      "row": 19,
+      "column": 2,
+      "key": "사124",
+      "korean": "일상생활동작 훈련치료 [1일당]",
+      "english": "Activities of Daily Living Training",
+      "current": [
+        "일상생활동작훈련치료[1일당]"
+      ]
+    },
+    {
+      "classification": "자-228",
+      "code": "Q2280",
+      "cell": "아데노이드절제술 Adenoidectomy",
+      "table": 33,
+      "row": 1598,
+      "column": 2,
+      "key": "자228",
+      "korean": "아데노이드절제술",
+      "english": "Adenoidectomy",
+      "current": [
+        "아데노이드절제술"
+      ]
+    },
+    {
+      "classification": "자-457",
+      "code": "",
+      "cell": "부신절제술 Adrenalectomy",
+      "table": 33,
+      "row": 2674,
+      "column": 2,
+      "key": "자457",
+      "korean": "부신절제술",
+      "english": "Adrenalectomy",
+      "current": [
+        "부신절제술"
+      ]
+    },
+    {
+      "classification": "마-105-1",
+      "code": "X5051",
+      "cell": "동종 공여자 림프구 주입 [채집료 포함]  \nAllogenic Donor Lymphocyte Infusion",
+      "table": 16,
+      "row": 47,
+      "column": 2,
+      "key": "마105-1",
+      "korean": "동종 공여자 림프구 주입 [채집료 포함]",
+      "english": "Allogenic Donor Lymphocyte Infusion",
+      "current": [
+        "동종공여자림프구주입[채집료포함]"
+      ]
+    },
+    {
+      "classification": "차-43",
+      "code": "U4430",
+      "cell": "치조골성형수술 [1치당] Alveoloplasty",
+      "table": 40,
+      "row": 12,
+      "column": 2,
+      "key": "차43",
+      "korean": "치조골성형수술 [1치당]",
+      "english": "Alveoloplasty",
+      "current": [
+        "치조골성형수술[1치당]"
+      ]
+    },
+    {
+      "classification": "자-300-1",
+      "code": "",
+      "cell": "항문괄약근성형술 [변실금 등 상병] \nAnal Sphincteroplasty",
+      "table": 33,
+      "row": 1963,
+      "column": 2,
+      "key": "자300-1",
+      "korean": "항문괄약근성형술 [변실금 등 상병]",
+      "english": "Anal Sphincteroplasty",
+      "current": [
+        "항문괄약근성형술(괄약근만성형)",
+        "항문괄약근성형술(괄약근및거상근성형)"
+      ]
+    },
+    {
+      "classification": "나-667-2",
+      "code": "E6672",
+      "cell": "전안부촬영 [편측] Anterior Segment Photography",
+      "table": 7,
+      "row": 433,
+      "column": 2,
+      "key": "나667-2",
+      "korean": "전안부촬영 [편측]",
+      "english": "Anterior Segment Photography",
+      "current": [
+        "전안부촬영[편측]"
+      ]
+    },
+    {
+      "classification": "자-146",
+      "code": "O1460",
+      "cell": "폐첨박리술, 흉막박리술 Apicolysis, Pleurolysis",
+      "table": 33,
+      "row": 1115,
+      "column": 2,
+      "key": "자146",
+      "korean": "폐첨박리술, 흉막박리술",
+      "english": "Apicolysis, Pleurolysis",
+      "current": [
+        "폐첨박리술,흉막박리술"
+      ]
+    },
+    {
+      "classification": "나-802",
+      "code": "C8020",
+      "cell": "관절천자 [편측] [간단한 검사 또는 관절액이동술 포함] Arthrocentesis",
+      "table": 8,
+      "row": 76,
+      "column": 2,
+      "key": "나802",
+      "korean": "관절천자 [편측] [간단한 검사 또는 관절액이동술 포함]",
+      "english": "Arthrocentesis",
+      "current": [
+        "관절천자[간단한검사또는관절액이동술포함][편측]"
+      ]
+    },
+    {
+      "classification": "자-73",
+      "code": "",
+      "cell": "관절고정술 Arthrodesis",
+      "table": 33,
+      "row": 774,
+      "column": 2,
+      "key": "자73",
+      "korean": "관절고정술",
+      "english": "Arthrodesis",
+      "current": [
+        "관절고정술[고관절]",
+        "관절고정술[주관절,완관절,족관절]",
+        "관절고정술[지관절]"
+      ]
+    },
+    {
+      "classification": "다-228",
+      "code": "HA280",
+      "cell": "관절조영 Arthrography",
+      "table": 11,
+      "row": 95,
+      "column": 2,
+      "key": "다228",
+      "korean": "관절조영",
+      "english": "Arthrography",
+      "current": [
+        "관절조영"
+      ]
+    },
+    {
+      "classification": "나-750",
+      "code": "E7500",
+      "cell": "관절경검사 Arthroscopy",
+      "table": 8,
+      "row": 6,
+      "column": 2,
+      "key": "나750",
+      "korean": "관절경검사",
+      "english": "Arthroscopy",
+      "current": [
+        "관절경검사"
+      ]
+    },
+    {
+      "classification": "자-170-2",
+      "code": "O1705",
+      "cell": "심방중격결손조성술 Atrial Septotomy",
+      "table": 33,
+      "row": 1274,
+      "column": 2,
+      "key": "자170-2",
+      "korean": "심방중격결손조성술",
+      "english": "Atrial Septotomy",
+      "current": [
+        "심방중격결손조성술"
+      ]
+    },
+    {
+      "classification": "자-582",
+      "code": "SZ712*",
+      "cell": "청성뇌간이식 Auditory Brainstem Implants",
+      "table": 33,
+      "row": 3127,
+      "column": 2,
+      "key": "자582",
+      "korean": "청성뇌간이식",
+      "english": "Auditory Brainstem Implants",
+      "current": [
+        "청성뇌간이식"
+      ]
+    },
+    {
+      "classification": "나-640",
+      "code": "F6400",
+      "cell": "청성뇌간반응역치검사 \nAuditory Brainstem Response Threshold Test",
+      "table": 7,
+      "row": 304,
+      "column": 2,
+      "key": "나640",
+      "korean": "청성뇌간반응역치검사",
+      "english": "Auditory Brainstem Response Threshold Test",
+      "current": [
+        "청성뇌간반응역치검사"
+      ]
+    },
+    {
+      "classification": "자-324",
+      "code": "R3241",
+      "cell": "방광확대성형술 [장이용] \nAugmentation Enterocystoplasty",
+      "table": 33,
+      "row": 2051,
+      "column": 2,
+      "key": "자324",
+      "korean": "방광확대성형술 [장이용]",
+      "english": "Augmentation Enterocystoplasty",
+      "current": [
+        "방광확대성형술[장이용]"
+      ]
+    },
+    {
+      "classification": "자-212-1",
+      "code": "P2123",
+      "cell": "액와 감시림프절 절제술 \nAxillary Sentinel Lymph Node Excision",
+      "table": 33,
+      "row": 1499,
+      "column": 2,
+      "key": "자212-1",
+      "korean": "액와 감시림프절 절제술",
+      "english": "Axillary Sentinel Lymph Node Excision",
+      "current": [
+        "액와감시림프절절제술"
+      ]
+    },
+    {
+      "classification": "나-690",
+      "code": "F6900",
+      "cell": "기초대사측정 Basal Metabolism Rate",
+      "table": 7,
+      "row": 514,
+      "column": 2,
+      "key": "나690",
+      "korean": "기초대사측정",
+      "english": "Basal Metabolism Rate",
+      "current": [
+        "기초대사측정"
+      ]
+    },
+    {
+      "classification": "가-11-1",
+      "code": "AL900",
+      "cell": "혈액관리료 [Unit당] Blood Management Fee",
+      "table": 3,
+      "row": 332,
+      "column": 2,
+      "key": "가11-1",
+      "korean": "혈액관리료 [Unit당]",
+      "english": "Blood Management Fee",
+      "current": [
+        "혈액관리료[Unit당]"
+      ]
+    },
+    {
+      "classification": "자-31-1",
+      "code": "N0312",
+      "cell": "골이식술 Bone Graft",
+      "table": 33,
+      "row": 365,
+      "column": 2,
+      "key": "자31-1",
+      "korean": "골이식술",
+      "english": "Bone Graft",
+      "current": [
+        "골이식술"
+      ]
+    },
+    {
+      "classification": "차-107",
+      "code": "",
+      "cell": "치조골결손부 골이식술 \nBone Graft for Alveolar Bone Defects",
+      "table": 41,
+      "row": 12,
+      "column": 2,
+      "key": "차107",
+      "korean": "치조골결손부 골이식술",
+      "english": "Bone Graft for Alveolar Bone Defects",
+      "current": [
+        "치조골결손부골이식술(동종골,이종골,합성골이식의경우)",
+        "치조골결손부골이식술(자가골이식의경우[채취포함])"
+      ]
+    },
+    {
+      "classification": "자-436",
+      "code": "",
+      "cell": "둔위분만 Breech Delivery",
+      "table": 33,
+      "row": 2470,
+      "column": 2,
+      "key": "자436",
+      "korean": "둔위분만",
+      "english": "Breech Delivery",
+      "current": [
+        "둔위분만(경산)",
+        "둔위분만(초산)"
+      ]
+    },
+    {
+      "classification": "자-78",
+      "code": "N0780",
+      "cell": "비관혈관절수동술 \nBrisement Force [Manipulation of Joint]",
+      "table": 33,
+      "row": 802,
+      "column": 2,
+      "key": "자78",
+      "korean": "비관혈관절수동술",
+      "english": "Brisement Force [Manipulation of Joint]",
+      "current": [
+        "비관혈관절수동술"
+      ]
+    },
+    {
+      "classification": "나-759-1",
+      "code": "EZ942*",
+      "cell": "기관지경이용 폐엽측부환기검사\nBronchoscopic Lung Lobal Collateral Ventilation Test",
+      "table": 8,
+      "row": 22,
+      "column": 2,
+      "key": "나759-1",
+      "korean": "기관지경이용 폐엽측부환기검사",
+      "english": "Bronchoscopic Lung Lobal Collateral Ventilation Test",
+      "current": [
+        "기관지경이용 폐엽측부환기검사"
+      ]
+    },
+    {
+      "classification": "자-147-1",
+      "code": "OZ201*",
+      "cell": "기관지경이용 폐용적축소-일방향기관지밸브삽입\nBronchoscopic Lung Volume Reduction-Insertion of Unilateral Endobronchial Valve",
+      "table": 33,
+      "row": 1118,
+      "column": 2,
+      "key": "자147-1",
+      "korean": "기관지경이용 폐용적축소-일방향기관지밸브삽입",
+      "english": "Bronchoscopic Lung Volume Reduction-Insertion of Unilateral Endobronchial Valve",
+      "current": [
+        "기관지경이용 폐용적축소-일방향기관지밸브삽입"
+      ]
+    },
+    {
+      "classification": "나-759",
+      "code": "",
+      "cell": "기관지경검사 Bronchoscopy",
+      "table": 8,
+      "row": 16,
+      "column": 2,
+      "key": "나759",
+      "korean": "기관지경검사",
+      "english": "Bronchoscopy",
+      "current": [
+        "기관지경검사(경기관지위치표식술)",
+        "기관지경검사(경기관지침흡인술)",
+        "기관지경검사(경기관지폐냉동생검)",
+        "기관지경검사(경기관지폐생검)",
+        "기관지경검사(기관지폐포세척술)",
+        "기관지경검사(기본)"
+      ]
+    },
+    {
+      "classification": "자-32",
+      "code": "",
+      "cell": "천두술 Burr Hole or Trephination",
+      "table": 33,
+      "row": 367,
+      "column": 2,
+      "key": "자32",
+      "korean": "천두술",
+      "english": "Burr Hole or Trephination",
+      "current": [
+        "천두술(기타의것[도관,reservoir,ICP monitor 삽입 등])",
+        "천두술(진단목적)"
+      ]
+    },
+    {
+      "classification": "자-587",
+      "code": "",
+      "cell": "심폐소생술 Cardiopulmonary Resuscitation",
+      "table": 33,
+      "row": 3152,
+      "column": 2,
+      "key": "자587",
+      "korean": "심폐소생술",
+      "english": "Cardiopulmonary Resuscitation",
+      "current": [
+        "(상급종합병원·종합병원)심폐소생술(15분까지)",
+        "(상급종합병원·종합병원)심폐소생술(15분을초과하여30분까지)",
+        "(상급종합병원·종합병원)심폐소생술(30분을초과하여45분까지)",
+        "(상급종합병원·종합병원)심폐소생술(45분을초과하여60분까지)",
+        "(상급종합병원·종합병원)심폐소생술(60분초과1일당)",
+        "심폐소생술(15분까지)",
+        "심폐소생술(15분을초과하여30분까지)",
+        "심폐소생술(30분을초과하여45분까지)",
+        "심폐소생술(45분을초과하여60분까지)",
+        "심폐소생술(60분초과1일당)"
+      ]
+    },
+    {
+      "classification": "나-732-2",
+      "code": "E7326",
+      "cell": "태아심음자궁수축검사 [1일당] Cardiotocography",
+      "table": 7,
+      "row": 809,
+      "column": 2,
+      "key": "나732-2",
+      "korean": "태아심음자궁수축검사 [1일당]",
+      "english": "Cardiotocography",
+      "current": [
+        "태아심음자궁수축검사[1일당]"
+      ]
+    },
+    {
+      "classification": "자-476",
+      "code": "S4760",
+      "cell": "뇌엽절단술 [대상회전절개 포함] Cerebral Lobotomy",
+      "table": 33,
+      "row": 2823,
+      "column": 2,
+      "key": "자476",
+      "korean": "뇌엽절단술 [대상회전절개 포함]",
+      "english": "Cerebral Lobotomy",
+      "current": [
+        "뇌엽절단술[대상회전절개포함]"
+      ]
+    },
+    {
+      "classification": "자-357-1",
+      "code": "R3577",
+      "cell": "방광루카테터 교환 Change of Cystostomy Tube",
+      "table": 33,
+      "row": 2139,
+      "column": 2,
+      "key": "자357-1",
+      "korean": "방광루카테터 교환",
+      "english": "Change of Cystostomy Tube",
+      "current": [
+        "방광루카테터교환"
+      ]
+    },
+    {
+      "classification": "자-332-1",
+      "code": "R3325",
+      "cell": "신루카테터교환 [방사선료 포함] \nChange of Nephrostomy Tube",
+      "table": 33,
+      "row": 2078,
+      "column": 2,
+      "key": "자332-1",
+      "korean": "신루카테터교환 [방사선료 포함]",
+      "english": "Change of Nephrostomy Tube",
+      "current": [
+        "신루카테터교환[방사선료포함]",
+        "신루카테터교환[방사선이용안함]"
+      ]
+    },
+    {
+      "classification": "자-738",
+      "code": "Q7380",
+      "cell": "담낭절제술 Cholecystectomy",
+      "table": 33,
+      "row": 3603,
+      "column": 2,
+      "key": "자738",
+      "korean": "담낭절제술",
+      "english": "Cholecystectomy",
+      "current": [
+        "담낭절제술"
+      ]
+    },
+    {
+      "classification": "나-764",
+      "code": "E7640",
+      "cell": "담도경검사 Choledochoscopy",
+      "table": 8,
+      "row": 33,
+      "column": 2,
+      "key": "나764",
+      "korean": "담도경검사",
+      "english": "Choledochoscopy",
+      "current": [
+        "담도경검사"
+      ]
+    },
+    {
+      "classification": "자-51",
+      "code": "N0510",
+      "cell": "쇄골절제술 Claviculectomy",
+      "table": 33,
+      "row": 519,
+      "column": 2,
+      "key": "자51",
+      "korean": "쇄골절제술",
+      "english": "Claviculectomy",
+      "current": [
+        "쇄골절제술"
+      ]
+    },
+    {
+      "classification": "자-64",
+      "code": "",
+      "cell": "사지골절도수정복술 \nClosed Reduction of Fractured Extremity",
+      "table": 33,
+      "row": 630,
+      "column": 2,
+      "key": "자64",
+      "korean": "사지골절도수정복술",
+      "english": "Closed Reduction of Fractured Extremity",
+      "current": [
+        "사지골절도수정복술[골반골,대퇴골]",
+        "사지골절도수정복술[상완골,하퇴골]",
+        "사지골절도수정복술[수근골,족근골]",
+        "사지골절도수정복술[전완골]",
+        "사지골절도수정복술[중수골,중족골,지골]"
+      ]
+    },
+    {
+      "classification": "자-580",
+      "code": "S5800",
+      "cell": "인공와우이식술 Cochlear Implant",
+      "table": 33,
+      "row": 3124,
+      "column": 2,
+      "key": "자580",
+      "korean": "인공와우이식술",
+      "english": "Cochlear Implant",
+      "current": [
+        "인공와우이식술"
+      ]
+    },
+    {
+      "classification": "자-768",
+      "code": "Q7680",
+      "cell": "결장경하 출혈 지혈법 \nColonoscopic Bleeding Control",
+      "table": 33,
+      "row": 3697,
+      "column": 2,
+      "key": "자768",
+      "korean": "결장경하 출혈 지혈법",
+      "english": "Colonoscopic Bleeding Control",
+      "current": [
+        "결장경하 출혈 지혈법"
+      ]
+    },
+    {
+      "classification": "자-767",
+      "code": "Q7670",
+      "cell": "결장경하 이물 제거술 \nColonoscopic Removal of Foreign Body",
+      "table": 33,
+      "row": 3696,
+      "column": 2,
+      "key": "자767",
+      "korean": "결장경하 이물 제거술",
+      "english": "Colonoscopic Removal of Foreign Body",
+      "current": [
+        "결장경하 이물 제거술"
+      ]
+    },
+    {
+      "classification": "나-766",
+      "code": "E7660",
+      "cell": "결장경검사 Colonoscopy",
+      "table": 8,
+      "row": 40,
+      "column": 2,
+      "key": "나766",
+      "korean": "결장경검사",
+      "english": "Colonoscopy",
+      "current": [
+        "결장경검사"
+      ]
+    },
+    {
+      "classification": "사-120",
+      "code": "MM200",
+      "cell": "복합림프물리치료 [1일당] \nComplex Decongestive Physical Therapy",
+      "table": 22,
+      "row": 30,
+      "column": 2,
+      "key": "사120",
+      "korean": "복합림프물리치료 [1일당]",
+      "english": "Complex Decongestive Physical Therapy",
+      "current": [
+        "복합림프물리치료[1일당]"
+      ]
+    },
+    {
+      "classification": "자-554-1",
+      "code": "S5541",
+      "cell": "결막누낭비강문합술 \nConjunctival Dacryocystorhinostomy",
+      "table": 33,
+      "row": 3069,
+      "column": 2,
+      "key": "자554-1",
+      "korean": "결막누낭비강문합술",
+      "english": "Conjunctival Dacryocystorhinostomy",
+      "current": [
+        "결막누낭비강문합술"
+      ]
+    },
+    {
+      "classification": "나-720-1",
+      "code": "E7202",
+      "cell": "연속적 중심정맥산소포화도측정 [1일당] Continuous Central Venous Oxygen Saturation Monitoring",
+      "table": 7,
+      "row": 687,
+      "column": 2,
+      "key": "나720-1",
+      "korean": "연속적 중심정맥산소포화도측정 [1일당]",
+      "english": "Continuous Central Venous Oxygen Saturation Monitoring",
+      "current": [
+        "연속적중심정맥산소포화도측정[1일당]"
+      ]
+    },
+    {
+      "classification": "다-267",
+      "code": "HA670",
+      "cell": "관상동맥조영 Coronary Angiography",
+      "table": 11,
+      "row": 478,
+      "column": 2,
+      "key": "다267",
+      "korean": "관상동맥조영",
+      "english": "Coronary Angiography",
+      "current": [
+        "관상동맥조영"
+      ]
+    },
+    {
+      "classification": "자-183",
+      "code": "O1830",
+      "cell": "관상동맥 내막절제술 [팻취사용 포함] \nCoronary Endarterectomy",
+      "table": 33,
+      "row": 1311,
+      "column": 2,
+      "key": "자183",
+      "korean": "관상동맥 내막절제술 [팻취사용 포함]",
+      "english": "Coronary Endarterectomy",
+      "current": [
+        "관상동맥내막절제술[팻취사용 포함]"
+      ]
+    },
+    {
+      "classification": "자-168",
+      "code": "O1680",
+      "cell": "대동맥축착증 수술 \nCorrection of Coarctation of Aorta",
+      "table": 33,
+      "row": 1266,
+      "column": 2,
+      "key": "자168",
+      "korean": "대동맥축착증 수술",
+      "english": "Correction of Coarctation of Aorta",
+      "current": [
+        "대동맥축착증수술"
+      ]
+    },
+    {
+      "classification": "자-33",
+      "code": "",
+      "cell": "개두술 또는 두개절제술 Craniotomy or Craniectomy",
+      "table": 33,
+      "row": 375,
+      "column": 2,
+      "key": "자33",
+      "korean": "개두술 또는 두개절제술",
+      "english": "Craniotomy or Craniectomy",
+      "current": [
+        "개두술 또는 두개절제술(두개감압술)",
+        "개두술 또는 두개절제술(두개골 병소 제거)",
+        "개두술 또는 두개절제술(진단목적)"
+      ]
+    },
+    {
+      "classification": "자-514",
+      "code": "S5140",
+      "cell": "망막열공냉동응고술 Cryopexy for Retinal Tear",
+      "table": 33,
+      "row": 2967,
+      "column": 2,
+      "key": "자514",
+      "korean": "망막열공냉동응고술",
+      "english": "Cryopexy for Retinal Tear",
+      "current": [
+        "망막열공냉동응고술"
+      ]
+    },
+    {
+      "classification": "나-773",
+      "code": "E7730",
+      "cell": "방광경검사 Cystoscopy",
+      "table": 8,
+      "row": 50,
+      "column": 2,
+      "key": "나773",
+      "korean": "방광경검사",
+      "english": "Cystoscopy",
+      "current": [
+        "방광경검사"
+      ]
+    },
+    {
+      "classification": "자-357",
+      "code": "",
+      "cell": "방광루설치술 Cystostomy",
+      "table": 33,
+      "row": 2136,
+      "column": 2,
+      "key": "자357",
+      "korean": "방광루설치술",
+      "english": "Cystostomy",
+      "current": [
+        "방광루설치술(경피적)",
+        "방광루설치술(관혈적)"
+      ]
+    },
+    {
+      "classification": "나-562",
+      "code": "",
+      "cell": "세포병리검사 Cytopathology Examination",
+      "table": 6,
+      "row": 48,
+      "column": 2,
+      "key": "나562",
+      "korean": "세포병리검사",
+      "english": "Cytopathology Examination",
+      "current": [
+        "세포병리검사 (조직절편제작 검사 별도시행)"
+      ]
+    },
+    {
+      "classification": "자-554",
+      "code": "S5540",
+      "cell": "누낭비강문합술 Dacryocystorhinostomy",
+      "table": 33,
+      "row": 3068,
+      "column": 2,
+      "key": "자554",
+      "korean": "누낭비강문합술",
+      "english": "Dacryocystorhinostomy",
+      "current": [
+        "누낭비강문합술"
+      ]
+    },
+    {
+      "classification": "사-102",
+      "code": "MM020",
+      "cell": "심층열치료 [1일당] Deep Heat Therapy",
+      "table": 21,
+      "row": 11,
+      "column": 2,
+      "key": "사102",
+      "korean": "심층열치료 [1일당]",
+      "english": "Deep Heat Therapy",
+      "current": [
+        "심층열치료[1일당]"
+      ]
+    },
+    {
+      "classification": "자-588",
+      "code": "M5880",
+      "cell": "제세동술 및 전기적 심조율전환 [1일당] \nDefibrillation, Cardioversion",
+      "table": 33,
+      "row": 3158,
+      "column": 2,
+      "key": "자588",
+      "korean": "제세동술 및 전기적 심조율전환 [1일당]",
+      "english": "Defibrillation, Cardioversion",
+      "current": [
+        "제세동술및전기적심조율전환[1일당]"
+      ]
+    },
+    {
+      "classification": "자-244",
+      "code": "Q2440",
+      "cell": "진단적개복술 \nDiagnostic Exploratory Laparotomy",
+      "table": 33,
+      "row": 1694,
+      "column": 2,
+      "key": "자244",
+      "korean": "진단적개복술",
+      "english": "Diagnostic Exploratory Laparotomy",
+      "current": [
+        "진단적개복술"
+      ]
+    },
+    {
+      "classification": "자-452",
+      "code": "R4521",
+      "cell": "자궁소파수술 Dilatation and Curettage",
+      "table": 33,
+      "row": 2556,
+      "column": 2,
+      "key": "자452",
+      "korean": "자궁소파수술",
+      "english": "Dilatation and Curettage",
+      "current": [
+        "자궁소파수술"
+      ]
+    },
+    {
+      "classification": "자-446",
+      "code": "R4460",
+      "cell": "태아축소술 Embryotomy",
+      "table": 33,
+      "row": 2522,
+      "column": 2,
+      "key": "자446",
+      "korean": "태아축소술",
+      "english": "Embryotomy",
+      "current": [
+        "태아축소술"
+      ]
+    },
+    {
+      "classification": "나-604",
+      "code": "F6040",
+      "cell": "호기말이산화탄소분압감시 [Capnography] [1일당] \nEnd Expiratory CO2 Partial Pressure Monitoring",
+      "table": 7,
+      "row": 23,
+      "column": 2,
+      "key": "나604",
+      "korean": "호기말이산화탄소분압감시 [Capnography] [1일당]",
+      "english": "End Expiratory CO2 Partial Pressure Monitoring",
+      "current": [
+        "호기말이산화탄소분압감시[Capnography][1일당]"
+      ]
+    },
+    {
+      "classification": "자-516-1",
+      "code": "S5161",
+      "cell": "안구내삽관레이저 광응고술 Endolaser Photocoagulation",
+      "table": 33,
+      "row": 2971,
+      "column": 2,
+      "key": "자516-1",
+      "korean": "안구내삽관레이저 광응고술",
+      "english": "Endolaser Photocoagulation",
+      "current": [
+        "안구내삽관레이저광응고술"
+      ]
+    },
+    {
+      "classification": "자-552-1",
+      "code": "S5525",
+      "cell": "내시경하 누관스텐트 삽입술 \nEndoscopic Lacrimal Stent Insertion",
+      "table": 33,
+      "row": 3065,
+      "column": 2,
+      "key": "자552-1",
+      "korean": "내시경하 누관스텐트 삽입술",
+      "english": "Endoscopic Lacrimal Stent Insertion",
+      "current": [
+        "내시경하누관스텐트삽입술"
+      ]
+    },
+    {
+      "classification": "자-133",
+      "code": "",
+      "cell": "내시경적 기관 또는 기관지이물제거술 Endoscopic Removal of Tracheal or Bronchial Foreign Body",
+      "table": 33,
+      "row": 1070,
+      "column": 2,
+      "key": "자133",
+      "korean": "내시경적 기관 또는 기관지이물제거술",
+      "english": "Endoscopic Removal of Tracheal or Bronchial Foreign Body",
+      "current": [
+        "내시경적기관또는기관지이물제거술(경성기관지경)",
+        "내시경적기관또는기관지이물제거술(연성기관지경)"
+      ]
+    },
+    {
+      "classification": "자-766",
+      "code": "Q7660",
+      "cell": "내시경적 상부 소화관 천공 치료술 \nEndoscopic Treatment of Upper Gastrointestinal Perforation",
+      "table": 33,
+      "row": 3695,
+      "column": 2,
+      "key": "자766",
+      "korean": "내시경적 상부 소화관 천공 치료술",
+      "english": "Endoscopic Treatment of Upper Gastrointestinal Perforation",
+      "current": [
+        "내시경적 상부소화관천공치료술"
+      ]
+    },
+    {
+      "classification": "바-22",
+      "code": "",
+      "cell": "경막외 신경차단술 Epidural Nerve Block",
+      "table": 19,
+      "row": 3,
+      "column": 2,
+      "key": "바22",
+      "korean": "경막외 신경차단술",
+      "english": "Epidural Nerve Block",
+      "current": [
+        "경막외신경차단술(경막외패치술[혈액채취료포함])"
+      ]
+    },
+    {
+      "classification": "자-543",
+      "code": "S5430",
+      "cell": "첩모발거술 [다수] Epilation of Trichiasis",
+      "table": 33,
+      "row": 3051,
+      "column": 2,
+      "key": "자543",
+      "korean": "첩모발거술 [다수]",
+      "english": "Epilation of Trichiasis",
+      "current": [
+        "첩모발거술[다수]"
+      ]
+    },
+    {
+      "classification": "자-27",
+      "code": "N0270",
+      "cell": "골성장판성장억제술 [스태플링 포함] \nEpiphysiodesis [Including Stapling]",
+      "table": 33,
+      "row": 327,
+      "column": 2,
+      "key": "자27",
+      "korean": "골성장판성장억제술 [스태플링 포함]",
+      "english": "Epiphysiodesis [Including Stapling]",
+      "current": [
+        "골성장판성장억제술[스태플링 포함]"
+      ]
+    },
+    {
+      "classification": "나-761",
+      "code": "E7611",
+      "cell": "상부소화관내시경검사 Esophagogastroduodenoscopy",
+      "table": 8,
+      "row": 28,
+      "column": 2,
+      "key": "나761",
+      "korean": "상부소화관내시경검사",
+      "english": "Esophagogastroduodenoscopy",
+      "current": [
+        "상부소화관내시경검사"
+      ]
+    },
+    {
+      "classification": "자-566",
+      "code": "S5660",
+      "cell": "이관부지법 또는 카테터법 [통기법 또는 고막맛사지 병행 포함] Eustachian Tube Bougie or Catheterization",
+      "table": 33,
+      "row": 3096,
+      "column": 2,
+      "key": "자566",
+      "korean": "이관부지법 또는 카테터법 [통기법 또는 고막맛사지 병행 포함]",
+      "english": "Eustachian Tube Bougie or Catheterization",
+      "current": [
+        "이관부지법또는카테터법[통기법또는고막맛사지 병행 포함]"
+      ]
+    },
+    {
+      "classification": "자-159",
+      "code": "",
+      "cell": "종격동종양절제술 Excision of Mediastinal Tumor",
+      "table": 33,
+      "row": 1158,
+      "column": 2,
+      "key": "자159",
+      "korean": "종격동종양절제술",
+      "english": "Excision of Mediastinal Tumor",
+      "current": [
+        "종격동종양절제술(근무력증등에흉선절제술을실시한경우)",
+        "종격동종양절제술(양성종양)"
+      ]
+    },
+    {
+      "classification": "자-54",
+      "code": "",
+      "cell": "늑골절제술 Excision of Rib",
+      "table": 33,
+      "row": 526,
+      "column": 2,
+      "key": "자54",
+      "korean": "늑골절제술",
+      "english": "Excision of Rib",
+      "current": [
+        "늑골절제술(기타의 늑골)",
+        "늑골절제술(제1늑골 또는 경늑골)"
+      ]
+    },
+    {
+      "classification": "자-14",
+      "code": "",
+      "cell": "피부양성종양적출술 Excision of Skin Benign Tumor",
+      "table": 33,
+      "row": 145,
+      "column": 2,
+      "key": "자14",
+      "korean": "피부양성종양적출술",
+      "english": "Excision of Skin Benign Tumor",
+      "current": [
+        "피부양성종양적출술(간단한표재성)",
+        "피부양성종양적출술(기타근육층에달하는것)"
+      ]
+    },
+    {
+      "classification": "자-96",
+      "code": "",
+      "cell": "비강, 부비동악성종양적출술 Extirpation of Malignant Tumor of Nasal or Paranasal Sinuses",
+      "table": 33,
+      "row": 895,
+      "column": 2,
+      "key": "자96",
+      "korean": "비강, 부비동악성종양적출술",
+      "english": "Extirpation of Malignant Tumor of Nasal or Paranasal Sinuses",
+      "current": [
+        "비강,부비동악성종양적출술(두개안면절제술)",
+        "비강,부비동악성종양적출술(상악부분절제)",
+        "비강,부비동악성종양적출술(상악전적출술)"
+      ]
+    },
+    {
+      "classification": "자-104",
+      "code": "",
+      "cell": "비인강양성종양적출술 \nExtirpation of Nasopharyngeal Benign Tumor",
+      "table": 33,
+      "row": 934,
+      "column": 2,
+      "key": "자104",
+      "korean": "비인강양성종양적출술",
+      "english": "Extirpation of Nasopharyngeal Benign Tumor",
+      "current": [
+        "비인강양성종양적출술(기타의것)"
+      ]
+    },
+    {
+      "classification": "자-189",
+      "code": "O1890",
+      "cell": "인공심폐순환 [1회당] \nExtracorporeal Circulation by Heart-Lung Machine",
+      "table": 33,
+      "row": 1328,
+      "column": 2,
+      "key": "자189",
+      "korean": "인공심폐순환 [1회당]",
+      "english": "Extracorporeal Circulation by Heart-Lung Machine",
+      "current": [
+        "인공심폐순환[1회당]"
+      ]
+    },
+    {
+      "classification": "자-20",
+      "code": "N0200",
+      "cell": "발조술 Extraction of Nail",
+      "table": 33,
+      "row": 280,
+      "column": 2,
+      "key": "자20",
+      "korean": "발조술",
+      "english": "Extraction of Nail",
+      "current": [
+        "발조술"
+      ]
+    },
+    {
+      "classification": "너-891",
+      "code": "EX891",
+      "cell": "자궁경관점액양치상검사 Fern Test of Cervical Mucus",
+      "table": 7,
+      "row": 823,
+      "column": 2,
+      "key": "너891",
+      "korean": "자궁경관점액양치상검사",
+      "english": "Fern Test of Cervical Mucus",
+      "current": [
+        "자궁경관점액양치상검사"
+      ]
+    },
+    {
+      "classification": "차-39",
+      "code": "U2390",
+      "cell": "치면열구전색술 [1치당] Fissure Sealing",
+      "table": 39,
+      "row": 58,
+      "column": 2,
+      "key": "차39",
+      "korean": "치면열구전색술 [1치당]",
+      "english": "Fissure Sealing",
+      "current": [
+        "치면열구전색술[1치당]"
+      ]
+    },
+    {
+      "classification": "자-16",
+      "code": "",
+      "cell": "피판작성술 Flap Operation",
+      "table": 33,
+      "row": 158,
+      "column": 2,
+      "key": "자16",
+      "korean": "피판작성술",
+      "english": "Flap Operation",
+      "current": [
+        "피판작성술(근-피부)(기타)",
+        "피판작성술(근-피부)(안면부)",
+        "피판작성술(근막-피부)(기타)",
+        "피판작성술(근막-피부)(안면부)"
+      ]
+    },
+    {
+      "classification": "나-702",
+      "code": "E7020",
+      "cell": "항문, 직장내압검사 \nFunction Test for Rectum : Anorectal Manometry",
+      "table": 7,
+      "row": 600,
+      "column": 2,
+      "key": "나702",
+      "korean": "항문, 직장내압검사",
+      "english": "Function Test for Rectum : Anorectal Manometry",
+      "current": [
+        "항문,직장내압검사"
+      ]
+    },
+    {
+      "classification": "사-126",
+      "code": "MM151",
+      "cell": "기능적전기자극치료 \nFunctional Electrical Stimulation Therapy",
+      "table": 23,
+      "row": 23,
+      "column": 2,
+      "key": "사126",
+      "korean": "기능적전기자극치료",
+      "english": "Functional Electrical Stimulation Therapy",
+      "current": [
+        "기능적전기자극치료"
+      ]
+    },
+    {
+      "classification": "차-111",
+      "code": "U1110",
+      "cell": "치은이식술 Gingival Graft",
+      "table": 41,
+      "row": 22,
+      "column": 2,
+      "key": "차111",
+      "korean": "치은이식술",
+      "english": "Gingival Graft",
+      "current": [
+        "치은이식술"
+      ]
+    },
+    {
+      "classification": "차-104",
+      "code": "U1040",
+      "cell": "치은절제술 [1/3악당] Gingivectomy",
+      "table": 41,
+      "row": 4,
+      "column": 2,
+      "key": "차104",
+      "korean": "치은절제술 [1/3악당]",
+      "english": "Gingivectomy",
+      "current": [
+        "치은절제술[1/3악당]"
+      ]
+    },
+    {
+      "classification": "차-103",
+      "code": "U1030",
+      "cell": "치은성형술 [1/3악당] Gingivoplasty",
+      "table": 41,
+      "row": 3,
+      "column": 2,
+      "key": "차103",
+      "korean": "치은성형술 [1/3악당]",
+      "english": "Gingivoplasty",
+      "current": [
+        "치은성형술[1/3악당]"
+      ]
+    },
+    {
+      "classification": "차-108",
+      "code": "",
+      "cell": "조직유도재생술 Guided Tissue Regeneration",
+      "table": 41,
+      "row": 15,
+      "column": 2,
+      "key": "차108",
+      "korean": "조직유도재생술",
+      "english": "Guided Tissue Regeneration",
+      "current": [
+        "조직유도재생술(골이식을동반하지아니한경우)",
+        "조직유도재생술(골이식을동반한경우-동종골,이종골,합성골이식의경우)",
+        "조직유도재생술(골이식을동반한경우-자가골이식의경우[채취포함])"
+      ]
+    },
+    {
+      "classification": "나-956",
+      "code": "",
+      "cell": "유도초음파 Guiding Ultrasonography For Procedure",
+      "table": 9,
+      "row": 110,
+      "column": 2,
+      "key": "나956",
+      "korean": "유도초음파",
+      "english": "Guiding Ultrasonography For Procedure",
+      "current": [
+        "유도초음파(Ⅰ)",
+        "유도초음파(Ⅱ)",
+        "유도초음파(Ⅲ)",
+        "유도초음파(Ⅳ)"
+      ]
+    },
+    {
+      "classification": "나-637",
+      "code": "F6370",
+      "cell": "유소아 청력검사 Hearing Test for Children",
+      "table": 7,
+      "row": 296,
+      "column": 2,
+      "key": "나637",
+      "korean": "유소아 청력검사",
+      "english": "Hearing Test for Children",
+      "current": [
+        "유소아청력검사"
+      ]
+    },
+    {
+      "classification": "자-702",
+      "code": "O7020",
+      "cell": "혈액투석 [1회당] Hemodialysis",
+      "table": 33,
+      "row": 3427,
+      "column": 2,
+      "key": "자702",
+      "korean": "혈액투석 [1회당]",
+      "english": "Hemodialysis",
+      "current": [
+        "혈액투석[1회당]"
+      ]
+    },
+    {
+      "classification": "자-704",
+      "code": "O7040",
+      "cell": "혈액관류 [카테터 삽입술 포함] [1회당] \nHemoperfusion",
+      "table": 33,
+      "row": 3439,
+      "column": 2,
+      "key": "자704",
+      "korean": "혈액관류 [카테터 삽입술 포함] [1회당]",
+      "english": "Hemoperfusion",
+      "current": [
+        "혈액관류[카테터삽입술포함][1회당]"
+      ]
+    },
+    {
+      "classification": "다-312",
+      "code": "HC120",
+      "cell": "간담도스캔(1)(2) Hepatobiliary Scan",
+      "table": 12,
+      "row": 39,
+      "column": 2,
+      "key": "다312",
+      "korean": "간담도스캔(1)(2)",
+      "english": "Hepatobiliary Scan",
+      "current": [
+        "간담도스캔"
+      ]
+    },
+    {
+      "classification": "자-723",
+      "code": "Q7230",
+      "cell": "간, 췌, 십이지장절제술 \nHepatopancreaticoduodenectomy",
+      "table": 33,
+      "row": 3549,
+      "column": 2,
+      "key": "자723",
+      "korean": "간, 췌, 십이지장절제술",
+      "english": "Hepatopancreaticoduodenectomy",
+      "current": [
+        "간,췌,십이지장절제술"
+      ]
+    },
+    {
+      "classification": "사-43",
+      "code": "MM430",
+      "cell": "고빈도 흉벽진동요법 [1일당] \nHigh Frequency Chest Wall Oscillation",
+      "table": 24,
+      "row": 32,
+      "column": 2,
+      "key": "사43",
+      "korean": "고빈도 흉벽진동요법 [1일당]",
+      "english": "High Frequency Chest Wall Oscillation",
+      "current": [
+        "고빈도흉벽진동요법[1일당]"
+      ]
+    },
+    {
+      "classification": "나-560",
+      "code": "",
+      "cell": "조직병리검사 [1장기당] Histopathologic Examination",
+      "table": 6,
+      "row": 3,
+      "column": 2,
+      "key": "나560",
+      "korean": "조직병리검사 [1장기당]",
+      "english": "Histopathologic Examination",
+      "current": [
+        "조직병리검사 [1장기당] (탈회과정의별도시행)"
+      ]
+    },
+    {
+      "classification": "자-424-1",
+      "code": "R4241",
+      "cell": "자궁경하 자궁내막폴립절제술 \nHysteroscopic Endometrial Polypectomy",
+      "table": 33,
+      "row": 2402,
+      "column": 2,
+      "key": "자424-1",
+      "korean": "자궁경하 자궁내막폴립절제술",
+      "english": "Hysteroscopic Endometrial Polypectomy",
+      "current": [
+        "자궁경하 자궁내막폴립절제술"
+      ]
+    },
+    {
+      "classification": "다-328",
+      "code": "",
+      "cell": "I131 전신스캔 I131 Whole Body Scan",
+      "table": 12,
+      "row": 96,
+      "column": 2,
+      "key": "다328",
+      "korean": "I131 전신스캔",
+      "english": "I131 Whole Body Scan",
+      "current": [
+        "I131전신스캔"
+      ]
+    },
+    {
+      "classification": "자-290",
+      "code": "Q2901",
+      "cell": "회장낭항문문합술 Ileal Pouch-Anal Anastomosis",
+      "table": 33,
+      "row": 1903,
+      "column": 2,
+      "key": "자290",
+      "korean": "회장낭항문문합술",
+      "english": "Ileal Pouch-Anal Anastomosis",
+      "current": [
+        "회장낭항문문합술"
+      ]
+    },
+    {
+      "classification": "자-525",
+      "code": "S5250",
+      "cell": "산립종절개술 [적출 포함] \nIncision of Chalazion",
+      "table": 33,
+      "row": 3009,
+      "column": 2,
+      "key": "자525",
+      "korean": "산립종절개술 [적출 포함]",
+      "english": "Incision of Chalazion",
+      "current": [
+        "산립종절개술[적출포함]"
+      ]
+    },
+    {
+      "classification": "자-540",
+      "code": "S5400",
+      "cell": "맥립종절개술 Incision of Hordeolum",
+      "table": 33,
+      "row": 3046,
+      "column": 2,
+      "key": "자540",
+      "korean": "맥립종절개술",
+      "english": "Incision of Hordeolum",
+      "current": [
+        "맥립종절개술"
+      ]
+    },
+    {
+      "classification": "자-549",
+      "code": "S5490",
+      "cell": "누낭절개술 Incision of Lacrimal Sac",
+      "table": 33,
+      "row": 3058,
+      "column": 2,
+      "key": "자549",
+      "korean": "누낭절개술",
+      "english": "Incision of Lacrimal Sac",
+      "current": [
+        "누낭절개술"
+      ]
+    },
+    {
+      "classification": "자-392",
+      "code": "R3920",
+      "cell": "음낭농양절개술 Incision of Scrotal Abscess",
+      "table": 33,
+      "row": 2249,
+      "column": 2,
+      "key": "자392",
+      "korean": "음낭농양절개술",
+      "english": "Incision of Scrotal Abscess",
+      "current": [
+        "음낭농양절개술"
+      ]
+    },
+    {
+      "classification": "자-445",
+      "code": "",
+      "cell": "인공임신중절수술 Induced Abortion",
+      "table": 33,
+      "row": 2514,
+      "column": 2,
+      "key": "자445",
+      "korean": "인공임신중절수술",
+      "english": "Induced Abortion",
+      "current": [
+        "인공임신중절수술[임신12주이상-16주미만]",
+        "인공임신중절수술[임신16주이상-20주미만]",
+        "인공임신중절수술[임신20주이상]",
+        "인공임신중절수술[임신8주이내]",
+        "인공임신중절수술[임신8주초과-12주미만]"
+      ]
+    },
+    {
+      "classification": "다-326",
+      "code": "",
+      "cell": "염증스캔 Inflammation Scan",
+      "table": 12,
+      "row": 84,
+      "column": 2,
+      "key": "다326",
+      "korean": "염증스캔",
+      "english": "Inflammation Scan",
+      "current": [
+        "염증스캔(Gallium67)"
+      ]
+    },
+    {
+      "classification": "사-30",
+      "code": "MM300",
+      "cell": "적외선치료 [1일당] Infra Red Ray Irradiation",
+      "table": 24,
+      "row": 1,
+      "column": 2,
+      "key": "사30",
+      "korean": "적외선치료 [1일당]",
+      "english": "Infra Red Ray Irradiation",
+      "current": [
+        "적외선치료[1일당]"
+      ]
+    },
+    {
+      "classification": "자-427",
+      "code": "R4271",
+      "cell": "자궁내장치삽입술 Insertion of Intrauterine Device",
+      "table": 33,
+      "row": 2407,
+      "column": 2,
+      "key": "자427",
+      "korean": "자궁내장치삽입술",
+      "english": "Insertion of Intrauterine Device",
+      "current": [
+        "자궁내장치삽입술"
+      ]
+    },
+    {
+      "classification": "차-33",
+      "code": "U2330",
+      "cell": "치간고정술 [1악당] Interdental Wiring",
+      "table": 39,
+      "row": 31,
+      "column": 2,
+      "key": "차33",
+      "korean": "치간고정술 [1악당]",
+      "english": "Interdental Wiring",
+      "current": [
+        "치간고정술[1악당]"
+      ]
+    },
+    {
+      "classification": "자-268",
+      "code": "Q2680",
+      "cell": "장문합술 Intestinal Anastomosis",
+      "table": 33,
+      "row": 1816,
+      "column": 2,
+      "key": "자268",
+      "korean": "장문합술",
+      "english": "Intestinal Anastomosis",
+      "current": [
+        "장문합술"
+      ]
+    },
+    {
+      "classification": "자-646",
+      "code": "R6560",
+      "cell": "자궁강내 정자주입술[초음파유도료 포함]\nIntra Uterine Insemination",
+      "table": 33,
+      "row": 2646,
+      "column": 2,
+      "key": "자646",
+      "korean": "자궁강내 정자주입술[초음파유도료 포함]",
+      "english": "Intra Uterine Insemination",
+      "current": [
+        "자궁강내 정자주입술[초음파유도료 포함]"
+      ]
+    },
+    {
+      "classification": "자-192",
+      "code": "O1921",
+      "cell": "대동맥내풍선펌프 Intraaortic Balloon Pump",
+      "table": 33,
+      "row": 1337,
+      "column": 2,
+      "key": "자192",
+      "korean": "대동맥내풍선펌프",
+      "english": "Intraaortic Balloon Pump",
+      "current": [
+        "대동맥내풍선펌프"
+      ]
+    },
+    {
+      "classification": "자-462-1",
+      "code": "S4625",
+      "cell": "두개강내 이물제거 \nIntracranial Foreign Body Removal",
+      "table": 33,
+      "row": 2723,
+      "column": 2,
+      "key": "자462-1",
+      "korean": "두개강내 이물제거",
+      "english": "Intracranial Foreign Body Removal",
+      "current": [
+        "두개강내이물제거"
+      ]
+    },
+    {
+      "classification": "자-110",
+      "code": "O1100",
+      "cell": "사골동비내수술 Intranasal Ethmoidectomy",
+      "table": 33,
+      "row": 956,
+      "column": 2,
+      "key": "자110",
+      "korean": "사골동비내수술",
+      "english": "Intranasal Ethmoidectomy",
+      "current": [
+        "사골동비내수술"
+      ]
+    },
+    {
+      "classification": "자-112",
+      "code": "O1120",
+      "cell": "접형골동비내수술 Intranasal Sphenoidectomy",
+      "table": 33,
+      "row": 959,
+      "column": 2,
+      "key": "자112",
+      "korean": "접형골동비내수술",
+      "english": "Intranasal Sphenoidectomy",
+      "current": [
+        "접형골동비내수술"
+      ]
+    },
+    {
+      "classification": "너-681-1",
+      "code": "F6810*",
+      "cell": "갑상선, 부갑상선 수술 중 후두신경 감시술\nIntraoperative Laryngeal Nerve Monitoring in Thyroid and Parathyroid Surgery",
+      "table": 7,
+      "row": 181,
+      "column": 2,
+      "key": "너681-1",
+      "korean": "갑상선, 부갑상선 수술 중 후두신경 감시술",
+      "english": "Intraoperative Laryngeal Nerve Monitoring in Thyroid and Parathyroid Surgery",
+      "current": [
+        "갑상선, 부갑상선 수술 중 후두신경 감시술"
+      ]
+    },
+    {
+      "classification": "너-681",
+      "code": "FY681",
+      "cell": "수술중 신경생리 추적감시 [수술중 뇌파 추적감시, 수술중 유발전위 추적감시, 수술중 침근전도 추적감시 포함] Intraoperative Neurophysiologic Monitoring",
+      "table": 7,
+      "row": 177,
+      "column": 2,
+      "key": "너681",
+      "korean": "수술중 신경생리 추적감시 [수술중 뇌파 추적감시, 수술중 유발전위 추적감시, 수술중 침근전도 추적감시 포함]",
+      "english": "Intraoperative Neurophysiologic Monitoring",
+      "current": [
+        "수술중신경생리추적감시[뇌파,유발전위,침근전도]"
+      ]
+    },
+    {
+      "classification": "자-507",
+      "code": "S5070",
+      "cell": "유리체내주입술 Intravitreal Injection",
+      "table": 33,
+      "row": 2945,
+      "column": 2,
+      "key": "자507",
+      "korean": "유리체내주입술",
+      "english": "Intravitreal Injection",
+      "current": [
+        "유리체내주입술"
+      ]
+    },
+    {
+      "classification": "너-874",
+      "code": "EX874",
+      "cell": "침습적동맥압혈압측정 [1일당] \nInvasive Arterial Blood Pressure",
+      "table": 7,
+      "row": 766,
+      "column": 2,
+      "key": "너874",
+      "korean": "침습적동맥압혈압측정 [1일당]",
+      "english": "Invasive Arterial Blood Pressure",
+      "current": [
+        "침습적동맥압혈압측정[1일당]"
+      ]
+    },
+    {
+      "classification": "서-121",
+      "code": "MX121",
+      "cell": "이온삼투요법 [1일당] Iontophoresis",
+      "table": 22,
+      "row": 32,
+      "column": 2,
+      "key": "서121",
+      "korean": "이온삼투요법 [1일당]",
+      "english": "Iontophoresis",
+      "current": [
+        "이온삼투요법[1일당]"
+      ]
+    },
+    {
+      "classification": "마-107",
+      "code": "X7001",
+      "cell": "혈액제제에 대한 체외조사 [단위당] \nIrradiation of Blood Product",
+      "table": 16,
+      "row": 67,
+      "column": 2,
+      "key": "마107",
+      "korean": "혈액제제에 대한 체외조사 [단위당]",
+      "english": "Irradiation of Blood Product",
+      "current": [
+        "(상급종합병원·종합병원)혈액제제에대한체외조사[단위당]",
+        "혈액제제에대한체외조사[단위당]"
+      ]
+    },
+    {
+      "classification": "나-687",
+      "code": "E6870",
+      "cell": "각막곡율측정 Keratometry",
+      "table": 7,
+      "row": 480,
+      "column": 2,
+      "key": "나687",
+      "korean": "각막곡율측정",
+      "english": "Keratometry",
+      "current": [
+        "각막곡율측정"
+      ]
+    },
+    {
+      "classification": "자-552",
+      "code": "S5520",
+      "cell": "누관튜브법 Lacrimal Canal Tubing",
+      "table": 33,
+      "row": 3064,
+      "column": 2,
+      "key": "자552",
+      "korean": "누관튜브법",
+      "english": "Lacrimal Canal Tubing",
+      "current": [
+        "누관튜브법"
+      ]
+    },
+    {
+      "classification": "자-182-1",
+      "code": "O1823",
+      "cell": "좌심실류절제술 Left Ventricular Aneurysmectomy",
+      "table": 33,
+      "row": 1307,
+      "column": 2,
+      "key": "자182-1",
+      "korean": "좌심실류절제술",
+      "english": "Left Ventricular Aneurysmectomy",
+      "current": [
+        "좌심실류절제술"
+      ]
+    },
+    {
+      "classification": "다-323",
+      "code": "HC230",
+      "cell": "림프신티그라피(2) Lymphoscintigraphy",
+      "table": 12,
+      "row": 79,
+      "column": 2,
+      "key": "다323",
+      "korean": "림프신티그라피(2)",
+      "english": "Lymphoscintigraphy",
+      "current": [
+        "림프신티그라피"
+      ]
+    },
+    {
+      "classification": "나-625",
+      "code": "F6250",
+      "cell": "뇌자기파 지도화검사\nMagnetoencephalographic Brain Mapping",
+      "table": 7,
+      "row": 149,
+      "column": 2,
+      "key": "나625",
+      "korean": "뇌자기파 지도화검사",
+      "english": "Magnetoencephalographic Brain Mapping",
+      "current": [
+        "뇌자기파 지도화검사"
+      ]
+    },
+    {
+      "classification": "나-661",
+      "code": "",
+      "cell": "도수근력검사 Manual Muscle Test",
+      "table": 7,
+      "row": 379,
+      "column": 2,
+      "key": "나661",
+      "korean": "도수근력검사",
+      "english": "Manual Muscle Test",
+      "current": [
+        "도수근력검사(상지 또는 하지[체간포함])",
+        "도수근력검사(전신)"
+      ]
+    },
+    {
+      "classification": "사-105",
+      "code": "MM090",
+      "cell": "마사지치료 [1일당] Massage Therapy",
+      "table": 21,
+      "row": 16,
+      "column": 2,
+      "key": "사105",
+      "korean": "마사지치료 [1일당]",
+      "english": "Massage Therapy",
+      "current": [
+        "마사지치료[1일당]"
+      ]
+    },
+    {
+      "classification": "자-580-1",
+      "code": "S5801*",
+      "cell": "인공중이이식 Middle Ear Implant",
+      "table": 33,
+      "row": 3125,
+      "column": 2,
+      "key": "자580-1",
+      "korean": "인공중이이식",
+      "english": "Middle Ear Implant",
+      "current": [
+        "인공중이이식"
+      ]
+    },
+    {
+      "classification": "사-117",
+      "code": "MM161",
+      "cell": "운동점차단술 [근육당] Motor Point Block",
+      "table": 22,
+      "row": 27,
+      "column": 2,
+      "key": "사117",
+      "korean": "운동점차단술 [근육당]",
+      "english": "Motor Point Block",
+      "current": [
+        "운동점차단술[근육당]"
+      ]
+    },
+    {
+      "classification": "사-127",
+      "code": "MM131",
+      "cell": "근막동통유발점 주사자극치료 [1일당] \nMyofascial Trigger Point Injection Therapy",
+      "table": 23,
+      "row": 25,
+      "column": 2,
+      "key": "사127",
+      "korean": "근막동통유발점 주사자극치료 [1일당]",
+      "english": "Myofascial Trigger Point Injection Therapy",
+      "current": [
+        "근막동통유발점주사자극치료[1일당]"
+      ]
+    },
+    {
+      "classification": "자-560",
+      "code": "S5600",
+      "cell": "고막절개 Myringotomy",
+      "table": 33,
+      "row": 3084,
+      "column": 2,
+      "key": "자560",
+      "korean": "고막절개",
+      "english": "Myringotomy",
+      "current": [
+        "고막절개"
+      ]
+    },
+    {
+      "classification": "자-95",
+      "code": "",
+      "cell": "비용적출술 Nasal Polypectomy",
+      "table": 33,
+      "row": 889,
+      "column": 2,
+      "key": "자95",
+      "korean": "비용적출술",
+      "english": "Nasal Polypectomy",
+      "current": [
+        "비용적출술(단발성)",
+        "비용적출술(범발성)"
+      ]
+    },
+    {
+      "classification": "자-327",
+      "code": "",
+      "cell": "신적출술 Nephrectomy",
+      "table": 33,
+      "row": 2063,
+      "column": 2,
+      "key": "자327",
+      "korean": "신적출술",
+      "english": "Nephrectomy",
+      "current": [
+        "신적출술(단순전적출)",
+        "신적출술(피막하적출)"
+      ]
+    },
+    {
+      "classification": "나-612",
+      "code": "",
+      "cell": "신경전도검사 Nerve Conduction Study",
+      "table": 7,
+      "row": 55,
+      "column": 2,
+      "key": "나612",
+      "korean": "신경전도검사",
+      "english": "Nerve Conduction Study",
+      "current": [
+        "신경전도검사(두부)",
+        "신경전도검사(체간)"
+      ]
+    },
+    {
+      "classification": "나-733",
+      "code": "E7330",
+      "cell": "니트라진검사 Nitrazine Test",
+      "table": 7,
+      "row": 812,
+      "column": 2,
+      "key": "나733",
+      "korean": "니트라진검사",
+      "english": "Nitrazine Test",
+      "current": [
+        "니트라진검사"
+      ]
+    },
+    {
+      "classification": "차-29",
+      "code": "U2290",
+      "cell": "교합조정술 [1치당] Occlusal Adjustment",
+      "table": 39,
+      "row": 27,
+      "column": 2,
+      "key": "차29",
+      "korean": "교합조정술 [1치당]",
+      "english": "Occlusal Adjustment",
+      "current": [
+        "교합조정술[1치당]"
+      ]
+    },
+    {
+      "classification": "자-742",
+      "code": "Q7420",
+      "cell": "오디씨괄약근 절개 및 성형술 \nOddi's Sphincterotomy and Sphincteroplasty",
+      "table": 33,
+      "row": 3607,
+      "column": 2,
+      "key": "자742",
+      "korean": "오디씨괄약근 절개 및 성형술",
+      "english": "Oddi's Sphincterotomy and Sphincteroplasty",
+      "current": [
+        "오디씨괄약근 절개 및 성형술"
+      ]
+    },
+    {
+      "classification": "자-75",
+      "code": "",
+      "cell": "관절탈구 관혈적정복술 Open Reduction of Dislocation",
+      "table": 33,
+      "row": 786,
+      "column": 2,
+      "key": "자75",
+      "korean": "관절탈구 관혈적정복술",
+      "english": "Open Reduction of Dislocation",
+      "current": [
+        "관절탈구 관혈적정복술(견관절)",
+        "관절탈구 관혈적정복술(고관절)",
+        "관절탈구 관혈적정복술(슬관절)",
+        "관절탈구 관혈적정복술(완관절,족관절)",
+        "관절탈구 관혈적정복술(주관절)",
+        "관절탈구 관혈적정복술(지관절)"
+      ]
+    },
+    {
+      "classification": "자-295",
+      "code": "Q2950",
+      "cell": "치열수술 Operation of Anal Fissure",
+      "table": 33,
+      "row": 1941,
+      "column": 2,
+      "key": "자295",
+      "korean": "치열수술",
+      "english": "Operation of Anal Fissure",
+      "current": [
+        "치열수술"
+      ]
+    },
+    {
+      "classification": "자-171",
+      "code": "O1710",
+      "cell": "심방중격결손증수술 \nOperation of Atrial Septal Defect",
+      "table": 33,
+      "row": 1275,
+      "column": 2,
+      "key": "자171",
+      "korean": "심방중격결손증수술",
+      "english": "Operation of Atrial Septal Defect",
+      "current": [
+        "심방중격결손증수술"
+      ]
+    },
+    {
+      "classification": "자-301",
+      "code": "",
+      "cell": "치핵수술 Operation of Hemorrhoids",
+      "table": 33,
+      "row": 1966,
+      "column": 2,
+      "key": "자301",
+      "korean": "치핵수술",
+      "english": "Operation of Hemorrhoids",
+      "current": [
+        "치핵수술(혈전제거술및췌피절제술)"
+      ]
+    },
+    {
+      "classification": "자-219-1",
+      "code": "",
+      "cell": "수면중무호흡증후군수술 \nOperation of Sleep Apnea Syndrome",
+      "table": 33,
+      "row": 1540,
+      "column": 2,
+      "key": "자219-1",
+      "korean": "수면중무호흡증후군수술",
+      "english": "Operation of Sleep Apnea Syndrome",
+      "current": [
+        "수면중무호흡증후군수술(고주파 설근부 축소술)",
+        "수면중무호흡증후군수술(구개수절제술)",
+        "수면중무호흡증후군수술(구개인두성형술)"
+      ]
+    },
+    {
+      "classification": "자-467-1",
+      "code": "S4671",
+      "cell": "척수동정맥기형수술 [척수혈관종 포함] \nOperation of Spinal Arteriovenous Malformation",
+      "table": 33,
+      "row": 2751,
+      "column": 2,
+      "key": "자467-1",
+      "korean": "척수동정맥기형수술 [척수혈관종 포함]",
+      "english": "Operation of Spinal Arteriovenous Malformation",
+      "current": [
+        "척수동정맥기형수술[척수혈관종포함]"
+      ]
+    },
+    {
+      "classification": "자-217",
+      "code": "",
+      "cell": "설단소증수술 Operation of Tongue Tie",
+      "table": 33,
+      "row": 1522,
+      "column": 2,
+      "key": "자217",
+      "korean": "설단소증수술",
+      "english": "Operation of Tongue Tie",
+      "current": [
+        "설단소증수술(간단한 것)",
+        "설단소증수술(복잡한 것)"
+      ]
+    },
+    {
+      "classification": "자-181",
+      "code": "O1810",
+      "cell": "심실중격결손증겸 폐동맥판협착증 수술 \nOperation of Ventricular Septal Defect and Pulmonary Valvular Stenosis",
+      "table": 33,
+      "row": 1303,
+      "column": 2,
+      "key": "자181",
+      "korean": "심실중격결손증겸 폐동맥판협착증 수술",
+      "english": "Operation of Ventricular Septal Defect and Pulmonary Valvular Stenosis",
+      "current": [
+        "심실중격결손증겸 폐동맥판협착증 수술"
+      ]
+    },
+    {
+      "classification": "나-797",
+      "code": "EZ794",
+      "cell": "시신경유두 및 섬유층 분석[편측]\nOptic Disc & Optic Nerve Fiber Layer Analysis",
+      "table": 7,
+      "row": 485,
+      "column": 2,
+      "key": "나797",
+      "korean": "시신경유두 및 섬유층 분석[편측]",
+      "english": "Optic Disc & Optic Nerve Fiber Layer Analysis",
+      "current": [
+        "시신경유두 및 섬유층 분석[편측]"
+      ]
+    },
+    {
+      "classification": "나-667-3",
+      "code": "E6673",
+      "cell": "시신경섬유층사진 [편측] \nOptic Nerve Fiber Layer Photography",
+      "table": 7,
+      "row": 434,
+      "column": 2,
+      "key": "나667-3",
+      "korean": "시신경섬유층사진 [편측]",
+      "english": "Optic Nerve Fiber Layer Photography",
+      "current": [
+        "시신경섬유층사진[편측]"
+      ]
+    },
+    {
+      "classification": "나-668-3",
+      "code": "E6683*",
+      "cell": "광간섭단층 혈관영상[편측] \nOptical Coherence Tomography Angiography",
+      "table": 7,
+      "row": 443,
+      "column": 2,
+      "key": "나668-3",
+      "korean": "광간섭단층 혈관영상[편측]",
+      "english": "Optical Coherence Tomography Angiography",
+      "current": [
+        "광간섭단층혈관영상[편측]"
+      ]
+    },
+    {
+      "classification": "자-579",
+      "code": "S5791",
+      "cell": "이소골재건술 Ossicular Reconstruction",
+      "table": 33,
+      "row": 3123,
+      "column": 2,
+      "key": "자579",
+      "korean": "이소골재건술",
+      "english": "Ossicular Reconstruction",
+      "current": [
+        "이소골재건술"
+      ]
+    },
+    {
+      "classification": "자-69-1",
+      "code": "N0693",
+      "cell": "자가골연골이식술 \nOsteochondral Autograft Transplantation",
+      "table": 33,
+      "row": 672,
+      "column": 2,
+      "key": "자69-1",
+      "korean": "자가골연골이식술",
+      "english": "Osteochondral Autograft Transplantation",
+      "current": [
+        "자가골연골이식술"
+      ]
+    },
+    {
+      "classification": "자-190",
+      "code": "O1901",
+      "cell": "부분체외순환 \nPartial Extracorporeal Circulation",
+      "table": 33,
+      "row": 1330,
+      "column": 2,
+      "key": "자190",
+      "korean": "부분체외순환",
+      "english": "Partial Extracorporeal Circulation",
+      "current": [
+        "부분체외순환"
+      ]
+    },
+    {
+      "classification": "자-329",
+      "code": "R3290",
+      "cell": "신부분절제술 Partial Nephrectomy",
+      "table": 33,
+      "row": 2068,
+      "column": 2,
+      "key": "자329",
+      "korean": "신부분절제술",
+      "english": "Partial Nephrectomy",
+      "current": [
+        "신부분절제술"
+      ]
+    },
+    {
+      "classification": "자-415-2",
+      "code": "R4157",
+      "cell": "골반 및 대동맥주위 림프절절제술 \nPelvic and Para-Aortic Lymphadenectomy",
+      "table": 33,
+      "row": 2377,
+      "column": 2,
+      "key": "자415-2",
+      "korean": "골반 및 대동맥주위 림프절절제술",
+      "english": "Pelvic and Para-Aortic Lymphadenectomy",
+      "current": [
+        "골반및대동맥주위림프절절제술"
+      ]
+    },
+    {
+      "classification": "자-415-1",
+      "code": "R4156",
+      "cell": "골반내용물제거술 Pelvic Exenteration",
+      "table": 33,
+      "row": 2376,
+      "column": 2,
+      "key": "자415-1",
+      "korean": "골반내용물제거술",
+      "english": "Pelvic Exenteration",
+      "current": [
+        "골반내용물제거술"
+      ]
+    },
+    {
+      "classification": "자-381",
+      "code": "R3810",
+      "cell": "음경성형술 Penoplasty",
+      "table": 33,
+      "row": 2209,
+      "column": 2,
+      "key": "자381",
+      "korean": "음경성형술",
+      "english": "Penoplasty",
+      "current": [
+        "음경성형술"
+      ]
+    },
+    {
+      "classification": "나-723",
+      "code": "E7230",
+      "cell": "경피적 혈액산소포화도측정 [1일당] \nPercutaneous Blood O2 Saturation Monitoring",
+      "table": 7,
+      "row": 718,
+      "column": 2,
+      "key": "나723",
+      "korean": "경피적 혈액산소포화도측정 [1일당]",
+      "english": "Percutaneous Blood O2 Saturation Monitoring",
+      "current": [
+        "경피적혈액산소포화도측정[1일당]"
+      ]
+    },
+    {
+      "classification": "자-669",
+      "code": "M6690",
+      "cell": "경피적 담낭조루술 [유도료 별도 산정] \nPercutaneous Cholecystostomy",
+      "table": 33,
+      "row": 3338,
+      "column": 2,
+      "key": "자669",
+      "korean": "경피적 담낭조루술 [유도료 별도 산정]",
+      "english": "Percutaneous Cholecystostomy",
+      "current": [
+        "경피적담낭조루술[유도료별도산정]"
+      ]
+    },
+    {
+      "classification": "자-675",
+      "code": "M6750",
+      "cell": "경피적 배액관교환술 \nPercutaneous Drainage Catheter Exchange",
+      "table": 33,
+      "row": 3356,
+      "column": 2,
+      "key": "자675",
+      "korean": "경피적 배액관교환술",
+      "english": "Percutaneous Drainage Catheter Exchange",
+      "current": [
+        "경피적배액관교환술"
+      ]
+    },
+    {
+      "classification": "자-342",
+      "code": "R2342",
+      "cell": "경피적 내신우절개술 [경피적 신(우)루설치술, 방사선료 포함] Percutaneous Endopyelotomy",
+      "table": 33,
+      "row": 2092,
+      "column": 2,
+      "key": "자342",
+      "korean": "경피적 내신우절개술 [경피적 신(우)루설치술, 방사선료 포함]",
+      "english": "Percutaneous Endopyelotomy",
+      "current": [
+        "경피적내신우절개술[경피적신(우)루설치술,방사선료포함]"
+      ]
+    },
+    {
+      "classification": "자-683",
+      "code": "M6830",
+      "cell": "경피적 장루술 [공장루, 맹장루 포함] [유도료 별도 산정] Percutaneous Enterostomy",
+      "table": 33,
+      "row": 3392,
+      "column": 2,
+      "key": "자683",
+      "korean": "경피적 장루술 [공장루, 맹장루 포함] [유도료 별도 산정]",
+      "english": "Percutaneous Enterostomy",
+      "current": [
+        "경피적장루술[공장루,맹장루포함][유도료별도산정]"
+      ]
+    },
+    {
+      "classification": "자-673",
+      "code": "M6730",
+      "cell": "경피적 위루술 Percutaneous Gastrostomy",
+      "table": 33,
+      "row": 3352,
+      "column": 2,
+      "key": "자673",
+      "korean": "경피적 위루술",
+      "english": "Percutaneous Gastrostomy",
+      "current": [
+        "경피적위루술"
+      ]
+    },
+    {
+      "classification": "자-665",
+      "code": "M6650",
+      "cell": "경피적 하대정맥여과기 설치술 \nPercutaneous Installation of Inferior Vena Cava Filter",
+      "table": 33,
+      "row": 3326,
+      "column": 2,
+      "key": "자665",
+      "korean": "경피적 하대정맥여과기 설치술",
+      "english": "Percutaneous Installation of Inferior Vena Cava Filter",
+      "current": [
+        "경피적하대정맥여과기설치술"
+      ]
+    },
+    {
+      "classification": "자-662",
+      "code": "M6620",
+      "cell": "경피적 혈관내 죽종제거술 \nPercutaneous Intravascular Atherectomy",
+      "table": 33,
+      "row": 3292,
+      "column": 2,
+      "key": "자662",
+      "korean": "경피적 혈관내 죽종제거술",
+      "english": "Percutaneous Intravascular Atherectomy",
+      "current": [
+        "경피적혈관내죽종제거술"
+      ]
+    },
+    {
+      "classification": "자-661",
+      "code": "",
+      "cell": "경피적 혈관내 스텐트-이식 설치술 \nPercutaneous Intravascular Installation of Stent-Graft",
+      "table": 33,
+      "row": 3285,
+      "column": 2,
+      "key": "자661",
+      "korean": "경피적 혈관내 스텐트-이식 설치술",
+      "english": "Percutaneous Intravascular Installation of Stent-Graft",
+      "current": [
+        "경피적혈관내스텐트-이식설치술[기타혈관]",
+        "경피적혈관내스텐트-이식설치술[대동맥]",
+        "경피적혈관내스텐트-이식설치술[대동맥및장골동맥]"
+      ]
+    },
+    {
+      "classification": "자-651-2",
+      "code": "M6511*",
+      "cell": "경피적 좌심방이폐색술\nPercutaneous Left Atrial Appendage Occlusion",
+      "table": 33,
+      "row": 3211,
+      "column": 2,
+      "key": "자651-2",
+      "korean": "경피적 좌심방이폐색술",
+      "english": "Percutaneous Left Atrial Appendage Occlusion",
+      "current": [
+        "경피적 좌심방이폐색술"
+      ]
+    },
+    {
+      "classification": "자-341-1",
+      "code": "R3416",
+      "cell": "경피적 신우루설치술 Percutaneous Pyelostomy",
+      "table": 33,
+      "row": 2091,
+      "column": 2,
+      "key": "자341-1",
+      "korean": "경피적 신우루설치술",
+      "english": "Percutaneous Pyelostomy",
+      "current": [
+        "경피적 신우루설치술"
+      ]
+    },
+    {
+      "classification": "자-667",
+      "code": "M6670",
+      "cell": "경피경간담즙배액술 [유도료 별도 산정] \nPercutaneous Transhepatic Biliary Drainage",
+      "table": 33,
+      "row": 3331,
+      "column": 2,
+      "key": "자667",
+      "korean": "경피경간담즙배액술 [유도료 별도 산정]",
+      "english": "Percutaneous Transhepatic Biliary Drainage",
+      "current": [
+        "경피경간담즙배액술[유도료별도산정]"
+      ]
+    },
+    {
+      "classification": "자-319-2",
+      "code": "R3192",
+      "cell": "경피적 요관확장술 [경피적 신루설치술, 방사선료 포함] \nPercutaneous Ureteral Dilatation",
+      "table": 33,
+      "row": 2016,
+      "column": 2,
+      "key": "자319-2",
+      "korean": "경피적 요관확장술 [경피적 신루설치술, 방사선료 포함]",
+      "english": "Percutaneous Ureteral Dilatation",
+      "current": [
+        "경피적요관확장술[경피적신루설치술,방사선료포함]"
+      ]
+    },
+    {
+      "classification": "나-806",
+      "code": "C8060",
+      "cell": "심낭천자 Pericardiocentesis",
+      "table": 8,
+      "row": 81,
+      "column": 2,
+      "key": "나806",
+      "korean": "심낭천자",
+      "english": "Pericardiocentesis",
+      "current": [
+        "심낭천자"
+      ]
+    },
+    {
+      "classification": "나-902",
+      "code": "E9020",
+      "cell": "치주낭 측정검사 [1/3악당] Periodontal Pockets Test",
+      "table": 7,
+      "row": 857,
+      "column": 2,
+      "key": "나902",
+      "korean": "치주낭 측정검사 [1/3악당]",
+      "english": "Periodontal Pockets Test",
+      "current": [
+        "치주낭측정검사[1/3악당]"
+      ]
+    },
+    {
+      "classification": "자-514-1",
+      "code": "S5145",
+      "cell": "망막주위막제거술 Periretinal Membrane Peeling",
+      "table": 33,
+      "row": 2968,
+      "column": 2,
+      "key": "자514-1",
+      "korean": "망막주위막제거술",
+      "english": "Periretinal Membrane Peeling",
+      "current": [
+        "망막주위막제거술"
+      ]
+    },
+    {
+      "classification": "자-248",
+      "code": "Q2481",
+      "cell": "복막세척술 Peritoneal Lavage",
+      "table": 33,
+      "row": 1696,
+      "column": 2,
+      "key": "자248",
+      "korean": "복막세척술",
+      "english": "Peritoneal Lavage",
+      "current": [
+        "복막세척술"
+      ]
+    },
+    {
+      "classification": "나-769",
+      "code": "E7690",
+      "cell": "복강경검사 Peritoneoscopy",
+      "table": 8,
+      "row": 43,
+      "column": 2,
+      "key": "나769",
+      "korean": "복강경검사",
+      "english": "Peritoneoscopy",
+      "current": [
+        "복강경검사"
+      ]
+    },
+    {
+      "classification": "자-165",
+      "code": "",
+      "cell": "중심정맥내 카테터 유치술 \nPlacement of Central Venous Catheter",
+      "table": 33,
+      "row": 1245,
+      "column": 2,
+      "key": "자165",
+      "korean": "중심정맥내 카테터 유치술",
+      "english": "Placement of Central Venous Catheter",
+      "current": [
+        "중심정맥내카테터유치술(컷다운방법에의한동맥삽관술)",
+        "중심정맥내카테터유치술(컷다운법)"
+      ]
+    },
+    {
+      "classification": "자-143",
+      "code": "",
+      "cell": "폐전적출술 Pneumonectomy",
+      "table": 33,
+      "row": 1110,
+      "column": 2,
+      "key": "자143",
+      "korean": "폐전적출술",
+      "english": "Pneumonectomy",
+      "current": [
+        "폐전적출술"
+      ]
+    },
+    {
+      "classification": "자-373",
+      "code": "R3730",
+      "cell": "외요도구폴립절제술 \nPolypectomy of External Urethral Meatus",
+      "table": 33,
+      "row": 2173,
+      "column": 2,
+      "key": "자373",
+      "korean": "외요도구폴립절제술",
+      "english": "Polypectomy of External Urethral Meatus",
+      "current": [
+        "외요도구폴립절제술"
+      ]
+    },
+    {
+      "classification": "자-752",
+      "code": "Q7520",
+      "cell": "췌장손상봉합술 Primary Repair of Pancreatic Injury",
+      "table": 33,
+      "row": 3631,
+      "column": 2,
+      "key": "자752",
+      "korean": "췌장손상봉합술",
+      "english": "Primary Repair of Pancreatic Injury",
+      "current": [
+        "췌장손상봉합술"
+      ]
+    },
+    {
+      "classification": "자-108-1",
+      "code": "O1086",
+      "cell": "프로엣쯔치환술 [양측] Proetz's Displacement",
+      "table": 33,
+      "row": 951,
+      "column": 2,
+      "key": "자108-1",
+      "korean": "프로엣쯔치환술 [양측]",
+      "english": "Proetz's Displacement",
+      "current": [
+        "프로엣쯔치환술[양측]"
+      ]
+    },
+    {
+      "classification": "자-395",
+      "code": "R3950",
+      "cell": "전립선적출술 Prostatectomy",
+      "table": 33,
+      "row": 2254,
+      "column": 2,
+      "key": "자395",
+      "korean": "전립선적출술",
+      "english": "Prostatectomy",
+      "current": [
+        "전립선적출술"
+      ]
+    },
+    {
+      "classification": "자-398",
+      "code": "R3980",
+      "cell": "전립선맛사지 Prostatic Massage",
+      "table": 33,
+      "row": 2264,
+      "column": 2,
+      "key": "자398",
+      "korean": "전립선맛사지",
+      "english": "Prostatic Massage",
+      "current": [
+        "전립선맛사지"
+      ]
+    },
+    {
+      "classification": "아-10",
+      "code": "NN100",
+      "cell": "정신의학적응급처치 Psychiatric Emergency Treatment",
+      "table": 25,
+      "row": 34,
+      "column": 2,
+      "key": "아10",
+      "korean": "정신의학적응급처치",
+      "english": "Psychiatric Emergency Treatment",
+      "current": [
+        "정신의학적응급처치"
+      ]
+    },
+    {
+      "classification": "아-11",
+      "code": "",
+      "cell": "정신의학적사회사업 Psychiatric Social Work",
+      "table": 25,
+      "row": 35,
+      "column": 2,
+      "key": "아11",
+      "korean": "정신의학적사회사업",
+      "english": "Psychiatric Social Work",
+      "current": [
+        "정신의학적사회사업(가정방문)",
+        "정신의학적사회사업(개인력조사)",
+        "정신의학적사회사업(사회사업지도)",
+        "정신의학적사회사업(사회조사)"
+      ]
+    },
+    {
+      "classification": "자-195",
+      "code": "O1950",
+      "cell": "폐동맥혈전제거술 Pulmonary Artery Embolectomy",
+      "table": 33,
+      "row": 1345,
+      "column": 2,
+      "key": "자195",
+      "korean": "폐동맥혈전제거술",
+      "english": "Pulmonary Artery Embolectomy",
+      "current": [
+        "폐동맥혈전제거술"
+      ]
+    },
+    {
+      "classification": "자-551-1",
+      "code": "S5511",
+      "cell": "누점폐쇄술 Punctal Occlusion",
+      "table": 33,
+      "row": 3062,
+      "column": 2,
+      "key": "자551-1",
+      "korean": "누점폐쇄술",
+      "english": "Punctal Occlusion",
+      "current": [
+        "누점폐쇄술"
+      ]
+    },
+    {
+      "classification": "자-341",
+      "code": "R3411",
+      "cell": "신우루설치술 Pyelostomy",
+      "table": 33,
+      "row": 2090,
+      "column": 2,
+      "key": "자341",
+      "korean": "신우루설치술",
+      "english": "Pyelostomy",
+      "current": [
+        "신우루설치술"
+      ]
+    },
+    {
+      "classification": "자-741",
+      "code": "Q7410",
+      "cell": "담낭악성종양근치수술 \nRadical Cholecystectomy of GB Cancer",
+      "table": 33,
+      "row": 3606,
+      "column": 2,
+      "key": "자741",
+      "korean": "담낭악성종양근치수술",
+      "english": "Radical Cholecystectomy of GB Cancer",
+      "current": [
+        "담낭악성종양근치수술"
+      ]
+    },
+    {
+      "classification": "자-28-1",
+      "code": "",
+      "cell": "악성골종양의 광범위절제술 \nRadical Resection of Malignant Bone Tumor",
+      "table": 33,
+      "row": 332,
+      "column": 2,
+      "key": "자28-1",
+      "korean": "악성골종양의 광범위절제술",
+      "english": "Radical Resection of Malignant Bone Tumor",
+      "current": [
+        "악성골종양의 광범위절제술(골반골,대퇴골,하퇴골)",
+        "악성골종양의 광범위절제술(기타)",
+        "악성골종양의 광범위절제술(상완골,전완골,쇄골)"
+      ]
+    },
+    {
+      "classification": "자-654",
+      "code": "",
+      "cell": "부정맥의 고주파절제술 \nRadiofrequency Ablation of Arrhythmia",
+      "table": 33,
+      "row": 3222,
+      "column": 2,
+      "key": "자654",
+      "korean": "부정맥의 고주파절제술",
+      "english": "Radiofrequency Ablation of Arrhythmia",
+      "current": [
+        "부정맥의 고주파절제술(방실결절 절제술, 히스속 절제술)",
+        "부정맥의 고주파절제술(상심실성 부정맥)",
+        "부정맥의 고주파절제술(심실성 부정맥)",
+        "부정맥의고주파절제술(심방세동절제시 하대정맥-삼첨판륜 협부에 대한 선형절제술)"
+      ]
+    },
+    {
+      "classification": "너-773",
+      "code": "EX773",
+      "cell": "관절가동범위검사 Range of Motion Test",
+      "table": 7,
+      "row": 393,
+      "column": 2,
+      "key": "너773",
+      "korean": "관절가동범위검사",
+      "english": "Range of Motion Test",
+      "current": [
+        "관절가동범위검사"
+      ]
+    },
+    {
+      "classification": "자-92",
+      "code": "N0920",
+      "cell": "아킬레스건 재건술 Reconstruction of Achilles Tendon",
+      "table": 33,
+      "row": 842,
+      "column": 2,
+      "key": "자92",
+      "korean": "아킬레스건 재건술",
+      "english": "Reconstruction of Achilles Tendon",
+      "current": [
+        "아킬레스건 재건술"
+      ]
+    },
+    {
+      "classification": "자-88",
+      "code": "N0880",
+      "cell": "십자인대성형술 Reconstruction of Cruciate Ligament",
+      "table": 33,
+      "row": 836,
+      "column": 2,
+      "key": "자88",
+      "korean": "십자인대성형술",
+      "english": "Reconstruction of Cruciate Ligament",
+      "current": [
+        "십자인대성형술"
+      ]
+    },
+    {
+      "classification": "자-548",
+      "code": "S5480",
+      "cell": "누소관성형술 [누관내삽관 포함] \nReconstruction of Lacrimal Canaliculi",
+      "table": 33,
+      "row": 3057,
+      "column": 2,
+      "key": "자548",
+      "korean": "누소관성형술 [누관내삽관 포함]",
+      "english": "Reconstruction of Lacrimal Canaliculi",
+      "current": [
+        "누소관성형술[누관내삽관포함]"
+      ]
+    },
+    {
+      "classification": "나-705",
+      "code": "E7050",
+      "cell": "직장수지검사 Rectal Digital Examination",
+      "table": 7,
+      "row": 606,
+      "column": 2,
+      "key": "나705",
+      "korean": "직장수지검사",
+      "english": "Rectal Digital Examination",
+      "current": [
+        "직장수지검사"
+      ]
+    },
+    {
+      "classification": "나-767",
+      "code": "E7670",
+      "cell": "직장경검사 Rectoscopy",
+      "table": 8,
+      "row": 41,
+      "column": 2,
+      "key": "나767",
+      "korean": "직장경검사",
+      "english": "Rectoscopy",
+      "current": [
+        "직장경검사"
+      ]
+    },
+    {
+      "classification": "사-122",
+      "code": "MM105",
+      "cell": "중추신경계발달재활치료 \nRehabilitative Development Therapy for Disorder of Central Nervous System",
+      "table": 23,
+      "row": 10,
+      "column": 2,
+      "key": "사122",
+      "korean": "중추신경계발달재활치료",
+      "english": "Rehabilitative Development Therapy for Disorder of Central Nervous System",
+      "current": [
+        "중추신경계발달재활치료"
+      ]
+    },
+    {
+      "classification": "자-493",
+      "code": "S4930",
+      "cell": "결막이물제거술 \nRemoval of Conjunctival Foreign Body",
+      "table": 33,
+      "row": 2915,
+      "column": 2,
+      "key": "자493",
+      "korean": "결막이물제거술",
+      "english": "Removal of Conjunctival Foreign Body",
+      "current": [
+        "결막이물제거술"
+      ]
+    },
+    {
+      "classification": "자-427-1",
+      "code": "",
+      "cell": "자궁내장치제거료 Removal of Intrauterine Device",
+      "table": 33,
+      "row": 2409,
+      "column": 2,
+      "key": "자427-1",
+      "korean": "자궁내장치제거료",
+      "english": "Removal of Intrauterine Device",
+      "current": [
+        "자궁내장치제거료(실이보이는경우)"
+      ]
+    },
+    {
+      "classification": "자-14-2",
+      "code": "",
+      "cell": "전염성연속종제거술 \nRemoval of Molluscum Contagiosum",
+      "table": 33,
+      "row": 151,
+      "column": 2,
+      "key": "자14-2",
+      "korean": "전염성연속종제거술",
+      "english": "Removal of Molluscum Contagiosum",
+      "current": [
+        "전염성연속종제거술(기타의것)",
+        "전염성연속종제거술(전신성인것)"
+      ]
+    },
+    {
+      "classification": "차-19-1",
+      "code": "U2245",
+      "cell": "근관내 기존 충전물 제거 [1근관당] \nRemoval of Old Root Canal Filling",
+      "table": 38,
+      "row": 72,
+      "column": 2,
+      "key": "차19-1",
+      "korean": "근관내 기존 충전물 제거 [1근관당]",
+      "english": "Removal of Old Root Canal Filling",
+      "current": [
+        "근관내기존충전물제거[1근관당]"
+      ]
+    },
+    {
+      "classification": "자-223",
+      "code": "",
+      "cell": "이하선종양적출술 Removal of Parotid Tumor",
+      "table": 33,
+      "row": 1556,
+      "column": 2,
+      "key": "자223",
+      "korean": "이하선종양적출술",
+      "english": "Removal of Parotid Tumor",
+      "current": [
+        "이하선종양적출술(악성[림프절청소포함])",
+        "이하선종양적출술(양성)"
+      ]
+    },
+    {
+      "classification": "자-14-1",
+      "code": "",
+      "cell": "티눈제거술 Removal of Pressure Corn",
+      "table": 33,
+      "row": 148,
+      "column": 2,
+      "key": "자14-1",
+      "korean": "티눈제거술",
+      "english": "Removal of Pressure Corn",
+      "current": [
+        "티눈제거술(전기소작,냉동응고술 또는 약물밀봉대)",
+        "티눈제거술(절제,근층심부포함)"
+      ]
+    },
+    {
+      "classification": "자-326-1",
+      "code": "",
+      "cell": "요관스텐트제거술 Removal of Ureteral Stent",
+      "table": 33,
+      "row": 2058,
+      "column": 2,
+      "key": "자326-1",
+      "korean": "요관스텐트제거술",
+      "english": "Removal of Ureteral Stent",
+      "current": [
+        "요관스텐트제거술(경피적)[경피적신루설치술,방사선료포함]",
+        "요관스텐트제거술(관혈적)",
+        "요관스텐트제거술(방광경하)",
+        "요관스텐트제거술(요관경하)"
+      ]
+    },
+    {
+      "classification": "자-330",
+      "code": "R3303",
+      "cell": "신내시경하 신장이물제거술 [경피적 신루설치술, 방사선료 포함] Renal Endoscopic Removal of Foreign Body",
+      "table": 33,
+      "row": 2069,
+      "column": 2,
+      "key": "자330",
+      "korean": "신내시경하 신장이물제거술 [경피적 신루설치술, 방사선료 포함]",
+      "english": "Renal Endoscopic Removal of Foreign Body",
+      "current": [
+        "신내시경하신장이물제거술[경피적신루설치술,방사선료포함]"
+      ]
+    },
+    {
+      "classification": "자-330-1",
+      "code": "R3305",
+      "cell": "신내시경하 신종양절제술 [경피적 신루설치술, 방사선료 포함] Renal Endoscopic Tumor Resection",
+      "table": 33,
+      "row": 2070,
+      "column": 2,
+      "key": "자330-1",
+      "korean": "신내시경하 신종양절제술 [경피적 신루설치술, 방사선료 포함]",
+      "english": "Renal Endoscopic Tumor Resection",
+      "current": [
+        "신내시경하신종양절제술[경피적신루설치술,방사선료포함]"
+      ]
+    },
+    {
+      "classification": "자-235",
+      "code": "",
+      "cell": "식도열공탈장정복술 Repair of Hiatal Hernia",
+      "table": 33,
+      "row": 1641,
+      "column": 2,
+      "key": "자235",
+      "korean": "식도열공탈장정복술",
+      "english": "Repair of Hiatal Hernia",
+      "current": [
+        "식도열공탈장정복술(복부접근)",
+        "식도열공탈장정복술(흉부접근)"
+      ]
+    },
+    {
+      "classification": "자-369",
+      "code": "",
+      "cell": "요도하열성형술 Repair of Hypospadias",
+      "table": 33,
+      "row": 2164,
+      "column": 2,
+      "key": "자369",
+      "korean": "요도하열성형술",
+      "english": "Repair of Hypospadias",
+      "current": [
+        "요도하열성형술(귀두부)",
+        "요도하열성형술(삭대절제)",
+        "요도하열성형술(음경부)",
+        "요도하열성형술(회음부)"
+      ]
+    },
+    {
+      "classification": "자-184",
+      "code": "O1840",
+      "cell": "발살바동 동맥류파열수술 \nRepair of Ruptured Aneurysm of Sinus Valsalva",
+      "table": 33,
+      "row": 1312,
+      "column": 2,
+      "key": "자184",
+      "korean": "발살바동 동맥류파열수술",
+      "english": "Repair of Ruptured Aneurysm of Sinus Valsalva",
+      "current": [
+        "발살바동 동맥류파열수술"
+      ]
+    },
+    {
+      "classification": "자-58-1",
+      "code": "",
+      "cell": "사지접합수술 Replantation of Extremities",
+      "table": 33,
+      "row": 550,
+      "column": 2,
+      "key": "자58-1",
+      "korean": "사지접합수술",
+      "english": "Replantation of Extremities",
+      "current": [
+        "사지접합수술[사지]",
+        "사지접합수술[수,족지]"
+      ]
+    },
+    {
+      "classification": "자-289",
+      "code": "",
+      "cell": "직장종양 절제술 Resection of Rectal Tumor",
+      "table": 33,
+      "row": 1898,
+      "column": 2,
+      "key": "자289",
+      "korean": "직장종양 절제술",
+      "english": "Resection of Rectal Tumor",
+      "current": [
+        "직장종양절제술(경천골 또는 방천골접근)",
+        "직장종양절제술(경항문내시경적미세수술)",
+        "직장종양절제술(경항문접근)",
+        "직장종양절제술(복부접근)"
+      ]
+    },
+    {
+      "classification": "차-13-2",
+      "code": "U0200",
+      "cell": "충전물연마 [1치당] Restoration Polishing",
+      "table": 38,
+      "row": 53,
+      "column": 2,
+      "key": "차13-2",
+      "korean": "충전물연마 [1치당]",
+      "english": "Restoration Polishing",
+      "current": [
+        "충전물연마[1치당]"
+      ]
+    },
+    {
+      "classification": "자-513",
+      "code": "S5130",
+      "cell": "망막박리수술 Retinal Detachment Surgery",
+      "table": 33,
+      "row": 2965,
+      "column": 2,
+      "key": "자513",
+      "korean": "망막박리수술",
+      "english": "Retinal Detachment Surgery",
+      "current": [
+        "망막박리수술"
+      ]
+    },
+    {
+      "classification": "차-11-1",
+      "code": "U0116",
+      "cell": "근관확대 [1근관 1회당] \nRoot Canal Enlargement",
+      "table": 38,
+      "row": 32,
+      "column": 2,
+      "key": "차11-1",
+      "korean": "근관확대 [1근관 1회당]",
+      "english": "Root Canal Enlargement",
+      "current": [
+        "근관확대[1근관1회당]"
+      ]
+    },
+    {
+      "classification": "차-11",
+      "code": "U0111",
+      "cell": "근관세척 [1근관 1회당] \nRoot Canal Irrigation",
+      "table": 38,
+      "row": 30,
+      "column": 2,
+      "key": "차11",
+      "korean": "근관세척 [1근관 1회당]",
+      "english": "Root Canal Irrigation",
+      "current": [
+        "근관세척[1근관1회당]"
+      ]
+    },
+    {
+      "classification": "나-901",
+      "code": "E9010",
+      "cell": "근관장측정검사 [1근관당] \nRoot Canal Length Measuring",
+      "table": 7,
+      "row": 855,
+      "column": 2,
+      "key": "나901",
+      "korean": "근관장측정검사 [1근관당]",
+      "english": "Root Canal Length Measuring",
+      "current": [
+        "근관장측정검사[1근관 1회당]"
+      ]
+    },
+    {
+      "classification": "차-24",
+      "code": "U2240",
+      "cell": "치근활택술 [1/3악당] Root Planing",
+      "table": 39,
+      "row": 20,
+      "column": 2,
+      "key": "차24",
+      "korean": "치근활택술 [1/3악당]",
+      "english": "Root Planing",
+      "current": [
+        "치근활택술[1/3악당]"
+      ]
+    },
+    {
+      "classification": "차-14",
+      "code": "U0140",
+      "cell": "러버댐장착 [1악당] Rubber Dam Application",
+      "table": 38,
+      "row": 55,
+      "column": 2,
+      "key": "차14",
+      "korean": "러버댐장착 [1악당]",
+      "english": "Rubber Dam Application",
+      "current": [
+        "러버댐장착[1악당]"
+      ]
+    },
+    {
+      "classification": "다-305",
+      "code": "HC050",
+      "cell": "침샘스캔(1)(2)(3) Salivary Gland Scan",
+      "table": 12,
+      "row": 10,
+      "column": 2,
+      "key": "다305",
+      "korean": "침샘스캔(1)(2)(3)",
+      "english": "Salivary Gland Scan",
+      "current": [
+        "침샘스캔"
+      ]
+    },
+    {
+      "classification": "차-23-1",
+      "code": "",
+      "cell": "치석제거 Scaling",
+      "table": 39,
+      "row": 15,
+      "column": 2,
+      "key": "차23-1",
+      "korean": "치석제거",
+      "english": "Scaling",
+      "current": [
+        "치석제거[1/3악당]",
+        "치석제거[전악]"
+      ]
+    },
+    {
+      "classification": "자-480-2",
+      "code": "S4805",
+      "cell": "뇌기저부수술후 경막복원술 \nSecondary Repair of Dura after Operation of Skull Base",
+      "table": 33,
+      "row": 2844,
+      "column": 2,
+      "key": "자480-2",
+      "korean": "뇌기저부수술후 경막복원술",
+      "english": "Secondary Repair of Dura after Operation of Skull Base",
+      "current": [
+        "뇌기저부수술후경막복원술"
+      ]
+    },
+    {
+      "classification": "자-141",
+      "code": "O1410",
+      "cell": "폐구역절제술 Segmentectomy of Lung",
+      "table": 33,
+      "row": 1104,
+      "column": 2,
+      "key": "자141",
+      "korean": "폐구역절제술",
+      "english": "Segmentectomy of Lung",
+      "current": [
+        "폐구역절제술"
+      ]
+    },
+    {
+      "classification": "나-730",
+      "code": "E7300",
+      "cell": "정액검사 Semen Analysis",
+      "table": 7,
+      "row": 793,
+      "column": 2,
+      "key": "나730",
+      "korean": "정액검사",
+      "english": "Semen Analysis",
+      "current": [
+        "정액검사"
+      ]
+    },
+    {
+      "classification": "자-773",
+      "code": "Q7730",
+      "cell": "에스상결장경하 출혈 지혈법 \nSigmoidoscopic Bleeding Control",
+      "table": 33,
+      "row": 3709,
+      "column": 2,
+      "key": "자773",
+      "korean": "에스상결장경하 출혈 지혈법",
+      "english": "Sigmoidoscopic Bleeding Control",
+      "current": [
+        "에스상결장경하 출혈 지혈법"
+      ]
+    },
+    {
+      "classification": "자-771",
+      "code": "Q7710",
+      "cell": "내시경적 S상 결장 염전 감압술 \nSigmoidoscopic Decompression of Sigmoid Volvulus",
+      "table": 33,
+      "row": 3707,
+      "column": 2,
+      "key": "자771",
+      "korean": "내시경적 S상 결장 염전 감압술",
+      "english": "Sigmoidoscopic Decompression of Sigmoid Volvulus",
+      "current": [
+        "내시경적 S상 결장 염전 감압술"
+      ]
+    },
+    {
+      "classification": "자-772",
+      "code": "Q7720",
+      "cell": "에스상결장경하 이물 제거술 \nSigmoidoscopic Foreign Body Removal",
+      "table": 33,
+      "row": 3708,
+      "column": 2,
+      "key": "자772",
+      "korean": "에스상결장경하 이물 제거술",
+      "english": "Sigmoidoscopic Foreign Body Removal",
+      "current": [
+        "에스상결장경하 이물 제거술"
+      ]
+    },
+    {
+      "classification": "나-768",
+      "code": "E7680",
+      "cell": "S상결장경검사 Sigmoidoscopy",
+      "table": 8,
+      "row": 42,
+      "column": 2,
+      "key": "나768",
+      "korean": "S상결장경검사",
+      "english": "Sigmoidoscopy",
+      "current": [
+        "S상결장경검사"
+      ]
+    },
+    {
+      "classification": "사-106",
+      "code": "MM101",
+      "cell": "단순운동치료 [1일당] Simple Therapeutic Exercise",
+      "table": 21,
+      "row": 18,
+      "column": 2,
+      "key": "사106",
+      "korean": "단순운동치료 [1일당]",
+      "english": "Simple Therapeutic Exercise",
+      "current": [
+        "단순운동치료[1일당]"
+      ]
+    },
+    {
+      "classification": "자-108",
+      "code": "O1081",
+      "cell": "부비강세척 [주입 포함] Sinus Irrigation",
+      "table": 33,
+      "row": 950,
+      "column": 2,
+      "key": "자108",
+      "korean": "부비강세척 [주입 포함]",
+      "english": "Sinus Irrigation",
+      "current": [
+        "부비강세척[주입 포함]"
+      ]
+    },
+    {
+      "classification": "나-563",
+      "code": "C5630",
+      "cell": "특수염색검사 [염색별] \nSpecial Stain Examination",
+      "table": 6,
+      "row": 75,
+      "column": 2,
+      "key": "나563",
+      "korean": "특수염색검사 [염색별]",
+      "english": "Special Stain Examination",
+      "current": [
+        "특수염색검사[염색별]"
+      ]
+    },
+    {
+      "classification": "나-630",
+      "code": "F6300",
+      "cell": "언어청각검사 Speech Audiometry",
+      "table": 7,
+      "row": 258,
+      "column": 2,
+      "key": "나630",
+      "korean": "언어청각검사",
+      "english": "Speech Audiometry",
+      "current": [
+        "언어청각검사"
+      ]
+    },
+    {
+      "classification": "차-101",
+      "code": "U1010",
+      "cell": "치주소파술 [1/3악당] Subgingival Curettage",
+      "table": 41,
+      "row": 1,
+      "column": 2,
+      "key": "차101",
+      "korean": "치주소파술 [1/3악당]",
+      "english": "Subgingival Curettage",
+      "current": [
+        "치주소파술[1/3악당]"
+      ]
+    },
+    {
+      "classification": "사-101",
+      "code": "MM010",
+      "cell": "표층열치료 \nSuperficial Heat Therapy",
+      "table": 21,
+      "row": 3,
+      "column": 2,
+      "key": "사101",
+      "korean": "표층열치료",
+      "english": "Superficial Heat Therapy",
+      "current": [
+        "표층열치료",
+        "표층열치료(심층열동시)"
+      ]
+    },
+    {
+      "classification": "자-724",
+      "code": "Q7240",
+      "cell": "간파열봉합술 Suture of Liver Laceration",
+      "table": 33,
+      "row": 3550,
+      "column": 2,
+      "key": "자724",
+      "korean": "간파열봉합술",
+      "english": "Suture of Liver Laceration",
+      "current": [
+        "간파열봉합술"
+      ]
+    },
+    {
+      "classification": "자-179-2",
+      "code": "O1799*",
+      "cell": "비봉합 대동맥판막치환술\nSutureless Aortic Valve Replacement",
+      "table": 33,
+      "row": 1300,
+      "column": 2,
+      "key": "자179-2",
+      "korean": "비봉합 대동맥판막치환술",
+      "english": "Sutureless Aortic Valve Replacement",
+      "current": [
+        "비봉합 대동맥판막치환술"
+      ]
+    },
+    {
+      "classification": "자-94",
+      "code": "N0941",
+      "cell": "건박리술 Tenolysis",
+      "table": 33,
+      "row": 858,
+      "column": 2,
+      "key": "자94",
+      "korean": "건박리술",
+      "english": "Tenolysis",
+      "current": [
+        "건박리술"
+      ]
+    },
+    {
+      "classification": "나-804",
+      "code": "C8040",
+      "cell": "흉막천자 Thoracentesis",
+      "table": 8,
+      "row": 79,
+      "column": 2,
+      "key": "나804",
+      "korean": "흉막천자",
+      "english": "Thoracentesis",
+      "current": [
+        "흉막천자"
+      ]
+    },
+    {
+      "classification": "자-149",
+      "code": "",
+      "cell": "흉곽성형술 Thoracoplasty",
+      "table": 33,
+      "row": 1130,
+      "column": 2,
+      "key": "자149",
+      "korean": "흉곽성형술",
+      "english": "Thoracoplasty",
+      "current": [
+        "흉곽성형술(1차)",
+        "흉곽성형술(2차)"
+      ]
+    },
+    {
+      "classification": "자-205-1",
+      "code": "",
+      "cell": "혈전제거술 Thrombectomy",
+      "table": 33,
+      "row": 1421,
+      "column": 2,
+      "key": "자205-1",
+      "korean": "혈전제거술",
+      "english": "Thrombectomy",
+      "current": [
+        "혈전제거술(동맥-경부)",
+        "혈전제거술(동맥-기타)",
+        "혈전제거술(동맥-복부)",
+        "혈전제거술(동맥-흉부)",
+        "혈전제거술(심부정맥-기타)",
+        "혈전제거술(심부정맥-복부)",
+        "혈전제거술(심부정맥-하지)",
+        "혈전제거술(심부정맥-흉부)"
+      ]
+    },
+    {
+      "classification": "나-564",
+      "code": "C5640",
+      "cell": "조직면역형광현미경검사 [항체별] \nTissue Immunofluorescent Microscopic Examination",
+      "table": 6,
+      "row": 76,
+      "column": 2,
+      "key": "나564",
+      "korean": "조직면역형광현미경검사 [항체별]",
+      "english": "Tissue Immunofluorescent Microscopic Examination",
+      "current": [
+        "조직면역형광현미경검사[항체별]"
+      ]
+    },
+    {
+      "classification": "자-180",
+      "code": "O1800",
+      "cell": "활로씨 4증후군 근본 수술 \nTotal Correction of Tetralogy of Fallot",
+      "table": 33,
+      "row": 1302,
+      "column": 2,
+      "key": "자180",
+      "korean": "활로씨 4증후군 근본 수술",
+      "english": "Total Correction of Tetralogy of Fallot",
+      "current": [
+        "활로씨4증후군 근본수술"
+      ]
+    },
+    {
+      "classification": "자-348",
+      "code": "",
+      "cell": "방광전적출술 Total Cystectomy",
+      "table": 33,
+      "row": 2103,
+      "column": 2,
+      "key": "자348",
+      "korean": "방광전적출술",
+      "english": "Total Cystectomy",
+      "current": [
+        "방광전적출술(근치적[림프절적출포함])",
+        "방광전적출술(기타의것)"
+      ]
+    },
+    {
+      "classification": "자-396",
+      "code": "R3960",
+      "cell": "전립선정낭전적출술 [림프절적출 포함] \nTotal Prostatoseminal Vesiculectomy",
+      "table": 33,
+      "row": 2256,
+      "column": 2,
+      "key": "자396",
+      "korean": "전립선정낭전적출술 [림프절적출 포함]",
+      "english": "Total Prostatoseminal Vesiculectomy",
+      "current": [
+        "전립선정낭전적출술[림프절적출포함]"
+      ]
+    },
+    {
+      "classification": "다-410",
+      "code": "HD093",
+      "cell": "전신피부전자선조사 Total Skin Electron Beam Therapy",
+      "table": 13,
+      "row": 135,
+      "column": 2,
+      "key": "다410",
+      "korean": "전신피부전자선조사",
+      "english": "Total Skin Electron Beam Therapy",
+      "current": [
+        "전신피부전자선조사"
+      ]
+    },
+    {
+      "classification": "자-585-1",
+      "code": "M5859",
+      "cell": "기관내삽관술 Tracheal Intubation",
+      "table": 33,
+      "row": 3145,
+      "column": 2,
+      "key": "자585-1",
+      "korean": "기관내삽관술",
+      "english": "Tracheal Intubation",
+      "current": [
+        "기관내삽관술"
+      ]
+    },
+    {
+      "classification": "사-104",
+      "code": "MM070",
+      "cell": "경피적 전기신경자극치료 \nTranscutaneous Electrical Nerve Stimulation",
+      "table": 21,
+      "row": 14,
+      "column": 2,
+      "key": "사104",
+      "korean": "경피적 전기신경자극치료",
+      "english": "Transcutaneous Electrical Nerve Stimulation",
+      "current": [
+        "경피적전기신경자극치료[TENS]"
+      ]
+    },
+    {
+      "classification": "자-351",
+      "code": "",
+      "cell": "경요도적방광내수술 Transurethral Bladder Surgery",
+      "table": 33,
+      "row": 2110,
+      "column": 2,
+      "key": "자351",
+      "korean": "경요도적방광내수술",
+      "english": "Transurethral Bladder Surgery",
+      "current": [
+        "경요도적방광내수술(방광내응혈제거술)",
+        "경요도적방광내수술(방광소작)",
+        "경요도적방광내수술(요관구절개술)"
+      ]
+    },
+    {
+      "classification": "다-327",
+      "code": "",
+      "cell": "종양스캔 Tumor Scan",
+      "table": 12,
+      "row": 89,
+      "column": 2,
+      "key": "다327",
+      "korean": "종양스캔",
+      "english": "Tumor Scan",
+      "current": [
+        "종양스캔(Gallium67)",
+        "종양스캔(I123-MIBG)",
+        "종양스캔(I131-MIBG)",
+        "종양스캔(In111-Octreotide)",
+        "종양스캔(Tc99m-MIBI)",
+        "종양스캔(Thallium201)"
+      ]
+    },
+    {
+      "classification": "더-310",
+      "code": "",
+      "cell": "종양 단일광자전산화단층촬영 Tumor SPECT",
+      "table": 12,
+      "row": 143,
+      "column": 2,
+      "key": "더310",
+      "korean": "종양 단일광자전산화단층촬영",
+      "english": "Tumor SPECT",
+      "current": [
+        "종양 단일광자전산화단층촬영(Gallium67)",
+        "종양 단일광자전산화단층촬영(I123-MIBG)",
+        "종양 단일광자전산화단층촬영(In111-Octreotide)",
+        "종양 단일광자전산화단층촬영(Tc99m-MIBI)",
+        "종양 단일광자전산화단층촬영(Thallium201)"
+      ]
+    },
+    {
+      "classification": "자-102-1",
+      "code": "O1026",
+      "cell": "갑개소작술, 비인강소작술 \nTurbinate Cautery, Nasopharyngeal Cautery",
+      "table": 33,
+      "row": 929,
+      "column": 2,
+      "key": "자102-1",
+      "korean": "갑개소작술, 비인강소작술",
+      "english": "Turbinate Cautery, Nasopharyngeal Cautery",
+      "current": [
+        "갑개소작술, 비인강소작술"
+      ]
+    },
+    {
+      "classification": "자-564",
+      "code": "S5640",
+      "cell": "고실성형술 [점막 또는 피부의 식피술료 포함] \nTympanoplasty",
+      "table": 33,
+      "row": 3091,
+      "column": 2,
+      "key": "자564",
+      "korean": "고실성형술 [점막 또는 피부의 식피술료 포함]",
+      "english": "Tympanoplasty",
+      "current": [
+        "고실성형술[점막또는피부의 식피술료 포함]"
+      ]
+    },
+    {
+      "classification": "사-31",
+      "code": "MM310",
+      "cell": "자외선치료 [1일당] Ultraviolet Ray Irradiation",
+      "table": 24,
+      "row": 6,
+      "column": 2,
+      "key": "사31",
+      "korean": "자외선치료 [1일당]",
+      "english": "Ultraviolet Ray Irradiation",
+      "current": [
+        "자외선치료[1일당]"
+      ]
+    },
+    {
+      "classification": "자-762",
+      "code": "Q7620",
+      "cell": "내시경적 상부 소화관 출혈 지혈법 \nUpper Gastrointestinal Endoscopic Bleeding Control",
+      "table": 33,
+      "row": 3679,
+      "column": 2,
+      "key": "자762",
+      "korean": "내시경적 상부 소화관 출혈 지혈법",
+      "english": "Upper Gastrointestinal Endoscopic Bleeding Control",
+      "current": [
+        "내시경적 상부소화관출혈지혈법"
+      ]
+    },
+    {
+      "classification": "자-319",
+      "code": "R3190",
+      "cell": "요관확장술 Ureteral Dilatation",
+      "table": 33,
+      "row": 2012,
+      "column": 2,
+      "key": "자319",
+      "korean": "요관확장술",
+      "english": "Ureteral Dilatation",
+      "current": [
+        "요관확장술"
+      ]
+    },
+    {
+      "classification": "자-326",
+      "code": "",
+      "cell": "요관스텐트설치술 Ureteral Stent Indwelling",
+      "table": 33,
+      "row": 2053,
+      "column": 2,
+      "key": "자326",
+      "korean": "요관스텐트설치술",
+      "english": "Ureteral Stent Indwelling",
+      "current": [
+        "요관스텐트설치술(경피적)[경피적신루설치술,방사선료포함]",
+        "요관스텐트설치술(관혈적)",
+        "요관스텐트설치술(방광경하)",
+        "요관스텐트설치술(요관경하)"
+      ]
+    },
+    {
+      "classification": "자-343",
+      "code": "",
+      "cell": "요관적출술 Ureterectomy",
+      "table": 33,
+      "row": 2094,
+      "column": 2,
+      "key": "자343",
+      "korean": "요관적출술",
+      "english": "Ureterectomy",
+      "current": [
+        "요관적출술(신요관전적출술)",
+        "요관적출술(잔류요관적출술)"
+      ]
+    },
+    {
+      "classification": "자-321-1",
+      "code": "",
+      "cell": "요관경하 요관절석술 Ureteroscopic Ureterolithotomy",
+      "table": 33,
+      "row": 2026,
+      "column": 2,
+      "key": "자321-1",
+      "korean": "요관경하 요관절석술",
+      "english": "Ureteroscopic Ureterolithotomy",
+      "current": [
+        "요관경하 요관절석술(상부)",
+        "요관경하 요관절석술(중부)",
+        "요관경하 요관절석술(하부)"
+      ]
+    },
+    {
+      "classification": "자-365",
+      "code": "R3650",
+      "cell": "요도약액주입 Urethral Instillation",
+      "table": 33,
+      "row": 2148,
+      "column": 2,
+      "key": "자365",
+      "korean": "요도약액주입",
+      "english": "Urethral Instillation",
+      "current": [
+        "요도약액주입"
+      ]
+    },
+    {
+      "classification": "사-103",
+      "code": "MM030",
+      "cell": "자외선치료 [1일당] UV Ray Irradiation",
+      "table": 21,
+      "row": 13,
+      "column": 2,
+      "key": "사103",
+      "korean": "자외선치료 [1일당]",
+      "english": "UV Ray Irradiation",
+      "current": [
+        "자외선치료[1일당]"
+      ]
+    },
+    {
+      "classification": "자-438",
+      "code": "R4380",
+      "cell": "제왕절개술 기왕력이 있는 질식분만 \nVaginal Birth after Cesarean Section",
+      "table": 33,
+      "row": 2487,
+      "column": 2,
+      "key": "자438",
+      "korean": "제왕절개술 기왕력이 있는 질식분만",
+      "english": "Vaginal Birth after Cesarean Section",
+      "current": [
+        "제왕절개술 기왕력이 있는 질식분만"
+      ]
+    },
+    {
+      "classification": "자-399",
+      "code": "R3990",
+      "cell": "정계정맥류절제술 Varicocelectomy",
+      "table": 33,
+      "row": 2265,
+      "column": 2,
+      "key": "자399",
+      "korean": "정계정맥류절제술",
+      "english": "Varicocelectomy",
+      "current": [
+        "정계정맥류절제술"
+      ]
+    },
+    {
+      "classification": "자-164",
+      "code": "",
+      "cell": "동맥간우회로조성술 [자가혈관이용시 채취료 포함] \nVascular Bypass Operation(Artery)",
+      "table": 33,
+      "row": 1202,
+      "column": 2,
+      "key": "자164",
+      "korean": "동맥간우회로조성술 [자가혈관이용시 채취료 포함]",
+      "english": "Vascular Bypass Operation(Artery)",
+      "current": [
+        "동맥간우회로조성술(경동맥간, 경동맥-쇄골하동맥간, 경동맥-무명동맥간)",
+        "동맥간우회로조성술(대동맥-경동맥-쇄골하동맥)",
+        "동맥간우회로조성술(대동맥-무명동맥-경동맥-쇄골하동맥)"
+      ]
+    },
+    {
+      "classification": "나-807",
+      "code": "C8070",
+      "cell": "뇌실천자 Ventricular Puncture",
+      "table": 8,
+      "row": 82,
+      "column": 2,
+      "key": "나807",
+      "korean": "뇌실천자",
+      "english": "Ventricular Puncture",
+      "current": [
+        "뇌실천자"
+      ]
+    },
+    {
+      "classification": "자-45",
+      "code": "",
+      "cell": "척추체제거술 Vertebral Corpectomy",
+      "table": 33,
+      "row": 450,
+      "column": 2,
+      "key": "자45",
+      "korean": "척추체제거술",
+      "english": "Vertebral Corpectomy",
+      "current": [
+        "척추체제거술(경추)",
+        "척추체제거술(요추)",
+        "척추체제거술(흉추)"
+      ]
+    },
+    {
+      "classification": "나-799-1",
+      "code": "EA010",
+      "cell": "내시경 세척·소독료\nWashing and Disinfection of Endoscope",
+      "table": 8,
+      "row": 65,
+      "column": 2,
+      "key": "나799-1",
+      "korean": "내시경 세척·소독료",
+      "english": "Washing and Disinfection of Endoscope",
+      "current": [
+        "내시경 세척·소독료"
+      ]
+    },
+    {
+      "classification": "자-140",
+      "code": "",
+      "cell": "폐쐐기절제술 Wedge Resection of Lung",
+      "table": 33,
+      "row": 1099,
+      "column": 2,
+      "key": "자140",
+      "korean": "폐쐐기절제술",
+      "english": "Wedge Resection of Lung",
+      "current": [
+        "폐쐐기절제술(2~3개)",
+        "폐쐐기절제술(4~5개)",
+        "폐쐐기절제술(6개이상)",
+        "폐쐐기절제술(단일)"
+      ]
+    }
+  ]
+}

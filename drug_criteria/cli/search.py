@@ -25,7 +25,7 @@ from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET
 from drug_criteria.search.products import price_groups, product_groups, product_results
 from drug_criteria.search.mfds_indexes import published_permits
 from drug_criteria.search.stage4b import material_context, resolve_published, scope_status
-from drug_criteria.search.query_shape import (brand_query, compact_name, criteria_phrase, criterion_facets, parse_query,
+from drug_criteria.search.query_shape import (brand_query, compact_name, criteria_phrase, criterion_facets, parse_query, procedure_name,
                                               product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand)
 from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header, stage4b_target_lines
 from drug_criteria.storage import search_records
@@ -573,6 +573,8 @@ def main() -> None:
         print("경고: 약가기준 품목 자료를 확인할 수 없습니다.", file=sys.stderr)
         products_index = None
     aliases = products_index["aliases"] if products_index else {}
+    pair = None if aliases.get(product_query(parsed["literal"])[0]) else procedure_name(parsed["literal"], lookup)
+    procedure = {"english": pair[0], "korean": pair[1]} if pair else None
     effective = criteria_phrase(parsed["literal"], aliases, lookup)
     brand = brand_query(products_index, phrase)
     posted_codes = criterion_code_postings(everything)
@@ -661,7 +663,7 @@ def main() -> None:
         sections, jumps = result_layout(sections, criterion_groups, price_lead, price_other, price_archive, price_brand,
                                         price_brand in permit_brands, permits, permit_summary, documents, drug_targets,
                                         scope, alternate_links, bool(permits) and not filters)
-        print(json.dumps({"build_id": coverage.get("build_id"), "query": parsed, "date": target_day,
+        print(json.dumps({"procedure_name": procedure, "build_id": coverage.get("build_id"), "query": parsed, "date": target_day,
                           "groups": [rendered_group(group, phrase, action_context) for group in criterion_groups], "material": material,
                           "routes": [result_route(row) for row in routes], "navigation_routes": stage4b_targets, "drug_targets": drug_targets,
                           "products": products, "permits": sorted(permits), "permit_strengths": permit_strengths,
@@ -690,6 +692,8 @@ def main() -> None:
     similar_label = f" · 유사 기준 {similar}개" if similar else ""
     print(f"검색어: {terms} — 급여기준 {len(direct)}개 · {count_label} {len(criteria)}건{similar_label} · "
           f"관련 문서 {len(documents)}건" + (f" · 약가기준 품목 {len(products)}개" if products else ""))
+    if pair:
+        print(f"고시 영문 행위명: {pair[0]} → {pair[1]}")
     if empty is not None and not criterion_groups:
         from drug_criteria.search.response import empty_state_line
         print(f"\n{empty_state_line(empty, published_inputs.coverage['response_feeds'])}")

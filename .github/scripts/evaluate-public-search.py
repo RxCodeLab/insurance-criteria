@@ -30,7 +30,7 @@ SCOPE = Path("eval/public_search_v2_scope.json")
 PINS = {
     ORACLE: "a6b8e1a939859050fb96ff2d47eac38c498421bd6a50ecc48d0b6fbc95b80709",
     SCHEMA: "76a4cba15565faced190294c7cf36046e58c2c2baaf8de1c4a8d08bb25ad373e",
-    SCOPE: "f4838b9ac1052f1160c522dcdb98c7f62e34806537cfbc983f27b5c9a88f8973",
+    SCOPE: "78f9262a61fc51954ee06760b467270ef60a5cac2cb49b31f2dab4662b2e22a0",
 }
 HARD_GATES = ("code_priority", "wrong_applicable_edition", "unsupported_merge", "wrong_missing_status")
 

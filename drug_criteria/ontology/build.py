@@ -2,6 +2,8 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 import json
 
+from drug_criteria.contracts.criterion_codes import procedure_code_spans
+from drug_criteria.contracts.procedure_names import PROCEDURE_NAMES, SOURCE, query_name
 from drug_criteria.ontology.clinical import Dictionary, add_curated, condition, extract_clinical, extract_table_conditions
 from drug_criteria.ontology.drugs import INSURANCE_CODE, NAMED_FORM, add_hira, add_mfds, title_ingredients
 from drug_criteria.ontology.schema import CONDITION_CONCEPTS, CONDITION_FIELDS, Graph, Node, Source, digest
@@ -192,6 +194,13 @@ def build(items, *, published=None, mfds=None, hira=None, athena=None, snomed=No
             continue
         if row["status"] == "deleted":
             continue
+        for field in ("title", "text"):
+            for key, start, end in procedure_code_spans(row[field]):
+                if entry := PROCEDURE_NAMES.get(key):
+                    node = Node("procedure", "MOHW_FEE", key, label=query_name(entry["korean"]),
+                                attributes={"english": entry["english"], "fee_code": entry["code"],
+                                            "notice": SOURCE["notice"]})
+                    graph.link(revision, "cites_code", node, replace(evidence, field=field, start=start, end=end))
         if row["source"].get("kind") != "adjacent_notice" and not title_ingredients(
             graph, revision, row["title"],
             lambda start, end: replace(evidence, field="title", start=start, end=end), dictionary,

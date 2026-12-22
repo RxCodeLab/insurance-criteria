@@ -25,8 +25,8 @@ async function captureMaterialBrowse(page, site){
 }
 
 async function main(){
-  const [url,output]=process.argv.slice(2);
-  const fixtures=fs.readFileSync('eval/public_search_v2.jsonl','utf8').trim().split('\n').map(line=>JSON.parse(line));
+  const [url,output,option,queries]=process.argv.slice(2);
+  const fixtures=option==='--queries'?JSON.parse(fs.readFileSync(queries,'utf8')):fs.readFileSync('eval/public_search_v2.jsonl','utf8').trim().split('\n').map(line=>JSON.parse(line));
   const adapter=fs.readFileSync('eval/public_search_browser.js','utf8');
   const chromiumOptions=process.env.STAGE5_CHROMIUM?{executablePath:process.env.STAGE5_CHROMIUM}:{};
   const browser=await chromium.launch(chromiumOptions);
@@ -34,12 +34,21 @@ async function main(){
     const page=await browser.newPage({viewport:{width:1280,height:900}});
     const navigation=await browser.newPage({viewport:{width:1280,height:900}});
     await page.route('**/mfds/items/**',route=>route.fulfill({json:{}}));
+    if(queries)await page.route('**/search-lookup.json*',async route=>{
+      await new Promise(resolve=>setTimeout(resolve,500));
+      await route.continue();
+    });
     await page.goto(url);
     await page.addScriptTag({content:adapter});
     const receipts={};
     for(const row of fixtures){
       try{
+        if(queries)await page.locator('#in-force-only').setChecked(Boolean(row.in_force));
         receipts[row.id]=await page.evaluate(fixture=>capturePublicSearch(fixture),row);
+        if(queries)receipts[row.id].procedure=await page.evaluate(()=>{
+          if(data.lookup.state!=='ready')throw Error('조회 자료 미완료');
+          return document.getElementById('sec-criteria')?.procedureNote?.textContent??null;
+        });
         if(row.id==='A133')receipts[row.id].material_browse=await captureMaterialBrowse(navigation,url);
         const movement=row.assertions.find(assertion=>assertion.kind==='navigation');
         const first=receipts[row.id].groups[0];

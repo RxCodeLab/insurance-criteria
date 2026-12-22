@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
 
+from drug_criteria.contracts.procedure_names import lookup_procedure_names
 from drug_criteria.contracts.criterion_text import criterion_text
 from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS, packed_terms, unpack_terms
 from drug_criteria.contracts.lookup_text import (
@@ -435,7 +436,7 @@ def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_
     query_authority = {"authority": digest(f"{authority}/{index_sha256}".encode())} if authority else {}
     scores = term_similarity(cache / "vectors.sqlite", shared, encoder, chunk_vectors, counts, **query_authority)
     metadata = lookup_metadata(as_of, index_sha256, targets, aliases, title_terms, generic_list, forms, formless)
-    lookup = {**metadata, "terms": packed_terms(term_postings(content, scores, documents,
+    lookup = {**metadata, "procedure_names": lookup_procedure_names(), "terms": packed_terms(term_postings(content, scores, documents,
                                                               [date for _, date in targets], lengths))}
     content_bytes = (json.dumps(lookup, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     if authority:

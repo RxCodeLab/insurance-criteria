@@ -252,7 +252,7 @@ function render(){
   const effective=effectiveSearchTerms(terms);
   view={query:terms.join(' '),criteria:filteredCriteria(terms),
         products:{state:productState},stage4bState:stage4bSite&&CoverageDate.valid(coverageDates?.current())?'pending':'idle',documentTerms:effective.join(' '),documents:matching(data.documents.rows,effective)};
-  if(view.criteria.length)root.append(criteriaNode(view.criteria));
+  if(view.criteria.length||matchedProcedure())root.append(criteriaNode(view.criteria));
   view.documentsSection=documentsNode(view.documents,effective);
   if(view.documentsSection)root.append(view.documentsSection);
   if(phasedSearch){

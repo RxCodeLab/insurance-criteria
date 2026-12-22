@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 from hashlib import sha256
 from pathlib import Path
 
+from drug_criteria.contracts.procedure_names import SOURCE as PROCEDURE_SOURCE, lookup_procedure_names
 from drug_criteria.contracts import source_authorization as policy
 from drug_criteria.contracts.criterion_codes import criterion_citations, insurance_code
 from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS
@@ -186,6 +187,7 @@ def verify_source_release(site, audit, *, files, data_root, permit_replay):
             or has_lookup != (RESPONSE_ORIGINS_PATH in files)
             or (not has_stage4b and any(artifact_grant(path).family == "exact-shards" for path in files))):
         raise ValueError("인가된 검색 파일 또는 해당 필드 목록이 누락되었습니다.")
+    verify_procedure_receipts(value["receipts"].values(), has_lookup)
     if has_lookup:
         verify_lookup(read_json((site / "search-lookup.json").read_bytes()), authorization["lookup"],
                       as_of=coverage["as_of"], index_sha256=value["criteria_sha256"], criteria=criteria,
@@ -545,8 +547,22 @@ def verified_response_origins(criteria, bindings):
     return outcomes
 
 
+def verify_procedure_receipts(source_rows, has_lookup):
+    pairs = lookup_procedure_names()
+    attachment = PROCEDURE_SOURCE["attachment"]
+    expected = {"source": "36723", "edition": PROCEDURE_SOURCE["notice"], "publisher": "보건복지부",
+                "artifact_sha256": attachment["sha256"], "url": PROCEDURE_SOURCE["notice_url"],
+                "locator": [attachment["flSeq"], 1, len(pairs)], "field_sha256": content_hash(pairs),
+                "member": ["36723", PROCEDURE_SOURCE["notice"], "procedure_names"]}
+    receipts = [{key: r.get(key) for key in expected} for r in source_rows
+                if r["role"] == "procedure_name"]
+    if receipts != ([expected] if has_lookup else []):
+        raise ValueError("영문 행위명 출처가 검토한 고시와 일치하지 않습니다.")
+
+
 def verify_lookup(value, authority, *, as_of, index_sha256, criteria, search_bindings=None, origins=None):
     fixed = {
+        "procedure_names": lookup_procedure_names(),
         "version": LOOKUP_VERSION, "as_of": as_of, "model": MODEL, "commit": COMMIT,
         "onnx_sha256": FILE_HASHES[WEIGHTS], "index_sha256": index_sha256,
         "scoring": SCORING, "codes": {}, "relations": {},

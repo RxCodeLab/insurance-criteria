@@ -161,3 +161,35 @@ def test_procedure_review_detects_route_or_product_conflicts(tmp_path, monkeypat
     monkeypatch.setattr(refresh, "resolve_with_manifest",
                         lambda site, manifest, text, day, lookup: (text, day, [text]))
     assert refresh.route_conflicts(tmp_path, raw, [pair]) == {pair[0]: "route"}
+
+
+def test_only_exact_reviewed_witnesses_are_projected():
+    from drug_criteria.contracts.procedure_names import PROCEDURE_NAMES, SOURCE, current_evidence, lookup_procedure_names
+    from drug_criteria.sources.law.fee_list import ATTACHMENT, NOTICE_URL
+
+    pairs = lookup_procedure_names()
+    assert SOURCE["attachment"] == ATTACHMENT and SOURCE["notice_url"] == NOTICE_URL
+    assert len(pairs) == len(PROCEDURE_NAMES) == 259
+    assert ["Root Planing", "치근활택술"] in pairs
+    for row in PROCEDURE_NAMES.values():
+        assert current_evidence(row["korean"], row["current"])["exact"] == row["current"]
+
+
+def test_procedure_receipt_binds_projection_to_official_notice():
+    from drug_criteria.contracts.procedure_names import SOURCE, lookup_procedure_names
+    from drug_criteria.site.source_manifest import official_receipt_url, source_receipt
+    from drug_criteria.verify.source_release import verify_procedure_receipts
+
+    url = SOURCE["notice_url"]
+    assert official_receipt_url("36723", url)
+    for bad in (url + "&other=1", "https://www.law.go.kr/flDownload.do?flSeq=33854858", "https://www.hira.or.kr/"):
+        assert not official_receipt_url("36723", bad)
+    pairs = lookup_procedure_names()
+    _, row = source_receipt("36723", SOURCE["attachment"]["sha256"], "2018-50", [33854858, 1, len(pairs)],
+                            ["36723", "2018-50", "procedure_names"], "procedure_name", url, pairs, None)
+    verify_procedure_receipts([row], True)
+    verify_procedure_receipts([], False)
+    for bad in ([], [row, row], [dict(row, url=url[:-1])], [dict(row, publisher="건강보험심사평가원")],
+                [dict(row, field_sha256="1"*64)], [dict(row, artifact_sha256="0"*64)]):
+        with pytest.raises(ValueError, match="영문 행위명"):
+            verify_procedure_receipts(bad, True)

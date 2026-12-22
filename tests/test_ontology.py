@@ -499,3 +499,24 @@ def test_rule_cli_applies_lab_audience_and_exception(tmp_path, monkeypatch, caps
         rules_main()
         outcome = json.loads(capsys.readouterr().out)["outcome"]
         assert (outcome["status"] if outcome else None) == expected
+
+
+@pytest.mark.parametrize("status", ["in_force", "deleted"])
+def test_procedure_notice_span(tmp_path, status):
+    items, *_ = inputs(tmp_path)
+    path = items / "mohw_drug.jsonl"
+    row = dict(json.loads(path.read_text()), text="본문 차-24 참조", status=status)
+    path.write_text(json.dumps(row) + "\n")
+    fallback = tmp_path / "empty.jsonl"
+    fallback.write_text("")
+    graph, *_ = build(items, fallback=fallback)
+    edges = [e for e in graph.edges.values() if graph.nodes[e["target"]]["system"] == "MOHW_FEE"]
+    if status == "deleted":
+        assert not edges
+        return
+    edge, = edges
+    evidence = edge["evidence"]
+    assert edge["relation"] == "cites_code"
+    assert row[evidence["field"]][evidence["start"]:evidence["end"]] == "차-24"
+    node = graph.nodes[edge["target"]]
+    assert (node["code"], node["label"], node["attributes"]["english"]) == ("차24", "치근활택술", "Root Planing")

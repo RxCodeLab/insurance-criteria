@@ -33,6 +33,12 @@ def code_key(phrase: str) -> str:
     return text.lower() if _CODE.fullmatch(text.upper()) else ""
 
 
+def procedure_code_spans(text):
+    for match in _CITED.finditer(text.translate(_DASHES)):
+        if match[1]:
+            yield match[1] + match[2], match.start(), match.end()
+
+
 def cited_codes(text: str) -> set[str]:
     text = unicodedata.normalize("NFKC", text).translate(_DASHES)
     codes = {

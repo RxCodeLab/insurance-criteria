@@ -6,6 +6,7 @@ from urllib.parse import parse_qsl, quote, urlsplit
 
 from collections import Counter, defaultdict
 
+from drug_criteria.contracts.procedure_names import SOURCE as PROCEDURE_SOURCE, lookup_procedure_names
 from drug_criteria.contracts.criterion_codes import criterion_citations, insurance_code, published_citations
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS
 from drug_criteria.contracts.criterion_text import criterion_text
@@ -76,6 +77,8 @@ LOCATOR_ARTIFACT = re.compile(r"(?:onc|guideline)/(?:attachments/[0-9]+-[0-9]+\.
 
 
 def official_receipt_url(source, url, member=None):
+    if source == "36723":
+        return url == PROCEDURE_SOURCE["notice_url"]
     if source in {"3074384", "15021028"}:
         return url == (MATERIAL_SOURCE if source == "3074384" else FEE_LOOKUP)
     address = urlsplit(url)
@@ -155,7 +158,7 @@ def source_receipt(series, artifact, edition, locator, member, role, url, value,
     if (not grants or not re.fullmatch(r"[a-f0-9]{64}", artifact) or not locator
             or not official_receipt_url(series, url, member)):
         raise ValueError("검색 자료의 게시 출처 또는 필드 사용 범위를 확인할 수 없습니다.")
-    field = {"publisher": (value.get("publisher") if role == "attribution" else
+    field = {"publisher": rule.get("owner") or (value.get("publisher") if role == "attribution" else
                            "보건복지부" if series.startswith("mohw_") or address.hostname == "www.mohw.go.kr"
                            else "건강보험심사평가원"),
              "source": series, "edition": edition, "artifact_sha256": artifact, "locator": typed_locator(locator),
@@ -496,7 +499,7 @@ def verify_target_relations(targets, relations, routing):
                     raise ValueError("대상 페이지의 관계 끝점 또는 근거가 검토한 관계와 일치하지 않습니다.")
 
 
-def manifest(coverage, criteria_bytes, *, index=(), stage=None, faq=(), relations=(), field_bindings=None):
+def manifest(coverage, criteria_bytes, *, has_lookup=False, index=(), stage=None, faq=(), relations=(), field_bindings=None):
     receipts = {}
 
     def save(*args):
@@ -579,6 +582,12 @@ def manifest(coverage, criteria_bytes, *, index=(), stage=None, faq=(), relation
                      member["official_url"], cell, cell["checked_through"])
     if stage is not None:
         provider_receipts(stage, save)
+    if has_lookup:
+        pairs = lookup_procedure_names()
+        attachment = PROCEDURE_SOURCE["attachment"]
+        save("36723", attachment["sha256"], PROCEDURE_SOURCE["notice"], [attachment["flSeq"], 1, len(pairs)],
+             ["36723", PROCEDURE_SOURCE["notice"], "procedure_names"], "procedure_name",
+             PROCEDURE_SOURCE["notice_url"], pairs, None)
     claims = reviewed_claims(coverage, complete=stage is not None)
     if "reviewed_claims" in coverage and claims != coverage["reviewed_claims"]:
         raise ValueError("구조화한 청구 근거가 검토한 셀과 일치하지 않습니다.")

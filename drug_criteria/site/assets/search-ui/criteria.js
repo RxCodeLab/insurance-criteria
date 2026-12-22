@@ -411,9 +411,24 @@ function similarNote(list){
   list.note.firstElementChild.textContent=`유사 기준 ${count.toLocaleString()}개`;
   return list.note;
 }
+function matchedProcedure(){
+  if(!data.lookup.value?.procedureMap)return null;
+  const literal=SearchCore.parseQuery(queryTerms()[0]||'').literal;
+  const [key]=SearchCore.productQuery(literal);
+  if(data.hiraProducts.value?.aliases?.[key])return null;
+  return SearchCore.procedureName(literal,data.lookup.value);
+}
+function syncProcedureNote(section,heading){
+  const pair=matchedProcedure();
+  if(!pair){section.procedureNote?.remove();section.procedureNote=null;return}
+  const note=section.procedureNote??=el('p',undefined,'meta');
+  note.textContent='고시 영문 행위명: '+pair[0]+' → '+pair[1];
+  if(!note.parentElement)section.insertBefore(note,heading?heading.nextSibling:section.firstChild);
+}
 function criteriaNode(groups){
   const section=el('section',undefined,'block criteria');section.id='sec-criteria';
   if(!groups.length){
+    syncProcedureNote(section);
     const note=el('p','일치하는 급여기준 없음 · ','meta');
     note.append(officialDrugNoticeLink());
     section.append(note);
@@ -421,6 +436,7 @@ function criteriaNode(groups){
   }
   const heading=el('h2',criteriaCount(groups));heading.tabIndex=-1;
   section.append(heading);
+  syncProcedureNote(section,heading);
   const more=el('button',undefined,'more');more.type='button';
   section.append(more);
   const list={section,heading,more,cards:new Map(),visible:CRITERIA_LIMIT};
@@ -517,11 +533,14 @@ function updateCriteria(){
   const terms=queryTerms();
   if(!view||view.query!==terms.join(' ')){render();return}
   view.criteria=filteredCriteria(terms);
-  if(view.criteria.length&&view.criteriaList)reconcileCriteria(view.criteriaList,view.criteria);
+  if(view.criteria.length&&view.criteriaList){
+    reconcileCriteria(view.criteriaList,view.criteria);
+    syncProcedureNote(view.criteriaList.section,view.criteriaList.heading);
+  }
   else{
     document.getElementById('sec-criteria')?.remove();
     view.criteriaList=null;
-    if(view.criteria.length){root.append(criteriaNode(view.criteria));orderSections();}
+    if(view.criteria.length||matchedProcedure()){root.append(criteriaNode(view.criteria));orderSections();}
   }
   repaintDatedStates();
   updateMfdsNotice();

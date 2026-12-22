@@ -734,6 +734,7 @@ jobs:
             http://127.0.0.1:8765/ "$RUNNER_TEMP/public-search-browser.json"
           PYTHONPATH=. python .github/scripts/evaluate-public-search.py --site public --audit-dir "$RUNNER_TEMP/publication-source" \
             --cli-workers 3 --browser "$RUNNER_TEMP/public-search-browser.json" --receipt "$RUNNER_TEMP/public-search-verdict.json"
+          NODE_PATH="$RUNNER_TEMP/public-search/node_modules" PYTHONPATH=. python .github/scripts/check-procedure-names.py
       - name: Build the network reference from current publication inputs
         id: network_reference
         if: github.event_name == 'push'

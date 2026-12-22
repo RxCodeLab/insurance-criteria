@@ -164,7 +164,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                           "response_feed_runs": response_feed_runs(json.loads(origins), spec["filters"]["criterion_feeds"])}
                 coverage = {**coverage, **fields, "build_id": response_build_id(coverage["build_id"], fields)}
                 inputs = replace(inputs, coverage=encoded(coverage))
-        source = source_manifest(coverage, criteria_bytes, index=index, stage=inputs.stage4b, faq=inputs.hira_faq,
+        source = source_manifest(coverage, criteria_bytes, has_lookup=lookup is not None, index=index, stage=inputs.stage4b, faq=inputs.hira_faq,
                                  relations=inputs.relations or (), field_bindings=bindings)
     mfds_rows, mfds_build = project_mfds(inputs.mfds_items, lambda path, content: emit(f"mfds/{path}", content))
     emit("search-index.json", criteria_bytes)
