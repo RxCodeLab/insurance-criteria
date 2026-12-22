@@ -65,7 +65,9 @@ coverageDates?.onChange?.(day=>{
 loadCriteria().then(ensureDocuments);
 if(coveragePin)loadCoverage();
 const handleInput=()=>{applyQuery(false);scheduleRender()};
-counts.addEventListener('focusin',event=>event.target.scrollIntoView({block:'nearest',inline:'nearest'}));
+counts.addEventListener('focusin',event=>{
+  if(event.target.matches(':focus-visible'))event.target.scrollIntoView({block:'nearest',inline:'nearest'});
+});
 q.addEventListener('compositionstart',()=>{composing=true;clearTimeout(renderTimer)});
 q.addEventListener('compositionend',()=>{composing=false;handleInput()});
 q.addEventListener('input',event=>{if(!composing&&!event.isComposing)handleInput()});

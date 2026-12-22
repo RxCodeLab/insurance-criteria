@@ -184,7 +184,12 @@ def exact_assignment(row, key):
 
 def exact_code(row, key):
     return bool(row.get("last") and not row.get("proof") and row["namespace"] in {"36723", "28658", "43592", "36368"}
-                and exact_key(row.get("code") or row["label"]) == key)
+                and (exact_key(row.get("code") or row["label"]) == key
+                     or row["namespace"] == "36723" and exact_key(row["label"]) == key))
+
+
+def exact_rank(row):
+    return 2 if row.get("assignment_key") else int(bool(row.get("exact_code")))
 
 
 def selective_fields(site, row, day):
@@ -317,7 +322,7 @@ def resolve_query(site, manifest, text, day, parsed=None):
             elif exact_code(row, key):
                 row["exact_code"] = True
             identity = target_identity(row)
-            if "assignment_key" in row or "assignment_key" not in result.get(identity, {}):
+            if exact_rank(row) >= exact_rank(result.get(identity, {})):
                 result[identity] = row
     for alias in parsed["routes"]:
         if alias != normalized:

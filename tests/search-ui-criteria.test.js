@@ -812,3 +812,28 @@ test('a late procedure lookup refreshes the exact route without changing the inp
   assert.equal(requests.at(-1),'티눈제거술');
   assert.equal(q.value,'Removal of Pressure Corn');
 });
+
+test('a body match states its match type once, in the heading label',()=>{
+  const {run}=page();
+  const summary=type=>run(`(()=>{
+    const row={${JSON.stringify(criterion).slice(1,-1)}};
+    view={query:'beta'};
+    const article=criterionNode(Object.assign([row],{representative:row,matched:row,tier:'whole_phrase',matchType:${JSON.stringify(type)}}));
+    return [article.firstElementChild.textContent,article.children.find(node=>node.className==='meta evidence-summary').textContent];
+  })()`);
+  const [heading,evidence]=summary('본문 문구 일치');
+  assert.match(heading,/본문에서 언급/);
+  assert.equal(evidence,'묶인 자료 1건');
+  assert.equal(summary('제목 문구 일치')[1],'제목 문구 일치 · 묶인 자료 1건');
+});
+
+test('a criterion without linked permits offers its ingredient search unless that is the query',()=>{
+  const {run,nodes,element}=page();
+  nodes.set('meta[name="permit-labels"]',element('meta'));
+  const links=element('script');links.textContent=JSON.stringify({a:{unlinked:true}});
+  nodes.set('#drug-card-links',links);
+  const draw=query=>run('(query,record,article)=>{view={query};appendPermitLabel(article,record);return article}')(
+    query,{...criterion,series:'hira_drug',aliases:'성분가\n품목나'},element('article')).textContent;
+  assert.equal(draw('당뇨병용제'),'성분가 성분으로 검색');
+  assert.equal(draw('성분가'),'');
+});

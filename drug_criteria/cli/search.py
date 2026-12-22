@@ -151,6 +151,12 @@ def rendered_group(group, phrase, context):
             "path": carried_action(heading.get("page_path"), context)}
 
 
+def exact_code_rows(rows):
+    marked = [row for row in rows if row.get("assignment_key") or row.get("exact_code")]
+    return ([row for row in marked if row["namespace"] != "criterion"],
+            bool(marked and marked[0]["namespace"] != "criterion"))
+
+
 def visible_routes(rows, groups, filters, in_force):
     ranked = {record["sequence"].rsplit(":", 1)[-1] for group in groups for record in group.records}
     rows = [row for row in rows if filters.get("area", row["area"]) == row["area"]
@@ -158,9 +164,7 @@ def visible_routes(rows, groups, filters, in_force):
             and (not in_force or row["state"] == "시행 중")
             and (not filters.get("type") or row["namespace"] == "criterion" and filters["type"] in {
                 "급여기준 (전체)", "급여기준 · 보건복지부 보험급여 고시"})]
-    exact = [row for row in rows if row.get("exact_code") or row.get("assignment_key") and row["namespace"] != "criterion"]
-    first = next((row for row in rows if row.get("assignment_key") or row.get("exact_code")), None)
-    exact_leads = bool(first and first["namespace"] != "criterion")
+    exact, exact_leads = exact_code_rows(rows)
     sections = {"sec-stage4b-exact": exact}
     for area, section in (("치료재료", "sec-stage4b-material"), ("행위", "sec-stage4b-procedure"),
                           ("산정특례", "sec-stage4b-special")):
@@ -690,9 +694,8 @@ def main() -> None:
     similar = len(criterion_groups) - len(direct)
     criteria = [record for group in direct for record in group.records]
     print(f"검색 출처: {source}")
-    exact_routes = [row for row in stage4b_targets if "assignment_key" in row and row["namespace"] != "criterion"]
-    first_assignment = next((row for row in stage4b_targets if "assignment_key" in row), None)
-    leading_routes = exact_routes if first_assignment and first_assignment["namespace"] != "criterion" else []
+    exact_routes, exact_leads = exact_code_rows(stage4b_targets)
+    leading_routes = exact_routes if exact_leads else []
     for target in leading_routes:
         print_stage4b_target(target_root, target)
     count_label = "수록 이력" if any(record.get("book_pages") for record in criteria) else "개정 이력"

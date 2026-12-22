@@ -192,3 +192,14 @@ test('an exact code whose proof ended is marked for the exact section without an
   assert.equal(ended.exact_code,true);assert.equal(ended.assignment_key,undefined);assert.equal(ended.fields,undefined);
   assert.equal(proven.exact_code,undefined);assert.ok(proven.assignment_key);
 });
+
+test('an ended procedure row stays exact by classification number and in any word order',async()=>{
+  const row={namespace:'36723',operation:'diagnosis',label:'마16가(2)',code:'KA162',path:'targets/procedure.html',
+    spans:[['20260101','20261209','witness',null]]};
+  const site={read:async()=>({'마16가(2)':[row],ka162:[row]})};
+  const manifest={exact:{[exactBucket('마16가(2)')]:['s'],[exactBucket('ka162')]:['s']},fee_lookup:'https://example.invalid'};
+  for(const query of ['마16가(2)','KA162 마16가(2)','마16가(2) KA162']){
+    const rows=await Stage4b.resolve(site,manifest,query,'20261222');
+    assert.equal(rows.find(item=>item.namespace==='36723').exact_code,true,query);
+  }
+});

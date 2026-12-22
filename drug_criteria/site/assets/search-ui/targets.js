@@ -162,8 +162,11 @@ function stage4bSection(id,title,matches){
         item.append(note);
       }
     }
-    if(row.last&&!row.proof&&row.namespace!=='criterion')
-      item.append(' · ',pinnedTargetLink(dateLabel(row.last[0])+' 확인 내용 보기','?'+new URLSearchParams({q:view.query,date:row.last[0]})));
+    if(row.last&&!row.proof&&row.namespace!=='criterion'){
+      const params=new URLSearchParams(location.search);
+      params.set('q',view.query);params.set('date',row.last[0]);
+      item.append(' · ',pinnedTargetLink(dateLabel(row.last[0])+' 확인 내용 보기','?'+params));
+    }
     if(row.field_locators?.length){
       const evidence=el('details');evidence.append(el('summary','마지막 확인의 항목별 근거'));
       const sources=el('ul');

@@ -198,7 +198,9 @@ const Stage4b=(()=>{
     return null;
   }
   const exactCode=(row,normalized)=>Boolean(row.last&&!row.proof&&
-    ['36723','28658','43592','36368'].includes(row.namespace)&&key(row.code||row.label)===normalized);
+    ['36723','28658','43592','36368'].includes(row.namespace)&&
+    (key(row.code||row.label)===normalized||row.namespace==='36723'&&key(row.label)===normalized));
+  const exactRank=row=>row?.assignment_key?2:Number(Boolean(row?.exact_code));
   const selectiveAt=(groups,day)=>groups.filter(([,start,end])=>start<=day&&day<end);
   const selectiveScope=scope=>scope.includes('|')?scope.slice(scope.indexOf('|')+1):scope;
   function selectiveRates(groups){
@@ -235,7 +237,7 @@ const Stage4b=(()=>{
         const assignment=exactAssignment(row,normalized),id=identity(row);
         if(assignment)row.assignment_key=assignment;
         else if(exactCode(row,normalized))row.exact_code=true;
-        if(assignment||!result.get(id)?.assignment_key)result.set(id,row);
+        if(exactRank(row)>=exactRank(result.get(id)))result.set(id,row);
       }
     }
     const contexts=compound?(manifest.compound_references||[]).filter(([terms])=>terms.every(key=>parts.includes(key))):[];

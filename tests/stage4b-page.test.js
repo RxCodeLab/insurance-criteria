@@ -493,3 +493,23 @@ test('a row last proven before the care date ends with a link to that date',()=>
   const proven=descendants(render(Stage4b,{...row,last:null,proof:['20261201','20261209',null]}));
   assert.ok(!proven.some(node=>/확인 내용 보기/.test(node.textContent)));
 });
+
+test('the last confirmed date link keeps the active filter',()=>{
+  const {run}=page('?area=산정특례');
+  const render=run('(stage,row)=>{globalThis.Stage4b=stage;view={query:"v193"};return stage4bSection("special","산정특례",[row])}');
+  const link=tag(render(Stage4b,{namespace:'36368',label:'V193',state:'해당일 확인 불가',
+    last:['20261208','산정특례 목록 근거',null]}),'A').at(-1);
+  const params=new URLSearchParams(link.href);
+  assert.deepEqual([params.get('q'),params.get('date'),params.get('area')],['v193','20261208','산정특례']);
+});
+
+test('the section link row scrolls for keyboard focus only, so a tap on a clipped link still opens it',()=>{
+  const {nodes}=page();
+  const press=keyboard=>{
+    const target={scrolled:false,matches:selector=>selector===':focus-visible'&&keyboard,scrollIntoView(){this.scrolled=true}};
+    nodes.get('#result-counts').fire('focusin',{target});
+    return target.scrolled;
+  };
+  assert.equal(press(true),true);
+  assert.equal(press(false),false);
+});

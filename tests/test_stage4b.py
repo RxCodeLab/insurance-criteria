@@ -722,3 +722,18 @@ def test_exact_code_leads_after_its_proof_ends_without_its_values(preview, query
     assert order[0] == "sec-stage4b-exact"
     assert shown[0]["label"] == query and shown[0]["state"] == "해당일 확인 불가"
     assert "fields" not in shown[0] and "assignment_key" not in shown[0]
+
+
+@pytest.mark.parametrize("query", ["마16가(2)", "KA162 마16가(2)", "마16가(2) KA162"])
+def test_ended_procedure_rows_stay_exact_in_any_word_order(monkeypatch, query):
+    from drug_criteria.cli.search import exact_code_rows
+    from drug_criteria.search import stage4b
+    row = {"namespace": "36723", "operation": "diagnosis", "label": "마16가(2)", "code": "KA162", "area": "행위",
+           "path": "targets/procedure.html", "spans": [["20260101", "20261209", "witness", None]]}
+    monkeypatch.setattr(stage4b, "exact_rows", lambda _site, _manifest, key: (
+        [dict(row)] if exact_key(key) in {"마16가(2)", "ka162"} else []))
+    parsed = {"codes": [exact_key(part) for part in query.split()], "routes": []}
+    rows = stage4b.resolve_query(None, {"fee_lookup": "https://example.invalid"}, query, "20261222", parsed)
+    exact, leads = exact_code_rows(rows)
+    assert leads and [item["label"] for item in exact] == ["마16가(2)"]
+    assert "assignment_key" not in exact[0]
