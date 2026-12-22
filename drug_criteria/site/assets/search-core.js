@@ -538,8 +538,8 @@ function benefitCandidates(lookup,phrase,candidates,rows,state){
   if(!ranked.length)return candidates;
   const best=new Set(ranked.filter(r=>r[0]===ranked[0][0]&&r[1]===ranked[0][1]).map(r=>r[2]));
   const existing=candidates.semantic;
-  if(existing.some(key=>best.has(key)))return candidates;
-  return {...candidates,semantic:[...existing.slice(0,1),...best,...existing.slice(1)]};
+  if(existing.slice(0,LOOKUP_LIMIT).some(key=>best.has(key)))return candidates;
+  return {...candidates,semantic:[...new Set([...best,...existing])]};
 }
 function groupCriteria(records,terms=[],candidates={codes:[],relations:[],semantic:[]},recordsOf=()=>[],brand=null){
   const groups=new Map(groupsBy(records,'key').map(items=>[items[0].key,items.sort(byNewest)]));

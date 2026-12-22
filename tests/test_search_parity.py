@@ -566,7 +566,7 @@ def test_benefit_candidates_need_specific_evidence_in_one_active_edition():
     def run(query, item=row, original=base):
         return benefit_candidates(lookup, query, original, [*filler, item]).semantic
 
-    assert run("특수장치 시술 추가") == (*base.semantic, "mohw_benefit:pair")
+    assert run("특수장치 시술 추가") == ("mohw_benefit:pair", *base.semantic)
     assert run("특수장치 시술 추가 다른") == base.semantic
     assert run("시술 검사") == base.semantic
     assert run("특수장치 장치") == base.semantic

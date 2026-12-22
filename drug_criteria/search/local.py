@@ -362,7 +362,7 @@ def benefit_candidates(lookup, phrase, candidates, rows):
         if (len(hits) * of >= len(words) * needed and row.get("care_state") == "시행 중"
                 and sum(not any(w != other and w in other for other in hits) for w in hits) >= rule["minimum_hits"]):
             matches.append((hits, title, row["key"]))
-    # Round up to a whole edition. Preserve the posting leader and all existing relative ranks.
+    # Round up to a whole edition. Leave an already visible match in place.
     threshold = -(-count // rule["rarity_denominator"])
     ranked = sorted((-len(hits), -sum(w in title for w in hits), key) for hits, title, key in matches
                     if min(frequencies[w] for w in hits) <= threshold)
@@ -370,9 +370,9 @@ def benefit_candidates(lookup, phrase, candidates, rows):
         return candidates
     best = tuple(dict.fromkeys(key for score, title_score, key in ranked if (score, title_score) == ranked[0][:2]))
     existing = candidates.semantic
-    if not set(best).isdisjoint(existing):
+    if not set(best).isdisjoint(existing[:LOOKUP_LIMIT]):
         return candidates
-    return Candidates(semantic=existing[:1] + best + existing[1:])
+    return Candidates(semantic=tuple(dict.fromkeys((*best, *existing))))
 
 
 def rank_criteria(records: list[dict], phrase: str = "", candidates: Candidates = Candidates(),

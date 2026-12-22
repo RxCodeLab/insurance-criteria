@@ -783,7 +783,7 @@ test('benefit candidates require rare terms in the same in-force edition',()=>{
   function run(q,row=pair,state='시행 중'){
     return core.benefitCandidates(lookup,q,original,[...Array(99).fill(common),row],()=>state).semantic;
   }
-  assert.deepStrictEqual(run('특수장치 시술 추가'),[...original.semantic,pair.key]);
+  assert.deepStrictEqual(run('특수장치 시술 추가'),[pair.key,...original.semantic]);
   for(const query of ['특수장치 시술 추가 다른','시술 검사','특수장치 장치','특수장치 일반'])
     assert.deepStrictEqual(run(query),original.semantic);
   assert.deepStrictEqual(run('특수장치 시술',pair,'해당일 확인 불가'),original.semantic);
