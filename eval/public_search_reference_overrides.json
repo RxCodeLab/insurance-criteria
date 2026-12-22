@@ -101,5 +101,28 @@
         "bytes": 7450
       }
     }
+  },
+  {
+    "commit": "7ca3e42226663791e639b8fb22c461a16fe01db7",
+    "reference": "63154cd4d1715d39891d61f1ebbff435d74b83e6",
+    "reason": "고시 영문 행위명 259쌍과 출처, 진료일별 복합 검색어 처리 추가. 동일 자료로 측정한 gzip 전송량이며 추가 요청은 없다.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 1438
+      },
+      "search-lookup.json": {
+        "requests": 0,
+        "bytes": 6058
+      },
+      "coverage/source-editions.json": {
+        "requests": 0,
+        "bytes": 12
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 7508
+      }
+    }
   }
 ]
