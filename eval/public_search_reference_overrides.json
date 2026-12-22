@@ -120,5 +120,24 @@
         "bytes": 13729
       }
     }
+  },
+  {
+    "commit": "f2dff603b25e6fd6d77779e5e8f159390df775a2",
+    "reference": "a8d03bfe1eb5392067b42193338a6c5ef373766a",
+    "reason": "검색 결과와 약제 대상 페이지의 표시 순서와 모양을 맞추고 마지막 확인일 링크와 성분 검색 링크를 더해 생긴 첫 페이지 전송량 증가. 요청 수는 같고 다른 파일은 치료재료 목록 파일 3바이트만 늘어남. Linux 측정 증가는 합계 876바이트이며 실행 환경별 압축 차이를 감안한 한도.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 940
+      },
+      "targets/stage4b.json": {
+        "requests": 0,
+        "bytes": 10
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 950
+      }
+    }
   }
 ]
