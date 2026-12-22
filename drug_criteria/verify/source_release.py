@@ -11,7 +11,7 @@ from pathlib import Path
 from drug_criteria.contracts.procedure_names import SOURCE as PROCEDURE_SOURCE, lookup_procedure_names
 from drug_criteria.contracts import source_authorization as policy
 from drug_criteria.contracts.criterion_codes import criterion_citations, insurance_code
-from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS
+from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS, unpack_targets
 from drug_criteria.contracts.lookup_text import POSTINGS
 from drug_criteria.contracts.mfds_permits import cancelled_permit, permit_detail_url
 from drug_criteria.contracts.paths import DATA
@@ -524,7 +524,7 @@ def lookup_terms(rows):
         term = previous[:prefix] + suffix
         if term <= previous:
             raise ValueError("유사 기준 조회 용어의 인가 목록 순서가 일치하지 않습니다.")
-        terms[term] = weight, members
+        terms[term] = weight, unpack_targets(members)
         previous = term
     return terms
 

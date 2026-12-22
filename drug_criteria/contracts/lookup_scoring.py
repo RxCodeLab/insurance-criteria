@@ -15,6 +15,25 @@ FILE_HASHES = {
 }
 
 
+# Two URL-safe base64 digits per 12-bit target id. Larger ids stay in a numeric list.
+DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+VALUES = {char: i for i, char in enumerate(DIGITS)}
+
+
+def pack_targets(targets):
+    if not targets or any(type(i) is not int or not 0 <= i < 4096 for i in targets):
+        return targets
+    return "".join(DIGITS[i >> 6] + DIGITS[i & 63] for i in targets)
+
+
+def unpack_targets(value):
+    if not isinstance(value, str):
+        return value
+    if not value or len(value) % 2 or any(c not in VALUES for c in value):
+        raise ValueError("유사 기준의 압축 대상 번호가 잘못되었습니다.")
+    return [(VALUES[value[i]] << 6) | VALUES[value[i+1]] for i in range(0, len(value), 2)]
+
+
 def packed_terms(postings):
     """Store each sorted term as a shared prefix length and a suffix."""
     previous = ""
@@ -22,7 +41,7 @@ def packed_terms(postings):
     for term, (weight, targets) in sorted(postings.items()):
         prefix = next((index for index, pair in enumerate(zip(previous, term)) if pair[0] != pair[1]),
                       min(len(previous), len(term)))
-        rows.append([prefix, term[prefix:], weight, targets])
+        rows.append([prefix, term[prefix:], weight, pack_targets(targets)])
         previous = term
     return rows
 
@@ -39,6 +58,6 @@ def unpack_terms(rows):
         term = previous[:prefix] + suffix
         if term in terms:
             raise ValueError(message)
-        terms[term] = [weight, targets]
+        terms[term] = [weight, unpack_targets(targets)]
         previous = term
     return terms

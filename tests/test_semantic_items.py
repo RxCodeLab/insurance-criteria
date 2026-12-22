@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from drug_criteria.contracts.lookup_scoring import SCORING, unpack_terms
+from drug_criteria.contracts.lookup_scoring import SCORING, packed_terms, unpack_terms
 from drug_criteria.search.local import LOOKUP_VERSION, checked_lookup
 from drug_criteria.search.semantic.build import SERIES, current_items
 from drug_criteria.storage.semantic import safe_url
@@ -424,3 +424,15 @@ def test_lookup_metadata_injection_cannot_authorize_itself(tmp_path, monkeypatch
                                          authority="fixture", authorize=grants.update)
     with pytest.raises(ValueError, match="메타데이터가 인가 목록"):
         verify_lookup(json.loads(candidate), grants, as_of=day, index_sha256=digest, criteria=index)
+
+
+def test_packed_posting_boundaries_order_and_legacy():
+    for targets in ([4095, 0, 63, 64, 4094], [4096, 1], [0]):
+        mapping = {"한글": [27, targets]}
+        rows = packed_terms(mapping)
+        assert isinstance(rows[0][-1], str) == (max(targets) < 4096)
+        assert unpack_terms(rows) == mapping
+        assert unpack_terms([[0, "한글", 27, targets]]) == mapping
+    for invalid in ("", "A", "A!", "가나"):
+        with pytest.raises(ValueError):
+            unpack_terms([[0, "한글", 27, invalid]])
