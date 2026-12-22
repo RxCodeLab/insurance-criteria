@@ -39,9 +39,9 @@
     "measured_on": "Matched data, 16 cold browser cases at desktop and mobile widths",
     "requests_added": 0,
     "observed_growth_bytes": {
-      "index.html": 13701,
+      "index.html": 13715,
       "coverage/source-editions.json": 14,
-      "total": 13715
+      "total": 13729
     },
     "approval_file": "eval/public_search_reference_overrides.json"
   }

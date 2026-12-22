@@ -189,3 +189,4 @@ summary.ingredient-summary::after{display:none}
 .claim-citations a{display:block;min-height:44px;max-width:100%;align-content:center}
 @media (max-width:600px){#search-filters .filter-apply{background:var(--accent,#12529e);color:#fff;border-color:transparent;min-height:44px}#search-filters .filter-cancel{border-color:transparent;min-height:44px}}
 .scope-citation{display:block}
+.revision-source .notice-current[data-card="primary"]{white-space:normal}
