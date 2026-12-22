@@ -28,10 +28,28 @@
    "revision_id": "202204271-9867f221",
    "content_sha256": "9867f2213dcbca89cee1fb4947318cfffb58c94ba4f2a4a1509375e3f85adf8e",
    "text": "1일 3 - 4회 복용하는 것을 원칙으로하며, 1회 복용량은 아래와 같다. - 만 15세 이상 : 1.2g (1포) - 만 11세 이상 - 만 15세 미만 : 0.8g (2/3포) - 만 8세 이상 - 만 11세 미만 : 0.6g (1/2포) - 만 5세 이상 - 만 8세 미만 : 0.4g (1/3포) - 만 3세 이상 - 만 5세 미만 : 0.3g (1/4포) - 만 2세 이상 - 만 3세 미만 : 0.24g (1/5포)",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204271/UD",
+   "doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204271/UD",
+   "official_revision_date": "20230602"
+  },
+  {
+   "revision_id": "202204271-2f2da9cc",
+   "content_sha256": "2f2da9cc558188cf0de5284e96ce5181ba4a2ef883af53348db488646d063b92",
+   "text": "1일 3 - 4회 복용하는 것을 원칙으로하며, 1회 복용량은 아래와 같다. - 만 15세 이상 : 1.2g (1포 분량) - 만 11세 이상 - 만 15세 미만 : 0.8g (2/3포 분량) - 만 8세 이상 - 만 11세 미만 : 0.6g (1/2포 분량) - 만 5세 이상 - 만 8세 미만 : 0.4g (1/3포 분량) - 만 3세 이상 - 만 5세 미만 : 0.3g (1/4포 분량) - 만 2세 이상 - 만 3세 미만 : 0.24g (1/5포 분량)",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20221128",
+   "first_observed_at": "2026-12-22T19:41:49Z",
+   "last_observed_at": "2026-12-22T19:41:49Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:41:49Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9867f2213dcbca89cee1fb4947318cfffb58c94ba4f2a4a1509375e3f85adf8e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204271/UD"
  ]
 }

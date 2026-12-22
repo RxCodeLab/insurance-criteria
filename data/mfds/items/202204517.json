@@ -28,10 +28,18 @@
    "revision_id": "202204517-2b244c4a",
    "content_sha256": "2b244c4afaa899757823ef82e40ad97cf625e6e116738572d0b0e28d9eb9ee27",
    "text": "1회 1~2방울, 1일 1~4회 점안(눈에 넣음)",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204517/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204517/UD",
+   "official_revision_date": "20221216"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:44:56Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2b244c4afaa899757823ef82e40ad97cf625e6e116738572d0b0e28d9eb9ee27",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204517/UD"
  ]
 }

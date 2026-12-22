@@ -28,10 +28,18 @@
    "revision_id": "202204128-7daf9a19",
    "content_sha256": "7daf9a1979acc59df5d5f853b0dbfecc22e786b3623bf795aa7cdac10d17bdce",
    "text": "성인 : 첫날 1회 2정, 1일 4회, 이후 유지량으로 1회 1정, 1일 4회 복용한다. 체내에서의 작용기전은 아직 해명되지 않은 점이 많고 용량, 효과관계도 밝혀진 것이 아니므로 목적 없이 투여하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204128/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204128/UD",
+   "official_revision_date": "20221116"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:39:33Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "7daf9a1979acc59df5d5f853b0dbfecc22e786b3623bf795aa7cdac10d17bdce",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204128/UD"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202204102-01b82dc2",
    "content_sha256": "01b82dc27a4a0655704ca798f3f846e5eb3aa1a72f5345c16138ea1943ee7fc4",
    "text": "성인 및 15세 이상의 소아 : 피코황산나트륨으로서 1일 1회 7.5mg을 취침시에 경구투여한다. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204102/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204102/UD",
+   "official_revision_date": "20221115"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:39:13Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "01b82dc27a4a0655704ca798f3f846e5eb3aa1a72f5345c16138ea1943ee7fc4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204102/UD"
  ]
 }

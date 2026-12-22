@@ -17,10 +17,12 @@
    "revision_id": "199902041-7c45c9bc",
    "content_sha256": "7c45c9bc948d1ad4a1ae8cb139c6c80ce76bb638135a0a0ca403bee3c3059b79",
    "ee_text": "캡슐제 제제용",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902041/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:48Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902041/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:34:49Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7c45c9bc948d1ad4a1ae8cb139c6c80ce76bb638135a0a0ca403bee3c3059b79",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902041/EE"
  ]
 }

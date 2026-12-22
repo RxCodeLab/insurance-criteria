@@ -17,10 +17,12 @@
    "revision_id": "199900653-efadbed7",
    "content_sha256": "efadbed7fd939b18af73f880fba7ec1377e7303b2b4efe773cfb12d42d02402a",
    "ee_text": "다음 질환에 따른 상태에 있어서의 진통: 각종 암, 수술후",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900653/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:50Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900653/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:29:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "efadbed7fd939b18af73f880fba7ec1377e7303b2b4efe773cfb12d42d02402a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900653/EE"
  ]
 }

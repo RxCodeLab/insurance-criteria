@@ -17,10 +17,12 @@
    "revision_id": "199901442-784f1f07",
    "content_sha256": "784f1f076f141351d07c76c2a8c8875948a8d7cab5b3f858869cab71c35e2009",
    "ee_text": "칼슘 결핍 및 기타 칼슘 보급",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901442/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:51Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901442/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:32:36Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "784f1f076f141351d07c76c2a8c8875948a8d7cab5b3f858869cab71c35e2009",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901442/EE"
  ]
 }

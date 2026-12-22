@@ -17,10 +17,12 @@
    "revision_id": "199901581-99498b60",
    "content_sha256": "99498b606b2d7946a40e716511a9274f56fd3882720baa19a842efa1d00df6d2",
    "ee_text": "1)비타민E의 결핍증 2)말초순환기능 장애및 갱년기 시 다음 증상의 완화 -어깨, 목결림, 수족저림수족냉증, 간헐성 파행증, 동상등",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901581/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:23:51Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901581/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:33:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "99498b606b2d7946a40e716511a9274f56fd3882720baa19a842efa1d00df6d2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901581/EE"
  ]
 }

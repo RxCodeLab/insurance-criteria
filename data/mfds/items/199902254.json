@@ -17,10 +17,12 @@
    "revision_id": "199902254-f27ffa10",
    "content_sha256": "f27ffa10c603597931f259dd0bdbfc1a764557a8b8614d7131f5bec368e9024c",
    "ee_text": "제 2형 당뇨병 1. 식사요법, 운동요법으로 충분한 효과를 얻을 수 없는 경우 2. 설폰요소계만으로 효과가 불충분한 경우 또는 부작용 등에 의해 사용이 부적당한 경우에 투여.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902254/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:49Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902254/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:35:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f27ffa10c603597931f259dd0bdbfc1a764557a8b8614d7131f5bec368e9024c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902254/EE"
  ]
 }

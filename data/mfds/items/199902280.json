@@ -17,10 +17,12 @@
    "revision_id": "199902280-d2110385",
    "content_sha256": "d2110385036389b77d20080807919898e021f5195c9a84b1705172a3760f4c56",
    "ee_text": "발적(충혈되어 붉어짐), 부기, 단단해지고 통증을 수반하는 화농성질환",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902280/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:51Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902280/EE",
+   "official_revision_date": "2010-04-09"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:36:15Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d2110385036389b77d20080807919898e021f5195c9a84b1705172a3760f4c56",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902280/EE"
  ]
 }

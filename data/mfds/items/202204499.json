@@ -28,10 +28,18 @@
    "revision_id": "202204499-df448f41",
    "content_sha256": "df448f41a5cf44d421784febca8e875a86a05d459b30692fef6fbc4629b01677",
    "text": "1) 상처를 청결히 한 후 환부에 1일 1-수회 바른다. 2) 수유기 중의 유두균열에는 매 수유 직후 유두에 바른다. 3) 기저귀 발진에는 기저귀 교체 후 바른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204499/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204499/UD",
+   "official_revision_date": "20221214"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:44:37Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "df448f41a5cf44d421784febca8e875a86a05d459b30692fef6fbc4629b01677",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204499/UD"
  ]
 }

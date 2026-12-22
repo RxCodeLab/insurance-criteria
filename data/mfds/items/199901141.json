@@ -17,10 +17,12 @@
    "revision_id": "199901141-449dd08c",
    "content_sha256": "449dd08c9bb822e79ab22eede1aa7cd8c281de9e770c18211b0bc5738cb48f44",
    "ee_text": "1. 위장관ㆍ담도ㆍ비뇨기 경련 2. 월경곤란 등 여성생식기 경련",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901141/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:40Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901141/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:31:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "449dd08c9bb822e79ab22eede1aa7cd8c281de9e770c18211b0bc5738cb48f44",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901141/EE"
  ]
 }

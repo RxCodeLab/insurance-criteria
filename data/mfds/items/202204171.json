@@ -28,10 +28,18 @@
    "revision_id": "202204171-58463ac4",
    "content_sha256": "58463ac4ca809ae7609cb8514c38a0475190cef9cacc477cf6377540feec0dbf",
    "text": "1일 2회 아침, 저녁으로 바른다 과도한 피부 건조가 발생할 수 있으므로 1일 1회로 시작한다. 피부 건조 또는 벗겨짐이 발생할 경우 이틀에 한 번으로 적용 횟수를 줄일 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204171/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204171/UD",
+   "official_revision_date": "20221121"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:40:28Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "58463ac4ca809ae7609cb8514c38a0475190cef9cacc477cf6377540feec0dbf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204171/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199901756-2a322c38",
    "content_sha256": "2a322c3871ba6d3a683a21dbf0054291b27d82c17bbed3029c4b8af7ee48e679",
    "ee_text": "○ 유효균종 포도구균, 연쇄구균(장내구균 제외), 폐렴연쇄구균, 시겔라 ○ 적응증 - 종기, 연조직염, 생인손, 단독, 림프절염 - 기관지염, 농가진, 폐렴, 편도염, 인두염 - 골수염, 관절염, 유선염 - 세균성심내막염, 패혈증 - 성홍열 - 세균성이질 - 중이염, 부비동염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901756/EE",
+   "ee_doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:47Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901756/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:33:54Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2a322c3871ba6d3a683a21dbf0054291b27d82c17bbed3029c4b8af7ee48e679",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901756/EE"
  ]
 }

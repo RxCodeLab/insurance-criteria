@@ -17,10 +17,12 @@
    "revision_id": "199902683-0f285e51",
    "content_sha256": "0f285e51ea1b30401cc01e50591d247f627e8f45212ab36f6faae2e7ad16b925",
    "ee_text": "1. 주효능 효과 위.십이지장궤양, 문합부궤양, 상부소화관출혈(소화성궤양, 급성스트레스궤양, 출혈성위염에 의한), 역류성식도염, 졸링거-엘리슨증후군, 다음 질환의 위점막 병변(미란, 출혈, 발적, 부종)의 개선 : 급성위염, 만성위염의 급성악화기",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902683/EE",
+   "ee_doc_id": "26",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:53Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902683/EE",
+   "official_revision_date": "2020-11-19"
   },
   {
    "revision_id": "199902683-95e2f796",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:36:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0f285e51ea1b30401cc01e50591d247f627e8f45212ab36f6faae2e7ad16b925",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902683/EE"
  ]
 }

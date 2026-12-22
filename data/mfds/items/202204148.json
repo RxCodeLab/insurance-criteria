@@ -28,10 +28,18 @@
    "revision_id": "202204148-940948f3",
    "content_sha256": "940948f3b65ad5009ba61a2855377c75d422ad89adc2b125534f5264aef622a2",
    "text": "1회 0.2~0.5g(약 1cm)을 청결한 손가락이나 칫솔에 묻혀, 1일 수회 잇몸 혹은 환부에 도포 후 마사지 한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204148/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204148/UD",
+   "official_revision_date": "20221118"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:40:10Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "940948f3b65ad5009ba61a2855377c75d422ad89adc2b125534f5264aef622a2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204148/UD"
  ]
 }

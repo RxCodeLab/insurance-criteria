@@ -28,10 +28,18 @@
    "revision_id": "202204108-3765b51c",
    "content_sha256": "3765b51cedadc51ba12511025b759fc93d3114fb3297b2251063c80a1ed91cf0",
    "text": "성인 : 초기 용량으로 1회 베타히스틴염산염으로서 16 mg, 1일 3회 식사와 함께 경구투여한다. 유지 용량으로 보통 1일 베타히스틴염산염으로서 24 ~ 48 mg을 투여한다",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204108/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204108/UD",
+   "official_revision_date": "20221115"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:39:14Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3765b51cedadc51ba12511025b759fc93d3114fb3297b2251063c80a1ed91cf0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204108/UD"
  ]
 }

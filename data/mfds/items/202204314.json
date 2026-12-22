@@ -32,6 +32,22 @@
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
    "last_observed_at": "2026-12-13T05:27:24Z"
+  },
+  {
+   "revision_id": "202204314-b635d489",
+   "content_sha256": "b635d4893f62d39edc974617972cdf4a2a3852ed578bd2efdaf7468a3ce24684",
+   "text": "제2형 당뇨병 단독요법 및 추가 병용요법 이 약의 권장 용량은 단독요법 및 다른 혈당 강하제와의 추가 병용요법에 대하여 1일 1회 0.3 mg이다. 이 약은 식사와 관계없이 투약할 수 있다. 특수 집단 신장애 환자 이 약의 유효성은 신기능에 따라 다르며, 중등증 및 중증의 신장애 환자에서 안전성과 유효성은 확립되지 않았다. 사구체 여과율(eGFR)이 60 mL/min/1.73m2 미만인 환자에서 이 약으로 치료를 시작해서는 안된다. 사구체 여과율(eGFR)이 계속적으로 60 mL/min/1.73m2 미만인 경우에는 이 약을 중단해야 한다. 경증의 신장애 환자에 대한 용량조절은 필요하지 않다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20221130",
+   "first_observed_at": "2026-12-22T19:42:52Z",
+   "last_observed_at": "2026-12-22T19:42:52Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:42:52Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "ee0de9ad1577704670575e65121dc2cddfcde7c7241d0918318d69620613a52a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204314/UD"
  ]
 }

@@ -32,6 +32,22 @@
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
    "last_observed_at": "2026-12-13T05:27:24Z"
+  },
+  {
+   "revision_id": "202204504-edcbab24",
+   "content_sha256": "edcbab2453b11b8b87359b95c2f4497ba95d20bbd040e3915f3210f832310d4a",
+   "text": "1. 성인 권장 용량 1일 1회 1정을 식사와 관계 없이 투여 한다. 2. 신장애 환자 대상 용량 조절 경증, 중등증 또는 중증 신장애 환자에게 이 약의 용량 조절은 필요하지 않다. 만성 혈액투석을 받는 환자의 경우 투석 당일에는 투석 완료 후에 이 약을 복용해야 한다. ['사용상의 주의사항'의 '9. 신장애 환자에 대한 투여' 참조]",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20221215",
+   "first_observed_at": "2026-12-22T19:44:51Z",
+   "last_observed_at": "2026-12-22T19:44:51Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:44:51Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2d6065b2abbf78eefdc0c9cec6a4c58992fa58ae415c7c7f4eb155aaed2a8d16",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204504/UD"
  ]
 }

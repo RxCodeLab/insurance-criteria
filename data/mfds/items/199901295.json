@@ -17,10 +17,12 @@
    "revision_id": "199901295-68de7edf",
    "content_sha256": "68de7edf1b39b5572408d4b50dd84a420114c984850a3078b1e82b9f87225279",
    "ee_text": "(경고제)(반창고)(액제) 티눈, 못(굳은살), 사마귀 (겔제, 27%) 보통의 모자이크(양) 발바닥 사마귀 (겔제, 5%) 건조, 인설 또는 못(굳은살)의 피부의 박리",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901295/EE",
+   "ee_doc_id": "17",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:42Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901295/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:31:48Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "68de7edf1b39b5572408d4b50dd84a420114c984850a3078b1e82b9f87225279",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901295/EE"
  ]
 }

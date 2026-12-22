@@ -17,10 +17,12 @@
    "revision_id": "199900970-5837e218",
    "content_sha256": "5837e218a3159f79195ffb8c1fe657fc6222a9286a3e36a04a76c5a32836f081",
    "ee_text": "남성 성기 촉각의 예민성감소",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900970/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:38Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900970/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:30:49Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5837e218a3159f79195ffb8c1fe657fc6222a9286a3e36a04a76c5a32836f081",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900970/EE"
  ]
 }

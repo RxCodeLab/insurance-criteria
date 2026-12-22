@@ -17,10 +17,12 @@
    "revision_id": "199901293-681a2e62",
    "content_sha256": "681a2e62aac144f94bc7e5295fdef73f3da806d934b79778f6b42e6018ce5786",
    "ee_text": "(에어로솔제ㆍ액제 : 9.6%) 남성 성기 촉각의 예민성 감소",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901293/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:51Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901293/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:31:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "681a2e62aac144f94bc7e5295fdef73f3da806d934b79778f6b42e6018ce5786",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901293/EE"
  ]
 }

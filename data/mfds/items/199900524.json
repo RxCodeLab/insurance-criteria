@@ -17,10 +17,12 @@
    "revision_id": "199900524-381085c5",
    "content_sha256": "381085c5783491fe07ccd49d5825461d69393c0a6d6997f581036b4d93b0492f",
    "ee_text": "만성 동맥폐색증(버거씨병, 폐색성동맥경화증, 당뇨병성말초혈관병증 등)에 의한 궤양, 통증 및 냉감 등의 허혈성 증상 개선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900524/EE",
+   "ee_doc_id": "18",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:34Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900524/EE",
+   "official_revision_date": "2018-01-22"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:28:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "381085c5783491fe07ccd49d5825461d69393c0a6d6997f581036b4d93b0492f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900524/EE"
  ]
 }

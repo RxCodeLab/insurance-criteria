@@ -28,10 +28,18 @@
    "revision_id": "202204390-0c74bb21",
    "content_sha256": "0c74bb21cd8519f805589ff985f81da58a406224cdadced85ae248c62db338a9",
    "text": "1일 3회 식후에 복용한다. 복용간격은 4시간 이상으로 한다. - 만 15세 이상 : 1회 1포 - 만 11세 이상 - 만 15세 미만 : 1회 2/3포 - 만 8세 이상 - 만 11세 미만 : 1/2포 - 만 5세 이상 - 만 8세 미만 : 1/3포 - 만 3세 이상 - 만 5세 미만 : 1/4포 - 만 1세 이상 - 만 3세 미만 : 1/5포",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204390/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204390/UD",
+   "official_revision_date": "20221206"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:44:11Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "0c74bb21cd8519f805589ff985f81da58a406224cdadced85ae248c62db338a9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204390/UD"
  ]
 }

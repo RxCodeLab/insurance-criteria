@@ -28,10 +28,18 @@
    "revision_id": "202204501-8832b8bf",
    "content_sha256": "8832b8bf76aa15bbbfa7cec3ea898d6b36f1309ba9acf2873f8b37d1a5ff33b6",
    "text": "다음의 1회 용량을 1일 3회, 약 4시간 간격을 두고 복용한다. - 만 15세 이상: 1회 20mL",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204501/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204501/UD",
+   "official_revision_date": "20221214"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:44:51Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "8832b8bf76aa15bbbfa7cec3ea898d6b36f1309ba9acf2873f8b37d1a5ff33b6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204501/UD"
  ]
 }

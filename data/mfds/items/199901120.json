@@ -17,10 +17,12 @@
    "revision_id": "199901120-7818699d",
    "content_sha256": "7818699df3d167d5204fb893214fbfa7391f02ffb031a858dcd57dd8660d1fdb",
    "ee_text": "관절통, 요통, 어깨결림에 따른 어깨통증, 건초염(손과 손목의 통증), 팔꿈치 통증(테니스 엘보우 등), 근육통, 타박, 염좌",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901120/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:40Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901120/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:30:57Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7818699df3d167d5204fb893214fbfa7391f02ffb031a858dcd57dd8660d1fdb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901120/EE"
  ]
 }

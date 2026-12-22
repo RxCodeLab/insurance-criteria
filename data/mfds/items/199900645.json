@@ -17,10 +17,12 @@
    "revision_id": "199900645-23aac419",
    "content_sha256": "23aac419c959a930d552810a777b7bd2de782031bc0dd183191d5ee3b0e98113",
    "ee_text": "1. 주효능 효과 수술전, 수술후 및 신경증에서의 불안, 긴장, 초조, 두드러기, 피부질환에 수반되는 가려 움(습진,피부염,피부가려움증) 2. 다음 질환에도 사용할 수 있다. 수술전, 수술후의 구역, 구토 알코올중독의 금단증상",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900645/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:35Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900645/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:29:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "23aac419c959a930d552810a777b7bd2de782031bc0dd183191d5ee3b0e98113",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900645/EE"
  ]
 }

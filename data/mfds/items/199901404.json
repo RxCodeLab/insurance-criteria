@@ -17,10 +17,12 @@
    "revision_id": "199901404-24798ebc",
    "content_sha256": "24798ebc63ffca447433f52edbf5d3d8adf80cc65631e88026c63d8adeaedb4f",
    "ee_text": "- 노년기의 비타민E의 보급 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨·목결림,수족(손발)저림.수족냉증(손발이 차가움) - 마그네슘 결핍으로 인한 근육경련",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901404/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:51Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901404/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:32:06Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "24798ebc63ffca447433f52edbf5d3d8adf80cc65631e88026c63d8adeaedb4f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199901404/EE"
  ]
 }

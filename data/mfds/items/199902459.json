@@ -17,10 +17,12 @@
    "revision_id": "199902459-cbb95693",
    "content_sha256": "cbb9569378c75107c111a25718236d124e1fd78ee5579c616d16e07dd4fd6c19",
    "ee_text": "1. 주효능 효과 ① 말초동맥순환장애(간헐성파행증(이따금 절뚝거림))의 치료 ② 어지러움, 혈관성 및 퇴행성이명(귀울림) ③ 이명(귀울림), 두통, 기억력감퇴, 집중력장애, 우울감, 어지러움등의 치매성증상을 수반하는 기질성 뇌기능장애의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902459/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-28T13:23:51Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902459/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:36:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cbb9569378c75107c111a25718236d124e1fd78ee5579c616d16e07dd4fd6c19",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902459/EE"
  ]
 }

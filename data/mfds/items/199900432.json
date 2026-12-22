@@ -17,10 +17,12 @@
    "revision_id": "199900432-10eaf003",
    "content_sha256": "10eaf003460bfdf1f2250788a2ed6480749bd810c9180cdde5d2ccd6a28d905d",
    "ee_text": "쉰목소리, 인후(목구멍)불쾌감",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900432/EE",
+   "ee_doc_id": "17",
    "first_observed_at": "2026-08-28T13:23:50Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900432/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T19:28:06Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "10eaf003460bfdf1f2250788a2ed6480749bd810c9180cdde5d2ccd6a28d905d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900432/EE"
  ]
 }
