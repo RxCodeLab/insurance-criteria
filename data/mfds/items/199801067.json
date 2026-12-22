@@ -17,10 +17,12 @@
    "revision_id": "199801067-20b2b3cf",
    "content_sha256": "20b2b3cf0c997f93325183f33a31f5241161ed3d8fe38a073b4866d5ec7a785e",
    "ee_text": "원발성고지혈증 : 고콜레스케롤혈증(IIa형), 고콜레스테롤혈증과 고트리글리세라이드혈증의 복합형(IIb,III형), 고트리글리세라이드혈증(IV,V형)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801067/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:46Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801067/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:53:55Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "20b2b3cf0c997f93325183f33a31f5241161ed3d8fe38a073b4866d5ec7a785e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801067/EE"
  ]
 }

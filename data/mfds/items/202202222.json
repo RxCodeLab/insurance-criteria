@@ -28,10 +28,18 @@
    "revision_id": "202202222-87b1ab10",
    "content_sha256": "87b1ab10d09415ea72bb691c54c5669abdbb190ae84b1ee89873ec549bf23ef5",
    "text": "산소와 병용하며, 산소의 흡기중 농도는 가능한 한 30%이상 이어야 한다. 단, 사용목적 환자에 상태에 따라 적절히 산소의 농도를 증감할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202222/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
-   "last_observed_at": "2026-12-13T05:27:21Z"
+   "last_observed_at": "2026-12-13T05:27:21Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202222/UD",
+   "official_revision_date": "20220525"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T21:28:21Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "87b1ab10d09415ea72bb691c54c5669abdbb190ae84b1ee89873ec549bf23ef5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202222/UD"
  ]
 }

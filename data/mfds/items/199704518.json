@@ -17,10 +17,12 @@
    "revision_id": "199704518-558ce2a1",
    "content_sha256": "558ce2a17aabb9a0dd8c550cac018e8bd83b1f54d4b6e25ca520f6686c95347b",
    "ee_text": "백내장 적출 및 인공 수정체 이식을 포함한 각종 전방부 안과 수술의 보조제",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704518/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:13Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704518/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:16:52Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "558ce2a17aabb9a0dd8c550cac018e8bd83b1f54d4b6e25ca520f6686c95347b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704518/EE"
  ]
 }

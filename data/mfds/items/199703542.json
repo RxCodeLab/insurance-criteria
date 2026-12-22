@@ -17,10 +17,12 @@
    "revision_id": "199703542-79aae1b8",
    "content_sha256": "79aae1b875c4d7609ae5af2df2516f7c38ac169d48dc79909967e269f06a7001",
    "ee_text": "칸디다성 질염, 트리코모나스성 질염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703542/EE",
+   "ee_doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:29Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703542/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:14:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "79aae1b875c4d7609ae5af2df2516f7c38ac169d48dc79909967e269f06a7001",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703542/EE"
  ]
 }

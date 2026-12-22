@@ -12,16 +12,21 @@
  "edi_code": "650205790",
  "atc_code": "C10AA08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202103521",
- "history_fetched_at": "2026-08-27T13:26:25Z",
+ "material_name": "총량 : 1정254밀리그램|성분명 : 피타바스타틴칼슘수화물|분량 : 4.409|단위 : 밀리그램|규격 : JP|성분정보 : 피타바스타틴칼슘(으)로서 4 밀리그램",
+ "pack_unit": "30정/병,100정/병",
+ "chart": "노란색의 원형 필름코팅정",
+ "history_fetched_at": "2026-12-21T21:10:01Z",
  "revisions": [
   {
    "revision_id": "202103521-17feeadb",
    "content_sha256": "17feeadba0083f05a0f2c22b12d6081d4c83c585ed86281abb7f54a94b394642",
    "ee_text": "원발성 고콜레스테롤혈증(이형접합 가족형 및 비가족형, Fredrickson type lla) 및 혼합형 이상지질혈증 환자(Fredrickson type llb)의 상승된 총 콜레스테롤, LDL-콜레스테롤, 아포-B 단백 및 트리글리세라이드치를 감소시키고 HDL-콜레스테롤을 증가시키는 식이요법의 보조제",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103521/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T13:26:25Z",
    "last_observed_at": "2026-11-28T21:15:30Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103521/EE",
+   "official_revision_date": "2021-04-29"
   }
  ],
  "usage_revisions": [
@@ -34,5 +39,10 @@
    "first_observed_at": "2026-12-13T05:27:11Z",
    "last_observed_at": "2026-12-13T05:27:11Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "17feeadba0083f05a0f2c22b12d6081d4c83c585ed86281abb7f54a94b394642",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202103521/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202202084-a86d03fc",
    "content_sha256": "a86d03fca7a01bb00609911783b7447f2182030f4f7ca2326fc84c1027fe3ac6",
    "text": "1회 1방울, 1일 3회 점안",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202084/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
-   "last_observed_at": "2026-12-13T05:27:21Z"
+   "last_observed_at": "2026-12-13T05:27:21Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202084/UD",
+   "official_revision_date": "20220518"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T21:25:49Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "a86d03fca7a01bb00609911783b7447f2182030f4f7ca2326fc84c1027fe3ac6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202084/UD"
  ]
 }

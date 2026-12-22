@@ -28,10 +28,18 @@
    "revision_id": "202201983-ad2e910e",
    "content_sha256": "ad2e910ecb39b9726811b4adf1c01643937b7ee7a1960c672bc6bfa79921daf2",
    "text": "1회 용량 0.5mL을 1회 상완 삼각근에 근육주사한다. 생후 6개월 이상~만 2세 미만 소아의 경우 대퇴부 전외측에 근육주사 할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201983/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
-   "last_observed_at": "2026-12-13T05:27:21Z"
+   "last_observed_at": "2026-12-13T05:27:21Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201983/UD",
+   "official_revision_date": "20220512"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T21:22:53Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "ad2e910ecb39b9726811b4adf1c01643937b7ee7a1960c672bc6bfa79921daf2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201983/UD"
  ]
 }

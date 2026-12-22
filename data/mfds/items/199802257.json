@@ -17,10 +17,12 @@
    "revision_id": "199802257-4a07ea26",
    "content_sha256": "4a07ea26b09679fb5ade2829ff0447a9e99f7433b349222117def96067a2935c",
    "ee_text": "1. 간질 : 정신운동발작, 간질성격 및 간질에 수반하는 정신장애, 간질의 경련발작 [강직간대발작(대발작)] 2. 삼차신경통 3. 조병, 조울병의 조상태, 정신분열증의 흥분상태",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802257/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:04Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802257/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T23:00:23Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4a07ea26b09679fb5ade2829ff0447a9e99f7433b349222117def96067a2935c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802257/EE"
  ]
 }

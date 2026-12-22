@@ -17,10 +17,12 @@
    "revision_id": "199704509-a7a0af7a",
    "content_sha256": "a7a0af7adc5739ff391f08fe4702f1de4338ee11dae366e7f7973688df0bf20c",
    "ee_text": "알레르기성천식, 알레르기성 비염등 알레르기성 질환의 알레르겐의 확인",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704509/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:32Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704509/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:16:22Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a7a0af7adc5739ff391f08fe4702f1de4338ee11dae366e7f7973688df0bf20c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704509/EE"
  ]
 }

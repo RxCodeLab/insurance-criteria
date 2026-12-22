@@ -28,10 +28,18 @@
    "revision_id": "202202287-8f482683",
    "content_sha256": "8f482683f4f3e32af1b7b07e7a6c57c31c7c03d853b1737425f8521d0bb602dc",
    "text": "12세 이상의 청소년 및 성인 : L-아스파르트산-L-아르기닌으로서 1일 1회 5g을 복용할 것. 아침에 복용하는 것이 좋지만 취침전에도 복용 가능하다. 적은 양의 물과 함께 복용할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202287/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202287/UD",
+   "official_revision_date": "20220530"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T21:29:39Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "8f482683f4f3e32af1b7b07e7a6c57c31c7c03d853b1737425f8521d0bb602dc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202287/UD"
  ]
 }

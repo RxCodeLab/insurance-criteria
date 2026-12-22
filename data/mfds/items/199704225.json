@@ -17,10 +17,12 @@
    "revision_id": "199704225-1690d989",
    "content_sha256": "1690d9899894cfd24b3902b30b48521e65714e34d0f5a09ae28e1b046e4a89df",
    "ee_text": "● 유효균종 이 약은 실험실적 시험(in vitro)에서 다음의 진균에 대하여 항진균작용을 나타낸다. 히스토플라스마 캅술라툼, 콕시디오이데스 임미티스, 칸디다, 블라스토마이시즈 데르마티티디스, 로도토룰라, 크립토콕쿠스 네오포르만스, 스포로트릭스 스켄키, 무코르 무세도, 아스페르길루스 푸미가투스. 대부분의 균주에 대해서는 실험실적으로 0.03～1.0 ㎍/mL 농도에서 억제된다. ● 적응증 · 이 약에 감수성이 있는 다음의 전신성 진균감염 : 크립토콕쿠스증, 북아메리카 분아균증, 산재성 칸디다증, 콕시디오이데스진균증, 아스페르길루스증, 털곰팡이증 및 일부 아메리카 점막피부 리슈마니아증 · 호중구 감소 환자의 불명열(Fever of unknown origin : 항생물질을 투여한 지 96시간 후에도 호전되지 않는 원인불명의 지속성 열병) · 면역기능이 있는 성인 및 소아의 내장 리슈마니아증의 1차 치료 · 면역결핍환자(HIV양성환자 등)에서 내장 리슈마니아증의 1차 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704225/EE",
+   "ee_doc_id": "26",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:31Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704225/EE",
+   "official_revision_date": "2025-12-02"
   },
   {
    "revision_id": "199704225-3df96e4b",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:16:17Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1690d9899894cfd24b3902b30b48521e65714e34d0f5a09ae28e1b046e4a89df",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704225/EE"
  ]
 }

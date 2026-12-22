@@ -17,10 +17,12 @@
    "revision_id": "199704617-8079367e",
    "content_sha256": "8079367e139c691dac9fc3d33d9881d51bdbe9b3316d7e8b969a962d70cba2d1",
    "ee_text": "1. 격렬한 통증의 완화, 진정, 진경 2. 마취전 투약 3. 마취시의 보조 4. 무통분만",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704617/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:34Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704617/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:17:28Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8079367e139c691dac9fc3d33d9881d51bdbe9b3316d7e8b969a962d70cba2d1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704617/EE"
  ]
 }

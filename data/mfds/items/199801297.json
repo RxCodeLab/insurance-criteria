@@ -17,10 +17,12 @@
    "revision_id": "199801297-3e96b3c9",
    "content_sha256": "3e96b3c99cab8329d889bfa28341ad201fa614b3c992f0cb95ab1764e3cdcc2c",
    "ee_text": "1. 진하고 점도높은 가래를 수반하는 다음의 기관지 질환에서의 객담배출곤란 증상 : 1) 성인 : 급·만성 기관지염, 기관지확장증, 천식모양기관기지염, 인·후두염, 부비동염, 낭성섬유증, 수술후 폐합병증 2) 소아 : 급·만성 기관지염, 낭성섬유증 2. 아세트아미노펜 중독의 해독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801297/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801297/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:55:30Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3e96b3c99cab8329d889bfa28341ad201fa614b3c992f0cb95ab1764e3cdcc2c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801297/EE"
  ]
 }

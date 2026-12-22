@@ -28,10 +28,18 @@
    "revision_id": "202202588-ce4bc098",
    "content_sha256": "ce4bc098d5bd9268a057ec46fa87b3b69a5a1054de4c8f38825a2239d709ba67",
    "text": "이 약은 제미글립틴 50 mg과 다파글리플로진 10 mg을 투여하는 환자에게 식사와 관계없이 1일 1회 1정을 투여할 수 있다. 특수 집단 신장애 이 약의 유효성 및 안전성은 신기능에 따라 다르며, 이 약 투여 전 및 투여 후 주기적으로 신장기능을 평가하는 것이 권장된다. - 추정 사구체 여과율(eGFR)이 45 mL/min/1.73m2 이상인 경우 용량 조절은 필요하지 않다. - 추정 사구체 여과율(eGFR)이 45 mL/min/1.73m2 미만인 경우에는 이 약의 투여는 권장되지 않는다. 간장애 이 약은 경증 및 중등증의 간장애 환자에서 용량 조절은 필요하지 않다. 중증 간장애 환자를 대상으로는 이 약의 안전성과 유효성이 연구된 적이 없다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202588/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202588/UD",
+   "official_revision_date": "20220621"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:03:56Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "ce4bc098d5bd9268a057ec46fa87b3b69a5a1054de4c8f38825a2239d709ba67",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202588/UD"
  ]
 }

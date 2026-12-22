@@ -28,10 +28,18 @@
    "revision_id": "202202597-4c49762f",
    "content_sha256": "4c49762f52629b3d24dd50a4f34f1bd6bafc659d9d1898590286f877407099eb",
    "text": "1일 1 ∼ 2회 환부(질환부위)에 바른다. 질환에 따른 치료기간은 다음과 같다. 1. 족부백선 : 1일 1회, 1주 지간형(발가락사이) 족부백선 : 1일 2회 1주 족저형(발바닥) 족부백선 : 1일 2회, 2주 2. 체부백선, 고부백선 : 1 ∼ 2주 3. 피부칸디다증 : 1 ∼ 2주 4. 어루러기 : 2주 치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202597/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202597/UD",
+   "official_revision_date": "20220622"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:03:56Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "4c49762f52629b3d24dd50a4f34f1bd6bafc659d9d1898590286f877407099eb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202597/UD"
  ]
 }

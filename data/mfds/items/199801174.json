@@ -17,10 +17,12 @@
    "revision_id": "199801174-54ffb9dc",
    "content_sha256": "54ffb9dc1528e3a400e585604b15bdeb91a798e6dcb86a5c3bf3bc772596371e",
    "ee_text": "정맥류로 인한 다음 증상 : 하지(다리) 중압감, 정맥염 치핵과 관련된 여러 증상",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801174/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801174/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:54:55Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "54ffb9dc1528e3a400e585604b15bdeb91a798e6dcb86a5c3bf3bc772596371e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801174/EE"
  ]
 }

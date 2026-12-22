@@ -28,10 +28,18 @@
    "revision_id": "202202576-6a07de81",
    "content_sha256": "6a07de81a24bb520923705e9b335fc17afe015384169b32e9a4cde44004b89c7",
    "text": "○ 성인 : 페노피브레이트로서 1일 1회 145 mg을 식사와 관계없이 경구투여하되, 반드시 식이요법을 병행한다. ○ 소아 : 소아에 대한 이 약의 사용에 관한 임상자료는 아직 없다. 페노피브레이트는 반드시 식이요법과 병행하여 투여한다. 이 약은 빈속에서는 흡수가 덜 될 수 있으므로 식후 즉시 투여한다(145 mg 제제 제외). ○ 고령자 : 신기능이 감소되지 않은 경우 일반적으로 용량 감량이 필요하지 않다. ○ 신장애 환자 : 중등도～중증 신장애 환자(혈청 크레아티닌치 2.5 mg/dL 이상)의 경우 이 약을 투여하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202576/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202576/UD",
+   "official_revision_date": "20220621"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:03:55Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "6a07de81a24bb520923705e9b335fc17afe015384169b32e9a4cde44004b89c7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202576/UD"
  ]
 }

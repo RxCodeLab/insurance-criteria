@@ -2,7 +2,7 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "199300303",
- "item_name": "타나민정(은행엽건조엑스)<수출명:디멘탈정(은행엽건조엑스)>",
+ "item_name": "타나민정(은행엽건조엑스)",
  "entp_name": "(주)유유제약",
  "permit_date": "19930519",
  "cancel_date": "",
@@ -12,6 +12,9 @@
  "edi_code": "644501120",
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199300303",
+ "material_name": "총량 : 이 약 1정(270mg) 중|성분명 : 은행엽 건조엑스|분량 : 40|단위 : 밀리그램|규격 : 생규|성분정보 : ;총량 : 이 약 1정(270mg) 중|성분명 : 은행엽 건조엑스|분량 : 40|단위 : 밀리그램|규격 : 생규|성분정보 :",
+ "pack_unit": "30정/병, 60정/병, 90정/병, 200정/병, 500정/병, 90정(10정/PTPX9), 100정(10정/PTPX10)",
+ "chart": "황갈색의 장방형 필름코팅정",
  "history_fetched_at": "2026-12-12T06:05:06Z",
  "history_fetched_at_verified": true,
  "history_revision": [
@@ -25,7 +28,7 @@
    "ee_text": "1. 주효능 효과 1) 말초동맥 순환장애(간헐성 파행증(이따금 절뚝거림))의 치료 2) 어지러움, 혈관성 및 퇴행성 이명(귀울림) 3) 이명(귀울림), 두통, 기억력감퇴, 집중력장애, 우울감, 어지러움 등의 치매성 증상을 수반하는 기질성 뇌기능장애의 치료",
    "ee_doc_id": "38",
    "first_observed_at": "2026-08-27T13:34:36Z",
-   "last_observed_at": "2026-11-28T21:15:09Z",
+   "last_observed_at": "2026-12-21T21:10:00Z",
    "normalizer_version": 3,
    "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199300303/EE",
    "official_revision_date": "2023-07-11"

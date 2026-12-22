@@ -17,10 +17,12 @@
    "revision_id": "199801918-a5235fdc",
    "content_sha256": "a5235fdcdd599886b8258adcbd9fb250ba9d60ab7abf3d2a12cd5bc7ae8647c2",
    "ee_text": "비교적 체력이 있고 때로는 하복부통, 어깨결림, 머리 무거움, 어지러움, 상기(기혈이 머리 쪽으로 치밀어 오름)되어 발의 차가움 등을 호소하는 사람의 다음 증상 : 월경이상, 월경불순, 월경통, 갱년기장애, 어깨결림, 어지러움, 머리 무거움, 타박상, 동창, 기미",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801918/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801918/EE",
+   "official_revision_date": "2010-04-09"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:58:25Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a5235fdcdd599886b8258adcbd9fb250ba9d60ab7abf3d2a12cd5bc7ae8647c2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801918/EE"
  ]
 }

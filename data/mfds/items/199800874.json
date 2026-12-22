@@ -17,10 +17,12 @@
    "revision_id": "199800874-def64a97",
    "content_sha256": "def64a97e8ce8c92082d2c684781b6ac28105445732a9c95dee304491056e6d2",
    "ee_text": "구내염, 설염.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800874/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:44Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800874/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:52:48Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "def64a97e8ce8c92082d2c684781b6ac28105445732a9c95dee304491056e6d2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800874/EE"
  ]
 }

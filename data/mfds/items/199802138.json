@@ -17,10 +17,12 @@
    "revision_id": "199802138-f8641a32",
    "content_sha256": "f8641a320817f156f85c1d82a6c9166ff689f2672be81ce582e8c0ebd7d0e44b",
    "ee_text": "알레르기성 비염(코염)(재채기, 코막힘, 가려움, 눈의 작열감(화끈거림)), 만성 특발성(원인 불명의) 두드러기",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802138/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:02Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802138/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:59:49Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f8641a320817f156f85c1d82a6c9166ff689f2672be81ce582e8c0ebd7d0e44b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802138/EE"
  ]
 }

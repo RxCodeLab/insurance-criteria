@@ -28,10 +28,18 @@
    "revision_id": "202201947-fec65456",
    "content_sha256": "fec6545629d054d85958ffeae2be1c99665864d38b552ad6e09a9f6abe800d65",
    "text": "성인 1일 1회, 1회 1캡슐 복용.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201947/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:21Z",
-   "last_observed_at": "2026-12-13T05:27:21Z"
+   "last_observed_at": "2026-12-13T05:27:21Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201947/UD",
+   "official_revision_date": "20220511"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T21:21:18Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "fec6545629d054d85958ffeae2be1c99665864d38b552ad6e09a9f6abe800d65",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202201947/UD"
  ]
 }

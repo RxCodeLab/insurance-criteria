@@ -17,10 +17,12 @@
    "revision_id": "199802171-5e81edc3",
    "content_sha256": "5e81edc363e1d6a134b03b4018fa340e6cd5cb3874edcd5e0f95dd7bebb8b268",
    "ee_text": "점액분비장애로 인한 다음의 급·만성 호흡기질환 : 급·만성기관지염, 천식성기관지염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802171/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:03Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802171/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T23:00:17Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5e81edc363e1d6a134b03b4018fa340e6cd5cb3874edcd5e0f95dd7bebb8b268",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802171/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199704446-bbd2b6ac",
    "content_sha256": "bbd2b6ac5a965cbc6e67ebf46bc893d65f7ad9751ec879a9e323d17153beadcf",
    "ee_text": "복막투석으로 유지되고 있는 영양실조상태의 신부전환자(35g/liter 미만의 알부민농도)에 대한 영양학적 보충",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704446/EE",
+   "ee_doc_id": "13",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704446/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:16:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bbd2b6ac5a965cbc6e67ebf46bc893d65f7ad9751ec879a9e323d17153beadcf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704446/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202202687-be54799e",
    "content_sha256": "be54799e489836c8a9e68a3362c272faff25e2d24fd8545e526cf0d41a09926d",
    "text": "○ 성인 : 독시사이클린으로서 초회량으로는 1회 100 mg(역가)을 12시간마다 경구투여한다. 유지량으로는 1일 100 mg(역가)을 1 ∼ 2회 분할 투여한다. ○ 12세 이상 청소년 : 체중 45 kg이하인 경우는 초회량으로는 체중 kg당 4 mg(역가)을 1일 2회 분할 경구 투여한다. 유지량으로는 1일 체중 kg당 2 mg(역가)을 1 ∼ 2회 분할 투여한다. 체중 45 kg 초과하는 경우는 성인 용량에 해당하는 용량을 투여한다. ○ 중증 감염증인 경우 초회량을 12시간마다 투여한다. 이 약은 증세가 가라앉고 열이 내린 후에도 24 ∼ 48시간을 더 투여하여야 한다. 연쇄구균감염증에는 류마티스열이나 사구체신염의 발현을 방지하기 위하여 적어도 10일간 투여를 계속한다. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202687/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202687/UD",
+   "official_revision_date": "20220630"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:05:02Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "be54799e489836c8a9e68a3362c272faff25e2d24fd8545e526cf0d41a09926d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202687/UD"
  ]
 }

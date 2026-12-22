@@ -28,10 +28,18 @@
    "revision_id": "202202465-d8490cdb",
    "content_sha256": "d8490cdbe24383333bd0227deecfa8db41bcce9a73d4bc32588e6088a934e372",
    "text": "상처부위를 깨끗이 하고 1일 1～3회 적당량을 상처부위에 바른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202465/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202465/UD",
+   "official_revision_date": "20220613"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:01:49Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "d8490cdbe24383333bd0227deecfa8db41bcce9a73d4bc32588e6088a934e372",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202465/UD"
  ]
 }

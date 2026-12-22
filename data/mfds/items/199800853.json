@@ -17,10 +17,12 @@
    "revision_id": "199800853-04c5d9bb",
    "content_sha256": "04c5d9bb98863a39cd648f251ceb416dffcc0bebb6b2b01d015dc2b50648c84c",
    "ee_text": "여드름",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800853/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:43Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800853/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:52:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "04c5d9bb98863a39cd648f251ceb416dffcc0bebb6b2b01d015dc2b50648c84c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800853/EE"
  ]
 }

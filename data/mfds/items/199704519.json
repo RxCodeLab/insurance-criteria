@@ -17,10 +17,12 @@
    "revision_id": "199704519-10cf9977",
    "content_sha256": "10cf9977cc783dc6c761ffab4186a89bdf94126ba9c1ea920be028a6f3db9e6b",
    "ee_text": "경증에서 중등도의 궤양성 대장염, 크론병의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704519/EE",
+   "ee_doc_id": "16",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:33Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704519/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:16:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "10cf9977cc783dc6c761ffab4186a89bdf94126ba9c1ea920be028a6f3db9e6b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199704519/EE"
  ]
 }

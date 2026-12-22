@@ -17,10 +17,12 @@
    "revision_id": "199702993-7d524682",
    "content_sha256": "7d52468237d1ac33a36b2d0f64ca3aadd0930218b505f2194e159e631a155ceb",
    "ee_text": "1. 계절성 및 다년성 알레르기성 비염, 알레르기성 결막염, 만성 특발성 두드러기, 피부소양증 2. 하이드로코티손 외용제와 병용에 의한 습진, 피부염(정제에 한함)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702993/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:22Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702993/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:11:45Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7d52468237d1ac33a36b2d0f64ca3aadd0930218b505f2194e159e631a155ceb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702993/EE"
  ]
 }

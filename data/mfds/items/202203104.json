@@ -28,10 +28,18 @@
    "revision_id": "202203104-e21a8333",
    "content_sha256": "e21a8333a39e069742db5c08ea55087d01fd5f51ecec8461b7cc6403f6dd769e",
    "text": "성인 : 1회 1정 1일 2회, 필요시 1회 2정 1일 2회 복용할 것. 아침, 저녁에 씹지않고 물과 함께 복용할 것.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203104/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203104/UD",
+   "official_revision_date": "20220727"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:10:14Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "e21a8333a39e069742db5c08ea55087d01fd5f51ecec8461b7cc6403f6dd769e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203104/UD"
  ]
 }

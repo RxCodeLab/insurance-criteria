@@ -28,10 +28,18 @@
    "revision_id": "202202501-d0bbd047",
    "content_sha256": "d0bbd047d18f1c224a00fc260c2193d3310ad9a252c1ed99f9d2e213a64bcb6d",
    "text": "대인(15세 이상) :1회 1포 1일 3회, 식후 또는 식간에(식사때와 식사때 사이에) 복용하십시오.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202501/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202501/UD",
+   "official_revision_date": "20220615"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:02:54Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "d0bbd047d18f1c224a00fc260c2193d3310ad9a252c1ed99f9d2e213a64bcb6d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202501/UD"
  ]
 }

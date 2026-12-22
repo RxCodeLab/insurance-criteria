@@ -17,10 +17,12 @@
    "revision_id": "199801135-950830af",
    "content_sha256": "950830afca206bde7207937382ae0dec1845b54d0e2047490779f23880bcc205",
    "ee_text": "고혈압의 저하 및 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801135/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801135/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:54:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "950830afca206bde7207937382ae0dec1845b54d0e2047490779f23880bcc205",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801135/EE"
  ]
 }

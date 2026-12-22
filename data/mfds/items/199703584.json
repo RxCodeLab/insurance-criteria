@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "N07BA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199703584",
- "history_fetched_at": "2026-08-27T13:25:30Z",
+ "history_fetched_at": "2026-12-21T21:15:48Z",
  "revisions": [
   {
    "revision_id": "199703584-e931082e",
    "content_sha256": "e931082e0030c6c6c648c96694eae4e149c8ecfcaabe9eb6f226238aeddcf434",
    "ee_text": "금연시 보조요법제",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703584/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-27T13:25:30Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703584/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e931082e0030c6c6c648c96694eae4e149c8ecfcaabe9eb6f226238aeddcf434",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199703584/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199801024-517ec4a3",
    "content_sha256": "517ec4a3198e88ce98caa01f6edfc37ede7a472ae884d0dba0d7894ede192ed2",
    "ee_text": "뇌경색 후유증에 따른 만성뇌순환장애로 인한 어지럼증의 개선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801024/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:46Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801024/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:53:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "517ec4a3198e88ce98caa01f6edfc37ede7a472ae884d0dba0d7894ede192ed2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801024/EE"
  ]
 }

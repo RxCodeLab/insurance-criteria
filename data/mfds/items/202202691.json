@@ -29,10 +29,18 @@
    "revision_id": "202202691-5ccf6a68",
    "content_sha256": "5ccf6a6834f7737dd70c3bbd482c486530e001ffede20050115236e81aa092fa",
    "text": "이 약은 충분한 양의 물과 함께 복용한다. 성인 : 에스암로디핀으로서 1일 1회 2.5mg을 경구투여하며 환자의 반응에 따라 1일 최대 5mg까지 증량할 수 있다. 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202691/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202691/UD",
+   "official_revision_date": "20220630"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:05:02Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5ccf6a6834f7737dd70c3bbd482c486530e001ffede20050115236e81aa092fa",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202691/UD"
  ]
 }

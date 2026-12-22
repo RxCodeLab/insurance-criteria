@@ -17,10 +17,12 @@
    "revision_id": "199800785-b41c1744",
    "content_sha256": "b41c17440bea68f6d9ad92ee893546fc68d7bb6e2de4f7491d46e2ce6cb23a9f",
    "ee_text": "다음 질환에서의 객담(가래)배출곤란 : 급ㆍ만성기관지염, 기관지천식, 후두염, 부비동염, 낭성섬유증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800785/EE",
+   "ee_doc_id": "20",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800785/EE",
+   "official_revision_date": "2023-02-22"
   },
   {
    "revision_id": "199800785-bfec7d19",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:52:45Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b41c17440bea68f6d9ad92ee893546fc68d7bb6e2de4f7491d46e2ce6cb23a9f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800785/EE"
  ]
 }

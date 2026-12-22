@@ -2,7 +2,7 @@
  "schema_version": 1,
  "complete": true,
  "item_seq": "202600822",
- "item_name": "비토라리페어겔",
+ "item_name": "리토라리페어겔",
  "entp_name": "동화약품(주)",
  "permit_date": "20260323",
  "cancel_date": "",
@@ -12,15 +12,20 @@
  "edi_code": "",
  "atc_code": "D03AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600822",
+ "material_name": "총량 : 1그램 중 |성분명 : 헤파린나트륨|분량 : 500|단위 : 아이.유|규격 : KP|성분정보 : ;총량 : 1그램 중 |성분명 : 알란토인|분량 : 50|단위 : 밀리그램|규격 : USP|성분정보 : ;총량 : 1그램 중 |성분명 : 덱스판테놀|분량 : 100|단위 : 밀리그램|규격 : USP|성분정보 :",
+ "pack_unit": "10g/튜브, 20g/튜브",
+ "chart": "흰색의 불투명한 겔제",
  "revisions": [
   {
    "revision_id": "202600822-c7a0b9cd",
    "content_sha256": "c7a0b9cdbbbf66d00341956254e24fc374e2fb62502c06e0c370e0cee0c050f6",
    "ee_text": "상처 조직의 치료 후 처치(비대성ㆍ켈로이드성 흉터, 여드름 흉터, 수술 흉터)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600822/EE",
+   "ee_doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:55Z",
-   "last_observed_at": "2026-12-13T05:27:45Z"
+   "last_observed_at": "2026-12-21T21:10:01Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600822/EE",
+   "official_revision_date": "2026-03-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +38,11 @@
    "first_observed_at": "2026-12-13T05:27:45Z",
    "last_observed_at": "2026-12-13T05:27:45Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:10:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c7a0b9cdbbbf66d00341956254e24fc374e2fb62502c06e0c370e0cee0c050f6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600822/EE"
  ]
 }

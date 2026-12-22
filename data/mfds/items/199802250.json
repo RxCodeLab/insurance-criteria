@@ -17,10 +17,12 @@
    "revision_id": "199802250-0f75946d",
    "content_sha256": "0f75946dce84f8ab498bdc3d1084614bd5d38128c45eea6500a2b492bc22cd13",
    "ee_text": "1. 다음 질환에 의한 말초순환장애: 고혈압, 메니에르증후군, 폐색성혈전혈관염(버거병) 2. 갱년기장애, 망맥락막의 순환장애에 의한 여러 증상의 개선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802250/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:04Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802250/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T23:00:23Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0f75946dce84f8ab498bdc3d1084614bd5d38128c45eea6500a2b492bc22cd13",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802250/EE"
  ]
 }

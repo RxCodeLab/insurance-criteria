@@ -28,10 +28,18 @@
    "revision_id": "202202953-bc419130",
    "content_sha256": "bc419130f11eded126582473673abffe005f02e21d9a9ceac8746c0b66d4285b",
    "text": "만15세 이상 및 성인 : 1회 2캡슐을 1일 3회 식후에 복용한다. 복용간격은 4시간 이상으로 한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202953/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202953/UD",
+   "official_revision_date": "20220718"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:08:20Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "bc419130f11eded126582473673abffe005f02e21d9a9ceac8746c0b66d4285b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202953/UD"
  ]
 }

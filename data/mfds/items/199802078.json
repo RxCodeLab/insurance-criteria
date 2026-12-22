@@ -17,10 +17,12 @@
    "revision_id": "199802078-286325c7",
    "content_sha256": "286325c788fb34078dc9184f34a9f554858f88394a04f9871df30a363523a797",
    "ee_text": "○ 유효균종 포도구균, 연쇄구균(장내구균 제외), 펩토구균, 펩토연쇄구균, 대장균, 시트로박터, 클레브시엘라, 엔테로박터, 프로테우스, 슈도모나스, 인플루엔자균, 아시네토박터, 박테로이드 ○ 적응증 - 패혈증, 수막염 - 화상, 수술창 등의 2차감염 - 인후두염(인후농양), 편도염(편도주위염, 편도주위농양), 악염, 악골주변의 연조직염 - 급ㆍ만성 기관지염, 기관지확장증(감염 시), 만성호흡기 질환의 2차감염, 폐렴, 폐농양, 농흉 - 신우신염, 방광염, 전립선염, 부고환염 - 담낭염, 담관염 - 복막염(골반복막염, 더글라스와농양 포함), 자궁부속기염, 자궁내감염, 자궁주위조직염, 바토린선염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802078/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:00Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802078/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:59:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "286325c788fb34078dc9184f34a9f554858f88394a04f9871df30a363523a797",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802078/EE"
  ]
 }

@@ -12,15 +12,20 @@
  "edi_code": "",
  "atc_code": "R01BA52",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007833",
+ "material_name": "총량 : 100.00밀리리터|성분명 : 클로르페니라민말레산염|분량 : 20.00|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 100.00밀리리터|성분명 : 슈도에페드린염산염|분량 : 300.00|단위 : 밀리그램|규격 : USP|성분정보 :",
+ "pack_unit": "5밀리리터/포[x10포/box],20밀리리터/포[x5포/box]",
+ "chart": "알루미늄 호일 파우치에 든 오렌지향이 나는 무색 또는 연한 흰색의 시럽제",
  "revisions": [
   {
    "revision_id": "202007833-32da3b0e",
    "content_sha256": "32da3b0e23850b0c2a48ad7ddb75fd7ee647984cbb7f2cce2e69b32bad4dcc47",
    "ee_text": "다음 증상의 일시적완화 : 눈의가려움, 눈물, 콧물, 코 또는 인후(목구멍)의가려움, 재채기, 코막힘 및 부비동 울혈",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007833/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-28T13:25:22Z",
    "last_observed_at": "2026-12-13T05:27:02Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007833/EE",
+   "official_revision_date": "2020-11-12"
   }
  ],
  "usage_revisions": [
@@ -33,5 +38,11 @@
    "first_observed_at": "2026-12-13T05:27:02Z",
    "last_observed_at": "2026-12-13T05:27:02Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T21:10:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "32da3b0e23850b0c2a48ad7ddb75fd7ee647984cbb7f2cce2e69b32bad4dcc47",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202007833/EE"
  ]
 }

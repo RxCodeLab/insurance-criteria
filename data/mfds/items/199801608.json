@@ -17,10 +17,12 @@
    "revision_id": "199801608-611e6170",
    "content_sha256": "611e6170334fa3a23558bc2dd852d9f55a1c9c7b511bae0c1454a900dd761f3c",
    "ee_text": "치조농루(齒槽膿漏),치육염(齒肉炎)에 따르는 다음의 제증상의 완화 ㆍ 잇몸출혈 ㆍ 발적 ㆍ 부운데 ㆍ 통증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801608/EE",
+   "ee_doc_id": "4",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801608/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:57:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "611e6170334fa3a23558bc2dd852d9f55a1c9c7b511bae0c1454a900dd761f3c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801608/EE"
  ]
 }

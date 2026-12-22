@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "A05BA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801343",
- "history_fetched_at": "2026-08-27T10:36:55Z",
+ "history_fetched_at": "2026-12-21T22:55:34Z",
  "revisions": [
   {
    "revision_id": "199801343-e671057a",
    "content_sha256": "e671057a92195185fbf8a6abab3203524adb8f3e45197df1114678d3e60a4e58",
    "ee_text": "간질환의 보조 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801343/EE",
+   "ee_doc_id": "25",
    "first_observed_at": "2026-08-27T10:36:55Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801343/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e671057a92195185fbf8a6abab3203524adb8f3e45197df1114678d3e60a4e58",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801343/EE"
  ]
 }

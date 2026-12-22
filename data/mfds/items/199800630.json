@@ -17,10 +17,12 @@
    "revision_id": "199800630-ccbb35fd",
    "content_sha256": "ccbb35fdb8db7fe912d951fbdc25ba8f3ee600b4ab3839fe7858dbb0b1224fc9",
    "ee_text": "소화불량, 식체(위체), 식욕감퇴(식욕부진)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800630/EE",
+   "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800630/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:52:08Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ccbb35fdb8db7fe912d951fbdc25ba8f3ee600b4ab3839fe7858dbb0b1224fc9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800630/EE"
  ]
 }
