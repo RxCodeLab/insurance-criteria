@@ -774,3 +774,19 @@ test('whole procedure names preserve product precedence and legacy lookups',()=>
     assert.throws(()=>core.checkedLookup({...raw,procedure_names:pairs}));
   }
 });
+
+test('benefit candidates require rare terms in the same in-force edition',()=>{
+  const lookup={...lookupFixture.lookup,generic:['일반']};
+  const original={codes:[],relations:[],semantic:['mohw_benefit:old']};
+  const common={series:'mohw_benefit',key:'mohw_benefit:other',searchFields:['검사','시술']};
+  const pair={...common,key:'mohw_benefit:pair',searchFields:['특수 장치','시술']};
+  function run(q,row=pair,state='시행 중'){
+    return core.benefitCandidates(lookup,q,original,[...Array(99).fill(common),row],()=>state).semantic;
+  }
+  assert.deepStrictEqual(run('특수장치 시술 추가'),[...original.semantic,pair.key]);
+  for(const query of ['특수장치 시술 추가 다른','시술 검사','특수장치 장치','특수장치 일반'])
+    assert.deepStrictEqual(run(query),original.semantic);
+  assert.deepStrictEqual(run('특수장치 시술',pair,'해당일 확인 불가'),original.semantic);
+  assert.deepStrictEqual(run('특수장치 시술',{...pair,searchFields:['특수장치','']}),original.semantic);
+  assert.deepStrictEqual(run('특수장치 시술',{...pair,series:'hira_drug'}),original.semantic);
+});

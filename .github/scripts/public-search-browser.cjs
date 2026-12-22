@@ -47,7 +47,11 @@ async function main(){
         receipts[row.id]=await page.evaluate(fixture=>capturePublicSearch(fixture),row);
         if(queries)receipts[row.id].procedure=await page.evaluate(()=>{
           if(data.lookup.state!=='ready')throw Error('조회 자료 미완료');
-          return document.getElementById('sec-criteria')?.procedureNote?.textContent??null;
+          const section=document.getElementById('sec-criteria');
+          const note=section?.procedureNote;
+          if(note&&(!note.checkVisibility()||section.querySelector('h2')?.nextElementSibling!==note))
+            throw Error('영문 행위명 표시 위치 오류');
+          return note?.textContent??null;
         });
         if(row.id==='A133')receipts[row.id].material_browse=await captureMaterialBrowse(navigation,url);
         const movement=row.assertions.find(assertion=>assertion.kind==='navigation');

@@ -154,7 +154,9 @@ def _forms(value: object) -> bool:
 
 
 def _scoring(value: object) -> bool:
-    if not isinstance(value, dict) or set(value) != {"aliases", "classes", "forms", "order", "terms"}:
+    if not isinstance(value, dict) or set(value) - {"benefit"} != {"aliases", "classes", "forms", "order", "terms"}:
+        return False
+    if "benefit" in value and not _counts(value["benefit"], ("minimum_hits", "rarity_denominator")):
         return False
     terms = value["terms"]
     counted = ("expand_length", "offset", "scale", "words")
@@ -327,6 +329,50 @@ def lookup_candidates(lookup: dict | None, phrase: str, exact_codes=()) -> Candi
         relations=keys(lookup["relations"].get(phrase, ())),
         semantic=tuple(dict.fromkeys(keys(ranked))),
     )
+
+
+def benefit_candidates(lookup, phrase, candidates, rows):
+    """Find rare word combinations in the same verified benefit edition, before the term postings."""
+    scoring = lookup["scoring"]
+    rule = scoring.get("benefit")
+    if (not rule or candidates.codes or candidates.relations or code_key(phrase)
+            or candidates.semantic and not candidates.semantic[0].startswith("mohw_benefit:")):
+        return candidates
+    terms = scoring["terms"]
+    words = list(dict.fromkeys(lookup_words(phrase)))
+    if len(words) > terms["words"] or query_forms(scoring, words)[0]:
+        return candidates
+    words = [w for w in words if len(w) >= terms["expand_length"] and not w.isdigit()
+             and w not in lookup["generic"] and class_stem(scoring, w) not in scoring["classes"]["ignored"]]
+    if len(words) < rule["minimum_hits"] or any(class_word(scoring, class_stem(scoring, w)) for w in words):
+        return candidates
+    needed, of = terms["coverage"]
+    frequencies = dict.fromkeys(words, 0)
+    matches = []
+    count = 0
+    for row in rows:
+        if row.get("series") != "mohw_benefit":
+            continue
+        count += 1
+        title = normalize_search_text(row["title"]).replace(" ", "")
+        body = normalize_search_text(row["body"]).replace(" ", "")
+        hits = [w for w in words if w in title or w in body]
+        for w in hits:
+            frequencies[w] += 1
+        if (len(hits) * of >= len(words) * needed and row.get("care_state") == "시행 중"
+                and sum(not any(w != other and w in other for other in hits) for w in hits) >= rule["minimum_hits"]):
+            matches.append((hits, title, row["key"]))
+    # Round up to a whole edition. Preserve the posting leader and all existing relative ranks.
+    threshold = -(-count // rule["rarity_denominator"])
+    ranked = sorted((-len(hits), -sum(w in title for w in hits), key) for hits, title, key in matches
+                    if min(frequencies[w] for w in hits) <= threshold)
+    if not ranked:
+        return candidates
+    best = tuple(dict.fromkeys(key for score, title_score, key in ranked if (score, title_score) == ranked[0][:2]))
+    existing = candidates.semantic
+    if not set(best).isdisjoint(existing):
+        return candidates
+    return Candidates(semantic=existing[:1] + best + existing[1:])
 
 
 def rank_criteria(records: list[dict], phrase: str = "", candidates: Candidates = Candidates(),

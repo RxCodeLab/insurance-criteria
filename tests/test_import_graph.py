@@ -68,7 +68,7 @@ IMPLEMENTATION_ENTRIES = {
     "sources.law.drug",
 }
 PURE_MODULES = {
-    "contracts.procedure_names", "parsing.fee_list",
+    "contracts.procedure_names", "contracts.criterion_codes", "contracts.hira_products", "parsing.fee_list",
     "contracts.lookup_text", "contracts.permit_names",
     "ontology.aliases", "rules.compare", "rules.evaluate", "l1.benefit_succession", "l1.ledger_schedule",
     "contracts.coverage_dates", "contracts.coverage_display", "contracts.ledger",

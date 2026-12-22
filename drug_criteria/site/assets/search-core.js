@@ -328,7 +328,8 @@ const validForms=forms=>isPlainObject(forms)&&Object.values(forms).every(rule=>i
   Object.keys(rule).sort().join()==='brand_suffix,query,title'&&isStrings(rule.query)&&rule.query.length>0&&
   isStrings(rule.title)&&isStrings(rule.brand_suffix));
 function validScoring(scoring){
-  if(!isPlainObject(scoring)||Object.keys(scoring).sort().join()!=='aliases,classes,forms,order,terms')return false;
+  if(!isPlainObject(scoring)||Object.keys(scoring).filter(k=>k!=='benefit').sort().join()!=='aliases,classes,forms,order,terms')return false;
+  if(own(scoring,'benefit')&&!positiveCounts(scoring.benefit,['minimum_hits','rarity_denominator']))return false;
   const terms=scoring.terms,counted=['expand_length','offset','scale','words'];
   const classes=scoring.classes;
   return positiveCounts(scoring.aliases,['exact','prefix','prefix_length','scale','targets'])&&validForms(scoring.forms)&&
@@ -509,6 +510,36 @@ function lookupCandidates(lookup,terms,postings){
   const ranked=[...aliasScores(lookup,words),...termScores(lookup,words)].map(([target])=>key(target));
   return {codes:[...new Set([...posted,...exact('codes',code)])].sort(),
     relations:exact('relations',phrase),semantic:[...new Set(ranked)]};
+}
+function benefitCandidates(lookup,phrase,candidates,rows,state){
+  const scoring=lookup?.scoring,rule=scoring?.benefit;
+  if(!rule||candidates.codes.length||candidates.relations.length||codeKey(phrase)||
+     candidates.semantic.length&&!candidates.semantic[0].startsWith('mohw_benefit:'))return candidates;
+  const terms=scoring.terms,unique=[...new Set(lookupWords(phrase))];
+  if(unique.length>terms.words||queryForms(scoring,unique)[0].size)return candidates;
+  const words=unique.filter(w=>w.length>=terms.expand_length&&!/^[0-9]+$/.test(w)&&
+    !lookup.generic.includes(w)&&!scoring.classes.ignored.includes(classStem(scoring,w)));
+  if(words.length<rule.minimum_hits||words.some(w=>classWord(scoring,classStem(scoring,w))))return candidates;
+  const [needed,of]=terms.coverage,frequencies=new Map(words.map(w=>[w,0])),matches=[];
+  let count=0;
+  for(const row of rows){
+    if(row.series!=='mohw_benefit')continue;
+    count++;
+    const title=row.searchFields[0].replaceAll(' ',''),body=row.searchFields[1].replaceAll(' ','');
+    const hits=words.filter(w=>title.includes(w)||body.includes(w));
+    for(const w of hits)frequencies.set(w,frequencies.get(w)+1);
+    if(hits.length*of>=words.length*needed&&state(row)==='시행 중'&&
+       hits.filter(w=>!hits.some(other=>w!==other&&other.includes(w))).length>=rule.minimum_hits)
+      matches.push({hits,title,key:row.key});
+  }
+  const threshold=Math.ceil(count/rule.rarity_denominator);
+  const ranked=matches.filter(({hits})=>hits.some(w=>frequencies.get(w)<=threshold))
+    .map(({hits,title,key})=>[-hits.length,-hits.filter(w=>title.includes(w)).length,key]).sort(compareKeys);
+  if(!ranked.length)return candidates;
+  const best=new Set(ranked.filter(r=>r[0]===ranked[0][0]&&r[1]===ranked[0][1]).map(r=>r[2]));
+  const existing=candidates.semantic;
+  if(existing.some(key=>best.has(key)))return candidates;
+  return {...candidates,semantic:[...existing.slice(0,1),...best,...existing.slice(1)]};
 }
 function groupCriteria(records,terms=[],candidates={codes:[],relations:[],semantic:[]},recordsOf=()=>[],brand=null){
   const groups=new Map(groupsBy(records,'key').map(items=>[items[0].key,items.sort(byNewest)]));
@@ -869,6 +900,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

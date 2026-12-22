@@ -17,7 +17,7 @@ from drug_criteria.contracts.site_series import (
     attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, notice_on_day, series_evidence,
 )
 from drug_criteria.search.local import (
-    SIMILAR_NOTE, TIER_LABELS, CriterionGroup, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
+    SIMILAR_NOTE, TIER_LABELS, CriterionGroup, benefit_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
     rank_criteria, rank_published, role_rank, search_phrase,
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
@@ -602,6 +602,8 @@ def main() -> None:
     navigational = {row["item_id"]: row["member_id"] for row in stage4b_targets if row["namespace"] == "criterion"}
     code = code_key(effective)
     candidates = lookup_candidates(lookup, effective, posted_codes.get(code, ()))
+    if published_inputs and not (records or brand or assignments or navigational):
+        candidates = benefit_candidates(lookup, effective, candidates, (row for editions in by_key.values() for row in editions))
     records_of = lambda key: by_key.get(key, [])
 
     def qualifies(record):

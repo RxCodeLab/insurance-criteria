@@ -551,3 +551,27 @@ def test_cli_never_pairs_the_public_lookup_with_database_records(tmp_path, monke
     output = run_cli(monkeypatch, capsys, tmp_path, "당뇨병", site=False)
     assert [line[3:] for line in output.out.splitlines() if line.startswith("== ")] == DIRECT_ONLY
     assert "검색에 사용한 색인과 같은 빌드가 아니어서" in output.err
+
+
+def test_benefit_candidates_need_specific_evidence_in_one_active_edition():
+    from drug_criteria.search.local import Candidates, benefit_candidates
+
+    lookup = json.loads(LOOKUP_FIXTURE.read_bytes())["lookup"]
+    lookup["generic"] = ["일반"]
+    base = Candidates(semantic=("mohw_benefit:old",))
+    common = dict(series="mohw_benefit", key="mohw_benefit:other", title="검사", body="시술", care_state="시행 중")
+    row = dict(common, key="mohw_benefit:pair", title="특수 장치", body="시술")
+    filler = [common] * 99
+
+    def run(query, item=row, original=base):
+        return benefit_candidates(lookup, query, original, [*filler, item]).semantic
+
+    assert run("특수장치 시술 추가") == (*base.semantic, "mohw_benefit:pair")
+    assert run("특수장치 시술 추가 다른") == base.semantic
+    assert run("시술 검사") == base.semantic
+    assert run("특수장치 장치") == base.semantic
+    assert run("특수장치 일반") == base.semantic
+    assert run("특수장치 시술", dict(row, care_state="해당일 확인 불가")) == base.semantic
+    assert run("특수장치 시술", dict(row, body="")) == base.semantic
+    assert run("특수장치 시술", dict(row, series="hira_drug")) == base.semantic
+    assert run("특수장치 시술", original=Candidates(codes=("x",))) == ()

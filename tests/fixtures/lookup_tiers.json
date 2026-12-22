@@ -133,6 +133,10 @@
     "scale": 60,
     "targets": 4
    },
+   "benefit": {
+    "minimum_hits": 2,
+    "rarity_denominator": 100
+   },
    "classes": {
     "ignored": [
      "복합제",

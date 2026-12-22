@@ -349,13 +349,15 @@ function rankedCriteria(terms){
     lexicalMatch={rows,key,matches:facetOnly?rows||[]:matches};
   }
   const records=lexicalMatch.matches;
-  const candidates=criteriaCandidates(effective);
+  let candidates=criteriaCandidates(effective);
   if(coveragePin&&CoverageDate.valid(coverageDates?.current?.())){
     const parsed=SearchCore.parseQuery(terms[0]||'');
     const qualifies=record=>dateFiltered(record)&&matchesFilters(criterionFacets(record))&&
       Object.entries(parsed.filters).every(([key,value])=>criterionFacets(record)[key]===value);
     const assignments=view?.assignmentDay===coverageDates.current()?view.assignments:new Map();
     const navigational=view?.assignmentDay===coverageDates.current()?view.navigational:new Map();
+    if(responsePin&&datedStatus()==='ready'&&!records.length&&!brand&&!assignments.size&&!navigational.size)
+      candidates=SearchCore.benefitCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],careState);
     return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational});
   }
@@ -423,7 +425,7 @@ function syncProcedureNote(section,heading){
   if(!pair){section.procedureNote?.remove();section.procedureNote=null;return}
   const note=section.procedureNote??=el('p',undefined,'meta');
   note.textContent='고시 영문 행위명: '+pair[0]+' → '+pair[1];
-  if(!note.parentElement)section.insertBefore(note,heading?heading.nextSibling:section.firstChild);
+  if(!note.parentElement)section.insertBefore(note,section.children[heading?1:0]||null);
 }
 function criteriaNode(groups){
   const section=el('section',undefined,'block criteria');section.id='sec-criteria';
@@ -436,7 +438,6 @@ function criteriaNode(groups){
   }
   const heading=el('h2',criteriaCount(groups));heading.tabIndex=-1;
   section.append(heading);
-  syncProcedureNote(section,heading);
   const more=el('button',undefined,'more');more.type='button';
   section.append(more);
   const list={section,heading,more,cards:new Map(),visible:CRITERIA_LIMIT};
@@ -519,8 +520,10 @@ function reconcileCriteria(list,groups){
     nodes.push(article);
   }
   if(list.note&&!nodes.includes(list.note))list.note.remove();
+  syncProcedureNote(section,heading);
+  const firstCard=section.procedureNote?2:1;
   for(const [index,node] of nodes.entries()){
-    const position=section.children[index+1];
+    const position=section.children[index+firstCard];
     if(position!==node)section.insertBefore(node,position||more);
   }
   const left=groups.length-shown.length;
@@ -535,7 +538,6 @@ function updateCriteria(){
   view.criteria=filteredCriteria(terms);
   if(view.criteria.length&&view.criteriaList){
     reconcileCriteria(view.criteriaList,view.criteria);
-    syncProcedureNote(view.criteriaList.section,view.criteriaList.heading);
   }
   else{
     document.getElementById('sec-criteria')?.remove();

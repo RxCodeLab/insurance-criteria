@@ -1,5 +1,6 @@
 {
   "aliases": {"exact": 2, "prefix": 1, "prefix_length": 3, "scale": 60, "targets": 4},
+  "benefit": {"minimum_hits": 2, "rarity_denominator": 100},
   "classes": {
     "ignored": ["복합제", "약", "약물", "약제", "제제", "처방", "치료약", "치료제"],
     "particles": ["가", "과", "는", "도", "로", "를", "에", "와", "으로", "은", "을", "의", "이"],
