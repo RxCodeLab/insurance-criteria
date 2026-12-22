@@ -15,9 +15,8 @@ function appendPermitLabel(article,record){
     link.href=path;link.dataset.coverageLink='';coverageDates?.carry?.(link);article.append(link);
   }
   if(record.series&&record.series!=='hira_drug')return;
-  if(!linkInfo)return;
   const day=coverageDates?.current?.();
-  if(linkInfo.unlinked){
+  if(!linkInfo||linkInfo.unlinked){
     const ingredient=record.aliases?.split('\n')[0];
     if(ingredient&&ingredient!==view?.query){
       const line=el('p',undefined,'meta'),link=el('a',ingredient+' 성분으로 검색');

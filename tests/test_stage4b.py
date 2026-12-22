@@ -737,3 +737,25 @@ def test_ended_procedure_rows_lead_by_billing_code_in_any_word_order(monkeypatch
     exact, leads = exact_code_rows(rows)
     assert leads is leading and len(exact) == int(leading)
     assert all("assignment_key" not in item for item in rows if item["namespace"] == "36723")
+
+
+def test_in_force_text_output_drops_the_ended_exact_code(preview):
+    from drug_criteria.cli.search import exact_code_rows, filtered_routes
+    _, _, rows = resolve_published(preview, "V193", "20261212")
+    assert exact_code_rows(filtered_routes(rows, {}, False))[1]
+    assert exact_code_rows(filtered_routes(rows, {}, True)) == ([], False)
+    assert exact_code_rows(filtered_routes(rows, {"area": "약제"}, False)) == ([], False)
+
+
+def test_home_and_cli_default_dates_must_agree(preview, tmp_path):
+    root = tmp_path / "site"
+    shutil.copytree(preview, root)
+    files = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
+    home = root / "index.html"
+    control = '<div class="coverage-date" id="care-date-control" data-collected="{}" hidden>'
+    original = home.read_text(encoding="utf-8")
+    home.write_text(original + control.format("20261207"), encoding="utf-8")
+    check_stage4b_links(root, files)
+    home.write_text(original + control.format("20261222"), encoding="utf-8")
+    with pytest.raises(ValueError, match="기본 진료일"):
+        check_stage4b_links(root, files)

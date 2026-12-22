@@ -157,13 +157,17 @@ def exact_code_rows(rows):
             bool(marked and marked[0]["namespace"] != "criterion"))
 
 
-def visible_routes(rows, groups, filters, in_force):
-    ranked = {record["sequence"].rsplit(":", 1)[-1] for group in groups for record in group.records}
-    rows = [row for row in rows if filters.get("area", row["area"]) == row["area"]
+def filtered_routes(rows, filters, in_force):
+    return [row for row in rows if filters.get("area", row["area"]) == row["area"]
             and not (filters.get("cancer") or filters.get("line"))
             and (not in_force or row["state"] == "시행 중")
             and (not filters.get("type") or row["namespace"] == "criterion" and filters["type"] in {
                 "급여기준 (전체)", "급여기준 · 보건복지부 보험급여 고시"})]
+
+
+def visible_routes(rows, groups, filters, in_force):
+    ranked = {record["sequence"].rsplit(":", 1)[-1] for group in groups for record in group.records}
+    rows = filtered_routes(rows, filters, in_force)
     exact, exact_leads = exact_code_rows(rows)
     sections = {"sec-stage4b-exact": exact}
     for area, section in (("치료재료", "sec-stage4b-material"), ("행위", "sec-stage4b-procedure"),
@@ -694,6 +698,9 @@ def main() -> None:
     similar = len(criterion_groups) - len(direct)
     criteria = [record for group in direct for record in group.records]
     print(f"검색 출처: {source}")
+    if target_day:
+        print(f"진료일: {date_label(target_day)}")
+    stage4b_targets = filtered_routes(stage4b_targets, filters, args.in_force)
     exact_routes, exact_leads = exact_code_rows(stage4b_targets)
     leading_routes = exact_routes if exact_leads else []
     for target in leading_routes:

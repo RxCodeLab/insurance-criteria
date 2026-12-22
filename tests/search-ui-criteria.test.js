@@ -836,4 +836,6 @@ test('a criterion without linked permits offers its ingredient search unless tha
     query,{...criterion,series:'hira_drug',aliases:'성분가\n품목나'},element('article')).textContent;
   assert.equal(draw('당뇨병용제'),'성분가 성분으로 검색');
   assert.equal(draw('성분가'),'');
+  links.textContent='{}';run('drugCardLinks=undefined');
+  assert.equal(draw('당뇨병용제'),'성분가 성분으로 검색');
 });

@@ -185,6 +185,9 @@ def check_stage4b_links(root, files):
     if (manifest["material_lookup"], manifest["fee_lookup"], manifest["material"]["official_lookup"]) != (
             MATERIAL_LOOKUP, FEE_LOOKUP, MATERIAL_SOURCE):
         raise route_error(MANIFEST_PATH)
+    home = re.search(r'id="care-date-control" data-collected="([0-9]*)"', (root / "index.html").read_text(encoding="utf-8"))
+    if home and home[1] != manifest["collected"]:
+        raise ValueError(f"검색 첫 화면과 명령줄 검색의 기본 진료일이 다릅니다 ({home[1]}, {manifest['collected']}).")
 
     @cache
     def anchors(path):

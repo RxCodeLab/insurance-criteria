@@ -281,11 +281,12 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     shared = [inputs.coverage, coverage_page(coverage).encode()] if coverage is not None else []
     if shared:
         emit("coverage/index.html", shared[1])
+    search_collected = search_checked_through(inputs, groups)
     stage4b_digest, stage4b_assets = (
-        stage4b_output(inputs.stage4b, coverage, inputs.relations, inputs.checked_through("benefit"), emit)
+        stage4b_output(inputs.stage4b, coverage, inputs.relations, inputs.checked_through("benefit"), emit,
+                       search_collected)
         if inputs.stage4b is not None else ("", None)
     )
-    search_collected = search_checked_through(inputs, groups)
     if books is None:
         home = render_index_page(catalog, footer, inputs.documents, latest_notice, mfds_build,
                                  series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,

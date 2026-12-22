@@ -565,9 +565,10 @@ def stage4b_dates(data, benefit_checked):
     }
 
 
-def stage4b_output(data, coverage, relations, benefit_checked, emit):
+def stage4b_output(data, coverage, relations, benefit_checked, emit, search_checked=""):
     checked = stage4b_dates(data, benefit_checked)
-    collected = min(checked.values())
+    # The CLI resolves undated searches on this day, so it is the day the home page opens on.
+    collected = search_checked or min(checked.values())
     assets = Assets(emit)
     rows = defaultdict(list)
     sources = MaterialSources(data.material_locators)

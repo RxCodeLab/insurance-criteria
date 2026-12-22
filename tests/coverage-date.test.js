@@ -443,3 +443,18 @@ test('in a result card the lead sentence follows the facts row and later cards k
   assert.equal(note.textContent,' · 기준 그대로');
   assert.equal(placed.length,1);
 });
+
+test('a card checked through another day keeps its own date beside the marker',async()=>{
+  const page=datePage('?date=20261201','2026-12-09T03:00:00Z',[],'/','20261208');
+  const notes=['20261208','20261205'].map(checked=>{
+    const note={hidden:true,textContent:'',dataset:{}};
+    const owner={querySelector:selector=>selector==='[data-notice-current]'?note:null,closest:()=>null,previousElementSibling:null,
+      before(node){this.previousElementSibling=node}};
+    note.closest=()=>owner;page.notes.push(note);
+    page.controller.paintState({dataset:{kind:'operative',start:'20250201',checked},
+      closest:selector=>selector==='[data-current-scope]'?owner:null});
+    return note;
+  });
+  await null;
+  assert.deepEqual(notes.map(note=>note.textContent),[' · 기준 그대로',' · 기준 그대로(2026-12-05 확인)']);
+});
