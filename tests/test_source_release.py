@@ -543,9 +543,11 @@ def test_decoder_rejects_public_shards_even_after_pack_and_rehash(tmp_path, monk
     member = {"item_id": WART_ITEM, "title_display": "사마귀", "revision_id": "wart",
               "domain": "행위", "page_path": "criteria/wart.html"}
     _, assets = stage4b.stage4b_output(stage, {"build_id": "fixture", "benefit_members": [member]}, [],
-                                     "20261212", lambda path, raw: write(tmp_path, path, raw))
+                                     "20261212", lambda path, raw: write(tmp_path, path, raw), "20261222")
     files = tree_files(tmp_path)
     if mutation is None:
+        assert read_json((tmp_path / stage4b.MANIFEST_PATH).read_bytes())["collected"] == "20261222"
+        assert 'data-collected="20261222"' not in (tmp_path / "targets/material.html").read_text(encoding="utf-8")
         verify_shards(tmp_path, files, assets.authorization, read_json)
     else:
         with pytest.raises(ValueError, match="인가") as error:

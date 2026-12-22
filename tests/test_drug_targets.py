@@ -462,8 +462,10 @@ def test_one_regimen_row_lists_each_relation_notice_and_interval():
     markup, member = regimen_row(projected, {}, "20261208")
     assert markup.count("<li") == 1 and REGIMEN_QUOTE not in markup
     assert "제2025-210호 2025-10-01~2026-04-01" in markup and "제2026-88호 2026-04-02 시행" in markup
-    assert "</span> 제2026-88호 2026-04-02 시행 · " in markup
-    assert markup.endswith(" · 이전 제2025-210호 2025-10-01~2026-04-01</p></li>")
+    assert "</span> 항암요법 구성 약제 · " in markup
+    assert markup.endswith(" · 고시별 시행 기간 제2026-88호 2026-04-02 시행, 제2025-210호 2025-10-01~2026-04-01</p></li>")
+    alone, _ = regimen_row(projected[-1:], {}, "20261208")
+    assert "고시별 시행 기간" not in alone and re.search(r"</span> 제[\d-]+호 \d{4}-\d\d-\d\d", alone)
     assert "신장암(Kidney Cancer)" not in markup and member["valid_from"] == "20251001" and member["valid_to"] is None
 
 

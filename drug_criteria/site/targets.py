@@ -211,8 +211,9 @@ def regimen_row(records: list[dict], lookup: dict, checked: str) -> tuple[str, d
         notice = f'제{record["subject"]["notice_no"]}호 ' if record["subject"].get("notice_no") else ""
         steps.append(escape(notice + span))
     indication = subject.get("indication") or ""
-    earlier = f"이전 {', '.join(reversed(steps[:-1]))}" if len(steps) > 1 else ""
-    meta = [steps[-1], escape(indication) if indication else "", "항암요법 구성 약제", *evidence_links(newest), earlier]
+    # The status follows the chosen care date, so with several periods none of them may sit beside it.
+    single, several = (steps[0], "") if len(steps) == 1 else ("", f"고시별 시행 기간 {', '.join(reversed(steps))}")
+    meta = [single, escape(indication) if indication else "", "항암요법 구성 약제", *evidence_links(newest), several]
     return (f'<li data-target-row>{title}'
             f'<p class="meta">{member_mark(member)} {" · ".join(part for part in meta if part)}</p></li>'), member
 
