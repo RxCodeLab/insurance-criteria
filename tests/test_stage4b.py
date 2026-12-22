@@ -724,8 +724,8 @@ def test_exact_code_leads_after_its_proof_ends_without_its_values(preview, query
     assert "fields" not in shown[0] and "assignment_key" not in shown[0]
 
 
-@pytest.mark.parametrize("query", ["마16가(2)", "KA162 마16가(2)", "마16가(2) KA162"])
-def test_ended_procedure_rows_stay_exact_in_any_word_order(monkeypatch, query):
+@pytest.mark.parametrize("query, leading", [("마16가(2)", False), ("KA162 마16가(2)", True), ("마16가(2) KA162", True)])
+def test_ended_procedure_rows_lead_by_billing_code_in_any_word_order(monkeypatch, query, leading):
     from drug_criteria.cli.search import exact_code_rows
     from drug_criteria.search import stage4b
     row = {"namespace": "36723", "operation": "diagnosis", "label": "마16가(2)", "code": "KA162", "area": "행위",
@@ -735,5 +735,5 @@ def test_ended_procedure_rows_stay_exact_in_any_word_order(monkeypatch, query):
     parsed = {"codes": [exact_key(part) for part in query.split()], "routes": []}
     rows = stage4b.resolve_query(None, {"fee_lookup": "https://example.invalid"}, query, "20261222", parsed)
     exact, leads = exact_code_rows(rows)
-    assert leads and [item["label"] for item in exact] == ["마16가(2)"]
-    assert "assignment_key" not in exact[0]
+    assert leads is leading and len(exact) == int(leading)
+    assert all("assignment_key" not in item for item in rows if item["namespace"] == "36723")

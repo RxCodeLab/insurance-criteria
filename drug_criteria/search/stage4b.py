@@ -184,8 +184,7 @@ def exact_assignment(row, key):
 
 def exact_code(row, key):
     return bool(row.get("last") and not row.get("proof") and row["namespace"] in {"36723", "28658", "43592", "36368"}
-                and (exact_key(row.get("code") or row["label"]) == key
-                     or row["namespace"] == "36723" and exact_key(row["label"]) == key))
+                and exact_key(row.get("code") or row["label"]) == key)
 
 
 def exact_rank(row):
