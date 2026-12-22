@@ -42,6 +42,8 @@ def test_target_rows_lead_with_the_title_and_carry_the_line_scope():
             "notice_number": "2022-184", "notice_label": "고시", "source_url": "https://www.law.go.kr/x"}
     row = criterion_row(drug, MEMBER, "../../criteria/a.html#r", newest_notices=NEWEST)
     assert row.startswith('<li data-target-row data-order="20220801" data-current-scope><a href=')
-    assert ('보건복지부 고시 원문</a> · 2022-08-01 시행 · 신설 · 고시 제2022-184호'
-            '<span class="notice-current" data-notice-current hidden></span> <span class="coverage-state"') in row
+    assert '</a><p class="meta"><span class="coverage-state"' in row
+    assert row.index('class="coverage-state"') < row.index("2022-08-01 시행 · 신설") < row.index("보건복지부 고시 원문")
+    assert row.endswith('보건복지부 고시 원문</a> · 고시 제2022-184호'
+                        '<span class="notice-current" data-notice-current hidden></span></p></li>')
     assert "data-current-scope" not in criterion_row(drug, MEMBER, "p", newest_notices={"": "2100000221352"})

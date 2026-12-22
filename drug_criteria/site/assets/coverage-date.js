@@ -164,7 +164,7 @@ const CoverageDate=(()=>{
       const checked=notes[0].dataset.checked;
       lead.textContent=currentNoticeLine(checked);
       const scope=notes[0].closest('[data-current-scope]');
-      if(scope.tagName==='LI'){if(scope.firstElementChild!==lead)scope.prepend(lead);}
+      if(scope.tagName==='LI'){if(scope.lastElementChild!==lead)scope.append(lead);}
       else{
         const facts=scope.querySelector('.criterion-facts');
         if(facts){if(facts.nextElementSibling!==lead)facts.after(lead);}

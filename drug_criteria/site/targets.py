@@ -88,13 +88,13 @@ def criterion_row(record: dict, member: dict | None, path: str, *, newest_notice
     dated = escape(when) if titled else f'<a href="{escape(path)}" data-coverage-link>{escape(when)}</a>'
     paged = bool(record.get("book_pages"))
     source = escape(source_name(record)) if paged else link(url, f"{source_name(record)} 원문")
-    meta = [source, dated, escape(notice), link(url, label) if paged else ""]
+    meta = [dated, source, escape(notice), link(url, label) if paged else ""]
     note = CURRENT_NOTE if stale_notice(record, member, newest_notices) else ""
     title = (f'<a href="{escape(path)}" data-coverage-link>{name_markup(record["title"])}</a>' if titled else "")
     line = "meta" if titled else "meta history-line"
     return (f'<li data-target-row data-order="{escape(record["effective_date"] or "")}"'
             f'{" data-current-scope" if note else ""}>{title}'
-            f'<p class="{line}">{" · ".join(part for part in meta if part)}{note} {member_mark(member)}</p></li>')
+            f'<p class="{line}">{member_mark(member)} {" · ".join(part for part in meta if part)}{note}</p></li>')
 
 
 def node_key(node: dict) -> str:
@@ -177,7 +177,7 @@ def relation_row(record: dict, lookup: dict, *, candidate: bool = False) -> tupl
     stated = not candidate and other and (record["kind"] in RELATION_VERBS or record["kind"] == "succeeds")
     meta = ["" if stated else escape(kind), escape(notice), escape(when), *evidence_links(record)]
     return (f'<li {"data-candidate-row" if candidate else "data-target-row"}>{heading}'
-            f'<p class="meta">{" · ".join(part for part in meta if part)} {member_mark(member)}</p></li>'), member
+            f'<p class="meta">{member_mark(member)} {" · ".join(part for part in meta if part)}</p></li>'), member
 
 
 def regimen_member(records: list[dict], checked: str) -> dict | None:
@@ -213,7 +213,7 @@ def regimen_row(records: list[dict], lookup: dict, checked: str) -> tuple[str, d
     indication = subject.get("indication") or ""
     meta = ["항암요법 구성 약제", escape(indication) if indication else "", *steps, *evidence_links(newest)]
     return (f'<li data-target-row>{title}'
-            f'<p class="meta">{" · ".join(part for part in meta if part)} {member_mark(member)}</p></li>'), member
+            f'<p class="meta">{member_mark(member)} {" · ".join(part for part in meta if part)}</p></li>'), member
 
 
 def product_member(row: dict, fetched_on: str) -> dict | None:
@@ -239,7 +239,7 @@ def product_row(row: dict, fetched_on: str) -> tuple[str, dict | None, str]:
     mark = coverage_label(row) if other else member_mark(member)
     attribute = f' data-coverage-class="{escape(row["coverage"])}"' if other else ""
     return (f'<li data-target-row{attribute}>{name_markup(row["name"])}'
-            f'<p class="meta">{" · ".join(escape(part) for part in meta if part)} {mark}</p></li>'), member, row["coverage"] if other else ""
+            f'<p class="meta">{mark} {" · ".join(escape(part) for part in meta if part)}</p></li>'), member, row["coverage"] if other else ""
 
 
 def permit_member(item: dict, checked: str) -> dict | None:
@@ -260,8 +260,8 @@ def permit_row(item: dict, checked: str) -> tuple[str, dict | None]:
     url = permit_detail_url(quote(item["item_seq"]))
     member = permit_member(item, checked)
     return (f'<li data-target-row>{name_markup(item["item_name"])}'
-            f'<p class="meta">{" · ".join(escape(part) for part in meta if part)} · '
-            f'{link(url, "허가 정보")} {member_mark(member)}</p></li>'), member
+            f'<p class="meta">{member_mark(member)} {" · ".join(escape(part) for part in meta if part)} · '
+            f'{link(url, "허가 정보")}</p></li>'), member
 
 
 def faq_row(row: dict) -> tuple[str, None, str]:

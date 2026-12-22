@@ -420,7 +420,7 @@ def test_only_benefit_rows_can_run_and_other_classes_are_counted_apart():
     built, body = product_groups(rows, "20241208")
     markup = block("target-products", "② 약가기준 품목", built, day="20241208", body=body)
     assert re.search(r"data-block-summary>시행 중 1건 · 종료 1건 · 비급여 1건<", markup)
-    assert re.search(r'data-coverage-class="비급여">나캡슐_\(75mg/1캡슐\)<p class="meta">[^\n]*?<span class="coverage-class">비급여</span></p></li>', markup)
+    assert re.search(r'data-coverage-class="비급여">나캡슐_\(75mg/1캡슐\)<p class="meta"><span class="coverage-class">비급여</span> [^\n]*?</p></li>', markup)
     assert markup.index("75mg/1캡슐 · 급여 1 · 비급여 1 · 222801ACH") < markup.index("150mg/1캡슐 · 삭제 1 · 222802ACH")
     assert markup.count("<details") == 2
 

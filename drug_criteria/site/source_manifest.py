@@ -671,7 +671,7 @@ def compile_target_fields(target, *, products, permits, faq, fetched, checked, f
             marker = ""
             fields = (status("deletion", fetched, "", fetched) if coverage == "삭제"
                       else status("snapshot", fetched, "", fetched, points=fetched))
-        meta = " · ".join(filter(None, parts)) + " " + marker
+        meta = marker + " " + " · ".join(filter(None, parts))
         product_rows.append(authorize(
             (row["name"], meta, [], fields), "hira-product-catalogue", fetched or row["effective_date"],
             content_hash(row), [code, "name", "manufacturer", "coverage", "ceiling_price", "unit", "effective_date"],
@@ -684,7 +684,7 @@ def compile_target_fields(target, *, products, permits, faq, fetched, checked, f
         fields = (status("operative", start, end, checked,
                          unverified="" if end or permit_status in {"", "정상"} else start)
                   if checked and re.fullmatch(r"[0-9]{8}", start) else None)
-        meta = " · ".join(filter(None, parts)) + (" 해당일 확인 불가" if fields is None else "")
+        meta = ("해당일 확인 불가 " if fields is None else "") + " · ".join(filter(None, parts))
         url = permit_detail_url(quote(seq))
         permit_rows.append(authorize(
             (row["item_name"], meta, [url], fields), "mfds", checked or start,
