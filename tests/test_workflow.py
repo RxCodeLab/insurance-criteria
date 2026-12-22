@@ -36,6 +36,12 @@ COLLECTION_ONLY = "github.event_name != 'push'"
 DATA_PUBLISH = "always() && !cancelled() && github.event_name != 'push' && needs.build.outputs.data_candidate == 'success'"
 
 
+def _promotion_script():
+    path = ".github/scripts/promote-data.sh"
+    assert _step("publish-data", "Promote canonical data and commit")["run"] == "bash " + path
+    return (WORKFLOW.parents[2] / path).read_text(encoding="utf-8")
+
+
 def _workflow(path=WORKFLOW) -> dict:
     document = yaml.safe_load(path.read_text(encoding="utf-8"))
     if True in document:
@@ -502,7 +508,7 @@ def test_checkout_persists_credentials_only_for_data_push():
         for step in job["steps"]:
             if step.get("uses", "").startswith("actions/checkout@"):
                 assert step["with"].get("persist-credentials", True) is (name == "publish-data")
-    assert 'git push origin "HEAD:$GITHUB_REF"' in _step("publish-data", "Promote canonical data and commit")["run"]
+    assert 'git push origin "HEAD:$GITHUB_REF"' in _promotion_script()
 
 
 def test_raw_archive_cache_is_gone():
@@ -683,7 +689,7 @@ def test_publish_data_rebases_and_retries_only_data(tmp_path, mode):
     marker = tmp_path / "push-marker"
     env = {**os.environ, "GITHUB_REF": "refs/heads/main", "GITHUB_RUN_ID": "42", "GITHUB_OUTPUT": str(output),
            "SOURCE": str(source), "REMOTE": str(remote), "PUSH_MARKER": str(marker)}
-    script = _step("publish-data", "Promote canonical data and commit")["run"]
+    script = _promotion_script()
     result = subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=publisher, env=env,
                             capture_output=True, text=True)
     published = git(remote, "rev-parse", "refs/heads/main")
@@ -842,6 +848,9 @@ def collection_runner(tmp_path, benefit_candidate):
            "GITHUB_OUTPUT": str(tmp_path / "output"), "PYTHONPATH": str(repo), "TEST_PYTHON": sys.executable,
            "FIXTURE_BOOK_SHA": sha256(book).hexdigest(),
            "LAW_OC": "", "DATA_GO_KEY": "", "PREVIOUS_PUBLISHED_COMMIT": ""}
+    helper = Path(".github/scripts/collect-source.sh")
+    (tmp_path / helper.parent).mkdir(parents=True, exist_ok=True)
+    (tmp_path / helper).write_bytes((repo / helper).read_bytes())
     result = _run_source_step("Prepare isolated source collection", tmp_path, env)
     assert result.returncode == 0, result.stderr
     return data, paths, env
@@ -1502,7 +1511,7 @@ def test_secret_audit_and_publish_use_identical_canonical_paths(tmp_path, benefi
 
     for relative_path in expected:
         (tmp_path / relative_path).unlink()
-    script = _step("publish-data", "Promote canonical data and commit")["run"]
+    script = _promotion_script()
     subprocess.run(["bash", "-e", "-c", script.split("if git diff --cached --quiet", 1)[0]], cwd=tmp_path, check=True)
     staged = set(os.fsdecode(git("diff", "--cached", "--name-only", "-z")).rstrip("\0").split("\0"))
     assert staged == manifest
@@ -1540,7 +1549,7 @@ def test_candidate_replaces_previous_hira_blobs_with_one_gzip(tmp_path, benefit_
     split = lambda path: set((candidate / path).read_text().rstrip("\0").split("\0"))
     assert split("canonical-withdrawals") == old_paths
     assert {name for name in split("canonical-paths") if "hira_products" in name} == {str(receipt), str(current)}
-    script = _step("publish-data", "Promote canonical data and commit")["run"]
+    script = _promotion_script()
     subprocess.run(["bash", "-e", "-c", script.split("if git diff --cached --quiet", 1)[0]],
                    cwd=tmp_path, check=True)
     assert git("ls-files", "data/hira_products").decode().splitlines() == [str(current)]
@@ -1747,7 +1756,7 @@ def test_promotion_removes_only_reviewed_benefit_withdrawals(tmp_path, benefit_c
     exec(compile("\n".join(audit), "workflow_audit", "exec"), {})
     paths = Path("candidate/canonical-withdrawals").read_bytes().decode().strip("\0").split("\0")
     assert set(paths) == {str(reviewed), str(withdrawn / "meta.json"), str(withdrawn / "001_철회.pdf")}
-    script = _step("publish-data", "Promote canonical data and commit")["run"]
+    script = _promotion_script()
     subprocess.run(["bash", "-e", "-c", script.split("if git diff --cached --quiet", 1)[0]], check=True)
     assert not reviewed.exists()
     assert not withdrawn.exists()
