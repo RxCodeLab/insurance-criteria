@@ -6,7 +6,7 @@
 .stage4b-section details { margin: .5rem 0; }
 .stage4b-section summary { cursor: pointer; }
 .stage4b-section form { display: grid; grid-template-columns: max-content minmax(0, 24rem); gap: .5rem .65rem; align-items: center; }
-.stage4b-section input, .stage4b-section select, .stage4b-section button { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--control-line); border-radius: .35rem; padding: .4rem .55rem; }
+.stage4b-section input, .stage4b-section select, .stage4b-section button { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--control-line); border-radius: var(--radius); min-height: var(--control); padding: .2rem .65rem; }
 .stage4b-section button { cursor: pointer; justify-self: start; }
 .stage4b-section form button { grid-column: 2; }
 .stage4b-list { padding-left: 1.25rem; }

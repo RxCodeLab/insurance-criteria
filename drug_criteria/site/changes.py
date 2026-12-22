@@ -14,6 +14,10 @@ from drug_criteria.site.urls import SITE_URL
 PAGE = "changes/index.html"
 FEED = "changes/atom.xml"
 TITLE = "월별 급여기준 변경"
+STYLE = (".change-year{border-top:1px solid var(--line)}summary{min-height:44px;padding-block:.6rem}"
+         "summary h2{font-size:1.125rem;margin:0}summary h3{font-size:1rem;margin:0}"
+         ".change-year details{padding-inline-start:.75rem}.change-year ul{margin:0 0 1rem;padding-inline-start:1.2rem}"
+         ".change-year li{padding:.25rem 0;word-break:keep-all;overflow-wrap:anywhere}")
 
 
 def revision_changes(groups, catalog, members, as_of):
@@ -63,18 +67,22 @@ def change_page(changes):
         )
     years = defaultdict(list)
     for month, items in months.items():
-        years[month[:4]].append(f'<section><h2>{month[:4]}년 {int(month[4:])}월</h2><ul>{"".join(items)}</ul></section>')
-    navigation = " · ".join(f'<a href="#{year}">{year}년</a>' for year in years)
-    sections = "".join(f'<div id="{year}">{"".join(items)}</div>' for year, items in years.items())
+        is_open = " open" if len(years) == 0 else ""
+        years[month[:4]].append((len(items), f'<details{is_open}><summary><h3>{int(month[4:])}월 {len(items):,}건</h3></summary>'
+                                 f'<ul>{"".join(items)}</ul></details>'))
+    sections = "".join(
+        f'<details class="change-year" id="{year}"{" open" if index == 0 else ""}><summary><h2>{year}년 '
+        f'{sum(count for count, _ in rows):,}건</h2></summary>{"".join(row for _, row in rows)}</details>'
+        for index, (year, rows) in enumerate(years.items()))
     return (
         '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{TITLE}</title>{icon_links("../")}<link rel="canonical" href="{SITE_URL}{PAGE}">'
         f'<link rel="alternate" type="application/atom+xml" title="{TITLE}" href="atom.xml">'
-        f'<style>{compact_css("site.css")}</style></head><body>'
+        f'<style>{compact_css("site.css")}{STYLE}</style></head><body>'
         '<nav><a href="../">급여기준 검색</a> · <a href="atom.xml">Atom 피드</a></nav>'
         f'<main><h1>{TITLE}</h1><p>시행일과 고시 원문을 확인한 변경 이력입니다.</p>'
-        + (f'<nav aria-label="연도별 바로가기">{navigation}</nav>{sections}' if sections else '<p>수록된 변경 이력이 없습니다.</p>')
+        + (sections if sections else '<p>수록된 변경 이력이 없습니다.</p>')
         + '</main></body></html>\n'
     ).encode()
 

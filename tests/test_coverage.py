@@ -54,7 +54,11 @@ def test_atom_limits_effective_dates_and_entry_count_without_trimming_html():
     assert dates(boundary) == ["2024-02-29", "2023-02-28"]
     history = [change("20240229", number) for number in range(5, 305)] + boundary[2:]
     assert dates(history) == ["2024-02-29"] * 300
-    assert change_page(history).count(b"<time ") == 302
+    page = change_page(history)
+    assert page.count(b"<time ") == 302
+    assert page.count(b"<details") == 4 and page.count(b" open>") == 2
+    assert page.index('2024년 300건'.encode()) < page.index('2023년 2건'.encode())
+    assert b'<details class="change-year" id="2023"><summary>' in page
 
 
 @pytest.mark.parametrize("collection", [

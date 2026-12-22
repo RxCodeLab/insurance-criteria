@@ -175,6 +175,8 @@ function stage4bSection(id,title,matches){
     }
     if(row.successor)item.append(' · ',pinnedTargetLink('후속 기준',row.successor));
     if(row.predecessor)item.append(' · ',pinnedTargetLink('이전 기준',row.predecessor));
+    if(row.last&&!row.proof&&row.namespace!=='criterion')
+      item.append(' · ',pinnedTargetLink(dateLabel(row.last[0])+' 기준으로 보기','?'+new URLSearchParams({q:view.query,date:row.last[0]})));
     list.append(item);
   }
   section.append(list);

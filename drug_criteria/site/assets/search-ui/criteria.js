@@ -105,7 +105,6 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
     if(member&&newest&&String(record.sequence).split(':')[0]!==newest){
       revision.dataset.currentScope='';
       currentNote=el('span',undefined,'notice-current');currentNote.dataset.noticeCurrent='';currentNote.hidden=true;
-      if(primary)currentNote.dataset.card='primary';
     }
   }
   if(proofLink&&member?.proof?.length)proofLink.dataset.proof=JSON.stringify(member.proof);
@@ -122,8 +121,11 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
   if(filterHost&&primary){
     const {area,cancer,line}=criterionFacets(record);
     const row=el('div',undefined,'criterion-facts');
-    const areaText=[area,cancer,line].filter(Boolean).join(' · ')||'영역 미확인';
-    row.append(el('span',sourceName(record),'criterion-source'),el('span',areaText,'criterion-area'),head,source,badges);
+    const regimen=[cancer,line].filter(Boolean).join(' · ');
+    if(regimen)revision.append(el('p',regimen,'criterion-regimen'));
+    row.append(badges,head);
+    if(record.end_unknown)row.append(el('span','종료일 미확인','criterion-end'));
+    row.append(el('span',sourceName(record),'criterion-source'),source,el('span',area||'영역 미확인','criterion-area'));
     revision.append(row);
   }else revision.append(head,source);
   if(currentNote){source.append(currentNote);coverageDates?.paintState(state);}
@@ -141,7 +143,7 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
   }
   const evidence=[
     record.valid_to?`${dateLabel(record.valid_to)} 종료 (해당일 제외)`:'',
-    record.end_unknown?'종료일 미확인':'',
+    record.end_unknown&&!(filterHost&&primary)?'종료일 미확인':'',
     record.unverified_from?`${dateLabel(record.unverified_from)} 이후 적용 미확인`:'',
     record.partial?'본문 일부만 확인':'',
     record.date_note||'',
@@ -224,11 +226,9 @@ function criterionNode(items){
     if(index)title.append(el('wbr'));
     title.append(part);
   }
-  const named=(view?.query||'').toLowerCase().split(/\s+/).filter(Boolean)
-    .some(term=>`${newest.title} ${newest.aliases||''}`.toLowerCase().includes(term));
   const tierLabel=TIER_LABELS[items.tier]||(items.tier==='related'?'관련 기준':
     items.matchType==='본문에서 코드 언급'||items.matchType==='기준명·코드 근거 연결'?items.matchType:
-    items.tier==='whole_phrase'&&!named?'본문에서 언급':'');
+    items.matchType==='본문 문구 일치'?'본문에서 언급':'');
   const historicalMatch=items.matched&&items.matched!==newest;
   if(tierLabel&&!historicalMatch)title.append(' ',el('span',tierLabel,'match-tier'));
   article.append(heading);
@@ -246,7 +246,6 @@ function criterionNode(items){
     return revision;
   };
   article.append(drawRevision(newest,true));
-  if(typeof appendPermitLabel==='function')appendPermitLabel(article,newest);
   const day=coverageDates?.current?.();
   if(items.matchType&&items.tier!=='semantic'){
     article.dataset.matchType=items.matchType;
@@ -303,6 +302,7 @@ function criterionNode(items){
     },'older');
     article.append(earlier);
   }
+  if(typeof appendPermitLabel==='function')appendPermitLabel(article,newest);
   criterionParts.set(article,{items,tier:items.tier,latest,heading,earlier,partsByRevision,day});
   return article;
 }

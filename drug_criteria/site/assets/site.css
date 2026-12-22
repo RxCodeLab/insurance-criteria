@@ -1,4 +1,5 @@
-:root{--fg:#1d2433;--muted:#5b6575;--line:#d3d9e2;--control-line:#7b8595;--soft:#f3f5f8;--bg:#fff;--accent:#1b5fc1;--new:#16703a;--new-bg:#e2f3e7;--chg:#34507a;--chg-bg:#e6ecf5;--del:#a3261f;--del-bg:#fbe5e3;color-scheme:light}
+/* Rectangles are controls; pills are labels. */
+:root{--radius:.375rem;--control:2.25rem;--small:.875rem;--fg:#1d2433;--muted:#5b6575;--line:#d3d9e2;--control-line:#7b8595;--soft:#f3f5f8;--bg:#fff;--accent:#1b5fc1;--new:#16703a;--new-bg:#e2f3e7;--chg:#34507a;--chg-bg:#e6ecf5;--del:#a3261f;--del-bg:#fbe5e3;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--fg:#e4e8ef;--muted:#9ba5b5;--line:#343d4b;--control-line:#626e80;--soft:#1a2029;--bg:#11151b;--accent:#7eb0ff;--new:#8fdca7;--new-bg:#16321f;--chg:#b5c8e8;--chg-bg:#1f2a3b;--del:#ffaaa3;--del-bg:#3d1c1a;color-scheme:dark}}
 body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:1000px;margin:0 auto;padding:2rem 1rem;font-size:1rem;line-height:1.55;color:var(--fg);background:var(--bg)}
 h1,h2,h3,summary{word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
@@ -105,6 +106,10 @@ summary{cursor:pointer;font-size:1rem;font-weight:600;line-height:1.5;display:bl
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;inset-inline-end:var(--chevron-inset,.125rem);top:50%;width:.38rem;height:.38rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-65%) rotate(45deg)}
 details[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
-.notice-current{white-space:nowrap}
+body>nav{margin-bottom:.75rem}
+.notice-current{white-space:nowrap;font-weight:400;color:var(--muted)}
 .notice-current-lead{margin:.25rem 0 .5rem;font-size:.875rem;line-height:1.5;color:var(--muted)}
 .footer-date{white-space:nowrap}
+.coverage-state,.match-tier{display:inline-block;padding:0 .5rem;border:0;border-radius:999px;color:var(--muted);background:var(--soft);font-size:var(--small);font-weight:600;line-height:1.5;white-space:nowrap}
+.coverage-state[data-active="true"]{color:var(--new);background:var(--new-bg)}
+@media(max-width:600px){:root{--control:2.75rem}}

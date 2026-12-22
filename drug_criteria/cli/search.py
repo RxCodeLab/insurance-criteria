@@ -141,10 +141,8 @@ def rendered_group(group, phrase, context):
     heading = group.records[0]
     representative = group.representative or heading
     matched = group.matched or heading
-    named = any(term in (heading["title"] + " " + (heading.get("aliases") or "")).lower()
-                for term in phrase.lower().split())
     badge = matched is heading and (group.tier in TIER_LABELS or group.tier == "related" or
-            group.match_type in {"본문에서 코드 언급", "기준명·코드 근거 연결"} or group.tier == "whole_phrase" and not named)
+            group.match_type in {"본문에서 코드 언급", "기준명·코드 근거 연결", "본문 문구 일치"})
     return {"tier": group.tier, "representative": member(representative), "heading_badge": badge,
             "match": group.match_type, "matched": member(group.matched or group.records[0]),
             "members": [member(record) for record in group.records], "summary": group_summary(group),

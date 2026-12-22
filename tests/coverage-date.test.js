@@ -429,3 +429,17 @@ test('registering a state resolver repaints nothing and the next paint uses it',
   page.controller.paintState(page.badges[0]);
   assert.equal(page.badges[0].textContent,'확인 필요');
 });
+
+test('in a result card the lead sentence follows the facts row and later cards keep only the marker',async()=>{
+  const page=datePage('?date=20261201','2026-12-09T03:00:00Z',[],'/','20261208');
+  const placed=[],facts={nextElementSibling:null,after(node){placed.push(node);this.nextElementSibling=node}};
+  const note={hidden:true,textContent:'',dataset:{},closest:()=>scope};
+  const scope={querySelector:selector=>selector==='[data-notice-current]'?note:selector==='.criterion-facts'?facts:null,
+    before(){throw new Error('the lead must not separate the title from the facts')}};
+  page.notes.push(note);
+  page.controller.paintState({dataset:{kind:'operative',start:'20250201',checked:'20261208'},
+    closest:selector=>selector==='[data-current-scope]'?scope:null});
+  await null;
+  assert.equal(note.textContent,' · 기준 그대로');
+  assert.equal(placed.length,1);
+});

@@ -4,6 +4,7 @@ from collections import defaultdict
 from html import escape
 
 from drug_criteria.contracts.coverage_display import BENEFIT_DOMAINS
+from drug_criteria.search.names import iso_date
 from drug_criteria.site.assets import ASSETS, compact_css, icon_links
 
 
@@ -147,7 +148,7 @@ def coverage_page(view: dict) -> str:
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>수록 범위</title>{icon_links("../")}<style>{compact_css("site.css")}</style>{coverage_style()}'
         '</head><body><nav aria-label="탐색"><a href="../" data-coverage-link>급여기준 검색</a></nav>'
-        f'<main><h1>수록 범위</h1><p class="meta">게시 자료 기준일 {view["as_of"]} (한국 시간)</p>'
+        f'<main><h1>수록 범위</h1><p class="meta">게시 자료 기준일 {iso_date(view["as_of"])} (한국 시간)</p>'
         '<div class="coverage-legend">'
         '<p><strong>수록 계획 단계</strong> A 기본 건강보험 자료 · B 건강보험 추가 자료 · C 의료급여 자료</p>'
         '<p><strong>출처 이력</strong> 판은 출처에서 확인한 전체 판 수, 연혁은 그중 출처가 연혁으로 분류한 판 수입니다. '

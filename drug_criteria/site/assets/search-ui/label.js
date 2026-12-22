@@ -15,6 +15,7 @@ function appendPermitLabel(article,record){
     link.href=path;link.dataset.coverageLink='';coverageDates?.carry?.(link);article.append(link);
   }
   if(record.series&&record.series!=='hira_drug')return;
+  if(!linkInfo||linkInfo.unlinked)return;
   const day=coverageDates?.current?.();
   const details=el('details',undefined,'catalog permit-label'),body=el('div');
   details.append(el('summary','식약처 허가사항'),body);

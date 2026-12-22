@@ -398,7 +398,8 @@ def permit_label_fields(item, usage):
 
 
 def card_links(routes):
-    links = {key: {k: v for k, v in route.items() if k in ("label", "target", "successors")}
+    links = {key: {**{k: v for k, v in route.items() if k in ("label", "target", "successors")},
+                   **({} if route.get("digest") else {"unlinked": True})}
              for key, route in routes.items()}
     body = encoded(links).replace(b"<", b"\\u003c")
     return b'<script type="application/json" id="drug-card-links">' + body + b'</script>'

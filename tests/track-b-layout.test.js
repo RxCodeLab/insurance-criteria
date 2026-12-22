@@ -35,12 +35,12 @@ test('address filters restore the exact oncology match and its official link and
   const section = document.getElementById('sec-criteria');
   assert.equal(section.firstElementChild.textContent, '급여기준');
   assert.equal(run('view.criteria.length'), 1);
-  const facts = section.children[1].children[1].firstElementChild;
-  assert.equal(facts.children[0].textContent, '심평원 항암요법');
-  assert.equal(facts.children[1].textContent, '약제 · 소세포폐암 · 1차');
-  assert.match(facts.textContent, /^심평원 항암요법.*시행일 미상.*책자 17쪽.*해당일 확인 불가$/);
+  const [regimen, facts] = section.children[1].children[1].children;
+  assert.equal(regimen.textContent, '소세포폐암 · 1차');
+  assert.match(facts.textContent, /^해당일 확인 불가.*시행일 미상.*종료일 미확인.*심평원 항암요법.*책자 17쪽.*약제$/);
+  assert.equal(section.textContent.match(/종료일 미확인/g).length, 1);
   assert.match(section.textContent, /종료일 미확인/);
-  assert.equal(facts.children[3].firstElementChild.href, book.hira_url);
+  assert.equal(facts.children[4].firstElementChild.href, book.hira_url);
   assert.equal(section.children[1].children[1].children.some(element => element.tagName === 'DETAILS'), false);
   finishDocuments([{ ...other, key: 'doc', role: '개정문', ordinal: 1 }]);
   await settled();

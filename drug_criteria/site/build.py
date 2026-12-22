@@ -36,7 +36,7 @@ from drug_criteria.site.home import render_index_page
 from drug_criteria.site.inputs import SiteInputs
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, last_success_label, latest_notice_date, latest_notice_label
 from drug_criteria.site.presentation.tables import browser_entry_fields
-from drug_criteria.site.stage4b import stage4b_dates, stage4b_output
+from drug_criteria.site.stage4b import stage4b_output
 from drug_criteria.site.source_manifest import (
     compile_search_projection, compile_target_fields, manifest as source_manifest,
     verify_search_projection, verify_target_relations, target_heading_receipt,
@@ -61,9 +61,7 @@ def search_checked_through(inputs: SiteInputs, groups) -> str:
         sources.add("mfds")
     if inputs.hira_products:
         sources.add("hira_products")
-    if inputs.stage4b is not None:
-        stages = stage4b_dates(inputs.stage4b, inputs.checked_through("benefit"))
-        return min(inputs.checked_through(*sources), *stages.values()) if sources else min(stages.values())
+    # Reviewed stage4b snapshots are not collected daily; their pages and rows carry their own check dates.
     return inputs.checked_through(*sources)
 
 

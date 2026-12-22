@@ -481,3 +481,15 @@ test('the rendered catheter browser pages through its last row in both scopes',a
     assert.match(final.firstElementChild.href,new RegExp('material.html\\?code=D64&date='+date+'$'));
   }
 });
+
+test('a row last proven before the care date ends with a link to that date',()=>{
+  const {run}=page();
+  const render=run('(stage,row)=>{globalThis.Stage4b=stage;view={query:"v193"};return stage4bSection("special","산정특례",[row])}');
+  const row={namespace:'36368',label:'V193',state:'해당일 확인 불가',source:'https://www.law.go.kr/x',last:['20261208','산정특례 목록 근거',null]};
+  const links=descendants(render(Stage4b,row)).filter(node=>node.tagName==='A');
+  assert.equal(links[0].textContent,'출처');
+  assert.equal(links.at(-1).textContent,'2026-12-08 기준으로 보기');
+  assert.equal(links.at(-1).href,'?q=v193&date=20261208');
+  const proven=descendants(render(Stage4b,{...row,last:null,proof:['20261201','20261209',null]}));
+  assert.ok(!proven.some(node=>/기준으로 보기/.test(node.textContent)));
+});

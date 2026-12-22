@@ -148,10 +148,7 @@ const CoverageDate=(()=>{
       note.hidden=!show;
       note.dataset.eligible=show?'true':'';
       note.dataset.checked=show?checked:'';
-      if(note.dataset.card==='primary'){
-        note.textContent=show?' · '+currentNoticeLine(checked):'';
-        note.dataset.eligible='';
-      }else note.textContent=show?' · 기준 그대로':'';
+      note.textContent=show?' · 기준 그대로':'';
       refreshCurrentLead();
     }
     let currentQueued=false;
@@ -168,7 +165,11 @@ const CoverageDate=(()=>{
       lead.textContent=currentNoticeLine(checked);
       const scope=notes[0].closest('[data-current-scope]');
       if(scope.tagName==='LI'){if(scope.firstElementChild!==lead)scope.prepend(lead);}
-      else if(scope.previousElementSibling!==lead)scope.before(lead);
+      else{
+        const facts=scope.querySelector('.criterion-facts');
+        if(facts){if(facts.nextElementSibling!==lead)facts.after(lead);}
+        else if(scope.previousElementSibling!==lead)scope.before(lead);
+      }
       lead.hidden=false;
     }
     function refreshLinks(){
