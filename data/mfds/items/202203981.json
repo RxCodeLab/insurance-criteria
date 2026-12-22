@@ -32,6 +32,22 @@
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
    "last_observed_at": "2026-12-13T05:27:24Z"
+  },
+  {
+   "revision_id": "202203981-0f67e04e",
+   "content_sha256": "0f67e04e6103266a5aa97aebde51bb0960c1fb9e33a502da3d59724614106259",
+   "text": "성인 : 1일 1~3회 복용, 1일 2회 이상 복용하는 경우 복용간격을 4시간 이상으로 한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20221102",
+   "first_observed_at": "2026-12-22T06:37:05Z",
+   "last_observed_at": "2026-12-22T06:37:05Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:37:05Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3c6a20e056eee53e2bb0dc99a47f4de8a3de525f78463ec8edfb5c44cf5479e2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203981/UD"
  ]
 }

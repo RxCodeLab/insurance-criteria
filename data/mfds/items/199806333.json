@@ -17,10 +17,12 @@
    "revision_id": "199806333-d42120a8",
    "content_sha256": "d42120a8a40d35e5c2353b884f007c36e5de31bd4e1ca9bc0899f4c0852718b4",
    "ee_text": "1) 두부암 또는 경부암에 대한 방사선요법에 의해 일어나는 타액선의 기능저하로 인한 구강건조증의 치료 2) 쇼그렌증후군 환자의 구강건조증 또는 안구건조증 치료.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806333/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:19Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806333/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:23:30Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d42120a8a40d35e5c2353b884f007c36e5de31bd4e1ca9bc0899f4c0852718b4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806333/EE"
  ]
 }

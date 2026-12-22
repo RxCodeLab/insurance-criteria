@@ -28,10 +28,28 @@
    "revision_id": "202203892-882a6061",
    "content_sha256": "882a60612f955d58be489709e0556b12789230478aabe417f4d4a1865c759487",
    "text": "만 15세 이상 및 성인 : 1회 1~2정, 1일 2회 아침, 저녁 공복시(식전 또는 식간)에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203892/UD",
+   "doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203892/UD",
+   "official_revision_date": "20251201"
+  },
+  {
+   "revision_id": "202203892-9c638d25",
+   "content_sha256": "9c638d25f0fc1fccb9c503583e14e29578febbb37ac7206a3570544d44d6c805",
+   "text": "만 15세 이상 및 성인: 1회 1정 1일 3회를 식전(식간 또는 식후)에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20221021",
+   "first_observed_at": "2026-12-22T06:35:17Z",
+   "last_observed_at": "2026-12-22T06:35:17Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:35:17Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "882a60612f955d58be489709e0556b12789230478aabe417f4d4a1865c759487",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203892/UD"
  ]
 }

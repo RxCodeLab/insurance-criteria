@@ -17,10 +17,12 @@
    "revision_id": "199803145-16cb10e5",
    "content_sha256": "16cb10e5c73b4404c0e7ca462b34a456457aba1d00bf844882a0747442e04125",
    "ee_text": "경증 ～ 중등도 본태고혈압",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803145/EE",
+   "ee_doc_id": "23",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:12Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803145/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:20:42Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "16cb10e5c73b4404c0e7ca462b34a456457aba1d00bf844882a0747442e04125",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803145/EE"
  ]
 }

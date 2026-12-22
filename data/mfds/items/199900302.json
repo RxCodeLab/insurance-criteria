@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "D07AB09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900302",
- "history_fetched_at": "2026-08-27T12:07:24Z",
+ "history_fetched_at": "2026-12-22T06:27:23Z",
  "revisions": [
   {
    "revision_id": "199900302-57ae72d1",
    "content_sha256": "57ae72d1f9ee79eab20cfce10e4f673635d150b7194954df191043097c0116f7",
    "ee_text": "1. 습진·피부염군[방사선피부염, 광피부염, 접촉피부염, 습진양피부염, 만성단순태선(신경피부염), 아토피피부염, 화폐상피부염, 유아피부염, 지루피부염, 박탈피부염], 피부가려움(외음부 포함), 동상, 벌레물린데, 약진, 건선, 구진두드러기 2. 원형탈모증의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900302/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-27T12:07:24Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900302/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "57ae72d1f9ee79eab20cfce10e4f673635d150b7194954df191043097c0116f7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900302/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202203745-47a6d77e",
    "content_sha256": "47a6d77e521da4ab8df969061dde1004e64d6457e992725e16e89804a75f202c",
    "text": "1) 피부, 창상면, 점막의 세정, 습포에 적량 사용한다. 2) 함소, 분무흡입에 적량 사용한다. 3) 의료용 기구의 세정에 쓴다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203745/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203745/UD",
+   "official_revision_date": "20221004"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:34:07Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "47a6d77e521da4ab8df969061dde1004e64d6457e992725e16e89804a75f202c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203745/UD"
  ]
 }

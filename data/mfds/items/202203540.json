@@ -33,6 +33,22 @@
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
    "last_observed_at": "2026-12-13T05:27:23Z"
+  },
+  {
+   "revision_id": "202203540-cfec145a",
+   "content_sha256": "cfec145ab5c208efcfee3b739da2c8908899ec07dd5b00cd127269d563b87ef7",
+   "text": "만 15세 이상 및 성인: 1일 2회 까지로 하고 공복시를 피하여 복용한다. 복용 간격은 6시간 이상으로 한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20220913",
+   "first_observed_at": "2026-12-22T06:31:19Z",
+   "last_observed_at": "2026-12-22T06:31:19Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:31:19Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9766f03317a9322f5b6b156b7e80ee4921d7ccc339e31ec238fd7e8f5e03c9eb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203540/UD"
  ]
 }

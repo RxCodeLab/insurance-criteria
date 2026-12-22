@@ -17,10 +17,12 @@
    "revision_id": "199804361-8b5c341a",
    "content_sha256": "8b5c341ae50c1f22b5b42a00ad3cbdfdae3af7470a3e8cc7929aec583031625b",
    "ee_text": "1. 활동성 위ㆍ십이지장 궤양 치료 및 십이지장 궤양 재발방지 2. 내시경상으로 진단된 미란성 및 궤양성 식도염, 위식도 역류질환(GERD)에 기인한 가슴쓰림(heartburn) 증상의 치료 3. 다음 질환의 위점막병변(미란, 출혈, 발적, 부종)의 개선: 급성위염, 만성위염의 급성 악화기",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199804361/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:19Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199804361/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:23:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8b5c341ae50c1f22b5b42a00ad3cbdfdae3af7470a3e8cc7929aec583031625b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199804361/EE"
  ]
 }

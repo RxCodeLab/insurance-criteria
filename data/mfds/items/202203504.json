@@ -28,10 +28,18 @@
    "revision_id": "202203504-17ab68a0",
    "content_sha256": "17ab68a04f829eaa6a201b1dfc8bb1128291f36772a0d42bf42ad4b1e7ce3a4d",
    "text": "1회 1방울, 1일1회 점안한다. 점안 후 남은 액과 용기는 바로 버린다(1회용에 한함).",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203504/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203504/UD",
+   "official_revision_date": "20220907"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:31:14Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "17ab68a04f829eaa6a201b1dfc8bb1128291f36772a0d42bf42ad4b1e7ce3a4d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203504/UD"
  ]
 }

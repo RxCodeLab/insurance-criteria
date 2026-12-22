@@ -17,10 +17,12 @@
    "revision_id": "199802572-7ae76610",
    "content_sha256": "7ae766101193eb790b074ff38666e658c568dd9b71fedd3f9ce4bc09a786f8d7",
    "ee_text": "위암, 결장·직장암, 유방암",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802572/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:06Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802572/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:19:02Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7ae766101193eb790b074ff38666e658c568dd9b71fedd3f9ce4bc09a786f8d7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199802572/EE"
  ]
 }

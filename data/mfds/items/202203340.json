@@ -28,10 +28,18 @@
    "revision_id": "202203340-5f33ca42",
    "content_sha256": "5f33ca426e65b58160e7dca87ff038d21f33809167d47ea0b0e673fa039265b1",
    "text": "1. 저 및 무감마글로불린혈증 1회 사람면역글로불린-지로서 체중 kg당 200～600mg을 3～4주 간격으로 점적정맥주사 또는 직접 정맥주사한다. 2. 중증감염증에 항생물질 병용시 1회 성인 2,500～5,000mg, 소아 체중 kg당 50～150mg을 점적정맥주사 또는 직접 정맥주사한다. 3. 특발혈소판감소자색반병 이 약으로서 1일 1,000mg/kg, 2일간 사용하여도 증상의 개선이 보이지 않으면 중지한다. 4. 길랑바레 증후군 체중 kg당 400mg을 1일 1회 5일간 투여한다. 5. 가와사키병 1일 체중 kg당 400mg을 5일간(증감) 혹은 체중 kg당 2,000mg을 1회 점적정맥주사한다(적의감량). 가와사키병에 사용하는 경우에는 발병 후 7일 이내에 투여를 개시하는 것이 바람직하다. 체중 kg당 2,000mg을 1회 투여할 경우 기본적으로 아래 투여속도를 준수하는 것으로 하지만 기준으로서는 12시간 이상에 걸쳐 점적정맥주사 한다. 투여속도 초기 30분 동안은 0.01～0.02mL/kg/min으로 투여하고(예: 체중 60kg인 경우 0.6～1.2mL/min 투여) 환자의 상태에 이상이 없으면 0.06mL/kg/min까지 점차적으로 투여속도를 증가할 수 있다. 투여 후 환자의 상태를 충분히 관찰하고 만약 투여속도 증가로 인해 환자의 상태에 이상이 발생할 경우 즉시 투여속도를 줄이거나 증상이 호전될 때까지 투여를 중단한다",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203340/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203340/UD",
+   "official_revision_date": "20220822"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:29:33Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5f33ca426e65b58160e7dca87ff038d21f33809167d47ea0b0e673fa039265b1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203340/UD"
  ]
 }

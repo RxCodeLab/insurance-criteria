@@ -17,10 +17,12 @@
    "revision_id": "199806429-5fdc4d1c",
    "content_sha256": "5fdc4d1c0e22ed5b1e47d40012ea30541a5d2696f3dcc7da4eaa9eed30fce3c4",
    "ee_text": "항균 피부 세정제로서, 일반 피부 및 상처부위 세정, 수술시 손소독, 개인의 손소독, 수술 전 수술부위 피부소독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806429/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:21Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806429/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:23:59Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5fdc4d1c0e22ed5b1e47d40012ea30541a5d2696f3dcc7da4eaa9eed30fce3c4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806429/EE"
  ]
 }

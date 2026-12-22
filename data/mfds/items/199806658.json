@@ -12,16 +12,18 @@
  "edi_code": "652400770",
  "atc_code": "S01KX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199806658",
- "history_fetched_at": "2026-08-27T10:36:55Z",
+ "history_fetched_at": "2026-12-22T06:24:34Z",
  "revisions": [
   {
    "revision_id": "199806658-0664205f",
    "content_sha256": "0664205fa9a70643c18574e1114892aeda0d22ecd968001a50d37c7496436185",
    "ee_text": "최대 60분내의 안과영역 수술시 관류액",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806658/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-27T10:36:55Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806658/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0664205fa9a70643c18574e1114892aeda0d22ecd968001a50d37c7496436185",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806658/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199803128-ce41303a",
    "content_sha256": "ce41303ac2c80675d108a165232f796280a266002365cd96ebf65666e9e01570",
    "ee_text": "1. 뇌염후·동맥경화성·특발성 파킨슨병 : 진전, 강직, 피로, 무력증, 나태 등 2. 항정신병약(페노티아진, 레세르핀 등)으로 인한 추체외로증상 : 근긴장이상, 운동이상, 정좌불능 등",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803128/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:11Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803128/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:20:41Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ce41303ac2c80675d108a165232f796280a266002365cd96ebf65666e9e01570",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803128/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202203855-426c7aa6",
    "content_sha256": "426c7aa6e6a16f97c85c6c87e750550c969987386ed1acf3ded62286d65870cb",
    "text": "성인: 페노피브릭산으로서 1일 1회 110mg(1정)을 경구투여 하되, 반드시 식이요법을 병행한다. 이 약은 식사와 무관하게 투여할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203855/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203855/UD",
+   "official_revision_date": "20221018"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:35:13Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "426c7aa6e6a16f97c85c6c87e750550c969987386ed1acf3ded62286d65870cb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203855/UD"
  ]
 }

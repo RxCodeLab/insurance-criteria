@@ -17,10 +17,12 @@
    "revision_id": "199806661-f01d086b",
    "content_sha256": "f01d086b3feba90b3011921a4f99f0e67b442c772d8e703f087a53c0c4c51357",
    "ee_text": "다음 경우의 안과용 국소마취제 : 단시간의 각막 마취(예: 안압 측정, 우각검사, 각막의 이 물 및 봉합사 제거) 및 간단한 각막 및 결막 처치",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806661/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:24Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806661/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:24:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f01d086b3feba90b3011921a4f99f0e67b442c772d8e703f087a53c0c4c51357",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806661/EE"
  ]
 }

@@ -12,16 +12,18 @@
  "edi_code": "645300251",
  "atc_code": "S01BC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199803485",
- "history_fetched_at": "2026-08-27T12:41:23Z",
+ "history_fetched_at": "2026-12-22T06:21:48Z",
  "revisions": [
   {
    "revision_id": "199803485-5ca60010",
    "content_sha256": "5ca60010eadfddb735164bf8cf8fd2cce1e0123b66bef0b9113024c9407ef624",
    "ee_text": "1. 백내장 수술시 다음 증상의 방지 -수술 후 염증 -수술 중 축동 -수정체 축출과 인공수정체 삽입술과 관련된 낭포황반부종(Cystoid Macular Edema) 2. 전안부의 염증치료 -만성 결막염등 비감염성 염증 -외상후 염증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803485/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-27T12:41:23Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803485/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5ca60010eadfddb735164bf8cf8fd2cce1e0123b66bef0b9113024c9407ef624",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803485/EE"
  ]
 }

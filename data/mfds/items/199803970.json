@@ -17,10 +17,12 @@
    "revision_id": "199803970-6b68ab25",
    "content_sha256": "6b68ab25c6be5791744d825e537a95af5a2412da2f90fb31c73c2aa446b5513e",
    "ee_text": "1. 변형성관절염 2. 견관절주위염 3. 건ㆍ건초염 4. 건주위염 5. 상완골상과염(테니스 엘보우 등) 6. 외상 후의 종창ㆍ동통(타박, 좌상, 염좌 등) 7. 근육통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803970/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:17Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803970/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:22:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6b68ab25c6be5791744d825e537a95af5a2412da2f90fb31c73c2aa446b5513e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803970/EE"
  ]
 }

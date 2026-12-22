@@ -17,10 +17,12 @@
    "revision_id": "199806677-c9eb9f26",
    "content_sha256": "c9eb9f2699cd9365ccc8ac8d6ec9d7698e80dd85ba410f819b86abd045be8b5d",
    "ee_text": "1. 척수조영 2. 혈관조영 3. CT 조영증강 4. 체강조영 : 관절조영, 내시경역행췌담관조영(ERP/ERCP), 헤르니아조영, 자궁난관조영, 침샘조영, 소화관조영",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806677/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:24Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806677/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:25:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c9eb9f2699cd9365ccc8ac8d6ec9d7698e80dd85ba410f819b86abd045be8b5d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806677/EE"
  ]
 }

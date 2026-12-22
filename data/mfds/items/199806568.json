@@ -17,10 +17,12 @@
    "revision_id": "199806568-72bfc387",
    "content_sha256": "72bfc38731a2483d761f1c72da8d3814cacbaa9cefc479cf5768aef6b48310ea",
    "ee_text": "1. 성인 및 2세 이상의 소아 : 계절 알레르기비염 및 연중비염. 중등도 ～ 중증의 계절 알레르기 비염의 증상이 있었던 환자에서 예방요법은 화분기 시작 예정일(알러젠 노출예정일)의 2 ～ 4주 전에 시작할 수 있다. 2. 18세 이상의 성인 : 비용종 3. 성인 및 12세 이상의 청소년 : 중증의 세균 감염이 없는 급성 비부비동염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806568/EE",
+   "ee_doc_id": "17",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:22Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806568/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:24:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "72bfc38731a2483d761f1c72da8d3814cacbaa9cefc479cf5768aef6b48310ea",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806568/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202203980-2f2cbfeb",
    "content_sha256": "2f2cbfebe1afe4a6f53b70e0c7f1ddf766465092fdf9c0b5f17ed1d7ab2e6121",
    "text": "성인 1회 1g(약 3cm), 1일 3~4회 환부(질환부위)에 바르고 잘 스며들도록 가볍게 문지른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203980/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203980/UD",
+   "official_revision_date": "20221102"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:37:04Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2f2cbfebe1afe4a6f53b70e0c7f1ddf766465092fdf9c0b5f17ed1d7ab2e6121",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203980/UD"
  ]
 }

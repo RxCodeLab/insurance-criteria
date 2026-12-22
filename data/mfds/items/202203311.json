@@ -28,10 +28,18 @@
    "revision_id": "202203311-0a05d5ed",
    "content_sha256": "0a05d5ed033b945fb1595a9409d542b441b47cb92136d8091e2f17f7d5a37f33",
    "text": "성인(만 15세 이상) : 1회 1정, 1일 3회 어린이(만11세이상 ~ 만 15세미만) : 1회 1정, 1일 2회 소아(만 8세이상 ~ 만 11세미만) : 1회 1정, 1일 1회 멀미의 예방에는 승차 30분에서 1시간 전에 복용하십시오. 또 필요시 추가 복용 할 경우에는 4시간 이상 간격을 두고 복용하십시오.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203311/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203311/UD",
+   "official_revision_date": "20220818"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:29:03Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "0a05d5ed033b945fb1595a9409d542b441b47cb92136d8091e2f17f7d5a37f33",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203311/UD"
  ]
 }

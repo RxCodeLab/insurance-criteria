@@ -29,10 +29,18 @@
    "revision_id": "202203468-1dc80384",
    "content_sha256": "1dc803847d2ca6e7327e09c882d177e2075b2371c455e0f7efafae0fa82b50f8",
    "text": "복용 중지 기간 없이 1일 1정 복용한다. 가능하면 매일 같은 시간에 약간의 물과 함께 복용하며 식사여부와 관계없이 복용할 수 있다. 질 출혈 여부와 상관없이 연속으로 복용해야하며 복용하던 팩을 다 복용하면 중지 기간 없이 다음 팩의 복용을 시작한다. 월경 주기 중 아무 날에나 복용을 시작할 수 있다. 복용을 잊었거나 이 약 복용 후 3-4시간 이내에 구토 또는 설사를 한 경우 효과가 감소될 수 있다. 복용을 잊은 정제가 1 정 이상이라면 기억나는 즉시 1정을 복용하고, 다음날 종전과 같은 시간에 복용을 계속한다. 구토나 설사로 인해 흡수되지 않았다면 마찬가지로 1정을 추가로 복용한다. 신장애 환자 : 신장애 환자에서 용량 조절이 필요하지 않다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203468/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203468/UD",
+   "official_revision_date": "20220905"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:30:40Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "1dc803847d2ca6e7327e09c882d177e2075b2371c455e0f7efafae0fa82b50f8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203468/UD"
  ]
 }

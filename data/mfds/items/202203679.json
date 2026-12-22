@@ -28,10 +28,18 @@
    "revision_id": "202203679-caf2dbd3",
    "content_sha256": "caf2dbd3f307013c5c25dbc98328b0fe8189148d093237f3f642ca05ce61c283",
    "text": "보통 성인 1회 1포(1회용량) 1회 7∼14세 2/3포(성인 용량의 2/3), 4∼6세 1/2포(성인 용량의 1/2)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203679/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203679/UD",
+   "official_revision_date": "20220927"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:33:50Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "caf2dbd3f307013c5c25dbc98328b0fe8189148d093237f3f642ca05ce61c283",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203679/UD"
  ]
 }

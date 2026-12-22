@@ -39,10 +39,18 @@
    "revision_id": "202203492-10805b39",
    "content_sha256": "10805b39ddf95d977238de885d98f57873b4c4303e798a03807ef8477852d26f",
    "text": "두피의 탈모 부위에 1일 1회 도포하고, 두피에만 사용해야 한다. 1회 도포 시 탈모 부위의 정도에 따라 1~4번 스프레이를 분사하며(이 액 50~200㎕에 해당), 최대 4번을 초과해서는 안 된다. 일반적으로 3~6개월간 투여해야 치료효과를 볼 수 있으며, 치료효과 유지를 위해 지속적으로 투여할 것을 권장한다. 치료 기간과 유효성을 지속적으로 평가해야 한다. 6개월 이상 투여에 대한 임상 경험은 없다. 이 약은 1mL당 피나스테리드 2.275mg을 함유하고 있으며, 1회 분사 시 피나스테리드 114㎍을 함유한 스프레이액 50㎕가 분사된다. 1 개 병에는 최대 180번 분사(1번 분사 시 50㎕)가 가능한 양이 들어 있으며, 1일 4번 분사 시 최대 45일 사용 가능하며, 1일 3번 분사 시 최대 60일, 1일 2번 분사 시 최대 90일, 1일 1번 분사 시 최대 180일 사용가능하다. 180번 이상 사용 시 고정 용량이 분사되지 않기에 최대 180번 분사하여야 하며, 이를 환자에게 적절히 알려야 한다.(‘14.적용상의 주의’ 항 ‘2) 스프레이 조립방법‘ 참조)",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203492/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203492/UD",
+   "official_revision_date": "20220906"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:30:44Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "10805b39ddf95d977238de885d98f57873b4c4303e798a03807ef8477852d26f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203492/UD"
  ]
 }

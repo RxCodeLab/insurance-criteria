@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "fetched_on": "20261220",
+ "fetched_on": "20261222",
  "endpoint": "https://apis.data.go.kr/B551182/dgamtCrtrInfoService1.2",
  "operation": "getDgamtList",
  "query": {},
@@ -9,5 +9,5 @@
  },
  "totalCount": 94437,
  "insurance_codes": 94437,
- "sha256": "a0c7b1878652e4318d65d9df48aad2e8ffbee1a5d984d89cf7dc2e622b5c2361"
+ "sha256": "06d0a3a111d22b1e4499777a4c4b7973df627e4f82cd0d4206c2e6358c31535e"
 }

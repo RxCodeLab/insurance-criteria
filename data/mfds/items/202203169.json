@@ -28,10 +28,18 @@
    "revision_id": "202203169-3874ef45",
    "content_sha256": "3874ef456cfcb2860b1f1942716ed4836bab17ca34fd795792bd31d40ec3686b",
    "text": "(경구 : 정제) 성인 및 12세 이상의 소아 : 로라타딘으로서 1일 1회 10mg을 경구투여한다. 6-12세 미만의 소아 - 체중 30kg이상 : 이 약으로서 1일 1회 10mg 투여한다. - 체중 30kg이하 : 이 약으로서 1일 1회 5mg 투여한다. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203169/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203169/UD",
+   "official_revision_date": "20220802"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:27:56Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3874ef456cfcb2860b1f1942716ed4836bab17ca34fd795792bd31d40ec3686b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203169/UD"
  ]
 }

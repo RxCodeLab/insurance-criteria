@@ -12,7 +12,7 @@
  "edi_code": "",
  "atc_code": "N06DX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199900185",
- "history_fetched_at": "2026-12-04T22:06:22Z",
+ "history_fetched_at": "2026-12-22T06:26:49Z",
  "history_revision": [
   "45fef6ce2da46fecafb506fb114452152b6cb57888f35cf0e22dd546bcd2f607",
   "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199900185/EE"
@@ -50,5 +50,6 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
- ]
+ ],
+ "history_fetched_at_verified": true
 }

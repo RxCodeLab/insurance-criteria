@@ -17,10 +17,12 @@
    "revision_id": "199803246-c1f1a118",
    "content_sha256": "c1f1a118bf90489fd1ea48f7456c252078e67bf9b6b8060cfca9b1750e0cea53",
    "ee_text": "목마름, 요량감소, 구역, 구토, 복통 등 어느 것을 수반하는 다음 증상 : 물설사, 급성 위장염(대변이 조금 나올 뿐 배변이 끝난 느낌이 없는 상태에는 사용하지 말 것.), 더위먹음, 두통, 부종",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803246/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:13Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803246/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:21:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c1f1a118bf90489fd1ea48f7456c252078e67bf9b6b8060cfca9b1750e0cea53",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803246/EE"
  ]
 }

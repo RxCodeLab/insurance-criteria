@@ -28,10 +28,18 @@
    "revision_id": "202203951-5d14eab5",
    "content_sha256": "5d14eab55e339b5c922294dcd04f87686735b79ba8ab2063bb6ed49414774183",
    "text": "성인: 비베그론으로 50mg을 1 일 1 회 식후에 경구 투여 한다",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203951/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203951/UD",
+   "official_revision_date": "20221031"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:36:32Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5d14eab55e339b5c922294dcd04f87686735b79ba8ab2063bb6ed49414774183",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203951/UD"
  ]
 }

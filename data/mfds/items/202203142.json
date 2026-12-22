@@ -28,10 +28,18 @@
    "revision_id": "202203142-865accc8",
    "content_sha256": "865accc892aa2f3cbe1cbe5ce11ea58658636563e6ae57db97e87d7d9daace2e",
    "text": "(캡슐제)(과립제) ○ 성인 : 미노사이클린으로서 초회에는 200mg(역가)을 투여하고 이후 12시간마다 100 mg(역가)을 경구 투여한다. ○ 12세 이상의 소아 : 초회에는 체중 Kg당 4mg(역가)을 투여하고 이후 12시간마다 체중 Kg당 2mg(역가)을 경구 투여한다. 미노사이클린 표준 경구제의 흡수는 음식물, 유류, 유제품 등에 의해 저해될 수 있으므로 식전 1시간 또는 식후 2시간에 투여하여야 한다. 단, 과립으로 충진된 캡슐제는 심하게 손상되지 않는다. 증상이 소멸한 후에도 24～48시간은 더 투여한다. 연쇄구균감염증에는 류마티스성 열이나 사구체신염의 발현을 방지하기 위하여 적어도 10일간 투여를 계속한다. 연령, 증상에 따라 적절히 증감한다. (주사제) ○ 성인 : 미노사이클린으로서 초회에는 200mg(역가)을 주사하고 이후 12시간마다 100mg (역가)을 정맥주사한다. 1일 400mg(역가)을 넘지 않도록 한다. ○ 12세 이상의 소아 : 초회에는 체중 Kg당 4mg(역가)을 주사하고 이후 12시간마다 체중 Kg당 2mg(역가)을 정맥주사한다. 주사용증류수에 녹인 후 생리식염주사액이나 5%포도당주사액 등에 희석하여 투여한다. 희석후에는 즉시 투여한다. 연령, 증상에 따라 적절히 증감한다. (연고) 통상 1주일에 1회 치주낭에 충분한 양을 주입한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203142/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203142/UD",
+   "official_revision_date": "20220801"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:27:53Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "865accc892aa2f3cbe1cbe5ce11ea58658636563e6ae57db97e87d7d9daace2e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203142/UD"
  ]
 }

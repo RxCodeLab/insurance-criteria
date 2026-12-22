@@ -17,10 +17,12 @@
    "revision_id": "199803352-7e52958e",
    "content_sha256": "7e52958e61436a227d53639e500b54356c0ec6fb26a2c8cad8e7fa6445b25975",
    "ee_text": "피로하기 쉽고 사지가 차가우며 요량감소, 다뇨 또는 목마름이 있는 다음 증상 : 하지통, 요통, 저림, 노인의 시력부족, 가려움, 빈뇨, 부종, 배뇨곤란",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803352/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:13Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803352/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:21:15Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7e52958e61436a227d53639e500b54356c0ec6fb26a2c8cad8e7fa6445b25975",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803352/EE"
  ]
 }

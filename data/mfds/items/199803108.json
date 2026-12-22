@@ -17,10 +17,12 @@
    "revision_id": "199803108-9cb89a9f",
    "content_sha256": "9cb89a9f9046ea6730b55d8b202d026ca487002c6d386d7923d268456907299c",
    "ee_text": "1. 속발성 무월경 2. 유섬유종 또는 자궁암과 같은 기관의 병리가 없는 상태에서 호르몬의 불균형에 기인하는 기능성 자궁출혈 3. 경증 또는 중등도 자궁내막증 4. 자궁적출술을 받지 않은 폐경기 여성에 대한 에스트로겐 투여시 병용요법",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803108/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:11Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803108/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:20:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9cb89a9f9046ea6730b55d8b202d026ca487002c6d386d7923d268456907299c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803108/EE"
  ]
 }

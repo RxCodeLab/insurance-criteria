@@ -28,10 +28,18 @@
    "revision_id": "202203949-f8c5cf4c",
    "content_sha256": "f8c5cf4c0638743ec71900e2f86b1aecdc5203338ad4f2bd904980719d514394",
    "text": "덱사메타손으로서 1일 1회 4 mg을 경구투여한다. 이 약은 조합 또는 분할 투여에 대한 안전성‧유효성은 확립되지 않았다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203949/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:24Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203949/UD",
+   "official_revision_date": "20221031"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:36:04Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f8c5cf4c0638743ec71900e2f86b1aecdc5203338ad4f2bd904980719d514394",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203949/UD"
  ]
 }

@@ -12,16 +12,18 @@
  "edi_code": "680900241",
  "atc_code": "A04AA",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199806728",
- "history_fetched_at": "2026-08-27T11:01:01Z",
+ "history_fetched_at": "2026-12-22T06:25:07Z",
  "revisions": [
   {
    "revision_id": "199806728-0927b8d0",
    "content_sha256": "0927b8d0c2d7490e02b2dc770a21204f4df252ef217bbf95ab85459f364e198a",
    "ee_text": "1. 항암제(시스플라틴 등) 투여로 인한 구역 및 구토의 방지 2. 수술 후 구역 및 구토의 방지",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806728/EE",
+   "ee_doc_id": "20",
    "first_observed_at": "2026-08-27T11:01:01Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806728/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0927b8d0c2d7490e02b2dc770a21204f4df252ef217bbf95ab85459f364e198a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806728/EE"
  ]
 }

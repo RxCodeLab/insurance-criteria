@@ -28,10 +28,18 @@
    "revision_id": "202203343-de107d68",
    "content_sha256": "de107d682a2c7fffdf4dbb7a3cac9f75be1c1dfaf53256bc57b5912377269b8f",
    "text": "1. 수혈세트를 사용하여 정맥으로 투여한다. 2. 사용량은 임상소견과 원인에 따라 결정된다. 3. 세척 혈소판은 대개 재료로 사용된 백혈구여과제거성분채혈혈소판의 2/3이상에 해당하는 혈소판(2.0×1011개 이상)이 들어 있고, 부유액 200∼250mL정도가 포함된다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203343/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203343/UD",
+   "official_revision_date": "20220822"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:29:34Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "de107d682a2c7fffdf4dbb7a3cac9f75be1c1dfaf53256bc57b5912377269b8f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203343/UD"
  ]
 }

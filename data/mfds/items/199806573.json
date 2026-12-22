@@ -12,16 +12,28 @@
  "edi_code": "653500661",
  "atc_code": "B01AD02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199806573",
- "history_fetched_at": "2026-08-27T11:00:02Z",
+ "history_fetched_at": "2026-12-22T06:24:32Z",
  "revisions": [
   {
    "revision_id": "199806573-f45c2247",
    "content_sha256": "f45c2247d521243f0318238fc2aeb38fae8cf1daf0661eccc3bb6da7fc5a55b7",
    "ee_text": "다음의 혈전용해 : 1. 급성심근경색증 2. 급성폐색전증 3. 급성허혈뇌졸중(증상 발현 후 4.5 시간 이내에 적절한 영상기법(예, 두개골 CT 또는 출혈을 민감하게 진단할 수 있는 다른 진단 영상방법)으로 두개 내 출혈이 없음을 확인 후 가능한 신속하게 투여한다. 치료 효과는 시간-의존적이므로, 치료가 신속할수록 호전 가능성이 증가한다.)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806573/EE",
+   "ee_doc_id": "27",
    "first_observed_at": "2026-08-27T11:00:02Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806573/EE",
+   "official_revision_date": "2019-03-27"
+  },
+  {
+   "revision_id": "199806573-86fd8f17",
+   "content_sha256": "86fd8f170171467f31c049002ca5073eb6fcf94cd12969a63f83260396095ec0",
+   "ee_text": "다음의 혈전용해 : 1. 급성심근경색증 2. 급성폐색전증 3. 급성허혈뇌졸중(증상 발현 후 4.5 시간 이내에 적절한 연상기법(예, 두개골 CT 또는 출혈을 민감하게 진단할 수 있는 다른 진단 영상방법)으로 두개 내 출혈이 없음을 확인 후 가능한 신속하게 투여한다. 치료 효과는 시간-의존적이므로, 치료가 신속할수록 호전 가능성이 증가한다.)",
+   "ee_doc_id": "14",
+   "normalizer_version": 3,
+   "official_revision_date": "2017-09-23",
+   "first_observed_at": "2026-12-22T06:24:32Z",
+   "last_observed_at": "2026-12-22T06:24:32Z"
   }
  ],
  "usage_revisions": [
@@ -34,5 +46,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f45c2247d521243f0318238fc2aeb38fae8cf1daf0661eccc3bb6da7fc5a55b7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806573/EE"
  ]
 }

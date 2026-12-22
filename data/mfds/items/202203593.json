@@ -38,10 +38,18 @@
    "revision_id": "202203593-5eadfc9e",
    "content_sha256": "5eadfc9e12fae4b992830417e34e0f1ee0ef7268b899d5207f09f7d66966c994",
    "text": "1. 투여일정 및 용량 1회 0.5 mL을 근육 주사하고, 같은 용량으로 매년 1회 접종한다. 2. 투여방법 - 프리필드시린지에 부착된 주사기로 상완삼각근에 근육주사한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203593/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203593/UD",
+   "official_revision_date": "20220919"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:32:22Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5eadfc9e12fae4b992830417e34e0f1ee0ef7268b899d5207f09f7d66966c994",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203593/UD"
  ]
 }

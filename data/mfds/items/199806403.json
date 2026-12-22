@@ -17,10 +17,12 @@
    "revision_id": "199806403-4992ba1e",
    "content_sha256": "4992ba1e4f13896e85401abf4715ed2b10acfc2267956ee859c454535c7104e0",
    "ee_text": "인슐린 요법이 요구되는 당뇨병",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806403/EE",
+   "ee_doc_id": "16",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:20Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806403/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:23:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4992ba1e4f13896e85401abf4715ed2b10acfc2267956ee859c454535c7104e0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199806403/EE"
  ]
 }

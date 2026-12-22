@@ -17,10 +17,12 @@
    "revision_id": "199803487-85617fce",
    "content_sha256": "85617fce35a9b37950c5c89f77711aca792aaf70a44cec433e79f2ba84d0057e",
    "ee_text": "화학 작용제(신경 및 수포계열)로 인하여 오염된 피부 및 개인장비의 제독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803487/EE",
+   "ee_doc_id": "3",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:15Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803487/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:21:49Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "85617fce35a9b37950c5c89f77711aca792aaf70a44cec433e79f2ba84d0057e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803487/EE"
  ]
 }

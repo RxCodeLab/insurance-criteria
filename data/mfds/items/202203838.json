@@ -28,10 +28,18 @@
    "revision_id": "202203838-db57fe2b",
    "content_sha256": "db57fe2b62a68d0de3906819e6c27314c2b8cbd03f824c57044a199717462e27",
    "text": "1. 폐쇄성 동맥경화증에 의한 궤양, 통증 및 냉감의 개선 성인 : 이코사펜트산에틸로서 1회 600mg(2캡슐), 1일 3회 식사 직후 경구투여한다. 2. 고지혈증 이코사펜트산에틸로서 1회 900mg(3캡슐), 1일 2회 또는 1회 600mg(2캡슐), 1일 3회 식사 직후 경구투여한다. 중성지방 수치의 이상이 나타나는 경우, 필요시 1회 900mg(3캡슐), 1일 3회까지 증량할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203838/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203838/UD",
+   "official_revision_date": "20221014"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:34:44Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "db57fe2b62a68d0de3906819e6c27314c2b8cbd03f824c57044a199717462e27",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203838/UD"
  ]
 }

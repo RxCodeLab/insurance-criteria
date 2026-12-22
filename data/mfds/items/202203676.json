@@ -28,10 +28,18 @@
    "revision_id": "202203676-eecf7e4a",
    "content_sha256": "eecf7e4ac1071030c5efbf9da4124bdc43313826e4d5113c613a2eb8c25a1829",
    "text": "1일 2회에서 6회까지, 각 회마다 사용자에 해당되는 분무 횟수만큼 분무할 것. 어른 : 1일 2회에서 6회까지, 각 횟수마다 4~8번 6세이상 12세미만 : 1일 2회에서 6회까지, 각 횟수마다 4번 6세미만 : 1일 2회에서 6회까지, 각 횟수마다 아이의 몸무게 4kg당 1번씩 최대한도 4번까지 분무",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203676/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203676/UD",
+   "official_revision_date": "20220927"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T06:33:41Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "eecf7e4ac1071030c5efbf9da4124bdc43313826e4d5113c613a2eb8c25a1829",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202203676/UD"
  ]
 }

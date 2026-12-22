@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "G03CA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199803110",
- "history_fetched_at": "2026-08-27T12:23:11Z",
+ "history_fetched_at": "2026-12-22T06:20:38Z",
  "revisions": [
   {
    "revision_id": "199803110-4cf7afb4",
    "content_sha256": "4cf7afb47a8308bfad3896bbe2baf94cfcbe9033b5cd36c525825bf27a557139",
    "ee_text": "1. 폐경과 관련된 중등도 또는 중증의 혈관운동성 증상 2. 외음부 및 질 위축증 3. 성선기능저하증, 난소적출 또는 원발성 난소질환으로 인한 저에스트로겐증 4. 골다공증의 방지",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803110/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-27T12:23:11Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803110/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4cf7afb47a8308bfad3896bbe2baf94cfcbe9033b5cd36c525825bf27a557139",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803110/EE"
  ]
 }

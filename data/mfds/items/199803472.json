@@ -17,10 +17,12 @@
    "revision_id": "199803472-cea732a8",
    "content_sha256": "cea732a84947d45a51f9a979534eed65543c6dc3b751f059dcb075dd4dae3ede",
    "ee_text": "건조한 눈, 하드콘택트렌즈 착용시",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803472/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:14Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803472/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-22T06:21:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cea732a84947d45a51f9a979534eed65543c6dc3b751f059dcb075dd4dae3ede",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199803472/EE"
  ]
 }

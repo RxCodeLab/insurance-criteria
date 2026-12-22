@@ -1,11 +1,11 @@
 {
- "last_success_date": "20261220",
+ "last_success_date": "20261222",
  "source_dates": {
   "law": "20261222",
   "mfds": "20261222",
   "benefit": "20261222",
   "hira": "20261222",
-  "hira_products": "20261220"
+  "hira_products": "20261222"
  },
  "feeds": {
   "mohw_drug": {
