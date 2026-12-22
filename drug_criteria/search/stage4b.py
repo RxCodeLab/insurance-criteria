@@ -182,6 +182,11 @@ def exact_assignment(row, key):
     return None
 
 
+def exact_code(row, key):
+    return bool(row.get("last") and not row.get("proof") and row["namespace"] in {"36723", "28658", "43592", "36368"}
+                and exact_key(row.get("code") or row["label"]) == key)
+
+
 def selective_fields(site, row, day):
     if row["namespace"] != "43592" or not row.get("detail"):
         return
@@ -309,6 +314,8 @@ def resolve_query(site, manifest, text, day, parsed=None):
         for row in rows:
             if assignment := exact_assignment(row, key):
                 row["assignment_key"] = assignment
+            elif exact_code(row, key):
+                row["exact_code"] = True
             identity = target_identity(row)
             if "assignment_key" in row or "assignment_key" not in result.get(identity, {}):
                 result[identity] = row
@@ -329,5 +336,5 @@ def resolve_query(site, manifest, text, day, parsed=None):
                         result.setdefault(target_identity(row), row)
     for row in result.values():
         selective_fields(site, row, day)
-    return sorted(result.values(), key=lambda row: ("assignment_key" not in row,
+    return sorted(result.values(), key=lambda row: ("assignment_key" not in row, not row.get("exact_code"),
                   row["namespace"] == "criterion" and row["state"] == "종료"))

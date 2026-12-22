@@ -85,7 +85,7 @@ def care_state(record, day):
     return member_state(member, day) if member and day else "해당일 확인 불가"
 
 
-def group_summary(group):
+def group_summary(group, badge=False):
     if not group.match_type:
         return ""
     states = [record["care_state"] for record in group.records]
@@ -98,8 +98,10 @@ def group_summary(group):
         end = member.get("valid_to") or matched.get("valid_to")
         when = ([f"{date_label(start)} 시행"] if start else []) + ([f"{date_label(end)} 종료"] if end else [])
         summary = " · ".join([f"다른 판의 {summary}", matched["care_state"], *when])
+    if badge and group.tier != "related":
+        summary = ""
     counts = " · ".join(f"{state} {states.count(state)}" for state in dict.fromkeys(states))
-    return f"{summary} · 묶인 자료 {len(states)}건" + (f" · {counts}" if len(set(states)) > 1 else "")
+    return f"{summary and summary + ' · '}묶인 자료 {len(states)}건" + (f" · {counts}" if len(set(states)) > 1 else "")
 
 
 def carried_action(path, context):
@@ -145,7 +147,7 @@ def rendered_group(group, phrase, context):
             group.match_type in {"본문에서 코드 언급", "기준명·코드 근거 연결", "본문 문구 일치"})
     return {"tier": group.tier, "representative": member(representative), "heading_badge": badge,
             "match": group.match_type, "matched": member(group.matched or group.records[0]),
-            "members": [member(record) for record in group.records], "summary": group_summary(group),
+            "members": [member(record) for record in group.records], "summary": group_summary(group, badge),
             "path": carried_action(heading.get("page_path"), context)}
 
 
@@ -156,8 +158,8 @@ def visible_routes(rows, groups, filters, in_force):
             and (not in_force or row["state"] == "시행 중")
             and (not filters.get("type") or row["namespace"] == "criterion" and filters["type"] in {
                 "급여기준 (전체)", "급여기준 · 보건복지부 보험급여 고시"})]
-    exact = [row for row in rows if row.get("assignment_key") and row["namespace"] != "criterion"]
-    first = next((row for row in rows if row.get("assignment_key")), None)
+    exact = [row for row in rows if row.get("exact_code") or row.get("assignment_key") and row["namespace"] != "criterion"]
+    first = next((row for row in rows if row.get("assignment_key") or row.get("exact_code")), None)
     exact_leads = bool(first and first["namespace"] != "criterion")
     sections = {"sec-stage4b-exact": exact}
     for area, section in (("치료재료", "sec-stage4b-material"), ("행위", "sec-stage4b-procedure"),

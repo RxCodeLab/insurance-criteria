@@ -159,6 +159,7 @@ test('compound tokens preserve material namespace and independent selective proo
     const rows=await Stage4b.resolve(site,manifest,query,day,{codes});
     assert.deepEqual(rows.filter(row=>row.namespace==='36368').map(row=>row.label),['V193']);
     assert.deepEqual(rows.filter(row=>row.namespace==='43592').map(row=>row.label),['250650','250651']);
+    assert.equal(rows.find(row=>row.label==='250650').assignment_key,undefined);
     assert.deepEqual(rows.find(row=>row.label==='250650').field_locators,['located']);
     assert.equal(rows.find(row=>row.label==='250650').fields,undefined);
   }
@@ -180,4 +181,14 @@ test('broad pinned browse yields the first page before continuing through ordere
   const result=await Stage4b.browse(site,manifest,context,()=>context,found=>draws.push([calls.length,found.size]));
   assert.deepEqual(draws,[[3,1],[7,5],[11,9],[15,13]]);
   assert.equal(result.rows.length,13);
+});
+
+test('an exact code whose proof ended is marked for the exact section without an assignment',async()=>{
+  const row={namespace:'36368',label:'V193',scope:'x',spans:[['20261201','20261209','special','proof']]};
+  const site={read:async()=>({v193:[row]})};
+  const manifest={exact:{[exactBucket('v193')]:['s']},fee_lookup:'https://example.invalid'};
+  const at=async day=>(await Stage4b.resolve(site,manifest,'V193',day))[0];
+  const ended=await at('20261212'),proven=await at('20261205');
+  assert.equal(ended.exact_code,true);assert.equal(ended.assignment_key,undefined);assert.equal(ended.fields,undefined);
+  assert.equal(proven.exact_code,undefined);assert.ok(proven.assignment_key);
 });

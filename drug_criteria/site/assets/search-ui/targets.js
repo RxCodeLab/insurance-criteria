@@ -176,7 +176,7 @@ function stage4bSection(id,title,matches){
     if(row.successor)item.append(' · ',pinnedTargetLink('후속 기준',row.successor));
     if(row.predecessor)item.append(' · ',pinnedTargetLink('이전 기준',row.predecessor));
     if(row.last&&!row.proof&&row.namespace!=='criterion')
-      item.append(' · ',pinnedTargetLink(dateLabel(row.last[0])+' 기준으로 보기','?'+new URLSearchParams({q:view.query,date:row.last[0]})));
+      item.append(' · ',pinnedTargetLink(dateLabel(row.last[0])+' 확인 내용 보기','?'+new URLSearchParams({q:view.query,date:row.last[0]})));
     list.append(item);
   }
   section.append(list);
@@ -233,8 +233,8 @@ async function showStage4b(current){
       !activeFilters.cancer&&!activeFilters.line&&(!inForce||row.state==='시행 중')&&
       (!activeFilters.type||row.namespace==='criterion'&&[ALL_CRITERIA,'급여기준 · 보건복지부 보험급여 고시'].includes(activeFilters.type)));
     current.stage4bCounts=[];
-    const exact=byArea.filter(row=>row.assignment_key&&row.namespace!=='criterion');
-    const firstAssignment=byArea.find(row=>row.assignment_key);
+    const exact=byArea.filter(row=>row.exact_code||row.assignment_key&&row.namespace!=='criterion');
+    const firstAssignment=byArea.find(row=>row.assignment_key||row.exact_code);
     current.exactLeads=Boolean(firstAssignment&&firstAssignment.namespace!=='criterion');
     const exactSection=stage4bSection('sec-stage4b-exact','정확한 코드',exact);
     if(exactSection){

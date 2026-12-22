@@ -15,8 +15,17 @@ function appendPermitLabel(article,record){
     link.href=path;link.dataset.coverageLink='';coverageDates?.carry?.(link);article.append(link);
   }
   if(record.series&&record.series!=='hira_drug')return;
-  if(!linkInfo||linkInfo.unlinked)return;
+  if(!linkInfo)return;
   const day=coverageDates?.current?.();
+  if(linkInfo.unlinked){
+    const ingredient=record.aliases?.split('\n')[0];
+    if(ingredient&&ingredient!==view?.query){
+      const line=el('p',undefined,'meta'),link=el('a',ingredient+' 성분으로 검색');
+      link.href='?'+new URLSearchParams({q:ingredient,...day?{date:day}:{}});
+      line.append(link);article.append(line);
+    }
+    return;
+  }
   const details=el('details',undefined,'catalog permit-label'),body=el('div');
   details.append(el('summary','식약처 허가사항'),body);
   article.append(details);

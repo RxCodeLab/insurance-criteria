@@ -58,7 +58,7 @@ def test_atom_limits_effective_dates_and_entry_count_without_trimming_html():
     assert page.count(b"<time ") == 302
     assert page.count(b"<details") == 4 and page.count(b" open>") == 2
     assert page.index('2024년 300건'.encode()) < page.index('2023년 2건'.encode())
-    assert b'<details class="change-year" id="2023"><summary>' in page
+    assert b'<details class="change-year"><summary>' in page and b'<div id="2023">' in page
 
 
 @pytest.mark.parametrize("collection", [

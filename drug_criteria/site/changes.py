@@ -17,7 +17,7 @@ TITLE = "월별 급여기준 변경"
 STYLE = (".change-year{border-top:1px solid var(--line)}summary{min-height:44px;padding-block:.6rem}"
          "summary h2{font-size:1.125rem;margin:0}summary h3{font-size:1rem;margin:0}"
          ".change-year details{padding-inline-start:.75rem}.change-year ul{margin:0 0 1rem;padding-inline-start:1.2rem}"
-         ".change-year li{padding:.25rem 0;word-break:keep-all;overflow-wrap:anywhere}")
+         ".change-year>div{scroll-margin-top:3.5rem}.change-year li{padding:.25rem 0;word-break:keep-all;overflow-wrap:anywhere}")
 
 
 def revision_changes(groups, catalog, members, as_of):
@@ -71,8 +71,8 @@ def change_page(changes):
         years[month[:4]].append((len(items), f'<details{is_open}><summary><h3>{int(month[4:])}월 {len(items):,}건</h3></summary>'
                                  f'<ul>{"".join(items)}</ul></details>'))
     sections = "".join(
-        f'<details class="change-year" id="{year}"{" open" if index == 0 else ""}><summary><h2>{year}년 '
-        f'{sum(count for count, _ in rows):,}건</h2></summary>{"".join(row for _, row in rows)}</details>'
+        f'<details class="change-year"{" open" if index == 0 else ""}><summary><h2>{year}년 '
+        f'{sum(count for count, _ in rows):,}건</h2></summary><div id="{year}">{"".join(row for _, row in rows)}</div></details>'
         for index, (year, rows) in enumerate(years.items()))
     return (
         '<!doctype html><html lang="ko"><head><meta charset="utf-8">'

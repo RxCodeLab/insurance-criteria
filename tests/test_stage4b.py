@@ -712,3 +712,13 @@ def test_publication_rejects_unauthorized_stage4b_fields(monkeypatch, mutation):
                 "domain": "행위", "page_path": "criteria/wart.html"}]
     with pytest.raises(ValueError, match="검토한 원천|수가 코드 관측|검토한 원장"):
         publication.stage4b_output(data, {"build_id": "fixture", "benefit_members": members}, [], "20261212", lambda *args: None)
+
+
+@pytest.mark.parametrize("query", ["V193", "250650"])
+def test_exact_code_leads_after_its_proof_ends_without_its_values(preview, query):
+    from drug_criteria.cli.search import visible_routes
+    _, _, rows = resolve_published(preview, query, "20261212")
+    shown, order = visible_routes(rows, [], {}, False)
+    assert order[0] == "sec-stage4b-exact"
+    assert shown[0]["label"] == query and shown[0]["state"] == "해당일 확인 불가"
+    assert "fields" not in shown[0] and "assignment_key" not in shown[0]

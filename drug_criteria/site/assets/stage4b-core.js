@@ -197,6 +197,8 @@ const Stage4b=(()=>{
     }
     return null;
   }
+  const exactCode=(row,normalized)=>Boolean(row.last&&!row.proof&&
+    ['36723','28658','43592','36368'].includes(row.namespace)&&key(row.code||row.label)===normalized);
   const selectiveAt=(groups,day)=>groups.filter(([,start,end])=>start<=day&&day<end);
   const selectiveScope=scope=>scope.includes('|')?scope.slice(scope.indexOf('|')+1):scope;
   function selectiveRates(groups){
@@ -232,6 +234,7 @@ const Stage4b=(()=>{
       for(const row of matches){
         const assignment=exactAssignment(row,normalized),id=identity(row);
         if(assignment)row.assignment_key=assignment;
+        else if(exactCode(row,normalized))row.exact_code=true;
         if(assignment||!result.get(id)?.assignment_key)result.set(id,row);
       }
     }
@@ -273,7 +276,8 @@ const Stage4b=(()=>{
       await selectiveFields(site,row,day);
     }
     const ended=row=>Number(row.namespace==='criterion'&&row.state==='종료');
-    return [...result.values()].sort((a,b)=>Number(!a.assignment_key)-Number(!b.assignment_key)||ended(a)-ended(b));
+    return [...result.values()].sort((a,b)=>Number(!a.assignment_key)-Number(!b.assignment_key)||
+      Number(!a.exact_code)-Number(!b.exact_code)||ended(a)-ended(b));
   }
   const available=(windows,day)=>windows.some(([start,end])=>start<=day&&day<end);
   const mode=(windows,day,chosen)=>['dated','all'].includes(chosen)?chosen:available(windows,day)?'dated':'all';

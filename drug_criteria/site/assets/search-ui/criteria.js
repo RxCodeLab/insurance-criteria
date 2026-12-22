@@ -253,7 +253,8 @@ function criterionNode(items){
     for(const state of items.map(careState))counts.set(state,(counts.get(state)||0)+1);
     const mixed=counts.size>1?[...counts].map(([state,n])=>`${state} ${n}`).join(' · '):'';
     const label=historicalMatch?matchEditionLabel(items.matched,items.matchType):items.matchType;
-    const evidence=el('p',`${label} · 묶인 자료 ${items.length}건${mixed?' · '+mixed:''}`,'meta evidence-summary');
+    const labelled=tierLabel&&!historicalMatch&&items.tier!=='related';
+    const evidence=el('p',`${labelled?'':label+' · '}묶인 자료 ${items.length}건${mixed?' · '+mixed:''}`,'meta evidence-summary');
     evidence.dataset.matchEdition=(items.matched||newest).sequence;
     if(historicalMatch){
       const source=items.matched.source_url||(!items.matched.hira_url&&noticeLink(items.matched.sequence).href);
