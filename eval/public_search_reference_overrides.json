@@ -101,5 +101,24 @@
         "bytes": 7450
       }
     }
+  },
+  {
+    "commit": "e4ec291be6f749e0fcad9d992ca539633decdc82",
+    "reference": "63154cd4d1715d39891d61f1ebbff435d74b83e6",
+    "reason": "검증된 영문 행위명과 진료일별 약제 허가사항 연결을 추가했다. 좁은 화면의 고시 안내문 줄바꿈을 포함한 동일 자료 gzip 증가분이며 조회 파일은 30,468바이트 줄었다.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 13715
+      },
+      "coverage/source-editions.json": {
+        "requests": 0,
+        "bytes": 14
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 13729
+      }
+    }
   }
 ]
