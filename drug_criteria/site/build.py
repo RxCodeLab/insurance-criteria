@@ -13,7 +13,7 @@ from drug_criteria.contracts.source_authorization import MANIFEST_PATH as SOURCE
 from drug_criteria.contracts.source_authorization import (
     FieldGrant, COVERAGE_CONTRACT_FIELDS, LOOKUP_RESPONSE_ORIGIN_FIELDS, REVIEWED_CLAIMS_PATH, REVIEWED_CLAIMS_SCRIPT,
     RESPONSE_DEFAULT_META, RESPONSE_ORIGINS_PATH, SOURCE_POLICY, compile_field, content_hash, encoded, public_sources,
-    permit_label_fields, require_product_permit_grant, require_source_role, response_build_id, response_feed_runs, response_page_spec,
+    card_links, permit_label_fields, require_product_permit_grant, require_source_role, response_build_id, response_feed_runs, response_page_spec,
     search_join_grant,
 )
 from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_grams, document_index_bytes
@@ -302,7 +302,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                              collected=search_collected, claims_pin=claims_pin, response_meta=response_meta)
     if label_pin:
         meta = f'<meta name="permit-labels" content="mfds/labels/index.json" data-sha256="{label_pin}">'
-        home = home.replace(b"</head>", meta.encode() + b"</head>", 1)
+        home = home.replace(b"</head>", meta.encode() + card_links(routes) + b"</head>", 1)
     if stage4b_assets is not None:
         stage4b_assets.check_home(home, *shared)
         if report_size:

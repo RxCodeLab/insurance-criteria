@@ -1006,3 +1006,19 @@ def test_the_independent_coverage_decoder_names_the_same_dated_lane_fields_as_th
     from drug_criteria.verify.source_artifacts import RESPONSE_FIELDS
 
     assert RESPONSE_FIELDS == RESPONSE_COVERAGE_FIELDS
+
+
+def test_mfds_card_observations_use_only_permitted_fields_and_korean_dates(monkeypatch):
+    from drug_criteria.contracts.source_authorization import permit_label_fields, SOURCE_POLICY
+
+    stamp = "2026-12-20T16:00:00Z"
+    item = {"item_name": "약제", "item_seq": "123456789",
+            "revisions": [{"first_observed_at": stamp, "ee_text": "효능 원문", "private": "미공개"}]}
+    usage = [{"first_observed_at": stamp, "text": "용법 원문", "private": "미공개"}]
+    projected = permit_label_fields(item, usage)
+    assert projected["usage"] == [["2026-12-21T01:00:00+09:00", "용법 원문"]]
+    assert projected["efficacy"] == [["2026-12-21T01:00:00+09:00", "효능 원문"]]
+    assert "미공개" not in str(projected)
+    monkeypatch.delitem(SOURCE_POLICY["mfds"]["roles"], "usage")
+    with pytest.raises(ValueError):
+        permit_label_fields(item, usage)

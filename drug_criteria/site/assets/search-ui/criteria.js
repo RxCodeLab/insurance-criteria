@@ -105,6 +105,7 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
     if(member&&newest&&String(record.sequence).split(':')[0]!==newest){
       revision.dataset.currentScope='';
       currentNote=el('span',undefined,'notice-current');currentNote.dataset.noticeCurrent='';currentNote.hidden=true;
+      if(primary)currentNote.dataset.card='primary';
     }
   }
   if(proofLink&&member?.proof?.length)proofLink.dataset.proof=JSON.stringify(member.proof);
@@ -185,6 +186,15 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
     }
     const {body,hasSections}=noticeBody(record);
     details.append(body);
+    if(primary&&/허가사항|허가\s*범위/.test(record.body)){
+      const label=details.closest?.('article')?.querySelector('.permit-label');
+      if(label){
+        const button=el('button','식약처 허가사항 보기','more');
+        button.type='button';
+        button.addEventListener('click',()=>{label.open=true;label.firstElementChild.focus()});
+        details.append(button);
+      }
+    }
     if(hasSections||Array.from(record.body).length>=600)details.append(jump('시행일·원문 링크로 돌아가기',head.id));
   },'rev'));
   return revision;
@@ -236,7 +246,7 @@ function criterionNode(items){
     return revision;
   };
   article.append(drawRevision(newest,true));
-  if((!newest.series||newest.series==='hira_drug')&&typeof appendPermitLabel==='function')appendPermitLabel(article,newest);
+  if(typeof appendPermitLabel==='function')appendPermitLabel(article,newest);
   const day=coverageDates?.current?.();
   if(items.matchType&&items.tier!=='semantic'){
     article.dataset.matchType=items.matchType;
@@ -390,14 +400,25 @@ function countsComplete(){
     (lanes.oncology&&direct||hiraProductsSettled())&&(!lanes.products||['ready','short','none'].includes(view.products.state))&&
     (!coveragePin||data.coverage.state==='ready')&&(!phasedSearch||view.supporting);
 }
+function criterionTotals(groups){
+  if(activeDatedResponse?.groups===groups&&activeDatedResponse.totals)return activeDatedResponse.totals;
+  let count=0,past=0,current=0;
+  for(const items of groups){
+    if(items.tier==='semantic')continue;
+    count++;
+    if(!items.matched)continue;
+    const state=careState(items.matched);
+    if(state==='시행 중')current++;
+    if(state==='종료'&&items.matched!==items[0])past++;
+  }
+  return {count,similar:groups.length-count,current,past};
+}
 function criteriaCount(groups){
-  const similar=groups.filter(items=>items.tier==='semantic').length,count=groups.length-similar;
+  const {count,similar,current,past}=criterionTotals(groups);
   if(filterHost&&groups.length&&!countsComplete())return '급여기준';
   const extra=similar?` · 유사 기준 ${similar.toLocaleString()}개`:'';
   if(!count)return coveragePin&&data.coverage.state!=='ready'?'현재 검색 자료에서 일치하는 급여기준 없음':'일치하는 급여기준 없음';
-  const past=groups.filter(items=>items.tier!=='semantic'&&items.matched&&items.matched!==items[0]&&careState(items.matched)==='종료').length;
   if(past){
-    const current=groups.filter(items=>items.tier!=='semantic'&&items.matched&&careState(items.matched)==='시행 중').length;
     const rest=count-current-past;
     return [current&&`해당 진료일 일치 ${current}개`,rest&&`그 밖의 급여기준 ${rest}개`,`과거 개정 일치 ${past}개`]
       .filter(Boolean).join(' · ')+extra;

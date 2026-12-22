@@ -545,11 +545,7 @@ def main() -> None:
         else:
             coverage, members = search_records.read_published_coverage(target_root)
     except (OSError, ValueError, KeyError, TypeError):
-        try:
-        labels = search_records.published_labels(args.site or search_records.PUBLIC, criterion_groups, target_day or "") if args.labels else {}
-    except (OSError, ValueError):
-        parser.exit(2, "오류: 게시된 허가사항을 확인할 수 없습니다.\n")
-    if args.json:
+        if args.json:
             parser.exit(2, "오류: 수록 범위 자료를 확인할 수 없습니다.\n")
         coverage, members = {}, {}
         print("경고: 수록 범위 자료를 확인할 수 없습니다.", file=sys.stderr)
@@ -639,6 +635,10 @@ def main() -> None:
                 reason = f"품목 일치: {name.split('_(', 1)[0]}" if matched else ""
                 drug_targets = [{**target, "reason": reason} for target in drug_targets]
                 break
+    try:
+        labels = search_records.published_labels(args.site or search_records.PUBLIC, criterion_groups, target_day or "") if args.labels else {}
+    except (OSError, ValueError):
+        parser.exit(2, "오류: 게시된 허가사항을 확인할 수 없습니다.\n")
     if args.json:
         displayed_query = (parsed["literal"] if parsed["filters"] and parsed["literal"] else
                            parsed["query"] if parsed["inline"] else " ".join(args.terms).strip())

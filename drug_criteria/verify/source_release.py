@@ -639,8 +639,11 @@ def verify_labels(site, files, data_root, permits):
     digest = sha256(raw).hexdigest()
     if f'<meta name="permit-labels" content="{index}" data-sha256="{digest}">' not in (site / "index.html").read_text():
         raise ValueError("허가사항 목록의 게시 지문이 다릅니다.")
+    routes = read_json(raw)
+    if policy.card_links(routes) not in (site / "index.html").read_bytes():
+        raise ValueError("약제 대상과 후속 기준 연결이 게시 목록과 다릅니다.")
     expected = {index}
-    for row in read_json(raw).values():
+    for row in routes.values():
         if (set(row) - {"target", "label", "sequence", "permits", "digest", "successors"}
                 or row.get("target") and row["target"] not in files
                 or any(unquote(link.partition("#")[0]) not in files for _, link in row.get("successors", []))):

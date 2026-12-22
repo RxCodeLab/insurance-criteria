@@ -1,7 +1,20 @@
-let permitDirectory;
+let permitDirectory,drugCardLinks;
 function appendPermitLabel(article,record){
   const pin=document.querySelector('meta[name="permit-labels"]');
   if(!pin)return;
+  drugCardLinks??=JSON.parse(document.getElementById('drug-card-links')?.textContent||'{}');
+  const linkInfo=drugCardLinks[record.key];
+  if(linkInfo?.target){
+    const line=el('p',undefined,'meta');
+    const link=el('a',linkInfo.label+' · 약제 대상 보기');
+    link.href=linkInfo.target;link.dataset.coverageLink='';coverageDates?.carry?.(link);
+    line.append(link);article.append(line);
+  }
+  for(const [title,path] of linkInfo?.successors||[]){
+    const link=el('a','후속 기준 · '+title);
+    link.href=path;link.dataset.coverageLink='';coverageDates?.carry?.(link);article.append(link);
+  }
+  if(record.series&&record.series!=='hira_drug')return;
   const day=coverageDates?.current?.();
   const details=el('details',undefined,'catalog permit-label'),body=el('div');
   details.append(el('summary','식약처 허가사항'),body);
@@ -13,14 +26,6 @@ function appendPermitLabel(article,record){
       await verifiedJson('mfds/labels/'+route.digest+'.json',route.digest):[];
     return {route,labels};
   },({route,labels})=>{
-    if(route?.target){
-      const link=el('a',route.label+' · 급여기준과 품목 보기');
-      link.href=route.target;link.dataset.coverageLink='';coverageDates?.carry?.(link);body.append(link);
-    }
-    for(const [title,path] of route?.successors||[]){
-      const link=el('a','후속 기준 · '+title);
-      link.href=path;link.dataset.coverageLink='';coverageDates?.carry?.(link);body.append(link);
-    }
     if(!labels.length){
       const message=el('p','이 개정에 연결된 허가 품목을 확인할 수 없습니다.','meta');
       const ingredient=record.aliases?.split('\n')[0];

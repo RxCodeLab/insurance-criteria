@@ -2,6 +2,7 @@ import json
 import re
 import unicodedata
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from html import unescape
 from urllib.parse import unquote
@@ -106,7 +107,7 @@ SOURCE_POLICY = {
              "field_grants": {"alias": ("lexical", "criterion-search", "reviewed-alias")},
              "roles": {
         "alias": ["lexical", "target-name"], "permit-display": ["target-display"],
-        "item": ["permit-detail"], "revision": ["permit-detail"],
+        "item": ["permit-detail"], "revision": ["permit-detail"], "usage": ["permit-detail"],
     }},
     "hira-product-catalogue": {"reuse": "공공누리 제1유형 (출처표시), 제3자 권리 포함 (저작권 표시)",
                                "url": "https://www.data.go.kr/data/15054445/openapi.do",
@@ -379,11 +380,25 @@ def public_sources(value):
 def permit_label_fields(item, usage):
     """Publish observation dates and verbatim label text, never inferred effective dates."""
     require_source_role("mfds", "revision", "permit-detail")
+    require_source_role("mfds", "usage", "permit-detail")
 
     def observations(records, field):
-        return sorted([[r["first_observed_at"], r[field]] for r in records
-                       if r.get(field) and r.get("first_observed_at")], reverse=True)
+        observed = []
+        for record in records:
+            if record.get(field) and record.get("first_observed_at"):
+                stamp = datetime.fromisoformat(record["first_observed_at"].replace("Z", "+00:00"))
+                if stamp.tzinfo is None:
+                    raise ValueError("허가사항 관측 시각에 시간대가 없습니다.")
+                observed.append([stamp.astimezone(timezone(timedelta(hours=9))).isoformat(), record[field]])
+        return sorted(observed, reverse=True)
 
     return {"item_seq": item["item_seq"], "name": item["item_name"], "status": item.get("status", ""),
             "efficacy": observations(item.get("revisions", ()), "ee_text"),
             "usage": observations(usage, "text")}
+
+
+def card_links(routes):
+    links = {key: {k: v for k, v in route.items() if k in ("label", "target", "successors")}
+             for key, route in routes.items()}
+    body = encoded(links).replace(b"<", b"\\u003c")
+    return b'<script type="application/json" id="drug-card-links">' + body + b'</script>'

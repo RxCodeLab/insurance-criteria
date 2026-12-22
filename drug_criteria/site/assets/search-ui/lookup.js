@@ -80,7 +80,7 @@ function settleDatedCriteria(groups){
     return groups;
   }
   const {empty}=datedLane(coverageDates.current());
-  activeDatedResponse=groups.length?{state:'answered',empty}:{state:empty.state,empty};
+  activeDatedResponse={state:groups.length?'answered':empty.state,empty,groups,totals:criterionTotals(groups)};
   return groups;
 }
 function hostedRequest(){

@@ -148,7 +148,10 @@ const CoverageDate=(()=>{
       note.hidden=!show;
       note.dataset.eligible=show?'true':'';
       note.dataset.checked=show?checked:'';
-      note.textContent=show?' · 기준 그대로':'';
+      if(note.dataset.card==='primary'){
+        note.textContent=show?' · '+currentNoticeLine(checked):'';
+        note.dataset.eligible='';
+      }else note.textContent=show?' · 기준 그대로':'';
       refreshCurrentLead();
     }
     let currentQueued=false;
