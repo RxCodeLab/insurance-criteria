@@ -175,7 +175,7 @@ def relation_row(record: dict, lookup: dict, *, candidate: bool = False) -> tupl
             else RELATION_LABELS[record["kind"]])
     when = f"{effective} 시행" if effective else interval_text(record["interval"])
     stated = not candidate and other and (record["kind"] in RELATION_VERBS or record["kind"] == "succeeds")
-    meta = ["" if stated else escape(kind), escape(notice), escape(when), *evidence_links(record)]
+    meta = [escape(when), escape(notice), "" if stated else escape(kind), *evidence_links(record)]
     return (f'<li {"data-candidate-row" if candidate else "data-target-row"}>{heading}'
             f'<p class="meta">{member_mark(member)} {" · ".join(part for part in meta if part)}</p></li>'), member
 
@@ -211,7 +211,8 @@ def regimen_row(records: list[dict], lookup: dict, checked: str) -> tuple[str, d
         notice = f'제{record["subject"]["notice_no"]}호 ' if record["subject"].get("notice_no") else ""
         steps.append(escape(notice + span))
     indication = subject.get("indication") or ""
-    meta = ["항암요법 구성 약제", escape(indication) if indication else "", *steps, *evidence_links(newest)]
+    earlier = f"이전 {', '.join(reversed(steps[:-1]))}" if len(steps) > 1 else ""
+    meta = [steps[-1], escape(indication) if indication else "", "항암요법 구성 약제", *evidence_links(newest), earlier]
     return (f'<li data-target-row>{title}'
             f'<p class="meta">{member_mark(member)} {" · ".join(part for part in meta if part)}</p></li>'), member
 

@@ -458,3 +458,21 @@ test('a card checked through another day keeps its own date beside the marker',a
   await null;
   assert.deepEqual(notes.map(note=>note.textContent),[' · 기준 그대로',' · 기준 그대로(2026-12-05 확인)']);
 });
+
+test('in a list row the lead sentence is appended after the status and date',async()=>{
+  const page=datePage('?date=20261201','2026-12-09T03:00:00Z',[],'/','20261208');
+  const appended=[],note={hidden:true,textContent:'',dataset:{},closest:()=>row};
+  const row={tagName:'LI',lastElementChild:null,querySelector:selector=>selector==='[data-notice-current]'?note:null,
+    append(node){appended.push(node);this.lastElementChild=node},
+    before(){throw new Error('the lead must stay inside its row')}};
+  page.notes.push(note);
+  const find=page.document.getElementById;
+  page.document.getElementById=id=>id==='notice-current-lead'?row.lastElementChild:find(id);
+  const mark={dataset:{kind:'operative',start:'20250201',checked:'20261208'},
+    closest:selector=>selector==='[data-current-scope]'?row:null};
+  page.controller.paintState(mark);await null;
+  page.controller.paintState(mark);await null;
+  assert.equal(appended.length,1);
+  assert.match(appended[0].textContent,/2026-12-08 확인/);
+  assert.equal(note.textContent,' · 기준 그대로');
+});

@@ -462,6 +462,8 @@ def test_one_regimen_row_lists_each_relation_notice_and_interval():
     markup, member = regimen_row(projected, {}, "20261208")
     assert markup.count("<li") == 1 and REGIMEN_QUOTE not in markup
     assert "제2025-210호 2025-10-01~2026-04-01" in markup and "제2026-88호 2026-04-02 시행" in markup
+    assert "</span> 제2026-88호 2026-04-02 시행 · " in markup
+    assert markup.endswith(" · 이전 제2025-210호 2025-10-01~2026-04-01</p></li>")
     assert "신장암(Kidney Cancer)" not in markup and member["valid_from"] == "20251001" and member["valid_to"] is None
 
 
@@ -531,7 +533,7 @@ def test_candidate_row_names_its_own_notice_and_marks_previous_edition_evidence(
                        "interval": {"start": "20260402", "end": None}})
     [projected] = publication.publishable([record], [], located([record]))
     markup, _ = relation_row(projected, {}, candidate=True)
-    assert "제2026-88호 · 2026-04-02 시행" in markup
+    assert "</span> 2026-04-02 시행 · 제2026-88호 · " in markup
     assert "이전 판 위치 · " in markup
 
 
@@ -546,7 +548,7 @@ def test_candidate_row_keeps_its_own_notice_when_its_regimen_row_has_none(monkey
     regimen = {"series": "hira_onc", "notice_number": "", "effective_date": ""}
     monkeypatch.setattr(targets, "node_markup", lambda node, lookup, open_text: ("nivolumab", (regimen, None)))
     markup, _ = targets.relation_row(projected, {}, candidate=True)
-    assert "후보 · 제2026-88호 · 2026-04-02 시행 · <a" in markup and ">이전 판 위치 · " in markup
+    assert "</span> 2026-04-02 시행 · 제2026-88호 · " in markup and "후보 · <a" in markup and ">이전 판 위치 · " in markup
 
 
 def test_large_mixtures_get_names_in_their_own_order_only():
