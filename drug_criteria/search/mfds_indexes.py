@@ -36,7 +36,9 @@ def published_permits(path, phrase, aliases):
                         if term in normalize_query_text(str(text))} for name in fields}
     matches = []
     for index_row, brand in enumerate(brands):
-        for tier, hit in enumerate((brand == term, brand.startswith(term), term in names[index_row],
+        for tier, hit in enumerate((brand == term, brand.startswith(term),
+                                   term in names[index_row] and not (re.fullmatch("[가-힣]주", term)
+                                       and re.match(r"(?:$|[0-9(\s])", names[index_row].partition(term)[2])),
                                    any(index[name][index_row] in term_hits[name] for name in fields))):
             if hit:
                 matches.append((tier, index_row))

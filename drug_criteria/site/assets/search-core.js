@@ -690,7 +690,11 @@ function matchMfds(index,terms){
     let tier=4;
     for(const term of terms)if(brand===term){tier=0;break}
     if(tier===4)for(const term of terms)if(brand.startsWith(term)){tier=1;break}
-    if(tier===4){const nameKey=index.nameKeys[r];for(const term of terms)if(nameKey.includes(term)){tier=2;break}}
+    if(tier===4){const nameKey=index.nameKeys[r];for(const term of terms)if(nameKey.includes(term)){
+      const end=nameKey.indexOf(term)+term.length;
+      if(/^[가-힣]주$/.test(term)&&(!nameKey[end]||/[0-9(\s]/.test(nameKey[end])))continue;
+      tier=2;break;
+    }}
     if(tier===4&&(entpHit[index.entp.ids[r]]||ingrHit[index.ingr.ids[r]]||ingrEngHit[index.ingrEng.ids[r]]))tier=3;
     if(tier<4)matches.push([tier,r]);
   }

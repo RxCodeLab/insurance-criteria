@@ -306,6 +306,7 @@ ARTIFACT_GRANTS = (
     ArtifactGrant("exact-shells", r"targets/(?:material|material-class|procedure|selective-material)\.html", "정확 조회", "pinned"),
     ArtifactGrant("exact-scripts", r"targets/stage4b-(?:core|page)\.js", "정확 조회", "pinned"),
     ArtifactGrant("mfds-index", r"mfds/(?:search-index|(?:blocks|grams)/[0-9]+)\.json", "식품의약품안전처", "pinned"),
+    ArtifactGrant("permit-labels", r"mfds/labels/(?:index|[a-f0-9]{64})\.json", "식품의약품안전처", "fields-and-pin", "permit-labels"),
     ArtifactGrant("mfds-items", r"mfds/items/[0-9]{9}\.json", "식품의약품안전처", "fields-and-pin", "mfds-items"),
     ArtifactGrant("product-index", r"search-products(?:|/codes/[a-z0-9]{3}|/names/[0-9]+|/groups/[a-f0-9]{64})\.json", "약가기준정보조회·의약품안전나라", "fields-and-pin", "product-index"),
 )
@@ -373,3 +374,16 @@ def public_sources(value):
             "field_policy_sha256": field_policy_digest(),
             "sources": [dict(zip(("source", "edition", "publisher", "attribution", "reuse"), row))
                         for row in sorted(sources, key=encoded)]}
+
+
+def permit_label_fields(item, usage):
+    """Publish observation dates and verbatim label text, never inferred effective dates."""
+    require_source_role("mfds", "revision", "permit-detail")
+
+    def observations(records, field):
+        return sorted([[r["first_observed_at"], r[field]] for r in records
+                       if r.get(field) and r.get("first_observed_at")], reverse=True)
+
+    return {"item_seq": item["item_seq"], "name": item["item_name"], "status": item.get("status", ""),
+            "efficacy": observations(item.get("revisions", ()), "ee_text"),
+            "usage": observations(usage, "text")}

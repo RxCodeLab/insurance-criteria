@@ -4,7 +4,7 @@ import json
 import math
 import re
 from collections import Counter, defaultdict
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from hashlib import sha256
 from pathlib import Path
 
@@ -50,6 +50,7 @@ FIELD_DECODERS = {
     "exact-shards": "exact",
     "target-routes": "target-routes",
     "target-page": "target-page",
+    "permit-labels": "permit-labels",
     "mfds-items": "mfds-items",
     "product-index": "product-index",
 }
@@ -179,6 +180,7 @@ def verify_source_release(site, audit, *, files, data_root, permit_replay):
             raise ValueError("게시 출처의 필드 사용 범위가 일치하지 않습니다.")
     covered.add(MANIFEST_PATH)
     verify_pinned_artifacts(files, value)
+    covered.update(verify_labels(site, files, data_root, permits))
     criteria = verify_search_index(site, value["field_bindings"], coverage, value["receipts"], permits=permits)
     covered.update(("search-index.json", "documents-index.json"))
     has_lookup = "search-lookup.json" in files
@@ -625,3 +627,38 @@ def verified_archived_inventory(audit_dir, receipt_sha256):
             or file_sha256(audit_dir / AUDIT_NAME) != receipt["audit_sha256"]):
         raise ValueError("보관한 게시 파일 목록 또는 출처 감사 목록이 일치하지 않습니다.")
     return receipt
+
+
+def verify_labels(site, files, data_root, permits):
+    root = "mfds/labels/"
+    paths = {path for path in files if path.startswith(root)}
+    if not paths:
+        return set()
+    index = root + "index.json"
+    raw = (site / index).read_bytes()
+    digest = sha256(raw).hexdigest()
+    if f'<meta name="permit-labels" content="{index}" data-sha256="{digest}">' not in (site / "index.html").read_text():
+        raise ValueError("허가사항 목록의 게시 지문이 다릅니다.")
+    expected = {index}
+    for row in read_json(raw).values():
+        if (set(row) - {"target", "label", "sequence", "permits", "digest", "successors"}
+                or row.get("target") and row["target"] not in files
+                or any(unquote(link.partition("#")[0]) not in files for _, link in row.get("successors", []))):
+            raise ValueError("허가사항의 연결 대상이 유효하지 않습니다.")
+        if not row["permits"]:
+            continue
+        if not re.fullmatch("[0-9a-f]{64}", row["digest"]):
+            raise ValueError("허가사항 파일 지문이 올바르지 않습니다.")
+        path = root + row["digest"] + ".json"
+        expected.add(path)
+        fields = []
+        for seq in row["permits"]:
+            if seq not in permits:
+                raise ValueError("게시하지 않은 품목의 허가사항입니다.")
+            source = read_json((data_root / "mfds/items" / (seq + ".json")).read_bytes())
+            fields.append(policy.permit_label_fields(source, source.get("usage_revisions", ())))
+        if encoded(fields) != (site / path).read_bytes() or sha256(encoded(fields)).hexdigest() != row["digest"]:
+            raise ValueError("허가사항이 식약처 관측 자료와 일치하지 않습니다.")
+    if paths != expected:
+        raise ValueError("허가사항 파일의 목록이 일치하지 않습니다.")
+    return paths

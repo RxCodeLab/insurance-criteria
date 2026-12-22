@@ -10,7 +10,7 @@ from drug_criteria.contracts.coverage_dates import (member_state, proven_state, 
 from drug_criteria.contracts.hira_products import SOURCE_CREDIT, SOURCE_PAGE
 from drug_criteria.contracts.site_series import book_page_label, notice_heading, notice_member, printed_pages
 from drug_criteria.search.drug_targets import TARGET_TYPES, target_path
-from drug_criteria.search.names import iso_date
+from drug_criteria.search.names import FORM_MARKERS, brand_name, iso_date, title_form
 from drug_criteria.site.assets import ASSETS, compact_css, icon_links
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
 from drug_criteria.site.criterion import CURRENT_NOTE, kind_date, record_source, source_name, stale_notice
@@ -580,3 +580,49 @@ def target_pages(targets: dict, slugs: dict, *, groups, catalog, members, produc
                                  collected=collected, slugs=slugs, labels=labels, checked_through=checked_through,
                                  faq=(faq or {}).get(identifier), newest_notices=newest_notices)
         yield path, page.replace(FOOTER_LABEL_PLACEHOLDER, footer) + "\n"
+
+
+def label_routes(targets, slugs, groups, catalog, members, permits, witnesses, relations):
+    """Bind drugs to reviewed target memberships independently of the incoming query."""
+    lookup = record_lookup(groups, catalog, members)
+    targets_by_key = defaultdict(set)
+    for identifier, target in targets.items():
+        for edge in target["applies"]:
+            if found := lookup.get(node_key(edge["subject"])):
+                targets_by_key[found[0]["identity"]].add(identifier)
+        for key in target["hira"]:
+            targets_by_key[key].add(identifier)
+    routes = {}
+    for group in groups:
+        row = group[0]
+        key = row["identity"]
+        ids = targets_by_key[key]
+        if len(ids) != 1:
+            continue
+        identifier, = ids
+        target = targets[identifier]
+        title = row.get("matching_title", row["title"])
+        form = title_form(title)
+        names = title.partition("품명")[2].partition(")")[0]
+        candidates = sorted(target["permits"].intersection(witnesses.get(key, ())))
+        selected = []
+        for seq in candidates:
+            brand = brand_name(permits[seq]["item_name"])
+            if not brand:
+                continue
+            if names:
+                if not re.search(r"(?<![a-zA-Z0-9가-힣])" + re.escape(brand) + r"(?=$|[ ,·/]|등)", names):
+                    continue
+            elif not form or not FORM_MARKERS[form].search(brand):
+                continue
+            selected.append(seq)
+        routes[key] = {"target": target_path(slugs[identifier]), "label": target["label"],
+                       "sequence": row["sequence"], "permits": selected}
+    for edge in relations:
+        if edge["kind"] != "succeeds":
+            continue
+        before, after = [lookup.get(node_key(edge[k])) for k in ("target", "subject")]
+        if before and after:
+            route = routes.setdefault(before[0]["identity"], {"permits": []})
+            route.setdefault("successors", []).append([after[0]["title"], after[2].removeprefix(ROOT)])
+    return routes

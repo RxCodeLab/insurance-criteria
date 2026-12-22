@@ -571,3 +571,33 @@ def restore_truncated_bodies(records: list[dict]) -> list[dict]:
     except sqlite3.DatabaseError:
         pass
     return restored
+
+
+def published_labels(public, groups, day):
+    """Read only explicitly requested label bundles for the selected editions."""
+    raw = _pinned_bytes(public, "permit-labels", "mfds/labels/index.json")
+    if not raw:
+        raise ValueError("허가사항 목록을 확인할 수 없습니다.")
+    routes = json.loads(raw)
+    result = {}
+    for group in groups:
+        record = group.records[0]
+        key = record["key"]
+        if key not in routes:
+            continue
+        route = routes[key]
+        labels = []
+        if route.get("digest") and route["sequence"] == record["sequence"]:
+            checksum = route["digest"]
+            if len(checksum) != 64 or any(c not in "0123456789abcdef" for c in checksum):
+                raise ValueError("허가사항 지문이 잘못되었습니다.")
+            content = (public / "mfds/labels" / (checksum + ".json")).read_bytes()
+            if hashlib.sha256(content).hexdigest() != checksum:
+                raise ValueError("허가사항 지문이 다릅니다.")
+            labels = json.loads(content)
+            for item in labels:
+                for field in ("efficacy", "usage"):
+                    item[field] = next((r for r in item[field] if r[0][:10].replace("-", "") <= day), None)
+        result[key] = {field: route[field] for field in ("target", "label", "successors") if field in route}
+        result[key]["items"] = labels
+    return result

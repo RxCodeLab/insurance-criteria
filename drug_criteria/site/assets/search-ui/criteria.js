@@ -236,6 +236,7 @@ function criterionNode(items){
     return revision;
   };
   article.append(drawRevision(newest,true));
+  if((!newest.series||newest.series==='hira_drug')&&typeof appendPermitLabel==='function')appendPermitLabel(article,newest);
   const day=coverageDates?.current?.();
   if(items.matchType&&items.tier!=='semantic'){
     article.dataset.matchType=items.matchType;

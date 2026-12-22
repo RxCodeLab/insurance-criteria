@@ -39,6 +39,7 @@ class SiteInputs:
     stale_sources: dict[str, str] = field(default_factory=dict)
     source_dates: dict[str, str] = field(default_factory=dict)
     permit_links: dict = field(default_factory=dict)
+    usage: dict = field(default_factory=dict)
     permit_route_drift: list = field(default_factory=list)
 
     @property
@@ -83,13 +84,14 @@ def load_site_inputs(data_root: Path, *, publication: PublicationRecords | None 
     permit_links, permit_route_drift = {}, []
     if products and items.is_dir():
         permit_links, permit_route_drift = audited_exact_links(read_permit_link_inputs(data_root, products=products))
+    usage = {}
     return SiteInputs(
         publication.documents, publication.hira_documents,
         resolve_class_headings(publication.documents, names), redirects,
         collected,
-        tuple(iter_mfds_records(items)) if items.is_dir() else None,
+        tuple(iter_mfds_records(items, usage=usage)) if items.is_dir() else None,
         series_documents or [], series_notes or {},
-        hira_reviewed_through=snapshot[1]["as_of"] if snapshot else "", hira_products=products,
+        usage=usage, hira_reviewed_through=snapshot[1]["as_of"] if snapshot else "", hira_products=products,
         hira_products_fetched_on=products_fetched_on(data_root),
         mfds_checked_through=str((MfdsState(sync_path=data_root / "mfds" / "sync.json").load_sync() or {})
                                  .get("last_change_date") or ""),

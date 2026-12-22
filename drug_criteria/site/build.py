@@ -13,7 +13,7 @@ from drug_criteria.contracts.source_authorization import MANIFEST_PATH as SOURCE
 from drug_criteria.contracts.source_authorization import (
     FieldGrant, COVERAGE_CONTRACT_FIELDS, LOOKUP_RESPONSE_ORIGIN_FIELDS, REVIEWED_CLAIMS_PATH, REVIEWED_CLAIMS_SCRIPT,
     RESPONSE_DEFAULT_META, RESPONSE_ORIGINS_PATH, SOURCE_POLICY, compile_field, content_hash, encoded, public_sources,
-    require_product_permit_grant, require_source_role, response_build_id, response_feed_runs, response_page_spec,
+    permit_label_fields, require_product_permit_grant, require_source_role, response_build_id, response_feed_runs, response_page_spec,
     search_join_grant,
 )
 from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_grams, document_index_bytes
@@ -41,7 +41,7 @@ from drug_criteria.site.source_manifest import (
     compile_search_projection, compile_target_fields, manifest as source_manifest,
     verify_search_projection, verify_target_relations, target_heading_receipt,
 )
-from drug_criteria.site.targets import target_pages
+from drug_criteria.site.targets import label_routes, target_pages
 from drug_criteria.site.urls import SITE_URL, crawler_files, page_redirects, page_slugs
 
 
@@ -203,6 +203,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     footer = latest_notice_label(inputs.documents) + last_success_label(inputs.latest_collected, inputs.stale_sources)
     target_digest, target_entries = "", []
     target_authorizations = {}
+    label_pin = ""
     target_routes = None
     if inputs.relations is not None:
         permits = [item for _, item in inputs.mfds_items or ()]
@@ -214,6 +215,18 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         slugs = target_slugs(targets)
         product_records = {row["insurance_code"]: row for row in inputs.hira_products}
         permit_records = {item["item_seq"]: item for item in permits}
+        if source_guard and inputs.usage:
+            routes = label_routes(targets, slugs, groups, catalog, members, permit_records, name_witnesses, inputs.relations)
+            for route in routes.values():
+                if not route["permits"]:
+                    continue
+                labels = encoded([permit_label_fields(permit_records[seq], inputs.usage.get(seq, ()))
+                                  for seq in route["permits"]])
+                route["digest"] = sha256(labels).hexdigest()
+                emit(f'mfds/labels/{route["digest"]}.json', labels)
+            directory = encoded(routes)
+            emit("mfds/labels/index.json", directory)
+            label_pin = sha256(directory).hexdigest()
         if source_guard and audit is not None:
             target_routes = compile_target_routes(
                 targets, slugs, inputs.hira_products, inputs.hira_products_fetched_on
@@ -287,6 +300,9 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         home = approved_home(inputs, books, mfds_build, lookup_bytes=lookup_bytes, product_digest=product_digest,
                              target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=grams,
                              collected=search_collected, claims_pin=claims_pin, response_meta=response_meta)
+    if label_pin:
+        meta = f'<meta name="permit-labels" content="mfds/labels/index.json" data-sha256="{label_pin}">'
+        home = home.replace(b"</head>", meta.encode() + b"</head>", 1)
     if stage4b_assets is not None:
         stage4b_assets.check_home(home, *shared)
         if report_size:

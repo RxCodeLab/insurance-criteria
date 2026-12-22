@@ -478,6 +478,7 @@ def main() -> None:
     for facet, label in (("area", "대상 영역"), ("type", "자료 종류"), ("cancer", "암종"), ("line", "치료차수")):
         options.add_argument("--" + facet, help=label)
     options.add_argument("--in-force", action="store_true", help="진료일에 시행이 확인된 급여기준")
+    options.add_argument("--labels", action="store_true", help="약제 기준에 연결된 식약처 허가사항과 확인일 표시")
     options.add_argument("--json", action="store_true", help="검색 결과를 JSON으로 출력")
     options.add_argument("--response", action="store_true", help="진료일과 근거를 검증한 기준 응답을 JSON으로 출력")
     options.add_argument("--response-data", type=Path, help="진료일 응답에 사용할 원장 및 수집 기록 경로")
@@ -544,7 +545,11 @@ def main() -> None:
         else:
             coverage, members = search_records.read_published_coverage(target_root)
     except (OSError, ValueError, KeyError, TypeError):
-        if args.json:
+        try:
+        labels = search_records.published_labels(args.site or search_records.PUBLIC, criterion_groups, target_day or "") if args.labels else {}
+    except (OSError, ValueError):
+        parser.exit(2, "오류: 게시된 허가사항을 확인할 수 없습니다.\n")
+    if args.json:
             parser.exit(2, "오류: 수록 범위 자료를 확인할 수 없습니다.\n")
         coverage, members = {}, {}
         print("경고: 수록 범위 자료를 확인할 수 없습니다.", file=sys.stderr)
@@ -665,7 +670,7 @@ def main() -> None:
         sections, jumps = result_layout(sections, criterion_groups, price_lead, price_other, price_archive, price_brand,
                                         price_brand in permit_brands, permits, permit_summary, documents, drug_targets,
                                         scope, alternate_links, bool(permits) and not filters)
-        print(json.dumps({"procedure_name": procedure, "build_id": coverage.get("build_id"), "query": parsed, "date": target_day,
+        print(json.dumps({**({"permit_labels": labels} if args.labels else {}), "procedure_name": procedure, "build_id": coverage.get("build_id"), "query": parsed, "date": target_day,
                           "groups": [rendered_group(group, phrase, action_context) for group in criterion_groups], "material": material,
                           "routes": [result_route(row) for row in routes], "navigation_routes": stage4b_targets, "drug_targets": drug_targets,
                           "products": products, "permits": sorted(permits), "permit_strengths": permit_strengths,
@@ -706,6 +711,16 @@ def main() -> None:
         if group.tier == "semantic" and position == len(direct):
             print(f"\n{SIMILAR_NOTE}")
         print(f"\n== {newest['title'][:80]}{label}")
+        if bundle := labels.get(newest["key"]):
+            print("  식약처 허가사항", bundle.get("label", ""), bundle.get("target", ""))
+            for item in bundle["items"]:
+                print(item["name"], permit_detail_url(item["item_seq"]))
+                for title, field in (("효능·효과", "efficacy"), ("용법·용량", "usage")):
+                    if revision := item[field]:
+                        print(title, "식약처 공개 자료", revision[0][:10], "확인")
+                        print(revision[1])
+                    else:
+                        print(title, "선택한 진료일까지 확인한 자료가 없습니다.")
         if group.match_type:
             print(f"  {group_summary(group)}")
         if newest.get("series_label"):

@@ -18,7 +18,7 @@ def has_clean_current_text(record: dict) -> bool:
     return not EE_MARKUP_LEFTOVER.search(str(revisions[0].get("ee_text") or ""))
 
 
-def iter_mfds_records(items: Path):
+def iter_mfds_records(items: Path, *, usage=None):
     for path in sorted(items.glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
         if record.get("complete") is not True:
@@ -31,4 +31,6 @@ def iter_mfds_records(items: Path):
                 {field: revision[field] for field in MFDS_PUBLIC_REVISION_FIELDS if field in revision}
                 for revision in revisions
             ]
+            if usage is not None and record.get("usage_revisions"):
+                usage[record["item_seq"]] = record["usage_revisions"]
             yield path.name, published
