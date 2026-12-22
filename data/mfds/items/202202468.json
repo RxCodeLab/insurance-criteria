@@ -28,10 +28,18 @@
    "revision_id": "202202468-c6fe209d",
    "content_sha256": "c6fe209db7a2dbc1fb42c5f92b5cc5916a8b4890adaac436ca1b335fea17eb77",
    "text": "1일 3회 복용하되, 복용간격을 4시간 이상으로 한다. - 만 15세 이상 : 1회 1환",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202468/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202468/UD",
+   "official_revision_date": "20220613"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:02:18Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "c6fe209db7a2dbc1fb42c5f92b5cc5916a8b4890adaac436ca1b335fea17eb77",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202468/UD"
  ]
 }

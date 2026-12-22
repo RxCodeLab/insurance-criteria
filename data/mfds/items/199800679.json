@@ -17,10 +17,12 @@
    "revision_id": "199800679-9b986dc4",
    "content_sha256": "9b986dc46e64f5ba0c0acdb6e68523a332981ffc3ed48be72bf08b65cc4d0fc9",
    "ee_text": "포도상구균속, 연쇄상구균속, 프로테우스속, 녹농균, 인플루엔자균과 같은 이 약 감성균에 의한 다음 감염증 : 중이염, 외이염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800679/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:41Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800679/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:52:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9b986dc46e64f5ba0c0acdb6e68523a332981ffc3ed48be72bf08b65cc4d0fc9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800679/EE"
  ]
 }

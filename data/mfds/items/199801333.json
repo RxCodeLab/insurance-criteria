@@ -17,10 +17,12 @@
    "revision_id": "199801333-688c815c",
    "content_sha256": "688c815cb6d729fe014416687ac496400ebd1aefff2a0ff861b4913a4e80e647",
    "ee_text": "다음 뇌혈관질환의 예방 및 치료 : 뇌순환부전에 의한 기질적·기능적 증상(기억력·주의력장애 등), 충격사고·두부외상후유증, 노년기 뇌경화 및 동맥경화에 의한 정신장애, 고혈압성 망막병증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801333/EE",
+   "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801333/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:55:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "688c815cb6d729fe014416687ac496400ebd1aefff2a0ff861b4913a4e80e647",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801333/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202202795-56ca79cd",
    "content_sha256": "56ca79cdcb13d68bb63d4c433286e09447130831aa0cb93525b36dab0bf0e368",
    "text": "만 15세 이상 1회 10 mL을 1일 3회 복용한다. 복용간격은 4시간 이상으로 한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202795/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202795/UD",
+   "official_revision_date": "20220705"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:06:44Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "56ca79cdcb13d68bb63d4c433286e09447130831aa0cb93525b36dab0bf0e368",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202795/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199801567-4bc5e318",
    "content_sha256": "4bc5e318545e29e2aaf399332cd11f8496c0aa4c923fb61196bcf1131582885b",
    "ee_text": "급성백혈병(만성골수성 백혈병 포함)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801567/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:54Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801567/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:57:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4bc5e318545e29e2aaf399332cd11f8496c0aa4c923fb61196bcf1131582885b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801567/EE"
  ]
 }

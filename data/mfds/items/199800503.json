@@ -17,10 +17,12 @@
    "revision_id": "199800503-3e7e9bb8",
    "content_sha256": "3e7e9bb846fa5fe82e33b896e4d2ea3c06b801c0097d3b9303de62cc1ae6976a",
    "ee_text": "말기 신부전환자의 고인산혈증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800503/EE",
+   "ee_doc_id": "17",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:31:40Z",
-   "last_observed_at": "2026-12-13T05:25:12Z"
+   "last_observed_at": "2026-12-13T05:25:12Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800503/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:51:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3e7e9bb846fa5fe82e33b896e4d2ea3c06b801c0097d3b9303de62cc1ae6976a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800503/EE"
  ]
 }

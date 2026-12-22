@@ -17,10 +17,12 @@
    "revision_id": "199800924-57896aa0",
    "content_sha256": "57896aa09c9d9d3278b04f02ac60f12f0f62ef94c4983fa112d2517a0955e2ac",
    "ee_text": "멀미에 의한 어지러움, 구토, 두통의 예방 및 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800924/EE",
+   "ee_doc_id": "20",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:12Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800924/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:53:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "57896aa09c9d9d3278b04f02ac60f12f0f62ef94c4983fa112d2517a0955e2ac",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199800924/EE"
  ]
 }

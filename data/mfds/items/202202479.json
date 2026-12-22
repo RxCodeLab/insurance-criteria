@@ -28,10 +28,18 @@
    "revision_id": "202202479-8da79d8a",
    "content_sha256": "8da79d8a4853433061e004bdcc52d86a242f012b9451db400345a418397e41a6",
    "text": "무방비한 성교 후 또는 피임의 실패 후 가능한 한 빨리, 늦어도 120시간(5일) 이내에 이 약 1정을 복용한다. 복용 후 3시간 이내에 토했을 경우에는 즉시 이 약 1정을 다시 복용한다. 식사와 관계없이 복용할 수 있으며 월경주기 중 어느 시점에서도 복용할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202479/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202479/UD",
+   "official_revision_date": "20220614"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:02:22Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "8da79d8a4853433061e004bdcc52d86a242f012b9451db400345a418397e41a6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202479/UD"
  ]
 }

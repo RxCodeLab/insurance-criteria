@@ -17,10 +17,12 @@
    "revision_id": "199801797-8b945aec",
    "content_sha256": "8b945aec20590cdc1f475b8243071c21bb7c67cbbe14f2fe5fadcf8ba2faa49d",
    "ee_text": "보혈, 진통, 진경(복통)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801797/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:49Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801797/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-21T22:57:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8b945aec20590cdc1f475b8243071c21bb7c67cbbe14f2fe5fadcf8ba2faa49d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199801797/EE"
  ]
 }

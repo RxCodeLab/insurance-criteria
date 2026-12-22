@@ -28,10 +28,18 @@
    "revision_id": "202202913-b953b1b7",
    "content_sha256": "b953b1b7e42edffa82d073d04f7dd5c5237d6ec17303fdbcb2fa89ed7cce6ac4",
    "text": "보통 성인 1회 1병, 1일 1～2회 식전 또는 식간에 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202913/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:23Z",
-   "last_observed_at": "2026-12-13T05:27:23Z"
+   "last_observed_at": "2026-12-13T05:27:23Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202913/UD",
+   "official_revision_date": "20220715"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:08:19Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "b953b1b7e42edffa82d073d04f7dd5c5237d6ec17303fdbcb2fa89ed7cce6ac4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202913/UD"
  ]
 }

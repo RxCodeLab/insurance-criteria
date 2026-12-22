@@ -28,10 +28,18 @@
    "revision_id": "202202398-94bd2478",
    "content_sha256": "94bd2478245806fe21e5c97391ab2caeb8f6949731bcf46c823be50514c51399",
    "text": "16세 이상 1회 1정(10mg), 1일 2정(20mg)까지 복용할 수 있다. 이 약은 혀 위에 놓고 타액으로 녹여 삼키거나 또는 물과 함께 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202398/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202398/UD",
+   "official_revision_date": "20220609"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:01:44Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "94bd2478245806fe21e5c97391ab2caeb8f6949731bcf46c823be50514c51399",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202398/UD"
  ]
 }

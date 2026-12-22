@@ -28,10 +28,18 @@
    "revision_id": "202202743-d3e59585",
    "content_sha256": "d3e595856b07df805647de7f9ef52f8584ce749f013772dc53ae7ac86c0afd1b",
    "text": "필요시 2~3시간마다 각 비강내(코안)에 분무(뿌림) - 영아 : 1회 분무(뿌림) - 1개월~12개월 : 1~2회 분무(뿌림) - 1세~2세 : 1~3회 분무(뿌림) - 2세~5세 : 1~4회 분무(뿌림) - 5세~8세 : 1~5회 분무(뿌림) - 8세~12세 : 1~6회 분무(뿌림) - 성인 : 1~8회 분무(뿌림) 비강(코안)에 노즐을 삽입한 후 끝부분이 약간 뒤쪽으로 향하도록 한다. 펌프를 세게 눌러 분무제를 활성화시킨 다음 양쪽 비강(코안)으로 소정량을 분무한(뿌린) 후에 10초간 고개를 우측으로 젖힌 후 다시 좌측으로 10초간 젖혀준다. 그 후 손으로 코를 꼭 잡고 비강(코안)을 막은 상태에서 10초간 고개를 앞으로 숙인다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202743/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202743/UD",
+   "official_revision_date": "20220701"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:06:12Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "d3e595856b07df805647de7f9ef52f8584ce749f013772dc53ae7ac86c0afd1b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202743/UD"
  ]
 }

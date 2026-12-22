@@ -28,10 +28,18 @@
    "revision_id": "202202380-ee66f2e6",
    "content_sha256": "ee66f2e6bacde6573214624cb9421dcdd70de709997d0d830d696b3913f47046",
    "text": "성인 및 만 15세 이상 청소년 : 1회 1캡슐, 1일 2회 아침, 저녁에 복용한다. 만 15세 미만 소아: 이 약에 대한 안전성 및 유효성이 확립되지 않았다. 신장애 환자 : 사용상의 주의사항 “4. 다음과 같은 사람은 이 약을 복용(사용)하기 전에 의사, 치과의사, 약사와 상의할 것 9) 신장애 환자”항 참조.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202380/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:22Z",
-   "last_observed_at": "2026-12-13T05:27:22Z"
+   "last_observed_at": "2026-12-13T05:27:22Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202380/UD",
+   "official_revision_date": "20220608"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-21T23:01:13Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "ee66f2e6bacde6573214624cb9421dcdd70de709997d0d830d696b3913f47046",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202202380/UD"
  ]
 }
