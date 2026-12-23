@@ -97,11 +97,11 @@ def group_summary(group, badge=False):
         start = member.get("valid_from") or matched["effective_date"]
         end = member.get("valid_to") or matched.get("valid_to")
         when = ([f"{date_label(start)} 시행"] if start else []) + ([f"{date_label(end)} 종료"] if end else [])
-        summary = " · ".join([f"다른 판의 {summary}", matched["care_state"], *when])
+        summary = ", ".join([f"다른 판의 {summary}", matched["care_state"], *when])
     if badge and group.tier != "related":
         summary = ""
-    counts = " · ".join(f"{state} {states.count(state)}" for state in dict.fromkeys(states))
-    return f"{summary and summary + ' · '}묶인 자료 {len(states)}건" + (f" · {counts}" if len(set(states)) > 1 else "")
+    counts = ", ".join(f"{state} {states.count(state)}" for state in dict.fromkeys(states))
+    return f"{summary and summary + ', '}묶인 자료 {len(states)}건" + (f"({counts})" if len(set(states)) > 1 else "")
 
 
 def carried_action(path, context):

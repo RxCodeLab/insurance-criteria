@@ -183,13 +183,13 @@ for(const [label,rates,summary] of [
       assert.equal(rendered.textContent.split(summary).length-1,rendered===section&&label==='agreed'?3:1);
       if(label==='conflicting'&&rendered===host)assert.doesNotMatch(rendered.textContent,/50%|80%|90%/);
       if(rendered===section)for(const [scope,,,fields] of groups)
-        assert.match(rendered.textContent,new RegExp('적용 범위 '+Stage4b.selectiveScope(scope)+' · 본인부담률 '+fields.copay_rate[0]));
+        assert.match(rendered.textContent,new RegExp('적용 범위 '+Stage4b.selectiveScope(scope)+'( ·|,) 본인부담률 '+fields.copay_rate[0]));
       for(let i=0;i<groups.length;i++){
         assert.match(rendered.textContent,new RegExp('적용 범위 적용'+(i+1)));
         assert.match(rendered.textContent,new RegExp(groups[i][3].code_name[0]));
         for(const column of [2,3,4]){
           const address=locator(10+i,column)[6];
-          assert.ok(tag(rendered,'A').some(a=>a.href===address&&a.textContent.includes('행 '+(10+i)+' · 열 '+column)));
+          assert.ok(tag(rendered,'A').some(a=>a.href===address&&new RegExp('행 '+(10+i)+'( ·)? 열 '+column).test(a.textContent)));
         }
       }
     }
@@ -394,8 +394,8 @@ test('selective qualifiers appear alongside their own source columns in home res
   const section=render(Stage4b,rows);
   const links=tag(section,'A').filter(a=>a.textContent.startsWith('구분'));
   assert.deepEqual(links.map(a=>a.textContent),[
-    '구분 뇌색전방어기구 거치술용 기구 · 제2025-22호 · 행 75 · 열 5',
-    '구분 뇌색전방어기구 거치술용 GUIDE WIRE · 제2025-22호 · 행 76 · 열 5',
+    '구분 뇌색전방어기구 거치술용 기구 제2025-22호 행 75 열 5',
+    '구분 뇌색전방어기구 거치술용 GUIDE WIRE 제2025-22호 행 76 열 5',
   ]);
   assert.equal(links[0].href,locator(75,5)[6]);
   assert.equal(tag(section,'A').filter(a=>a.textContent==='본인부담률 80%').length,2);
@@ -433,12 +433,12 @@ test('S0435 renders the dated decision 39 lead and a mixed result keeps it once 
     const lead=()=>descendants(root).filter(node=>node.id==='notice-current-lead');
     assert.equal(lead().length,1);
     assert.equal(lead()[0].textContent,"법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(2026-12-12 확인).");
-    assert.match(lead()[0].parentElement.textContent,/SEEG Electrode.*제2022-248호 · 기준 그대로.*출처/);
+    assert.match(lead()[0].parentElement.textContent,/SEEG Electrode.*제2022-248호 기준 그대로.*출처/);
     if(day==='20261213')assert.match(lead()[0].parentElement.textContent,/해당일 확인 불가.*2026-12-12까지 시행 중 확인/);
 
     const ranked=run(`()=>{
       const section=el('section');section.id='sec-criteria';
-      const list=el('ul'),row=el('li'),notice=el('span',' · 기준 그대로');
+      const list=el('ul'),row=el('li'),notice=el('span',' 기준 그대로');
       row.dataset.currentScope='';
       row.append(noticeLink('2023','보건복지부 고시'),notice);
       Object.assign(notice.dataset,{noticeCurrent:'',eligible:'true',checked:'20261209'});
@@ -523,4 +523,12 @@ test('a code row keeps its state, its dates and its links on separate lines',()=
     ['V193','해당일 확인 불가 보건복지부 산정특례','2026-12-08까지 산정특례 목록 근거 확인','출처2026-12-08 확인 내용 보기']);
   assert.equal(item.children[1].children[0].className,'coverage-state');
   assert.equal(item.children.at(-1).className,'row-links');
+});
+
+test('a state already named in the source label is not printed again',()=>{
+  const {run}=page();
+  const render=run('(stage,row)=>{globalThis.Stage4b=stage;view={query:"s0435"};return stage4bSection("procedure","행위 자료",[row])}');
+  const line=row=>tag(render(Stage4b,{operation:'medical',...row}),'LI')[0].children[1].textContent;
+  assert.equal(line({namespace:'15021028',label:'S0435',state:'수가 코드 관측'}).split('수가 코드 관측').length,2);
+  assert.match(line({namespace:'15077713',label:'자473가',state:'심사년도 통계'}),/심평원 행위 통계.*심사년도 통계/);
 });

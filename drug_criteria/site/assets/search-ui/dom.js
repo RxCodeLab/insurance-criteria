@@ -1,16 +1,24 @@
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const facts=(parts,cls='meta')=>{
+  const line=el('p',undefined,cls+' facts');
+  for(const part of parts.filter(Boolean)){
+    if(line.childNodes.length)line.append(' ');
+    line.append(typeof part==='string'?el('span',part):part);
+  }
+  return line;
+};
 const actionLabels=__ACTION_LABELS__;
 const actionLabel=action=>actionLabels[action]??action;
 const criterionRevisionDate=record=>[
   record.baseline_date&&!record.notice_url?`${dateLabel(record.baseline_date)} 기준 수록`:'',
   record.effective_date?`${dateLabel(record.effective_date)} 시행`:record.notice_deleted?`${dateLabel(record.notice_deleted)} 삭제`:record.date_note?'해당일 확인 불가':'시행일 미상',
-].filter(Boolean).join(' · ');
+].filter(Boolean).join(', ');
 const DATED_KINDS=new Set(['신설','변경','삭제']);
 const revisionDateText=record=>record.effective_date&&DATED_KINDS.has(record.action)&&!record.hira_url
-  ?`${dateLabel(record.effective_date)} 시행 · ${record.action}`:criterionRevisionDate(record);
+  ?`${dateLabel(record.effective_date)} 시행 (${record.action})`:criterionRevisionDate(record);
 const bookSources={hira_onc:'심평원 항암요법',hira_guideline:'심평원 심사지침'};
 const sourceName=record=>bookSources[record.series]||(record.hira_url?'심평원 보험인정기준':'보건복지부 고시');
-const versionHeader=(record,separator=' · ')=>{
+const versionHeader=(record,separator=' ')=>{
   const header=document.createDocumentFragment();
   header.append(el('span',revisionDateText(record),'revision-date'));
   const notice=criterionNoticeHeading(record);

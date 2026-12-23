@@ -20,7 +20,7 @@ function documentMatch(record,terms){
   ];
   const labels=fields.filter(([, ,values])=>terms.some(value=>values.some(field=>field.includes(value))))
     .map(([label,value])=>value?`${label} ${value}`:label);
-  return labels.length?el('p',`${labels.join(' · ')} 일치`,'document-match'):null;
+  return labels.length?el('p',`${labels.join(', ')} 일치`,'document-match'):null;
 }
 function documentSourceLink(record){
   const name=record.publisher==='mohw.go.kr'?'복지부 게시물':record.publisher==='hira.or.kr'?'심평원 게시물':'공식 게시물';
@@ -46,16 +46,16 @@ function appendDocuments(groups,container,terms){
       if(peers.length){
         title.append(peers.some(other=>other.title!==record.title&&attachmentName(other.title)===name)?record.title:name);
       }
-      title.append(`${peers.length?' · ':''}제${record.notice_number}호 · ${actionLabel(record.role)}`);
-      if(duplicate)title.append(` · 첨부 ${record.ordinal}번`);
+      title.append(`${peers.length?' ':''}제${record.notice_number}호 ${actionLabel(record.role)}`);
+      if(duplicate)title.append(` 첨부 ${record.ordinal}번`);
       summary.append(title,el('span',record.title,'document-filename'));
       const match=documentMatch(record,terms);
       if(match)summary.append(match);
       const attachment=lazyDetails(summary,details=>{
         if(record.source_page&&record.attribution){
-          const credit=el('p',record.attribution+' · ','meta');
+          const credit=el('p',record.attribution+' ','meta');
           credit.append(documentSourceLink(record));
-          if(record.source_ordinal)credit.append(` · 첨부 ${record.source_ordinal}번`);
+          if(record.source_ordinal)credit.append(` 첨부 ${record.source_ordinal}번`);
           details.append(credit);
         }
         if(record.has_source_figure&&record.source_url){

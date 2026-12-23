@@ -158,7 +158,7 @@ test('the parity receipt captures rendered numeric and alphanumeric HIRA insuran
   const card = run('(row, index) => hiraProductRow(row, index)');
   for (const code of ['641900141', 'A01505891', 'E00750181', 'W11960321', '12345678A']) {
     const row = [code, ...cardData.rows[0].slice(1)];
-    const facts = card(row, cardData).children.find(node => node.className === 'meta');
+    const facts = card(row, cardData).children.find(node => node.className === 'meta facts');
     assert.equal(capture(facts.textContent), code);
   }
   assert.equal(capture('보험코드 123456789X · 급여구분 자료 없음'), null);
@@ -232,7 +232,7 @@ for (const mobile of [false, true]) {
     const [status, price, licenses, other] = results;
     assert.equal(status.children.length, 1);
     assert.equal(status.children[0].tagName, 'P');
-    assert.match(status.children[0].children[1].href, /admRulId=37382/);
+    assert.match(status.children[0].children.at(-1).href, /admRulId=37382/);
     assert.equal(price.firstElementChild.textContent, '약가기준 품목 4개 · 삭제·비급여 32개');
     assert.match(nodes.get('#result-counts').textContent, /약가기준 품목 4개 · 삭제·비급여 32개/);
     assert.deepEqual(nodes.get('#result-counts').children.map(link=>link.href),['#sec-hira-products','#mfds-product']);
@@ -381,9 +381,9 @@ test('Mekul shows the snapshot amount and marks an earlier care date at 390', as
     const {run} = await pricePage('멕쿨',day,[row],[row[0]],true);
     const main = run("document.getElementById('sec-hira-products')");
     assert.equal(main.children[1].textContent,'현재 약가 목록 기준');
-    const facts = shownRows(main)[0].children.find(node=>node.className==='meta');
+    const facts = shownRows(main)[0].children.find(node=>node.className==='meta facts');
     assert.match(facts.textContent,/447원.*적용일 2026-11-01/);
-    const note = facts.children.find(node=>node.tagName==='SPAN');
+    const note = facts.children.at(-1);
     assert.match(note.textContent,/선택 진료일 약가 확인 불가/);
     assert.equal(note.hidden,hidden);
   }

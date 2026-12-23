@@ -259,7 +259,7 @@ test('an expanded benefit revision shows its attachment and extraction location 
   details.open = true;
   details.fire('toggle');
   assert.equal(revision.textContent.match(/공식 첨부\.hwp/g).length, 1);
-  assert.match(revision.textContent, /첨부 3번 · 공식 첨부\.hwp · 표 9 · 행 23/);
+  assert.match(revision.textContent, /첨부 3번 공식 첨부\.hwp 표 9 행 23/);
 });
 
 test('keyboard example activation transfers focus without focusing on touch clicks', () => {
@@ -376,7 +376,7 @@ test('reviewed documents render a question table and link the official attachmen
     })()
   `);
   assert.equal(result.source, 'https://www.mohw.go.kr/board.es?bid=0026&list_no=42&act=view');
-  assert.match(result.credit, /복지부 게시물 · 첨부 4번/);
+  assert.match(result.credit, /복지부 게시물 첨부 4번/);
   assert.equal(result.figure, 'https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=42&seq=4');
   assert.equal(result.figureLabel, '그림은 원문에서 확인');
   assert.deepEqual(JSON.parse(JSON.stringify(result.header)), [['col', '연번'], ['col', '질의'], ['col', '답변']]);

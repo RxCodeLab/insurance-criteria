@@ -63,13 +63,13 @@ function hiraProductRow(row,index,titled=true){
   const displayPrice=/^[0-9]+$/.test(price)?Number(price).toLocaleString('ko-KR'):price;
   const amount=price?`${displayPrice}원${unit?` / ${unit}`:''}`:'자료 없음';
   const applied=/^[0-9]{8}$/.test(effective)?dateLabel(effective):effective;
-  const facts=[`보험코드 ${code}`,`급여구분 ${coverage||'자료 없음'}`,
+  const parts=[`보험코드 ${code}`,`급여구분 ${coverage||'자료 없음'}`,
     `상한금액 ${amount}${applied?` (적용일 ${applied})`:''}`];
-  if(prescription)facts.push(`전문/일반 ${prescription}`);
-  if(manufacturer)facts.push(`업체 ${manufacturer}`);
-  const meta=el('p',facts.join(' · '),'meta');
+  if(prescription)parts.push(`전문/일반 ${prescription}`);
+  if(manufacturer)parts.push(`업체 ${manufacturer}`);
+  const meta=facts(parts);
   if(/^[0-9]{8}$/.test(effective)){
-    const note=el('span',' · 선택 진료일 약가 확인 불가');
+    const note=el('span','선택 진료일 약가 확인 불가');
     const day=coverageDates?.current();
     note.hidden=!day||day>=effective;
     if(view)(view.hiraPriceDates??=[]).push([note,effective]);

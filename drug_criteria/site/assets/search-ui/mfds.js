@@ -52,7 +52,7 @@ function currentNode(revision){
   const date=revisionDate(revision),end=date.lastIndexOf(' ');
   const dateEnd=el('span',date.slice(end+1),'revision-date-end');
   dateEnd.append(badge('최신','latest'));
-  head.append(`효능·효과 · ${date.slice(0,end)} `,dateEnd);
+  head.append(`효능·효과 ${date.slice(0,end)} `,dateEnd);
   box.append(head,eeText(revision.ee_text));
   return box;
 }
@@ -86,7 +86,7 @@ function mfdsGroupNode(index,bucket,productId){
 }
 function appendMfdsGroupBody(group,index,bucket,representative){
   const permit=representative.permit_date?`허가 ${dateLabel(representative.permit_date)}`:'허가일 미상';
-  const meta=el('p',[`대표 품목: ${representative.item_name}`,representative.entp_name,permit,representative.withdrawn].filter(Boolean).join(' · '),'meta group-meta');
+  const meta=facts([`대표 품목: ${representative.item_name}`,representative.entp_name,permit,representative.withdrawn],'meta group-meta');
   const source=el('a',bucket.length>1
     ?`대표 품목 ${shortProductName(representative.item_name,representative.main_item_ingr)} 식약처 원문`
     :'식약처 원문');
@@ -94,7 +94,7 @@ function appendMfdsGroupBody(group,index,bucket,representative){
   if(bucket.length===1)Object.assign(source.dataset,{listingPermit:representative.item_seq,listingDose:SearchCore.permitDose(representative.item_name)});
   const sourceGroup=el('span',undefined,'group-source');
   sourceGroup.append(source);
-  meta.append(' ',sourceGroup);
+  meta.append(sourceGroup);
   const content=el('div',undefined,'product-content'),body=el('div');
   content.append(meta,body);group.append(content);
   loadOnOpen(group,body,'효능·효과',()=>loadItem(representative),doc=>{
@@ -116,11 +116,11 @@ function appendMfdsGroupBody(group,index,bucket,representative){
       paged(members,bucket.length,MFDS_GROUP_LIMIT,(i,frag)=>{
         const[tier,row]=bucket[i];
         const item=materializeMfds(index,row,tier);
-        const rowNode=el('li',item.item_name+(item.withdrawn?` · ${item.withdrawn}`:''));
+        const rowNode=el('li',item.item_name+(item.withdrawn?` (${item.withdrawn})`:''));
         const original=el('a','식약처 원문');original.href=item.source_url;
         original.setAttribute('aria-label',`${item.item_name} 식약처 원문`);
         Object.assign(original.dataset,{listingPermit:item.item_seq,listingDose:SearchCore.permitDose(item.item_name)});
-        rowNode.append(' · ',original);frag.append(rowNode);
+        rowNode.append(' ',original);frag.append(rowNode);
       },left=>`남은 묶음 품목 ${left}개 더 보기`,entries);
     },'group-members'));
   }
@@ -146,7 +146,7 @@ function appendIngredientList(section,index,ingredients,productTargets){
   const progress=el('p',undefined,'meta mfds-progress');
   const footer=units.length>MFDS_GROUP_LIMIT?el('p',undefined,'meta mfds-progress mfds-progress-footer'):null;
   if(footer)footer.setAttribute('role','status');
-  section.append(el('p',`성분 조합 ${ingredients.length.toLocaleString()}개 · 조합을 펼치면 효능·효과가 같은 품목끼리 표시됩니다.`,'meta'),progress,list);
+  section.append(el('p',`성분 조합 ${ingredients.length.toLocaleString()}개. 조합을 펼치면 효능·효과가 같은 품목끼리 표시됩니다.`,'meta'),progress,list);
   if(footer)section.append(footer);
   let current,name,partial;
   paged(section,units.length,MFDS_GROUP_LIMIT,(i,frag)=>{
@@ -164,7 +164,7 @@ function appendIngredientList(section,index,ingredients,productTargets){
     return !isNew&&current.group.open?product.firstElementChild:current.group.firstElementChild;
   },(_,next)=>`효능·효과 묶음 ${next}개 더 보기`,list,(drawn,left)=>{
     progress.textContent=`효능·효과 묶음 ${drawn.toLocaleString()} / ${units.length.toLocaleString()}개 표시`+
-      (left?` · ${left.toLocaleString()}개 남음`:'');
+      (left?`, ${left.toLocaleString()}개 남음`:'');
     if(footer)footer.textContent=progress.textContent;
     partial?.remove();
     const remaining=units[drawn-1].remaining;

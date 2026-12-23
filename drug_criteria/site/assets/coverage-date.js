@@ -148,7 +148,7 @@ const CoverageDate=(()=>{
       note.hidden=!show;
       note.dataset.eligible=show?'true':'';
       note.dataset.checked=show?checked:'';
-      note.textContent=show?' · 기준 그대로':'';
+      note.textContent=show?' 기준 그대로':'';
       refreshCurrentLead();
     }
     let currentQueued=false;
@@ -163,7 +163,7 @@ const CoverageDate=(()=>{
       if(!lead){lead=document.createElement('p');lead.id='notice-current-lead';lead.className='meta notice-current-lead';}
       const checked=notes[0].dataset.checked;
       lead.textContent=currentNoticeLine(checked);
-      for(const note of notes)note.textContent=' · 기준 그대로'+(note.dataset.checked===checked?'':`(${iso(note.dataset.checked)} 확인)`);
+      for(const note of notes)note.textContent=' 기준 그대로'+(note.dataset.checked===checked?'':`(${iso(note.dataset.checked)} 확인)`);
       const scope=notes[0].closest('[data-current-scope]');
       if(scope.tagName==='LI'){if(scope.lastElementChild!==lead)scope.append(lead);}
       else{

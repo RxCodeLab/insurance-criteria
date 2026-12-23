@@ -88,7 +88,7 @@ test('the primary toggle uses latest wording only for the actual latest revision
   const article = section.children[1];
   const revision = article.children[1], toggle = revision.children[2];
   assert.equal(revision.className, 'criterion-revision is-primary');
-  assert.match(revision.firstElementChild.textContent, /2026-01-01 시행 · 신설 · 고시 제2026-1호.*최근 개정 2026-02-01 시행/);
+  assert.match(revision.firstElementChild.textContent, /2026-01-01 시행 \(신설\) 고시 제2026-1호.*최근 개정 2026-02-01 시행/);
   assert.doesNotMatch(revision.firstElementChild.textContent, /최신/);
   assert.equal(toggle.firstElementChild.firstElementChild.textContent, '일치 개정 본문 보기');
   assert.match(revision.children[1].firstElementChild.href, /admRulSeq=1$/);
@@ -110,11 +110,11 @@ test('HIRA book results show dates and official PDF links, with headings in body
   };
   const create = record => run(`revisionNode(${JSON.stringify(record)}, true, true)`);
   const links = create({ ...snapshot, link_only: true });
-  assert.match(links.textContent, /2026-07-01 기준 수록 · 2026-01-01 시행/);
-  assert.match(links.textContent, /종료일 미확인 · 본문 일부만 확인/);
+  assert.match(links.textContent, /2026-07-01 기준 수록, 2026-01-01 시행/);
+  assert.match(links.textContent, /종료일 미확인 본문 일부만 확인/);
   assert.doesNotMatch(links.textContent, /최신|적용 범위/);
   assert.ok(!links.children.some(child => child.tagName === 'DETAILS'));
-  assert.equal(links.children[1].firstElementChild.textContent, '책자 1455~1456쪽 · 심평원 PDF 원문');
+  assert.equal(links.children[1].firstElementChild.textContent, '책자 1455~1456쪽 심평원 PDF 원문');
   assert.equal(links.children[1].firstElementChild.href, snapshot.hira_url);
   const body = create(snapshot);
   const toggle = body.children.find(child => child.tagName === 'DETAILS');
@@ -724,7 +724,7 @@ test('an arriving code history assignment refreshes the existing card without a 
   assert.doesNotMatch(current.firstElementChild.textContent,/본문에서 코드 언급/);
   assert.match(current.textContent,/코드 이력 일치/);
   const evidence=current.children.find(node=>node.textContent.includes('코드 연결 근거'));
-  assert.match(evidence.textContent,/제2026-144호 · 표 4 · 행 7/);
+  assert.match(evidence.textContent,/제2026-144호 표 4 행 7/);
   assert.equal(evidence.firstElementChild.href,'criteria/a.html?date=20260706#revision-1');
 });
 
@@ -824,7 +824,7 @@ test('a body match states its match type once, in the heading label',()=>{
   const [heading,evidence]=summary('본문 문구 일치');
   assert.match(heading,/본문에서 언급/);
   assert.equal(evidence,'묶인 자료 1건');
-  assert.equal(summary('제목 문구 일치')[1],'제목 문구 일치 · 묶인 자료 1건');
+  assert.equal(summary('제목 문구 일치')[1],'제목 문구 일치, 묶인 자료 1건');
 });
 
 test('a criterion without linked permits offers its ingredient search unless that is the query',()=>{
@@ -838,4 +838,13 @@ test('a criterion without linked permits offers its ingredient search unless tha
   assert.equal(draw('성분가'),'');
   links.textContent='{}';run('drugCardLinks=undefined');
   assert.equal(draw('당뇨병용제'),'성분가 성분으로 검색');
+});
+
+test('separate facts are whole items without a dot between them',()=>{
+  const {run}=page();
+  const line=run("(...parts)=>facts(parts)")('보험코드 073100380','',null,'상한금액 1,168원 / 정');
+  assert.equal(line.className,'meta facts');
+  assert.equal(line.textContent,'보험코드 073100380 상한금액 1,168원 / 정');
+  assert.deepEqual(line.children.filter(node=>node.tagName==='SPAN').map(node=>node.textContent),
+    ['보험코드 073100380','상한금액 1,168원 / 정']);
 });

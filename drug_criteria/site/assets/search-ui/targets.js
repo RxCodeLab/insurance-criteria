@@ -20,7 +20,7 @@ function targetSection(matches){
   const list=el('ul',undefined,'target-matches');
   for(const match of matches){
     const item=el('li');
-    item.append(el('strong',match.label),' ',el('span',[match.level,match.reason].filter(Boolean).join(' · '),'meta'));
+    item.append(el('strong',match.label),facts([match.level,match.reason]));
     const anchor=el('a',TARGET_LINK);anchor.href=match.path;anchor.dataset.coverageLink='';anchor.dataset.drugTarget=match.id;
     item.append(rowLinks(anchor));
     list.append(item);
@@ -112,8 +112,8 @@ function stage4bSection(id,title,matches){
     if(row.assignment_key)item.dataset.assignment=JSON.stringify(row.assignment_key);
     if(row.member_id)item.dataset.member=row.member_id;
     const selectiveName=row.selective?.groups[0]?.[3]?.code_name?.[0];
-    const contextLabel=row.selective?`${row.label}${selectiveName?' '+selectiveName:''} · 선별급여 (43592)`:
-      row.namespace==='28658'?`${row.label} · 치료재료 목록 (28658)`:row.label;
+    const contextLabel=row.selective?`${row.label}${selectiveName?' '+selectiveName:''} 선별급여 (43592)`:
+      row.namespace==='28658'?`${row.label} 치료재료 목록 (28658)`:row.label;
     item.dataset.routeLabel=row.label;
     const label=row.path?pinnedTargetLink(contextLabel,row.path):el('strong',contextLabel);
     const evidence=row.proof||row.last||row.spans?.[0];
@@ -121,34 +121,32 @@ function stage4bSection(id,title,matches){
     if(row.item_id)item.dataset.targetId=row.item_id;
     const official=row.source||row.official_url||(Array.isArray(evidence?.[2])?evidence[2][6]:undefined);
     const dated=['시행 중','종료','해당일 확인 불가'].includes(row.state);
-    const facts=el('p',undefined,'meta');
-    if(dated){
-      const state=el('span',row.state,'coverage-state');state.dataset.active=String(row.state==='시행 중');
-      facts.append(state,' ');
-    }
-    facts.append([row.namespace!=='3074384'&&stage4bSources[row.namespace],Stage4b.operations[row.operation],!dated&&row.state,
-      row.effective&&dateLabel(row.effective)+' 시행',row.notice&&'제'+row.notice+'호'].filter(Boolean).join(' · '));
+    const state=dated&&el('span',row.state,'coverage-state'),provider=row.namespace!=='3074384'&&stage4bSources[row.namespace];
+    if(dated)state.dataset.active=String(row.state==='시행 중');
+    const line=facts([state,provider,Stage4b.operations[row.operation],!dated&&!provider?.endsWith?.(row.state)&&row.state,
+      row.effective&&dateLabel(row.effective)+' 시행',row.notice&&'제'+row.notice+'호']);
     const checked=[
-      row.announcements?.map(([day])=>'변경 예고 '+dateLabel(day)).join(' · '),
+      ...(row.announcements||[]).map(([day])=>'변경 예고 '+dateLabel(day)),
       row.last&&dateLabel(row.last[0])+'까지 '+row.last[1]+' 확인',
       row.observed&&dateLabel(row.observed)+' 관측',row.review_year&&row.review_year+' 심사년도',
-      row.released&&dateLabel(row.released)+' 공개'].filter(Boolean).join(' · ');
-    item.append(label,facts);
-    for(const line of [checked,row.rights])if(line)item.append(el('p',line,'meta'));
+      row.released&&dateLabel(row.released)+' 공개'].filter(Boolean);
+    item.append(label,line);
+    if(checked.length)item.append(facts(checked));
+    if(row.rights)item.append(el('p',row.rights,'meta'));
     const links=rowLinks();
     if(row.selective){
       item.append(el('p',Stage4b.selectiveRateText(row.selective),'row-rate'));
       const groups=el('ul');
       for(const [scope,,,fields] of row.selective.groups){
-        const group=el('li','적용 범위 '+Stage4b.selectiveScope(scope)+(fields.copay_rate?' · 본인부담률 '+String(fields.copay_rate[0]).replace(/%$/,'')+'%':''));
+        const group=el('li','적용 범위 '+Stage4b.selectiveScope(scope)+(fields.copay_rate?', 본인부담률 '+String(fields.copay_rate[0]).replace(/%$/,'')+'%':''));
         const labels={code_name:'구분',printed_code:'코드 근거',copay_rate:'본인부담률 근거'};
         for(const [field,label] of Object.entries(labels)){
           if(!fields[field])continue;
           const [value,[notice,,,,line,column,url]]=fields[field];
           const detail=field==='code_name'?' '+value:'';
           const citation=el('span',undefined,'scope-citation');
-          const link=pinnedTargetLink(`${label}${detail} · `,url);
-          link.append(el('span',`제${notice}호`,'nowrap'),` · 행 ${line} · 열 ${column}`);
+          const link=pinnedTargetLink(`${label}${detail} `,url);
+          link.append(el('span',`제${notice}호`,'nowrap'),` 행 ${line} 열 ${column}`);
           citation.append(link);
           group.append(citation);
         }
@@ -162,7 +160,7 @@ function stage4bSection(id,title,matches){
         const [value,locator]=row.fields[field];
         const [notice,,,,line,column,url]=locator;
         const unit=field==='copay_rate'&&!String(value).endsWith('%')?'%':'';
-        const scope=field==='code_name'?` · 제${notice}호 · 행 ${line} · 열 ${column}`:'';
+        const scope=field==='code_name'?` 제${notice}호 행 ${line} 열 ${column}`:'';
         links.append(pinnedTargetLink(label+' '+value+unit+scope,url));
       }
     }
@@ -170,9 +168,9 @@ function stage4bSection(id,title,matches){
       links.append(pinnedTargetLink(row.namespace==='3074384'?'심평원 출처':'출처',official));
       if(row.namespace==='criterion'&&row.current_notice&&CoverageDate.valid(row.checked_through)){
         item.dataset.currentScope='';
-        const note=el('span',' · 기준 그대로','notice-current');
+        const note=el('span',' 기준 그대로','notice-current');
         Object.assign(note.dataset,{noticeCurrent:'',eligible:'true',checked:row.checked_through});
-        facts.append(note);
+        line.append(note);
       }
     }
     if(row.last&&!row.proof&&row.namespace!=='criterion'){
@@ -188,8 +186,8 @@ function stage4bSection(id,title,matches){
       const sources=el('ul');
       for(const [notice,attachment,,table,line,column,url] of row.field_locators){
         const source=el('li');
-        source.append(pinnedTargetLink(`제${notice}호 · 첨부 ${attachment} · 표 ${table} · 행 ${line}`+
-          (column?` · 열 ${column}`:''),url));
+        source.append(pinnedTargetLink(`제${notice}호 첨부 ${attachment} 표 ${table} 행 ${line}`+
+          (column?` 열 ${column}`:''),url));
         sources.append(source);
       }
       evidence.append(sources);item.append(evidence);
@@ -222,7 +220,7 @@ async function showStage4b(current){
     if(identity&&old?.dataset.identity===identity)return;
     old?.remove();
     if(!scope)return;
-    const status=el(conversion?'section':'p',conversion?undefined:'수록 범위 · '+scope.state+' · ',conversion?'block':'meta block');
+    const status=el(conversion?'section':'p',conversion?undefined:'수록 범위: '+scope.state+' ',conversion?'block':'meta block');
     if(conversion){
       status.append(el('h2',`${year}년 환산지수는 이 사이트에 미수록`));
     }
@@ -284,7 +282,7 @@ async function showStage4b(current){
     current.refreshStage4b=()=>{if(active()){omitListed();orderSections();}};
     if(complete&&canBrowse){
       placeScope(scopeFor(rows));
-      const alternate=el('p',undefined,'meta block');alternate.id='sec-stage4b-alternates';
+      const alternate=el('p',undefined,'meta block facts');alternate.id='sec-stage4b-alternates';
       if(scopeFor(rows)?.source_id!=='38049'&&(!activeFilters.area||activeFilters.area==='치료재료')&&
           !byArea.some(row=>row.namespace==='3074384'||row.namespace==='28658'&&row.scope==='item')){
         const params=new URLSearchParams({q:current.query});
@@ -292,8 +290,8 @@ async function showStage4b(current){
         alternate.append(pinnedTargetLink('치료재료 품명에서 검색',Stage4b.dated('targets/material.html?'+params,day)));
       }
       for(const row of byArea.filter(row=>row.namespace==='fee_lookup')){
-        if(alternate.childNodes.length)alternate.append(' · ');
-        alternate.append(pinnedTargetLink(row.label+' 심평원 수가 코드 조회 안내 · 직접 확인',row.path));
+        if(alternate.childNodes.length)alternate.append(' ');
+        alternate.append(pinnedTargetLink(row.label+' 심평원 수가 코드 조회 안내 (직접 확인)',row.path));
       }
       if(alternate.childNodes.length)root.append(alternate);
     }

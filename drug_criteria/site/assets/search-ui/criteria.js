@@ -75,7 +75,7 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
     let label=record.attribution?.credit||'건강보험심사평가원 보험인정기준';
     if(record.book_pages){
       const [first,last]=record.book_pages;
-      label=`책자 ${first===last?first:`${first}~${last}`}쪽 · 심평원 PDF 원문`;
+      label=`책자 ${first===last?first:`${first}~${last}`}쪽 심평원 PDF 원문`;
     }
     const board=record.notice_url&&officialHiraUrl(record.notice_url);
     if(board){
@@ -83,7 +83,7 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
       link.href=board;link.target='_blank';link.rel='noopener';source.append(link);
       proofLink=link;
       if(state?.dataset.steps)link.dataset.noticeRole='link';
-      if(record.book_pages)source.append(' · ');
+      if(record.book_pages)source.append(' ');
     }
     const url=board&&!record.book_pages?'':officialHiraUrl(record.hira_url);
     const shown=filterHost&&primary&&!record.series?label.replace(/^건강보험심사평가원 보험인정기준 · /,''):label;
@@ -112,7 +112,7 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
   if(record.series&&record.attribution){
     const link=el('a',record.attribution.credit),url=officialHiraUrl(record.attribution.url);
     if(url)link.href=url;
-    credit.append(link,record.attribution.terms?` · ${record.attribution.terms}`:'');
+    credit.append(link,record.attribution.terms?` ${record.attribution.terms}`:'');
   }
   const summary=el('summary');
   const openLabel=filterHost&&primary?'기준 본문 보기':record.book_pages?'수록 본문 보기':
@@ -121,11 +121,11 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
   if(filterHost&&primary){
     const {area,cancer,line}=criterionFacets(record);
     const row=el('div',undefined,'criterion-facts');
-    const regimen=[cancer,line].filter(Boolean).join(' · ');
+    const regimen=[cancer,line].filter(Boolean).join(' ');
     if(regimen)revision.append(el('p',regimen,'criterion-regimen'));
     row.append(badges,head);
     if(record.end_unknown)row.append(el('span','종료일 미확인','criterion-end'));
-    row.append(el('span',sourceName(record),'criterion-source'),source,el('span',area||'영역 미확인','criterion-area'));
+    row.append(el('span',area||'영역 미확인','criterion-area'),el('span',sourceName(record),'criterion-source'),source);
     revision.append(row);
   }else revision.append(head,source);
   if(currentNote){source.append(currentNote);coverageDates?.paintState(state);}
@@ -138,7 +138,7 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
       const [first,last]=locator.rows;
       position.push(`행 ${first===last?first:`${first}~${last}`}`);
     }
-    attachment=el('p',position.join(' · '),'meta attachment');
+    attachment=facts(position,'meta attachment');
     if(!filterHost||!primary)revision.append(attachment);
   }
   const evidence=[
@@ -148,17 +148,17 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
     record.partial?'본문 일부만 확인':'',
     record.date_note||'',
   ].filter(Boolean);
-  if(evidence.length)revision.append(el('p',evidence.join(' · '),'meta'));
+  if(evidence.length)revision.append(facts(evidence));
   if(record.notice_history?.length){
     const steps=el('ul');
     for(const step of record.notice_history){
-      const item=el('li',`${dateLabel(step.effective_date)} ${step.kind} · 공고 제${step.notice}호`+
-        (step.disposition?` · ${step.disposition}`:''));
+      const item=el('li',`${dateLabel(step.effective_date)} ${step.kind}, 공고 제${step.notice}호`+
+        (step.disposition?`, ${step.disposition}`:''));
       if(step.successor_title){
         const path=data.criteria.latest.get(step.successor)?.page_path;
         const name=path?el('a',step.successor_title):document.createTextNode(step.successor_title);
         if(path){name.href=path;name.dataset.coverageLink='';coverageDates?.carry?.(name);}
-        item.append(' (대체 요법: ',name,step.successor_scope?` · ${step.successor_scope})`:')');
+        item.append(' (대체 요법: ',name,step.successor_scope?`, ${step.successor_scope})`:')');
       }
       item.append(' ');
       const stepUrl=officialHiraUrl(step.url);
@@ -205,8 +205,8 @@ function matchEditionLabel(record,type){
   const member=record.coverageMember;
   const start=member?.valid_from||record.effective_date;
   const end=member?.valid_to||record.valid_to;
-  const when=[start&&dateLabel(start)+' 시행',end&&dateLabel(end)+' 종료'].filter(Boolean).join(' · ');
-  return ['다른 판의 '+type,careState(record),when].filter(Boolean).join(' · ');
+  const when=[start&&dateLabel(start)+' 시행',end&&dateLabel(end)+' 종료'].filter(Boolean).join(', ');
+  return ['다른 판의 '+type,careState(record),when].filter(Boolean).join(', ');
 }
 function criterionNode(items){
   const article=el('article',undefined,'criterion'),newest=items[0],latest=data.criteria.latest.get(newest.key);
@@ -239,7 +239,7 @@ function criterionNode(items){
     if(record===items.matched&&record!==newest){
       const link=revision.querySelector('.revision-source > a');
       const evidence=el('p',matchEditionLabel(record,items.matchType),'meta edition-match');
-      if(link)evidence.append(' · ',link.cloneNode(true));
+      if(link)evidence.append(' ',link.cloneNode(true));
       revision.prepend(evidence);
     }
     partsByRevision.set(revisionKey(record),revision);
@@ -251,14 +251,14 @@ function criterionNode(items){
     article.dataset.matchType=items.matchType;
     const counts=new Map();
     for(const state of items.map(careState))counts.set(state,(counts.get(state)||0)+1);
-    const mixed=counts.size>1?[...counts].map(([state,n])=>`${state} ${n}`).join(' · '):'';
+    const mixed=counts.size>1?[...counts].map(([state,n])=>`${state} ${n}`).join(', '):'';
     const label=historicalMatch?matchEditionLabel(items.matched,items.matchType):items.matchType;
     const labelled=tierLabel&&!historicalMatch&&items.tier!=='related';
-    const evidence=el('p',`${labelled?'':label+' · '}묶인 자료 ${items.length}건${mixed?' · '+mixed:''}`,'meta evidence-summary');
+    const evidence=el('p',`${labelled?'':label+', '}묶인 자료 ${items.length}건${mixed&&`(${mixed})`}`,'meta evidence-summary');
     evidence.dataset.matchEdition=(items.matched||newest).sequence;
     if(historicalMatch){
       const source=items.matched.source_url||(!items.matched.hira_url&&noticeLink(items.matched.sequence).href);
-      if(source)evidence.append(' · ',pinnedTargetLink('일치한 개정 원문',source));
+      if(source)evidence.append(' ',pinnedTargetLink('일치한 개정 원문',source));
     }
     article.append(evidence);
     if(items.matchType.includes('본문')&&!items.matched.link_only){
@@ -271,9 +271,9 @@ function criterionNode(items){
     if(location&&items.matchType.includes('코드')&&route.path){
       const cell=location.new||location.comparison||location;
       const positions=[route.notice&&`제${route.notice}호`,cell.table!==undefined&&`표 ${cell.table}`,
-        cell.rows?.length&&`행 ${[...new Set(cell.rows)].join('–')}`].filter(Boolean).join(' · ');
+        cell.rows?.length&&`행 ${[...new Set(cell.rows)].join('–')}`].filter(Boolean).join(' ');
       const locator=el('p',undefined,'meta');
-      locator.append(pinnedTargetLink('코드 연결 근거'+(positions?' · '+positions:''),route.path));
+      locator.append(pinnedTargetLink('코드 연결 근거'+(positions&&': '+positions),route.path));
       article.append(locator);
     }
   }
@@ -285,10 +285,10 @@ function criterionNode(items){
   }
   const revisionCount=data.criteria.revisionsOf.get(newest.key)||items.length;
   if(!filterHost&&!newest.book_pages)meta.push(newest.hira_url&&revisionCount===1?'기준 1건 수록':`개정 이력 ${revisionCount.toLocaleString()}건`);
-  if(meta.length)article.append(el('p',meta.join(' · '),'meta'));
+  if(meta.length)article.append(facts(meta));
   if(newest.aliases&&!newest.book_pages){
     const[ingredient,brands]=newest.aliases.split('\n');
-    article.append(el('p',`식약처 허가 성분명: ${ingredient}`+(brands?` · 허가 품목: ${brands} 등`:''),'meta names'));
+    article.append(facts([`식약처 허가 성분명: ${ingredient}`,brands&&`허가 품목: ${brands} 등`],'meta names'));
   }
   let earlier=null;
   if(items.length>1){
@@ -457,8 +457,7 @@ function criteriaNode(groups){
   const section=el('section',undefined,'block criteria');section.id='sec-criteria';
   if(!groups.length){
     syncProcedureNote(section);
-    const note=el('p','일치하는 급여기준 없음 · ','meta');
-    note.append(officialDrugNoticeLink());
+    const note=facts(['일치하는 급여기준 없음',officialDrugNoticeLink()]);
     section.append(note);
     return section;
   }

@@ -107,7 +107,7 @@ test('product metadata keeps the official link with its representative product',
   product.open = true;
   product.fire('toggle');
   const content = product.children.find(node => node.className === 'product-content') || product;
-  const meta = content.children.find(node => node.className === 'meta group-meta');
+  const meta = content.children.find(node => node.className === 'meta group-meta facts');
   const source = meta.children.at(-1);
   assert.equal(source.className, 'group-source');
   assert.equal(source.children.length, 1);
@@ -166,7 +166,7 @@ test('MFDS links to the single matching official notice or offers an official ne
   assert.match(official, /^https:\/\/law\.go\.kr\/.*admRulId=37382/);
   const empty = run("document.getElementById('sec-criteria')");
   assert.match(empty.textContent, /일치하는 급여기준 없음/);
-  assert.equal(empty.children[0].children[1].href, official);
+  assert.equal(empty.children[0].children.at(-1).href, official);
   assert.equal(empty.children[0].tagName, 'P');
   assert.ok(run('view.products.notice.hidden'));
 });
@@ -189,7 +189,7 @@ test('broad searches add 200 product summaries at a time across ingredient bound
   assert.match(section.textContent, /401개.*성분 조합 2개/);
   assert.deepEqual(counts(), [200]);
   const progress = section.children.find(node => node.className === 'meta mfds-progress');
-  assert.match(progress.textContent, /200 \/ 401개 표시 · 201개 남음/);
+  assert.match(progress.textContent, /200 \/ 401개 표시, 201개 남음/);
   assert.match(more.textContent, /효능·효과 묶음 200개 더 보기/);
   const first = list.firstElementChild;
   assert.match(first.firstElementChild.textContent, /묶음 1개 추가 가능/);

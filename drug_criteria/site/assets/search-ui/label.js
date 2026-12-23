@@ -6,12 +6,12 @@ function appendPermitLabel(article,record){
   const linkInfo=drugCardLinks[record.key];
   if(linkInfo?.target){
     const line=el('p',undefined,'meta');
-    const link=el('a',linkInfo.label+' · 약제 대상 보기');
+    const link=el('a',linkInfo.label+' 약제 대상 보기');
     link.href=linkInfo.target;link.dataset.coverageLink='';coverageDates?.carry?.(link);
     line.append(link);article.append(line);
   }
   for(const [title,path] of linkInfo?.successors||[]){
-    const link=el('a','후속 기준 · '+title);
+    const link=el('a','후속 기준: '+title);
     link.href=path;link.dataset.coverageLink='';coverageDates?.carry?.(link);article.append(link);
   }
   if(record.series&&record.series!=='hira_drug')return;
@@ -61,7 +61,7 @@ function appendPermitLabel(article,record){
         body.append(group);
       }
       for(const item of items){
-        const link=el('a',item.name+' · 의약품안전나라');
+        const link=el('a',item.name+' 의약품안전나라');
         link.href=SearchCore.MFDS_DETAIL_URL+item.item_seq;link.target='_blank';link.rel='noopener';
         const line=el('p');line.append(link);group.append(line);
       }
