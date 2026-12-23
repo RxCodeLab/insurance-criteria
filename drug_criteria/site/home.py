@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import collections
 import json
 from hashlib import sha256
 from html import escape as html_escape
@@ -10,10 +9,10 @@ from drug_criteria.contracts.source_authorization import REVIEWED_CLAIMS_PATH
 from drug_criteria.contracts.stage4b import MANIFEST_PATH
 from drug_criteria.search.drug_targets import TARGET_INDEX
 from drug_criteria.contracts.criteria_constants import ACTION_LABELS, FORM_SUFFIX, ROLE_ORDER
-from drug_criteria.contracts.site_series import SERIES_LABELS
 from drug_criteria.search.names import PRODUCT_STRIPPED, iso_date, title_head
 from drug_criteria.site.assets import ASSETS, compact_css, icon_links, search_script
-from drug_criteria.site.coverage import benefit_catalog, coverage_style, date_control, date_script, scope_markup
+from drug_criteria.site.catalog import catalog_links, catalog_sections
+from drug_criteria.site.coverage import coverage_style, date_control, date_script, scope_markup
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, json_ld, latest_effective_date, social_meta
 from drug_criteria.site.urls import DB_DOWNLOAD_URL, SITE_NAME, SITE_URL
 
@@ -33,63 +32,11 @@ __INTRO__
 <main><div id="status" class="meta" aria-live="polite"><p>급여기준 검색 자료를 불러오는 중…</p></div>
 <section id="search-filters" aria-label="검색 결과 필터" hidden></section>
 <div id="results"></div><div id="section-recovery"></div></main>
-<aside id="search-resources">__DRUG_CATALOG____SERIES_CATALOG____HIRA_PRODUCT_SOURCE__<p id="catalog-stats" class="meta"></p></aside>
+<aside id="search-resources">__CATALOG_LINKS____HIRA_PRODUCT_SOURCE__<p id="catalog-stats" class="meta"></p></aside>
 <footer>__FOOTER_LABEL__<a href="https://github.com/RxCodeLab/korea-reimbursement-criteria">데이터 수집·검증 과정 보기</a>__CHANGE_LINKS__</footer>
 __COVERAGE_SCRIPT__<script>
 __SEARCH_JS__
 </script></body></html>'''
-
-
-def class_sort_key(class_no: str) -> tuple:
-    return (0, 0) if not class_no.isdigit() else (1, int(class_no))
-
-
-def static_drug_list(catalog: list[dict], *, label: str = "전체 수록 기준 목록", coverage: bool = False) -> str:
-    """Static list of criteria pages grouped by class, so crawlers can reach them without JS."""
-    if not catalog:
-        return ""
-    by_class: dict[str, list[dict]] = collections.defaultdict(list)
-    link_attribute = " data-coverage-link" if coverage else ""
-    for entry in catalog:
-        by_class[entry["class_no"]].append(entry)
-    sections = "".join(
-        f'<h3>{html_escape(by_class[class_no][0]["class_header"])}</h3><ul>'
-        + "".join(f'<li><a href="{entry["path"]}"{link_attribute}>{html_escape(entry["title"])}</a></li>'
-                  for entry in by_class[class_no])
-        + "</ul>"
-        for class_no in sorted(by_class, key=class_sort_key)
-    )
-    return (f'<details class="catalog"><summary><h2>{label} {len(catalog):,}개</h2></summary>'
-            f"{sections}</details>")
-
-
-def series_catalog(catalog: list[dict], notes: dict[str, dict], benefit_members: list[dict] | None = None) -> str:
-    sections = []
-    link_attribute = " data-coverage-link" if benefit_members is not None else ""
-    for series, label in SERIES_LABELS.items():
-        if series not in notes:
-            continue
-        if series == "mohw_benefit" and benefit_members is not None:
-            sections.append(benefit_catalog(benefit_members))
-            continue
-        entries = [entry for entry in catalog if entry.get("series") == series]
-        count = notes[series]
-        links = "".join(
-            f'<li><a href="{entry["path"]}"{link_attribute}>{html_escape(entry["title"])}</a>'
-            + (f' <span class="meta">{html_escape(entry["class_header"])}</span>' if entry["class_header"] else "")
-            + '</li>'
-            for entry in entries
-        )
-        sections.append(
-            f'<details class="catalog" id="{series}"><summary><h2>{label} {len(entries):,}개</h2></summary>'
-            f'<p class="meta">수집 원장 집계 · 미배치 {count["unplaced"]:,}건 · 미분류 {count["unclassified"]:,}건 · '
-            f'시행일 미상 {count["start_unknown"]:,}건 · 종료일 미확인 {count["end_unknown"]:,}건 · '
-            f'일부만 확인 {count["partial"]:,}건 · 검토에만 사용 {count.get("review_only", 0):,}건</p>'
-            + (f'<p class="meta">공개 책자 · 책자 미배치 {count.get("book_unplaced", 0):,}건 · 수록 후 종료일 미확인 {count["published_end_unknown"]:,}건</p>'
-               if series.startswith("hira_") else "")
-            + f'<ul>{links}</ul></details>'
-        )
-    return "".join(sections)
 
 
 def search_chips(examples: list[tuple[str, str]]) -> str:
@@ -202,8 +149,5 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         .replace(FOOTER_LABEL_PLACEHOLDER, footer_label)
         .replace("__CHANGE_LINKS__", ' · <a href="changes/index.html" data-coverage-link>월별 급여기준 변경</a>'
                  ' · <a href="changes/atom.xml">Atom 피드</a>')
-        .replace("__DRUG_CATALOG__", static_drug_list([entry for entry in catalog if not entry.get("series")],
-                                                     label="약제 기준 목록" if notes else "전체 수록 기준 목록",
-                                                     coverage=coverage is not None))
-        .replace("__SERIES_CATALOG__", series_catalog(catalog, notes, coverage["benefit_members"] if coverage is not None else None))
+        .replace("__CATALOG_LINKS__", catalog_links(catalog_sections(catalog, notes, coverage)))
     )

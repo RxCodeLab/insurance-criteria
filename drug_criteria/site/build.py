@@ -30,6 +30,7 @@ from drug_criteria.search.product_shards import product_shards
 from drug_criteria.site.annex import annex_pages
 from drug_criteria.site.assets import ASSETS, SITE_FILES, copy_static_files, static_files
 from drug_criteria.site.changes import FEED, PAGE, atom_feed, change_page, revision_changes
+from drug_criteria.site.catalog import CATALOG_PAGE, catalog_page, catalog_sections
 from drug_criteria.site.coverage import coverage_page
 from drug_criteria.site.criterion import criteria_page, criterion_catalog, criterion_pages
 from drug_criteria.site.data import annex_documents, criteria_groups, criterion_collection_source
@@ -280,7 +281,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     changes = revision_changes(groups, catalog, members or {}, as_of)
     emit(PAGE, change_page(changes))
     emit(FEED, atom_feed(changes, as_of))
-    for path, content in crawler_files([(SITE_URL, latest_notice)] +
+    for path, content in crawler_files([(SITE_URL, latest_notice), (SITE_URL + CATALOG_PAGE, latest_notice)] +
                                       [(SITE_URL + entry["path"], entry["lastmod"]) for entry in catalog] +
                                       [(SITE_URL + path, latest_notice) for path in target_entries]):
         emit(path, content.encode())
@@ -293,6 +294,8 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                        search_collected)
         if inputs.stage4b is not None else ("", None)
     )
+    listed = catalog if books is None else approved_catalog(inputs, books)
+    emit(CATALOG_PAGE, catalog_page(catalog_sections(listed, inputs.series_notes, coverage), coverage=coverage is not None))
     if books is None:
         home = render_index_page(catalog, footer, inputs.documents, latest_notice, mfds_build,
                                  series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,
@@ -302,7 +305,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                                  response_meta=response_meta)
         home = (home + "\n").encode()
     else:
-        home = approved_home(inputs, books, mfds_build, lookup_bytes=lookup_bytes, product_digest=product_digest,
+        home = approved_home(inputs, listed, mfds_build, lookup_bytes=lookup_bytes, product_digest=product_digest,
                              target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=grams,
                              collected=search_collected, claims_pin=claims_pin, response_meta=response_meta)
     if label_pin:
@@ -424,10 +427,7 @@ def approved_book_pages(books: dict, inputs: SiteInputs, members: dict | None = 
     return pages
 
 
-def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
-                  lookup_bytes: bytes | None = None, product_digest: str = "", target_digest: str = "",
-                  stage4b_digest: str = "", notice_grams: str = "", collected: str = "",
-                  claims_pin: dict | None = None, response_meta: str = "") -> bytes:
+def approved_catalog(inputs: SiteInputs, books: dict) -> list[dict]:
     drug_documents = [*inputs.documents, *inputs.hira_documents]
     newest = {}
     for document in drug_documents:
@@ -455,7 +455,13 @@ def approved_home(inputs: SiteInputs, books: dict, mfds_build: str, *,
             book_revisions[key] = order, row
     catalog.extend({"series": series, "title": row["title"], "class_header": row["class_header"],
                     "path": row["page_path"]} for (series, _), (_, row) in book_revisions.items())
-    catalog.sort(key=lambda row: row["title"].casefold())
+    return sorted(catalog, key=lambda row: row["title"].casefold())
+
+
+def approved_home(inputs: SiteInputs, catalog: list[dict], mfds_build: str, *,
+                  lookup_bytes: bytes | None = None, product_digest: str = "", target_digest: str = "",
+                  stage4b_digest: str = "", notice_grams: str = "", collected: str = "",
+                  claims_pin: dict | None = None, response_meta: str = "") -> bytes:
     footer = latest_notice_label(inputs.documents) + last_success_label(inputs.latest_collected, inputs.stale_sources)
     home = render_index_page(catalog, footer, inputs.documents, latest_notice_date(inputs.documents), mfds_build,
                              series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,

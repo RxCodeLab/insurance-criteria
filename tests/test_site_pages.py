@@ -11,6 +11,7 @@ from drug_criteria.contracts.product_names import ingredient_parts
 from drug_criteria.search import indexes
 from drug_criteria.search import names as permit_names
 from drug_criteria.site import assets
+from drug_criteria.site import catalog as catalog_page
 from drug_criteria.site import criterion
 from drug_criteria.site import data as site_data
 from drug_criteria.site import home
@@ -63,7 +64,9 @@ def test_static_page_has_footer_and_no_disclaimer(tmp_path, monkeypatch, site_cl
     # Each dataset reports its own failure.
     assert "급여기준을 불러오지 못했습니다" in page and "허가 품목을 불러오지 못했습니다" in page and "사이트가 갱신되었습니다" in page
     # 상세 페이지 URL은 최신 제목이 아니라 항목 식별자에서 나온다
-    assert 'href="criteria/219-dapagliflozin%EA%B2%BD%EA%B5%AC%EC%A0%9C.html"' in page
+    listing = (public / "catalog/index.html").read_text(encoding="utf-8")
+    assert 'href="../criteria/219-dapagliflozin%EA%B2%BD%EA%B5%AC%EC%A0%9C.html"' in listing
+    assert '<li id="drug"><a href="catalog/index.html#drug" data-coverage-link>전체 수록 기준 목록 1개</a></li>' in page
     # A group's representative is its best-tier product.
     assert "groupRepresentative(index,bucket)" in page
     # No product objects at load time; only drawn groups call materializeMfds.
@@ -74,7 +77,7 @@ def test_static_page_has_footer_and_no_disclaimer(tmp_path, monkeypatch, site_cl
     assert '<link rel="canonical" href="https://rxcodelab.github.io/korea-reimbursement-criteria/">' in page
     assert 'application/ld+json' in page and '"Dataset"' in page and '"SearchAction"' not in page
     assert "전체 수록 기준 목록 1개" in page
-    assert "Dapagliflozin 경구제" in page  # JS 없이 크롤러가 읽는 정적 목록
+    assert "Dapagliflozin 경구제" in listing  # JS 없이 크롤러가 읽는 정적 목록
     robots = (public / "robots.txt").read_text(encoding="utf-8")
     assert "Sitemap: https://rxcodelab.github.io/korea-reimbursement-criteria/sitemap.xml" in robots
     sitemap = (public / "sitemap.xml").read_text(encoding="utf-8")
@@ -88,7 +91,7 @@ def test_static_page_has_footer_and_no_disclaimer(tmp_path, monkeypatch, site_cl
     assert "admRulLsInfoP.do?admRulSeq=seq-1" in detail
     assert 'rel="canonical"' in detail
     assert pages[0].name == "219-dapagliflozin경구제.html"
-    assert sitemap.count("<loc>") == 2
+    assert sitemap.count("<loc>") == 3
     assert "<lastmod>2024-12-31</lastmod>" in sitemap
     assert '"BreadcrumbList"' in detail and '"dateModified":"2024-12-31"' in detail
     assert "history.replaceState" in page
@@ -285,7 +288,7 @@ def test_criteria_page_links_general_principle_and_siblings():
     page = pages["criteria/396-dapagliflozin경구제.html"]
     assert '함께 적용되는 일반원칙: <a href="%EC%9D%BC%EB%B0%98%EC%9B%90%EC%B9%99-%EB%8B%B9%EB%87%A8%EB%B3%91%EC%9A%A9%EC%A0%9C.html">당뇨병용제</a>' in page
     assert "같은 분류의 급여기준" in page and "Empagliflozin 경구제" in page
-    listing = home.static_drug_list(catalog)
+    listing = catalog_page.catalog_sections(catalog, {}, None)[0].body
     # General principles come first, then classes by number.
     assert "<h3>일반원칙</h3>" in listing and listing.index("<h3>일반원칙</h3>") < listing.index("[396] 당뇨병용제")
 
@@ -339,8 +342,8 @@ def test_unique_titles_fall_back_to_the_full_notice_title():
 
 def test_catalog_groups_by_class_number_across_header_wordings():
     entry = lambda title, header: {"title": title, "path": f"criteria/{title}.html", "class_no": "142", "class_header": header}
-    listing = home.static_drug_list([entry("A", "[142] 자격요법제"), entry("B", "[142] 자격료법제"),
-                                           entry("C", "[142] 자격요법제")])
+    listing = catalog_page.catalog_sections([entry("A", "[142] 자격요법제"), entry("B", "[142] 자격료법제"),
+                                              entry("C", "[142] 자격요법제")], {}, None)[0].body
     assert listing.count("<h3>") == 1 and "<h3>[142] 자격요법제</h3>" in listing
 
 
@@ -372,7 +375,7 @@ def test_resolved_class_headings_for_pages_and_bare_search_rows():
     catalog = criterion.criterion_catalog(groups, headings)
     pages = dict(criterion.criterion_pages(groups, catalog, "", {}, None))
 
-    assert "<h3>[219] 고시 명칭</h3>" in home.static_drug_list(catalog)
+    assert "<h3>[219] 고시 명칭</h3>" in catalog_page.catalog_sections(catalog, {}, None)[0].body
     page = pages[unquote(catalog[0]["path"])]
     assert "› [219] 고시 명칭</nav>" in page
 
@@ -401,7 +404,9 @@ def test_search_and_detail_heading_landmarks():
     catalog = [{"class_no": "219", "class_header": "[219] 기타", "title": "시험약", "path": "criteria/drug.html"}]
     page = home.render_index_page(catalog, "")
     before_script = page.split("<script>", 1)[0]
-    assert re.findall(r"<h([1-6])\b", before_script) == ["1", "2", "3"]
+    assert re.findall(r"<h([1-6])\b", before_script) == ["1"]
+    listing = catalog_page.catalog_page(catalog_page.catalog_sections(catalog, {}, None), coverage=False).decode()
+    assert re.findall(r"<h([1-6])\b", listing) == ["1", "2", "3"]
     assert re.search(r'<div class="bar-input" role="search" aria-label="[^"]+"><input id="q"', before_script)
     newest = site_data.criteria_groups([normalized_document()])[0][0]
     detail = criterion.criteria_page(newest, [newest], "criteria/drug.html")

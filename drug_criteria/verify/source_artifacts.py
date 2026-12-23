@@ -10,7 +10,7 @@ from drug_criteria.contracts.source_authorization import require_product_permit_
 
 
 PINNED_FAMILIES = frozenset({
-    "annex-pages", "criterion-pages", "coverage-json", "coverage-page", "changes", "home", "crawler",
+    "annex-pages", "criterion-pages", "coverage-json", "coverage-page", "catalog", "changes", "home", "crawler",
     "static", "exact-shells", "exact-scripts", "mfds-index", "reviewed-claims-script",
 })
 RECEIPT_IDENTIFIER = re.compile(rb"(?<![a-z0-9])[a-f0-9]{64}(?![a-z0-9])", re.I)

@@ -1,9 +1,7 @@
 import json
 import re
-from collections import defaultdict
 from html import escape
 
-from drug_criteria.contracts.coverage_display import BENEFIT_DOMAINS
 from drug_criteria.search.names import iso_date
 from drug_criteria.site.assets import ASSETS, compact_css, icon_links
 
@@ -75,34 +73,6 @@ def state_markup(member: dict) -> str:
         fields["points"] = ",".join(item["checked_through"] for item in member["proof"])
     attributes = " ".join(f'data-{name}="{escape(value or "")}"' for name, value in fields.items())
     return f'<span class="coverage-state" data-coverage-state {attributes} hidden></span>'
-
-
-def benefit_catalog(members: list[dict]) -> str:
-    domains = defaultdict(lambda: defaultdict(list))
-    for member in members:
-        path = tuple(member["path_display"])
-        chapter = path if member["domain"] == "미분류" else path[1:]
-        domains[member["domain"]][chapter].append(member)
-    sections = []
-    for domain in BENEFIT_DOMAINS:
-        if domain not in domains:
-            continue
-        chapters = []
-        for path, rows in sorted(domains[domain].items()):
-            title = f'<h4>{escape(" › ".join(path))}</h4>' if path else ""
-            items = []
-            for member in sorted(rows, key=lambda row: (row["title_display"], row["valid_from"] or "")):
-                original = escape(member["page_path"])
-                start = member["valid_from"]
-                date = f'{start[:4]}-{start[4:6]}-{start[6:]} 시행' if start else "시행일 미상"
-                items.append(
-                    f'<li><a href="{original}#revision-{member["revision_id"]}" data-coverage-link>{escape(member["title_display"])}</a> '
-                    f'<span class="meta">{date}</span> {state_markup(member)}</li>'
-                )
-            chapters.append(title + "<ul>" + "".join(items) + "</ul>")
-        sections.append(f'<section><h3>{domain}</h3>{"".join(chapters)}</section>')
-    return ('<details class="catalog" id="mohw_benefit">'
-            f'<summary><h2>보험급여 기준 이력 {len(members):,}건</h2></summary>{"".join(sections)}</details>')
 
 
 def coverage_page(view: dict) -> str:

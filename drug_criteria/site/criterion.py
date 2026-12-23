@@ -127,7 +127,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
     site_name = "급여기준 변경 이력 검색" if series else SITE_NAME
     coverage_link = " data-coverage-link" if coverage_members is not None else ""
     if series:
-        crumb = f'<a href="../#{series}"{coverage_link}>{html_escape(newest["series_label"])}</a>'
+        crumb = f'<a href="../catalog/index.html#{series}"{coverage_link}>{html_escape(newest["series_label"])}</a>'
         if newest["class_header"]:
             crumb += f' › {html_escape(newest["class_header"])}'
     canonical = SITE_URL + url_path

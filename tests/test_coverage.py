@@ -379,21 +379,22 @@ def test_build_preserves_legacy_indexes_and_withholds_book_body(tmp_path, series
     assert all(row["kind"] == "snapshot" and row["proof"] == [{"checked_through": row["valid_from"]}]
                for row in view["date_members"])
     member, = view["benefit_members"]
-    assert '<a href="../#mohw_benefit" data-coverage-link>' in (staged / member["page_path"]).read_text()
+    assert '<a href="../catalog/index.html#mohw_benefit" data-coverage-link>' in (staged / member["page_path"]).read_text()
     assert member["title_display"] == "코일 색전술"
     assert member["valid_from"] == "20260101"
     assert member["proof"][0]["checked_through"] == "20261130"
     assert (staged / "coverage" / "phase1.json").read_bytes() == content
     home = (staged / "index.html").read_text()
+    listing = (staged / "catalog/index.html").read_text()
     changes = (staged / "changes/index.html").read_text()
     feed = (staged / "changes/atom.xml").read_text()
     assert all(f'href="changes/{name}"' in home for name in ("index.html", "atom.xml"))
     assert '<time datetime="2026-01-01">' in changes
     assert '2026-01-01T00:00:00+09:00' in feed and feed.count("<entry>") == 1
     assert member["official_url"] in changes and member["official_url"] in feed
-    assert f'<a href="{member["page_path"]}#revision-{member["revision_id"]}" data-coverage-link>코일 색전술</a>' in home
+    assert f'<a href="../{member["page_path"]}#revision-{member["revision_id"]}" data-coverage-link>코일 색전술</a>' in listing
     for row, _ in books.values():
-        assert f'<a href="{row["page_path"]}" data-coverage-link>{row["title"]}</a>' in home
+        assert f'<a href="../{row["page_path"]}" data-coverage-link>{row["title"]}</a>' in listing
     assert "이 날짜 기준으로 시행 여부 표시" in (staged / Path(member["page_path"])).read_text()
 
 

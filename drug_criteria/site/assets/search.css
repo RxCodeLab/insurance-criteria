@@ -132,7 +132,7 @@ summary.ingredient-summary::after{display:none}
 .more:hover,.examples button:hover{border-color:var(--muted)}
 .catalog{margin-top:.5rem}#search-resources{margin-top:1.5rem}.catalog>summary h2{font-size:1rem;font-weight:600;line-height:1.5;margin:0}
 .has-results #search-resources{margin-block-start:3rem;padding-block-start:1rem;border-block-start:1px solid var(--line)}
-.has-results #search-resources .catalog{margin-top:.75rem}
+.catalog-links{list-style:none;margin:0;padding:0}.catalog-links a{display:inline-flex;align-items:center;min-height:44px}
 .catalog h3{font-size:1rem;font-weight:600;margin:1rem 0 .25rem}.catalog ul{columns:2;margin:.25rem 0;padding-inline-start:1.2rem}
 #catalog-stats{font-size:.875rem;line-height:1.5;margin:.25rem 0 0}#catalog-stats:empty{display:none}
 @media(prefers-color-scheme:dark){.examples button{border-color:var(--control-line)}}

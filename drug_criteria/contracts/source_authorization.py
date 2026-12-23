@@ -301,6 +301,7 @@ ARTIFACT_GRANTS = (
     ArtifactGrant("coverage-page", r"coverage/index\.html", "원장 수록 범위", "pinned"),
     ArtifactGrant("annex-pages", r"criteria/annex-[a-f0-9]{16}\.html", "공식 고시 별지", "pinned"),
     ArtifactGrant("criterion-pages", r"criteria/(?!annex-)[^/]+\.html", "급여기준 원장", "pinned"),
+    ArtifactGrant("catalog", r"catalog/index\.html", "급여기준 원장", "pinned"),
     ArtifactGrant("changes", r"changes/(?:index\.html|atom\.xml)", "급여기준 이력", "pinned"),
     ArtifactGrant("home", r"index\.html", "사이트 홈", "pinned"),
     ArtifactGrant("crawler", r"(?:robots\.txt|sitemap\.xml)", "사이트 경로", "pinned"),
