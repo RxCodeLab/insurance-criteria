@@ -1,0 +1,174 @@
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from drug_criteria.search.criteria_slices import SLICE_BUCKETS, SLICE_CRITERIA, SLICE_ROOT, criteria_slices, slice_meta
+from drug_criteria.search.mfds_indexes import gram_bucket
+from drug_criteria.verify.source_slices import verify_search_slices
+
+ASSETS = Path(__file__).resolve().parents[1] / "drug_criteria/site/assets"
+
+
+def row(key, title, body="본문", **fields):
+    return {"key": key, "title": title, "body": body, "class_no": "219", "class_header": "[219] 기타", "action": "변경",
+            "effective_date": "20250101", "notice_number": "2025-1", "sequence": "100", "source_name": "별지.hwpx", **fields}
+
+
+def sample():
+    rows = [
+        row("a", "Dapagliflozin 경구제(품명: 포시가정 10밀리그램 등)", "제2형 당뇨병 ＭＲＩ 검사–결과", aliases="다파글리플로진\n포시가"),
+        row("a", "Dapagliflozin 경구제", "이전 본문", sequence="90", effective_date="20240101", cited_codes=["v193"]),
+        row("b", "무릎 관절강내 주사", "치환술 𠀋", series="mohw_benefit", sequence="7:r1", notice_number="",
+            source_url="https://www.law.go.kr", page_path="criteria/b.html"),
+        *(row(f"c{number:02}", f"기준 {number}", sequence=str(200 + number)) for number in range(20)),
+    ]
+    members = [{"item_id": "b", "revision_id": "r1", "valid_from": "20260302", "kind": "operative",
+                "title_display": "슬관절강 내 주사", "path_display": ["처치", "근골격"]}]
+    coverage = {"schema_version": 1, "build_id": "x", "as_of": "20260303", "sources": [], "benefit_members": members,
+                "date_members": [], "response_feed_runs": [[0, 2], [1, 1], [-1, len(rows) - 3]]}
+    return json.dumps(rows, ensure_ascii=False).encode(), json.dumps(coverage, ensure_ascii=False).encode()
+
+
+def inputs(tmp_path):
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if site:
+        return (Path(site) / "search-index.json").read_bytes(), (Path(site) / "coverage/phase1.json").read_bytes()
+    return sample()
+
+
+NODE = r"""
+const fs=require('node:fs'),path=require('node:path');
+const [assets,folder]=process.argv.slice(1);
+const core=require(path.join(assets,'search-core.js')),dates=require(path.join(assets,'coverage-date.js'));
+const read=name=>JSON.parse(fs.readFileSync(path.join(folder,name)));
+const files=new Map(),load=name=>{if(!files.has(name))files.set(name,read('search-slices/'+name));return files.get(name)};
+const rows=read('index.json'),view=read('coverage.json');
+const members=new Map([...view.benefit_members,...(view.date_members||[])].map(m=>[dates.memberKey(m.item_id,m.revision_id,m.attachment_ordinal),m]));
+const keys=new Map();
+for(const name of fs.readdirSync(path.join(folder,'search-slices/blocks')))
+  load('blocks/'+name).criteria.forEach(([entries],i)=>keys.set(entries[0][2].key,Number(name.split('.')[0])*core.SLICE_CRITERIA+i));
+const posted=new Map();
+for(let n=0;n<core.SLICE_BUCKETS;n++)for(const [pair,gaps] of Object.entries(load(`pairs/${n}.json`).pairs)){
+  if(core.sliceBucket(pair)!==n)throw Error('묶음 번호 불일치 '+pair);
+  let position=-1;posted.set(pair,new Set(gaps.map(gap=>position+=gap)));
+}
+let checked=0;const missing=[];
+for(const record of rows){
+  const position=keys.get(record.key),member=dates.forRecord(record,members),base=core.searchableCriterion(record);
+  const shown=member?core.searchableCriterion({...record,title:member.title_display||record.title,
+    classDisplay:member.path_display?.join(' › '),coverageMember:member},base):base;
+  for(const item of [base,shown])for(const text of [...item.searchFields,...item.compactNames])for(const pair of core.slicePairs(text)){
+    checked++;if(!posted.get(pair)?.has(position))missing.push([record.key,pair]);
+  }
+}
+(async()=>{
+  const all=[];
+  for(const [terms,brand] of JSON.parse(process.argv[3]||'[]')){
+    const found=await core.criterionSlices(terms,brand,async name=>load(name));
+    all.push(found&&[found.raw.map(r=>rows.findIndex(other=>other.key===r.key&&other.sequence===r.sequence)),found.view.response_feed_runs.map(r=>r[0]),found.view.benefit_members.length]);
+  }
+  console.log(JSON.stringify({checked,missing:missing.slice(0,5),found:all}));
+})();
+"""
+
+
+def browser(tmp_path, queries=()):
+    criteria, coverage = inputs(tmp_path) if not queries else sample()
+    pin, files = criteria_slices(criteria, coverage)
+    (tmp_path / "index.json").write_bytes(criteria)
+    (tmp_path / "coverage.json").write_bytes(coverage)
+    for path, content in files.items():
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    done = subprocess.run(["node", "-e", NODE, str(ASSETS), str(tmp_path), json.dumps(queries)],
+                          capture_output=True, text=True, check=False)
+    assert done.returncode == 0, done.stderr[-2000:]
+    return pin, files, json.loads(done.stdout)
+
+
+def test_every_searched_text_is_covered(tmp_path):
+    _, _, result = browser(tmp_path)
+    assert result["checked"] > 100 and result["missing"] == []
+
+
+@pytest.mark.parametrize(("terms", "brand", "expected"), [
+    (["dapagliflozin"], "", [0, 1]), (["mri 검사-결과"], "", [0, 1]), (["v193"], "", [0, 1]), (["없는말"], "포시가정", [0, 1]),
+    (["관절강내주사"], "", [2]), (["2026-03-02"], "", [2]), (["처치 › 근골격"], "", [2]), (["𠀋"], "", None), (["없는말"], "", []),
+])
+def test_queries_find_their_criteria(tmp_path, terms, brand, expected):
+    _, _, result = browser(tmp_path, [[terms, brand]])
+    found = result["found"][0]
+    assert (found if expected is None else found[0]) == expected
+    if expected == [2]:
+        assert found[1:] == [[1], 1]
+
+
+def test_constants_match_the_browser():
+    core = (ASSETS / "search-core.js").read_text(encoding="utf-8")
+    assert re.search(r"SLICE_BUCKETS=(\d+),SLICE_CRITERIA=(\d+)", core).groups() == (str(SLICE_BUCKETS), str(SLICE_CRITERIA))
+
+
+def test_build_identifies_both_inputs():
+    criteria, coverage = sample()
+    pin, files = criteria_slices(criteria, coverage)
+    assert criteria_slices(criteria, coverage)[1] == files
+    assert criteria_slices(criteria, coverage.replace(b'"x"', b'"y"'))[0]["build"] != pin["build"]
+    assert all(json.loads(content)["build"] == pin["build"] for content in files.values())
+    assert slice_meta(pin) == f'<meta name="search-slices" content="{SLICE_ROOT}" data-build="{pin["build"]}" data-revisions="23">'
+    assert 0 <= gram_bucket("v1", SLICE_BUCKETS) < SLICE_BUCKETS
+
+
+def published(tmp_path):
+    criteria, coverage = sample()
+    pin, files = criteria_slices(criteria, coverage)
+    files = {**files, "search-index.json": criteria, "coverage/phase1.json": coverage,
+             "index.html": slice_meta(pin).encode()}
+    for path, content in files.items():
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    return dict.fromkeys(files)
+
+
+def test_release_check_accepts_the_builder_output(tmp_path):
+    files = published(tmp_path)
+    assert verify_search_slices(tmp_path, files, json.loads) == {path for path in files if path.startswith(SLICE_ROOT)}
+
+
+@pytest.mark.parametrize("case", ["row", "member", "scope", "code", "position", "missing", "pin", "build", "extra"])
+def test_release_check_rejects_altered_files(tmp_path, case):
+    files = published(tmp_path)
+
+    def change(path, edit):
+        value = json.loads((tmp_path / path).read_bytes())
+        edit(value)
+        (tmp_path / path).write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+
+    block, bucket = f"{SLICE_ROOT}blocks/0.json", f"{SLICE_ROOT}pairs/{gram_bucket('v1', SLICE_BUCKETS)}.json"
+    if case == "row":
+        change(block, lambda value: value["criteria"][0][0][0][2].update(body="다른 본문"))
+    elif case == "member":
+        change(f"{SLICE_ROOT}blocks/2.json", lambda value: value["criteria"][-1][1].clear())
+    elif case == "scope":
+        change(f"{SLICE_ROOT}scope.json", lambda value: value["coverage"].update(note="비공개"))
+    elif case == "code":
+        change(bucket, lambda value: value["codes"].update(v999=[1]))
+    elif case == "position":
+        change(bucket, lambda value: value["pairs"].update(v1=[999]))
+    elif case == "missing":
+        change(block, lambda value: value["criteria"].pop())
+    elif case == "pin":
+        (tmp_path / "index.html").write_text("", encoding="utf-8")
+    elif case == "build":
+        change(block, lambda value: value.update(build="0" * 16))
+    else:
+        files[f"{SLICE_ROOT}pairs/{SLICE_BUCKETS}.json"] = None
+        (tmp_path / f"{SLICE_ROOT}pairs/{SLICE_BUCKETS}.json").write_text(
+            json.dumps({"build": "x", "pairs": {}, "codes": {}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="나눈 급여기준"):
+        verify_search_slices(tmp_path, files, json.loads)

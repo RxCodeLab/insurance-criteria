@@ -62,8 +62,9 @@ coverageDates?.onChange?.(day=>{
   invalidateDatedResponse();
   if(view){updateHiraPriceDates(day);updateCriteria()}
 });
-loadCriteria().then(ensureDocuments);
-if(coveragePin)loadCoverage();
+if(slicePin)showCatalogSize(slicePin.dataset.revisions);
+if(!slicePin||!view&&matchMedia('(pointer:fine)').matches)loadCore();
+else if(!view){setStatus();q.addEventListener('focus',loadCore,{once:true})}
 const handleInput=()=>{applyQuery(false);scheduleRender()};
 counts.addEventListener('focusin',event=>{
   if(event.target.matches(':focus-visible'))event.target.scrollIntoView({block:'nearest',inline:'nearest'});

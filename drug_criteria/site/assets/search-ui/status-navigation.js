@@ -110,7 +110,7 @@ function sourceFailures(){
 function stateNotes(empty,localFailures){
   const notes=[];
   const message=(key,text)=>notes.push([key,()=>el('p',text)]);
-  if(data.criteria.state==='loading')message('criteria-loading','급여기준 검색 자료를 불러오는 중…');
+  if(data.criteria.state==='loading'||data.criteria.partial)message('criteria-loading','급여기준 검색 자료를 불러오는 중…');
   if(data.coverage.state==='loading')message('coverage-loading','수록 범위 자료를 불러오는 중…');
   if(view?.stage4bState==='pending')message('stage4b-loading','치료재료·행위·산정특례 자료를 불러오는 중…');
   if(view&&PRODUCT_NOTES[view.products.state])message(`products:${view.products.state}`,PRODUCT_NOTES[view.products.state]);
@@ -238,6 +238,7 @@ function render(){
     return;
   }
   root.replaceChildren();intro.hidden=terms.length>0;view=null;
+  dropSlices();
   data.hiraProducts={state:'idle',value:null};
   const layout=terms.length?'has-results':'';
   if(document.body.className!==layout)document.body.className=layout;
@@ -255,6 +256,7 @@ function render(){
   if(view.criteria.length||matchedProcedure())root.append(criteriaNode(view.criteria));
   view.documentsSection=documentsNode(view.documents,effective);
   if(view.documentsSection)root.append(view.documentsSection);
+  startCore(view);
   if(phasedSearch){
     renderStatus();
     scheduleSearchSources(view);

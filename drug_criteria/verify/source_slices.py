@@ -1,0 +1,71 @@
+"""Checks that the sliced criteria files hold exactly the approved index and coverage, without using their builder."""
+import re
+from hashlib import sha256
+from itertools import accumulate
+
+ROOT = "search-slices/"
+MEMBER_FIELDS = ("benefit_members", "date_members")
+
+
+def _postings(bucket, name, count):
+    for value, gaps in bucket[name].items():
+        positions = [step - 1 for step in accumulate(gaps)]
+        if not gaps or any(type(gap) is not int or gap < 1 for gap in gaps) or positions[-1] >= count:
+            raise ValueError("나눈 급여기준 검색 자료의 위치가 올바르지 않습니다.")
+        yield value, positions
+
+
+def verify_search_slices(site, files, read_json):
+    published = {path for path in files if path.startswith(ROOT)}
+    home = (site / "index.html").read_text(encoding="utf-8") if "index.html" in files else ""
+    pins = re.findall(r'<meta name="search-slices"[^>]*>', home)
+    if not published and not pins:
+        return published
+    criteria, coverage = (site / "search-index.json").read_bytes(), (site / "coverage/phase1.json").read_bytes()
+    rows, view = read_json(criteria), read_json(coverage)
+    build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:16]
+    content = {path: read_json((site / path).read_bytes()) for path in published}
+    numbers = {kind: sorted(int(path.removeprefix(f"{ROOT}{kind}/").removesuffix(".json"))
+                            for path in published if path.startswith(f"{ROOT}{kind}/")) for kind in ("pairs", "blocks")}
+    if (pins != [f'<meta name="search-slices" content="{ROOT}" data-build="{build}" data-revisions="{len(rows)}">']
+            or any(file["build"] != build for file in content.values())
+            or any(values != list(range(len(values))) or not values for values in numbers.values())
+            or len(published) != sum(map(len, numbers.values())) + 1):
+        raise ValueError("나눈 급여기준 검색 자료의 판본 또는 파일 목록이 일치하지 않습니다.")
+    scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
+    if content[f"{ROOT}scope.json"] != {"build": build, "coverage": scope}:
+        raise ValueError("나눈 급여기준 검색 자료의 수록 범위가 일치하지 않습니다.")
+    feeds = [code for code, count in view["response_feed_runs"] for _ in range(count)]
+    members = {}
+    for field in MEMBER_FIELDS:
+        for member in view.get(field, ()):
+            members.setdefault(member["item_id"], []).append(member)
+    criteria_count, seen, codes = 0, set(), []
+    for number in numbers["blocks"]:
+        block = content[f"{ROOT}blocks/{number}.json"]
+        if block.keys() != {"build", "criteria"}:
+            raise ValueError("나눈 급여기준 검색 자료의 형식이 올바르지 않습니다.")
+        for entries, dated in block["criteria"]:
+            key = entries[0][2]["key"]
+            if dated != members.get(key, []) or any(
+                    index in seen or row["key"] != key or row != rows[index] or feed != feeds[index]
+                    for index, feed, row in entries):
+                raise ValueError("나눈 급여기준 검색 자료가 전체 색인과 일치하지 않습니다.")
+            seen.update(index for index, _, _ in entries)
+            codes.append({code for _, _, row in entries for code in row.get("cited_codes", ())})
+            criteria_count += 1
+    if len(seen) != len(rows) or criteria_count != len({row["key"] for row in rows}):
+        raise ValueError("나눈 급여기준 검색 자료에 빠지거나 겹친 개정이 있습니다.")
+    posted = [set() for _ in codes]
+    for number in numbers["pairs"]:
+        bucket = content[f"{ROOT}pairs/{number}.json"]
+        if bucket.keys() != {"build", "pairs", "codes"} or any(len(pair) != 2 for pair in bucket["pairs"]):
+            raise ValueError("나눈 급여기준 검색 자료의 형식이 올바르지 않습니다.")
+        for _ in _postings(bucket, "pairs", criteria_count):
+            pass
+        for code, positions in _postings(bucket, "codes", criteria_count):
+            for position in positions:
+                posted[position].add(code)
+    if posted != codes:
+        raise ValueError("나눈 급여기준 검색 자료의 코드 연결이 전체 색인과 일치하지 않습니다.")
+    return published

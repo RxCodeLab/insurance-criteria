@@ -16,6 +16,7 @@ from drug_criteria.contracts.source_authorization import (
     card_links, permit_label_fields, require_product_permit_grant, require_source_role, response_build_id, response_feed_runs, response_page_spec,
     search_join_grant,
 )
+from drug_criteria.search.criteria_slices import criteria_slices, slice_meta
 from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_grams, document_index_bytes
 from drug_criteria.search.mfds_indexes import product_summary, project_mfds
 from drug_criteria.search.names import criteria_names
@@ -181,6 +182,11 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             emit(RESPONSE_ORIGINS_PATH, origins)
         emit(LOOKUP_PATH, lookup_bytes)
     response_meta = response_default_meta(DATED_RESPONSE_DEFAULT, source_guard, coverage, lookup_bytes)
+    if response_meta:
+        pin, slices = criteria_slices(criteria_bytes, inputs.coverage)
+        response_meta += "\n" + slice_meta(pin)
+        for path, content in slices.items():
+            emit(path, content)
     product_digest = ""
     products = None
     if inputs.hira_products or inputs.mfds_items:

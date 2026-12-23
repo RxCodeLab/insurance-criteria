@@ -828,7 +828,50 @@ const NOTICE_TERM=/^(\d{4}-\d{2}-\d{2}|\d{8}|(고시 )?제?\d{4}-\d+호?)$/;
 const productTerms=terms=>terms.filter(term=>Array.from(term).length>=MIN_PRODUCT_TERM&&!NOTICE_TERM.test(term));
 const CASE_STABLE_GRAM=/^[0-9a-zㄱ-ㆎ一-鿿가-힣]{2}$/u;
 function gramsOf(term){const chars=Array.from(term),grams=new Set();for(let i=0;i+1<chars.length;i++){const gram=chars[i]+chars[i+1];if(CASE_STABLE_GRAM.test(gram))grams.add(gram)}return[...grams]}
-const gramBucket=gram=>{const[a,b]=Array.from(gram);return(a.codePointAt(0)*65599+b.codePointAt(0))%GRAM_BUCKETS};
+const gramBucket=(gram,buckets=GRAM_BUCKETS)=>{const[a,b]=Array.from(gram);return(a.codePointAt(0)*65599+b.codePointAt(0))%buckets};
+// Pieces of the criteria index (search/criteria_slices.py) for showing direct matches before the full index arrives.
+// Both sizes must equal the Python ones. Past SLICE_BLOCKS files the full index is the cheaper download.
+const SLICE_BUCKETS=1024,SLICE_CRITERIA=8,SLICE_BLOCKS=60;
+const sliceBucket=text=>gramBucket(text.length>1?text:text+' ',SLICE_BUCKETS);
+function slicePairs(term){
+  const chars=Array.from(term);
+  return [...new Set(chars.slice(1).map((char,index)=>chars[index]+char))];
+}
+// Positions of every criterion that can match a term, the code it spells, or the brand. load(path) resolves a parsed
+// file. Null when only the full index can answer.
+async function slicePositions(terms,brand,load){
+  if(!terms.length||terms.some(term=>Array.from(term).length<2))return null;
+  const bucket=text=>load(`pairs/${sliceBucket(text)}.json`);
+  const read=async(name,text)=>{
+    const gaps=(await bucket(text))[name];
+    let position=-1;
+    return own(gaps,text)?gaps[text].map(gap=>position+=gap):[];
+  };
+  const holding=async term=>{
+    const lists=await Promise.all(slicePairs(term).map(pair=>read('pairs',pair)));
+    return lists.reduce((found,list)=>{const keep=new Set(list);return found.filter(position=>keep.has(position))});
+  };
+  const wanted=terms.flatMap(term=>{
+    const compact=/^[가-힣 ]+$/.test(term)?compactName(term):term;
+    return compact===term?[holding(term)]:[holding(term),holding(compact)];
+  });
+  const code=codeKey(terms[0])||terms[0];
+  wanted.push(read('codes',code));
+  if(brand&&Array.from(brand).length>1)wanted.push(holding(brand));
+  return [...new Set((await Promise.all(wanted)).flat())].sort((a,b)=>a-b);
+}
+async function criterionSlices(terms,brand,load){
+  const positions=await slicePositions(terms,brand,load);
+  if(!positions)return null;
+  const numbers=[...new Set(positions.map(position=>Math.floor(position/SLICE_CRITERIA)))];
+  if(numbers.length>SLICE_BLOCKS)return null;
+  const [scope,...blocks]=await Promise.all([load('scope.json'),...numbers.map(number=>load(`blocks/${number}.json`))]);
+  const files=new Map(numbers.map((number,index)=>[number,blocks[index].criteria]));
+  const found=positions.map(position=>files.get(Math.floor(position/SLICE_CRITERIA))[position%SLICE_CRITERIA]);
+  const entries=found.flatMap(([editions])=>editions).sort((a,b)=>a[0]-b[0]);
+  return {raw:entries.map(entry=>entry[2]),view:{...scope.coverage,benefit_members:found.flatMap(([,members])=>members),
+    response_feed_runs:entries.map(([,feed])=>[feed,1])}};
+}
 // A block holding a term holds every fragment of it, so the blocks listed under all of the term's fragments
 // are a complete candidate set. load(path) resolves a parsed file under mfds/. Null when a term has no
 // indexed fragment (e.g. 'l-'), so only the full index can answer it.
@@ -912,6 +955,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,criterionSlices,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

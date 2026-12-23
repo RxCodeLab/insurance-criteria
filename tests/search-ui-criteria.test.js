@@ -610,7 +610,7 @@ test('reviewed claim pins split on Unicode whitespace runs',async()=>{
     fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer}),
   });
   nodes.set('meta[name="reviewed-claims"]',{dataset:{sha256:'claims',revisions:'  first\t \u00a0second\u0085third  '}});
-  await run('loadBenefitMembers()');
+  await run('fetchCoverage().then(useCoverage)');
   assert.deepEqual(JSON.parse(run('JSON.stringify(data.coverage.reviewedClaims.revisions)')),['first','second','third']);
 });
 

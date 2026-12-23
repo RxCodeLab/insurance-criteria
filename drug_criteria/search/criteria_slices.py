@@ -1,0 +1,87 @@
+"""Small pieces of the criteria index that let a search page show direct matches before the full index arrives.
+
+The pieces are a pure function of the published index and date coverage, so the release check can rebuild them.
+"""
+from __future__ import annotations
+
+import collections
+import json
+from hashlib import sha256
+
+from drug_criteria.contracts.text_normalization import compact_name
+from drug_criteria.search.criterion_fields import phrase_fields
+from drug_criteria.search.mfds_indexes import gram_bucket
+from drug_criteria.search.query_shape import normalize_query_text
+
+
+SLICE_ROOT = "search-slices/"
+# Both constants must equal the ones in drug_criteria/site/assets/search-core.js.
+SLICE_BUCKETS = 1024
+SLICE_CRITERIA = 8
+MEMBER_FIELDS = ("benefit_members", "date_members")
+
+
+def slice_meta(pin: dict) -> str:
+    return (f'<meta name="search-slices" content="{SLICE_ROOT}" data-build="{pin["build"]}" '
+            f'data-revisions="{pin["revisions"]}">')
+
+
+def _encoded(value: object) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
+
+
+def _dated(row: dict, member: dict) -> dict:
+    start = member.get("valid_from") if member.get("kind") != "snapshot" else None
+    return {**row, "title": member.get("title_display") or row["title"],
+            "classDisplay": " › ".join(member.get("path_display") or ()),
+            "effective_date": start or row["effective_date"]}
+
+
+def _texts(rows: list[dict], members: list[dict]) -> set[str]:
+    texts = set()
+    for row in rows:
+        for view in (row, *(_dated(row, member) for member in members)):
+            texts.update(normalize_query_text(field) for field in phrase_fields(view))
+            texts.update(compact_name(field) for field in (view["title"], view.get("aliases") or ""))
+    return texts
+
+
+def _gaps(positions: list[int]) -> list[int]:
+    return [position - previous for previous, position in zip([-1, *positions], positions)]
+
+
+def criteria_slices(criteria: bytes, coverage: bytes) -> tuple[dict, dict[str, bytes]]:
+    build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:16]
+    rows, view = json.loads(criteria), json.loads(coverage)
+    feeds = [code for code, count in view["response_feed_runs"] for _ in range(count)]
+    members = collections.defaultdict(list)
+    for field in MEMBER_FIELDS:
+        for member in view.get(field, ()):
+            members[member["item_id"]].append(member)
+    criteria_rows = collections.defaultdict(list)
+    for number, (feed, row) in enumerate(zip(feeds, rows, strict=True)):
+        criteria_rows[row["key"]].append([number, feed, row])
+    # Neighbouring classes share a file, so one search needs fewer files.
+    keys = sorted(criteria_rows, key=lambda key: (criteria_rows[key][0][2].get("series", ""),
+                                                  criteria_rows[key][0][2]["class_no"], key))
+    postings = {name: collections.defaultdict(list) for name in ("pairs", "codes")}
+    blocks = collections.defaultdict(list)
+    for position, key in enumerate(keys):
+        entries = criteria_rows[key]
+        editions = [row for _, _, row in entries]
+        blocks[position // SLICE_CRITERIA].append([entries, members[key]])
+        found = {"pairs": {text[i:i + 2] for text in _texts(editions, members[key]) for i in range(len(text) - 1)},
+                 "codes": {code for row in editions for code in row.get("cited_codes", ())}}
+        for name, values in found.items():
+            for value in values:
+                postings[name][value].append(position)
+    buckets = [{"build": build, "pairs": {}, "codes": {}} for _ in range(SLICE_BUCKETS)]
+    for name, values in postings.items():
+        for value, positions in values.items():
+            buckets[gram_bucket(value, SLICE_BUCKETS)][name][value] = _gaps(positions)
+    scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
+    files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
+             **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},
+             **{f"{SLICE_ROOT}blocks/{number}.json": _encoded({"build": build, "criteria": block})
+                for number, block in blocks.items()}}
+    return {"build": build, "revisions": len(rows)}, files

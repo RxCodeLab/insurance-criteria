@@ -11,7 +11,7 @@ function invalidateDatedResponse(){
 function hashCriteria(bytes){
   if(!responsePin)return;
   datedIndex={bytes,hex:null};
-  crypto.subtle.digest('SHA-256',bytes).then(hash=>{
+  return crypto.subtle.digest('SHA-256',bytes).then(hash=>{
     if(datedIndex?.bytes!==bytes)return;
     datedIndex.hex=Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('');
   }).catch(error=>{
@@ -29,8 +29,9 @@ function datedStatus(){
   const coverage=data.coverage.responseView,raw=data.criteria.raw,runs=coverage?.response_feed_runs;
   if(!coverage||!Object.hasOwn(coverage,'response_feeds')||!coverage.response_spec||!SearchCore.validFeedRuns(runs)||
       !/^[a-f0-9]{64}$/.test(coverage.response_index_sha256??'')||!Array.isArray(raw)||
-      runs.reduce((total,[,count])=>total+count,0)!==raw.length||!data.criteria.responseBytes||
-      datedIndex?.bytes!==data.criteria.responseBytes)return 'failed';
+      runs.reduce((total,[,count])=>total+count,0)!==raw.length)return 'failed';
+  if(data.criteria.partial)return 'ready';
+  if(!data.criteria.responseBytes||datedIndex?.bytes!==data.criteria.responseBytes)return 'failed';
   if(datedIndex.hex===null)return 'loading';
   return datedIndex.hex===coverage.response_index_sha256?'ready':'failed';
 }

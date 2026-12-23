@@ -5,9 +5,9 @@ from drug_criteria.contracts.criteria_constants import ROLE_ORDER
 from drug_criteria.contracts.procedure_names import procedure_map
 from drug_criteria.contracts.lookup_scoring import LOOKUP_VERSION, unpack_terms
 from drug_criteria.contracts.lookup_text import form_bases, lookup_words, query_forms
-from drug_criteria.contracts.site_series import notice_heading
 from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELDS
 from drug_criteria.contracts.criterion_codes import code_key
+from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
     phrase_in, search_phrase,
@@ -37,10 +37,6 @@ _ROLE_RANK = {role: rank for rank, role in enumerate(ROLE_ORDER)}
 
 def role_rank(role: str) -> int:
     return _ROLE_RANK.get(role, len(ROLE_ORDER))
-
-
-def date_label(effective_date: str) -> str:
-    return f"{effective_date[:4]}-{effective_date[4:6]}-{effective_date[6:8]}" if effective_date else ""
 
 
 def sort_newest_first(records: list[dict]) -> list[dict]:
@@ -85,7 +81,7 @@ def criterion_rank(record: dict, phrase: str) -> int:
     if any(phrase_in(field or "", phrase) for field in (record["title"], record.get("aliases"))):
         return 3
     class_name = _CLASS_NUMBER.sub("", normalize_search_text(record.get("class_header") or ""))
-    if phrase in class_name or phrase in normalize_search_text(_class_display(record)):
+    if phrase in class_name or phrase in normalize_search_text(class_display(record)):
         return 2
     if class_name.startswith("[일반원칙]"):
         text = normalize_search_text(record.get("body") or "")
@@ -508,20 +504,6 @@ def group_documents(records: list[dict]) -> list[list[dict]]:
     ordered = [sorted(items, key=lambda record: (role_rank(record["role"]), record["ordinal"])) for items in groups.values()]
     ordered.sort(key=lambda items: (items[0]["effective_date"], items[0]["sequence"]), reverse=True)
     return ordered
-
-
-def _class_display(record: dict) -> str:
-    display = record.get("classDisplay")
-    return display if isinstance(display, str) else ""
-
-
-def phrase_fields(record: dict) -> tuple[str, ...]:
-    baseline_date = record.get("baseline_date") or ""
-    return (
-        record["title"], record["body"], record.get("class_header") or "", date_label(record["effective_date"]),
-        record["effective_date"], notice_heading(record), record.get("aliases") or "", record.get("series_label") or "",
-        baseline_date, date_label(baseline_date), _class_display(record),
-    )
 
 
 def matches(record: dict, phrase: str) -> bool:

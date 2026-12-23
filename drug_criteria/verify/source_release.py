@@ -36,11 +36,13 @@ from drug_criteria.verify.source_artifacts import (
 )
 from drug_criteria.verify.source_lookup import verified_lookup_metadata, verify_permit_aliases
 from drug_criteria.verify.source_shards import verify_shards
+from drug_criteria.verify.source_slices import verify_search_slices
 from drug_criteria.verify.source_targets import verify_target_routes, verify_targets
 
 
 FIELD_DECODERS = {
     "search": "search",
+    "search-slices": "search-slices",
     "lookup": "lookup",
     "response-origins": "lookup",
     "source-editions": "source-editions",
@@ -183,6 +185,7 @@ def verify_source_release(site, audit, *, files, data_root, permit_replay):
     covered.update(verify_labels(site, files, data_root, permits))
     criteria = verify_search_index(site, value["field_bindings"], coverage, value["receipts"], permits=permits)
     covered.update(("search-index.json", "documents-index.json"))
+    covered.update(verify_search_slices(site, files, read_json))
     has_lookup = "search-lookup.json" in files
     has_stage4b = "targets/stage4b.json" in files
     if (has_lookup != ("lookup" in authorization) or has_stage4b != ("exact" in authorization)

@@ -397,7 +397,7 @@ function rankedCriteria(terms){
 function countsComplete(){
   const lanes=phasedSearch&&view?searchLanes(view):{documents:true,products:true,oncology:false};
   const direct=view?.criteria.some(group=>group.tier!=='semantic');
-  return data.criteria.state==='ready'&&(!lanes.documents||data.documents.state==='ready')&&lookupSettled()&&
+  return data.criteria.state==='ready'&&!data.criteria.partial&&(!lanes.documents||data.documents.state==='ready')&&lookupSettled()&&
     (lanes.oncology&&direct||hiraProductsSettled())&&(!lanes.products||['ready','short','none'].includes(view.products.state))&&
     (!coveragePin||data.coverage.state==='ready')&&(!phasedSearch||view.supporting);
 }
@@ -608,8 +608,7 @@ function reviewedClaimDisclosure(load){
   return lazyDetails(summary,build);
 }
 
-async function loadBenefitMembers(){
-  if(!coveragePin)return null;
+async function fetchCoverage(){
   const response=await fetch(coveragePin.content);
   if(!response.ok)throw new Error('수록 범위 자료를 불러오지 못했습니다.');
   const bytes=await response.arrayBuffer();
@@ -618,15 +617,22 @@ async function loadBenefitMembers(){
   if(hex!==coveragePin.dataset.sha256)throw new Error('수록 범위 자료의 버전이 다릅니다.');
   const view=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   if(view.schema_version!==1)throw new Error('수록 범위 자료 형식을 확인할 수 없습니다.');
+  return view;
+}
+function useCoverage(view){
   data.coverage.sources=view.sources||[];
   data.coverage.build=view.build_id;
   data.coverage.responseView=view;
   const claims=document.querySelector('meta[name="reviewed-claims"]');
   if(claims)data.coverage.reviewedClaims={sha256:claims.dataset.sha256,
     revisions:(claims.dataset.revisions||'').split(/[\p{White_Space}\u001c-\u001f]+/u).filter(Boolean)};
-  return new Map([...view.benefit_members,...(view.date_members||[])].map(member=>[
+  data.coverage.members=new Map([...view.benefit_members,...(view.date_members||[])].map(member=>[
     CoverageDate.memberKey(member.item_id,member.revision_id,member.attachment_ordinal),member
   ]));
+  data.coverage.state='ready';
+}
+function showCatalogSize(revisions){
+  catalogStats.textContent=`수록 이력 ${Number(revisions).toLocaleString()}건`;
 }
 function applyCriteria(){
   const {raw}=data.criteria;
@@ -646,7 +652,7 @@ function applyCriteria(){
     byKey.get(record.key).push(record);
   }
   Object.assign(data.criteria,{rows,latest,revisionsOf,byKey,codes:criterionCodePostings(rows),revisions:rows.length,state:'ready'});
-  catalogStats.textContent=`수록 이력 ${rows.length.toLocaleString()}건`;
+  if(!data.criteria.partial)showCatalogSize(rows.length);
   updateCriteria();
 }
 async function loadCoverage(){
@@ -654,8 +660,7 @@ async function loadCoverage(){
   data.coverage.state='loading';
   if(view)renderStatus();else setStatus();
   try{
-    data.coverage.members=await loadBenefitMembers();
-    data.coverage.state='ready';
+    useCoverage(await fetchCoverage());
   }catch(error){
     data.coverage.state='failed';
     console.error(error);
@@ -667,18 +672,23 @@ async function loadCoverage(){
     scheduleSearchSources(view);
   }else setStatus();
 }
+async function fetchCriteria(){
+  const response=await fetch('search-index.json');
+  if(!response.ok)throw new Error('급여기준 검색 자료를 불러오지 못했습니다.');
+  if(typeof response.arrayBuffer!=='function')return {raw:await response.json()};
+  const bytes=await response.arrayBuffer();
+  return {bytes,raw:JSON.parse(new TextDecoder().decode(bytes))};
+}
+function useCriteria({bytes,raw}){
+  if(bytes)data.criteria.responseBytes=bytes;
+  data.criteria.raw=raw;
+}
 function loadCriteria(){
   data.criteria.state='loading';
   if(view)renderStatus();else setStatus();
-  return fetch('search-index.json').then(async response=>{
-    if(!response.ok)throw new Error('급여기준 검색 자료를 불러오지 못했습니다.');
-    if(typeof response.arrayBuffer!=='function')return response.json();
-    const bytes=await response.arrayBuffer();
-    data.criteria.responseBytes=bytes;
-    hashCriteria(bytes);
-    return JSON.parse(new TextDecoder().decode(bytes));
-  }).then(raw=>{
-    data.criteria.raw=raw;
+  return fetchCriteria().then(loaded=>{
+    useCriteria(loaded);
+    if(loaded.bytes)hashCriteria(loaded.bytes);
     applyCriteria();
   }).catch(error=>{data.criteria.state='failed';console.error(error);updateCriteria()});
 }
