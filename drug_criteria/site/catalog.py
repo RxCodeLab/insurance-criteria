@@ -13,10 +13,10 @@ CATALOG_PAGE = "catalog/index.html"
 TITLE = "수록 기준 목록"
 STYLE = ("details{border-top:1px solid var(--line)}summary{min-height:44px;padding-block:.6rem}"
          "summary h2{font-size:1.125rem;margin:0}h3,h4{font-size:1rem;font-weight:600;margin:1rem 0 .25rem}"
-         ".catalog ul{columns:2;margin:.25rem 0 1rem;padding-inline-start:1.2rem}"
-         ".catalog li{padding:.25rem 0;word-break:keep-all;overflow-wrap:anywhere}"
-         "nav li{padding:.25rem 0}@media(max-width:600px){.catalog ul{columns:1}"
-         ".catalog li a,nav li a{display:inline-flex;align-items:center;min-height:44px}}")
+         ".catalog ul{columns:2;column-gap:2.5rem;margin:.25rem 0 1rem;padding-inline-start:1.2rem}"
+         ".catalog li{padding:.25rem 0;break-inside:avoid;word-break:keep-all;overflow-wrap:anywhere}"
+         "#mohw_benefit .meta{white-space:nowrap}details>div{scroll-margin-top:3.5rem}@media(max-width:600px){.catalog ul{columns:1}"
+         ".catalog li a{display:inline-flex;align-items:center;min-height:44px}}")
 
 
 class Section(NamedTuple):
@@ -113,16 +113,16 @@ def catalog_links(sections: list[Section]) -> str:
 
 
 def catalog_page(sections: list[Section], footer: str, *, coverage: bool, collected: str = "") -> bytes:
-    jumps = "".join(f'<li><a href="#{section.id}">{html_escape(section.label)}</a></li>' for section in sections)
-    body = "".join(f'<details class="catalog" id="{section.id}" open><summary><h2>{html_escape(section.label)}</h2></summary>'
-                   f"{section.body}</details>" for section in sections)
+    # The id sits inside the closed list, so a browser opens the list when an address points to it.
+    body = "".join(f'<details class="catalog"><summary><h2>{html_escape(section.label)}</h2></summary>'
+                   f'<div id="{section.id}">{section.body}</div></details>' for section in sections)
     return (
         '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{TITLE}</title>{icon_links("../")}<link rel="canonical" href="{SITE_URL}{CATALOG_PAGE}">'
         f'<style>{compact_css("site.css")}{STYLE}</style>{coverage_style() if coverage else ""}</head><body>'
         '<nav aria-label="탐색"><a href="../" data-coverage-link>급여기준 검색</a></nav>'
-        f'<main><h1>{TITLE}</h1>{date_control(collected=collected) if coverage else ""}<nav aria-label="목록 바로가기"><ul>{jumps}</ul></nav>{body}</main>'
+        f'<main><h1>{TITLE}</h1>{date_control(collected=collected) if coverage else ""}{body}</main>'
         f'<footer>{footer}<a href="{REPO_URL}">데이터 수집·검증 과정 보기</a></footer>'
         f'{date_script() if coverage else ""}</body></html>\n'
     ).encode()

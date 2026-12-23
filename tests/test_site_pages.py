@@ -407,6 +407,8 @@ def test_search_and_detail_heading_landmarks():
     assert re.findall(r"<h([1-6])\b", before_script) == ["1"]
     listing = catalog_page.catalog_page(catalog_page.catalog_sections(catalog, {}, None), "", coverage=False).decode()
     assert re.findall(r"<h([1-6])\b", listing) == ["1", "2", "3"]
+    # Lists start closed; the id inside lets a browser open the one an address points to.
+    assert '<details class="catalog"><summary>' in listing and '</summary><div id="drug">' in listing and " open>" not in listing
     assert re.search(r'<div class="bar-input" role="search" aria-label="[^"]+"><input id="q"', before_script)
     newest = site_data.criteria_groups([normalized_document()])[0][0]
     detail = criterion.criteria_page(newest, [newest], "criteria/drug.html")
