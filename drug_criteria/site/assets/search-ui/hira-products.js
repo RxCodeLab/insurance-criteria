@@ -59,11 +59,12 @@ function hiraCriterion(index,code){
   const criterion=index.criteria[index.links[code]?.[0]];
   return criterion&&/^criteria\/[a-zA-Z0-9%._~-]+\.html$/.test(criterion[1])?criterion:null;
 }
+let criterionJumpOpen=false;
 function hiraCriterionLine(criterion,count){
   const line=el('p','급여기준 '),link=el('a',criterion[0]);
   link.href=criterion[1];line.append(link);
   if(count)line.append(` (품목 ${count.toLocaleString()}개에 연결)`);
-  if(view&&!view.productCriterion){view.productCriterion=line;line.id='product-criterion';line.tabIndex=-1;}
+  if(criterionJumpOpen){criterionJumpOpen=false;line.id='product-criterion';line.tabIndex=-1;}
   return line;
 }
 function hiraProductRow(row,index,titled=true,shared=null){
@@ -129,7 +130,6 @@ function hiraIngredientCard([ingredient,rows],index,limit=3){
 function showHiraProducts(){
   const index=data.hiraProducts.value;
   view.hiraRows=hiraProductResults(index,view.query);
-  view.productCriterion=null;
   if(!view.hiraRows.length)return;
   const [requested,dose]=productQuery(view.query),code=codeKey(view.query),form=SearchCore.productForm(requested);
   const namedCodes=new Set(index.names[productQueryKey(view.query,index.aliases)]);
@@ -160,6 +160,7 @@ function showHiraProducts(){
   const heading=el('h2',view.hiraLabel);heading.tabIndex=-1;
   section.append(heading,el('p','현재 약가 목록 기준','meta'));
   let visible=primary,remaining=other;
+  criterionJumpOpen=true;
   if(single){
     if(!code)view.hiraNamed=SearchCore.permitLabel(lead[1])[0];
     visible=[single];remaining=[...primary,...other];
@@ -177,6 +178,7 @@ function showHiraProducts(){
     for(const group of remaining)related.append(hiraIngredientCard(group,index));
     view.hiraRemaining=related;
   }
+  criterionJumpOpen=false;
   if(archivedCount){
     const summary=el('summary',`삭제·비급여 품목 ${archivedCount.toLocaleString()}개 보기`);
     (view.hiraRemaining||section).append(lazyDetails(summary,details=>{

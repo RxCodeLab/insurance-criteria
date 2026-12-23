@@ -147,9 +147,10 @@ test('650000180 puts the criterion jump inside the price section order',async()=
 
 test('two price groups share one criterion jump, which leaves when a filter hides them',async()=>{
   const row=(code,name,group)=>[code,name,'',group,'급여','717','20261101','전문','정',group];
-  const products=lookupFixture({version:1,aliases:{'검증품목':'x'},names:{'검증품목':['650000180','650000181','650000182']},
-    rows:[row('650000180','검증품목정1','G1'),row('650000181','검증품목정2','G1'),row('650000182','검증품목캡슐','G2')],
-    links:{'650000180':['a','x'],'650000181':['a','x'],'650000182':['b','x']},
+  const products=lookupFixture({version:1,aliases:{'검증품목':'x'},names:{'검증품목':['650000180','650000181','650000182'],'지난품목':['650000183']},
+    rows:[row('650000180','검증품목정1','G1'),row('650000181','검증품목정2','G1'),row('650000182','검증품목캡슐','G2'),
+      ...['650000183','650000184'].map(code=>[code,'지난품목정'+code,'','G3','삭제','717','20261101','전문','정','G3'])],
+    links:{'650000180':['a','x'],'650000181':['a','x'],'650000182':['b','x'],'650000183':['b','x'],'650000184':['b','x']},
     criteria:{a:['가','criteria/a.html'],b:['나','criteria/b.html']}});
   products.pin.content='search-products.json';
   const {run,nodes}=page('?q='+encodeURIComponent('검증품목')+'&date=20261206',()=>[],{},{products});
@@ -161,6 +162,9 @@ test('two price groups share one criterion jump, which leaves when a filter hide
   run("activeFilters.type='급여기준';placeHiraProducts();renderStatus()");
   assert.equal(run('matchesFilters(hiraFacets)'),false);
   assert.ok(!jumps().includes('#product-criterion'));
+  run("delete activeFilters.type;placeHiraProducts();renderStatus()");
+  assert.ok(jumps().includes('#product-criterion'));
+  assert.equal(marked(run("hiraIngredientCard(['G3',data.hiraProducts.value.rows.filter(row=>row[3]==='G3')],data.hiraProducts.value,Infinity)")),0);
 });
 
 test('a criterion listed after the code rows arrived leaves them and the other rows stay untouched', async () => {
