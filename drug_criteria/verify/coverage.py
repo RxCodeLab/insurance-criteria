@@ -661,7 +661,7 @@ def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_
     note_source(by_id["hira-criteria"], hira_count, None, "검토한 약제 기준 일부", "기준")
     if benefit_note:
         history = (f'{benefit_note["first_issued"]} 발령 고시부터 {horizon}까지 확인 · '
-                   f'확정하지 못해 싣지 않은 변경 {benefit_note["unplaced"]:,}건 · 연속 이력 일부 미확인')
+                   f'싣지 않은 변경 {benefit_note["unplaced"]:,}건 · 연속 이력 일부 미확인')
         note_source(by_id["2105208"], len(members), benefit_note["ledger_rows"], history, "개정")
     for series, (family, url, digest, _, edition) in BOOKS.items():
         if not by_series[series]:
