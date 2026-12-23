@@ -73,7 +73,7 @@ function hiraProductRow(row,index,titled=true){
     const day=coverageDates?.current();
     note.hidden=!day||day>=effective;
     if(view)(view.hiraPriceDates??=[]).push([note,effective]);
-    meta.append(note);
+    meta.append(' ',note);
   }
   card.append(meta);
   const target=index.links[code]?.[0];

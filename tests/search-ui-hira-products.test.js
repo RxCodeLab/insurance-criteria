@@ -385,6 +385,7 @@ test('Mekul shows the snapshot amount and marks an earlier care date at 390', as
     assert.match(facts.textContent,/447원.*적용일 2026-11-01/);
     const note = facts.children.at(-1);
     assert.match(note.textContent,/선택 진료일 약가 확인 불가/);
+    assert.match(facts.textContent,/ 선택 진료일 약가 확인 불가$/);
     assert.equal(note.hidden,hidden);
   }
   const css = readFileSync(require.resolve('../drug_criteria/site/assets/search.css'),'utf8');

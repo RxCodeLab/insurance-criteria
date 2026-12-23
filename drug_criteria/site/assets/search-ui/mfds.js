@@ -94,7 +94,7 @@ function appendMfdsGroupBody(group,index,bucket,representative){
   if(bucket.length===1)Object.assign(source.dataset,{listingPermit:representative.item_seq,listingDose:SearchCore.permitDose(representative.item_name)});
   const sourceGroup=el('span',undefined,'group-source');
   sourceGroup.append(source);
-  meta.append(sourceGroup);
+  meta.append(' ',sourceGroup);
   const content=el('div',undefined,'product-content'),body=el('div');
   content.append(meta,body);group.append(content);
   loadOnOpen(group,body,'효능·효과',()=>loadItem(representative),doc=>{
