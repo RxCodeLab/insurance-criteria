@@ -17,10 +17,12 @@
    "revision_id": "199904280-b0067543",
    "content_sha256": "b0067543c2d75085afd53cd461533d3e013f9a53f68b222d116fafc505e2e73f",
    "ee_text": "1. 심혈관계 : 협심증 2. 안과 : 허혈로 인한 맥락망막 질환 3. 이비인후과 : 혈관성어지러움, 메니에르병성어지러움, 이명",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904280/EE",
+   "ee_doc_id": "17",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:08Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904280/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:11:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b0067543c2d75085afd53cd461533d3e013f9a53f68b222d116fafc505e2e73f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904280/EE"
  ]
 }

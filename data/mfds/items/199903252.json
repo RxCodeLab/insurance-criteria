@@ -17,10 +17,12 @@
    "revision_id": "199903252-04e016f4",
    "content_sha256": "04e016f47cf83f05081f9320cb7a0694f1c2a22c227ff0e3c6a1d561a86ad6d2",
    "ee_text": "만성변비, 비특이성 설사, 과민대장증후군에서의 변비 보조요법 및 설사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903252/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:00Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903252/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:09:18Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "04e016f47cf83f05081f9320cb7a0694f1c2a22c227ff0e3c6a1d561a86ad6d2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903252/EE"
  ]
 }

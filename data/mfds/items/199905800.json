@@ -17,10 +17,12 @@
    "revision_id": "199905800-fa5474cd",
    "content_sha256": "fa5474cdd636a1fbbee78ccf411f66d440fd8e39b205ff81b736717387d2b8ca",
    "ee_text": "의료용가스",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199905800/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:13Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199905800/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:12:30Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fa5474cdd636a1fbbee78ccf411f66d440fd8e39b205ff81b736717387d2b8ca",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199905800/EE"
  ]
 }

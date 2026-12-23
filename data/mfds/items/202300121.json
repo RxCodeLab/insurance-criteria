@@ -28,10 +28,18 @@
    "revision_id": "202300121-2ea36d1d",
    "content_sha256": "2ea36d1dcc85bf7cd609c49ea65b7e0f9ca068f058b075a3032ec5f489ddf87c",
    "text": "성인 이 약의 권장용량은 1일 1회 1정으로, 식사와 관계없이 물과 함께 복용한다. 가능하면 매일 같은 시간(예: 아침)에 복용하는 것이 권장된다. 이 약을 투여하기 전에 피마사르탄으로 용량을 조절할 것이 권장되나, 다음과 같이 혈압이 조절되지 않는 경우 이 약으로 바로 전환하는 것을 고려할 수 있다. ㆍ 30/2.5 밀리그램 : 피마사르탄 30밀리그램 단독요법으로 혈압이 적절하게 조절되지 않는 환자에 투여한다. ㆍ 60/2.5 밀리그램 : 피마사르탄 60밀리그램 단독요법으로 혈압이 적절하게 조절되지 않는 환자에 투여한다. ㆍ 60/5 밀리그램 : 피마사르탄 60밀리그램 단독요법 또는 이 약 60/2.5 밀리그램으로 혈압이 적절하게 조절되지 않는 환자에 투여한다. 피마사르탄과 에스암로디핀(암로디핀)을 병용으로 복용하고 있는 환자인 경우, 복용의 편리함을 위하여 이 약(개개의 주성분 함량이 동일한 복합제)으로 전환할 수 있다. 고령자 만 70세 이하의 고령자에 대해 초기 용량 조절이 필요하지 않다. 신장애 환자 경증 ~ 중등증의 신장애 환자(creatinine clearance 30 ~ 80 mL/min)에서 용량 조절이 필요하지 않으나, 중증의 신장애 환자(creatinine clearance < 30 mL/min)의 경우 이약의 피마사르탄 30밀리그램으로 치료를 시작한다. 간장애 환자 경증의 간장애 환자에서 용량 조절이 필요하지 않으나, 중등증 ~ 중증의 간장애 환자의 경우 이 약을 투여하지 않는다. 소아 만 18세 이하의 소아 및 청소년 환자에 대한 안전성ㆍ유효성은 확립되어 있지 않다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300121/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:25Z",
-   "last_observed_at": "2026-12-13T05:27:25Z"
+   "last_observed_at": "2026-12-13T05:27:25Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300121/UD",
+   "official_revision_date": "20230106"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T19:24:04Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2ea36d1dcc85bf7cd609c49ea65b7e0f9ca068f058b075a3032ec5f489ddf87c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300121/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199907281-9a10cd00",
    "content_sha256": "9a10cd0040f9c3116115c37125a59c25b3897ecbf6a2bbb3275647bdfc2aa1d8",
    "ee_text": "정신신체장애(위ㆍ십이지장궤양, 과민성대장증후군 등)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907281/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:24Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907281/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:16:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9a10cd0040f9c3116115c37125a59c25b3897ecbf6a2bbb3275647bdfc2aa1d8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907281/EE"
  ]
 }

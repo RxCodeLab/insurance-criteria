@@ -28,10 +28,18 @@
    "revision_id": "202204682-bde16393",
    "content_sha256": "bde1639391bba4ad9c343f2776e481d361cbb2b31feb08fe460af78d836583a5",
    "text": "아데노신트리포스페이트이나트륨으로서 보통 성인 1회 5∼20mg을 1일 1∼2회 피하, 근육 또는 정맥주사 한다. 정맥주사인 경우 포도당주사액 10∼20mL에 혼합한 후 3~5분간에 걸쳐 천천히 주사한다. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204682/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:25Z",
-   "last_observed_at": "2026-12-13T05:27:25Z"
+   "last_observed_at": "2026-12-13T05:27:25Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204682/UD",
+   "official_revision_date": "20221228"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T19:20:01Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "bde1639391bba4ad9c343f2776e481d361cbb2b31feb08fe460af78d836583a5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204682/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "199907219-5f78d42c",
    "content_sha256": "5f78d42cac1ca13c2cd1b1517b180b0af1cbc6bcd2e5c34f565fea6154a2a604",
    "ee_text": "12세 이상의 면포, 구진, 농포가 나타나는 여드름의 국소치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907219/EE",
+   "ee_doc_id": "15",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:22Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907219/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:15:54Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5f78d42cac1ca13c2cd1b1517b180b0af1cbc6bcd2e5c34f565fea6154a2a604",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907219/EE"
  ]
 }

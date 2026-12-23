@@ -17,10 +17,12 @@
    "revision_id": "199903225-f1f8cd6e",
    "content_sha256": "f1f8cd6e215aa1cc0601ffa7672498613bf74eea279d90ca4819e4cb3ea058fc",
    "ee_text": "1. 류마티스관절염, 골관절염(퇴행관절염) 2. 요통, 발치후 통증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903225/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:00Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903225/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:09:17Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f1f8cd6e215aa1cc0601ffa7672498613bf74eea279d90ca4819e4cb3ea058fc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903225/EE"
  ]
 }

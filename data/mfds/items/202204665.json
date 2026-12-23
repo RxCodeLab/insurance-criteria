@@ -28,10 +28,28 @@
    "revision_id": "202204665-57adb6b6",
    "content_sha256": "57adb6b6c2129a530872c80ef2b85c746f321aaf350d8ebb13f521bb9aa93365",
    "text": "성인 : 시트룰린말산염으로서 1회 2정, 1일 3회 복용한다. 소아(6세이상) : 시트룰린말산염으로서 1회 2정, 1일 2회 복용한다. 단, 4주 이상 투여하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204665/UD",
+   "doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:25Z",
-   "last_observed_at": "2026-12-13T05:27:25Z"
+   "last_observed_at": "2026-12-13T05:27:25Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204665/UD",
+   "official_revision_date": "20240111"
+  },
+  {
+   "revision_id": "202204665-e5be1f5a",
+   "content_sha256": "e5be1f5a653224f1c45ad9290dc666f283bdc3c5d2a060746b8109b6885fa444",
+   "text": "성인 : 시트룰린말산염으로서 1회 2정, 1일 3회 복용한다. 소아(6세이상) : 시트룰린말산염으로서 1회 2정, 1일 2회 복용한다 단, 4주 이상 투여하지 않는다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20221227",
+   "first_observed_at": "2026-12-23T19:19:57Z",
+   "last_observed_at": "2026-12-23T19:19:57Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T19:19:57Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "57adb6b6c2129a530872c80ef2b85c746f321aaf350d8ebb13f521bb9aa93365",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204665/UD"
  ]
 }

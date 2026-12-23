@@ -17,10 +17,12 @@
    "revision_id": "199904734-99adb796",
    "content_sha256": "99adb7962e245eba74043e06ac059b51c72ecb78e246436ae6cc08b2e4db0bbf",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염, 고관절증, 목관절증, 무릎관절증, 견관절주위염, 강직성 척추염, 좌상, 염좌, 탈구, 근좌상",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904734/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:08Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904734/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:11:57Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "99adb7962e245eba74043e06ac059b51c72ecb78e246436ae6cc08b2e4db0bbf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904734/EE"
  ]
 }

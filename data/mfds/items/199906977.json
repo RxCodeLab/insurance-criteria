@@ -12,7 +12,7 @@
  "edi_code": "644206580",
  "atc_code": "G03FB08",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199906977",
- "history_fetched_at": "2026-08-27T12:13:01Z",
+ "history_fetched_at": "2026-12-23T19:14:17Z",
  "revisions": [
   {
    "revision_id": "199906977-741f5415",
@@ -22,6 +22,16 @@
    "first_observed_at": "2026-08-27T12:13:01Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
+  },
+  {
+   "revision_id": "199906977-3ef0d504",
+   "content_sha256": "3ef0d5046ec965a1bc54ab93db19de6b08da0e34d0f0b70e91db7051dab7c7ce",
+   "ee_text": "* 1 1. 자궁을 가진 폐경 후(마지막 생리 후 최소 1년이 경과된 시점) 여성의 에스트로겐 결핍의 증상경감을 위한 호르몬대체요법(HRT) 2. 골절의 위험이 있는, 자궁을 가진 폐경 후 여성의 골다공증 예방 * 2, 3 1. 손상되지 않은 자궁을 가진 여성의 자연적 혹은 의인성 폐경 후(마지막 생리 후 최소 1년이 경과된 시점) 에스트로겐 결핍의 증상경감을 위한 호르몬대체요법(HRT) 2. 골절의 위험이 있는, 자궁을 가진 폐경 후 여성의 골다공증 예방",
+   "ee_doc_id": "22",
+   "normalizer_version": 3,
+   "official_revision_date": "2017-09-23",
+   "first_observed_at": "2026-12-23T19:14:17Z",
+   "last_observed_at": "2026-12-23T19:14:17Z"
   }
  ],
  "usage_revisions": [
@@ -34,5 +44,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "741f541529dd97505354d730168217a8581d61d1bbf8c1cea616db02d999b373",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906977/EE"
  ]
 }

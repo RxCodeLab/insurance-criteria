@@ -17,10 +17,12 @@
    "revision_id": "199906985-d04f1ae5",
    "content_sha256": "d04f1ae506af27f81dd466a9e5deccd472be141498f89af3758f06487026b192",
    "ee_text": "당뇨병성 망막증, 망막 및 유리체 출혈, 결막하출혈, 결막하 혈전환자에 대한 보조요법",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906985/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:51Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906985/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:14:18Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d04f1ae506af27f81dd466a9e5deccd472be141498f89af3758f06487026b192",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906985/EE"
  ]
 }

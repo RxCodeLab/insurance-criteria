@@ -17,10 +17,12 @@
    "revision_id": "199906994-228f2137",
    "content_sha256": "228f2137b68a5fa94d9f7760eea193048cbea3abb5b23f3c2d316a48944422cf",
    "ee_text": "1. 기존 치료법으로 조절할 수 없는 경우 또는 기존 치료법으로 불충분하다고 예상되는 경우의 출혈 또는 담즙, 림프, 액, 공기누출 2. 간, 비장, 췌장, 신장, 폐, 부신, 갑상선, 림프절과 같은 실질적 기관 수술시의 지혈 및 조직접착, 또한 이비인후과, 부인과, 비뇨기과, 혈관계, 뼈(예를 들면 해면골)수술, 외상 관련 수술시의 지혈",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906994/EE",
+   "ee_doc_id": "32",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:16Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906994/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:14:18Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "228f2137b68a5fa94d9f7760eea193048cbea3abb5b23f3c2d316a48944422cf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906994/EE"
  ]
 }

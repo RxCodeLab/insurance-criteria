@@ -28,10 +28,18 @@
    "revision_id": "202204616-16240ef7",
    "content_sha256": "16240ef7e7291f2d26ce6804d1814f2a31ee94cf0e57d7d62aea87a042604262",
    "text": "성인 : L-카르니틴으로서 1일 2~3 g을 2~3회 분할 경구투여한다.(먹는다, 복용한다). 연령(나이), 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204616/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:25Z",
-   "last_observed_at": "2026-12-13T05:27:25Z"
+   "last_observed_at": "2026-12-13T05:27:25Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204616/UD",
+   "official_revision_date": "20221223"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T19:18:42Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "16240ef7e7291f2d26ce6804d1814f2a31ee94cf0e57d7d62aea87a042604262",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204616/UD"
  ]
 }

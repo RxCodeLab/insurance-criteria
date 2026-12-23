@@ -28,10 +28,18 @@
    "revision_id": "202204680-789faa09",
    "content_sha256": "789faa094d28a56a9d860e10c42c0fa436396a04b7a99b4ee1ba25e3b2f5e5e3",
    "text": "만 12세 이상 및 성인 : 1일 1회, 1회 30 mL 복용한다. 필요시 약간의 물에 희석(묽게 함)하여 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204680/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:25Z",
-   "last_observed_at": "2026-12-13T05:27:25Z"
+   "last_observed_at": "2026-12-13T05:27:25Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204680/UD",
+   "official_revision_date": "20221228"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T19:20:00Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "789faa094d28a56a9d860e10c42c0fa436396a04b7a99b4ee1ba25e3b2f5e5e3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204680/UD"
  ]
 }

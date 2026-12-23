@@ -17,10 +17,12 @@
    "revision_id": "199906976-084a3086",
    "content_sha256": "084a30865f41468311fda3d1f0870be8b7565455842bfd25907b622664a27503",
    "ee_text": "다음과 같은 경우의 철 결핍환자에서 철 보급 1) 경구용 철분제제의 복용이 불가능하거나 치료가 만족스럽지 못한 환자 2) 약물 복용 순응도가 떨어져 치료효과가 의심되는 환자 이 약은 적절한 검사(혈청 페리틴, 헤모글로빈, 헤마토크리트, 적혈구 지표-MCV, MCH, MCHC)를 통해 증상이 확인된 경우에만 투여한다.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906976/EE",
+   "ee_doc_id": "20",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:16Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906976/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:14:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "084a30865f41468311fda3d1f0870be8b7565455842bfd25907b622664a27503",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906976/EE"
  ]
 }

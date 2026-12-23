@@ -17,10 +17,12 @@
    "revision_id": "199903162-fcd6f6ef",
    "content_sha256": "fcd6f6efe3a452866388a22d88406f2447a3cc7c581c77067ed3f83fc11a61d1",
    "ee_text": "급성 또는 경구투여가 어려운 경우의 1. 비타민 C 결핍증의 예방과 치료 : 괴혈병 등 2. 비타민 C 의 요구량이 증가하는 경우 : 임부ᆞ수유부, 심한 육체노동 시 등 3. 다음 질환 중 비타민 C 결핍증 또는 대사장애에 관여되는 것으로 추정되는 경우 1) 모세관출혈(비출혈, 치육출혈, 혈뇨 등) 2) 약물투여(살리실산염, 아트로핀, 염화암모늄, 바르비탈산염 등) 3) 골절시의 골기질형성, 골유합촉진 4) 기미, 주근깨, 염증후의 색소침착 5) 광선과민성피부염 등",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903162/EE",
+   "ee_doc_id": "19",
    "first_observed_at": "2026-08-28T13:23:51Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903162/EE",
+   "official_revision_date": "2021-12-23"
   },
   {
    "revision_id": "199903162-2fdec889",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:08:45Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fcd6f6efe3a452866388a22d88406f2447a3cc7c581c77067ed3f83fc11a61d1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903162/EE"
  ]
 }

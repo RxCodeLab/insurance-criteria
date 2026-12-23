@@ -17,10 +17,12 @@
    "revision_id": "199903188-6749bc89",
    "content_sha256": "6749bc891d143d4f977ff72ab81dd1a37cbdaa11afe90b7c02446ee71cbcdf91",
    "ee_text": "저마그네슘혈증에 의한 경련, 자간증의 발작, 자궁경직 방지, 전해질보급(저마그네슘혈증)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903188/EE",
+   "ee_doc_id": "24",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:59Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903188/EE",
+   "official_revision_date": "2021-09-30"
   },
   {
    "revision_id": "199903188-8f0700cf",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:09:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6749bc891d143d4f977ff72ab81dd1a37cbdaa11afe90b7c02446ee71cbcdf91",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903188/EE"
  ]
 }

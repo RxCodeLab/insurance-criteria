@@ -17,10 +17,12 @@
    "revision_id": "199903112-32d216f1",
    "content_sha256": "32d216f1e3930fa279dbd2929a9f88f589300c54659a90c86772a17d1c5cb68a",
    "ee_text": "골관절염의 통증개선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903112/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:57Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903112/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:08:41Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "32d216f1e3930fa279dbd2929a9f88f589300c54659a90c86772a17d1c5cb68a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903112/EE"
  ]
 }

@@ -1,10 +1,10 @@
 {
  "last_success_date": "20261223",
  "source_dates": {
-  "law": "20261223",
-  "mfds": "20261223",
-  "benefit": "20261223",
-  "hira": "20261223",
+  "law": "20261224",
+  "mfds": "20261224",
+  "benefit": "20261224",
+  "hira": "20261224",
   "hira_products": "20261223"
  },
  "feeds": {
@@ -12,8 +12,8 @@
    "feed": "mohw_drug",
    "scope": "보건복지부 약제 고시",
    "first_covered": "20180101",
-   "verified_through": "20261223",
-   "last_success": "20261223",
+   "verified_through": "20261224",
+   "last_success": "20261224",
    "holes": [],
    "historical": "verified"
   },
@@ -21,8 +21,8 @@
    "feed": "mohw_benefit",
    "scope": "보건복지부 보험급여",
    "first_covered": "20150630",
-   "verified_through": "20261223",
-   "last_success": "20261223",
+   "verified_through": "20261224",
+   "last_success": "20261224",
    "holes": [],
    "historical": "verified"
   },
@@ -30,28 +30,30 @@
    "feed": "hira_onc",
    "scope": "심평원 항암요법·심사지침",
    "first_covered": "20261220",
-   "verified_through": "20261223",
-   "last_success": "20261223",
+   "verified_through": "20261224",
+   "last_success": "20261224",
    "holes": [],
    "historical": "unknown",
    "observed_days": [
     "20261220",
     "20261222",
-    "20261223"
+    "20261223",
+    "20261224"
    ]
   },
   "hira_guideline": {
    "feed": "hira_guideline",
    "scope": "심평원 항암요법·심사지침",
    "first_covered": "20261220",
-   "verified_through": "20261223",
-   "last_success": "20261223",
+   "verified_through": "20261224",
+   "last_success": "20261224",
    "holes": [],
    "historical": "unknown",
    "observed_days": [
     "20261220",
     "20261222",
-    "20261223"
+    "20261223",
+    "20261224"
    ]
   }
  }

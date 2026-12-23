@@ -17,10 +17,12 @@
    "revision_id": "199902754-da87a97e",
    "content_sha256": "da87a97efc1036882cb3b2059e5ede8bb0264d66d74f08f8549073ff3a037ef6",
    "ee_text": "다음의 코르티코이드 반응성 피부질환 : 접촉피부염, 화폐상피부염, 만성단순태선(신경피부염), 원형홍반성루푸스, 아토피피부염, 지루피부염, 건선, 벌레물린데, 한포진, 양진, 간찰진",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902754/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:56Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902754/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:07:28Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "da87a97efc1036882cb3b2059e5ede8bb0264d66d74f08f8549073ff3a037ef6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902754/EE"
  ]
 }

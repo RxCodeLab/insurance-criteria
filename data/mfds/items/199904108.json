@@ -17,10 +17,12 @@
    "revision_id": "199904108-dde6ff16",
    "content_sha256": "dde6ff16afb9db0cb0aedb9d3574588f31a4cf404bfdddbf0ee661bc9e2d399a",
    "ee_text": "1. 급성심근경색 2. 급성기저정맥혈전증, 급성폐색전증, 급성동맥폐색증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904108/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:04Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904108/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:10:54Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "dde6ff16afb9db0cb0aedb9d3574588f31a4cf404bfdddbf0ee661bc9e2d399a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904108/EE"
  ]
 }

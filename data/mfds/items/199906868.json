@@ -17,10 +17,12 @@
    "revision_id": "199906868-28da461e",
    "content_sha256": "28da461ef7bf5c0f0059abd49733971b35d37bee7561645b0ea67b83559fc68b",
    "ee_text": "전조증이 수반되거나 수반되지 않는 편두통의 조속한 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906868/EE",
+   "ee_doc_id": "20",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:12Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906868/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:13:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "28da461ef7bf5c0f0059abd49733971b35d37bee7561645b0ea67b83559fc68b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906868/EE"
  ]
 }

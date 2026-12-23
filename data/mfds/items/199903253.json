@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "G03CA07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199903253",
- "history_fetched_at": "2026-08-27T12:48:37Z",
+ "history_fetched_at": "2026-12-23T19:09:19Z",
  "revisions": [
   {
    "revision_id": "199903253-1adcb514",
    "content_sha256": "1adcb514ccf8bcc339b169ea120aac97b9c3514f7c8f951ade8b435d59dba893",
    "ee_text": "외음부 및 질 위축증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903253/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-27T12:48:37Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903253/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1adcb514ccf8bcc339b169ea120aac97b9c3514f7c8f951ade8b435d59dba893",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903253/EE"
  ]
 }

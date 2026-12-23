@@ -17,10 +17,12 @@
    "revision_id": "199907280-dda91a97",
    "content_sha256": "dda91a97d927c8b3cf1451bcec0570e3a5216b745e9d41de0007c201c2f3e774",
    "ee_text": "잠들기 어렵거나, 밤에 자주 깨거나 새벽에 잠이 깨는 불면증, 수면휴식을 필요로 하는 급만성 병적상태",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907280/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:24Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907280/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:16:25Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "dda91a97d927c8b3cf1451bcec0570e3a5216b745e9d41de0007c201c2f3e774",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907280/EE"
  ]
 }

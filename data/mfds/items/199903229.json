@@ -17,10 +17,12 @@
    "revision_id": "199903229-b31c7c19",
    "content_sha256": "b31c7c19f05aae2dd09f6108eb7560f189d1d1145980c5b4ac606b692d3f2832",
    "ee_text": "다음 질환에서의 기침: 급·만성 기관지염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903229/EE",
+   "ee_doc_id": "22",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:01Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903229/EE",
+   "official_revision_date": "2021-01-27"
   },
   {
    "revision_id": "199903229-8d828b29",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:09:17Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b31c7c19f05aae2dd09f6108eb7560f189d1d1145980c5b4ac606b692d3f2832",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903229/EE"
  ]
 }

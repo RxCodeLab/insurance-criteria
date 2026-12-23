@@ -17,10 +17,12 @@
    "revision_id": "199906907-c9577dcd",
    "content_sha256": "c9577dcdb61ba3606911b8e32050e2b9930899eeb31458d55536e0ed31d0a320",
    "ee_text": "- 십이지장궤양 - 위궤양 - 중등도 ∼ 중증의 역류식도염 - 졸링거엘리슨증후군 및 기타 병리학적 위산 과분비 상태",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906907/EE",
+   "ee_doc_id": "20",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:15Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906907/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:13:37Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c9577dcdb61ba3606911b8e32050e2b9930899eeb31458d55536e0ed31d0a320",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906907/EE"
  ]
 }

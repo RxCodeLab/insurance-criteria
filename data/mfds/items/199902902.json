@@ -17,10 +17,12 @@
    "revision_id": "199902902-6c68a16c",
    "content_sha256": "6c68a16c1c8e38481f5e3634a41590b1b6923d6a6dcf3d55f6bfcad14e2e7329",
    "ee_text": "소화불량증상(복부팽만감, 소화의 지연, 트림, 구역)의 개선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902902/EE",
+   "ee_doc_id": "16",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:57Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902902/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:08:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6c68a16c1c8e38481f5e3634a41590b1b6923d6a6dcf3d55f6bfcad14e2e7329",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902902/EE"
  ]
 }

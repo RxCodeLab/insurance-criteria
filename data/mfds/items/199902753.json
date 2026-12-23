@@ -17,10 +17,12 @@
    "revision_id": "199902753-7d8447b3",
    "content_sha256": "7d8447b34cc28434d0806bf2017043e8ebe5a67ea13400cc1079e0b4dbd100e9",
    "ee_text": "심상성건선(보통건선), 신경피부염(내인성 습진, 아토피피부염), 혐기성 편평태선, 원판상홍반성루푸스, 중증 만성습진",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902753/EE",
+   "ee_doc_id": "21",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:32:55Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902753/EE",
+   "official_revision_date": "2002-01-27"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:07:28Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7d8447b34cc28434d0806bf2017043e8ebe5a67ea13400cc1079e0b4dbd100e9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199902753/EE"
  ]
 }

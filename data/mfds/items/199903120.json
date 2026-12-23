@@ -17,10 +17,12 @@
    "revision_id": "199903120-4f8bba2e",
    "content_sha256": "4f8bba2e9357b55b8dd59e1ade5600bdf3fe49faca42942e6e14d6bb7921e2c6",
    "ee_text": "근골격계 질환에 수반하는 동통성 연축 : 요배통증, 경견완증후군, 견관절주위염, 변형성척추증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903120/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:51Z",
    "last_observed_at": "2026-12-13T05:25:13Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903120/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:08:42Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4f8bba2e9357b55b8dd59e1ade5600bdf3fe49faca42942e6e14d6bb7921e2c6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199903120/EE"
  ]
 }

@@ -12,7 +12,7 @@
  "edi_code": "",
  "atc_code": "M02AA15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199904095",
- "history_fetched_at": "2026-08-27T12:41:24Z",
+ "history_fetched_at": "2026-12-23T19:10:51Z",
  "revisions": [
   {
    "revision_id": "199904095-d3de39a7",
@@ -22,6 +22,16 @@
    "first_observed_at": "2026-08-27T12:41:24Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
    "normalizer_version": 3
+  },
+  {
+   "revision_id": "199904095-1f77ad8a",
+   "content_sha256": "1f77ad8a63d72aaeaa80007d1809b47e946bb0940583232b680840dc456d55fa",
+   "ee_text": "1. 건, 인대, 근육 및 관절의 외상성 염증(삠, 타박상 등) 2. 연조직 류마티스의 국소형(건초염, 어깨손증후군, 점액낭염, 관절주위염 등) 3. 류마티스 질환의 국소형(말초관절 및 척추의 골관절증 등)",
+   "ee_doc_id": "3",
+   "normalizer_version": 3,
+   "official_revision_date": "2017-09-23",
+   "first_observed_at": "2026-12-23T19:10:51Z",
+   "last_observed_at": "2026-12-23T19:10:51Z"
   }
  ],
  "usage_revisions": [
@@ -34,5 +44,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d3de39a7b01140ba2003bec804632607c34fa18c67972c07144e7e57241aabcc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199904095/EE"
  ]
 }

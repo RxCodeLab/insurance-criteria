@@ -37,10 +37,28 @@
    "revision_id": "202300169-7f1f5c38",
    "content_sha256": "7f1f5c38d6fa5afe17ea5994bb96ecf324a64adade6f74a29a0af522ce4fb709",
    "text": "이 약은 식사하기 적어도 1시간 전 공복에 복용한다. 이 약을 복용할 때는 적어도 반 컵 이상의 물과 함께 그대로 삼킨다. 물 이외의 다른 음료수와 복용하지 않는다. 이 약은 씹거나 부수어서는 안 된다. 이 약 15/600mg, 30/600mg은 란소프라졸을 각각 15, 30mg 함유하고 있으나, 이 약 15/600mg 2정과 30/600mg 1정의 탄산칼슘의 양은 동일하지 않으므로 주의한다. O 성인 1. 활동성 십이지장 궤양의 단기치료 : 15/600 mg을 1일 1회 4주 동안 경구투여 2. 활동성 양성 위궤양의 단기치료 : 30/600 mg을 1일 1회 8주 동안 경구투여 3. 십이지장궤양의 치료 후 유지요법 : 15/600 mg을 1일 1회 경구투여 비교임상시험기간은 12개월을 넘지 않았다. 4. 위식도 역류 질환 관련 증상의 단기치료 : 15/600 mg을 1일 1회 8주 동안 경구투여 5. 미란성 역류식도염의 단기치료 : 30/600 mg을 1일 1회 8주 동안 경구투여 6. 미란성 역류식도염의 치료 후 유지요법 : 15/600 mg을 1일 1회 경구투여 O 고령자 : 고령자에서 이 약의 클리어런스가 감소되므로 용량조정이 필요하다. 1일 용량 30mg을 초과하지 않는다. O 간장애 환자 : 간장애 환자는 이 약의 대사, 배설이 지연될 수 있으므로 용량 조정 등 신중히 투여한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300169/UD",
+   "doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:26Z",
-   "last_observed_at": "2026-12-13T05:27:26Z"
+   "last_observed_at": "2026-12-13T05:27:26Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300169/UD",
+   "official_revision_date": "20250704"
+  },
+  {
+   "revision_id": "202300169-1e31d41f",
+   "content_sha256": "1e31d41f49ee093bca5806eefbd3f023c6ac2313cd00f139374b4b4744773fbe",
+   "text": "이 약은 식사하기 적어도 1시간 전 공복에 복용한다. 이 약을 복용할 때는 적어도 반 컵 이상의 물과 함께 그대로 삼킨다. 물 이외의 다른 음료수와 복용하지 않는다. 이 약은 씹거나 부수어서는 안 된다. O 성인 1. 활동성 양성 위궤양의 단기치료 : 30/600 mg을 1일 1회 8주 동안 경구투여 2. 미란성 역류식도염의 단기치료 : 30/600 mg을 1일 1회 8주 동안 경구투여 O 고령자 : 고령자에서 이 약의 클리어런스가 감소되므로 용량조정이 필요하다. O 간장애 환자 : 간장애 환자는 이 약의 대사, 배설이 지연될 수 있으므로 용량 조정 등 신중히 투여한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20230109",
+   "first_observed_at": "2026-12-23T19:26:18Z",
+   "last_observed_at": "2026-12-23T19:26:18Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T19:26:18Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "7f1f5c38d6fa5afe17ea5994bb96ecf324a64adade6f74a29a0af522ce4fb709",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300169/UD"
  ]
 }

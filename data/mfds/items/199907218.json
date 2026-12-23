@@ -17,10 +17,12 @@
    "revision_id": "199907218-dc1a2363",
    "content_sha256": "dc1a2363f7bcbd4ada4eb267d9d4e703702555005874afe9a857b69eeec9ddc0",
    "ee_text": "코르티코스테로이드제에 반응하는 피부질환의 가려움 및 염증의 경감",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907218/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:22Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907218/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:15:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "dc1a2363f7bcbd4ada4eb267d9d4e703702555005874afe9a857b69eeec9ddc0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907218/EE"
  ]
 }

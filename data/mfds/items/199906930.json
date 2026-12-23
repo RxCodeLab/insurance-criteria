@@ -17,10 +17,12 @@
    "revision_id": "199906930-a0fbf7b7",
    "content_sha256": "a0fbf7b7b7540a0a182a07d376170faa23d98f108a539cbfb3e9023ec8987cb5",
    "ee_text": "의료기구의 멸균 및 살균소독(열에 민감한 내시경 포함)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906930/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:16Z",
-   "last_observed_at": "2026-12-13T05:25:13Z"
+   "last_observed_at": "2026-12-13T05:25:13Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906930/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:13:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a0fbf7b7b7540a0a182a07d376170faa23d98f108a539cbfb3e9023ec8987cb5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906930/EE"
  ]
 }

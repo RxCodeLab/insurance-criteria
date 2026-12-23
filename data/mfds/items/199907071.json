@@ -17,10 +17,12 @@
    "revision_id": "199907071-a56b61b9",
    "content_sha256": "a56b61b9814614312c8fae2e651bcb27192532760c7e20f13f1d5b68f724f5c2",
    "ee_text": "관상동맥질환으로 인한 협심증 발작시 응급치료 및 협심증 발작예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907071/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:15Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907071/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T19:14:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a56b61b9814614312c8fae2e651bcb27192532760c7e20f13f1d5b68f724f5c2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199907071/EE"
  ]
 }

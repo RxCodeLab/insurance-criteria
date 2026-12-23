@@ -12,16 +12,18 @@
  "edi_code": "643904100",
  "atc_code": "A04AA01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199906878",
- "history_fetched_at": "2026-08-27T13:25:47Z",
+ "history_fetched_at": "2026-12-23T19:13:36Z",
  "revisions": [
   {
    "revision_id": "199906878-ebd8849f",
    "content_sha256": "ebd8849f8099812e7714be704e374b8456f6b6a832cfa3a23757953a89f59e77",
    "ee_text": "1. 주효능·효과 세포독성을 유발하는 화학요법 또는 방사선요법에 의한 구역과 구토, 수술후 구역과 구토의 예방 및 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906878/EE",
+   "ee_doc_id": "20",
    "first_observed_at": "2026-08-27T13:25:47Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906878/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:13Z",
    "last_observed_at": "2026-12-13T05:25:13Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ebd8849f8099812e7714be704e374b8456f6b6a832cfa3a23757953a89f59e77",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199906878/EE"
  ]
 }
