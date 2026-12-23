@@ -63,7 +63,7 @@ function hiraCriterionLine(criterion,count){
   const line=el('p','급여기준 '),link=el('a',criterion[0]);
   link.href=criterion[1];line.append(link);
   if(count)line.append(` (품목 ${count.toLocaleString()}개에 연결)`);
-  if(!document.getElementById('product-criterion')){line.id='product-criterion';line.tabIndex=-1;}
+  if(view&&!view.productCriterion){view.productCriterion=line;line.id='product-criterion';line.tabIndex=-1;}
   return line;
 }
 function hiraProductRow(row,index,titled=true,shared=null){
@@ -129,6 +129,7 @@ function hiraIngredientCard([ingredient,rows],index,limit=3){
 function showHiraProducts(){
   const index=data.hiraProducts.value;
   view.hiraRows=hiraProductResults(index,view.query);
+  view.productCriterion=null;
   if(!view.hiraRows.length)return;
   const [requested,dose]=productQuery(view.query),code=codeKey(view.query),form=SearchCore.productForm(requested);
   const namedCodes=new Set(index.names[productQueryKey(view.query,index.aliases)]);

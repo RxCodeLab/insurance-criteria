@@ -145,6 +145,24 @@ test('650000180 puts the criterion jump inside the price section order',async()=
     ['#sec-targets','#sec-hira-products','#product-criterion']);
 });
 
+test('two price groups share one criterion jump, which leaves when a filter hides them',async()=>{
+  const row=(code,name,group)=>[code,name,'',group,'급여','717','20261101','전문','정',group];
+  const products=lookupFixture({version:1,aliases:{'검증품목':'x'},names:{'검증품목':['650000180','650000181','650000182']},
+    rows:[row('650000180','검증품목정1','G1'),row('650000181','검증품목정2','G1'),row('650000182','검증품목캡슐','G2')],
+    links:{'650000180':['a','x'],'650000181':['a','x'],'650000182':['b','x']},
+    criteria:{a:['가','criteria/a.html'],b:['나','criteria/b.html']}});
+  products.pin.content='search-products.json';
+  const {run,nodes}=page('?q='+encodeURIComponent('검증품목')+'&date=20261206',()=>[],{},{products});
+  await waitFor(run,"Boolean(document.getElementById('product-criterion'))");
+  const marked=node=>(node.id==='product-criterion')+[...(node.children||[])].reduce((sum,child)=>sum+marked(child),0);
+  const jumps=()=>nodes.get('#result-counts').children.map(link=>link.href);
+  assert.equal(marked(nodes.get('#results')),1);
+  assert.ok(jumps().includes('#product-criterion'));
+  run("activeFilters.type='급여기준';placeHiraProducts();renderStatus()");
+  assert.equal(run('matchesFilters(hiraFacets)'),false);
+  assert.ok(!jumps().includes('#product-criterion'));
+});
+
 test('a criterion listed after the code rows arrived leaves them and the other rows stay untouched', async () => {
   const rows = [['criterion', 'r1'], ['3074384', '']].map(([namespace, member_id], i) =>
     ({namespace, area: '치료재료', state: '시행 중', label: 'Alpha ' + i, member_id, item_id: 'i' + i}));
