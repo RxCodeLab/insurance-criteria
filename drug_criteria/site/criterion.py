@@ -10,6 +10,7 @@ from drug_criteria.contracts.site_series import (
     attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, series_evidence,
     series_revision_date,
 )
+from drug_criteria.search.drug_targets import TARGET_LINK
 from drug_criteria.search.names import HANGUL, iso_date, title_head
 from drug_criteria.site.assets import ASSETS, compact_css, icon_links
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
@@ -103,7 +104,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
                   related: list[tuple[str, str]] = (), siblings: list[tuple[str, str]] = (),
                   heading: str | None = None, class_label: str | None = None, *,
                   coverage_members: dict | None = None, notice_paths: dict | None = None, collected: str = "",
-                  newest_notices: dict | None = None) -> str:
+                  newest_notices: dict | None = None, drug: dict | None = None) -> str:
     title = newest["title"]
     series = newest.get("series")
     members = coverage_members or {}
@@ -158,6 +159,9 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         f'{crumb}</nav>',
         f"<main><h1>{html_escape(title)}</h1>",
     ]
+    if drug:
+        parts.append(f'<p class="ingredient-search"><a href="../{html_escape(drug["target"])}"{coverage_link}>'
+                     f'{html_escape(drug["label"])} {TARGET_LINK}</a></p>')
     if current is not None and series == "mohw_benefit":
         parts.append('<p class="meta"><a href="../coverage/index.html" data-coverage-link>수록 범위</a></p>'
                      + date_control(collected=collected))
@@ -197,7 +201,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         context.append(
             f'<p class="meta permit-names">식약처 허가 성분명: {html_escape(names["ingredient"])}'
             + (f" · 허가 품목: {brands} 등" if brands else "")
-            + f'</p><p class="ingredient-search"><a href="../?q={quote(query)}">이 성분으로 검색</a></p>'
+            + f'</p><p class="ingredient-search"><a href="../?q={quote(query)}">{html_escape(query)} 검색 결과 보기</a></p>'
         )
     any_diffs = False
     for number, record in enumerate(items, 1):
@@ -411,7 +415,7 @@ def criterion_history(groups, catalog):
 
 
 def criterion_pages(groups, entries, footer_label, names, coverage_members, collected="", newest_notices=None,
-                    *, checked_through=None):
+                    *, checked_through=None, drugs=None):
     titles = unique_titles([items for items in groups if not items[0].get("series")], names)
     by_class: dict[str, list[dict]] = collections.defaultdict(list)
     for entry in entries:
@@ -432,5 +436,6 @@ def criterion_pages(groups, entries, footer_label, names, coverage_members, coll
         page = criteria_page(newest, items, entry["path"], names.get(entry["identity"]), related, siblings,
                              (f'{entry["title"]} · {newest["series_label"]}' if entry.get("series")
                               else titles[entry["identity"]]), entry["class_header"], coverage_members=coverage_members,
-                             notice_paths=paths, collected=page_checked, newest_notices=newest_notices)
+                             notice_paths=paths, collected=page_checked, newest_notices=newest_notices,
+                             drug=(drugs or {}).get(entry["identity"]))
         yield unquote(entry["path"]), page.replace(FOOTER_LABEL_PLACEHOLDER, footer_label) + "\n"

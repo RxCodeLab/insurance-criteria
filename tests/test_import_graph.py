@@ -527,7 +527,7 @@ ALLOWED_IMPORTS = {
     },
     "site.changes": {"contracts.coverage_dates", "contracts.site_series", "search.names", "site.assets", "site.urls"},
     "site.coverage": {"search.names", "site.assets"},
-    "site.criterion": {"contracts.coverage_dates", "contracts.site_series", "search.names", "site.assets", "site.coverage", "site.data", "site.metadata", "site.presentation.body", "site.urls"},
+    "site.criterion": {"contracts.coverage_dates", "contracts.site_series", "search.drug_targets", "search.names", "site.assets", "site.coverage", "site.data", "site.metadata", "site.presentation.body", "site.urls"},
     "site.data": {"contracts.criterion_text", "contracts.site_series"},
     "site.catalog": {"contracts.coverage_display", "contracts.site_series", "site.assets", "site.coverage", "site.urls"},
     "site.home": {"contracts.source_authorization", "contracts.stage4b", "contracts.criteria_constants", "contracts.hira_products", "search.drug_targets", "search.names", "site.assets", "site.catalog", "site.coverage", "site.metadata", "site.urls"},

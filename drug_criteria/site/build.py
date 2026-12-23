@@ -211,6 +211,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     target_digest, target_entries = "", []
     target_authorizations = {}
     label_pin = ""
+    routes = {}
     target_routes = None
     if inputs.relations is not None:
         permits = [item for _, item in inputs.mfds_items or ()]
@@ -269,7 +270,8 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             target_entries.append(path)
     book_pages = approved_book_pages(books, inputs, members) if books is not None else {}
     for path, page in criterion_pages(groups, catalog, footer, names, members,
-                                      newest_notices=inputs.newest_notices, checked_through=inputs.checked_through):
+                                      newest_notices=inputs.newest_notices, checked_through=inputs.checked_through,
+                                      drugs={key: route for key, route in routes.items() if "target" in route}):
         emit(path, book_pages.pop(path, page).encode())
     if book_pages:
         raise ValueError("심평원 책자 이력 페이지의 허용 목록이 일치하지 않습니다.")
