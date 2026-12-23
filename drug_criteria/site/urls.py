@@ -31,8 +31,12 @@ def criterion_path(record: dict) -> str:
 
 
 def stored_page_paths(pages) -> dict[str, str]:
-    """Takes (identity, path, series). A drug page is stored only when criterion_path could not derive its address."""
-    return {identity: path for identity, path, series in pages if series or path != criterion_path({"key": identity})}
+    """Takes (identity, path, series). A drug page is stored only when the browser could not derive its address.
+
+    JavaScript has no casefold, so keys such as "groß" are stored too.
+    """
+    return {identity: path for identity, path, series in pages
+            if series or path != criterion_path({"key": identity}) or identity.casefold() != identity.lower()}
 
 
 def page_slugs(identities: list[str]) -> dict[str, str]:

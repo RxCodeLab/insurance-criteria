@@ -249,13 +249,9 @@ function criterionNode(items){
   const day=coverageDates?.current?.();
   if(items.matchType&&items.tier!=='semantic'){
     article.dataset.matchType=items.matchType;
-    const counts=new Map();
-    for(const state of items.map(careState))counts.set(state,(counts.get(state)||0)+1);
-    const mixed=counts.size>1?[...counts].map(([state,n])=>`${state} ${n}`).join(', '):'';
     const label=historicalMatch?matchEditionLabel(items.matched,items.matchType):items.matchType;
     const labelled=tierLabel&&!historicalMatch&&items.tier!=='related';
-    const evidence=el('p',[labelled?'':label,items.length>1&&`개정 ${items.length}건${mixed&&`(${mixed})`}`].filter(Boolean).join(', '),
-      'meta evidence-summary');
+    const evidence=el('p',labelled?'':label,'meta evidence-summary');
     if(historicalMatch){
       const source=items.matched.source_url||(!items.matched.hira_url&&noticeLink(items.matched.sequence).href);
       if(source)evidence.append(' ',pinnedTargetLink('일치한 개정 원문',source));
@@ -410,8 +406,7 @@ function criterionTotals(groups){
   for(const items of groups){
     if(items.tier==='semantic')continue;
     count++;
-    if(!items.matched)continue;
-    if(careState(items.matched)==='시행 중')current++;
+    if(items.some(activeOnCareDate))current++;
   }
   return {count,similar:groups.length-count,current};
 }

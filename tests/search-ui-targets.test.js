@@ -36,7 +36,7 @@ test('a product code query shows its drug target with the link to the target pag
   const item = section.children[1].children[0];
   assert.match(item.textContent, /Pregabalin.*성분 약가기준 보험코드 일치: 653004940/);
   const link = item.children.at(-1).children[0];
-  assert.equal(link.textContent, 'Pregabalin 급여기준·약가·허가 보기');
+  assert.equal(link.textContent, 'Pregabalin 약제 정보 보기');
   assert.equal(link.href, 'targets/drug/pregabalin.html');
   assert.deepEqual(calls.filter(call => call.url.startsWith('targets/')).map(call => call.url.split('?')[0]),
                    ['targets/index.json', 'targets/codes/653.json']);
@@ -81,14 +81,14 @@ test('a procedure scope keeps the drug target out of results and keeps the empty
   await waitFor(run,"Boolean(view)&&view.targetState==='ready'&&data.documents.state==='ready'");
   run("view.products={state:'ready',matches:[]};renderStatus()");
   assert.equal(document.getElementById('sec-targets'),null);
-  assert.doesNotMatch(nodes.get('#result-counts').textContent,/약제 정보/);
+  assert.ok(nodes.get('#result-counts').children.every(node=>node.href!=='#sec-targets'));
   assert.match(nodes.get('#status').textContent,/행위에서 일치 결과 0건.*필터 해제/);
   commit(run,'pregabalin');
   await waitFor(run,"Boolean(view)&&view.query==='pregabalin'&&view.targetState==='ready'");
   run("view.products={state:'ready',matches:[]};renderStatus()");
   assert.equal(run('activeFilters.area'),'행위');
   assert.equal(document.getElementById('sec-targets'),null);
-  assert.doesNotMatch(nodes.get('#result-counts').textContent,/약제 정보/);
+  assert.ok(nodes.get('#result-counts').children.every(node=>node.href!=='#sec-targets'));
   assert.match(nodes.get('#status').textContent,/행위에서 일치 결과 0건.*필터 해제/);
   const empty=nodes.get('#status').children.find(node=>node.className==='empty');
   empty.children.find(node=>node.textContent==='필터 해제').fire('click');

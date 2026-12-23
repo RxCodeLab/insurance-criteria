@@ -20,7 +20,7 @@ function targetSection(matches){
   for(const match of matches){
     const item=el('li');
     item.append(el('strong',match.label),facts([match.level,match.reason]));
-    const anchor=el('a',match.label+' 급여기준·약가·허가 보기');anchor.href=match.path;anchor.dataset.coverageLink='';anchor.dataset.drugTarget=match.id;
+    const anchor=el('a',match.label+' 약제 정보 보기');anchor.href=match.path;anchor.dataset.coverageLink='';anchor.dataset.drugTarget=match.id;
     item.append(rowLinks(anchor));
     list.append(item);
   }

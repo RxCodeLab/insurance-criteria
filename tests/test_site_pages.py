@@ -208,6 +208,7 @@ def test_search_index_stores_a_drug_page_address_only_when_the_browser_cannot_de
     pages = {key: f"criteria/{slug}.html" for key, slug in urls.page_slugs(colliding).items()}
     stored = urls.stored_page_paths((key, path, False) for key, path in pages.items())
     assert stored == pages and len(set(stored.values())) == 2
+    assert urls.stored_page_paths([("[1]groß", "criteria/1-gross.html", False)]) == {"[1]groß": "criteria/1-gross.html"}
     assert urls.stored_page_paths([("[1]a", "criteria/1-a.html", True)]) == {"[1]a": "criteria/1-a.html"}
 
 

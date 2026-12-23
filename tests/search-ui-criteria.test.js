@@ -777,17 +777,19 @@ for(const mobile of [false,true])test('an area edit does not commit live oncolog
   assert.deepEqual(JSON.parse(run('JSON.stringify(activeFilters)')),{area:'행위'});
 });
 
-test('a historical match counts toward the total but not toward criteria in force that day',async()=>{
+test('the heading counts criteria with a revision in force that day, whichever revision matched',async()=>{
   const {run,nodes}=page('?q=티눈제거술',()=>[]);
   await settled();
   run(`(()=>{
-    const day=coverageDates?.current?.(), current={key:'a'}, other={key:'b'}, old={key:'b'};
+    const day=coverageDates?.current?.(), current={key:'a'}, other={key:'b'}, old={key:'b'}, ended={key:'c'};
     careStates.set(current,{day,state:'시행 중'});
     careStates.set(other,{day,state:'시행 중'});
     careStates.set(old,{day,state:'종료'});
+    careStates.set(ended,{day,state:'종료'});
     view.criteria=[
       Object.assign([current],{tier:'whole_phrase',matched:current}),
       Object.assign([other,old],{tier:'whole_phrase',matched:old}),
+      Object.assign([ended],{tier:'whole_phrase',matched:ended}),
     ];
     root.append(Object.assign(el('section'),{id:'sec-criteria'}));
     document.getElementById('sec-criteria').append(el('h2'));
@@ -795,8 +797,8 @@ test('a historical match counts toward the total but not toward criteria in forc
   })()`);
   const links=nodes.get('#result-counts').children.filter(node=>node.href==='#sec-criteria');
   assert.equal(links.length,1);
-  assert.equal(links[0].textContent,'급여기준 2개');
-  assert.equal(run("document.getElementById('sec-criteria').firstElementChild.textContent"),'급여기준 2개 (진료일에 시행 중 1개)');
+  assert.equal(links[0].textContent,'급여기준 3개');
+  assert.equal(run("document.getElementById('sec-criteria').firstElementChild.textContent"),'급여기준 3개 (진료일에 시행 중 2개)');
 });
 
 test('a late procedure lookup refreshes the exact route without changing the input',async()=>{

@@ -89,7 +89,6 @@ def care_state(record, day):
 def group_summary(group, badge=False):
     if not group.match_type:
         return ""
-    states = [record["care_state"] for record in group.records]
     summary = group.match_type
     heading = group.records[0]
     matched = group.matched or heading
@@ -101,10 +100,6 @@ def group_summary(group, badge=False):
         summary = ", ".join([f"다른 판의 {summary}", matched["care_state"], *when])
     if badge and group.tier != "related":
         summary = ""
-    counts = ", ".join(f"{state} {states.count(state)}" for state in dict.fromkeys(states))
-    if len(states) > 1:
-        revisions = f"개정 {len(states)}건" + (f"({counts})" if len(set(states)) > 1 else "")
-        summary = ", ".join(filter(None, [summary, revisions]))
     return summary
 
 
