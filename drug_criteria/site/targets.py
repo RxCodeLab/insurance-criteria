@@ -343,7 +343,7 @@ def keep_dates(markup: str) -> str:
         + match[3], markup, flags=re.S)
 
 
-def block(key: str, title: str, rows: list[tuple], *, day: str, note: str = "", split: bool = False, extra: str = "",
+def block(key: str, title: str, rows: list[tuple], *, day: str, note: str = "", split: str = "", extra: str = "",
           body: str | None = None, fold: str = "") -> str:
     states = [row_state(row[1], day) for row in rows if not (len(row) > 2 and row[2])]
     classes = [row[2] for row in rows if len(row) > 2 and row[2]]
@@ -359,10 +359,9 @@ def block(key: str, title: str, rows: list[tuple], *, day: str, note: str = "", 
     if fold:
         return head + folded(fold, markup) + extra + "</section>"
     if split:
-        return (head + f'<ul class="target-rows" data-active-list>{"".join(markup)}</ul>'
-                '<details class="target-more" data-inactive hidden><summary>진료일에 시행 중이 아닌 개정 '
-                '<span data-inactive-count></span>건</summary><ul class="target-rows" data-inactive-list></ul></details>'
-                + extra + '</section>')
+        return (head + f'<ul class="target-rows">{"".join(markup)}</ul>'
+                f'<p class="meta" data-inactive hidden><a href="#target-history">{escape(split)}에서 시행 중이 아닌 개정 '
+                '<span data-inactive-count></span>건 보기</a></p>' + extra + '</section>')
     return head + rows_list(markup) + extra + "</section>"
 
 
@@ -516,7 +515,7 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
                     '주성분코드(제형·함량)별로 묶고, 급여 행만 시행 여부를 표시합니다.' if fetched_on else "")
     blocks = [
         ("target-criteria", "진료일에 시행 중인 급여기준", current, running_count(current, day),
-         {"split": True, "note": "보건복지부 「요양급여의 적용기준 및 방법에 관한 세부사항(약제)」에서 제목으로 이 대상을 가리키는 기준"}),
+         {"note": "보건복지부 「요양급여의 적용기준 및 방법에 관한 세부사항(약제)」에서 제목으로 이 대상을 가리키는 기준"}),
         ("target-hira", "심평원 약제 기준", hira_rows, len(hira_rows),
          {"note": "건강보험심사평가원 약제 급여기준" if hira_rows else ""}),
         ("target-history", "개정 이력", history_rows, len(history_rows), {"body": history_body}),
@@ -534,6 +533,8 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
     empty = [title for _, title, rows, _, options in blocks if not rows and not options.get("extra")]
     blocks = [entry for entry in blocks if entry[2] or entry[4].get("extra")]
     numbered = {key: f"{CIRCLED[index]} {title}" for index, (key, title, *_) in enumerate(blocks)}
+    if current:
+        blocks[0][4]["split"] = numbered["target-history"]
     if hira_rows and current:
         blocks[0][4]["extra"] = (f'<p class="meta"><a href="#target-hira">{escape(numbered["target-hira"])} '
                                  f'{len(hira_rows):,}건 보기</a></p>')

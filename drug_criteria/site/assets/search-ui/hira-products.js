@@ -55,7 +55,18 @@ async function loadHiraProducts(reload=false){
   if(data.documents.state==='ready'&&view.documentTerms!==effectiveSearchTerms([view.query]).join(' '))refreshDocuments();
   updateCriteria();
 }
-function hiraProductRow(row,index,titled=true){
+function hiraCriterion(index,code){
+  const criterion=index.criteria[index.links[code]?.[0]];
+  return criterion&&/^criteria\/[a-zA-Z0-9%._~-]+\.html$/.test(criterion[1])?criterion:null;
+}
+function hiraCriterionLine(criterion,count){
+  const line=el('p','급여기준 '),link=el('a',criterion[0]);
+  link.href=criterion[1];line.append(link);
+  if(count)line.append(` (품목 ${count.toLocaleString()}개에 연결)`);
+  if(!document.getElementById('product-criterion')){line.id='product-criterion';line.tabIndex=-1;}
+  return line;
+}
+function hiraProductRow(row,index,titled=true,shared=null){
   const [code,name,manufacturer,,coverage,price,effective,prescription,unit]=row;
   const card=el('li',undefined,'hira-product-row');
   card.dataset.productCode=code;
@@ -67,6 +78,13 @@ function hiraProductRow(row,index,titled=true){
     `상한금액 ${amount}${applied?` (적용일 ${applied})`:''}`];
   if(prescription)parts.push(`전문/일반 ${prescription}`);
   if(manufacturer)parts.push(`업체 ${manufacturer}`);
+  const criterion=hiraCriterion(index,code),brief=criterion&&criterion[1]===shared?.[1];
+  if(brief){
+    const link=el('a','급여기준');
+    link.href=criterion[1];
+    link.setAttribute('aria-label',`${name} 급여기준`);
+    parts.push(link);
+  }
   const meta=facts(parts);
   if(/^[0-9]{8}$/.test(effective)){
     const note=el('span','선택 진료일 약가 확인 불가');
@@ -76,13 +94,7 @@ function hiraProductRow(row,index,titled=true){
     meta.append(' ',note);
   }
   card.append(meta);
-  const target=index.links[code]?.[0];
-  const criterion=target&&index.criteria[target];
-  if(criterion&&/^criteria\/[a-zA-Z0-9%._~-]+\.html$/.test(criterion[1])){
-    const a=el('a',criterion[0]);a.href=criterion[1];
-    const line=el('p','급여기준 ');line.append(a);card.append(line);
-    if(!document.getElementById('product-criterion')){line.id='product-criterion';line.tabIndex=-1;}
-  }
+  if(criterion&&!brief)card.append(hiraCriterionLine(criterion));
   const permit=index.permits?.[code];
   if(typeof permit==='string'&&/^[0-9]{9}$/.test(permit)){
     const label='식약처 허가 원문';
@@ -98,14 +110,17 @@ function hiraIngredientCard([ingredient,rows],index,limit=3){
   const label=rows[0][9]||(ingredient.includes(':')&&ingredient.split(':')[1])||`주성분코드 ${rows[0][3]||ingredient}`;
   card.append(el('h3',rows.length===1?rows[0][1]:label));
   if(rows.length>1)card.append(el('p',`약가기준 품목 ${rows.length.toLocaleString()}개`,'meta'));
+  const linked=rows.map(row=>hiraCriterion(index,row[0])).filter(Boolean);
+  const shared=linked.length>1&&linked.every(item=>item[1]===linked[0][1])?linked[0]:null;
+  if(shared)card.append(hiraCriterionLine(shared,linked.length<rows.length?linked.length:0));
   const previewList=el('ul');
-  for(const row of rows.slice(0,limit))previewList.append(hiraProductRow(row,index,rows.length>1));
+  for(const row of rows.slice(0,limit))previewList.append(hiraProductRow(row,index,rows.length>1,shared));
   card.append(previewList);
   if(rows.length>limit){
     const summary=el('summary',`나머지 ${(rows.length-limit).toLocaleString()}개 품목 보기`);
     card.append(lazyDetails(summary,details=>{
       const remainder=el('ul');
-      for(const row of rows.slice(limit))remainder.append(hiraProductRow(row,index));
+      for(const row of rows.slice(limit))remainder.append(hiraProductRow(row,index,true,shared));
       details.append(remainder);
     }));
   }

@@ -40,9 +40,7 @@ function block(rows, split = false) {
   const summary = node({'data-block-summary': true});
   const children = [summary];
   if (split) {
-    const active = node({'data-active-list': true}, rows);
-    const inactive = node({'data-inactive-list': true});
-    children.push(active, node({'data-inactive': true}, [node({'data-inactive-count': true}), inactive]));
+    children.push(node({}, rows), node({'data-inactive': true}, [node({'data-inactive-count': true})]));
   } else children.push(node({}, rows));
   return node({'data-target-block': true}, children);
 }
@@ -64,21 +62,19 @@ test('block heads keep running, unknown and no-running states apart', () => {
   assert.equal(empty.querySelector('[data-block-summary]').textContent, '미수록');
 });
 
-test('criteria not in force on the date move below with their state', () => {
+test('criteria not in force on the date leave the list and are counted in the history link', () => {
   const rows = [row('종료'), row('시행 중'), row('해당일 확인 불가')];
   const criteria = block(rows, true);
   criteria.id = 'target-criteria';
   const jump = node({text: '3'});
   const repaint = run([criteria], {'.target-jump a[href="#target-criteria"] [data-jump-count]': jump});
   assert.equal(jump.textContent, '1');
-  const active = criteria.querySelector('[data-active-list]'), inactive = criteria.querySelector('[data-inactive-list]');
-  assert.deepEqual(active.children, [rows[1], rows[2]]);
-  assert.deepEqual(inactive.children, [rows[0]]);
+  assert.deepEqual(rows.map(item => item.hidden), [true, false, false]);
   assert.equal(criteria.querySelector('[data-inactive]').hidden, false);
   assert.equal(criteria.querySelector('[data-inactive-count]').textContent, '1');
   rows[0].children[0].text = '시행 중';
   repaint();
-  assert.equal(inactive.children.length, 0);
+  assert.equal(rows[0].hidden, false);
   assert.equal(criteria.querySelector('[data-inactive]').hidden, true);
   assert.equal(jump.textContent, '2');
 });

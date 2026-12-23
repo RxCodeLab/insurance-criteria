@@ -6,7 +6,6 @@
   const provenOf=row=>{const mark=row.querySelector('.coverage-state');return mark?.dataset.provenState?[mark.dataset.provenState,mark.dataset.provenDate]:null};
   const blocks=[...document.querySelectorAll('[data-target-block]')].map(block=>({block,
     summary:block.querySelector('[data-block-summary]'),rows:[...block.querySelectorAll('[data-target-row]')],
-    active:block.querySelector('[data-active-list]'),inactive:block.querySelector('[data-inactive-list]'),
     more:block.querySelector('[data-inactive]'),count:block.querySelector('[data-inactive-count]'),
     jump:document.querySelector(`.target-jump a[href="#${block.id}"] [data-jump-count]`)}));
   function provenParts(dated){
@@ -18,7 +17,7 @@
     return found;
   }
   function summarize(){
-    for(const {summary,rows,active,inactive,more,count,jump} of blocks){
+    for(const {summary,rows,more,count,jump} of blocks){
       if(!rows.length)continue;
       const dated=rows.filter(row=>!row.dataset.coverageClass),classes=new Map(),counts=new Map();
       for(const row of rows)if(row.dataset.coverageClass)classes.set(row.dataset.coverageClass,(classes.get(row.dataset.coverageClass)||0)+1);
@@ -33,9 +32,9 @@
       rest.push(...proven.values());
       const other=[...classes].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([name,count])=>`${name} ${count}건`);
       summary.textContent=[...lead,...rest,...other].join(' · ');
-      if(!active)continue;
+      if(!more)continue;
       const moved=rows.filter(row=>settled.has(stateOf(row)));
-      for(const row of rows)(moved.includes(row)?inactive:active).append(row);
+      for(const row of rows)row.hidden=moved.includes(row);
       more.hidden=!moved.length;
       count.textContent=moved.length.toLocaleString();
       if(jump)jump.textContent=rows.filter(row=>stateOf(row)==='시행 중'||provenOf(row)?.[0]==='시행 중').length.toLocaleString();

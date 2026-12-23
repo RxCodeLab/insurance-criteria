@@ -165,6 +165,30 @@ test('the parity receipt captures rendered numeric and alphanumeric HIRA insuran
 });
 
 
+test('a criterion shared by a price group is written once and every linked row keeps a short link', () => {
+  const rows = ['073400340', '073400341', '073400342'].map(code => [code, `품목 ${code}`, ...cardData.rows[0].slice(2)]);
+  const link = ['a', 'ingredient_title_or_alias'];
+  const draw = (codes, criteria = cardData.criteria, links = Object.fromEntries(codes.map(code => [code, link]))) => {
+    const card = page().run('(rows, index) => hiraIngredientCard(["111501ATB", rows], index)')(rows, {...cardData, links, criteria});
+    const list = card.children.find(node => node.tagName?.toLowerCase() === 'ul');
+    return {card, heads: card.children.filter(node => node.textContent.startsWith('급여기준 ')).map(node => node.textContent),
+      brief: list.children.map(row => row.children.find(node => node.className === 'meta facts').children.filter(node => node.href).map(node => node.textContent).join()),
+      full: list.children.map(row => row.children.slice(2).map(node => node.textContent).join())};
+  };
+  const all = draw(['073400340', '073400341', '073400342']);
+  assert.deepEqual([...all.heads], ['급여기준 Pembrolizumab']);
+  assert.deepEqual([...all.brief], ['급여기준', '급여기준', '급여기준']);
+  assert.deepEqual([...all.full], ['', '', '']);
+  const some = draw(['073400340', '073400342']);
+  assert.deepEqual([...some.heads], ['급여기준 Pembrolizumab (품목 2개에 연결)']);
+  assert.deepEqual([...some.brief], ['급여기준', '', '급여기준']);
+  const mixed = draw([], {a: ['가', 'criteria/a.html'], b: ['나', 'criteria/b.html']}, {'073400340': link, '073400341': ['b', 'x']});
+  assert.deepEqual([...mixed.heads], []);
+  assert.deepEqual([...mixed.brief], ['', '', '']);
+  assert.deepEqual([...mixed.full], ['급여기준 가', '급여기준 나', '']);
+});
+
+
 test('price cards open only the permit assigned to their insurance code', () => {
   const {run} = page();
   const render = run('(row, index) => hiraProductRow(row, index)');

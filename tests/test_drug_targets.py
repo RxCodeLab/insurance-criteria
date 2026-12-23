@@ -323,6 +323,11 @@ def test_target_page_has_every_block_with_row_states_and_sources():
     for heading in ("① 진료일에 시행 중인 급여기준", "② 개정 이력", "③ 관련 근거", "④ 약가기준 품목", "⑤ 식약처 허가"):
         assert heading in page
     assert "⑥" not in page and 'id="target-hira"' not in page
+    first = page.split('id="target-criteria"', 1)[1].split("</section>", 1)[0]
+    second = page.split('id="target-history"', 1)[1].split("</section>", 1)[0]
+    destination = re.compile(r'href="(\.\./\.\./criteria/[^"]+#revision-[^"]+)"')
+    assert '<p class="meta" data-inactive hidden><a href="#target-history">② 개정 이력에서 시행 중이 아닌 개정 ' in first
+    assert "<details" not in first and set(destination.findall(first)) <= set(destination.findall(second))
     assert page.index('id="target-permits"') < page.index('<p class="meta">이 사이트에 자료 없음: 심평원 약제 기준</p>')
     assert 'href="../../criteria/pregabalin.html#revision-1111111111111111"' in page
     assert 'data-kind="operative" data-start="20240201"' in page
