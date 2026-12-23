@@ -188,3 +188,14 @@ test('a late reply for an earlier meaning is ignored', async t => {
   await new Promise(resolve => setTimeout(resolve, 10));
   assert.deepEqual(shown(run).map(([key]) => key), ['c']);
 });
+
+test('dates are used as soon as they arrive when no slices are on screen', async () => {
+  const {run, until, release} = slicePage('');
+  run('q.value="alpha";commitInput();render()');
+  await release('coverage/phase1.json');
+  await until('data.coverage.state==="ready"');
+  assert.equal(run('data.criteria.state'), 'loading');
+  await release('search-index.json');
+  await until('data.criteria.state==="ready"');
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+});

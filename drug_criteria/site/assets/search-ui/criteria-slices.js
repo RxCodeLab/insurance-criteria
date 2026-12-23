@@ -57,7 +57,15 @@ async function loadCore(){
   if(!data.criteria.partial)data.criteria.state=data.coverage.state='loading';
   if(view)renderStatus();else setStatus();
   const [criteria,coverage]=await Promise.allSettled([
-    fetchCriteria().then(async loaded=>{await hashCriteria(loaded.bytes);return loaded}),fetchCoverage(),
+    fetchCriteria().then(async loaded=>{await hashCriteria(loaded.bytes);return loaded}),
+    fetchCoverage().then(loaded=>{
+      // Code results need only the dates, so they do not wait for the criteria.
+      if(!data.criteria.partial){
+        useCoverage(loaded);
+        if(view){renderStatus();scheduleSearchSources(view)}
+      }
+      return loaded;
+    }),
   ]);
   coreArrived=true;
   dropSlices();
