@@ -107,14 +107,16 @@ test('a new query drops the slices of the previous one', async () => {
   assert.deepEqual(shown(run), [['b', '시행 중']]);
 });
 
-test('the home page on a phone loads the index only when the search box is used', async () => {
-  const {run, waiting, nodes} = slicePage('', {mobile: true});
-  await new Promise(resolve => setTimeout(resolve, 20));
-  assert.deepEqual(waiting(), []);
-  assert.equal(nodes.get('#status').children.length, 0);
-  nodes.get('#q').fire('focus');
+test('the home page loads the full index at once, and a query typed there uses no slices', async () => {
+  const {run, until, waiting, release, calls} = slicePage('', {mobile: true});
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.deepEqual(waiting().sort(), ['coverage/phase1.json', 'search-index.json']);
+  run('q.value="alpha";commitInput();render()');
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"');
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+  assert.ok(!calls.some(({url}) => url.startsWith('search-slices/')));
 });
 
 test('rows and codes of dropped slices cannot answer the next query', async () => {

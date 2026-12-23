@@ -63,8 +63,8 @@ coverageDates?.onChange?.(day=>{
   if(view){updateHiraPriceDates(day);updateCriteria()}
 });
 if(slicePin)showCatalogSize(slicePin.dataset.revisions);
-if(!slicePin||!view&&matchMedia('(pointer:fine)').matches)loadCore();
-else if(!view){data.criteria.state='idle';setStatus();q.addEventListener('focus',loadCore,{once:true})}
+// A page opened on a query starts with the slices; the home page loads the full index while the reader types.
+if(!slicePin||!view)loadCore();
 const handleInput=()=>{applyQuery(false);scheduleRender()};
 counts.addEventListener('focusin',event=>{
   if(event.target.matches(':focus-visible'))event.target.scrollIntoView({block:'nearest',inline:'nearest'});
