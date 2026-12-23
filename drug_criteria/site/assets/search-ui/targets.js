@@ -246,36 +246,42 @@ async function showStage4b(current){
   function place(rows,complete){
     if(!active())return;
     clear();
-    const listed=()=>{
-      const shown=new Set(current.criteria.flatMap(group=>group.map(record=>record.sequence.split(':').at(-1))));
-      return rows.filter(row=>row.namespace==='criterion'&&shown.has(row.member_id)).map(row=>row.member_id);
-    };
-    const ranked=new Set(listed()),before=[...ranked].join();
-    // The criteria may arrive after these rows, so a criterion listed there leaves this section.
-    current.refreshStage4b=()=>{if([...new Set(listed())].join()!==before)place(rows,complete)};
     const byArea=rows.filter(row=>(!activeFilters.area||row.area===activeFilters.area)&&
       !activeFilters.cancer&&!activeFilters.line&&(!inForce||row.state==='시행 중')&&
       (!activeFilters.type||row.namespace==='criterion'&&[ALL_CRITERIA,'급여기준 · 보건복지부 보험급여 고시'].includes(activeFilters.type)));
-    current.stage4bCounts=[];
     const exact=byArea.filter(row=>row.exact_code||row.assignment_key&&row.namespace!=='criterion');
     const firstAssignment=byArea.find(row=>row.assignment_key||row.exact_code);
     current.exactLeads=Boolean(firstAssignment&&firstAssignment.namespace!=='criterion');
     const exactSection=stage4bSection('sec-stage4b-exact','정확한 코드',exact);
     if(exactSection){
       root.append(exactSection);
-      current.stage4bCounts.push(['sec-stage4b-exact','정확한 코드',exact.length]);
     }
-    for(const [area,id,title] of stage4bAreas){
-      const matches=byArea.filter(row=>row.area===area&&row.namespace!=='fee_lookup'&&!exact.includes(row)&&
-        !(row.namespace==='criterion'&&ranked.has(row.member_id)&&!row.last));
+    const sections=stage4bAreas.map(([area,id,title])=>{
+      const matches=byArea.filter(row=>row.area===area&&row.namespace!=='fee_lookup'&&!exact.includes(row));
       const section=stage4bSection(id,title,matches);
-      if(section){
-        root.append(section);
-        const materialItems=matches.filter(row=>row.namespace==='3074384'||row.namespace==='28658'&&row.scope==='item');
+      return {id,title,matches,section,items:section?[...section.children[1].children]:[]};
+    });
+    // The criteria list can change after these rows: a criterion listed there leaves its section, the other rows stay as they are.
+    const omitListed=()=>{
+      const listed=new Set(current.criteria.flatMap(group=>group.map(record=>record.sequence.split(':').at(-1))));
+      const counts=exactSection?[['sec-stage4b-exact','정확한 코드',exact.length]]:[];
+      for(const {id,title,matches,section,items} of sections){
+        const kept=matches.filter((row,i)=>{
+          const keep=!(row.namespace==='criterion'&&listed.has(row.member_id)&&!row.last);
+          if(!keep)items[i].remove();
+          else if(!items[i].parentElement)section.children[1].insertBefore(items[i],items.slice(i+1).find(item=>item.parentElement)||null);
+          return keep;
+        });
+        if(!kept.length){section?.remove();continue;}
+        if(!section.parentElement)root.append(section);
+        const materialItems=kept.filter(row=>row.namespace==='3074384'||row.namespace==='28658'&&row.scope==='item');
         const repeated=new Set(materialItems.map(row=>row.path)).size<materialItems.length;
-        current.stage4bCounts.push([id,repeated?title+' 근거':title,matches.length]);
+        counts.push([id,repeated?title+' 근거':title,kept.length]);
       }
-    }
+      current.stage4bCounts=counts;
+    };
+    omitListed();
+    current.refreshStage4b=()=>{if(active()){omitListed();orderSections();}};
     if(complete&&canBrowse){
       placeScope(scopeFor(rows));
       const alternate=el('p',undefined,'meta block');alternate.id='sec-stage4b-alternates';

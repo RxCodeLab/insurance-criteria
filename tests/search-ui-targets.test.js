@@ -145,19 +145,27 @@ test('650000180 puts the criterion jump inside the price section order',async()=
     ['#sec-targets','#sec-hira-products','#product-criterion']);
 });
 
-test('a criterion listed after the code rows arrived is not repeated among them', async () => {
-  const row = {namespace: 'criterion', area: '치료재료', state: '시행 중', label: 'Alpha', member_id: 'r1', item_id: 'i1'};
+test('a criterion listed after the code rows arrived leaves them and the other rows stay untouched', async () => {
+  const rows = [['criterion', 'r1'], ['3074384', '']].map(([namespace, member_id], i) =>
+    ({namespace, area: '치료재료', state: '시행 중', label: 'Alpha ' + i, member_id, item_id: 'i' + i}));
   const {run, nodes, document} = page('?q=alpha', () => [], {controller: {
     current: () => '20261223', inForceOnly: () => false, paintState() {}, refreshLinks() {}}}, {stage4b: {}});
   const results = nodes.get('#results'), find = document.getElementById;
   document.getElementById = id => results.children.find(node => node.id === id) || find(id);
   await settled();
-  const shown = () => results.children.some(node => node.id === 'sec-stage4b-material');
-  run(`searchLanes=()=>({stage:true});stage4bSite.manifest=async()=>({});
-    Stage4b.resolve=async()=>[${JSON.stringify(row)}];placeRows=()=>{
-    updateCriteria=()=>{};view.criteria=[];view.stage4b=null;return showStage4b(view)}`);
+  const list = () => results.children.find(node => node.id === 'sec-stage4b-material')?.children[1].children || [];
+  run(`searchLanes=()=>({stage:true});stage4bSite.manifest=async()=>({});var ranked=[];
+    filteredCriteria=()=>ranked;criteriaNode=()=>el('section');
+    Stage4b.resolve=async(...[,,,,{partial}])=>{const rows=${JSON.stringify(rows)};partial(rows);throw new Error('second part')};
+    placeRows=()=>{view.stage4b=null;return showStage4b(view)}`);
   await run('placeRows')();
-  assert.ok(shown());
-  run("view.criteria=[[{sequence:'mohw:r1'}]];view.refreshStage4b()");
-  assert.ok(!shown());
+  const [criterionRow, product] = list();
+  assert.equal(run('view.stage4bState'), 'failed');
+  run("ranked=[[{sequence:'mohw:r1'}]];updateCriteria()");
+  assert.equal(list().length, 1);
+  assert.equal(list()[0], product);
+  assert.equal(run('view.stage4bState'), 'failed');
+  assert.equal(run("view.stage4bCounts.map(entry=>entry[2]).join()"), '1');
+  run('ranked=[];updateCriteria()');
+  assert.deepEqual([...list()], [criterionRow, product]);
 });
