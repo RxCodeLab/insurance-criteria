@@ -23,7 +23,7 @@ def verify_search_slices(site, files, read_json):
         return published
     criteria, coverage = (site / "search-index.json").read_bytes(), (site / "coverage/phase1.json").read_bytes()
     rows, view = read_json(criteria), read_json(coverage)
-    build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:16]
+    build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:12]
     content = {path: read_json((site / path).read_bytes()) for path in published}
     numbers = {kind: sorted(int(path.removeprefix(f"{ROOT}{kind}/").removesuffix(".json"))
                             for path in published if path.startswith(f"{ROOT}{kind}/")) for kind in ("pairs", "blocks")}

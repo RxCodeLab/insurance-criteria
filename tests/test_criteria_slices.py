@@ -165,7 +165,7 @@ def test_release_check_rejects_altered_files(tmp_path, case):
     elif case == "pin":
         (tmp_path / "index.html").write_text("", encoding="utf-8")
     elif case == "build":
-        change(block, lambda value: value.update(build="0" * 16))
+        change(block, lambda value: value.update(build="0" * 12))
     else:
         files[f"{SLICE_ROOT}pairs/{SLICE_BUCKETS}.json"] = None
         (tmp_path / f"{SLICE_ROOT}pairs/{SLICE_BUCKETS}.json").write_text(

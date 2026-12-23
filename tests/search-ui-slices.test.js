@@ -1,0 +1,117 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
+const core = require('../drug_criteria/site/assets/search-core.js');
+const responseSpec = require('../drug_criteria/contracts/ranking_spec.json');
+const {page, lookupFixture} = require('./search-ui-helpers.js');
+const fixture = require('./fixtures/lookup_tiers.json');
+
+const encode = value => new TextEncoder().encode(JSON.stringify(value));
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const row = (key, title, body) => ({key, title, body, class_no: '219', class_header: '[219] 기타', action: '변경',
+  effective_date: '20250101', notice_number: '2025-1', sequence: '100', source_name: '별지.hwpx', coverage_ordinal: 1});
+const rows = [row('a', 'Alpha 경구제', '코일 본문'), row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
+
+// Holds each request until release(prefix), so a test can order the arrivals.
+function slicePage(query, {build = 'b1', served = build, mobile = false} = {}) {
+  const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf('mohw_drug');
+  const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
+    valid_from: '20250101', valid_to: null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
+  const shared = {schema_version: 1, build_id: 'site', as_of: '20261201', sources: [], response_spec: responseSpec,
+    response_feeds: {mohw_drug: {feed: 'mohw_drug', scope: 'mohw_drug', first_covered: '20200101', verified_through: '20261231',
+      holes: [], historical: 'verified', last_success: '20261231'}}, response_index_sha256: digest(index), response_origins_sha256: 'f'.repeat(64)};
+  const scope = encode({...shared, benefit_members: members, date_members: [], response_feed_runs: [[feed, rows.length]]});
+  const files = {'scope.json': {coverage: shared}, 'blocks/0.json': {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]])}};
+  rows.forEach((item, position) => {
+    for (const text of core.searchableCriterion(item).searchFields) for (const pair of core.slicePairs(text)) {
+      const bucket = files[`pairs/${core.sliceBucket(pair)}.json`] ??= {pairs: {}, codes: {}};
+      (bucket.pairs[pair] ??= new Set()).add(position);
+    }
+  });
+  const slice = path => {
+    const file = files[path] ?? {pairs: {}, codes: {}};
+    const pairs = Object.fromEntries(Object.entries(file.pairs ?? {}).map(([pair, positions]) =>
+      [pair, [...positions].map((position, n, all) => position - (all[n - 1] ?? -1))]));
+    return {...file, ...(file.pairs ? {pairs} : {}), build: served};
+  };
+  const waiting = [];
+  const held = (url, response) => new Promise(resolve => waiting.push([url, () => resolve(response)]));
+  let selected = '20261201';
+  const empty = {codes: {}, relations: {}, aliases: {}, title_terms: {}, terms: {}, forms: {}, formless: [], generic: []};
+  const view = page('?q=' + encodeURIComponent(query), () => [], {
+    controller: {current: () => selected, select: value => { selected = value }, inForceOnly: () => false, refreshLinks() {}, paintState() {}},
+    pin: {content: 'coverage/phase1.json', dataset: {sha256: digest(scope)}},
+    fetch: () => held('coverage/phase1.json', {ok: true, arrayBuffer: async () => scope.slice().buffer}),
+  }, {lookup: lookupFixture({...fixture.lookup, ...empty, index_sha256: digest(index)}), criteriaIndex: index, responseDefault: true,
+    stage4b: {}, mobile, slices: {pin: {content: 'search-slices/', dataset: {build, revisions: '4670'}},
+      fetch: async url => ({ok: true, json: async () => slice(url.replace('search-slices/', '').split('?')[0])}),
+      hold: held}});
+  const pause = () => new Promise(resolve => setTimeout(resolve, 5));
+  return {...view, async release(name) {
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const at = waiting.findIndex(([url]) => url === name);
+      if (at >= 0) { waiting.splice(at, 1)[0][1](); await pause(); return; }
+      await pause();
+    }
+    throw new Error('no request for ' + name);
+  }, waiting: () => waiting.map(([url]) => url), async until(code) {
+    for (let attempt = 0; attempt < 200; attempt++) { if (view.run(code)) return; await pause(); }
+    throw new Error('never true: ' + code);
+  }};
+}
+const shown = run => JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,careState(group[0])]))'));
+
+test('direct matches show from slices, without counts, until the full index replaces them', async () => {
+  const {run, until, release, nodes} = slicePage('alpha');
+  await until('data.criteria.partial===true');
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+  assert.equal(run('countsComplete()'), false);
+  assert.equal(nodes.get('#catalog-stats').textContent, '수록 이력 4,670건');
+  await release('search-index.json');
+  assert.equal(run('data.criteria.partial'), true);
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false');
+  assert.equal(run('data.criteria.rows.length'), 3);
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+  assert.equal(nodes.get('#catalog-stats').textContent, '수록 이력 3건');
+});
+
+test('a query without a direct match waits for the full index', async () => {
+  const {run, until, waiting} = slicePage('없는말');
+  await until('coreStarted&&data.criteria.state==="loading"');
+  while (!waiting().includes('search-index.json')) await new Promise(resolve => setTimeout(resolve, 5));
+  assert.equal(Boolean(run('data.criteria.partial')), false);
+  assert.equal(run('data.criteria.state'), 'loading');
+});
+
+test('an outdated slice file is ignored and the full index answers', async () => {
+  const {run, until, release} = slicePage('alpha', {served: 'old'});
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"');
+  assert.equal(Boolean(run('data.criteria.partial')), false);
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+});
+
+test('a new query drops the slices of the previous one', async () => {
+  const {run, until, release} = slicePage('alpha');
+  await until('data.criteria.partial===true');
+  run('q.value="beta";commitInput();render()');
+  assert.equal(run('data.criteria.partial'), false);
+  assert.equal(run('data.criteria.state'), 'loading');
+  assert.deepEqual(shown(run), []);
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"');
+  assert.deepEqual(shown(run), [['b', '시행 중']]);
+});
+
+test('the home page on a phone loads the index only when the search box is used', async () => {
+  const {run, waiting, nodes} = slicePage('', {mobile: true});
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.deepEqual(waiting(), []);
+  assert.equal(nodes.get('#status').children.length, 0);
+  run('loadCore()');
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.deepEqual(waiting().sort(), ['coverage/phase1.json', 'search-index.json']);
+});

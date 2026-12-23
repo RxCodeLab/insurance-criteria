@@ -8,7 +8,7 @@ const script = fs.readFileSync(require.resolve('../drug_criteria/site/assets/sea
   .replace('__ACTION_LABELS__', '{}').replace('__ROLE_RANKS__', '{}')
   .replace('__PRODUCT_SUFFIXES__', '[]').replace('__MFDS_BUILD__', '"current"');
 
-function page(search = '', respond = () => [], coverage = {}, {filters = false, mobile = false, lookup = null, products = null, targets = null, stage4b = null, criteriaIndex = null, responseOrigins = null, responseDefault = false, digestDelay = 0} = {}) {
+function page(search = '', respond = () => [], coverage = {}, {filters = false, mobile = false, lookup = null, products = null, targets = null, stage4b = null, criteriaIndex = null, slices = null, responseOrigins = null, responseDefault = false, digestDelay = 0} = {}) {
   const nodes = new Map(), calls = [], urls = [];
   const descendants = node => node.children.flatMap(child => typeof child === 'object' ? [child, ...descendants(child)] : []);
   const document = {
@@ -102,6 +102,7 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
   if (coverage.pin) nodes.set('meta[name="coverage-phase1"]', coverage.pin);
   if (lookup) nodes.set('meta[name="search-lookup"]', lookup.pin);
   if (responseDefault) nodes.set('meta[name="search-response"]', {content: 'dated'});
+  if (slices) nodes.set('meta[name="search-slices"]', slices.pin);
   if (products) nodes.set('meta[name="search-products"]', products.pin);
   if (targets) nodes.set('meta[name="search-targets"]', targets.pin);
   if (stage4b) nodes.set('meta[name="search-stage4b"]', {dataset:{sha256:'test'}});
@@ -125,6 +126,8 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
     fetch: async (url, options) => {
       calls.push({ url, options });
       if (url === coverage.pin?.content) return coverage.fetch();
+      if (slices && url.startsWith('search-slices/')) return slices.fetch(url);
+      if (slices && url === 'search-index.json') return slices.hold(url, {ok: true, arrayBuffer: async () => criteriaIndex.slice().buffer});
       if (url === 'search-index.json' && criteriaIndex) return {ok: true, arrayBuffer: async () => criteriaIndex.slice().buffer};
       if (responseOrigins && url.startsWith('coverage/search-response-origins.json?')) {
         return {ok: true, arrayBuffer: async () => responseOrigins.slice().buffer};

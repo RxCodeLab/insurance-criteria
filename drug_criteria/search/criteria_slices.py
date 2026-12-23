@@ -51,7 +51,7 @@ def _gaps(positions: list[int]) -> list[int]:
 
 
 def criteria_slices(criteria: bytes, coverage: bytes) -> tuple[dict, dict[str, bytes]]:
-    build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:16]
+    build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:12]
     rows, view = json.loads(criteria), json.loads(coverage)
     feeds = [code for code, count in view["response_feed_runs"] for _ in range(count)]
     members = collections.defaultdict(list)

@@ -31,6 +31,8 @@ test('each default-search asset and optional request belongs to its own category
   assert.equal(category('targets/names/97.json'),'drug-targets');
   assert.equal(category('targets/exact/abc.json'),'stage4b');
   assert.equal(category('coverage/phase1.json'),'core');
+  assert.equal(category('search-slices/pairs/7.json'),'core');
+  assert.equal(category('search-slices/other.json'),'prohibited');
   assert.equal(category('coverage/stage5-sources.json'),'prohibited');
   assert.equal(category('coverage/source-editions.json'),'prohibited');
   assert.equal(category('coverage/release-receipt.json'),'prohibited');

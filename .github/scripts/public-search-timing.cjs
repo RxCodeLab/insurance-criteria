@@ -41,7 +41,7 @@ function responseWire(path,length){
 
 function category(path){
   if(path==='index.html'||/\.(?:css|js|png|ico|woff2?)$/.test(path)&&!path.includes('/'))return 'shell';
-  if(path==='search-index.json'||path==='coverage/phase1.json')return 'core';
+  if(path==='search-index.json'||path==='coverage/phase1.json'||/^search-slices\/(?:scope|(?:pairs|blocks)\/[0-9]+)\.json$/.test(path))return 'core';
   if(path==='search-lookup.json'||path.startsWith('search-lookup/'))return 'lookup';
   if(path==='documents-index.json')return 'documents';
   if(path==='targets/index.json'||/^targets\/(?:codes|names)\//.test(path))return 'drug-targets';
