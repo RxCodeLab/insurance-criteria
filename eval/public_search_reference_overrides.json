@@ -139,5 +139,20 @@
         "bytes": 950
       }
     }
+  },
+  {
+    "commit": "c39452aecb4a013907d44678519ce2b298b8e154",
+    "reference": "59ebad1cebb8d8a4ea8dce087bf6361487768a9f",
+    "reason": "코드 결과의 상태, 확인일, 링크를 줄로 나누고 같은 기준이 겹쳐 보이던 것을 고쳐 생긴 첫 페이지 전송량 증가. 요청 수와 다른 파일은 그대로이며 Linux 측정 증가와 같은 503바이트를 한도로 함.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 503
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 503
+      }
+    }
   }
 ]
