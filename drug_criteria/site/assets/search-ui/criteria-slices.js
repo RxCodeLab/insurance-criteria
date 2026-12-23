@@ -3,7 +3,7 @@ const slicePin=document.querySelector('meta[name="search-slices"]');
 const sliceFiles=new Map();
 // One limit for the whole early step, so a stalled small file cannot hold back the full index.
 let sliceWait=3000;
-let coreStarted=false,coreArrived=false;
+let coreStarted=false,coreArrived=false,fullCoverage=null;
 function sliceFile(path){
   const {build}=slicePin.dataset;
   if(!sliceFiles.has(path))sliceFiles.set(path,getJson(`${slicePin.content}${path}?v=${build}`).then(file=>{
@@ -15,7 +15,8 @@ function sliceFile(path){
 function dropSlices(){
   if(!data.criteria.partial)return;
   Object.assign(data.criteria,emptyCriteria(),{partial:false,state:'loading'});
-  Object.assign(data.coverage,{state:'loading',members:null,responseView:null});
+  if(fullCoverage)useCoverage(fullCoverage);
+  else Object.assign(data.coverage,{state:'loading',members:null,responseView:null});
 }
 async function showSlices(current){
   const meaning=searchMeaning([current.query]),{terms,brand,key}=meaning;
@@ -60,9 +61,10 @@ async function loadCore(){
     fetchCriteria().then(async loaded=>{await hashCriteria(loaded.bytes);return loaded}),
     fetchCoverage().then(loaded=>{
       // Code results need only the dates, so they do not wait for the criteria.
+      fullCoverage=loaded;
       if(!data.criteria.partial){
         useCoverage(loaded);
-        if(view){renderStatus();scheduleSearchSources(view)}
+        if(view){renderStatus();scheduleSearchSources(view)}else setStatus();
       }
       return loaded;
     }),

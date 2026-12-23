@@ -13,6 +13,12 @@ def icon_links(root: str) -> str:
             f'<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">')
 
 
+# Safari before 26.2 does not open a closed <details> when an address points inside it.
+REVEAL_SCRIPT = ("<script>(()=>{const reveal=()=>{const target=document.getElementById(location.hash.slice(1)),"
+                 "list=target?.closest('details:not([open])');if(!list)return;list.open=true;target.scrollIntoView()};"
+                 "reveal();addEventListener('hashchange',reveal)})()</script>")
+
+
 def compact_css(name: str) -> str:
     return "".join((ASSETS / name).read_text(encoding="utf-8").splitlines())
 

@@ -5,7 +5,7 @@ from typing import NamedTuple
 
 from drug_criteria.contracts.coverage_display import BENEFIT_DOMAINS
 from drug_criteria.contracts.site_series import SERIES_LABELS
-from drug_criteria.site.assets import compact_css, icon_links
+from drug_criteria.site.assets import REVEAL_SCRIPT, compact_css, icon_links
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
 from drug_criteria.site.urls import REPO_URL, SITE_URL
 
@@ -124,5 +124,5 @@ def catalog_page(sections: list[Section], footer: str, *, coverage: bool, collec
         '<nav aria-label="탐색"><a href="../" data-coverage-link>급여기준 검색</a></nav>'
         f'<main><h1>{TITLE}</h1>{date_control(collected=collected) if coverage else ""}{body}</main>'
         f'<footer>{footer}<a href="{REPO_URL}">데이터 수집·검증 과정 보기</a></footer>'
-        f'{date_script() if coverage else ""}</body></html>\n'
+        f'{date_script() if coverage else ""}{REVEAL_SCRIPT}</body></html>\n'
     ).encode()

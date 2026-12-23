@@ -199,3 +199,26 @@ test('dates are used as soon as they arrive when no slices are on screen', async
   await until('data.criteria.state==="ready"');
   assert.deepEqual(shown(run), [['a', '시행 중']]);
 });
+
+test('a late slice that a filter removes does not discard dates that already arrived', async t => {
+  const {run, until, release} = slicePage('alpha');
+  const real = core.criterionSlices;
+  t.after(() => { core.criterionSlices = real; });
+  await until('data.criteria.partial===true');
+  await release('coverage/phase1.json');
+  await until('fullCoverage!==null');
+  run('matchesFilters=()=>false;view.slices="";showSlices(view)');
+  await until('data.criteria.partial===false');
+  assert.equal(run('data.criteria.state'), 'loading');
+  assert.equal(run('data.coverage.state'), 'ready');
+  assert.equal(run('data.coverage.members.size'), 3);
+  await release('search-index.json');
+  await until('data.criteria.state==="ready"');
+});
+
+test('the home page stops saying that dates are loading once they are in', async () => {
+  const {run, until, release} = slicePage('');
+  run('var calls=0;const plain=setStatus;setStatus=(...args)=>{calls++;return plain(...args)}');
+  await release('coverage/phase1.json');
+  await until('data.coverage.state==="ready"&&calls>0');
+});

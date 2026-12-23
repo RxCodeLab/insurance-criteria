@@ -7,7 +7,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 from drug_criteria.contracts.coverage_dates import member_state, notice_fragment, parse_date, revision_fragment, revision_member, serialize_date
 from drug_criteria.contracts.site_series import WORDING_STEPS, notice_member
 from drug_criteria.search.names import iso_date
-from drug_criteria.site.assets import compact_css, icon_links
+from drug_criteria.site.assets import REVEAL_SCRIPT, compact_css, icon_links
 from drug_criteria.site.urls import SITE_URL
 
 
@@ -83,7 +83,7 @@ def change_page(changes):
         '<nav><a href="../">급여기준 검색</a> · <a href="atom.xml">Atom 피드</a></nav>'
         f'<main><h1>{TITLE}</h1><p>시행일과 고시 원문을 확인한 변경 이력입니다.</p>'
         + (sections if sections else '<p>수록된 변경 이력이 없습니다.</p>')
-        + '</main></body></html>\n'
+        + f'</main>{REVEAL_SCRIPT}</body></html>\n'
     ).encode()
 
 
