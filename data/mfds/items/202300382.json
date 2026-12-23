@@ -28,10 +28,18 @@
    "revision_id": "202300382-614c4a82",
    "content_sha256": "614c4a8280b97ea78f7e84e918e663b046351cbae49695dc19b3a2df2637228f",
    "text": "성인 및 만 15세이상 : 1회1g, 1일3회 만 11세 이상 - 만 15세미만 : 1회1g, 1일2회 만 5세 이상 - 만 11세 미만 : 1회1g, 1일1회 만 1세 이상 - 만 5세 미만 : 1/2g 1일1회 경구투여",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300382/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:26Z",
-   "last_observed_at": "2026-12-13T05:27:26Z"
+   "last_observed_at": "2026-12-13T05:27:26Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300382/UD",
+   "official_revision_date": "20230130"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T21:33:29Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "614c4a8280b97ea78f7e84e918e663b046351cbae49695dc19b3a2df2637228f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300382/UD"
  ]
 }

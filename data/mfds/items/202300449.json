@@ -28,10 +28,18 @@
    "revision_id": "202300449-2003f2ca",
    "content_sha256": "2003f2ca497024c31994cf1451c6dd3af9bafcfdd95a1316ab7dd5532515ae3a",
    "text": "ㆍ 성인 이 약을 1회 1방울, 1일 1회 저녁에 질환이 있는 눈에 점안한다. 점안하는 것을 잊은 경우 다음 날 저녁에 점안한다. 1일 2회(또는 1방울 초과) 투여는 권장하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300449/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:27Z",
-   "last_observed_at": "2026-12-13T05:27:27Z"
+   "last_observed_at": "2026-12-13T05:27:27Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300449/UD",
+   "official_revision_date": "20230203"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T21:36:20Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2003f2ca497024c31994cf1451c6dd3af9bafcfdd95a1316ab7dd5532515ae3a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300449/UD"
  ]
 }

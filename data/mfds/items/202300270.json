@@ -28,10 +28,18 @@
    "revision_id": "202300270-d3a89364",
    "content_sha256": "d3a89364e16d1229190663f7bd3098cbf6b13254cf0b67074e8a73cd039b6c41",
    "text": "에스트리올로서 1일 1회 0.5mg을 2-3주 질내 투여한다. 유지요법은 1회 용량을 1주 2회 투여하는 것이 바람직하다. 이 약은 가능한 최소기간, 최소량을 투여하고 단, 유지요법 실시시 계속 투여 여부를 판단하기 위해 매 2-3개 월마다 4주간 약물투여를 중지한다. 1회 주입용량(주입기의 표시선까지 채운량)은 에스트리올 0.5mg(이 약으로서 0.5g)이다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300270/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:26Z",
-   "last_observed_at": "2026-12-13T05:27:26Z"
+   "last_observed_at": "2026-12-13T05:27:26Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300270/UD",
+   "official_revision_date": "20230116"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T21:29:20Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "d3a89364e16d1229190663f7bd3098cbf6b13254cf0b67074e8a73cd039b6c41",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300270/UD"
  ]
 }

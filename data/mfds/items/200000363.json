@@ -17,10 +17,12 @@
    "revision_id": "200000363-0b4943ff",
    "content_sha256": "0b4943ff281759cf4766087ea4fa91eb13d007082c17cd2db2a5a339213afcc8",
    "ee_text": "골다공증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000363/EE",
+   "ee_doc_id": "22",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:30Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000363/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T21:22:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0b4943ff281759cf4766087ea4fa91eb13d007082c17cd2db2a5a339213afcc8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000363/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200000709-e7b3046d",
    "content_sha256": "e7b3046d103a05b509017bb8b0477a5abbb5325545c567aa54863d4f42b808ae",
    "ee_text": "전신권태감이 있고 입과 혀가 마르고 소변이 잘 나오지 않는 사람의 다음 증상 : 잔뇨감, 빈뇨, 배뇨통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000709/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:53Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000709/EE",
+   "official_revision_date": "2010-04-09"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T21:26:33Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e7b3046d103a05b509017bb8b0477a5abbb5325545c567aa54863d4f42b808ae",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000709/EE"
  ]
 }

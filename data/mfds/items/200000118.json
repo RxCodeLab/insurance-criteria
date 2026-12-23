@@ -17,10 +17,12 @@
    "revision_id": "200000118-b97116d6",
    "content_sha256": "b97116d65111596b6f32542e9298566f34af272c6281070013c299b76f31b084",
    "ee_text": "기침 또는 화농성 기침",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000118/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:52Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000118/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-23T21:19:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b97116d65111596b6f32542e9298566f34af272c6281070013c299b76f31b084",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200000118/EE"
  ]
 }

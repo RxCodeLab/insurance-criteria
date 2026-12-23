@@ -28,10 +28,18 @@
    "revision_id": "202300250-c558d912",
    "content_sha256": "c558d912376f7e9e02943581146f18bad869d67ee092358df3320753a80de7a3",
    "text": "만 15세 이상 및 성인: 1회 1캡슐, 1일 1회 취침시 (공복시)에 복용한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량 또는 감량한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300250/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:26Z",
-   "last_observed_at": "2026-12-13T05:27:26Z"
+   "last_observed_at": "2026-12-13T05:27:26Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300250/UD",
+   "official_revision_date": "20230113"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T21:28:17Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "c558d912376f7e9e02943581146f18bad869d67ee092358df3320753a80de7a3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300250/UD"
  ]
 }
