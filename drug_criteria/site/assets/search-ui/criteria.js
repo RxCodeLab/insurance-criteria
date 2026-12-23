@@ -573,6 +573,7 @@ function updateCriteria(){
   }
   repaintDatedStates();
   updateMfdsNotice();
+  view.refreshStage4b?.();
   renderStatus();
   if(phasedSearch){
     scheduleSearchSources(view);

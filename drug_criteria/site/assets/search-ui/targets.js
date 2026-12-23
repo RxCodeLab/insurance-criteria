@@ -212,6 +212,7 @@ async function showStage4b(current){
   if(current.stage4b===identity)return;
   current.stage4b=identity;
   current.stage4bCounts=[];
+  current.refreshStage4b=null;
   const canBrowse=!inForce&&!activeFilters.type&&!activeFilters.cancer&&!activeFilters.line;
   function placeScope(scope){
     const old=document.getElementById('sec-stage4b-scope');
@@ -245,7 +246,13 @@ async function showStage4b(current){
   function place(rows,complete){
     if(!active())return;
     clear();
-    const ranked=new Set(current.criteria.flatMap(group=>group.map(record=>record.sequence.split(':').at(-1))));
+    const listed=()=>{
+      const shown=new Set(current.criteria.flatMap(group=>group.map(record=>record.sequence.split(':').at(-1))));
+      return rows.filter(row=>row.namespace==='criterion'&&shown.has(row.member_id)).map(row=>row.member_id);
+    };
+    const ranked=new Set(listed()),before=[...ranked].join();
+    // The criteria may arrive after these rows, so a criterion listed there leaves this section.
+    current.refreshStage4b=()=>{if([...new Set(listed())].join()!==before)place(rows,complete)};
     const byArea=rows.filter(row=>(!activeFilters.area||row.area===activeFilters.area)&&
       !activeFilters.cancer&&!activeFilters.line&&(!inForce||row.state==='시행 중')&&
       (!activeFilters.type||row.namespace==='criterion'&&[ALL_CRITERIA,'급여기준 · 보건복지부 보험급여 고시'].includes(activeFilters.type)));

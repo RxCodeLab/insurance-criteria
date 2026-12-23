@@ -144,3 +144,20 @@ test('650000180 puts the criterion jump inside the price section order',async()=
   assert.deepEqual(nodes.get('#result-counts').children.map(link=>link.href),
     ['#sec-targets','#sec-hira-products','#product-criterion']);
 });
+
+test('a criterion listed after the code rows arrived is not repeated among them', async () => {
+  const row = {namespace: 'criterion', area: '치료재료', state: '시행 중', label: 'Alpha', member_id: 'r1', item_id: 'i1'};
+  const {run, nodes, document} = page('?q=alpha', () => [], {controller: {
+    current: () => '20261223', inForceOnly: () => false, paintState() {}, refreshLinks() {}}}, {stage4b: {}});
+  const results = nodes.get('#results'), find = document.getElementById;
+  document.getElementById = id => results.children.find(node => node.id === id) || find(id);
+  await settled();
+  const shown = () => results.children.some(node => node.id === 'sec-stage4b-material');
+  run(`searchLanes=()=>({stage:true});stage4bSite.manifest=async()=>({});
+    Stage4b.resolve=async()=>[${JSON.stringify(row)}];placeRows=()=>{
+    updateCriteria=()=>{};view.criteria=[];view.stage4b=null;return showStage4b(view)}`);
+  await run('placeRows')();
+  assert.ok(shown());
+  run("view.criteria=[[{sequence:'mohw:r1'}]];view.refreshStage4b()");
+  assert.ok(!shown());
+});
