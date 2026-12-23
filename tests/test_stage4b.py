@@ -584,7 +584,7 @@ def test_stage4b_coverage_entries_use_verified_source_counts(reviewed_inputs):
     by_id = {row["id"]: row for row in sources}
     expected = {"28658": (32582, "과거 코드"), "36723": (10, "연결"), "43592": (272, "코드"),
                 "36368": (1, "코드"), "3074384": (reviewed_inputs.material_receipt["projected_row_count"], "코드"),
-                "15077713": (7105, "행")}
+                "15077713": (7105, "행위 코드")}
     for identifier, (count, unit) in expected.items():
         assert by_id[identifier]["published_count"] == count
         assert by_id[identifier]["published_unit"] == unit
@@ -593,7 +593,7 @@ def test_stage4b_coverage_entries_use_verified_source_counts(reviewed_inputs):
     assert material["december_codes"] == 505 and material["december_checked"] == "20261207"
     assert "전체 행위수가 목록 미수록" in by_id["36723"]["history"]
     assert by_id["36723"]["publish_mode"] == "link"
-    assert "급여 상태 및 금액 미확인" in by_id["3074384"]["history"]
+    assert "급여 상태와 금액 미확인" in by_id["3074384"]["history"]
     assert "2025년 심사" in by_id["15077713"]["history"]
 
 

@@ -14,7 +14,8 @@ from drug_criteria.contracts.coverage_dates import member_state, parse_date
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.stage4b import dated_path
 from drug_criteria.contracts.site_series import (
-    attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, notice_on_day, series_evidence,
+    attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, notice_on_day,
+    series_evidence, series_name,
 )
 from drug_criteria.search.local import (
     SIMILAR_NOTE, TIER_LABELS, CriterionGroup, benefit_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
@@ -733,7 +734,7 @@ def main() -> None:
         if group.match_type:
             print(f"  {group_summary(group)}")
         if newest.get("series_label"):
-            print(f"  {newest['series_label']}")
+            print(f"  {series_name(newest['series_label'])}")
         for record in items:
             label = action_label(record["action"])
             if "care_state" in record:

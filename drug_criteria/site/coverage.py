@@ -8,7 +8,7 @@ from drug_criteria.site.assets import ASSETS, compact_css, icon_links
 
 MODE_LABELS = {"full": "내용 수록", "link": "공식 자료 링크"}
 SITE_LISTS = {
-    "37382": ("../catalog/index.html", "약제 기준 목록 보기"),
+    "37382": ("../catalog/index.html#drug", "약제 기준 목록 보기"),
     "2105208": ("../catalog/index.html#mohw_benefit", "보험급여 기준 이력 보기"),
     "hira-oncology": ("../catalog/index.html#hira_onc", "심평원 항암요법 목록 보기"),
     "hira-guideline": ("../catalog/index.html#hira_guideline", "심평원 심사지침 목록 보기"),
@@ -94,7 +94,7 @@ def published_count(source: dict) -> str:
     if not source["published_count"]:
         return "링크만 제공"
     unit = source["published_unit"]
-    return f'{escape(unit)} {source["published_count"]:,}{"개" if unit in ("코드", "과거 코드", "기준", "품목") else "건"}'
+    return f'{escape(unit)} {source["published_count"]:,}{"개" if unit in ("코드", "과거 코드", "행위 코드", "기준", "품목") else "건"}'
 
 
 def coverage_page(view: dict, *, products: bool = False) -> str:

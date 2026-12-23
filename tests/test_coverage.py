@@ -253,7 +253,7 @@ def test_coverage_page_lists_included_sources_first_and_names_the_rest():
     by_id = {source["id"]: source for source in view["sources"]}
     by_id["37382"].update(published_count=835, publish_mode="full")
     by_id["2105208"].update(published_count=2277, publish_mode="full",
-                            history="확인한 고시 발령 20150629–20261206 · 연속 이력 일부 미확인")
+                            history="20150629 발령 고시부터 20261206까지 확인 · 연속 이력 일부 미확인")
     page = coverage_page(view, products=True)
     included, absent = page.split('<section class="coverage-absent">')
     table, cards = included.split('<ul class="coverage-list" role="list">')
@@ -263,7 +263,7 @@ def test_coverage_page_lists_included_sources_first_and_names_the_rest():
     assert f"수록한 자료 {len(shown)}종" in included and f"수록하지 않은 자료 {len(view['sources']) - len(shown)}종" in absent
     for field in ("수록 방식", "수록 건수", "확인한 범위"):
         assert cards.count(f"<dt>{field}</dt>") == len(shown) and f'<th scope="col">{field}</th>' in table
-    for value in ("개정 835건", '2015-06-29</span> ~ <span class="coverage-day">2026-12-06', 'href="../catalog/index.html#mohw_benefit"', "링크만 제공"):
+    for value in ("개정 835건", '2015-06-29</span> 발령 고시부터 <span class="coverage-day">2026-12-06</span>까지', 'href="../catalog/index.html#mohw_benefit"', "링크만 제공"):
         assert value in table and value in cards
     assert "<li>국민건강보험법 " in absent and "<h3>의료급여</h3>" in absent
     assert "약가기준 품목을 약제 정보 페이지에 표시" in absent

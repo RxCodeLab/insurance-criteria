@@ -523,7 +523,7 @@ def stage4b_coverage(sources, data):
          "코드", material["feeds"][1]["official_url"]),
         ("15077713", "심평원 행위 통계 분류", len(data.statistic_rows),
          f'{data.statistics["review_year"]}년 심사 · {data.statistics["released_on"]} 공개 · 통계 분류 탐색',
-         "분류", "https://www.data.go.kr/data/15077713/fileData.do"),
+         "행위 코드", "https://www.data.go.kr/data/15077713/fileData.do"),
     ):
         source = dict(id=identifier, label=label, scope_label=label, status="published", publish_mode="full",
                       phase="B", regime="건강보험 관련 참고자료", reference_history="", official_url=url,
@@ -660,8 +660,8 @@ def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_
     hira_count = count_criteria(publication.hira_documents)
     note_source(by_id["hira-criteria"], hira_count, None, "검토한 약제 기준 일부", "기준")
     if benefit_note:
-        history = (f'확인한 고시 발령 {benefit_note["first_issued"]}–{horizon} · '
-                   f'기준에 연결하지 못해 싣지 않은 개정 {benefit_note["unplaced"]:,}건 · 연속 이력 일부 미확인')
+        history = (f'{benefit_note["first_issued"]} 발령 고시부터 {horizon}까지 확인 · '
+                   f'확정하지 못해 싣지 않은 변경 {benefit_note["unplaced"]:,}건 · 연속 이력 일부 미확인')
         note_source(by_id["2105208"], len(members), benefit_note["ledger_rows"], history, "개정")
     for series, (family, url, digest, _, edition) in BOOKS.items():
         if not by_series[series]:
