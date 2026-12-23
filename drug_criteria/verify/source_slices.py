@@ -1,4 +1,8 @@
-"""Checks that the sliced criteria files hold exactly the approved index and coverage, without using their builder."""
+"""Checks the sliced criteria files against the approved index and coverage, without using their builder.
+
+Word-pair lists are checked for range only. tests/test_criteria_slices.py compares them byte for byte on the
+built site before upload (update.yml).
+"""
 import re
 from hashlib import sha256
 from itertools import accumulate
