@@ -44,7 +44,7 @@ from drug_criteria.site.source_manifest import (
     verify_search_projection, verify_target_relations, target_heading_receipt,
 )
 from drug_criteria.site.targets import label_routes, target_pages
-from drug_criteria.site.urls import SITE_URL, crawler_files, page_redirects, page_slugs
+from drug_criteria.site.urls import SITE_URL, crawler_files, page_redirects, page_slugs, stored_page_paths
 
 
 LOOKUP_PATH = "search-lookup.json"
@@ -107,13 +107,15 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     groups = [*drug_groups, *criteria_groups(inputs.series_documents)]
     catalog = criterion_catalog(groups, inputs.class_headings)
     if books is None:
-        new_paths = {entry["identity"]: entry["path"] for entry in catalog if entry.get("series")}
+        new_paths = stored_page_paths((entry["identity"], entry["path"], entry.get("series")) for entry in catalog)
     else:
         identifiers = [entry["block_identity"] for document in (*criteria_documents, *inputs.series_documents)
                        for entry in document["entries"] if entry["class_no"]]
         slugs = page_slugs(identifiers)
-        new_paths = {entry["block_identity"]: f"criteria/{quote(slugs[entry['block_identity']])}.html"
-                     for document in inputs.series_documents for entry in document["entries"] if entry["class_no"]}
+        new_paths = stored_page_paths(
+            (entry["block_identity"], f"criteria/{quote(slugs[entry['block_identity']])}.html", series)
+            for documents, series in ((criteria_documents, False), (inputs.series_documents, True))
+            for document in documents for entry in document["entries"] if entry["class_no"])
     coverage = json.loads(inputs.coverage) if inputs.coverage is not None else None
     claims = reviewed_claims(coverage) if source_guard else {}
     claims_pin = reviewed_claims_pin(claims)

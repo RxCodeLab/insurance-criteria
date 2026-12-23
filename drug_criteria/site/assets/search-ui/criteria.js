@@ -15,7 +15,13 @@ function officialHiraUrl(url){
   }
   return '';
 }
-function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
+function criterionPath(record){
+  if(record.page_path)return record.page_path;
+  const slug=record.key.normalize('NFKC').replaceAll('[','').replaceAll(']','-').toLowerCase()
+    .replace(/[^0-9a-z가-힣]+/g,'-').replace(/^-|-$/g,'').slice(0,80).replace(/-$/,'');
+  return `criteria/${encodeURIComponent(slug||'criteria')}.html`;
+}
+function revisionNode(record,latest,primary=false,recent=null){
   const hira=Boolean(record.hira_url);
   const revision=el('div',undefined,primary?'criterion-revision is-primary':'criterion-revision');
   Object.assign(revision.dataset,{memberId:record.sequence,targetId:record.key,edition:record.notice_number,
@@ -92,13 +98,11 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
       if(shown!==label)link.setAttribute('aria-label',label);
       link.href=url;link.target='_blank';link.rel='noopener';source.append(link);
       proofLink??=link;
-      if(tierLabel)link.setAttribute('aria-label',`${label} ${tierLabel}`);
     }else if(!board)source.append(shown);
   }else{
     const original=record.series?'보건복지부 보험급여 고시 원문':'보건복지부 고시 원문';
     const link=noticeLink(record.sequence,filterHost&&primary?(criterionNoticeHeading(record)||'').replace(/^고시 /,'')||original:original);
     if(record.source_url)link.href=record.source_url;
-    if(tierLabel)link.setAttribute('aria-label',`${link.textContent} ${tierLabel}`);
     source.append(link);
     proofLink=link;
     const newest=newestNotices?.[record.series||''];
@@ -155,7 +159,7 @@ function revisionNode(record,latest,primary=false,recent=null,tierLabel=''){
       const item=el('li',`${dateLabel(step.effective_date)} ${step.kind}, 공고 제${step.notice}호`+
         (step.disposition?`, ${step.disposition}`:''));
       if(step.successor_title){
-        const path=data.criteria.latest.get(step.successor)?.page_path;
+        const next=data.criteria.latest.get(step.successor),path=next&&criterionPath(next);
         const name=path?el('a',step.successor_title):document.createTextNode(step.successor_title);
         if(path){name.href=path;name.dataset.coverageLink='';coverageDates?.carry?.(name);}
         item.append(' (대체 요법: ',name,step.successor_scope?`, ${step.successor_scope})`:')');
@@ -212,14 +216,11 @@ function criterionNode(items){
   const article=el('article',undefined,'criterion'),newest=items[0],latest=data.criteria.latest.get(newest.key);
   Object.assign(article.dataset,{tier:items.tier,targetId:newest.key,
     representative:(items.representative||newest).sequence,matched:(items.matched||newest).sequence});
-  const heading=el('h3');
-  let title=heading;
-  if(newest.page_path){
-    title=el('a');title.href=newest.page_path;heading.append(title);
-    if(coveragePin){
-      title.dataset.coverageLink='';
-      coverageDates?.carry?.(title);
-    }
+  const heading=el('h3'),title=el('a');
+  title.href=criterionPath(newest);heading.append(title);
+  if(coveragePin){
+    title.dataset.coverageLink='';
+    coverageDates?.carry?.(title);
   }
   const parts=newest.title.split(/(?<=[+/,])(?=\S)/u);
   for(const [index,part] of parts.entries()){
@@ -234,8 +235,7 @@ function criterionNode(items){
   article.append(heading);
   const partsByRevision=new Map();
   const drawRevision=(record,primary=false)=>{
-    const tierLabel=primary&&!newest.page_path?TIER_LABELS[items.tier]||'':'';
-    const revision=revisionNode(record,primary&&latest===record,primary,primary&&latest!==record?latest:null,tierLabel);
+    const revision=revisionNode(record,primary&&latest===record,primary,primary&&latest!==record?latest:null);
     if(record===items.matched&&record!==newest){
       const link=revision.querySelector('.revision-source > a');
       const evidence=el('p',matchEditionLabel(record,items.matchType),'meta edition-match');
@@ -254,13 +254,13 @@ function criterionNode(items){
     const mixed=counts.size>1?[...counts].map(([state,n])=>`${state} ${n}`).join(', '):'';
     const label=historicalMatch?matchEditionLabel(items.matched,items.matchType):items.matchType;
     const labelled=tierLabel&&!historicalMatch&&items.tier!=='related';
-    const evidence=el('p',`${labelled?'':label+', '}묶인 자료 ${items.length}건${mixed&&`(${mixed})`}`,'meta evidence-summary');
-    evidence.dataset.matchEdition=(items.matched||newest).sequence;
+    const evidence=el('p',[labelled?'':label,items.length>1&&`개정 ${items.length}건${mixed&&`(${mixed})`}`].filter(Boolean).join(', '),
+      'meta evidence-summary');
     if(historicalMatch){
       const source=items.matched.source_url||(!items.matched.hira_url&&noticeLink(items.matched.sequence).href);
       if(source)evidence.append(' ',pinnedTargetLink('일치한 개정 원문',source));
     }
-    article.append(evidence);
+    if(evidence.textContent)article.append(evidence);
     if(items.matchType.includes('본문')&&!items.matched.link_only){
       const query=criteriaMeaning([view?.query||'']).terms[0];
       const snippet=documentMatch(items.matched,[query].filter(Boolean));
@@ -406,28 +406,22 @@ function countsComplete(){
 }
 function criterionTotals(groups){
   if(activeDatedResponse?.groups===groups&&activeDatedResponse.totals)return activeDatedResponse.totals;
-  let count=0,past=0,current=0;
+  let count=0,current=0;
   for(const items of groups){
     if(items.tier==='semantic')continue;
     count++;
     if(!items.matched)continue;
-    const state=careState(items.matched);
-    if(state==='시행 중')current++;
-    if(state==='종료'&&items.matched!==items[0])past++;
+    if(careState(items.matched)==='시행 중')current++;
   }
-  return {count,similar:groups.length-count,current,past};
+  return {count,similar:groups.length-count,current};
 }
 function criteriaCount(groups){
-  const {count,similar,current,past}=criterionTotals(groups);
+  const {count,similar,current}=criterionTotals(groups);
   if(filterHost&&groups.length&&!countsComplete())return '급여기준';
   const extra=similar?` · 유사 기준 ${similar.toLocaleString()}개`:'';
   if(!count)return coveragePin&&data.coverage.state!=='ready'?'현재 검색 자료에서 일치하는 급여기준 없음':'일치하는 급여기준 없음';
-  if(past){
-    const rest=count-current-past;
-    return [current&&`해당 진료일 일치 ${current}개`,rest&&`그 밖의 급여기준 ${rest}개`,`과거 개정 일치 ${past}개`]
-      .filter(Boolean).join(' · ')+extra;
-  }
-  return `급여기준 ${count.toLocaleString()}개${coveragePin&&data.coverage.state!=='ready'?' (현재 검색 자료)':''}${extra}`;
+  const active=current&&current<count?` (진료일에 시행 중 ${current.toLocaleString()}개)`:'';
+  return `급여기준 ${count.toLocaleString()}개${active}${coveragePin&&data.coverage.state!=='ready'?' (현재 검색 자료)':''}${extra}`;
 }
 function similarNote(list){
   if(!list.note){

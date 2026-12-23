@@ -25,6 +25,16 @@ def identity_slug(block_identity: str) -> str:
     return slugify(unicodedata.normalize("NFKC", block_identity).replace("[", "").replace("]", "-"))
 
 
+def criterion_path(record: dict) -> str:
+    """Search records store page_path only when it differs from the slug of their key; criterionPath in criteria.js matches this."""
+    return record.get("page_path") or f"criteria/{quote(identity_slug(record['key']))}.html"
+
+
+def stored_page_paths(pages) -> dict[str, str]:
+    """Takes (identity, path, series). A drug page is stored only when criterion_path could not derive its address."""
+    return {identity: path for identity, path, series in pages if series or path != criterion_path({"key": identity})}
+
+
 def page_slugs(identities: list[str]) -> dict[str, str]:
     """Colliding slugs all get a hash suffix, so URLs do not depend on ordering."""
     base = {identity: identity_slug(identity) for identity in identities}

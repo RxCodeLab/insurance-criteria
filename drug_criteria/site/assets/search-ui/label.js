@@ -6,7 +6,7 @@ function appendPermitLabel(article,record){
   const linkInfo=drugCardLinks[record.key];
   if(linkInfo?.target){
     const line=el('p',undefined,'meta');
-    const link=el('a',linkInfo.label+' 약제 대상 보기');
+    const link=el('a',linkInfo.label+' 급여기준·약가·허가 보기');
     link.href=linkInfo.target;link.dataset.coverageLink='';coverageDates?.carry?.(link);
     line.append(link);article.append(line);
   }

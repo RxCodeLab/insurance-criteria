@@ -317,10 +317,10 @@ function renderStatus(){
   const productLabel=productName&&productSummaryCount===1?`${productName} 허가 정보`:null;
   const hiraLink=count(hiraCount,'약가기준 품목','개','sec-hira-products',view.hiraLabel);
   const links=[
-    direct?count(direct,'급여기준','개','sec-criteria',heading?.textContent.includes('과거 개정 일치')?heading.textContent.split(' · 유사 기준')[0]:provisional?criteriaCount(view.criteria.filter(items=>items.tier!=='semantic')):null):null,
+    direct?count(direct,'급여기준','개','sec-criteria',provisional?criteriaCount(view.criteria.filter(items=>items.tier!=='semantic')):null):null,
     count(similar,'유사 기준','개',view.criteriaList?.note?.parentElement?'similar-criteria':'sec-criteria'),
     ...stageMatches.map(([id,title,n])=>count(n,title,'건',id)),
-    showDrugTargets()&&document.getElementById('sec-targets')?count(1,'약제 대상','개','sec-targets','약제 대상'):null,
+    showDrugTargets()&&document.getElementById('sec-targets')?count(1,'약제 대상','개','sec-targets','약제 정보'):null,
     hiraLink,
     !direct&&hiraCount&&document.getElementById('product-criterion')?count(1,'급여기준','개','product-criterion'):null,
     count(productCount,'식약처 허가 품목','개',productName?'mfds-product':'sec-mfds',productLabel),

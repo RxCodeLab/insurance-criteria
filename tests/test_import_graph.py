@@ -323,7 +323,7 @@ ALLOWED_IMPORTS = {
         "contracts.ontology_checks", "search.response", "search.permit_crosswalk", "storage.product_identity",
         "contracts.hira_products", "contracts.paths", "contracts.site_series", "contracts.criterion_codes", "search.local",
         "search.drug_targets", "search.mfds_indexes", "search.products", "search.query_shape",
-        "site.presentation.search_report",
+        "site.presentation.search_report", "site.urls",
         "storage.search_records", "verify.relation_publication", "l1.drug_evidence",
         "contracts.coverage_display", "storage.hira_snapshot", "verify.hira_snapshot",
     },

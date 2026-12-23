@@ -486,20 +486,20 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
     head = [
         "<!doctype html>",
         '<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-        f"<title>{escape(label)} · 약제 대상</title>",
+        f"<title>{escape(label)} · 약제 정보</title>",
         f'<meta name="description" content="{escape(description)}">',
         '<meta name="robots" content="index,follow">',
         icon_links(ROOT),
-        *social_meta(f"{label} · 약제 대상", description, canonical, "article"),
+        *social_meta(f"{label} · 약제 정보", description, canonical, "article"),
         f'<link rel="canonical" href="{escape(canonical)}">',
         json_ld({"@context": "https://schema.org", "@type": "WebPage", "@id": canonical, "url": canonical,
-                 "name": f"{label} · 약제 대상", "description": description, "inLanguage": "ko"}),
+                 "name": f"{label} · 약제 정보", "description": description, "inLanguage": "ko"}),
         f"<style>{compact_css('site.css')}{compact_css('criterion.css')}{compact_css('targets.css')}</style>"
         + coverage_style() + "</head><body>",
-        f'<nav class="crumbs meta"><a href="{ROOT}" data-coverage-link>급여기준 변경 이력 검색</a> › 약제 대상</nav>',
+        f'<nav class="crumbs meta"><a href="{ROOT}" data-coverage-link>급여기준 변경 이력 검색</a> › 약제 정보</nav>',
         f"<main><h1>{escape(label)}</h1>",
         '<dl class="target-head">'
-        f'<dt>수준</dt><dd>{escape(level)}{" (" + escape(parts_label) + ")" if parts_label and not parts_links else ""}'
+        f'<dt>구분</dt><dd>{escape(level)}{" (" + escape(parts_label) + ")" if parts_label and not parts_links else ""}'
         + (f" ({parts_links})" if parts_links else "") + "</dd>"
         + (f'<dt>포함 형태</dt><dd>{escape(" · ".join(forms))}</dd>' if forms else "")
         + (f'<dt>한글 성분명</dt><dd>{escape(" · ".join(names[:5]))}</dd>' if names else "")
@@ -508,14 +508,14 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
         + (f'<dt>복합 성분</dt><dd>{combinations}</dd>' if combinations else "")
         + "</dl>",
         "__JUMP__",
-        f'<p class="ingredient-search"><a href="{ROOT}?q={quote(label)}" data-coverage-link>이 대상으로 검색</a></p>',
+        f'<p class="ingredient-search"><a href="{ROOT}?q={quote(label)}" data-coverage-link>{escape(label)} 검색 결과 보기</a></p>',
         date_control(collected=collected),
     ]
     product_note = (f'출처 {link(SOURCE_PAGE, SOURCE_CREDIT)} · 조회일 {iso_date(fetched_on)}(다른 날은 확인 불가). '
                     '주성분코드(제형·함량)별로 묶고, 급여 행만 시행 여부를 표시합니다.' if fetched_on else "")
     blocks = [
         ("target-criteria", "진료일에 시행 중인 급여기준", current, running_count(current, day),
-         {"note": "보건복지부 「요양급여의 적용기준 및 방법에 관한 세부사항(약제)」에서 제목으로 이 대상을 가리키는 기준"}),
+         {"note": "보건복지부 「요양급여의 적용기준 및 방법에 관한 세부사항(약제)」에서 제목에 이 약제가 나오는 기준"}),
         ("target-hira", "심평원 약제 기준", hira_rows, len(hira_rows),
          {"note": "건강보험심사평가원 약제 급여기준" if hira_rows else ""}),
         ("target-history", "개정 이력", history_rows, len(history_rows), {"body": history_body}),

@@ -293,37 +293,19 @@ test('a stalled lookup times out and the direct results and counts become final'
   }
 });
 
-test('a pageless 유사 기준 row with a HIRA source names the label on the HIRA link', async () => {
-  const lookup = lookupFixture(fixture.lookup);
-  const url = 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20250101&sno=1&mtgMtrRegSno=1';
-  const rows = fixture.rows.map(row => row.key === 'alias-token' ? { ...row, hira_url: url } : row);
-  const { run, nodes } = page('?q=' + encodeURIComponent(aliases[0]), sent => sent === 'search-index.json' ? rows : [], {}, { lookup });
-  await ready(run, ['ready']);
-  const links = node => [...(node.tagName === 'A' ? [node] : []), ...(node.children || []).flatMap(links)];
-  const article = section(nodes).children.find(node => node.className === 'criterion'
-    && node.children[0].textContent.startsWith('Sitagliptin'));
-  const hira = links(article).filter(link => link.href && link.href.startsWith('https://www.hira.or.kr/'));
-  assert.equal(hira.length, 1);
-  assert.equal(hira[0].getAttribute('aria-label'), `${hira[0].textContent} 유사 기준`);
-});
-
-test('a 유사 기준 row without a criterion page names the label on its source link', async () => {
+test('유사 기준 titles link to their pages and carry the label in the link', async () => {
   const lookup = lookupFixture(fixture.lookup);
   const { run, nodes } = page('?q=' + encodeURIComponent(aliases[0]), respond, {}, { lookup });
   await ready(run, ['ready']);
   const links = node => [...(node.tagName === 'A' ? [node] : []), ...(node.children || []).flatMap(links)];
   const articles = section(nodes).children.filter(node => node.className === 'criterion');
-  const pageless = articles.filter(article => !links(article.children[0]).length);
-  assert.ok(pageless.length >= 1);
-  for (const article of pageless) {
-    assert.ok(article.children[0].textContent.endsWith('유사 기준'));
-    const named = links(article).filter(link => link.getAttribute('aria-label'));
-    assert.ok(named.length >= 1);
-    for (const link of named) assert.equal(link.getAttribute('aria-label'), `${link.textContent} 유사 기준`);
+  assert.ok(articles.length >= 1);
+  for (const article of articles) {
+    const [title] = links(article.children[0]);
+    assert.match(title.href, /^criteria\//);
+    assert.ok(title.textContent.endsWith('유사 기준'));
+    assert.ok(links(article).every(link => !link.getAttribute('aria-label')));
   }
-  const paged = articles.filter(article => links(article.children[0]).length);
-  assert.ok(paged.length >= 1);
-  assert.ok(paged.every(article => links(article).every(link => !link.getAttribute('aria-label'))));
 });
 
 test('a lookup that arrives after the query changed ranks only the current query and hosted replies for old queries are ignored', async () => {

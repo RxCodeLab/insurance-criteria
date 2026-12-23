@@ -3,6 +3,7 @@ import collections
 import json
 import re
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -197,6 +198,17 @@ def test_identity_slug_is_stable_across_title_changes(tmp_path, monkeypatch, sit
 
     assert before == after == ["219-dapagliflozin경구제.html"]
     assert urls.identity_slug("[일반원칙]고가의약품") == "일반원칙-고가의약품"
+
+
+def test_search_index_stores_a_drug_page_address_only_when_the_browser_cannot_derive_it():
+    expected = json.loads((Path(__file__).parent / "fixtures/criterion_paths.json").read_text(encoding="utf-8"))
+    assert {key: urls.criterion_path({"key": key}) for key in expected} == expected
+    assert urls.stored_page_paths((key, path, False) for key, path in expected.items()) == {}
+    colliding = ["[100]Drug A", "[100]Drug-A"]
+    pages = {key: f"criteria/{slug}.html" for key, slug in urls.page_slugs(colliding).items()}
+    stored = urls.stored_page_paths((key, path, False) for key, path in pages.items())
+    assert stored == pages and len(set(stored.values())) == 2
+    assert urls.stored_page_paths([("[1]a", "criteria/1-a.html", True)]) == {"[1]a": "criteria/1-a.html"}
 
 
 def test_colliding_slugs_get_order_independent_suffixes():

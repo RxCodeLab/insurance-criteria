@@ -28,6 +28,7 @@ from drug_criteria.search.stage4b import material_context, resolve_published, sc
 from drug_criteria.search.query_shape import (brand_query, compact_name, criteria_phrase, criterion_facets, parse_query, procedure_name,
                                               product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand)
 from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header, stage4b_target_lines
+from drug_criteria.site.urls import criterion_path
 from drug_criteria.storage import search_records
 from drug_criteria.storage.search_records import LookupProblem, SearchFallback
 
@@ -101,7 +102,10 @@ def group_summary(group, badge=False):
     if badge and group.tier != "related":
         summary = ""
     counts = ", ".join(f"{state} {states.count(state)}" for state in dict.fromkeys(states))
-    return f"{summary and summary + ', '}묶인 자료 {len(states)}건" + (f"({counts})" if len(set(states)) > 1 else "")
+    if len(states) > 1:
+        revisions = f"개정 {len(states)}건" + (f"({counts})" if len(set(states)) > 1 else "")
+        summary = ", ".join(filter(None, [summary, revisions]))
+    return summary
 
 
 def carried_action(path, context):
@@ -127,7 +131,7 @@ def rendered_group(group, phrase, context):
             "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + quote(str(record["sequence"]), safe=""))
         return {"id": record["sequence"], "target": record["key"], "state": state,
                 "effective": record["effective_date"], "title": record["title"], "url": url,
-                "path": record.get("page_path"), "link_only": bool(record.get("link_only")),
+                "path": criterion_path(record), "link_only": bool(record.get("link_only")),
                 "notice": record.get("notice_number"), "proof": (notice or coverage).get("proof", []),
                 "booklet_url": record.get("hira_url") if record.get("book_pages") else None,
                 "notice_period": {
@@ -148,7 +152,7 @@ def rendered_group(group, phrase, context):
     return {"tier": group.tier, "representative": member(representative), "heading_badge": badge,
             "match": group.match_type, "matched": member(group.matched or group.records[0]),
             "members": [member(record) for record in group.records], "summary": group_summary(group, badge),
-            "path": carried_action(heading.get("page_path"), context)}
+            "path": carried_action(criterion_path(heading), context)}
 
 
 def exact_code_rows(rows):
@@ -760,8 +764,8 @@ def main() -> None:
                 print(f"  {revision_header(record['effective_date'], record['notice_number'])} · {label}")
     for target in drug_targets:
         reason = f" · {target['reason']}" if target["reason"] else ""
-        print(f"약제 대상: {target['label']} ({target['level']}){reason}")
-        print(f"  {TARGET_LINK} {target['path']}")
+        print(f"약제 정보: {target['label']} ({target['level']}){reason}")
+        print(f"  {target['label']} {TARGET_LINK}: {target['path']}")
     for target in stage4b_targets:
         if target not in leading_routes:
             print_stage4b_target(target_root, target)

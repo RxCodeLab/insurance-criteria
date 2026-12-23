@@ -1,6 +1,5 @@
 const targetPin=document.querySelector('meta[name="search-targets"]');
 const targetData={index:null,shards:new Map()};
-const TARGET_LINK='이 대상의 급여·가격·관련 근거 보기';
 async function verifiedJson(path,digest){
   const response=await fetch(`${path}?v=${digest}`);
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
@@ -16,12 +15,12 @@ function rowLinks(...links){
 }
 function targetSection(matches){
   const section=el('section',undefined,'block');section.id='sec-targets';
-  const heading=el('h2','약제 대상');heading.tabIndex=-1;section.append(heading);
+  const heading=el('h2','약제 정보');heading.tabIndex=-1;section.append(heading);
   const list=el('ul',undefined,'target-matches');
   for(const match of matches){
     const item=el('li');
     item.append(el('strong',match.label),facts([match.level,match.reason]));
-    const anchor=el('a',TARGET_LINK);anchor.href=match.path;anchor.dataset.coverageLink='';anchor.dataset.drugTarget=match.id;
+    const anchor=el('a',match.label+' 급여기준·약가·허가 보기');anchor.href=match.path;anchor.dataset.coverageLink='';anchor.dataset.drugTarget=match.id;
     item.append(rowLinks(anchor));
     list.append(item);
   }

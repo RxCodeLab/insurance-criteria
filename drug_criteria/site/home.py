@@ -60,7 +60,7 @@ def intro_html(documents: list[dict]) -> str:
                 ingredients.setdefault(" ".join(ingredient.lower().split()), ingredient)
     date = iso_date(latest_effective)
     chips = [(name, name) for name in list(ingredients.values())[:4]] + [(date, f"{date} 시행분")]
-    return f'<section id="intro" class="intro"><p class="examples">예시 {search_chips(chips)}</p></section>'
+    return f'<section id="intro" class="intro"><p class="examples">최근 바뀐 기준 {search_chips(chips)}</p></section>'
 
 
 INDEX_DESCRIPTION = ("건강보험 급여기준이 언제 어떻게 바뀌었는지 시행일별로 찾아봅니다. "
@@ -137,7 +137,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         .replace("__COVERAGE_STYLE__", coverage_style() if coverage is not None else "")
         .replace("__COVERAGE_SCRIPT__", date_script() if coverage is not None else "")
         .replace("__MAIN_TITLE__", "급여기준 변경 이력 검색" if notes else SITE_NAME)
-        .replace("__PLACEHOLDER__", "약 이름·보험코드·고시번호·시행일" if notes else "성분명·제품명·시행일")
+        .replace("__PLACEHOLDER__", "약·행위·치료재료 이름, 코드, 고시번호" if notes else "성분명·제품명·시행일")
         .replace("__BASE_CSS__", compact_css("site.css"))
         .replace("__SEARCH_CSS__", (ASSETS / "search.css").read_text(encoding="utf-8").rstrip("\n"))
         .replace("__INTRO__", intro_html(documents or []))

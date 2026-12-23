@@ -5,14 +5,21 @@ const { page, settled, criterion } = require('./search-ui-helpers.js');
 test('criterion headings allow wrapping at component boundaries without changing the title', () => {
   const { run } = page();
   const title = 'paclitaxel+carboplatin/cisplatin,gemcitabine';
-  for (const pagePath of ['criteria/item.html', '']) {
-    const record = { ...criterion, title, page_path: pagePath };
+  for (const pagePath of ['criteria/item.html', undefined]) {
+    const record = { ...criterion, key: '[421]Beta정', title, page_path: pagePath };
     const heading = run(`criterionNode([${JSON.stringify(record)}])`).firstElementChild;
-    const label = pagePath ? heading.firstElementChild : heading;
+    const label = heading.firstElementChild;
+    assert.equal(label.href, pagePath || `criteria/421-beta${encodeURIComponent('정')}.html`);
     assert.equal(label.textContent, title);
     assert.deepEqual(label.children.map(child => child.tagName || child),
       ['paclitaxel+', 'WBR', 'carboplatin/', 'WBR', 'cisplatin,', 'WBR', 'gemcitabine']);
   }
+});
+
+test('criterion page addresses follow the same rule as the site build', () => {
+  const { run } = page();
+  for (const [key, path] of Object.entries(require('./fixtures/criterion_paths.json')))
+    assert.equal(run(`criterionPath({key:${JSON.stringify(key)}})`), path, key);
 });
 
 test('HIRA links are added only for official HTTPS hosts', () => {
@@ -770,7 +777,7 @@ for(const mobile of [false,true])test('an area edit does not commit live oncolog
   assert.deepEqual(JSON.parse(run('JSON.stringify(activeFilters)')),{area:'행위'});
 });
 
-test('the historical-match jump keeps the selected-day and earlier-edition counts separate',async()=>{
+test('a historical match counts toward the total but not toward criteria in force that day',async()=>{
   const {run,nodes}=page('?q=티눈제거술',()=>[]);
   await settled();
   run(`(()=>{
@@ -788,7 +795,8 @@ test('the historical-match jump keeps the selected-day and earlier-edition count
   })()`);
   const links=nodes.get('#result-counts').children.filter(node=>node.href==='#sec-criteria');
   assert.equal(links.length,1);
-  assert.equal(links[0].textContent,'해당 진료일 일치 1개 · 과거 개정 일치 1개');
+  assert.equal(links[0].textContent,'급여기준 2개');
+  assert.equal(run("document.getElementById('sec-criteria').firstElementChild.textContent"),'급여기준 2개 (진료일에 시행 중 1개)');
 });
 
 test('a late procedure lookup refreshes the exact route without changing the input',async()=>{
@@ -819,12 +827,12 @@ test('a body match states its match type once, in the heading label',()=>{
     const row={${JSON.stringify(criterion).slice(1,-1)}};
     view={query:'beta'};
     const article=criterionNode(Object.assign([row],{representative:row,matched:row,tier:'whole_phrase',matchType:${JSON.stringify(type)}}));
-    return [article.firstElementChild.textContent,article.children.find(node=>node.className==='meta evidence-summary').textContent];
+    return [article.firstElementChild.textContent,article.children.find(node=>node.className==='meta evidence-summary')?.textContent];
   })()`);
   const [heading,evidence]=summary('본문 문구 일치');
   assert.match(heading,/본문에서 언급/);
-  assert.equal(evidence,'묶인 자료 1건');
-  assert.equal(summary('제목 문구 일치')[1],'제목 문구 일치, 묶인 자료 1건');
+  assert.equal(evidence,undefined);
+  assert.equal(summary('제목 문구 일치')[1],'제목 문구 일치');
 });
 
 test('a criterion without linked permits offers its ingredient search unless that is the query',()=>{

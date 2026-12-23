@@ -93,7 +93,7 @@ def catalog_sections(catalog: list[dict], notes: dict[str, dict], coverage: dict
             for entry in entries
         )
         sections.append(Section(
-            series, f"{label} {len(entries):,}개",
+            series, f"{label.replace('HIRA', '심평원')} {len(entries):,}개",
             f'<p class="meta">수집 원장 집계 · 미배치 {count["unplaced"]:,}건 · 미분류 {count["unclassified"]:,}건 · '
             f'시행일 미상 {count["start_unknown"]:,}건 · 종료일 미확인 {count["end_unknown"]:,}건 · '
             f'일부만 확인 {count["partial"]:,}건 · 검토에만 사용 {count.get("review_only", 0):,}건</p>'
