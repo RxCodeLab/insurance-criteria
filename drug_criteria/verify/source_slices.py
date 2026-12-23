@@ -4,6 +4,8 @@ from hashlib import sha256
 from itertools import accumulate
 
 ROOT = "search-slices/"
+PAIR_FILES = 1024
+CRITERIA_PER_BLOCK = 8
 MEMBER_FIELDS = ("benefit_members", "date_members")
 
 
@@ -29,7 +31,8 @@ def verify_search_slices(site, files, read_json):
                             for path in published if path.startswith(f"{ROOT}{kind}/")) for kind in ("pairs", "blocks")}
     if (pins != [f'<meta name="search-slices" content="{ROOT}" data-build="{build}" data-revisions="{len(rows)}">']
             or any(file["build"] != build for file in content.values())
-            or any(values != list(range(len(values))) or not values for values in numbers.values())
+            or numbers["pairs"] != list(range(PAIR_FILES))
+            or numbers["blocks"] != list(range(-(-len({row["key"] for row in rows}) // CRITERIA_PER_BLOCK)))
             or len(published) != sum(map(len, numbers.values())) + 1):
         raise ValueError("나눈 급여기준 검색 자료의 판본 또는 파일 목록이 일치하지 않습니다.")
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
@@ -43,7 +46,8 @@ def verify_search_slices(site, files, read_json):
     criteria_count, seen, codes = 0, set(), []
     for number in numbers["blocks"]:
         block = content[f"{ROOT}blocks/{number}.json"]
-        if block.keys() != {"build", "criteria"}:
+        if block.keys() != {"build", "criteria"} or (
+                len(block["criteria"]) != CRITERIA_PER_BLOCK and number != numbers["blocks"][-1]):
             raise ValueError("나눈 급여기준 검색 자료의 형식이 올바르지 않습니다.")
         for entries, dated in block["criteria"]:
             key = entries[0][2]["key"]

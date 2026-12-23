@@ -405,7 +405,7 @@ def test_search_and_detail_heading_landmarks():
     page = home.render_index_page(catalog, "")
     before_script = page.split("<script>", 1)[0]
     assert re.findall(r"<h([1-6])\b", before_script) == ["1"]
-    listing = catalog_page.catalog_page(catalog_page.catalog_sections(catalog, {}, None), coverage=False).decode()
+    listing = catalog_page.catalog_page(catalog_page.catalog_sections(catalog, {}, None), "", coverage=False).decode()
     assert re.findall(r"<h([1-6])\b", listing) == ["1", "2", "3"]
     assert re.search(r'<div class="bar-input" role="search" aria-label="[^"]+"><input id="q"', before_script)
     newest = site_data.criteria_groups([normalized_document()])[0][0]

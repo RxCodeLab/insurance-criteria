@@ -96,7 +96,7 @@ def test_publication_binds_drug_revision_to_the_corrected_attachment(tmp_path, m
     assert (public / "changes/index.html").read_text().count("<time ") == 1
     controls = {path.relative_to(public).as_posix(): path.read_text(encoding="utf-8") for path in public.rglob("*.html")
                 if 'id="care-date-control"' in path.read_text(encoding="utf-8")}
-    assert "index.html" in controls and any(path.startswith("criteria/") for path in controls)
+    assert {"index.html", "catalog/index.html"} <= controls.keys() and any(path.startswith("criteria/") for path in controls)
     for page in controls.values():
         assert f'id="care-date-control" data-collected="{law_day}" hidden>' in page
         assert f'<p id="care-date-stale" hidden>자료는 2026-04-{law_day[-2:]}까지 확인 · ' in page

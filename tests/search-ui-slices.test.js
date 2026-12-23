@@ -10,10 +10,10 @@ const encode = value => new TextEncoder().encode(JSON.stringify(value));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const row = (key, title, body) => ({key, title, body, class_no: '219', class_header: '[219] 기타', action: '변경',
   effective_date: '20250101', notice_number: '2025-1', sequence: '100', source_name: '별지.hwpx', coverage_ordinal: 1});
-const rows = [row('a', 'Alpha 경구제', '코일 본문'), row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
+const rows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
 
 // Holds each request until release(prefix), so a test can order the arrivals.
-function slicePage(query, {build = 'b1', served = build, mobile = false} = {}) {
+function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, start = ''} = {}) {
   const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf('mohw_drug');
   const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
     valid_from: '20250101', valid_to: null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
@@ -44,11 +44,11 @@ function slicePage(query, {build = 'b1', served = build, mobile = false} = {}) {
     fetch: () => held('coverage/phase1.json', {ok: true, arrayBuffer: async () => scope.slice().buffer}),
   }, {lookup: lookupFixture({...fixture.lookup, ...empty, index_sha256: digest(index)}), criteriaIndex: index, responseDefault: true,
     stage4b: {}, mobile, slices: {pin: {content: 'search-slices/', dataset: {build, revisions: '4670'}},
-      fetch: async url => ({ok: true, json: async () => slice(url.replace('search-slices/', '').split('?')[0])}),
+      fetch: url => stall && url.includes(stall) ? new Promise(() => {}) : Promise.resolve({ok: true, json: async () => slice(url.replace('search-slices/', '').split('?')[0])}),
       hold: held}});
   const pause = () => new Promise(resolve => setTimeout(resolve, 5));
   return {...view, async release(name) {
-    for (let attempt = 0; attempt < 100; attempt++) {
+    for (let attempt = 0; attempt < 900; attempt++) {
       const at = waiting.findIndex(([url]) => url === name);
       if (at >= 0) { waiting.splice(at, 1)[0][1](); await pause(); return; }
       await pause();
@@ -111,7 +111,50 @@ test('the home page on a phone loads the index only when the search box is used'
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.deepEqual(waiting(), []);
   assert.equal(nodes.get('#status').children.length, 0);
-  run('loadCore()');
+  nodes.get('#q').fire('focus');
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.deepEqual(waiting().sort(), ['coverage/phase1.json', 'search-index.json']);
+});
+
+test('rows and codes of dropped slices cannot answer the next query', async () => {
+  const {run, until, release} = slicePage('alpha');
+  await until('data.criteria.partial===true');
+  run('q.value="a1234";commitInput();render()');
+  assert.deepEqual(shown(run), []);
+  assert.equal(run('data.criteria.byKey.size'), 0);
+  assert.equal(run('data.criteria.codes'), undefined);
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"');
+  assert.deepEqual(shown(run).map(([key]) => key), ['a']);
+});
+
+test('a slice file that never answers does not hold back the full index', async () => {
+  const {run, until, release} = slicePage('alpha', {stall: 'scope.json'});
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"');
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+});
+
+test('when the meaning of a query changes, the old list stays until the new rows arrive', async () => {
+  const {run, until} = slicePage('alpha');
+  await until('data.criteria.partial===true');
+  run('effectiveSearchTerms=()=>["beta"];updateCriteria()');
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+  await until('view.criteria[0]?.[0].key==="b"');
+  assert.deepEqual(shown(run), [['b', '시행 중']]);
+  run('effectiveSearchTerms=()=>["gamma"];updateCriteria()');
+  run('if(slicesOutdated())dropSlices();updateCriteria()');
+  assert.deepEqual(shown(run), []);
+});
+
+test('late slices cannot replace the full index', async () => {
+  const {run, until, release} = slicePage('alpha');
+  await until('data.criteria.partial===true');
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false&&data.criteria.state==="ready"');
+  await run('view.slices="";showSlices(view)');
+  assert.equal(run('data.criteria.rows.length'), 3);
 });

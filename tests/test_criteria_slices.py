@@ -140,7 +140,7 @@ def test_release_check_accepts_the_builder_output(tmp_path):
     assert verify_search_slices(tmp_path, files, json.loads) == {path for path in files if path.startswith(SLICE_ROOT)}
 
 
-@pytest.mark.parametrize("case", ["row", "member", "scope", "code", "position", "missing", "pin", "build", "extra"])
+@pytest.mark.parametrize("case", ["row", "member", "scope", "code", "position", "missing", "pin", "build", "extra", "last", "blocks"])
 def test_release_check_rejects_altered_files(tmp_path, case):
     files = published(tmp_path)
 
@@ -166,9 +166,16 @@ def test_release_check_rejects_altered_files(tmp_path, case):
         (tmp_path / "index.html").write_text("", encoding="utf-8")
     elif case == "build":
         change(block, lambda value: value.update(build="0" * 12))
+    elif case == "last":
+        del files[f"{SLICE_ROOT}pairs/{SLICE_BUCKETS - 1}.json"]
+    elif case == "blocks":
+        moved = json.loads((tmp_path / block).read_bytes())["criteria"][-1]
+        change(block, lambda value: value["criteria"].pop())
+        change(f"{SLICE_ROOT}blocks/1.json", lambda value: value["criteria"].insert(0, moved))
     else:
+        build = json.loads((tmp_path / block).read_bytes())["build"]
         files[f"{SLICE_ROOT}pairs/{SLICE_BUCKETS}.json"] = None
         (tmp_path / f"{SLICE_ROOT}pairs/{SLICE_BUCKETS}.json").write_text(
-            json.dumps({"build": "x", "pairs": {}, "codes": {}}), encoding="utf-8")
+            json.dumps({"build": build, "pairs": {}, "codes": {}}), encoding="utf-8")
     with pytest.raises(ValueError, match="나눈 급여기준"):
         verify_search_slices(tmp_path, files, json.loads)

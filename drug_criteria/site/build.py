@@ -295,7 +295,8 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         if inputs.stage4b is not None else ("", None)
     )
     listed = catalog if books is None else approved_catalog(inputs, books)
-    emit(CATALOG_PAGE, catalog_page(catalog_sections(listed, inputs.series_notes, coverage), coverage=coverage is not None))
+    emit(CATALOG_PAGE, catalog_page(catalog_sections(listed, inputs.series_notes, coverage), footer,
+                                    coverage=coverage is not None, collected=search_collected))
     if books is None:
         home = render_index_page(catalog, footer, inputs.documents, latest_notice, mfds_build,
                                  series_notes=inputs.series_notes, lookup_bytes=lookup_bytes, product_digest=product_digest,

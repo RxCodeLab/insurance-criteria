@@ -558,6 +558,7 @@ function reconcileCriteria(list,groups){
 function updateCriteria(){
   const terms=queryTerms();
   if(!view||view.query!==terms.join(' ')){render();return}
+  if(slicesOutdated())return;
   view.criteria=filteredCriteria(terms);
   if(view.criteria.length&&view.criteriaList){
     reconcileCriteria(view.criteriaList,view.criteria);
@@ -634,6 +635,7 @@ function useCoverage(view){
 function showCatalogSize(revisions){
   catalogStats.textContent=`수록 이력 ${Number(revisions).toLocaleString()}건`;
 }
+const emptyCriteria=()=>({rows:null,raw:null,latest:new Map(),revisionsOf:new Map(),byKey:new Map(),codes:undefined});
 function applyCriteria(){
   const {raw}=data.criteria;
   const {members}=data.coverage;

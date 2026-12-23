@@ -184,7 +184,7 @@ const syncUrl=()=>{
   coverageDates?.refreshLinks();
 };
 let renderTimer=null;const scheduleRender=()=>{clearTimeout(renderTimer);renderTimer=setTimeout(render,150)};
-const searchCoreReady=()=>data.criteria.state!=='loading'&&(!coveragePin||['ready','failed'].includes(data.coverage.state));
+const searchCoreReady=()=>data.criteria.state!=='loading'&&!data.criteria.partial&&(!coveragePin||['ready','failed'].includes(data.coverage.state));
 function searchLanes(current){
   const parsed=current.queryShapeCache??=SearchCore.parseQuery(current.query);
   const oncology=Boolean(activeFilters.cancer||activeFilters.line||parsed.filters.cancer);

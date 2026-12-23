@@ -665,6 +665,8 @@ jobs:
           --audit-dir "$RUNNER_TEMP/publication-source"
       - name: Check target page links
         run: python -m drug_criteria.cli.check_site_links public
+      - name: Check that the small search files cover every searched text
+        run: CRITERIA_SLICE_SITE=public python -m pytest -q --import-mode=importlib tests/test_criteria_slices.py
       - name: Install search evaluation browser
         run: |
           npm install --prefix "$RUNNER_TEMP/public-search" --no-save playwright@1.62.1

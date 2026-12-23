@@ -6,8 +6,8 @@ from typing import NamedTuple
 from drug_criteria.contracts.coverage_display import BENEFIT_DOMAINS
 from drug_criteria.contracts.site_series import SERIES_LABELS
 from drug_criteria.site.assets import compact_css, icon_links
-from drug_criteria.site.coverage import coverage_style, date_script, state_markup
-from drug_criteria.site.urls import SITE_URL
+from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
+from drug_criteria.site.urls import REPO_URL, SITE_URL
 
 CATALOG_PAGE = "catalog/index.html"
 TITLE = "수록 기준 목록"
@@ -112,7 +112,7 @@ def catalog_links(sections: list[Section]) -> str:
     return f'<nav aria-label="{TITLE}"><ul class="catalog-links">{items}</ul></nav>'
 
 
-def catalog_page(sections: list[Section], *, coverage: bool) -> bytes:
+def catalog_page(sections: list[Section], footer: str, *, coverage: bool, collected: str = "") -> bytes:
     jumps = "".join(f'<li><a href="#{section.id}">{html_escape(section.label)}</a></li>' for section in sections)
     body = "".join(f'<details class="catalog" id="{section.id}" open><summary><h2>{html_escape(section.label)}</h2></summary>'
                    f"{section.body}</details>" for section in sections)
@@ -122,6 +122,7 @@ def catalog_page(sections: list[Section], *, coverage: bool) -> bytes:
         f'<title>{TITLE}</title>{icon_links("../")}<link rel="canonical" href="{SITE_URL}{CATALOG_PAGE}">'
         f'<style>{compact_css("site.css")}{STYLE}</style>{coverage_style() if coverage else ""}</head><body>'
         '<nav aria-label="탐색"><a href="../" data-coverage-link>급여기준 검색</a></nav>'
-        f'<main><h1>{TITLE}</h1><nav aria-label="목록 바로가기"><ul>{jumps}</ul></nav>{body}</main>'
+        f'<main><h1>{TITLE}</h1>{date_control(collected=collected) if coverage else ""}<nav aria-label="목록 바로가기"><ul>{jumps}</ul></nav>{body}</main>'
+        f'<footer>{footer}<a href="{REPO_URL}">데이터 수집·검증 과정 보기</a></footer>'
         f'{date_script() if coverage else ""}</body></html>\n'
     ).encode()
