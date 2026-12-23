@@ -35,8 +35,8 @@ test('a product code query shows its drug target with the link to the target pag
   assert.ok(section, 'target section stays after later result passes');
   const item = section.children[1].children[0];
   assert.match(item.textContent, /Pregabalin.*성분 · 약가기준 보험코드 일치: 653004940/);
-  const link = item.children.at(-1);
-  assert.equal(link.textContent, '이 대상의 급여·가격·관련 근거 보기 →');
+  const link = item.children.at(-1).children[0];
+  assert.equal(link.textContent, '이 대상의 급여·가격·관련 근거 보기');
   assert.equal(link.href, 'targets/drug/pregabalin.html');
   assert.deepEqual(calls.filter(call => call.url.startsWith('targets/')).map(call => call.url.split('?')[0]),
                    ['targets/index.json', 'targets/codes/653.json']);

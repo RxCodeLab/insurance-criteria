@@ -433,7 +433,7 @@ test('S0435 renders the dated decision 39 lead and a mixed result keeps it once 
     const lead=()=>descendants(root).filter(node=>node.id==='notice-current-lead');
     assert.equal(lead().length,1);
     assert.equal(lead()[0].textContent,"법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(2026-12-12 확인).");
-    assert.match(lead()[0].parentElement.textContent,/SEEG Electrode.*제2022-248호.*출처 · 기준 그대로/);
+    assert.match(lead()[0].parentElement.textContent,/SEEG Electrode.*제2022-248호 · 기준 그대로.*출처/);
     if(day==='20261213')assert.match(lead()[0].parentElement.textContent,/해당일 확인 불가.*2026-12-12까지 시행 중 확인/);
 
     const ranked=run(`()=>{
@@ -512,4 +512,15 @@ test('the section link row scrolls for keyboard focus only, so a tap on a clippe
   };
   assert.equal(press(true),true);
   assert.equal(press(false),false);
+});
+
+test('a code row keeps its state, its dates and its links on separate lines',()=>{
+  const {run}=page();
+  const render=run('(stage,row)=>{globalThis.Stage4b=stage;view={query:"v193"};return stage4bSection("special","산정특례",[row])}');
+  const item=tag(render(Stage4b,{namespace:'36368',label:'V193',state:'해당일 확인 불가',source:'https://www.law.go.kr/x',
+    last:['20261208','산정특례 목록 근거',null]}),'LI')[0];
+  assert.deepEqual(item.children.map(node=>node.textContent),
+    ['V193','해당일 확인 불가 보건복지부 산정특례','2026-12-08까지 산정특례 목록 근거 확인','출처2026-12-08 확인 내용 보기']);
+  assert.equal(item.children[1].children[0].className,'coverage-state');
+  assert.equal(item.children.at(-1).className,'row-links');
 });

@@ -185,6 +185,9 @@ summary.ingredient-summary::after{display:none}
 }
 .match-tier{margin-inline-start:.5rem;vertical-align:.15em}
 .target-matches,#result-counts{word-break:keep-all;overflow-wrap:anywhere}
+.target-matches{list-style:none;margin:0;padding:0}.target-matches>li+li{margin-top:1.25rem}
+.target-matches p{margin:.25rem 0 0}.target-matches p.meta{font-size:.875rem;line-height:1.5}.row-rate{font-weight:600}
+.row-links{display:flex;flex-wrap:wrap;gap:0 1rem}.row-links a{display:inline-flex;align-items:center;min-height:2.25rem;max-width:100%}
 .criterion-facts>:is(.revision,.criterion-end,.revision-source)::after{content:" ·";color:var(--muted)}
 
 .nowrap{white-space:nowrap}.claim-heading{font-weight:600}
