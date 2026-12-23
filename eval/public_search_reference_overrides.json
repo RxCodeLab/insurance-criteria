@@ -154,5 +154,20 @@
         "bytes": 503
       }
     }
+  },
+  {
+    "commit": "4d175499059535595a0f1a1469a0ddd39edaf52a",
+    "reference": "81e55c547cdae756f9df3450913f53eecda3334f",
+    "reason": "검색 결과의 세부 정보를 점 대신 간격으로 나누어 생긴 첫 페이지 전송량 증가. 요청 수와 다른 파일은 그대로이며 Linux 측정 증가와 같은 63바이트를 한도로 함.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 63
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 63
+      }
+    }
   }
 ]
