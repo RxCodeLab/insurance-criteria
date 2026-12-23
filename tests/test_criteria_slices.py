@@ -92,7 +92,10 @@ def browser(tmp_path, queries=()):
 
 
 def test_every_searched_text_is_covered(tmp_path):
-    _, _, result = browser(tmp_path)
+    _, files, result = browser(tmp_path)
+    if site := os.environ.get("CRITERIA_SLICE_SITE"):
+        published = {path.relative_to(site).as_posix(): path.read_bytes() for path in Path(site, SLICE_ROOT).rglob("*.json")}
+        assert published == files
     assert result["checked"] > 100 and result["missing"] == []
 
 

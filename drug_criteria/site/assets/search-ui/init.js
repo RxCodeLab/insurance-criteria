@@ -60,7 +60,6 @@ if(responsePin)coverageDates?.resolveStates?.((element,day)=>datedBadges.has(ele
 coverageDates?.onChange?.(day=>{
   invalidateHostedCandidates();
   invalidateDatedResponse();
-  if(slicesOutdated())dropSlices();
   if(view){updateHiraPriceDates(day);updateCriteria()}
 });
 if(slicePin)showCatalogSize(slicePin.dataset.revisions);

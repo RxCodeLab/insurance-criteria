@@ -17,31 +17,23 @@ function dropSlices(){
   Object.assign(data.criteria,emptyCriteria(),{partial:false,state:'loading'});
   Object.assign(data.coverage,{state:'loading',members:null,responseView:null});
 }
-function sliceQuery(current){
-  const terms=effectiveSearchTerms([current.query]);
-  const brand=brandQuery(data.hiraProducts.value,current.query)?.[0]||'';
-  return {terms,brand,key:JSON.stringify([terms,brand])};
-}
 async function showSlices(current){
-  const {terms,brand,key}=sliceQuery(current);
+  const meaning=searchMeaning([current.query]),{terms,brand,key}=meaning;
   if(current.slices===key)return;
   current.slices=key;
-  const found=await SearchCore.criterionSlices(terms,brand,sliceFile);
+  const found=await SearchCore.criterionSlices(terms,brand?.[0]||'',sliceFile);
   if(coreArrived||current!==view||current.slices!==key||!found?.raw.length)return;
-  Object.assign(data.criteria,{partial:true,raw:found.raw,sliceKey:key});
+  Object.assign(data.criteria,{partial:true,raw:found.raw,meaning});
   useCoverage(found.view);
   applyCriteria();
   if(current.criteria.length)return;
   dropSlices();
   updateCriteria();
 }
-// Product names can change what a query means. The rows on screen answer the old meaning, so they stay as they
-// are until the rows for the new one arrive. True while that is the case.
-function slicesOutdated(){
-  if(coreArrived||!view?.slices)return false;
-  const {key}=sliceQuery(view);
-  if(view.slices!==key)showSlices(view).catch(console.error);
-  return Boolean(data.criteria.partial)&&data.criteria.sliceKey!==key;
+// Product names can change what a query means. The rows on screen keep answering the meaning they were fetched
+// for until the rows for the new one arrive.
+function refreshSlices(){
+  if(!coreArrived&&view.slices&&view.slices!==searchMeaning([view.query]).key)showSlices(view).catch(console.error);
 }
 async function startCore(current){
   if(!slicePin||coreStarted)return;

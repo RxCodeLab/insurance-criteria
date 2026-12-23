@@ -262,7 +262,7 @@ function criterionNode(items){
     }
     article.append(evidence);
     if(items.matchType.includes('본문')&&!items.matched.link_only){
-      const query=effectiveSearchTerms([view?.query||''])[0];
+      const query=criteriaMeaning([view?.query||'']).terms[0];
       const snippet=documentMatch(items.matched,[query].filter(Boolean));
       if(snippet)article.append(snippet);
     }
@@ -340,6 +340,11 @@ function effectiveSearchTerms(terms){
     return criteriaPhrase(parsed.literal,data.hiraProducts.value?.aliases||{},data.lookup.value);
   }).filter(Boolean);
 }
+function searchMeaning(terms){
+  const effective=effectiveSearchTerms(terms),brand=brandQuery(data.hiraProducts.value,terms[0]||'');
+  return {terms:effective,brand,key:JSON.stringify([effective,brand?.[0]??null])};
+}
+const criteriaMeaning=terms=>data.criteria.partial?data.criteria.meaning:searchMeaning(terms);
 let lexicalMatch;
 function filteredCriteria(terms){
   const dated=datedCriteria();
@@ -347,9 +352,7 @@ function filteredCriteria(terms){
   return settleDatedCriteria(rankedCriteria(terms));
 }
 function rankedCriteria(terms){
-  const effective=effectiveSearchTerms(terms);
-  const brand=brandQuery(data.hiraProducts.value,terms[0]||'');
-  const key=JSON.stringify([effective,brand?.[0]??null]);
+  const {terms:effective,brand,key}=criteriaMeaning(terms);
   const rows=data.criteria.rows;
   if(!lexicalMatch||lexicalMatch.rows!==rows||lexicalMatch.key!==key){
     const korean=effective.map(term=>/^[가-힣 ]+$/.test(term)?compactName(term):null);
@@ -558,7 +561,7 @@ function reconcileCriteria(list,groups){
 function updateCriteria(){
   const terms=queryTerms();
   if(!view||view.query!==terms.join(' ')){render();return}
-  if(slicesOutdated())return;
+  refreshSlices();
   view.criteria=filteredCriteria(terms);
   if(view.criteria.length&&view.criteriaList){
     reconcileCriteria(view.criteriaList,view.criteria);
