@@ -169,5 +169,20 @@
         "bytes": 63
       }
     }
+  },
+  {
+    "commit": "c825d2dcd2014e0235d1f6b34c5010010d4e03be",
+    "reference": "8e2a3226259c91a2990bc4991a76ac145fe22ba3",
+    "reason": "모든 검색 결과 기준명의 페이지 연결과 약가 묶음 반복 문구 정리에 따른 첫 페이지 전송량 증가",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 66
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 66
+      }
+    }
   }
 ]
