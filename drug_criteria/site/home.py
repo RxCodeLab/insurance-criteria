@@ -33,7 +33,7 @@ __INTRO__
 <section id="search-filters" aria-label="검색 결과 필터" hidden></section>
 <div id="results"></div><div id="section-recovery"></div></main>
 <aside id="search-resources">__CATALOG_LINKS____HIRA_PRODUCT_SOURCE__<p id="catalog-stats" class="meta"></p></aside>
-<footer>__FOOTER_LABEL__<a href="https://github.com/RxCodeLab/korea-reimbursement-criteria">데이터 수집·검증 과정 보기</a>__CHANGE_LINKS__</footer>
+<footer>__FOOTER_LABEL__<a href="https://github.com/RxCodeLab/insurance-criteria">데이터 수집·검증 과정 보기</a>__CHANGE_LINKS__</footer>
 __COVERAGE_SCRIPT__<script>
 __SEARCH_JS__
 </script></body></html>'''

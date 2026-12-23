@@ -8,7 +8,7 @@ from drug_criteria.contracts.coverage_dates import member_state, notice_fragment
 from drug_criteria.contracts.site_series import WORDING_STEPS, notice_member, series_name
 from drug_criteria.search.names import iso_date
 from drug_criteria.site.assets import REVEAL_SCRIPT, compact_css, icon_links
-from drug_criteria.site.urls import SITE_URL
+from drug_criteria.site.urls import FEED_ID_BASE, SITE_URL
 
 
 PAGE = "changes/index.html"
@@ -97,7 +97,7 @@ def atom_feed(changes, as_of):
     cutoff = serialize_date(build_day.replace(year=previous_year, day=cutoff_day))
     recent = [change for change in changes if cutoff <= change[0] <= as_of][:300]
     feed = Element("feed", {"xmlns": "http://www.w3.org/2005/Atom", "xml:lang": "ko"})
-    SubElement(feed, "id").text = SITE_URL + FEED
+    SubElement(feed, "id").text = FEED_ID_BASE + FEED
     SubElement(feed, "title").text = TITLE
     SubElement(feed, "updated").text = timestamp(recent[0][0] if recent else as_of)
     SubElement(SubElement(feed, "author"), "name").text = "급여기준 변경 이력 검색"
@@ -106,7 +106,7 @@ def atom_feed(changes, as_of):
     for day, series, title, action, notice_url, notice, path in recent:
         entry = SubElement(feed, "entry")
         query = urlencode({"date": day, "notice": notice_url})
-        SubElement(entry, "id").text = f"{SITE_URL}{path.split('#', 1)[0]}?{query}"
+        SubElement(entry, "id").text = f"{FEED_ID_BASE}{path.split('#', 1)[0]}?{query}"
         SubElement(entry, "title").text = f"{title} · {action}"
         SubElement(entry, "updated").text = timestamp(day)
         SubElement(entry, "link", rel="alternate", href=SITE_URL + path)
