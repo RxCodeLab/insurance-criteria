@@ -8,7 +8,7 @@ from urllib.parse import quote, unquote
 from drug_criteria.contracts.coverage_dates import notice_fragment, revision_fragment, revision_member
 from drug_criteria.contracts.site_series import (
     attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, series_evidence,
-    series_revision_date,
+    series_name, series_revision_date,
 )
 from drug_criteria.search.drug_targets import TARGET_LINK
 from drug_criteria.search.names import HANGUL, iso_date, title_head
@@ -62,7 +62,7 @@ def stale_notice(record: dict, member: dict | None, newest_notices: dict | None)
 def page_description(items: list[dict], names: dict | None) -> str:
     newest = items[0]
     if newest.get("series"):
-        return f'{newest["series_label"]} · {newest["title"]} · 수록 이력 {len(items)}건'
+        return f'{series_name(newest["series_label"])} · {newest["title"]} · 수록 이력 {len(items)}건'
     name = (title_head(newest["title"]) or newest["title"]) + korean_suffix(names)
     if newest.get("attribution"):
         return f"{name} · 건강보험심사평가원 보험인정기준"
@@ -121,14 +121,14 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
     succession_links = [(relation, member[relation]) for member in map(member_for, items) if member is not None
                         for relation in ("predecessor", "successor") if relation in member] if layout else []
     if current is not None and series == "mohw_benefit":
-        heading = f'{current["title_display"]} · {newest["series_label"]}'
+        heading = f'{current["title_display"]} · {series_name(newest["series_label"])}'
     heading = heading or page_heading(title_head(title) or title, names)
     description = page_description(items, names)
     crumb = html_escape(class_label or newest["class_header"] or "[" + newest["class_no"] + "]")
     site_name = "급여기준 변경 이력 검색" if series else SITE_NAME
     coverage_link = " data-coverage-link" if coverage_members is not None else ""
     if series:
-        crumb = f'<a href="../catalog/index.html#{series}"{coverage_link}>{html_escape(newest["series_label"])}</a>'
+        crumb = f'<a href="../catalog/index.html#{series}"{coverage_link}>{html_escape(series_name(newest["series_label"]))}</a>'
         if newest["class_header"]:
             crumb += f' › {html_escape(newest["class_header"])}'
     canonical = SITE_URL + url_path
@@ -434,7 +434,7 @@ def criterion_pages(groups, entries, footer_label, names, coverage_members, coll
         page_checked = (checked_through(*(criterion_collection_source(record) for record in items))
                         if checked_through else collected)
         page = criteria_page(newest, items, entry["path"], names.get(entry["identity"]), related, siblings,
-                             (f'{entry["title"]} · {newest["series_label"]}' if entry.get("series")
+                             (f'{entry["title"]} · {series_name(newest["series_label"])}' if entry.get("series")
                               else titles[entry["identity"]]), entry["class_header"], coverage_members=coverage_members,
                              notice_paths=paths, collected=page_checked, newest_notices=newest_notices,
                              drug=(drugs or {}).get(entry["identity"]))

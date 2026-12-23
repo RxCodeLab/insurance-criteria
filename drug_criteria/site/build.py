@@ -9,6 +9,7 @@ from urllib.parse import quote, unquote
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
 from drug_criteria.contracts.reviewed_branch_records import reviewed_claims, reviewed_claims_pin
+from drug_criteria.contracts.site_series import series_name
 from drug_criteria.contracts.source_authorization import MANIFEST_PATH as SOURCE_MANIFEST_PATH
 from drug_criteria.contracts.source_authorization import (
     FieldGrant, COVERAGE_CONTRACT_FIELDS, LOOKUP_RESPONSE_ORIGIN_FIELDS, REVIEWED_CLAIMS_PATH, REVIEWED_CLAIMS_SCRIPT,
@@ -289,7 +290,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                                       [(SITE_URL + entry["path"], entry["lastmod"]) for entry in catalog] +
                                       [(SITE_URL + path, latest_notice) for path in target_entries]):
         emit(path, content.encode())
-    shared = [inputs.coverage, coverage_page(coverage).encode()] if coverage is not None else []
+    shared = [inputs.coverage, coverage_page(coverage, products=bool(product_digest)).encode()] if coverage is not None else []
     if shared:
         emit("coverage/index.html", shared[1])
     search_collected = search_checked_through(inputs, groups)
@@ -425,7 +426,7 @@ def approved_book_pages(books: dict, inputs: SiteInputs, members: dict | None = 
     for path, records in groups.items():
         records.sort(key=lambda row: (row["effective_date"], row["sequence"]), reverse=True)
         newest = records[0]
-        page = criteria_page(newest, records, path, heading=f'{newest["title"]} · {newest["series_label"]}',
+        page = criteria_page(newest, records, path, heading=f'{newest["title"]} · {series_name(newest["series_label"])}',
                              class_label=newest["class_header"], coverage_members=members or {}, notice_paths=paths,
                              collected=inputs.checked_through("hira"))
         pages[unquote(path)] = page.replace(FOOTER_LABEL_PLACEHOLDER, footer) + "\n"

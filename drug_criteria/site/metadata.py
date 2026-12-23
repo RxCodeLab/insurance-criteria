@@ -20,15 +20,15 @@ def latest_notice_label(documents: list[dict]) -> str:
     if not latest[0]:
         return ""
     date = f"{latest[0][:4]}-{latest[0][4:6]}-{latest[0][6:8]}"
-    return f"수록 고시 중 최근 발령일: {html_escape(date)} · "
+    return f'<span class="footer-date">수록 고시 중 최근 발령일: {html_escape(date)}</span> '
 
 
 def last_success_label(raw_date: str, stale_sources: dict[str, str] | None = None) -> str:
     labels = []
     if raw_date:
-        labels.append(f'<span class="footer-date">최근 수집: {html_escape(iso_date(raw_date))}</span> · ')
+        labels.append(f'<span class="footer-date">최근 수집: {html_escape(iso_date(raw_date))}</span> ')
     for source, date in (stale_sources or {}).items():
-        labels.append(f'<span class="footer-date">{SOURCES[source]} {html_escape(iso_date(date))} 수집분</span> · ')
+        labels.append(f'<span class="footer-date">{SOURCES[source]} {html_escape(iso_date(date))} 수집분</span> ')
     return "".join(labels)
 
 

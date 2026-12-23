@@ -7,7 +7,8 @@ from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, SOURCE_C
 from drug_criteria.contracts.mfds_permits import permit_detail_url
 from drug_criteria.contracts.stage4b import OPERATIONS
 from drug_criteria.contracts.site_series import (
-    attachment_label, book_page_label, notice_heading, notice_history_lines, series_evidence, series_revision_date,
+    attachment_label, book_page_label, notice_heading, notice_history_lines, series_evidence, series_name,
+    series_revision_date,
 )
 from drug_criteria.search.local import (
     SIMILAR_NOTE, TIER_LABELS, CriterionGroup, date_label, group_documents, rank_criteria, role_rank, search_phrase,
@@ -223,7 +224,7 @@ def build_html_report(terms: list[str], records: list[dict],
         if newest.get("class_header"):
             parts.append(f"<p><i>{html.escape(newest['class_header'])}</i></p>")
         if newest.get("series_label"):
-            parts.append(f'<p>{html.escape(newest["series_label"])}</p>')
+            parts.append(f'<p>{html.escape(series_name(newest["series_label"]))}</p>')
         for record in items:
             label = action_label(record["action"])
             effective = revision_date(record)

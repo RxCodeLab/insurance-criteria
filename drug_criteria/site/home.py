@@ -147,7 +147,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         .replace("__MFDS_BUILD__", json.dumps(mfds_build))
         .replace("__PRODUCT_SUFFIXES__", json.dumps(product_suffixes, ensure_ascii=False, separators=(",", ":")))
         .replace(FOOTER_LABEL_PLACEHOLDER, footer_label)
-        .replace("__CHANGE_LINKS__", ' · <a href="changes/index.html" data-coverage-link>월별 급여기준 변경</a>'
-                 ' · <a href="changes/atom.xml">Atom 피드</a>')
+        .replace("__CHANGE_LINKS__", ' <a href="changes/index.html" data-coverage-link>월별 급여기준 변경</a>'
+                 ' <a href="changes/atom.xml">Atom 피드</a>')
         .replace("__CATALOG_LINKS__", catalog_links(catalog_sections(catalog, notes, coverage)))
     )

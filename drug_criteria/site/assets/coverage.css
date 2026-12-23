@@ -11,26 +11,26 @@
 #care-date-stale{flex-basis:100%;margin:0;color:var(--fg)}
 #care-date-stale button{margin-left:.35rem}
 .coverage-state[hidden]{display:none}
-.coverage-legend{margin:1rem 0;font-size:.875rem;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
-.coverage-legend p{margin:.3rem 0}
 .coverage-table{border-collapse:collapse;width:100%}
 .coverage-table th,.coverage-table td{word-break:keep-all;padding:.55rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
-.coverage-table th:first-child{width:30%}
-.coverage-table :is(th,td):is(:nth-child(2),:nth-child(3)){min-width:4.5rem}
-.coverage-table td:last-child{min-width:7rem}
-.coverage-regime{display:block}
+.coverage-table th:first-child{width:36%}
+.coverage-table :is(th,td):is(:nth-child(2),:nth-child(3)){min-width:7rem}
 .coverage-links{font-size:.875rem;font-weight:400;margin-top:.2rem;overflow-wrap:anywhere}
+.coverage-links a{margin-inline-end:.75rem}.coverage-links a,.coverage-day{white-space:nowrap}
+.coverage-absent h3{font-size:1rem;margin:1rem 0 .25rem}
+.coverage-absent ul{margin:0;padding-inline-start:1.2rem}
+.coverage-absent li{padding:.2rem 0;word-break:keep-all;overflow-wrap:anywhere}
 .coverage-list{display:none}
 @media(max-width:46rem){
   .coverage-table{display:none}
+  .coverage-links a{display:inline-flex;align-items:center;min-height:44px}
   .coverage-list{display:block;list-style:none;padding:0;margin:0}
   .coverage-list>li{padding:.8rem 0;border-top:1px solid var(--line)}
-  .coverage-list h2{font-size:1rem;margin:0}
+  .coverage-list h3{font-size:1rem;margin:0}
   .coverage-list dl{display:grid;gap:.25rem;margin:.5rem 0 0;font-size:.875rem}
   .coverage-list dl>div{display:grid;grid-template-columns:minmax(6rem,max-content) minmax(0,1fr);gap:.4rem}
   .coverage-list dt{font-weight:600}
   .coverage-list dd{margin:0;word-break:keep-all;overflow-wrap:anywhere}
-  .coverage-list .coverage-regime{display:inline}
 }
 #mohw_benefit h4{margin-bottom:.25rem}
 .care-date-filter{display:inline-flex;align-items:center;gap:.35rem;min-height:var(--control);cursor:pointer}

@@ -519,7 +519,7 @@ ALLOWED_IMPORTS = {
     "site.assets": set(),
     "site.build": {
         "search.criteria_slices",
-        "contracts.criterion_codes", "contracts.hira_products", "contracts.reviewed_branch_records", "contracts.source_authorization",
+        "contracts.criterion_codes", "contracts.hira_products", "contracts.reviewed_branch_records", "contracts.site_series", "contracts.source_authorization",
         "search.drug_targets", "search.indexes", "search.mfds_indexes", "search.names",
         "search.products", "search.product_shards", "search.hira_faq", "site.annex", "site.assets", "site.criterion",
         "site.catalog", "site.changes", "site.coverage", "site.data", "site.home", "site.inputs", "site.metadata", "site.presentation.tables",

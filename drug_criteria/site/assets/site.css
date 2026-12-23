@@ -109,7 +109,7 @@ details[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
 body>nav{margin-bottom:.75rem}
 .notice-current{margin-inline-start:.5rem;white-space:nowrap;font-weight:400;color:var(--muted)}
 .notice-current-lead{margin:.25rem 0 .5rem;font-size:.875rem;line-height:1.5;color:var(--muted)}
-.footer-date{white-space:nowrap}
+.footer-date{white-space:nowrap}.footer-date,footer a{margin-inline-end:.75rem}
 .coverage-state,.match-tier{display:inline-block;padding:0 .5rem;border:0;border-radius:999px;color:var(--muted);background:var(--soft);font-size:var(--small);font-weight:600;line-height:1.5;white-space:nowrap}
 .coverage-state[data-active="true"]{color:var(--new);background:var(--new-bg)}
 @media(max-width:600px){:root{--control:2.75rem}}

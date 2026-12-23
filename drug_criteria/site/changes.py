@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 from drug_criteria.contracts.coverage_dates import member_state, notice_fragment, parse_date, revision_fragment, revision_member, serialize_date
-from drug_criteria.contracts.site_series import WORDING_STEPS, notice_member
+from drug_criteria.contracts.site_series import WORDING_STEPS, notice_member, series_name
 from drug_criteria.search.names import iso_date
 from drug_criteria.site.assets import REVEAL_SCRIPT, compact_css, icon_links
 from drug_criteria.site.urls import SITE_URL
@@ -61,7 +61,7 @@ def change_page(changes):
         authority = "공고" if series.startswith("HIRA") else "고시"
         notice_label = f"{authority} 제{notice}호 원문" if notice else f"{authority} 원문"
         months[day[:6]].append(
-            f'<li><time datetime="{date}">{date}</time> · {escape(series)} · '
+            f'<li><time datetime="{date}">{date}</time> · {escape(series_name(series))} · '
             f'<a href="../{escape(path)}">{escape(title)}</a> · {escape(action)} · '
             f'<a href="{escape(notice_url)}">{escape(notice_label)}</a></li>'
         )

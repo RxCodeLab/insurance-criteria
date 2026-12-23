@@ -4,6 +4,13 @@ SERIES_LABELS = {
     "hira_onc": "HIRA 항암요법",
     "hira_guideline": "HIRA 심사지침",
 }
+
+
+def series_name(label):
+    """The stored label names the source as HIRA; pages use its Korean short name."""
+    return label.replace("HIRA", "심평원")
+
+
 SERIES_FIELDS = (
     "series", "series_label", "source_url", "notice_label", "valid_to", "end_unknown",
     "unverified_from", "partial", "status", "page_path", "baseline_date", "attribution",

@@ -114,7 +114,7 @@ def test_last_success_label_reads_state_file_and_omits_failure_detail(tmp_path, 
 
     state.write_text(json.dumps({"last_success_date": "20260906"}), encoding="utf-8")
     label = metadata.last_success_label(inputs.read_last_success_date(state))
-    assert label == '<span class="footer-date">최근 수집: 2026-09-06</span> · '
+    assert label == '<span class="footer-date">최근 수집: 2026-09-06</span> '
     assert "실패" not in label and "시도" not in label and "warn" not in label
 
     state.write_text("not json", encoding="utf-8")

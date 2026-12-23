@@ -247,23 +247,35 @@ def test_registry_covers_inventory_and_rejects_unapproved_endpoint(tmp_path):
         load_registry(registry)
 
 
-def test_coverage_shows_matching_registry_values_in_the_table_and_static_list():
-    publication = PublicationRecords([], [])
-    content, _ = assemble_coverage(publication, [], {}, page_slugs, as_of="20261206")
+def test_coverage_page_lists_included_sources_first_and_names_the_rest():
+    content, _ = assemble_coverage(PublicationRecords([], []), [], {}, page_slugs, as_of="20261206", mfds_count=3)
     view = json.loads(content)
-    page = coverage_page(view)
-    table, cards = page.split('<ul class="coverage-list" role="list">')
-    assert table.count('<th scope="row">') == cards.count("<li><h2>") == 77
-    assert "<h2>국민건강보험법</h2>" in cards
-    for field in ("단계", "게시 방식", "이력 범위", "원장·게시 수"):
-        assert cards.count(f"<dt>{field}</dt>") == 77
-        assert f'<th scope="col">{field}</th>' in table
-    for value in ("66판 (연혁 63) · 2024년 6건, 2025년 2건, 2026년(조사일까지) 3건",
-                  "원장 0건<br>게시 0건"):
+    by_id = {source["id"]: source for source in view["sources"]}
+    by_id["37382"].update(published_count=835, publish_mode="full")
+    by_id["2105208"].update(published_count=2277, publish_mode="full",
+                            history="확인한 고시 발령 20150629–20261206 · 연속 이력 일부 미확인")
+    page = coverage_page(view, products=True)
+    included, absent = page.split('<section class="coverage-absent">')
+    table, cards = included.split('<ul class="coverage-list" role="list">')
+    shown = [row for row in view["sources"] if row["published_count"] or row["publish_mode"] == "link"]
+    assert table.count('<th scope="row">') == cards.count("<li><h3>") == len(shown)
+    assert absent.count("<li>") == len(view["sources"]) - len(shown)
+    assert f"수록한 자료 {len(shown)}종" in included and f"수록하지 않은 자료 {len(view['sources']) - len(shown)}종" in absent
+    for field in ("수록 방식", "수록 건수", "확인한 범위"):
+        assert cards.count(f"<dt>{field}</dt>") == len(shown) and f'<th scope="col">{field}</th>' in table
+    for value in ("개정 835건", '2015-06-29</span> ~ <span class="coverage-day">2026-12-06', 'href="../catalog/index.html#mohw_benefit"', "링크만 제공"):
         assert value in table and value in cards
-    assert "A 기본 건강보험 자료 · B 건강보험 추가 자료 · C 의료급여 자료" in table
-    assert "출처가 연혁으로 분류한 판 수" in table
-    assert "6/2/3" not in page
+    assert "<li>국민건강보험법 " in absent and "<h3>의료급여</h3>" in absent
+    assert "약가기준 품목을 약제 정보 페이지에 표시" in absent
+    assert "약가기준 품목" not in coverage_page(view)
+    for internal in ("원장", "미배치", "단계", "출처 이력", "관측"):
+        assert internal not in page
+
+
+def test_pages_name_the_review_agency_in_korean():
+    from drug_criteria.site.changes import change_page
+    page = change_page([("20261201", "HIRA 항암요법", "예시", "변경", "https://www.hira.or.kr/", "2026-1", "criteria/x.html#a")]).decode()
+    assert "심평원 항암요법" in page and "HIRA" not in page and "공고 제2026-1호 원문" in page
 
 
 def test_search_date_hint_precedes_the_separate_labelled_care_date_editor():
