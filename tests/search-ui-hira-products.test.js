@@ -46,7 +46,7 @@ test('pinned HIRA shards load only for the query and one expandable ingredient c
     rows: [['073400344', '다른 품목', '', '222222ATB', '급여', '500', '20260101', '전문', '정', 'other']],
     links: {}, criteria: {},
   });
-  const products = lookupFixture({version: 2, routes: {[name]: bucket.pin.dataset.sha256, [other]: 'unused'}});
+  const products = lookupFixture({version: 2, routes: {[name]: bucket.pin.dataset.sha256.slice(0, 32), [other]: 'unused'}});
   products.pin.content = 'search-products.json';
   products.shards = true;
   bucket.stale = 1;

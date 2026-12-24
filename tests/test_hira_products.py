@@ -131,7 +131,7 @@ def test_hira_shard_alias_keeps_the_published_key_for_a_concentration():
     assert json.loads(emitted[path])["queries"][name] == [
         ingredient, name, json.loads(emitted[product_shard_path(product_route(brand))])["queries"][brand][2], [code],
     ]
-    assert json.loads(manifest)["routes"][route] == sha256(emitted[path]).hexdigest()
+    assert json.loads(manifest)["routes"][route] == sha256(emitted[path]).hexdigest()[:32]
 
 
 

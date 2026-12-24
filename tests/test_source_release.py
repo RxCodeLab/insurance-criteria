@@ -158,10 +158,10 @@ def test_product_index_grant_and_manifest_format_are_exact():
                  "search-products/codes/0734.json", f"search-products/groups/{'a' * 63}.json"):
         with pytest.raises(ValueError, match="인가가 없는 경로"):
             artifact_grant(path)
-    manifest = {"version": 2, "routes": {"codes/073": "a" * 64, "names/11": "b" * 64}}
+    manifest = {"version": 2, "routes": {"codes/073": "a" * 32, "names/11": "b" * 32}}
     assert verify_pinned_format("search-products.json", "product-index", encoded(manifest), read_json) == manifest
     for broken in ({**manifest, "version": 3}, {**manifest, "extra": {}}, {"version": 2},
-                   {"version": 2, "routes": {"codes/073": "a" * 63}}):
+                   {"version": 2, "routes": {"codes/073": "a" * 31}}):
         with pytest.raises(ValueError, match="인가된 구조"):
             verify_pinned_format("search-products.json", "product-index", encoded(broken), read_json)
 

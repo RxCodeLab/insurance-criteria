@@ -19,6 +19,10 @@ API_FIELDS = ("mdsCd", "itmNm", "mnfEntpNm", "gnlNmCd", "payTpNm", "mxCprc", "ad
 PRODUCT_GZIP_LIMIT = 300_000
 PRODUCT_SHARD_ROOT = "search-products"
 PRODUCT_NAME_BUCKETS = 512
+# Latin names have their own buckets after the others, so a Korean product name does not download them.
+PRODUCT_LATIN_BUCKETS = 128
+# The route list is read before every product search, so it keeps the first 128 bits of each SHA-256.
+PRODUCT_DIGEST_LENGTH = 32
 PRODUCT_CARD_PREVIEW = 3
 CATALOGUE_TRANSPORT = {"itmNm": "_"}
 CATALOGUE_BASELINE_COUNT = 94_433
@@ -99,8 +103,12 @@ def product_route(key, code=""):
         return ""
     if not key:
         return ""
-    gram = key[:2].ljust(2, "\0")
-    return f"names/{(ord(gram[0]) * 65599 + ord(gram[1])) % PRODUCT_NAME_BUCKETS}"
+    # Two Korean syllables spread names well enough; Latin names need four letters.
+    latin = "a" <= key[0] <= "z"
+    size, bucket = PRODUCT_LATIN_BUCKETS if latin else PRODUCT_NAME_BUCKETS, 0
+    for char in key[:4] if latin else key[:2].ljust(2, "\0"):
+        bucket = (bucket * 65599 + ord(char)) % size
+    return f"names/{bucket + PRODUCT_NAME_BUCKETS * latin}"
 
 
 def product_shard_path(shard):

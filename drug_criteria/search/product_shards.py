@@ -3,7 +3,7 @@ import json
 from collections import defaultdict
 from hashlib import sha256
 
-from drug_criteria.contracts.hira_products import PRODUCT_GZIP_LIMIT, product_route, product_shard_path
+from drug_criteria.contracts.hira_products import PRODUCT_DIGEST_LENGTH, PRODUCT_GZIP_LIMIT, product_route, product_shard_path
 from drug_criteria.search.query_shape import hira_publication_product_key
 
 
@@ -51,7 +51,7 @@ def product_shards(index, emit, *, limit=PRODUCT_GZIP_LIMIT):
 
     def write(route, content):
         sizes[route] = gzip_size(content)
-        manifest[route] = sha256(content).hexdigest()
+        manifest[route] = sha256(content).hexdigest()[:PRODUCT_DIGEST_LENGTH]
         emit(product_shard_path(route), content)
 
     for route, codes in sorted(by_code.items()):

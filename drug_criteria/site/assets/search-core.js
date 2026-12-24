@@ -203,8 +203,10 @@ function hiraProductRoute(phrase){
   return hiraNameRoute(productQuery(phrase)[0]);
 }
 function hiraNameRoute(key){
-  const [a='\0',b='\0']=Array.from(key);
-  return a==='\0'?'':`names/${(a.codePointAt(0)*65599+b.codePointAt(0))%512}`;
+  if(!key)return '';
+  // Two Korean syllables spread names well enough; Latin names need four letters.
+  const latin=/^[a-z]/.test(key),chars=latin?Array.from(key).slice(0,4):[...Array.from(key),'\0'].slice(0,2);
+  return `names/${chars.reduce((bucket,char)=>(bucket*65599+char.codePointAt(0))%(latin?128:512),0)+(latin?512:0)}`;
 }
 function hiraProductGroups(rows){
   const groups=new Map();

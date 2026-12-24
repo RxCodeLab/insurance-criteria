@@ -13,7 +13,7 @@ from drug_criteria.contracts.coverage_display import BENEFIT_SERIES
 from drug_criteria.contracts.stage4b import MANIFEST_VERSION
 from drug_criteria.contracts.source_authorization import REVIEWED_CLAIMS_PATH, valid_reviewed_claim
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS, ROLE_ORDER
-from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE, product_route, product_shard_path
+from drug_criteria.contracts.hira_products import PRODUCT_DIGEST_LENGTH, PRODUCT_INDEX_FILE, product_route, product_shard_path
 from drug_criteria.contracts.paths import BASE, DB_PATH
 from drug_criteria.contracts.collection import FEED_SOURCES
 from drug_criteria.storage.collection import derived_feed_windows, read_collection, source_date
@@ -237,7 +237,7 @@ def read_published_lookup(public: Path | None = None) -> tuple[object | None, Lo
 
 def _product_shard(public, shard, digest):
     content = (public / product_shard_path(shard)).read_bytes()
-    if hashlib.sha256(content).hexdigest() != digest:
+    if len(digest) < PRODUCT_DIGEST_LENGTH or not hashlib.sha256(content).hexdigest().startswith(digest):
         raise ProductChecksumError()
     return json.loads(content)
 

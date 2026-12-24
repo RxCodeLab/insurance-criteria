@@ -79,6 +79,10 @@ def digest(value):
     return string(value) and re.fullmatch(r"[a-f0-9]{64}", value) is not None
 
 
+def route_digest(value):
+    return string(value) and re.fullmatch(r"[a-f0-9]{32}", value) is not None
+
+
 def product_link(value):
     return (isinstance(value, list) and len(value) in (3, 4) and all(map(string, value[:2] + value[3:]))
             and array(value[2], string))
@@ -91,7 +95,7 @@ def product_query(value):
 
 def valid_product_index(path, data, raw):
     if path == "search-products.json":
-        return data.keys() == {"routes", "version"} and data["version"] == 2 and mapping(data["routes"], digest)
+        return data.keys() == {"routes", "version"} and data["version"] == 2 and mapping(data["routes"], route_digest)
     family = path.split("/")[1]
     fields = {"rows", "links", "criteria"} | ({"queries"} if family == "names" else set())
     return (data.keys() - {"permits"} == fields and array(data["rows"], lambda row: strings(row, 12))

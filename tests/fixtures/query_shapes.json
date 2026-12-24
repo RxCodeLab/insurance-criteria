@@ -6,7 +6,7 @@
     "펨브롤리주맙": "pembrolizumab",
     "pembrolizumab": "pembrolizumab"
   },
-  "routes": {"073400340": "codes/073", "111501ATB": "codes/111", "자658주1": "", "리피토": "names/144", "키트루다": "names/276", "carboplatin": "names/190"},
+  "routes": {"073400340": "codes/073", "111501ATB": "codes/111", "자658주1": "", "리피토": "names/144", "키트루다": "names/276", "carboplatin": "names/558", "keytruda": "names/629", "ct": "names/593", "리": "names/340", "lipitorplus": "names/630", "αβ": "names/65"},
   "product_codes": ["073400340", "a00250131", "35500066a"],
   "citations": {"e78": [0], "c34.9": [0], "101301atb": [0], "자658주1": [0], "m6561": [0],
     "250650": [0], "2025-26": [0], "나799": [0], "ez942": [0]},
