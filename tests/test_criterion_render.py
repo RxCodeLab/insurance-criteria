@@ -39,7 +39,8 @@ def test_criterion_prose_emphasizes_only_source_clause_markers(hira):
     assert has_sections
     assert re.findall(r'<span class="notice-clause">(.*?)</span>', markup) == ["1.", "가.", "나."]
     assert re.findall(r'<span class="notice-subclause">(.*?)</span>', markup) == ["1)", "가)"]
-    assert unescape(re.sub(r"<[^>]+>", "", markup))[1:] == body
+    text = re.sub(r"<nav.*?</nav>", "", markup)
+    assert unescape(re.sub(r"<[^>]+>", "", text))[1:] == body
 
 
 def load_criterion(sequence, title):
@@ -493,3 +494,38 @@ def test_shape_wraps_require_matching_source_paragraphs(tmp_path):
 
     (prepared,) = with_source_paragraphs(document, raw)["attachments"]
     assert criterion_wraps(entry, prepared) == {1: " "}
+
+
+SPLIT = ("1. 아래와 같은 기준으로 인정함.\n- 아   래 -\n 가. 건선\n  1) 투여대상\n     6개월 이상 지속된 경우\n ※ 각주\n 나. 관절염\n  1) 투여대상\n"
+         "     가)와 나)를 모두 충족하는 경우\n 다. 척추염\n  1) 투여대상\n     3개월 이상인 경우\n", "  2) 평가방법\n   가) 12주 후 평가함.\n")
+
+
+def test_criterion_lines_keep_the_text_and_one_set_of_levels_across_a_table():
+    from drug_criteria.site.presentation.body import body_lines, contents_html, lines_html
+    lines = body_lines(*SPLIT)
+    contents = contents_html(lines, "r")
+    for number, part in enumerate(SPLIT):
+        markup = lines_html([line for line in lines if line["part"] == number])
+        assert unescape(re.sub(r"<[^>]+>", "", markup)) == part
+    assert re.findall(r'href="#(r-item-\d)">([^<]+)</a>', contents) == [
+        ("r-item-1", "가. 건선"), ("r-item-2", "나. 관절염"), ("r-item-3", "다. 척추염")]
+    markup = lines_html(lines)
+    assert all(f'id="r-item-{number}"' in markup for number in (1, 2, 3))
+    assert '<strong class="notice-logic">모두 충족</strong>' in markup
+    assert next(line for line in lines if "평가방법" in line["text"])["level"] == 2
+
+
+def test_contents_list_every_sibling_or_stays_away():
+    from drug_criteria.site.presentation.body import body_lines, contents_html
+    long = " 다. 신속한 변경이 필요한 경우에는 각 단계에서 명시한 기간에 해당하지 않더라도 투여소견을 첨부하여 인정함.\n"
+    whole = " 가. 건선\n  1) 대상\n     성인\n 나. 관절염\n  1) 대상\n     성인\n" + long
+    labels = re.findall(r'">([^<]+)</a>', contents_html(body_lines(whole), "r"))
+    assert labels[:2] == ["가. 건선", "나. 관절염"] and labels[2].startswith("다. 신속한") and labels[2].endswith("…")
+    restarted = "가. 건선\n  1) 대상\n     성인\n  2) 평가\n     12주\n나. 관절염\n  1) 대상\n     성인\n"
+    assert contents_html(body_lines(restarted), "r") == ""
+
+
+def test_criterion_items_line_up_whatever_space_the_source_uses():
+    from drug_criteria.site.presentation.body import body_lines
+    lines = body_lines("가) 첫째 항목임.\n\u3000나)\u00a0둘째 항목임.\n다)\u3000셋째 항목임.")
+    assert [(line["kind"], line["level"]) for line in lines] == [("item", 0)] * 3

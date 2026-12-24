@@ -99,7 +99,8 @@ def group_summary(group, badge=False):
         end = member.get("valid_to") or matched.get("valid_to")
         when = ([f"{date_label(start)} 시행"] if start else []) + ([f"{date_label(end)} 종료"] if end else [])
         summary = ", ".join([f"다른 판의 {summary}", matched["care_state"], *when])
-    if badge and group.tier != "related":
+    # A title match is visible in the title itself; the browser card leaves it out too.
+    if (badge and group.tier != "related") or summary == "제목 문구 일치":
         summary = ""
     return summary
 
@@ -732,7 +733,8 @@ def main() -> None:
                     else:
                         print(title, "선택한 진료일까지 확인한 자료가 없습니다.")
         if group.match_type:
-            print(f"  {group_summary(group)}")
+            if summary := group_summary(group):
+                print(f"  {summary}")
         if newest.get("series_label"):
             print(f"  {series_name(newest['series_label'])}")
         for record in items:

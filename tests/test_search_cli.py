@@ -450,3 +450,13 @@ def test_cli_haystack_covers_notice_search_fields():
         assert search.matches(record, search.search_phrase(terms))
     assert not search.matches(record, search.search_phrase(["없는말", "DAPA"]))
     assert not search.matches(record, search.search_phrase(["경구제", "[219]"]))
+
+
+def test_a_title_match_needs_no_label_but_other_reasons_keep_theirs():
+    from types import SimpleNamespace
+    from drug_criteria.cli.search import group_summary
+    row, other = {"effective_date": "20261201"}, {"effective_date": "20250101", "care_state": "종료"}
+    group = lambda reason, matched=row: SimpleNamespace(match_type=reason, records=[row, other], matched=matched, tier="whole_phrase")
+    assert group_summary(group("제목 문구 일치")) == ""
+    assert group_summary(group("별칭 일치")) == "별칭 일치"
+    assert group_summary(group("제목 문구 일치", other)).startswith("다른 판의 제목 문구 일치")
