@@ -11,7 +11,7 @@ from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
-    phrase_in, search_phrase, spaced_in, text_in, title_names_brand,
+    phrase_in, search_phrase, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
 )
 
 
@@ -288,11 +288,12 @@ ASKING = {"급여", "기준", "급여기준", "보험"}
 
 def title_candidates(lookup, phrase, candidates, rows):
     """Criteria whose title holds every word, however far apart the words are: those in force first, then titles with every
-    typed word before those with every word that says something, then the shortest title."""
+    typed word before those with every word that says something, then the shortest title. The second kind needs the lookup,
+    which is left out when a text already holds the whole phrase."""
     typed = [word for word in lookup_words(phrase) if word not in ASKING and not word.isdigit()]
     # A title rarely says the dosage form, so a query that names one keeps the form-checked order.
     telling = content_words(lookup, phrase) if lookup and not query_forms(lookup["scoring"], lookup_words(phrase))[0] else []
-    sets = [words for words in (typed, telling) if sum(len(word) > 1 for word in words) > 1]
+    sets = [words for words in (typed, telling) if len(words) > 1 and any(len(word) > 1 for word in words)]
     if not sets or candidates.codes or candidates.relations:
         return candidates
     # 3제 and 2제 name different criteria, so a number has to be in the title too.
@@ -328,8 +329,10 @@ def term_scores(lookup: dict, words: list[str]) -> list[tuple[int, tuple[int, ..
     terms = lookup["terms"]
     forms, form_words = query_forms(lookup["scoring"], words)
     ignored = set(lookup["scoring"]["classes"]["ignored"])
-    words = [stem for stem in (known_stem(lookup, word) for word in words if word not in form_words)
-             if stem not in ignored]
+    stems = [(word, known_stem(lookup, word)) for word in words if word not in form_words]
+    # "치매약" and "B형간염 약" ask for a drug, not for a test that names the disease.
+    drug = any(stem in ignored or stem != word and word.startswith(stem) and word[len(stem):] in ignored for word, stem in stems)
+    words = [stem for _, stem in stems if stem not in ignored]
     unique = list(dict.fromkeys(words))
     bigrams = [f"{first} {second}" for first, second in zip(words, words[1:])] if rule["bigrams"] else []
     total = 0
@@ -377,7 +380,19 @@ def term_scores(lookup: dict, words: list[str]) -> list[tuple[int, tuple[int, ..
             if target in shown:
                 shown[target].add(name)
     formless = set(lookup["formless"])
-    ranked = {target: (int(bool(shown[target] & forms)), score) for target, score in passing.items()
+    # A drug criterion comes first when its title names the disease, or when another drug of its efficacy class also
+    # matches: aspirin mentions 비만, but it is no 비만약. The key of a drug criterion is its class and title.
+    keys = {target: lookup["targets"][target][0] for target in passing} if drug else {}
+    classes = {target: match[0] for target, key in keys.items() if (match := re.match(r"\[[0-9]{3}\]|hira_onc:", key))}
+
+    def asked_drug(target):
+        key = keys.get(target, "")
+        # 당뇨병용제 is the general criterion, 당뇨병용제 + 고지혈증 복합경구제 a narrower one.
+        named = key.startswith("[") and any(word in key for word in unique)
+        return (max(1000 - len(key), 1) if named else 0,
+                int(list(classes.values()).count(classes.get(target)) > 1))
+
+    ranked = {target: (int(bool(shown[target] & forms)), *asked_drug(target), score) for target, score in passing.items()
               if not forms or shown[target] & forms or target in formless}
     return _ranked(lookup, ranked)
 
@@ -496,6 +511,12 @@ def group_criteria(records: list[dict], phrase: str = "") -> list[list[dict]]:
     return [group.records for group in rank_criteria(records, phrase)]
 
 
+def named_in_force(record, phrase):
+    """A criterion in force that the phrase names. Without one, a title that holds every word of the query leads."""
+    return record.get("care_state") == "시행 중" and (
+        phrase_in(record["title"], phrase) or phrase_in(record.get("aliases") or "", phrase))
+
+
 def rank_published(records, phrase, candidates, records_of, *, brand, assignments, qualifies, code, navigational=None):
     navigational = navigational or {}
     def member_key(record):
@@ -523,9 +544,11 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
         if code and code in record.get("cited_codes", ()):
             return 2, -2, "본문에서 코드 언급"
         if phrase_in(record["title"], phrase):
-            return 2, -5, "제목 문구 일치"
+            return 2, -6 if starts_word(record["title"], phrase) else -5, "제목 문구 일치"
         if phrase_in(record.get("aliases") or "", phrase):
             return 2, -4, "다른 이름에 포함"
+        if names_cancer(record, phrase):
+            return 2, -3.5, "암종 일치"
         if text_in(normalize_search_text(record["body"]), phrase):
             return 2, -3, "본문 문구 일치"
         if navigational.get(record["key"]) and record["sequence"].endswith(navigational[record["key"]]):
@@ -558,16 +581,28 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
         ranked.append(((tier, weight, *member_key(best)),
                        CriterionGroup("whole_phrase" if tier == 0 and weight > 0 else MATCH_TIERS[tier],
                                       members, label, best, representative)))
-    direct = [group for _, group in sorted(ranked, key=lambda entry: entry[0])]
-    for key, titled in (*((row["key"], row) for row in candidates.titles), *((key, None) for key in candidates.relations)):
+    # These are asked for only when no criterion in force is named by the phrase, so they come before a mention in a text.
+    titles = {row["key"]: (index, row) for index, row in enumerate(candidates.titles)}
+    ranked = [((2, -7 if titles[group.records[0]["key"]][1].get("care_state") == "시행 중" else -4.5, titles[group.records[0]["key"]][0]), group)
+              if order[0] == 2 and group.records[0]["key"] in titles else (order, group) for order, group in ranked]
+    for key, (index, titled) in titles.items():
         if found.get(key):
             continue
         editions = records_of(key)
         if matching := sorted((record for record in editions if qualifies(record)), key=member_key):
             found[key] = matching
             members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
-            direct.append(CriterionGroup("whole_phrase", members, TITLE_WORDS, titled, matching[0]) if titled else
-                          CriterionGroup("related", members, "관련 기준", matching[0], matching[0]))
+            ranked.append(((2, -7 if titled.get("care_state") == "시행 중" else -4.5, index),
+                           CriterionGroup("whole_phrase", members, TITLE_WORDS, titled, matching[0])))
+    direct = [group for _, group in sorted(ranked, key=lambda entry: entry[0])]
+    for key in candidates.relations:
+        if found.get(key):
+            continue
+        editions = records_of(key)
+        if matching := sorted((record for record in editions if qualifies(record)), key=member_key):
+            found[key] = matching
+            members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
+            direct.append(CriterionGroup("related", members, "관련 기준", matching[0], matching[0]))
     for key in candidates.semantic:
         if found.get(key):
             continue

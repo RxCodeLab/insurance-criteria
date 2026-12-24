@@ -57,6 +57,15 @@ function everydayRule(names){
 const everydayNames=(names,phrase)=>{const rule=everydayRule(names);return rule?[...phrase.matchAll(rule)].map(match=>[match[1],names[match[1].replaceAll(' ','')]]):[]};
 const officialPhrase=(names,phrase)=>{const rule=everydayRule(names);return rule?phrase.replace(rule,(_,word,ending='')=>names[word.replaceAll(' ','')]+(ending&&' '+ending)):phrase};
 const phraseIn=(field,phrase)=>textIn(field,phrase)||(koreanPhrase(phrase)&&spacedIn(field,phrase));
+// 고혈압약 starts a word in "고혈압약제", not in "폐동맥고혈압 약제".
+const startsWord=(field,phrase)=>new RegExp('(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))'+Array.from(compactName(phrase),
+  char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')).test(field.normalize('NFKC').toLowerCase());
+// 폐암 names the chapters 비소세포폐암 and 소세포폐암.
+function namesCancer(record,phrase){
+  const path=(record.class_header||'').split(' › ');
+  return record.series==='hira_onc'&&path.length>2&&path[1]==='주요 암종별 항암요법'&&phrase.length>1&&
+    path[2].replace(/^[\d-]+\.\s*/,'').split('(')[0].split('/').some(name=>name.trim().endsWith(phrase));
+}
 const noticeCode=/^(?:(?:고시|공고)\s*)?제?\s*((?:19|20)[0-9]{2}-[0-9]{1,4})\s*호?$/;
 const codeShape=/^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z]|[0-9]{4}[0-9A-Z]{2}[A-Z]{3}|[A-Z][0-9]{4,5}|[가나다라마바사아자차카타파하거너더러머버서어저처고노도로모보소오조초][0-9]{2,4}(?:[가-힣][0-9]{1,2}|-[0-9]{1,3})?|[A-Z][0-9]{2}(?:\.[0-9]{1,3})?|[A-Z][0-9]{7}|[0-9]{6})$/;
 const latinFeeCode=/^[A-Z]{2}[0-9]{3,4}$/;
@@ -70,6 +79,8 @@ function codeKey(phrase){
 }
 const queryDate=/(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9]{7})|([12][0-9]{3})년 +([0-9]{1,2})월 +([0-9]{1,2})일)(?!\S)/g;
 const queryCancer=/(?<!\S)(비소세포폐암|소세포폐암|유방암|위암|대장암|간암|전립선암|난소암)(?!\S)/u;
+// HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
+const cancerChapters={대장암:'직결장암'};
 const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;
 const queryWart=/(?<!\S)사마귀\s*제거(?:술)?(?!\S)/u;
 const assignmentCode=/^[가-힣][0-9]{1,4}(?:-[0-9]+)?(?:[가-힣0-9-]|\([가-힣0-9]+\))*$/u;
@@ -99,7 +110,7 @@ function parseQuery(text,day='',validDate=()=>false){
   }
   query=askedName(query);
   const cancer=query.length<=512&&query.match(queryCancer),line=cancer&&query.match(queryLine);
-  const filters=line?{cancer:cancer[1],line:line[1]}:{};
+  const filters=line?{cancer:cancerChapters[cancer[1]]||cancer[1],line:line[1]}:{};
   const literal=line?askedName(normalizeSearchText(query.replace(queryCancer,' ').replace(queryLine,' '))):query;
   const routeText=/[0-9]/.test(query)?query.replace(dosePattern,match=>doseSignature.test(match)?' ':match).replace(queryDate,' '):query;
   const whole=routeText===query?queryCode(query):'',codes=whole?[whole]:[...new Set(routeText.split(' ').map(queryCode).filter(Boolean))];
@@ -189,10 +200,15 @@ const nameKey=text=>normalizeSearchText(text).replace(/[- ]+/g,' ').trim();
 function procedureName(phrase,lookup){
   return lookup?.procedureMap?.get(nameKey(phrase))??null;
 }
+// "유방암 항암제" asks for the drugs filed under 유방암.
+const cancerDrugs=/^(\S+(?:암|종|종양)|\S*백혈병) ?(?:항암제|항암약|항암주사|항암치료|항암요법|항암|치료제|치료약|약)$/;
+const chapterNames=phrase=>Object.entries(cancerChapters).filter(([word])=>word===(phrase.match(cancerDrugs)?.[1]??phrase));
 function criteriaPhrase(phrase,aliases,lookup,everyday={}){
   let [key]=productQuery(phrase);
   if(own(aliases,key)&&aliases[key])return aliases[key];
   phrase=officialPhrase(everyday,phrase);
+  phrase=phrase.match(cancerDrugs)?.[1]??phrase;
+  phrase=cancerChapters[phrase]||phrase;
   [key]=productQuery(phrase);
   const pair=procedureName(phrase,lookup);
   if(pair){
@@ -527,11 +543,11 @@ const titleHas=(title,word)=>/^[a-z]+$/.test(word)?new RegExp(`(?<![a-z])${word}
 const ASKING=new Set(['급여','기준','급여기준','보험']);
 function titleCandidates(lookup,phrase,candidates,rows,state){
   // Titles with every typed word come before those with every word that says something.
-  // The first kind needs no related-criteria data.
+  // The first kind needs no related-criteria data, and is the only one when a text already holds the whole phrase.
   const typed=lookupWords(phrase).filter(word=>!ASKING.has(word)&&!/^[0-9]+$/.test(word));
   // A title rarely says the dosage form, so a query that names one keeps the form-checked order.
   const telling=lookup&&!queryForms(lookup.scoring,lookupWords(phrase))[0].size?contentWords(lookup,phrase):[];
-  const sets=[typed,telling].filter(words=>words.filter(word=>word.length>1).length>1);
+  const sets=[typed,telling].filter(words=>words.length>1&&words.some(word=>word.length>1));
   if(!sets.length||candidates.codes.length||candidates.relations.length)return candidates;
   // 3제 and 2제 name different criteria, so a number has to be in the title too.
   const numbers=(normalizeSearchText(phrase).match(/[0-9]+(?:[.~-][0-9]+)*[가-힣a-z%]*/g)||[])
@@ -549,6 +565,8 @@ function titleCandidates(lookup,phrase,candidates,rows,state){
   }
   return {...candidates,titles:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(entry=>entry.row)};
 }
+// A criterion in force that the phrase names. Without one, a title that holds every word of the query leads.
+const namedInForce=(record,phrase,state)=>state(record)==='시행 중'&&nameFieldsOf(record).some(field=>phraseIn(field,phrase));
 function searchWords(lookup,phrase){
   const words=lookup?contentWords(lookup,phrase):[];
   return [...new Set([...(words.length>1?[words.join(' ')]:[]),...words])].filter(word=>word!==phrase);
@@ -559,7 +577,10 @@ function termScores(lookup,allWords){
   const rule=lookup.scoring.terms,terms=lookup.terms;
   const [forms,formWords]=queryForms(lookup.scoring,allWords);
   const ignored=new Set(lookup.scoring.classes.ignored);
-  const words=allWords.filter(word=>!formWords.has(word)).map(word=>knownStem(lookup,word)).filter(word=>!ignored.has(word));
+  const stems=allWords.filter(word=>!formWords.has(word)).map(word=>[word,knownStem(lookup,word)]);
+  // "치매약" and "B형간염 약" ask for a drug, not for a test that names the disease.
+  const drug=stems.some(([word,stem])=>ignored.has(stem)||stem!==word&&word.startsWith(stem)&&ignored.has(word.slice(stem.length)));
+  const words=stems.map(([,stem])=>stem).filter(stem=>!ignored.has(stem));
   const unique=[...new Set(words)];
   const bigrams=rule.bigrams?words.slice(1).map((word,i)=>words[i]+' '+word):[];
   const scores=new Map(),evidence=new Map(),required=[];
@@ -597,10 +618,19 @@ function termScores(lookup,allWords){
   }
   const shown=new Map([...passing.keys()].map(target=>[target,new Set()]));
   for(const [name,targets] of Object.entries(lookup.forms))for(const target of targets)if(shown.has(target))shown.get(target).add(name);
+  // A drug criterion comes first when its title names the disease, or when another drug of its efficacy class also
+  // matches: aspirin mentions 비만, but it is no 비만약. The key of a drug criterion is its class and title.
+  const classOf=target=>lookup.targets[target][0].match(/^(?:\[[0-9]{3}\]|hira_onc:)/)?.[0],classes=new Map();
+  if(drug)for(const target of passing.keys())classes.set(classOf(target),(classes.get(classOf(target))||0)+1);
+  const askedDrug=target=>{
+    const key=lookup.targets[target][0];
+    // 당뇨병용제 is the general criterion, 당뇨병용제 + 고지혈증 복합경구제 a narrower one.
+    return drug?[key.startsWith('[')&&unique.some(word=>key.includes(word))?Math.max(1000-Array.from(key).length,1):0,Number(Boolean(classOf(target))&&classes.get(classOf(target))>1)]:[0,0];
+  };
   const ranked=[],formless=new Set(lookup.formless);
   for(const [target,score] of passing){
     const matching=[...shown.get(target)].some(name=>forms.has(name));
-    if(!forms.size||matching||formless.has(target))ranked.push([target,[matching?1:0,score]]);
+    if(!forms.size||matching||formless.has(target))ranked.push([target,[matching?1:0,...askedDrug(target),score]]);
   }
   return rankedScores(lookup,ranked);
 }
@@ -729,8 +759,9 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     }
     if(code&&record.cited_codes?.includes(code))return [2,-2,'본문에서 코드 언급'];
     const [title,aliases]=nameFieldsOf(record);
-    if(phraseIn(title,phrase))return [2,-5,'제목 문구 일치'];
+    if(phraseIn(title,phrase))return [2,startsWord(record.title,phrase)?-6:-5,'제목 문구 일치'];
     if(phraseIn(aliases,phrase))return [2,-4,'다른 이름에 포함'];
+    if(namesCancer(record,phrase))return [2,-3.5,'암종 일치'];
     if(textIn(record.searchFields?.[1]??normalizeSearchText(record.body),phrase))return [2,-3,'본문 문구 일치'];
     if(navigational.get(record.key)&&record.sequence.endsWith(navigational.get(record.key)))
       return [2,-2,'기준명·코드 근거 연결'];
@@ -761,16 +792,26 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     Object.assign(members,{tier:tier===0&&weight>0?'whole_phrase':MATCH_TIERS[tier],matchType:label,matched:best,representative});
     ranked.push([[tier,weight,...memberKey(best)],members]);
   }
+  // These are asked for only when no criterion in force is named by the phrase, so they come before a mention in a text.
+  const titles=new Map((candidates.titles||[]).map((row,index)=>[row.key,[2,state(row)==='시행 중'?-7:-4.5,index]]));
+  for(const entry of ranked)if(entry[0][0]===2)entry[0]=titles.get(entry[1][0].key)||entry[0];
+  for(const row of candidates.titles||[]){
+    if(found.get(row.key)?.length)continue;
+    const editions=recordsOf(row.key),matching=editions.filter(qualifies).sort(memberOrder);
+    if(!matching.length)continue;
+    found.set(row.key,matching);
+    const members=[...matching,...editions.filter(record=>!qualifies(record)).sort(memberOrder)];
+    Object.assign(members,{tier:'whole_phrase',matchType:TITLE_WORDS,matched:row,representative:matching[0]});
+    ranked.push([titles.get(row.key),members]);
+  }
   const ordered=ranked.sort((a,b)=>compareKeys(a[0],b[0])).map(entry=>entry[1]);
-  const named=[...(candidates.titles||[]).map(row=>[row.key,row]),...(candidates.relations||[]).map(key=>[key])];
-  for(const [key,titled] of named){
+  for(const key of candidates.relations||[]){
     if(found.get(key)?.length)continue;
     const editions=recordsOf(key),matching=editions.filter(qualifies).sort(memberOrder);
     if(!matching.length)continue;
     found.set(key,matching);
     const members=[...matching,...editions.filter(record=>!qualifies(record)).sort(memberOrder)];
-    Object.assign(members,titled?{tier:'whole_phrase',matchType:TITLE_WORDS,matched:titled,representative:matching[0]}:
-      {tier:'related',matchType:'관련 기준',matched:matching[0],representative:matching[0]});
+    Object.assign(members,{tier:'related',matchType:'관련 기준',matched:matching[0],representative:matching[0]});
     ordered.push(members);
   }
   const similar=[];
@@ -977,8 +1018,8 @@ async function slicePositions(terms,brand,load){
   wanted.push(slicePosted('codes',code,load));
   if(brand&&Array.from(brand).length>1)wanted.push(holding(brand));
   // Criteria whose title holds every word, however far apart.
-  const words=lookupWords(terms[0]).filter(word=>word.length>1&&!ASKING.has(word)&&!/^[0-9]+$/.test(word));
-  if(words.length>1)wanted.push(Promise.all(words.map(holding)).then(inEvery));
+  const typed=lookupWords(terms[0]).filter(word=>!ASKING.has(word)&&!/^[0-9]+$/.test(word)),words=typed.filter(word=>word.length>1);
+  if(typed.length>1&&words.length)wanted.push(Promise.all(words.map(holding)).then(inEvery));
   return [...new Set((await Promise.all(wanted)).flat())].sort((a,b)=>a-b);
 }
 async function criterionSlices(terms,brand,load){
@@ -1090,6 +1131,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,spacedIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,similarSlices,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,spacedIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

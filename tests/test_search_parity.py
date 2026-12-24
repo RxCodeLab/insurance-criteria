@@ -12,7 +12,7 @@ from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES, ROWS, everyda
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
-from drug_criteria.search.query_shape import criteria_phrase, spaced_in
+from drug_criteria.search.query_shape import criteria_phrase, parse_query, phrase_in, spaced_in
 from drug_criteria.site.home import render_index_page
 from drug_criteria.site.presentation import search_report
 from drug_criteria.storage import search_records
@@ -618,6 +618,71 @@ console.log(JSON.stringify([phrases.map(p=>[core.officialPhrase(names,p),core.cr
     assert held == [spaced_in(text, phrase) for text, phrase, _ in SPACED] == [found for _, _, found in SPACED]
 
 
+CANCERS = {"유방암 항암제": "유방암", "폐암 치료제": "폐암", "백혈병 약": "백혈병", "대장암": "직결장암", "대장암 항암제": "직결장암",
+           "대장암 검사": "대장암 검사", "암 치료제": "암 치료제", "면역항암제": "면역항암제", "위암 면역항암제": "위암 면역항암제"}
+
+
+def test_the_criterion_a_query_names_leads_in_both_runtimes():
+    """A cancer leads with the drugs filed under it, a title holding every word leads a text that holds the phrase,
+    and a title where the phrase starts a word leads one where it is the end of another word."""
+    def row(key, title, body="", state="시행 중", **more):
+        return {"key": key, "title": title, "body": body, "aliases": "", "class_header": "", "class_no": "", "sequence": "1",
+                "effective_date": "20250101", "notice_number": "1", "care_state": state, "series": key.split(":")[0], **more}
+
+    def chapter(number, name, **more):
+        return row(f"hira_onc:{number}", f"regimen {number}", class_header=f"항암요법 › 주요 암종별 항암요법 › {name}", **more)
+
+    rows = [row("mohw_benefit:dye", "조영술 급여기준", "유방암 환자와 폐암 환자, 뇌 MRI 검사"), row("mohw_benefit:brain", "뇌, 뇌혈관 자기공명영상진단(MRI) 급여기준"),
+            row("mohw_benefit:lung", "폐동맥고혈압 약제"), row("mohw_benefit:high", "고혈압약제"),
+            row("mohw_benefit:old", "자동유방 초음파", state="종료"), row("mohw_benefit:new", "유방·액와부 초음파 검사의 급여기준"),
+            chapter("9", "9. 유방암(Breast Cancer)"), chapter("2", "2. 비소세포폐암(NSCLC)"), chapter("7", "7-1. 간암(HCC)"), chapter("10", "10. 난소암 / 난관암(Ovarian)")]
+    wanted = {"유방암": "hira_onc:9", "폐암": "hira_onc:2", "간암": "hira_onc:7", "난소암": "hira_onc:10", "뇌 mri": "mohw_benefit:brain",
+              "고혈압약": "mohw_benefit:high", "유방 초음파": "mohw_benefit:new"}
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{rows,wanted,cancers}=JSON.parse(fs.readFileSync(0)),state=row=>row.care_state;
+const ranked=phrase=>{
+  const records=rows.filter(row=>[row.title,row.body,row.class_header].some(text=>core.phraseIn(text.toLowerCase(),phrase)));
+  let candidates={codes:[],relations:[],semantic:[]};
+  if(!records.some(row=>core.namedInForce(row,phrase,state)))candidates=core.titleCandidates(null,phrase,candidates,rows,state);
+  return core.rankPublished(records,phrase,candidates,key=>rows.filter(row=>row.key===key),
+    {brand:null,assignments:new Map(),qualifies:()=>true,code:'',state}).map(group=>[group[0].key,group.matchType]);
+};
+console.log(JSON.stringify([Object.keys(wanted).map(ranked),cancers.map(phrase=>core.criteriaPhrase(phrase,{},null,{})),
+  core.chapterNames('대장암 항암제'),core.parseQuery('대장암 1차').filters]));"""
+    shown, read, chapters, filters = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True,
+        capture_output=True, input=json.dumps({"rows": rows, "wanted": wanted, "cancers": list(CANCERS)})).stdout)
+    for (phrase, first), browser in zip(wanted.items(), shown):
+        records = [row for row in rows if any(phrase_in(row[field], phrase) for field in ("title", "body", "class_header"))]
+        candidates = search.Candidates()
+        if not any(search.named_in_force(row, phrase) for row in records):
+            candidates = search.title_candidates(None, phrase, candidates, rows)
+        groups = search.rank_published(records, phrase, candidates, lambda key: [row for row in rows if row["key"] == key], brand=None,
+                                       assignments={}, qualifies=lambda row: True, code="")
+        assert browser == [[group.records[0]["key"], group.match_type] for group in groups]
+        assert browser[0][0] == first, phrase
+    assert read == [criteria_phrase(phrase, {}, None) for phrase in CANCERS] == list(CANCERS.values())
+    assert chapters == [["대장암", "직결장암"]]
+    assert filters == parse_query("대장암 1차")["filters"] == {"cancer": "직결장암", "line": "1차"}
+
+
+def test_asking_for_a_drug_leads_with_drugs_in_both_runtimes():
+    """치매약 asks for a drug, not a test. Aspirin mentions 비만 but shares its efficacy class with no other match."""
+    lookup = json.loads(LOOKUP_FIXTURE.read_text())["lookup"]
+    names = ["mohw_benefit:test", "[119]donepezil경구제", "[119]memantine경구제", "[일반원칙]골다공증치료제", "[219]aspirin경구제", "[241]somatropin주사제",
+             "[396]당뇨병용제+고지혈증복합경구제", "[일반원칙]당뇨병용제"]
+    lookup = {**lookup, "targets": [[name, "20250101"] for name in names], "codes": {}, "relations": {}, "aliases": {}, "forms": {},
+              "formless": list(range(len(names))), "generic": [], "title_terms": {},
+              "terms": {"치매": [900, [0, 1, 2]], "골다공증": [900, [0, 1, 3]], "비만": [900, [0, 4, 5]], "당뇨": [900, [0, 6, 7]]}}
+    asked = {"치매약": names[1], "치매 치료제": names[1], "치매": names[0], "골다공증약": names[3], "비만약": names[0], "당뇨약": names[7]}
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{lookup,asked}=JSON.parse(fs.readFileSync(0));
+console.log(JSON.stringify(asked.map(q=>core.lookupCandidates(lookup,[q]).semantic)));"""
+    shown = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+        input=json.dumps({"lookup": lookup, "asked": list(asked)})).stdout)
+    assert shown == [list(search.lookup_candidates(lookup, phrase).semantic) for phrase in asked]
+    assert dict(zip(asked, (found[0] for found in shown))) == asked
+
+
 def test_everyday_questions_are_read_the_same_way_in_both_runtimes():
     """Endings such as 약 come off an unknown word, a title holding every word leads, and shorter searches are offered."""
     lookup = json.loads(LOOKUP_FIXTURE.read_text())["lookup"]
@@ -689,7 +754,7 @@ def test_a_name_followed_by_criteria_asks_for_the_name_in_both_runtimes():
              "키트루다 급여": "키트루다", "MRI 기준": "mri", "비소세포폐암 1차 pembrolizumab 급여": "pembrolizumab",
              "급여 기준": "급여 기준", "비급여 기준": "비급여 기준", "보험 급여기준": "보험 급여기준", "급여기준": "급여기준",
              "척추 자기공명영상진단 급여기준": "척추 자기공명영상진단 급여기준", "2026 기준": "2026 기준", "키트루다급여기준": "키트루다급여기준"}
-    from drug_criteria.search.query_shape import parse_query
+
     script = "const c=require(process.argv[1]);console.log(JSON.stringify(JSON.parse(process.argv[2]).map(q=>c.parseQuery(q).literal)))"
     browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), json.dumps(list(asked))],
                                         check=True, text=True, capture_output=True).stdout)

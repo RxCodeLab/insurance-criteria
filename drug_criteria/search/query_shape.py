@@ -31,6 +31,8 @@ _DOSE_UNIT = {"마이크로그램": ("mg", .001), "mcg": ("mg", .001), "μg": ("
 _QUERY_DATE = re.compile(r"(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9]{7})|"
                          r"([12][0-9]{3})년 +([0-9]{1,2})월 +([0-9]{1,2})일)(?!\S)")
 _CANCER = re.compile(r"(?<!\S)(비소세포폐암|소세포폐암|유방암|위암|대장암|간암|전립선암|난소암)(?!\S)")
+# HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
+CANCER_CHAPTERS = {"대장암": "직결장암"}
 _LINE = re.compile(r"(?<!\S)([1-9]차(?: 이상)?)(?!\S)")
 _WART = re.compile(r"(?<!\S)사마귀\s*제거(?:술)?(?!\S)")
 
@@ -75,7 +77,7 @@ def parse_query(text: str, day: str = "") -> dict:
     filters = {}
     literal = normalized
     if len(normalized) <= 512 and (cancer := _CANCER.search(normalized)) and (line := _LINE.search(normalized)):
-        filters = {"cancer": cancer[1], "line": line[1]}
+        filters = {"cancer": CANCER_CHAPTERS.get(cancer[1], cancer[1]), "line": line[1]}
         literal = asked_name(collapse_search_whitespace(_LINE.sub(" ", _CANCER.sub(" ", normalized, count=1), count=1)))
     route_text = normalized
     if re.search(r"[0-9]", normalized):
@@ -107,7 +109,7 @@ def criterion_facets(record):
                           else "행위" if re.match(r"^제\d+장", root) else "미분류")
     if series == "hira_onc":
         if len(path) > 2 and path[1] == "주요 암종별 항암요법":
-            facets["cancer"] = re.sub(r"^\d+\.\s*", "", path[2]).split("(")[0].strip()
+            facets["cancer"] = re.sub(r"^[\d-]+\.\s*", "", path[2]).split("(")[0].strip()
         for segment in path:
             if match := re.search(r"(?:^|\.\s*)투여단계\s*:\s*(\d+차(?: 이상| 또는 \d+차 이상)?)(?=\s*\(|\s*$)", segment):
                 facets["line"] = match[1]
@@ -143,6 +145,12 @@ def spaced_in(text: str, phrase: str) -> bool:
 
 def phrase_in(field: str, phrase: str) -> bool:
     return text_in(normalize_query_text(field), phrase) or (korean_phrase(phrase) and spaced_in(field, phrase))
+
+
+def starts_word(field: str, phrase: str) -> bool:
+    """고혈압약 starts a word in "고혈압약제", not in "폐동맥고혈압 약제"."""
+    text = unicodedata.normalize("NFKC", field).lower()
+    return bool(re.search(r"(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))" + _GAP.join(map(re.escape, compact_name(phrase))), text))
 
 
 def product_base(text: str) -> str:
@@ -288,11 +296,24 @@ def procedure_name(phrase: str, lookup: dict | None):
     return names.get(name_key(phrase)) if names else None
 
 
+# "유방암 항암제" asks for the drugs filed under 유방암.
+_CANCER_DRUGS = re.compile(r"(\S+(?:암|종|종양)|\S*백혈병) ?(?:항암제|항암약|항암주사|항암치료|항암요법|항암|치료제|치료약|약)")
+
+
+def names_cancer(record: dict, phrase: str) -> bool:
+    """폐암 names the chapters 비소세포폐암 and 소세포폐암."""
+    names = criterion_facets(record).get("cancer", "").split("/")
+    return len(phrase) > 1 and any(name.strip().endswith(phrase) for name in names)
+
+
 def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
     key, _ = product_query(phrase)
     if canonical := aliases.get(key):
         return canonical
     phrase = official_phrase(phrase)
+    if cancer := _CANCER_DRUGS.fullmatch(phrase):
+        phrase = cancer[1]
+    phrase = CANCER_CHAPTERS.get(phrase, phrase)
     key, _ = product_query(phrase)
     if pair := procedure_name(phrase, lookup):
         phrase = normalize_query_text(pair[1])

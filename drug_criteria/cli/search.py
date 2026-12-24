@@ -21,7 +21,7 @@ from drug_criteria.contracts.site_series import (
 )
 from drug_criteria.search.local import (
     SIMILAR_NOTE, TIER_LABELS, CriterionGroup, benefit_candidates, offered_words, search_words, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
-    rank_criteria, rank_published, role_rank, search_phrase,
+    named_in_force, rank_criteria, rank_published, role_rank, search_phrase,
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
 from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET_LINK, code_shard, resolve_targets
@@ -627,8 +627,9 @@ def main() -> None:
         return all(facets.get(key) == value or key == "type" and value == "급여기준 (전체)"
                    for key, value in filters.items())
 
-    if coverage and target_day and not (brand or assignments or navigational or any(map(qualifies, records))):
-        candidates = title_candidates(lookup, effective, candidates,
+    if coverage and target_day and not (brand or assignments or navigational or any(
+            qualifies(record) and named_in_force(record, effective) for record in records)):
+        candidates = title_candidates(None if any(map(qualifies, records)) else lookup, effective, candidates,
                                       [row for editions in by_key.values() for row in editions if qualifies(row)])
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,

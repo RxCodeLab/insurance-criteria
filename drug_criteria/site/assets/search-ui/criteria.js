@@ -375,8 +375,9 @@ function rankedCriteria(terms){
     const navigational=view?.assignmentDay===coverageDates.current()?view.navigational:new Map();
     if(responsePin&&datedStatus()==='ready'&&!records.length&&!brand&&!assignments.size&&!navigational.size)
       candidates=SearchCore.benefitCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],careState);
-    if(!brand&&!assignments.size&&!navigational.size&&!records.some(qualifies))
-      candidates=SearchCore.titleCandidates(data.lookup.value,effective[0]||'',candidates,(rows||[]).filter(qualifies),careState);
+    if(!brand&&!assignments.size&&!navigational.size&&
+       !records.some(record=>qualifies(record)&&SearchCore.namedInForce(record,effective[0]||'',careState)))
+      candidates=SearchCore.titleCandidates(records.some(qualifies)?null:data.lookup.value,effective[0]||'',candidates,(rows||[]).filter(qualifies),careState);
     return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational});
   }
@@ -490,7 +491,7 @@ function readingNote(){
   if(pair)return '고시 영문 행위명: '+pair[0]+' → '+pair[1];
   const literal=SearchCore.parseQuery(queryTerms()[0]||'').literal;
   if(data.hiraProducts.value?.aliases?.[SearchCore.productQuery(literal)[0]])return '';
-  return SearchCore.everydayNames(everydayWords,literal).map(([word,official])=>`‘${word}’ → 고시 용어 ‘${official}’`).join(', ');
+  return [...SearchCore.everydayNames(everydayWords,literal),...SearchCore.chapterNames(literal)].map(([word,official])=>`‘${word}’ → 고시 용어 ‘${official}’`).join(', ');
 }
 function syncProcedureNote(section,heading){
   const text=readingNote();

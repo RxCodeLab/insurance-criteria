@@ -16,7 +16,7 @@ function criterionFacets(record){
   }
   if(record.series!=='hira_onc')return {area,type};
   const path=(record.class_header||'').split(' › ');
-  const cancer=path[1]==='주요 암종별 항암요법'?path[2]?.replace(/^\d+\.\s*/,'').split(/\s*\(/)[0].trim():'';
+  const cancer=path[1]==='주요 암종별 항암요법'?path[2]?.replace(/^[\d-]+\.\s*/,'').split(/\s*\(/)[0].trim():'';
   const stage=path.find(part=>/(?:^|\.\s*)투여단계\s*:/.test(part));
   const line=stage?.match(/투여단계\s*:\s*(\d+차(?: 이상| 또는 \d+차 이상)?)(?=\s*\(|\s*$)/)?.[1];
   return {area,type,cancer,line};

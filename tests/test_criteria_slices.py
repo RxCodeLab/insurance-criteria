@@ -209,7 +209,8 @@ def test_everyday_words_reach_published_criteria(tmp_path):
 
 @pytest.mark.parametrize(("typed", "leads"), {
     "충치": "우식", "스케일링": "치석제거", "독감 검사": "인플루엔자", "목디스크": "경추부", "허리디스크": "요추부", "연골주사": "hyaluronate",
-    "시험관아기": "보조생식", "간질약": "뇌전증약", "척추 MRI": "척추 자기공명",
+    "시험관아기": "보조생식", "간질약": "뇌전증약", "척추 MRI": "척추 자기공명", "뇌 MRI": "뇌, 뇌혈관", "고혈압약": "고혈압약제",
+    "골다공증약": "골다공증치료제", "B형간염 약": "B형간염치료제", "에이즈 약": "에이즈치료제", "유방 초음파": "유방·액와부",
 }.items())
 def test_everyday_words_lead_with_the_right_criterion(typed, leads):
     site = os.environ.get("CRITERIA_SLICE_SITE")
@@ -219,3 +220,14 @@ def test_everyday_words_lead_with_the_right_criterion(typed, leads):
                           text=True, capture_output=True)
     assert done.returncode == 0, done.stderr[-1000:]
     assert leads in json.loads(done.stdout)["groups"][0]["representative"]["title"]
+
+
+@pytest.mark.parametrize("typed", ["유방암", "유방암 항암제", "폐암", "위암 항암제", "간암 1차", "대장암", "대장암 1차", "백혈병 항암제"])
+def test_a_cancer_leads_with_the_drugs_filed_under_it(typed):
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if not site:
+        pytest.skip("published site only")
+    done = subprocess.run([sys.executable, "-m", "drug_criteria.cli.search", "--no-open", "--json", "--site", site, typed],
+                          text=True, capture_output=True)
+    assert done.returncode == 0, done.stderr[-1000:]
+    assert json.loads(done.stdout)["groups"][0]["representative"]["target"].startswith("hira_onc:")
