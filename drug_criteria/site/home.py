@@ -27,7 +27,7 @@ __BASE_CSS__
 __SEARCH_CSS__
 </style>__COVERAGE_STYLE__</head><body>
 <h1>__MAIN_TITLE__</h1>
-<div class="bar"><div class="bar-input" role="search" aria-label="급여기준 검색"><input id="q" type="search" autocomplete="off" placeholder="__PLACEHOLDER__" aria-label="검색어" aria-describedby="search-scope query-help" enterkeyhint="search"></div>__SCOPE__<p id="query-help">검색어의 시행일 형식 <span>YYYY-MM-DD</span>__STAGE4B_QUERY_HELP__</p>__DATE_CONTROL__<nav class="result-navigation" aria-label="검색 결과 바로가기"><p id="result-counts" role="status"></p></nav></div>
+<div class="bar"><div class="bar-input" role="search" aria-label="급여기준 검색"><input id="q" type="search" autocomplete="off" placeholder="__PLACEHOLDER__" aria-label="검색어" aria-describedby="search-scope query-help" enterkeyhint="search"></div>__SCOPE__<p id="query-help">보험코드__STAGE4B_CODES__, 시행일(<span>YYYY-MM-DD</span>)로도 찾습니다__STAGE4B_LINK__</p>__DATE_CONTROL__<nav class="result-navigation" aria-label="검색 결과 바로가기"><p id="result-counts" role="status"></p></nav></div>
 __INTRO__
 <div id="search-recovery" aria-live="polite"></div>
 <main><div id="status" class="meta" aria-live="polite"><p>급여기준 검색 자료를 불러오는 중…</p></div>
@@ -46,7 +46,11 @@ def search_chips(examples: list[tuple[str, str]]) -> str:
     )
 
 
-def intro_html(documents: list[dict]) -> str:
+# What a first visitor may type: an everyday word, a body part with a test, a product name, a disease.
+EXAMPLE_SEARCHES = ("충치", "척추 MRI", "키트루다", "당뇨약")
+
+
+def intro_html(documents: list[dict], *, examples: bool = False) -> str:
     latest_effective = latest_effective_date(documents)
     if not latest_effective:
         chips = [("다파글리플로진", "다파글리플로진"), ("자렐토", "자렐토")]
@@ -61,7 +65,8 @@ def intro_html(documents: list[dict]) -> str:
                 ingredients.setdefault(" ".join(ingredient.lower().split()), ingredient)
     date = iso_date(latest_effective)
     chips = [(name, name) for name in list(ingredients.values())[:4]] + [(date, f"{date} 시행분")]
-    return f'<section id="intro" class="intro"><p class="examples">최근 바뀐 기준 {search_chips(chips)}</p></section>'
+    words = f'<p class="examples">검색 예 {search_chips([(word, word) for word in EXAMPLE_SEARCHES])}</p>' if examples else ""
+    return f'<section id="intro" class="intro">{words}<p class="examples">최근 바뀐 기준 {search_chips(chips)}</p></section>'
 
 
 INDEX_DESCRIPTION = ("건강보험 급여기준이 언제 어떻게 바뀌었는지 시행일별로 찾아봅니다. "
@@ -132,8 +137,8 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         .replace("__SCOPE__", scope)
         .replace("__HIRA_PRODUCT_SOURCE__", (f'<p class="meta">약가기준 출처 <a href="{SOURCE_PAGE}">'
                                              f'{SOURCE_CREDIT}</a></p>') if product_digest else "")
-        .replace("__STAGE4B_QUERY_HELP__", (' · 치료재료·행위 코드, <span>산정특례 V코드</span> · '
-                                             '<a href="targets/material.html?mode=all" data-coverage-link>치료재료 품명 찾기</a>')
+        .replace("__STAGE4B_CODES__", "·행위 코드·<span>산정특례 V코드</span>" if stage4b_digest else "")
+        .replace("__STAGE4B_LINK__", ' · <a href="targets/material.html?mode=all" data-coverage-link>치료재료 품명 찾기</a>'
                  if stage4b_digest else "")
         .replace("__DATE_CONTROL__", date_control(search=True, collected=collected) if coverage is not None else "")
         .replace("__COVERAGE_STYLE__", coverage_style() if coverage is not None else "")
@@ -142,7 +147,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         .replace("__PLACEHOLDER__", "약·행위·치료재료 이름, 코드, 고시번호" if notes else "성분명·제품명·시행일")
         .replace("__BASE_CSS__", compact_css("site.css") + compact_css("notice.css"))
         .replace("__SEARCH_CSS__", (ASSETS / "search.css").read_text(encoding="utf-8").rstrip("\n"))
-        .replace("__INTRO__", intro_html(documents or []))
+        .replace("__INTRO__", intro_html(documents or [], examples=bool(notes)))
         .replace("__SEARCH_JS__", search_script())
         .replace("__ACTION_LABELS__", json.dumps(ACTION_LABELS, ensure_ascii=False, separators=(",", ":")))
         .replace("__ROLE_RANKS__", json.dumps(role_ranks, ensure_ascii=False, separators=(",", ":")))

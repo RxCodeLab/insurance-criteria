@@ -339,8 +339,7 @@ def test_date_control_carries_the_last_collection_date_on_every_page_kind():
     from drug_criteria.site.coverage import date_control
     from drug_criteria.site.targets import target_page
     notice = ('<p id="care-date-stale" hidden><span id="care-date-collected">자료는 2026-12-08까지 확인 · </span>'
-              '<span id="care-date-unchecked"></span>'
-              '<button id="care-date-today" type="button" hidden>오늘로 보기</button></p>')
+              '<span id="care-date-unchecked"></span></p>')
     for markup in (date_control(collected="20261208"), date_control(search=True, collected="20261208")):
         assert 'id="care-date-control" data-collected="20261208" hidden>' in markup
         assert markup.endswith(notice + "</div>")
@@ -1152,7 +1151,7 @@ def test_detail_uses_stable_revision_anchors_and_links_inside_collapsed_history(
     for number, edition in enumerate((current, history), 1):
         summary, body = edition.split("</summary>", 1)
         assert f'id="revision-{number}"' in summary
-        assert "Detachable coil의 급여기준" in summary
+        assert "Detachable coil의 급여기준" not in summary.split("<summary", 1)[1]
         assert "data-coverage-state" in summary
         assert 'target="_blank" rel="noopener">보건복지부 보험급여 고시 원문</a>' in body
 

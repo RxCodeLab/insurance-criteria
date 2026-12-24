@@ -23,13 +23,13 @@ DATE_CONTROL = (
     '<div id="care-date-editor" hidden><label for="care-date">진료일</label> '
     '<input id="care-date" type="date" min="0001-01-01" max="9999-12-31" '
     'aria-describedby="care-date-scope care-date-error"> '
+    '<button id="care-date-today" type="button" hidden>오늘로 보기</button> '
     '<button id="care-date-done" type="button">완료</button> '
     '<button id="care-date-cancel" type="button">취소</button>'
     '<p id="care-date-error" role="status"></p></div>__STALE__</div>'
 )
 STALE_NOTICE = ('<p id="care-date-stale" hidden><span id="care-date-collected">자료는 __COLLECTED_ISO__까지 확인 · </span>'
-                '<span id="care-date-unchecked"></span>'
-                '<button id="care-date-today" type="button" hidden>오늘로 보기</button></p>')
+                '<span id="care-date-unchecked"></span></p>')
 IN_FORCE_ONLY = ('<label class="care-date-filter"><input id="in-force-only" type="checkbox" '
                  'aria-describedby="care-date-scope"> 시행 중만</label>')
 REGISTRY_FIELDS = ("수록 방식", "수록 건수", "확인한 범위")

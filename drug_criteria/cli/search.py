@@ -20,7 +20,7 @@ from drug_criteria.contracts.site_series import (
     series_evidence, series_name, stay_line,
 )
 from drug_criteria.search.local import (
-    SIMILAR_NOTE, TIER_LABELS, CriterionGroup, benefit_candidates, offered_words, search_words, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
+    SIMILAR_NOTE, TIER_LABELS, TITLE_WORDS, CriterionGroup, benefit_candidates, offered_words, search_words, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
     named_in_force, rank_criteria, rank_published, role_rank, search_phrase, stands,
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
@@ -111,8 +111,8 @@ def group_summary(group, badge=False):
         end = member.get("valid_to") or matched.get("valid_to")
         when = ([f"{date_label(start)} 시행"] if start else []) + ([f"{date_label(end)} 종료"] if end else [])
         summary = ", ".join([f"다른 판의 {summary}", matched["care_state"], *when])
-    # A title match is visible in the title itself; the browser card leaves it out too.
-    if (badge and group.tier != "related") or summary == "제목 문구 일치":
+    # A title match, whole or word by word, is visible in the title itself; the browser card leaves it out too.
+    if (badge and group.tier != "related") or summary in ("제목 문구 일치", TITLE_WORDS):
         summary = ""
     return summary
 

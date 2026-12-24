@@ -29,6 +29,8 @@
       provenDay?'':
       uncertain?'선택한 진료일의 적용판을 확인할 수 없습니다.':'선택한 진료일에 시행 중인 판 없음';
     note.hidden=!note.textContent;
+    // The status beside the date already says so; the line is only read out.
+    note.className=applicable.length===1?'meta read-only':'meta';
   });
   function undecided(){
     const rank=state=>UNDECIDED.indexOf(state?.dataset.status||state?.textContent);

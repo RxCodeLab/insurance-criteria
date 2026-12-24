@@ -487,7 +487,7 @@ def test_only_the_input_row_is_pinned_and_help_follows_in_flow():
     assert ".bar{position:sticky" not in page and "#search-scope{position:sticky" not in page
     assert re.search(
         r'id="q"[^>]*aria-describedby="search-scope query-help"[^>]*></div><p id="search-scope">[^<]*</p><p id="query-help">[^<]*'
-        r'<span>YYYY-MM-DD</span></p><nav[^>]*aria-label="검색 결과 바로가기"><p id="result-counts"',
+        r'<span>YYYY-MM-DD</span>\)로도 찾습니다</p><nav[^>]*aria-label="검색 결과 바로가기"><p id="result-counts"',
         page,
     )
     assert re.search(r'<p id="search-scope">보건복지부 고시·심평원 보험인정기준과 식약처 허가사항을 찾습니다\. 심평원 책자 기준은 제목·분류·날짜로 찾습니다\.</p>', page)
@@ -564,6 +564,8 @@ def test_home_example_slots_are_unique_by_search_phrase():
     ]
     chips = re.findall(r'data-q="([^"]+)"', home.intro_html([document]))
     assert chips[:-1] == ["Drug Name", "Second", "Third", "Fourth"]
+    chips = re.findall(r'data-q="([^"]+)"', home.intro_html([document], examples=True))
+    assert chips[:5] == [*home.EXAMPLE_SEARCHES, "Drug Name"]
 
 
 def test_hira_search_and_static_detail_share_ascii_host_policy():

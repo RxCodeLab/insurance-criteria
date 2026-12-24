@@ -145,8 +145,9 @@ test('an MFDS result settling last puts the empty criterion panel ahead of the p
   const results = nodes.get('#results').children;
   assert.equal(results[0].id, 'sec-criteria');
   assert.equal(results[1].id, 'sec-hira-products');
-  assert.equal(results[0].children.length, 1);
-  assert.equal(results[0].children[0].tagName, 'P');
+  assert.match(results[0].children[0].textContent, /^‘키트루다’ → 성분명 ‘.+’$/);
+  assert.equal(results[0].children.length, 2);
+  assert.equal(results[0].children[1].tagName, 'P');
   assert.match(results[0].textContent, /일치하는 급여기준 없음/);
 });
 
@@ -254,9 +255,9 @@ for (const mobile of [false, true]) {
     const results = nodes.get('#results').children;
     assert.deepEqual(results.map(node => node.id), ['sec-criteria', 'sec-hira-products', 'sec-mfds', 'sec-hira-other']);
     const [status, price, licenses, other] = results;
-    assert.equal(status.children.length, 1);
-    assert.equal(status.children[0].tagName, 'P');
-    assert.match(status.children[0].children.at(-1).href, /admRulId=37382/);
+    assert.equal(status.children.length, 2);
+    assert.equal(status.children[0].textContent, '‘멕쿨’ → 성분명 ‘metoclopramide’');
+    assert.match(status.children[1].children.at(-1).href, /admRulId=37382/);
     assert.equal(price.firstElementChild.textContent, '약가기준 품목 4개 · 삭제·비급여 32개');
     assert.match(nodes.get('#result-counts').textContent, /약가 4개/);
     assert.deepEqual(nodes.get('#result-counts').children.map(link=>link.href),['#sec-hira-products','#mfds-product']);

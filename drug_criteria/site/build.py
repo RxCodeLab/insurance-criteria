@@ -62,8 +62,7 @@ def search_checked_through(inputs: SiteInputs, groups) -> str:
     sources = {criterion_collection_source(record) for group in groups for record in group}
     if inputs.mfds_items:
         sources.add("mfds")
-    if inputs.hira_products:
-        sources.add("hira_products")
+    # A price row is compared with its own start date, so the price list, often a day behind, does not hold the criteria back.
     # Reviewed stage4b snapshots are not collected daily; their pages and rows carry their own check dates.
     return inputs.checked_through(*sources)
 

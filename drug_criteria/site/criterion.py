@@ -168,10 +168,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
     if drug:
         parts.append(f'<p class="ingredient-search"><a href="../{html_escape(drug["target"])}"{coverage_link}>'
                      f'{html_escape(drug["label"])} {TARGET_LINK}</a></p>')
-    if current is not None and series == "mohw_benefit":
-        parts.append('<p class="meta"><a href="../coverage/index.html" data-coverage-link>수록 범위</a></p>'
-                     + date_control(collected=collected))
-    elif layout:
+    if layout:
         parts.append(date_control(collected=collected))
     if layout:
         sections = [("criterion-current", "기준")]
@@ -299,7 +296,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         if layout:
             evidence_badge = ' · 종료일 미확인' if record.get("end_unknown") else ""
             edition_title = (f'<span class="edition-title">{html_escape(record["title"])}</span>'
-                             if len(items) > 1 else "")
+                             if record["title"] != title else "")
             heading_html = (
                 f'<h3 id="{revision_id}" tabindex="-1">{legacy_anchor}{edition_title}'
                 f'<span class="edition-date"><span{date_role}>{html_escape(effective)}</span>{evidence_badge}{joint} '
@@ -316,8 +313,8 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
             f'<article{scope}{"" if layout else current_scope} data-title="{html_escape(record["title"])}" data-date="{html_escape(date)}" '
             f'data-notice="{html_escape(record["notice_number"])}" data-url="{html_escape(notice_url)}"{incomplete}>'
             f"{heading_html}"
-            f'{revision_title}<p class="meta">{source}{current_note}</p>{attachment}{credit_html}{evidence_html}{history_html}'
-            f'{diff}{operative}{body}{back_link}</article>'
+            f'{revision_title}<p class="meta">{source}{current_note}</p>{evidence_html}{operative}{body}'
+            f'{diff}{history_html}{attachment}{credit_html}{back_link}</article>'
         )
         if layout:
             parts.append("</details>")
@@ -339,6 +336,8 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         focusable = ' tabindex="-1"' if layout else ""
         parts.append(f'<section class="siblings"{sibling_id}><h2{focusable}>같은 분류의 급여기준</h2>'
                      f'<ul>{links}</ul></section>')
+    if current is not None and series == "mohw_benefit":
+        parts.append('<p class="meta"><a href="../coverage/index.html" data-coverage-link>수록 범위</a></p>')
     if layout:
         parts.append("</div></div>")
     parts.append("</main>\n<footer>" + FOOTER_LABEL_PLACEHOLDER + '<a href="'

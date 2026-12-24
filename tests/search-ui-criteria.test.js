@@ -926,3 +926,63 @@ test('separate facts are whole items without a dot between them',()=>{
   assert.deepEqual(line.children.filter(node=>node.tagName==='SPAN').map(node=>node.textContent),
     ['보험코드 073100380','상한금액 1,168원 / 정']);
 });
+
+const cardText = card => {
+  const find = (node, name) => node.children?.flatMap(child => typeof child !== 'object' ? [] :
+    [...(String(child.className).split(' ').includes(name) ? [child] : []), ...find(child, name)]) || [];
+  return {whole: find(card, 'criterion-text')[0]?.textContent, start: find(card, 'text-start')[0]?.textContent,
+    match: find(card, 'document-match')[0]?.textContent, summary: find(card, 'show-body')[0]?.textContent};
+};
+
+test('a criterion in force shows a short text whole and says when only the start of a long one is shown', async () => {
+  const row = (key, body, more = {}) => ({...criterion, key, sequence: `${key}:1`, title: `Alpha ${key}`, body, ...more});
+  const long = `Alpha 첫 조건. ${'다음 조건을 모두 만족함. '.repeat(30)}끝`;
+  const rows = [row('short', '짧은 본문 전체.'), row('long', long), row('partial', '짧은 일부.', {partial: true}),
+    row('ended', '끝난 기준 본문.')];
+  const {document} = await datedCriteriaPage('Alpha', '20261201', rows,
+    [['20260101'], ['20260101'], ['20260101'], ['20260101', '20260601']]);
+  const cards = document.getElementById('sec-criteria').children.filter(node => node.tagName === 'ARTICLE');
+  const shown = Object.fromEntries(cards.map(card => [card.dataset.targetId, cardText(card)]));
+  assert.equal(shown.short.whole.trim(), '짧은 본문 전체.');
+  assert.equal(shown.short.start, undefined);
+  assert.equal(shown.long.whole, undefined);
+  assert.ok(shown.long.start.endsWith(' …') && long.startsWith(shown.long.start.slice(0, -2)));
+  assert.equal(shown.long.summary, '본문 전체 보기');
+  assert.equal(shown.partial.whole, undefined);
+  assert.match(shown.partial.start, /…$/);
+  assert.equal(shown.ended, undefined);
+});
+
+test('a card found by its text shows the matching passage once', async () => {
+  const body = `첫 조건. ${'다음 조건을 모두 만족함. '.repeat(30)}특이단어 조건.`;
+  const rows = [{...criterion, key: 'long', sequence: 'long:1', title: '긴 기준', body},
+    {...criterion, key: 'short', sequence: 'short:1', title: '짧은 기준', body: '특이단어 조건.'}];
+  const {document} = await datedCriteriaPage('특이단어', '20261201', rows, [['20260101'], ['20260101']]);
+  const [long, short] = ['long', 'short'].map(key =>
+    cardText(document.getElementById('sec-criteria').children.find(node => node.dataset?.targetId === key)));
+  assert.match(long.start, /^….*특이단어/);
+  assert.equal(long.match, undefined);
+  assert.match(short.whole, /특이단어/);
+  assert.equal(short.match, undefined);
+});
+
+test('many regimens offer each cancer with its number and keep the order', async () => {
+  const cancers = ['위암', '비소세포폐암', '비소세포폐암', '두경부암', '유방암', '자궁경부암', '비소세포폐암', '위암', '기타 항암제 병용요법', '기타 항암제 병용요법', '기타 항암제 병용요법', '기타 항암제 병용요법'];
+  const rows = cancers.map((cancer, index) => ({...criterion, key: `k${index}`, sequence: `k${index}:1`, series: 'hira_onc',
+    title: `Alpha ${String(index).padStart(2, '0')}`, class_header: `항암요법 › 주요 암종별 항암요법 › 1. ${cancer}`, link_only: true}));
+  const {document, run} = page('?q=Alpha', url => url === 'search-index.json' ? rows : [], {}, {filters: true});
+  await settled();
+  const list = document.getElementById('sec-criteria');
+  const narrow = () => list.children.find(node => String(node.className).includes('narrow'));
+  const buttons = () => narrow().children.filter(node => node.tagName === 'BUTTON');
+  const order = () => list.children.filter(node => node.tagName === 'ARTICLE').map(node => node.dataset.targetId);
+  const before = order();
+  assert.deepEqual(buttons().map(node => node.textContent),
+    ['비소세포폐암 3', '위암 2', '두경부암 1', '유방암 1', '암종 2개 더']);
+  buttons().at(-1).fire('click');
+  assert.deepEqual(buttons().map(node => node.textContent).slice(4), ['자궁경부암 1', '기타 항암제 병용요법 4']);
+  buttons()[0].fire('click');
+  assert.equal(run('activeFilters.cancer'), '비소세포폐암');
+  assert.equal(narrow(), undefined);
+  assert.deepEqual(order(), before.filter(key => ['k1', 'k2', 'k6'].includes(key)));
+});

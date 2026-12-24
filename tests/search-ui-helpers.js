@@ -62,7 +62,7 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
       },
       querySelector(selector) {
         if (selector === ':scope>.empty') return this.children.find(child => child.className === 'empty');
-        return null;
+        return /^\.[\w-]+$/.test(selector) ? this.querySelectorAll(selector)[0] ?? null : null;
       },
       querySelectorAll(selector) {
         const classes = selector.split(',').map(part => part.trim().replace(/^\./, ''));
@@ -83,6 +83,8 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
       getAttribute(key) { return key === 'href' ? this.href : this.attributes?.[key]; },
       hasAttribute(key) { return this.getAttribute(key) !== undefined; },
     };
+    // A failed assertion prints the node. Following parents too would print the page over and over until memory runs out.
+    Object.defineProperty(node, 'parentElement', {writable: true, value: undefined});
     return node;
   }
   document.createElement = element;

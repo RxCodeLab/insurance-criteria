@@ -31,7 +31,13 @@ function stayLine(stay){
   return stay.state==='stayed'?`${notice} 중 이 기준이 집행정지되어 ${day}부터 적용되지 않음${effect}${lasting}`
     :`${notice}의 변경이 집행정지(${day} 결정)되어 변경 전 기준이 적용됨${effect}${lasting}`;
 }
-function revisionNode(record,latest,primary=false,recent=null){
+// A criterion in force shows its own text: whole when it is short, otherwise from the start.
+const WHOLE_TEXT=280,TEXT_START=120;
+function runsOnCareDate(record){
+  const day=coverageDates?.current?.(),member=careDateMember(record);
+  return activeOnCareDate(record)||Boolean(member&&careState(record)==='해당일 확인 불가'&&CoverageDate.proven(member,day)?.state==='시행 중');
+}
+function revisionNode(record,latest,primary=false,recent=null,withText=false){
   const hira=Boolean(record.hira_url);
   const revision=el('div',undefined,primary?'criterion-revision is-primary':'criterion-revision');
   Object.assign(revision.dataset,{memberId:record.sequence,targetId:record.key,edition:record.notice_number,
@@ -138,8 +144,9 @@ function revisionNode(record,latest,primary=false,recent=null){
     const regimen=[cancer,line].filter(Boolean).join(' ');
     if(regimen)revision.append(el('p',regimen,'criterion-regimen'));
     row.append(badges,head);
-    if(record.end_unknown)row.append(el('span','종료일 미확인','criterion-end'));
-    row.append(el('span',area||'영역 미확인','criterion-area'),el('span',sourceName(record),'criterion-source'),source);
+    if(record.end_unknown&&!runsOnCareDate(record))row.append(el('span','종료일 미확인','criterion-end'));
+    if(!regimen)row.append(el('span',area||'영역 미확인','criterion-area'));
+    row.append(el('span',sourceName(record),'criterion-source'),source);
     revision.append(row);
   }else revision.append(head,source);
   if(currentNote){source.append(currentNote);coverageDates?.paintState(state);}
@@ -176,7 +183,8 @@ function revisionNode(record,latest,primary=false,recent=null){
       ...record.addendum.map(article=>el('p',article)));
     revision.append(articles);
   }
-  if(record.notice_history?.length){
+  // The page a card opens has the notices one by one; here they explain why a regimen no longer runs.
+  if(record.notice_history?.length&&!(filterHost&&primary&&runsOnCareDate(record))){
     const steps=el('ul');
     for(const step of record.notice_history){
       const item=el('li',`${dateLabel(step.effective_date)} ${step.kind}, 공고 제${step.notice}호`+
@@ -206,6 +214,17 @@ function revisionNode(record,latest,primary=false,recent=null){
     }));
   }
   if(record.link_only){if(filterHost&&primary&&attachment)revision.append(attachment);return revision;}
+  const text=withText&&runsOnCareDate(record)?Array.from((record.body||'').replace(/\s+/g,' ').trim()):[];
+  if(text.length){
+    revision.dataset.text='';
+    if(text.length<=WHOLE_TEXT&&!record.partial&&!record.truncated){
+      const {body}=noticeBody(record);body.className+=' criterion-text';
+      revision.append(body);
+      return revision;
+    }
+    summary.prepend(el('span',text.slice(0,TEXT_START).join('').replace(/\s+\S*$/,'')+' …','text-start'));
+    summary.children[1].textContent='본문 전체 보기';
+  }
   if(record.series&&record.attribution)revision.append(credit);
   revision.append(lazyDetails(summary,details=>{
     if(filterHost&&primary){
@@ -259,7 +278,8 @@ function criterionNode(items){
   article.append(heading);
   const partsByRevision=new Map();
   const drawRevision=(record,primary=false)=>{
-    const revision=revisionNode(record,primary&&latest===record,primary,primary&&latest!==record?latest:null);
+    const revision=revisionNode(record,primary&&latest===record,primary,primary&&latest!==record?latest:null,
+      filterHost&&primary&&items.tier!=='semantic');
     if(record===items.matched&&record!==newest){
       const link=revision.querySelector('.revision-source > a');
       const evidence=el('p',matchEditionLabel(record,items.matchType),'meta edition-match');
@@ -276,7 +296,7 @@ function criterionNode(items){
     const label=historicalMatch?matchEditionLabel(items.matched,items.matchType):items.matchType;
     const labelled=tierLabel&&!historicalMatch&&items.tier!=='related';
     // The heading above already shows a title match.
-    const obvious=!historicalMatch&&items.matchType==='제목 문구 일치';
+    const obvious=!historicalMatch&&['제목 문구 일치',SearchCore.TITLE_WORDS].includes(items.matchType);
     const evidence=el('p',labelled||obvious?'':label,'meta evidence-summary');
     if(historicalMatch){
       const source=items.matched.source_url||(!items.matched.hira_url&&noticeLink(items.matched.sequence).href);
@@ -285,8 +305,10 @@ function criterionNode(items){
     if(evidence.textContent)article.append(evidence);
     if(items.matchType.includes('본문')&&!items.matched.link_only){
       const query=criteriaMeaning([view?.query||'']).terms[0];
-      const snippet=documentMatch(items.matched,[query].filter(Boolean));
-      if(snippet)article.append(snippet);
+      const snippet=documentMatch(items.matched,[query].filter(Boolean)),start=historicalMatch?null:article.querySelector('.text-start');
+      // A card that shows the whole text already shows the words; one that shows the start shows them in its place.
+      if(snippet&&start)start.replaceChildren(...snippet.childNodes);
+      else if(snippet&&(historicalMatch||!article.querySelector('.criterion-text')))article.append(snippet);
     }
     const route=view?.routeEvidence?.get(items.matched.sequence.split(':').at(-1));
     const location=route?.locator?.find(proof=>proof.locator)?.locator;
@@ -527,15 +549,53 @@ function readingNote(){
   const pair=matchedProcedure();
   if(pair)return '고시 영문 행위명: '+pair[0]+' → '+pair[1];
   const literal=SearchCore.parseQuery(queryTerms()[0]||'').literal;
-  if(data.hiraProducts.value?.aliases?.[SearchCore.productQuery(literal)[0]])return '';
+  const [name]=SearchCore.productQuery(literal),ingredient=data.hiraProducts.value?.aliases?.[name];
+  if(ingredient)return ingredient===name?'':`‘${literal}’ → 성분명 ‘${ingredient}’`;
   return [...SearchCore.everydayNames(everydayWords,literal),...SearchCore.chapterNames(literal)].map(([word,official])=>`‘${word}’ → 고시 용어 ‘${official}’`).join(', ');
 }
 function syncProcedureNote(section,heading){
   const text=readingNote();
   if(!text){section.procedureNote?.remove();section.procedureNote=null;return}
-  const note=section.procedureNote??=el('p',undefined,'meta');
+  const note=section.procedureNote??=el('p',undefined,'meta reading-note');
   if(note.textContent!==text)note.textContent=text;
   if(!note.parentElement)section.insertBefore(note,section.children[heading?1:0]||null);
+}
+// One drug can have dozens of regimens, and the reader knows the cancer: name each with its number, without changing the order.
+const NARROW_FROM=8,NARROW_SHOWN=4;
+function cancerCounts(groups){
+  const counts=new Map();
+  if(!filterHost||activeFilters.cancer||groups.length<NARROW_FROM)return [];
+  for(const items of groups){
+    const {cancer}=criterionFacets(items[0]);
+    if(cancer&&items.tier!=='semantic')counts.set(cancer,(counts.get(cancer)||0)+1);
+  }
+  const last=([name])=>Number(name.startsWith('기타'));
+  return counts.size>2?[...counts].sort((a,b)=>last(a)-last(b)||b[1]-a[1]||a[0].localeCompare(b[0],'ko')):[];
+}
+function syncNarrow(list,groups){
+  const counts=cancerCounts(groups),key=JSON.stringify(counts);
+  if(list.narrow?.dataset.key===key)return;
+  list.narrow?.remove();list.narrow=null;
+  if(!counts.length)return;
+  const node=list.narrow=el('p','암종으로 좁히기','examples narrow');
+  node.dataset.key=key;
+  const add=([cancer,count])=>{
+    const button=el('button',`${cancer} ${count}`);button.type='button';
+    button.setAttribute('aria-label',`${cancer} ${count}개만 보기`);
+    button.addEventListener('click',()=>{
+      manualFilters.cancer=cancer;applyQuery(false);updateCriteria();
+      list.heading.focus({preventScroll:true});
+    });
+    node.append(button);
+    return button;
+  };
+  counts.slice(0,NARROW_SHOWN).forEach(add);
+  const rest=counts.slice(NARROW_SHOWN);
+  if(rest.length){
+    const more=el('button',`암종 ${rest.length}개 더`);more.type='button';
+    more.addEventListener('click',()=>{more.remove();rest.map(add)[0].focus()});
+    node.append(more);
+  }
 }
 function criteriaNode(groups){
   const section=el('section',undefined,'block criteria');section.id='sec-criteria';
@@ -630,7 +690,12 @@ function reconcileCriteria(list,groups){
   }
   if(list.note&&!nodes.includes(list.note))list.note.remove();
   syncProcedureNote(section,heading);
-  const firstCard=section.procedureNote?2:1;
+  syncNarrow(list,groups);
+  let firstCard=section.procedureNote?2:1;
+  if(list.narrow){
+    if(section.children[firstCard]!==list.narrow)section.insertBefore(list.narrow,section.children[firstCard]||more);
+    firstCard++;
+  }
   for(const [index,node] of nodes.entries()){
     const position=section.children[index+firstCard];
     if(position!==node)section.insertBefore(node,position||more);

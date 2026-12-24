@@ -9,7 +9,6 @@
 #care-date-error{flex-basis:100%;margin:0;color:var(--del)}
 #care-date-error:empty{position:absolute}
 #care-date-stale{flex-basis:100%;margin:0;color:var(--fg)}
-#care-date-stale button{margin-left:.35rem}
 .coverage-state[hidden]{display:none}
 .coverage-table{border-collapse:collapse;width:100%}
 .coverage-table th,.coverage-table td{word-break:keep-all;padding:.55rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
