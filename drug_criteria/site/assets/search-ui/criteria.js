@@ -36,10 +36,6 @@ const WHOLE_TEXT=280,TEXT_START=120;
 // The same rule as TEXT_GAP in contracts/site_series.py: the published text leaves a part out.
 const TEXT_GAP=/생\s*략\s*[>)〉》\]]|현행과\s*같음|(?:- 다\s*음 -|다음과 같이 산정함\.|다음과 같은 경우에 (?:시행 시 )?요양급여(?:로 인정)?함\.)\s*$/;
 const textGapNote=()=>el('p','이 본문에는 빠진 부분이 있습니다. 이전 개정이나 고시 원문에서 확인하세요.','meta');
-function runsOnCareDate(record){
-  const day=coverageDates?.current?.(),member=careDateMember(record);
-  return activeOnCareDate(record)||Boolean(member&&careState(record)==='해당일 확인 불가'&&CoverageDate.proven(member,day)?.state==='시행 중');
-}
 function revisionNode(record,latest,primary=false,recent=null,withText=false){
   const hira=Boolean(record.hira_url);
   const revision=el('div',undefined,primary?'criterion-revision is-primary':'criterion-revision');
@@ -147,7 +143,7 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false){
     const regimen=[cancer,line].filter(Boolean).join(' ');
     if(regimen)revision.append(el('p',regimen,'criterion-regimen'));
     row.append(badges,head);
-    if(record.end_unknown&&!runsOnCareDate(record))row.append(el('span','종료일 미확인','criterion-end'));
+    if(record.end_unknown&&!stands(record))row.append(el('span','종료일 미확인','criterion-end'));
     if(!regimen)row.append(el('span',area||'영역 미확인','criterion-area'));
     row.append(el('span',sourceName(record),'criterion-source'),source);
     revision.append(row);
@@ -187,7 +183,7 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false){
     revision.append(articles);
   }
   // The page a card opens has the notices one by one; here they explain why a regimen no longer runs.
-  if(record.notice_history?.length&&!(filterHost&&primary&&runsOnCareDate(record))){
+  if(record.notice_history?.length&&!(filterHost&&primary&&stands(record))){
     const steps=el('ul');
     for(const step of record.notice_history){
       const item=el('li',`${dateLabel(step.effective_date)} ${step.kind}, 공고 제${step.notice}호`+
@@ -217,7 +213,7 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false){
     }));
   }
   if(record.link_only){if(filterHost&&primary&&attachment)revision.append(attachment);return revision;}
-  const text=withText&&runsOnCareDate(record)?Array.from((record.body||'').replace(/\s+/g,' ').trim()):[];
+  const text=withText&&stands(record)?Array.from((record.body||'').replace(/\s+/g,' ').trim()):[];
   if(text.length){
     const partly=record.partial||record.truncated,gap=TEXT_GAP.test(record.body);
     revision.dataset.text='';
