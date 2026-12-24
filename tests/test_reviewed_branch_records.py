@@ -39,7 +39,7 @@ def coverage(records):
         (TAVI_NEW, None, None, "행위"),
         (SEEG_OLD, "20221101", None, "치료재료"),
         (SEEG_NEW, None, None, "치료재료"),
-        ("e6d2fb0c03ea9180", "20240101", None, "행위"),
+        ("264fbea76dda31b8", "20240101", None, "행위"),
         ("9cbc11e411fcba17", "20220901", None, "치료재료"),
     ):
         record = records[revision]
@@ -296,7 +296,7 @@ def test_reviewed_route_grants_reject_changed_destination_and_withheld_seeg(cove
 
 
 @pytest.mark.parametrize("revision", [TAVI_ROOT, TAVI_OLD, TAVI_NEW, SEEG_OLD, SEEG_NEW,
-                                      "e6d2fb0c03ea9180", "9cbc11e411fcba17"])
+                                      "264fbea76dda31b8", "9cbc11e411fcba17"])
 def test_quoted_spans_are_in_verified_original_source(records, coverage, revision):
     verify_reviewed_source_cells(DATA, {revision: records[revision]})
     for published, claim in zip(reviewed_claims(coverage).get(revision, []), records[revision]["claims"], strict=True):
