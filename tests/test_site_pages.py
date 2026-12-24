@@ -609,14 +609,19 @@ def test_feed_ids_and_links_use_the_site_address():
     assert f'href="{site}criteria/a.html#x"' in feed
 
 
-def test_the_published_script_only_loses_notes_and_indentation(tmp_path):
-    from drug_criteria.site.assets import ASSETS, search_script
+def test_the_published_script_only_loses_notes_and_spacing(tmp_path):
+    from drug_criteria.site.assets import ASSETS, inline_script, search_script
 
     files = (ASSETS / "search-ui" / "order.txt").read_text(encoding="utf-8").splitlines()
-    source = "".join((ASSETS / name).read_text(encoding="utf-8") for name in files)
-    # Dropping line starts is safe only while no template or string continues on the next line.
-    assert all(len(re.findall(r"(?<!\\)`", line)) % 2 == 0 and not line.endswith("\\") for line in source.splitlines())
-    script = search_script()
-    assert "\n//" not in script and len(script) < len(source)
-    (tmp_path / "page.js").write_text(script, encoding="utf-8")
-    subprocess.run(["node", "--check", str(tmp_path / "page.js")], check=True)
+    for name, source in (("search", "".join((ASSETS / name).read_text(encoding="utf-8") for name in files)),
+                         ("date", (ASSETS / "coverage-date.js").read_text(encoding="utf-8"))):
+        lines = source.splitlines()
+        # Joining lines is safe only while no template, string or note runs up to the end of one.
+        assert all(len(re.findall(r"(?<!\\)`", line)) % 2 == 0 and not line.endswith("\\") for line in lines)
+        assert not [line for line in lines if not line.strip().startswith("//") and re.search(r"[;{},)\]] *// ", line)]
+        script = search_script() if name == "search" else inline_script(source)
+        assert "\n//" not in script and len(script) < len(source)
+        dropped = re.compile(r"\s+")
+        assert dropped.sub("", script) == dropped.sub("", "".join(line for line in lines if not line.strip().startswith("//")))
+        (tmp_path / f"{name}.js").write_text(script, encoding="utf-8")
+        subprocess.run(["node", "--check", str(tmp_path / f"{name}.js")], check=True)

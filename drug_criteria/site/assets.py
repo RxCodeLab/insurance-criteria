@@ -1,3 +1,4 @@
+import re
 import shutil
 from pathlib import Path
 
@@ -39,8 +40,12 @@ def static_files(site_files: Path):
 
 
 def inline_script(text: str) -> str:
-    """The page carries the script itself, so notes and indentation stay out of it. No string or template spans lines."""
-    return "\n".join(line for line in map(str.strip, text.splitlines()) if line and not line.startswith("//"))
+    """The page carries the script itself, so notes, indentation and line breaks that end nothing stay out of it.
+
+    No string or template spans lines, and no line of code carries a note after it (tests/test_site_pages.py).
+    """
+    code = "\n".join(line for line in map(str.strip, text.splitlines()) if line and not line.startswith("//"))
+    return re.sub(r"\n(?=[}\])])", "", re.sub(r"(?<=[{;,(\[])\n", "", code))
 
 
 def search_script() -> str:
