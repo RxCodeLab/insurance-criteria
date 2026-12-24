@@ -28,10 +28,18 @@
    "revision_id": "202300991-6e26bf9f",
    "content_sha256": "6e26bf9fe1acb1baa2f21f5488f720224f48881931e958bacf322eb5e501abbf",
    "text": "성교 5-15분전에 이 약으로서 0.25-0.66그램(리도카인으로서 26.4-69.7 밀리그램)을 도포한다. 용량과 적용시간은 개인에 따라 따르며 최저유효량을 사용한다. 24시간 이내에 최대 1.74그램(리도카인으로서 184밀리그램)을 초과하여 투여하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300991/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300991/UD",
+   "official_revision_date": "20230321"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-24T19:15:29Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "6e26bf9fe1acb1baa2f21f5488f720224f48881931e958bacf322eb5e501abbf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300991/UD"
  ]
 }

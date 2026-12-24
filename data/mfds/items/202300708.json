@@ -28,10 +28,18 @@
    "revision_id": "202300708-42fb92e8",
    "content_sha256": "42fb92e85b495a84101c9cb9f890afe96ea89368725754d4a33437e6733198c3",
    "text": "1 일 수회[여러 차례] 환부[질환부위]에 적당량을 바른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300708/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:27Z",
-   "last_observed_at": "2026-12-13T05:27:27Z"
+   "last_observed_at": "2026-12-13T05:27:27Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300708/UD",
+   "official_revision_date": "20230228"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-24T19:09:50Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "42fb92e85b495a84101c9cb9f890afe96ea89368725754d4a33437e6733198c3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300708/UD"
  ]
 }

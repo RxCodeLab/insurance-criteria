@@ -17,10 +17,12 @@
    "revision_id": "200001712-5b7d7c49",
    "content_sha256": "5b7d7c493f3263e108000dca65523af7b41d39d3a0a5505b54e702299dde2565",
    "ee_text": "1. 주효능 효과 급성설사, 만성설사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001712/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:46Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001712/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-24T18:59:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5b7d7c493f3263e108000dca65523af7b41d39d3a0a5505b54e702299dde2565",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001712/EE"
  ]
 }

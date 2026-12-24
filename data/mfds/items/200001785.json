@@ -17,10 +17,12 @@
    "revision_id": "200001785-cc753dfe",
    "content_sha256": "cc753dfe58809fe8a923813c094f90f3d1dff4c01de35b8a893e82f2b523bf11",
    "ee_text": "1. 다음 질환의 기도폐쇄성장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 천식기관지염, 폐기종, 만성기관지염 2. 울혈심부전",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001785/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:48Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001785/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-24T19:00:48Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cc753dfe58809fe8a923813c094f90f3d1dff4c01de35b8a893e82f2b523bf11",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001785/EE"
  ]
 }

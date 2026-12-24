@@ -17,19 +17,22 @@
    "revision_id": "200001172-b3af561d",
    "content_sha256": "b3af561df21e3ae88fa2e96ea07a8e35d7bd7bd3677b539083d52b8d3e9ab3b3",
    "ee_text": "1. 주효능효과 류마티양 관절염, 연소성 류마티양 관절염, 골관절염(퇴행성 관절질환), 감기로 인한 발열 및 동통, 요통, 월경곤란증, 수술후 동통 2. 다음 질환에도 사용할 수 있다. 강직성 척추염, 두통, 치통, 근육통, 신경통, 급성통풍, 건선성 관절염, 연조직손상(염좌,좌상), 비관절성 류마티스질환(건염, 건초염, 활액낭염)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001172/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-28T13:23:53Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001172/EE",
+   "official_revision_date": "2019-03-08"
   },
   {
-   "revision_id": "200001172-90384c0d",
-   "content_sha256": "90384c0d78bb1f44f5bdd7eabfaf5d9b760cb2e0a152fc81e56daca76258ff97",
-   "ee_text": "류마티양 관절염, 연소성, 류마티양 관절염, 골관절염(퇴행성 관절질환), 감기로 인한 발열 및 동통, 요통, 월경곤란증, 수술후 동통 강직성 척추염, 두통, 치통, 근육통, 신경통, 급성동풍, 건선성 관절염, 연조직손상(염좌,좌상)비관절성 류마티스질환(건염, 건초염,활액낭염)",
+   "revision_id": "200001172-bc56d3ed",
+   "content_sha256": "bc56d3ed9e8f8b426ed0e86722eee98d01feaae0f00a4bb6cef83528c2da80f1",
+   "ee_text": "1. 주효능효과 류마티양 관절염, 연소성, 류마티양 관절염, 골관절염(퇴행성 관절질환), 감기로 인한 발열 및 동통, 요통, 월경곤란증, 수술후 동통 2. 다음 질환에도 사용할 수 있다. 강직성 척추염, 두통, 치통, 근육통, 신경통, 급성동풍, 건선성 관절염, 연조직손상(염좌,좌상)비관절성 류마티스질환(건염, 건초염,활액낭염)",
    "ee_doc_id": "10",
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:53Z",
-   "last_observed_at": "2026-08-28T13:23:53Z"
+   "last_observed_at": "2026-08-28T13:23:53Z",
+   "normalizer_version": 3
   }
  ],
  "usage_revisions": [
@@ -42,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-24T18:56:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b3af561df21e3ae88fa2e96ea07a8e35d7bd7bd3677b539083d52b8d3e9ab3b3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001172/EE"
  ]
 }

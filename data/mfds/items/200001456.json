@@ -12,16 +12,18 @@
  "edi_code": "651902180",
  "atc_code": "N05AA02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200001456",
- "history_fetched_at": "2026-08-27T12:48:18Z",
+ "history_fetched_at": "2026-12-24T18:58:12Z",
  "revisions": [
   {
    "revision_id": "200001456-8642dd4f",
    "content_sha256": "8642dd4fff5d361e2cae097042d1ed39cafe9dea747d8607d6621c962a3c9e52",
    "ee_text": "1. 정신운동성 흥분 상태 2. 정신분열병 3. 정신박약의 공격성과 초조성 우울증의 보조치료 4. 신경성 불안증 5. 수면장애 6. 진통제의 효력 증가",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001456/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-27T12:48:18Z",
    "last_observed_at": "2026-11-28T21:15:10Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001456/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8642dd4fff5d361e2cae097042d1ed39cafe9dea747d8607d6621c962a3c9e52",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001456/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200001186-755bc84d",
    "content_sha256": "755bc84d725eda188034db447f091ab609cfff2f0c9300e20c31f65937652536",
    "ee_text": "- 노년기의 비타민 E 보급 - 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨, 목결림, 수족저림, 수족냉증(손발이 차가움) - 마그네슘 결핍으로 인한 근육경련",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001186/EE",
+   "ee_doc_id": "15",
    "first_observed_at": "2026-08-28T13:23:53Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001186/EE",
+   "official_revision_date": "2021-03-11"
   },
   {
    "revision_id": "200001186-e3c79c11",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-24T18:56:33Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "755bc84d725eda188034db447f091ab609cfff2f0c9300e20c31f65937652536",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001186/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200001522-ea573830",
    "content_sha256": "ea57383003e3ecc1211208b82500a49406cb96bced0fe7c530853960759ecc75",
    "ee_text": "혈액순환장애(동맥경화)에 의한 제증상, 기억력감퇴, 무기력증 집중력약화, 현기증, 만성피로",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001522/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:54Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001522/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-24T18:58:37Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ea57383003e3ecc1211208b82500a49406cb96bced0fe7c530853960759ecc75",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001522/EE"
  ]
 }

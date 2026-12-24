@@ -17,10 +17,12 @@
    "revision_id": "200001147-ad052cc2",
    "content_sha256": "ad052cc2b8a41d8395142e255505291d97c765a59b593b5c948ccad825df757f",
    "ee_text": "습진, 피부염군(진행성 지장각피증, 만성단순태선 포함), 양진(가려움발진)군(구진두드러기 포함), 벌레물린데, 건선(건선,마른비늘증), 손 ㆍ 발바닥농포(고름물집)증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001147/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:53Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001147/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-24T18:56:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ad052cc2b8a41d8395142e255505291d97c765a59b593b5c948ccad825df757f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200001147/EE"
  ]
 }

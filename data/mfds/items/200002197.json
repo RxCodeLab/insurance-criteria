@@ -17,10 +17,12 @@
    "revision_id": "200002197-d3e514f9",
    "content_sha256": "d3e514f9c98df341c7fa1af87947534c3c731aa42277231f6ce666ceff835380",
    "ee_text": "대변이 굳고(딱딱하며) 변비 경향이 있는 사람의 다음 증상 : 치핵, 치열, 변비",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002197/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:54Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002197/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-24T19:03:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d3e514f9c98df341c7fa1af87947534c3c731aa42277231f6ce666ceff835380",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002197/EE"
  ]
 }

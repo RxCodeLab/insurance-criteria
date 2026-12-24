@@ -17,10 +17,12 @@
    "revision_id": "200002003-11d1a693",
    "content_sha256": "11d1a693b9fe9fd380b0635bbf33a0789a2dcb0316549f78cb46dbfa205b724c",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 골관절염(퇴행성 관절질환)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002003/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:51Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002003/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-24T19:01:57Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "11d1a693b9fe9fd380b0635bbf33a0789a2dcb0316549f78cb46dbfa205b724c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002003/EE"
  ]
 }

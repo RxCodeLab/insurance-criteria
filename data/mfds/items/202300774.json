@@ -28,10 +28,18 @@
    "revision_id": "202300774-1a0cfd9c",
    "content_sha256": "1a0cfd9cc5dd7ac44cc1a6a30d8f9fe90af8042cf7edfb4a80fec8fa26fffd65",
    "text": "이 약은 식사와 관계없이 1일 1회 투여한다. 이 약을 투여하기 전 또는 투여 중인 환자는 반드시 표준 콜레스테롤 저하식을 지속적으로 해야 한다. 이 약의 투여량은 환자의 LDL-콜레스테롤의 기저치, 권장되는 치료목표치 및 환자의 반응에 따라 조절되어야 한다. 원발성 고콜레스테롤혈증 이 약의 용량범위는 1일 10/2.5mg∼10/20mg이다. 초회용량으로 1일 10/2.5mg 또는 10/5mg이 권장된다. LDL-콜레스테롤 감소가 더 많이 요구되는 환자의 경우 용량을 조절하여 투여할 수 있다. 이 약의 투여를 시작한 후 또는 용량을 적정한 후에는 4주 이상의 간격을 두고 혈중 지질 수치를 확인한 후 그에 따라 용량을 조절하며, 1일 최대 10/20mg까지 증량할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300774/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:27Z",
-   "last_observed_at": "2026-12-13T05:27:27Z"
+   "last_observed_at": "2026-12-13T05:27:27Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300774/UD",
+   "official_revision_date": "20230307"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-24T19:11:14Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "1a0cfd9cc5dd7ac44cc1a6a30d8f9fe90af8042cf7edfb4a80fec8fa26fffd65",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300774/UD"
  ]
 }

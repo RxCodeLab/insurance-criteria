@@ -28,10 +28,38 @@
    "revision_id": "202300641-b685b573",
    "content_sha256": "b685b573d9e80e38ad68d965f254f058119ddb21ee0983ca5f9775ad02043087",
    "text": "만 7세 이상 및 성인에게 1일 2회 범위 내에서 비강 내에 적용한다. 이 경우 적용간격은 10 ~ 12시간으로 하고 24시간동안 2회를 초과하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300641/UD",
+   "doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:27Z",
-   "last_observed_at": "2026-12-13T05:27:27Z"
+   "last_observed_at": "2026-12-13T05:27:27Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300641/UD",
+   "official_revision_date": "20250929"
+  },
+  {
+   "revision_id": "202300641-eacea5ff",
+   "content_sha256": "eacea5ff1c20c6b20ae5da3e18ec297e21e55d97172e22679cc1b75b9f203a34",
+   "text": "만 7세 이상 및 성인에게 1일 2회, 1회 1번씩 양쪽 비강(코안)에 분무한다. 매회 10 ∼ 12시간의 간격을 두고 적용하고 24시간 동안 2회를 초과하지 않는다.",
+   "doc_id": "4",
+   "normalizer_version": 3,
+   "official_revision_date": "20250331",
+   "first_observed_at": "2026-12-24T19:08:57Z",
+   "last_observed_at": "2026-12-24T19:08:57Z"
+  },
+  {
+   "revision_id": "202300641-cc793670",
+   "content_sha256": "cc793670c360a3fd95e710aa652645653a6fd3ad1b1b522fff5847b1702965d9",
+   "text": "만 7세 이상 및 성인에게 1일 3회, 1회 1번씩 양쪽 비강(코안)에 분무한다. 매회 최소 3시간 이상의 간격을 두고 적용한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20230221",
+   "first_observed_at": "2026-12-24T19:08:57Z",
+   "last_observed_at": "2026-12-24T19:08:57Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-24T19:08:57Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "b685b573d9e80e38ad68d965f254f058119ddb21ee0983ca5f9775ad02043087",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300641/UD"
  ]
 }
