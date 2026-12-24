@@ -170,9 +170,11 @@ function stateNotes(empty,localFailures){
   }
   return notes;
 }
+let shownSearch=location.search;
 const syncUrl=()=>{
   if(!coveragePin&&!filterHost){
     history.replaceState(null,'',queryTerms().length?`?q=${encodeURIComponent(committedQuery.trim())}`:location.pathname);
+    shownSearch=location.search;
     return;
   }
   const url=new URL(location.href);
@@ -186,6 +188,7 @@ const syncUrl=()=>{
     if(owned.length)url.searchParams.set('qf',owned.join(','));else url.searchParams.delete('qf');
   }
   history.replaceState(null,'',url);
+  shownSearch=location.search;
   coverageDates?.refreshLinks();
 };
 let renderTimer=null;const scheduleRender=()=>{clearTimeout(renderTimer);renderTimer=setTimeout(render,150)};

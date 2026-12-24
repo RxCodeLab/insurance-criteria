@@ -58,6 +58,7 @@ if(queryTerms().length)render();
 else if(initialQuery!==null)syncUrl();
 if(responsePin)coverageDates?.resolveStates?.((element,day)=>datedBadges.has(element)&&datedStatus()==='ready'?datedEntry(datedBadges.get(element),day):undefined);
 coverageDates?.onChange?.(day=>{
+  shownSearch=location.search;
   invalidateHostedCandidates();
   invalidateDatedResponse();
   if(view){updateHiraPriceDates(day);updateCriteria()}
@@ -65,13 +66,8 @@ coverageDates?.onChange?.(day=>{
 if(slicePin)showCatalogSize(slicePin.dataset.revisions);
 // A page opened on a query starts with the slices; the home page loads the full index while the reader types.
 if(!slicePin||!view)loadCore();
-addEventListener('popstate',()=>{
-  const params=new URLSearchParams(location.search),cancer=params.get('cancer')||undefined;
-  if(!filterHost||cancer===activeFilters.cancer)return;
-  if((params.get('q')||'')!==committedQuery.trim())return location.reload();
-  if(cancer)manualFilters.cancer=cancer;else{delete manualFilters.cancer;delete ownedFilters.cancer;}
-  applyQuery(false);updateCriteria();
-});
+// Back after a cancer button: the address says what to show, including the date and the query.
+addEventListener('popstate',()=>{if(location.search!==shownSearch)location.reload()});
 const handleInput=()=>{applyQuery(false);scheduleRender()};
 counts.addEventListener('focusin',event=>{
   if(event.target.matches(':focus-visible'))event.target.scrollIntoView({block:'nearest',inline:'nearest'});

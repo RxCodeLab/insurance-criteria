@@ -219,16 +219,18 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false){
   if(record.link_only){if(filterHost&&primary&&attachment)revision.append(attachment);return revision;}
   const text=withText&&runsOnCareDate(record)?Array.from((record.body||'').replace(/\s+/g,' ').trim()):[];
   if(text.length){
+    const partly=record.partial||record.truncated,gap=TEXT_GAP.test(record.body);
     revision.dataset.text='';
-    if(text.length<=WHOLE_TEXT&&!record.partial&&!record.truncated){
-      const {body}=noticeBody(record);body.className+=' criterion-text';
-      revision.append(body);
-      if(TEXT_GAP.test(record.body))revision.append(textGapNote());
+    if(text.length<=WHOLE_TEXT&&!partly){
+      const shown=el('div',undefined,'criterion-text');
+      shown.append(noticeBody(record).body);
+      if(gap)shown.append(textGapNote());
+      revision.append(shown);
       if(record.series&&record.attribution)revision.append(credit);
       return revision;
     }
     summary.prepend(el('span',text.slice(0,TEXT_START).join('').replace(/\s+\S*$/,'')+' …','text-start'));
-    summary.children[1].textContent='본문 전체 보기';
+    if(!partly&&!gap)summary.children[1].textContent='본문 전체 보기';
   }
   if(record.series&&record.attribution)revision.append(credit);
   revision.append(lazyDetails(summary,details=>{
@@ -310,8 +312,8 @@ function criterionNode(items){
     }
     if(evidence.textContent)article.append(evidence);
     if(items.matchType.includes('본문')&&!items.matched.link_only){
-      const query=criteriaMeaning([view?.query||'']).terms[0];
-      const snippet=documentMatch(items.matched,[query].filter(Boolean)),start=historicalMatch?null:article.querySelector('.text-start');
+      const {terms:[query],typed}=criteriaMeaning([view?.query||'']);
+      const snippet=documentMatch(items.matched,[query,typed].filter(Boolean)),start=historicalMatch?null:article.querySelector('.text-start');
       // A card that shows the whole text already shows the words; one that shows the start shows them in its place.
       if(snippet&&start)start.replaceChildren(...snippet.childNodes);
       else if(snippet&&(historicalMatch||!article.querySelector('.criterion-text')))article.append(snippet);

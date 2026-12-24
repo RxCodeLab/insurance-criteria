@@ -111,7 +111,7 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
   if (stage4b) nodes.set('meta[name="search-stage4b"]', {dataset:{sha256:'test'}});
   let resize;
   const observed = [];
-  const location = new URL(search, "https://test.invalid/");
+  const location = Object.assign(new URL(search, "https://test.invalid/"), {reload: () => urls.push('reload')});
   const windowEvents = {}, entries = [];
   const context = vm.createContext({
     SearchCore: core, Stage4b: stage4b, document, URL, URLSearchParams, AbortController, TextDecoder, TextEncoder,

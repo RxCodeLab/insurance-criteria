@@ -966,11 +966,21 @@ test('a card found by its text shows the matching passage once', async () => {
   assert.equal(short.match, undefined);
 });
 
+test('a criterion that writes only the typed product name shows that passage', async () => {
+  const body = `첫 조건. ${'다음 조건을 모두 만족함. '.repeat(30)}와파린 투여 환자.`;
+  const {document, run} = await datedCriteriaPage('와파린', '20261201', [{...criterion, key: 'long', sequence: 'long:1', title: '긴 기준', body}], [['20260101']]);
+  run("data.hiraProducts={state:'ready',value:{aliases:{'와파린':'warfarin'},names:{},rows:[],links:{},criteria:{}}}");
+  const items = "Object.assign([data.criteria.rows[0]],{matchType:'본문 문구 일치',matched:data.criteria.rows[0],tier:'lexical'})";
+  assert.equal(run("criteriaMeaning(['와파린']).terms[0]"), 'warfarin');
+  assert.match(cardText(run(`criterionNode(${items})`)).start, /^….*와파린 투여 환자/);
+  assert.ok(document);
+});
+
 test('many regimens offer each cancer with its number and keep the order', async () => {
   const cancers = ['위암', '비소세포폐암', '비소세포폐암', '두경부암', '유방암', '자궁경부암', '비소세포폐암', '위암', '기타 항암제 병용요법', '기타 항암제 병용요법', '기타 항암제 병용요법', '기타 항암제 병용요법'];
   const rows = cancers.map((cancer, index) => ({...criterion, key: `k${index}`, sequence: `k${index}:1`, series: 'hira_onc',
     title: `Alpha ${String(index).padStart(2, '0')}`, class_header: `항암요법 › 주요 암종별 항암요법 › 1. ${cancer}`, link_only: true}));
-  const {document, run, back} = page('?q=Alpha', url => url === 'search-index.json' ? rows : [], {}, {filters: true});
+  const {document, run, back, urls} = page('?q=Alpha', url => url === 'search-index.json' ? rows : [], {}, {filters: true});
   await settled();
   const list = document.getElementById('sec-criteria');
   const narrow = () => list.children.find(node => String(node.className).includes('narrow'));
@@ -987,8 +997,7 @@ test('many regimens offer each cancer with its number and keep the order', async
   assert.deepEqual(order(), before.filter(key => ['k1', 'k2', 'k6'].includes(key)));
   back();
   assert.equal(run('location.search'), '?q=Alpha');
-  assert.deepEqual(order(), before);
-  assert.equal(buttons()[0].textContent, '비소세포폐암 3');
+  assert.equal(urls.at(-1), 'reload');
 });
 
 test('a text that leaves a part out says so under it', async () => {
