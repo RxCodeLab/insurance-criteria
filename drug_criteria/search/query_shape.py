@@ -4,6 +4,7 @@ import unicodedata
 from drug_criteria.contracts.criteria_constants import PUMMYEONG
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.coverage_dates import parse_date
+from drug_criteria.contracts.everyday_names import official_phrase
 from drug_criteria.contracts.procedure_names import name_key
 from drug_criteria.contracts.stage4b import exact_key, known_code
 from drug_criteria.contracts.text_normalization import compact_name
@@ -124,9 +125,22 @@ def text_in(text: str, phrase: str) -> bool:
     return bool(re.search(rf"(?<![a-zà-öø-ɏ])(?:{phrase}|[emu]{phrase}(?![a-zà-öø-ɏ]))", text))
 
 
+def spaced_in(text: str, phrase: str) -> bool:
+    """Korean spacing varies, but 게실 must not match 환자에게 실시: a lone syllable next to a space has to be a whole word."""
+    phrase = compact_name(phrase)
+    if phrase not in compact_name(text):
+        return False
+    text = unicodedata.normalize("NFKC", text).lower()
+    for match in re.finditer(r"\s*".join(map(re.escape, phrase)), text):
+        parts = match[0].split()
+        if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", text[match.start() - 1:match.start()]))
+                and (len(parts[-1]) > 1 or not re.match("[가-힣]", text[match.end():]))):
+            return True
+    return False
+
+
 def phrase_in(field: str, phrase: str) -> bool:
-    return (text_in(normalize_query_text(field), phrase)
-            or (korean_phrase(phrase) and compact_name(phrase) in compact_name(field)))
+    return text_in(normalize_query_text(field), phrase) or (korean_phrase(phrase) and spaced_in(field, phrase))
 
 
 def product_base(text: str) -> str:
@@ -276,6 +290,8 @@ def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
     key, _ = product_query(phrase)
     if canonical := aliases.get(key):
         return canonical
+    phrase = official_phrase(phrase)
+    key, _ = product_query(phrase)
     if pair := procedure_name(phrase, lookup):
         phrase = normalize_query_text(pair[1])
         key, _ = product_query(phrase)

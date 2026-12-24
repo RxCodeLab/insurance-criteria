@@ -336,7 +336,7 @@ function effectiveSearchTerms(terms){
   return terms.map(phrase=>{
     const parsed=SearchCore.parseQuery(phrase);
     if(parsed.literal===ownedQuery&&Object.values(ownedFilters).includes(parsed.literal))return '';
-    return criteriaPhrase(parsed.literal,data.hiraProducts.value?.aliases||{},data.lookup.value);
+    return criteriaPhrase(parsed.literal,data.hiraProducts.value?.aliases||{},data.lookup.value,everydayWords);
   }).filter(Boolean);
 }
 function searchMeaning(terms){
@@ -354,7 +354,7 @@ function matchingRecords(effective,brand){
   const korean=effective.map(term=>/^[가-힣 ]+$/.test(term)?compactName(term):null);
   return (data.criteria.rows||[]).filter(record=>effective.some((term,index)=>
     record.searchFields.some(field=>SearchCore.textIn(field,term))||
-    korean[index]&&record.compactNames.some(field=>field.includes(korean[index])))
+    korean[index]&&record.nameFields.some((field,at)=>SearchCore.spacedIn(field,korean[index],record.compactNames[at])))
     ||brand&&titleNamesBrand(record.title,brand[0]));
 }
 function rankedCriteria(terms){
@@ -404,7 +404,7 @@ function rankedCriteria(terms){
 // Nothing holds the whole phrase: look up its words, brand names included, and offer the ones that find something.
 async function countWord(word){
   const products=hiraProductPin?await hiraQuery(word).catch(()=>null):null;
-  const term=criteriaPhrase(SearchCore.parseQuery(word).literal,products?.aliases||{},data.lookup.value);
+  const term=criteriaPhrase(SearchCore.parseQuery(word).literal,products?.aliases||{},data.lookup.value,everydayWords);
   const related=lookupCandidates(data.lookup.value,[term],data.criteria.codes).relations.flatMap(key=>data.criteria.byKey.get(key)||[]);
   const found=[...matchingRecords([term],brandQuery(products,word)),...related]
     .filter(record=>dateFiltered(record)&&matchesFilters(criterionFacets(record)));
@@ -484,11 +484,19 @@ function matchedProcedure(){
   if(data.hiraProducts.value?.aliases?.[key])return null;
   return SearchCore.procedureName(literal,data.lookup.value);
 }
-function syncProcedureNote(section,heading){
+// How the search read a name that the notices write differently.
+function readingNote(){
   const pair=matchedProcedure();
-  if(!pair){section.procedureNote?.remove();section.procedureNote=null;return}
+  if(pair)return '고시 영문 행위명: '+pair[0]+' → '+pair[1];
+  const literal=SearchCore.parseQuery(queryTerms()[0]||'').literal;
+  if(data.hiraProducts.value?.aliases?.[SearchCore.productQuery(literal)[0]])return '';
+  return SearchCore.everydayNames(everydayWords,literal).map(([word,official])=>`‘${word}’ → 고시 용어 ‘${official}’`).join(', ');
+}
+function syncProcedureNote(section,heading){
+  const text=readingNote();
+  if(!text){section.procedureNote?.remove();section.procedureNote=null;return}
   const note=section.procedureNote??=el('p',undefined,'meta');
-  note.textContent='고시 영문 행위명: '+pair[0]+' → '+pair[1];
+  if(note.textContent!==text)note.textContent=text;
   if(!note.parentElement)section.insertBefore(note,section.children[heading?1:0]||null);
 }
 function criteriaNode(groups){

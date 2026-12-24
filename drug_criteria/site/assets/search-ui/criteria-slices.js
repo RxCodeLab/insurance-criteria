@@ -18,7 +18,10 @@ function dropSlices(){
   if(fullCoverage)useCoverage(fullCoverage);
   else Object.assign(data.coverage,{state:'loading',members:null,responseView:null});
 }
-async function showSlices(current){
+function showSlices(current){
+  return current.sliceStep=readSlices(current);
+}
+async function readSlices(current){
   const meaning=searchMeaning([current.query]),{terms,brand,key}=meaning;
   if(current.slices===key)return;
   current.slices=key;
@@ -36,12 +39,19 @@ async function showSlices(current){
 function refreshSlices(){
   if(!coreArrived&&view.slices&&view.slices!==searchMeaning([view.query]).key)showSlices(view).catch(console.error);
 }
+// The full index is large and slow to read on a phone, so it waits until the product names had their say.
+async function earlyResults(current,names){
+  await showSlices(current);
+  if(current.criteria.length||current!==view)return;
+  await names;
+  await current.sliceStep;
+}
 async function startCore(current){
   if(!slicePin||coreStarted)return;
   coreStarted=true;
   data.criteria.state=data.coverage.state='loading';
-  if(!searchLanes(current).oncology)loadHiraProducts();
-  await Promise.race([showSlices(current).catch(console.error),new Promise(resolve=>setTimeout(resolve,sliceWait))]);
+  const names=searchLanes(current).oncology?null:loadHiraProducts();
+  await Promise.race([earlyResults(current,names).catch(console.error),new Promise(resolve=>setTimeout(resolve,sliceWait))]);
   coreStarted=false;
   await loadCore();
 }

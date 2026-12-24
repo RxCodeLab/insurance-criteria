@@ -12,6 +12,7 @@ from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, product_route
 from drug_criteria.contracts.coverage_dates import member_state, parse_date
+from drug_criteria.contracts.everyday_names import everyday_names
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.stage4b import dated_path
 from drug_criteria.contracts.site_series import (
@@ -744,6 +745,9 @@ def main() -> None:
         print("낱말로 찾기: " + ", ".join(f"{word} {count:,}개" for word, count in words))
     if pair:
         print(f"고시 영문 행위명: {pair[0]} → {pair[1]}")
+    elif not aliases.get(product_query(parsed["literal"])[0]):
+        for word, official in everyday_names(parsed["literal"]):
+            print(f"‘{word}’ → 고시 용어 ‘{official}’")
     if empty is not None and not criterion_groups:
         from drug_criteria.search.response import empty_state_line
         print(f"\n{empty_state_line(empty, published_inputs.coverage['response_feeds'])}")

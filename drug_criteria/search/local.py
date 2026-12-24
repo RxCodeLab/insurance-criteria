@@ -11,7 +11,7 @@ from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
-    phrase_in, search_phrase, text_in, title_names_brand,
+    phrase_in, search_phrase, spaced_in, text_in, title_names_brand,
 )
 
 
@@ -155,12 +155,9 @@ def _forms(value: object) -> bool:
 
 
 def _scoring(value: object) -> bool:
-    if not isinstance(value, dict) or set(value) - {"benefit", "everyday"} != {"aliases", "classes", "forms", "order", "terms"}:
+    if not isinstance(value, dict) or set(value) - {"benefit"} != {"aliases", "classes", "forms", "order", "terms"}:
         return False
     if "benefit" in value and not _counts(value["benefit"], ("minimum_hits", "rarity_denominator")):
-        return False
-    if not isinstance(value.get("everyday", {}), dict) or not all(
-            re.fullmatch("[가-힣]{2,}", word) and isinstance(name, str) and name for word, name in value.get("everyday", {}).items()):
         return False
     terms = value["terms"]
     counted = ("expand_length", "offset", "scale", "words")
@@ -282,15 +279,16 @@ def title_has(title, word):
     """A Latin word counts only as a whole word: "ct" is not in "Fracture"."""
     if re.fullmatch(r"[a-z]+", word):
         return bool(re.search(rf"(?<![a-z]){word}(?![a-z])", unicodedata.normalize("NFKC", title).lower()))
-    return word in compact_name(title)
+    return spaced_in(title, word)
 
 
 def title_candidates(lookup, phrase, candidates, rows):
     """Criteria whose title holds every word, however far apart the words are: those in force first, then the shortest title."""
-    words = content_words(lookup, phrase)
+    # Without the related-criteria data every word of two letters or more counts.
+    words = content_words(lookup, phrase) if lookup else [word for word in lookup_words(phrase) if len(word) > 1 and not word.isdigit()]
     # A title rarely says the dosage form, so a query that names one keeps the form-checked order.
     if (len(words) < 2 or candidates.codes or candidates.relations
-            or query_forms(lookup["scoring"], lookup_words(phrase))[0]):
+            or lookup and query_forms(lookup["scoring"], lookup_words(phrase))[0]):
         return candidates
     # 3제 and 2제 name different criteria, so a number has to be in the title too.
     numbers = [rf"(?<![0-9.]){re.escape(number)}(?![0-9])"
@@ -306,15 +304,9 @@ def title_candidates(lookup, phrase, candidates, rows):
     return replace(candidates, titles=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])))
 
 
-def official_words(everyday: dict, phrase: str) -> str:
-    """Read an everyday word as its official name, also inside a longer word and with a space in it: 허리 디스크, 콩팥이식."""
-    names = sorted(everyday, key=lambda name: (-len(name), name))
-    return re.sub("|".join(" ?".join(name) for name in names), lambda match: everyday[match[0].replace(" ", "")], phrase) if names else phrase
-
-
 def search_words(lookup, phrase):
     """Shorter searches to offer when nothing holds the whole phrase."""
-    words = content_words(lookup, official_words(lookup["scoring"].get("everyday", {}), phrase)) if lookup else []
+    words = content_words(lookup, phrase) if lookup else []
     return [word for word in dict.fromkeys(([" ".join(words)] if len(words) > 1 else []) + words) if word != phrase]
 
 
