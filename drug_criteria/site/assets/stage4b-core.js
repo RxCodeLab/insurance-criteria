@@ -6,6 +6,9 @@ const Stage4b=(()=>{
     witness:'고시 근거',selective:'선별급여 목록 근거',special:'산정특례 목록 근거'};
   const materialFields=['name','specification','billing_unit','manufacturer','material','supplier','amount','rate',
     'class_code','class_name','coverage_category'];
+  // Stored states name how a record was collected. Readers see where it comes from.
+  const stateNames={'품명 관측':'심평원 공개 품명','수가 코드 관측':'심평원 수가 코드'};
+  const stateName=state=>stateNames[state]||state;
   const operations={diagnosis:'진료',korean_medicine:'한방',pharmacy:'약국'};
   const fee=/^(?=[a-z0-9]*\d)[a-z0-9]{5}(?:[a-z0-9]{3,4})?$/;
   const classification=/^[가-힣][0-9]{1,4}(?:-[0-9]+)?(?:[가-힣0-9-]|\([가-힣0-9]+\))*$/;
@@ -346,7 +349,7 @@ const Stage4b=(()=>{
     }
     return {rows:[...found.values()],complete:active()};
   }
-  return {unknown,operations,key,nameKey,dated,input,proof,before,resolveRows,resolve,exactRows,pinned,available,mode,browse,materialHistory,locator,
+  return {unknown,operations,stateName,key,nameKey,dated,input,proof,before,resolveRows,resolve,exactRows,pinned,available,mode,browse,materialHistory,locator,
     selectiveAt,selectiveScope,selectiveRates,selectiveRateText,scopeStatus};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Stage4b;

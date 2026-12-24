@@ -93,8 +93,6 @@ const stage4bAreas=[['치료재료','sec-stage4b-material','치료재료 대상'
 const stage4bSources={'28658':'보건복지부 치료재료 고시','43592':'보건복지부 선별급여 목록',
   '36723':'보건복지부 행위수가 고시','3074384':'심평원 공개 품명','15021028':'심평원 수가 코드',
   '15077713':'심평원 행위 통계','36368':'보건복지부 산정특례','criterion':'보건복지부 급여기준'};
-// Stored states name how a record was collected. Readers see where it comes from.
-const stateNames={'품명 관측':'심평원 공개 품명','수가 코드 관측':'심평원 수가 코드'};
 function pinnedTargetLink(label,path){
   const anchor=el('a',label);
   anchor.href=path;
@@ -124,7 +122,7 @@ function stage4bSection(id,title,matches){
     const dated=['시행 중','종료','해당일 확인 불가'].includes(row.state);
     const state=dated&&el('span',row.state,'coverage-state'),provider=row.namespace!=='3074384'&&stage4bSources[row.namespace];
     if(dated)state.dataset.active=String(row.state==='시행 중');
-    const basis=stateNames[row.state]||row.state;
+    const basis=Stage4b.stateName(row.state);
     const line=facts([state,provider,Stage4b.operations[row.operation],!dated&&!provider?.endsWith?.(basis)&&basis,
       row.effective&&dateLabel(row.effective)+' 시행',row.notice&&'제'+row.notice+'호']);
     const checked=[

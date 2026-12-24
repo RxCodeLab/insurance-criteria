@@ -64,3 +64,9 @@ def test_a_list_that_starts_over_under_an_item_stays_under_it():
 def test_emphasis_leaves_out_a_negated_condition():
     markup = lines_html(body_lines("두 조건을 모두 만족하지 못한 경우\n두 조건을 모두 만족하는 경우\n"))
     assert markup.count("notice-logic") == 1 and "모두 만족하지 못한" in markup
+
+
+def test_a_list_that_starts_over_without_evidence_is_not_put_under_the_previous_item():
+    """MERS criterion: the second drug's "1) 대상 환자" is one space further in than "3) 투여기간" but is not part of it."""
+    lines = body_lines("  1) 투여대상\n  3) 투여기간: 7∼14일\n ․baricitinib 제제를 투여 시 인정함\n   1) 대상 환자\n     가) 중환자실\n   2) 용법\n")
+    assert [line["level"] for line in lines if line["kind"] == "item"] == [0, 0, 0, 1, 0]

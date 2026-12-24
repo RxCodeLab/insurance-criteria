@@ -11,6 +11,7 @@ const sentenceLine=new RegExp(`(?:[.:,;]|경우|(?<!대상)자|함|임|음|것|�
 const brokenLine=new RegExp(`(?:[을를은는의와과및]|에서|으로|하여|되어|또는|까지|[~∼].*)${S}*$|(?:생${S}*략|현행과${S}*같음|삭${S}*제)${S}*\\)?${S}*$`);
 const wordRun=new RegExp(`[^${spaceSet}]+`,'g'),leadingSpace=new RegExp(`^${S}*`),edgeSpace=new RegExp(`^${S}+|${S}+$`,'g');
 const letters=text=>[...text].length,indentOf=text=>text.match(leadingSpace)[0].length,wordsOf=text=>(text.match(wordRun)||[]).join(' ');
+const announces=(item,indent)=>indent-item.indent>1||/다음|아래/.test(item.text);
 function parentDepth(path,rank,ordinal,indent){
   const nearest=depths=>depths.reduce((best,depth)=>
     Math.abs(path[depth].indent-indent)<=Math.abs(path[best].indent-indent)?depth:best);
@@ -19,7 +20,7 @@ function parentDepth(path,rank,ordinal,indent){
   if(following.length)return nearest(following);
   if(ordinal===1){
     const inside=path.findLastIndex(item=>item.indent<indent)+1;
-    if(inside&&(!same.length||inside>same.at(-1))){
+    if(inside&&(!same.length||inside>same.at(-1))&&announces(path[inside-1],indent)){
       if(same.length)return inside;
       const styled=path.findIndex(item=>item.rank>rank);
       return Math.max(inside,styled<0?path.length:styled);
@@ -40,7 +41,7 @@ function bodyLines(parts){
         const ordinal=Number(name)||koreanMarks.indexOf(name)+1;
         path.length=parentDepth(path,rank,ordinal,indent);
         Object.assign(line,{kind:'item',level:path.length,marker,parent:path.at(-1)?.line??null});
-        path.push({rank,ordinal,indent,line:lines.length});
+        path.push({rank,ordinal,indent,text,line:lines.length});
       }else if(divider.test(text))line.kind='divider';
       else{
         const note=text.match(noteMarker);
@@ -110,8 +111,8 @@ function linesNode(lines){
   for(const {text,end,kind,level,marker,heading,anchor} of lines){
     if(kind==='gap'){body.append(el('span',text+end,'notice-paragraph-gap'));continue}
     const node=el('span',undefined,`notice-line notice-${kind}${heading?' notice-heading':''}`);
-    node.dataset.level=Math.min(level,5);
-    if(heading){node.setAttribute('role','heading');node.setAttribute('aria-level',Math.min(5+level,6))}
+    node.dataset.level=Math.min(level,7);
+    if(heading){node.setAttribute('role','heading');node.setAttribute('aria-level',Math.min(4+level,6))}
     if(anchor){node.id=anchor;node.tabIndex=-1}
     const space=marker?marker[1]:text.match(leadingSpace)[0];
     if(marker||space)node.append(el('span',space,'notice-space'));

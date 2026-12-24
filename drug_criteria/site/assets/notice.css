@@ -3,7 +3,7 @@
 .notice-subclause{font-weight:600}
 .notice-line{display:block;--indent:calc(var(--level,0)*.85rem);padding-inline-start:var(--indent)}
 .notice-line[data-level="1"]{--level:1}.notice-line[data-level="2"]{--level:2}.notice-line[data-level="3"]{--level:3}
-.notice-line[data-level="4"]{--level:4}.notice-line[data-level="5"]{--level:5}
+.notice-line[data-level="4"]{--level:4}.notice-line[data-level="5"]{--level:5}.notice-line[data-level="6"]{--level:6}.notice-line[data-level="7"]{--level:7}
 .notice-space{font-size:0}
 :is(.notice-item,.notice-note){padding-inline-start:calc(var(--indent) + 1.5rem);text-indent:-1.5rem;margin-top:.15rem}
 :is(.notice-item,.notice-note)>:is(.notice-clause,.notice-subclause,.notice-mark){display:inline-block;min-width:1.2rem;text-indent:0}

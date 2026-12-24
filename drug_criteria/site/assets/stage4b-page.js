@@ -45,7 +45,7 @@
     return node;
   }
   function status(row){
-    return row.state+(row.last?` · ${iso(row.last[0])}까지 ${row.last[1]} 확인`:'');
+    return Stage4b.stateName(row.state)+(row.last?` · ${iso(row.last[0])}까지 ${row.last[1]} 확인`:'');
   }
   function source(locator){
     const [notice,attachment,,sheet,row,column,url]=locator;

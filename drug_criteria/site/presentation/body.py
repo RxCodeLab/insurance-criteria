@@ -25,6 +25,7 @@ LOGIC = re.compile(rf"(?:(?:모두|동시에){S}*(?:만족|충족)|(?:중|가운
 SENTENCE = re.compile(rf"(?:[.:,;]|경우|(?<!대상)자|함|임|음|것|이상|이하|미만|초과){S}*$")
 FRAGMENT = re.compile(rf"(?:[을를은는의와과및]|에서|으로|하여|되어|또는|까지|[~∼].*){S}*$|(?:생{S}*략|현행과{S}*같음|삭{S}*제){S}*\)?{S}*$")
 WORDS = re.compile(f"[^{SPACES}]+")
+LIST_CUE = re.compile("다음|아래")
 HEADING_LENGTH = 40
 CONTENTS = range(3, 21)
 CONTENTS_LABEL = 44
@@ -38,11 +39,16 @@ def _words(text: str) -> str:
     return " ".join(WORDS.findall(text))
 
 
+def _announces(item: dict, indent: int) -> bool:
+    return indent - item["indent"] > 1 or bool(LIST_CUE.search(item["text"]))
+
+
 def _parent_depth(path: list[dict], rank: int, ordinal: int, indent: int) -> int:
     """How many open items stay above a new one.
 
-    The next number of an open list continues that list. A list that starts over goes under the open item it is
-    indented past, whatever its marker style; without that evidence it replaces the open list of its style.
+    The next number of an open list continues that list. A list that starts over in an outer style goes under the item
+    it is indented past only when that item announces a list ("다음", "아래") or the indent is clear (two or more).
+    Without that evidence it replaces the open list of its style.
     """
     same = [depth for depth, item in enumerate(path) if item["rank"] == rank]
     following = [depth for depth in same if path[depth]["ordinal"] + 1 == ordinal]
@@ -50,7 +56,7 @@ def _parent_depth(path: list[dict], rank: int, ordinal: int, indent: int) -> int
         return min(following, key=lambda depth: (abs(path[depth]["indent"] - indent), -depth))
     if ordinal == 1:
         inside = next((depth + 1 for depth in reversed(range(len(path))) if path[depth]["indent"] < indent), 0)
-        if inside and (not same or inside > same[-1]):
+        if inside and (not same or inside > same[-1]) and _announces(path[inside - 1], indent):
             styled = next((depth for depth, item in enumerate(path) if item["rank"] > rank), len(path))
             return max(inside, styled) if not same else inside
     if same:
@@ -79,7 +85,7 @@ def body_lines(*parts: str) -> list[dict]:
             ordinal = int(name) if name.isdigit() else KOREAN_MARKERS.index(name) + 1
             del path[_parent_depth(path, rank, ordinal, indent):]
             line.update(kind="item", level=len(path), marker=found, parent=path[-1]["line"] if path else None)
-            path.append({"rank": rank, "ordinal": ordinal, "indent": indent, "line": len(lines)})
+            path.append({"rank": rank, "ordinal": ordinal, "indent": indent, "text": text, "line": len(lines)})
         elif DIVIDER.fullmatch(text):
             line["kind"] = "divider"
         else:
@@ -166,7 +172,7 @@ def lines_html(lines: list[dict]) -> str:
                        f'{_prose(text[marker.end():])}')
         elif space := re.match(f"{S}+", text):
             content = f'<span class="notice-space">{space[0]}</span>{_prose(text[space.end():])}'
-        parts.append(f'<span class="notice-line notice-{kind}{heading}" data-level="{min(line["level"], 5)}"{role}{anchor}>{content}{line["end"]}</span>')
+        parts.append(f'<span class="notice-line notice-{kind}{heading}" data-level="{min(line["level"], 7)}"{role}{anchor}>{content}{line["end"]}</span>')
     return "".join(parts).replace("\r", "&#13;")
 
 
