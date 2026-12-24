@@ -646,7 +646,7 @@ def verify_labels(site, files, data_root, permits):
     links = root + "cards.json"
     cards = (site / links).read_bytes()
     pin = f'<meta name="drug-card-links" content="{links}" data-sha256="{sha256(cards).hexdigest()}">'
-    pins = re.findall(r'<meta name="drug-card-links"[^>]*>', (site / "index.html").read_text())
+    pins = re.findall(r'<meta\b[^>]*drug-card-links[^>]*>', (site / "index.html").read_text())
     if policy.card_links(routes) != cards or pins != [pin]:
         raise ValueError("약제 대상과 후속 기준 연결이 게시 목록과 다릅니다.")
     expected = {index, links}

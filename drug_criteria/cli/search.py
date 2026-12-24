@@ -576,9 +576,11 @@ def main() -> None:
         uncovered = "해당일 확인 불가"
     material = material_context(target_root, phrase, target_day, args.material_mode, args.material_page)
     scope = scope_status(phrase, target_day, coverage.get("sources", []), stage4b_targets) if target_day else None
-    key, _ = product_query(phrase)
+    # A cancer type or line typed in the query is a filter, not part of the product's name.
+    named = parsed["literal"] if parsed["filters"] else phrase
+    key, _ = product_query(named)
     products_index, product_problem = search_records.read_published_products(
-        args.site, key=key, route=product_route(key, code_key(phrase)), exact_key=compact_name(phrase))
+        args.site, key=key, route=product_route(key, code_key(named)), exact_key=compact_name(named))
     if product_problem is not None or (products_index is not None and (
             not isinstance(products_index, dict) or products_index.get("version") != 1)):
         print("경고: 약가기준 품목 자료를 확인할 수 없습니다.", file=sys.stderr)
@@ -587,7 +589,7 @@ def main() -> None:
     pair = None if aliases.get(product_query(parsed["literal"])[0]) else procedure_name(parsed["literal"], lookup)
     procedure = {"english": pair[0], "korean": pair[1]} if pair else None
     effective = criteria_phrase(parsed["literal"], aliases, lookup)
-    brand = brand_query(products_index, phrase)
+    brand = brand_query(products_index, named)
     posted_codes = criterion_code_postings(everything)
     by_key: dict[str, list[dict]] = {}
     records = []
@@ -633,6 +635,12 @@ def main() -> None:
         criterion_groups = rank_criteria(records, effective, candidates, records_of, brand=brand)
     all_products = product_results(products_index, phrase) if not oncology else []
 
+    def found_permits():
+        if (oncology or not permitted({'area': '약제', 'type': '식약처 허가 품목'})
+                or re.fullmatch(r'[가-힣]\d{1,4}(?:[가-힣0-9-]|\([가-힣0-9]+\))*', parsed['literal'])):
+            return [], [], False, set()
+        return published_permits(target_root / 'mfds/search-index.json', phrase, aliases)
+
     def typed_word(typed, word):
         typed = unicodedata.normalize("NFKC", typed)
         at = typed.lower().find(word)
@@ -642,13 +650,15 @@ def main() -> None:
         products, _ = search_records.read_published_products(
             args.site, key=product_query(word)[0], route=product_route(product_query(word)[0]), exact_key=compact_name(word))
         term = criteria_phrase(parse_query(word)["literal"], products["aliases"] if products else {}, lookup)
-        named = brand_query(products, word)
+        word_brand = brand_query(products, word)
         return word, len({key for key, editions in by_key.items() for record in editions if qualifies(record)
-                          and (matches(record, term) or named and title_names_brand(record["title"], named[0]))})
+                          and (matches(record, term) or word_brand and title_names_brand(record["title"], word_brand[0]))})
 
     words = [] if stage4b_targets or all_products or any(group.tier != "semantic" for group in criterion_groups) else (
         [(typed_word(" ".join(args.terms), word), count) for word, count in
          offered_words([count_word(word) for word in search_words(lookup, effective)], len(by_key))])
+    if words and found_permits()[0]:
+        words = []
     products = all_products if permitted({"area": "약제", "type": "약가기준 품목"}) else []
     documents = documents if not oncology and permitted({"type": "관련 고시문 및 첨부자료"}) else []
     document_groups = group_documents(documents)
@@ -676,12 +686,7 @@ def main() -> None:
             action_context["mode"] = args.material_mode
         if args.in_force:
             action_context["in_force"] = "1"
-        permits, permit_strengths, permit_summary, permit_brands = published_permits(target_root / 'mfds/search-index.json', phrase, aliases) if (
-            not oncology and permitted({'area': '약제', 'type': '식약처 허가 품목'})
-            and not re.fullmatch(r'[가-힣]\d{1,4}(?:[가-힣0-9-]|\([가-힣0-9]+\))*', parsed['literal'])
-        ) else ([], [], False, set())
-        if permits:
-            words = []
+        permits, permit_strengths, permit_summary, permit_brands = found_permits()
         routes, sections = visible_routes(stage4b_targets, criterion_groups, filters, args.in_force)
         can_browse = material is not None and not args.in_force and not any(filters.get(key) for key in ("type", "cancer", "line"))
         scope = scope if can_browse else None
