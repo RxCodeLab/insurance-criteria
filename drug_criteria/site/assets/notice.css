@@ -20,5 +20,6 @@
 .notice-contents{margin:.6rem 0 1rem;padding:.6rem .75rem;border-inline-start:3px solid var(--line);font-size:.9375rem}
 .notice-contents p{margin:0 0 .25rem;font-weight:650}
 .notice-contents ul{list-style:none;margin:0;padding:0}
+.notice-contents li[data-inner]{padding-inline-start:1rem}
 .notice-contents a{display:inline-block;padding-block:.2rem}
 @media(max-width:600px){.notice-contents a{display:flex;align-items:center;min-height:44px;padding-block:0}}

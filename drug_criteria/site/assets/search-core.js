@@ -687,7 +687,7 @@ function buildMfdsIndex(index){
 // Short Latin terms count only at the start of a Latin word, so mri does not find DOMRID. mfds_indexes.term_in agrees.
 const termIn=term=>{
   if(!/^[a-z]{2,4}$/.test(term))return text=>text.includes(term);
-  const start=new RegExp('(?<![a-z])'+term);
+  const start=new RegExp('(?<![a-zà-öø-ɏ])'+term);
   return text=>text.includes(term)&&start.test(text);
 };
 // Returns [tier, row] pairs sorted by tier: 0 brand, 1 brand prefix, 2 product name, 3 maker or ingredient.

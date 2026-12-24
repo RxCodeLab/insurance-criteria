@@ -31,7 +31,7 @@ def term_in(term, text):
     """A short Latin term counts only at the start of a Latin word; termIn in search-core.js agrees."""
     if term not in text:
         return False
-    return not SHORT_LATIN.match(term) or bool(re.search(r"(?<![a-z])" + term, text))
+    return not SHORT_LATIN.match(term) or bool(re.search(r"(?<![a-zà-öø-ɏ])" + term, text))
 
 
 def published_permits(path, phrase, aliases):

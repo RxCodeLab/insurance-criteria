@@ -9,49 +9,90 @@ from drug_criteria.site.presentation.tables import body_views, human_view
 
 NOTICE_HEADING = rf"(?:^|(?<=[\r\n]))([ \t]{{0,2}}(?:[{KOREAN_MARKERS}]|[1-9][0-9]?)\.)[ \t]+\S[^\r\n]*"
 NOTICE_LINE_BREAK = r"(?:\r\n|\r(?!\n)|\n)"
+# The browser's notice-body.js uses the same set; Python and JavaScript disagree on what \s covers.
+SPACES = " \t\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000"
+S = f"[{SPACES}]"
+STRIP = " \t\u00a0\u1680\u202f\u205f\u3000" + "".join(map(chr, range(0x2000, 0x200b)))
 LINE = re.compile(rf"([^\r\n]*)({NOTICE_LINE_BREAK}|$)")
-MARKERS = [re.compile(rf"([^\S\r\n]*)({pattern})(?=[^\S\r\n]+\S)") for pattern in (
+MARKERS = [re.compile(rf"({S}*)({pattern})(?={S}+[^{SPACES}])") for pattern in (
     r"[1-9][0-9]?\.", rf"[{KOREAN_MARKERS}]\.", r"[1-9][0-9]?\)", rf"[{KOREAN_MARKERS}]\)",
     r"\([1-9][0-9]?\)", rf"\([{KOREAN_MARKERS}]\)")]
-NOTE = re.compile(r"([^\S\r\n]*)([※*○◦•▪-]|주\))(?=[^\S\r\n]*\S)")
-DIVIDER = re.compile(r"[^\S\r\n]*-[^\S\r\n]*(?:아[^\S\r\n]*래|다[^\S\r\n]*음)[^\S\r\n]*-[^\S\r\n]*")
-LOGIC = re.compile(r"(?:모두|동시에)[^\S\r\n]*(?:만족|충족)|(?:중|가운데)[^\S\r\n]*(?:하나|한[^\S\r\n]*가지|[1-9][^\S\r\n]*(?:가지|개))[^\S\r\n]*이상")
-SENTENCE = re.compile(r"(?:[.:,;]|경우|(?<!대상)자|함|임|음|것|이상|이하|미만|초과)[^\S\r\n]*$")
-FRAGMENT = re.compile(r"(?:[을를은는의와과및]|에서|으로|하여|되어|또는|까지|[~∼].*)[^\S\r\n]*$|(?:생[^\S\r\n]*략|현행과[^\S\r\n]*같음|삭[^\S\r\n]*제)[^\S\r\n]*\)?[^\S\r\n]*$")
+NOTE = re.compile(rf"({S}*)([※*○◦•▪-]|주\))(?={S}*[^{SPACES}])")
+DIVIDER = re.compile(rf"{S}*-{S}*(?:아{S}*래|다{S}*음){S}*-{S}*")
+# Not when the clause goes on to negate it ("모두 만족하지 못한 경우").
+LOGIC = re.compile(rf"(?:(?:모두|동시에){S}*(?:만족|충족)|(?:중|가운데){S}*(?:하나|한{S}*가지|[1-9]{S}*(?:가지|개)){S}*이상)"
+                   rf"(?![^\r\n.,]{{0,20}}(?:지{S}*(?:않|못|아니)|아니|없))")
+SENTENCE = re.compile(rf"(?:[.:,;]|경우|(?<!대상)자|함|임|음|것|이상|이하|미만|초과){S}*$")
+FRAGMENT = re.compile(rf"(?:[을를은는의와과및]|에서|으로|하여|되어|또는|까지|[~∼].*){S}*$|(?:생{S}*략|현행과{S}*같음|삭{S}*제){S}*\)?{S}*$")
+WORDS = re.compile(f"[^{SPACES}]+")
 HEADING_LENGTH = 40
 CONTENTS = range(3, 21)
 CONTENTS_LABEL = 44
 
 
+def _indent(text: str) -> int:
+    return len(re.match(f"{S}*", text)[0])
+
+
+def _words(text: str) -> str:
+    return " ".join(WORDS.findall(text))
+
+
+def _parent_depth(path: list[dict], rank: int, ordinal: int, indent: int) -> int:
+    """How many open items stay above a new one.
+
+    The next number of an open list continues that list. A list that starts over goes under the open item it is
+    indented past, whatever its marker style; without that evidence it replaces the open list of its style.
+    """
+    same = [depth for depth, item in enumerate(path) if item["rank"] == rank]
+    following = [depth for depth in same if path[depth]["ordinal"] + 1 == ordinal]
+    if following:
+        return min(following, key=lambda depth: (abs(path[depth]["indent"] - indent), -depth))
+    if ordinal == 1:
+        inside = next((depth + 1 for depth in reversed(range(len(path))) if path[depth]["indent"] < indent), 0)
+        if inside and (not same or inside > same[-1]):
+            styled = next((depth for depth, item in enumerate(path) if item["rank"] > rank), len(path))
+            return max(inside, styled) if not same else inside
+    if same:
+        return min(same, key=lambda depth: (abs(path[depth]["indent"] - indent), -depth))
+    return next((depth + 1 for depth in reversed(range(len(path))) if path[depth]["rank"] < rank), 0)
+
+
 def body_lines(*parts: str) -> list[dict]:
     """Every source line with its level. Joining one part's lines gives that part back unchanged.
 
-    Parts are the prose around tables. They share one set of levels, so a list goes on after a table.
+    Parts are the prose around tables. They share one list, so numbering goes on after a table.
     """
-    lines = []
-    level = 0
+    lines, path = [], []
     for part, match in ((part, match) for part, body in enumerate(parts) for match in LINE.finditer(body)):
         text, end = match.groups()
         if not text and not end:
             continue
-        line = {"text": text, "end": end, "kind": "text", "level": level, "marker": None, "part": part}
+        line = {"text": text, "end": end, "kind": "text", "level": max(len(path) - 1, 0), "marker": None, "part": part,
+                "parent": None}
         rank, found = next(((rank, found) for rank, pattern in enumerate(MARKERS) if (found := pattern.match(text))), (0, None))
-        if not text.strip():
+        indent = _indent(text)
+        if not _words(text):
             line["kind"] = "gap"
         elif found:
-            level = rank
-            line.update(kind="item", level=rank, marker=found)
+            name = found[2].strip("().")
+            ordinal = int(name) if name.isdigit() else KOREAN_MARKERS.index(name) + 1
+            del path[_parent_depth(path, rank, ordinal, indent):]
+            line.update(kind="item", level=len(path), marker=found, parent=path[-1]["line"] if path else None)
+            path.append({"rank": rank, "ordinal": ordinal, "indent": indent, "line": len(lines)})
         elif DIVIDER.fullmatch(text):
             line["kind"] = "divider"
-        elif found := NOTE.match(text):
-            line.update(kind="note", marker=found)
+        else:
+            note = NOTE.match(text)
+            if note:
+                line.update(kind="note", marker=note)
+            # Text set further out than the last item belongs to an outer one. Unindented text is often a wrapped line.
+            if path and indent < path[-1]["indent"] and (note or indent):
+                line["level"] = next((depth for depth in reversed(range(len(path))) if path[depth]["indent"] <= indent), 0)
         lines.append(line)
-    shallowest = min((line["level"] for line in lines if line["kind"] == "item"), default=0)
-    for line in lines:
-        line["level"] = max(line["level"] - shallowest, 0)
     shown = [line for line in lines if line["kind"] not in ("gap", "divider")]
     for line, following in zip(shown, shown[1:]):
-        name = line["text"][line["marker"].end():].strip() if line["kind"] == "item" else ""
+        name = line["text"][line["marker"].end():].strip(STRIP) if line["kind"] == "item" else ""
         line["heading"] = bool(name and len(name) <= HEADING_LENGTH and not SENTENCE.search(name) and not FRAGMENT.search(name)
                                and _belongs_under(following, line))
     return lines
@@ -61,27 +102,39 @@ def _belongs_under(line: dict, heading: dict) -> bool:
     """A deeper item, a note, or text indented past the heading. Anything else may be the rest of a wrapped line."""
     if line["kind"] == "item":
         return line["level"] > heading["level"]
-    width = len(line["text"]) - len(line["text"].lstrip())
-    return line["kind"] == "note" or width > len(heading["marker"][1])
+    return line["kind"] == "note" or _indent(line["text"]) > len(heading["marker"][1])
 
 
-def contents_items(lines: list[dict]) -> list[dict]:
-    """Every item of the shallowest level that is mostly headings, or none.
+def contents_items(lines: list[dict]) -> list[tuple[dict, int]]:
+    """The outermost items when most are headings; otherwise those items with the headed lists under them; or none.
 
-    Leaving out one sibling would read as "not covered", so a level is listed whole. Its markers must run
-    once without a restart; otherwise "1) 투여대상" of one indication could not be told from the next.
+    Every list is shown whole and under its parent, so nothing reads as "not covered".
     """
-    for level in sorted({line["level"] for line in lines if line.get("heading")}):
-        items = [line for line in lines if line["kind"] == "item" and line["level"] == level]
-        markers = [line["marker"][2] for line in items]
-        if (len(items) in CONTENTS and len(set(markers)) == len(markers)
-                and 2 * sum(bool(line.get("heading")) for line in items) >= len(items)):
-            return items
-    return []
+    groups = {}
+    for number, line in enumerate(lines):
+        if line["kind"] == "item":
+            groups.setdefault(line["parent"], []).append(number)
+
+    def distinct(group):
+        return len({lines[number]["marker"][2] for number in group}) == len(group)
+
+    def titled(group):
+        return distinct(group) and 2 * sum(bool(lines[number].get("heading")) for number in group) >= len(group)
+
+    outer = groups.get(None, [])
+    if len(outer) in CONTENTS and titled(outer):
+        return [(lines[number], 0) for number in outer]
+    inner = {number: groups[number] for number in outer if len(groups.get(number, [])) > 1 and titled(groups[number])}
+    if not distinct(outer) or not any(len(group) in CONTENTS for group in inner.values()):
+        return []
+    if len(outer) == 1:
+        return [(lines[number], 0) for number in inner[outer[0]]]
+    items = [(lines[item], depth) for number in outer for depth, group in ((0, [number]), (1, inner.get(number, []))) for item in group]
+    return items if len(items) in CONTENTS else []
 
 
 def contents_label(line: dict) -> str:
-    words = " ".join(line["text"].split())
+    words = _words(line["text"])
     if line.get("heading") or len(words) <= CONTENTS_LABEL:
         return words
     return words[:CONTENTS_LABEL].rsplit(" ", 1)[0] + " …"
@@ -103,24 +156,26 @@ def lines_html(lines: list[dict]) -> str:
             parts.append(f'<span class="notice-paragraph-gap">{text}{line["end"]}</span>')
             continue
         anchor = f' id="{line["anchor"]}" tabindex="-1"' if line.get("anchor") else ""
-        heading = " notice-heading" if line.get("heading") else ""
+        heading, role = "", ""
+        if line.get("heading"):
+            heading, role = " notice-heading", f' role="heading" aria-level="{min(4 + line["level"], 6)}"'
         content = _prose(text)
         if marker:
             css_class = "notice-mark" if kind == "note" else "notice-clause" if marker[2].endswith(".") else "notice-subclause"
             content = (f'<span class="notice-space">{marker[1]}</span><span class="{css_class}">{html_escape(marker[2])}</span>'
                        f'{_prose(text[marker.end():])}')
-        elif space := re.match(r"[^\S\r\n]+", text):
+        elif space := re.match(f"{S}+", text):
             content = f'<span class="notice-space">{space[0]}</span>{_prose(text[space.end():])}'
-        parts.append(f'<span class="notice-line notice-{kind}{heading}" data-level="{line["level"]}"{anchor}>{content}{line["end"]}</span>')
+        parts.append(f'<span class="notice-line notice-{kind}{heading}" data-level="{min(line["level"], 5)}"{role}{anchor}>{content}{line["end"]}</span>')
     return "".join(parts).replace("\r", "&#13;")
 
 
 def contents_html(lines: list[dict], prefix: str) -> str:
     """Links to the items of a long criterion. A heading is repeated word for word."""
     links = []
-    for number, line in enumerate(contents_items(lines), 1):
+    for number, (line, depth) in enumerate(contents_items(lines), 1):
         line["anchor"] = f"{prefix}-item-{number}"
-        links.append(f'<li><a href="#{line["anchor"]}">{html_escape(contents_label(line))}</a></li>')
+        links.append(f'<li{" data-inner" if depth else ""}><a href="#{line["anchor"]}">{html_escape(contents_label(line))}</a></li>')
     if not links:
         return ""
     return f'<nav class="notice-contents" aria-label="이 기준의 항목"><p>이 기준의 항목</p><ul>{"".join(links)}</ul></nav>'
