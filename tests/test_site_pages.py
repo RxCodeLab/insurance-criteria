@@ -607,3 +607,16 @@ def test_feed_ids_and_links_use_the_site_address():
     assert f"<id>{site}changes/atom.xml</id>" in feed
     assert f"<id>{site}criteria/a.html?date=20261201&amp;" in feed
     assert f'href="{site}criteria/a.html#x"' in feed
+
+
+def test_the_published_script_only_loses_notes_and_indentation(tmp_path):
+    from drug_criteria.site.assets import ASSETS, search_script
+
+    files = (ASSETS / "search-ui" / "order.txt").read_text(encoding="utf-8").splitlines()
+    source = "".join((ASSETS / name).read_text(encoding="utf-8") for name in files)
+    # Dropping line starts is safe only while no template or string continues on the next line.
+    assert all(len(re.findall(r"(?<!\\)`", line)) % 2 == 0 and not line.endswith("\\") for line in source.splitlines())
+    script = search_script()
+    assert "\n//" not in script and len(script) < len(source)
+    (tmp_path / "page.js").write_text(script, encoding="utf-8")
+    subprocess.run(["node", "--check", str(tmp_path / "page.js")], check=True)

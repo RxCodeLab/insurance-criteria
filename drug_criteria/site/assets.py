@@ -40,4 +40,6 @@ def static_files(site_files: Path):
 
 def search_script() -> str:
     files = (ASSETS / "search-ui" / "order.txt").read_text(encoding="utf-8").splitlines()
-    return "".join((ASSETS / name).read_text(encoding="utf-8") for name in files).strip()
+    lines = "".join((ASSETS / name).read_text(encoding="utf-8") for name in files).splitlines()
+    # The page carries the script itself, so notes and indentation stay out of it. No string or template spans lines.
+    return "\n".join(line for line in map(str.strip, lines) if line and not line.startswith("//"))
