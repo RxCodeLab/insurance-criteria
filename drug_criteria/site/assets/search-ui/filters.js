@@ -92,7 +92,7 @@ function createFilters(host){
     }
     const facets=criterionOptions.facets.slice();
     if(!coverageDates?.inForceOnly?.()){
-      if(view.documents.length)facets.push(documentFacets);
+      if(view.documents.length||view.documentsPending)facets.push(documentFacets);
       if(view.hiraRows?.length)facets.push(hiraFacets);
       if(view.products.matches?.length)facets.push(productFacets);
     }

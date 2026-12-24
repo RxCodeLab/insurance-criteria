@@ -61,6 +61,11 @@ async function capturePublicSearch(fixture){
   const settled=elapsed();
   if(first===null)first=settled;
   expandPages('#sec-criteria > button.more');
+  if(view.documentsPending)document.querySelector('#sec-docs').firstElementChild.click();
+  while(view.documentsPending||data.documents.state==='loading'){
+    if(data.documents.state==='failed'||elapsed()>15000)throw new Error('관련 문서 읽기 실패');
+    await pause(12);
+  }
   const documentsNode=document.querySelector('#sec-docs:not([hidden])');
   if(documentsNode)revealDetails(documentsNode);
   const hiraNodes=[...document.querySelectorAll('#sec-hira-products:not([hidden]) details,#sec-hira-other:not([hidden]) details')];
@@ -108,6 +113,6 @@ async function capturePublicSearch(fixture){
     documents:[...document.querySelectorAll('#sec-docs:not([hidden]) [data-document-role]')].map(node=>
       [node.dataset.documentSequence,node.dataset.documentRole,Number(node.dataset.documentOrdinal),
        plain(node.querySelector('.document-filename')?.textContent),href(node.closest('.notice').querySelector('.revision-source a'))]),
-    section_order:[...root.children].filter(node=>!node.hidden).map(node=>node.id),
+    section_order:[...root.children].filter(node=>!node.hidden&&(node.id!=='sec-docs'||view.documents.length)).map(node=>node.id),
     jumps:[...counts.querySelectorAll('a[href]')].map(link=>link.getAttribute('href'))};
 }

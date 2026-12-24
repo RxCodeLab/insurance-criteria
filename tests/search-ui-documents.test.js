@@ -188,3 +188,33 @@ test('document headers identify duplicate files and show the matching text or me
   assert.match(run(`documentMatch(${indexed},['2026-1']).textContent`), /고시번호 제2026-1호 일치/);
   assert.match(run(`documentMatch(${indexed},['hwpx']).textContent`), /파일명 일치/);
 });
+
+for(const found of [true,false])test(`a search with a criterion downloads related documents only on request (${found?'found':'none found'})`,async()=>{
+  const {createHash}=require('node:crypto');
+  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,sources:[],benefit_members:[]}));
+  const coverage={pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
+    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes}),controller:{current:()=>'',refreshLinks(){}}};
+  const criterion={key:'a',series:'mohw_drug',class_no:'142',title:'토르세미드 기준',body:'본문',action:'',sequence:'1:a',
+    effective_date:'20260101',notice_number:'2026-1'};
+  const article={key:'notice',role:'notice',title:'공식 문서',body:found?'토르세미드 설명':'다른 약 설명',sequence:'100',
+    effective_date:'20260101',notice_number:'2026-1',ordinal:1};
+  const {run,calls,document}=page('?q='+encodeURIComponent('토르세미드'),url=>url==='documents-index.json'?[article]:
+    url==='search-index.json'?[criterion]:[],coverage,{filters:true,stage4b:{pinned:()=>({})}});
+  run("showStage4b=current=>{current.stage4bState='ready'}");
+  const settle=async check=>{for(let count=0;count<200&&!run(check);count++)await new Promise(resolve=>setTimeout(resolve,2));assert.ok(run(check),check)};
+  const requested=()=>calls.filter(call=>call.url==='documents-index.json').length;
+  await settle("Boolean(view.supporting&&view.documentsPending)");
+  assert.equal(run('view.criteria.length'),1);
+  assert.equal(requested(),0);
+  assert.equal(run('searchLanes(view).documents'),false);
+  let section=document.getElementById('sec-docs');
+  assert.doesNotMatch(section.textContent,/\d건/);
+  section.firstElementChild.focus();
+  section.open=true;section.fire('toggle');
+  await settle("data.documents.state==='ready'");
+  section=document.getElementById('sec-docs');
+  assert.equal(requested(),1);
+  assert.equal(section.open,true);
+  assert.equal(document.activeElement,section.firstElementChild);
+  assert.match(section.textContent,found?/공식 문서/:/일치하는 문서가 없습니다/);
+});

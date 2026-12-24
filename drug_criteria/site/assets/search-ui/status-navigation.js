@@ -190,7 +190,7 @@ function searchLanes(current){
   const oncology=Boolean(activeFilters.cancer||activeFilters.line||parsed.filters.cancer);
   const procedure=/^[가-힣]\d{1,4}(?:[가-힣0-9-]|\([가-힣0-9]+\))*$/.test(parsed.literal);
   return {oncology,products:!oncology&&!procedure&&matchesFilters(productFacets),
-    documents:!oncology&&matchesFilters(documentFacets)&&needsDocuments(current),stage:!oncology};
+    documents:!oncology&&matchesFilters(documentFacets)&&needsDocuments(current)&&!documentsDeferred(current),stage:!oncology};
 }
 function scheduleSearchSources(current){
   if(!phasedSearch||current!==view)return;
@@ -292,7 +292,7 @@ function renderStatus(){
     view.criteriaList.more.textContent=hasCounts?`남은 급여기준 ${left.toLocaleString()}개 더 보기`:'급여기준 더 보기';
   }
   const title=view.documentsSection?.firstElementChild?.firstElementChild?.firstElementChild;
-  if(filterHost&&title)title.textContent=hasCounts
+  if(filterHost&&title)title.textContent=hasCounts&&!view.documentsPending
     ?`${documentsLabel} ${documentCount.toLocaleString()}건`:documentsLabel;
   const heading=document.getElementById('sec-criteria')?.firstElementChild;
   if(heading?.tagName==='H2'){
@@ -324,7 +324,7 @@ function renderStatus(){
     hiraLink,
     !direct&&hiraCount&&document.getElementById('product-criterion')?count(1,'급여기준','개','product-criterion'):null,
     count(productCount,'식약처 허가 품목','개',productName?'mfds-product':'sec-mfds',productLabel),
-    data.criteria.state!=='failed'&&count(documentCount,'관련 고시문 및 첨부자료','건','sec-docs'),
+    data.criteria.state!=='failed'&&count(documentCount||Number(view.documentsPending),'관련 고시문 및 첨부자료','건','sec-docs',view.documentsPending?documentsLabel:null),
   ].filter(Boolean);
   if(links.length>1){
     const sections=[...root.children],positions=new Map();

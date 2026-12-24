@@ -83,9 +83,12 @@ function appendDocuments(groups,container,terms){
 }
 function documentsNode(documents,terms){
   if(!documents.length)return null;
-  const heading=el('summary'),related=lazyDetails(heading,details=>appendDocuments(groupDocuments(documents),details,terms),'block related');
+  return documentsSection(details=>appendDocuments(groupDocuments(documents),details,terms),documents.length);
+}
+function documentsSection(build,total){
+  const heading=el('summary'),related=lazyDetails(heading,build,'block related');
   const title=el('h2');
-  title.append(el('span',filterHost?documentsLabel:`${documentsLabel} ${documents.length.toLocaleString()}건`));
+  title.append(el('span',filterHost||!total?documentsLabel:`${documentsLabel} ${total.toLocaleString()}건`));
   title.append(' ',el('span','펼치기','show-body'),el('span','접기','hide-body'));
   heading.append(title);
   related.id='sec-docs';
@@ -97,10 +100,14 @@ function refreshDocuments(){
   const effective=effectiveSearchTerms(terms);
   view.documentTerms=effective.join(' ');
   view.documents=matching(data.documents.rows,effective);
-  const wasOpen=view.documentsSection?.open;
+  const previous=view.documentsSection,wasOpen=previous?.open,focused=previous&&document.activeElement===previous.firstElementChild;
+  view.documentsPending=false;
   view.documentsSection=documentsNode(view.documents,effective);
+  if(!view.documentsSection&&wasOpen&&data.documents.state==='ready')
+    view.documentsSection=documentsSection(details=>details.append(el('p','검색어와 일치하는 문서가 없습니다.','meta')),0);
   if(wasOpen&&view.documentsSection)revealDetails(view.documentsSection);
   placeSection('sec-docs',view.documentsSection);
+  if(focused)view.documentsSection?.firstElementChild.focus({preventScroll:true});
 }
 const documentGramPin=document.querySelector('meta[name="document-grams"]');
 let noticeGrams;
@@ -108,8 +115,26 @@ try{noticeGrams=documentGramPin&&atob(documentGramPin.content)}catch{noticeGrams
 function needsDocuments(current){
   return effectiveSearchTerms([current.query]).some(term=>SearchCore.documentMayMatch(noticeGrams,term));
 }
+// With a criterion on screen, the 1.2 MB notice file waits until the reader opens its section.
+function documentsDeferred(current){
+  return data.documents.state==='idle'&&!current.documentsWanted&&activeFilters.type!==documentFacets.type&&
+    current.criteria.some(group=>group.tier!=='semantic');
+}
+function offerDocuments(current){
+  const offered=data.documents.state==='idle'&&documentsDeferred(current)&&matchesFilters(documentFacets)&&
+    !searchLanes(current).oncology&&needsDocuments(current);
+  if(offered===Boolean(current.documentsPending))return;
+  current.documentsPending=offered;
+  current.documentsSection=offered?documentsSection(details=>{
+    details.append(el('p','관련 문서를 불러오는 중…','meta'));
+    current.documentsWanted=true;
+    ensureDocuments();
+  },0):null;
+  placeSection('sec-docs',current.documentsSection);
+}
 function ensureDocuments(){
   if(!view||data.criteria.state==='loading'||data.documents.state!=='idle'||data.mfds.state==='loading')return;
+  if(phasedSearch&&view.supporting&&!view.documentsWanted)offerDocuments(view);
   if(phasedSearch&&(!view.supporting||!searchLanes(view).documents))return;
   data.documents.state='loading';
   renderStatus();
