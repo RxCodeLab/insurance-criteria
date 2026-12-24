@@ -2,7 +2,7 @@ import re
 from copy import deepcopy
 
 from drug_criteria.contracts.code_tokens import code_tokens, normalize_code, query_has_code
-from drug_criteria.contracts.coverage_dates import member_state, parse_date, revision_member, state_label
+from drug_criteria.contracts.coverage_dates import member_state, parse_date, revision_member, stands_on, state_label
 from drug_criteria.contracts.lookup_text import lookup_words
 from drug_criteria.contracts.ontology_checks import (
     Context, Fail, RESPONSE_SCHEMA, SERIES_ORDER, STATE_RANK, TIER_RANK,
@@ -71,7 +71,8 @@ def published_response_inputs(criteria, coverage, origins):
         if member.get("partial") or member.get("kind") == "observation":
             source["partial"] = True
         if not member:
-            if record.get("partial"):
+            # The drug history leaves out reprints and printings that another one replaced the same day.
+            if record.get("partial") or series == "mohw_drug":
                 source["partial"] = True
             if record.get("end_unknown"):
                 source["end_unknown"] = True
@@ -99,6 +100,7 @@ def _ended_observation(ctx, entry, day):
 
 
 def published_dated_states(request, rows, feeds, allowed=None):
+    """Each row's state, its label and whether it applies that day, all three from the same check dates."""
     if allowed is not None:
         series = {row["series"] for row in rows if allowed(row["published_record"])}
         names = [name for name in _SPEC["filters"]["criterion_feeds"] if name in series]
@@ -110,13 +112,15 @@ def published_dated_states(request, rows, feeds, allowed=None):
     for row, entry in zip(rows, inventory, strict=True):
         member = ctx.member(entry, day)
         if member is None and _ended_observation(ctx, entry, day):
-            states[row["index"]] = "종료", "종료"
+            states[row["index"]] = "종료", "종료", False
             continue
         if row["series"] == "hira_onc" and not all(
                 name in ctx.feeds and covers(ctx.feeds[name], day) for name in ctx.feed_names(entry)):
             member = notice_member(row["published_record"])
         state = member_state(member, day) if member else _SPEC["date_adapter"]["uncovered_member_state"]
-        states[row["index"]] = state, state_label(member, day) if member else state
+        # A row that no collection covers that day has no check date here, and its badge says so.
+        states[row["index"]] = ((state, state_label(member, day), bool(member["proof"]) and stands_on(member, day)) if member
+                                else (state, state, False))
     if not request["filters"]["series"]:
         return states, {"state": "no_match", "uncovered_feeds": []}
     return states, empty_state(ctx, request)

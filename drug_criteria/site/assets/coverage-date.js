@@ -53,7 +53,8 @@ const CoverageDate=(()=>{
     const now=state(member,value);
     if(now!=='해당일 확인 불가')return now==='시행 중';
     const covers=([first,last])=>(first||'')<=value&&(!last||value<last);
-    return (member.kind==='operative'||member.kind==='snapshot')&&member.proof.length>0&&
+    return (member.kind==='operative'||member.kind==='snapshot')&&
+      (member.proof.length>0||member.kind==='operative'&&!member.earlier_unknown)&&
       member.proof.every(item=>item.checked_through<value)&&!(member.unverified_from&&member.unverified_from<=value)&&
       !member.conflicts?.some(covers)&&
       (member.intervals||[[member.valid_from,member.valid_to]]).filter(span=>span.length===2).some(covers);

@@ -96,7 +96,7 @@ def care_state(record, day):
 def standing_state(record, state, day):
     """After the last check a criterion counts by what was known then. The page reads it the same way."""
     member = care_member(record)
-    return "시행 중" if state == "해당일 확인 불가" and member and day and stands_on(member, day) else state
+    return "시행 중" if member and day and stands_on(member, day) else state
 
 
 def group_summary(group, badge=False):
@@ -187,8 +187,7 @@ def visible_routes(rows, groups, filters, in_force):
                           ("산정특례", "sec-stage4b-special")):
         sections[section] = [row for row in rows if row["area"] == area
                              and row["namespace"] != "fee_lookup" and row not in exact
-                             and not (row["namespace"] == "criterion" and row.get("member_id") in ranked
-                                      and not row.get("last"))]
+                             and not (row["namespace"] == "criterion" and row.get("member_id") in ranked)]
     order = (["sec-stage4b-exact"] if exact_leads else []) + (["sec-criteria"] if groups else [])
     order.extend(section for section, records in sections.items() if records and section not in order)
     return [row for records in sections.values() for row in records], order
@@ -615,8 +614,8 @@ def main() -> None:
         if not raw.get("role"):
             record = search_records.coverage_record(raw, members) if coverage else raw
             if published_inputs:
-                state, label = dated_states.get(id(raw), (uncovered, uncovered))
-                standing = standing_state(record, state, target_day)
+                state, label, applies = dated_states.get(id(raw), (uncovered, uncovered, False))
+                standing = "시행 중" if applies else state
                 rank = care_state(record, target_day) if standing == uncovered else standing
                 record = {**record, "care_state": state, "care_label": label, "standing": standing, "rank_state": rank}
             elif coverage:

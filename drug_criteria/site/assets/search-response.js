@@ -51,7 +51,9 @@ function createSearchResponse({compareValues}){
       let row=null;
       if(origin&&spec.filters.criterion_feeds.includes(origin.source)&&
           !(origin.source.startsWith('mohw_')&&!/^[0-9]+$/.test(record.sequence.split(':')[0]))){
-        const ledger=ledgerOf(record,dates.forRecord(record,members)??dates.noticeMember(record));
+        const member=dates.forRecord(record,members)??dates.noticeMember(record);
+        // The drug history leaves out reprints and printings that another one replaced the same day.
+        const ledger=ledgerOf(!member&&origin.source==='mohw_drug'?{...record,partial:true}:record,member);
         row={series:origin.source,item_id:record.key,revision_id:String(index),ledger,
           role:ledger.partial?'observation':'operative',title:record.title,index};
       }
@@ -67,9 +69,12 @@ function createSearchResponse({compareValues}){
         const own=row.series==='hira_onc'&&!(Object.hasOwn(feeds,row.series)&&covers(feeds[row.series],day))?
           dates.noticeMember(records[index]):null;
         if(row.role==='observation'&&!rowState&&row.ledger.valid_to&&row.ledger.valid_to<=day&&
-            Object.hasOwn(feeds,row.series)&&covers(feeds[row.series],day))value={state:'종료',label:'종료'};
-        else if(own)value={state:dates.state(own,day),label:dates.label(own,day)};
-        else value={state:rowState??uncovered,label:(member?dates.label(member,day):null)??rowState??uncovered};
+            Object.hasOwn(feeds,row.series)&&covers(feeds[row.series],day))value={state:'종료',label:'종료',stands:false};
+        else{
+          const read=own||member;
+          value=read?{state:dates.state(read,day),label:dates.label(read,day),stands:read.proof.length>0&&dates.stands(read,day)}:
+            {state:uncovered,label:uncovered,stands:false};
+        }
       }
       states.set(index,value);
       return value;

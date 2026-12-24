@@ -265,7 +265,7 @@ async function showStage4b(current){
       const counts=exactSection?[['sec-stage4b-exact','정확한 코드',exact.length]]:[];
       for(const {id,title,matches,section,items} of sections){
         const kept=matches.filter((row,i)=>{
-          const keep=!(row.namespace==='criterion'&&listed.has(row.member_id)&&!row.last);
+          const keep=!(row.namespace==='criterion'&&listed.has(row.member_id));
           if(!keep)items[i].remove();
           else if(!items[i].parentElement)section.children[1].insertBefore(items[i],items.slice(i+1).find(item=>item.parentElement)||null);
           return keep;

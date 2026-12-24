@@ -59,8 +59,8 @@ function datedLane(day){
 }
 function datedEntry(record,day){
   const uncovered=data.coverage.responseView?.response_spec?.date_adapter?.uncovered_member_state??'해당일 확인 불가';
-  if(!CoverageDate.valid(day)||datedStatus()!=='ready')return {state:uncovered,label:uncovered};
-  return datedLane(day).state(record)??{state:uncovered,label:uncovered};
+  if(!CoverageDate.valid(day)||datedStatus()!=='ready')return {state:uncovered,label:uncovered,stands:false};
+  return datedLane(day).state(record)??{state:uncovered,label:uncovered,stands:false};
 }
 function datedState(record,day){
   return datedEntry(record,day).state;

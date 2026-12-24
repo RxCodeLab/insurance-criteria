@@ -33,7 +33,7 @@ function datedPage(query, day, {damage = null, responseDefault = true, realDates
     artifact_sha256: f.origin_digits[position].repeat(64), attachment_ordinal: 1}));
   const origins = encode(originRows);
   const scope = encode({schema_version: 1, build_id: 'published-p3c', as_of: f.day, sources: [],
-    benefit_members: f.benefit_members ?? f.coverage.benefit_members, date_members: f.coverage?.date_members ?? [],
+    benefit_members: f.benefit_members ?? f.coverage.benefit_members, date_members: f.date_members ?? f.coverage?.date_members ?? [],
     response_feeds: f.response_feeds ?? f.coverage.response_feeds, response_spec: responseSpec,
     response_index_sha256: digest(index), response_origins_sha256: digest(origins),
     response_feed_runs: damage === 'origins' ? [] : originRows.map(row => [responseSpec.filters.criterion_feeds.indexOf(row?.source), 1])});

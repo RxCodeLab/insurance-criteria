@@ -166,7 +166,8 @@ def dated_default_site(site, *, meta=True):
     criteria_bytes = encoded(records)
     contract = coverage_contract_fields()
     coverage = {"schema_version": 1, "as_of": fixture["day"], "build_id": "published-p3c", "sources": [],
-                "benefit_members": fixture["benefit_members"], "response_feeds": fixture["response_feeds"],
+                "benefit_members": fixture["benefit_members"], "date_members": fixture["date_members"],
+                "response_feeds": fixture["response_feeds"],
                 "response_spec": contract["response_spec"], "response_index_sha256": sha256(criteria_bytes).hexdigest(),
                 "response_origins_sha256": sha256(encoded(origins)).hexdigest(),
                 "response_feed_runs": response_feed_runs(origins, contract["response_spec"]["filters"]["criterion_feeds"])}
@@ -202,6 +203,9 @@ def test_dated_default_keeps_every_published_tier_and_adds_the_date_state(tmp_pa
     first = [groups[0]["tier"], groups[0]["members"][0]["target"], groups[0]["members"][0]["state"]] if groups else None
     assert first == case["first"]
     assert output["criteria_state"]["state"] == case["state"]
+    if first:
+        kept = json.loads(cli_lane(tmp_path, case["query"], case["date"], "--in-force").stdout)["groups"]
+        assert [group["members"][0]["target"] for group in kept][:1] == ([first[1]] if first[2] == "시행 중" else [])
     if "reason" in case:
         assert output["criteria_state"]["reason"] == case["reason"]
 
@@ -308,7 +312,7 @@ const {records, origins, coverage, spec, days} = JSON.parse(readFileSync(0, 'utf
 const result = {};
 for (const day of days) {
   const {states, empty} = publishedDatedStates(records, origins, coverage, spec, dates, day);
-  result[day] = {states: Object.fromEntries([...states].map(([index, value]) => [String(index), [value.state, value.label]])), empty};
+  result[day] = {states: Object.fromEntries([...states].map(([index, value]) => [String(index), [value.state, value.label, value.stands]])), empty};
 }
 process.stdout.write(JSON.stringify(result));
 """
@@ -331,7 +335,7 @@ def test_published_date_members_give_the_same_row_states_in_both_runtimes():
         python = {str(index): list(value) for index, value in states.items()}
         assert python == browser[day]["states"], day
         assert empty == browser[day]["empty"], day
-        seen |= {state for state, _ in python.values()}
+        seen |= {state for state, *_ in python.values()}
     assert seen >= set(fixture["expected_states"])
     members = [*fixture["coverage"]["benefit_members"], *fixture["coverage"]["date_members"]]
     ended = {(member["item_id"], member["revision_id"]) for member in members
@@ -339,7 +343,7 @@ def test_published_date_members_give_the_same_row_states_in_both_runtimes():
     positions = [str(index) for index, record in enumerate(fixture["records"])
                  if (record["key"], record["sequence"].rsplit(":", 1)[-1]) in ended]
     assert len(positions) >= 4
-    assert all(browser["20261216"]["states"][index] == ["종료", "종료"] for index in positions)
+    assert all(browser["20261216"]["states"][index] == ["종료", "종료", False] for index in positions)
     future = [str(index) for index, record in enumerate(fixture["records"])
               if record["key"] == "[119]donepezil경구제" and record["effective_date"] == "20250501"]
     assert future and all(browser["20230101"]["states"][index][0] == "시행 전" for index in future)
@@ -395,6 +399,53 @@ def test_an_oncology_row_outside_its_feed_window_shows_its_own_notice_proof_in_b
         python = {str(index): list(value) for index, value in states.items()}
         assert python == browser[day]["states"]
     assert [browser["20250601"]["states"][index][0] for index in "012"] == ["시행 중", "해당일 확인 불가", "시행 전"]
+
+
+def test_what_applies_on_a_day_comes_from_the_same_check_dates_as_the_badge_in_both_runtimes():
+    """The filter read the record's own dates, so it hid an announced edition and kept a guideline whose badge said unknown."""
+    from drug_criteria.search.response import published_dated_states, published_response_inputs
+
+    benefit = {"title": "중환자실 전담전문의", "body": "", "aliases": "", "series": "mohw_benefit", "key": "mohw_benefit:" + "a" * 24}
+    records = [{**benefit, "sequence": "2100000000001:" + "1" * 16, "effective_date": "20240101", "valid_to": "20270101"},
+               {**benefit, "sequence": "2100000000002:" + "2" * 16, "effective_date": "20270101", "valid_to": ""},
+               # A second printing in the same notice. The history leaves it out, and it stayed "시행 중" after the criterion changed.
+               {"title": "당뇨병용제", "body": "", "aliases": "", "key": "[일반원칙]당뇨병용제", "sequence": "2100000000003",
+                "effective_date": "20220301", "valid_to": ""},
+               {"title": "켈그렌", "body": "", "aliases": "", "series": "hira_guideline", "key": "hira_guideline:" + "b" * 24,
+                "sequence": ":" + "4" * 16, "effective_date": "", "valid_to": "", "baseline_date": "20260701"},
+               # A guideline with its own notice. Days before the collection began have no check, whenever it started.
+               {"title": "켈그렌", "body": "", "aliases": "", "series": "hira_guideline", "key": "hira_guideline:" + "c" * 24,
+                "sequence": "2020-340:" + "5" * 16, "effective_date": "20210101", "valid_to": ""}]
+    origins = [{"source": source, "artifact_sha256": str(index) * 64, "attachment_ordinal": 1}
+               for index, source in enumerate(("mohw_benefit", "mohw_benefit", "mohw_drug", "hira_guideline", "hira_guideline"))]
+    checked = {"verified_through": "20261224", "last_success": "20261224", "holes": []}
+    feeds = {"mohw_benefit": {**checked, "first_covered": "20180101", "historical": "verified", "observed_days": []},
+             "mohw_drug": {**checked, "first_covered": "20180101", "historical": "verified", "observed_days": []},
+             "hira_guideline": {**checked, "first_covered": "20261220", "historical": "unknown", "observed_days": ["20261220", "20261224"]}}
+    feeds = {name: {**feed, "feed": name} for name, feed in feeds.items()}
+    edition = {"item_id": benefit["key"], "kind": "operative", "unverified_from": None}
+    coverage = {"response_feeds": feeds, "benefit_members": [
+        {**edition, "revision_id": "1" * 16, "valid_from": "20240101", "valid_to": "20270101", "proof": [{"checked_through": "20261224"}]},
+        {**edition, "revision_id": "2" * 16, "valid_from": "20270101", "valid_to": None, "proof": []}],
+        "date_members": [{"item_id": records[3]["key"], "revision_id": records[3]["sequence"], "kind": "snapshot", "valid_from": "20260701",
+                          "valid_to": None, "unverified_from": None, "proof": [{"checked_through": "20260701"}]},
+                         {"item_id": records[4]["key"], "revision_id": records[4]["sequence"], "kind": "operative", "valid_from": "20210101",
+                          "valid_to": None, "unverified_from": None, "proof": [{"checked_through": "20210101"}]}]}
+    spec = coverage_contract_fields()["response_spec"]
+    expected = {"20261130": [True, False, False, False, False], "20261224": [True, False, False, True, True],
+                "20261225": [True, False, False, True, True], "20270101": [False, True, False, True, True],
+                "20270115": [False, True, False, True, True]}
+    result = subprocess.run(["node", "-e", STATES_ENTRY], cwd=ROOT, text=True, capture_output=True, check=True, input=json.dumps(
+        {"records": records, "origins": origins, "coverage": coverage, "spec": spec, "days": list(expected)}))
+    browser = json.loads(result.stdout)
+    rows, feeds = published_response_inputs(records, coverage, origins)
+    for day, stands in expected.items():
+        states, _ = published_dated_states({"date": day, "filters": {"series": spec["filters"]["criterion_feeds"]}}, rows, feeds)
+        assert {str(index): list(value) for index, value in states.items()} == browser[day]["states"], day
+        assert [states[index][2] for index in range(5)] == stands, day
+    assert [browser["20261130"]["states"][index][1] for index in "34"] == ["해당일 확인 불가"] * 2
+    assert browser["20261225"]["states"]["0"][1] == "2026-12-24까지 시행 중 확인"
+    assert {browser[day]["states"]["2"][1] for day in expected} == {"해당일 확인 불가"}
 
 
 FILTERED_STATES_ENTRY = """

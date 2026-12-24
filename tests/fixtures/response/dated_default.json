@@ -109,6 +109,60 @@
    ]
   }
  ],
+ "date_members": [
+  {
+   "item_id": "apixaban",
+   "revision_id": "201",
+   "kind": "operative",
+   "valid_from": "20240101",
+   "valid_to": null,
+   "unverified_from": null,
+   "proof": [
+    {
+     "checked_through": "20261216"
+    }
+   ]
+  },
+  {
+   "item_id": "stated",
+   "revision_id": "204",
+   "kind": "operative",
+   "valid_from": "20261116",
+   "valid_to": null,
+   "unverified_from": null,
+   "proof": [
+    {
+     "checked_through": "20261216"
+    }
+   ]
+  },
+  {
+   "item_id": "mentioned",
+   "revision_id": "205",
+   "kind": "operative",
+   "valid_from": "20261201",
+   "valid_to": null,
+   "unverified_from": null,
+   "proof": [
+    {
+     "checked_through": "20261216"
+    }
+   ]
+  },
+  {
+   "item_id": "lookup-only",
+   "revision_id": "206",
+   "kind": "operative",
+   "valid_from": "20250101",
+   "valid_to": null,
+   "unverified_from": null,
+   "proof": [
+    {
+     "checked_through": "20261216"
+    }
+   ]
+  }
+ ],
  "response_feeds": {
   "mohw_drug": {
    "feed": "mohw_drug",

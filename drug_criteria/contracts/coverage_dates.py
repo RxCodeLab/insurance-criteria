@@ -58,7 +58,7 @@ def today_kst(now: datetime | None = None) -> str:
 
 
 def within(span, value):
-    return span[0] <= value and (span[1] is None or value < span[1])
+    return span[0] <= value and (not span[1] or value < span[1])
 
 
 def member_state(member: dict, value: str) -> str:
@@ -122,12 +122,14 @@ def stands_on(member: dict, value: str) -> bool:
     """Whether the edition applies on a day, by what was known at the last check when the day is later than that.
 
     A known end or a known later start counts. A check that stopped early or a disputed period does not carry forward.
+    An edition announced before it starts has no check of its own yet: its notice is the evidence for the start.
     """
     state = member_state(member, value)
     if state != "해당일 확인 불가":
         return state == "시행 중"
-    checked = max((evidence["checked_through"] for evidence in member["proof"]), default=value)
-    if (member["kind"] not in ("operative", "snapshot") or checked >= value
+    checked = max((evidence["checked_through"] for evidence in member["proof"]), default="")
+    announced = member["kind"] == "operative" and not member.get("earlier_unknown")
+    if (member["kind"] not in ("operative", "snapshot") or checked >= value or not checked and not announced
             or member.get("unverified_from") and member["unverified_from"] <= value
             or any(within(conflict, value) for conflict in member.get("conflicts", ()))):
         return False

@@ -687,7 +687,10 @@ def test_after_the_last_check_a_criterion_counts_by_what_was_known_then_in_both_
                           ["20260131", "20260201", "20261225"], [True, False, False]),
         "disputed": ({**member, "conflicts": [["20261001", None]]}, ["20260930", "20261225"], [True, False]),
         "snapshot": ({**member, "kind": "snapshot", "proof": [{"checked_through": "20261203"}]}, ["20261203", "20261224"], [True, True]),
-        "never checked": ({**member, "proof": []}, ["20261224"], [False]),
+        # The site gives an edition no check date while it starts after the last check.
+        "announced": ({**member, "valid_from": "20270101", "proof": []}, ["20261231", "20270101", "20270115"], [False, True, True]),
+        "never checked": ({**member, "kind": "snapshot", "proof": []}, ["20261224"], [False]),
+        "earlier unknown": ({**member, "earlier_unknown": True, "proof": []}, ["20261224"], [False]),
         "deleted": ({**member, "kind": "deletion"}, ["20261224", "20261225"], [False, False]),
     }
     source = f"""const dates=require('./drug_criteria/site/assets/coverage-date.js');

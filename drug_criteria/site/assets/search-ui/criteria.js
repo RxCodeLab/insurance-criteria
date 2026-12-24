@@ -317,11 +317,15 @@ function careState(record){
   if(responsePin&&datedStatus()==='ready')return datedState(record,day);
   return memberCareState(record,day);
 }
-// After the last check a criterion counts by what was known then. The CLI reads it the same way.
+// After the last check a criterion counts by what was known then, read from the same check dates as its badge. The CLI does the same.
 function standing(record){
-  const day=coverageDates?.current?.(),member=careDateMember(record);
-  const state=responsePin&&datedStatus()==='ready'?datedState(record,day):memberCareState(record,day);
-  return state==='해당일 확인 불가'&&member&&CoverageDate.valid(day)&&CoverageDate.stands(member,day)?'시행 중':state;
+  const day=coverageDates?.current?.();
+  if(responsePin&&datedStatus()==='ready'){
+    const {state,stands}=datedEntry(record,day);
+    return stands?'시행 중':state;
+  }
+  const member=careDateMember(record);
+  return member&&CoverageDate.valid(day)&&CoverageDate.stands(member,day)?'시행 중':memberCareState(record,day);
 }
 const stands=record=>standing(record)==='시행 중';
 function rankState(record){
