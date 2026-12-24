@@ -16,6 +16,17 @@ test('criterion headings allow wrapping at component boundaries without changing
   }
 });
 
+test('a stayed amendment is explained in the same words as the criterion page', () => {
+  const { run } = page();
+  for (const [stay, line] of require('./fixtures/stay_lines.json')) {
+    assert.equal(run(`stayLine(${JSON.stringify(stay)})`), line);
+    const revision = run(`revisionNode(${JSON.stringify({ ...criterion, effective_date: '20240101',
+      notice_number: '2024-2', stay: { ...stay, url: 'https://www.mohw.go.kr/post' } })},true)`);
+    assert.ok(revision.textContent.includes(line), revision.textContent);
+    assert.ok(revision.textContent.includes('복지부 집행정지 안내'));
+  }
+});
+
 test('criterion page addresses follow the same rule as the site build', () => {
   const { run } = page();
   for (const [key, path] of Object.entries(require('./fixtures/criterion_paths.json')))

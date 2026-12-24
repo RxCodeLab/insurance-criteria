@@ -26,8 +26,9 @@ function stayLine(stay){
   const notice=`고시 제${stay.notice_no}호`,day=dateLabel(stay.from);
   if(stay.state==='lifted')return `${day}부터 집행정지되었다가 ${dateLabel(stay.until)} 해제되어 다시 적용됨`;
   const effect=stay.effect?` (${stay.effect})`:'';
-  return stay.state==='stayed'?`${notice}가 집행정지되어 ${day}부터 적용되지 않음${effect}`
-    :`${notice}의 변경이 집행정지(${day} 결정)되어 변경 전 기준이 적용됨${effect}`;
+  const lasting=stay.checked?`. ${dateLabel(stay.checked)}까지 해제 안내 없음`:'';
+  return stay.state==='stayed'?`${notice} 중 이 기준이 집행정지되어 ${day}부터 적용되지 않음${effect}${lasting}`
+    :`${notice}의 변경이 집행정지(${day} 결정)되어 변경 전 기준이 적용됨${effect}${lasting}`;
 }
 function revisionNode(record,latest,primary=false,recent=null){
   const hira=Boolean(record.hira_url);

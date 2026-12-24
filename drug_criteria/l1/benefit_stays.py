@@ -2,7 +2,7 @@
 import re
 
 from drug_criteria.contracts.notice_links import notice_sequence, notice_url
-from drug_criteria.l1.benefit_records import SERIES, make_revision
+from drug_criteria.l1.benefit_records import SERIES, flag_uncertainty, make_revision
 
 FIELDS = {"notice_no", "items", "from", "until", "prior_applies", "post", "finding", "reviewed_on"}
 
@@ -10,10 +10,11 @@ FIELDS = {"notice_no", "items", "from", "until", "prior_applies", "post", "findi
 def checked_stays(claims):
     for claim in claims:
         days = [claim["from"], *([claim["until"]] if claim["until"] else []), claim["reviewed_on"]]
-        if (not FIELDS <= claim.keys() <= FIELDS | {"effect"} or not claim["items"]
+        if (not FIELDS <= claim.keys() <= FIELDS | {"effect", "lift_post"} or not claim["items"]
+                or bool(claim["until"]) != bool(claim.get("lift_post"))
                 or any(not re.fullmatch(r"[0-9]{8}", day) for day in days) or days != sorted(days)
                 or any(not re.fullmatch(rf"{SERIES}:[0-9a-f]{{24}}", item) for item in claim["items"])
-                or not notice_sequence(f"mohw-{claim['post']}")):
+                or any(not notice_sequence(f"mohw-{claim[post]}") for post in ("post", "lift_post") if claim.get(post))):
             raise ValueError("집행정지 검토 목록의 형식을 확인할 수 없습니다")
     return claims
 
@@ -24,15 +25,25 @@ def part(edition, start, end, **stay):
     return dict(make_revision(edition["item_id"], identity, start, edition["text"], edition["action"], source), valid_to=end)
 
 
+def without_doubt(edition):
+    return dict(edition, source={key: value for key, value in edition["source"].items()
+                                 if key not in {"end_unknown", "unverified_from"}})
+
+
 def stay_edition(history, at, claim):
-    """The history with the stayed edition cut to the days it applied."""
-    edition, prior = history[at], history[at - 1] if at else None
+    """The history with the stayed edition cut to the days it applied.
+
+    A later amendment is read against the edition before it. When that edition was stayed, a doubt about its end
+    belongs to the wording that applied instead, and clauses taken from it are not certain."""
+    edition, prior = without_doubt(history[at]), history[at - 1] if at else None
+    doubt = history[at]["source"].get("unverified_from")
     begins, ends = edition["valid_from"], edition["valid_to"]
     stops = max(begins, claim["from"])
     lifted = claim["until"] if claim["until"] and (not ends or claim["until"] < ends) else None
     resumes = lifted or ends
     record = {"notice_no": claim["notice_no"], "from": claim["from"], "until": claim["until"],
-              "url": notice_url(f"mohw-{claim['post']}"), **({"effect": claim["effect"]} if claim.get("effect") else {})}
+              "url": notice_url(f"mohw-{claim['post']}"), **({"effect": claim["effect"]} if claim.get("effect") else {}),
+              **({} if claim["until"] else {"checked": claim["reviewed_on"]})}
     before, pieces = history[:at], []
     if begins < stops:
         pieces.append(part(edition, begins, stops))
@@ -44,8 +55,15 @@ def stay_edition(history, at, claim):
     elif prior:
         pieces.append(part(prior, stops, resumes, state="resumed", **record))
     if lifted:
-        pieces.append(part(edition, lifted, ends, state="lifted", **record))
-    rows = before + pieces + history[at + 1:]
+        pieces.append(part(edition, lifted, ends, state="lifted", **dict(record, url=notice_url(f"mohw-{claim['lift_post']}"))))
+    rows = before + pieces
+    if doubt and rows:
+        flag_uncertainty(rows[-1], max(doubt, rows[-1]["valid_from"] or doubt))
+    following = history[at + 1:]
+    if (following and following[0]["valid_from"] >= stops and not lifted
+            and following[0]["source"].get("clause_evidence", {}).get("notice_no") == claim["notice_no"]):
+        flag_uncertainty(following[0], following[0]["valid_from"])
+    rows += following
     for index, row in enumerate(rows):
         row["supersedes"] = rows[index - 1]["revision_id"] if index else None
     return rows

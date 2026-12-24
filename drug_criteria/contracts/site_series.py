@@ -99,9 +99,10 @@ def stay_line(stay, date_label):
     if stay["state"] == "lifted":
         return f'{day}부터 집행정지되었다가 {date_label(stay["until"])} 해제되어 다시 적용됨'
     effect = f' ({stay["effect"]})' if stay.get("effect") else ""
+    lasting = f'. {date_label(stay["checked"])}까지 해제 안내 없음' if stay.get("checked") else ""
     if stay["state"] == "stayed":
-        return f"{notice}가 집행정지되어 {day}부터 적용되지 않음{effect}"
-    return f"{notice}의 변경이 집행정지({day} 결정)되어 변경 전 기준이 적용됨{effect}"
+        return f"{notice} 중 이 기준이 집행정지되어 {day}부터 적용되지 않음{effect}{lasting}"
+    return f"{notice}의 변경이 집행정지({day} 결정)되어 변경 전 기준이 적용됨{effect}{lasting}"
 
 
 def series_evidence(record, date_label):
