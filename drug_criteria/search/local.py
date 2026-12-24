@@ -291,7 +291,7 @@ def title_candidates(lookup, phrase, candidates, rows):
         return candidates
     # 3제 and 2제 name different criteria, so a number has to be in the title too.
     numbers = [rf"(?<![0-9.]){re.escape(number)}(?![0-9])"
-               for number in re.findall(r"[0-9]+(?:\.[0-9]+)?[가-힣a-z%]*", normalize_search_text(phrase))]
+               for number in re.findall(r"[0-9]+(?:[.~-][0-9]+)*[가-힣a-z%]*", normalize_search_text(phrase))]
     found = {}
     for row in rows:
         title = compact_name(row["title"])

@@ -823,6 +823,16 @@ test('a late procedure lookup refreshes the exact route without changing the inp
   assert.equal(q.value,'Removal of Pressure Corn');
 });
 
+test('a name followed by 급여기준 searches every lane by the name and keeps the typed text',()=>{
+  const {run,nodes}=page();
+  const q=nodes.get('#q');
+  for(const [typed,term] of [['키트루다100mg 급여기준','키트루다100mg'],['키트루다 급여','키트루다'],['비급여 기준','비급여 기준']]){
+    q.value=typed;q.fire('input');
+    assert.equal(run('queryTerms().join()'),term);
+    assert.equal(q.value,typed);
+  }
+});
+
 test('a body match states its match type once, in the heading label',()=>{
   const {run}=page();
   const summary=type=>run(`(()=>{

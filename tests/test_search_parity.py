@@ -604,7 +604,7 @@ console.log(JSON.stringify(questions.map(q=>[core.searchWords(lookup,q),core.loo
     assert [row["key"] for row in led] == ["short", "long", "ended"]
     row = {"key": "two", "title": "당뇨병용제 2제 병용투여", "care_state": "시행 중"}
     therapies = [row, *({**row, "key": f"n{n}", "title": f"당뇨병용제 {n}제 병용투여"} for n in (3, 13))]
-    asked = {"당뇨 2제 병용": ["two"], "당뇨 3제 병용": ["n3"], "당뇨 (3제) 병용": ["n3"], "당뇨 13제 병용": ["n13"], "당뇨 4제 병용": []}
+    asked = {"당뇨 2제 병용": ["two"], "당뇨 3제 병용": ["n3"], "당뇨 (3제) 병용": ["n3"], "당뇨 13제 병용": ["n13"], "당뇨 3-13 병용": [], "당뇨 4제 병용": []}
     assert {question: [found["key"] for found in search.title_candidates(lookup, question, search.Candidates(), therapies).titles]
             for question in asked} == asked
     script = """
