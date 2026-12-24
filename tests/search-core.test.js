@@ -825,3 +825,13 @@ test('an English product name goes by the Korean name the criteria use', () => {
   assert.deepEqual([...classes], ['217']);
   assert.ok(core.titleNamesBrand('Sacubitril· Valsartan 경구제 (품명: 엔트레스토필름코팅정 50㎎ 등)', brand));
 });
+
+test('a criterion that names the drug precedes one that only shares its class', () => {
+  const base = { class_no: '142', sequence: '1', aliases: '' };
+  const named = { ...base, key: 'named', title: 'Secukinumab 주사제(품명: 코센틱스센소레디펜 등)', effective_date: '20230101', body: '' };
+  const peer = { ...base, key: 'peer', title: 'Bimekizumab 주사제', effective_date: '20260101', body: 'secukinumab과 교체투여' };
+  const rows = [peer, named], groups = core.rankPublished(rows, 'secukinumab', { codes: [], relations: [], semantic: [] },
+    key => rows.filter(row => row.key === key), { brand: ['코센틱스센소레디펜', new Set(['142'])],
+      assignments: new Map(), qualifies: () => true, code: '', state: () => '시행 중' });
+  assert.deepEqual(groups.map(items => items[0].key), ['named', 'peer']);
+});

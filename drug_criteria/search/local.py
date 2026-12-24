@@ -11,7 +11,7 @@ from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
-    phrase_in, search_phrase, text_in,
+    phrase_in, search_phrase, text_in, title_names_brand,
 )
 
 
@@ -440,6 +440,12 @@ def benefit_candidates(lookup, phrase, candidates, rows):
     return Candidates(semantic=tuple(dict.fromkeys((*best, *existing))))
 
 
+def names_drug(record: dict, phrase: str, brand) -> bool:
+    """A criterion that names the drug comes before one that only shares its class."""
+    return (not brand or title_names_brand(record["title"], brand[0])
+            or any(phrase_in(name or "", phrase) for name in (record["title"], record.get("aliases"))))
+
+
 def rank_criteria(records: list[dict], phrase: str = "", candidates: Candidates = Candidates(),
                   records_of=lambda key: [], *, brand=None) -> list[CriterionGroup]:
     groups: dict[str, list[dict]] = {}
@@ -464,6 +470,8 @@ def rank_criteria(records: list[dict], phrase: str = "", candidates: Candidates 
         items = sort_newest_first(items)
         level = tier(key, items)
         weight = max(criterion_rank(record, phrase) for record in items) if level == "whole_phrase" and phrase else 0
+        if level == "exact_title_alias":
+            weight = names_drug(items[0], phrase, brand)
         ranked.append((level, weight, items))
     ranked.sort(key=lambda entry: (entry[2][0]["effective_date"], entry[2][0]["sequence"]), reverse=True)
     ranked.sort(key=lambda entry: (MATCH_TIERS.index(entry[0]), -entry[1]))
@@ -506,7 +514,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
             return 0, 0, "고시번호 일치"
         if criterion_matches_brand(record, brand) if brand else exact_title_or_alias(record, phrase):
             label = "제목 일치" if exact_title_or_alias({**record, "aliases": ""}, phrase) else "다른 이름으로 일치"
-            return 1, 0, label
+            return 1, 0 if names_drug(record, phrase, brand) else 1, label
         if code and code in record.get("cited_codes", ()):
             return 2, -2, "본문에서 코드 언급"
         if phrase_in(record["title"], phrase):

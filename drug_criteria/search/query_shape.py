@@ -118,10 +118,10 @@ def korean_phrase(text: str) -> bool:
 
 
 def text_in(text: str, phrase: str) -> bool:
-    """CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR."""
+    """CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR or uACR."""
     if phrase not in text or not re.fullmatch(r"[a-z]{2,4}", phrase):
         return phrase in text
-    return bool(re.search(rf"(?<![a-zà-öø-ɏ])(?:{phrase}|[em]{phrase}(?![a-zà-öø-ɏ]))", text))
+    return bool(re.search(rf"(?<![a-zà-öø-ɏ])(?:{phrase}|[emu]{phrase}(?![a-zà-öø-ɏ]))", text))
 
 
 def phrase_in(field: str, phrase: str) -> bool:

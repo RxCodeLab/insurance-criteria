@@ -13,7 +13,7 @@ from drug_criteria.contracts.hira_products import API_FIELDS, PRODUCTS_FILE, PRO
 from drug_criteria.infra.common import redact_text
 from drug_criteria.contracts.criterion_codes import cited_codes, code_key, criterion_code_postings
 from drug_criteria.search.indexes import criteria_index_bytes
-from drug_criteria.search.local import lookup_candidates, rank_criteria
+from drug_criteria.search.local import Candidates, lookup_candidates, rank_criteria, rank_published
 from drug_criteria.search.products import product_groups, product_index, product_results
 from drug_criteria.search.product_shards import gzip_size, product_shards
 from drug_criteria.search.query_shape import brand_query, compact_name, criteria_phrase, product_query, product_query_key, products_first, query_shape
@@ -973,7 +973,9 @@ def test_official_english_names_find_listed_products_only_when_they_mean_one_ing
               ("111111115", "사아정", "Clopidogrel", "Sharedname B Tab.", "급여"),
               ("111111116", "자차정", "Warfarin", "Fracture Tab.", "급여"),
               ("111111117", "카타정", "Digoxin", "Oldname Tab.", "삭제"),
-              ("111111118", "파하정", "Metformin", "Own Title Tab.", "급여"))
+              ("111111118", "파하정", "Metformin", "Own Title Tab.", "급여"),
+              ("111111119", "거너주", "Secukinumab", "Penname PFS", "급여"),
+              ("111111120", "거너펜", "Secukinumab", "Penname Sensoready Pen", "급여"))
     rows = [sample | {"insurance_code": code, "ingredient_code": f"{100000 + i}ATB", "name": name, "coverage": coverage}
             for i, (code, name, _, _, coverage) in enumerate(listed)]
     permits = [{"item_seq": str(i), "item_name": name, "main_item_ingr": f"[M{i}]성분{i}", "main_item_ingr_eng": ingredient, "edi_code": code}
@@ -982,16 +984,29 @@ def test_official_english_names_find_listed_products_only_when_they_mean_one_ing
     permits.append({"item_seq": "99", "item_name": "오기주", "main_item_ingr": "[M99]성분99", "main_item_ingr_eng": "Nivolumab", "edi_code": "111111113"})
     english = {**{str(i): row[3] for i, row in enumerate(listed)}, "99": "Wrongcode Inj."}
     used = {"key": "used", "title": "골절 (Fracture)", "class_no": "", "effective_date": "20230601", "sequence": "1", "body": "", "aliases": ""}
-    records = [used, {**used, "key": "titled", "title": "Own Title", "body": "Sharedname 투여 후 A"}]
+    records = [used, {**used, "key": "titled", "title": "Own Title", "body": "Sharedname 투여 후 A"},
+               {**used, "key": "branded", "title": "Secukinumab 주사제", "body": "Penname 투여"}]
     before = product_index(rows, permits, records, [])
     index = product_index(rows, permits, records, [], english_names=english)
-    names = {"lipitor": "111111111", "lipitorplus": "111111112", "herceptin": "111111113", "sharednamea": "111111114", "sharednameb": "111111115"}
+    names = {"lipitor": "111111111", "lipitorplus": "111111112", "herceptin": "111111113", "sharednamea": "111111114", "sharednameb": "111111115",
+             "pennamesensoready": "111111120"}
     assert {name: codes for name, codes in index["names"].items() if name not in before["names"]} == {
-        name: [code] for name, code in names.items()}
-    assert set(index["aliases"]) - set(before["aliases"]) == set(names)
+        **{name: [code] for name, code in names.items()}, "penname": ["111111119", "111111120"]}
+    assert set(index["aliases"]) - set(before["aliases"]) == {*names, "penname"}
     assert {name: index["aliases"][name] for name in before["aliases"]} == before["aliases"]
     assert product_results(index, "Lipitor 10mg")[0]["insurance_code"] == "111111111"
     assert [row["insurance_code"] for row in product_results(index, "Herceptin")] == ["111111113"]
     assert index["rows"][0][1] == "가나정10밀리그램"
     assert brand_query(index, "Lipitor 10mg")[0] == brand_query(index, "가나정")[0] == "가나"
     assert brand_query(index, "가나플러스정")[0] == brand_query(index, "Lipitor Plus")[0]
+
+
+def test_a_criterion_that_names_the_drug_precedes_one_of_its_class():
+    base = {"class_no": "142", "sequence": "1", "aliases": ""}
+    named = {**base, "key": "named", "title": "Secukinumab 주사제(품명: 코센틱스센소레디펜 등)", "effective_date": "20230101", "body": ""}
+    peer = {**base, "key": "peer", "title": "Bimekizumab 주사제", "effective_date": "20260101", "body": "secukinumab과 교체투여"}
+    ranked = rank_criteria([peer, named], "secukinumab", brand=("코센틱스센소레디펜", {"142"}))
+    assert [group.records[0]["key"] for group in ranked] == ["named", "peer"]
+    published = rank_published([peer, named], "secukinumab", Candidates(), lambda key: [row for row in (peer, named) if row["key"] == key],
+                               brand=("코센틱스센소레디펜", {"142"}), assignments={}, qualifies=lambda record: True, code="")
+    assert [group.records[0]["key"] for group in published] == ["named", "peer"]

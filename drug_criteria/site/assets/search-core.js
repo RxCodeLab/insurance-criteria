@@ -19,12 +19,12 @@ function documentMayMatch(grams,phrase){
   return true;
 }
 const koreanPhrase=text=>/^[가-힣 ]+$/.test(text);
-// CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR.
+// CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR or uACR.
 const latinStarts=new Map();
 function textAt(text,term){
   const at=text.indexOf(term);
   if(at<0||!/^[a-z]{2,4}$/.test(term))return at;
-  if(!latinStarts.has(term))latinStarts.set(term,new RegExp(`(?<![a-zà-öø-ɏ])(?:${term}|[em]${term}(?![a-zà-öø-ɏ]))`));
+  if(!latinStarts.has(term))latinStarts.set(term,new RegExp(`(?<![a-zà-öø-ɏ])(?:${term}|[emu]${term}(?![a-zà-öø-ɏ]))`));
   const hit=text.match(latinStarts.get(term));
   return hit?hit.index+hit[0].length-term.length:-1;
 }
@@ -333,6 +333,10 @@ const TIER_LABELS={semantic:'유사 기준'},TITLE_WORDS='제목에 낱말 모�
 const SIMILAR_NOTE='입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다.';
 const LOOKUP_LIMIT=10,LOOKUP_VERSION=3,LOOKUP_ORDER=['score','date','target'];
 const aliasNames=record=>String(record.aliases||'').split(/[\n,]/).map(normalizeSearchText).filter(Boolean);
+const nameFieldsOf=record=>record.nameFields??[normalizeSearchText(record.title),normalizeSearchText(record.aliases||'')];
+// A criterion that names the drug comes before one that only shares its class.
+const namesDrug=(record,terms,brand)=>!brand||titleNamesBrand(record.title,brand[0])||
+  nameFieldsOf(record).some(field=>terms.some(term=>phraseIn(field,term)));
 const exactTitleOrAlias=(record,terms)=>[normalizeSearchText(record.title),...aliasNames(record)].some(name=>
   terms.some(term=>name===term||(koreanPhrase(term)&&compactName(name)===compactName(term))));
 const lookupWords=text=>String(text).normalize('NFKC').toLowerCase().match(/[a-z][가-힣]+|[가-힣]+|[a-z0-9]+/g)||[];
@@ -628,7 +632,8 @@ function groupCriteria(records,terms=[],candidates={codes:[],relations:[],semant
   const ranks=new Map();
   for(const [key,items] of groups){
     items.tier=tierOf(key,items);
-    ranks.set(items,items.tier==='whole_phrase'?items.reduce((rank,record)=>Math.max(rank,criterionRank(record,terms)),0):0);
+    ranks.set(items,items.tier==='whole_phrase'?items.reduce((rank,record)=>Math.max(rank,criterionRank(record,terms)),0):
+      items.tier==='exact_title_alias'?Number(namesDrug(items[0],terms,brand)):0);
   }
   const ordered=[...groups.values()].sort((a,b)=>MATCH_TIERS.indexOf(a.tier)-MATCH_TIERS.indexOf(b.tier)||
     ranks.get(b)-ranks.get(a)||byNewest(a[0],b[0]));
@@ -677,11 +682,12 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     if(code&&record.notice_number===code&&record.series!=='hira_onc')return [0,0,'고시번호 일치'];
     if(brand?criterionMatchesBrand(record,brand):exactTitleOrAlias(record,[phrase])){
       const label=exactTitleOrAlias({...record,aliases:''},[phrase])?'제목 일치':'다른 이름으로 일치';
-      return [1,0,label];
+      return [1,namesDrug(record,[phrase],brand)?0:1,label];
     }
     if(code&&record.cited_codes?.includes(code))return [2,-2,'본문에서 코드 언급'];
-    if(phraseIn(record.nameFields?.[0]??normalizeSearchText(record.title),phrase))return [2,-5,'제목 문구 일치'];
-    if(phraseIn(record.nameFields?.[1]??normalizeSearchText(record.aliases||''),phrase))return [2,-4,'다른 이름에 포함'];
+    const [title,aliases]=nameFieldsOf(record);
+    if(phraseIn(title,phrase))return [2,-5,'제목 문구 일치'];
+    if(phraseIn(aliases,phrase))return [2,-4,'다른 이름에 포함'];
     if(textIn(record.searchFields?.[1]??normalizeSearchText(record.body),phrase))return [2,-3,'본문 문구 일치'];
     if(navigational.get(record.key)&&record.sequence.endsWith(navigational.get(record.key)))
       return [2,-2,'기준명·코드 근거 연결'];

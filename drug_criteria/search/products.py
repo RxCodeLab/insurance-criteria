@@ -82,12 +82,19 @@ def add_english_brands(aliases, product_names, product_cards, rows, permits, eng
     """Let an official English name find the listed products of its permit, when it means one ingredient only."""
     listed = {row[0]: row[9] for row in rows if row[4] != "삭제" and row[9]}
     names = {row[0]: name_variants(row[1]) for row in rows if row[0] in listed}
-    # A word or a pair of words the criteria use themselves stays ordinary text.
-    used = {compact_name(row["title"]) for row in records}
+    texts, used = [], defaultdict(set)
     for row in records:
         text = normalize_search_text(f"{row['title']} · {row.get('body') or ''}")
-        used.update(re.findall(r"[a-z][a-z-]*", text),
-                    map("".join, re.findall(r"(?<![a-z-])([a-z][a-z-]*)(?= ([a-z][a-z-]*))", text)))
+        for word in {compact_name(row["title"]), *re.findall(r"[a-z][a-z-]*", text),
+                     *map("".join, re.findall(r"(?<![a-z-])([a-z][a-z-]*)(?= ([a-z][a-z-]*))", text))}:
+            used[word].add(len(texts))
+        texts.append(text)
+
+    def ordinary(word, ingredient):
+        """A criterion that uses the word without naming the ingredient means something else by it."""
+        parts = ingredient.split(" + ")
+        return any(not any(part in texts[at] for part in parts) for at in used.get(word, ()))
+
     whole, first = defaultdict(set), defaultdict(set)
     for item in permits:
         if not (name := english_names.get(item.get("item_seq"))):
@@ -100,11 +107,14 @@ def add_english_brands(aliases, product_names, product_cards, rows, permits, eng
             brand, word = english_brands(name)
             whole[brand] |= codes
             first[word] |= codes
-    # Lipitor is the product of that name; Lipitor Plus only shares its first word.
-    for key, codes in {**first, **whole}.items():
-        if (len(key) >= 4 and key not in aliases and key not in used
-                and len(owners := {listed[code] for code in codes}) == 1):
-            aliases[key], product_names[key], product_cards[key] = owners, codes, owners
+    # Cosentyx PFS and Cosentyx Sensoready are both Cosentyx, but Lipitor Plus is not Lipitor.
+    for key in {**first, **whole}:
+        for codes in (first[key], whole[key]):
+            owners = {listed[code] for code in codes}
+            if len(owners) == 1:
+                if len(key) >= 4 and key not in aliases and not ordinary(key, *owners):
+                    aliases[key], product_names[key], product_cards[key] = owners, codes, owners
+                break
 
 
 def permit_names(permits):
