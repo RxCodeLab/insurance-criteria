@@ -91,9 +91,9 @@ def add_english_brands(aliases, product_names, product_cards, rows, permits, eng
         texts.append(text)
 
     def ordinary(word, ingredient):
-        """A criterion that uses the word without naming the ingredient means something else by it."""
-        parts = ingredient.split(" + ")
-        return any(not any(part in texts[at] for part in parts) for at in used.get(word, ()))
+        """A criterion that uses the word without naming every ingredient means something else by it."""
+        parts = re.split(r" *[+/] *", ingredient)
+        return any(not all(part in texts[at] for part in parts) for at in used.get(word, ()))
 
     whole, first = defaultdict(set), defaultdict(set)
     for item in permits:

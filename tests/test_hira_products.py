@@ -1010,3 +1010,14 @@ def test_a_criterion_that_names_the_drug_precedes_one_of_its_class():
     published = rank_published([peer, named], "secukinumab", Candidates(), lambda key: [row for row in (peer, named) if row["key"] == key],
                                brand=("코센틱스센소레디펜", {"142"}), assignments={}, qualifies=lambda record: True, code="")
     assert [group.records[0]["key"] for group in published] == ["named", "peer"]
+
+
+def test_a_combination_name_stays_ordinary_text_where_a_criterion_means_another_combination():
+    _, _, [sample] = products.parse_page(LIPITOR)
+    rows = [sample | {"insurance_code": "111111111", "ingredient_code": "100000ATB", "name": "가나플러스정"}]
+    permits = [{"item_seq": "1", "item_name": "가나플러스정", "main_item_ingr": "[M1]로사르탄/[M2]히드로클로로티아지드",
+                "main_item_ingr_eng": "Losartan/Hydrochlorothiazide", "edi_code": "111111111"}]
+    record = {"key": "k", "title": "고혈압", "class_no": "", "effective_date": "20230601", "sequence": "1", "aliases": ""}
+    for body, found in (("losartan plus amlodipine", False), ("losartan plus (hydrochlorothiazide 포함)", True)):
+        index = product_index(rows, permits, [{**record, "body": body}], [], english_names={"1": "Losartan Plus Tab."})
+        assert ("losartanplus" in index["aliases"]) is found
