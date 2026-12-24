@@ -309,10 +309,14 @@ OFFICIAL_NAMES = {
     "목디스크": "추간판", "충치": "우식", "신경치료": "근관치료", "축농증": "부비동",
 }
 
+_SPACED_NAMES = re.compile("|".join(" ?".join(name) for name in OFFICIAL_NAMES))
+
 
 def search_words(lookup, phrase):
     """Shorter searches to offer when nothing holds the whole phrase."""
-    words = [OFFICIAL_NAMES.get(word, word) for word in content_words(lookup, phrase)] if lookup else []
+    # 허리 디스크 is written with and without the space.
+    joined = _SPACED_NAMES.sub(lambda match: match[0].replace(" ", ""), phrase)
+    words = [OFFICIAL_NAMES.get(word, word) for word in content_words(lookup, joined)] if lookup else []
     return [word for word in dict.fromkeys(([" ".join(words)] if len(words) > 1 else []) + words) if word != phrase]
 
 

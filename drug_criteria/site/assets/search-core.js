@@ -514,8 +514,11 @@ function titleCandidates(lookup,phrase,candidates,rows,state){
 }
 // Everyday words the notices never use, with the official name health authorities and hospitals give for the same thing.
 const OFFICIAL_NAMES=new Map(Object.entries({독감:'인플루엔자',스케일링:'치석제거',위내시경:'상부소화관',수면내시경:'진정내시경',허리디스크:'추간판',목디스크:'추간판',충치:'우식',신경치료:'근관치료',축농증:'부비동'}));
+const spacedNames=new RegExp([...OFFICIAL_NAMES.keys()].map(name=>Array.from(name).join(' ?')).join('|'),'g');
 function searchWords(lookup,phrase){
-  const words=lookup?contentWords(lookup,phrase).map(word=>OFFICIAL_NAMES.get(word)??word):[];
+  // 허리 디스크 is written with and without the space.
+  const joined=phrase.replace(spacedNames,name=>name.replaceAll(' ',''));
+  const words=lookup?contentWords(lookup,joined).map(word=>OFFICIAL_NAMES.get(word)??word):[];
   return [...new Set([...(words.length>1?[words.join(' ')]:[]),...words])].filter(word=>word!==phrase);
 }
 const WORD_LIMIT=3,WORD_SHARE=.05;
