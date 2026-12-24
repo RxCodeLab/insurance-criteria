@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, product_route
-from drug_criteria.contracts.coverage_dates import member_state, parse_date
+from drug_criteria.contracts.coverage_dates import member_state, parse_date, standing_state, state_label
 from drug_criteria.contracts.everyday_names import everyday_names
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.stage4b import dated_path
@@ -21,7 +21,7 @@ from drug_criteria.contracts.site_series import (
 )
 from drug_criteria.search.local import (
     SIMILAR_NOTE, TIER_LABELS, CriterionGroup, benefit_candidates, offered_words, search_words, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
-    named_in_force, rank_criteria, rank_published, role_rank, search_phrase,
+    named_in_force, rank_criteria, rank_published, role_rank, search_phrase, stands,
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
 from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET_LINK, code_shard, resolve_targets
@@ -87,6 +87,11 @@ def published_targets(site: Path | None, phrase: str) -> list[dict]:
 def care_state(record, day):
     member = notice_member(record) if record.get("series") == "hira_onc" else record.get("coverageMember")
     return member_state(member, day) if member and day else "해당일 확인 불가"
+
+
+def care_label(record, day):
+    member = notice_member(record) if record.get("series") == "hira_onc" else record.get("coverageMember")
+    return state_label(member, day) if member and day else "해당일 확인 불가"
 
 
 def group_summary(group, badge=False):
@@ -600,10 +605,12 @@ def main() -> None:
             record = search_records.coverage_record(raw, members) if coverage else raw
             if published_inputs:
                 state, label = dated_states.get(id(raw), (uncovered, uncovered))
-                rank = care_state(record, target_day) if state == uncovered else state
-                record = {**record, "care_state": state, "care_label": label, "rank_state": rank}
+                standing = standing_state(state, label)
+                rank = care_state(record, target_day) if standing == uncovered else standing
+                record = {**record, "care_state": state, "care_label": label, "standing": standing, "rank_state": rank}
             elif coverage:
-                record = {**record, "care_state": care_state(record, target_day)}
+                state, label = care_state(record, target_day), care_label(record, target_day)
+                record = {**record, "care_state": state, "standing": standing_state(state, label)}
             by_key.setdefault(record["key"], []).append(record)
             if matches(record, effective) or brand and title_names_brand(record["title"], brand[0]) or writes_name(record, typed):
                 records.append(record)
@@ -622,7 +629,7 @@ def main() -> None:
     records_of = lambda key: by_key.get(key, [])
 
     def qualifies(record):
-        if args.in_force and record.get("care_state") != "시행 중":
+        if args.in_force and not stands(record):
             return False
         facets = criterion_facets(record)
         return all(facets.get(key) == value or key == "type" and value == "급여기준 (전체)"

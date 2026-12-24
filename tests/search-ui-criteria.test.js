@@ -387,20 +387,26 @@ test('in-force switch removes unsupported criterion cards from the rendered resu
   assert.equal(document.getElementById('sec-criteria'), null);
 });
 
-test('oncology care-date filter excludes a regimen past the certified horizon', async () => {
+test('after the last check the care-date filter keeps what was in force at that check', async () => {
   const coverage = require('../drug_criteria/site/assets/coverage-date.js');
   const row = {...criterion, series:'hira_onc', title:'Alpha regimen', link_only:true,
     notice_checked_through:'20261207', notice_earlier_unknown:true, notice_intervals:[['20260101',null]]};
+  const ended = {...row, key:'ended', sequence:'ended:1', title:'Alpha ended regimen', notice_intervals:[['20260101','20260601']]};
   let day = '20261207', enabled = true, update;
   const controller = {current:() => day, inForceOnly:() => enabled, onChange:callback => {update=callback},
     paintState:node => {node.textContent=coverage.state(coverage.noticeMember(row),day)},refreshLinks() {}};
-  const {document,run} = page('?q=Alpha', url => url==='search-index.json'?[row]:[], {controller}, {filters:true});
+  const {document,run} = page('?q=Alpha', url => url==='search-index.json'?[row,ended]:[], {controller}, {filters:true});
   await settled();
   assert.equal(run('view.criteria.length'),1);
   assert.match(document.getElementById('sec-criteria').textContent,/시행 중/);
   day = '20261208';
   update(day);
+  assert.equal(run('view.criteria.length'),1);
+  assert.doesNotMatch(document.getElementById('sec-criteria').textContent,/ended/);
+  day = '20251231';
+  update(day);
   assert.equal(run('view.criteria.length'),0);
+  day = '20261208';
   enabled = false;
   update(day);
   assert.match(document.getElementById('sec-criteria').textContent,/해당일 확인 불가/);

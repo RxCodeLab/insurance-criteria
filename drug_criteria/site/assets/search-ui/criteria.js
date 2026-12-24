@@ -317,8 +317,19 @@ function careState(record){
   if(responsePin&&datedStatus()==='ready')return datedState(record,day);
   return memberCareState(record,day);
 }
+// After the last check a criterion counts as it stood at that check, which is what its badge says. The CLI reads it the same way.
+function standing(record){
+  const day=coverageDates?.current?.();
+  if(responsePin&&datedStatus()==='ready'){
+    const {state,label}=datedEntry(record,day);
+    return label.endsWith('까지 시행 중 확인')?'시행 중':state;
+  }
+  const state=memberCareState(record,day),member=careDateMember(record);
+  return state==='해당일 확인 불가'&&member&&CoverageDate.valid(day)&&CoverageDate.proven(member,day)?.state==='시행 중'?'시행 중':state;
+}
+const stands=record=>standing(record)==='시행 중';
 function rankState(record){
-  const state=careState(record);
+  const state=standing(record);
   return responsePin&&state==='해당일 확인 불가'?memberCareState(record,coverageDates?.current?.()):state;
 }
 function memberCareState(record,day){
@@ -330,7 +341,7 @@ function memberCareState(record,day){
   return state;
 }
 function dateFiltered(record){
-  return !coverageDates?.inForceOnly?.()||activeOnCareDate(record);
+  return !coverageDates?.inForceOnly?.()||stands(record);
 }
 function effectiveSearchTerms(terms){
   return terms.map(phrase=>{
@@ -375,10 +386,10 @@ function rankedCriteria(terms){
     const assignments=view?.assignmentDay===coverageDates.current()?view.assignments:new Map();
     const navigational=view?.assignmentDay===coverageDates.current()?view.navigational:new Map();
     if(responsePin&&datedStatus()==='ready'&&!records.length&&!brand&&!assignments.size&&!navigational.size)
-      candidates=SearchCore.benefitCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],careState);
+      candidates=SearchCore.benefitCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],standing);
     if(!brand&&!assignments.size&&!navigational.size&&
-       !records.some(record=>qualifies(record)&&SearchCore.namedInForce(record,effective[0]||'',careState)))
-      candidates=SearchCore.titleCandidates(records.some(qualifies)?null:data.lookup.value,effective[0]||'',candidates,(rows||[]).filter(qualifies),careState);
+       !records.some(record=>qualifies(record)&&SearchCore.namedInForce(record,effective[0]||'',standing)))
+      candidates=SearchCore.titleCandidates(records.some(qualifies)?null:data.lookup.value,effective[0]||'',candidates,(rows||[]).filter(qualifies),standing);
     return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational,typed});
   }
@@ -386,7 +397,7 @@ function rankedCriteria(terms){
   if(coverageDates?.inForceOnly?.()){
     const code=codeKey(effective[0]||'')||effective[0];
     for(const key of candidates.codes){
-      const editions=criterionRecordsOf(key).filter(record=>record.cited_codes?.includes(code)&&activeOnCareDate(record));
+      const editions=criterionRecordsOf(key).filter(record=>record.cited_codes?.includes(code)&&stands(record));
       if(editions.length)exactEditions.set(key,editions);
     }
     candidates.codes=[...exactEditions.keys()];
@@ -398,7 +409,7 @@ function rankedCriteria(terms){
   }
   const groups=groupCriteria(direct,effective,candidates,key=>criterionRecordsOf(key).filter(dateFiltered),brand);
   if(coverageDates?.current?.())for(const items of groups){
-    const active=items.findIndex(activeOnCareDate);
+    const active=items.findIndex(stands);
     if(active>0)items.unshift(items.splice(active,1)[0]);
   }
   return groups;

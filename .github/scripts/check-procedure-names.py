@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 from contextlib import redirect_stdout
+from datetime import datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -48,6 +49,9 @@ def main(url):
     queries = [q for en, ko, _ in cases for q in (en.lower(), ko)] + negative + ["root planing"]
     fixtures = [dict(id=str(i), query=q, in_force=i == len(queries)-1, filters={}, material_mode="auto",
                      assertions=[], care_date=day) for i, q in enumerate(queries)]
+    # The day after the build is later than every check: the criteria in force at the last check still have to be found.
+    later = (datetime.strptime(day, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
+    fixtures.append({**fixtures[-1], "id": "later", "care_date": later})
     with TemporaryDirectory() as tmp:
         path, output = Path(tmp) / "queries.json", Path(tmp) / "browser.json"
         path.write_text(json.dumps(fixtures))
@@ -57,7 +61,7 @@ def main(url):
     for fixture in fixtures:
         i, query = fixture["id"], fixture["query"]
         page = browser[i]
-        result = results[i] = cli(query, day, active=fixture["in_force"])
+        result = results[i] = cli(query, fixture["care_date"], active=fixture["in_force"])
         assert page.get("complete") and signature(page) == signature(result), (i, page.get("error"))
         if query in negative:
             assert result["procedure_name"] is None and page["procedure"] is None
@@ -77,6 +81,7 @@ def main(url):
         titles = [g["members"][0]["title"] for g in channel["0"]["groups"]]
         assert titles.index("전처치 없이 산정된 치주질환 수술의 인정기준") < titles.index("전처치 없이 산정된 차105 치은박리소파술 급여기준")
         assert all("차105" not in g["members"][0]["title"] for g in channel["9"]["groups"])
+        assert channel["later"]["groups"]
     print(f"영문 행위명 {len(pairs)}건 · 게시 조회 대조 완료")
 
 

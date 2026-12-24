@@ -306,7 +306,7 @@ def title_candidates(lookup, phrase, candidates, rows):
         title = compact_name(row["title"])
         rank = next((rank for rank, words in enumerate(sets) if all(title_has(row["title"], word) for word in words)), None)
         if rank is not None and all(re.search(number, title) for number in numbers):
-            ended = row.get("care_state") != "시행 중"
+            ended = not stands(row)
             edition = ended, -int(row.get("effective_date") or 0), row.get("sequence") or ""
             if row["key"] not in found or edition < found[row["key"]][0]:
                 found[row["key"]] = edition, (ended, sets[rank] is not typed, len(title), row["key"]), row
@@ -444,7 +444,7 @@ def benefit_candidates(lookup, phrase, candidates, rows):
         hits = [w for w in words if w in title or w in body]
         for w in hits:
             frequencies[w] += 1
-        if (len(hits) * of >= len(words) * needed and row.get("care_state") == "시행 중"
+        if (len(hits) * of >= len(words) * needed and stands(row)
                 and sum(not any(w != other and w in other for other in hits) for w in hits) >= rule["minimum_hits"]):
             matches.append((hits, title, row["key"]))
     # Round up to a whole edition. Leave an already visible match in place.
@@ -511,16 +511,21 @@ def group_criteria(records: list[dict], phrase: str = "") -> list[list[dict]]:
     return [group.records for group in rank_criteria(records, phrase)]
 
 
+def stands(record):
+    """In force on the care date, or at the last check when the date is later."""
+    return record.get("standing", record.get("care_state")) == "시행 중"
+
+
 def named_in_force(record, phrase):
     """A criterion in force that the phrase names. Without one, a title that holds every word of the query leads."""
-    return record.get("care_state") == "시행 중" and (
+    return stands(record) and (
         phrase_in(record["title"], phrase) or phrase_in(record.get("aliases") or "", phrase))
 
 
 def rank_published(records, phrase, candidates, records_of, *, brand, assignments, qualifies, code, navigational=None, typed=""):
     navigational = navigational or {}
     def in_force(record):
-        return record.get("rank_state", record.get("care_state")) == "시행 중"
+        return record.get("rank_state", record.get("standing", record.get("care_state"))) == "시행 중"
 
     def member_key(record):
         member = record.get("coverageMember", {})

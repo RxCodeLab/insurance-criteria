@@ -118,6 +118,11 @@ def state_label(member: dict, value: str) -> str:
     return member_state(member, value)
 
 
+def standing_state(state: str, label: str) -> str:
+    """After the last check a criterion counts as it stood at that check, which is what its label says."""
+    return "시행 중" if label.endswith("까지 시행 중 확인") else state
+
+
 def revision_member(record, members):
     sequence = record["sequence"]
     if record.get("series") == "mohw_benefit":

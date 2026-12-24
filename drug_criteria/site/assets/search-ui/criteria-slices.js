@@ -37,7 +37,7 @@ function showFound(current,found,meaning,complete){
   applyCriteria();
   const [lead]=current.criteria;
   // The related-criteria data can still find a title in force, so an ended title found by its words waits for it.
-  if(lead&&(complete||lead.matchType!==SearchCore.TITLE_WORDS||careState(lead.representative)==='시행 중'))return;
+  if(lead&&(complete||lead.matchType!==SearchCore.TITLE_WORDS||stands(lead.representative)))return;
   dropSlices();
   updateCriteria();
 }

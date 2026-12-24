@@ -8,6 +8,7 @@ import pytest
 
 from drug_criteria.cli import build_site, search as command
 from drug_criteria.cli.ingest import main as run_ingest
+from drug_criteria.contracts.coverage_dates import member_state, standing_state, state_label
 from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES, ROWS, everyday_names, official_phrase
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
@@ -667,6 +668,22 @@ console.log(JSON.stringify([Object.keys(wanted).map(ranked),cancers.map(phrase=>
     assert read == [criteria_phrase(phrase, {}, None) for phrase in CANCERS] == list(CANCERS.values())
     assert chapters == [["대장암", "직결장암"]]
     assert filters == parse_query("대장암 1차")["filters"] == {"cancer": "직결장암", "line": "1차"}
+
+
+def test_after_the_last_check_a_criterion_counts_as_it_stood_at_that_check():
+    """A care date later than the last check has no state of its own. The badge names the state at that check, and the list follows it."""
+    member = {"kind": "operative", "valid_from": "20260101", "valid_to": None, "unverified_from": None, "proof": [{"checked_through": "20261224"}]}
+    ended = {**member, "valid_to": "20260601"}
+    doubtful = {**member, "unverified_from": "20261001"}
+    def shown(member, day):
+        state, label = member_state(member, day), state_label(member, day)
+        return state, label, standing_state(state, label)
+    assert shown(member, "20261224") == ("시행 중", "시행 중", "시행 중")
+    assert shown(member, "20261225") == ("해당일 확인 불가", "2026-12-24까지 시행 중 확인", "시행 중")
+    assert shown(ended, "20261225")[2] == "종료" and shown(member, "20251231")[2] == "시행 전"
+    assert shown(doubtful, "20261225")[2] == "해당일 확인 불가"
+    row = {"title": "척추 MRI", "care_state": "해당일 확인 불가"}
+    assert search.named_in_force({**row, "standing": "시행 중"}, "척추 mri") and not search.named_in_force(row, "척추 mri")
 
 
 def test_criteria_that_write_the_typed_name_are_kept_in_both_runtimes():
