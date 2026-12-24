@@ -41,6 +41,7 @@ class SiteInputs:
     permit_links: dict = field(default_factory=dict)
     usage: dict = field(default_factory=dict)
     permit_route_drift: list = field(default_factory=list)
+    english_names: dict[str, str] = field(default_factory=dict)
 
     @property
     def latest_collected(self) -> str:
@@ -102,6 +103,7 @@ def load_site_inputs(data_root: Path, *, publication: PublicationRecords | None 
         source_dates={source: source_date(collection, source) for source in SOURCES},
         permit_links=permit_links,
         permit_route_drift=permit_route_drift,
+        english_names=MfdsState(sync_path=data_root / "mfds" / "sync.json").load_english_names(),
     )
 
 

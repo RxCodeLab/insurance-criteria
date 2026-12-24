@@ -87,6 +87,8 @@ def collect(args, state) -> int:
     cautions = None
     full_sweep = False
     history_queue = state.load_history_queue()
+    english_names = state.load_english_names()
+    known_english = dict(english_names)
     history_attempts = {"EE": set(), "UD": set()}
     history_clock = now_utc()
     seen: set[str] = set()
@@ -136,6 +138,10 @@ def collect(args, state) -> int:
         statuses = merge_item_docs(row, ITEMS_DIR, observed_at)
         result = statuses["EE"]
         with state_lock:
+            if english := " ".join(str(row.get("ITEM_ENG_NAME") or "").split()):
+                english_names[seq] = english
+            elif "ITEM_ENG_NAME" in row:
+                english_names.pop(seq, None)
             stats["fetched"] += 1
             stats["unchanged" if result == "unchanged" else "new"] += 1
             stats["usage_new"] += statuses["UD"] in ("new", "changed")
@@ -170,6 +176,8 @@ def collect(args, state) -> int:
     previous_full_run = str((sync or {}).get("last_full_run") or "") or None
 
     def finish(save_state):
+        if english_names != known_english:
+            state.save_english_names(english_names)
         if budget_exhausted():
             print("--max-items 상한에 도달해 동기화 상태를 갱신하지 않습니다. 다음 실행이 같은 범위를 다시 처리합니다.")
         else:

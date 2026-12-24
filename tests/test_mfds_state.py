@@ -388,3 +388,20 @@ def test_truncated_history_response_never_sets_completion_marker(monkeypatch, tm
     assert mfds_cli.main(["--full"]) == 0
     item = json.loads((items / "77.json").read_text())
     assert "history_fetched_at" not in item and "history_fetched_at_verified" not in item
+
+
+def test_collection_keeps_official_english_names(monkeypatch, tmp_path):
+    monkeypatch.setenv("DATA_GO_KEY", SERVICE_KEY)
+    items = tmp_path / "items"
+    items.mkdir()
+    monkeypatch.setattr(fetch_mfds, "ITEMS_DIR", items)
+    rows = [{**api_item(61), "ITEM_ENG_NAME": " Keytruda  Inj. "}, {**api_item(62), "ITEM_ENG_NAME": None}, api_item(63)]
+    monkeypatch.setattr(client, "http_get", lambda url, params=None, retries=3: envelope({"totalCount": "3", "items": rows}))
+    state = mfds_cli.MfdsState(mfds_cli.SYNC_PATH, mfds_cli.BACKFILL_PATH)
+    state.save_english_names({"62": "Withdrawn name", "63": "Kept", "64": "Other"})
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert mfds_cli.main(["--full", "--skip-history"]) == 0
+    assert state.load_english_names() == {"61": "Keytruda Inj.", "63": "Kept", "64": "Other"}
+    state.english_path.write_text('{"x": "bad"}', encoding="utf-8")
+    with pytest.raises(ValueError):
+        state.load_english_names()

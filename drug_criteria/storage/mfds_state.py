@@ -82,6 +82,24 @@ class MfdsState:
         atomic_json(self.history_path, queue)
 
 
+    @property
+    def english_path(self) -> Path:
+        return self.sync_path.with_name("english_names.json")
+
+    def load_english_names(self) -> dict[str, str]:
+        """품목기준코드별 식약처 영문 제품명. 파일이 없으면 빈 표다."""
+        if not self.english_path.is_file():
+            return {}
+        names = json.loads(self.english_path.read_text(encoding="utf-8"))
+        if not isinstance(names, dict) or not all(
+                re.fullmatch(r"[0-9]+", seq) and isinstance(name, str) and name.strip() for seq, name in names.items()):
+            raise ValueError("식약처 영문 제품명 자료 형식이 올바르지 않습니다")
+        return names
+
+    def save_english_names(self, names: dict[str, str]) -> None:
+        atomic_json(self.english_path, dict(sorted(names.items())))
+
+
     @staticmethod
     def month_window(start_date: str, end_date: str) -> tuple[str, str]:
         """start_date가 속한 달의 말일까지, 단 전체 종료일을 넘지 않는 구간."""

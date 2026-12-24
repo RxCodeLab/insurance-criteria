@@ -198,7 +198,8 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             require_product_permit_grant()
         prepared = prepared or prepare_targets(inputs)
         products = product_index(inputs.hira_products, [item for _, item in inputs.mfds_items or ()], index, catalog,
-                                 membership=prepared["membership"] if prepared else None, permit_links=inputs.permit_links)
+                                 membership=prepared["membership"] if prepared else None, permit_links=inputs.permit_links,
+                                 english_names=inputs.english_names)
         product_bytes = product_shards(products, emit)
         product_digest = sha256(product_bytes).hexdigest()
         emit(PRODUCT_INDEX_FILE, product_bytes)

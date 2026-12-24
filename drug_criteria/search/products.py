@@ -66,6 +66,38 @@ def name_variants(name):
     return {key for name in (name, label, brand, base, device_base, reduced) if len(key := compact_name(name)) >= 2}
 
 
+_ENGLISH_FORM = re.compile(
+    r"\b(?:tabs?|tablets?|caps?|capsules?|inj|injections?|syrup|cream|oint|ointment|gel|soln|solution|susp|suspension|powder|"
+    r"granules?|patch|pen|vial|syringe|pfs|prefilled|pre-filled|film|coated|soft|hard|for|iv|sc|sr|er|xr|cr)\b\.?")
+
+
+def english_brands(name):
+    """An official English product name without its form words, and its first word, as a reader may type them."""
+    label = re.split(r"[(\[]|[0-9]", normalize_search_text(name), maxsplit=1)[0]
+    words = re.findall(r"[a-z][a-z-]*", _ENGLISH_FORM.sub(" ", label))
+    return "".join(words), words[0] if words else ""
+
+
+def add_english_brands(aliases, product_names, product_cards, rows, permits, english_names, records):
+    """Let an official English name find the listed products it belongs to, when it means one ingredient only."""
+    listed = {row[0]: row[9] for row in rows if row[4] != "삭제" and row[9]}
+    # A word the criteria use themselves stays an ordinary word.
+    used = {word for row in records for word in re.findall(
+        r"[a-z][a-z-]*", normalize_search_text(f"{row['title']} {row.get('body') or ''}"))}
+    whole, first = defaultdict(set), defaultdict(set)
+    for item in permits:
+        codes = {code for code in re.split(r"[^0-9A-Za-z]+", item.get("edi_code") or "") if code in listed}
+        if codes and (name := english_names.get(item.get("item_seq"))):
+            brand, word = english_brands(name)
+            whole[brand] |= codes
+            first[word] |= codes
+    # Lipitor is the product of that name; Lipitor Plus only shares its first word.
+    for key, codes in {**first, **whole}.items():
+        if (len(key) >= 4 and key not in aliases and key not in used
+                and len(owners := {listed[code] for code in codes}) == 1):
+            aliases[key], product_names[key], product_cards[key] = owners, codes, owners
+
+
 def permit_names(permits):
     aliases, labels, ingredients = defaultdict(set), defaultdict(set), defaultdict(set)
     for item in permits:
@@ -331,7 +363,7 @@ def excludes_product(exclusion, product, permit=None, hira=None):
     return not modifier or compact_name(modifier[0].removesuffix("형")) in compact_name(product_label(product))
 
 
-def product_index(products, permits, records, catalog, membership=None, *, permit_links=None):
+def product_index(products, permits, records, catalog, membership=None, *, permit_links=None, english_names=None):
     codes = set()
     for row in products:
         validate_product(row)
@@ -408,6 +440,8 @@ def product_index(products, permits, records, catalog, membership=None, *, permi
             catalog_links[link[0]] = paths[link[0]]
         rows.append([*(row[field] for field in PRODUCT_FIELDS), canonical, group,
                      drug_class_no(scoped_row.get("class_no")) or drug_class_no(scoped_row.get("permit_class"))])
+    if english_names:
+        add_english_brands(aliases, product_names, product_cards, rows, permits, english_names, records)
     moiety = shared.moiety if shared else None
     named_cards = {value: card_name(value, moiety) for values in aliases.values() for value in values}
     resolved = {name: unique(product_cards[name]) or unique(running_cards[name]) or unique(current_cards[name])

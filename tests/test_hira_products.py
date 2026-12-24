@@ -962,3 +962,29 @@ def test_a_brand_with_its_dosage_form_reduced_finds_the_product_and_prefers_cove
     assert index["names"]["푸록스캡슐"] == ["652101583", "652101584"]
     assert index["aliases"]["푸록스캡슐"] == "fluconazole"
     assert [row["insurance_code"] for row in product_results(index, "엔트레스토정")] == ["652101582"]
+
+
+def test_official_english_names_find_listed_products_only_when_they_mean_one_ingredient():
+    _, _, [sample] = products.parse_page(LIPITOR)
+    listed = (("111111111", "가나정10밀리그램", "Atorvastatin", "Lipitor Tab. 10mg", "급여"),
+              ("111111112", "가나플러스정", "Ezetimibe", "Lipitor Plus Tab.", "급여"),
+              ("111111113", "다라주", "Trastuzumab", "Herceptin SC 600mg (Trastuzumab)", "급여"),
+              ("111111114", "마바정", "Aspirin", "Sharedname A Tab.", "급여"),
+              ("111111115", "사아정", "Clopidogrel", "Sharedname B Tab.", "급여"),
+              ("111111116", "자차정", "Warfarin", "Fracture Tab.", "급여"),
+              ("111111117", "카타정", "Digoxin", "Oldname Tab.", "삭제"))
+    rows = [sample | {"insurance_code": code, "ingredient_code": f"{100000 + i}ATB", "name": name, "coverage": coverage}
+            for i, (code, name, _, _, coverage) in enumerate(listed)]
+    permits = [{"item_seq": str(i), "item_name": name, "main_item_ingr": f"[M{i}]성분{i}", "main_item_ingr_eng": ingredient, "edi_code": code}
+               for i, (code, name, ingredient, _, _) in enumerate(listed)]
+    english = {str(i): row[3] for i, row in enumerate(listed)}
+    used = {"key": "used", "title": "골절 (Fracture)", "class_no": "", "effective_date": "20230601", "sequence": "1", "body": "", "aliases": ""}
+    before = product_index(rows, permits, [used], [])
+    index = product_index(rows, permits, [used], [], english_names=english)
+    names = {"lipitor": "111111111", "lipitorplus": "111111112", "herceptin": "111111113", "sharednamea": "111111114", "sharednameb": "111111115"}
+    assert {name: codes for name, codes in index["names"].items() if name not in before["names"]} == {
+        name: [code] for name, code in names.items()}
+    assert set(index["aliases"]) - set(before["aliases"]) == set(names)
+    assert {name: index["aliases"][name] for name in before["aliases"]} == before["aliases"]
+    assert product_results(index, "Lipitor 10mg")[0]["insurance_code"] == "111111111"
+    assert [row["insurance_code"] for row in product_results(index, "Herceptin")] == ["111111113"]
