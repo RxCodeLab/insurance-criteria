@@ -227,7 +227,7 @@ test('related documents can be chosen as a type before they are read, and a retr
   const criterion={key:'a',series:'mohw_drug',class_no:'142',title:'토르세미드 기준',body:'본문',action:'',sequence:'1:a',
     effective_date:'20260101',notice_number:'2026-1'};
   let failing=true;
-  const {run,calls}=page('?q='+encodeURIComponent('토르세미드'),url=>{
+  const {run,calls,document}=page('?q='+encodeURIComponent('토르세미드'),url=>{
     if(url==='documents-index.json'&&failing)throw new Error('offline');
     return url==='search-index.json'?[criterion]:[];
   },coverage,{filters:true,stage4b:{pinned:()=>({})}});
@@ -237,10 +237,39 @@ test('related documents can be chosen as a type before they are read, and a retr
   await settle("Boolean(view.supporting&&view.documentsPending)");
   run("activeFilters={type:criterionFacets(view.criteria[0][0]).type}");
   assert.equal(run('documentsUnread(view)'),true);
-  run("activeFilters={};view.documentsWanted=true;ensureDocuments()");
+  run("activeFilters={}");
+  const section=()=>document.getElementById('sec-docs');
+  section().open=true;section().fire('toggle');
   await settle("data.documents.state==='failed'");
+  assert.equal(section().open,true);
+  assert.match(section().textContent,/불러오지 못했습니다/);
+  assert.equal(run("sourceFailures().some(({id})=>id==='docs')"),true);
+  run("activeFilters={type:criterionFacets(view.criteria[0][0]).type}");
+  assert.equal(run("sourceFailures().some(({id})=>id==='docs')"),false);
+  run("activeFilters={}");
   failing=false;
-  run('view.documentsWanted=false;retryDocuments()');
+  run('retryDocuments()');
+  assert.equal(document.activeElement,section().firstElementChild);
   await settle("data.documents.state==='ready'");
+  assert.equal(section().open,true);
+  assert.equal(document.activeElement,section().firstElementChild);
   assert.equal(requested(),2);
+});
+
+for(const mobile of [false,true])test('a filter list offers only what the other chosen filters leave on '+(mobile?'mobile':'desktop'),async()=>{
+  const row=(key,extra)=>({key,class_no:'142',title:`토르세미드 ${key}`,body:'본문',action:'',sequence:`1:${key}`,
+    effective_date:'20260101',notice_number:'2026-1',...extra});
+  const rows=[row('drug',{series:'mohw_drug'}),row('guide',{series:'hira_guideline',class_header:'제9장 처치 및 수술료'})];
+  const notice=row('notice',{role:'notice',ordinal:1});
+  const {nodes}=page('?q='+encodeURIComponent('토르세미드'),url=>url==='search-index.json'?rows:url==='documents-index.json'?[notice]:[],{},{filters:true,mobile});
+  await settled();
+  const host=nodes.get('#search-filters');
+  if(mobile)host.children[0].fire('click');
+  const lists=()=>host.children[1].children[0].children.map(field=>field.children[1]);
+  const offered=select=>[...select.children].map(option=>option.value).filter(Boolean);
+  assert.ok(offered(lists()[1]).includes('관련 고시문 및 첨부자료'));
+  assert.ok(offered(lists()[1]).includes('급여기준 · 심평원 심사지침'));
+  lists()[0].value='약제';lists()[0].fire('change');
+  assert.deepEqual(offered(lists()[1]).sort(),['급여기준 (전체)','급여기준 · 보건복지부 약제 고시']);
+  assert.deepEqual(offered(lists()[0]).sort(),['약제','행위']);
 });

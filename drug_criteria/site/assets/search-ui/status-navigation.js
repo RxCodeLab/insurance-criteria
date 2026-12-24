@@ -103,7 +103,7 @@ function sourceFailures(){
     message:'약가기준 품목을 불러오지 못했습니다.',retry:()=>loadHiraProducts(true)});
   if(current&&data.lookup.state==='failed')failures.push({id:'lookup',label:'유사 기준 자료',
     message:'유사 기준 자료를 불러오지 못했습니다.',retry:()=>loadLookup(true)});
-  if(current&&data.documents.state==='failed'&&searchLanes(current).documents)failures.push({id:'docs',label:'관련 문서 검색 자료',
+  if(current&&data.documents.state==='failed'&&(!phasedSearch||searchLanes(current).documents))failures.push({id:'docs',label:'관련 문서 검색 자료',
     message:'관련 문서 검색 자료를 불러오지 못했습니다.',retry:retryDocuments});
   return failures;
 }
@@ -324,7 +324,7 @@ function renderStatus(){
     hiraLink,
     !direct&&hiraCount&&document.getElementById('product-criterion')?count(1,'급여기준','개','product-criterion'):null,
     count(productCount,'식약처 허가 품목','개',productName?'mfds-product':'sec-mfds',productLabel),
-    data.criteria.state!=='failed'&&count(documentCount||Number(view.documentsPending),'관련 고시문 및 첨부자료','건','sec-docs',view.documentsPending?documentsLabel:null),
+    data.criteria.state!=='failed'&&count(documentCount||Number(view.documentsPending&&matchesFilters(documentFacets)),'관련 고시문 및 첨부자료','건','sec-docs',view.documentsPending?documentsLabel:null),
   ].filter(Boolean);
   if(links.length>1){
     const sections=[...root.children],positions=new Map();

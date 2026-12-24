@@ -145,7 +145,11 @@ function ensureDocuments(){
 }
 function retryDocuments(){
   if(view)view.documentsWanted=true;
-  if(view?.documentsSection?.open)view.documentsSection.lastElementChild.textContent='관련 문서를 불러오는 중…';
+  const section=view?.documentsSection;
+  if(section?.open){
+    [...section.children].at(-1).textContent='관련 문서를 불러오는 중…';
+    section.firstElementChild.focus({preventScroll:true});
+  }
   data.documents.state='idle';
   ensureDocuments();
 }
