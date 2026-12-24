@@ -75,11 +75,9 @@ def _bounded_stderr(stderr: bytes | str | None) -> str:
     return message[-_MAX_STDERR:].strip()
 
 
-def _rhwp_json(path: Path, command: str, *options: str) -> dict[str, object]:
+def _rhwp_output(path: Path, command: str, *options: str) -> bytes:
     executable = _rhwp_executable()
-    arguments = [executable, command, str(path), *options, "--json"]
-    if command == "export-text":
-        arguments.extend(["--max-chars", "32000000"])
+    arguments = [executable, command, str(path), *options]
     try:
         result = subprocess.run(
             arguments,
@@ -99,9 +97,26 @@ def _rhwp_json(path: Path, command: str, *options: str) -> dict[str, object]:
         suffix = f": {detail}" if detail else ""
         raise ExtractionError(f"rhwp {command} 실패: {path.name} (exit {result.returncode}){suffix}")
     if len(result.stdout) > _MAX_RHWP_OUTPUT:
-        raise ExtractionError("rhwp JSON 출력이 용량 제한을 초과했습니다")
+        raise ExtractionError("rhwp 출력이 용량 제한을 초과했습니다")
+    return result.stdout
+
+
+def rhwp_paragraphs(path: Path) -> dict[tuple[int, int], str]:
+    """The text of each body paragraph, by section and paragraph number. Tables give their own place the same way."""
+    listing = _rhwp_output(path, "dump").decode("utf-8", errors="replace")
+    found = {}
+    for block in re.split(r"(?m)^--- 문단 (?=\d+\.\d+ ---)", listing)[1:]:
+        section, paragraph = map(int, block.split(" ", 1)[0].split("."))
+        if text := re.search(r'(?m)^  텍스트: "(.*)"$', block):
+            found[section, paragraph] = text[1]
+    return found
+
+
+def _rhwp_json(path: Path, command: str, *options: str) -> dict[str, object]:
+    output = _rhwp_output(path, command, *options, "--json",
+                          *(["--max-chars", "32000000"] if command == "export-text" else []))
     try:
-        payload = json.loads(result.stdout)
+        payload = json.loads(output)
     except (TypeError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ExtractionError(f"rhwp JSON 출력이 잘못되었습니다: {path.name}") from exc
     if not isinstance(payload, dict) or payload.get("schemaVersion") != "1.0":

@@ -48,6 +48,7 @@ from drug_criteria.l1.benefit_records import (
     record_issue,
     revision_id,
 )
+from drug_criteria.l1.benefit_rulebook import apply_rulebook, claimed_ids, rulebooks
 from drug_criteria.l1.benefit_stays import apply_stays
 from drug_criteria.parsing.benefit import LIST_FROM_MIDDLE, OMISSION, instruction_targets, instruction_title, opens_at_later_group
 from drug_criteria.sources.law.benefit import notice_order
@@ -127,11 +128,12 @@ def named(title):
 def replaces(entry, tail):
     """The old column of a notice prints the edition we hold, although the item or title is spelled differently."""
     before, held = named(entry["old_identity"]["제목"]), named(tail["title"])
+    if before != held and not (before in held or held in before):
+        names = SequenceMatcher(None, before, held, autojunk=False)
+        if names.quick_ratio() < 0.8 or names.ratio() < 0.8:
+            return False
     share, printed = letters_shown(entry["old_text"], tail["text"])
-    if before == held:
-        return share >= 0.95 or not printed
-    return printed >= 40 and share >= 0.95 and (
-        before in held or held in before or SequenceMatcher(None, before, held, autojunk=False).ratio() >= 0.8)
+    return (share >= 0.95 or not printed) if before == held else (printed >= 40 and share >= 0.95)
 
 
 def respelled(histories, entry, date):
@@ -351,8 +353,11 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
     deferred_operations = {}
     pending_by_item = defaultdict(dict)
     portal_aliases = {}
-    for date, _, later, document, entry, start, deferred, uncertain_dates, rule in sorted(
-            events, key=lambda event: event[:3]):
+    events.sort(key=lambda event: event[:3])
+    books, claims = rulebooks(documents), claimed_ids(events)
+    for date, _, later, document, entry, start, deferred, uncertain_dates, rule in events:
+        while books and books[0]["effective"] < date:
+            apply_rulebook(books.pop(0), histories, aliases, claims, issues)
         version = document["version"]
         if later:
             identifier = outcomes[id(entry)]["item_id"]
@@ -533,6 +538,8 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
         history.append(revision)
         outcomes[id(entry)] = {"outcome": "applied", "item_id": identifier,
                                "revision_id": revision["revision_id"], "valid_from": date}
+    for book in books:
+        apply_rulebook(book, histories, aliases, claims, issues)
     apply_stays(histories, stays, outcomes, observations)
     for document in documents:
         version = document["version"]

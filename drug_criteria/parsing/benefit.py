@@ -14,7 +14,7 @@ from drug_criteria.parsing.sheet_tables import sheet_tables
 from drug_criteria.parsing.table_placement import _nested_cell_lines
 
 
-PARSER_VERSION = "benefit-tables-15"
+PARSER_VERSION = "benefit-tables-16"
 
 
 SHADOW_PARSER_VERSION = "benefit-tables-9-shadow"

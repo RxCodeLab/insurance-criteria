@@ -156,6 +156,7 @@ function revisionNode(record,latest,primary=false,recent=null){
   }
   const evidence=[
     record.stay?stayLine(record.stay):'',
+    record.enacted_by?`고시 제${record.enacted_by}호로 정한 내용을 제${record.notice_number}호 전문에서 확인`:'',
     record.notice_issued?`고시 발령일 ${dateLabel(record.notice_issued)}, ${dateLabel(record.effective_date)}부터 소급 적용`:'',
     record.valid_to?`${dateLabel(record.valid_to)} 종료 (해당일 제외)`:'',
     record.end_unknown&&!(filterHost&&primary)?'종료일 미확인':'',

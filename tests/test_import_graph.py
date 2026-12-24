@@ -395,7 +395,7 @@ ALLOWED_IMPORTS = {
     "contracts.notice_links": set(),
     "l1.benefit_inputs": {
         "contracts.notice_links", "contracts.instruction_placements", "contracts.reviewed_branch_records", "infra.common",
-        "parsing.benefit", "parsing.documents", "sources.law.benefit",
+        "parsing.benefit", "parsing.benefit_rulebook", "parsing.documents", "sources.law.benefit",
         "sources.law.renditions",
     },
     "l1.benefit_patch": {"l1.benefit_records", "parsing.benefit"},
@@ -404,6 +404,7 @@ ALLOWED_IMPORTS = {
     },
     "l1.benefit_records": {"contracts.text_normalization", "infra.common"},
     "l1.benefit_stays": {"contracts.notice_links", "l1.benefit_records"},
+    "l1.benefit_rulebook": {"l1.benefit_patch", "l1.benefit_records", "parsing.benefit"},
     "l1.benefit_succession": set(),
     "l1.drug_evidence": {
         "contracts.criteria_constants", "contracts.drug_l1", "contracts.law_fields", "contracts.publication",
@@ -429,7 +430,7 @@ ALLOWED_IMPORTS = {
     "l1.hira_records": {"contracts.hira_records", "contracts.text_normalization", "infra.checked_files"},
     "l1.mohw_benefit": {
         "contracts.ledger_successions", "contracts.text_normalization", "infra.common", "l1.benefit_effective",
-        "l1.benefit_patch", "l1.benefit_portal", "l1.benefit_records", "l1.benefit_stays",
+        "l1.benefit_patch", "l1.benefit_portal", "l1.benefit_records", "l1.benefit_rulebook", "l1.benefit_stays",
         "parsing.benefit",
         "sources.law.benefit",
     },
@@ -445,6 +446,7 @@ ALLOWED_IMPORTS = {
     "parsing.annex_titles": {"contracts.criteria_constants"},
     "parsing.benefit": {"contracts.text_normalization", "parsing.documents", "parsing.sheet_tables",
                         "parsing.table_placement"},
+    "parsing.benefit_rulebook": {"parsing.benefit", "parsing.documents"},
     "parsing.criteria_annex": {
         "contracts.criteria_constants", "contracts.table_records", "contracts.text_normalization",
         "parsing.annex_boundaries", "parsing.documents", "parsing.outline", "parsing.shared_qa",

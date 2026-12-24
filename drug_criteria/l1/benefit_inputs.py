@@ -14,6 +14,7 @@ from drug_criteria.parsing.benefit import (
     compact,
     instruction_targets,
 )
+from drug_criteria.parsing.benefit_rulebook import CHAPTER_TABLES, rulebook
 from drug_criteria.parsing.documents import ExtractionError
 from drug_criteria.sources.law.benefit import clean_attachment_url, completed_benefit_meta_valid, version_dir
 from drug_criteria.sources.law.renditions import _normalized_stem
@@ -76,6 +77,9 @@ def parse_notice(version, raw_dir=None, *, require_verified=False, shadow=False)
         if not comparisons:
             normalized.setdefault("non_comparison_attachments", []).append({
                 "ordinal": attachment["ordinal"], "tables": num_tables})
+            if (not shadow and num_tables >= CHAPTER_TABLES and attachment["format"] in {"hwp", "hwpx"}
+                    and (rows := rulebook(path))):
+                normalized["rulebook"] = {"source": source, "rows": rows}
         for entries, failures, rows, parsed in comparisons:
             counts = normalized["counts"]
             counts["comparison_tables"] += 1

@@ -17,7 +17,7 @@ SERIES_FIELDS = (
     "link_only", "book_pages", "attachment_name", "attachment_ordinal", "source_locator",
     "notice_url", "notice_history", "notice_checked_through", "notice_earlier_unknown", "notice_deleted",
     "notice_intervals",
-    "date_note", "notice_issued", "stay",
+    "date_note", "notice_issued", "stay", "enacted_by",
 )
 STAY_ACTIONS = {"stayed": "집행정지", "lifted": "집행정지 해제", "resumed": "변경 전 기준 적용"}
 HIRA_TERMS = "공공누리 제4유형 (출처 표시 · 상업적 이용금지 · 변경금지)"
@@ -107,6 +107,8 @@ def stay_line(stay, date_label):
 
 def series_evidence(record, date_label):
     evidence = [stay_line(record["stay"], date_label)] if record.get("stay") else []
+    if record.get("enacted_by"):
+        evidence.append(f'고시 제{record["enacted_by"]}호로 정한 내용을 제{record["notice_number"]}호 전문에서 확인')
     if record.get("notice_issued"):
         evidence.append(f'고시 발령일 {date_label(record["notice_issued"])}, '
                         f'{date_label(record["effective_date"])}부터 소급 적용')

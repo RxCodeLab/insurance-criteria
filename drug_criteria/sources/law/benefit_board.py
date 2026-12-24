@@ -16,7 +16,8 @@ from drug_criteria.sources.law.mohw import board_files, board_url, detail_dates,
 STEM = "요양급여의 적용기준 및 방법에 관한 세부사항"
 RULE_NAME = STEM + "(보험급여)"
 EXTRA_FORMATS = frozenset({"xlsx"})
-FIRST_DAY = "20180101"
+# The day after the notice of the first whole rule (2017-173) was issued.
+FIRST_DAY = "20170927"
 DRUG_DEPARTMENT = "보험약제과"
 RULE_LETTERS = re.sub(r"[^가-힣]", "", STEM)
 SHOWN_PAGE = re.compile(r'class="current">\s*페이지\s*<strong>(\d+)</strong>\s*/\s*<b>(\d+)</b>')
