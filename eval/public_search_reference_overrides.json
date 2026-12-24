@@ -268,5 +268,32 @@
         "bytes": 700
       }
     }
+  },
+  {
+    "commit": "cd0c999a3e93577c30065d190628cea3274c962d",
+    "reference": "010ee593a0c4d8ab998f080b2994ba732837d3a3",
+    "reason": "영문 상품명 검색, 짧은 영문 검색어의 낱말 단위 일치, 일상어의 고시 용어 제안에 따른 첫 페이지 전송량 증가. 영문 이름 자료를 따로 나누어 이름 파일 세 개의 번호가 바뀌었으나 검색별 요청 수는 그대로이고 약제 검색의 전체 전송량은 줄었음. Linux 측정 증가는 첫 페이지 889바이트이며 압축 결과의 작은 차이를 감안한 한도.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 900
+      },
+      "search-products/names/512.json": {
+        "requests": 1,
+        "bytes": 10000
+      },
+      "search-products/names/520.json": {
+        "requests": 1,
+        "bytes": 8150
+      },
+      "search-products/names/562.json": {
+        "requests": 1,
+        "bytes": 3260
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 900
+      }
+    }
   }
 ]
