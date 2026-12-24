@@ -25,7 +25,7 @@ from drug_criteria.contracts.table_records import _dehyphenate_cell_text, table_
 from drug_criteria.parsing.table_placement import _nested_cell_lines, _table_lines, entry_views
 from drug_criteria.contracts.text_normalization import normalize_punctuation
 
-PARSER_VERSION = "documents-40-page-body-and-shape-paragraphs-rhwp-0.8.4"
+PARSER_VERSION = "documents-41-nested-table-lines-rhwp-0.8.4"
 RHWP_VERSION = "0.8.4"
 _MAX_RHWP_OUTPUT = 128 * 1024 * 1024
 _MAX_STDERR = 8 * 1024
@@ -106,6 +106,8 @@ def _rhwp_json(path: Path, command: str, *options: str) -> dict[str, object]:
         raise ExtractionError(f"rhwp JSON 출력이 잘못되었습니다: {path.name}") from exc
     if not isinstance(payload, dict) or payload.get("schemaVersion") != "1.0":
         raise ExtractionError("rhwp JSON 스키마 버전이 지원되지 않습니다")
+    if command == "export-tables":
+        _place_nested_tables(path, payload.get("tables"))
     return payload
 
 
@@ -542,6 +544,48 @@ def _document_events(path: Path, read=_paragraph_events, *, content: bytes | Non
         except (OSError, subprocess.SubprocessError) as exc:
             raise ExtractionError(f"HWP 본문 문단 변환 실패: {path.name}") from exc
         return read(converted)
+
+
+def _nested_table_lines(source, tables):
+    """Give each nested table the line of its cell text it follows; -1 stands before the first line.
+
+    rhwp counts paragraphs, but a forced line break also starts a line of the text, and blank paragraphs that open a cell are left out of it."""
+    def read_table(element, table):
+        grid = {(cell["row"], cell["col"]): cell for cell in table["cells"] if cell.get("nested")}
+        for cell in element.findall("./{*}tr/{*}tc") if grid else ():
+            address = cell.find("./{*}cellAddr")
+            owner = address is not None and grid.get((int(address.attrib["rowAddr"]), int(address.attrib["colAddr"])))
+            if not owner:
+                continue
+            lines, found = [], []
+            for paragraph in cell.findall("./{*}subList/{*}p"):
+                text = "".join(_inline_text(child) for child in paragraph.findall("./{*}run/{*}t"))
+                lines.extend("".join(line.split()) for line in text.split("\n"))
+                found.extend((child, len(lines) - 1) for child in paragraph.findall("./{*}run/{*}tbl"))
+            shown = ["".join(line.split()) for line in owner["text"].split("\n")]
+            opening = next((start for start in range(len(lines) - len(shown) + 1)
+                            if lines[start:start + len(shown)] == shown), None)
+            if len(found) != len(owner["nested"]):
+                continue
+            for (child, line), inner in zip(found, owner["nested"]):
+                if opening is not None:
+                    inner["line"] = max(line - opening, -1)
+                read_table(child, inner)
+
+    placed = _tables_at_positions(tables)
+    for section, root in _section_roots(source):
+        for paragraph, element in enumerate(root.findall("./{*}p")):
+            for ordinal, child in enumerate(element.findall("./{*}run/{*}tbl")):
+                if table := placed.get((section, paragraph, ordinal)):
+                    read_table(child, table)
+
+
+def _place_nested_tables(path, tables):
+    if isinstance(tables, list) and any(cell.get("nested") for table in tables for cell in table["cells"]):
+        try:
+            _document_events(path, lambda source: _nested_table_lines(source, tables))
+        except (BadZipFile, ET.ParseError, OSError) as exc:
+            raise ExtractionError(f"표 안의 표 위치를 읽지 못했습니다: {path.name}") from exc
 
 
 def source_paragraph_text(path: Path, content: bytes, *, include_manual_breaks: bool = False):

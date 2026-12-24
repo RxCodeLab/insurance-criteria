@@ -24,6 +24,7 @@ def _nested_cell_lines(
             pending.append(rendered)
     pieces = []
     if anchored:
+        pieces.extend((table, False) for table in anchored.get(-1, ()))
         for index, paragraph in enumerate(paragraphs):
             tables = anchored.get(index, ())
             if not tables or paragraph.strip():

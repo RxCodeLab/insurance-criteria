@@ -40,6 +40,9 @@ def table_grid(table: dict) -> tuple[list[list[int | None]], list[str]]:
 
 
 def _nested_anchor(item: dict) -> int | None:
+    """The line of the cell text that a nested table follows; -1 stands before the first line."""
+    if type(line := item.get("line")) is int:
+        return line
     path = item.get("containerPath")
     if isinstance(path, list) and path and isinstance(path[-1], dict):
         anchor = path[-1].get("paragraph")
