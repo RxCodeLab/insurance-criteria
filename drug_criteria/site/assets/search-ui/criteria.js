@@ -146,6 +146,7 @@ function revisionNode(record,latest,primary=false,recent=null){
     if(!filterHost||!primary)revision.append(attachment);
   }
   const evidence=[
+    record.notice_issued?`고시 발령일 ${dateLabel(record.notice_issued)}, ${dateLabel(record.effective_date)}부터 소급 적용`:'',
     record.valid_to?`${dateLabel(record.valid_to)} 종료 (해당일 제외)`:'',
     record.end_unknown&&!(filterHost&&primary)?'종료일 미확인':'',
     record.unverified_from?`${dateLabel(record.unverified_from)} 이후 적용 미확인`:'',

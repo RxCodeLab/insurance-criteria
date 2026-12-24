@@ -269,8 +269,10 @@ def series_document(row, series, *, hira_book_mode="links", attachment_name=None
     evidence = {field: source[field] for field in ("end_unknown", "unverified_from", "partial", "baseline_date",
                                                    "notice_url", "notice_history", "notice_checked_through",
                                                    "notice_earlier_unknown", "notice_deleted", "date_note",
-                                                   "notice_intervals")
+                                                   "notice_intervals", "moved_to")
                 if field in source}
+    if not hira and (row["valid_from"] or "9") < (source.get("issued") or ""):
+        evidence["notice_issued"] = source["issued"]
     if hira and "page" not in locator:
         evidence["link_only"] = True
     elif hira:

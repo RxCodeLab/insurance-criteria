@@ -1,18 +1,20 @@
 import re
 from collections import Counter
 from datetime import date
+from difflib import SequenceMatcher
 
-from drug_criteria.contracts.text_normalization import normalize_punctuation
+from drug_criteria.contracts.text_normalization import normalize_punctuation, without_marks
 from drug_criteria.parsing.documents import (
     ExtractionError,
     _extract_text_payload,
     _rhwp_json,
     extract_document,
 )
+from drug_criteria.parsing.sheet_tables import sheet_tables
 from drug_criteria.parsing.table_placement import _nested_cell_lines
 
 
-PARSER_VERSION = "benefit-tables-8"
+PARSER_VERSION = "benefit-tables-13"
 
 
 SHADOW_PARSER_VERSION = "benefit-tables-9-shadow"
@@ -22,10 +24,10 @@ FIELDS = {"항목": "item", "제목": "title", "세부인정사항": "body",
           "세부인정기준": "body", "인정기준": "body", "세부기준": "body"}
 
 
-OLD_HEADER = re.compile(r"현행(?:안|기준|\(안\))?")
+OLD_HEADER = re.compile(r"현행(?:안|기준|\(안\))?|정정전(?:\(前\))?")
 
 
-NEW_HEADER = re.compile(r"(?:개정|변경|개선)(?:안|기준|\(안\))?")
+NEW_HEADER = re.compile(r"(?:개정|변경|개선)(?:안|기준|\(안\))?|정정후(?:\(後\))?")
 
 
 TOP = re.compile(r"^(?:[Ⅰ-Ⅻ]+|[IVX]+)\s*[.．]\s*\S")
@@ -40,20 +42,27 @@ ANNEX = re.compile(r"^[\[<]?(?:별표|별지|별첨)\s*(?:제?\s*\d|[\]>])")
 NUMBERED = re.compile(r"^\d+\s*[.．]\s*\S")
 
 
-MARK = re.compile(r"^[<〈《\[(]?(신설|삭제)[>〉》\])]?$")
+MARK = re.compile(r"^[-<〈《\[(]?(신설|삭제)[->〉》\])]?$")
+# The whole body of a criterion that a notice withdraws, in one or more columns.
+WITHDRAWN = re.compile(r"(?:[<〈《\[(]\s*삭\s*제\s*[>〉》\])][\s|]*)+")
 
 
 SAME = r"(?:현\s*행\s*과\s*(?:같\s*음|동\s*일)|현\s*행\s*유\s*지|변\s*[경동]\s*없\s*음)"
 
 
-OMISSION = re.compile(rf"[<〈《【〔『\[(]\s*(?:생\s*략|{SAME})\s*[>〉》】〕』\])]"
+OMISSION = re.compile(rf"[<〈《【〔『\[(]\s*(?:이\s*하\s*)?(?:생\s*략|{SAME})\s*[>〉》】〕』\])]"
                       rf"|(?m:^[^\S\n]*(?:생\s*략|{SAME})[^\S\n]*$)")
+# A table column that opens at (04) prints only the changed rows of a longer list.
+LIST_FROM_MIDDLE = re.compile(r"\|\s*\((?!0*1\))(?:[0-9]+|[A-Za-z])\)")
 
 
 SAME_LABEL = re.compile(rf"[<〈《\[(]?\s*{SAME}\s*[>〉》\])]?")
 
 
 INSTRUCTION = re.compile(r"(?:으로\s*한다|[과와]\s*같이\s*한다|로\s*한다|(?:신설|삭제|변경|개정|정정|대체|수정)\s*한다)\s*\.")
+
+
+INSTRUCTION_HEADING = re.compile(r"([Ⅰ-ⅫIVX]+\s*[.．]\s*[^\s]+)(?:\s+(제\s*\d+\s*[장부]\s*.*?)(?=\s*(?:중(?:에서)?\s|란|[가-힣]{1,2}-?\d)))?")
 
 
 AMENDMENT = re.compile(r"(?:일부를\s*)?다음\s*과\s*같이\s*(?:개정|정정|변경)\s*한다\s*\.")
@@ -65,10 +74,14 @@ COMPARISON = re.compile(r"신\s*[·․ㆍ]?\s*구\s*조\s*문\s*대\s*비\s*표"
 ADDENDUM = re.compile(r"(?m)^\s*부\s*칙\s*$")
 
 
-EXPLICIT_START = re.compile(r"(?<!\d)(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*부터\s*시행")
+# "부터 시행", "이후 시행", "진료분부터 적용" and "이후에 실시하는 요양급여부터 적용" all set a first day.
+EXPLICIT_START = re.compile(
+    r"(?<!\d)(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*(?=이\s*후|부\s*터|진\s*료\s*분)(?:이\s*후\s*)?"
+    r"(?:에\s*실\s*시\s*하\s*는\s*[가-힣]+(?:\s[가-힣]+)?\s*|진\s*료\s*분\s*)?(?:부\s*터\s*)?(?:소\s*급\s*)?(시\s*행|적\s*용)")
+ARTICLE = re.compile(r"제\s*\d+\s*조\s*\([^)]*\)")
 
 
-SUPPORTED = {"hwp", "hwpx", "pdf"}
+SUPPORTED = {"hwp", "hwpx", "pdf", "xlsx"}
 
 
 RANK = {"hwpx": 0, "hwp": 1, "pdf": 2}
@@ -86,6 +99,25 @@ def locator(table, cells, start, end):
     return {"table": table["index"], "rows": [start, end], "cells": sorted(
         { (cell["row"], cell["col"]) for cell in cells }
     )}
+
+
+def side_by_side(table):
+    """A correction notice prints each edition as its own table inside the 정정 전 and 정정 후 cells. Set them side by side."""
+    columns = comparison_columns([cell for cell in table["cells"] if cell["row"] == 0])
+    if not columns or table["rows"] != 2:
+        return None
+    editions = [cell.get("nested") or [] for start, _ in columns for cell in table["cells"]
+                if cell["row"] == 1 and cell["col"] == start]
+    if [len(nested) for nested in editions] != [1, 1]:
+        return None
+    (old,), (new,) = editions
+    width = old["cols"]
+    header = [{"row": 0, "col": 0, "rowSpan": 1, "colSpan": width, "text": "정정 전"},
+              {"row": 0, "col": width, "rowSpan": 1, "colSpan": new["cols"], "text": "정정 후"}]
+    cells = [dict(cell, row=cell["row"] + 1, col=cell["col"] + shift)
+             for edition, shift in ((old, 0), (new, width)) for cell in edition["cells"]]
+    return {"index": table["index"], "rows": max(old["rows"], new["rows"]) + 1, "cols": width + new["cols"],
+            "cells": header + cells}
 
 
 def comparison_columns(cells):
@@ -210,13 +242,26 @@ def shifted_fields(row, covered, by_row, bounds, fields, path):
     return {"item": item["col"], "title": title["col"], "body": body["col"]}
 
 
-def side_rows(table, bounds, whole_rows, sections=(), *, extend_body=False, shadow=False):
+def opposite_opens(by_row, row, bounds, fields):
+    """The other side of the row starts a criterion: its item or title cell is filled there."""
+    lo, hi = bounds
+    other = sorted((c for c in by_row[row] if not lo <= c["col"] < hi), key=lambda c: c["col"])
+    return any(c["row"] == row and c["text"].strip() for c in other[:len(fields) - 1])
+
+
+def close_marker(records, row):
+    """A <신설> whose item cell spans several rows covers only the rows before the next criterion."""
+    if records and "marker" in records[-1]:
+        records[-1]["end"] = min(records[-1]["end"], row)
+
+
+def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body=False, shadow=False):
     lo, hi = bounds
     by_row = {}
     for cell in table["cells"]:
         for row in range(cell["row"], cell["row"] + cell["rowSpan"]):
             by_row.setdefault(row, []).append(cell)
-    path, fields = [], None
+    path, fields = list(heading), None
     records, unresolved, payload_rows = [], [], set()
     active = None
     section_bounds = dict(sections)
@@ -246,6 +291,10 @@ def side_rows(table, bounds, whole_rows, sections=(), *, extend_body=False, shad
         if not values:
             if shadow and active and row >= active["end"]:
                 active = None
+            # The new side may leave a line of the same criterion blank while the old side goes on.
+            elif (extend_body and not shadow and fields and active and active["end"] == row and anchors
+                  and not opposite_opens(by_row, row, (lo, hi), fields)):
+                active["end"] = row + 1
             continue
         if len(values) == 1 and values[0]["col"] == lo and values[0]["colSpan"] >= hi - lo:
             heading = heading_path(path, values[0]["text"])
@@ -265,13 +314,19 @@ def side_rows(table, bounds, whole_rows, sections=(), *, extend_body=False, shad
         else:
             row_fields = fields
         row_fields = material or row_fields
+        # A lone <신설> or <삭제> beside blank item and title cells adds or drops one clause of the criterion above.
+        blank = next((c for c in anchors if row_fields and c["col"] == row_fields["title"]), None)
+        clause_marker = (extend_body and not shadow and fields and active and active["end"] == row and blank
+                         and all(c["col"] >= row_fields["body"] for c in values)
+                         and not opposite_opens(by_row, row, (lo, hi), fields))
         identity_markers = [c for c in values if not row_fields or c["col"] != row_fields.get("item")
                             or (c["colSpan"] > 1 and MARK.fullmatch(compact(c["text"])))]
         markers = [MARK.fullmatch(compact(c["text"])) for c in identity_markers]
-        if ((active is None or row >= active["end"]) and markers
+        if (not clause_marker and (active is None or row >= active["end"]) and markers
                 and (row_fields is None or any(c["col"] <= row_fields["title"] for c in identity_markers)
                      or not any(c["col"] == row_fields["title"] for c in values))
                 and all(markers) and len({match[1] for match in markers}) == 1):
+            close_marker(records, row)
             records.append({"marker": markers[0][1], "row": row,
                             "end": max(c["row"] + c["rowSpan"] for c in values), "cells": values})
             active = None
@@ -313,6 +368,7 @@ def side_rows(table, bounds, whole_rows, sections=(), *, extend_body=False, shad
                               body_column=row_fields["body"], shifted_title=title,
                               body_layout=tuple((c["col"], c["colSpan"]) for c in covered
                                                 if row_fields["body"] <= c["col"] < hi))
+            close_marker(records, row)
             records.append(active)
         if not active or row >= active["end"]:
             unresolved.append((row, values, "병합된 기준 본문을 제목에 연결할 수 없음"))
@@ -327,13 +383,13 @@ def side_rows(table, bounds, whole_rows, sections=(), *, extend_body=False, shad
     return records, unresolved, payload_rows
 
 
-def parse_comparison(table, *, shadow=False):
+def parse_comparison(table, *, heading=(), shadow=False):
     if shadow:
-        return comparison_with_layout(table, extend_body=True, shadow=True)
-    baseline = comparison_with_layout(table, extend_body=False)
+        return comparison_with_layout(table, heading=heading, extend_body=True, shadow=True)
+    baseline = comparison_with_layout(table, heading=heading, extend_body=False)
     if baseline is None or not any(issue["reason"] == "제목 열 또는 셀을 판별할 수 없음" for issue in baseline[1]):
         return baseline
-    extended = comparison_with_layout(table, extend_body=True)
+    extended = comparison_with_layout(table, heading=heading, extend_body=True)
 
     def identities(entries):
         return {(entry["action"], entry["제목"], entry["항목"], tuple(entry["path"]),
@@ -342,7 +398,38 @@ def parse_comparison(table, *, shadow=False):
     return extended if identities(baseline[0]) <= identities(extended[0]) else baseline
 
 
-def comparison_with_layout(table, *, extend_body, shadow=False):
+def moved_rows(old, new, pairs):
+    """Read rows that merge several criteria into one, or divide one into several.
+
+    The criterion with the same title continues; without one, a merged row continues its first criterion
+    and a divided criterion ends. Returns the continued pairs, {ended: [its new rows]} and {added: its old row}."""
+    beside_old, beside_new = {}, {}
+    for left, right in pairs:
+        if "marker" not in old[left] and "marker" not in new[right]:
+            beside_old.setdefault(left, []).append(right)
+            beside_new.setdefault(right, []).append(left)
+
+    def same(left, right):
+        return instruction_title(old[left]["title"]) == instruction_title(new[right]["title"])
+
+    continued, moved, split_off = [], {}, {}
+    for right, lefts in beside_new.items():
+        if len(lefts) > 1 and all(len(beside_old[left]) == 1 for left in lefts):
+            first = next((left for left in lefts if same(left, right)), lefts[0])
+            continued.append((first, right))
+            moved.update({left: [right] for left in lefts if left != first})
+    for left, rights in beside_old.items():
+        if len(rights) > 1 and all(len(beside_new[right]) == 1 for right in rights):
+            first = next((right for right in rights if same(left, right)), None)
+            if first is None:
+                moved[left] = rights
+            else:
+                continued.append((left, first))
+            split_off.update({right: left for right in rights if right != first})
+    return continued, moved, split_off
+
+
+def comparison_with_layout(table, *, extend_body, heading=(), shadow=False):
     by_row = {}
     for cell in table["cells"]:
         by_row.setdefault(cell["row"], []).append(cell)
@@ -364,15 +451,34 @@ def comparison_with_layout(table, *, extend_body, shadow=False):
                 and headings[0]["colSpan"] == headings[1]["col"] - left[0]
                 and compact(headings[0]["text"]) == compact(headings[1]["text"])):
             dividers.append((row, headings[1]["col"]))
+    # In a row whose old side is already complete, a cell across the middle line opens the new side.
+    split = left[1]
+    sections = dict(dividers)
+    for row, cells in sorted(by_row.items()):
+        split = sections.get(row, split)
+        across = [c for c in cells if left[0] < c["col"] < split < c["col"] + c["colSpan"]]
+        if (len(across) == 1 and row not in sections and sum(c["col"] < across[0]["col"] for c in cells) >= 3
+                and sum(split <= c["col"] < right[1] for c in cells) < 3):
+            dividers += [(row, across[0]["col"]), (row + 1, sections.get(row + 1, split))]
+    dividers = sorted(dict(dividers).items())
     old, failures_left, rows_left = side_rows(
-        table, left, shared, [(row, (left[0], col)) for row, col in dividers], extend_body=extend_body, shadow=shadow)
+        table, left, shared, [(row, (left[0], col)) for row, col in dividers],
+        heading=heading, extend_body=extend_body, shadow=shadow)
     new, failures_right, rows_right = side_rows(
-        table, right, shared, [(row, (col, right[1])) for row, col in dividers], extend_body=extend_body, shadow=shadow)
+        table, right, shared, [(row, (col, right[1])) for row, col in dividers],
+        heading=heading, extend_body=extend_body, shadow=shadow)
     issues = [{"reason": reason, "locator": locator(table, cells, row, row),
                "side": side}
               for side, failures in (("현행", failures_left), ("개정", failures_right))
               for row, cells, reason in failures]
     entries = []
+    # A new criterion may face cells left blank where other rows print <신설>.
+    faced = {row for record in old for row in range(record["row"], record["end"])} | {row for row, _, _ in failures_left}
+    for revised in new:
+        rows = range(revised["row"], revised["end"])
+        blank = [cell for row in rows for cell in by_row.get(row, ()) if left[0] <= cell["col"] < left[1]]
+        if "marker" not in revised and blank and not rows_left & set(rows) and not faced & set(rows):
+            old.append({"marker": "신설", "row": revised["row"], "end": revised["end"], "cells": blank})
     pairs = [(left, right) for left, current in enumerate(old) for right, revised in enumerate(new)
              if current["row"] < revised["end"] and revised["row"] < current["end"]]
     left_counts = Counter(left for left, _ in pairs)
@@ -380,18 +486,24 @@ def comparison_with_layout(table, *, extend_body, shadow=False):
     accepted = [(left, right) for left, right in pairs
                 if (left_counts[left] == 1 or old[left].get("marker") == "신설")
                 and (right_counts[right] == 1 or new[right].get("marker") == "삭제")]
-    accepted_left = {left for left, _ in accepted}
-    accepted_right = {right for _, right in accepted}
+    continued, moved, split_off = moved_rows(old, new, pairs)
+    accepted += continued
+    accepted_left = {left for left, _ in accepted} | set(moved)
+    accepted_right = {right for _, right in accepted} | set(split_off)
     for left, current in enumerate(old):
         if left not in accepted_left:
             issues.append({"reason": "현행 행에 대응하는 개정 행이 없거나 여러 개임",
                            "locator": locator(table, current["cells"], current["row"], current["end"] - 1)})
-    for left, right in accepted:
-        current, revised = old[left], new[right]
+    steps = ([(old[left], new[right], None) for left, right in accepted]
+             + [(old[left], dict(new[rights[0]], marker="삭제"), rights) for left, rights in moved.items()]
+             + [(dict(old[left], marker="신설"), new[right], None) for right, left in split_off.items()])
+    for current, revised, destinations in steps:
         action = ("신설" if current.get("marker") == "신설" else
                   "삭제" if revised.get("marker") == "삭제" else "변경")
         previous = None if "marker" in current else current
         updated = None if "marker" in revised else revised
+        if previous and updated and WITHDRAWN.fullmatch("\n".join(updated["body"])):
+            action, updated = "삭제", None
         target = (updated or previous or {}).copy()
         if previous and updated:
             for field in ("item", "title"):
@@ -425,6 +537,8 @@ def comparison_with_layout(table, *, extend_body, shadow=False):
             "locator": {"comparison": span,
                         "old": locator(table, current["cells"], current["row"], current["end"] - 1),
                         "new": locator(table, revised["cells"], revised["row"], revised["end"] - 1)},
+            **({"moved_to": [locator(table, new[right]["cells"], new[right]["row"], new[right]["end"] - 1)
+                             for right in destinations]} if destinations else {}),
         })
     for index, revised in enumerate(new):
         if index not in accepted_right:
@@ -451,7 +565,7 @@ def instructions_from(text):
 
 
 def instruction_title(value):
-    return re.sub(r"[^\w]|_", "", compact(value)).casefold()
+    return re.sub(r"[^\w]|_", "", compact(without_marks(value))).casefold()
 
 
 def instruction_targets(instruction, entries):
@@ -494,44 +608,113 @@ def effective_rules(text):
     rules = []
     begin = 0
     for match in EXPLICIT_START.finditer(clauses):
-        scope = clauses[begin:match.start()].strip(" .\n")
+        scope = re.split(r"한\s*다\s*\.\s", ARTICLE.sub("한다. ", clauses[begin:match.start()]))[-1]
+        scope = re.sub(r"^\s*제\s*1\s*조\s*에도\s*불구하고", "", scope).strip(" .\n")
         begin = match.end()
         closing = re.match(r"\s*한다\s*\.", clauses[begin:])
         if closing:
             begin += closing.end()
         try:
-            effective = date(*map(int, match.groups())).strftime("%Y%m%d")
+            effective = date(*map(int, match.groups()[:3])).strftime("%Y%m%d")
         except ValueError:
             continue
+        applies = match[4].startswith("적")
+        if applies and re.search(r"관련\s*일부", scope):
+            continue
         rules.append({"effective": effective, "scope": scope,
-                      "default": bool(re.fullmatch(r"이\s*고시는", scope))})
+                      "default": bool(re.fullmatch(r"이\s*고시는", scope)), **({"applies": True} if applies else {})})
     return rules
 
 
 
 
-def attach_operative_text(comparisons, tables, first_comparison):
+def annex_rows(tables, first_comparison):
+    """The criteria a notice prints in full before its comparison table, by title. That print is the enacted wording."""
     annex = {}
     for table in tables[:first_comparison]:
         header = [c for c in table["cells"] if c["row"] == 0]
         if not field_map(header, (0, table["cols"])):
             continue
-        records, _, _ = side_rows(table, (0, table["cols"]), {})
+        records, unresolved, _ = side_rows(table, (0, table["cols"]), {}, extend_body=True)
+        loose = {row for row, _, _ in unresolved}
         for row in records:
-            if row.get("title") and row["body"]:
-                annex.setdefault(compact(row["title"]), []).append((table, row))
+            if row.get("title") and row["body"] and row["end"] not in loose:
+                annex.setdefault(instruction_title(row["title"]), []).append((table, row))
+    return annex
+
+
+def whole_annex(table, row):
+    body = "\n".join(row["body"])
+    if not OMISSION.search(body) and not LIST_FROM_MIDDLE.search(body):
+        return {"operative_text": body,
+                "operative_locator": locator(table, row["cells"], row["row"], row["end"] - 1)}
+
+
+def attach_operative_text(comparisons, annex):
+    """Give each entry the annex row that has its title and item. A title may differ by a few letters, as in 제19조제1항 and 제19조1항."""
+    titled = {instruction_title(entry["제목"]) for entries, _, _, _ in comparisons for entry in entries}
     for entries, _, _, _ in comparisons:
         for entry in entries:
-            candidates = annex.get(compact(entry["제목"]), [])
-            if len(candidates) != 1 or not OMISSION.search(entry["new_text"]):
+            if entry["action"] == "삭제":
                 continue
-            table, row = candidates[0]
-            if row["item"] and entry["항목"] and compact(row["item"]) != compact(entry["항목"]):
+            item = instruction_title(entry["항목"])
+            title = instruction_title(entry["제목"])
+            if title not in annex and title.startswith(code := re.match(r"(?:[가-힣]{1,2}\d+)?", item)[0]):
+                title = title[len(code):]
+            if title not in annex:
+                near = [other for other in annex if other not in titled and len(other) >= 12
+                        and SequenceMatcher(None, title, other, autojunk=False).ratio() >= 0.95]
+                title = near[0] if len(near) == 1 else title
+            printed = annex.get(title, ())
+            candidates = [(table, row) for table, row in printed
+                          if not item or not row["item"] or instruction_title(row["item"]) == item]
+            if not candidates and len(printed) == 1:
+                # The one row of that title may misspell its item, as in 분자유전자 for 분자유전검사.
+                candidates = [place for place in printed if SequenceMatcher(
+                    None, item, instruction_title(place[1]["item"]), autojunk=False).ratio() >= 0.9]
+            if len(candidates) != 1:
                 continue
-            body = "\n".join(row["body"])
-            if not OMISSION.search(body):
-                entry["operative_text"] = body
-                entry["operative_locator"] = locator(table, row["cells"], row["row"], row["end"] - 1)
+            entry.update(whole_annex(*candidates[0]) or {})
+            titled.add(title)
+    return titled
+
+
+def annex_entries(instructions, comparisons, annex, titled):
+    """Read a criterion from the annex when an instruction names it and the comparison table gave nothing for it."""
+    entries = [entry for result in comparisons for entry in result[0]]
+    known = titled | {instruction_title(entry["old_identity"]["제목"]) for entry in entries if entry["old_identity"]}
+    found = []
+    for instruction in instructions:
+        if instruction_targets(instruction, entries):
+            continue
+        text = instruction["text"].strip()
+        heading = INSTRUCTION_HEADING.match(text)
+        words = instruction_title(text)
+        for title, rows in annex.items():
+            # An instruction may name "간이검사란" for the title "간이검사의 급여기준", and leave out a leading code such as 가15.
+            short = re.sub(r"^[가-힣]{1,2}\d+|의?급여기준$", "", title)
+            if (title in known or len(rows) != 1 or not heading
+                    or not (len(title) >= 6 and title in words or len(short) >= 12 and short in words)
+                    or not (whole := whole_annex(*rows[0]))):
+                continue
+            known.add(title)
+            _, row = rows[0]
+            identity = {"path": [" ".join(part.split()) for part in heading.groups() if part],
+                        "항목": normalize_punctuation(row["item"]), "제목": normalize_punctuation(row["title"])}
+            new = re.search(re.escape(title) + r"란?을?를?다음과같이신설", words)
+            place = whole["operative_locator"]
+            found.append({**identity, "action": "신설" if new else "변경", "old_text": "", "new_text": whole["operative_text"],
+                          "old_identity": None if new else identity, "annex_only": True, **whole,
+                          "locator": {"comparison": place, "old": None, "new": place}})
+    return found
+
+
+def common_heading(instructions):
+    """The part and chapter that every instruction names, for a comparison table that prints no heading."""
+    found = {match.groups() for item in instructions if (match := INSTRUCTION_HEADING.match(item["text"].strip()))}
+    if len(found) != 1:
+        return ()
+    return [(level, " ".join(part.split())) for level, part in enumerate(next(iter(found))) if part]
 
 
 def analyze_attachment(path, attachment, *, shadow=False):
@@ -541,16 +724,28 @@ def analyze_attachment(path, attachment, *, shadow=False):
     if fmt == "pdf":
         raw = extract_document(path, fmt)
         return instructions_from(raw), [], 0, effective_rules(raw)
-    payload = _rhwp_json(path, "export-tables")
-    tables = payload["tables"]
-    if payload["tableCount"] != len(tables):
-        raise ExtractionError("rhwp 표 개수가 일치하지 않습니다")
-    structure = _rhwp_json(path, "export-structure")["structure"]
-    paragraphs = structure.get("preamble", [])
-    raw = "\n".join(paragraphs) if paragraphs else _extract_text_payload(path)
+    if fmt == "xlsx":
+        tables, raw = sheet_tables(path), ""
+    else:
+        payload = _rhwp_json(path, "export-tables")
+        tables = payload["tables"]
+        if payload["tableCount"] != len(tables):
+            raise ExtractionError("rhwp 표 개수가 일치하지 않습니다")
+        structure = _rhwp_json(path, "export-structure")["structure"]
+        paragraphs = structure.get("preamble", [])
+        raw = "\n".join(paragraphs)
+        if not raw or re.search(r"부\s*칙\s*$", raw):
+            # The structure reader keeps numbered articles of the supplement apart from the text before them.
+            raw = _extract_text_payload(path)[0]
+        tables = [side_by_side(table) or table for table in tables]
+    instructions = instructions_from(raw)
+    heading = common_heading(instructions)
     comparison_tables = [(i, result) for i, table in enumerate(tables)
-                         if (result := parse_comparison(table, shadow=shadow)) is not None]
+                         if (result := parse_comparison(table, heading=heading, shadow=shadow)) is not None]
     comparisons = [result for _, result in comparison_tables]
-    if comparison_tables:
-        attach_operative_text(comparisons, tables, comparison_tables[0][0])
-    return instructions_from(raw), comparisons, len(tables), effective_rules(raw)
+    if not shadow:
+        annex = annex_rows(tables, comparison_tables[0][0] if comparison_tables else len(tables))
+        titled = attach_operative_text(comparisons, annex)
+        if entries := annex_entries(instructions, comparisons, annex, titled):
+            comparisons.append((entries, [], len(entries), len(entries)))
+    return instructions, comparisons, len(tables), effective_rules(raw)

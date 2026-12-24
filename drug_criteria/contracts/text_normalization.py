@@ -23,3 +23,9 @@ def body_key(text):
 
 def compact_name(text):
     return _SEARCH_WHITESPACE.sub("", unicodedata.normalize("NFKC", text)).lower()
+
+
+def without_marks(name):
+    """A title or item without the <신설> and <삭제> that a comparison table prints inside it to show a changed word."""
+    kept = re.sub(r"\s*[<〈]\s*(?:신\s*설|추\s*가|삭\s*제)\s*[>〉]", "", name).strip()
+    return kept or name

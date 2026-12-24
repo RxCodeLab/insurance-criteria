@@ -1,0 +1,395 @@
+"""Shapes of real comparison tables and annexes that the notice reader once skipped, cut short or left in force."""
+from xml.sax.saxutils import escape
+from zipfile import ZipFile
+
+import pytest
+
+from drug_criteria.l1.benefit_patch import annex_completes, fill_by_clause_number, fill_remainder, replace_shown_part
+from drug_criteria.l1.mohw_benefit import consolidate
+from drug_criteria.parsing.benefit import (
+    annex_entries,
+    annex_rows,
+    attach_operative_text,
+    common_heading,
+    parse_comparison,
+)
+from drug_criteria.parsing.documents import ExtractionError
+from drug_criteria.parsing.sheet_tables import sheet_tables
+
+
+HEADER = [(0, "현 행", 1, 3), (3, "개 정", 1, 3)]
+LABELS = [(i, label, 1, 1) for i, label in enumerate(["항목", "제목", "세부인정사항"] * 2)]
+SECTION = [(0, "Ⅰ. 행위\n제2장 검사료", 1, 6)]
+LONG = "진료상 필요하여 의사의 처방에 따라 실시한 경우에 요양급여를 인정하고 그 밖의 경우에는 비급여로 함"
+
+
+def grid(rows, cols=6):
+    cells = [{"row": row, "col": column, "text": value, "rowSpan": vertical, "colSpan": horizontal}
+             for row, anchors in enumerate(rows) for column, value, vertical, horizontal in anchors]
+    return {"index": 0, "rows": len(rows), "cols": cols, "cells": cells}
+
+
+def pair(old, new, height=1):
+    return [(column, value, height, 1) for column, value in enumerate([*old, *new])]
+
+
+def read(*rows, **options):
+    entries, failures, _, _ = parse_comparison(grid([HEADER, LABELS, SECTION, *rows]), **options)
+    assert not failures
+    return entries
+
+
+def notice(number, date, entries, *, instructions=()):
+    source = {"url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=1", "notice_no": number, "attachment_ordinal": 1}
+    return {"version": {"시행일자": date, "발령일자": date, "발령번호": number, "행정규칙일련번호": number.replace("-", "")},
+            "entries": [dict(entry, source=source) for entry in entries], "unplaced": [],
+            "instructions": [{"ordinal": number, "text": text} for number, text in enumerate(instructions, 1)]}
+
+
+def amended(old, new, **change):
+    before = {"item": "검사 A", "title": "검사 A의 급여기준", "body": old}
+    after = {**before, "body": new, **change}
+    return read(pair(before.values(), after.values()))
+
+
+def in_force(revisions):
+    return [row for row in revisions if row["valid_from"] and row["valid_to"] is None and row["status"] == "in_force"]
+
+
+# --- rows of a comparison table ---
+
+def test_a_new_criterion_marked_with_dashes_or_left_blank_is_read():
+    body = ("가10-2 임종실", "가10-2 임종실 입원료의 급여기준", LONG)
+    for marker in ("- 신 설 -", "<신설>", "〈신 설〉"):
+        entry, = read([(0, marker, 1, 3), *[(3 + n, text, 1, 1) for n, text in enumerate(body)]])
+        assert (entry["action"], entry["제목"], entry["new_text"]) == ("신설", body[1], LONG)
+    entry, = read(pair(("", "", ""), body))
+    assert (entry["action"], entry["old_text"], entry["new_text"]) == ("신설", "", LONG)
+
+
+def test_a_new_marker_ends_where_the_next_criterion_starts():
+    entries = read(
+        [(0, "<신설>", 2, 1), (1, "<신설>", 1, 1), (2, "<신설>", 1, 1),
+         (3, "검사 A", 1, 1), (4, "검사 A의 급여기준", 1, 1), (5, "가 본문", 1, 1)],
+        [(1, "검사 B의 급여기준", 1, 1), (2, "종전 본문", 1, 1),
+         (3, "검사 B", 1, 1), (4, "검사 B의 급여기준", 1, 1), (5, "나 본문", 1, 1)])
+    assert [(entry["action"], entry["제목"], entry["old_text"], entry["new_text"]) for entry in entries] == [
+        ("신설", "검사 A의 급여기준", "", "가 본문"), ("변경", "검사 B의 급여기준", "종전 본문", "나 본문")]
+
+
+def test_a_body_of_deletion_marks_ends_the_criterion():
+    entry, = amended(LONG, "<삭제>\n< 삭 제 >")
+    assert (entry["action"], entry["new_text"], entry["old_text"]) == ("삭제", "", LONG)
+    kept, = amended(LONG, LONG + "\n나. <삭제>")
+    assert kept["action"] == "변경"
+
+
+def test_a_cell_across_the_middle_line_opens_the_new_side():
+    rows = [HEADER, LABELS, SECTION,
+            [(0, "검사 A", 1, 1), (1, "검사 A의 급여기준", 1, 1), (2, "종전 본문", 1, 1),
+             (3, "검사 A", 1, 1), (4, "검사 A의 급여기준", 1, 1), (5, "개정 본문", 1, 1)]]
+    table = grid(rows)
+    for cell in table["cells"]:
+        if cell["row"] == 0:
+            cell.update({"col": 0, "colSpan": 4} if cell["col"] == 0 else {"col": 4, "colSpan": 4})
+        elif cell["row"] == 1:
+            cell["col"] += cell["col"] >= 3
+        elif cell["row"] == 2:
+            cell["colSpan"] = 8
+        else:
+            cell.update({3: {"col": 3, "colSpan": 2}, 4: {"col": 5}, 5: {"col": 6, "colSpan": 2}}.get(cell["col"], {}))
+    for cell in table["cells"]:
+        if cell["row"] == 1 and cell["col"] == 6:
+            cell["colSpan"] = 2
+    table["cols"] = 8
+    entries = parse_comparison(table)[0]
+    assert [(entry["old_text"], entry["항목"], entry["new_text"]) for entry in entries] == [("종전 본문", "검사 A", "개정 본문")]
+
+
+def test_the_instructions_give_the_heading_a_table_leaves_out():
+    instructions = [{"ordinal": 1, "text": "Ⅰ. 행위 제2장 검사료 중 검사 A란을 다음과 같이 한다."}]
+    table = grid([HEADER, LABELS, pair(("검사 A", "검사 A의 급여기준", "종전 본문"), ("검사 A", "검사 A의 급여기준", "개정 본문"))])
+    assert not parse_comparison(table)[0]
+    entry, = parse_comparison(table, heading=common_heading(instructions))[0]
+    assert entry["path"] == ["Ⅰ. 행위", "제2장 검사료"]
+    assert not common_heading([*instructions, {"ordinal": 2, "text": "Ⅰ. 행위 제5장 주사료 중 검사 B란을 다음과 같이 한다."}])
+
+
+def merged_table():
+    return read(
+        [(0, "가7", 1, 1), (1, "신생아실 격리료", 1, 1), (2, "가. 신생아실 " + LONG, 1, 1),
+         (3, "가7", 2, 1), (4, "신생아 입원료의 산정기준", 2, 1), (5, "신생아 입원료는 하나로 산정함. " + LONG, 2, 1)],
+        [(0, "가9", 1, 1), (1, "신생아중환자실 격리료", 1, 1), (2, "나. 중환자실 " + LONG, 1, 1)])
+
+
+def test_merged_criteria_name_the_one_that_replaces_them():
+    entries = merged_table()
+    assert sorted(entry["action"] for entry in entries) == ["변경", "삭제"]
+    ended, = (entry for entry in entries if entry["action"] == "삭제")
+    kept, = (entry for entry in entries if entry["action"] == "변경")
+    assert ended["old_identity"]["제목"] == "신생아중환자실 격리료"
+    assert ended["moved_to"] == [kept["locator"]["new"]]
+
+    first = read(pair(("가7", "신생아실 격리료", "x"), ("가7", "신생아실 격리료", "가. 신생아실 " + LONG)),
+                 pair(("가9", "신생아중환자실 격리료", "y"), ("가9", "신생아중환자실 격리료", "나. 중환자실 " + LONG)))
+    revisions, _ = consolidate([notice("2022-1", "20220101", first), notice("2023-1", "20230101", entries)])
+    old = [row for row in revisions if "중환자실" in row["title"]]
+    assert [(row["status"], row["valid_from"]) for row in old if row["valid_from"]] == [
+        ("in_force", "20220101"), ("deleted", "20230101")]
+    current, = in_force(revisions)
+    assert current["title"] == "신생아 입원료의 산정기준"
+    assert old[-1]["source"]["moved_to"] == [current["item_id"]]
+
+
+def test_a_divided_criterion_ends_and_names_both_parts():
+    entries = read(
+        [(0, "자93", 2, 1), (1, "견봉성형술 산정기준", 2, 1), (2, LONG, 2, 1),
+         (3, "자93-1", 1, 1), (4, "회전근개수술 산정기준", 1, 1), (5, "가 본문", 1, 1)],
+        [(3, "자93-2", 1, 1), (4, "관절와순수술 산정기준", 1, 1), (5, "나 본문", 1, 1)])
+    assert sorted(entry["action"] for entry in entries) == ["삭제", "신설", "신설"]
+    ended, = (entry for entry in entries if entry["action"] == "삭제")
+    assert ended["moved_to"] == [entry["locator"]["new"] for entry in entries if entry["action"] == "신설"]
+
+
+# --- annex text ---
+
+def annex(*rows):
+    return grid([[(n, label, 1, 1) for n, label in enumerate(["항목", "제목", "세부인정사항"])],
+                 *[[(n, text, 1, 1) for n, text in enumerate(row)] for row in rows]], cols=3)
+
+
+def test_the_annex_supplies_what_the_table_shortens():
+    full = "검사 A는 다음과 같이 인정함.\n- 다 음 -\n가. " + LONG + "\n나. 소아"
+    result = parse_comparison(grid([HEADER, LABELS, SECTION, pair(
+        ("사람유전자 분자유전자-나580 유전성 유전자검사", "검사 A의 급여기준", full.replace("는 다음", "은 다음")),
+        ("사람유전자 분자유전자-나580 유전성 유전자검사", "검사 A<삭제>의 급여기준", "검사 A는 다음과 같이 인정함.\n- 다 음 -\n<현행과 같음>"))]))
+    attach_operative_text([result], annex_rows([annex(("사람유전자 분자유전검사-나580 유전성 유전자검사", "검사 A의 급여기준", full))], 1))
+    entry, = result[0]
+    assert entry["operative_text"] == full and annex_completes(entry, full)
+    before, after = consolidate([notice("2023-1", "20230101", [entry])])[0]
+    assert (after["text"], after["title"]) == (full, "검사 A의 급여기준")
+    assert after["source"]["patch_method"] == "operative_annex"
+
+
+def test_a_criterion_printed_only_in_the_annex_is_read():
+    rows = annex_rows([annex(("누999", "누999 새 검사의 급여기준", LONG))], 1)
+    text = "Ⅰ. 행위 제2장 검사료 중 누999 새 검사의 급여기준란을 다음과 같이 신설한다."
+    entry, = annex_entries([{"ordinal": 1, "text": text}], [], rows, set())
+    assert (entry["action"], entry["new_text"], entry["annex_only"]) == ("신설", LONG, True)
+    revision, = consolidate([notice("2023-1", "20230101", [entry])])[0]
+    assert (revision["valid_from"], revision["text"]) == ("20230101", LONG)
+
+
+def workbook(path, rows, merged=()):
+    main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    office = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    texts = [text for row in rows for _, text in row]
+    order = iter(range(len(texts)))
+    cells = "".join("<row>" + "".join(f'<c r="{column}{number}" t="s"><v>{next(order)}</v></c>' for column, _ in row) + "</row>"
+                    for number, row in enumerate(rows, 1))
+    strings = "".join(f"<si><r><t xml:space='preserve'>{escape(text)}</t></r><rPh sb='0' eb='1'><t>발음</t></rPh></si>" for text in texts)
+    with ZipFile(path, "w") as archive:
+        archive.writestr("xl/workbook.xml", f'<workbook xmlns="{main}" xmlns:r="{office}"><sheets>'
+                                            '<sheet name="대비표" sheetId="1" r:id="rId1"/></sheets></workbook>')
+        archive.writestr("xl/_rels/workbook.xml.rels",
+                         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                         '<Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>')
+        archive.writestr("xl/sharedStrings.xml", f'<sst xmlns="{main}">{strings}</sst>')
+        archive.writestr("xl/worksheets/sheet1.xml", f'<worksheet xmlns="{main}"><sheetData>{cells}</sheetData><mergeCells>'
+                         + "".join(f'<mergeCell ref="{area}"/>' for area in merged) + "</mergeCells></worksheet>")
+
+
+def test_a_comparison_published_as_a_spreadsheet_is_read(tmp_path):
+    path = tmp_path / "대비표.xlsx"
+    labels = [(column, label) for column, label in zip("ABCDEF", ["항목", "제목", "세부인정사항"] * 2)]
+    workbook(path, [[("A", "현행"), ("D", "변경(안)")], [("A", "Ⅰ. 행위 제9장 처치 및 수술료 등")], labels,
+                    list(zip("ABCDEF", ["<신 설>", "<신 설>", "<신 설>", "자350", "체외충격파쇄석술의 급여기준", LONG]))],
+             merged=("A1:C1", "D1:F1", "A2:F2"))
+    table, = sheet_tables(path)
+    assert (table["rows"], table["cols"], table["cells"][0]["colSpan"]) == (4, 6, 3)
+    entry, = parse_comparison(table)[0]
+    assert (entry["action"], entry["제목"], entry["new_text"]) == ("신설", "체외충격파쇄석술의 급여기준", LONG)
+    path.write_bytes(b"PK damaged")
+    with pytest.raises(ExtractionError):
+        sheet_tables(path)
+
+
+# --- clauses a notice leaves out ---
+
+HELD = "검사 A는 다음과 같이 인정함.\n- 다 음 -\n가. 첫째 조건\n나. 둘째 조건\n다. 셋째 조건\n라. 넷째 조건"
+
+
+@pytest.mark.parametrize(("old", "new", "expected"), [
+    (HELD.replace("나. 둘째 조건\n다. 셋째 조건", "나. ~ 다. <생략>"),
+     HELD.replace("나. 둘째 조건\n다. 셋째 조건", "나. ~ 다. <현행과 같음>").replace("넷째", "바뀐"),
+     HELD.replace("넷째", "바뀐")),
+    (HELD.replace("가. 첫째 조건", "가. <생략>"),
+     HELD.replace("가. 첫째 조건", "가. <현행과 같음>").replace("- 다 음 -", "다 음 -").replace("넷째", "바뀐"),
+     HELD.replace("- 다 음 -", "다 음 -").replace("넷째", "바뀐")),
+])
+def test_left_out_clauses_come_from_the_held_edition(old, new, expected):
+    def words(text):
+        return "".join(text.split())
+
+    assert words(fill_by_clause_number(old, new, HELD)) == words(expected)
+    assert fill_by_clause_number(old.replace("인정함", "인정하지 아니하고 전액 본인이 부담함"), new, HELD) is None
+    assert fill_by_clause_number(old, new, HELD.replace("나. 둘째 조건\n", "").replace("가. 첫째 조건\n", "")) is None
+
+
+def test_the_rest_below_a_line_comes_from_the_held_edition():
+    old, new = "검사 A는 다음과 같이 인정함.\n- 다 음 -\n가. 첫째 조건\n<이하 생략>", "검사 A는 다음과 같이 인정함.\n- 다 음 -\n가. 바뀐 조건\n<이하 현행과 같음>"
+    assert fill_remainder(old, new, HELD).split("\n")[-4:] == ["가. 바뀐 조건", "나. 둘째 조건", "다. 셋째 조건", "라. 넷째 조건"]
+    assert fill_remainder(old.replace("첫째", "없는"), new, HELD) is None
+
+
+# --- one criterion under two spellings ---
+
+def test_an_amendment_that_respells_the_title_ends_the_old_edition():
+    first = amended("종전 " + LONG, LONG)
+    entry, = read(pair(("검사 A", "검사A 급여 기준", LONG), ("검사 A", "검사A 급여 기준", LONG + ". 단, 소아는 제외")))
+    revisions, _ = consolidate([notice("2022-1", "20220101", first), notice("2023-1", "20230101", [entry])])
+    assert len({row["item_id"] for row in revisions}) == 1
+    assert [row["text"] for row in in_force(revisions)] == [LONG + ". 단, 소아는 제외"]
+
+    other, = read(pair(("검사 A", "검사A 급여 기준", "전혀 다른 검사의 산정 방법과 횟수를 정한 문장으로 위 내용과 겹치지 않음" * 2),
+                       ("검사 A", "검사A 급여 기준", "바뀐 본문")))
+    revisions, _ = consolidate([notice("2022-1", "20220101", first), notice("2023-1", "20230101", [other])])
+    assert len({row["item_id"] for row in revisions}) == 2
+
+
+def test_a_notice_of_the_same_day_replaces_the_respelled_one():
+    first, second = amended("종전 " + LONG, LONG), read(
+        pair(("검사 A", "검사A 급여 기준", LONG), ("검사 A", "검사A 급여 기준", LONG + ". 단, 소아는 제외")))
+    revisions, _ = consolidate([notice("2023-1", "20230101", first), notice("2023-2", "20230101", second)])
+    assert [row["text"] for row in in_force(revisions)] == [LONG + ". 단, 소아는 제외"]
+
+
+def test_a_change_that_could_not_be_read_leaves_the_held_text_unconfirmed():
+    document = notice("2023-1", "20230101", [], instructions=["Ⅰ. 행위 제2장 검사료 중 검사 A의 급여기준란을 별지와 같이 한다."])
+    revisions, issues = consolidate([notice("2022-1", "20220101", amended("종전 " + LONG, LONG)), document])
+    held, = in_force(revisions)
+    assert held["source"]["unverified_from"] == "20230101" and held["source"]["end_unknown"]
+    assert [issue["reason"] for issue in issues if issue.get("notice_no") == "2023-1"] == ["고시가 바꾼 본문을 읽지 못함"]
+
+
+# --- the day a notice applies from ---
+
+def test_a_supplement_article_sets_the_first_day():
+    from drug_criteria.l1.benefit_effective import effective_plan
+    from drug_criteria.parsing.benefit import effective_rules
+
+    def rules(clauses):
+        return effective_rules("고시 일부를 다음과 같이 개정한다.\n검사 A란을 다음과 같이 한다.\n부   칙\n" + clauses)
+
+    def first_day(clauses, title="검사 A의 급여기준", item="검사 A", path=("Ⅰ. 행위", "제2장 검사료")):
+        entry = {"path": list(path), "항목": item, "제목": title, "old_identity": None, "action": "변경"}
+        found = rules(clauses)
+        return effective_plan({"version": {"시행일자": "20251001"}, "effective_rules": found,
+                               "explicit_start_dates": sorted({rule["effective"] for rule in found})}, entry)[0]
+
+    issued = "제1조(시행일) 이 고시는 2025년 10월 1일부터 시행한다.\n"
+    special = issued + ("제2조(검사료에 관한 특례) 제1조에도 불구하고 Ⅰ. 행위 제2장 검사료 나799 진정내시경 환자관리료 급여기준의 "
+                        "개정 규정은 2024년 2월 1일 이후에 실시하는 요양급여부터 적용한다.")
+    assert first_day(special, "나799 진정내시경 환자관리료 급여기준") == "20240201"
+    assert first_day(special) == "20251001"
+    corrected = "제1조(시행일) 이 고시는 발령한 날부터 시행한다.\n제2조(적용례) 이 고시는 2023년 3월 29일 이후 진료분부터 적용한다."
+    assert first_day(corrected) == "20230329"
+    material = issued + "제2조(적용례) Ⅲ. 치료재료 ‘자동봉합기 분리형몸체 (Idrive Ultra Powered)’의 급여기준은 2024년 6월 1일부터 적용한다."
+    assert first_day(material, "자동봉합기 분리형몸체 (Idrive Ultra Powered Handle) 급여기준", "") == "20240601"
+    chapter = "제2조(특례) 제1조에도 불구하고 Ⅲ. 치료재료 제 4장의 개정 규정은 2025년 9월 1일 이후에 실시하는 요양급여부터 적용한다."
+    assert first_day(chapter, path=("Ⅲ. 치료재료", "제4장 처치 및 수술료 등")) == "20250901"
+    assert first_day(chapter) == "20251001"
+    later = "이 고시는 2025년 10월 1일부터 시행한다. 다만 가2 입원료 개정규정은 2026년 1월 1일 이후 시행한다."
+    assert first_day(later, "질병군의 산정방법", "가2 입원료") == "20260101"
+    assert not rules("제2조(적용례) 「환자안전법」관련 일부 조항 변경은 2020년 7월 30일부터 소급 적용한다.")
+    clause = rules("다만 「중환자실 급여기준의 1. 다. 1) 인력기준」의 개정규정은 2027년 1월 1일부터 시행한다.")
+    assert "1. 다. 1) 인력기준" in clause[0]["scope"]
+
+
+def test_a_correction_notice_with_one_table_per_edition_is_read():
+    from drug_criteria.parsing.benefit import side_by_side
+
+    def edition(body):
+        return {"rows": 2, "cols": 3, "cells": [
+            {"row": 0, "col": n, "rowSpan": 1, "colSpan": 1, "text": label}
+            for n, label in enumerate(("항목", "제목", "세부인정사항"))] + [
+            {"row": 1, "col": n, "rowSpan": 1, "colSpan": 1, "text": text}
+            for n, text in enumerate(("가21-1 치과 안전관찰료", "치과 안전관찰료 산정방법", body))]}
+
+    table = {"index": 0, "rows": 2, "cols": 3, "cells": [
+        *[{"row": 0, "col": n, "rowSpan": 1, "colSpan": 1, "text": text}
+          for n, text in enumerate(("정정 전(前)", "정정 후(後)", "정정사항"))],
+        {"row": 1, "col": 0, "rowSpan": 1, "colSpan": 1, "text": "", "nested": [edition("치과병원 외래")]},
+        {"row": 1, "col": 1, "rowSpan": 1, "colSpan": 1, "text": "", "nested": [edition("치과병원 외래, 장애인 구강진료센터")]},
+        {"row": 1, "col": 2, "rowSpan": 1, "colSpan": 1, "text": "문구 누락 정정"}]}
+    entry, = parse_comparison(side_by_side(table), heading=common_heading(
+        [{"ordinal": 1, "text": "Ⅰ. 행위 제1장 기본진료료 중 가21-1 치과 안전관찰료 산정방법란을 다음과 같이 정정한다."}]))[0]
+    assert (entry["old_text"], entry["new_text"]) == ("치과병원 외래", "치과병원 외래, 장애인 구강진료센터")
+    assert side_by_side(grid([HEADER, LABELS])) is None
+
+
+def test_a_note_line_and_a_dropped_first_number_are_filled():
+    held = "시술료는 혈관별로 산정함.\n가. 혈관의 분류\n다. 두 혈관에 실시한 경우\n 1) 좌측 : 전액\n 2) 우측 : 70%\n  * 주4를 적용하지 않음\n라. 병원별 산정"
+    old = held.replace("* 주4를 적용하지 않음", "* <생략>").replace("라. 병원별 산정", "라. <생략>")
+    new = old.replace("70%", "80%").replace("생략", "현행과 같음")
+    assert fill_by_clause_number(old, new, held).split() == held.replace("70%", "80%").split()
+    held = "1. 주사침은 시술당 1개 인정함.\n 가. 절제술\n 나. 지혈\n2. 본인부담률은 시술과 같음"
+    old = "주사침은 시술당 1개 인정함.\n 가.~나. <생략>\n <신설>\n2. 본인부담률은 시술과 같음"
+    new = "1. 주사침은 시술당 1개 인정함.\n 가.~나. <생략>\n 다. 조영술\n2. 본인부담률은 시술과 같음"
+    assert fill_by_clause_number(old, new, held).split() == held.replace("2. 본인", "다. 조영술\n2. 본인").split()
+
+
+def test_a_comparison_that_prints_one_part_without_a_mark_keeps_the_rest():
+    first, second = "가. 진료 대상은 다음에 해당하는 환자로 함", "나. 산정 횟수는 1일 1회로 하고 그 밖의 경우에는 산정하지 아니함"
+    changed = first.replace("환자로", "18세 이상 환자로")
+    entry, = amended(f"{LONG}\n{first}", f"{LONG}\n{changed}")
+    whole, = amended("<신설>\n종전 본문임", f"{LONG}\n{first}\n{second}")
+    rows, _ = consolidate([notice("2020-1", "20200201", [whole]), notice("2020-2", "20200301", [entry])])
+    assert in_force(rows)[0]["text"] == f"{LONG}\n{changed}\n{second}"
+    assert replace_shown_part(LONG, f"{LONG}\n{second}", f"{LONG}\n{second}") is None
+
+
+def test_an_annex_that_stops_before_a_clause_listed_as_unchanged_is_not_the_whole_text():
+    before, after = (f"{LONG}\n가. 상담 대상은 {who} 환자로 함\n나. " for who in ("입원", "외래"))
+    entry, = amended(before + "<생략>", after + "<현행과 같음>")
+    entry.update(operative_text=after.removesuffix("\n나. "), operative_locator={"table": 0})
+    full, = amended("종전 본문임", before + "상담 시간은 60분 이상으로 함")
+    rows, _ = consolidate([notice("2020-1", "20200201", [full]), notice("2020-2", "20200301", [entry])])
+    assert in_force(rows)[0]["text"] == after + "상담 시간은 60분 이상으로 함"
+    entry, = amended(before + "<생략>", after + "<현행과 같음>")
+    annex = after.replace("가. ", "가.").replace("나. ", "나.") + "상담 시간은 30분 이상으로 함"
+    entry.update(operative_text=annex, operative_locator={"table": 0})
+    rows, _ = consolidate([notice("2020-1", "20200201", [full]), notice("2020-2", "20200301", [entry])])
+    assert in_force(rows)[0]["text"] == annex
+
+
+def test_an_annex_title_without_the_item_code_belongs_to_the_same_item():
+    entry, = read(pair(("가25 관리료", "관리료 산정기준", "종전 본문임"), ("가25 관리료", "가25 관리료 산정기준", LONG)))
+    table = grid([[(0, "항목", 1, 1), (1, "제목", 1, 1), (2, "세부인정사항", 1, 1)],
+                  [(0, "가25 관리료", 1, 1), (1, "관리료 산정기준", 1, 1), (2, LONG, 1, 1)]], cols=3)
+    attach_operative_text([([entry], [], 1, 1)], annex_rows([table], 1))
+    assert entry["operative_text"] == LONG
+
+
+def test_a_correction_that_repeats_a_deletion_of_the_same_day_changes_nothing():
+    gone, = amended(LONG, "<삭제>")
+    rows, issues = consolidate([notice("2020-1", "20200201", [gone]), notice("2020-2", "20200201", [dict(gone)])])
+    assert [(row["action"], row["valid_from"]) for row in rows] == [("baseline", None), ("삭제", "20200201")]
+    assert not issues
+
+
+def test_a_clause_number_printed_with_a_space_before_its_dot_can_be_left_out():
+    held = "가. 상담 대상은 입원 환자로 함\n나 . 상담 시간은 60분 이상으로 함"
+    assert fill_by_clause_number("가. 상담 대상은 입원 환자로 함\n나. <생략>", "가. 상담 대상은 외래 환자로 함\n나. <현행과 같음>",
+                                 held) == "가. 상담 대상은 외래 환자로 함\n나. 상담 시간은 60분 이상으로 함"
+
+
+def test_a_delayed_clause_of_one_criterion_does_not_delay_the_others_of_its_item():
+    from drug_criteria.l1.benefit_effective import scope_matches
+    item, path = "가9 중환자실 입원료", ["Ⅰ. 행위", "제1장 기본진료료"]
+    named, other = ({"항목": item, "제목": title, "path": path, "old_identity": None}
+                    for title in ("중환자실 전담의· 전담전문의 급여기준", "신생아 중환자실 전담전문의의 급여기준"))
+    clause = "다만, 「가9 중환자실 입원료 중환자실 전담의･전담전문의 급여기준의 1. 다. 1) 인력기준」의 개정규정은"
+    assert scope_matches(clause, named, []) and not scope_matches(clause, other, [])
+    assert all(scope_matches("다만 가9 중환자실 입원료 개정규정은", entry, []) for entry in (named, other))
+    assert scope_matches("가9 중환자실 입원료, 가15 다학제 통합진료료 항목의 급여기준은", other, [])

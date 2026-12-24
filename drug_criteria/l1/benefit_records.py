@@ -4,7 +4,7 @@ import re
 import unicodedata
 from functools import lru_cache
 
-from drug_criteria.contracts.text_normalization import normalize_punctuation
+from drug_criteria.contracts.text_normalization import normalize_punctuation, without_marks
 from drug_criteria.infra.common import validate_credential_fields
 
 
@@ -36,7 +36,7 @@ def make_revision(identifier, entry, start, text, action, source):
     return {
         "series": SERIES, "item_id": identifier, "revision_id": revision_id(identifier, start, text),
         "valid_from": start, "valid_to": None, "status": "deleted" if action == "삭제" else "in_force",
-        "action": action, "title": entry["제목"], "path": entry["path"], "text": text,
+        "action": action, "title": without_marks(entry["제목"]), "path": entry["path"], "text": text,
         "source": source, "supersedes": None,
     }
 

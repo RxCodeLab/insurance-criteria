@@ -2,11 +2,15 @@ import re
 
 from drug_criteria.l1.benefit_patch import ANNEX_OMISSION, ANNEX_REMAINDER, INLINE_DELETION, body_key, clause_span, clauses
 from drug_criteria.l1.benefit_records import key_text
-from drug_criteria.parsing.benefit import OMISSION
+from drug_criteria.parsing.benefit import OMISSION, instruction_title
 
 
 def scope_key(text):
     return key_text(text).replace("・", "·")
+
+
+def uncoded(title):
+    return re.sub(r"^[가-힣]{1,3}\d+[가-힣]?", "", instruction_title(title))
 
 
 def scope_matches(scope, entry, instructions):
@@ -17,9 +21,16 @@ def scope_matches(scope, entry, instructions):
     if "보조생식술관련" in scope:
         return any("보조생식술" in title for title in titles) or (
             item.startswith("자641") and any(path.startswith("제9장") for path in paths))
-    if any(title and title in scope for title in titles):
+    # "가9 중환자실 입원료 중환자실 전담의 급여기준" names one criterion of the item, "가2 입원료 개정규정" names them all.
+    if any(title and title in scope for title in titles) or re.match(r"[가-힣]{1,3}\d", item) and re.search(
+            re.escape(scope_key(item)) + r"(?=,|및|항목|의?급여기준|의?개정규정)", scope):
         return True
-
+    names = {uncoded(title) for title in titles}
+    if any(len(quoted) >= 8 and quoted in name for name in names
+           for quoted in map(uncoded, re.findall(r"[‘“]([^’”]+)[’”]", scope))):
+        return True
+    if chapter := re.fullmatch(r"([ivx]+\.[가-힣]+)(제\d+장)의?개정규정은", scope):
+        return len(paths) > 1 and paths[0] == chapter[1] and paths[1].startswith(chapter[2])
 
     prefixes = re.findall(r"(?:[ivx]+\.요양병원|제\d+장[가-힣]+?)(?=과별지|(?:의)?개정규정)", scope)
     is_chapter = bool(re.fullmatch(
@@ -39,7 +50,9 @@ def scope_matches(scope, entry, instructions):
 def effective_plan(document, entry):
     manifest_date = document["version"]["시행일자"]
     rules = document.get("effective_rules", [])
-    defaults = {rule["effective"] for rule in rules if rule["default"]}
+    # "이 고시는 … 진료분부터 적용한다" says from which care the notice counts, whatever day it took effect.
+    defaults = ({rule["effective"] for rule in rules if rule["default"] and rule.get("applies")}
+                or {rule["effective"] for rule in rules if rule["default"]})
     default = next(iter(defaults)) if len(defaults) == 1 else manifest_date
     exceptions = [rule for rule in rules if not rule["default"] and rule["effective"] != default]
     alternatives = set(document.get("explicit_start_dates", [])) - {manifest_date}
@@ -50,7 +63,8 @@ def effective_plan(document, entry):
     if len({rule["effective"] for rule in matched}) > 1:
         return default, None, sorted({default, *(r["effective"] for r in matched)}), None
     if not matched:
-        unknown = [rule for rule in exceptions if not re.match(r"^(?:다만|단)[, ]", rule["scope"])]
+        unknown = [rule for rule in exceptions
+                   if not rule.get("applies") and not re.match(r"^(?:다만|단)[, ]", rule["scope"])]
         return default, None, sorted({default, *(r["effective"] for r in unknown)}) if unknown else [], None
     rule = matched[0]
     scope = scope_key(rule["scope"])
@@ -60,8 +74,6 @@ def effective_plan(document, entry):
     elif "의1.다.1)인력기준" in scope:
         clause = ("1.", "다.", "1)")
     return (default if clause else rule["effective"], (rule, clause) if clause else None, [], rule)
-
-
 
 
 def split_effective_text(text, entry, previous, deferred):

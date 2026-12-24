@@ -1,7 +1,9 @@
 import re
 from collections import defaultdict
+from difflib import SequenceMatcher
 
 from drug_criteria.contracts.ledger_successions import checked_successions, successor_source
+from drug_criteria.contracts.text_normalization import without_marks
 from drug_criteria.infra.common import validate_credential_fields
 from drug_criteria.l1.benefit_effective import (
     apply_deferred,
@@ -12,11 +14,18 @@ from drug_criteria.l1.benefit_effective import (
 )
 from drug_criteria.l1.benefit_patch import (
     align_omissions,
+    annex_completes,
     annex_matches,
     apply_clause_patch,
     corroborates_successor,
+    fill_by_clause_number,
+    fill_remainder,
     instruction_patch,
+    lacks_main_clause,
+    letters_shown,
     operative_annex_matches,
+    replace_shown_part,
+    shows_printed_clauses,
 )
 from drug_criteria.l1.benefit_portal import (
     CORROBORATED,
@@ -39,24 +48,35 @@ from drug_criteria.l1.benefit_records import (
     record_issue,
     revision_id,
 )
-from drug_criteria.parsing.benefit import OMISSION, instruction_targets
+from drug_criteria.parsing.benefit import LIST_FROM_MIDDLE, OMISSION, instruction_targets, instruction_title
 from drug_criteria.sources.law.benefit import notice_order
 
 
 def complete_amendment(entry, previous, rows, date, following, instructions):
-    new = entry["new_text"]
-    if not OMISSION.search(new) or entry["action"] == "삭제":
+    new, omitted = entry["new_text"], OMISSION.search(entry["new_text"])
+    if entry["action"] == "삭제":
         return new, {}
-    if entry.get("operative_text") and operative_annex_matches(entry, entry["operative_text"]):
+    annex = entry.get("operative_text")
+    known = previous and not (previous["source"].get("partial") or previous["source"].get("end_unknown"))
+    if (annex and not lacks_main_clause(entry, annex)
+            and (omitted and operative_annex_matches(entry, annex) or annex_completes(entry, annex))):
         return entry["operative_text"], {
             "clause_evidence": dict(entry["source"], locator=entry["operative_locator"]),
             "patch_method": "operative_annex"}
+    if not omitted:
+        if known and (whole := replace_shown_part(entry["old_text"], new, previous["text"])):
+            return whole, {"clause_evidence": previous["source"], "patch_method": "shown_part"}
+        return (None if LIST_FROM_MIDDLE.search(new) else new), {}
     if replacement := instruction_patch(entry, previous, instructions):
         return replacement
-    if previous and not (previous["source"].get("partial") or previous["source"].get("end_unknown")):
+    if known:
         patched = apply_clause_patch(entry["old_text"], new, previous["text"])
         if patched is not None:
             return patched, {"clause_evidence": previous["source"], "patch_method": "prior_clauses"}
+        patched = (fill_by_clause_number(entry["old_text"], new, previous["text"])
+                   or fill_remainder(entry["old_text"], new, previous["text"]))
+        if patched is not None:
+            return patched, {"clause_evidence": previous["source"], "patch_method": "clause_numbers"}
     if entry["old_text"] and not OMISSION.search(entry["old_text"]):
         patched = apply_clause_patch(entry["old_text"], new, entry["old_text"])
         if patched is not None:
@@ -92,11 +112,97 @@ def prior_key(aliases, histories, old_key, entry):
         old_comparison = re.sub(r"(?m)^[ \t]*<신\s*설>[ \t]*$", "", entry["old_text"])
         old_comparison = re.sub(r"(?m)^(\s*[가-힣][.)][ \t]*)생략[ \t]*$", r"\1<생략>", old_comparison)
         if (previous["status"] == "in_force" and not previous["source"].get("partial")
-                and annex_matches(old_comparison, previous["text"])):
+                and (annex_matches(old_comparison, previous["text"])
+                     or replace_shown_part(old_comparison, "", previous["text"]) is not None)):
             candidates.add(key)
     return next(iter(candidates)) if len(candidates) == 1 else None
 
 
+def named(title):
+    """A title by its letters, without a clause mark or a leading fee code such as 가15."""
+    return re.sub(r"^[가-힣]{1,2}\d+", "", instruction_title(re.sub(r"<\s*(?:신설|변경|삭제)\s*>", "", title)))
+
+
+def replaces(entry, tail):
+    """The old column of a notice prints the edition we hold, although the item or title is spelled differently."""
+    before, held = named(entry["old_identity"]["제목"]), named(tail["title"])
+    share, printed = letters_shown(entry["old_text"], tail["text"])
+    if before == held:
+        return share >= 0.95 or printed < 20
+    return printed >= 40 and share >= 0.95 and (
+        before in held or held in before or SequenceMatcher(None, before, held, autojunk=False).ratio() >= 0.8)
+
+
+def respelled(histories, entry, date):
+    """The one open criterion that this notice amends under another spelling."""
+    old = entry["old_identity"]
+
+    def same_part(tail):
+        # An edition filed under another part still counts when its title is the same and its text is long.
+        return ([key_text(part).split(".")[0] for part in tail["path"][:1]]
+                == [key_text(part).split(".")[0] for part in old["path"][:1]]
+                or named(tail["title"]) == named(old["제목"]) and letters_shown(entry["old_text"], tail["text"])[1] >= 80)
+
+    found = [history[-1] for history in histories.values()
+             if history and history[-1]["status"] == "in_force"
+             and history[-1]["valid_from"] and (
+                 history[-1]["valid_from"] < date or history[-1]["valid_from"] == date
+                 and history[-1]["source"]["notice_no"] != entry["source"]["notice_no"])
+             and not named(history[-1]["title"]).startswith("각분류항목별")
+             and replaces(entry, history[-1]) and same_part(history[-1])]
+    return found[0]["item_id"] if len(found) == 1 else None
+
+
+def open_history(histories, entry):
+    """A criterion read from the annex has no old column. It continues the one open criterion with its title."""
+    found = [history[-1] for history in histories.values()
+             if history and history[-1]["status"] == "in_force" and named(history[-1]["title"]) == named(entry["제목"])
+             and history[-1]["path"][:1] and key_text(history[-1]["path"][0]) == key_text(entry["path"][0])]
+    if len(found) > 1:
+        item = named(entry["항목"])
+        found = [row for row in found if named(row["source"].get("item") or "") == item]
+    return found[0] if len(found) == 1 else None
+
+
+def flag_unapplied(histories, documents, issues):
+    """A notice changes a criterion we hold, but its text could not be read. The held text is unconfirmed from that day."""
+    for document in documents:
+        date = document["version"]["시행일자"]
+        for instruction in document.get("instructions", []):
+            if (instruction.get("reviewed_outside")
+                    or instruction.get("target_entries", instruction_targets(instruction, document["entries"]))):
+                continue
+            words = instruction_title(instruction["text"])
+            for identifier, history in histories.items():
+                held = next((row for row in history if row["valid_from"] and row["valid_from"] < date
+                             and (not row["valid_to"] or date < row["valid_to"])), None)
+                if not held or held["status"] != "in_force" or len(title := named(held["title"])) < 6:
+                    continue
+                if re.search(re.escape(title) + r"(?:란?[을를은]|일부를|의세부인정사항란)", words):
+                    flag_uncertainty(held, date)
+                    record_issue(issues, held, "고시가 바꾼 본문을 읽지 못함", item_id=identifier,
+                                 revision_id=held["revision_id"], effective=date, notice_no=document["version"]["발령번호"])
+
+
+def link_moved(histories, documents, outcomes, successions):
+    """A notice that merges or divides criteria ends the old one. Its last record names the criteria that took over."""
+    merged = {claim["predecessor"]["item_id"]: claim["successor"]["item_id"]
+              for claim in checked_successions(successions, SERIES) if claim["treatment"] == "merge"}
+    for document in documents:
+        for entry in document["entries"]:
+            if not entry.get("moved_to") or outcomes[id(entry)]["outcome"] != "applied":
+                continue
+            date, ordinal, ended = (outcomes[id(entry)]["valid_from"], entry["source"]["attachment_ordinal"],
+                                    outcomes[id(entry)]["item_id"])
+            found = [outcomes[id(other)]["item_id"] for place in entry["moved_to"] for other in document["entries"]
+                     if other["action"] != "삭제" and other["source"]["attachment_ordinal"] == ordinal
+                     and plain(other["locator"].get("new")) == plain(place)]
+            last = next((row for row in histories.get(merged.get(ended, ended), ())
+                         if row["status"] == "deleted" and row["valid_from"] == date), None)
+            targets = [target for target in dict.fromkeys(merged.get(item, item) for item in found)
+                       if target != ended and any(row["valid_from"] == date for row in histories.get(target, ()))]
+            if last and targets:
+                last["source"]["moved_to"] = targets
 
 
 def same_text(left, right):
@@ -171,13 +277,18 @@ def end_successions(histories, documents, claims):
                 or not entries[0]["old_identity"] or item_id(item_key(entries[0]["old_identity"])) != successor
                 or not last or last["status"] != "in_force" or last["valid_to"] not in (None, end)
                 or (last["source"]["notice_no"], last["valid_from"]) != (predecessor["notice_no"], predecessor["valid_from"])
-                or not same_text(entries[0]["old_text"], last["text"]) or not following):
+                or not following
+                or claim["treatment"] == "merge" and not same_text(entries[0]["old_text"], last["text"])
+                or claim["treatment"] == "rename" and not replaces(entries[0], last)
+                and ("unverified_from" not in claim or letters_shown(entries[0]["old_text"], last["text"])[0] < 0.8)):
             raise ValueError(f"검토한 보험급여 승계 근거가 원장과 일치하지 않습니다 ({predecessor['item_id']})")
         revision = next((row["revision_id"] for row in following if row["valid_from"] == end), None)
         if claim["treatment"] == "merge":
             following = merge_history(histories, claim, entries[0]["source"].get("url"))
         last["valid_to"] = end
         source = last["source"]
+        if "unverified_from" in claim:
+            flag_uncertainty(last, claim["unverified_from"])
         if claim["treatment"] == "rename":
             source["successor"] = successor_source(claim, revision, entries[0]["source"].get("url"))
         pending = source.get("unverified_from")
@@ -219,6 +330,22 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
                 old_targets[item_key(entry["old_identity"])].append((start, entry))
     for targets in old_targets.values():
         targets.sort(key=lambda pair: pair[0])
+
+    # After a reviewed rename, an amendment that still prints the old item name belongs to the renamed criterion.
+    reviewed = checked_successions(successions, SERIES)
+    decided = {claim["predecessor"]["item_id"]: claim["end"] for claim in reviewed}
+    renames = {claim["predecessor"]["item_id"]: (claim["end"], claim["successor"]["item_id"])
+               for claim in reviewed if claim["treatment"] == "rename"}
+
+    renamed_from = {(successor, end): predecessor for predecessor, (end, successor) in renames.items()}
+
+    def undecided(identifier, date):
+        """From the day of its reviewed link on, only that link says where a criterion goes."""
+        return date < decided.get(identifier, "99999999")
+
+    def current(identifier, date):
+        end, successor = renames.get(identifier, (None, None))
+        return successor if end and date > end and histories.get(successor) else identifier
 
     deferred_operations = {}
     pending_by_item = defaultdict(dict)
@@ -270,18 +397,32 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
                         "kind": "unapplied_amendment", "effective": date, "source": source,
                     })
             continue
+        if entry.get("annex_only") and entry["action"] == "변경":
+            tail = open_history(histories, entry)
+            entry["old_identity"] = tail and {"path": tail["path"], "항목": tail["source"].get("item") or "", "제목": tail["title"]}
+            entry.update({"path": tail["path"]} if tail else {"action": "신설"})
         old_identity = entry["old_identity"]
         new_key = item_key(entry)
         old_key = item_key(old_identity) if old_identity else new_key
         origin = aliases.get(old_key) or pending_aliases.get(old_key)
-        if not origin and old_identity and (linked := prior_key(aliases, histories, old_key, entry)):
+        if (not origin and old_identity and (linked := prior_key(aliases, histories, old_key, entry))
+                and undecided(aliases[linked], date)):
             old_key = linked
             origin = aliases[old_key]
+        if not origin and old_identity:
+            origin = respelled({identifier: history for identifier, history in histories.items()
+                                if undecided(identifier, date)}, entry, date)
         destination = aliases.get(new_key) or pending_aliases.get(new_key)
+        origin, destination = current(origin, date), current(destination, date)
         identifier = origin or item_id(old_key)
         history = histories[identifier]
         previous = history[-1] if history else None
         action = entry["action"]
+        if action == "삭제" and previous and previous["action"] == "삭제" and previous["valid_from"] == date:
+            # A correction notice repeats a deletion of the same day.
+            outcomes[id(entry)] = {"outcome": "applied", "item_id": identifier,
+                                   "revision_id": previous["revision_id"], "valid_from": date}
+            continue
         default_rule = next((r for r in document.get("effective_rules", [])
                              if r["default"] and r["effective"] == start), None)
         basis = rule if rule and not deferred else default_rule
@@ -322,8 +463,11 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
         if uncertain_dates:
             reason = reason or "부칙의 별도 시행일을 항목에 연결할 수 없음"
         comparison, excluded = deferred_comparison(entry, previous, pending_by_item[identifier].values())
+        # A criterion that starts under a new name still leaves out clauses of the edition it replaces.
+        replaced = next((row for row in reversed(histories.get(renamed_from.get((identifier, date)), ()))
+                         if row["status"] == "in_force" and row["valid_from"]), None) if not history else None
         text, evidence = (None, {}) if reason else complete_amendment(
-            comparison, previous, portal, date, following, document.get("instructions", []))
+            comparison, replaced or previous, portal, date, following, document.get("instructions", []))
         full_text = text
         if deferred and text is not None:
             text = split_effective_text(text, entry, previous, deferred)
@@ -409,6 +553,8 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
     if reconciliation is not None:
         reconciliation.extend(reconciled)
     end_successions(histories, documents, successions)
+    link_moved(histories, documents, outcomes, successions)
+    flag_unapplied(histories, documents, issues)
     revisions = [revision for _, history in sorted(histories.items()) for revision in history]
     verify_revisions(revisions)
     return revisions, issues
@@ -417,13 +563,17 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
 def verify_applied(entry, date, revision, full_text):
     expected_status = "deleted" if entry["action"] == "삭제" else "in_force"
     if (revision["valid_from"] != date or revision["action"] != entry["action"] or revision["status"] != expected_status
-            or revision["path"] != entry["path"] or revision["title"] != entry["제목"]
+            or revision["path"] != entry["path"] or revision["title"] != without_marks(entry["제목"])
             or revision["source"]["item"] != entry["항목"]
             or (entry["action"] != "삭제" and align_omissions(entry["new_text"], full_text) is None
                 and not (revision["source"].get("patch_method") == "operative_annex"
-                         and operative_annex_matches(entry, full_text))
+                         and (operative_annex_matches(entry, full_text) or annex_completes(entry, full_text)))
                 and not (revision["source"].get("patch_method") in {"operative_instruction", "same_notice_portal"}
-                         and annex_matches(entry["new_text"], full_text)))
+                         and annex_matches(entry["new_text"], full_text))
+                and not (revision["source"].get("patch_method") == "clause_numbers"
+                         and shows_printed_clauses(entry["new_text"], full_text))
+                and not (revision["source"].get("patch_method") == "shown_part"
+                         and entry["new_text"].strip() in full_text))
             or entry["action"] == "삭제" and (entry["new_text"] or revision["text"])):
         raise ValueError("적용 개정의 시행일, 동작 또는 본문이 고시 근거와 일치하지 않습니다")
 

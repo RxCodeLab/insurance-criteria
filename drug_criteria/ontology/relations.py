@@ -292,7 +292,7 @@ def hira_text(row):
     source = row["source"]
     clause = source.get("clause_evidence") or {}
     return (row["series"].startswith("mohw") and (source.get("baseline_origin") == "hira"
-            or source.get("patch_method") in {"same_notice_portal", "prior_clauses"}
+            or source.get("patch_method") in {"same_notice_portal", "prior_clauses", "clause_numbers", "shown_part"}
             or clause.get("publisher") == "건강보험심사평가원"))
 
 

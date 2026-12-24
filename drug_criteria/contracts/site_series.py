@@ -17,7 +17,7 @@ SERIES_FIELDS = (
     "link_only", "book_pages", "attachment_name", "attachment_ordinal", "source_locator",
     "notice_url", "notice_history", "notice_checked_through", "notice_earlier_unknown", "notice_deleted",
     "notice_intervals",
-    "date_note",
+    "date_note", "notice_issued",
 )
 HIRA_TERMS = "공공누리 제4유형 (출처 표시 · 상업적 이용금지 · 변경금지)"
 
@@ -94,6 +94,9 @@ def successor_label(step):
 
 def series_evidence(record, date_label):
     evidence = []
+    if record.get("notice_issued"):
+        evidence.append(f'고시 발령일 {date_label(record["notice_issued"])}, '
+                        f'{date_label(record["effective_date"])}부터 소급 적용')
     if record.get("valid_to"):
         evidence.append(f'{date_label(record["valid_to"])} 종료 (해당일 제외)')
     if record.get("end_unknown"):

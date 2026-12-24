@@ -265,6 +265,22 @@ def link_renamed_criteria(members, date_members, paths, titles, claims, covered=
             old["successor"], new["predecessor"] = forward, backward
 
 
+def link_moved_criteria(members, revision_sources) -> None:
+    """The record that ends a merged or divided criterion points to the criteria that carry its content on."""
+    editions = defaultdict(list)
+    for member in members.values():
+        editions[member["item_id"]].append(member)
+    for ended in members.values():
+        targets = revision_sources[ended["revision_id"]][1].get("moved_to")
+        if not targets:
+            continue
+        starts = [next((row for row in editions[item] if row["valid_from"] == ended["valid_from"]), None)
+                  for item in targets]
+        if ended["kind"] != "deletion" or not all(starts):
+            raise ValueError("통합·분리된 보험급여 기준의 후속 항목을 게시 개정에서 찾을 수 없습니다.")
+        ended["moved_to"] = [succession_link(row, row["page_path"], ended["valid_from"]) for row in starts]
+
+
 def adopt_benefit_successions(members, revision_sources, reviewed, conflicts) -> None:
     message = "검토한 보험급여 승계 근거가 게시 개정과 일치하지 않습니다."
     conflict_pairs = {frozenset(conflict["revision_ids"]) for conflict in conflicts}
@@ -633,6 +649,7 @@ def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_
             reviewed_successions = json.loads(BENEFIT_SUCCESSIONS.read_bytes())
         adopt_benefit_successions(members, revision_sources, validate_credential_fields(reviewed_successions),
                                   reviewed_conflicts)
+        link_moved_criteria(members, revision_sources)
     if reviewed_renames is None:
         reviewed_renames = json.loads(LEDGER_SUCCESSIONS.read_bytes())
     titles = {}

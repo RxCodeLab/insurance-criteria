@@ -38,8 +38,8 @@ def checked_successions(claims, series):
         start = checked_day(claim.get("unverified_from", end))
         if (checked_day(predecessor["valid_from"]) >= start or start > end
                 or end > checked_day(claim["reviewed_on"])
-                or ("unverified_from" in claim and (start == end or claim["series"] != "mohw_drug"
-                                                     or claim["treatment"] != "merge"))):
+                or ("unverified_from" in claim and (start == end or (claim["series"], claim["treatment"]) not in (
+                    ("mohw_drug", "merge"), ("mohw_benefit", "rename"))))):
             raise ValueError("승계 검토 항목의 날짜 순서가 올바르지 않습니다.")
         key = claim["series"], predecessor["item_id"]
         if key in predecessors:

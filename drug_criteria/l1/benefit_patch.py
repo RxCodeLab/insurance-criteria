@@ -1,4 +1,5 @@
 import re
+from difflib import SequenceMatcher
 from functools import lru_cache
 
 from drug_criteria.l1.benefit_records import key_text
@@ -11,18 +12,29 @@ LABEL = r"(?:[0-9]+|[가-힣A-Za-z])[.)]"
 RANGE = re.compile(rf"^[ \t]*({LABEL})\s*~\s*({LABEL})\s*$")
 
 
-CLAUSE = re.compile(rf"(?m)^[ \t]*({LABEL})(?=[ \t\n]|$)")
+CLAUSE = re.compile(rf"(?m)^[ \t]*({LABEL})(?=\s|$)")
 
 
 CLAUSE_LEVEL = {(True, "."): 1, (False, "."): 2, (True, ")"): 3, (False, ")"): 4}
 
 
-BODY_LAYOUT = re.compile(r"(?m)^\s*[-–―？?]+\s*다\s*음\s*[-–―？?]+\s*$")
+DASH = "[-–—―？?]"
+BODY_LAYOUT = re.compile(rf"(?m)^\s*(?:{DASH}+\s*(다\s*음|아\s*래)\s*{DASH}*|(다\s*음|아\s*래)\s*{DASH}+)\s*$")
+NEW_CLAUSE_PLACE = re.compile(rf"(?m)^[ \t]*{LABEL}[ \t]*<\s*신\s*설\s*>[ \t]*$")
+
+
+SPLIT_LABEL = re.compile(r"(?m)^([ \t]*(?:[0-9]+|[가나다라마바사아자차카타파하])) \.(?=\s)")
+
+
+def even_layout(text):
+    """A divider line reads the same with or without its dashes, as in "- 아 래 -" and "아 래 -", and "다 ." is clause "다."."""
+    return BODY_LAYOUT.sub(lambda match: f"\n- {''.join((match[1] or match[2]).split())} -\n",
+                           SPLIT_LABEL.sub(r"\1.", text))
 
 
 @lru_cache(maxsize=8192)
 def body_key(text):
-    return key_text(BODY_LAYOUT.sub("\n- 다음 -\n", text))
+    return key_text(even_layout(text))
 
 
 def clauses(text):
@@ -91,7 +103,7 @@ def align_omissions(template, full_text):
     if not slots:
         return [] if body_key(template) == body_key(full_text) else None
     chunks = template_chunks(template, slots)
-    full_text = BODY_LAYOUT.sub("\n- 다음 -\n", full_text)
+    full_text = even_layout(full_text)
     if len(slots) == 2 and not any(chunks[1:]):
         return align_trailing_range(full_text, slots, chunks[0])
     positions = [m.start() for m in re.finditer(r"\S", full_text)]
@@ -141,6 +153,7 @@ def apply_clause_patch(old, new, prior):
         return new
     if not prior:
         return None
+    old = NEW_CLAUSE_PLACE.sub("", old)
     if OMISSION.fullmatch(new.strip()):
         return prior if align_omissions(old, prior) is not None else None
     old_slots = omission_slots(old)
@@ -167,6 +180,183 @@ def apply_clause_patch(old, new, prior):
             text = " " + text
         result = result[:start] + text + result[end:]
     return result if align_omissions(new, result) is not None else None
+
+
+NEW_TEXT_MARK = re.compile(r"(?:[·ㆍ‧･․,][ \t]*)?<\s*(?:신\s*설|추\s*가)\s*>")
+CLAUSE_LINE = re.compile(rf"^[ \t]*((?:{LABEL}[ \t]*)*?)({LABEL}|[0-9]+|[가-힣])\s*[~∼～]\s*({LABEL})[ \t]*$")
+MOVED_CLAUSE = re.compile(rf"[<〈]\s*종\s*전\s*의?\s*({LABEL})\s*[와과]\s*같\s*음\s*[>〉]")
+KOREAN_ORDER = "가나다라마바사아자차카타파하"
+
+
+ROMAN = "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ"
+ROMAN_LINE = re.compile(rf"(?m)^([ \t]*)([{ROMAN}])(?:([ \t]*[~∼～][ \t]*)([{ROMAN}])[ \t]*:?|[ \t]*:)")
+
+
+def marks_as_labels(text):
+    """Read "Ⅰ:" and "Ⅰ ~ Ⅲ:" as clause numbers 9001) to 9010) and a "* " note line as "별)", which no notice uses."""
+    number = {numeral: f"{9001 + index})" for index, numeral in enumerate(ROMAN)}
+    text = ROMAN_LINE.sub(lambda line: line[1] + number[line[2]] + (line[3] + number[line[4]] if line[3] else ""), text)
+    return re.sub(r"(?m)^([ \t]*)\*(?=[ \t])", r"\1별)", text)
+
+
+def labels_as_marks(text):
+    text = re.sub(r"(?m)^([ \t]*)90(0[1-9]|10)\)", lambda line: f"{line[1]}{ROMAN[int(line[2]) - 1]}:", text)
+    return re.sub(r"(?m)^([ \t]*)별\)", r"\1*", text)
+
+
+def label_level(label):
+    return CLAUSE_LEVEL[label[:-1].isdigit(), label[-1]]
+
+
+def label_run(first, last):
+    """The labels from `first` to `last`, as in "나. ~ 라.", or None when they do not count up."""
+    first = first if first[-1] in ".)" else first + last[-1]
+    if label_level(first) != label_level(last):
+        return None
+    numbered = last[:-1].isdigit()
+    begin, end = ((int(label[:-1]) if numbered else KOREAN_ORDER.find(label[:-1])) for label in (first, last))
+    if begin < 0 or end <= begin:
+        return None
+    return [f"{number if numbered else KOREAN_ORDER[number]}{last[-1]}" for number in range(begin, end + 1)]
+
+
+def numbered_omissions(text):
+    """Each omission as (start, end, heading, places), where a place pairs the clause path it is printed at
+    with the path it had before. None when an omission has no clause number of its own."""
+    found = []
+    for marker in sorted([*OMISSION.finditer(text), *MOVED_CLAUSE.finditer(text)], key=lambda match: match.start()):
+        line_start = text.rfind("\n", 0, marker.start()) + 1
+        line, tail = text[line_start:marker.start()], text[marker.end():].split("\n", 1)[0]
+        if tail.strip() or "하" in marker[0]:
+            return None
+        if run := CLAUSE_LINE.match(line):
+            levels = {}
+            for _, labels, _ in clauses(text[:line_start]):
+                levels = {label_level(label): label for label in labels}
+            parents, labels = re.findall(LABEL, run[1]), label_run(run[2], run[3])
+            if labels is None:
+                return None
+            for parent in parents:
+                levels = {depth: label for depth, label in levels.items() if depth < label_level(parent)}
+                levels[label_level(parent)] = parent
+            above = tuple(label for depth, label in sorted(levels.items()) if depth < label_level(labels[0]))
+            start = line_start + len(line) - len(line.lstrip())
+            found.append((start, marker.end(), above if parents else None, [(above + (label,),) * 2 for label in labels]))
+            continue
+        before = list(clauses(text[:marker.start()]))
+        if not before or line.strip() != before[-1][1][-1]:
+            return None
+        path = before[-1][1]
+        earlier = path if not (moved := MOVED_CLAUSE.fullmatch(marker[0])) else path[:-1] + (moved[1],)
+        found.append((before[-1][0].start(1), marker.end(), None, [(path, earlier)]))
+    # "가. <현행과 같음>" above printed or omitted clauses of its own leaves out only the heading line.
+    deeper = {labels for _, labels, _ in clauses(text)} | {path for *_, places in found for path, _ in places}
+    return [(start, end, places[0][0], []) if not above and len(places) == 1 and places[0][0] == places[0][1]
+            and any(path[:len(places[0][0])] == places[0][0] != path for path in deeper)
+            else (start, end, above, places) for start, end, above, places in found]
+
+
+def clause_spans(text):
+    """Where each clause path begins, where its own clauses begin and where it ends, for paths used once."""
+    nodes, spans, repeated = list(clauses(text)), {}, set()
+    for index, (match, labels, level) in enumerate(nodes):
+        end = next((other.start() for other, _, depth in nodes[index + 1:] if depth <= level), len(text))
+        inner = nodes[index + 1][0].start() if index + 1 < len(nodes) and nodes[index + 1][0].start() < end else end
+        if labels in spans:
+            repeated.add(labels)
+        spans[labels] = (match.start(1), inner, end)
+    return {path: span for path, span in spans.items() if path not in repeated}
+
+
+def nearly_same(shown, held):
+    """The same numbers in the same order and at least 95% of the same letters."""
+    shown, held = body_key(shown), body_key(held)
+    return (re.findall(r"\d+", shown) == re.findall(r"\d+", held)
+            and SequenceMatcher(None, shown, held, autojunk=False).ratio() >= .95)
+
+
+def fill_remainder(old, new, prior):
+    """Complete a text that ends in "<이하 현행과 같음>" with what follows the same line in the held edition."""
+    if not prior or OMISSION.search(prior):
+        return None
+    old, prior = NEW_TEXT_MARK.sub("", old).rstrip(), even_layout(prior)
+    endings = [list(OMISSION.finditer(text)) for text in (old, new.rstrip())]
+    if any(len(found) != 1 or "하" not in found[0][0] or found[0].end() != len(text)
+           for found, text in zip(endings, (old, new.rstrip()))):
+        return None
+    printed = even_layout(old[:endings[0][0].start()]).rstrip()
+    last = body_key(printed.rsplit("\n", 1)[-1])
+    places = [line.end() for line in re.finditer(r"(?m)^.+$", prior) if last and body_key(line[0]) == last]
+    if len(places) != 1 or not nearly_same(printed, prior[:places[0]]) or not prior[places[0]:].strip():
+        return None
+    return new[:endings[1][0].start()].rstrip() + "\n" + prior[places[0]:].strip("\n")
+
+
+def fill_by_clause_number(old, new, prior):
+    """Fill the clauses an amendment leaves out with the held edition's clauses of the same number.
+
+    The old column may differ from the held edition in spelling or mark a place where text is added.
+    What both print must be nearly the same, and every clause left out must be one that the old
+    column prints or also leaves out.
+    """
+    if not prior or OMISSION.search(prior):
+        return None
+    old, new, prior = map(marks_as_labels, (NEW_TEXT_MARK.sub("", NEW_CLAUSE_PLACE.sub("", old)), new,
+                                             even_layout(prior)))
+    if re.match(r"\s*1\.", new) and not re.search(r"(?m)^\s*1\.", old) and re.search(r"(?m)^\s*2\.", old):
+        old = "1. " + old.lstrip()  # The old column printed "2." but dropped the "1." above it.
+    hidden, kept = numbered_omissions(old), numbered_omissions(new)
+    if hidden is None or not kept:
+        return None
+    held = clause_spans(prior)
+    left_out = {earlier for *_, places in hidden for _, earlier in places}
+    sources = [earlier for *_, places in kept for _, earlier in places]
+    headings = {heading for *_, heading, _ in [*hidden, *kept] if heading}
+    printed = {labels for _, labels, _ in clauses(old)}
+    if (not {*left_out, *sources, *headings} <= held.keys() or not left_out <= set(sources)
+            or not set(sources) - left_out <= printed):
+        return None
+
+    def heading(path):
+        return held[path][:2]
+
+    def without(text, cuts):
+        for begin, end in sorted(cuts, reverse=True):
+            text = text[:begin] + "\n" + text[end:]
+        return text
+
+    if not nearly_same(without(old, [(begin, end) for begin, end, *_ in hidden]),
+                       without(prior, [(held[path][0], held[path][2]) for path in left_out]
+                               + [heading(path) for *_, path, _ in hidden if path])):
+        return None
+    result = new
+    for begin, end, above, places in reversed(kept):
+        parts = [prior[slice(*heading(above))].strip()] if above else []
+        for path, earlier in places:
+            start, _, stop = held[earlier]
+            parts.append(path[-1] + prior[start + len(earlier[-1]):stop].rstrip())
+        result = result[:begin] + "\n ".join(parts) + result[end:]
+    paths = [labels for _, labels, _ in clauses(even_layout(result))]
+    expected = [path for *_, places in kept for path, _ in places]
+    if OMISSION.search(result) or any(paths.count(path) != 1 for path in expected):
+        return None
+    return labels_as_marks(result)
+
+
+def shows_printed_clauses(new, full):
+    """Whether the filled text prints everything the new column prints, in the same order, from start to end."""
+    new, full = marks_as_labels(new), marks_as_labels(full)
+    ending = list(OMISSION.finditer(new))
+    cuts = numbered_omissions(new) or [(mark.start(), mark.end()) for mark in ending if "하" in mark[0]]
+    bounds = zip([0, *(end for _, end, *_ in cuts)], [*(begin for begin, *_ in cuts), len(new)])
+    pieces, full = [body_key(new[begin:end]) for begin, end in bounds], body_key(full)
+    position = 0
+    for piece in pieces:
+        found = full.find(piece, position)
+        if found < 0:
+            return False
+        position = found + len(piece)
+    return bool(cuts) and full.startswith(pieces[0]) and full.endswith(pieces[-1])
 
 
 def corroborates_successor(entry, previous, following):
@@ -292,6 +482,78 @@ def operative_annex_matches(entry, text):
                        for later in actual_labels[index + 1:]):
                 return False
     return annex_matches(expected, actual)
+
+
+CLAUSE_RANGE_LINE = re.compile(r"(?m)^[ \t]*(?:\(?[0-9가-힣A-Za-z]+[.)][ \t]*)+(?:[~∼][ \t]*(?:\(?[0-9가-힣A-Za-z]+[.)][ \t]*)+)?$")
+
+
+ANY_LABEL = r"\(?(?:[0-9]+|[가나다라마바사아자차카타파하]|[A-Za-z])[.)]"
+CLAUSE_OPENING = re.compile(rf"\s*{ANY_LABEL}(?:\s*[~∼]?\s*{ANY_LABEL})*")
+DROPPED_CLAUSE = re.compile(r"(?m)^.*<\s*삭\s*제\s*>[ \t]*$")
+
+
+def lacks_main_clause(entry, text):
+    """The annex of a notice sometimes stops before a main clause that the comparison lists as unchanged."""
+    printed, held = (set(re.findall(rf"(?m)^[ \t]*([{KOREAN_ORDER}])[ \t]?\.", part))
+                     for part in (DROPPED_CLAUSE.sub("", entry["new_text"]), text))
+    return not printed <= held
+
+
+def clause_labels(text):
+    """Every clause number that opens a line or a table column."""
+    return {label.strip("().") for part in re.split(r"[\n|]", text)
+            if (opening := CLAUSE_OPENING.match(part)) for label in re.findall(ANY_LABEL, opening[0])}
+
+
+def printed_lines(text):
+    """The wording a text prints, line by line, without omission marks, clause marks and bare clause numbers."""
+    text = re.sub(r"<\s*(?:신\s*설|삭\s*제)\s*>", "\n", BODY_LAYOUT.sub("\n", OMISSION.sub("\n", text)))
+    return [re.sub(r"[^\w]|_", "", line).casefold() for line in CLAUSE_RANGE_LINE.sub("", text).splitlines()]
+
+
+def shown_share(part, text):
+    """How much of the wording that a comparison column prints is in the text, by letters and digits."""
+    printed, whole = printed_lines(part), "".join(printed_lines(text))
+    return sum(len(line) for line in printed if line in whole) / (sum(map(len, printed)) or 1)
+
+
+def letters_shown(part, text):
+    """The share of the printed letters that the text has, run by run, and how many letters are printed.
+
+    Unlike shown_share, one changed word does not discard its whole line."""
+    whole, shown, printed = "".join(printed_lines(text)).replace("ᆞ", ""), 0, 0
+    for line in printed_lines(part):
+        line = line.replace("ᆞ", "")
+        printed += len(line)
+        shown += len(line) if line in whole else sum(
+            block.size for block in SequenceMatcher(None, line, whole, autojunk=False).get_matching_blocks()
+            if block.size >= 6)
+    return shown / (printed or 1), printed
+
+
+def replace_shown_part(old, new, prior):
+    """The comparison prints one part of a criterion and no omission mark. What it does not print did not change."""
+    held = [(at, key) for at, letter in enumerate(prior) if (key := compact(letter))]
+    letters, shown = "".join(key for _, key in held), compact(NEW_TEXT_MARK.sub("", old))
+    if len(shown) < 20 or letters.count(shown) != 1:
+        return None
+    before, after = letters.split(shown)
+    if len(before + after) < 20 or any(len(part) > 3 and part in compact(new) for part in (before, after)):
+        return None
+    start = len(before)
+    end = start + len(shown) - 1
+    return prior[:held[start][0]] + new.strip() + prior[held[end][0] + 1:]
+
+
+def annex_completes(entry, text):
+    """The annex row holds what the comparison prints and more, so the comparison shows only a part of the enacted wording."""
+    if not text or OMISSION.search(text) or ANNEX_REMAINDER.search(text) or INLINE_DELETION.search(text):
+        return False
+    if not clause_labels(DROPPED_CLAUSE.sub("", entry["new_text"])) <= clause_labels(text):
+        return False
+    shown = "".join(printed_lines(entry["new_text"]))
+    return shown_share(entry["new_text"], text) >= 0.95 and any(
+        line not in shown for line in printed_lines(text) if len(line) > 3)
 
 
 QUOTED_REPLACEMENT = re.compile(r'“([^”]+)”(?:을|를)\s*“([^”]+)”(?:으)?로\s*한다')

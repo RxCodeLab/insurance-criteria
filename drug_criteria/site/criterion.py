@@ -84,16 +84,18 @@ def successor_markup(step, paths):
     return f' (대체 요법: {link}{scope})'
 
 
-def succession_markup(link) -> str:
+def succession_markup(link, here=None) -> str:
     relation, target = link
     effective = target["effective"]
     domain = html_escape(target["domain"])
     if relation == "successor":
         label = f"{iso_date(effective)}부터 이어지는 기준"
-        status = f"선택한 진료일에는 이 기준이 종료되고 {domain} 기준으로 이어졌습니다."
+        named = "아래" if target["domain"] == here else domain
+        status = f"선택한 진료일에는 이 기준이 종료되고 {named} 기준으로 이어졌습니다."
     else:
         label = f"{iso_date(effective)} 이전 기준"
-        status = f"선택한 진료일은 이 기준의 시행 전입니다. 이전 {domain} 기준을 확인하세요."
+        named = "아래의 이전" if target["domain"] == here else f"이전 {domain}"
+        status = f"선택한 진료일은 이 기준의 시행 전입니다. {named} 기준을 확인하세요."
     href = html_escape(target["page_path"].removeprefix("criteria/"))
     return (f'<p class="meta criterion-succession" data-succession data-relation="{relation}" '
             f'data-effective="{html_escape(effective)}" data-status="{status}">{label}: '
@@ -120,6 +122,8 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
     current = member_for(newest)
     succession_links = [(relation, member[relation]) for member in map(member_for, items) if member is not None
                         for relation in ("predecessor", "successor") if relation in member] if layout else []
+    succession_links += [("successor", link) for member in map(member_for, items) if layout and member is not None
+                         for link in member.get("moved_to", ())]
     if current is not None and series == "mohw_benefit":
         heading = f'{current["title_display"]} · {series_name(newest["series_label"])}'
     heading = heading or page_heading(title_head(title) or title, names)
@@ -182,7 +186,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
             parts.append(f'<nav class="criterion-jump" aria-label="구역 바로가기"><ul>{links}</ul></nav>')
         parts.append('<div class="criterion-sections"><section id="criterion-current">'
                      '<h2 tabindex="-1">기준</h2><p id="criterion-date-status" class="meta" role="status" hidden></p>')
-        parts.extend(succession_markup(link) for link in succession_links)
+        parts.extend(succession_markup(link, current["domain"] if current else None) for link in succession_links)
     if not layout and series and len(items) > 1:
         revisions = "".join(
             f'<li><a href="#{fragment}">{revision_date(record)}</a></li>'

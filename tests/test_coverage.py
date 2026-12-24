@@ -15,6 +15,7 @@ from drug_criteria.cli import build_site as publication_cli
 from drug_criteria.contracts.coverage_dates import member_state, parse_date, revision_fragment, serialize_date, today_kst
 from drug_criteria.contracts.coverage_display import benefit_path, title_display
 from drug_criteria.contracts.publication import PublicationRecords
+from drug_criteria.contracts.site_series import series_evidence
 from drug_criteria.site import build as site_build
 from drug_criteria.site.build import approved_output, build_output
 from drug_criteria.site.changes import atom_feed, change_page
@@ -197,6 +198,37 @@ def test_drug_deletion_expires_at_reinstatement_and_at_the_evidence_horizon():
     assert member_state({**removed, "proof": []}, "20250701") == "해당일 확인 불가"
 
 
+def test_a_merged_criterion_links_to_the_ones_that_took_over(tmp_path, series_inputs):
+    _, _, inputs, _ = series_inputs
+
+    def edition(number, title, **change):
+        document = deepcopy(inputs.series_documents[0])
+        entry, = document["entries"]
+        entry.pop("unverified_from")
+        entry.update(block_identity="mohw_benefit:" + number * 24, title=title, **change)
+        sequence = document["version"]["행정규칙일련번호"].split(":")[0]
+        document["version"]["행정규칙일련번호"] = f"{sequence}:{number * 16}"
+        return document
+
+    parts = [edition("4", "신생아 입원료"), edition("5", "신생아중환자실 입원료")]
+    ended = edition("6", "신생아실 격리료", action="삭제", status="deleted", body="",
+                    moved_to=[part["entries"][0]["block_identity"] for part in parts])
+    documents = [ended, *parts]
+    content, _ = assemble_coverage(PublicationRecords([], []), documents, inputs.series_notes, page_slugs,
+                                   as_of="20261208", reviewed_conflicts=[], reviewed_successions=[], reviewed_renames=[])
+    *others, gone = sorted(json.loads(content)["benefit_members"], key=lambda member: member["item_id"])
+    assert [link["title_display"] for link in gone["moved_to"]] == ["신생아 입원료", "신생아중환자실 입원료"]
+    assert all("moved_to" not in member and "predecessor" not in member for member in others)
+    build_output(tmp_path / "public", replace(inputs, series_documents=documents, coverage=content))
+    page = (tmp_path / "public" / gone["page_path"]).read_text()
+    assert page.count("2026-01-01부터 이어지는 기준: ") == 2
+    assert "선택한 진료일에는 이 기준이 종료되고 아래 기준으로 이어졌습니다." in page
+    ended["entries"][0]["moved_to"] = ["mohw_benefit:" + "7" * 24]
+    with pytest.raises(ValueError, match="후속 항목"):
+        assemble_coverage(PublicationRecords([], []), documents, inputs.series_notes, page_slugs, as_of="20261208",
+                          reviewed_conflicts=[], reviewed_successions=[], reviewed_renames=[])
+
+
 def test_benefit_deletion_has_checked_evidence(series_inputs):
     _, _, inputs, _ = series_inputs
     deleted = deepcopy(inputs.series_documents[0])
@@ -318,6 +350,23 @@ def test_date_control_carries_the_last_collection_date_on_every_page_kind():
     for page in pages:
         assert page.count('data-collected="20261208"') == 1 and page.count(notice) == 1
     assert 'data-collected=""' in criteria_page(record, [record], "criteria/item.html", coverage_members={})
+
+
+def test_an_edition_that_applies_before_its_notice_was_issued_names_both_days():
+    row = {"item_id": "mohw_benefit:" + "1" * 24, "revision_id": "2" * 16, "title": "진정내시경 환자관리료 급여기준",
+           "path": ["Ⅰ. 행위", "제2장 검사료"], "text": "고시 원문", "action": "변경", "status": "in_force",
+           "valid_from": "20240201", "valid_to": None,
+           "source": {"attachment_sha256": "3" * 64, "attachment_ordinal": 1, "sequence": "2100000280000",
+                      "notice_no": "2025-172", "issued": "20250930",
+                      "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000280000",
+                      "locator": {"table": 1, "rows": [2, 3]}}}
+    entry, = series_document(row, "mohw_benefit", attachment_name="공식 붙임")["entries"]
+    assert entry["notice_issued"] == "20250930"
+    label = lambda day: f"{day[:4]}-{day[4:6]}-{day[6:]}"
+    assert series_evidence({**entry, "effective_date": "20240201"}, label) == ["고시 발령일 2025-09-30, 2024-02-01부터 소급 적용"]
+    for start in ("20250930", "20251001", None):
+        entry, = series_document(dict(row, valid_from=start), "mohw_benefit", attachment_name="공식 붙임")["entries"]
+        assert "notice_issued" not in entry
 
 
 @pytest.fixture

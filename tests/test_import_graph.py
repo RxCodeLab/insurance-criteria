@@ -425,8 +425,8 @@ ALLOWED_IMPORTS = {
     "l1.hira_onc_reconciliation": {"parsing.hira_onc"},
     "l1.hira_records": {"contracts.hira_records", "contracts.text_normalization", "infra.checked_files"},
     "l1.mohw_benefit": {
-        "contracts.ledger_successions", "infra.common", "l1.benefit_effective", "l1.benefit_patch", "l1.benefit_portal", "l1.benefit_records",
-        "parsing.benefit", "sources.law.benefit",
+        "contracts.ledger_successions", "contracts.text_normalization", "infra.common", "l1.benefit_effective",
+        "l1.benefit_patch", "l1.benefit_portal", "l1.benefit_records", "parsing.benefit", "sources.law.benefit",
     },
     "l1.mohw_drug": {
         "contracts.criteria_constants", "contracts.drug_l1", "contracts.law_fields", "contracts.ledger_successions",
@@ -438,7 +438,8 @@ ALLOWED_IMPORTS = {
         "parsing.table_ownership", "parsing.table_placement",
     },
     "parsing.annex_titles": {"contracts.criteria_constants"},
-    "parsing.benefit": {"contracts.text_normalization", "parsing.documents", "parsing.table_placement"},
+    "parsing.benefit": {"contracts.text_normalization", "parsing.documents", "parsing.sheet_tables",
+                        "parsing.table_placement"},
     "parsing.criteria_annex": {
         "contracts.criteria_constants", "contracts.table_records", "contracts.text_normalization",
         "parsing.annex_boundaries", "parsing.documents", "parsing.outline", "parsing.shared_qa",
@@ -460,6 +461,7 @@ ALLOWED_IMPORTS = {
     "parsing.hira_onc_pdf": {"contracts.hira_records", "contracts.onc_titles", "parsing.hira_onc", "parsing.hira_onc_history"},
     "parsing.mfds_text": {"contracts.criteria_constants"},
     "parsing.outline": {"contracts.list_markers", "contracts.table_records", "contracts.table_text"},
+    "parsing.sheet_tables": {"parsing.documents"},
     "parsing.shared_qa": {
         "contracts.table_records", "contracts.text_normalization", "parsing.outline", "parsing.table_placement",
     },
