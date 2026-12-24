@@ -1,6 +1,4 @@
 const noticeHeading=/(?:^|(?<=[\r\n]))([ \t]{0,2}(?:[가나다라마바사아자차카타파하]|[1-9][0-9]?)\.)[ \t]+\S[^\r\n]*/g;
-const noticeLineBreak=/(?:\r\n|\r(?!\n)|\n)/;
-const sentenceEnd=/(?:[.!?。！？]|함|됨|임|있음|없음|한다|된다|있다|없다)[ \t]*$/;
 let tableId=0;
 function renderTable(caption,headers,rows,identity){
   const section=el('div',undefined,'notice-table');
@@ -71,21 +69,7 @@ function renderTable(caption,headers,rows,identity){
   NoticeTables.enhance(section,scroll,title,id,identity,caption,headers,rows);
   return section;
 }
-function styledProse(text,hira,hasSections,style){
-  const body=el('pre',undefined,'notice-body');
-  let start=0;
-  for(const match of style?text.matchAll(hira?hiraBodyParts:noticeHeading):[]){
-    const [part,marker]=match;
-    if(marker&&!hira&&!hasSections)continue;
-    const styled=marker&&hira&&sentenceEnd.test(part)?marker:part;
-    body.append(text.slice(start,match.index),el('span',styled,marker?'notice-heading':'notice-paragraph-gap'));
-    start=match.index+styled.length;
-  }
-  body.append(text.slice(start));
-  return body;
-}
 function noticeBody(record,style=true){
-  const hira=Boolean(record.hira_url);
   const parts=[];
   let offset=0;
   for(const view of record.table_views??[]){
@@ -94,13 +78,18 @@ function noticeBody(record,style=true){
     offset=end;
   }
   parts.push(bodyText(record).slice(offset));
-  const hasSections=style&&parts.reduce((count,part)=>count+(typeof part==='string'?[...part.matchAll(noticeHeading)].length:0),0)>=2;
-  if(!record.table_views?.length)return {body:styledProse(parts[0],hira,hasSections,style),hasSections};
+  const prose=parts.filter(part=>typeof part==='string');
+  const hasSections=style&&prose.reduce((count,part)=>count+[...part.matchAll(noticeHeading)].length,0)>=2;
+  const lines=style?bodyLines(prose):null,contents=lines&&contentsNode(lines);
+  const proseNode=(part,index)=>lines?linesNode(lines.filter(line=>line.part===index)):el('pre',part,'notice-body');
+  if(!record.table_views?.length&&!contents)return {body:proseNode(parts[0],0),hasSections};
   const body=el('div',undefined,'notice-content');
-  const identity={...record,url:hira?officialHiraUrl(record.hira_url):record.source_page||noticeLink(record.sequence).href};
+  if(contents)body.append(contents);
+  const identity={...record,url:record.hira_url?officialHiraUrl(record.hira_url):record.source_page||noticeLink(record.sequence).href};
+  let index=0;
   for(const part of parts){
     if(typeof part!=='string')body.append(renderTable(...part.slice(2),identity));
-    else if(part)body.append(styledProse(part,hira,hasSections,style));
+    else{if(part)body.append(proseNode(part,index));index++}
   }
   return {body,hasSections};
 }

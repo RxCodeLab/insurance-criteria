@@ -153,7 +153,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         *social_meta(heading, description, canonical, "article"),
         f'<link rel="canonical" href="{html_escape(canonical)}">',
         json_ld({"@context": "https://schema.org", "@graph": graph}),
-        f"<style>{compact_css('site.css')}{compact_css('criterion.css')}</style>"
+        f"<style>{compact_css('site.css')}{compact_css('notice.css')}{compact_css('criterion.css')}</style>"
         + (coverage_style() if layout else "") + "</head><body>",
         f'<nav class="crumbs meta"><a href="../"{coverage_link}>{site_name}</a> › '
         f'{crumb}</nav>',

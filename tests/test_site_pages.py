@@ -599,11 +599,11 @@ def test_mobile_sibling_criteria_separate_multiline_links():
     assert re.search(r"@media\(max-width:600px\)\{[^@]*\.siblings li \+ li\{margin-top:\.75rem", page)
 
 
-def test_feed_ids_keep_the_first_published_address_while_links_use_the_current_one():
+def test_feed_ids_and_links_use_the_site_address():
     from drug_criteria.site.changes import atom_feed
     feed = atom_feed([("20261201", "약제", "기준", "개정", "https://www.mohw.go.kr/notice", "고시", "criteria/a.html#x")],
                      "20261224").decode("utf-8")
-    old, new = ("https://rxcodelab.github.io/korea-reimbursement-criteria/", "https://rxcodelab.github.io/insurance-criteria/")
-    assert f"<id>{old}changes/atom.xml</id>" in feed
-    assert f"<id>{old}criteria/a.html?date=20261201&amp;" in feed
-    assert f'href="{new}criteria/a.html#x"' in feed and f'href="{old}' not in feed
+    site = "https://rxcodelab.github.io/insurance-criteria/"
+    assert f"<id>{site}changes/atom.xml</id>" in feed
+    assert f"<id>{site}criteria/a.html?date=20261201&amp;" in feed
+    assert f'href="{site}criteria/a.html#x"' in feed

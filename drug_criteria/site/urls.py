@@ -8,8 +8,6 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 SITE_URL = "https://rxcodelab.github.io/insurance-criteria/"
 SITE_NAME = "급여기준 변경 이력 검색"
 REPO_URL = "https://github.com/RxCodeLab/insurance-criteria"
-# Atom ids are permanent: they keep the address the feed was first published under.
-FEED_ID_BASE = "https://rxcodelab.github.io/korea-reimbursement-criteria/"
 DB_DOWNLOAD_URL = REPO_URL + "/releases/latest/download/criteria.db"
 SLUG_STRIP = re.compile("[^0-9a-z가-힣]+")
 

@@ -8,6 +8,7 @@ search-ui/mfds.js
 search-ui/label.js
 search-ui/documents.js
 table-view.js
+search-ui/notice-body.js
 search-ui/tables.js
 search-ui/lookup.js
 search-ui/criteria-slices.js

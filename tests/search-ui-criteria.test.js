@@ -128,9 +128,9 @@ test('HIRA book results show dates and official PDF links, with headings in body
   assert.equal(toggle.firstElementChild.firstElementChild.textContent, '수록 본문 보기');
   toggle.open = true;
   toggle.fire('toggle');
-  const headings = toggle.children.find(child => child.tagName === 'PRE').children
-    .filter(child => child.className === 'notice-heading').map(child => child.textContent);
-  assert.deepEqual(headings, ['가. 적용 범위', '1. 검사방법']);
+  const text = toggle.children.find(child => child.tagName === 'PRE');
+  assert.equal(text.textContent, snapshot.body);
+  assert.deepEqual(text.querySelectorAll('.notice-clause').map(child => child.textContent), ['가.', '1.']);
 });
 
 test('a mismatched coverage digest preserves criterion results and retries the overlay independently', async () => {

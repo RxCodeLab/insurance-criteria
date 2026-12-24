@@ -494,7 +494,7 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
         f'<link rel="canonical" href="{escape(canonical)}">',
         json_ld({"@context": "https://schema.org", "@type": "WebPage", "@id": canonical, "url": canonical,
                  "name": f"{label} · 약제 정보", "description": description, "inLanguage": "ko"}),
-        f"<style>{compact_css('site.css')}{compact_css('criterion.css')}{compact_css('targets.css')}</style>"
+        f"<style>{compact_css('site.css')}{compact_css('notice.css')}{compact_css('criterion.css')}{compact_css('targets.css')}</style>"
         + coverage_style() + "</head><body>",
         f'<nav class="crumbs meta"><a href="{ROOT}" data-coverage-link>급여기준 변경 이력 검색</a> › 약제 정보</nav>',
         f"<main><h1>{escape(label)}</h1>",

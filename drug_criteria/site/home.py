@@ -138,7 +138,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         .replace("__COVERAGE_SCRIPT__", date_script() if coverage is not None else "")
         .replace("__MAIN_TITLE__", "급여기준 변경 이력 검색" if notes else SITE_NAME)
         .replace("__PLACEHOLDER__", "약·행위·치료재료 이름, 코드, 고시번호" if notes else "성분명·제품명·시행일")
-        .replace("__BASE_CSS__", compact_css("site.css"))
+        .replace("__BASE_CSS__", compact_css("site.css") + compact_css("notice.css"))
         .replace("__SEARCH_CSS__", (ASSETS / "search.css").read_text(encoding="utf-8").rstrip("\n"))
         .replace("__INTRO__", intro_html(documents or []))
         .replace("__SEARCH_JS__", search_script())

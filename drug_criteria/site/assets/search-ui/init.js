@@ -10,7 +10,6 @@ const stickyObserver=new ResizeObserver(updateScrollMargin);
 stickyObserver.observe(barInput,{box:'border-box'});
 updateScrollMargin();
 const pageTitle=document.title;
-const hiraBodyParts=new RegExp(`${noticeHeading.source}|${noticeLineBreak.source}(?:[ \t]*${noticeLineBreak.source})+`,'g');
 const countRows=new Map(),statusRows=new Map(),recoveryRows=new Map(),sectionRecoveryRows=new Map();
 if(status.firstElementChild)statusRows.set('criteria-loading',status.firstElementChild);
 const data={hiraProducts:{state:'idle',value:null},coverage:{state:'idle',members:null},lookup:{state:'idle',value:null},criteria:{rows:null,latest:new Map(),revisionsOf:new Map(),byKey:new Map(),state:'loading'},mfds:{full:null,promise:null,state:'idle'},documents:{rows:null,state:'idle'}};

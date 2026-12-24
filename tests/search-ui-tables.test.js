@@ -14,8 +14,8 @@ test('renders compact table cells between intact notice text', () => {
     const before='📋 앞 문단\\n', text='구분\\nA\\n인정', after='\\n뒤 문단';
     noticeBody({body: before+text+after, table_views:[[before.length,before.length+text.length,'2제 요법',1,${JSON.stringify(fixture)}]]})}`);
   const [before,section,after]=result.body.children;
-  assert.deepEqual(before.children,['📋 앞 문단\n']);
-  assert.deepEqual(after.children,['\n뒤 문단']);
+  assert.equal(before.textContent,'📋 앞 문단\n');
+  assert.equal(after.textContent,'\n뒤 문단');
   const [tools,scroll,facts]=section.children;
   assert.equal(tools.children[0].textContent,'2제 요법');
   assert.equal(scroll.tabIndex,0);
@@ -172,4 +172,16 @@ test('compact reviewed questions group answers and notes while retaining the sou
   tools.children[1].children.find(button=>button.textContent==='원문 보기').fire('click');
   assert.equal(reading.hidden,true);
   assert.equal(original.hidden,false);
+});
+
+test('a long criterion in the results lists its conditions and jumps to them', () => {
+  const {run,document}=page();
+  const body=' 가. 건선\n  1) 대상\n     성인\n 나. 관절염\n  1) 대상\n     성인\n 다. 척추염\n  1) 대상\n     성인\n';
+  const node=run(`(()=>{const {body}=noticeBody({body:${JSON.stringify(body)}});document.querySelector('#results').append(body);return body})()`);
+  const [contents,text]=node.children;
+  assert.deepEqual(contents.querySelectorAll('.jump-link').map(link=>link.textContent),['가. 건선','나. 관절염','다. 척추염']);
+  assert.equal(text.textContent,body);
+  const link=contents.querySelectorAll('.jump-link')[1];
+  link.fire('click',{preventDefault(){}});
+  assert.match(document.activeElement.textContent,/나\. 관절염/);
 });
