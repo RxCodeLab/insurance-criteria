@@ -8,7 +8,7 @@ from drug_criteria.contracts.everyday_names import official_phrase
 from drug_criteria.contracts.procedure_names import name_key
 from drug_criteria.contracts.stage4b import exact_key, known_code
 from drug_criteria.contracts.text_normalization import compact_name
-from drug_criteria.contracts.treatment_line import line_covers
+from drug_criteria.contracts.treatment_line import facet_matches
 
 
 _PRODUCT_FORM_END = re.compile(r"(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|주|정)$")
@@ -31,7 +31,7 @@ _DOSE_UNIT = {"마이크로그램": ("mg", .001), "mcg": ("mg", .001), "μg": ("
               "g": ("mg", 1000), "단위": ("iu", 1)}
 _QUERY_DATE = re.compile(r"(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9]{7})|"
                          r"([12][0-9]{3})년 +([0-9]{1,2})월 +([0-9]{1,2})일)(?!\S)")
-_CANCER = re.compile(r"(?<!\S)(비소세포폐암|소세포폐암|유방암|위암|대장암|간암|전립선암|난소암)(?!\S)")
+_CANCER = re.compile(r"(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁)암)(?!\S)")
 # HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
 CANCER_CHAPTERS = {"대장암": "직결장암"}
 _LINE = re.compile(r"(?<!\S)([1-9]차(?: 이상)?)(?!\S)")
@@ -94,10 +94,6 @@ def parse_query(text: str, day: str = "") -> dict:
             "filters": filters}
 
 
-def facet_matches(facets, key, value):
-    return facets.get(key) == value or key == "line" and line_covers(facets.get(key), value)
-
-
 def criterion_facets(record):
     series = record.get("series")
     book = {"hira_onc": "심평원 항암요법", "hira_guideline": "심평원 심사지침"}.get(series)
@@ -116,8 +112,8 @@ def criterion_facets(record):
         if len(path) > 2 and path[1] == "주요 암종별 항암요법":
             facets["cancer"] = re.sub(r"^[\d-]+\.\s*", "", path[2]).split("(")[0].strip()
         for segment in path:
-            if match := re.search(r"(?:^|\.\s*)투여단계\s*:\s*(\d+차(?: 이상| 또는 \d+차 이상)?)(?=\s*\(|\s*$)", segment):
-                facets["line"] = match[1]
+            if match := re.search(r"(?:^|\.\s*)투여단계\s*:\s*(\d+차(?: [이아]상| 또는 \d+차 이상)?)(?=\s*\(|\s*$)", segment):
+                facets["line"] = match[1].replace("아상", "이상")
                 break
     return facets
 

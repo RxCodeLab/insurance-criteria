@@ -317,15 +317,11 @@ function careState(record){
   if(responsePin&&datedStatus()==='ready')return datedState(record,day);
   return memberCareState(record,day);
 }
-// After the last check a criterion counts as it stood at that check, which is what its badge says. The CLI reads it the same way.
+// After the last check a criterion counts by what was known then. The CLI reads it the same way.
 function standing(record){
-  const day=coverageDates?.current?.();
-  if(responsePin&&datedStatus()==='ready'){
-    const {state,label}=datedEntry(record,day);
-    return label.endsWith('까지 시행 중 확인')?'시행 중':state;
-  }
-  const state=memberCareState(record,day),member=careDateMember(record);
-  return state==='해당일 확인 불가'&&member&&CoverageDate.valid(day)&&CoverageDate.proven(member,day)?.state==='시행 중'?'시행 중':state;
+  const day=coverageDates?.current?.(),member=careDateMember(record);
+  const state=responsePin&&datedStatus()==='ready'?datedState(record,day):memberCareState(record,day);
+  return state==='해당일 확인 불가'&&member&&CoverageDate.valid(day)&&CoverageDate.stands(member,day)?'시행 중':state;
 }
 const stands=record=>standing(record)==='시행 중';
 function rankState(record){
@@ -464,20 +460,21 @@ function countsComplete(){
 }
 function criterionTotals(groups){
   if(activeDatedResponse?.groups===groups&&activeDatedResponse.totals)return activeDatedResponse.totals;
-  let count=0,current=0;
+  let count=0,current=0,earlier=false;
   for(const items of groups){
     if(items.tier==='semantic')continue;
     count++;
-    if(items.some(activeOnCareDate))current++;
+    if(items.some(stands))current++;
+    if(items.some(record=>stands(record)&&!activeOnCareDate(record)))earlier=true;
   }
-  return {count,similar:groups.length-count,current};
+  return {count,similar:groups.length-count,current,earlier};
 }
 function criteriaCount(groups){
-  const {count,similar,current}=criterionTotals(groups);
+  const {count,similar,current,earlier}=criterionTotals(groups);
   if(filterHost&&groups.length&&!countsComplete())return '급여기준';
   const extra=similar?` · 유사 기준 ${similar.toLocaleString()}개`:'';
   if(!count)return coveragePin&&data.coverage.state!=='ready'?'현재 검색 자료에서 일치하는 급여기준 없음':'일치하는 급여기준 없음';
-  const active=current&&current<count?` (진료일에 시행 중 ${current.toLocaleString()}개)`:'';
+  const active=current&&current<count?` (${earlier?'마지막 확인일 기준':'진료일에'} 시행 중 ${current.toLocaleString()}개)`:'';
   return `급여기준 ${count.toLocaleString()}개${active}${coveragePin&&data.coverage.state!=='ready'?' (현재 검색 자료)':''}${extra}`;
 }
 function similarNote(list){

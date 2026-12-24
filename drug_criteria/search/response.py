@@ -35,7 +35,8 @@ def published_response_inputs(criteria, coverage, origins):
                 member = {"kind": "deletion", "valid_from": record["notice_deleted"]}
             elif record.get("notice_checked_through") and record.get("effective_date"):
                 member = {"kind": "operative", "valid_from": record["effective_date"], "valid_to": record.get("valid_to"),
-                          "earlier_unknown": record.get("notice_earlier_unknown"), "intervals": record.get("notice_intervals")}
+                          "earlier_unknown": record.get("notice_earlier_unknown"), "intervals": record.get("notice_intervals"),
+                          "unverified_from": record.get("unverified_from")}
         member = member or {}
         revision = member.get("ledger_revision_id")
         if not revision and series == "mohw_benefit" and re.fullmatch(r"[a-f0-9]{16}", sequence.rsplit(":", 1)[-1]):

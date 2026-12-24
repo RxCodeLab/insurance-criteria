@@ -56,7 +56,8 @@ def notice_member(record):
     if not record.get("notice_checked_through") or not record.get("effective_date"):
         return None
     return {"kind": "operative", "valid_from": record["effective_date"], "valid_to": record.get("valid_to") or None,
-            "unverified_from": None, "proof": [{"checked_through": record["notice_checked_through"]}],
+            "unverified_from": record.get("unverified_from"),
+            "proof": [{"checked_through": record["notice_checked_through"]}],
             **({"earlier_unknown": True} if record.get("notice_earlier_unknown") else {}),
             **({"intervals": record["notice_intervals"]} if record.get("notice_intervals") else {}),
             **({"steps": notice_steps(record), "notice_label": record.get("notice_label", "공고")}

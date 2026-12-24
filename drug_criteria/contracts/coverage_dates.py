@@ -118,9 +118,21 @@ def state_label(member: dict, value: str) -> str:
     return member_state(member, value)
 
 
-def standing_state(state: str, label: str) -> str:
-    """After the last check a criterion counts as it stood at that check, which is what its label says."""
-    return "시행 중" if label.endswith("까지 시행 중 확인") else state
+def stands_on(member: dict, value: str) -> bool:
+    """Whether the edition applies on a day, by what was known at the last check when the day is later than that.
+
+    A known end or a known later start counts. A check that stopped early or a disputed period does not carry forward.
+    """
+    state = member_state(member, value)
+    if state != "해당일 확인 불가":
+        return state == "시행 중"
+    checked = max((evidence["checked_through"] for evidence in member["proof"]), default=value)
+    if (member["kind"] not in ("operative", "snapshot") or checked >= value
+            or member.get("unverified_from") and member["unverified_from"] <= value
+            or any(within(conflict, value) for conflict in member.get("conflicts", ()))):
+        return False
+    return any(within((span[0] or "", span[1]), value)
+               for span in member.get("intervals") or [(member["valid_from"], member["valid_to"])] if len(span) == 2)
 
 
 def revision_member(record, members):

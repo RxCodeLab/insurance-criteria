@@ -21,6 +21,11 @@ SUCCESSOR_SCOPES = {("Ⅰ/40/28", "Ⅰ/10/4.유지요법(maintenance)/3"): "유�
 UNPROVED_NOTE = "공고 원문에서 현재 문구를 처음 시행한 공고를 하나로 확정하지 못했습니다"
 
 
+def next_day(value):
+    parse_date(value)
+    return (date(int(value[:4]), int(value[4:6]), int(value[6:])) + timedelta(days=1)).strftime("%Y%m%d")
+
+
 def previous_day(value):
     parse_date(value)
     day = date(int(value[:4]), int(value[4:6]), int(value[6:])) - timedelta(days=1)
@@ -228,6 +233,8 @@ def notice_history(data, origins, as_of, path=None):
         entry = {"notice": edition.notice, "url": edition.url, "valid_from": start,
                  "valid_to": None, "history": history,
                  "checked_through": min(checked, cap) if checked and cap else checked,
+                 # A notice after the cap changed this regimen and is not in its row yet.
+                 **({"unverified_from": next_day(cap)} if checked and cap and cap < checked else {}),
                  "intervals": intervals(operations[value]),
                  "earlier_unknown": not (firsts[value][1] if value in firsts else started.operation == "new" and listed)}
         if segment.status == "ended":

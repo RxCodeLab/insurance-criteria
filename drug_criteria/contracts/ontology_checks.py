@@ -15,7 +15,7 @@ from .portable_patterns import expand, python_pattern
 from .quantity_terms import quantity_in_span, token_in
 from .relations import relation_id, validate as validate_relation
 from .source_authorization import SOURCE_POLICY, FieldGrant, compile_field, content_hash, require_source_role
-from .treatment_line import line_covers
+from .treatment_line import facet_matches
 
 
 RANKING_SPEC_PATH = Path(__file__).with_name("ranking_spec.json")
@@ -949,7 +949,7 @@ def row_filters(ctx, request, key, row, state):
     facets = row.get("facets", {})
     for key in _SPEC["filters"]["facets"]:
         if key in filters and filters[key] != _SPEC["filters"]["all_values"].get(key):
-            need(facets.get(key) == filters[key] or key == "line" and line_covers(facets.get(key), filters[key]), "filter_facet")
+            need(facet_matches(facets, key, filters[key]), "filter_facet")
 
 
 def check_ledger_qualifier(ctx, row, day):

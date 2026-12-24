@@ -245,7 +245,7 @@ async function showStage4b(current){
     if(!active())return;
     clear();
     const byArea=rows.filter(row=>(!activeFilters.area||row.area===activeFilters.area)&&
-      !activeFilters.cancer&&!activeFilters.line&&(!inForce||row.state==='시행 중')&&
+      !activeFilters.cancer&&!activeFilters.line&&(!inForce||row.state==='시행 중'||row.current_notice)&&
       (!activeFilters.type||row.namespace==='criterion'&&[ALL_CRITERIA,'급여기준 · 보건복지부 보험급여 고시'].includes(activeFilters.type)));
     const exact=byArea.filter(row=>row.exact_code||row.assignment_key&&row.namespace!=='criterion');
     const firstAssignment=byArea.find(row=>row.assignment_key||row.exact_code);

@@ -48,6 +48,16 @@ const CoverageDate=(()=>{
     const last=state(member,day);
     return last==='시행 중'||last==='종료'?{state:last,date:day}:null;
   }
+  // The same rule as contracts/coverage_dates.py stands_on.
+  function stands(member,value){
+    const now=state(member,value);
+    if(now!=='해당일 확인 불가')return now==='시행 중';
+    const covers=([first,last])=>(first||'')<=value&&(!last||value<last);
+    return (member.kind==='operative'||member.kind==='snapshot')&&member.proof.length>0&&
+      member.proof.every(item=>item.checked_through<value)&&!(member.unverified_from&&member.unverified_from<=value)&&
+      !member.conflicts?.some(covers)&&
+      (member.intervals||[[member.valid_from,member.valid_to]]).filter(span=>span.length===2).some(covers);
+  }
   function label(member,value){
     const last=proven(member,value);
     return last?`${iso(last.date)}까지 ${last.state} 확인`:state(member,value);
@@ -59,7 +69,7 @@ const CoverageDate=(()=>{
       kind:'deletion',valid_from:record.notice_deleted,proof
     };
     if(!proof.length||!record.effective_date)return null;
-    return {kind:'operative',valid_from:record.effective_date,valid_to:record.valid_to,
+    return {kind:'operative',valid_from:record.effective_date,valid_to:record.valid_to,unverified_from:record.unverified_from,
       earlier_unknown:Boolean(record.notice_earlier_unknown),intervals:record.notice_intervals,proof};
   }
   function noticeAt(steps,value){
@@ -291,7 +301,7 @@ const CoverageDate=(()=>{
       },
       onChange:listener=>{listeners.push(listener);listener(current())}};
   }
-  return {currentNoticeLine,valid,today,iso,state,proven,label,noticeMember,noticeAt,memberKey,forRecord,init};
+  return {currentNoticeLine,valid,today,iso,state,proven,stands,label,noticeMember,noticeAt,memberKey,forRecord,init};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=CoverageDate;
 const coverageDate=typeof document==='undefined'?null:CoverageDate.init();

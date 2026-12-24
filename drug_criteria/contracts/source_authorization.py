@@ -206,7 +206,7 @@ SEARCH_PROOF_FIELDS = {
     "mohw_drug": _NOTICE_PROOF | {"attachment_ordinal", "coverage_ordinal", "valid_to"},
     "hira_drug": _NOTICE_PROOF | {"attachment_ordinal", "attribution", "valid_to"},
     "hira_onc": _BOOK_PROOF | {"date_note", "notice_checked_through", "notice_deleted", "notice_earlier_unknown",
-                             "notice_intervals", "partial"},
+                             "notice_intervals", "partial", "unverified_from"},
     "hira_guideline": _BOOK_PROOF,
     "mohw_notice": {"effective_date", "notice_number", "sequence", "ordinal", "role"},
     "reviewed_qa": {"effective_date", "notice_number", "sequence", "ordinal", "role", "attribution", "publisher",

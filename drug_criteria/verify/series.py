@@ -328,6 +328,8 @@ def apply_notice_dates(row, notice):
         source["notice_earlier_unknown"] = True
     if notice.get("intervals"):
         source["notice_intervals"] = notice["intervals"]
+    if notice.get("unverified_from"):
+        source["unverified_from"] = notice["unverified_from"]
 
 
 def checked_title(head):

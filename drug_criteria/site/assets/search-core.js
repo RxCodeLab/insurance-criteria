@@ -78,7 +78,7 @@ function codeKey(phrase){
   return text.match(noticeCode)?.[1]||((codeShape.test(upper)||latinFeeCode.test(upper))?text.toLowerCase():'');
 }
 const queryDate=/(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9]{7})|([12][0-9]{3})년 +([0-9]{1,2})월 +([0-9]{1,2})일)(?!\S)/g;
-const queryCancer=/(?<!\S)(비소세포폐암|소세포폐암|유방암|위암|대장암|간암|전립선암|난소암)(?!\S)/u;
+const queryCancer=/(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁)암)(?!\S)/u;
 // HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
 const cancerChapters={대장암:'직결장암'};
 const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;

@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, product_route
-from drug_criteria.contracts.coverage_dates import member_state, parse_date, standing_state, state_label
+from drug_criteria.contracts.coverage_dates import member_state, parse_date, stands_on, state_label
 from drug_criteria.contracts.everyday_names import everyday_names
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.stage4b import dated_path
@@ -84,14 +84,19 @@ def published_targets(site: Path | None, phrase: str) -> list[dict]:
     return [{**target, "path": str(root / target["path"])} for target in resolve_targets(index, shards, phrase)]
 
 
+def care_member(record):
+    return notice_member(record) if record.get("series") == "hira_onc" else record.get("coverageMember")
+
+
 def care_state(record, day):
-    member = notice_member(record) if record.get("series") == "hira_onc" else record.get("coverageMember")
+    member = care_member(record)
     return member_state(member, day) if member and day else "해당일 확인 불가"
 
 
-def care_label(record, day):
-    member = notice_member(record) if record.get("series") == "hira_onc" else record.get("coverageMember")
-    return state_label(member, day) if member and day else "해당일 확인 불가"
+def standing_state(record, state, day):
+    """After the last check a criterion counts by what was known then. The page reads it the same way."""
+    member = care_member(record)
+    return "시행 중" if state == "해당일 확인 불가" and member and day and stands_on(member, day) else state
 
 
 def group_summary(group, badge=False):
@@ -168,7 +173,7 @@ def exact_code_rows(rows):
 def filtered_routes(rows, filters, in_force):
     return [row for row in rows if filters.get("area", row["area"]) == row["area"]
             and not (filters.get("cancer") or filters.get("line"))
-            and (not in_force or row["state"] == "시행 중")
+            and (not in_force or row["state"] == "시행 중" or row.get("current_notice"))
             and (not filters.get("type") or row["namespace"] == "criterion" and filters["type"] in {
                 "급여기준 (전체)", "급여기준 · 보건복지부 보험급여 고시"})]
 
@@ -493,7 +498,7 @@ def main() -> None:
     options.add_argument("--material-page", type=int, help="치료재료 품명 색인의 페이지 번호 (0부터)")
     for facet, label in (("area", "대상 영역"), ("type", "자료 종류"), ("cancer", "암종"), ("line", "치료차수")):
         options.add_argument("--" + facet, help=label)
-    options.add_argument("--in-force", action="store_true", help="진료일에 시행이 확인된 급여기준")
+    options.add_argument("--in-force", action="store_true", help="진료일에 시행 중인 급여기준 (마지막 확인일 뒤의 진료일은 그때까지 확인한 이력으로 판단)")
     options.add_argument("--labels", action="store_true", help="약제 기준에 연결된 식약처 허가사항과 확인일 표시")
     options.add_argument("--json", action="store_true", help="검색 결과를 JSON으로 출력")
     options.add_argument("--response", action="store_true", help="진료일과 근거를 검증한 기준 응답을 JSON으로 출력")
@@ -605,12 +610,12 @@ def main() -> None:
             record = search_records.coverage_record(raw, members) if coverage else raw
             if published_inputs:
                 state, label = dated_states.get(id(raw), (uncovered, uncovered))
-                standing = standing_state(state, label)
+                standing = standing_state(record, state, target_day)
                 rank = care_state(record, target_day) if standing == uncovered else standing
                 record = {**record, "care_state": state, "care_label": label, "standing": standing, "rank_state": rank}
             elif coverage:
-                state, label = care_state(record, target_day), care_label(record, target_day)
-                record = {**record, "care_state": state, "standing": standing_state(state, label)}
+                state = care_state(record, target_day)
+                record = {**record, "care_state": state, "standing": standing_state(record, state, target_day)}
             by_key.setdefault(record["key"], []).append(record)
             if matches(record, effective) or brand and title_names_brand(record["title"], brand[0]) or writes_name(record, typed):
                 records.append(record)

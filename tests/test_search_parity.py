@@ -8,12 +8,12 @@ import pytest
 
 from drug_criteria.cli import build_site, search as command
 from drug_criteria.cli.ingest import main as run_ingest
-from drug_criteria.contracts.coverage_dates import member_state, standing_state, state_label
+from drug_criteria.contracts.coverage_dates import stands_on
 from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES, ROWS, everyday_names, official_phrase
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
-from drug_criteria.search.query_shape import criteria_phrase, facet_matches, parse_query, phrase_in, spaced_in, typed_name, writes_name
+from drug_criteria.search.query_shape import criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, spaced_in, typed_name, writes_name
 from drug_criteria.site.home import render_index_page
 from drug_criteria.site.presentation import search_report
 from drug_criteria.storage import search_records
@@ -670,27 +670,52 @@ console.log(JSON.stringify([Object.keys(wanted).map(ranked),cancers.map(phrase=>
     assert filters == parse_query("대장암 1차")["filters"] == {"cancer": "직결장암", "line": "1차"}
 
 
-def test_after_the_last_check_a_criterion_counts_as_it_stood_at_that_check():
-    """A care date later than the last check has no state of its own. The badge names the state at that check, and the list follows it."""
-    member = {"kind": "operative", "valid_from": "20260101", "valid_to": None, "unverified_from": None, "proof": [{"checked_through": "20261224"}]}
-    ended = {**member, "valid_to": "20260601"}
-    doubtful = {**member, "unverified_from": "20261001"}
-    def shown(member, day):
-        state, label = member_state(member, day), state_label(member, day)
-        return state, label, standing_state(state, label)
-    assert shown(member, "20261224") == ("시행 중", "시행 중", "시행 중")
-    assert shown(member, "20261225") == ("해당일 확인 불가", "2026-12-24까지 시행 중 확인", "시행 중")
-    assert shown(ended, "20261225")[2] == "종료" and shown(member, "20251231")[2] == "시행 전"
-    assert shown(doubtful, "20261225")[2] == "해당일 확인 불가"
+def test_after_the_last_check_a_criterion_counts_by_what_was_known_then_in_both_runtimes():
+    """A care date later than the last check has no state of its own. A known end or later start still decides which edition applies."""
+    proof = [{"checked_through": "20261224"}]
+    member = {"kind": "operative", "valid_from": "20260101", "valid_to": None, "unverified_from": None, "proof": proof}
+    cases = {
+        "open": (member, ["20261224", "20261225", "20300101"], [True, True, True]),
+        "not started": (member, ["20251231"], [False]),
+        "ended": ({**member, "valid_to": "20260601"}, ["20260531", "20261225"], [True, False]),
+        # The next edition was already announced: the old one ends on 2027-01-01 and the new one takes over.
+        "ends later": ({**member, "intervals": [["20260101", "20270101"]]}, ["20261225", "20270101", "20270115"], [True, False, False]),
+        "ends later, dated": ({**member, "valid_to": "20270101"}, ["20261231", "20270101"], [True, False]),
+        "starts later": ({**member, "valid_from": "20270101"}, ["20261225", "20270101", "20270115"], [False, True, True]),
+        # A notice after 2026-01-31 changed this regimen and is not in its row.
+        "check stopped": ({**member, "proof": [{"checked_through": "20260131"}], "unverified_from": "20260201"},
+                          ["20260131", "20260201", "20261225"], [True, False, False]),
+        "disputed": ({**member, "conflicts": [["20261001", None]]}, ["20260930", "20261225"], [True, False]),
+        "snapshot": ({**member, "kind": "snapshot", "proof": [{"checked_through": "20261203"}]}, ["20261203", "20261224"], [True, True]),
+        "never checked": ({**member, "proof": []}, ["20261224"], [False]),
+        "deleted": ({**member, "kind": "deletion"}, ["20261224", "20261225"], [False, False]),
+    }
+    source = f"""const dates=require('./drug_criteria/site/assets/coverage-date.js');
+console.log(JSON.stringify({json.dumps([[member, days] for member, days, _ in cases.values()])}.map(([member,days])=>days.map(day=>dates.stands(member,day)))))"""
+    browser = json.loads(subprocess.run(["node", "-e", source], check=True, capture_output=True, text=True).stdout)
+    for (name, (member, days, expected)), found in zip(cases.items(), browser, strict=True):
+        assert found == expected == [stands_on(member, day) for day in days], name
     row = {"title": "척추 MRI", "care_state": "해당일 확인 불가"}
     assert search.named_in_force({**row, "standing": "시행 중"}, "척추 mri") and not search.named_in_force(row, "척추 mri")
 
 
+def test_every_cancer_with_treatment_lines_is_read_from_the_query():
+    """신장암 1차 was read as two loose words, so it listed second-line regimens as similar criteria."""
+    names = ["비소세포폐암", "소세포폐암", "폐암", "유방암", "위암", "직결장암", "간암", "췌장암", "담도암", "식도암", "신장암", "요로상피암", "갑상선암", "자궁암"]
+    source = f"""const search=require('./drug_criteria/site/assets/search-core.js');
+console.log(JSON.stringify({json.dumps(names)}.map(name=>search.parseQuery(name+' 1차').filters)))"""
+    browser = json.loads(subprocess.run(["node", "-e", source], check=True, capture_output=True, text=True).stdout)
+    assert browser == [parse_query(name + " 1차")["filters"] for name in names] == [{"cancer": name, "line": "1차"} for name in names]
+    assert [name for name in names if facet_matches({"cancer": name}, "cancer", "폐암")] == names[:3]
+    header = "Ⅰ. 항암요법 › 주요 암종별 항암요법 › 12. 자궁암(Uterine Cancer) › 2. 고식적요법(palliative) › 다. 투여단계: 2차 아상"
+    assert criterion_facets({"series": "hira_onc", "class_header": header})["line"] == "2차 이상"
+
+
 def test_a_treatment_line_finds_every_regimen_open_at_that_line_in_both_runtimes():
     lines = ["1차", "1차 이상", "1차 또는 1차 이상", "2차", "2차 이상", "3차 이상", None]
-    expected = {"1차": [0, 1, 2], "2차": [1, 2, 3, 4], "3차": [1, 2, 4, 5], "1차 이상": [1], "2차 이상": [4]}
+    expected = {"1차": [0, 1, 2], "2차": [1, 2, 3, 4], "3차": [1, 2, 4, 5], "1차 이상": [0, 1, 2, 3, 4, 5], "2차 이상": [1, 2, 3, 4, 5]}
     script = Path("drug_criteria/site/assets/search-ui/filters.js").read_text(encoding="utf-8")
-    script = "const lineCovers=" + script.split("const lineCovers=", 1)[1].split(";", 1)[0]
+    script = "const lastLine=" + script.split("const lastLine=", 1)[1].split("const filterMatches", 1)[0]
     source = f"""{script};const lines={json.dumps(lines)};
 console.log(JSON.stringify({json.dumps(list(expected))}.map(asked=>lines.flatMap((line,i)=>lineCovers(line??undefined,asked)?[i]:[]))))"""
     browser = json.loads(subprocess.run(["node", "-e", source], check=True, capture_output=True, text=True).stdout)

@@ -328,7 +328,8 @@ NOTICE_ONLY_FIELDS = {
 def approved_notice_record(document: dict, entry: dict, page: str, product_codes=()) -> dict:
     version = document["version"]
     attachment, = document["attachments"]
-    optional = {"notice_checked_through", "notice_earlier_unknown", "notice_deleted", "notice_intervals"}
+    optional = {"notice_checked_through", "notice_earlier_unknown", "notice_deleted", "notice_intervals",
+                "unverified_from"}
     if (entry["series"] != "hira_onc" or not NOTICE_ONLY_FIELDS <= entry.keys() <= NOTICE_ONLY_FIELDS | optional
             or entry["body"] != "" or entry["link_only"] is not True or entry["status"] != "snapshot"
             or not version["발령번호"] or not (version["시행일자"] or entry.get("notice_deleted"))
@@ -388,7 +389,7 @@ def approved_book_record(document: dict, entry: dict, page: str, product_codes=(
     }
     notice_fields = {"notice_url", "notice_history"}
     optional_notice = {"notice_checked_through", "notice_earlier_unknown", "notice_deleted", "date_note",
-                       "notice_intervals"}
+                       "notice_intervals", "unverified_from"}
     if series == "hira_onc":
         for url in [entry.get("notice_url"), *(step["url"] for step in entry.get("notice_history", ()))]:
             if url is not None:
