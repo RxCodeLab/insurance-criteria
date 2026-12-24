@@ -22,9 +22,25 @@ import sys
 
 from drug_criteria.contracts import coverage_dates
 from drug_criteria.infra import common
+from drug_criteria.site.semantic import publication
 
 as_of = sys.argv.pop(1)
 common.today_kst = coverage_dates.today_kst = lambda: as_of
+compute_vector = publication.vector_cache
+
+
+def candidate_vector(cache, purpose, model, authority, source, compute):
+    # The comparison isolates code, so both builds read the candidate's vectors. A vector stored by an earlier release may
+    # come from another processor, whose last digits reorder tied criteria. This build is never published.
+    if cache.execute("SELECT 1 FROM sqlite_master WHERE name='publication_vectors'").fetchone():
+        found = cache.execute("SELECT vector FROM publication_vectors WHERE purpose=? AND model=? AND source=? "
+                              "ORDER BY rowid DESC LIMIT 1", (purpose, model, source)).fetchone()
+        if found:
+            return found[0], True
+    return compute_vector(cache, purpose, model, authority, source, compute)
+
+
+publication.vector_cache = candidate_vector
 try:
     runpy.run_module("drug_criteria.cli.build_site", run_name="__main__")
 except SystemExit as error:
@@ -117,6 +133,9 @@ def render_reference(revision, wanted, data, cache, output):
             with (closing(sqlite3.connect(f"{vectors.as_uri()}?mode=ro", uri=True)) as source_db,
                   closing(sqlite3.connect(isolated_cache / vectors.name)) as target_db):
                 source_db.backup(target_db)
+                if target_db.execute("SELECT 1 FROM sqlite_master WHERE name='publication_vectors'").fetchone():
+                    target_db.execute("CREATE INDEX vector_source ON publication_vectors (purpose, model, source)")
+                    target_db.commit()
         return subprocess.run(
             [sys.executable, "-c", RENDER, wanted, "--data-dir", str(data), "--output", str(output),
              "--require-series", "--hira-book-mode", "links", "--semantic-cache", str(isolated_cache)],

@@ -1,4 +1,5 @@
 import json
+import os
 import runpy
 import subprocess
 from pathlib import Path
@@ -425,6 +426,35 @@ def test_network_reference_uses_the_same_data_and_candidate_publication_date(tmp
     with sqlite3.connect(cache / "vectors.sqlite") as database:
         assert database.execute("SELECT value FROM example").fetchone() == ("candidate",)
 
+
+def test_the_comparison_build_reads_the_vectors_the_candidate_used(tmp_path):
+    """GitHub run 51488015244: vectors kept from another processor put 173 terms in another order, with no change in code."""
+    import sqlite3
+    import sys
+
+    module = runpy.run_path(".github/scripts/build-public-search-reference.py")
+    package = tmp_path / "drug_criteria"
+    for name in ("contracts", "infra", "site/semantic", "cli"):
+        (package / name).mkdir(parents=True)
+    (package / "contracts/coverage_dates.py").write_text("")
+    (package / "infra/common.py").write_text("")
+    source = Path("drug_criteria/site/semantic/publication.py").read_text()
+    guarded = source[source.index("def vector_cache("):source.index("def criterion_vectors(")]
+    (package / "site/semantic/publication.py").write_text(
+        "from hashlib import sha256\ndigest = lambda value: sha256(value).hexdigest()\n\n" + guarded)
+    (package / "cli/build_site.py").write_text(
+        "import sqlite3\nfrom drug_criteria.site.semantic import publication\n"
+        "with sqlite3.connect('vectors.sqlite') as cache:\n"
+        "    for source in ('kept', 'new'):\n"
+        "        print(publication.vector_cache(cache, 'query', 'model', 'published', source, lambda: b'computed'))\n")
+    with sqlite3.connect(tmp_path / "vectors.sqlite") as cache:
+        cache.execute("""CREATE TABLE publication_vectors (purpose TEXT, model TEXT, authority TEXT, source TEXT,
+            checksum TEXT NOT NULL, vector BLOB NOT NULL, PRIMARY KEY (purpose, model, authority, source))""")
+        cache.executemany("INSERT INTO publication_vectors VALUES ('query', 'model', ?, 'kept', 'x', ?)",
+                          [("published", b"other processor"), ("candidate", b"this processor")])
+    result = subprocess.run([sys.executable, "-c", module["RENDER"], "20261224"], cwd=tmp_path, text=True,
+                            env={**os.environ, "PYTHONPATH": str(tmp_path)}, capture_output=True)
+    assert result.stdout.splitlines() == ["(b'this processor', True)", "(b'computed', False)"], result.stderr
 
 
 def test_publication_cache_audit_verifies_both_current_vector_purposes(tmp_path):
