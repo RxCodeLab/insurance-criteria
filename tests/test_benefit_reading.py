@@ -272,6 +272,30 @@ def test_a_change_that_could_not_be_read_leaves_the_held_text_unconfirmed():
     assert [issue["reason"] for issue in issues if issue.get("notice_no") == "2023-1"] == ["고시가 바꾼 본문을 읽지 못함"]
 
 
+def test_item_and_title_cells_moved_by_one_column_still_name_their_criterion():
+    header = [(0, "현   행", 1, 4), (4, "개   정", 1, 6)]
+    labels = [(0, "항목", 1, 1), (1, "제목", 1, 1), (2, "세부인정사항", 1, 2),
+              (4, "항목", 1, 2), (6, "제목", 1, 2), (8, "세부인정사항", 1, 2)]
+    section = [(0, "Ⅰ. 행위\n제2장 검사료", 1, 4), (4, "Ⅰ. 행위\n제2장 검사료", 1, 6)]
+
+    def rows(title, *clauses):
+        size = len(clauses)
+        first, *rest = clauses
+        return [[(0, "누662", size, 1), (1, title, size, 1), (2, first[0], 1, 3),
+                 (5, "누662", size, 2), (7, title, size, 1), (8, first[1], 1, 2)],
+                *([(2, old, 1, 3), (8, new, 1, 2)] for old, new in rest)]
+
+    entries, failures, _, _ = parse_comparison(grid([
+        header, labels, section,
+        *rows("항원검사의 급여기준", ("1. 감염이 의심되는 경우", "1. 감염이 의심되는 경우"), ("2. 확진검사를 실시함", "<삭제>"),
+              ("3. 비급여로 함", "2. 비급여로 함")),
+        *rows("항원 동시검사의 급여기준", ("1. 의사가 인정한 경우", "1. 의사가 인정한 경우"), ("2. 추가 실시 가능", "<삭제>"))], cols=10))
+    assert not failures
+    assert [(entry["action"], entry["제목"]) for entry in entries] == [
+        ("변경", "항원검사의 급여기준"), ("변경", "항원 동시검사의 급여기준")]
+    assert entries[0]["new_text"].splitlines() == ["1. 감염이 의심되는 경우", "<삭제>", "2. 비급여로 함"]
+
+
 # --- the day a notice applies from ---
 
 def test_a_supplement_article_sets_the_first_day():

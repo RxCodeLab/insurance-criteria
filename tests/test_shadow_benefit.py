@@ -24,14 +24,14 @@ def test_shift_requires_a_same_span_title_and_separate_body():
         cell(4, 2, "2. <생략>", 3), cell(4, 8, "2. <현행과 같음>", 2),
     ]
     table = {"index": 7, "rows": 5, "cols": 10, "cells": cells}
-    assert not parse_comparison(table)[0]
-    entries, issues, _, _ = parse_comparison(table, shadow=True)
-    assert not issues
-    assert len(entries) == 1
-    assert entries[0]["new_text"] == "1. 개정 본문\n2. <현행과 같음>"
-    assert entries[0]["locator"]["new"]["cells"] == [(3, 5), (3, 7), (3, 8), (4, 8)]
+    for shadow in (False, True):
+        entries, issues, _, _ = parse_comparison(table, shadow=shadow)
+        assert not issues
+        assert len(entries) == 1
+        assert entries[0]["new_text"] == "1. 개정 본문\n2. <현행과 같음>"
+        assert entries[0]["locator"]["new"]["cells"] == [(3, 5), (3, 7), (3, 8), (4, 8)]
     cells[-4]["text"] = "서로 다른 검사"
-    assert not parse_comparison(table, shadow=True)[0]
+    assert not any(parse_comparison(table, shadow=shadow)[0] for shadow in (False, True))
 
 
 def test_numbered_continuation_stops_at_form_and_new_item():

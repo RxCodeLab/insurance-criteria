@@ -335,13 +335,12 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
 
             row_fields = ({"item": lo, "title": lo + 1, "body": lo + 2} if hi - lo == 3
                       else {"title": lo, "body": lo + 1} if hi - lo == 2 else None)
-        if shadow:
-            if active and active.get("shifted_title") in covered and row < active["end"]:
-                row_fields = active["row_fields"]
-            else:
-                shifted = shifted_fields(row, covered, by_row, (lo, hi), fields, path)
-                if shifted:
-                    row_fields = shifted
+        # Some tables move the item and title edges by one column partway down.
+        shifted = None
+        if active and active.get("shifted_title") in covered and row < active["end"]:
+            row_fields = active["row_fields"]
+        elif shifted := shifted_fields(row, covered, by_row, (lo, hi), fields, path):
+            row_fields = shifted
         title = next((c for c in covered if row_fields and c["col"] == row_fields["title"]), None)
         continuation = (
             extend_body and not shadow and row_fields and fields and active and active["end"] >= row
@@ -363,9 +362,10 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
             active = {"row": row, "end": row + title["rowSpan"], "title": title["text"].strip(),
                       "item": item["text"].strip() if item else "", "path": [text for _, text in path],
                       "cells": [c for c in [item, title] if c], "body": []}
+            if shadow or shifted:
+                active.update(row_fields=row_fields, shifted_title=title)
             if shadow:
-                active.update(bounds=(lo, hi), item_cell=item, row_fields=row_fields,
-                              body_column=row_fields["body"], shifted_title=title,
+                active.update(bounds=(lo, hi), item_cell=item, body_column=row_fields["body"],
                               body_layout=tuple((c["col"], c["colSpan"]) for c in covered
                                                 if row_fields["body"] <= c["col"] < hi))
             close_marker(records, row)
