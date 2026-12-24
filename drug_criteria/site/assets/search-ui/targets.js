@@ -112,7 +112,7 @@ function stage4bSection(id,title,matches){
     if(row.member_id)item.dataset.member=row.member_id;
     const selectiveName=row.selective?.groups[0]?.[3]?.code_name?.[0];
     const contextLabel=row.selective?`${row.label}${selectiveName?' '+selectiveName:''} 선별급여 (43592)`:
-      row.namespace==='28658'?`${row.label} 치료재료 목록 (28658)`:row.label;
+      row.namespace==='28658'?`${row.label} 치료재료 목록 (28658)`:row.namespace==='15077713'&&row.name?`${row.name} (${row.label})`:row.label;
     item.dataset.routeLabel=row.label;
     const label=row.path?pinnedTargetLink(contextLabel,row.path):el('strong',contextLabel);
     const evidence=row.proof||row.last||row.spans?.[0];

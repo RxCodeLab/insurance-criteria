@@ -313,7 +313,7 @@ def test_target_uses_only_its_sources_and_the_oldest_for_its_default_date(monkey
     })
     page = page_inputs(checked_through=inputs.checked_through)["targets/drug/pregabalin.html"]
     assert 'data-collected="20241208"' in page
-    assert '<p id="care-date-stale" hidden>자료는 2024-12-08까지 확인' in page
+    assert '<p id="care-date-stale" hidden><span id="care-date-collected">자료는 2024-12-08까지 확인' in page
     assert 'data-block-summary>시행 중 1건</span>' in page.split('id="target-criteria"', 1)[1].split("</section>", 1)[0]
 
 

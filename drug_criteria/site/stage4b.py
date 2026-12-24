@@ -370,7 +370,7 @@ def verify_procedure_and_scoped_rows(rows, data):
     grouped_stats = defaultdict(list)
     for operation, code, cls, chapter, name, line in data.statistic_rows:
         grouped_stats[operation, class_root(cls)].append([code, cls, chapter, name, line])
-        allow(code, {"namespace": "15077713", "operation": operation, "label": cls, "code": code, "area": "행위",
+        allow(code, {"namespace": "15077713", "operation": operation, "label": cls, "code": code, "name": name, "area": "행위",
                      "path": route("procedure", cls, operation), "state": "심사년도 통계", "locator": [chapter, cls, line],
                      "review_year": stats["review_year"], "released": stats["released_on"], "source": FEE_STATISTICS})
     for (operation, root), members in grouped_stats.items():
@@ -411,7 +411,7 @@ def procedure_assets(data, assets, rows):
         root = class_root(cls)
         by_root[operation, root].append([code, cls, chapter, name, line])
         rows[exact_key(code)].append({
-            "namespace": "15077713", "operation": operation, "label": cls, "code": code, "area": "행위",
+            "namespace": "15077713", "operation": operation, "label": cls, "code": code, "name": name, "area": "행위",
             "path": route("procedure", cls, operation), "state": "심사년도 통계", "locator": [chapter, cls, line],
             "review_year": review["review_year"], "released": review["released_on"], "source": FEE_STATISTICS,
         })

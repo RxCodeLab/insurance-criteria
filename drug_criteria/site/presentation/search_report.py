@@ -117,7 +117,8 @@ def stage4b_target_lines(target):
         else:
             details.append("본인부담률은 적용 범위에 따라 다릅니다." if selective["conflict"] else "본인부담률 확인 불가")
     details.append(target.get("rights"))
-    heading = f"{kind} {target['label']} · " + " · ".join(filter(None, details))
+    label = f"{target['name']} ({target['label']})" if target["namespace"] == "15077713" and target.get("name") else target["label"]
+    heading = f"{kind} {label} · " + " · ".join(filter(None, details))
     links = {}
     for field, label in (("path", "대상 페이지"), ("source", "출처"), ("official_url", "공식 원문"),
                          ("predecessor", "이전 기준"), ("successor", "후속 기준")):

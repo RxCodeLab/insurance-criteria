@@ -597,6 +597,15 @@ def test_stage4b_coverage_entries_use_verified_source_counts(reviewed_inputs):
     assert "2025년 심사" in by_id["15077713"]["history"]
 
 
+def test_a_procedure_code_is_shown_with_its_statistics_name(preview, capsys):
+    _, _, rows = resolve_published(preview, "N0143", "20261212")
+    row, = [row for row in rows if row["namespace"] == "15077713"]
+    print_stage4b_target(preview, row)
+    markup = build_html_report(["N0143"], [], stage4b_targets=[row], stage4b_site_url=preview.as_uri())
+    for output in (capsys.readouterr().out, markup):
+        assert "티눈제거술(전기소작,냉동응고술 또는 약물밀봉대) (자14-1가)" in output
+
+
 def test_active_selective_scope_citations_reach_stdout_and_html(preview, capsys):
     _, _, rows = resolve_published(preview, "자658주1 V193", "20260706")
     targets = [row for row in rows if row["namespace"] == "43592"]
