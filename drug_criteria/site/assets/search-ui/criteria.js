@@ -353,7 +353,7 @@ function filteredCriteria(terms){
 function matchingRecords(effective,brand){
   const korean=effective.map(term=>/^[가-힣 ]+$/.test(term)?compactName(term):null);
   return (data.criteria.rows||[]).filter(record=>effective.some((term,index)=>
-    record.searchFields.some(field=>field.includes(term))||
+    record.searchFields.some(field=>SearchCore.textIn(field,term))||
     korean[index]&&record.compactNames.some(field=>field.includes(korean[index])))
     ||brand&&titleNamesBrand(record.title,brand[0]));
 }

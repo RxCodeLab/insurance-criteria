@@ -98,5 +98,5 @@ function placeSection(id,node){
   renderStatus();
 }
 const queryTerms=()=>searchTerms(committedQuery).map(SearchCore.askedName);
-const matching=(records,terms)=>(records||[]).filter(record=>terms.some(term=>record.searchFields.some(field=>field.includes(term))));
+const matching=(records,terms)=>(records||[]).filter(record=>terms.some(term=>record.searchFields.some(field=>SearchCore.textIn(field,term))));
 const getJson=(url,options)=>fetch(url,options).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()});

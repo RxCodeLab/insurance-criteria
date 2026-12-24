@@ -11,7 +11,7 @@ from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
-    phrase_in, search_phrase,
+    phrase_in, search_phrase, text_in,
 )
 
 
@@ -82,15 +82,15 @@ def criterion_rank(record: dict, phrase: str) -> int:
     if any(phrase_in(field or "", phrase) for field in (record["title"], record.get("aliases"))):
         return 3
     class_name = _CLASS_NUMBER.sub("", normalize_search_text(record.get("class_header") or ""))
-    if phrase in class_name or phrase in normalize_search_text(class_display(record)):
+    if text_in(class_name, phrase) or text_in(normalize_search_text(class_display(record)), phrase):
         return 2
     if class_name.startswith("[일반원칙]"):
         text = normalize_search_text(record.get("body") or "")
         heading = _SCOPE_HEADING.match(text)
         if heading:
-            return 2 if any(phrase in name for name in _scope_class_names(text[heading.end():])) else 0
+            return 2 if any(text_in(name, phrase) for name in _scope_class_names(text[heading.end():])) else 0
         statement = _SCOPE_STATEMENT.match(text)
-        if statement and phrase in statement[1]:
+        if statement and text_in(statement[1], phrase):
             return 1
     return 0
 
@@ -513,7 +513,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
             return 2, -5, "제목 문구 일치"
         if phrase_in(record.get("aliases") or "", phrase):
             return 2, -4, "다른 이름에 포함"
-        if phrase in normalize_search_text(record["body"]):
+        if text_in(normalize_search_text(record["body"]), phrase):
             return 2, -3, "본문 문구 일치"
         if navigational.get(record["key"]) and record["sequence"].endswith(navigational[record["key"]]):
             return 2, -2, "기준명·코드 근거 연결"
@@ -577,7 +577,7 @@ def group_documents(records: list[dict]) -> list[list[dict]]:
 
 
 def matches(record: dict, phrase: str) -> bool:
-    return (any(phrase in normalize_search_text(field) for field in phrase_fields(record))
+    return (any(text_in(normalize_search_text(field), phrase) for field in phrase_fields(record))
             or any(phrase_in(name, phrase) for name in (record["title"], record.get("aliases") or "")))
 
 

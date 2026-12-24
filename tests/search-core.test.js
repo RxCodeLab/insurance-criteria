@@ -808,3 +808,20 @@ test('packed term ids retain posting order and reject partial pairs',()=>{
   assert.deepStrictEqual(read([2,0,1]),[27,[2,0,1]]);
   for(const invalid of ['', 'A','A!','가나','__'])assert.throws(()=>read(invalid));
 });
+
+test('a short Latin term counts at the start of a word and not inside another one', () => {
+  for (const [text, term, found] of require('./latin_terms.json'))
+    assert.equal(core.textIn(text, term), found, `${term} in ${text}`);
+  assert.equal(core.textAt('injection 후 ct 촬영', 'ct'), 12);
+  assert.equal(core.textAt('egfr', 'gfr'), 1);
+});
+
+test('an English product name goes by the Korean name the criteria use', () => {
+  const row = (code, name, coverage = '급여') => [code, name, '', '', coverage, '', '', '', '', 'sacubitril + valsartan', '', '217'];
+  const index = { aliases: { entresto: 'sacubitril + valsartan' }, names: { entresto: ['1', '2', '3'] },
+    rows: [row('1', '엔트레스토필름코팅정50밀리그램_(50mg/1정)'), row('2', '엔트레스토필름코팅정100밀리그램'), row('3', '엔트정', '삭제')] };
+  const [brand, classes] = core.brandQuery(index, 'entresto 50mg');
+  assert.equal(brand, '엔트레스토');
+  assert.deepEqual([...classes], ['217']);
+  assert.ok(core.titleNamesBrand('Sacubitril· Valsartan 경구제 (품명: 엔트레스토필름코팅정 50㎎ 등)', brand));
+});

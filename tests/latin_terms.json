@@ -1,0 +1,77 @@
+[
+[
+"방사선(ct) 촬영",
+"ct",
+true
+],
+[
+"injection therapy",
+"ct",
+false
+],
+[
+"hct 30% 이하",
+"ct",
+false
+],
+[
+"activity",
+"ct",
+false
+],
+[
+"egfr 60 미만",
+"gfr",
+true
+],
+[
+"mcrpc 환자",
+"crpc",
+true
+],
+[
+"fdg-pet 검사",
+"pet",
+true
+],
+[
+"leukotriene 조절제 competact",
+"pet",
+false
+],
+[
+"ctla-4",
+"ct",
+true
+],
+[
+"hiv 감염",
+"iv",
+false
+],
+[
+"emct2",
+"ct",
+false
+],
+[
+"stent-graft",
+"tent",
+false
+],
+[
+"bistent",
+"stent",
+true
+],
+[
+"척추 mri",
+"mri",
+true
+],
+[
+"비소세포폐암",
+"세포",
+true
+]
+]

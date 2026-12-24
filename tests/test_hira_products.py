@@ -992,3 +992,6 @@ def test_official_english_names_find_listed_products_only_when_they_mean_one_ing
     assert {name: index["aliases"][name] for name in before["aliases"]} == before["aliases"]
     assert product_results(index, "Lipitor 10mg")[0]["insurance_code"] == "111111111"
     assert [row["insurance_code"] for row in product_results(index, "Herceptin")] == ["111111113"]
+    assert index["rows"][0][1] == "가나정10밀리그램"
+    assert brand_query(index, "Lipitor 10mg")[0] == brand_query(index, "가나정")[0] == "가나"
+    assert brand_query(index, "가나플러스정")[0] == brand_query(index, "Lipitor Plus")[0]

@@ -19,7 +19,17 @@ function documentMayMatch(grams,phrase){
   return true;
 }
 const koreanPhrase=text=>/^[가-힣 ]+$/.test(text);
-const phraseIn=(field,phrase)=>field.includes(phrase)||(koreanPhrase(phrase)&&compactName(field).includes(compactName(phrase)));
+// CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR.
+const latinStarts=new Map();
+function textAt(text,term){
+  const at=text.indexOf(term);
+  if(at<0||!/^[a-z]{2,4}$/.test(term))return at;
+  if(!latinStarts.has(term))latinStarts.set(term,new RegExp(`(?<![a-zà-öø-ɏ])(?:${term}|[em]${term}(?![a-zà-öø-ɏ]))`));
+  const hit=text.match(latinStarts.get(term));
+  return hit?hit.index+hit[0].length-term.length:-1;
+}
+const textIn=(text,term)=>textAt(text,term)>=0;
+const phraseIn=(field,phrase)=>textIn(field,phrase)||(koreanPhrase(phrase)&&compactName(field).includes(compactName(phrase)));
 const noticeCode=/^(?:(?:고시|공고)\s*)?제?\s*((?:19|20)[0-9]{2}-[0-9]{1,4})\s*호?$/;
 const codeShape=/^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z]|[0-9]{4}[0-9A-Z]{2}[A-Z]{3}|[A-Z][0-9]{4,5}|[가나다라마바사아자차카타파하거너더러머버서어저처고노도로모보소오조초][0-9]{2,4}(?:[가-힣][0-9]{1,2}|-[0-9]{1,3})?|[A-Z][0-9]{2}(?:\.[0-9]{1,3})?|[A-Z][0-9]{7}|[0-9]{6})$/;
 const latinFeeCode=/^[A-Z]{2}[0-9]{3,4}$/;
@@ -170,7 +180,11 @@ function brandQuery(index,phrase){
   const rows=index.rows.filter(row=>codes.has(row[0]));
   if(!rows.length)return null;
   const current=rows.filter(row=>row[4]!=='삭제');
-  return [key.replace(productFormEnd,''),new Set((current.length?current:rows).map(row=>row[11]).filter(Boolean))];
+  const shown=current.length?current:rows,classes=new Set(shown.map(row=>row[11]).filter(Boolean));
+  if(/[가-힣]/.test(key))return [key.replace(productFormEnd,''),classes];
+  // Criteria name the Korean product, so an English name goes by the shortest one it stands for.
+  const names=shown.map(row=>productQuery(row[1].split(/[_(]/)[0])[0].replace(productFormEnd,'')).filter(Boolean);
+  return [names.sort((a,b)=>a.length-b.length||(a<b?-1:a>b?1:0))[0]||key,classes];
 }
 function titleNamesBrand(title,brand){
   const clauses=title.matchAll(/\(\s*품명\s*[:∶]?\s*([^)]*)\)/g);
@@ -301,16 +315,16 @@ const criterionRank=(record,terms)=>{
   if(terms.some(term=>phraseIn(title,term)||phraseIn(aliases,term)))return 3;
   const className=normalizeSearchText(record.class_header||'').replace(/^\[\d+\] */,'');
   const classDisplay=normalizeSearchText(classDisplayText(record));
-  if(terms.some(term=>className.includes(term)||classDisplay.includes(term)))return 2;
+  if(terms.some(term=>textIn(className,term)||textIn(classDisplay,term)))return 2;
   if(className.startsWith('[일반원칙]')){
     const text=normalizeSearchText(record.body||'');
     const heading=text.match(SCOPE_HEADING);
     if(heading){
       const names=scopeClassNames(text.slice(heading[0].length));
-      return names.some(name=>terms.some(term=>name.includes(term)))?2:0;
+      return names.some(name=>terms.some(term=>textIn(name,term)))?2:0;
     }
     const statement=text.match(SCOPE_STATEMENT);
-    if(statement&&terms.some(term=>statement[1].includes(term)))return 1;
+    if(statement&&terms.some(term=>textIn(statement[1],term)))return 1;
   }
   return 0;
 };
@@ -668,7 +682,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     if(code&&record.cited_codes?.includes(code))return [2,-2,'본문에서 코드 언급'];
     if(phraseIn(record.nameFields?.[0]??normalizeSearchText(record.title),phrase))return [2,-5,'제목 문구 일치'];
     if(phraseIn(record.nameFields?.[1]??normalizeSearchText(record.aliases||''),phrase))return [2,-4,'다른 이름에 포함'];
-    if((record.searchFields?.[1]??normalizeSearchText(record.body)).includes(phrase))return [2,-3,'본문 문구 일치'];
+    if(textIn(record.searchFields?.[1]??normalizeSearchText(record.body),phrase))return [2,-3,'본문 문구 일치'];
     if(navigational.get(record.key)&&record.sequence.endsWith(navigational.get(record.key)))
       return [2,-2,'기준명·코드 근거 연결'];
     return [2,-1,'검색 문구 일치'];
@@ -1012,6 +1026,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

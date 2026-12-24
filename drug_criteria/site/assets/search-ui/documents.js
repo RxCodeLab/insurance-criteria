@@ -4,9 +4,9 @@ const byRole=(a,b)=>roleRank(a.role)-roleRank(b.role)||a.ordinal-b.ordinal;
 function groupDocuments(records){return groupsBy(records,'sequence').map(items=>items.sort(byRole)).sort((a,b)=>byNewest(a[0],b[0]))}
 function documentMatch(record,terms){
   const body=record.body.replace(/\s+/g,' ').trim(),folded=body.toLowerCase();
-  const term=terms.find(value=>folded.includes(value));
+  const term=terms.find(value=>SearchCore.textIn(folded,value));
   if(term){
-    const hit=folded.indexOf(term),start=Math.max(0,hit-24),end=hit+term.length+48;
+    const hit=SearchCore.textAt(folded,term),start=Math.max(0,hit-24),end=hit+term.length+48;
     const match=el('p',undefined,'document-match');
     match.append(start?'…':'',body.slice(start,hit),el('mark',body.slice(hit,hit+term.length)),
       body.slice(hit+term.length,end),end<body.length?'…':'');
@@ -18,7 +18,7 @@ function documentMatch(record,terms){
     ['고시번호',`제${record.notice_number}호`,[`고시 제${record.notice_number}호`.toLowerCase()]],
     ['파일명','',[record.title.replace(/\s+/g,' ').trim().toLowerCase()]],
   ];
-  const labels=fields.filter(([, ,values])=>terms.some(value=>values.some(field=>field.includes(value))))
+  const labels=fields.filter(([, ,values])=>terms.some(value=>values.some(field=>SearchCore.textIn(field,value))))
     .map(([label,value])=>value?`${label} ${value}`:label);
   return labels.length?el('p',`${labels.join(', ')} 일치`,'document-match'):null;
 }

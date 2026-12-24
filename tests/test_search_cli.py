@@ -2,6 +2,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -460,3 +461,10 @@ def test_a_title_match_needs_no_label_but_other_reasons_keep_theirs():
     assert group_summary(group("제목 문구 일치")) == ""
     assert group_summary(group("다른 이름으로 일치")) == "다른 이름으로 일치"
     assert group_summary(group("제목 문구 일치", other)).startswith("다른 판의 제목 문구 일치")
+
+
+def test_a_short_latin_term_counts_at_the_start_of_a_word_and_not_inside_another_one():
+    from drug_criteria.search.query_shape import text_in
+
+    for text, term, found in json.loads((Path(__file__).parent / "latin_terms.json").read_text(encoding="utf-8")):
+        assert text_in(text, term) is found, (term, text)

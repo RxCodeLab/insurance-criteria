@@ -117,8 +117,15 @@ def korean_phrase(text: str) -> bool:
     return bool(re.fullmatch(r"[가-힣 ]+", text))
 
 
+def text_in(text: str, phrase: str) -> bool:
+    """CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR."""
+    if phrase not in text or not re.fullmatch(r"[a-z]{2,4}", phrase):
+        return phrase in text
+    return bool(re.search(rf"(?<![a-zà-öø-ɏ])(?:{phrase}|[em]{phrase}(?![a-zà-öø-ɏ]))", text))
+
+
 def phrase_in(field: str, phrase: str) -> bool:
-    return (phrase in normalize_query_text(field)
+    return (text_in(normalize_query_text(field), phrase)
             or (korean_phrase(phrase) and compact_name(phrase) in compact_name(field)))
 
 
@@ -287,7 +294,11 @@ def brand_query(index, phrase):
         return None
     current = [row for row in rows if row[4] != "삭제"] or rows
     classes = {row[11] for row in current if len(row) > 11 and row[11]}
-    return product_base(key), classes
+    if re.search(r"[가-힣]", key):
+        return product_base(key), classes
+    # Criteria name the Korean product, so an English name goes by the shortest one it stands for.
+    names = {product_base(product_query(re.split(r"[_(]", row[1])[0])[0]) for row in current} - {""}
+    return min(names, key=lambda name: (len(name), name), default=key), classes
 
 
 def title_names_brand(title, brand):
