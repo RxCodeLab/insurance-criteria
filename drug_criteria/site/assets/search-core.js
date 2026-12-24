@@ -473,19 +473,25 @@ const titleHas=(title,word)=>/^[a-z]+$/.test(word)?new RegExp(`(?<![a-z])${word}
   compactName(title).includes(word);
 function titleCandidates(lookup,phrase,candidates,rows,state){
   const words=lookup?contentWords(lookup,phrase):[];
+  // 3제 and 2제 name different criteria, so a number has to be in the title too.
+  const numbers=normalizeSearchText(phrase).split(' ').filter(word=>/[0-9]/.test(word)).map(compactName);
   // A title rarely says the dosage form, so a query that names one keeps the form-checked order.
   if(words.length<2||candidates.codes.length||candidates.relations.length||
     queryForms(lookup.scoring,lookupWords(phrase))[0].size)return candidates;
   const found=new Map();
   for(const row of rows){
-    if(!words.every(word=>titleHas(row.title,word)))continue;
-    const order=[Number(state(row)!=='시행 중'),Array.from(compactName(row.title)).length,row.key];
-    if(!found.has(row.key)||compareKeys(order,found.get(row.key))<0)found.set(row.key,order);
+    const title=compactName(row.title);
+    if(!words.every(word=>titleHas(row.title,word))||!numbers.every(word=>title.includes(word)))continue;
+    const ended=Number(state(row)!=='시행 중'),edition=[ended,-Number(row.effective_date||0),row.sequence||''];
+    if(!found.has(row.key)||compareKeys(edition,found.get(row.key).edition)<0)
+      found.set(row.key,{row,edition,order:[ended,Array.from(title).length,row.key]});
   }
-  return {...candidates,titles:[...found.values()].sort(compareKeys).map(order=>order[2])};
+  return {...candidates,titles:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(entry=>entry.row)};
 }
+// Everyday words the notices never use, with the name KDCA (독감) and MOHW (스케일링) give for the same thing.
+const OFFICIAL_NAMES=new Map([['독감','인플루엔자'],['스케일링','치석제거']]);
 function searchWords(lookup,phrase){
-  const words=lookup?contentWords(lookup,phrase):[];
+  const words=lookup?contentWords(lookup,phrase).map(word=>OFFICIAL_NAMES.get(word)??word):[];
   return [...new Set([...(words.length>1?[words.join(' ')]:[]),...words])].filter(word=>word!==phrase);
 }
 const WORD_LIMIT=3,WORD_SHARE=.05;
@@ -689,14 +695,15 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     ranked.push([[tier,weight,...memberKey(best)],members]);
   }
   const ordered=ranked.sort((a,b)=>compareKeys(a[0],b[0])).map(entry=>entry[1]);
-  const named=[['titles','whole_phrase',TITLE_WORDS],['relations','related','관련 기준']];
-  for(const [source,tier,matchType] of named)for(const key of candidates[source]||[]){
+  const named=[...(candidates.titles||[]).map(row=>[row.key,row]),...(candidates.relations||[]).map(key=>[key])];
+  for(const [key,titled] of named){
     if(found.get(key)?.length)continue;
     const editions=recordsOf(key),matching=editions.filter(qualifies).sort(memberOrder);
     if(!matching.length)continue;
     found.set(key,matching);
     const members=[...matching,...editions.filter(record=>!qualifies(record)).sort(memberOrder)];
-    Object.assign(members,{tier,matchType,matched:matching[0],representative:matching[0]});
+    Object.assign(members,titled?{tier:'whole_phrase',matchType:TITLE_WORDS,matched:titled,representative:matching[0]}:
+      {tier:'related',matchType:'관련 기준',matched:matching[0],representative:matching[0]});
     ordered.push(members);
   }
   const similar=[];

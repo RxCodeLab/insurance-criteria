@@ -375,8 +375,8 @@ function rankedCriteria(terms){
     const navigational=view?.assignmentDay===coverageDates.current()?view.navigational:new Map();
     if(responsePin&&datedStatus()==='ready'&&!records.length&&!brand&&!assignments.size&&!navigational.size)
       candidates=SearchCore.benefitCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],careState);
-    if(!records.length&&!brand&&!assignments.size&&!navigational.size)
-      candidates=SearchCore.titleCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],careState);
+    if(!brand&&!assignments.size&&!navigational.size&&!records.some(qualifies))
+      candidates=SearchCore.titleCandidates(data.lookup.value,effective[0]||'',candidates,(rows||[]).filter(qualifies),careState);
     return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational});
   }

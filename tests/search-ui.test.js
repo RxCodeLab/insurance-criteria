@@ -56,7 +56,7 @@ test('the document count link uses a shortcut only for completed document-only r
     const docs = document.getElementById('sec-docs');
     assert.ok(docs);
     const link = nodes.get('#result-counts').children.at(-1);
-    assert.equal(link.textContent, hasCriteria ? '고시문 1건' : '고시 목록으로 이동');
+    assert.equal(link.textContent, hasCriteria ? '고시·첨부 1건' : '고시 목록으로 이동');
     assert.equal(link.className, hasCriteria ? 'jump-link' : 'jump-link documents-shortcut');
     docs.open = false;
     link.fire('click', { preventDefault() {} });
@@ -76,7 +76,7 @@ test('the document count link becomes a shortcut once the product lookup finds n
   });
   await settled();
   const pending = nodes.get('#result-counts').children.at(-1);
-  assert.equal(pending.textContent, '고시문 1건');
+  assert.equal(pending.textContent, '고시·첨부 1건');
   assert.equal(pending.className, 'jump-link');
   finishProducts({ build: 'current', grams: {} });
   await settled();

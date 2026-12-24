@@ -617,8 +617,6 @@ def main() -> None:
     candidates = lookup_candidates(lookup, effective, posted_codes.get(code, ()))
     if published_inputs and not (records or brand or assignments or navigational):
         candidates = benefit_candidates(lookup, effective, candidates, (row for editions in by_key.values() for row in editions))
-    if lookup and coverage and target_day and not (records or brand or assignments or navigational):
-        candidates = title_candidates(lookup, effective, candidates, [row for editions in by_key.values() for row in editions])
     records_of = lambda key: by_key.get(key, [])
 
     def qualifies(record):
@@ -628,6 +626,9 @@ def main() -> None:
         return all(facets.get(key) == value or key == "type" and value == "급여기준 (전체)"
                    for key, value in filters.items())
 
+    if lookup and coverage and target_day and not (brand or assignments or navigational or any(map(qualifies, records))):
+        candidates = title_candidates(lookup, effective, candidates,
+                                      [row for editions in by_key.values() for row in editions if qualifies(row)])
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,
                                           assignments=assignments, qualifies=qualifies, code=code, navigational=navigational)

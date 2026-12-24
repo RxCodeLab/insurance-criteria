@@ -112,7 +112,7 @@ class Candidates:
     codes: tuple[str, ...] = ()
     relations: tuple[str, ...] = ()
     semantic: tuple[str, ...] = ()
-    titles: tuple[str, ...] = ()
+    titles: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -289,17 +289,26 @@ def title_candidates(lookup, phrase, candidates, rows):
     if (len(words) < 2 or candidates.codes or candidates.relations
             or query_forms(lookup["scoring"], lookup_words(phrase))[0]):
         return candidates
+    # 3제 and 2제 name different criteria, so a number has to be in the title too.
+    numbers = [compact_name(word) for word in normalize_search_text(phrase).split(" ") if re.search("[0-9]", word)]
     found = {}
     for row in rows:
-        if all(title_has(row["title"], word) for word in words):
-            order = row.get("care_state") != "시행 중", len(compact_name(row["title"])), row["key"]
-            found[row["key"]] = min(order, found.get(row["key"], order))
-    return replace(candidates, titles=tuple(key for _, _, key in sorted(found.values())))
+        title = compact_name(row["title"])
+        if all(title_has(row["title"], word) for word in words) and all(word in title for word in numbers):
+            ended = row.get("care_state") != "시행 중"
+            edition = ended, -int(row.get("effective_date") or 0), row.get("sequence") or ""
+            if row["key"] not in found or edition < found[row["key"]][0]:
+                found[row["key"]] = edition, (ended, len(title), row["key"]), row
+    return replace(candidates, titles=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])))
+
+
+# Everyday words the notices never use, with the name KDCA (독감) and MOHW (스케일링) give for the same thing.
+OFFICIAL_NAMES = {"독감": "인플루엔자", "스케일링": "치석제거"}
 
 
 def search_words(lookup, phrase):
     """Shorter searches to offer when nothing holds the whole phrase."""
-    words = content_words(lookup, phrase) if lookup else []
+    words = [OFFICIAL_NAMES.get(word, word) for word in content_words(lookup, phrase)] if lookup else []
     return [word for word in dict.fromkeys(([" ".join(words)] if len(words) > 1 else []) + words) if word != phrase]
 
 
@@ -536,15 +545,15 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
                        CriterionGroup("whole_phrase" if tier == 0 and weight > 0 else MATCH_TIERS[tier],
                                       members, label, best, representative)))
     direct = [group for _, group in sorted(ranked, key=lambda entry: entry[0])]
-    named = [(key, "whole_phrase", TITLE_WORDS) for key in candidates.titles]
-    for key, tier, label in (*named, *((key, "related", "관련 기준") for key in candidates.relations)):
+    for key, titled in (*((row["key"], row) for row in candidates.titles), *((key, None) for key in candidates.relations)):
         if found.get(key):
             continue
         editions = records_of(key)
         if matching := sorted((record for record in editions if qualifies(record)), key=member_key):
             found[key] = matching
             members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
-            direct.append(CriterionGroup(tier, members, label, matching[0], matching[0]))
+            direct.append(CriterionGroup("whole_phrase", members, TITLE_WORDS, titled, matching[0]) if titled else
+                          CriterionGroup("related", members, "관련 기준", matching[0], matching[0]))
     for key in candidates.semantic:
         if found.get(key):
             continue

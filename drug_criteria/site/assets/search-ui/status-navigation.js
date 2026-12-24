@@ -332,7 +332,7 @@ function renderStatus(){
     hiraLink,
     !direct&&hiraCount&&document.getElementById('product-criterion')?count(1,'급여기준','개','product-criterion'):null,
     count(productCount,'허가','개',productName?'mfds-product':'sec-mfds',productLabel),
-    data.criteria.state!=='failed'&&count(documentCount||Number(view.documentsPending&&matchesFilters(documentFacets)),'고시문','건','sec-docs',view.documentsPending?'고시문':null),
+    data.criteria.state!=='failed'&&count(documentCount||Number(view.documentsPending&&matchesFilters(documentFacets)),'고시·첨부','건','sec-docs',view.documentsPending?'고시·첨부':null),
   ].filter(Boolean);
   if(links.length>1){
     const sections=[...root.children],positions=new Map();
