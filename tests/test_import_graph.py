@@ -135,6 +135,7 @@ ALLOWED_IMPORTS = {
     "contracts.source_authorization": {"contracts.mfds_permits"},
     "contracts.mfds_permits": set(),
     "contracts.lookup_text": set(),
+    "contracts.notice_links": set(),
     "contracts.permit_names": set(),
     "site.source_manifest": {"contracts.procedure_names", "contracts.criterion_codes", "contracts.criteria_constants", "contracts.criterion_text",
                              "contracts.public_paths", "contracts.source_authorization", "contracts.table_records", "contracts.mfds_permits",
@@ -401,6 +402,7 @@ ALLOWED_IMPORTS = {
         "infra.common", "l1.benefit_patch", "l1.benefit_records", "parsing.benefit", "parsing.hira_drug",
     },
     "l1.benefit_records": {"contracts.text_normalization", "infra.common"},
+    "l1.benefit_stays": {"contracts.notice_links", "l1.benefit_records"},
     "l1.benefit_succession": set(),
     "l1.drug_evidence": {
         "contracts.criteria_constants", "contracts.drug_l1", "contracts.law_fields", "contracts.publication",
@@ -426,7 +428,9 @@ ALLOWED_IMPORTS = {
     "l1.hira_records": {"contracts.hira_records", "contracts.text_normalization", "infra.checked_files"},
     "l1.mohw_benefit": {
         "contracts.ledger_successions", "contracts.text_normalization", "infra.common", "l1.benefit_effective",
-        "l1.benefit_patch", "l1.benefit_portal", "l1.benefit_records", "parsing.benefit", "sources.law.benefit",
+        "l1.benefit_patch", "l1.benefit_portal", "l1.benefit_records", "l1.benefit_stays",
+        "parsing.benefit",
+        "sources.law.benefit",
     },
     "l1.mohw_drug": {
         "contracts.criteria_constants", "contracts.drug_l1", "contracts.law_fields", "contracts.ledger_successions",

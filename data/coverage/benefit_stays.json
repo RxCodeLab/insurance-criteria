@@ -1,0 +1,45 @@
+[
+  {
+    "notice_no": "2023-181",
+    "items": ["mohw_benefit:5f306946052d9cbe473cd745"],
+    "from": "20231005",
+    "until": null,
+    "prior_applies": false,
+    "effect": "요양기관에서 한시적 비급여로 실시할 수 있음",
+    "post": "1488892",
+    "finding": "서울행정법원 2023.10.5. 결정으로 효력이 정지되었고 2025.7.15. 결정으로 항소심 판결선고일부터 30일까지 연장되었다. 해제 안내는 없다. 2023.10.6. 안내(게시글 378463)가 한시적 비급여 실시를 안내한다.",
+    "reviewed_on": "20261225"
+  },
+  {
+    "notice_no": "2024-222",
+    "items": ["mohw_benefit:b887bff423eb6f2e0cda45da", "mohw_benefit:f1115253afc2bf10bcd05449"],
+    "from": "20241129",
+    "until": null,
+    "prior_applies": true,
+    "post": "1483793",
+    "finding": "2024.11.29. 결정으로 시행 전에 효력이 정지되었고 변경 전 급여기준이 적용된다. 해제 안내는 없다.",
+    "reviewed_on": "20261225"
+  },
+  {
+    "notice_no": "2024-184",
+    "items": ["mohw_benefit:99049200d8a5016312508ad6", "mohw_benefit:e14cb59726f93dbb1ab3347d", "mohw_benefit:ed3696b3dec51196f37f553d"],
+    "from": "20250226",
+    "until": null,
+    "prior_applies": true,
+    "effect": "본인부담률 80% 유지",
+    "post": "1484886",
+    "finding": "서울고등법원 2025.2.26. 결정으로 시행 전에 효력이 정지되었고 변경 전 급여기준과 본인부담률이 적용된다. 해제 안내는 없다.",
+    "reviewed_on": "20261225"
+  },
+  {
+    "notice_no": "2024-297",
+    "items": ["mohw_benefit:2a80040483e5d6aa83b5569e"],
+    "from": "20250214",
+    "until": "20260206",
+    "prior_applies": false,
+    "effect": "한시적 비급여로 적용될 수 있음",
+    "post": "1489011",
+    "finding": "중앙행정심판위원회 2025.2.14. 결정으로 요추용 골대체제 기준의 효력이 정지되었고 2026.2.6. 해제되었다. 정지 안내는 게시글 1484705이다.",
+    "reviewed_on": "20261225"
+  }
+]

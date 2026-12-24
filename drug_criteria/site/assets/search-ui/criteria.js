@@ -21,6 +21,14 @@ function criterionPath(record){
     .replace(/[^0-9a-z가-힣]+/g,'-').replace(/^-|-$/g,'').slice(0,80).replace(/-$/,'');
   return `criteria/${encodeURIComponent(slug||'criteria')}.html`;
 }
+// The same sentences as contracts/site_series.py stay_line.
+function stayLine(stay){
+  const notice=`고시 제${stay.notice_no}호`,day=dateLabel(stay.from);
+  if(stay.state==='lifted')return `${day}부터 집행정지되었다가 ${dateLabel(stay.until)} 해제되어 다시 적용됨`;
+  const effect=stay.effect?` (${stay.effect})`:'';
+  return stay.state==='stayed'?`${notice}가 집행정지되어 ${day}부터 적용되지 않음${effect}`
+    :`${notice}의 변경이 집행정지(${day} 결정)되어 변경 전 기준이 적용됨${effect}`;
+}
 function revisionNode(record,latest,primary=false,recent=null){
   const hira=Boolean(record.hira_url);
   const revision=el('div',undefined,primary?'criterion-revision is-primary':'criterion-revision');
@@ -146,6 +154,7 @@ function revisionNode(record,latest,primary=false,recent=null){
     if(!filterHost||!primary)revision.append(attachment);
   }
   const evidence=[
+    record.stay?stayLine(record.stay):'',
     record.notice_issued?`고시 발령일 ${dateLabel(record.notice_issued)}, ${dateLabel(record.effective_date)}부터 소급 적용`:'',
     record.valid_to?`${dateLabel(record.valid_to)} 종료 (해당일 제외)`:'',
     record.end_unknown&&!(filterHost&&primary)?'종료일 미확인':'',
@@ -153,6 +162,10 @@ function revisionNode(record,latest,primary=false,recent=null){
     record.partial?'본문 일부만 확인':'',
     record.date_note||'',
   ].filter(Boolean);
+  if(record.stay){
+    const link=el('a','복지부 집행정지 안내');link.href=record.stay.url;link.target='_blank';link.rel='noopener';
+    evidence.splice(1,0,link);
+  }
   if(evidence.length)revision.append(facts(evidence));
   if(record.notice_history?.length){
     const steps=el('ul');

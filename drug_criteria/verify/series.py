@@ -10,8 +10,8 @@ import pdfplumber
 from drug_criteria.contracts.onc_titles import (
     disambiguate, dropped_words, item_parts, regimen_field, regimen_head, regimen_title, title_unknown,
 )
-from drug_criteria.contracts.paths import LEDGER_SUCCESSIONS
-from drug_criteria.contracts.site_series import SERIES_LABELS, hira_attribution, printed_pages
+from drug_criteria.contracts.paths import BENEFIT_STAYS, LEDGER_SUCCESSIONS
+from drug_criteria.contracts.site_series import SERIES_LABELS, STAY_ACTIONS, hira_attribution, printed_pages
 from drug_criteria.infra.common import file_sha256, today_kst, validate_credential_fields
 from drug_criteria.l1.benefit_inputs import parse_notice
 from drug_criteria.l1.mohw_benefit import consolidate
@@ -69,7 +69,8 @@ def load_benefit(data):
                     "attachment_ordinal": ordinal, "attachment_sha256": attachments[seq, ordinal]["sha256"],
                     "locator": {"instruction": instruction["ordinal"]},
                 })
-    rows, issues = consolidate(normalized, successions=json.loads(LEDGER_SUCCESSIONS.read_bytes()))
+    rows, issues = consolidate(normalized, successions=json.loads(LEDGER_SUCCESSIONS.read_bytes()),
+                               stays=json.loads(BENEFIT_STAYS.read_bytes()))
     if not rows:
         raise ValueError("보험급여 고시에서 확인된 기준이 없습니다")
     documents = []
@@ -259,6 +260,11 @@ def guideline_book(root):
     return rows, len(unplaced)
 
 
+def published_action(row):
+    return STAY_ACTIONS.get(row["source"].get("stay", {}).get("state")) or (
+        "수록 기준" if row["action"] == "baseline" else row["action"])
+
+
 def series_document(row, series, *, hira_book_mode="links", attachment_name=None):
     source = row["source"]
     hira = series != "mohw_benefit"
@@ -269,7 +275,7 @@ def series_document(row, series, *, hira_book_mode="links", attachment_name=None
     evidence = {field: source[field] for field in ("end_unknown", "unverified_from", "partial", "baseline_date",
                                                    "notice_url", "notice_history", "notice_checked_through",
                                                    "notice_earlier_unknown", "notice_deleted", "date_note",
-                                                   "notice_intervals", "moved_to")
+                                                   "notice_intervals", "moved_to", "stay")
                 if field in source}
     if not hira and (row["valid_from"] or "9") < (source.get("issued") or ""):
         evidence["notice_issued"] = source["issued"]
@@ -301,7 +307,7 @@ def series_document(row, series, *, hira_book_mode="links", attachment_name=None
         "attachments": [{"ordinal": ordinal, "original_name": attachment_name or label, "sha256": source["attachment_sha256"],
                          **({"hira_url": url} if hira else {})}],
         "entries": [{
-            "title": row["title"], "body": "" if link_only else row["text"], "action": "수록 기준" if row["action"] == "baseline" else row["action"],
+            "title": row["title"], "body": "" if link_only else row["text"], "action": published_action(row),
             "class_no": label, "class_header": path, "block_identity": key, "attachment_ordinal": ordinal,
             "series": series, "series_label": label, "source_url": url, "notice_label": notice_label,
             "valid_to": row["valid_to"] or "", "status": row["status"], **evidence,

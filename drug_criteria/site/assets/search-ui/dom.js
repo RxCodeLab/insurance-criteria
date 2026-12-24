@@ -13,9 +13,9 @@ const criterionRevisionDate=record=>[
   record.baseline_date&&!record.notice_url?`${dateLabel(record.baseline_date)} 기준 수록`:'',
   record.effective_date?`${dateLabel(record.effective_date)} 시행`:record.notice_deleted?`${dateLabel(record.notice_deleted)} 삭제`:record.date_note?'해당일 확인 불가':'시행일 미상',
 ].filter(Boolean).join(', ');
-const DATED_KINDS=new Set(['신설','변경','삭제']);
+const DATED_KINDS=new Set(['신설','변경','삭제','집행정지','집행정지 해제','변경 전 기준 적용']);
 const revisionDateText=record=>record.effective_date&&DATED_KINDS.has(record.action)&&!record.hira_url
-  ?`${dateLabel(record.effective_date)} 시행 (${record.action})`:criterionRevisionDate(record);
+  ?record.action==='집행정지'?`${dateLabel(record.effective_date)} 집행정지`:`${dateLabel(record.effective_date)} 시행 (${record.action})`:criterionRevisionDate(record);
 const bookSources={hira_onc:'심평원 항암요법',hira_guideline:'심평원 심사지침'};
 const sourceName=record=>bookSources[record.series]||(record.hira_url?'심평원 보험인정기준':'보건복지부 고시');
 const versionHeader=(record,separator=' ')=>{

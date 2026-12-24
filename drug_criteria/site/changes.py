@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 from drug_criteria.contracts.coverage_dates import member_state, notice_fragment, parse_date, revision_fragment, revision_member, serialize_date
-from drug_criteria.contracts.site_series import WORDING_STEPS, notice_member, series_name
+from drug_criteria.contracts.site_series import STAY_ACTIONS, WORDING_STEPS, notice_member, series_name
 from drug_criteria.search.names import iso_date
 from drug_criteria.site.assets import REVEAL_SCRIPT, compact_css, icon_links
 from drug_criteria.site.urls import SITE_URL
@@ -111,6 +111,6 @@ def atom_feed(changes, as_of):
         SubElement(entry, "updated").text = timestamp(day)
         SubElement(entry, "link", rel="alternate", href=SITE_URL + path)
         SubElement(entry, "link", rel="related", href=notice_url)
-        date_label = "삭제" if action == "삭제" else "시행"
+        date_label = action if action in ("삭제", STAY_ACTIONS["stayed"]) else "시행"
         SubElement(entry, "summary").text = f"{iso_date(day)} {date_label} · {series} · {notice or '고시 원문'}"
     return tostring(feed, encoding="utf-8", xml_declaration=True) + b"\n"

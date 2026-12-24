@@ -48,6 +48,7 @@ from drug_criteria.l1.benefit_records import (
     record_issue,
     revision_id,
 )
+from drug_criteria.l1.benefit_stays import apply_stays
 from drug_criteria.parsing.benefit import LIST_FROM_MIDDLE, OMISSION, instruction_targets, instruction_title, opens_at_later_group
 from drug_criteria.sources.law.benefit import notice_order
 
@@ -304,7 +305,7 @@ def end_successions(histories, documents, claims):
                 source["successor" if claim["treatment"] == "rename" else "merged_key"]["pending_from"] = pending
 
 
-def consolidate(documents, portal_rows=(), *, observations=None, audit=None, reconciliation=None, successions=()):
+def consolidate(documents, portal_rows=(), *, observations=None, audit=None, reconciliation=None, successions=(), stays=()):
     histories = defaultdict(list)
     aliases = {}
     pending_aliases = {}
@@ -532,6 +533,7 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
         history.append(revision)
         outcomes[id(entry)] = {"outcome": "applied", "item_id": identifier,
                                "revision_id": revision["revision_id"], "valid_from": date}
+    apply_stays(histories, stays, outcomes, observations)
     for document in documents:
         version = document["version"]
         entries = document["entries"]

@@ -7,6 +7,7 @@ from urllib.parse import quote, unquote
 
 from drug_criteria.contracts.coverage_dates import notice_fragment, revision_fragment, revision_member
 from drug_criteria.contracts.site_series import (
+    STAY_ACTIONS,
     attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, series_evidence,
     series_name, series_revision_date,
 )
@@ -34,7 +35,7 @@ def page_heading(title_text: str, names: dict | None) -> str:
     return f"{title_text} 급여기준 변경 이력{korean_suffix(names)}"
 
 
-DATED_KINDS = ("신설", "변경", "삭제")
+DATED_KINDS = ("신설", "변경", "삭제", *STAY_ACTIONS.values())
 BOOK_SOURCES = {"hira_onc": "심평원 항암요법", "hira_guideline": "심평원 심사지침"}
 CURRENT_NOTE = '<span class="notice-current" data-notice-current hidden></span>'
 
@@ -49,7 +50,8 @@ def related_heading(names: dict | None, related) -> str:
 
 def kind_date(record: dict) -> str:
     if record.get("effective_date") and record.get("action") in DATED_KINDS and not record.get("hira_url"):
-        return f'{iso_date(record["effective_date"])} 시행 · {record["action"]}'
+        word = "" if record["action"] == STAY_ACTIONS["stayed"] else "시행 · "
+        return f'{iso_date(record["effective_date"])} {word}{record["action"]}'
     return revision_date(record)
 
 
@@ -271,6 +273,9 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         date_role = ' data-notice-role="date"' if stepped else ""
         scope = " data-notice-scope" if stepped else ""
         evidence = series_evidence(record, iso_date) if series else []
+        if record.get("stay"):
+            evidence.insert(1, f'<a href="{html_escape(record["stay"]["url"])}" target="_blank" rel="noopener">'
+                               '복지부 집행정지 안내</a>')
         attachment = (f'<p class="meta">{html_escape(attachment_label(record))}</p>'
                       if record.get("attachment_name") else "")
         attribution = record.get("attribution")

@@ -17,8 +17,9 @@ SERIES_FIELDS = (
     "link_only", "book_pages", "attachment_name", "attachment_ordinal", "source_locator",
     "notice_url", "notice_history", "notice_checked_through", "notice_earlier_unknown", "notice_deleted",
     "notice_intervals",
-    "date_note", "notice_issued",
+    "date_note", "notice_issued", "stay",
 )
+STAY_ACTIONS = {"stayed": "집행정지", "lifted": "집행정지 해제", "resumed": "변경 전 기준 적용"}
 HIRA_TERMS = "공공누리 제4유형 (출처 표시 · 상업적 이용금지 · 변경금지)"
 
 
@@ -92,8 +93,19 @@ def successor_label(step):
     return f'대체 요법: {step["successor_title"]}{scope}'
 
 
+def stay_line(stay, date_label):
+    """What a court's stay means for this edition, in the words of the Ministry's notice."""
+    notice, day = f'고시 제{stay["notice_no"]}호', date_label(stay["from"])
+    if stay["state"] == "lifted":
+        return f'{day}부터 집행정지되었다가 {date_label(stay["until"])} 해제되어 다시 적용됨'
+    effect = f' ({stay["effect"]})' if stay.get("effect") else ""
+    if stay["state"] == "stayed":
+        return f"{notice}가 집행정지되어 {day}부터 적용되지 않음{effect}"
+    return f"{notice}의 변경이 집행정지({day} 결정)되어 변경 전 기준이 적용됨{effect}"
+
+
 def series_evidence(record, date_label):
-    evidence = []
+    evidence = [stay_line(record["stay"], date_label)] if record.get("stay") else []
     if record.get("notice_issued"):
         evidence.append(f'고시 발령일 {date_label(record["notice_issued"])}, '
                         f'{date_label(record["effective_date"])}부터 소급 적용')

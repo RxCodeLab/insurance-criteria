@@ -202,7 +202,7 @@ _BOOK_PROOF = _NOTICE_PROOF | {"attachment_ordinal", "baseline_date", "book_page
 SEARCH_PROOF_FIELDS = {
     "mohw_benefit": _NOTICE_PROOF | {"attachment_name", "attachment_ordinal", "end_unknown", "notice_issued",
                                    "notice_label", "partial", "series", "series_label", "source_locator", "status",
-                                   "unverified_from", "valid_to"},
+                                   "stay", "unverified_from", "valid_to"},
     "mohw_drug": _NOTICE_PROOF | {"attachment_ordinal", "coverage_ordinal", "valid_to"},
     "hira_drug": _NOTICE_PROOF | {"attachment_ordinal", "attribution", "valid_to"},
     "hira_onc": _BOOK_PROOF | {"date_note", "notice_checked_through", "notice_deleted", "notice_earlier_unknown",
