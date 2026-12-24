@@ -24,7 +24,7 @@ def row(key, title, body="본문", **fields):
 def sample():
     rows = [
         row("a", "Dapagliflozin 경구제(품명: 포시가정 10밀리그램 등)", "제2형 당뇨병 ＭＲＩ 검사–결과", aliases="다파글리플로진\n포시가"),
-        row("a", "Dapagliflozin 경구제", "이전 본문", sequence="90", effective_date="20240101", cited_codes=["v193"]),
+        row("a", "Dapagliflozin 경구제 (급여65720 –76호)", "이전 본문", sequence="90", effective_date="20240101", cited_codes=["v193"]),
         row("b", "무릎 관절강내 주사", "치환술 𠀋", series="mohw_benefit", sequence="7:r1", notice_number="",
             source_url="https://www.law.go.kr", page_path="criteria/b.html"),
         *(row(f"c{number:02}", f"기준 {number}", sequence=str(200 + number)) for number in range(20)),

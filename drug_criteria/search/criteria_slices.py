@@ -43,7 +43,7 @@ def _texts(rows: list[dict], members: list[dict]) -> set[str]:
     for row in rows:
         for view in (row, *(_dated(row, member) for member in members)):
             texts.update(normalize_query_text(field) for field in phrase_fields(view))
-            texts.update(compact_name(field) for field in (view["title"], view.get("aliases") or ""))
+            texts.update(compact_name(normalize_query_text(field)) for field in (view["title"], view.get("aliases") or ""))
     return texts
 
 
