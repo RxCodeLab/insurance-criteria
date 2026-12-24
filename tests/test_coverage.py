@@ -30,6 +30,7 @@ from drug_criteria.verify.coverage import (
     drug_date_members, load_registry, validate_staged,
 )
 from drug_criteria.verify.series import load_series, series_document
+from drug_criteria.verify.source_artifacts import valid_coverage
 from tests.site_test_support import normalized_document, search_db_document
 
 
@@ -219,6 +220,11 @@ def test_a_merged_criterion_links_to_the_ones_that_took_over(tmp_path, series_in
     *others, gone = sorted(json.loads(content)["benefit_members"], key=lambda member: member["item_id"])
     assert [link["title_display"] for link in gone["moved_to"]] == ["신생아 입원료", "신생아중환자실 입원료"]
     assert all("moved_to" not in member and "predecessor" not in member for member in others)
+    published = {"build_id": "fixture", "benefit_members": [{**member, "proof": []} for member in (gone, *others)]}
+    assert valid_coverage(published)
+    assert not valid_coverage({**published, "benefit_members": [{**gone, "proof": [], "moved_to": []}]})
+    assert not valid_coverage({**published, "benefit_members": [
+        {**gone, "proof": [], "moved_to": [{**gone["moved_to"][0], "note": 1}]}]})
     build_output(tmp_path / "public", replace(inputs, series_documents=documents, coverage=content))
     page = (tmp_path / "public" / gone["page_path"]).read_text()
     assert page.count("2026-01-01부터 이어지는 기준: ") == 2

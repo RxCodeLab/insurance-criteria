@@ -230,7 +230,7 @@ def valid_coverage(data):
                "phase", "publish_mode", "published_count", "published_unit", "publisher", "reference_history",
                "regime", "reuse_basis", "scope_label", "status"}
     fields = {
-        "benefit_members": members | {"conflicts", "domain", "page_path", "path_display", "title_display"},
+        "benefit_members": members | {"conflicts", "domain", "moved_to", "page_path", "path_display", "title_display"},
         "date_members": members | {"action", "attachment_ordinal", "earlier_unknown", "ledger_revision_id", "partial", "supersedes"},
         "sources": sources,
     }
@@ -258,6 +258,10 @@ def valid_coverage(data):
         for member in data.get(family, []):
             proof = member.get("proof", [])
             anchors = [member[key] for key in ("predecessor", "successor") if key in member]
+            if "moved_to" in member:
+                if not array(member["moved_to"], lambda link: isinstance(link, dict)) or not member["moved_to"]:
+                    return False
+                anchors += member["moved_to"]
             if (not known_records(anchors, revision)
                     or not known_records(proof, {"attachment_ordinal", "attachment_sha256", "checked_through", "locator"})
                     or any(not coverage_locator(item.get("locator", {})) for item in proof)):
