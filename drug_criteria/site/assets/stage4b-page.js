@@ -300,7 +300,7 @@
           const meta=elem('p',undefined,'meta');
           meta.append(link(row.notice?`보건복지부 고시 제${row.notice}호`:'보건복지부 고시 원문',row.official_url));
           meta.append(` · ${row.domain} · `,row.effective?elem('span',iso(row.effective)+' 시행','stage4b-token'):'',
-            ' · ',elem('span',status(row)),row.current_notice?' · 기준 그대로':'');
+            ' · ',elem('span',status(row)),row.current_notice?' · 이후 변경 없음':'');
           if(note?.history_label&&row.state!=='시행 중')meta.prepend(note.history_label);
           item.append(link(row.label,row.path));
           if(!leadPlaced&&row.current_notice&&CoverageDate.valid(row.checked_through)){

@@ -11,7 +11,7 @@ const CoverageDate=(()=>{
     return kst.toISOString().slice(0,10).replaceAll('-','');
   }
   const iso=value=>value.replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
-  const currentNoticeLine=checked=>`법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(${iso(checked)} 확인).`;
+  const currentNoticeLine=checked=>`고시 원문에 '현행이 아닙니다'로 나와도 이 기준은 이후 변경 없이 시행 중입니다(${iso(checked)} 확인).`;
   function state(member,value){
     if(!valid(value))return '';
     const start=member.valid_from,end=member.valid_to;
@@ -148,7 +148,7 @@ const CoverageDate=(()=>{
       note.hidden=!show;
       note.dataset.eligible=show?'true':'';
       note.dataset.checked=show?checked:'';
-      note.textContent=show?' 기준 그대로':'';
+      note.textContent=show?' 이후 변경 없음':'';
       refreshCurrentLead();
     }
     let currentQueued=false;
@@ -163,7 +163,7 @@ const CoverageDate=(()=>{
       if(!lead){lead=document.createElement('p');lead.id='notice-current-lead';lead.className='meta notice-current-lead';}
       const checked=notes[0].dataset.checked;
       lead.textContent=currentNoticeLine(checked);
-      for(const note of notes)note.textContent=' 기준 그대로'+(note.dataset.checked===checked?'':`(${iso(note.dataset.checked)} 확인)`);
+      for(const note of notes)note.textContent=' 이후 변경 없음'+(note.dataset.checked===checked?'':`(${iso(note.dataset.checked)} 확인)`);
       const scope=notes[0].closest('[data-current-scope]');
       if(scope.tagName==='LI'){if(scope.lastElementChild!==lead)scope.append(lead);}
       else{

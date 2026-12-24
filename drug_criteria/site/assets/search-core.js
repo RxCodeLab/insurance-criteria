@@ -312,7 +312,7 @@ const criterionRank=(record,terms)=>{
   return 0;
 };
 const MATCH_TIERS=['exact_code','exact_title_alias','whole_phrase','related','semantic'];
-const TIER_LABELS={semantic:'유사 기준'};
+const TIER_LABELS={semantic:'유사 기준'},TITLE_WORDS='제목에 낱말 모두 포함';
 const SIMILAR_NOTE='입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다.';
 const LOOKUP_LIMIT=10,LOOKUP_VERSION=3,LOOKUP_ORDER=['score','date','target'];
 const aliasNames=record=>String(record.aliases||'').split(/[\n,]/).map(normalizeSearchText).filter(Boolean);
@@ -476,13 +476,13 @@ function titleCandidates(lookup,phrase,candidates,rows,state){
   // A title rarely says the dosage form, so a query that names one keeps the form-checked order.
   if(words.length<2||candidates.codes.length||candidates.relations.length||
     queryForms(lookup.scoring,lookupWords(phrase))[0].size)return candidates;
-  const lengths=new Map();
+  const found=new Map();
   for(const row of rows){
-    if(words.every(word=>titleHas(row.title,word))&&state(row)==='시행 중')
-      lengths.set(row.key,Math.min(Array.from(compactName(row.title)).length,lengths.get(row.key)??Infinity));
+    if(!words.every(word=>titleHas(row.title,word)))continue;
+    const order=[Number(state(row)!=='시행 중'),Array.from(compactName(row.title)).length,row.key];
+    if(!found.has(row.key)||compareKeys(order,found.get(row.key))<0)found.set(row.key,order);
   }
-  const best=[...lengths].sort((a,b)=>a[1]-b[1]||compareValues(a[0],b[0])).map(([key])=>key);
-  return {...candidates,semantic:[...new Set([...best,...candidates.semantic])]};
+  return {...candidates,titles:[...found.values()].sort(compareKeys).map(order=>order[2])};
 }
 function searchWords(lookup,phrase){
   const words=lookup?contentWords(lookup,phrase):[];
@@ -689,13 +689,14 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     ranked.push([[tier,weight,...memberKey(best)],members]);
   }
   const ordered=ranked.sort((a,b)=>compareKeys(a[0],b[0])).map(entry=>entry[1]);
-  for(const key of candidates.relations||[]){
+  const named=[['titles','whole_phrase',TITLE_WORDS],['relations','related','관련 기준']];
+  for(const [source,tier,matchType] of named)for(const key of candidates[source]||[]){
     if(found.get(key)?.length)continue;
     const editions=recordsOf(key),matching=editions.filter(qualifies).sort(memberOrder);
     if(!matching.length)continue;
     found.set(key,matching);
     const members=[...matching,...editions.filter(record=>!qualifies(record)).sort(memberOrder)];
-    Object.assign(members,{tier:'related',matchType:'관련 기준',matched:matching[0],representative:matching[0]});
+    Object.assign(members,{tier,matchType,matched:matching[0],representative:matching[0]});
     ordered.push(members);
   }
   const similar=[];

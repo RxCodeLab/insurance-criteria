@@ -393,10 +393,10 @@ test('one lead sentence above the first eligible row and a marker on every eligi
   await null;
   assert.equal(note.hidden,false);
   assert.equal(later.hidden,false);
-  assert.equal(note.textContent,' 기준 그대로');
-  assert.equal(later.textContent,' 기준 그대로');
+  assert.equal(note.textContent,' 이후 변경 없음');
+  assert.equal(later.textContent,' 이후 변경 없음');
   assert.equal(placed.length,1);
-  assert.equal(placed[0].textContent,"법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(2026-12-08 확인).");
+  assert.equal(placed[0].textContent,"고시 원문에 '현행이 아닙니다'로 나와도 이 기준은 이후 변경 없이 시행 중입니다(2026-12-08 확인).");
   assert.equal(placed[0].hidden,false);
   page.controller.paintState(row({kind:'operative',start:'20250201',end:'20261101',checked:'20261208'},first));
   await null;
@@ -413,8 +413,8 @@ test('one lead sentence above the first eligible row and a marker on every eligi
   afterCheck.controller.paintState(beyond);
   await null;
   assert.equal(beyond.textContent,'2026-12-08까지 시행 중 확인');
-  assert.equal(note.textContent,' 기준 그대로');
-  assert.equal(placed.at(-1).textContent,"법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(2026-12-08 확인).");
+  assert.equal(note.textContent,' 이후 변경 없음');
+  assert.equal(placed.at(-1).textContent,"고시 원문에 '현행이 아닙니다'로 나와도 이 기준은 이후 변경 없이 시행 중입니다(2026-12-08 확인).");
 });
 
 
@@ -441,7 +441,7 @@ test('in a result card the lead sentence follows the facts row and later cards k
   page.controller.paintState({dataset:{kind:'operative',start:'20250201',checked:'20261208'},
     closest:selector=>selector==='[data-current-scope]'?scope:null});
   await null;
-  assert.equal(note.textContent,' 기준 그대로');
+  assert.equal(note.textContent,' 이후 변경 없음');
   assert.equal(placed.length,1);
 });
 
@@ -457,7 +457,7 @@ test('a card checked through another day keeps its own date beside the marker',a
     return note;
   });
   await null;
-  assert.deepEqual(notes.map(note=>note.textContent),[' 기준 그대로',' 기준 그대로(2026-12-05 확인)']);
+  assert.deepEqual(notes.map(note=>note.textContent),[' 이후 변경 없음',' 이후 변경 없음(2026-12-05 확인)']);
 });
 
 test('in a list row the lead sentence is appended after the status and date',async()=>{
@@ -475,5 +475,5 @@ test('in a list row the lead sentence is appended after the status and date',asy
   page.controller.paintState(mark);await null;
   assert.equal(appended.length,1);
   assert.match(appended[0].textContent,/2026-12-08 확인/);
-  assert.equal(note.textContent,' 기준 그대로');
+  assert.equal(note.textContent,' 이후 변경 없음');
 });

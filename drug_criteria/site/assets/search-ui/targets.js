@@ -168,7 +168,7 @@ function stage4bSection(id,title,matches){
       links.append(pinnedTargetLink(row.namespace==='3074384'?'심평원 출처':'출처',official));
       if(row.namespace==='criterion'&&row.current_notice&&CoverageDate.valid(row.checked_through)){
         item.dataset.currentScope='';
-        const note=el('span',' 기준 그대로','notice-current');
+        const note=el('span',' 이후 변경 없음','notice-current');
         Object.assign(note.dataset,{noticeCurrent:'',eligible:'true',checked:row.checked_through});
         line.append(note);
       }

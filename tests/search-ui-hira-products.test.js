@@ -258,7 +258,7 @@ for (const mobile of [false, true]) {
     assert.equal(status.children[0].tagName, 'P');
     assert.match(status.children[0].children.at(-1).href, /admRulId=37382/);
     assert.equal(price.firstElementChild.textContent, '약가기준 품목 4개 · 삭제·비급여 32개');
-    assert.match(nodes.get('#result-counts').textContent, /약가기준 품목 4개 · 삭제·비급여 32개/);
+    assert.match(nodes.get('#result-counts').textContent, /약가 4개/);
     assert.deepEqual(nodes.get('#result-counts').children.map(link=>link.href),['#sec-hira-products','#mfds-product']);
     const lead = price.children.find(node=>node.tagName==='ARTICLE');
     assert.match(lead.textContent, /멕쿨주.*보험코드 650500091/);

@@ -1,6 +1,6 @@
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from drug_criteria.contracts.criteria_constants import ROLE_ORDER
 from drug_criteria.contracts.procedure_names import procedure_map
@@ -99,6 +99,7 @@ MATCH_TIERS = ("exact_code", "exact_title_alias", "whole_phrase", "related", "se
 WORD_LIMIT = 3
 WORD_SHARE = 0.05
 TIER_LABELS = {"semantic": "유사 기준"}
+TITLE_WORDS = "제목에 낱말 모두 포함"
 LOOKUP_LIMIT = 10
 SIMILAR_NOTE = "입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다."
 LOOKUP_ORDER = ("score", "date", "target")
@@ -111,6 +112,7 @@ class Candidates:
     codes: tuple[str, ...] = ()
     relations: tuple[str, ...] = ()
     semantic: tuple[str, ...] = ()
+    titles: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -281,20 +283,18 @@ def title_has(title, word):
 
 
 def title_candidates(lookup, phrase, candidates, rows):
-    """Put criteria whose title holds every word first, however far apart the words are."""
+    """Criteria whose title holds every word, however far apart the words are: those in force first, then the shortest title."""
     words = content_words(lookup, phrase)
     # A title rarely says the dosage form, so a query that names one keeps the form-checked order.
     if (len(words) < 2 or candidates.codes or candidates.relations
             or query_forms(lookup["scoring"], lookup_words(phrase))[0]):
         return candidates
-    lengths = {}
+    found = {}
     for row in rows:
-        if row.get("care_state") == "시행 중" and all(title_has(row["title"], word) for word in words):
-            size = len(compact_name(row["title"]))
-            lengths[row["key"]] = min(size, lengths.get(row["key"], size))
-    # The shortest title says the least besides the words that were asked for.
-    best = sorted(lengths, key=lambda key: (lengths[key], key))
-    return Candidates(semantic=tuple(dict.fromkeys((*best, *candidates.semantic))))
+        if all(title_has(row["title"], word) for word in words):
+            order = row.get("care_state") != "시행 중", len(compact_name(row["title"])), row["key"]
+            found[row["key"]] = min(order, found.get(row["key"], order))
+    return replace(candidates, titles=tuple(key for _, _, key in sorted(found.values())))
 
 
 def search_words(lookup, phrase):
@@ -536,14 +536,15 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
                        CriterionGroup("whole_phrase" if tier == 0 and weight > 0 else MATCH_TIERS[tier],
                                       members, label, best, representative)))
     direct = [group for _, group in sorted(ranked, key=lambda entry: entry[0])]
-    for key in candidates.relations:
+    named = [(key, "whole_phrase", TITLE_WORDS) for key in candidates.titles]
+    for key, tier, label in (*named, *((key, "related", "관련 기준") for key in candidates.relations)):
         if found.get(key):
             continue
         editions = records_of(key)
         if matching := sorted((record for record in editions if qualifies(record)), key=member_key):
             found[key] = matching
             members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
-            direct.append(CriterionGroup("related", members, "관련 기준", matching[0], matching[0]))
+            direct.append(CriterionGroup(tier, members, label, matching[0], matching[0]))
     for key in candidates.semantic:
         if found.get(key):
             continue

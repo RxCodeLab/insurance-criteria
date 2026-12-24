@@ -590,18 +590,18 @@ def test_everyday_questions_are_read_the_same_way_in_both_runtimes():
     script = """
 const fs=require('fs'),core=require(process.argv[1]),{lookup,rows,questions}=JSON.parse(fs.readFileSync(0));
 console.log(JSON.stringify(questions.map(q=>[core.searchWords(lookup,q),core.lookupCandidates(lookup,[q]).semantic,
-  core.titleCandidates(lookup,q,core.lookupCandidates(lookup,[q]),rows,row=>row.care_state).semantic,
+  core.titleCandidates(lookup,q,core.lookupCandidates(lookup,[q]),rows,row=>row.care_state).titles||[],
   core.offeredWords([['a',0],['b',6],['c',5],['d',1],['e',2],['f',3]],100)])));"""
     browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True, input=json.dumps(
         {"lookup": lookup, "rows": rows, "questions": list(questions)})).stdout)
     for (question, words), shown in zip(questions.items(), browser):
         found = search.lookup_candidates(lookup, question)
         assert search.search_words(lookup, question) == words
-        assert shown == [words, list(found.semantic), list(search.title_candidates(lookup, question, found, rows).semantic),
+        assert shown == [words, list(found.semantic), list(search.title_candidates(lookup, question, found, rows).titles),
                          [list(row) for row in search.offered_words([("a", 0), ("b", 6), ("c", 5), ("d", 1), ("e", 2), ("f", 3)], 100)]]
     assert search.lookup_candidates(lookup, "치매약").semantic == search.lookup_candidates(lookup, "치매").semantic != ()
-    led = search.title_candidates(lookup, "척추 mri", search.lookup_candidates(lookup, "척추 mri"), rows).semantic
-    assert led[:2] == ("short", "long") and "inside" not in led
+    led = search.title_candidates(lookup, "척추 mri", search.lookup_candidates(lookup, "척추 mri"), rows).titles
+    assert led == ("short", "long", "ended")
     assert search.offered_words([("a", 0), ("b", 6), ("c", 5)], 100) == [("c", 5)]
     form = "척추 mri 주사"
     assert search.title_candidates(lookup, form, search.lookup_candidates(lookup, form), rows) == search.lookup_candidates(lookup, form)

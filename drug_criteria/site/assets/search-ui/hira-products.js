@@ -153,6 +153,7 @@ function showHiraProducts(){
     if(history.length){archived.push([ingredient,history]);archivedCount+=history.length;}
   }
   const shown=view.hiraRows.length-archivedCount;
+  view.hiraShown=shown;
   view.hiraLabel=`약가기준 품목 ${shown.toLocaleString()}개`+
     (exactCode&&inactive(exactCode)?` (${exactCode[4]})`:'')+
     (archivedCount?` · 삭제·비급여 ${archivedCount.toLocaleString()}개`:'');

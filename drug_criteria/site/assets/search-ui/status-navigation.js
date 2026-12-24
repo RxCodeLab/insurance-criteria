@@ -322,8 +322,8 @@ function renderStatus(){
     return [id,()=>link];
   };
   const {productName,productSummaryCount}=view.products;
-  const productLabel=productName&&productSummaryCount===1?`${productName} 허가 정보`:null;
-  const hiraLink=count(hiraCount,'약가기준 품목','개','sec-hira-products',view.hiraLabel);
+  const productLabel=productName&&productSummaryCount===1?'허가 정보':null;
+  const hiraLink=count(hiraCount,'약가','개','sec-hira-products',view.hiraShown?`약가 ${view.hiraShown.toLocaleString()}개`:'약가');
   const links=[
     direct?count(direct,'급여기준','개','sec-criteria',provisional?criteriaCount(view.criteria.filter(items=>items.tier!=='semantic')):null):null,
     count(similar,'유사 기준','개',view.criteriaList?.note?.parentElement?'similar-criteria':'sec-criteria'),
@@ -331,8 +331,8 @@ function renderStatus(){
     showDrugTargets()&&document.getElementById('sec-targets')?count(1,'약제 정보','개','sec-targets','약제 정보'):null,
     hiraLink,
     !direct&&hiraCount&&document.getElementById('product-criterion')?count(1,'급여기준','개','product-criterion'):null,
-    count(productCount,'식약처 허가 품목','개',productName?'mfds-product':'sec-mfds',productLabel),
-    data.criteria.state!=='failed'&&count(documentCount||Number(view.documentsPending&&matchesFilters(documentFacets)),'관련 고시문 및 첨부자료','건','sec-docs',view.documentsPending?documentsLabel:null),
+    count(productCount,'허가','개',productName?'mfds-product':'sec-mfds',productLabel),
+    data.criteria.state!=='failed'&&count(documentCount||Number(view.documentsPending&&matchesFilters(documentFacets)),'고시문','건','sec-docs',view.documentsPending?'고시문':null),
   ].filter(Boolean);
   if(links.length>1){
     const sections=[...root.children],positions=new Map();

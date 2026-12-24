@@ -432,13 +432,13 @@ test('S0435 renders the dated decision 39 lead and a mixed result keeps it once 
     await settled();
     const lead=()=>descendants(root).filter(node=>node.id==='notice-current-lead');
     assert.equal(lead().length,1);
-    assert.equal(lead()[0].textContent,"법제처에 '현행이 아닙니다'로 나와도 이 기준은 바뀌지 않았습니다(2026-12-12 확인).");
-    assert.match(lead()[0].parentElement.textContent,/SEEG Electrode.*제2022-248호 기준 그대로.*출처/);
+    assert.equal(lead()[0].textContent,"고시 원문에 '현행이 아닙니다'로 나와도 이 기준은 이후 변경 없이 시행 중입니다(2026-12-12 확인).");
+    assert.match(lead()[0].parentElement.textContent,/SEEG Electrode.*제2022-248호 이후 변경 없음.*출처/);
     if(day==='20261213')assert.match(lead()[0].parentElement.textContent,/해당일 확인 불가.*2026-12-12까지 시행 중 확인/);
 
     const ranked=run(`()=>{
       const section=el('section');section.id='sec-criteria';
-      const list=el('ul'),row=el('li'),notice=el('span',' 기준 그대로');
+      const list=el('ul'),row=el('li'),notice=el('span',' 이후 변경 없음');
       row.dataset.currentScope='';
       row.append(noticeLink('2023','보건복지부 고시'),notice);
       Object.assign(notice.dataset,{noticeCurrent:'',eligible:'true',checked:'20261209'});
