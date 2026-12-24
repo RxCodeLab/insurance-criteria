@@ -37,6 +37,7 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
         this.append(...children);
       },
       prepend(child) { this.insertBefore(child, this.firstElementChild); },
+      replaceWith(...children) { for (const child of [...children]) this.parentElement.insertBefore(child, this); this.remove(); },
       before(child) { this.parentElement.insertBefore(child, this); },
       after(child) {
         const siblings = this.parentElement.children;

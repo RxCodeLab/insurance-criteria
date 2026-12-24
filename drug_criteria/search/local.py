@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from dataclasses import dataclass
 
 from drug_criteria.contracts.criteria_constants import ROLE_ORDER
@@ -272,15 +273,25 @@ def content_words(lookup: dict, phrase: str) -> list[str]:
             and word not in lookup["generic"] and word not in scoring["classes"]["ignored"]]
 
 
+def title_has(title, word):
+    """A Latin word counts only as a whole word: "ct" is not in "Fracture"."""
+    if re.fullmatch(r"[a-z]+", word):
+        return bool(re.search(rf"(?<![a-z]){word}(?![a-z])", unicodedata.normalize("NFKC", title).lower()))
+    return word in compact_name(title)
+
+
 def title_candidates(lookup, phrase, candidates, rows):
     """Put criteria whose title holds every word first, however far apart the words are."""
     words = content_words(lookup, phrase)
-    if len(words) < 2 or candidates.codes or candidates.relations:
+    # A title rarely says the dosage form, so a query that names one keeps the form-checked order.
+    if (len(words) < 2 or candidates.codes or candidates.relations
+            or query_forms(lookup["scoring"], lookup_words(phrase))[0]):
         return candidates
     lengths = {}
     for row in rows:
-        if row.get("care_state") == "시행 중" and all(word in (title := compact_name(row["title"])) for word in words):
-            lengths[row["key"]] = min(len(title), lengths.get(row["key"], len(title)))
+        if row.get("care_state") == "시행 중" and all(title_has(row["title"], word) for word in words):
+            size = len(compact_name(row["title"]))
+            lengths[row["key"]] = min(size, lengths.get(row["key"], size))
     # The shortest title says the least besides the words that were asked for.
     best = sorted(lengths, key=lambda key: (lengths[key], key))
     return Candidates(semantic=tuple(dict.fromkeys((*best, *candidates.semantic))))

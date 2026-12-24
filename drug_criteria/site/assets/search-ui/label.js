@@ -1,15 +1,29 @@
-let permitDirectory,drugCardLinks,cardLinksRequest;
+let permitDirectory,drugCardLinks,cardLinksRequest,cardLinksFailed=false,cardLinksWaiting=[];
 function loadCardLinks(){
   const pin=document.querySelector('meta[name="drug-card-links"]');
-  return cardLinksRequest??=(pin?verifiedJson(pin.getAttribute('content'),pin.dataset.sha256):Promise.resolve({}))
-    .catch(error=>{console.error(error);return {}}).then(links=>{drugCardLinks=links});
+  return cardLinksRequest??=(pin?verifiedJson(pin.getAttribute('content'),pin.dataset.sha256):Promise.resolve({})).then(links=>{
+    drugCardLinks=links;
+    for(const draw of cardLinksWaiting.splice(0))draw();
+    return false;
+  },error=>{console.error(error);cardLinksRequest=null;return true}).then(failed=>{
+    const changed=failed!==cardLinksFailed;
+    cardLinksFailed=failed;
+    if(changed&&view)renderStatus();
+  });
+}
+function whenCardLinks(draw){
+  if(drugCardLinks)return draw();
+  cardLinksWaiting.push(draw);loadCardLinks();
 }
 function appendPermitLabel(article,record){
   const pin=document.querySelector('meta[name="permit-labels"]');
   if(!pin)return;
   if(!drugCardLinks){
-    const slot=el('div');article.append(slot);
-    loadCardLinks().then(()=>appendPermitLabel(slot,record));
+    const slot=el('span');article.append(slot);
+    whenCardLinks(()=>{
+      const drawn=el('div');appendPermitLabel(drawn,record);
+      slot.replaceWith(...drawn.childNodes);
+    });
     return;
   }
   const linkInfo=drugCardLinks[record.key];

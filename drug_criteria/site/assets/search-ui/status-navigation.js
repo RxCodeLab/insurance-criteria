@@ -105,6 +105,8 @@ function sourceFailures(){
     message:'유사 기준 자료를 불러오지 못했습니다.',retry:()=>loadLookup(true)});
   if(current&&data.documents.state==='failed'&&(!phasedSearch||searchLanes(current).documents))failures.push({id:'docs',label:'관련 문서 검색 자료',
     message:'관련 문서 검색 자료를 불러오지 못했습니다.',retry:retryDocuments});
+  if(current&&cardLinksFailed)failures.push({id:'card-links',label:'약제 정보·허가사항 연결',
+    message:'약제 정보와 허가사항 연결을 불러오지 못했습니다. 계속 실패하면 새로고침해 주세요.',retry:loadCardLinks});
   return failures;
 }
 function stateNotes(empty,localFailures){
@@ -209,6 +211,8 @@ function scheduleSearchSources(current){
     if(current!==view)return;
     current.supporting=true;
     startSupportingSearch(current);
+    // Nothing may be left to load, and then nothing else would draw the finished counts.
+    renderStatus();
   },0);
 }
 function startSupportingSearch(current){

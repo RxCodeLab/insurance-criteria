@@ -193,13 +193,14 @@ function revisionNode(record,latest,primary=false,recent=null){
     const {body,hasSections}=noticeBody(record);
     details.append(body);
     if(primary&&/허가사항|허가\s*범위/.test(record.body)){
-      const label=details.closest?.('article')?.querySelector('.permit-label');
-      if(label){
+      whenCardLinks(()=>{
+        const label=details.closest?.('article')?.querySelector('.permit-label');
+        if(!label)return;
         const button=el('button','식약처 허가사항 보기','more');
         button.type='button';
         button.addEventListener('click',()=>{label.open=true;label.firstElementChild.focus()});
-        details.append(button);
-      }
+        body.after(button);
+      });
     }
     if(hasSections||Array.from(record.body).length>=600)details.append(jump('시행일·원문 링크로 돌아가기',head.id));
   },'rev'));
@@ -408,10 +409,10 @@ async function countWord(word){
   return [word,new Set(found.map(record=>record.key)).size];
 }
 function offeredWords(){
-  if(!phasedSearch||!countsComplete()||criterionTotals(view.criteria).count||view.hiraRows?.length||view.products.matches?.length||
+  if(!phasedSearch||criteriaWithheld()||!countsComplete()||criterionTotals(view.criteria).count||view.hiraRows?.length||view.products.matches?.length||
     view.stage4bCounts?.length)return [];
   const current=view,phrase=effectiveSearchTerms([current.query])[0]||'';
-  const key=JSON.stringify([phrase,coverageDates?.inForceOnly?.()&&coverageDates.current(),activeFilters]);
+  const key=JSON.stringify([phrase,coverageDates?.inForceOnly?.()&&coverageDates.current(),activeFilters,data.lookup.state,activeDatedResponse?.state]);
   if(current.words?.key!==key){
     const words=current.words={key,found:[]};
     Promise.all(SearchCore.searchWords(data.lookup.value,phrase).map(countWord)).then(found=>{
@@ -428,7 +429,13 @@ function wordsNode(found){
     const at=typed.toLowerCase().indexOf(word),label=at<0?word:typed.slice(at,at+word.length);
     const button=el('button',`${label} ${count.toLocaleString()}개`);
     button.type='button';
-    button.addEventListener('click',()=>{q.value=label;commitInput();render();q.focus()});
+    button.addEventListener('click',event=>{
+      // The count was made under a cancer type or treatment line typed in the query, so the search keeps it.
+      ownedFilters=Object.fromEntries(Object.entries(activeFilters).filter(([key,value])=>manualFilters[key]!==value));
+      q.value=label;ownedQuery=SearchCore.parseQuery(label).literal||SearchCore.parseQuery(label).query;
+      commitInput();render();
+      if(event.detail===0)q.focus();
+    });
     node.append(button);
   }
   return node;

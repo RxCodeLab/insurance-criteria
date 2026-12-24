@@ -468,14 +468,18 @@ function contentWords(lookup,phrase){
     .filter(word=>word.length>=scoring.terms.expand_length&&!/^[0-9]+$/.test(word)&&
       !lookup.generic.includes(word)&&!scoring.classes.ignored.includes(word));
 }
+// A Latin word counts only as a whole word: "ct" is not in "Fracture".
+const titleHas=(title,word)=>/^[a-z]+$/.test(word)?new RegExp(`(?<![a-z])${word}(?![a-z])`).test(title.normalize('NFKC').toLowerCase()):
+  compactName(title).includes(word);
 function titleCandidates(lookup,phrase,candidates,rows,state){
   const words=lookup?contentWords(lookup,phrase):[];
-  if(words.length<2||candidates.codes.length||candidates.relations.length)return candidates;
+  // A title rarely says the dosage form, so a query that names one keeps the form-checked order.
+  if(words.length<2||candidates.codes.length||candidates.relations.length||
+    queryForms(lookup.scoring,lookupWords(phrase))[0].size)return candidates;
   const lengths=new Map();
   for(const row of rows){
-    const title=compactName(row.title);
-    if(words.every(word=>title.includes(word))&&state(row)==='시행 중')
-      lengths.set(row.key,Math.min(Array.from(title).length,lengths.get(row.key)??Infinity));
+    if(words.every(word=>titleHas(row.title,word))&&state(row)==='시행 중')
+      lengths.set(row.key,Math.min(Array.from(compactName(row.title)).length,lengths.get(row.key)??Infinity));
   }
   const best=[...lengths].sort((a,b)=>a[1]-b[1]||compareValues(a[0],b[0])).map(([key])=>key);
   return {...candidates,semantic:[...new Set([...best,...candidates.semantic])]};

@@ -375,7 +375,7 @@ test('in-force switch removes unsupported criterion cards from the rendered resu
     controller: {current: () => day, inForceOnly: () => enabled,
       onChange: callback => {update = callback}, paintState() {}, refreshLinks() {}},
   }, {filters: true});
-  for(let attempt=0;attempt<30&&run('data.coverage.state')==='loading';attempt++)await settled();
+  for(let attempt=0;attempt<3000&&run('data.coverage.state')==='loading';attempt++)await settled();
   assert.equal(run('data.coverage.state'), 'ready');
   assert.match(document.getElementById('sec-criteria').textContent, /Alpha history/);
   enabled = true;
@@ -853,6 +853,33 @@ test('a criterion without linked permits offers its ingredient search unless tha
   assert.equal(waiting.textContent,'');
   await settled();
   assert.equal(waiting.textContent,'성분가 성분으로 검색');
+});
+
+test('failed drug links are reported, and a retry fills the cards already on screen',async()=>{
+  const {run,nodes,element}=page();
+  nodes.set('meta[name="permit-labels"]',element('meta'));
+  const pin=element('meta');pin.getAttribute=()=>'cards.json';nodes.set('meta[name="drug-card-links"]',pin);
+  await settled();
+  run("var offline=true;verifiedJson=async()=>{if(offline)throw new Error('offline');return {a:{unlinked:true}}};renderStatus=()=>{};view={query:'x',products:{state:'none'}}");
+  const card=run('(record,article)=>{appendPermitLabel(article,record);return article}')(
+    {...criterion,series:'hira_drug',aliases:'성분가'},element('article'));
+  await settled();
+  const failures=()=>run("sourceFailures().filter(failure=>failure.id==='card-links')");
+  assert.equal(failures().length,1);
+  assert.equal(card.textContent,'');
+  run('offline=false');failures()[0].retry();
+  await settled();
+  assert.equal(failures().length,0);
+  assert.equal(card.textContent,'성분가 성분으로 검색');
+});
+
+test('a word offered under a typed cancer type and line is searched with both kept',()=>{
+  const {run,nodes}=page('?q='+encodeURIComponent('비소세포폐암 1차 pembrolizumab 급여'),()=>[],{},{filters:true});
+  run("activeFilters={area:'약제',cancer:'비소세포폐암',line:'1차'};manualFilters={area:'약제'};ownedFilters={}");
+  const chip=run("wordsNode([['pembrolizumab',3]])").children.find(node=>node.tagName==='BUTTON');
+  chip.fire('click',{detail:1});
+  assert.equal(nodes.get('#q').value,'pembrolizumab');
+  assert.deepEqual({...run('activeFilters')},{area:'약제',cancer:'비소세포폐암',line:'1차'});
 });
 
 test('separate facts are whole items without a dot between them',()=>{

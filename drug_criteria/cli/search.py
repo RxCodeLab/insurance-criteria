@@ -647,7 +647,7 @@ def main() -> None:
                           and (matches(record, term) or named and title_names_brand(record["title"], named[0]))})
 
     words = [] if stage4b_targets or all_products or any(group.tier != "semantic" for group in criterion_groups) else (
-        [(typed_word(terms[0], word), count) for word, count in
+        [(typed_word(" ".join(args.terms), word), count) for word, count in
          offered_words([count_word(word) for word in search_words(lookup, effective)], len(by_key))])
     products = all_products if permitted({"area": "약제", "type": "약가기준 품목"}) else []
     documents = documents if not oncology and permitted({"type": "관련 고시문 및 첨부자료"}) else []
@@ -680,6 +680,8 @@ def main() -> None:
             not oncology and permitted({'area': '약제', 'type': '식약처 허가 품목'})
             and not re.fullmatch(r'[가-힣]\d{1,4}(?:[가-힣0-9-]|\([가-힣0-9]+\))*', parsed['literal'])
         ) else ([], [], False, set())
+        if permits:
+            words = []
         routes, sections = visible_routes(stage4b_targets, criterion_groups, filters, args.in_force)
         can_browse = material is not None and not args.in_force and not any(filters.get(key) for key in ("type", "cancer", "line"))
         scope = scope if can_browse else None
