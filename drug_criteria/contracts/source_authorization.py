@@ -309,7 +309,7 @@ ARTIFACT_GRANTS = (
     ArtifactGrant("exact-shells", r"targets/(?:material|material-class|procedure|selective-material)\.html", "정확 조회", "pinned"),
     ArtifactGrant("exact-scripts", r"targets/stage4b-(?:core|page)\.js", "정확 조회", "pinned"),
     ArtifactGrant("mfds-index", r"mfds/(?:search-index|(?:blocks|grams)/[0-9]+)\.json", "식품의약품안전처", "pinned"),
-    ArtifactGrant("permit-labels", r"mfds/labels/(?:index|[a-f0-9]{64})\.json", "식품의약품안전처", "fields-and-pin", "permit-labels"),
+    ArtifactGrant("permit-labels", r"mfds/labels/(?:index|cards|[a-f0-9]{64})\.json", "식품의약품안전처", "fields-and-pin", "permit-labels"),
     ArtifactGrant("mfds-items", r"mfds/items/[0-9]{9}\.json", "식품의약품안전처", "fields-and-pin", "mfds-items"),
     ArtifactGrant("product-index", r"search-products(?:|/codes/[a-z0-9]{3}|/names/[0-9]+|/groups/[a-f0-9]{64})\.json", "약가기준정보조회·의약품안전나라", "fields-and-pin", "product-index"),
 )
@@ -403,5 +403,4 @@ def card_links(routes):
     links = {key: {**{k: v for k, v in route.items() if k in ("label", "target", "successors")},
                    **({} if route.get("digest") else {"unlinked": True})}
              for key, route in routes.items()}
-    body = encoded(links).replace(b"<", b"\\u003c")
-    return b'<script type="application/json" id="drug-card-links">' + body + b'</script>'
+    return encoded(links)

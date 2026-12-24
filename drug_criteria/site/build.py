@@ -235,6 +235,8 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                 emit(f'mfds/labels/{route["digest"]}.json', labels)
             directory = encoded(routes)
             emit("mfds/labels/index.json", directory)
+            cards = card_links(routes)
+            emit("mfds/labels/cards.json", cards)
             label_pin = sha256(directory).hexdigest()
         if source_guard and audit is not None:
             target_routes = compile_target_routes(
@@ -315,8 +317,9 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
                              target_digest=target_digest, stage4b_digest=stage4b_digest, notice_grams=grams,
                              collected=search_collected, claims_pin=claims_pin, response_meta=response_meta)
     if label_pin:
-        meta = f'<meta name="permit-labels" content="mfds/labels/index.json" data-sha256="{label_pin}">'
-        home = home.replace(b"</head>", meta.encode() + card_links(routes) + b"</head>", 1)
+        meta = f'<meta name="permit-labels" content="mfds/labels/index.json" data-sha256="{label_pin}">' \
+               f'<meta name="drug-card-links" content="mfds/labels/cards.json" data-sha256="{sha256(cards).hexdigest()}">'
+        home = home.replace(b"</head>", meta.encode() + b"</head>", 1)
     if stage4b_assets is not None:
         stage4b_assets.check_home(home, *shared)
         if report_size:

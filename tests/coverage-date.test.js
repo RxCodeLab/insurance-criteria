@@ -77,14 +77,14 @@ function datePage(search='', time='2026-12-05T14:59:59Z', links=[], path='/', co
     focus(){focused=this},
     setAttribute(name,value){this.attributes[name]=value},
     removeAttribute(name){delete this.attributes[name]}};
-  const ids=['control','toggle','editor','done','cancel','error',...(collected===undefined?[]:['stale','today','unchecked'])];
+  const ids=['control','toggle','editor','done','cancel','error',...(collected===undefined?[]:['stale','today','unchecked','collected'])];
   for(const id of ids){
     controls[id]={hidden:id==='control'||id==='editor',attributes:{},listeners:{},
       addEventListener(type,callback){this.listeners[type]=callback},
       setAttribute(name,value){this.attributes[name]=value},
       focus(){focused=this}};
   }
-  if(collected!==undefined){controls.control.dataset={collected};for(const id of ['stale','today','unchecked'])controls[id].hidden=true;}
+  if(collected!==undefined){controls.control.dataset={collected};for(const id of ['stale','today','unchecked','collected'])controls[id].hidden=true;}
   const {error}=controls,badges=[],notes=[];
   const badge=()=>({dataset:{kind:'operative',start:'20261205',end:'20261206',checked:'20261206'}});
   badges.push(badge());
@@ -287,11 +287,12 @@ test('withdrawn HIRA baselines end on the withdrawal date without claiming earli
 
 test('after the last collection the control opens on the checked date and one click switches to today',()=>{
   const page=datePage('?q=coil','2026-12-09T03:00:00Z',[],'/','20261208');
-  const {stale,toggle,today,unchecked}=page.controls;
+  const {stale,toggle,today,unchecked,collected}=page.controls;
   assert.equal(page.input.value,'2026-12-08');
   assert.equal(toggle.textContent,'진료일 2026-12-08 · 바꾸기');
   assert.equal(stale.hidden,false);
-  assert.equal(unchecked.textContent,'오늘(2026-12-09)은 아직 확인 전');
+  assert.equal(unchecked.textContent,'오늘(2026-12-09) 자료는 아직 확인 전');
+  assert.equal(collected.hidden,true);
   assert.equal(today.hidden,false);
   assert.equal(page.controller.current(),'20261208');
   assert.deepEqual(page.writes,[]);
@@ -316,13 +317,13 @@ test('after the last collection the control opens on the checked date and one cl
   assert.deepEqual(seen,['20261208','20261209']);
   assert.equal(today.hidden,true);
   assert.equal(stale.hidden,false);
-  assert.equal(unchecked.textContent,'오늘(2026-12-09)은 아직 확인 전');
+  assert.equal(unchecked.textContent,'오늘(2026-12-09) 자료는 아직 확인 전');
   assert.equal(page.focused(),toggle);
   const shared=datePage('?date=20261209','2026-12-09T03:00:00Z',[],'/','20261208');
   assert.equal(shared.input.value,'2026-12-09');
   assert.equal(shared.controls.toggle.textContent,'진료일 2026-12-09(오늘) · 바꾸기');
   assert.equal(shared.controls.today.hidden,true);
-  assert.equal(shared.controls.unchecked.textContent,'오늘(2026-12-09)은 아직 확인 전');
+  assert.equal(shared.controls.unchecked.textContent,'오늘(2026-12-09) 자료는 아직 확인 전');
 });
 
 test('on or before the collection date, with a chosen date, or with an unusable collection date the control opens as before',()=>{
@@ -351,7 +352,7 @@ test('on or before the collection date, with a chosen date, or with an unusable 
   night.tick('2026-12-08T15:00:00Z');
   assert.equal(night.input.value,'2026-12-08');
   assert.equal(night.controls.toggle.textContent,'진료일 2026-12-08 · 바꾸기');
-  assert.equal(night.controls.unchecked.textContent,'오늘(2026-12-09)은 아직 확인 전');
+  assert.equal(night.controls.unchecked.textContent,'오늘(2026-12-09) 자료는 아직 확인 전');
   assert.equal(night.controls.stale.hidden,false);
   const editing=datePage('','2026-12-09T03:00:00Z',[],'/','20261208');
   editing.controls.toggle.listeners.click();

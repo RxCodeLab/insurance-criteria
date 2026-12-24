@@ -107,7 +107,7 @@ const CoverageDate=(()=>{
     const error=document.getElementById('care-date-error');
     const inForceOnly=document.getElementById('in-force-only');
     const stale=document.getElementById('care-date-stale'),todayUse=document.getElementById('care-date-today');
-    const unchecked=document.getElementById('care-date-unchecked');
+    const unchecked=document.getElementById('care-date-unchecked'),checkedThrough=document.getElementById('care-date-collected');
     const originalHrefs=new WeakMap(),listeners=[];
     let stateResolver=null;
     function carry(anchor){
@@ -189,7 +189,9 @@ const CoverageDate=(()=>{
       }
       const behind=okay&&valid(collected)&&collected<implicit,onCollected=behind&&selected===null;
       if(stale)stale.hidden=!(onCollected||behind&&value===implicit);
-      if(unchecked)unchecked.textContent=`오늘(${iso(implicit)})은 아직 확인 전`;
+      if(unchecked)unchecked.textContent=`오늘(${iso(implicit)}) 자료는 아직 확인 전`;
+      // The button beside it already names that day.
+      if(checkedThrough)checkedThrough.hidden=onCollected;
       if(todayUse)todayUse.hidden=!onCollected;
       for(const element of document.querySelectorAll('[data-coverage-state]'))paintState(element);
       refreshLinks();

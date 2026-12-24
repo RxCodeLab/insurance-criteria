@@ -838,17 +838,21 @@ test('a body match states its match type once, in the heading label',()=>{
   assert.equal(summary('제목 일치')[1],'제목 일치');
 });
 
-test('a criterion without linked permits offers its ingredient search unless that is the query',()=>{
+test('a criterion without linked permits offers its ingredient search unless that is the query',async()=>{
   const {run,nodes,element}=page();
   nodes.set('meta[name="permit-labels"]',element('meta'));
-  const links=element('script');links.textContent=JSON.stringify({a:{unlinked:true}});
-  nodes.set('#drug-card-links',links);
+  run('drugCardLinks={a:{unlinked:true}}');
   const draw=query=>run('(query,record,article)=>{view={query};appendPermitLabel(article,record);return article}')(
     query,{...criterion,series:'hira_drug',aliases:'성분가\n품목나'},element('article')).textContent;
   assert.equal(draw('당뇨병용제'),'성분가 성분으로 검색');
   assert.equal(draw('성분가'),'');
-  links.textContent='{}';run('drugCardLinks=undefined');
-  assert.equal(draw('당뇨병용제'),'성분가 성분으로 검색');
+  // Before the link file arrives the card keeps a place for it and says nothing.
+  run("drugCardLinks=undefined;cardLinksRequest=undefined;view={query:'당뇨병용제'}");
+  const waiting=run('(record,article)=>{appendPermitLabel(article,record);return article}')(
+    {...criterion,series:'hira_drug',aliases:'성분가\n품목나'},element('article'));
+  assert.equal(waiting.textContent,'');
+  await settled();
+  assert.equal(waiting.textContent,'성분가 성분으로 검색');
 });
 
 test('separate facts are whole items without a dot between them',()=>{

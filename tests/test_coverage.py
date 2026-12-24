@@ -99,7 +99,7 @@ def test_publication_binds_drug_revision_to_the_corrected_attachment(tmp_path, m
     assert {"index.html", "catalog/index.html"} <= controls.keys() and any(path.startswith("criteria/") for path in controls)
     for page in controls.values():
         assert f'id="care-date-control" data-collected="{law_day}" hidden>' in page
-        assert f'<p id="care-date-stale" hidden>자료는 2026-04-{law_day[-2:]}까지 확인 · ' in page
+        assert f'<p id="care-date-stale" hidden><span id="care-date-collected">자료는 2026-04-{law_day[-2:]}까지 확인 · ' in page
         assert '<button id="care-date-today" type="button" hidden>오늘로 보기</button>' in page
         assert "care-date-stale-use" not in page and "기준으로 보기" not in page
         if "source_dates" in collection:
@@ -292,7 +292,7 @@ def test_date_control_carries_the_last_collection_date_on_every_page_kind():
     from drug_criteria.site.annex import annex_pages
     from drug_criteria.site.coverage import date_control
     from drug_criteria.site.targets import target_page
-    notice = ('<p id="care-date-stale" hidden>자료는 2026-12-08까지 확인 · '
+    notice = ('<p id="care-date-stale" hidden><span id="care-date-collected">자료는 2026-12-08까지 확인 · </span>'
               '<span id="care-date-unchecked"></span>'
               '<button id="care-date-today" type="button" hidden>오늘로 보기</button></p>')
     for markup in (date_control(collected="20261208"), date_control(search=True, collected="20261208")):

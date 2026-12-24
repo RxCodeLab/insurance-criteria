@@ -491,7 +491,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
         if phrase_in(record["title"], phrase):
             return 2, -5, "제목 문구 일치"
         if phrase_in(record.get("aliases") or "", phrase):
-            return 2, -4, "별칭 문구 일치"
+            return 2, -4, "다른 이름에 포함"
         if phrase in normalize_search_text(record["body"]):
             return 2, -3, "본문 문구 일치"
         if navigational.get(record["key"]) and record["sequence"].endswith(navigational[record["key"]]):

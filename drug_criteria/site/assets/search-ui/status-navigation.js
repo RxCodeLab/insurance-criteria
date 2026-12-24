@@ -240,6 +240,7 @@ function render(){
     return;
   }
   root.replaceChildren();intro.hidden=terms.length>0;view=null;
+  if(terms.length)loadCardLinks();
   dropSlices();
   data.hiraProducts={state:'idle',value:null};
   const layout=terms.length?'has-results':'';

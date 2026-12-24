@@ -643,9 +643,12 @@ def verify_labels(site, files, data_root, permits):
     if f'<meta name="permit-labels" content="{index}" data-sha256="{digest}">' not in (site / "index.html").read_text():
         raise ValueError("허가사항 목록의 게시 지문이 다릅니다.")
     routes = read_json(raw)
-    if policy.card_links(routes) not in (site / "index.html").read_bytes():
+    links = root + "cards.json"
+    cards = (site / links).read_bytes()
+    pin = f'<meta name="drug-card-links" content="{links}" data-sha256="{sha256(cards).hexdigest()}">'
+    if policy.card_links(routes) != cards or pin not in (site / "index.html").read_text():
         raise ValueError("약제 대상과 후속 기준 연결이 게시 목록과 다릅니다.")
-    expected = {index}
+    expected = {index, links}
     for row in routes.values():
         if (set(row) - {"target", "label", "sequence", "permits", "digest", "successors"}
                 or row.get("target") and row["target"] not in files

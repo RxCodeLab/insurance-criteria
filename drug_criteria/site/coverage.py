@@ -27,7 +27,7 @@ DATE_CONTROL = (
     '<button id="care-date-cancel" type="button">취소</button>'
     '<p id="care-date-error" role="status"></p></div>__STALE__</div>'
 )
-STALE_NOTICE = ('<p id="care-date-stale" hidden>자료는 __COLLECTED_ISO__까지 확인 · '
+STALE_NOTICE = ('<p id="care-date-stale" hidden><span id="care-date-collected">자료는 __COLLECTED_ISO__까지 확인 · </span>'
                 '<span id="care-date-unchecked"></span>'
                 '<button id="care-date-today" type="button" hidden>오늘로 보기</button></p>')
 IN_FORCE_ONLY = ('<label class="care-date-filter"><input id="in-force-only" type="checkbox" '

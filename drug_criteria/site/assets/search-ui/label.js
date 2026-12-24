@@ -1,8 +1,17 @@
-let permitDirectory,drugCardLinks;
+let permitDirectory,drugCardLinks,cardLinksRequest;
+function loadCardLinks(){
+  const pin=document.querySelector('meta[name="drug-card-links"]');
+  return cardLinksRequest??=(pin?verifiedJson(pin.getAttribute('content'),pin.dataset.sha256):Promise.resolve({}))
+    .catch(error=>{console.error(error);return {}}).then(links=>{drugCardLinks=links});
+}
 function appendPermitLabel(article,record){
   const pin=document.querySelector('meta[name="permit-labels"]');
   if(!pin)return;
-  drugCardLinks??=JSON.parse(document.getElementById('drug-card-links')?.textContent||'{}');
+  if(!drugCardLinks){
+    const slot=el('div');article.append(slot);
+    loadCardLinks().then(()=>appendPermitLabel(slot,record));
+    return;
+  }
   const linkInfo=drugCardLinks[record.key];
   if(linkInfo?.target){
     const line=el('p',undefined,'meta');

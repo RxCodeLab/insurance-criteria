@@ -653,7 +653,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     }
     if(code&&record.cited_codes?.includes(code))return [2,-2,'본문에서 코드 언급'];
     if(phraseIn(record.nameFields?.[0]??normalizeSearchText(record.title),phrase))return [2,-5,'제목 문구 일치'];
-    if(phraseIn(record.nameFields?.[1]??normalizeSearchText(record.aliases||''),phrase))return [2,-4,'별칭 문구 일치'];
+    if(phraseIn(record.nameFields?.[1]??normalizeSearchText(record.aliases||''),phrase))return [2,-4,'다른 이름에 포함'];
     if((record.searchFields?.[1]??normalizeSearchText(record.body)).includes(phrase))return [2,-3,'본문 문구 일치'];
     if(navigational.get(record.key)&&record.sequence.endsWith(navigational.get(record.key)))
       return [2,-2,'기준명·코드 근거 연결'];
