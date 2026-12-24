@@ -1040,6 +1040,7 @@ def test_release_check_needs_every_listed_product_file_in_its_place():
                           (pins, {**shards, f"groups/{group}": (group, {}, {})}),
                           ({**pins, "codes/073": content[:32]}, {**shards, "codes/073": (content, {}, row)}),
                           (pins, {**shards, "codes/123": (content, {}, {})}),
+                          (pins, {**shards, "codes/123": (content, {}, {code: "123402ATB"})}),
                           ({key: value for key, value in pins.items() if key != "codes/123"},
                            {key: value for key, value in shards.items() if key != "codes/123"})):
         with pytest.raises(ValueError, match="파일 목록"):

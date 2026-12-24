@@ -627,7 +627,7 @@ def main() -> None:
         return all(facets.get(key) == value or key == "type" and value == "급여기준 (전체)"
                    for key, value in filters.items())
 
-    if lookup and coverage and target_day and not (brand or assignments or navigational or any(map(qualifies, records))):
+    if coverage and target_day and not (brand or assignments or navigational or any(map(qualifies, records))):
         candidates = title_candidates(lookup, effective, candidates,
                                       [row for editions in by_key.values() for row in editions if qualifies(row)])
     if coverage and target_day:

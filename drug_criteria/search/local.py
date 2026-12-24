@@ -282,10 +282,16 @@ def title_has(title, word):
     return spaced_in(title, word)
 
 
+ASKING = {"급여", "기준", "급여기준", "보험"}
+
+
 def title_candidates(lookup, phrase, candidates, rows):
-    """Criteria whose title holds every word, however far apart the words are: every typed word first, then every word that
-    says something; those in force first, then the shortest title. The first kind needs no related-criteria data."""
-    typed = [word for word in lookup_words(phrase) if len(word) > 1 and not word.isdigit()]
+    """Criteria whose title holds every word, however far apart the words are: those in force first, then titles with every
+    typed word before those with every word that says something, then the shortest title."""
+    typed = [word for word in lookup_words(phrase) if word not in ASKING and not word.isdigit()]
+    # Without a one-letter word the rest can mean something else: 당뇨 약 is not 당뇨. This kind needs no related-criteria data.
+    if any(len(word) < 2 for word in typed):
+        typed = []
     # A title rarely says the dosage form, so a query that names one keeps the form-checked order.
     telling = content_words(lookup, phrase) if lookup and not query_forms(lookup["scoring"], lookup_words(phrase))[0] else []
     sets = [words for words in (typed, telling) if len(words) > 1]
@@ -302,7 +308,7 @@ def title_candidates(lookup, phrase, candidates, rows):
             ended = row.get("care_state") != "시행 중"
             edition = ended, -int(row.get("effective_date") or 0), row.get("sequence") or ""
             if row["key"] not in found or edition < found[row["key"]][0]:
-                found[row["key"]] = edition, (sets[rank] is not typed, ended, len(title), row["key"]), row
+                found[row["key"]] = edition, (ended, sets[rank] is not typed, len(title), row["key"]), row
     return replace(candidates, titles=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])))
 
 

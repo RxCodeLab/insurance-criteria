@@ -523,9 +523,12 @@ function contentWords(lookup,phrase){
 // A Latin word counts only as a whole word: "ct" is not in "Fracture".
 const titleHas=(title,word)=>/^[a-z]+$/.test(word)?new RegExp(`(?<![a-z])${word}(?![a-z])`).test(title.normalize('NFKC').toLowerCase()):
   spacedIn(title,word);
+const ASKING=new Set(['급여','기준','급여기준','보험']);
 function titleCandidates(lookup,phrase,candidates,rows,state){
-  // Every typed word first, then every word that says something. The first kind needs no related-criteria data.
-  const typed=lookupWords(phrase).filter(word=>word.length>1&&!/^[0-9]+$/.test(word));
+  // Titles with every typed word come before those with every word that says something.
+  // Without a one-letter word the rest can mean something else: 당뇨 약 is not 당뇨. This kind needs no related-criteria data.
+  let typed=lookupWords(phrase).filter(word=>!ASKING.has(word)&&!/^[0-9]+$/.test(word));
+  if(typed.some(word=>word.length<2))typed=[];
   // A title rarely says the dosage form, so a query that names one keeps the form-checked order.
   const telling=lookup&&!queryForms(lookup.scoring,lookupWords(phrase))[0].size?contentWords(lookup,phrase):[];
   const sets=[typed,telling].filter(words=>words.length>1);
@@ -540,7 +543,7 @@ function titleCandidates(lookup,phrase,candidates,rows,state){
     if(!held||!numbers.every(number=>number.test(title)))continue;
     const ended=Number(state(row)!=='시행 중'),edition=[ended,-Number(row.effective_date||0),row.sequence||''];
     if(!found.has(row.key)||compareKeys(edition,found.get(row.key).edition)<0)
-      found.set(row.key,{row,edition,order:[Number(held!==typed),ended,Array.from(title).length,row.key]});
+      found.set(row.key,{row,edition,order:[ended,Number(held!==typed),Array.from(title).length,row.key]});
   }
   return {...candidates,titles:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(entry=>entry.row)};
 }

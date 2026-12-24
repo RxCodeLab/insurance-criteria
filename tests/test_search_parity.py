@@ -648,6 +648,9 @@ console.log(JSON.stringify(questions.map(q=>[core.searchWords(lookup,q),core.loo
     for question, first in {"인플루엔자 검사": "test", "고혈압 경구": "both"}.items():
         for known in (None, lookup):
             assert [found["key"] for found in search.title_candidates(known, question, search.Candidates(), flu).titles] == [first]
+    foot = [{"key": "foot", "title": "당뇨병발 처치 급여기준", "care_state": "시행 중"}]
+    for question in ("당뇨 약 급여 기준", "당뇨 급여 기준"):
+        assert not search.title_candidates(None, question, search.Candidates(), foot).titles
     row = {"key": "two", "title": "당뇨병용제 2제 병용투여", "care_state": "시행 중"}
     therapies = [row, *({**row, "key": f"n{n}", "title": f"당뇨병용제 {n}제 병용투여"} for n in (3, 13))]
     asked = {"당뇨 2제 병용": ["two"], "당뇨 3제 병용": ["n3"], "당뇨 (3제) 병용": ["n3"], "당뇨 13제 병용": ["n13"], "당뇨 3-13 병용": [], "당뇨 4제 병용": []}

@@ -139,7 +139,7 @@ def verify_product_routes(routes, shards):
             or any(product_route(name) != route for route, (_, queries, _) in shards.items() for name in queries)
             or any(route not in {product_route("", code.lower()) for code in codes} for route, (_, _, products) in shards.items()
                    if route.startswith("codes/") for codes in products.items())
-            or any(route and code not in shards.get(route, (None, None, {}))[2] for _, _, products in shards.values()
+            or any(route and shards.get(route, (None, None, {}))[2].get(code) != ingredient for _, _, products in shards.values()
                    for code, ingredient in products.items() for route in (product_route("", code.lower()), product_route("", ingredient.lower())))
             or any(not set(query[3]) <= products.keys() | (shards[f"groups/{query[2]}"][2].keys() if query[2] else set())
                    for _, queries, products in shards.values() for query in queries.values())):
