@@ -7,7 +7,7 @@ from urllib.parse import quote, unquote
 
 from drug_criteria.contracts.coverage_dates import notice_fragment, revision_fragment, revision_member
 from drug_criteria.contracts.site_series import (
-    STAY_ACTIONS,
+    STAY_ACTIONS, TEXT_GAP, TEXT_GAP_NOTE,
     addendum_heading, attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, series_evidence,
     series_name, series_revision_date,
 )
@@ -232,6 +232,8 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         raw_body = record["body"]
         body, has_sections = ("", False) if record.get("link_only") else criterion_body_html(
             record, hira, revision_id, record["title"])
+        if body and TEXT_GAP.search(raw_body):
+            body += f'<p class="meta">{TEXT_GAP_NOTE}</p>'
         operative = (f'<pre hidden data-operative-text>\n{html_escape(record["operative_body"])}</pre>'
                      if "operative_body" in record else "")
         incomplete = ' data-operative-incomplete' if record.get("partial") or (member and member.get("partial")) else ""

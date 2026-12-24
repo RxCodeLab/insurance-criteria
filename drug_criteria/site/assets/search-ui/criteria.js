@@ -33,6 +33,9 @@ function stayLine(stay){
 }
 // A criterion in force shows its own text: whole when it is short, otherwise from the start.
 const WHOLE_TEXT=280,TEXT_START=120;
+// The same rule as TEXT_GAP in contracts/site_series.py: the published text leaves a part out.
+const TEXT_GAP=/생\s*략\s*[>)〉》\]]|현행과\s*같음|(?:- 다\s*음 -|다음과 같이 산정함\.|다음과 같은 경우에 (?:시행 시 )?요양급여(?:로 인정)?함\.)\s*$/;
+const textGapNote=()=>el('p','이 본문에는 빠진 부분이 있습니다. 이전 개정이나 고시 원문에서 확인하세요.','meta');
 function runsOnCareDate(record){
   const day=coverageDates?.current?.(),member=careDateMember(record);
   return activeOnCareDate(record)||Boolean(member&&careState(record)==='해당일 확인 불가'&&CoverageDate.proven(member,day)?.state==='시행 중');
@@ -220,6 +223,7 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false){
     if(text.length<=WHOLE_TEXT&&!record.partial&&!record.truncated){
       const {body}=noticeBody(record);body.className+=' criterion-text';
       revision.append(body);
+      if(TEXT_GAP.test(record.body))revision.append(textGapNote());
       if(record.series&&record.attribution)revision.append(credit);
       return revision;
     }
@@ -230,6 +234,7 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false){
   revision.append(lazyDetails(summary,details=>{
     const {body,hasSections}=noticeBody(record);
     details.append(body);
+    if(TEXT_GAP.test(record.body))details.append(textGapNote());
     if(filterHost&&primary){
       if(attachment)details.append(attachment);
       const classification=record.classDisplay||record.class_header;

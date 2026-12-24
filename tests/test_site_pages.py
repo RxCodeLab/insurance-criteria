@@ -627,3 +627,15 @@ def test_the_published_script_only_loses_notes_and_spacing(tmp_path):
         assert dropped.sub("", script) == dropped.sub("", "".join(line for line in lines if not line.strip().startswith("//")))
         (tmp_path / f"{name}.js").write_text(script, encoding="utf-8")
         subprocess.run(["node", "--check", str(tmp_path / f"{name}.js")], check=True)
+
+
+def test_a_criterion_page_says_when_its_text_leaves_a_part_out():
+    from drug_criteria.contracts.site_series import TEXT_GAP, TEXT_GAP_NOTE
+    script = Path("drug_criteria/site/assets/search-ui/criteria.js").read_text(encoding="utf-8")
+    assert f"const TEXT_GAP=/{TEXT_GAP.pattern}/;" in script and TEXT_GAP_NOTE in script
+    record = dict(title="시술 기준", class_no="", class_header="", sequence="1", action="기준", notice_number="2026-1",
+                  effective_date="20260101", notice_date="20260101", body="가. 급여대상\n<이하 현행과 같음>")
+    page = criterion.criteria_page(record, [record], "criteria/one.html")
+    assert page.index("현행과 같음") < page.index(TEXT_GAP_NOTE)
+    for body in ("가. 급여대상\n나. 산정방법은 다음과 같이 산정함.\n1) 1회", "혈청형검사를 생략할 수 있음."):
+        assert TEXT_GAP_NOTE not in criterion.criteria_page({**record, "body": body}, [{**record, "body": body}], "criteria/one.html")

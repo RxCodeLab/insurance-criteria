@@ -990,3 +990,17 @@ test('many regimens offer each cancer with its number and keep the order', async
   assert.deepEqual(order(), before);
   assert.equal(buttons()[0].textContent, '비소세포폐암 3');
 });
+
+test('a text that leaves a part out says so under it', async () => {
+  const bodies = {whole: '1. 급여대상\n가. 적응증', rest: '1. 급여대상\n<이하 현행과 같음>', skipped: `가. <생 략>\n나. ${'조건을 모두 만족함. '.repeat(40)}`,
+    cut: '수술료는 다음과 같이 산정함.'};
+  const rows = Object.entries(bodies).map(([key, body]) => ({...criterion, key, sequence: `${key}:1`, title: `Alpha ${key}`, body}));
+  const {document} = await datedCriteriaPage('Alpha', '20261201', rows, rows.map(() => ['20260101']));
+  const note = /이 본문에는 빠진 부분이 있습니다/;
+  for (const card of document.getElementById('sec-criteria').children.filter(node => node.tagName === 'ARTICLE')) {
+    const key = card.dataset.targetId, body = card.children[1];
+    const details = body.children.find(node => node.tagName === 'DETAILS' && node.className === 'rev');
+    if (key === 'skipped') { details.open = true; details.fire('toggle'); }
+    assert.equal(note.test(card.textContent), key !== 'whole', key);
+  }
+});
