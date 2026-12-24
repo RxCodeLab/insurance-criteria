@@ -519,11 +519,13 @@ def named_in_force(record, phrase):
 
 def rank_published(records, phrase, candidates, records_of, *, brand, assignments, qualifies, code, navigational=None):
     navigational = navigational or {}
+    def in_force(record):
+        return record.get("rank_state", record.get("care_state")) == "시행 중"
+
     def member_key(record):
         member = record.get("coverageMember", {})
         effective = member.get("valid_from") if member.get("kind") != "snapshot" else None
-        state = record.get("rank_state", record.get("care_state"))
-        return (state != "시행 중", -int(effective or record["effective_date"] or 0),
+        return (not in_force(record), -int(effective or record["effective_date"] or 0),
                 record["key"], record["sequence"], record.get("attachment_ordinal") or 0)
 
     def match(record):
@@ -543,12 +545,13 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
             return 1, 0 if names_drug(record, phrase, brand) else 1, label
         if code and code in record.get("cited_codes", ()):
             return 2, -2, "본문에서 코드 언급"
+        # A cancer names its drugs before a test or material for it.
+        if names_cancer(record, phrase):
+            return 2, -6.5 if in_force(record) else -3.5, "암종 일치"
         if phrase_in(record["title"], phrase):
             return 2, -6 if starts_word(record["title"], phrase) else -5, "제목 문구 일치"
         if phrase_in(record.get("aliases") or "", phrase):
             return 2, -4, "다른 이름에 포함"
-        if names_cancer(record, phrase):
-            return 2, -3.5, "암종 일치"
         if text_in(normalize_search_text(record["body"]), phrase):
             return 2, -3, "본문 문구 일치"
         if navigational.get(record["key"]) and record["sequence"].endswith(navigational[record["key"]]):
@@ -583,7 +586,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
                                       members, label, best, representative)))
     # These are asked for only when no criterion in force is named by the phrase, so they come before a mention in a text.
     titles = {row["key"]: (index, row) for index, row in enumerate(candidates.titles)}
-    ranked = [((2, -7 if titles[group.records[0]["key"]][1].get("care_state") == "시행 중" else -4.5, titles[group.records[0]["key"]][0]), group)
+    ranked = [((2, -7 if in_force(titles[group.records[0]["key"]][1]) else -4.5, titles[group.records[0]["key"]][0]), group)
               if order[0] == 2 and group.records[0]["key"] in titles else (order, group) for order, group in ranked]
     for key, (index, titled) in titles.items():
         if found.get(key):
@@ -592,7 +595,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
         if matching := sorted((record for record in editions if qualifies(record)), key=member_key):
             found[key] = matching
             members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
-            ranked.append(((2, -7 if titled.get("care_state") == "시행 중" else -4.5, index),
+            ranked.append(((2, -7 if in_force(titled) else -4.5, index),
                            CriterionGroup("whole_phrase", members, TITLE_WORDS, titled, matching[0])))
     direct = [group for _, group in sorted(ranked, key=lambda entry: entry[0])]
     for key in candidates.relations:

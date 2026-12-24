@@ -33,7 +33,9 @@ function showFound(current,found,meaning){
   Object.assign(data.criteria,{partial:true,raw:found.raw,meaning});
   useCoverage(found.view);
   applyCriteria();
-  if(current.criteria.length)return;
+  const [lead]=current.criteria;
+  // The related-criteria data can still find a title in force, so an ended title found by its words waits for the full index.
+  if(lead&&(lead.matchType!==SearchCore.TITLE_WORDS||careState(lead.representative)==='시행 중'))return;
   dropSlices();
   updateCriteria();
 }

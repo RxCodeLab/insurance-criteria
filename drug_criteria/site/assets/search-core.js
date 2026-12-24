@@ -208,7 +208,7 @@ function criteriaPhrase(phrase,aliases,lookup,everyday={}){
   if(own(aliases,key)&&aliases[key])return aliases[key];
   phrase=officialPhrase(everyday,phrase);
   phrase=phrase.match(cancerDrugs)?.[1]??phrase;
-  phrase=cancerChapters[phrase]||phrase;
+  if(own(cancerChapters,phrase))phrase=cancerChapters[phrase];
   [key]=productQuery(phrase);
   const pair=procedureName(phrase,lookup);
   if(pair){
@@ -759,9 +759,10 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     }
     if(code&&record.cited_codes?.includes(code))return [2,-2,'본문에서 코드 언급'];
     const [title,aliases]=nameFieldsOf(record);
+    // A cancer names its drugs before a test or material for it.
+    if(namesCancer(record,phrase))return [2,state(record)==='시행 중'?-6.5:-3.5,'암종 일치'];
     if(phraseIn(title,phrase))return [2,startsWord(record.title,phrase)?-6:-5,'제목 문구 일치'];
     if(phraseIn(aliases,phrase))return [2,-4,'다른 이름에 포함'];
-    if(namesCancer(record,phrase))return [2,-3.5,'암종 일치'];
     if(textIn(record.searchFields?.[1]??normalizeSearchText(record.body),phrase))return [2,-3,'본문 문구 일치'];
     if(navigational.get(record.key)&&record.sequence.endsWith(navigational.get(record.key)))
       return [2,-2,'기준명·코드 근거 연결'];
@@ -1131,6 +1132,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,spacedIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,spacedIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

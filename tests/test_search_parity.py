@@ -619,7 +619,7 @@ console.log(JSON.stringify([phrases.map(p=>[core.officialPhrase(names,p),core.cr
 
 
 CANCERS = {"유방암 항암제": "유방암", "폐암 치료제": "폐암", "백혈병 약": "백혈병", "대장암": "직결장암", "대장암 항암제": "직결장암",
-           "대장암 검사": "대장암 검사", "암 치료제": "암 치료제", "면역항암제": "면역항암제", "위암 면역항암제": "위암 면역항암제"}
+           "대장암 검사": "대장암 검사", "암 치료제": "암 치료제", "골수종 치료제": "골수종", "constructor": "constructor", "__proto__": "__proto__", "면역항암제": "면역항암제", "위암 면역항암제": "위암 면역항암제"}
 
 
 def test_the_criterion_a_query_names_leads_in_both_runtimes():
@@ -633,11 +633,15 @@ def test_the_criterion_a_query_names_leads_in_both_runtimes():
         return row(f"hira_onc:{number}", f"regimen {number}", class_header=f"항암요법 › 주요 암종별 항암요법 › {name}", **more)
 
     rows = [row("mohw_benefit:dye", "조영술 급여기준", "유방암 환자와 폐암 환자, 뇌 MRI 검사"), row("mohw_benefit:brain", "뇌, 뇌혈관 자기공명영상진단(MRI) 급여기준"),
-            row("mohw_benefit:lung", "폐동맥고혈압 약제"), row("mohw_benefit:high", "고혈압약제"),
+            row("mohw_benefit:a-lung", "폐동맥고혈압 약제"), row("mohw_benefit:high", "고혈압약제"),
             row("mohw_benefit:old", "자동유방 초음파", state="종료"), row("mohw_benefit:new", "유방·액와부 초음파 검사의 급여기준"),
+            row("mohw_benefit:apart", "척추 고정 수술"), row("mohw_benefit:whole", "척추 수술 재료대 별도 산정 급여기준"),
+            row("mohw_benefit:ray", "골수종 반신조사 급여기준"), chapter("30", "30. 다발골수종(Multiple Myeloma)"),
+            row("mohw_benefit:knee", "무릎 자기공명영상진단(MRI)", state="해당일 확인 불가", rank_state="시행 중"), row("mohw_benefit:a-knee", "무릎 MRI view", state="종료"),
+            row("mohw_benefit:seen", "환자 관리", "무릎 mri 검사"),
             chapter("9", "9. 유방암(Breast Cancer)"), chapter("2", "2. 비소세포폐암(NSCLC)"), chapter("7", "7-1. 간암(HCC)"), chapter("10", "10. 난소암 / 난관암(Ovarian)")]
     wanted = {"유방암": "hira_onc:9", "폐암": "hira_onc:2", "간암": "hira_onc:7", "난소암": "hira_onc:10", "뇌 mri": "mohw_benefit:brain",
-              "고혈압약": "mohw_benefit:high", "유방 초음파": "mohw_benefit:new"}
+              "고혈압약": "mohw_benefit:high", "유방 초음파": "mohw_benefit:new", "척추 수술": "mohw_benefit:whole", "골수종": "hira_onc:30", "무릎 mri": "mohw_benefit:knee"}
     script = """
 const fs=require('fs'),core=require(process.argv[1]),{rows,wanted,cancers}=JSON.parse(fs.readFileSync(0)),state=row=>row.care_state;
 const ranked=phrase=>{
@@ -645,7 +649,7 @@ const ranked=phrase=>{
   let candidates={codes:[],relations:[],semantic:[]};
   if(!records.some(row=>core.namedInForce(row,phrase,state)))candidates=core.titleCandidates(null,phrase,candidates,rows,state);
   return core.rankPublished(records,phrase,candidates,key=>rows.filter(row=>row.key===key),
-    {brand:null,assignments:new Map(),qualifies:()=>true,code:'',state}).map(group=>[group[0].key,group.matchType]);
+    {brand:null,assignments:new Map(),qualifies:()=>true,code:'',state:row=>row.rank_state??row.care_state}).map(group=>[group[0].key,group.matchType]);
 };
 console.log(JSON.stringify([Object.keys(wanted).map(ranked),cancers.map(phrase=>core.criteriaPhrase(phrase,{},null,{})),
   core.chapterNames('대장암 항암제'),core.parseQuery('대장암 1차').filters]));"""

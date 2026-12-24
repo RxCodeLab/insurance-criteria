@@ -13,10 +13,10 @@ const row = (key, title, body) => ({key, title, body, class_no: '219', class_hea
 const rows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
 
 // Holds each request until release(prefix), so a test can order the arrivals.
-function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, lookup = {}} = {}) {
+function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, ended = null, lookup = {}} = {}) {
   const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf('mohw_drug');
   const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
-    valid_from: '20250101', valid_to: null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
+    valid_from: '20250101', valid_to: key === ended ? '20260101' : null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
   const shared = {schema_version: 1, build_id: 'site', as_of: '20261201', sources: [], response_spec: responseSpec,
     response_feeds: {mohw_drug: {feed: 'mohw_drug', scope: 'mohw_drug', first_covered: '20200101', verified_through: '20261231',
       holes: [], historical: 'verified', last_success: '20261231'}}, response_index_sha256: digest(index), response_origins_sha256: 'f'.repeat(64)};
@@ -110,6 +110,20 @@ test('one-syllable words in a query with no match do not stop the full index', a
   await release('coverage/phase1.json');
   await until('data.criteria.state==="ready"');
   assert.equal(run('data.criteria.rows.length'), 3);
+});
+
+test('a title in force found by its words shows early, an ended one waits for the full index', async () => {
+  const early = slicePage('경구제 alpha');
+  await early.until('data.criteria.partial===true');
+  assert.deepEqual(shown(early.run), [['a', '시행 중']]);
+  const {run, until, release, waiting} = slicePage('경구제 alpha', {ended: 'a'});
+  while (!waiting().includes('search-index.json')) await new Promise(resolve => setTimeout(resolve, 5));
+  assert.equal(Boolean(run('data.criteria.partial')), false);
+  assert.deepEqual(shown(run), []);
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"');
+  assert.deepEqual(shown(run), [['a', '종료']]);
 });
 
 test('a query without a direct match waits for the full index', async () => {
