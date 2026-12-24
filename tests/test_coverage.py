@@ -654,6 +654,18 @@ def test_corrected_attachment_diff_uses_ledger_predecessor():
     assert re.findall(r'data-diff-previous="([^"]+)"', html) == [f"revision-{first}"]
 
 
+def test_a_drug_criterion_links_to_the_one_that_continues_it():
+    record = {"title": "예시", "class_no": "219", "class_header": "", "action": "변경", "body": "기준",
+              "notice_date": "20220301", "notice_number": "2022-56", "sequence": "10", "attachment_ordinal": 3,
+              "effective_date": "20220301", "identity": "item"}
+    link = {"item_id": "next", "revision_id": "b" * 16, "page_path": f"criteria/next.html#revision-{'b' * 16}",
+            "domain": "약제", "title_display": "이어진 기준", "effective": "20240401"}
+    member = {"kind": "operative", "valid_from": "20220301", "valid_to": "20240401", "unverified_from": None,
+              "proof": [], "ledger_revision_id": "a" * 16, "supersedes": None, "successor": link}
+    html = criteria_page(record, [record], "criteria/item.html", coverage_members={("item", "10", 3): member})
+    assert "약제 기준으로 이어졌습니다" in html and f'href="next.html#revision-{"b" * 16}"' in html
+
+
 def test_benefit_comparison_marks_partial_wording_without_requiring_a_prior_start():
     item = "mohw_benefit:item"
     revision = {"title": "뇌 SPECT", "class_no": "219", "class_header": "", "action": "변경",

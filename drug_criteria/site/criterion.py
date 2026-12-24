@@ -186,7 +186,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
             parts.append(f'<nav class="criterion-jump" aria-label="구역 바로가기"><ul>{links}</ul></nav>')
         parts.append('<div class="criterion-sections"><section id="criterion-current">'
                      '<h2 tabindex="-1">기준</h2><p id="criterion-date-status" class="meta" role="status" hidden></p>')
-        parts.extend(succession_markup(link, current["domain"] if current else None) for link in succession_links)
+        parts.extend(succession_markup(link, current.get("domain") if current else None) for link in succession_links)
     if not layout and series and len(items) > 1:
         revisions = "".join(
             f'<li><a href="#{fragment}">{revision_date(record)}</a></li>'
