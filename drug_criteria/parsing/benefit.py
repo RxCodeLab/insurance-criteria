@@ -797,7 +797,7 @@ def annex_entries(instructions, comparisons, annex, titled):
             place = whole["operative_locator"]
             found.append({**identity, "action": "신설" if new else "변경", "old_text": "", "new_text": whole["operative_text"],
                           "old_identity": None if new else identity, "annex_only": True, **whole,
-                          "locator": {"comparison": place, "old": None, "new": place}})
+                          "locator": {"comparison": place, "new": place}})
     return found
 
 

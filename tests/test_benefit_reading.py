@@ -16,6 +16,7 @@ from drug_criteria.parsing.benefit import (
 )
 from drug_criteria.parsing.documents import ExtractionError
 from drug_criteria.parsing.sheet_tables import sheet_tables
+from drug_criteria.site.source_manifest import typed_locator
 
 
 HEADER = [(0, "현 행", 1, 3), (3, "개 정", 1, 3)]
@@ -177,6 +178,7 @@ def test_a_criterion_printed_only_in_the_annex_is_read():
     text = "Ⅰ. 행위 제2장 검사료 중 누999 새 검사의 급여기준란을 다음과 같이 신설한다."
     entry, = annex_entries([{"ordinal": 1, "text": text}], [], rows, set())
     assert (entry["action"], entry["new_text"], entry["annex_only"]) == ("신설", LONG, True)
+    assert set(entry["locator"]) == {"comparison", "new"} and typed_locator(entry["locator"])
     revision, = consolidate([notice("2023-1", "20230101", [entry])])[0]
     assert (revision["valid_from"], revision["text"]) == ("20230101", LONG)
 
