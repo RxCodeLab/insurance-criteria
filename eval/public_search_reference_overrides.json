@@ -222,5 +222,36 @@
         "bytes": 80
       }
     }
+  },
+  {
+    "commit": "84dff4a4492d32d69c55a50beb2ebd5e40f27598",
+    "reference": "522659b73e9b1e25ecf5a8ef969a38e7d6f9770b",
+    "reason": "첫 페이지에서 뺀 약제 정보 연결 파일, 행위 이름, 결과가 없을 때의 낱말별 결과 수 확인에 따른 증가. 첫 페이지는 약 8,000바이트, 성분·함량·코드 검색은 약 120만 바이트 줄고 첫 결과 전 전송량은 허용 범위 안이다. Linux 측정 최대 증가는 결과 없는 검색의 79,289바이트이며 압축 결과의 작은 차이를 감안한 한도.",
+    "deltas": {
+      "coverage/phase1.json": {
+        "requests": 0,
+        "bytes": 40
+      },
+      "mfds/labels/cards.json": {
+        "requests": 1,
+        "bytes": 11950
+      },
+      "search-products/names/88.json": {
+        "requests": 1,
+        "bytes": 72500
+      },
+      "targets/exact/": {
+        "requests": 0,
+        "bytes": 1550
+      },
+      "targets/stage4b.json": {
+        "requests": 0,
+        "bytes": 90
+      },
+      "total": {
+        "requests": 2,
+        "bytes": 79600
+      }
+    }
   }
 ]
