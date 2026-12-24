@@ -340,7 +340,7 @@ const caseKey=row=>[row.profile,row.fixture,row.cache].join('/');
 function resourceKey(request){
   const query=new URL(request.url).searchParams;
   const versions=query.getAll('v');
-  if(versions.length===1&&/^(?:[a-f0-9]{12}|[a-f0-9]{64})$/.test(versions[0]))query.set('v','');
+  if(versions.length===1&&/^(?:[a-f0-9]{12}|[a-f0-9]{32}|[a-f0-9]{64})$/.test(versions[0]))query.set('v','');
   query.sort();
   return JSON.stringify([request.path,query.toString()]);
 }

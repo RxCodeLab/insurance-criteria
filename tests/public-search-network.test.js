@@ -70,6 +70,10 @@ test('the same current resources can grow without consuming yesterday’s byte b
   reference.requests[1].url+='?v=123456789abc';
   candidate.requests[1].url+='?v=0123456789ab';
   assert.deepEqual(checkNetwork([candidate,reference]),[]);
+  for(const length of [32,64]){
+    candidate.requests[1].url=candidate.requests[1].url.replace(/v=.*/,`v=${'a'.repeat(length)}`);
+    assert.deepEqual(checkNetwork([candidate,reference]),[]);
+  }
   candidate.requests[1].wire+=28;
   assert.equal(checkNetwork([candidate,reference]).filter(x=>x.window==='observed'&&x.resource!=='total').length,1);
   const failure=checkNetwork([candidate,reference]).find(x=>x.window==='observed'&&x.resource!=='total');
