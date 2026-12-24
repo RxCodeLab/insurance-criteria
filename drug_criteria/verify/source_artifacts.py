@@ -5,7 +5,7 @@ from datetime import date
 from hashlib import sha256
 from pathlib import Path
 
-from drug_criteria.contracts.hira_products import insurance_code
+from drug_criteria.contracts.hira_products import insurance_code, product_route
 from drug_criteria.contracts.source_authorization import require_product_permit_grant, valid_reviewed_claim
 
 
@@ -127,6 +127,16 @@ def authorized_product_permits(authority):
             raise ValueError("약가기준 품목의 허가 연결 근거가 인가와 일치하지 않습니다.")
         approved[code] = link["item_seq"]
     return approved
+
+
+def verify_product_routes(routes, shards):
+    """Every listed file is published with the listed content, and every name is in the file a search opens for it."""
+    named = {route: checksum for route, (checksum, _) in shards.items() if not route.startswith("groups/")}
+    groups = {query[2] for _, queries in shards.values() for query in queries.values() if query[2]}
+    if (routes.keys() != named.keys() or any(not named[route].startswith(pin) for route, pin in routes.items())
+            or any(f"groups/{group}" not in shards for group in groups)
+            or any(product_route(name) != route for route, (_, queries) in shards.items() for name in queries)):
+        raise ValueError("약가기준 검색 파일 목록이 게시한 파일과 일치하지 않습니다.")
 
 
 def verify_product_permits(data, approved):

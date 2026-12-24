@@ -93,7 +93,7 @@ def add_english_brands(aliases, product_names, product_cards, rows, permits, eng
     def ordinary(word, ingredient):
         """A criterion that uses the word without naming every ingredient means something else by it."""
         parts = re.split(r" *[+/] *", ingredient)
-        return any(not all(part in texts[at] for part in parts) for at in used.get(word, ()))
+        return any(not all(re.search(rf"(?<![a-z]){re.escape(part)}(?![a-z])", texts[at]) for part in parts) for at in used.get(word, ()))
 
     whole, first = defaultdict(set), defaultdict(set)
     for item in permits:

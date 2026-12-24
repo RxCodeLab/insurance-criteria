@@ -1018,6 +1018,20 @@ def test_a_combination_name_stays_ordinary_text_where_a_criterion_means_another_
     permits = [{"item_seq": "1", "item_name": "가나플러스정", "main_item_ingr": "[M1]로사르탄/[M2]히드로클로로티아지드",
                 "main_item_ingr_eng": "Losartan/Hydrochlorothiazide", "edi_code": "111111111"}]
     record = {"key": "k", "title": "고혈압", "class_no": "", "effective_date": "20230601", "sequence": "1", "aliases": ""}
-    for body, found in (("losartan plus amlodipine", False), ("losartan plus (hydrochlorothiazide 포함)", True)):
+    for body, found in (("losartan plus amlodipine", False), ("losartan plus (hydrochlorothiazide 포함)", True),
+                        ("losartan plus methylhydrochlorothiazide", False)):
         index = product_index(rows, permits, [{**record, "body": body}], [], english_names={"1": "Losartan Plus Tab."})
         assert ("losartanplus" in index["aliases"]) is found
+
+
+def test_release_check_needs_every_listed_product_file_in_its_place():
+    from drug_criteria.verify.source_artifacts import verify_product_routes
+
+    route, group, content = product_route("carboplatin"), "a" * 64, "b" * 64
+    shards = {route: (content, {"carboplatin": ["carboplatin", "carboplatin", group, []]}), f"groups/{group}": (group, {})}
+    verify_product_routes({route: content[:32]}, shards)
+    for routes, files in (({route: content[:32]}, {f"groups/{group}": (group, {})}), ({}, shards), ({route: "c" * 32}, shards),
+                          ({route: content[:32]}, {route: shards[route]}),
+                          ({"names/1": content[:32]}, {"names/1": shards[route], f"groups/{group}": (group, {})})):
+        with pytest.raises(ValueError, match="파일 목록"):
+            verify_product_routes(routes, files)

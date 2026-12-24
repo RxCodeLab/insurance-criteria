@@ -31,7 +31,7 @@ from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS
 from drug_criteria.infra.common import file_sha256, validate_credential_urls
 from drug_criteria.storage.product_identity import read_permit_link_inputs
 from drug_criteria.verify.source_artifacts import (
-    PINNED_FAMILIES, authorized_product_permits, valid_reviewed_claim, verify_pinned_format, verify_product_permits,
+    PINNED_FAMILIES, authorized_product_permits, valid_reviewed_claim, verify_pinned_format, verify_product_permits, verify_product_routes,
     verify_public_payload,
 )
 from drug_criteria.verify.source_lookup import verified_lookup_metadata, verify_permit_aliases
@@ -309,6 +309,7 @@ def verify_artifact_paths(site, files, receipts, permit_proofs, *, data_root=DAT
     covered = set()
     permits = {}
     published_links = {}
+    routes, shards = {}, {}
     for path, _ in files.items():
         grant = artifact_grant(path)
         raw = (site / path).read_bytes()
@@ -323,6 +324,10 @@ def verify_artifact_paths(site, files, receipts, permit_proofs, *, data_root=DAT
         data = verify_pinned_format(path, grant.family, raw, read_json)
         if grant.family == "product-index":
             published_links.update(verify_product_permits(data, product_permits))
+            if path == "search-products.json":
+                routes = data["routes"]
+            else:
+                shards[path.removeprefix("search-products/").removesuffix(".json")] = sha256(raw).hexdigest(), data.get("queries", {})
             covered.add(path)
         if grant.family == "mfds-items":
             permit = read_json(raw)
@@ -331,6 +336,7 @@ def verify_artifact_paths(site, files, receipts, permit_proofs, *, data_root=DAT
                 "item_name", "main_item_ingr", "main_item_ingr_eng", "permit_date", "status", "cancel_date",
             )}
             covered.add(path)
+    verify_product_routes(routes, shards)
     if published_links != product_permits:
         raise ValueError("인가한 약가기준 품목의 허가 주소가 게시 자료에 없습니다.")
     verify_permit_sources(data_root, published_links)
