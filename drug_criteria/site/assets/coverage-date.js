@@ -11,7 +11,8 @@ const CoverageDate=(()=>{
     return kst.toISOString().slice(0,10).replaceAll('-','');
   }
   const iso=value=>value.replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
-  const currentNoticeLine=checked=>`고시 원문에 '현행이 아닙니다'로 나와도 이 기준은 ${iso(checked)}까지 변경 없이 시행 중임을 확인했습니다.`;
+  // A word joiner after each hyphen keeps the date on one line on a phone.
+  const currentNoticeLine=checked=>`고시 원문에 '현행이 아닙니다'로 나와도 이 기준은 ${iso(checked).replaceAll('-','-\u2060')}까지 변경 없이 시행 중임을 확인했습니다.`;
   function state(member,value){
     if(!valid(value))return '';
     const start=member.valid_from,end=member.valid_to;
