@@ -517,7 +517,7 @@ def named_in_force(record, phrase):
         phrase_in(record["title"], phrase) or phrase_in(record.get("aliases") or "", phrase))
 
 
-def rank_published(records, phrase, candidates, records_of, *, brand, assignments, qualifies, code, navigational=None):
+def rank_published(records, phrase, candidates, records_of, *, brand, assignments, qualifies, code, navigational=None, typed=""):
     navigational = navigational or {}
     def in_force(record):
         return record.get("rank_state", record.get("care_state")) == "시행 중"
@@ -529,6 +529,11 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
                 record["key"], record["sequence"], record.get("attachment_ordinal") or 0)
 
     def match(record):
+        # The typed name counts where the official one says nothing: an old alias must not lift an ended criterion.
+        found = match_of(record, phrase)
+        return match_of(record, typed) if typed and found[:2] == (2, -1) else found
+
+    def match_of(record, phrase):
         if assignments.get(record["key"]) and record["sequence"].endswith(assignments[record["key"]]):
             return 0, 0, "코드 일치"
         navigation = navigational.get(record["key"])

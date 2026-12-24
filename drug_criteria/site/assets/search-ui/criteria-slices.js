@@ -22,20 +22,22 @@ function showSlices(current){
   return current.sliceStep=readSlices(current);
 }
 async function readSlices(current){
-  const meaning=searchMeaning([current.query]),{terms,brand,key}=meaning;
+  const meaning=searchMeaning([current.query]),{terms,brand,typed,key}=meaning;
   if(current.slices===key)return;
   current.slices=key;
-  const found=await SearchCore.criterionSlices(terms,brand?.[0]||'',sliceFile);
+  // "대장암 1차" is all filter: its criteria are the ones filed under the cancer.
+  const chapter=activeFilters.cancer?.split(' /')[0];
+  const found=await SearchCore.criterionSlices(terms.length||!chapter?[...terms,...typed?[typed]:[]]:[chapter],brand?.[0]||'',sliceFile);
   if(current.slices===key)showFound(current,found,meaning);
 }
-function showFound(current,found,meaning){
+function showFound(current,found,meaning,complete){
   if(coreArrived||current!==view||!found?.raw.length)return;
   Object.assign(data.criteria,{partial:true,raw:found.raw,meaning});
   useCoverage(found.view);
   applyCriteria();
   const [lead]=current.criteria;
-  // The related-criteria data can still find a title in force, so an ended title found by its words waits for the full index.
-  if(lead&&(lead.matchType!==SearchCore.TITLE_WORDS||careState(lead.representative)==='시행 중'))return;
+  // The related-criteria data can still find a title in force, so an ended title found by its words waits for it.
+  if(lead&&(complete||lead.matchType!==SearchCore.TITLE_WORDS||careState(lead.representative)==='시행 중'))return;
   dropSlices();
   updateCriteria();
 }
@@ -53,7 +55,7 @@ async function showSimilar(current){
   const meaning=searchMeaning([current.query]);
   if(meaning.brand||meaning.terms.length!==1)return;
   const found=await SearchCore.similarSlices(data.lookup.value,meaning.terms[0],sliceFile);
-  if(meaning.key===searchMeaning([current.query]).key)showFound(current,found,meaning);
+  if(meaning.key===searchMeaning([current.query]).key)showFound(current,found,meaning,true);
 }
 // The full index is large and slow to read on a phone, so it gives the product names and the similar criteria one
 // second between them.

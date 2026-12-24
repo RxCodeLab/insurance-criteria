@@ -12,7 +12,7 @@ from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES, ROWS, everyda
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
-from drug_criteria.search.query_shape import criteria_phrase, parse_query, phrase_in, spaced_in
+from drug_criteria.search.query_shape import criteria_phrase, parse_query, phrase_in, spaced_in, typed_name, writes_name
 from drug_criteria.site.home import render_index_page
 from drug_criteria.site.presentation import search_report
 from drug_criteria.storage import search_records
@@ -667,6 +667,33 @@ console.log(JSON.stringify([Object.keys(wanted).map(ranked),cancers.map(phrase=>
     assert read == [criteria_phrase(phrase, {}, None) for phrase in CANCERS] == list(CANCERS.values())
     assert chapters == [["대장암", "직결장암"]]
     assert filters == parse_query("대장암 1차")["filters"] == {"cancer": "직결장암", "line": "1차"}
+
+
+def test_criteria_that_write_the_typed_name_are_kept_in_both_runtimes():
+    """와파린 is searched as warfarin. A text that writes 와파린 stays, 로사 does not reach 칼로사, and an ended alias leads nothing."""
+    names = {"와파린": "warfarin", "로사": "losartan", "도네페질": "donepezil", "키트루다": "키트루다"}
+    asked = {"와파린": "와파린", "와파린 5mg": "와파린", "로사": "로사", "키트루다": "", "warfarin": "", "constructor": "", "없음": ""}
+    def row(key, title, body="", aliases="", state="시행 중"):
+        return {"key": key, "title": title, "body": body, "aliases": aliases, "class_header": "", "class_no": "", "sequence": "1", "series": "",
+                "effective_date": "20250101", "notice_number": "1", "care_state": state}
+    rows = [row("text", "항혈전제", "와파린 투여 환자"), row("title", "와 파린 검사"), row("inside", "칼로사 검사", "항와파린제"), row("english", "Warfarin 경구제"),
+            row("ended", "Donepezil 패취제", aliases="도네페질", state="종료"), row("now", "Donepezil 경구제")]
+    wanted = {("warfarin", "와파린"): ["english", "title", "text"], ("losartan", "로사"): [], ("donepezil", "도네페질"): ["now", "ended"]}
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{names,asked,rows,wanted}=JSON.parse(fs.readFileSync(0)),state=row=>row.care_state;
+console.log(JSON.stringify([asked.map(text=>core.typedName(text,names)),wanted.map(([phrase,typed])=>{
+  const records=rows.map(row=>core.searchableCriterion(row)).filter(row=>core.phraseIn(row.searchFields[0],phrase)||core.writesName(row,typed));
+  return core.rankPublished(records,phrase,{codes:[],relations:[],semantic:[]},key=>records.filter(row=>row.key===key),
+    {brand:null,assignments:new Map(),qualifies:()=>true,code:'',state,typed}).map(group=>group[0].key);
+})]));"""
+    read, shown = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+        input=json.dumps({"names": names, "asked": list(asked), "rows": rows, "wanted": list(wanted)})).stdout)
+    assert read == [typed_name(text, names) for text in asked] == list(asked.values())
+    for (phrase, typed), browser in zip(wanted, shown):
+        records = [row for row in rows if phrase_in(row["title"], phrase) or writes_name(row, typed)]
+        groups = search.rank_published(records, phrase, search.Candidates(), lambda key: [row for row in records if row["key"] == key], brand=None,
+                                       assignments={}, qualifies=lambda row: True, code="", typed=typed)
+        assert browser == [group.records[0]["key"] for group in groups] == wanted[phrase, typed]
 
 
 def test_asking_for_a_drug_leads_with_drugs_in_both_runtimes():

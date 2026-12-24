@@ -218,6 +218,12 @@ function criteriaPhrase(phrase,aliases,lookup,everyday={}){
   if(lookup&&koreanPhrase(phrase)&&(own(lookup.terms,key)||own(lookup.title_terms,key)))return key;
   return phrase;
 }
+// 와파린 is searched as warfarin, but a criterion that writes 와파린 holds what was typed.
+function typedName(phrase,aliases){
+  const [key]=productQuery(phrase);
+  return key.length>1&&own(aliases,key)&&aliases[key]&&aliases[key]!==key?key:'';
+}
+const writesName=({searchFields:[title,body,,,,,aliases]},typed)=>Boolean(typed)&&[title,body,aliases].some(field=>startsWord(field,typed));
 function brandQuery(index,phrase){
   if(!index)return null;
   const key=productQueryKey(phrase,index.aliases);
@@ -740,11 +746,16 @@ const compareKeys=(a,b)=>{
   }
   return 0;
 };
-function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qualifies,code,state,navigational=new Map()}){
+function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qualifies,code,state,navigational=new Map(),typed=''}){
   const memberKey=record=>[Number(state(record)!=='시행 중'),-Number(record.sortEffective||record.effective_date||0),
     record.key,record.sequence,record.attachment_ordinal||0];
   const memberOrder=(a,b)=>compareKeys(memberKey(a),memberKey(b));
+  // The typed name counts where the official one says nothing: an old alias must not lift an ended criterion.
   function match(record){
+    const found=matchOf(record,phrase);
+    return typed&&found[0]===2&&found[1]===-1?matchOf(record,typed):found;
+  }
+  function matchOf(record,phrase){
     if(assignments.get(record.key)&&record.sequence.endsWith(assignments.get(record.key)))return [0,0,'코드 일치'];
     const navigation=navigational.get(record.key);
     if(code&&navigation&&record.sequence.endsWith(navigation)){
@@ -1033,11 +1044,10 @@ async function similarSlices(lookup,phrase,load){
   const candidates=lookupCandidates(lookup,[phrase]);
   if(candidates.codes.length||candidates.relations.length||benefitWords(lookup,phrase,candidates))return null;
   const words=contentWords(lookup,phrase),shown=candidates.semantic.slice(0,LOOKUP_LIMIT);
-  if(!shown.length&&words.length<2)return null;
-  const [{keys},titled]=await Promise.all([shown.length?load('keys.json'):{keys:[]},
-    words.length>1?Promise.all(words.map(word=>sliceHolding(word,load))).then(inEvery):[]]);
+  const [{keys},titled,direct]=await Promise.all([shown.length?load('keys.json'):{keys:[]},
+    words.length>1?Promise.all(words.map(word=>sliceHolding(word,load))).then(inEvery):[],slicePositions([phrase],'',load)]);
   const wanted=new Set(shown);
-  return sliceRecords([...new Set([...keys.flatMap((key,position)=>wanted.has(key)?[position]:[]),...titled])].sort((a,b)=>a-b),load);
+  return sliceRecords([...new Set([...keys.flatMap((key,position)=>wanted.has(key)?[position]:[]),...titled,...direct||[]])].sort((a,b)=>a-b),load);
 }
 async function sliceRecords(positions,load){
   const numbers=[...new Set(positions.map(position=>Math.floor(position/SLICE_CRITERIA)))];
@@ -1132,6 +1142,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,spacedIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,spacedIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

@@ -10,15 +10,15 @@ const encode = value => new TextEncoder().encode(JSON.stringify(value));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const row = (key, title, body) => ({key, title, body, class_no: '219', class_header: '[219] 기타', action: '변경',
   effective_date: '20250101', notice_number: '2025-1', sequence: '100', source_name: '별지.hwpx', coverage_ordinal: 1});
-const rows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
+const defaultRows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
 
 // Holds each request until release(prefix), so a test can order the arrivals.
-function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, ended = null, lookup = {}} = {}) {
-  const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf('mohw_drug');
+function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, ended = null, lookup = {}, rows = defaultRows, scope: feedName = 'mohw_drug'} = {}) {
+  const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf(feedName);
   const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
     valid_from: '20250101', valid_to: key === ended ? '20260101' : null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
   const shared = {schema_version: 1, build_id: 'site', as_of: '20261201', sources: [], response_spec: responseSpec,
-    response_feeds: {mohw_drug: {feed: 'mohw_drug', scope: 'mohw_drug', first_covered: '20200101', verified_through: '20261231',
+    response_feeds: {[feedName]: {feed: feedName, scope: feedName, first_covered: '20200101', verified_through: '20261231',
       holes: [], historical: 'verified', last_success: '20261231'}}, response_index_sha256: digest(index), response_origins_sha256: 'f'.repeat(64)};
   const scope = encode({...shared, benefit_members: members, date_members: [], response_feed_runs: [[feed, rows.length]]});
   const files = {'scope.json': {coverage: shared}, 'keys.json': {keys: rows.map(({key}) => key)}, 'blocks/0.json': {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]])}};
@@ -112,18 +112,39 @@ test('one-syllable words in a query with no match do not stop the full index', a
   assert.equal(run('data.criteria.rows.length'), 3);
 });
 
-test('a title in force found by its words shows early, an ended one waits for the full index', async () => {
+test('a title in force found by its words shows early, an ended one once the related-criteria data is in', async () => {
   const early = slicePage('경구제 alpha');
   await early.until('data.criteria.partial===true');
   assert.deepEqual(shown(early.run), [['a', '시행 중']]);
-  const {run, until, release, waiting} = slicePage('경구제 alpha', {ended: 'a'});
-  while (!waiting().includes('search-index.json')) await new Promise(resolve => setTimeout(resolve, 5));
-  assert.equal(Boolean(run('data.criteria.partial')), false);
-  assert.deepEqual(shown(run), []);
+  const {run, until} = slicePage('경구제 alpha', {ended: 'a'});
+  run('var before=[];const show=showFound;showFound=(...args)=>{show(...args);before.push([data.lookup.state,view.criteria.length])}');
+  await until('data.criteria.partial===true');
+  assert.ok(JSON.parse(run('JSON.stringify(before)')).every(([state, count]) => !count || state === 'ready'));
+  assert.deepEqual(shown(run), [['a', '종료']]);
+});
+
+test('with the related-criteria data in, an ended title leads its similar criteria from the start', async () => {
+  const lookup = {targets: [['b', '20250101'], ['c', '20250101']], aliases: {'경구제 alpha': [1]}, forms: {}, formless: []};
+  const {run, until, release} = slicePage('경구제 alpha', {ended: 'a', lookup});
+  await until('data.criteria.partial===true');
+  const early = shown(run);
+  assert.deepEqual(early, [['a', '종료'], ['c', '시행 중']]);
   await release('search-index.json');
   await release('coverage/phase1.json');
-  await until('data.criteria.state==="ready"');
-  assert.deepEqual(shown(run), [['a', '종료']]);
+  await until('data.criteria.partial===false&&data.criteria.state==="ready"');
+  assert.deepEqual(shown(run), early);
+});
+
+test('a cancer and a treatment line show from the slices of that cancer', async () => {
+  const regimen = (key, cancer, line) => ({series: 'hira_onc', ...row(key, `regimen ${key}`, '투여 요법'), class_header: `항암요법 › 주요 암종별 항암요법 › ${cancer} › 투여단계: ${line}`});
+  const {run, until, release} = slicePage('대장암 1차', {scope: 'hira_onc', rows: [
+    regimen('c1', '8. 직결장암(Colon and Rectal Cancer)', '1차'), regimen('c2', '8. 직결장암(Colon and Rectal Cancer)', '2차'), regimen('b1', '9. 유방암(Breast Cancer)', '1차')]});
+  await until('data.criteria.partial===true');
+  assert.deepEqual(shown(run).map(([key]) => key), ['c1']);
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false&&data.criteria.state==="ready"');
+  assert.deepEqual(shown(run).map(([key]) => key), ['c1']);
 });
 
 test('a query without a direct match waits for the full index', async () => {

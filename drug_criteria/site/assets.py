@@ -38,8 +38,11 @@ def static_files(site_files: Path):
             yield source.relative_to(site_files).as_posix(), source
 
 
+def inline_script(text: str) -> str:
+    """The page carries the script itself, so notes and indentation stay out of it. No string or template spans lines."""
+    return "\n".join(line for line in map(str.strip, text.splitlines()) if line and not line.startswith("//"))
+
+
 def search_script() -> str:
     files = (ASSETS / "search-ui" / "order.txt").read_text(encoding="utf-8").splitlines()
-    lines = "".join((ASSETS / name).read_text(encoding="utf-8") for name in files).splitlines()
-    # The page carries the script itself, so notes and indentation stay out of it. No string or template spans lines.
-    return "\n".join(line for line in map(str.strip, lines) if line and not line.startswith("//"))
+    return inline_script("".join((ASSETS / name).read_text(encoding="utf-8") for name in files))

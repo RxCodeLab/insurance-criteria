@@ -29,7 +29,7 @@ from drug_criteria.search.products import price_groups, product_groups, product_
 from drug_criteria.search.mfds_indexes import published_permits
 from drug_criteria.search.stage4b import material_context, resolve_published, scope_status
 from drug_criteria.search.query_shape import (brand_query, compact_name, criteria_phrase, criterion_facets, parse_query, procedure_name,
-                                              product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand)
+                                              product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand, typed_name, writes_name)
 from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header, stage4b_target_lines
 from drug_criteria.site.urls import criterion_path
 from drug_criteria.storage import search_records
@@ -591,6 +591,7 @@ def main() -> None:
     procedure = {"english": pair[0], "korean": pair[1]} if pair else None
     effective = criteria_phrase(parsed["literal"], aliases, lookup)
     brand = brand_query(products_index, named)
+    typed = typed_name(parsed["literal"], aliases)
     posted_codes = criterion_code_postings(everything)
     by_key: dict[str, list[dict]] = {}
     records = []
@@ -604,7 +605,7 @@ def main() -> None:
             elif coverage:
                 record = {**record, "care_state": care_state(record, target_day)}
             by_key.setdefault(record["key"], []).append(record)
-            if matches(record, effective) or brand and title_names_brand(record["title"], brand[0]):
+            if matches(record, effective) or brand and title_names_brand(record["title"], brand[0]) or writes_name(record, typed):
                 records.append(record)
     documents = [record for record in everything if record.get("role") and matches(record, effective)]
     oncology = bool(filters.get("cancer") or filters.get("line"))
@@ -633,7 +634,7 @@ def main() -> None:
                                       [row for editions in by_key.values() for row in editions if qualifies(row)])
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,
-                                          assignments=assignments, qualifies=qualifies, code=code, navigational=navigational)
+                                          assignments=assignments, qualifies=qualifies, code=code, navigational=navigational, typed=typed)
     else:
         criterion_groups = rank_criteria(records, effective, candidates, records_of, brand=brand)
     all_products = product_results(products_index, phrase) if not oncology else []
@@ -652,11 +653,12 @@ def main() -> None:
     def count_word(word):
         products, _ = search_records.read_published_products(
             args.site, key=product_query(word)[0], route=product_route(product_query(word)[0]), exact_key=compact_name(word))
-        term = criteria_phrase(parse_query(word)["literal"], products["aliases"] if products else {}, lookup)
+        word_aliases = products["aliases"] if products else {}
+        term, word_typed = criteria_phrase(parse_query(word)["literal"], word_aliases, lookup), typed_name(word, word_aliases)
         word_brand = brand_query(products, word)
         related = lookup_candidates(lookup, term).relations
         return word, len({key for key, editions in by_key.items() for record in editions if qualifies(record)
-                          and (key in related or matches(record, term)
+                          and (key in related or matches(record, term) or writes_name(record, word_typed)
                                or word_brand and title_names_brand(record["title"], word_brand[0]))})
 
     words = [] if stage4b_targets or all_products or any(group.tier != "semantic" for group in criterion_groups) else (

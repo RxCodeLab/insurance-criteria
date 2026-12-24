@@ -3,7 +3,7 @@ import re
 from html import escape
 
 from drug_criteria.search.names import iso_date
-from drug_criteria.site.assets import ASSETS, compact_css, icon_links
+from drug_criteria.site.assets import ASSETS, compact_css, icon_links, inline_script
 
 
 MODE_LABELS = {"full": "내용 수록", "link": "공식 자료 링크"}
@@ -41,7 +41,7 @@ def coverage_style() -> str:
 
 
 def date_script() -> str:
-    return "<script>" + (ASSETS / "coverage-date.js").read_text(encoding="utf-8") + "</script>"
+    return "<script>" + inline_script((ASSETS / "coverage-date.js").read_text(encoding="utf-8")) + "</script>"
 
 
 def date_control(*, search=False, collected: str = "") -> str:
