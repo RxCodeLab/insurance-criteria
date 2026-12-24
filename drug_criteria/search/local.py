@@ -155,9 +155,12 @@ def _forms(value: object) -> bool:
 
 
 def _scoring(value: object) -> bool:
-    if not isinstance(value, dict) or set(value) - {"benefit"} != {"aliases", "classes", "forms", "order", "terms"}:
+    if not isinstance(value, dict) or set(value) - {"benefit", "everyday"} != {"aliases", "classes", "forms", "order", "terms"}:
         return False
     if "benefit" in value and not _counts(value["benefit"], ("minimum_hits", "rarity_denominator")):
+        return False
+    if not isinstance(value.get("everyday", {}), dict) or not all(
+            re.fullmatch("[가-힣]{2,}", word) and isinstance(name, str) and name for word, name in value.get("everyday", {}).items()):
         return False
     terms = value["terms"]
     counted = ("expand_length", "offset", "scale", "words")
@@ -303,20 +306,15 @@ def title_candidates(lookup, phrase, candidates, rows):
     return replace(candidates, titles=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])))
 
 
-# Everyday words the notices never use, with the official name health authorities and hospitals give for the same thing.
-OFFICIAL_NAMES = {
-    "독감": "인플루엔자", "스케일링": "치석제거", "위내시경": "상부소화관", "수면내시경": "진정내시경", "허리디스크": "추간판",
-    "목디스크": "추간판", "충치": "우식", "신경치료": "근관치료", "축농증": "부비동",
-}
-
-_SPACED_NAMES = re.compile("|".join(" ?".join(name) for name in OFFICIAL_NAMES))
+def official_words(everyday: dict, phrase: str) -> str:
+    """Read an everyday word as its official name, also inside a longer word and with a space in it: 허리 디스크, 콩팥이식."""
+    names = sorted(everyday, key=lambda name: (-len(name), name))
+    return re.sub("|".join(" ?".join(name) for name in names), lambda match: everyday[match[0].replace(" ", "")], phrase) if names else phrase
 
 
 def search_words(lookup, phrase):
     """Shorter searches to offer when nothing holds the whole phrase."""
-    # 허리 디스크 is written with and without the space.
-    joined = _SPACED_NAMES.sub(lambda match: match[0].replace(" ", ""), phrase)
-    words = [OFFICIAL_NAMES.get(word, word) for word in content_words(lookup, joined)] if lookup else []
+    words = content_words(lookup, official_words(lookup["scoring"].get("everyday", {}), phrase)) if lookup else []
     return [word for word in dict.fromkeys(([" ".join(words)] if len(words) > 1 else []) + words) if word != phrase]
 
 

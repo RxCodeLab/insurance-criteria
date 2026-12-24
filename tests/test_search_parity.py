@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 from hashlib import sha256
 from pathlib import Path
@@ -7,6 +8,7 @@ import pytest
 
 from drug_criteria.cli import build_site, search as command
 from drug_criteria.cli.ingest import main as run_ingest
+from drug_criteria.contracts.lookup_scoring import EVERYDAY_NAMES, SCORING
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
@@ -375,6 +377,7 @@ console.log(JSON.stringify({results, products: manufacturerMatches.map(([_, row]
     assert not database.exists()
 
 
+ROOT = Path(__file__).resolve().parents[1]
 LOOKUP_FIXTURE = Path(__file__).with_name("fixtures") / "lookup_tiers.json"
 SCORING_CONTRACT = Path(search.__file__).parents[1] / "contracts" / "lookup_scoring.json"
 
@@ -577,13 +580,28 @@ def test_benefit_candidates_need_specific_evidence_in_one_active_edition():
     assert run("특수장치 시술", original=Candidates(codes=("x",))) == ()
 
 
+def test_every_everyday_word_is_given_with_its_official_name_in_its_source():
+    """A row rests on the permit that explains one word with the other, or on a public page."""
+    assert len({row["word"] for row in EVERYDAY_NAMES}) == len(EVERYDAY_NAMES) == len(SCORING["everyday"])
+    for row in EVERYDAY_NAMES:
+        assert row.keys() in ({"word", "official", "permit"}, {"word", "official", "source"})
+        if "source" in row:
+            assert row["source"].startswith("https://")
+            continue
+        text = re.sub(r"\s", "", (ROOT / "data/mfds/items" / f"{row['permit']}.json").read_text(encoding="utf-8"))
+        [name] = row["official"]
+        assert f"{name}({row['word']}" in text or f"{row['word']}({name}" in text or re.search(
+            rf"(?:{name}\([가-힣,]*{row['word']}|{row['word']}\([가-힣,]*{name})", text), row
+
+
 def test_everyday_questions_are_read_the_same_way_in_both_runtimes():
     """Endings such as 약 come off an unknown word, a title holding every word leads, and shorter searches are offered."""
     lookup = json.loads(LOOKUP_FIXTURE.read_text())["lookup"]
     lookup = {**lookup, "codes": {}, "relations": {}, "aliases": {}, "forms": {}, "formless": list(range(10)), "generic": ["급여", "기준"],
+              "scoring": {**lookup["scoring"], "everyday": SCORING["everyday"]},
               "terms": {"치매": [1200, [6]], "척추": [900, [7, 3]], "mri": [800, [7, 2]], "병용": [700, [2]], "표적치료제": [900, [1]]}}
     questions = {"치매약": ["치매"], "치매약 기준": ["치매"], "척추 mri": ["척추", "mri"], "mri 급여": ["mri"],
-                 "당뇨약 3제 병용": ["당뇨 병용", "당뇨", "병용"], "표적치료제": [], "약": [], "치매 주사": ["치매"], "독감": ["인플루엔자"], "위내시경": ["상부소화관"], "수면내시경": ["진정내시경"], "허리디스크 주사": ["추간판"], "목디스크": ["추간판"], "허리 디스크 주사": ["추간판"], "수면 내시경": ["진정내시경"], "신경 치료": ["근관치료"], "충치": ["우식"], "신경치료": ["근관치료"], "축농증": ["부비동"], "독감약": ["인플루엔자"], "독감 병용": ["인플루엔자 병용", "인플루엔자", "병용"], "스케일링 급여": ["치석제거"], "척추 mri 주사": ["척추 mri", "척추", "mri"], "기준": []}
+                 "당뇨약 3제 병용": ["당뇨 병용", "당뇨", "병용"], "표적치료제": [], "약": [], "치매 주사": ["치매"], "독감": ["인플루엔자"], "위내시경": ["상부소화관"], "수면내시경": ["진정내시경"], "허리디스크 주사": ["추간판 요추", "추간판", "요추"], "목디스크": ["추간판 경추", "추간판", "경추"], "허리 디스크 주사": ["추간판 요추", "추간판", "요추"], "콩팥이식": ["신장이식"], "맹장 수술": ["충수"], "중풍약": ["뇌졸중"], "연골 주사": ["히알루론"], "수면 내시경": ["진정내시경"], "신경 치료": ["근관치료"], "충치": ["우식"], "신경치료": ["근관치료"], "축농증": ["부비동"], "독감약": ["인플루엔자"], "독감 병용": ["인플루엔자 병용", "인플루엔자", "병용"], "스케일링 급여": ["치석제거"], "척추 mri 주사": ["척추 mri", "척추", "mri"], "기준": []}
     rows = [{"key": key, "title": title, "care_state": state} for key, title, state in (
         ("long", "척추 및 관절의 자기공명영상진단(MRI) 급여기준", "시행 중"), ("short", "척추 자기공명영상진단(MRI)", "시행 중"),
         ("ended", "척추 MRI", "종료"), ("other", "척추 수술", "시행 중"), ("inside", "척추 Fractmrix", "시행 중"))]

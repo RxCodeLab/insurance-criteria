@@ -2,7 +2,7 @@ import json
 import sys
 from pathlib import Path
 
-from drug_criteria.contracts.lookup_scoring import SCORING
+from drug_criteria.contracts.lookup_scoring import SCORING as CONTRACT
 from drug_criteria.search.local import (
     LOOKUP_VERSION, alias_scores, checked_lookup, lookup_candidates, lookup_words, term_scores,
 )
@@ -20,6 +20,10 @@ QUERIES = [
     "당뇨병 알약으로", "당뇨병 주사에", "당뇨병 크림을", "당뇨병 피하주사제", "정맥주사용 당뇨병", "당뇨병 근육주사부위",
     "당뇨병 약물", "치료약 혈당", "당뇨병 처방",
 ]
+
+
+# The everyday words only offer searches; no score depends on them.
+SCORING = {name: value for name, value in CONTRACT.items() if name != "everyday"}
 
 
 def golden_lookup(scoring=SCORING):

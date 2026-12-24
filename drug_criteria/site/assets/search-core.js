@@ -351,8 +351,9 @@ const validForms=forms=>isPlainObject(forms)&&Object.values(forms).every(rule=>i
   Object.keys(rule).sort().join()==='brand_suffix,query,title'&&isStrings(rule.query)&&rule.query.length>0&&
   isStrings(rule.title)&&isStrings(rule.brand_suffix));
 function validScoring(scoring){
-  if(!isPlainObject(scoring)||Object.keys(scoring).filter(k=>k!=='benefit').sort().join()!=='aliases,classes,forms,order,terms')return false;
+  if(!isPlainObject(scoring)||Object.keys(scoring).filter(k=>k!=='benefit'&&k!=='everyday').sort().join()!=='aliases,classes,forms,order,terms')return false;
   if(own(scoring,'benefit')&&!positiveCounts(scoring.benefit,['minimum_hits','rarity_denominator']))return false;
+  if(own(scoring,'everyday')&&!(isPlainObject(scoring.everyday)&&Object.entries(scoring.everyday).every(([word,name])=>/^[가-힣]{2,}$/.test(word)&&typeof name==='string'&&name)))return false;
   const terms=scoring.terms,counted=['expand_length','offset','scale','words'];
   const classes=scoring.classes;
   return positiveCounts(scoring.aliases,['exact','prefix','prefix_length','scale','targets'])&&validForms(scoring.forms)&&
@@ -512,13 +513,13 @@ function titleCandidates(lookup,phrase,candidates,rows,state){
   }
   return {...candidates,titles:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(entry=>entry.row)};
 }
-// Everyday words the notices never use, with the official name health authorities and hospitals give for the same thing.
-const OFFICIAL_NAMES=new Map(Object.entries({독감:'인플루엔자',스케일링:'치석제거',위내시경:'상부소화관',수면내시경:'진정내시경',허리디스크:'추간판',목디스크:'추간판',충치:'우식',신경치료:'근관치료',축농증:'부비동'}));
-const spacedNames=new RegExp([...OFFICIAL_NAMES.keys()].map(name=>Array.from(name).join(' ?')).join('|'),'g');
+// An everyday word is read as its official name, also inside a longer word and with a space in it: 허리 디스크, 콩팥이식.
+function officialWords(everyday,phrase){
+  const names=Object.keys(everyday).sort((a,b)=>b.length-a.length||(a<b?-1:1));
+  return names.length?phrase.replace(new RegExp(names.map(name=>Array.from(name).join(' ?')).join('|'),'g'),found=>everyday[found.replaceAll(' ','')]):phrase;
+}
 function searchWords(lookup,phrase){
-  // 허리 디스크 is written with and without the space.
-  const joined=phrase.replace(spacedNames,name=>name.replaceAll(' ',''));
-  const words=lookup?contentWords(lookup,joined).map(word=>OFFICIAL_NAMES.get(word)??word):[];
+  const words=lookup?contentWords(lookup,officialWords(lookup.scoring.everyday||{},phrase)):[];
   return [...new Set([...(words.length>1?[words.join(' ')]:[]),...words])].filter(word=>word!==phrase);
 }
 const WORD_LIMIT=3,WORD_SHARE=.05;

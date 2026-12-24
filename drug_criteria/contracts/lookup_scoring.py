@@ -4,6 +4,10 @@ from pathlib import Path
 
 CONTRACT_PATH = Path(__file__).with_name("lookup_scoring.json")
 SCORING = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+# Everyday words the notices never use, with the official name for the same thing. Each row names the permit
+# or public health page that gives both words.
+EVERYDAY_NAMES = json.loads(Path(__file__).with_name("everyday_names.json").read_text(encoding="utf-8"))
+SCORING["everyday"] = {row["word"]: " ".join(row["official"]) for row in EVERYDAY_NAMES}
 
 LOOKUP_VERSION = 3
 MODEL = "Xenova/multilingual-e5-small"
