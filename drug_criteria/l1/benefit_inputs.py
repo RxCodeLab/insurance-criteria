@@ -3,6 +3,7 @@ import json
 from itertools import groupby
 
 from drug_criteria.contracts.instruction_placements import INSTRUCTION_PLACEMENTS
+from drug_criteria.contracts.notice_links import notice_url
 from drug_criteria.contracts.reviewed_branch_records import source_outline_text, validate_claim_inventory
 from drug_criteria.infra.common import has_credential_query
 from drug_criteria.parsing.benefit import (
@@ -20,7 +21,7 @@ from drug_criteria.sources.law.renditions import _normalized_stem
 
 def source_for(version, attachment=None):
     seq = version["행정규칙일련번호"]
-    url = f"https://www.law.go.kr/admRulInfoP.do?admRulSeq={seq}"
+    url = notice_url(seq)
     return {"publisher": "보건복지부", "notice_no": version["발령번호"],
             "issued": version["발령일자"], "url": url,
             "attachment_sha256": attachment["sha256"] if attachment else None,

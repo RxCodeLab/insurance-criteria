@@ -66,7 +66,7 @@ else:
     raw_paths = [*raw.glob("*/meta.json"), *raw.glob("*/[0-9][0-9][0-9]_*")]
     tracked = {Path(os.fsdecode(name)) for name in git_paths.split(b"\0") if name}
     tracked.update(Path("data") / name for name in (
-        "versions.json", "collection.json", "qa_pending.json", "versions_benefit.json", "lineage_benefit.json",
+        "versions.json", "collection.json", "qa_pending.json", "versions_benefit.json", "lineage_benefit.json", "board_benefit.json",
         PROVENANCE_FILE,
     ))
     if product_snapshot is not None:

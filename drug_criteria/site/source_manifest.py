@@ -12,6 +12,7 @@ from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS
 from drug_criteria.contracts.criterion_text import criterion_text
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS, HIRA_BOOK_URLS, SERIES_FIELDS
 from drug_criteria.contracts.mfds_permits import permit_detail_url
+from drug_criteria.contracts.notice_links import notice_url
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.contracts.public_paths import annex_page_path
 from drug_criteria.contracts.public_search import ALIAS_ITEMS, WART_ITEM
@@ -94,6 +95,8 @@ def official_receipt_url(source, url, member=None):
     def numeric(*fields):
         return all(re.fullmatch(r"[0-9]+", query.get(field, "")) for field in fields)
 
+    if source == "mohw_benefit" and (post := query.get("list_no")):
+        return url == notice_url("mohw-" + post)
     if source.startswith("mohw_"):
         return (is_official_https_url(url, "law.go.kr") and LAW_PATH.fullmatch(path)
                 and query.keys() == {"admRulSeq"} and numeric("admRulSeq") and not address.fragment)

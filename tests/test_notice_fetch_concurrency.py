@@ -26,8 +26,10 @@ def configure_benefit(tmp_path, monkeypatch):
     listing = {"items": items}
     monkeypatch.setattr(sys, "argv", ["fetch_law_benefit"])
     monkeypatch.setattr(fetch_law_benefit, "list_versions", lambda: (listing["items"], []))
+    monkeypatch.setattr(benefit, "board_versions", lambda *_: ([], []))
     monkeypatch.setattr(fetch_law_benefit, "BENEFIT_VERSIONS", tmp_path / "versions.json")
     monkeypatch.setattr(fetch_law_benefit, "BENEFIT_LINEAGE", tmp_path / "lineage.json")
+    monkeypatch.setattr(fetch_law_benefit, "BENEFIT_BOARD", tmp_path / "board.json")
     monkeypatch.setattr(benefit, "BENEFIT_RAW", tmp_path / "raw")
     monkeypatch.setattr(benefit.AttachmentRefresh, "reason", lambda *args: None)
     output = BytesIO()

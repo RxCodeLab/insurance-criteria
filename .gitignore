@@ -31,6 +31,7 @@ Thumbs.db
 /data/raw_law_pre2018/
 /data/versions_benefit.json
 /data/lineage_benefit.json
+/data/board_benefit.json
 /data/normalized_benefit/
 /data/items/
 /data/relations/

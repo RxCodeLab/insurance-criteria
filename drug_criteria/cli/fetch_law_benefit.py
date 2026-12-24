@@ -2,12 +2,13 @@ import argparse
 import sys
 from contextlib import closing, nullcontext
 
-from drug_criteria.contracts.research_paths import BENEFIT_LINEAGE, BENEFIT_VERSIONS
+from drug_criteria.contracts.research_paths import BENEFIT_BOARD, BENEFIT_LINEAGE, BENEFIT_VERSIONS
 from drug_criteria.infra.attachment_refresh import AttachmentRefresh
 from drug_criteria.infra.checked_files import write_checked_json
 from drug_criteria.infra.collection_outcome import CollectionFailuresRecorded, note_failure, run_fetch
 from drug_criteria.sources.law.benefit import (
     fetch_portal, fetch_session, fetch_versions, list_versions, previous_benefit_versions, verify_lineage,
+    with_board_notices,
 )
 from drug_criteria.storage.l1 import read_json
 
@@ -30,7 +31,10 @@ def collect(args):
             versions, related = read_json(BENEFIT_VERSIONS), read_json(BENEFIT_LINEAGE)
         else:
             versions, related = list_versions()
-            verify_lineage(previous_benefit_versions(BENEFIT_VERSIONS), versions, related)
+            previous = previous_benefit_versions(BENEFIT_VERSIONS)
+            versions, posts = with_board_notices(
+                versions, previous, read_json(BENEFIT_BOARD) if BENEFIT_BOARD.exists() else [])
+            verify_lineage(previous, versions, related)
         selected = set(args.seq or ())
         if selected - {item["행정규칙일련번호"] for item in versions}:
             raise ValueError("보험급여 연혁에 없는 일련번호입니다")
@@ -60,6 +64,7 @@ def collect(args):
     if not args.offline:
         write_checked_json(BENEFIT_LINEAGE, related)
         write_checked_json(BENEFIT_VERSIONS, versions)
+        write_checked_json(BENEFIT_BOARD, posts)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ from copy import deepcopy
 from drug_criteria.contracts.code_tokens import code_tokens, normalize_code, query_has_code
 from drug_criteria.contracts.coverage_dates import member_state, parse_date, revision_member, stands_on, state_label
 from drug_criteria.contracts.lookup_text import lookup_words
+from drug_criteria.contracts.notice_links import notice_sequence
 from drug_criteria.contracts.ontology_checks import (
     Context, Fail, RESPONSE_SCHEMA, SERIES_ORDER, STATE_RANK, TIER_RANK,
     assignment_for, check_response_contract, feed_availability, known_future, match_is_eligible, missing_feed_reason,
@@ -314,7 +315,7 @@ def _response_rendition(row):
         if isinstance(locator, str) and (parts := locator.split(":", 2)) and len(parts) == 3:
             if parts[0].isdecimal() and parts[1].isdecimal():
                 sequence, ordinal = parts[0], int(parts[1])
-        if not sequence or not str(sequence).isascii() or not str(sequence).isdigit() or type(ordinal) is not int or ordinal < 1:
+        if not sequence or not notice_sequence(str(sequence)) or type(ordinal) is not int or ordinal < 1:
             return None
         return {"kind": "mohw", "sequence": str(sequence), "ordinal": ordinal, "sha256": digest, "parser_version": parser}
     locator = source.get("locator")

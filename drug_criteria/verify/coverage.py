@@ -10,6 +10,7 @@ from urllib.parse import parse_qsl, quote, unquote, urlsplit
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
 from drug_criteria.contracts.coverage_dates import parse_date, serialize_date, today_kst
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES, benefit_path, title_display
+from drug_criteria.contracts.notice_links import notice_sequence, notice_url
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.onc_titles import public_title_unknown
 from drug_criteria.contracts.site_series import SERIES_FIELDS
@@ -46,13 +47,14 @@ PUBLIC_SOURCES = {
 }
 OFFICIAL_PATHS = {
     "www.law.go.kr": {"/LSW/", "/admRulInfoP.do"},
+    "www.mohw.go.kr": {"/board.es"},
     "www.hira.or.kr": {"/ebooksc/", "/rc/", "/bbsDummy.do", "/bbsDummyKR.do"},
     "repository.hira.or.kr": {"/handle/"},
     "www.data.go.kr": {"/data/"},
     "www.nhis.or.kr": {"/announce/"},
 }
 QUERY_FIELDS = {"admRulId", "admRulSeq", "brdBltNo", "brdScnBltNo", "decIteTpCd", "efYd", "lsiSeq",
-                "pgmid", "searchYn", "tabGbn", "isPopupYn"}
+                "pgmid", "searchYn", "tabGbn", "isPopupYn", "mid", "bid", "act", "list_no"}
 
 
 def canonical_json(value) -> bytes:
@@ -110,7 +112,7 @@ def benefit_member(document: dict, entry: dict, page: str, horizon: str | None) 
     identifier = entry["block_identity"]
     if (not sep or not re.fullmatch(r"[0-9a-f]{16}", revision)
             or not re.fullmatch(r"mohw_benefit:[0-9a-f]{24}", identifier)
-            or entry["source_url"] != f"https://www.law.go.kr/admRulInfoP.do?admRulSeq={sequence}"):
+            or not notice_sequence(sequence) or entry["source_url"] != notice_url(sequence)):
         raise ValueError("보험급여 개정과 공식 원문을 연결할 수 없습니다.")
     official_endpoint(entry["source_url"])
     start, end, unverified = (version["시행일자"] or None, entry["valid_to"] or None,

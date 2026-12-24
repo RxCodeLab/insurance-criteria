@@ -68,7 +68,7 @@ IMPLEMENTATION_ENTRIES = {
     "sources.law.drug",
 }
 PURE_MODULES = {
-    "contracts.procedure_names", "contracts.criterion_codes", "contracts.hira_products", "parsing.fee_list",
+    "contracts.notice_links", "contracts.procedure_names", "contracts.criterion_codes", "contracts.hira_products", "parsing.fee_list",
     "contracts.lookup_text", "contracts.permit_names",
     "ontology.aliases", "rules.compare", "rules.evaluate", "l1.benefit_succession", "l1.ledger_schedule",
     "contracts.coverage_dates", "contracts.coverage_display", "contracts.ledger",
@@ -137,7 +137,7 @@ ALLOWED_IMPORTS = {
     "contracts.lookup_text": set(),
     "contracts.notice_links": set(),
     "contracts.permit_names": set(),
-    "site.source_manifest": {"contracts.procedure_names", "contracts.criterion_codes", "contracts.criteria_constants", "contracts.criterion_text",
+    "site.source_manifest": {"contracts.procedure_names", "contracts.notice_links", "contracts.criterion_codes", "contracts.criteria_constants", "contracts.criterion_text",
                              "contracts.public_paths", "contracts.source_authorization", "contracts.table_records", "contracts.mfds_permits",
                              "contracts.site_series", "contracts.onc_titles", "contracts.public_search", "contracts.reviewed_branch_records", "contracts.stage4b", "infra.common"},
     "sources.hira.material_observation": {"contracts.coverage_dates", "contracts.stage4b"},
@@ -392,8 +392,9 @@ ALLOWED_IMPORTS = {
         "l1.mohw_benefit", "sources.law.benefit", "storage.l1",
     },
     "l1.benefit_effective": {"l1.benefit_patch", "l1.benefit_records", "parsing.benefit"},
+    "contracts.notice_links": set(),
     "l1.benefit_inputs": {
-        "contracts.instruction_placements", "contracts.reviewed_branch_records", "infra.common",
+        "contracts.notice_links", "contracts.instruction_placements", "contracts.reviewed_branch_records", "infra.common",
         "parsing.benefit", "parsing.documents", "sources.law.benefit",
         "sources.law.renditions",
     },
@@ -505,7 +506,7 @@ ALLOWED_IMPORTS = {
     "search.criteria_slices": {"contracts.text_normalization", "search.criterion_fields", "search.mfds_indexes", "search.query_shape"},
     "search.local": {"contracts.procedure_names", "contracts.criteria_constants", "contracts.lookup_scoring", "contracts.lookup_text",
                      "contracts.criterion_codes", "contracts.source_authorization", "search.criterion_fields", "search.query_shape", "storage.search_records"},
-    "search.response": {"contracts.code_tokens", "contracts.coverage_dates", "contracts.ontology_checks",
+    "search.response": {"contracts.code_tokens", "contracts.notice_links", "contracts.coverage_dates", "contracts.ontology_checks",
                         "contracts.site_series", "contracts.source_authorization", "contracts.lookup_text"},
     "search.mfds_indexes": {"contracts.mfds_permits", "contracts.product_names", "search.names", "search.query_shape"},
     "search.mfds_match": set(),
@@ -578,6 +579,11 @@ ALLOWED_IMPORTS = {
     "sources.law.benefit": {
         "contracts.research_paths", "infra.attachment_refresh", "infra.attachment_urls", "infra.checked_files",
         "infra.collection_outcome", "infra.common", "infra.http", "parsing.hira_drug", "sources.hira.drug_portal", "sources.law.drug",
+        "contracts.notice_links", "sources.law.benefit_board",
+    },
+    "sources.law.benefit_board": {
+        "contracts.notice_links", "infra.attachment_urls", "infra.common", "parsing.benefit", "parsing.documents",
+        "parsing.hira_dates", "sources.law.drug", "sources.law.mohw",
     },
     "sources.law.drug": {"infra.collection_outcome", "infra.common", "infra.pagination"},
     "sources.law.mohw": {
@@ -642,7 +648,7 @@ ALLOWED_IMPORTS = {
     "verify.book_text": {"contracts.lookup_scoring", "contracts.table_records"},
     "verify.collection_fallbacks": {"contracts.collection", "contracts.coverage_dates", "infra.common",
                                     "sources.law.benefit", "sources.law.drug", "verify.law"},
-    "verify.coverage": {"contracts.coverage_dates", "contracts.coverage_display", "contracts.hira_products", "contracts.paths",
+    "verify.coverage": {"contracts.coverage_dates", "contracts.notice_links", "contracts.coverage_display", "contracts.hira_products", "contracts.paths",
                         "contracts.onc_titles", "contracts.site_series", "infra.common", "l1.benefit_succession",
                         "contracts.criterion_codes", "contracts.ledger_successions", "contracts.source_authorization", "verify.series"},
     "verify.onc_notices": {"storage.collection", "contracts.coverage_dates", "contracts.ledger", "contracts.onc_scope", "contracts.onc_titles",

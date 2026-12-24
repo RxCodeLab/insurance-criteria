@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import sys
 import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack, closing
@@ -9,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from drug_criteria.contracts.notice_links import board_post, notice_sequence
 from drug_criteria.contracts.research_paths import BENEFIT_RAW
 from drug_criteria.infra.attachment_refresh import AttachmentRefresh
 from drug_criteria.infra.attachment_urls import validate_attachment_file
@@ -19,6 +21,9 @@ from drug_criteria.infra.common import (
     validate_credential_fields,
 )
 from drug_criteria.infra.http import FetchSession, current_session
+from drug_criteria.sources.law.benefit_board import (
+    EXTRA_FORMATS, RULE_NAME, STEM, board_attachments, board_versions, same_notice,
+)
 from drug_criteria.sources.law.drug import (
     LIST_URL,
     SVC_URL,
@@ -32,17 +37,10 @@ from drug_criteria.sources.law.drug import (
 )
 
 
-STEM = "요양급여의 적용기준 및 방법에 관한 세부사항"
-
-
-RULE_NAME = STEM + "(보험급여)"
-
-
 RULE_ID = "2105208"
 
 
 PAUSE = 0.35
-EXTRA_FORMATS = frozenset({"xlsx"})
 REVIEWED_LINEAGE_REMOVALS = {}
 REVIEWED_ATTACHMENT_WITHDRAWALS = frozenset()
 
@@ -139,7 +137,7 @@ def version_dir(item, raw_dir=None):
     number = item["발령번호"].replace("/", "-")
     if not re.fullmatch(r"[\w .()\-]+", number):
         raise ValueError("발령번호 형식이 올바르지 않습니다")
-    if not re.fullmatch(r"[0-9]+", item["행정규칙일련번호"]):
+    if not notice_sequence(item["행정규칙일련번호"]):
         raise ValueError("행정규칙일련번호 형식이 올바르지 않습니다")
     return (BENEFIT_RAW if raw_dir is None else raw_dir) / f"{item['시행일자']}_{number}"
 
@@ -152,7 +150,7 @@ def paused_json(address, params):
 
 
 def fetch_session():
-    return FetchSession(lambda _address: 1, hosts={"law.go.kr", "www.law.go.kr"})
+    return FetchSession(lambda _address: 1, hosts={"law.go.kr", "www.law.go.kr", "www.mohw.go.kr"})
 
 
 def list_versions():
@@ -403,6 +401,21 @@ def fetch_versions(versions, *, offline, refresh):
                 yield item, attachments
 
 
+def with_board_notices(versions, previous, known):
+    """Add the notices only the Ministry's board carries. While the board is unreachable the stored ones stay."""
+    try:
+        missing, posts = board_versions(versions, known)
+    except RuntimeError as exc:  # Every failed request ends here; an unexpected page is a ValueError and stops the run.
+        print("복지부 고시 게시판에 연결할 수 없어 지난 수집 목록을 유지합니다", file=sys.stderr, flush=True)
+        note_failure(exc)
+        missing = [item for item in previous
+                   if board_post(item["행정규칙일련번호"]) and not same_notice(item, versions)]
+        posts = known
+    for item in missing:
+        version_dir(item)
+    return sorted([*versions, *missing], key=notice_order), posts
+
+
 def verify_lineage(previous, versions, related):
     current_ids = {item["행정규칙일련번호"] for item in versions}
     related_classes = {(item["행정규칙일련번호"], item["행정규칙ID"], item["행정규칙명"]) for item in related}
@@ -410,6 +423,8 @@ def verify_lineage(previous, versions, related):
         seq = item["행정규칙일련번호"]
         if seq in current_ids:
             continue
+        if board_post(seq) and same_notice(item, versions):
+            continue  # The law centre lists the notice now, under its own number.
         if seq in REVIEWED_LINEAGE_REMOVALS:
             classification = REVIEWED_LINEAGE_REMOVALS[seq]
             if classification is None or (seq, *classification) in related_classes:
@@ -426,6 +441,10 @@ def previous_benefit_versions(path):
 
 
 def detail_attachments(item):
+    if board_post(item["행정규칙일련번호"]):
+        if not (pairs := board_attachments(item)):
+            raise ValueError("복지부 게시물에 고시 첨부파일이 없습니다")
+        return pairs
     payload = paused_json(SVC_URL, {
         "OC": require_oc(), "target": "admrul", "ID": item["행정규칙일련번호"], "type": "JSON",
     })
