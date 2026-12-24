@@ -327,6 +327,8 @@ def verify_artifact_paths(site, files, receipts, permit_proofs, *, data_root=DAT
             if path == "search-products.json":
                 routes = data["routes"]
             else:
+                if len({row[0] for row in data["rows"]}) != len(data["rows"]):
+                    raise ValueError("약가기준 검색 파일에 같은 품목이 두 번 있습니다.")
                 shards[path.removeprefix("search-products/").removesuffix(".json")] = (
                     sha256(raw).hexdigest(), data.get("queries", {}), {row[0]: row[3] for row in data["rows"]})
             covered.add(path)

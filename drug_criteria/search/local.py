@@ -279,7 +279,8 @@ def title_has(title, word):
     """A Latin word counts only as a whole word: "ct" is not in "Fracture"."""
     if re.fullmatch(r"[a-z]+", word):
         return bool(re.search(rf"(?<![a-z]){word}(?![a-z])", unicodedata.normalize("NFKC", title).lower()))
-    return spaced_in(title, word)
+    # A lone syllable has to be a word of its own: 당뇨 약 is not 당뇨병용제 약제.
+    return spaced_in(title, word) if len(word) > 1 else bool(re.search(rf"(?<![가-힣]){re.escape(word)}(?![가-힣])", title))
 
 
 ASKING = {"급여", "기준", "급여기준", "보험"}
@@ -289,17 +290,16 @@ def title_candidates(lookup, phrase, candidates, rows):
     """Criteria whose title holds every word, however far apart the words are: those in force first, then titles with every
     typed word before those with every word that says something, then the shortest title."""
     typed = [word for word in lookup_words(phrase) if word not in ASKING and not word.isdigit()]
-    # Without a one-letter word the rest can mean something else: 당뇨 약 is not 당뇨. This kind needs no related-criteria data.
-    if any(len(word) < 2 for word in typed):
-        typed = []
     # A title rarely says the dosage form, so a query that names one keeps the form-checked order.
     telling = content_words(lookup, phrase) if lookup and not query_forms(lookup["scoring"], lookup_words(phrase))[0] else []
-    sets = [words for words in (typed, telling) if len(words) > 1]
+    sets = [words for words in (typed, telling) if sum(len(word) > 1 for word in words) > 1]
     if not sets or candidates.codes or candidates.relations:
         return candidates
     # 3제 and 2제 name different criteria, so a number has to be in the title too.
     numbers = [rf"(?<![0-9.]){re.escape(number)}(?![0-9])"
                for number in re.findall(r"[0-9]+(?:[.~-][0-9]+)*[가-힣a-z%]*", normalize_search_text(phrase))]
+    # So does a lone letter: 비타민 D, A 형 간염.
+    numbers += [rf"(?<![a-z]){word}(?![a-z])" for word in lookup_words(phrase) if re.fullmatch("[a-z]", word)]
     found = {}
     for row in rows:
         title = compact_name(row["title"])

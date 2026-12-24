@@ -651,6 +651,15 @@ console.log(JSON.stringify(questions.map(q=>[core.searchWords(lookup,q),core.loo
     foot = [{"key": "foot", "title": "당뇨병발 처치 급여기준", "care_state": "시행 중"}]
     for question in ("당뇨 약 급여 기준", "당뇨 급여 기준"):
         assert not search.title_candidates(None, question, search.Candidates(), foot).titles
+    letters = [{"key": key, "title": title, "care_state": "시행 중"} for key, title in (
+        ("d", "누490라 비타민 D 간이검사의 급여기준"), ("c", "C형간염 항체검사의 급여기준"), ("a", "A형 간염 항체검사"), ("own", "당뇨 처치 약 기준"))]
+    asked = {"비타민 D 검사 급여 기준": ["d"], "A 형 간염 항체 검사": ["a"], "간염 항체 검사": ["a", "c"], "당뇨 처치 약": ["own"], "비타민 검사 보험": ["d"]}
+    assert {question: [found["key"] for found in search.title_candidates(None, question, search.Candidates(), letters).titles] for question in asked} == asked
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{rows,questions}=JSON.parse(fs.readFileSync(0));
+console.log(JSON.stringify(questions.map(q=>core.titleCandidates(null,q,{codes:[],relations:[],semantic:[]},rows,row=>row.care_state).titles.map(row=>row.key))));"""
+    assert json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+        input=json.dumps({"rows": letters, "questions": list(asked)})).stdout) == list(asked.values())
     row = {"key": "two", "title": "당뇨병용제 2제 병용투여", "care_state": "시행 중"}
     therapies = [row, *({**row, "key": f"n{n}", "title": f"당뇨병용제 {n}제 병용투여"} for n in (3, 13))]
     asked = {"당뇨 2제 병용": ["two"], "당뇨 3제 병용": ["n3"], "당뇨 (3제) 병용": ["n3"], "당뇨 13제 병용": ["n13"], "당뇨 3-13 병용": [], "당뇨 4제 병용": []}

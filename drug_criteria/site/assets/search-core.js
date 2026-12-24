@@ -522,20 +522,22 @@ function contentWords(lookup,phrase){
 }
 // A Latin word counts only as a whole word: "ct" is not in "Fracture".
 const titleHas=(title,word)=>/^[a-z]+$/.test(word)?new RegExp(`(?<![a-z])${word}(?![a-z])`).test(title.normalize('NFKC').toLowerCase()):
-  spacedIn(title,word);
+  // A lone syllable has to be a word of its own: 당뇨 약 is not 당뇨병용제 약제.
+  word.length>1?spacedIn(title,word):new RegExp(`(?<![가-힣])${word}(?![가-힣])`).test(title);
 const ASKING=new Set(['급여','기준','급여기준','보험']);
 function titleCandidates(lookup,phrase,candidates,rows,state){
   // Titles with every typed word come before those with every word that says something.
-  // Without a one-letter word the rest can mean something else: 당뇨 약 is not 당뇨. This kind needs no related-criteria data.
-  let typed=lookupWords(phrase).filter(word=>!ASKING.has(word)&&!/^[0-9]+$/.test(word));
-  if(typed.some(word=>word.length<2))typed=[];
+  // The first kind needs no related-criteria data.
+  const typed=lookupWords(phrase).filter(word=>!ASKING.has(word)&&!/^[0-9]+$/.test(word));
   // A title rarely says the dosage form, so a query that names one keeps the form-checked order.
   const telling=lookup&&!queryForms(lookup.scoring,lookupWords(phrase))[0].size?contentWords(lookup,phrase):[];
-  const sets=[typed,telling].filter(words=>words.length>1);
+  const sets=[typed,telling].filter(words=>words.filter(word=>word.length>1).length>1);
   if(!sets.length||candidates.codes.length||candidates.relations.length)return candidates;
   // 3제 and 2제 name different criteria, so a number has to be in the title too.
   const numbers=(normalizeSearchText(phrase).match(/[0-9]+(?:[.~-][0-9]+)*[가-힣a-z%]*/g)||[])
     .map(number=>new RegExp(`(?<![0-9.])${number.replaceAll('.','\\.')}(?![0-9])`));
+  // So does a lone letter: 비타민 D, A 형 간염.
+  for(const word of lookupWords(phrase))if(/^[a-z]$/.test(word))numbers.push(new RegExp(`(?<![a-z])${word}(?![a-z])`));
   const found=new Map();
   for(const row of rows){
     const title=compactName(row.title);
@@ -971,7 +973,7 @@ async function slicePositions(terms,brand,load){
   wanted.push(read('codes',code));
   if(brand&&Array.from(brand).length>1)wanted.push(holding(brand));
   // Criteria whose title holds every word, however far apart.
-  const words=lookupWords(terms[0]).filter(word=>word.length>1&&!/^[0-9]+$/.test(word));
+  const words=lookupWords(terms[0]).filter(word=>word.length>1&&!ASKING.has(word)&&!/^[0-9]+$/.test(word));
   if(words.length>1)wanted.push(Promise.all(words.map(holding)).then(lists=>lists.reduce((found,list)=>{
     const keep=new Set(list);return found.filter(position=>keep.has(position))})));
   return [...new Set((await Promise.all(wanted)).flat())].sort((a,b)=>a-b);
