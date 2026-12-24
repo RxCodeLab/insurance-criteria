@@ -138,7 +138,7 @@ def source_evidence(row, role, quote, *, side=None, field="text", artifacts=None
                 item["side"] = "old" if source.get("observation_kind") == "comparison_prior" else "new"
             item.update(sequence=source["sequence"],
                         attachment={"ordinal": source["attachment_ordinal"], "sha256": source["attachment_sha256"]},
-                        locator={name: span[name] for name in ("table", "rows", "cells")})
+                        locator={name: span[name] for name in ("table", "rows", "cells", "detail_rows") if name in span})
     elif publisher == "건강보험심사평가원":
         locator = source["locator"]
         if isinstance(locator, str):

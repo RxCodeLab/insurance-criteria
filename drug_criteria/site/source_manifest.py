@@ -71,7 +71,7 @@ LAW_PATH = re.compile(r"/(?:LSW/)?admRul(?:Ls)?InfoP\.do")
 HIRA_NOTICE = re.compile(r"/(?:bbsDummy\.do|rc/drug/insuadtcrtr/bbsView\.do)")
 LOCATOR_NUMBERS = {"table", "page", "row", "instruction", "child", "cell", "control", "paragraph", "outer_row", "section",
                    "column", "last_page", "slot", "occurrence"}
-LOCATOR_LISTS = {"cells", "rows", "container", "continuations"}
+LOCATOR_LISTS = {"cells", "rows", "detail_rows", "container", "continuations"}
 LOCATOR_OBJECTS = {"comparison", "new", "old"}
 LOCATOR_ARTIFACT = re.compile(r"(?:onc|guideline)/(?:attachments/[0-9]+-[0-9]+\.bin|[A-Za-z0-9_-]+\.pdf)")
 

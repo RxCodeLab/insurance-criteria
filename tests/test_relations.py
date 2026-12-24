@@ -812,3 +812,15 @@ def test_title_sub_item_lists_and_code_families():
     assert extraction.same_family("나725-1마", ["나725-1"])
     assert not extraction.same_family("나725", ["나725-1"])
     assert not extraction.same_family("나725-10", ["나725-1"])
+
+
+def test_two_criteria_in_one_cell_are_told_apart_by_the_row_inside_it():
+    from drug_criteria.contracts.relations import same_row
+    from drug_criteria.site.source_manifest import typed_locator
+    from drug_criteria.verify.source_artifacts import coverage_locator
+    outer = {"table": 6, "rows": [21, 21], "cells": [[21, 4]]}
+    first, second = ({"notice_no": "2023-147", "locator": {**outer, "detail_rows": [row, row]}} for row in (2, 3))
+    assert same_row(first, dict(first)) and not same_row(first, second)
+    assert typed_locator(first["locator"])["detail_rows"] == [2, 2]
+    assert coverage_locator({side: first["locator"] for side in ("comparison", "old", "new")})
+    assert not coverage_locator({"new": {**outer, "detail_rows": [2]}}) and not coverage_locator({"new": {**outer, "note": 1}})

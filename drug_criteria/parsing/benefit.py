@@ -14,7 +14,7 @@ from drug_criteria.parsing.sheet_tables import sheet_tables
 from drug_criteria.parsing.table_placement import _nested_cell_lines
 
 
-PARSER_VERSION = "benefit-tables-14"
+PARSER_VERSION = "benefit-tables-15"
 
 
 SHADOW_PARSER_VERSION = "benefit-tables-9-shadow"
@@ -103,6 +103,11 @@ def cell_text(cell):
 
 
 def locator(table, cells, start, end):
+    if "inside" in table:
+        # Rows of a small table inside one cell: the place is that cell, and the row inside it.
+        row, columns = table["inside"]
+        return {"table": table["index"], "rows": [row, row], "detail_rows": [start, end],
+                "cells": sorted({(row, columns[cell["col"] // 2]) for cell in cells})}
     return {"table": table["index"], "rows": [start, end], "cells": sorted(
         { (cell["row"], cell["col"]) for cell in cells }
     )}
@@ -125,6 +130,46 @@ def side_by_side(table):
              for edition, shift in ((old, 0), (new, width)) for cell in edition["cells"]]
     return {"index": table["index"], "rows": max(old["rows"], new["rows"]) + 1, "cols": width + new["cols"],
             "cells": header + cells}
+
+
+def detail_cells(cell):
+    """The rows of the 구분 | 세부기준 table that a "(별첨) 세부기준" cell holds. Each row is a criterion of its own."""
+    while re.fullmatch(r"(?:\(별첨\)?세부기준\)?)?", compact(cell["text"])) and len(cell.get("nested") or ()) == 1:
+        inner = cell["nested"][0]
+        if ([compact(c["text"]) for c in inner["cells"] if c["row"] == 0] == ["구분", "세부기준"]
+                and {(c["col"], c["col"] + c["colSpan"]) for c in inner["cells"]} <= {(0, 1), (1, inner["cols"]), (0, inner["cols"])}):
+            return [dict(c, colSpan=min(c["colSpan"], 2 - c["col"])) for c in inner["cells"] if c["row"]]
+        if len(inner["cells"]) != 1:
+            return None
+        cell = inner["cells"][0]
+    return None
+
+
+def detail_table(index, row, sides):
+    """Set the rows of such cells under the headers of an ordinary table. Row and column places stay those of the outer cells."""
+    names = [("제목", "세부인정사항")] * len(sides)
+    header = [{"row": 1, "col": col, "rowSpan": 1, "colSpan": 1, "text": text}
+              for col, text in enumerate(text for pair in names for text in pair)]
+    if len(sides) == 2:
+        header += [{"row": 0, "col": col, "rowSpan": 1, "colSpan": 2, "text": text} for col, text in ((0, "현행"), (2, "개정"))]
+    cells = [dict(cell, row=cell["row"] + 1, col=cell["col"] + 2 * side)
+             for side, (_, rows) in enumerate(sides) for cell in rows]
+    return {"index": index, "rows": max(c["row"] + c["rowSpan"] for c in cells), "cols": 2 * len(sides),
+            "cells": header + cells, "inside": (row, [col for col, _ in sides])}
+
+
+def split_details(table, *, count):
+    """Take the rows that hold only such cells, one for each side, out of a table: the rest and [(row, its criteria as a table)]."""
+    by_row = {}
+    for cell in table["cells"]:
+        by_row.setdefault(cell["row"], []).append(cell)
+    found = []
+    for row, cells in sorted(by_row.items()):
+        sides = [(cell["col"], rows) for cell in cells if (rows := detail_cells(cell))]
+        if len(sides) == count and all(detail_cells(cell) or cell["col"] > sides[-1][0] for cell in cells):
+            found.append((row, detail_table(table["index"], row, sides)))
+    rows = {row for row, _ in found}
+    return (dict(table, cells=[c for c in table["cells"] if c["row"] not in rows]) if rows else table), found
 
 
 def comparison_columns(cells):
@@ -397,6 +442,26 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
 def parse_comparison(table, *, heading=(), shadow=False):
     if shadow:
         return comparison_with_layout(table, heading=heading, extend_body=True, shadow=True)
+    table, details = split_details(table, count=2)
+    result = comparison_without_details(table, heading=heading)
+    if result is None or not details:
+        return result
+    entries, issues, rows, parsed = result
+    for row, detail in details:
+        path = list(heading)
+        for above in range(row):
+            cells = sorted((c for c in table["cells"] if c["row"] == above), key=lambda c: c["col"])
+            # A chapter heading fills the row, or opens both sides with the same words.
+            printed = [c for c in cells if heading_path([], c["text"])]
+            if printed and printed[0] is cells[0] and len({compact(c["text"]) for c in printed}) == 1 and len(printed) == min(2, len(cells)):
+                path = heading_path(path, printed[0]["text"])
+        found, unread, _, _ = comparison_with_layout(detail, heading=path, extend_body=False)
+        entries, issues = entries + found, issues + unread
+        rows, parsed = rows + detail["rows"] - 2, parsed + len(found)
+    return entries, issues, rows, parsed
+
+
+def comparison_without_details(table, *, heading=()):
     baseline = comparison_with_layout(table, heading=heading, extend_body=False)
     if baseline is None or not any(issue["reason"] == "제목 열 또는 셀을 판별할 수 없음" for issue in baseline[1]):
         return baseline
@@ -646,8 +711,16 @@ def effective_rules(text):
 def annex_rows(tables, first_comparison):
     """The criteria a notice prints in full before its comparison table, by title. That print is the enacted wording."""
     annex = {}
+    printed = []
     for table in tables[:first_comparison]:
-        header = [c for c in table["cells"] if c["row"] == 0]
+        whole = detail_cells({"text": "", "nested": [table]})
+        rest, details = split_details(table, count=1)
+        printed += [rest, *(detail for _, detail in details)]
+        if whole:
+            headed = [dict(c, text=text) for c, text in zip(table["cells"], ("제목", "세부인정사항"))]
+            printed.append(dict(table, cells=headed + table["cells"][2:]))
+    for table in printed:
+        header = [c for c in table["cells"] if c["row"] == ("inside" in table)]
         if not field_map(header, (0, table["cols"])):
             continue
         records, unresolved, _ = side_rows(table, (0, table["cols"]), {}, extend_body=True)

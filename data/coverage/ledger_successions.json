@@ -2665,6 +2665,45 @@
     "series": "mohw_benefit",
     "treatment": "rename",
     "predecessor": {
+      "item_id": "mohw_benefit:13dae6c784415d729fa6fcf3",
+      "notice_no": "2022-188",
+      "valid_from": "20220801"
+    },
+    "successor": {
+      "item_id": "mohw_benefit:db78d961328bc52dcac35258"
+    },
+    "end": "20230801",
+    "evidence": {
+      "notice_no": "2023-147",
+      "sequence": "2100000227338",
+      "attachment_ordinal": 1,
+      "attachment_sha256": "f1ae2b63f7b24f547931899522927dfc8755448e437533b7b68c062961ec1cbe",
+      "locator": {
+        "table": 6,
+        "rows": [
+          21,
+          21
+        ],
+        "detail_rows": [
+          2,
+          2
+        ],
+        "cells": [
+          [
+            21,
+            0
+          ]
+        ]
+      },
+      "role": "comparison"
+    },
+    "reviewed_on": "20261225",
+    "finding": "2023-147 대비표가 이전 항목을 표기만 바꾸어 적었다. 현행 칸에 인쇄된 글자 256자가 모두 이전 항목 본문에 있다."
+  },
+  {
+    "series": "mohw_benefit",
+    "treatment": "rename",
+    "predecessor": {
       "item_id": "mohw_benefit:377cdf38fa0e83a51e05c39b",
       "notice_no": "2021-292",
       "valid_from": "20211201"
@@ -2974,6 +3013,49 @@
     "series": "mohw_benefit",
     "treatment": "rename",
     "predecessor": {
+      "item_id": "mohw_benefit:1d74c10ed1b7fdb744b6afa0",
+      "notice_no": "2020-135",
+      "valid_from": "20200701"
+    },
+    "successor": {
+      "item_id": "mohw_benefit:2bd489713a60fe925a3eb498"
+    },
+    "end": "20240101",
+    "evidence": {
+      "notice_no": "2023-293",
+      "sequence": "2100000234074",
+      "attachment_ordinal": 1,
+      "attachment_sha256": "24e2fc8b0f343aa85010d7be7a7f59488f0ab11863c4e7d3e7966983d2936217",
+      "locator": {
+        "table": 66,
+        "rows": [
+          19,
+          19
+        ],
+        "cells": [
+          [
+            19,
+            0
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ]
+      },
+      "role": "comparison"
+    },
+    "reviewed_on": "20261225",
+    "finding": "2023-293 대비표가 이전 항목을 표기만 바꾸어 적었다. 현행 칸에 인쇄된 글자 136자가 98.5% 이전 항목 본문에 있다."
+  },
+  {
+    "series": "mohw_benefit",
+    "treatment": "rename",
+    "predecessor": {
       "item_id": "mohw_benefit:b4e173a36539fcdf7bc08c83",
       "notice_no": "2023-134",
       "valid_from": "20231001"
@@ -3095,7 +3177,7 @@
     "series": "mohw_benefit",
     "treatment": "rename",
     "predecessor": {
-      "item_id": "mohw_benefit:902a68ab455b315f89207190",
+      "item_id": "mohw_benefit:159f8b1c6c320cbbacec3194",
       "notice_no": "2023-293",
       "valid_from": "20240101"
     },

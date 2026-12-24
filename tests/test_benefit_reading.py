@@ -485,3 +485,53 @@ def test_marks_and_lists_that_leave_out_part_of_a_criterion_are_recognised():
     assert not opens_at_later_group(listed, "가. 정밀면역검사 | (01) AMA")
     assert not opens_at_later_group(listed, "주. 핵의학적 방법 | (01) IgE")
     assert not opens_at_later_group("검사 A의 급여기준", "나. 횟수 | 1회")
+
+
+def detail(*rows, width=1):
+    """A "(별첨) 세부기준" cell with its own 구분 | 세부기준 table, as in 2024-58."""
+    texts = [("구분", "세부기준"), *rows]
+    return {"text": "(별첨) 세부기준", "nested": [{"index": 0, "rows": len(texts), "cols": 1 + width, "cells": [
+        {"row": row, "col": col, "rowSpan": 1, "colSpan": width if col else 1, "text": text}
+        for row, pair in enumerate(texts) for col, text in enumerate(pair)]}]}
+
+
+def test_criteria_printed_inside_an_attachment_cell_are_read_one_by_one():
+    fdopa = "F-18 에프도파 양전자방출단층촬영의 급여기준"
+    table = grid([HEADER, LABELS, SECTION,
+                  [(0, "다339 양전자방출단층촬영(PET)", 1, 1), (1, "각 분류항목별 방사성 동위원소", 1, 1), (2, "(6) <신설>", 1, 1),
+                   (3, "다339 양전자방출단층촬영(PET)", 1, 1), (4, "각 분류항목별 방사성 동위원소", 1, 1), (5, "(6) F-18 에프도파", 1, 1)],
+                  [(0, "", 1, 3), (3, "", 1, 3)],
+                  [(0, "다340 다른 촬영", 1, 1), (1, "다른 촬영의 급여기준", 1, 1), (2, "1회", 1, 1),
+                   (3, "다340 다른 촬영", 1, 1), (4, "다른 촬영의 급여기준", 1, 1), (5, "2회", 1, 1)]])
+    old, new = (cell for cell in table["cells"] if cell["row"] == 4)
+    old.update(detail((fdopa, "가. 뇌종양\n나. <생략>"), ("<신설>", "<신설>"), width=2))
+    new.update(detail((fdopa, "가. 뇌종양: 재발이 의심되는 경우\n나. <현행과 같음>"), ("F-18 플루시클로빈 촬영의 급여기준", LONG), width=2))
+    entries, issues, rows, parsed = parse_comparison(table)
+    assert not issues and rows == parsed == 4
+    assert [(entry["제목"], entry["action"]) for entry in entries] == [
+        ("각 분류항목별 방사성 동위원소", "변경"), ("다른 촬영의 급여기준", "변경"), (fdopa, "변경"), ("F-18 플루시클로빈 촬영의 급여기준", "신설")]
+    changed, added = entries[2:]
+    assert changed["path"] == added["path"] == entries[0]["path"] == ["Ⅰ. 행위", "제2장 검사료"]
+    assert (changed["old_text"], added["new_text"], added["old_identity"]) == ("가. 뇌종양\n나. <생략>", LONG, None)
+    # The place is the cell of the notice's own table, and the row inside it.
+    assert changed["locator"]["comparison"] == {"table": 0, "rows": [4, 4], "detail_rows": [2, 2], "cells": [(4, 0), (4, 3)]}
+    assert added["locator"]["new"] == {"table": 0, "rows": [4, 4], "detail_rows": [3, 3], "cells": [(4, 3)]}
+
+    # The full text stands in the notice's main part, in a cell of its own or as a table of its own.
+    whole = "가. 뇌종양: 재발이 의심되는 경우\n나. 갈색세포종"
+    printed = grid([[(0, "", 1, 1)]], cols=1)
+    printed["cells"][0].update(detail((fdopa, whole)))
+    alone = grid([[(0, "구분", 1, 1), (1, "세부기준", 1, 1)], [(0, "F-18 플루시클로빈 촬영의 급여기준", 1, 1), (1, LONG, 1, 1)]], cols=2)
+    annex = annex_rows([printed, alone], 2)
+    attach_operative_text([(entries, issues, rows, parsed)], annex)
+    assert (changed["operative_text"], added["operative_text"]) == (whole, LONG)
+    assert changed["operative_locator"]["cells"] == [(0, 0)] and added["operative_locator"]["cells"] == [(1, 0), (1, 1)]
+
+
+def test_a_table_that_belongs_to_a_criterion_stays_in_its_text():
+    table = grid([HEADER, LABELS, SECTION,
+                  [(0, "누001 검사", 1, 1), (1, "검사의 급여기준", 1, 1), (2, "1회", 1, 1),
+                   (3, "누001 검사", 1, 1), (4, "검사의 급여기준", 1, 1), (5, "", 1, 1)]])
+    table["cells"][-1].update(detail(("성인", "2회"), ("소아", "3회")), text="다음과 같이 함")
+    (entry,), issues, _, _ = parse_comparison(table)
+    assert not issues and "소아" in entry["new_text"]

@@ -236,7 +236,9 @@ def same_row(left, right):
     one, two = left.get("locator") or {}, right.get("locator") or {}
     return (left.get("notice_no") == right.get("notice_no") and one.get("table") is not None
             and one.get("table") == two.get("table") and bool(one.get("rows")) and bool(two.get("rows"))
-            and one["rows"][0] == two["rows"][0])
+            and one["rows"][0] == two["rows"][0]
+            # Several criteria may stand in one cell, each in a row of the cell's own table.
+            and (one.get("detail_rows") or [0])[0] == (two.get("detail_rows") or [0])[0])
 
 
 def succession_content(record):

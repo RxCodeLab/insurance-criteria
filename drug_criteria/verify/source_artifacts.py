@@ -181,7 +181,8 @@ def coordinates(values):
 def coverage_locator(locator):
     if not isinstance(locator, dict) or locator.keys() - {"comparison", "new", "old"}:
         return False
-    return all(isinstance(region, dict) and region.keys() == {"cells", "rows", "table"}
+    return all(isinstance(region, dict) and region.keys() - {"detail_rows"} == {"cells", "rows", "table"}
+               and coordinates(region.get("detail_rows", [0, 0]))
                and array(region["cells"], coordinates) and coordinates(region["rows"]) and natural(region["table"])
                for region in locator.values())
 
