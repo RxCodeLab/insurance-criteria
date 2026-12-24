@@ -1027,11 +1027,16 @@ def test_a_combination_name_stays_ordinary_text_where_a_criterion_means_another_
 def test_release_check_needs_every_listed_product_file_in_its_place():
     from drug_criteria.verify.source_artifacts import verify_product_routes
 
-    route, group, content = product_route("carboplatin"), "a" * 64, "b" * 64
-    shards = {route: (content, {"carboplatin": ["carboplatin", "carboplatin", group, []]}), f"groups/{group}": (group, {})}
-    verify_product_routes({route: content[:32]}, shards)
-    for routes, files in (({route: content[:32]}, {f"groups/{group}": (group, {})}), ({}, shards), ({route: "c" * 32}, shards),
-                          ({route: content[:32]}, {route: shards[route]}),
-                          ({"names/1": content[:32]}, {"names/1": shards[route], f"groups/{group}": (group, {})})):
+    route, group, content, code = product_route("carboplatin"), "a" * 64, "b" * 64, "645406270"
+    name = (content, {"carboplatin": ["carboplatin", "carboplatin", group, [code]]}, set())
+    shards = {route: name, f"groups/{group}": (group, {}, {code}), product_route("", code): (content, {}, {code})}
+    pins = {route: content[:32], product_route("", code): content[:32]}
+    verify_product_routes(pins, shards)
+    for routes, files in ((pins, {key: value for key, value in shards.items() if key != route}), ({}, shards),
+                          ({**pins, route: "c" * 32}, shards),
+                          (pins, {key: value for key, value in shards.items() if not key.startswith("groups/")}),
+                          ({**pins, "names/1": content[:32]}, {**shards, "names/1": name}),
+                          (pins, {**shards, f"groups/{group}": (group, {}, set())}),
+                          (pins, {**shards, product_route("", code): (content, {}, {"073400340"})})):
         with pytest.raises(ValueError, match="파일 목록"):
             verify_product_routes(routes, files)

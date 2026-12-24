@@ -282,10 +282,16 @@ def title_has(title, word):
     return spaced_in(title, word)
 
 
+# Words that can name a dosage form; the related-criteria data tells which do.
+FORM_WORD = re.compile("^(?:경구|먹|붙이|점안|흡입|주사)|(?:주사|주사액|주사약|주사용|제|약|시럽|캡슐|패치|패취|첩부|크림|연고)$")
+
+
 def title_candidates(lookup, phrase, candidates, rows):
     """Criteria whose title holds every word, however far apart the words are: those in force first, then the shortest title."""
     # Without the related-criteria data every word of two letters or more counts.
     words = content_words(lookup, phrase) if lookup else [word for word in lookup_words(phrase) if len(word) > 1 and not word.isdigit()]
+    if not lookup and any(FORM_WORD.search(word) for word in words):
+        return candidates
     # A title rarely says the dosage form, so a query that names one keeps the form-checked order.
     if (len(words) < 2 or candidates.codes or candidates.relations
             or lookup and query_forms(lookup["scoring"], lookup_words(phrase))[0]):

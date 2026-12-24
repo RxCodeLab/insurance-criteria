@@ -3,7 +3,7 @@ const slicePin=document.querySelector('meta[name="search-slices"]');
 const sliceFiles=new Map();
 // One limit for the whole early step, so a stalled small file cannot hold back the full index.
 let sliceWait=3000;
-let coreStarted=false,coreArrived=false,fullCoverage=null;
+let answering=false,coreStarted=false,coreArrived=false,fullCoverage=null;
 function sliceFile(path){
   const {build}=slicePin.dataset;
   if(!sliceFiles.has(path))sliceFiles.set(path,getJson(`${slicePin.content}${path}?v=${build}`).then(file=>{
@@ -39,20 +39,24 @@ async function readSlices(current){
 function refreshSlices(){
   if(!coreArrived&&view.slices&&view.slices!==searchMeaning([view.query]).key)showSlices(view).catch(console.error);
 }
-// The full index is large and slow to read on a phone, so it waits until the product names had their say.
+// The full index is large and slow to read on a phone, so it gives the product names up to a second.
 async function earlyResults(current,names){
   await showSlices(current);
   if(current.criteria.length||current!==view)return;
-  await names;
-  await current.sliceStep;
+  // A single syllable has no small files, whatever the product names say.
+  if(Array.from(SearchCore.compactName(current.query)).length<2)return;
+  await Promise.race([names?.then(()=>current.sliceStep),new Promise(resolve=>setTimeout(resolve,1000))]);
 }
 async function startCore(current){
+  // A query typed over another one still gets its small files while the full index has not been asked for.
+  if(answering){await showSlices(current).catch(console.error);return}
   if(!slicePin||coreStarted)return;
+  answering=true;
   coreStarted=true;
   data.criteria.state=data.coverage.state='loading';
   const names=searchLanes(current).oncology?null:loadHiraProducts();
   await Promise.race([earlyResults(current,names).catch(console.error),new Promise(resolve=>setTimeout(resolve,sliceWait))]);
-  coreStarted=false;
+  answering=coreStarted=false;
   await loadCore();
 }
 async function loadCore(){

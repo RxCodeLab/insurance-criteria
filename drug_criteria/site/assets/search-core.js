@@ -29,7 +29,8 @@ function textAt(text,term){
   return hit?hit.index+hit[0].length-term.length:-1;
 }
 const textIn=(text,term)=>textAt(text,term)>=0;
-// Korean spacing varies, but 게실 must not match 환자에게 실시: a lone syllable next to a space has to be a whole word.
+// Korean spacing varies, but 게실 must not match 환자에게 실시: a lone syllable that opens the match
+// has to start a word, and when the match is all lone syllables the last one has to end one.
 function spacedIn(text,phrase,compact=compactName(text)){
   phrase=compactName(phrase);
   if(!compact.includes(phrase))return false;
@@ -38,7 +39,7 @@ function spacedIn(text,phrase,compact=compactName(text)){
   for(const match of text.matchAll(new RegExp(pattern,'g'))){
     const parts=match[0].split(/\s+/),end=match.index+match[0].length;
     if(parts.length<2||(parts[0].length>1||!/[가-힣]/.test(text[match.index-1]??''))&&
-      (parts.at(-1).length>1||!/[가-힣]/.test(text[end]??'')))return true;
+      (parts.some(part=>part.length>1)||!/[가-힣]/.test(text[end]??'')))return true;
   }
   return false;
 }
@@ -49,13 +50,13 @@ function everydayRule(names){
   if(everydayOf!==names){
     everydayOf=names;
     const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>Array.from(name).join(' ?'));
-    everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료약|치료제|치료|환자|약)| ?(검사|수술|이식))?(?![가-힣])`,'g'):null;
+    everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자)|(약|치료약|치료제|검사|수술|시술|이식))?(?![가-힣])`,'g'):null;
   }
   return everydayPattern;
 }
 const everydayNames=(names,phrase)=>{const rule=everydayRule(names);return rule?[...phrase.matchAll(rule)].map(match=>[match[1],names[match[1].replaceAll(' ','')]]):[]};
-const officialPhrase=(names,phrase)=>{const rule=everydayRule(names);return rule?phrase.replace(rule,(_,word,ending='')=>names[word.replaceAll(' ','')]+ending):phrase};
-const phraseIn=(field,phrase)=>textIn(field,phrase)||(koreanPhrase(phrase)&&compactName(field).includes(compactName(phrase)));
+const officialPhrase=(names,phrase)=>{const rule=everydayRule(names);return rule?phrase.replace(rule,(_,word,ending='')=>names[word.replaceAll(' ','')]+(ending&&' '+ending)):phrase};
+const phraseIn=(field,phrase)=>textIn(field,phrase)||(koreanPhrase(phrase)&&spacedIn(field,phrase));
 const noticeCode=/^(?:(?:고시|공고)\s*)?제?\s*((?:19|20)[0-9]{2}-[0-9]{1,4})\s*호?$/;
 const codeShape=/^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z]|[0-9]{4}[0-9A-Z]{2}[A-Z]{3}|[A-Z][0-9]{4,5}|[가나다라마바사아자차카타파하거너더러머버서어저처고노도로모보소오조초][0-9]{2,4}(?:[가-힣][0-9]{1,2}|-[0-9]{1,3})?|[A-Z][0-9]{2}(?:\.[0-9]{1,3})?|[A-Z][0-9]{7}|[0-9]{6})$/;
 const latinFeeCode=/^[A-Z]{2}[0-9]{3,4}$/;
@@ -522,9 +523,12 @@ function contentWords(lookup,phrase){
 // A Latin word counts only as a whole word: "ct" is not in "Fracture".
 const titleHas=(title,word)=>/^[a-z]+$/.test(word)?new RegExp(`(?<![a-z])${word}(?![a-z])`).test(title.normalize('NFKC').toLowerCase()):
   spacedIn(title,word);
+// Words that can name a dosage form; the related-criteria data tells which do.
+const FORM_WORD=/^(?:경구|먹|붙이|점안|흡입|주사)|(?:주사|주사액|주사약|주사용|제|약|시럽|캡슐|패치|패취|첩부|크림|연고)$/;
 function titleCandidates(lookup,phrase,candidates,rows,state){
   // Without the related-criteria data every word of two letters or more counts.
   const words=lookup?contentWords(lookup,phrase):lookupWords(phrase).filter(word=>word.length>1&&!/^[0-9]+$/.test(word));
+  if(!lookup&&words.some(word=>FORM_WORD.test(word)))return candidates;
   // 3제 and 2제 name different criteria, so a number has to be in the title too.
   const numbers=(normalizeSearchText(phrase).match(/[0-9]+(?:[.~-][0-9]+)*[가-힣a-z%]*/g)||[])
     .map(number=>new RegExp(`(?<![0-9.])${number.replaceAll('.','\\.')}(?![0-9])`));

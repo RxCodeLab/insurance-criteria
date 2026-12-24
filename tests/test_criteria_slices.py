@@ -6,8 +6,10 @@ from pathlib import Path
 
 import pytest
 
+from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES
 from drug_criteria.search.criteria_slices import SLICE_BUCKETS, SLICE_CRITERIA, SLICE_ROOT, criteria_slices, slice_meta
 from drug_criteria.search.mfds_indexes import gram_bucket
+from drug_criteria.search.query_shape import phrase_in
 from drug_criteria.verify.source_slices import verify_search_slices
 
 ASSETS = Path(__file__).resolve().parents[1] / "drug_criteria/site/assets"
@@ -182,3 +184,21 @@ def test_release_check_rejects_altered_files(tmp_path, case):
             json.dumps({"build": build, "pairs": {}, "codes": {}}), encoding="utf-8")
     with pytest.raises(ValueError, match="나눈 급여기준"):
         verify_search_slices(tmp_path, files, json.loads)
+
+
+# What someone may type, and what the title or text of a found criterion must say.
+EVERYDAY = {"충치": "우식", "스케일링": "치석제거", "수면내시경": "진정내시경", "신경치료": "근관치료", "이뽑기": "발치", "독감": "인플루엔자", "중풍": "뇌졸중",
+            "시험관아기": "보조생식", "물사마귀": "연속종", "뼈엉성증": "골다공증", "간질": "뇌전증", "쓸개": "담낭", "심장동맥": "관상동맥"}
+
+
+def test_everyday_words_reach_published_criteria(tmp_path):
+    """Every official name in the table is still written in a published criterion, and the common ones in a title."""
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if not site:
+        pytest.skip("published site only")
+    rows = json.loads((Path(site) / "search-index.json").read_text(encoding="utf-8"))
+    missing = [word for word, official in EVERYDAY_NAMES.items()
+               if not any(phrase_in(f"{row['title']}\n{row['body']}", official)
+                          or all(part in row["title"] for part in official.split()) for row in rows)]
+    assert not missing
+    assert not [word for word, official in EVERYDAY.items() if not any(phrase_in(row["title"], official) for row in rows)]

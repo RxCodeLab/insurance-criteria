@@ -13,6 +13,7 @@ from drug_criteria.contracts.text_normalization import compact_name
 _PRODUCT_FORM_END = re.compile(r"(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|주|정)$")
 _PERMIT_FORM_END = re.compile(r"(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|현탁액|내복액|점비액|경질캡슐|흡입제|주사|크림|연고|겔|패취|패치|좌약|산|액|주|정)$")
 _SEARCH_WHITESPACE = re.compile(r"[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
+_GAP = _SEARCH_WHITESPACE.pattern[:-1] + "*"
 _DOSE_NUMBER = r"[0-9]+(?:\.[0-9]+)?"
 _DOSE_WORD = r"마이크로그램|밀리그램|밀리그람|그램|그람|mcg|μg|ug|mg|g|단위|iu|%"
 _VOLUME_WORD = r"밀리리터|리터|ml|l"
@@ -126,15 +127,16 @@ def text_in(text: str, phrase: str) -> bool:
 
 
 def spaced_in(text: str, phrase: str) -> bool:
-    """Korean spacing varies, but 게실 must not match 환자에게 실시: a lone syllable next to a space has to be a whole word."""
+    """Korean spacing varies, but 게실 must not match 환자에게 실시: a lone syllable that opens the match
+    has to start a word, and when the match is all lone syllables the last one has to end one."""
     phrase = compact_name(phrase)
     if phrase not in compact_name(text):
         return False
     text = unicodedata.normalize("NFKC", text).lower()
-    for match in re.finditer(r"\s*".join(map(re.escape, phrase)), text):
-        parts = match[0].split()
-        if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", text[match.start() - 1:match.start()]))
-                and (len(parts[-1]) > 1 or not re.match("[가-힣]", text[match.end():]))):
+    for match in re.finditer(_GAP.join(map(re.escape, phrase)), text):
+        parts = _SEARCH_WHITESPACE.split(match[0])
+        if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", text[:match.start()][-1:]))
+                and (max(map(len, parts)) > 1 or not re.match("[가-힣]", text[match.end():]))):
             return True
     return False
 

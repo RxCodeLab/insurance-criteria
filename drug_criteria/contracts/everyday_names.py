@@ -9,10 +9,11 @@ from pathlib import Path
 
 ROWS = json.loads(Path(__file__).with_name("everyday_names.json").read_text(encoding="utf-8"))
 EVERYDAY_NAMES = {row["word"]: row["official"] for row in ROWS}
-# Whole words only: 간질약 is a drug for epilepsy, but 간질성 폐질환 is a lung disease. The same rule is in search-core.js.
+# Whole words only: 간질약 is a drug for epilepsy, but 간질성 폐질환 is a lung disease. An ending that names a drug, a test or
+# an operation stays as its own word. The same rule is in search-core.js.
 _NAME = re.compile(
     "(?<![가-힣])(" + "|".join(" ?".join(name) for name in sorted(EVERYDAY_NAMES, key=lambda name: (-len(name), name)))
-    + ")(?: ?(?:치료약|치료제|치료|환자|약)| ?(검사|수술|이식))?(?![가-힣])")
+    + ")(?: ?(?:치료비|치료|환자)|(약|치료약|치료제|검사|수술|시술|이식))?(?![가-힣])")
 
 
 def everyday_names(phrase: str) -> list[list[str]]:
@@ -21,4 +22,4 @@ def everyday_names(phrase: str) -> list[list[str]]:
 
 
 def official_phrase(phrase: str) -> str:
-    return _NAME.sub(lambda match: EVERYDAY_NAMES[match[1].replace(" ", "")] + (match[2] or ""), phrase)
+    return _NAME.sub(lambda match: EVERYDAY_NAMES[match[1].replace(" ", "")] + (f" {match[2]}" if match[2] else ""), phrase)

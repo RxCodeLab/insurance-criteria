@@ -130,12 +130,16 @@ def authorized_product_permits(authority):
 
 
 def verify_product_routes(routes, shards):
-    """Every listed file is published with the listed content, and every name is in the file a search opens for it."""
-    named = {route: checksum for route, (checksum, _) in shards.items() if not route.startswith("groups/")}
-    groups = {query[2] for _, queries in shards.values() for query in queries.values() if query[2]}
+    """Every listed file is published with the listed content, and every name and code is in the file a search opens for it,
+    with the products it names."""
+    named = {route: checksum for route, (checksum, _, _) in shards.items() if not route.startswith("groups/")}
+    groups = {query[2] for _, queries, _ in shards.values() for query in queries.values() if query[2]}
     if (routes.keys() != named.keys() or any(not named[route].startswith(pin) for route, pin in routes.items())
             or any(f"groups/{group}" not in shards for group in groups)
-            or any(product_route(name) != route for route, (_, queries) in shards.items() for name in queries)):
+            or any(product_route(name) != route for route, (_, queries, _) in shards.items() for name in queries)
+            or any(product_route("", code) != route for route, (_, _, codes) in shards.items() if route.startswith("codes/") for code in codes)
+            or any(not set(query[3]) <= codes | (shards[f"groups/{query[2]}"][2] if query[2] else set())
+                   for _, queries, codes in shards.values() for query in queries.values())):
         raise ValueError("약가기준 검색 파일 목록이 게시한 파일과 일치하지 않습니다.")
 
 
