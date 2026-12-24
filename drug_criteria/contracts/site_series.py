@@ -7,7 +7,7 @@ SERIES_LABELS = {
 }
 
 # An amendment may print only what changed ("<이하 현행과 같음>"), and a rule laid out over several table rows may stop at "다음과 같이 산정함".
-TEXT_GAP = re.compile(r"생\s*략\s*[>)〉》\]]|현행과\s*같음|(?:- 다\s*음 -|다음과 같이 산정함\.|다음과 같은 경우에 (?:시행 시 )?요양급여(?:로 인정)?함\.)\s*$")
+TEXT_GAP = re.compile(r"생\s*략\s*[>)〉》\]]|이하\s*생략|현행과\s*(?:같음|동일)|(?:- 다\s*음 -|다음과 같이 산정함\.|다음과 같은 경우에 (?:시행 시 )?요양급여(?:로 인정)?함\.)\s*$")
 TEXT_GAP_NOTE = "이 본문에는 빠진 부분이 있습니다. 이전 개정이나 고시 원문에서 확인하세요."
 
 

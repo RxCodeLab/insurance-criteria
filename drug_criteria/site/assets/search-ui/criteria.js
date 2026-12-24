@@ -34,7 +34,7 @@ function stayLine(stay){
 // A criterion in force shows its own text: whole when it is short, otherwise from the start.
 const WHOLE_TEXT=280,TEXT_START=120;
 // The same rule as TEXT_GAP in contracts/site_series.py: the published text leaves a part out.
-const TEXT_GAP=/생\s*략\s*[>)〉》\]]|현행과\s*같음|(?:- 다\s*음 -|다음과 같이 산정함\.|다음과 같은 경우에 (?:시행 시 )?요양급여(?:로 인정)?함\.)\s*$/;
+const TEXT_GAP=/생\s*략\s*[>)〉》\]]|이하\s*생략|현행과\s*(?:같음|동일)|(?:- 다\s*음 -|다음과 같이 산정함\.|다음과 같은 경우에 (?:시행 시 )?요양급여(?:로 인정)?함\.)\s*$/;
 const textGapNote=()=>el('p','이 본문에는 빠진 부분이 있습니다. 이전 개정이나 고시 원문에서 확인하세요.','meta');
 function revisionNode(record,latest,primary=false,recent=null,withText=false){
   const hira=Boolean(record.hira_url);
