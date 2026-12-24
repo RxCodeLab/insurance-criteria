@@ -706,6 +706,9 @@ jobs:
             --reference-revision "$SEARCH_REFERENCE" --candidate-revision "$GITHUB_SHA" \
             --reference-decision "$RUNNER_TEMP/public-search-reference.json" \
             --output "$RUNNER_TEMP/public-search-network.json"
+      - name: Show what differs from the network reference
+        if: failure() && steps.network_reference.outcome == 'success'
+        run: python .github/scripts/compare-search-builds.py "$RUNNER_TEMP/public-search-reference" public
       - name: Audit Pages files for leaked secrets
         env:
           AUDIT_PAGES_ONLY: 'true'
