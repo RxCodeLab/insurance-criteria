@@ -66,7 +66,7 @@ async function capturePublicSearch(fixture){
     if(elapsed()>15000)throw new Error('관련 문서 읽기 지연');
     await pause(12);
   }
-  if(data.documents.state==='failed')throw new Error('관련 문서 읽기 실패');
+  if(searchLanes(view).documents&&data.documents.state==='failed')throw new Error('관련 문서 읽기 실패');
   const documentsNode=document.querySelector('#sec-docs:not([hidden])');
   if(documentsNode)revealDetails(documentsNode);
   const hiraNodes=[...document.querySelectorAll('#sec-hira-products:not([hidden]) details,#sec-hira-other:not([hidden]) details')];

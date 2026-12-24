@@ -103,8 +103,8 @@ function refreshDocuments(){
   const previous=view.documentsSection,wasOpen=previous?.open,focused=previous&&document.activeElement===previous.firstElementChild;
   view.documentsPending=false;
   view.documentsSection=documentsNode(view.documents,effective);
-  if(!view.documentsSection&&(wasOpen||focused)&&data.documents.state==='ready')
-    view.documentsSection=documentsSection(details=>details.append(el('p','검색어와 일치하는 문서가 없습니다.','meta')),0);
+  if(!view.documentsSection&&(wasOpen||focused))view.documentsSection=documentsSection(details=>details.append(
+    el('p',data.documents.state==='failed'?'관련 문서를 불러오지 못했습니다.':'검색어와 일치하는 문서가 없습니다.','meta')),0);
   if(wasOpen&&view.documentsSection)revealDetails(view.documentsSection);
   placeSection('sec-docs',view.documentsSection);
   if(focused)view.documentsSection?.firstElementChild.focus({preventScroll:true});
@@ -145,6 +145,7 @@ function ensureDocuments(){
 }
 function retryDocuments(){
   if(view)view.documentsWanted=true;
+  if(view?.documentsSection?.open)view.documentsSection.lastElementChild.textContent='관련 문서를 불러오는 중…';
   data.documents.state='idle';
   ensureDocuments();
 }

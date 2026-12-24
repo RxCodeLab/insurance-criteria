@@ -67,6 +67,7 @@ def body_lines(*parts: str) -> list[dict]:
     for line, following in zip(shown, shown[1:]):
         name = line["text"][line["marker"].end():].strip(STRIP) if line["kind"] == "item" else ""
         line["heading"] = bool(name and len(name) <= HEADING_LENGTH and not SENTENCE.search(name) and not FRAGMENT.search(name)
+                               and following["rank"] != line["rank"]
                                and (following["kind"] == "note" or following["indent"] > line["indent"]
                                     or following["kind"] == "item" and following["rank"] > line["rank"]))
     return lines

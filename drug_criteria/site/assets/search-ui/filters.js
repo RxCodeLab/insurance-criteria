@@ -64,7 +64,7 @@ function createFilters(host){
   for(const [key,label] of Object.entries(filterFields)){
     const wrap=el('label',undefined,'filter-field'),select=el('select');
     select.setAttribute('aria-label',label);
-    select.addEventListener('change',()=>{if(!mobile.matches)commit({[key]:select.value},[key])});
+    select.addEventListener('change',()=>{if(mobile.matches)update();else commit({[key]:select.value},[key])});
     controls.set(key,select);
     wrap.append(el('span',label),select);
     fields.append(wrap);
@@ -98,9 +98,10 @@ function createFilters(host){
     }
     open.hidden=host.hidden=!facets.length&&!Object.keys(activeFilters).length;
     if(host.hidden)return;
+    const chosen=expanded&&!reset?read():activeFilters;
     for(const [key,select] of controls){
-      const value=expanded&&!reset?select.value:activeFilters[key]||'';
-      const options=[...new Set(facets.map(row=>row[key]).filter(Boolean))];
+      const value=chosen[key]||'',others=Object.entries(chosen).filter(([name])=>name!==key);
+      const options=[...new Set(facets.filter(row=>others.every(([name,wanted])=>filterMatches(row,name,wanted))).map(row=>row[key]).filter(Boolean))];
       if(key==='type'&&options.some(option=>option.startsWith('급여기준 · ')))options.push(ALL_CRITERIA);
       if(value&&!options.includes(value))options.push(value);
       options.sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));

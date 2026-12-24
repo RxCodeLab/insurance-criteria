@@ -70,3 +70,9 @@ def test_emphasis_leaves_out_a_negated_condition():
     markup = lines_html(body_lines("두 조건을 모두 만족하지 못한 경우\n두 조건을 모두 만족하는 경우\n"))
     assert markup.count("notice-logic") == 1 and "모두 만족하지 못한" in markup
 
+
+
+def test_a_requirement_is_no_heading_for_the_next_one():
+    """Zolgensma: 1) to 3) are all required, though the notice sets 2) one space deeper."""
+    lines = body_lines("다음을 모두 만족하는 경우\n 1) 유전자적 진단\n  2) SMA 1형 환자\n 3) 생후 12개월 미만\n")
+    assert not any(line.get("heading") for line in lines)

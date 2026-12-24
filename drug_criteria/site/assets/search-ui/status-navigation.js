@@ -103,7 +103,7 @@ function sourceFailures(){
     message:'약가기준 품목을 불러오지 못했습니다.',retry:()=>loadHiraProducts(true)});
   if(current&&data.lookup.state==='failed')failures.push({id:'lookup',label:'유사 기준 자료',
     message:'유사 기준 자료를 불러오지 못했습니다.',retry:()=>loadLookup(true)});
-  if(current&&data.documents.state==='failed')failures.push({id:'docs',label:'관련 문서 검색 자료',
+  if(current&&data.documents.state==='failed'&&searchLanes(current).documents)failures.push({id:'docs',label:'관련 문서 검색 자료',
     message:'관련 문서 검색 자료를 불러오지 못했습니다.',retry:retryDocuments});
   return failures;
 }

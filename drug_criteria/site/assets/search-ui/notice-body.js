@@ -30,7 +30,7 @@ function bodyLines(parts){
   shown.slice(0,-1).forEach((line,index)=>{
     if(line.kind!=='item')return;
     const name=line.text.slice(line.marker[0].length).replace(edgeSpace,''),next=shown[index+1];
-    line.heading=Boolean(name)&&letters(name)<=40&&!sentenceLine.test(name)&&!brokenLine.test(name)&&
+    line.heading=Boolean(name)&&letters(name)<=40&&!sentenceLine.test(name)&&!brokenLine.test(name)&&next.rank!==line.rank&&
       (next.kind==='note'||next.indent>line.indent||next.kind==='item'&&next.rank>line.rank);
   });
   return lines;
