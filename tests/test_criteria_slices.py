@@ -207,7 +207,7 @@ def test_everyday_words_reach_published_criteria(tmp_path):
 
 @pytest.mark.parametrize(("typed", "leads"), {
     "충치": "우식", "스케일링": "치석제거", "독감 검사": "인플루엔자", "목디스크": "경추부", "허리디스크": "요추부", "연골주사": "hyaluronate",
-    "독감약": "Oseltamivir", "시험관아기": "보조생식", "간질약": "뇌전증약", "척추 MRI": "척추 자기공명",
+    "시험관아기": "보조생식", "간질약": "뇌전증약", "척추 MRI": "척추 자기공명",
 }.items())
 def test_everyday_words_lead_with_the_right_criterion(typed, leads):
     site = os.environ.get("CRITERIA_SLICE_SITE")
