@@ -178,6 +178,8 @@ def test_price_permit_decoder_requires_an_authorized_exact_link(meccol, tmp_path
     (path.parent / "654.json").write_text(json.dumps({
         "rows": [["654000250", *([""] * 11)]], "links": {}, "criteria": {},
     }))
+    (site / "search-products.json").write_text(json.dumps({"version": 2, "routes": {
+        f"codes/{file.stem}": sha256(file.read_bytes()).hexdigest()[:32] for file in path.parent.iterdir()}}))
 
     replay = None if mutation == "missing_replay" else replay_product_permits
     if error:
@@ -185,7 +187,7 @@ def test_price_permit_decoder_requires_an_authorized_exact_link(meccol, tmp_path
             verify_artifact_paths(site, tree_files(site), {}, {code: link}, data_root=source, permit_replay=replay)
     else:
         covered, _ = verify_artifact_paths(site, tree_files(site), {}, {code: link}, data_root=source, permit_replay=replay)
-        assert covered == {"search-products/codes/650.json", "search-products/codes/654.json"}
+        assert covered == {"search-products.json", "search-products/codes/650.json", "search-products/codes/654.json"}
 
 
 @pytest.mark.parametrize("code", ["650500090", "A04950021"])
