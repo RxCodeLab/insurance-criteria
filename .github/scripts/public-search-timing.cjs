@@ -365,7 +365,9 @@ function requestCounts(row,deltas){
   return counts;
 }
 
+// The lookup carries the index fingerprint, so its compressed size moves by a few bytes whenever the index changes.
 const firstAllowance={
+  lookup:[0,64],
   shell:[1,16*1024],core:[1,64*1024],'drug-targets':[1,24*1024],'hira-products':[0,256],stage4b:[1,16*1024],
   total:[2,96*1024],
 };

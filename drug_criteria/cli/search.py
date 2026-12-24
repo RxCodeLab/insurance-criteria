@@ -418,6 +418,12 @@ def criteria_state(groups, empty):
     return {key: empty[key] for key in ("state", "reason", "uncovered_feeds") if key in empty}
 
 
+def stop_without_validator(parser, error):
+    if error.name != "jsonschema":
+        raise error
+    parser.exit(2, "오류: 진료일 응답에 필요한 jsonschema 패키지가 설치되어 있지 않습니다.\n")
+
+
 def run_dated_response(args, phrase, *, published_inputs=None):
     from drug_criteria.contracts.coverage_dates import today_kst
     from drug_criteria.contracts.source_authorization import content_hash
@@ -521,15 +527,15 @@ def main() -> None:
     if not (args.response and args.response_data is not None):
         try:
             published_inputs = published_dated_inputs(args.site or search_records.PUBLIC)
+        except ModuleNotFoundError as error:
+            stop_without_validator(parser, error)
         except (OSError, ValueError) as error:
             parser.exit(2, f"오류: {error}\n")
     if args.response:
         try:
             run_dated_response(args, terms[0], published_inputs=published_inputs)
         except ModuleNotFoundError as error:
-            if error.name != "jsonschema":
-                raise
-            parser.exit(2, "오류: 진료일 응답에 필요한 jsonschema 패키지가 설치되어 있지 않습니다.\n")
+            stop_without_validator(parser, error)
         except (OSError, ValueError) as error:
             parser.exit(2, f"오류: {error}\n")
         return

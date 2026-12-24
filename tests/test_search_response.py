@@ -847,7 +847,8 @@ def test_relation_loader_checks_own_inputs_and_cannot_mutate_caller(tmp_path, mo
         cli.response_relations(data, rows)
 
 
-def test_missing_validator_exits_with_one_korean_diagnostic():
+@pytest.mark.parametrize("built_site", [False, True])
+def test_missing_validator_exits_with_one_korean_diagnostic(built_site):
     program = """
 import sys
 from importlib.abc import MetaPathFinder
@@ -858,10 +859,12 @@ class WithheldValidator(MetaPathFinder):
             raise ModuleNotFoundError("simulated absent dependency", name=fullname)
 
 sys.meta_path.insert(0, WithheldValidator())
-from drug_criteria.cli.search import main
+from drug_criteria.cli import search
+# A built site is read through the same package; without one the reader returns nothing.
+search.published_dated_inputs = lambda site: __import__("jsonschema") if BUILT_SITE else None
 sys.argv = ["search.py", "--response", "확인 대상"]
-main()
-"""
+search.main()
+""".replace("BUILT_SITE", str(built_site))
     run = subprocess.run([sys.executable, "-c", program], cwd=ROOT, text=True, capture_output=True)
     assert run.returncode == 2 and run.stdout == ""
     assert run.stderr.splitlines() == ["오류: 진료일 응답에 필요한 jsonschema 패키지가 설치되어 있지 않습니다."]
