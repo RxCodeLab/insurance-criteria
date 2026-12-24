@@ -92,7 +92,7 @@ summary.ingredient-summary::after{display:none}
 .matched-products li+li{border-block-start:1px solid var(--line)}
 .matched-product-name{font-size:1.125rem;font-weight:700}
 .matched-products a{margin-inline-start:auto;font-size:.875rem}
-.matched-products .jump-link::after{content:" ↓" / ""}
+:is(.matched-products,.notice-contents) .jump-link::after{content:" ↓" / ""}
 .matched-products-other{border-block-start:1px solid var(--line);margin-top:.25rem}
 .matched-products-other>summary{padding-block:.55rem;color:var(--accent);font-size:.875rem}
 .product>summary:hover h4>span:first-child{text-decoration:underline}

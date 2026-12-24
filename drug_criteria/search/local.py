@@ -436,7 +436,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
         if code and record.get("notice_number") == code and record.get("series") != "hira_onc":
             return 0, 0, "고시번호 일치"
         if criterion_matches_brand(record, brand) if brand else exact_title_or_alias(record, phrase):
-            label = "제목 일치" if exact_title_or_alias({**record, "aliases": ""}, phrase) else "별칭 일치"
+            label = "제목 일치" if exact_title_or_alias({**record, "aliases": ""}, phrase) else "다른 이름으로 일치"
             return 1, 0, label
         if code and code in record.get("cited_codes", ()):
             return 2, -2, "본문에서 코드 언급"

@@ -529,6 +529,6 @@ test('a state already named in the source label is not printed again',()=>{
   const {run}=page();
   const render=run('(stage,row)=>{globalThis.Stage4b=stage;view={query:"s0435"};return stage4bSection("procedure","행위 자료",[row])}');
   const line=row=>tag(render(Stage4b,{operation:'medical',...row}),'LI')[0].children[1].textContent;
-  assert.equal(line({namespace:'15021028',label:'S0435',state:'수가 코드 관측'}).split('수가 코드 관측').length,2);
+  assert.equal(line({namespace:'15021028',label:'S0435',state:'수가 코드 관측'}).split('심평원 수가 코드').length,2);
   assert.match(line({namespace:'15077713',label:'자473가',state:'심사년도 통계'}),/심평원 행위 통계.*심사년도 통계/);
 });

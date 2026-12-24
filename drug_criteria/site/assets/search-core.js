@@ -614,7 +614,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     }
     if(code&&record.notice_number===code&&record.series!=='hira_onc')return [0,0,'고시번호 일치'];
     if(brand?criterionMatchesBrand(record,brand):exactTitleOrAlias(record,[phrase])){
-      const label=exactTitleOrAlias({...record,aliases:''},[phrase])?'제목 일치':'별칭 일치';
+      const label=exactTitleOrAlias({...record,aliases:''},[phrase])?'제목 일치':'다른 이름으로 일치';
       return [1,0,label];
     }
     if(code&&record.cited_codes?.includes(code))return [2,-2,'본문에서 코드 언급'];

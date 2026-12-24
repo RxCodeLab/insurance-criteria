@@ -100,9 +100,9 @@
     const mohw=rows.find(row=>row.namespace==='28658'&&row.scope==='item');
     heading.textContent=observation?`${observation.label} · ${code}`:code;
     const edition=manifest.material;
-    const api=block('심평원 품명 관측');
+    const api=block('심평원 공개 품명');
     if(!observation)api.append(elem('p','수록된 품명 없음'));
-    api.append(elem('p',`출처 ${edition.source} · 관측일 ${iso(edition.fetched_on_kst)} · ${edition.rights}`,'meta'),
+    api.append(elem('p',`출처 ${edition.source} · 확인일 ${iso(edition.fetched_on_kst)} · ${edition.rights}`,'meta'),
       link('공공데이터포털 3074384',edition.official_lookup),' · ',link('심평원 치료재료 목록 조회 ↗',manifest.material_lookup));
     const history=block('진료일 급여 근거');
     history.append(elem('p',mohw?.state||Stage4b.unknown,'stage4b-state'));
@@ -416,7 +416,7 @@
       const labelNode=elem('label',label);labelNode.htmlFor=input.id;form.append(labelNode,input);
     }
     form.append(submit);
-    const scopeHelp=elem('p','전체 품목명은 심평원 관측 자료의 품명입니다. 진료일 근거 있음은 그 날짜의 보건복지부 고시에서 확인한 품명입니다.','meta');
+    const scopeHelp=elem('p','전체 품목명은 심평원이 공개한 품명입니다. 진료일 근거 있음은 그 날짜의 보건복지부 고시에서 확인한 품명입니다.','meta');
     scopeHelp.id='material-mode-help';options.setAttribute('aria-describedby',scopeHelp.id);
     const filterNote=elem('p',undefined,'meta');filterNote.setAttribute('role','status');
     const scopeSummary=elem('p',undefined,'meta');

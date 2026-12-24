@@ -103,7 +103,7 @@ def stage4b_target_lines(target):
     if last := target.get("last"):
         details.append(f"{date_label(last[0])}까지 {last[1]} 확인")
     if observed := target.get("observed"):
-        details.append(f"{date_label(observed)} 관측")
+        details.append(f"{date_label(observed)} 확인")
     if review := target.get("review_year"):
         details.append(f"{review} 심사년도 · {date_label(target['released'])} 공개")
     if effective := target.get("effective"):
