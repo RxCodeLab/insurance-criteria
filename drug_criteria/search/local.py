@@ -290,11 +290,12 @@ def title_candidates(lookup, phrase, candidates, rows):
             or query_forms(lookup["scoring"], lookup_words(phrase))[0]):
         return candidates
     # 3제 and 2제 name different criteria, so a number has to be in the title too.
-    numbers = [compact_name(word) for word in normalize_search_text(phrase).split(" ") if re.search("[0-9]", word)]
+    numbers = [rf"(?<![0-9.]){re.escape(number)}(?![0-9])"
+               for number in re.findall(r"[0-9]+(?:\.[0-9]+)?[가-힣a-z%]*", normalize_search_text(phrase))]
     found = {}
     for row in rows:
         title = compact_name(row["title"])
-        if all(title_has(row["title"], word) for word in words) and all(word in title for word in numbers):
+        if all(title_has(row["title"], word) for word in words) and all(re.search(number, title) for number in numbers):
             ended = row.get("care_state") != "시행 중"
             edition = ended, -int(row.get("effective_date") or 0), row.get("sequence") or ""
             if row["key"] not in found or edition < found[row["key"]][0]:

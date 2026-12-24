@@ -474,14 +474,15 @@ const titleHas=(title,word)=>/^[a-z]+$/.test(word)?new RegExp(`(?<![a-z])${word}
 function titleCandidates(lookup,phrase,candidates,rows,state){
   const words=lookup?contentWords(lookup,phrase):[];
   // 3제 and 2제 name different criteria, so a number has to be in the title too.
-  const numbers=normalizeSearchText(phrase).split(' ').filter(word=>/[0-9]/.test(word)).map(compactName);
+  const numbers=(normalizeSearchText(phrase).match(/[0-9]+(?:\.[0-9]+)?[가-힣a-z%]*/g)||[])
+    .map(number=>new RegExp(`(?<![0-9.])${number.replace('.','\\.')}(?![0-9])`));
   // A title rarely says the dosage form, so a query that names one keeps the form-checked order.
   if(words.length<2||candidates.codes.length||candidates.relations.length||
     queryForms(lookup.scoring,lookupWords(phrase))[0].size)return candidates;
   const found=new Map();
   for(const row of rows){
     const title=compactName(row.title);
-    if(!words.every(word=>titleHas(row.title,word))||!numbers.every(word=>title.includes(word)))continue;
+    if(!words.every(word=>titleHas(row.title,word))||!numbers.every(number=>number.test(title)))continue;
     const ended=Number(state(row)!=='시행 중'),edition=[ended,-Number(row.effective_date||0),row.sequence||''];
     if(!found.has(row.key)||compareKeys(edition,found.get(row.key).edition)<0)
       found.set(row.key,{row,edition,order:[ended,Array.from(title).length,row.key]});

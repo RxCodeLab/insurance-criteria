@@ -603,9 +603,15 @@ console.log(JSON.stringify(questions.map(q=>[core.searchWords(lookup,q),core.loo
     led = search.title_candidates(lookup, "척추 mri", search.lookup_candidates(lookup, "척추 mri"), rows).titles
     assert [row["key"] for row in led] == ["short", "long", "ended"]
     row = {"key": "two", "title": "당뇨병용제 2제 병용투여", "care_state": "시행 중"}
-    for number, names in (("2제", ["two"]), ("3제", [])):
-        got = search.title_candidates(lookup, f"당뇨 {number} 병용", search.Candidates(), [row]).titles
-        assert [found["key"] for found in got] == names
+    therapies = [row, *({**row, "key": f"n{n}", "title": f"당뇨병용제 {n}제 병용투여"} for n in (3, 13))]
+    asked = {"당뇨 2제 병용": ["two"], "당뇨 3제 병용": ["n3"], "당뇨 (3제) 병용": ["n3"], "당뇨 13제 병용": ["n13"], "당뇨 4제 병용": []}
+    assert {question: [found["key"] for found in search.title_candidates(lookup, question, search.Candidates(), therapies).titles]
+            for question in asked} == asked
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{lookup,rows,questions}=JSON.parse(fs.readFileSync(0));
+console.log(JSON.stringify(questions.map(q=>core.titleCandidates(lookup,q,{codes:[],relations:[],semantic:[]},rows,row=>row.care_state).titles.map(row=>row.key))));"""
+    assert json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True, input=json.dumps(
+        {"lookup": lookup, "rows": therapies, "questions": list(asked)})).stdout) == list(asked.values())
     was = {"key": "one", "sequence": "1", "title": "척추 MRI", "effective_date": "20200101", "care_state": "종료"}
     now = {**was, "sequence": "2", "title": "MRI", "effective_date": "20240101", "care_state": "시행 중"}
     def ranked(qualifies):

@@ -405,7 +405,9 @@ function rankedCriteria(terms){
 async function countWord(word){
   const products=hiraProductPin?await hiraQuery(word).catch(()=>null):null;
   const term=criteriaPhrase(SearchCore.parseQuery(word).literal,products?.aliases||{},data.lookup.value);
-  const found=matchingRecords([term],brandQuery(products,word)).filter(record=>dateFiltered(record)&&matchesFilters(criterionFacets(record)));
+  const related=lookupCandidates(data.lookup.value,[term],data.criteria.codes).relations.flatMap(key=>data.criteria.byKey.get(key)||[]);
+  const found=[...matchingRecords([term],brandQuery(products,word)),...related]
+    .filter(record=>dateFiltered(record)&&matchesFilters(criterionFacets(record)));
   return [word,new Set(found.map(record=>record.key)).size];
 }
 function offeredWords(){

@@ -652,8 +652,10 @@ def main() -> None:
             args.site, key=product_query(word)[0], route=product_route(product_query(word)[0]), exact_key=compact_name(word))
         term = criteria_phrase(parse_query(word)["literal"], products["aliases"] if products else {}, lookup)
         word_brand = brand_query(products, word)
+        related = lookup_candidates(lookup, term).relations
         return word, len({key for key, editions in by_key.items() for record in editions if qualifies(record)
-                          and (matches(record, term) or word_brand and title_names_brand(record["title"], word_brand[0]))})
+                          and (key in related or matches(record, term)
+                               or word_brand and title_names_brand(record["title"], word_brand[0]))})
 
     words = [] if stage4b_targets or all_products or any(group.tier != "semantic" for group in criterion_groups) else (
         [(typed_word(" ".join(args.terms), word), count) for word, count in
