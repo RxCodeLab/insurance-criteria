@@ -85,8 +85,9 @@ def add_english_brands(aliases, product_names, product_cards, rows, permits, eng
     # A word or a pair of words the criteria use themselves stays ordinary text.
     used = {compact_name(row["title"]) for row in records}
     for row in records:
-        words = re.findall(r"[a-z][a-z-]*", normalize_search_text(f"{row['title']} {row.get('body') or ''}"))
-        used.update(words, map("".join, zip(words, words[1:])))
+        text = normalize_search_text(f"{row['title']} · {row.get('body') or ''}")
+        used.update(re.findall(r"[a-z][a-z-]*", text),
+                    map("".join, re.findall(r"(?<![a-z-])([a-z][a-z-]*)(?= ([a-z][a-z-]*))", text)))
     whole, first = defaultdict(set), defaultdict(set)
     for item in permits:
         if not (name := english_names.get(item.get("item_seq"))):

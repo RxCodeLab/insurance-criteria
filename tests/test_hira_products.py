@@ -982,7 +982,7 @@ def test_official_english_names_find_listed_products_only_when_they_mean_one_ing
     permits.append({"item_seq": "99", "item_name": "오기주", "main_item_ingr": "[M99]성분99", "main_item_ingr_eng": "Nivolumab", "edi_code": "111111113"})
     english = {**{str(i): row[3] for i, row in enumerate(listed)}, "99": "Wrongcode Inj."}
     used = {"key": "used", "title": "골절 (Fracture)", "class_no": "", "effective_date": "20230601", "sequence": "1", "body": "", "aliases": ""}
-    records = [used, {**used, "key": "titled", "title": "Own Title"}]
+    records = [used, {**used, "key": "titled", "title": "Own Title", "body": "Sharedname 투여 후 A"}]
     before = product_index(rows, permits, records, [])
     index = product_index(rows, permits, records, [], english_names=english)
     names = {"lipitor": "111111111", "lipitorplus": "111111112", "herceptin": "111111113", "sharednamea": "111111114", "sharednameb": "111111115"}
