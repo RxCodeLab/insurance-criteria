@@ -684,12 +684,19 @@ function buildMfdsIndex(index){
           group:Int32Array.from(index.content_group),
           entpLow:lower(entp.table),ingrLow:lower(ingr.table),ingrEngLow:lower(ingrEng.table)};
 }
+// Short Latin terms count only at the start of a Latin word, so mri does not find DOMRID. mfds_indexes.term_in agrees.
+const termIn=term=>{
+  if(!/^[a-z]{2,4}$/.test(term))return text=>text.includes(term);
+  const start=new RegExp('(?<![a-z])'+term);
+  return text=>text.includes(term)&&start.test(text);
+};
 // Returns [tier, row] pairs sorted by tier: 0 brand, 1 brand prefix, 2 product name, 3 maker or ingredient.
 function matchMfds(index,terms){
   if(!terms.length)return[];
+  const found=terms.map(term=>[term,termIn(term)]);
   const dictionaryHits=low=>{const out=new Uint8Array(low.length);
     for(let i=0;i<low.length;i++){const value=low[i];
-      for(const term of terms)if(value.includes(term)){out[i]=1;break}}
+      for(const [,has] of found)if(has(value)){out[i]=1;break}}
     return out};
   const entpHit=dictionaryHits(index.entpLow),ingrHit=dictionaryHits(index.ingrLow),ingrEngHit=dictionaryHits(index.ingrEngLow);
   const matches=[];
@@ -698,7 +705,7 @@ function matchMfds(index,terms){
     let tier=4;
     for(const term of terms)if(brand===term){tier=0;break}
     if(tier===4)for(const term of terms)if(brand.startsWith(term)){tier=1;break}
-    if(tier===4){const nameKey=index.nameKeys[r];for(const term of terms)if(nameKey.includes(term)){
+    if(tier===4){const nameKey=index.nameKeys[r];for(const [term,has] of found)if(has(nameKey)){
       const end=nameKey.indexOf(term)+term.length;
       if(/^[가-힣]주$/.test(term)&&(!nameKey[end]||/[0-9(\s]/.test(nameKey[end])))continue;
       tier=2;break;

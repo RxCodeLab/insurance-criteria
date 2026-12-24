@@ -174,7 +174,7 @@ summary.ingredient-summary::after{display:none}
 .criterion .notice-current-lead{margin:0 0 .5rem}
 .criterion .evidence-summary{margin:.5rem 0 0;font-size:var(--small)}
 @media(max-width:600px){
-  .filter-open,.filter-apply,.filter-cancel{display:inline-block}
+  .filter-open:not([hidden]),.filter-apply,.filter-cancel{display:inline-block}
   #search-filters button,.filter-field select{min-height:44px}
   .filter-panel:not([hidden]){margin-top:.45rem;padding:.65rem;border:1px solid var(--line);border-radius:.45rem}
   .filter-fields{display:grid;margin-bottom:.45rem}

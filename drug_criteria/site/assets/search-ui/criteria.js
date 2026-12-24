@@ -251,7 +251,9 @@ function criterionNode(items){
     article.dataset.matchType=items.matchType;
     const label=historicalMatch?matchEditionLabel(items.matched,items.matchType):items.matchType;
     const labelled=tierLabel&&!historicalMatch&&items.tier!=='related';
-    const evidence=el('p',labelled?'':label,'meta evidence-summary');
+    // The heading above already shows a title match.
+    const obvious=!historicalMatch&&items.matchType==='제목 문구 일치';
+    const evidence=el('p',labelled||obvious?'':label,'meta evidence-summary');
     if(historicalMatch){
       const source=items.matched.source_url||(!items.matched.hira_url&&noticeLink(items.matched.sequence).href);
       if(source)evidence.append(' ',pinnedTargetLink('일치한 개정 원문',source));

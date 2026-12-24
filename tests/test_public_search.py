@@ -982,3 +982,21 @@ def test_public_edition_rank_requires_matching_edition_and_counts_groups():
     surface = {"groups": [{"members": [other]}, {"members": [other, dict(other, id="2:reviewed")]}]}
     assert rank(surface, wanted) == 2
     assert rank(surface, dict(wanted, member="missing")) is None
+
+
+def test_short_latin_terms_match_word_starts_in_both_adapters(tmp_path):
+    from drug_criteria.search.mfds_indexes import encode_mfds_index, published_permits
+    rows = [("1", "페리돔정(돔페리돈)(수출명: DOMRID Tablet)", "Domperidone"), ("2", "무관주", "Milrinone|Inamrinone"),
+            ("3", "가나정(수출명: MRI-Vist)", "Lactose Extract")]
+    path = tmp_path / "mfds.json"
+    path.write_text(json.dumps(encode_mfds_index([[seq, name, "제조사", "성분", english, "20200101", 1, seq, "", "1"]
+                                                  for seq, name, english in rows]), ensure_ascii=False))
+    expected = {"mri": ["3"], "dom": ["1"], "ct": [], "milr": ["2"], "mperidone": ["1"]}
+    script = """
+const fs=require('node:fs'),s=require('./drug_criteria/site/assets/search-core.js');
+const index=s.buildMfdsIndex(JSON.parse(fs.readFileSync(process.argv[1])));
+process.stdout.write(JSON.stringify(JSON.parse(process.argv[2]).map(q=>s.matchMfds(index,[q]).map(([,row])=>String(index.seqs[row])))));
+"""
+    browser = json.loads(subprocess.check_output(["node", "-e", script, str(path), json.dumps(list(expected))]))
+    assert browser == list(expected.values())
+    assert [[row[0] for row in published_permits(path, query, {})[0]] for query in expected] == list(expected.values())

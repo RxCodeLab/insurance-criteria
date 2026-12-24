@@ -24,6 +24,16 @@ PERMIT_FORMS = {"정", "필름코팅정", "캡슐", "경질캡슐", "연질캡�
 PERMIT_NOTICE = re.compile(r"(?:\d{4}-\d{2}-\d{2}|\d{8}|(?:고시 )?제?\d{4}-\d+호?)\Z")
 
 
+SHORT_LATIN = re.compile(r"[a-z]{2,4}\Z")
+
+
+def term_in(term, text):
+    """A short Latin term counts only at the start of a Latin word; termIn in search-core.js agrees."""
+    if term not in text:
+        return False
+    return not SHORT_LATIN.match(term) or bool(re.search(r"(?<![a-z])" + term, text))
+
+
 def published_permits(path, phrase, aliases):
     term = permit_search_term(phrase, aliases)
     if len(term) < 2 or PERMIT_NOTICE.fullmatch(term) or not path.is_file():
@@ -33,11 +43,11 @@ def published_permits(path, phrase, aliases):
     brands = [brand_name(name) for name in names]
     fields = ("entp_name", "main_item_ingr", "main_item_ingr_eng")
     term_hits = {name: {i for i, text in enumerate(index["dicts"][name])
-                        if term in normalize_query_text(str(text))} for name in fields}
+                        if term_in(term, normalize_query_text(str(text)))} for name in fields}
     matches = []
     for index_row, brand in enumerate(brands):
         for tier, hit in enumerate((brand == term, brand.startswith(term),
-                                   term in names[index_row] and not (re.fullmatch("[가-힣]주", term)
+                                   term_in(term, names[index_row]) and not (re.fullmatch("[가-힣]주", term)
                                        and re.match(r"(?:$|[0-9(\s])", names[index_row].partition(term)[2])),
                                    any(index[name][index_row] in term_hits[name] for name in fields))):
             if hit:

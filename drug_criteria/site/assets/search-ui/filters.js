@@ -39,7 +39,10 @@ function createFilters(host){
   open.setAttribute('aria-controls',panel.id);
   open.type=apply.type=cancel.type='button';
   panel.append(fields,apply,cancel);
-  host.append(open,panel,selected);
+  host.append(panel,selected);
+  // On a phone the button shares the date row with the other filter, 시행 중만.
+  const dateFilter=document.querySelector('.care-date-filter');
+  if(dateFilter)dateFilter.after(open);else host.prepend(open);
   let expanded=false,openedValues={};
   function show(next,focus=false){
     if(next)openedValues=read();
@@ -79,7 +82,7 @@ function createFilters(host){
   show(false);
   let criterionOptions;
   function update(reset=false){
-    host.hidden=!view;
+    open.hidden=host.hidden=!view;
     if(!view)return;
     const rows=data.criteria.rows;
     const terms=queryTerms();
@@ -93,7 +96,7 @@ function createFilters(host){
       if(view.hiraRows?.length)facets.push(hiraFacets);
       if(view.products.matches?.length)facets.push(productFacets);
     }
-    host.hidden=!facets.length&&!Object.keys(activeFilters).length;
+    open.hidden=host.hidden=!facets.length&&!Object.keys(activeFilters).length;
     if(host.hidden)return;
     for(const [key,select] of controls){
       const value=expanded&&!reset?select.value:activeFilters[key]||'';

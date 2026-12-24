@@ -85,6 +85,17 @@ test('matchMfds returns rows ordered by tier and drops non-matches', () => {
   assert.deepEqual(core.matchMfds(idx, ['metformin', '다파진정']), [[0, 0], [3, 1]]);
 });
 
+test('a short Latin term finds product text only at the start of a Latin word', () => {
+  const idx = core.buildMfdsIndex(columnar([
+    product(1, '페리돔정(돔페리돈)(수출명: DOMRID Tablet)', { main_item_ingr_eng: 'Domperidone' }),
+    product(2, '무관주', { main_item_ingr_eng: 'Milrinone|Inamrinone' }),
+  ]));
+  assert.deepEqual(core.matchMfds(idx, ['mri']), []);
+  assert.deepEqual(core.matchMfds(idx, ['dom']), [[2, 0]]);
+  assert.deepEqual(core.matchMfds(idx, ['milr']), [[3, 1]]);
+  assert.deepEqual(core.matchMfds(idx, ['mperidone']), [[3, 0]]);
+});
+
 test('matchMfds agrees with the reference tiers', () => {
   const idx = core.buildMfdsIndex(packed());
   for (const terms of [['다파진정'], ['다파진'], ['10밀리그램'], ['dapagliflozin'], ['zzz'], ['시험제약']]) {

@@ -834,7 +834,8 @@ test('a body match states its match type once, in the heading label',()=>{
   const [heading,evidence]=summary('본문 문구 일치');
   assert.match(heading,/본문에서 언급/);
   assert.equal(evidence,undefined);
-  assert.equal(summary('제목 문구 일치')[1],'제목 문구 일치');
+  assert.equal(summary('제목 문구 일치')[1],undefined);
+  assert.equal(summary('제목 일치')[1],'제목 일치');
 });
 
 test('a criterion without linked permits offers its ingredient search unless that is the query',()=>{
