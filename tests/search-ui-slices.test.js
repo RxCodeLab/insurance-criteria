@@ -13,7 +13,7 @@ const row = (key, title, body) => ({key, title, body, class_no: '219', class_hea
 const rows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
 
 // Holds each request until release(prefix), so a test can order the arrivals.
-function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, products = false, lookup = {}} = {}) {
+function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, lookup = {}} = {}) {
   const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf('mohw_drug');
   const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
     valid_from: '20250101', valid_to: null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
@@ -29,6 +29,7 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
     }
   });
   const slice = path => {
+    if (path === broken) throw new Error('404');
     const file = files[path] ?? {pairs: {}, codes: {}};
     const pairs = Object.fromEntries(Object.entries(file.pairs ?? {}).map(([pair, positions]) =>
       [pair, [...positions].map((position, n, all) => position - (all[n - 1] ?? -1))]));
@@ -45,7 +46,7 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
   }, {lookup: lookupFixture({...fixture.lookup, ...empty, ...lookup, index_sha256: digest(index)}), criteriaIndex: index, responseDefault: true,
     products: products ? {pin: {content: 'hira-products.json', dataset: {sha256: 'a'.repeat(64)}}, fetch: () => new Promise(() => {})} : null,
     stage4b: {}, mobile, slices: {pin: {content: 'search-slices/', dataset: {build, revisions: '4670'}},
-      fetch: url => stall && url.includes(stall) ? new Promise(() => {}) : Promise.resolve({ok: true, json: async () => slice(url.replace('search-slices/', '').split('?')[0])}),
+      fetch: url => stall && url.includes(stall) ? new Promise(() => {}) : Promise.resolve({ok: true, json: async () => ({...slice(url.replace('search-slices/', '').split('?')[0]), ...(outdated && url.includes(outdated) ? {build: 'old'} : {})})}),
       hold: held}});
   const pause = () => new Promise(resolve => setTimeout(resolve, 5));
   return {...view, async release(name) {
@@ -88,6 +89,27 @@ test('similar criteria show from slices when nothing holds the query, and stay w
   await release('coverage/phase1.json');
   await until('data.criteria.partial===false&&data.criteria.state==="ready"');
   assert.deepEqual(JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,group.tier]))')), [['c', 'semantic']]);
+});
+
+for (const [name, options] of [['missing', {broken: 'keys.json'}], ['outdated', {outdated: 'keys.json'}], ['stalled', {stall: 'keys.json'}]]) {
+  test(`a ${name} order file leaves similar criteria to the full index`, async () => {
+    const lookup = {targets: [['b', '20250101'], ['c', '20250101']], aliases: {'없는말': [1]}, forms: {}, formless: []};
+    const {run, until, release} = slicePage('없는말', {lookup, ...options});
+    await release('search-index.json');
+    await release('coverage/phase1.json');
+    await until('data.criteria.state==="ready"');
+    assert.equal(Boolean(run('data.criteria.partial')), false);
+    assert.deepEqual(JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,group.tier]))')), [['c', 'semantic']]);
+  });
+}
+
+test('one-syllable words in a query with no match do not stop the full index', async () => {
+  const lookup = {targets: [['b', '20250101']], aliases: {}, forms: {}, formless: []};
+  const {run, until, release} = slicePage('폐 약 ct', {lookup});
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"');
+  assert.equal(run('data.criteria.rows.length'), 3);
 });
 
 test('a query without a direct match waits for the full index', async () => {

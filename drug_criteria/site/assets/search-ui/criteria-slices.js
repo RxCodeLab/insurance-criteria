@@ -53,16 +53,17 @@ async function showSimilar(current){
   const found=await SearchCore.similarSlices(data.lookup.value,meaning.terms[0],sliceFile);
   if(meaning.key===searchMeaning([current.query]).key)showFound(current,found,meaning);
 }
-// The full index is large and slow to read on a phone, so it gives the product names up to a second.
+// The full index is large and slow to read on a phone, so it gives the product names and the similar criteria one
+// second between them.
 async function earlyResults(current,names){
   await showSlices(current);
   if(current.criteria.length||current!==view)return;
   // A single syllable has no small files, whatever the product names say.
   if(Array.from(SearchCore.compactName(current.query)).length<2)return;
-  const lookup=loadLookup(),second=()=>new Promise(resolve=>setTimeout(resolve,1000));
-  await Promise.race([names?.then(()=>current.sliceStep),second()]);
+  const lookup=loadLookup(),second=new Promise(resolve=>setTimeout(resolve,1000,true));
+  if(await Promise.race([names?.then(()=>current.sliceStep),second])===true)return;
   if(current.criteria.length||current!==view)return;
-  await Promise.race([lookup?.then(()=>showSimilar(current)),second()]);
+  await Promise.race([lookup?.then(()=>showSimilar(current)),second]);
 }
 async function startCore(current){
   // A query typed over another one still gets its small files while the full index has not been asked for.
