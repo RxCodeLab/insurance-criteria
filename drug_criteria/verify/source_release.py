@@ -328,7 +328,7 @@ def verify_artifact_paths(site, files, receipts, permit_proofs, *, data_root=DAT
                 routes = data["routes"]
             else:
                 shards[path.removeprefix("search-products/").removesuffix(".json")] = (
-                    sha256(raw).hexdigest(), data.get("queries", {}), {row[0] for row in data["rows"]})
+                    sha256(raw).hexdigest(), data.get("queries", {}), {row[0]: row[3] for row in data["rows"]})
             covered.add(path)
         if grant.family == "mfds-items":
             permit = read_json(raw)

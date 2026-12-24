@@ -137,9 +137,10 @@ def verify_product_routes(routes, shards):
     if (routes.keys() != named.keys() or any(not named[route].startswith(pin) for route, pin in routes.items())
             or any(f"groups/{group}" not in shards for group in groups)
             or any(product_route(name) != route for route, (_, queries, _) in shards.items() for name in queries)
-            or any(product_route("", code) != route for route, (_, _, codes) in shards.items() if route.startswith("codes/") for code in codes)
-            or any(not set(query[3]) <= codes | (shards[f"groups/{query[2]}"][2] if query[2] else set())
-                   for _, queries, codes in shards.values() for query in queries.values())):
+            or any(route not in {product_route("", code.lower()) for code in codes} for route, (_, _, products) in shards.items()
+                   if route.startswith("codes/") for codes in products.items())
+            or any(not set(query[3]) <= products.keys() | (shards[f"groups/{query[2]}"][2].keys() if query[2] else set())
+                   for _, queries, products in shards.values() for query in queries.values())):
         raise ValueError("약가기준 검색 파일 목록이 게시한 파일과 일치하지 않습니다.")
 
 
