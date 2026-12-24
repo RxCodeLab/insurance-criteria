@@ -282,19 +282,14 @@ def title_has(title, word):
     return spaced_in(title, word)
 
 
-# Words that can name a dosage form; the related-criteria data tells which do.
-FORM_WORD = re.compile("^(?:경구|먹|붙이|점안|흡입|주사)|(?:주사|주사액|주사약|주사용|제|약|시럽|캡슐|패치|패취|첩부|크림|연고)$")
-
-
 def title_candidates(lookup, phrase, candidates, rows):
-    """Criteria whose title holds every word, however far apart the words are: those in force first, then the shortest title."""
-    # Without the related-criteria data every word of two letters or more counts.
-    words = content_words(lookup, phrase) if lookup else [word for word in lookup_words(phrase) if len(word) > 1 and not word.isdigit()]
-    if not lookup and any(FORM_WORD.search(word) for word in words):
-        return candidates
+    """Criteria whose title holds every word, however far apart the words are: every typed word first, then every word that
+    says something; those in force first, then the shortest title. The first kind needs no related-criteria data."""
+    typed = [word for word in lookup_words(phrase) if len(word) > 1 and not word.isdigit()]
     # A title rarely says the dosage form, so a query that names one keeps the form-checked order.
-    if (len(words) < 2 or candidates.codes or candidates.relations
-            or lookup and query_forms(lookup["scoring"], lookup_words(phrase))[0]):
+    telling = content_words(lookup, phrase) if lookup and not query_forms(lookup["scoring"], lookup_words(phrase))[0] else []
+    sets = [words for words in (typed, telling) if len(words) > 1]
+    if not sets or candidates.codes or candidates.relations:
         return candidates
     # 3제 and 2제 name different criteria, so a number has to be in the title too.
     numbers = [rf"(?<![0-9.]){re.escape(number)}(?![0-9])"
@@ -302,11 +297,12 @@ def title_candidates(lookup, phrase, candidates, rows):
     found = {}
     for row in rows:
         title = compact_name(row["title"])
-        if all(title_has(row["title"], word) for word in words) and all(re.search(number, title) for number in numbers):
+        rank = next((rank for rank, words in enumerate(sets) if all(title_has(row["title"], word) for word in words)), None)
+        if rank is not None and all(re.search(number, title) for number in numbers):
             ended = row.get("care_state") != "시행 중"
             edition = ended, -int(row.get("effective_date") or 0), row.get("sequence") or ""
             if row["key"] not in found or edition < found[row["key"]][0]:
-                found[row["key"]] = edition, (ended, len(title), row["key"]), row
+                found[row["key"]] = edition, (sets[rank] is not typed, ended, len(title), row["key"]), row
     return replace(candidates, titles=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])))
 
 

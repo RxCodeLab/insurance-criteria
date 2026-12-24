@@ -50,7 +50,7 @@ function everydayRule(names){
   if(everydayOf!==names){
     everydayOf=names;
     const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>Array.from(name).join(' ?'));
-    everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자)|(약|치료약|치료제|검사|수술|시술|이식))?(?![가-힣])`,'g'):null;
+    everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자)|(약|치료약|치료제|검사|수술|시술|이식|발치))?(?![가-힣])`,'g'):null;
   }
   return everydayPattern;
 }
@@ -523,25 +523,24 @@ function contentWords(lookup,phrase){
 // A Latin word counts only as a whole word: "ct" is not in "Fracture".
 const titleHas=(title,word)=>/^[a-z]+$/.test(word)?new RegExp(`(?<![a-z])${word}(?![a-z])`).test(title.normalize('NFKC').toLowerCase()):
   spacedIn(title,word);
-// Words that can name a dosage form; the related-criteria data tells which do.
-const FORM_WORD=/^(?:경구|먹|붙이|점안|흡입|주사)|(?:주사|주사액|주사약|주사용|제|약|시럽|캡슐|패치|패취|첩부|크림|연고)$/;
 function titleCandidates(lookup,phrase,candidates,rows,state){
-  // Without the related-criteria data every word of two letters or more counts.
-  const words=lookup?contentWords(lookup,phrase):lookupWords(phrase).filter(word=>word.length>1&&!/^[0-9]+$/.test(word));
-  if(!lookup&&words.some(word=>FORM_WORD.test(word)))return candidates;
+  // Every typed word first, then every word that says something. The first kind needs no related-criteria data.
+  const typed=lookupWords(phrase).filter(word=>word.length>1&&!/^[0-9]+$/.test(word));
+  // A title rarely says the dosage form, so a query that names one keeps the form-checked order.
+  const telling=lookup&&!queryForms(lookup.scoring,lookupWords(phrase))[0].size?contentWords(lookup,phrase):[];
+  const sets=[typed,telling].filter(words=>words.length>1);
+  if(!sets.length||candidates.codes.length||candidates.relations.length)return candidates;
   // 3제 and 2제 name different criteria, so a number has to be in the title too.
   const numbers=(normalizeSearchText(phrase).match(/[0-9]+(?:[.~-][0-9]+)*[가-힣a-z%]*/g)||[])
     .map(number=>new RegExp(`(?<![0-9.])${number.replaceAll('.','\\.')}(?![0-9])`));
-  // A title rarely says the dosage form, so a query that names one keeps the form-checked order.
-  if(words.length<2||candidates.codes.length||candidates.relations.length||
-    lookup&&queryForms(lookup.scoring,lookupWords(phrase))[0].size)return candidates;
   const found=new Map();
   for(const row of rows){
     const title=compactName(row.title);
-    if(!words.every(word=>titleHas(row.title,word))||!numbers.every(number=>number.test(title)))continue;
+    const held=sets.find(words=>words.every(word=>titleHas(row.title,word)));
+    if(!held||!numbers.every(number=>number.test(title)))continue;
     const ended=Number(state(row)!=='시행 중'),edition=[ended,-Number(row.effective_date||0),row.sequence||''];
     if(!found.has(row.key)||compareKeys(edition,found.get(row.key).edition)<0)
-      found.set(row.key,{row,edition,order:[ended,Array.from(title).length,row.key]});
+      found.set(row.key,{row,edition,order:[Number(held!==typed),ended,Array.from(title).length,row.key]});
   }
   return {...candidates,titles:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(entry=>entry.row)};
 }

@@ -13,7 +13,7 @@ EVERYDAY_NAMES = {row["word"]: row["official"] for row in ROWS}
 # an operation stays as its own word. The same rule is in search-core.js.
 _NAME = re.compile(
     "(?<![가-힣])(" + "|".join(" ?".join(name) for name in sorted(EVERYDAY_NAMES, key=lambda name: (-len(name), name)))
-    + ")(?: ?(?:치료비|치료|환자)|(약|치료약|치료제|검사|수술|시술|이식))?(?![가-힣])")
+    + ")(?: ?(?:치료비|치료|환자)|(약|치료약|치료제|검사|수술|시술|이식|발치))?(?![가-힣])")
 
 
 def everyday_names(phrase: str) -> list[list[str]]:

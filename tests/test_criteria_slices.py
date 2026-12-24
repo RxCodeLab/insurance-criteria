@@ -2,6 +2,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -202,3 +203,17 @@ def test_everyday_words_reach_published_criteria(tmp_path):
                           or all(part in row["title"] for part in official.split()) for row in rows)]
     assert not missing
     assert not [word for word, official in EVERYDAY.items() if not any(phrase_in(row["title"], official) for row in rows)]
+
+
+@pytest.mark.parametrize(("typed", "leads"), {
+    "충치": "우식", "스케일링": "치석제거", "독감 검사": "인플루엔자", "목디스크": "경추부", "허리디스크": "요추부", "연골주사": "hyaluronate",
+    "독감약": "Oseltamivir", "시험관아기": "보조생식", "간질약": "뇌전증약", "척추 MRI": "척추 자기공명",
+}.items())
+def test_everyday_words_lead_with_the_right_criterion(typed, leads):
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if not site:
+        pytest.skip("published site only")
+    done = subprocess.run([sys.executable, "-m", "drug_criteria.cli.search", "--no-open", "--json", "--site", site, typed],
+                          text=True, capture_output=True)
+    assert done.returncode == 0, done.stderr[-1000:]
+    assert leads in json.loads(done.stdout)["groups"][0]["representative"]["title"]

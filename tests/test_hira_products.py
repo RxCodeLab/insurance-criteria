@@ -1029,15 +1029,18 @@ def test_release_check_needs_every_listed_product_file_in_its_place():
 
     route, group, content, code = product_route("carboplatin"), "a" * 64, "b" * 64, "645406270"
     name = (content, {"carboplatin": ["carboplatin", "carboplatin", group, [code]]}, {})
-    shards = {route: name, f"groups/{group}": (group, {}, {code: "123401ATB"}),
-              product_route("", code): (content, {}, {code: "123401ATB", "A87400201": "645901ATB"})}
-    pins = {route: content[:32], product_route("", code): content[:32]}
+    row, both = {code: "123401ATB"}, ("codes/645", "codes/123")
+    shards = {route: name, f"groups/{group}": (group, {}, row), **{path: (content, {}, row) for path in both}}
+    pins = {route: content[:32], **{path: content[:32] for path in both}}
     verify_product_routes(pins, shards)
     for routes, files in ((pins, {key: value for key, value in shards.items() if key != route}), ({}, shards),
                           ({**pins, route: "c" * 32}, shards),
                           (pins, {key: value for key, value in shards.items() if not key.startswith("groups/")}),
                           ({**pins, "names/1": content[:32]}, {**shards, "names/1": name}),
                           (pins, {**shards, f"groups/{group}": (group, {}, {})}),
-                          (pins, {**shards, product_route("", code): (content, {}, {"073400340": "123401ATB"})})):
+                          ({**pins, "codes/073": content[:32]}, {**shards, "codes/073": (content, {}, row)}),
+                          (pins, {**shards, "codes/123": (content, {}, {})}),
+                          ({key: value for key, value in pins.items() if key != "codes/123"},
+                           {key: value for key, value in shards.items() if key != "codes/123"})):
         with pytest.raises(ValueError, match="파일 목록"):
             verify_product_routes(routes, files)

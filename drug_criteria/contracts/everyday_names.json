@@ -16,7 +16,7 @@
 {"word": "땀과다증", "official": "다한증", "permit": "199806484"},
 {"word": "마른비늘증", "official": "건선", "permit": "197100059"},
 {"word": "목구멍통증", "official": "인후통", "permit": "200402597"},
-{"word": "목디스크", "official": "추간판탈출", "source": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3348"},
+{"word": "목디스크", "official": "경추부 추간판", "source": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3348"},
 {"word": "목어깨팔증후군", "official": "경견완증후군", "permit": "199602015"},
 {"word": "무좀", "official": "백선", "permit": "199201802"},
 {"word": "물사마귀", "official": "연속종", "source": "https://www.derma.or.kr/new/general/disease.php?uid=3390&mod=document"},
@@ -40,7 +40,7 @@
 {"word": "아래턱뼈", "official": "하악골", "permit": "201604171"},
 {"word": "양충병", "official": "쯔쯔가무시병", "permit": "196000001"},
 {"word": "어깨관절", "official": "견관절", "permit": "200101515"},
-{"word": "연골주사", "official": "관절강내 주사", "source": "https://www.nhis.or.kr/static/alim/paper/oldpaper/202408/sub/section1_5.html"},
+{"word": "연골주사", "official": "sodium hyaluronate 주사", "source": "https://www.nhis.or.kr/static/alim/paper/oldpaper/202408/sub/section1_5.html"},
 {"word": "위내시경", "official": "상부소화관 내시경", "source": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5258"},
 {"word": "위턱뼈", "official": "상악골", "permit": "201604171"},
 {"word": "위팔", "official": "상완", "permit": "202403102"},
@@ -63,7 +63,7 @@
 {"word": "테니스엘보우", "official": "외측 상과염", "source": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=9200&brdScnBltNo=4&pgmid=HIRAA020041000100"},
 {"word": "퇴행성관절질환", "official": "골관절염", "permit": "200001758"},
 {"word": "피부건조증", "official": "건피증", "permit": "200003482"},
-{"word": "허리디스크", "official": "추간판탈출", "source": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3348"},
+{"word": "허리디스크", "official": "요추부 추간판", "source": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3348"},
 {"word": "허리통증", "official": "요통", "permit": "200100244"},
 {"word": "힘줄염", "official": "건염", "permit": "197500016"}
 ]

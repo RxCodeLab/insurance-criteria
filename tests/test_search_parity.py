@@ -595,7 +595,7 @@ def test_every_everyday_word_is_given_with_its_official_name_in_its_source():
                    for a, b in ((row["word"], row["official"]), (row["official"], row["word"]))), row
 
 
-READINGS = {"충치": "우식", "충치 치료": "우식", "충치치료비": "우식", "독감약": "인플루엔자 약", "독감 검사": "인플루엔자 검사", "허리 디스크": "추간판탈출",
+READINGS = {"충치": "우식", "충치 치료": "우식", "충치치료비": "우식", "독감약": "인플루엔자 약", "독감 검사": "인플루엔자 검사", "허리 디스크": "요추부 추간판", "사랑니발치": "제3대구치 발치",
             "콩팥 이식": "신장 이식", "콩팥이식": "신장 이식", "간질": "뇌전증", "간질 치료제": "뇌전증 치료제", "간질성 폐질환": "간질성 폐질환",
             "손무좀": "손무좀", "손 무좀": "손 백선", "시험관 아기 시술": "보조생식 시술", "치질 수술": "치핵 수술",
             "중증난치질환": "중증난치질환", "당뇨병": "당뇨병", "중풍 재활": "뇌졸중 재활"}
@@ -643,6 +643,11 @@ console.log(JSON.stringify(questions.map(q=>[core.searchWords(lookup,q),core.loo
     assert search.lookup_candidates(lookup, "치매약").semantic == search.lookup_candidates(lookup, "치매").semantic != ()
     led = search.title_candidates(lookup, "척추 mri", search.lookup_candidates(lookup, "척추 mri"), rows).titles
     assert [row["key"] for row in led] == ["short", "long", "ended"]
+    # The small files answer before the related-criteria data arrives, so what they show first has to stay first.
+    flu = [{"key": "test", "title": "인플루엔자 A·B 항원 동시검사", "care_state": "시행 중"}, {"key": "both", "title": "경구 고혈압치료제", "care_state": "시행 중"}]
+    for question, first in {"인플루엔자 검사": "test", "고혈압 경구": "both"}.items():
+        for known in (None, lookup):
+            assert [found["key"] for found in search.title_candidates(known, question, search.Candidates(), flu).titles] == [first]
     row = {"key": "two", "title": "당뇨병용제 2제 병용투여", "care_state": "시행 중"}
     therapies = [row, *({**row, "key": f"n{n}", "title": f"당뇨병용제 {n}제 병용투여"} for n in (3, 13))]
     asked = {"당뇨 2제 병용": ["two"], "당뇨 3제 병용": ["n3"], "당뇨 (3제) 병용": ["n3"], "당뇨 13제 병용": ["n13"], "당뇨 3-13 병용": [], "당뇨 4제 병용": []}
