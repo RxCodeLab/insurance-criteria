@@ -30,6 +30,8 @@ test('timings count from navigation start, so a late driver start mark does not 
 test('each default-search asset and optional request belongs to its own category',()=>{
   assert.equal(category('targets/names/97.json'),'drug-targets');
   assert.equal(category('targets/exact/abc.json'),'stage4b');
+  assert.equal(category('mfds/labels/cards.json'),'drug-targets');
+  assert.equal(category('mfds/labels/index.json'),'prohibited');
   assert.equal(category('coverage/phase1.json'),'core');
   assert.equal(category('search-slices/pairs/7.json'),'core');
   assert.equal(category('search-slices/other.json'),'prohibited');

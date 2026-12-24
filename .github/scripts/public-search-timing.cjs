@@ -44,7 +44,7 @@ function category(path){
   if(path==='search-index.json'||path==='coverage/phase1.json'||/^search-slices\/(?:scope|(?:pairs|blocks)\/[0-9]+)\.json$/.test(path))return 'core';
   if(path==='search-lookup.json'||path.startsWith('search-lookup/'))return 'lookup';
   if(path==='documents-index.json')return 'documents';
-  if(path==='targets/index.json'||/^targets\/(?:codes|names)\//.test(path))return 'drug-targets';
+  if(path==='targets/index.json'||path==='mfds/labels/cards.json'||/^targets\/(?:codes|names)\//.test(path))return 'drug-targets';
   if(path==='search-products.json'||path.startsWith('search-products/'))return 'hira-products';
   if(/^mfds\/(?:search-index\.json|grams\/|blocks\/)/.test(path))return 'mfds';
   if(/^targets\/(?:stage4b\.json|(?:exact|selective|browse-directory|browse-pages|browse-rows|class-members|material-history|procedure-statistics|routes)\/)/.test(path))return 'stage4b';
