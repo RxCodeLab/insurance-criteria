@@ -40,7 +40,7 @@ ARTICLE = re.compile(r"^\s*(제\d+조(?:의\d+)?)\s*\(")
 ROUTE_UNIT = r"(?:서방형|일반형|속방형|복합)?\s*(?:경구|시럽|주사|외용|흡입|점안|좌|비강분무|패취|경피흡수|이식)"
 ROUTES = re.compile(rf"\s*(?:(?:{ROUTE_UNIT}\s*[ㆍ·/,]\s*)*{ROUTE_UNIT}\s*제|복합제|제제)\s*$")
 ROUTE_WORD = re.compile(rf"{ROUTE_UNIT}\s*제")
-OPERATIVE = {"operative_annex", "operative_instruction", "same_notice_old_cell"}
+OPERATIVE = {"operative_annex", "same_notice_old_cell"}
 EXCEPTION = re.compile(r"제외|다만|단,|불구하고")
 
 
@@ -292,7 +292,8 @@ def hira_text(row):
     source = row["source"]
     clause = source.get("clause_evidence") or {}
     return (row["series"].startswith("mohw") and (source.get("baseline_origin") == "hira"
-            or source.get("patch_method") in {"same_notice_portal", "prior_clauses", "clause_numbers", "shown_part"}
+            or source.get("patch_method") in {"same_notice_portal", "prior_clauses", "clause_numbers", "shown_part",
+                                                "operative_instruction"}
             or clause.get("publisher") == "건강보험심사평가원"))
 
 

@@ -48,7 +48,7 @@ from drug_criteria.l1.benefit_records import (
     record_issue,
     revision_id,
 )
-from drug_criteria.parsing.benefit import LIST_FROM_MIDDLE, OMISSION, instruction_targets, instruction_title
+from drug_criteria.parsing.benefit import LIST_FROM_MIDDLE, OMISSION, instruction_targets, instruction_title, opens_at_later_group
 from drug_criteria.sources.law.benefit import notice_order
 
 
@@ -518,6 +518,8 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
         if excluded:
             source["deferred_comparison"] = excluded
         revision = make_revision(identifier, entry, date, text, action, source)
+        if action != "삭제" and opens_at_later_group(entry["제목"], text):
+            flag_uncertainty(revision, date)
         if deferred:
             revision["source"]["deferred_clause"] = list(deferred[1])
             revision["source"]["deferred_until"] = deferred[0]["effective"]

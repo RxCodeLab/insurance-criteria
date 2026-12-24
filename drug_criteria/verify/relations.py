@@ -23,7 +23,8 @@ CONFIRMED = {"confirmed"}
 
 def folded(text):
     text = unicodedata.normalize("NFKC", text or "").replace("​", "")
-    text = re.sub(r"[\s·ㆍ‧∙・‘’“”'\"`]+", "", text)
+    # U+F09E is the middle dot of an HWP symbol font.
+    text = re.sub(r"[\s·ㆍ‧∙・‘’“”'\"`\uf09e]+", "", text)
     return text.casefold()
 
 
@@ -317,7 +318,7 @@ def onc_row(tables, locator):
     return cells or None
 
 
-CHANGE_MARK = re.compile(r"<\s*(?:변\s*경|신\s*설|추\s*가)\s*>")
+CHANGE_MARK = re.compile(r"<\s*(?:변\s*경|신\s*설|추\s*가|삭\s*제)\s*>")
 LAYOUT = re.compile(r"[;()\[\]{}「」『』〈〉《》–—―‐_※*●○■□◆◇▶►•∘|!?…]|(?<!\d)[,.:\-](?!\d)")
 TABLE_MARK = re.compile(r"\[\s*표\s*\]")
 

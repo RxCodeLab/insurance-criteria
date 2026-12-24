@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import subprocess
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
@@ -519,3 +520,38 @@ def test_removes_only_lines_rendered_in_the_header_or_footer():
     ]}
     text = "머리말\n- 10 -\n본문\n- 10 -"
     assert documents._page_margin_lines(text, page) == {0, 3}
+
+
+def test_a_nested_table_follows_its_own_line_past_forced_breaks_and_a_blank_opening(tmp_path) -> None:
+    """rhwp numbers paragraphs; the text of the cell starts after its blank opening and also breaks inside a paragraph."""
+    from drug_criteria.parsing.documents import _nested_cell_lines, _nested_table_lines
+    p = "http://www.hancom.co.kr/hwpml/2011/paragraph"
+
+    def paragraph(text="", table=""):
+        return f"<hp:p><hp:run><hp:t>{text}</hp:t>{table}</hp:run></hp:p>"
+
+    def table(body):
+        return f'<hp:tbl><hp:tr><hp:tc><hp:cellAddr rowAddr="0" colAddr="0"/><hp:subList>{body}</hp:subList></hp:tc></hp:tr></hp:tbl>'
+
+    inner = table(paragraph("점수표"))
+    cell = (paragraph("", inner) + paragraph("가) 기준<hp:lineBreak/>  설명") + paragraph("", inner)
+            + paragraph("나. 평가방법") + paragraph("표", inner))
+    source = tmp_path / "source.hwpx"
+    with ZipFile(source, "w") as archive:
+        archive.writestr("Contents/section0.xml", f'<hs:sec xmlns:hs="urn:s" xmlns:hp="{p}">{paragraph("", table(cell))}</hs:sec>')
+
+    def child(index):
+        return {"index": index, "rows": 1, "cols": 1, "cellCount": 1, "cells": [
+            {"row": 0, "col": 0, "rowSpan": 1, "colSpan": 1, "isHeader": False, "text": f"점수표{index}"}]}
+
+    text = "가) 기준\n  설명\n\n나. 평가방법\n표"
+    owner = {"index": 0, "section": 0, "paragraph": 0, "control": 0, "rows": 1, "cols": 1, "cellCount": 1, "cells": [
+        {"row": 0, "col": 0, "rowSpan": 1, "colSpan": 1, "isHeader": False, "text": text,
+         "nested": [child(0), child(1), child(2)]}]}
+    _nested_table_lines(source, [owner])
+    nested = owner["cells"][0]["nested"]
+    assert [item["line"] for item in nested] == [-1, 2, 4]
+    lines = "\n".join(_nested_cell_lines(text, nested)).split("\n")
+    order = [next(n for n, line in enumerate(lines) if key in line)
+             for key in ("점수표0", "가) 기준", "설명", "점수표1", "나. 평가방법", "점수표2")]
+    assert order == sorted(order)

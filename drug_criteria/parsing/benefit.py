@@ -50,10 +50,17 @@ WITHDRAWN = re.compile(r"(?:[<〈《\[(]\s*삭\s*제\s*[>〉》\])][\s|]*)+")
 SAME = r"(?:현\s*행\s*과\s*(?:같\s*음|동\s*일)|현\s*행\s*유\s*지|변\s*[경동]\s*없\s*음)"
 
 
-OMISSION = re.compile(rf"[<〈《【〔『\[(]\s*(?:이\s*하\s*)?(?:생\s*략|{SAME})\s*[>〉》】〕』\])]"
-                      rf"|(?m:^[^\S\n]*(?:생\s*략|{SAME})[^\S\n]*$)")
-# A table column that opens at (04) prints only the changed rows of a longer list.
-LIST_FROM_MIDDLE = re.compile(r"\|\s*\((?!0*1\))(?:[0-9]+|[A-Za-z])\)")
+OMISSION = re.compile(rf"[<〈《【〔『\[(]\s*(?:이\s*하\s*)?(?:생\s*략|[중전후]\s*략|{SAME})\s*[>〉》】〕』\])]"
+                      rf"|(?m:^[^\S\n]*(?:생\s*략|{SAME})[^\S\n]*$)"
+                      rf"|(?m:(?<=\))[^\S\n]*(?:생\s*략|{SAME})[^\S\n]*$)")
+# A table column that opens at (04) or (B1) prints only the changed rows of a longer list.
+LIST_FROM_MIDDLE = re.compile(r"\|\s*\((?!0*1\))(?:[0-9]+|[A-Za-z]|[A-Z][0-9])\)")
+
+
+# A list of the tests under an item that opens at a later group, such as 라., leaves out whether the earlier groups have one.
+LATER_GROUP = re.compile(r"(?:\[표\]\n)?(?:분류항목\s*\|[^\n]*\n)?\s*[나다라마바사아자차카타파하](?:\(\d+\))?\s*[.주(]")
+# 2020-166 and 2020-332 print 감염예방·관리료 in their instructions and misprint it in their comparison tables.
+MISPRINTED = {"감염병예방·관리료": "감염예방·관리료"}
 
 
 SAME_LABEL = re.compile(rf"[<〈《\[(]?\s*{SAME}\s*[>〉》\])]?")
@@ -651,6 +658,10 @@ def annex_rows(tables, first_comparison):
     return annex
 
 
+def opens_at_later_group(title, text):
+    return "각분류항목별" in compact(title) and bool(LATER_GROUP.match(text))
+
+
 def whole_annex(table, row):
     body = "\n".join(row["body"])
     if not OMISSION.search(body) and not LIST_FROM_MIDDLE.search(body):
@@ -751,6 +762,10 @@ def analyze_attachment(path, attachment, *, shadow=False):
     comparison_tables = [(i, result) for i, table in enumerate(tables)
                          if (result := parse_comparison(table, heading=heading, shadow=shadow)) is not None]
     comparisons = [result for _, result in comparison_tables]
+    for identity in (identity for entries, _, _, _ in comparisons for entry in entries
+                     for identity in (entry, entry["old_identity"]) if identity):
+        for printed, name in MISPRINTED.items():
+            identity.update({field: identity[field].replace(printed, name) for field in ("항목", "제목")})
     if not shadow:
         annex = annex_rows(tables, comparison_tables[0][0] if comparison_tables else len(tables))
         titled = attach_operative_text(comparisons, annex)

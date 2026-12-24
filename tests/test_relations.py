@@ -511,6 +511,8 @@ def test_loose_matching_keeps_meaning_bearing_symbols():
     assert checking.found_in("eGFR ≥ 30 인 경우", "eGFR < 30 인 경우") is None
     assert checking.found_in("± bevacizumab 병용", "+ bevacizumab 병용") is None
     assert checking.found_in("1.5mg 투여", "15mg 투여") is None
+    assert checking.found_in("행위 급여·비급여", "행위 급여\uf09e비급여") == "exact"
+    assert checking.found_in("다417 방사선치료의 급여기준", "다417\n방사선치료<삭제>의 급여기준") == "loose"
     assert checking.found_in("IU/kg 투여", "IUkg 투여") is None
     assert checking.found_in("- 아 래 - 가. 투여대상", "-아래- 가 투여대상") == "loose"
 

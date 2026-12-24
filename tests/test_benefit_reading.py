@@ -468,3 +468,20 @@ def test_the_relation_check_reads_a_table_where_the_notice_reader_found_it(tmp_p
     monkeypatch.setattr(relations, "checked_hwp_tables", lambda path, expected: [correction])
     table, = sources.tables(str(tmp_path / "정정.hwp"), "0" * 64)
     assert {(cell["row"], cell["col"]): cell["text"] for cell in table["cells"]}[1, 3] == "2회 인정"
+
+
+def test_marks_and_lists_that_leave_out_part_of_a_criterion_are_recognised():
+    from drug_criteria.parsing.benefit import LIST_FROM_MIDDLE, OMISSION, opens_at_later_group
+    for text in ("가. <후 략>", "(중략)", "(01)~(09) 현행과 같음\n(10) NAGLU", "나. 정성그룹2 | (01~10) 현행과 같음", "3)~4) 생략"):
+        assert OMISSION.search(text), text
+    # "좌동" is a printed value: the same fee as the column to its left. "생략" inside a sentence is wording.
+    for text in ("피부이식술 | 자17 식피술의 소정점수로 산정 | 좌동", "성별, 요양기관명은 기재 생략 가능함.", "(단, 세부분류 이하 명시는 생략함)"):
+        assert not OMISSION.search(text), text
+    assert LIST_FROM_MIDDLE.search("다(4). 정밀분광-질량분석 | (B1) Adalimumab")
+    assert not LIST_FROM_MIDDLE.search("가. 정밀면역검사 | (01) Free T4")
+    listed = "각 분류항목별 세부 검사항목"
+    assert opens_at_later_group(listed, "라. 다종그룹4 | (01) 호흡기 병원체")
+    assert opens_at_later_group(listed, "분류항목 | 유전자명\n나(1)주. 바이러스항체 | (01) Rubella")
+    assert not opens_at_later_group(listed, "가. 정밀면역검사 | (01) AMA")
+    assert not opens_at_later_group(listed, "주. 핵의학적 방법 | (01) IgE")
+    assert not opens_at_later_group("검사 A의 급여기준", "나. 횟수 | 1회")
