@@ -8,6 +8,7 @@ from drug_criteria.contracts.everyday_names import official_phrase
 from drug_criteria.contracts.procedure_names import name_key
 from drug_criteria.contracts.stage4b import exact_key, known_code
 from drug_criteria.contracts.text_normalization import compact_name
+from drug_criteria.contracts.treatment_line import line_covers
 
 
 _PRODUCT_FORM_END = re.compile(r"(?:장용코팅정|필름코팅정|구강붕해정|서방정|서방캡슐|연질캡슐|프리필드주|주사액|주사제|캡슐|시럽|과립|점안액|흡입액|주|정)$")
@@ -91,6 +92,10 @@ def parse_query(text: str, day: str = "") -> dict:
     routes = ["사마귀제거술"] if len(normalized) <= 512 and _WART.search(normalized) else []
     return {"query": normalized, "literal": literal, "codes": codes, "routes": routes, "day": day, "inline": inline,
             "filters": filters}
+
+
+def facet_matches(facets, key, value):
+    return facets.get(key) == value or key == "line" and line_covers(facets.get(key), value)
 
 
 def criterion_facets(record):

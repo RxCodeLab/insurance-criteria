@@ -5,7 +5,10 @@ const showDrugTargets=()=>!activeFilters.area||activeFilters.area==='약제';
 const hiraFacets={area:'약제',type:'약가기준 품목'};
 const bookTypes={hira_onc:'심평원 항암요법',hira_guideline:'심평원 심사지침'};
 const ALL_CRITERIA='급여기준 (전체)';
-const filterMatches=(facets,key,value)=>key==='type'&&value===ALL_CRITERIA?Boolean(facets.type?.startsWith('급여기준 · ')):facets[key]===value;
+// The same rule as contracts/treatment_line.py: a regimen for "1차 이상" is open at 1차, 2차 and later.
+const lineCovers=(line,asked)=>line===asked||Boolean(line?.endsWith('이상'))&&/^\d+차$/.test(asked)&&parseInt(line)<=parseInt(asked);
+const filterMatches=(facets,key,value)=>key==='type'&&value===ALL_CRITERIA?Boolean(facets.type?.startsWith('급여기준 · ')):
+  key==='line'?lineCovers(facets.line,value):facets[key]===value;
 function criterionFacets(record){
   const type=`급여기준 · ${bookTypes[record.series]||(record.series_label?`보건복지부 ${record.series_label} 고시`:record.hira_url?'심평원 약제 기준':'보건복지부 약제 고시')}`;
   let area='약제';

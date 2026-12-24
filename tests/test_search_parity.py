@@ -13,7 +13,7 @@ from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES, ROWS, everyda
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
-from drug_criteria.search.query_shape import criteria_phrase, parse_query, phrase_in, spaced_in, typed_name, writes_name
+from drug_criteria.search.query_shape import criteria_phrase, facet_matches, parse_query, phrase_in, spaced_in, typed_name, writes_name
 from drug_criteria.site.home import render_index_page
 from drug_criteria.site.presentation import search_report
 from drug_criteria.storage import search_records
@@ -684,6 +684,18 @@ def test_after_the_last_check_a_criterion_counts_as_it_stood_at_that_check():
     assert shown(doubtful, "20261225")[2] == "해당일 확인 불가"
     row = {"title": "척추 MRI", "care_state": "해당일 확인 불가"}
     assert search.named_in_force({**row, "standing": "시행 중"}, "척추 mri") and not search.named_in_force(row, "척추 mri")
+
+
+def test_a_treatment_line_finds_every_regimen_open_at_that_line_in_both_runtimes():
+    lines = ["1차", "1차 이상", "1차 또는 1차 이상", "2차", "2차 이상", "3차 이상", None]
+    expected = {"1차": [0, 1, 2], "2차": [1, 2, 3, 4], "3차": [1, 2, 4, 5], "1차 이상": [1], "2차 이상": [4]}
+    script = Path("drug_criteria/site/assets/search-ui/filters.js").read_text(encoding="utf-8")
+    script = "const lineCovers=" + script.split("const lineCovers=", 1)[1].split(";", 1)[0]
+    source = f"""{script};const lines={json.dumps(lines)};
+console.log(JSON.stringify({json.dumps(list(expected))}.map(asked=>lines.flatMap((line,i)=>lineCovers(line??undefined,asked)?[i]:[]))))"""
+    browser = json.loads(subprocess.run(["node", "-e", source], check=True, capture_output=True, text=True).stdout)
+    for asked, found in zip(expected, browser):
+        assert found == expected[asked] == [i for i, line in enumerate(lines) if facet_matches({"line": line}, "line", asked)]
 
 
 def test_criteria_that_write_the_typed_name_are_kept_in_both_runtimes():

@@ -83,7 +83,7 @@ PURE_MODULES = {
     "contracts.reviewed_branch_records", "contracts.product_names", "contracts.public_paths", "search.names", "contracts.relations",
     "verify.site_links",
     "search.response", "contracts.code_tokens", "contracts.ontology_checks",
-    "contracts.quantity_terms", "contracts.list_markers", "contracts.source_authorization",
+    "contracts.quantity_terms", "contracts.list_markers", "contracts.source_authorization", "contracts.treatment_line",
     "contracts.portable_patterns",
 }
 PURE_STDLIB = {"decimal", "fractions", "itertools", "json", "operator", "__future__", "bisect", "collections", "collections.abc", "copy", "dataclasses", "hashlib", "re", "typing", "unicodedata", "xml.etree.ElementTree", "html", "html.parser", "datetime", "urllib.parse", "functools"}
@@ -288,8 +288,9 @@ ALLOWED_IMPORTS = {
     "contracts.ontology_checks": {
         "contracts.code_tokens", "contracts.coverage_dates", "contracts.quantity_terms",
         "contracts.relations", "contracts.source_authorization", "contracts.lookup_text",
-        "contracts.portable_patterns",
+        "contracts.portable_patterns", "contracts.treatment_line",
     },
+    "contracts.treatment_line": set(),
     "ontology.relations": {"contracts.coverage_display", "contracts.ingredient_keys", "contracts.onc_titles", "contracts.relations"},
     "contracts.ingredient_keys": set(),
     "search.drug_targets": {"contracts.criterion_codes", "contracts.ingredient_keys", "contracts.moiety_synonyms",
@@ -514,7 +515,7 @@ ALLOWED_IMPORTS = {
                                  "search.product_identity_normalize", "search.product_membership"},
     "search.product_shards": {"contracts.hira_products", "search.query_shape"},
     "search.query_shape": {"contracts.everyday_names", "contracts.procedure_names", "contracts.coverage_dates", "contracts.criteria_constants", "contracts.criterion_codes",
-                           "contracts.stage4b", "contracts.text_normalization"},
+                           "contracts.stage4b", "contracts.text_normalization", "contracts.treatment_line"},
     "search.names": {"contracts.criteria_constants", "contracts.permit_names", "contracts.product_names", "search.mfds_match"},
     "site.annex": {"contracts.public_paths", "site.criterion", "site.data", "site.metadata"},
     "site.assets": set(),

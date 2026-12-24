@@ -28,7 +28,7 @@ from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET
 from drug_criteria.search.products import price_groups, product_groups, product_results
 from drug_criteria.search.mfds_indexes import published_permits
 from drug_criteria.search.stage4b import material_context, resolve_published, scope_status
-from drug_criteria.search.query_shape import (brand_query, compact_name, criteria_phrase, criterion_facets, parse_query, procedure_name,
+from drug_criteria.search.query_shape import (brand_query, compact_name, criteria_phrase, criterion_facets, facet_matches, parse_query, procedure_name,
                                               product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand, typed_name, writes_name)
 from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header, stage4b_target_lines
 from drug_criteria.site.urls import criterion_path
@@ -400,7 +400,7 @@ def dated_lane(published_inputs, day, filters=None):
 
     def allowed(record):
         facets = criterion_facets(record)
-        return all(facets.get(key) == value or key == "type" and value == "급여기준 (전체)"
+        return all(facet_matches(facets, key, value) or key == "type" and value == "급여기준 (전체)"
                    for key, value in filters.items())
     return published_dated_states(request, rows, feeds, allowed if filters else None)
 
@@ -618,7 +618,7 @@ def main() -> None:
     oncology = bool(filters.get("cancer") or filters.get("line"))
 
     def permitted(facets):
-        return not args.in_force and all(facets.get(key) == value for key, value in filters.items())
+        return not args.in_force and all(facet_matches(facets, key, value) for key, value in filters.items())
     assignments = {row["item_id"]: row["member_id"] for row in stage4b_targets
                    if row["namespace"] == "criterion" and "assignment_key" in row}
     navigational = {row["item_id"]: row["member_id"] for row in stage4b_targets if row["namespace"] == "criterion"}
@@ -632,7 +632,7 @@ def main() -> None:
         if args.in_force and not stands(record):
             return False
         facets = criterion_facets(record)
-        return all(facets.get(key) == value or key == "type" and value == "급여기준 (전체)"
+        return all(facet_matches(facets, key, value) or key == "type" and value == "급여기준 (전체)"
                    for key, value in filters.items())
 
     if coverage and target_day and not (brand or assignments or navigational or any(

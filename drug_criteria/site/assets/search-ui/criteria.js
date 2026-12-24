@@ -382,7 +382,7 @@ function rankedCriteria(terms){
   if(coveragePin&&CoverageDate.valid(coverageDates?.current?.())){
     const parsed=SearchCore.parseQuery(terms[0]||'');
     const qualifies=record=>dateFiltered(record)&&matchesFilters(criterionFacets(record))&&
-      Object.entries(parsed.filters).every(([key,value])=>criterionFacets(record)[key]===value);
+      Object.entries(parsed.filters).every(([key,value])=>filterMatches(criterionFacets(record),key,value));
     const assignments=view?.assignmentDay===coverageDates.current()?view.assignments:new Map();
     const navigational=view?.assignmentDay===coverageDates.current()?view.navigational:new Map();
     if(responsePin&&datedStatus()==='ready'&&!records.length&&!brand&&!assignments.size&&!navigational.size)
