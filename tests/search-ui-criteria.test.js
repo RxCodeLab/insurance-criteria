@@ -970,7 +970,7 @@ test('many regimens offer each cancer with its number and keep the order', async
   const cancers = ['위암', '비소세포폐암', '비소세포폐암', '두경부암', '유방암', '자궁경부암', '비소세포폐암', '위암', '기타 항암제 병용요법', '기타 항암제 병용요법', '기타 항암제 병용요법', '기타 항암제 병용요법'];
   const rows = cancers.map((cancer, index) => ({...criterion, key: `k${index}`, sequence: `k${index}:1`, series: 'hira_onc',
     title: `Alpha ${String(index).padStart(2, '0')}`, class_header: `항암요법 › 주요 암종별 항암요법 › 1. ${cancer}`, link_only: true}));
-  const {document, run} = page('?q=Alpha', url => url === 'search-index.json' ? rows : [], {}, {filters: true});
+  const {document, run, back} = page('?q=Alpha', url => url === 'search-index.json' ? rows : [], {}, {filters: true});
   await settled();
   const list = document.getElementById('sec-criteria');
   const narrow = () => list.children.find(node => String(node.className).includes('narrow'));
@@ -985,4 +985,8 @@ test('many regimens offer each cancer with its number and keep the order', async
   assert.equal(run('activeFilters.cancer'), '비소세포폐암');
   assert.equal(narrow(), undefined);
   assert.deepEqual(order(), before.filter(key => ['k1', 'k2', 'k6'].includes(key)));
+  back();
+  assert.equal(run('location.search'), '?q=Alpha');
+  assert.deepEqual(order(), before);
+  assert.equal(buttons()[0].textContent, '비소세포폐암 3');
 });

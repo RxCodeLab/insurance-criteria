@@ -112,6 +112,7 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
   let resize;
   const observed = [];
   const location = new URL(search, "https://test.invalid/");
+  const windowEvents = {}, entries = [];
   const context = vm.createContext({
     SearchCore: core, Stage4b: stage4b, document, URL, URLSearchParams, AbortController, TextDecoder, TextEncoder,
     CoverageDate: require('../drug_criteria/site/assets/coverage-date.js'),
@@ -125,7 +126,9 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
     },
     location,
     sessionStorage:{getItem:()=>null},
-    history: { replaceState: (_, __, url) => { urls.push(url); location.href = new URL(url, location); } },
+    history: { replaceState: (_, __, url) => { urls.push(url); location.href = new URL(url, location); },
+      pushState: (_, __, url) => { entries.push(location.href); location.href = new URL(url, location); } },
+    addEventListener: (type, listener) => { windowEvents[type] = listener; },
     fetch: async (url, options) => {
       calls.push({ url, options });
       if (url === coverage.pin?.content) return coverage.fetch();
@@ -147,7 +150,8 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
     run(fs.readFileSync(require.resolve('../drug_criteria/site/assets/coverage-date.js'), 'utf8'));
   }
   run(script);
-  return { run, calls, urls, nodes, document, element, resize, observed };
+  const back = () => { location.href = entries.pop(); windowEvents.popstate({}); };
+  return { run, calls, urls, nodes, document, element, resize, observed, back };
 }
 
 const settled = () => new Promise(resolve => setImmediate(resolve));

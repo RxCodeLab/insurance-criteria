@@ -65,6 +65,13 @@ coverageDates?.onChange?.(day=>{
 if(slicePin)showCatalogSize(slicePin.dataset.revisions);
 // A page opened on a query starts with the slices; the home page loads the full index while the reader types.
 if(!slicePin||!view)loadCore();
+addEventListener('popstate',()=>{
+  const params=new URLSearchParams(location.search),cancer=params.get('cancer')||undefined;
+  if(!filterHost||cancer===activeFilters.cancer)return;
+  if((params.get('q')||'')!==committedQuery.trim())return location.reload();
+  if(cancer)manualFilters.cancer=cancer;else{delete manualFilters.cancer;delete ownedFilters.cancer;}
+  applyQuery(false);updateCriteria();
+});
 const handleInput=()=>{applyQuery(false);scheduleRender()};
 counts.addEventListener('focusin',event=>{
   if(event.target.matches(':focus-visible'))event.target.scrollIntoView({block:'nearest',inline:'nearest'});

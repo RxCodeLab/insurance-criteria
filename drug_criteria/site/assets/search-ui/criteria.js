@@ -220,6 +220,7 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false){
     if(text.length<=WHOLE_TEXT&&!record.partial&&!record.truncated){
       const {body}=noticeBody(record);body.className+=' criterion-text';
       revision.append(body);
+      if(record.series&&record.attribution)revision.append(credit);
       return revision;
     }
     summary.prepend(el('span',text.slice(0,TEXT_START).join('').replace(/\s+\S*$/,'')+' …','text-start'));
@@ -227,13 +228,13 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false){
   }
   if(record.series&&record.attribution)revision.append(credit);
   revision.append(lazyDetails(summary,details=>{
+    const {body,hasSections}=noticeBody(record);
+    details.append(body);
     if(filterHost&&primary){
       if(attachment)details.append(attachment);
       const classification=record.classDisplay||record.class_header;
       if(classification)details.append(el('p',classification,'meta'));
     }
-    const {body,hasSections}=noticeBody(record);
-    details.append(body);
     if(primary&&/허가사항|허가\s*범위/.test(record.body)){
       whenCardLinks(()=>{
         const label=details.closest?.('article')?.querySelector('.permit-label');
@@ -583,6 +584,8 @@ function syncNarrow(list,groups){
     const button=el('button',`${cancer} ${count}`);button.type='button';
     button.setAttribute('aria-label',`${cancer} ${count}개만 보기`);
     button.addEventListener('click',()=>{
+      // Its own step in the browser history, so that Back undoes it.
+      history.pushState(null,'',location.href);
       manualFilters.cancer=cancer;applyQuery(false);updateCriteria();
       list.heading.focus({preventScroll:true});
     });
