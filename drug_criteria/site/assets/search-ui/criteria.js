@@ -349,15 +349,18 @@ function filteredCriteria(terms){
   if(dated!==null)return dated;
   return settleDatedCriteria(rankedCriteria(terms));
 }
+function matchingRecords(effective,brand){
+  const korean=effective.map(term=>/^[가-힣 ]+$/.test(term)?compactName(term):null);
+  return (data.criteria.rows||[]).filter(record=>effective.some((term,index)=>
+    record.searchFields.some(field=>field.includes(term))||
+    korean[index]&&record.compactNames.some(field=>field.includes(korean[index])))
+    ||brand&&titleNamesBrand(record.title,brand[0]));
+}
 function rankedCriteria(terms){
   const {terms:effective,brand,key}=criteriaMeaning(terms);
   const rows=data.criteria.rows;
   if(!lexicalMatch||lexicalMatch.rows!==rows||lexicalMatch.key!==key){
-    const korean=effective.map(term=>/^[가-힣 ]+$/.test(term)?compactName(term):null);
-    const matches=(rows||[]).filter(record=>effective.some((term,index)=>
-      record.searchFields.some(field=>field.includes(term))||
-      korean[index]&&record.compactNames.some(field=>field.includes(korean[index])))
-      ||brand&&titleNamesBrand(record.title,brand[0]));
+    const matches=matchingRecords(effective,brand);
     const facetOnly=!effective.length&&terms.length>0;
     lexicalMatch={rows,key,matches:facetOnly?rows||[]:matches};
   }
@@ -371,6 +374,8 @@ function rankedCriteria(terms){
     const navigational=view?.assignmentDay===coverageDates.current()?view.navigational:new Map();
     if(responsePin&&datedStatus()==='ready'&&!records.length&&!brand&&!assignments.size&&!navigational.size)
       candidates=SearchCore.benefitCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],careState);
+    if(!records.length&&!brand&&!assignments.size&&!navigational.size)
+      candidates=SearchCore.titleCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],careState);
     return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational});
   }
@@ -394,6 +399,39 @@ function rankedCriteria(terms){
     if(active>0)items.unshift(items.splice(active,1)[0]);
   }
   return groups;
+}
+// Nothing holds the whole phrase: look up its words, brand names included, and offer the ones that find something.
+async function countWord(word){
+  const products=hiraProductPin?await hiraQuery(word).catch(()=>null):null;
+  const term=criteriaPhrase(SearchCore.parseQuery(word).literal,products?.aliases||{},data.lookup.value);
+  const found=matchingRecords([term],brandQuery(products,word)).filter(record=>dateFiltered(record)&&matchesFilters(criterionFacets(record)));
+  return [word,new Set(found.map(record=>record.key)).size];
+}
+function offeredWords(){
+  if(!phasedSearch||!countsComplete()||criterionTotals(view.criteria).count||view.hiraRows?.length||view.products.matches?.length||
+    view.stage4bCounts?.length)return [];
+  const current=view,phrase=effectiveSearchTerms([current.query])[0]||'';
+  const key=JSON.stringify([phrase,coverageDates?.inForceOnly?.()&&coverageDates.current(),activeFilters]);
+  if(current.words?.key!==key){
+    const words=current.words={key,found:[]};
+    Promise.all(SearchCore.searchWords(data.lookup.value,phrase).map(countWord)).then(found=>{
+      words.found=SearchCore.offeredWords(found,data.criteria.latest.size);
+      if(view===current&&words.found.length)renderStatus();
+    });
+  }
+  return current.words.found;
+}
+function wordsNode(found){
+  const node=el('p','‘'+view.query+'’ 전체와 일치하는 급여기준은 없습니다. 낱말로 찾기','examples');
+  const typed=q.value.normalize('NFKC');
+  for(const [word,count] of found){
+    const label=typed.match(new RegExp(word,'i'))?.[0]||word;
+    const button=el('button',`${label} ${count.toLocaleString()}개`);
+    button.type='button';
+    button.addEventListener('click',()=>{q.value=label;commitInput();render();q.focus()});
+    node.append(button);
+  }
+  return node;
 }
 function countsComplete(){
   const lanes=phasedSearch&&view?searchLanes(view):{documents:true,products:true,oncology:false};

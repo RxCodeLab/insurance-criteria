@@ -452,11 +452,45 @@ function expandedTerms(lookup,word){
   if(lookup.generic.some(generic=>generic.includes(word)))return null;
   return Object.keys(lookup.terms).filter(term=>!term.includes(' ')&&term.includes(word)).sort();
 }
+function knownStem(lookup,word){
+  const {classes,terms}=lookup.scoring;
+  word=classStem(lookup.scoring,word);
+  if(own(lookup.terms,word)||own(lookup.title_terms,word)||classWord(lookup.scoring,word))return word;
+  const expanded=expandedTerms(lookup,word);
+  if(!expanded||expanded.length)return word;
+  const ending=[...classes.ignored].sort((a,b)=>b.length-a.length||compareValues(a,b))
+    .find(ending=>word.endsWith(ending)&&word.length-ending.length>=terms.expand_length);
+  return ending?word.slice(0,-ending.length):word;
+}
+function contentWords(lookup,phrase){
+  const scoring=lookup.scoring,words=lookupWords(phrase).slice(0,scoring.terms.words),[,formWords]=queryForms(scoring,words);
+  return [...new Set(words.filter(word=>!formWords.has(word)).map(word=>knownStem(lookup,word)))]
+    .filter(word=>word.length>=scoring.terms.expand_length&&!/^[0-9]+$/.test(word)&&
+      !lookup.generic.includes(word)&&!scoring.classes.ignored.includes(word));
+}
+function titleCandidates(lookup,phrase,candidates,rows,state){
+  const words=lookup?contentWords(lookup,phrase):[];
+  if(words.length<2||candidates.codes.length||candidates.relations.length)return candidates;
+  const lengths=new Map();
+  for(const row of rows){
+    const title=compactName(row.title);
+    if(words.every(word=>title.includes(word))&&state(row)==='시행 중')
+      lengths.set(row.key,Math.min(Array.from(title).length,lengths.get(row.key)??Infinity));
+  }
+  const best=[...lengths].sort((a,b)=>a[1]-b[1]||compareValues(a[0],b[0])).map(([key])=>key);
+  return {...candidates,semantic:[...new Set([...best,...candidates.semantic])]};
+}
+function searchWords(lookup,phrase){
+  const words=lookup?contentWords(lookup,phrase):[];
+  return [...new Set([...(words.length>1?[words.join(' ')]:[]),...words])].filter(word=>word!==phrase);
+}
+const WORD_LIMIT=3,WORD_SHARE=.05;
+const offeredWords=(found,total)=>found.filter(([,count])=>count>0&&count<=total*WORD_SHARE).slice(0,WORD_LIMIT);
 function termScores(lookup,allWords){
   const rule=lookup.scoring.terms,terms=lookup.terms;
   const [forms,formWords]=queryForms(lookup.scoring,allWords);
   const ignored=new Set(lookup.scoring.classes.ignored);
-  const words=allWords.filter(word=>!formWords.has(word)).map(word=>classStem(lookup.scoring,word)).filter(word=>!ignored.has(word));
+  const words=allWords.filter(word=>!formWords.has(word)).map(word=>knownStem(lookup,word)).filter(word=>!ignored.has(word));
   const unique=[...new Set(words)];
   const bigrams=rule.bigrams?words.slice(1).map((word,i)=>words[i]+' '+word):[];
   const scores=new Map(),evidence=new Map(),required=[];
@@ -962,6 +996,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,criterionSlices,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

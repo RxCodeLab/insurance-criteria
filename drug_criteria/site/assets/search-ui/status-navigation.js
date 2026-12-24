@@ -135,6 +135,8 @@ function stateNotes(empty,localFailures){
   if(view?.stage4bState==='failed')notes.push(['stage4b-recovery',()=>{
     const note=el('p');note.append(jump('치료재료·행위·산정특례 복구로 이동','recovery-stage4b'));return note;
   }]);
+  const words=view?offeredWords():[];
+  if(words.length)notes.push([`words:${view.words.key}`,()=>wordsNode(words)]);
   if(empty)notes.push([`empty:${view.query}:${data.coverage.state}:${JSON.stringify(activeFilters)}`,()=>{
     const empty=el('section',undefined,'empty'),scopeValues=Object.values(activeFilters);
     const edit=el('button',scopeValues.length?'필터 해제':'검색어 수정','retry');

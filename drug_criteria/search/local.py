@@ -95,6 +95,8 @@ def criterion_rank(record: dict, phrase: str) -> int:
 
 
 MATCH_TIERS = ("exact_code", "exact_title_alias", "whole_phrase", "related", "semantic")
+WORD_LIMIT = 3
+WORD_SHARE = 0.05
 TIER_LABELS = {"semantic": "유사 기준"}
 LOOKUP_LIMIT = 10
 SIMILAR_NOTE = "입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다."
@@ -249,12 +251,58 @@ def _expanded(lookup: dict, word: str) -> list[str] | None:
     return sorted(term for term in lookup["terms"] if " " not in term and word in term)
 
 
+def known_stem(lookup: dict, word: str) -> str:
+    """Read "고지혈증약" as "고지혈증": an unknown word loses an ending that search already ignores."""
+    word = class_stem(lookup["scoring"], word)
+    if word in lookup["terms"] or word in lookup["title_terms"] or class_word(lookup["scoring"], word) or _expanded(lookup, word) != []:
+        return word
+    for ending in sorted(lookup["scoring"]["classes"]["ignored"], key=lambda ending: (-len(ending), ending)):
+        if word.endswith(ending) and len(word) - len(ending) >= lookup["scoring"]["terms"]["expand_length"]:
+            return word[:-len(ending)]
+    return word
+
+
+def content_words(lookup: dict, phrase: str) -> list[str]:
+    """The words of a query that name something: no form, filler, class ending or number."""
+    scoring = lookup["scoring"]
+    words = lookup_words(phrase)[:scoring["terms"]["words"]]
+    _, form_words = query_forms(scoring, words)
+    stems = dict.fromkeys(known_stem(lookup, word) for word in words if word not in form_words)
+    return [word for word in stems if len(word) >= scoring["terms"]["expand_length"] and not word.isdigit()
+            and word not in lookup["generic"] and word not in scoring["classes"]["ignored"]]
+
+
+def title_candidates(lookup, phrase, candidates, rows):
+    """Put criteria whose title holds every word first, however far apart the words are."""
+    words = content_words(lookup, phrase)
+    if len(words) < 2 or candidates.codes or candidates.relations:
+        return candidates
+    lengths = {}
+    for row in rows:
+        if row.get("care_state") == "시행 중" and all(word in (title := compact_name(row["title"])) for word in words):
+            lengths[row["key"]] = min(len(title), lengths.get(row["key"], len(title)))
+    # The shortest title says the least besides the words that were asked for.
+    best = sorted(lengths, key=lambda key: (lengths[key], key))
+    return Candidates(semantic=tuple(dict.fromkeys((*best, *candidates.semantic))))
+
+
+def search_words(lookup, phrase):
+    """Shorter searches to offer when nothing holds the whole phrase."""
+    words = content_words(lookup, phrase) if lookup else []
+    return [word for word in dict.fromkeys(([" ".join(words)] if len(words) > 1 else []) + words) if word != phrase]
+
+
+def offered_words(found, total):
+    """Leave out words that find nothing, or so much that they say nothing."""
+    return [(word, count) for word, count in found if 0 < count <= total * WORD_SHARE][:WORD_LIMIT]
+
+
 def term_scores(lookup: dict, words: list[str]) -> list[tuple[int, tuple[int, ...]]]:
     rule = lookup["scoring"]["terms"]
     terms = lookup["terms"]
     forms, form_words = query_forms(lookup["scoring"], words)
     ignored = set(lookup["scoring"]["classes"]["ignored"])
-    words = [stem for stem in (class_stem(lookup["scoring"], word) for word in words if word not in form_words)
+    words = [stem for stem in (known_stem(lookup, word) for word in words if word not in form_words)
              if stem not in ignored]
     unique = list(dict.fromkeys(words))
     bigrams = [f"{first} {second}" for first, second in zip(words, words[1:])] if rule["bigrams"] else []

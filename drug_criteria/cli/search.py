@@ -18,7 +18,7 @@ from drug_criteria.contracts.site_series import (
     series_evidence, series_name,
 )
 from drug_criteria.search.local import (
-    SIMILAR_NOTE, TIER_LABELS, CriterionGroup, benefit_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
+    SIMILAR_NOTE, TIER_LABELS, CriterionGroup, benefit_candidates, offered_words, search_words, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
     rank_criteria, rank_published, role_rank, search_phrase,
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
@@ -614,6 +614,8 @@ def main() -> None:
     candidates = lookup_candidates(lookup, effective, posted_codes.get(code, ()))
     if published_inputs and not (records or brand or assignments or navigational):
         candidates = benefit_candidates(lookup, effective, candidates, (row for editions in by_key.values() for row in editions))
+    if lookup and coverage and target_day and not (records or brand or assignments or navigational):
+        candidates = title_candidates(lookup, effective, candidates, [row for editions in by_key.values() for row in editions])
     records_of = lambda key: by_key.get(key, [])
 
     def qualifies(record):
@@ -629,6 +631,17 @@ def main() -> None:
     else:
         criterion_groups = rank_criteria(records, effective, candidates, records_of, brand=brand)
     all_products = product_results(products_index, phrase) if not oncology else []
+
+    def count_word(word):
+        products, _ = search_records.read_published_products(
+            args.site, key=product_query(word)[0], route=product_route(product_query(word)[0]), exact_key=compact_name(word))
+        term = criteria_phrase(parse_query(word)["literal"], products["aliases"] if products else {}, lookup)
+        named = brand_query(products, word)
+        return word, len({key for key, editions in by_key.items() for record in editions if qualifies(record)
+                          and (matches(record, term) or named and title_names_brand(record["title"], named[0]))})
+
+    words = [] if stage4b_targets or all_products or any(group.tier != "semantic" for group in criterion_groups) else (
+        offered_words([count_word(word) for word in search_words(lookup, effective)], len(by_key)))
     products = all_products if permitted({"area": "약제", "type": "약가기준 품목"}) else []
     documents = documents if not oncology and permitted({"type": "관련 고시문 및 첨부자료"}) else []
     document_groups = group_documents(documents)
@@ -689,7 +702,7 @@ def main() -> None:
                                              row.get("criterion_path")] for _, group in price_lead + price_other + price_archive for row in group],
                           "scope": scope, "filters": filters, "complete": True,
                           **({"criteria_state": criteria_state(criterion_groups, empty)} if empty is not None else {}),
-                         "section_order": sections, "jumps": jumps, "alternate_links": alternate_links, "documents": [[str(row["sequence"]), row["role"], row["ordinal"], " ".join(row["title"].split()),
+                         "section_order": sections, "words": words, "jumps": jumps, "alternate_links": alternate_links, "documents": [[str(row["sequence"]), row["role"], row["ordinal"], " ".join(row["title"].split()),
                               group[0].get("source_page") if str(group[0]["sequence"]).startswith("mohw-") and group[0].get("source_page")
                               else "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + quote(str(group[0]["sequence"]), safe="")]
                             for group in document_groups for row in group]},
@@ -710,6 +723,8 @@ def main() -> None:
     similar_label = f" · 유사 기준 {similar}개" if similar else ""
     print(f"검색어: {terms} — 급여기준 {len(direct)}개 · {count_label} {len(criteria)}건{similar_label} · "
           f"관련 문서 {len(documents)}건" + (f" · 약가기준 품목 {len(products)}개" if products else ""))
+    if words:
+        print("낱말로 찾기: " + ", ".join(f"{word} {count:,}개" for word, count in words))
     if pair:
         print(f"고시 영문 행위명: {pair[0]} → {pair[1]}")
     if empty is not None and not criterion_groups:

@@ -575,3 +575,30 @@ def test_benefit_candidates_need_specific_evidence_in_one_active_edition():
     assert run("특수장치 시술", dict(row, body="")) == base.semantic
     assert run("특수장치 시술", dict(row, series="hira_drug")) == base.semantic
     assert run("특수장치 시술", original=Candidates(codes=("x",))) == ()
+
+
+def test_everyday_questions_are_read_the_same_way_in_both_runtimes():
+    """Endings such as 약 come off an unknown word, a title holding every word leads, and shorter searches are offered."""
+    lookup = json.loads(LOOKUP_FIXTURE.read_text())["lookup"]
+    lookup = {**lookup, "codes": {}, "relations": {}, "aliases": {}, "forms": {}, "formless": list(range(10)), "generic": ["급여", "기준"],
+              "terms": {"치매": [1200, [6]], "척추": [900, [7, 3]], "mri": [800, [7, 2]], "병용": [700, [2]], "표적치료제": [900, [1]]}}
+    questions = {"치매약": ["치매"], "치매약 기준": ["치매"], "척추 mri": ["척추", "mri"], "mri 급여": ["mri"],
+                 "당뇨약 3제 병용": ["당뇨 병용", "당뇨", "병용"], "표적치료제": [], "약": [], "치매 주사": ["치매"], "기준": []}
+    rows = [{"key": key, "title": title, "care_state": state} for key, title, state in (
+        ("long", "척추 및 관절의 자기공명영상진단(MRI) 급여기준", "시행 중"), ("short", "척추 자기공명영상진단(MRI)", "시행 중"),
+        ("ended", "척추 MRI", "종료"), ("other", "척추 수술", "시행 중"))]
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{lookup,rows,questions}=JSON.parse(fs.readFileSync(0));
+console.log(JSON.stringify(questions.map(q=>[core.searchWords(lookup,q),core.lookupCandidates(lookup,[q]).semantic,
+  core.titleCandidates(lookup,q,core.lookupCandidates(lookup,[q]),rows,row=>row.care_state).semantic,
+  core.offeredWords([['a',0],['b',6],['c',5],['d',1],['e',2],['f',3]],100)])));"""
+    browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True, input=json.dumps(
+        {"lookup": lookup, "rows": rows, "questions": list(questions)})).stdout)
+    for (question, words), shown in zip(questions.items(), browser):
+        found = search.lookup_candidates(lookup, question)
+        assert search.search_words(lookup, question) == words
+        assert shown == [words, list(found.semantic), list(search.title_candidates(lookup, question, found, rows).semantic),
+                         [list(row) for row in search.offered_words([("a", 0), ("b", 6), ("c", 5), ("d", 1), ("e", 2), ("f", 3)], 100)]]
+    assert search.lookup_candidates(lookup, "치매약").semantic == search.lookup_candidates(lookup, "치매").semantic != ()
+    assert search.title_candidates(lookup, "척추 mri", search.lookup_candidates(lookup, "척추 mri"), rows).semantic[:2] == ("short", "long")
+    assert search.offered_words([("a", 0), ("b", 6), ("c", 5)], 100) == [("c", 5)]
