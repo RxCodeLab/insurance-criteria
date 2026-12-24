@@ -43,6 +43,8 @@ function removeQueryFilters(query,keys){
   if(keys.includes('line'))query=query.replace(queryLine,' ');
   return query.trim().replace(/\s+/g,' ');
 }
+// Every record here is a 급여기준, so "키트루다 급여기준" asks for 키트루다.
+const askedName=text=>text.replace(/^(?!(?:비?급여|선별급여|(?:건강)?보험|요양급여|인정|기준) )(\S*[a-z가-힣]\S*) (?:(?:건강)?보험 ?)?(?:(?:요양)?급여 ?(?:인정 ?)?기준|급여|(?:인정 ?)?기준)$/,'$1');
 function parseQuery(text,day='',validDate=()=>false){
   let query=normalizeSearchText(text);
   const dates=query.length<=512?[...query.matchAll(queryDate)]:[];
@@ -58,9 +60,10 @@ function parseQuery(text,day='',validDate=()=>false){
       inline=true;
     }
   }
+  query=askedName(query);
   const cancer=query.length<=512&&query.match(queryCancer),line=cancer&&query.match(queryLine);
   const filters=line?{cancer:cancer[1],line:line[1]}:{};
-  const literal=line?normalizeSearchText(query.replace(queryCancer,' ').replace(queryLine,' ')):query;
+  const literal=line?askedName(normalizeSearchText(query.replace(queryCancer,' ').replace(queryLine,' '))):query;
   const routeText=/[0-9]/.test(query)?query.replace(dosePattern,match=>doseSignature.test(match)?' ':match).replace(queryDate,' '):query;
   const whole=routeText===query?queryCode(query):'',codes=whole?[whole]:[...new Set(routeText.split(' ').map(queryCode).filter(Boolean))];
   const routes=query.length<=512&&queryWart.test(query)?['사마귀제거술']:[];

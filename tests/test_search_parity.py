@@ -624,3 +624,15 @@ console.log(JSON.stringify(questions.map(q=>core.titleCandidates(lookup,q,{codes
     assert search.offered_words([("a", 0), ("b", 6), ("c", 5)], 100) == [("c", 5)]
     form = "척추 mri 주사"
     assert search.title_candidates(lookup, form, search.lookup_candidates(lookup, form), rows) == search.lookup_candidates(lookup, form)
+
+
+def test_a_name_followed_by_criteria_asks_for_the_name_in_both_runtimes():
+    asked = {"키트루다 급여기준": "키트루다", "키트루다 급여 기준": "키트루다", "Keytruda 보험 급여기준": "keytruda", "키트루다 요양급여 인정기준": "키트루다",
+             "키트루다 급여": "키트루다", "MRI 기준": "mri", "비소세포폐암 1차 pembrolizumab 급여": "pembrolizumab",
+             "급여 기준": "급여 기준", "비급여 기준": "비급여 기준", "보험 급여기준": "보험 급여기준", "급여기준": "급여기준",
+             "척추 자기공명영상진단 급여기준": "척추 자기공명영상진단 급여기준", "2026 기준": "2026 기준", "키트루다급여기준": "키트루다급여기준"}
+    from drug_criteria.search.query_shape import parse_query
+    script = "const c=require(process.argv[1]);console.log(JSON.stringify(JSON.parse(process.argv[2]).map(q=>c.parseQuery(q).literal)))"
+    browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), json.dumps(list(asked))],
+                                        check=True, text=True, capture_output=True).stdout)
+    assert browser == [parse_query(text)["literal"] for text in asked] == list(asked.values())

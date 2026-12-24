@@ -44,6 +44,16 @@ def normalize_query_text(text: str) -> str:
     return collapse_search_whitespace(exact_key(text))
 
 
+# Every record here is a 급여기준, so "키트루다 급여기준" asks for 키트루다.
+_ASKED_NAME = re.compile(r"(?!(?:비?급여|선별급여|(?:건강)?보험|요양급여|인정|기준) )(\S*[a-z가-힣]\S*) "
+                         r"(?:(?:건강)?보험 ?)?(?:(?:요양)?급여 ?(?:인정 ?)?기준|급여|(?:인정 ?)?기준)")
+
+
+def asked_name(text: str) -> str:
+    match = _ASKED_NAME.fullmatch(text)
+    return match[1] if match else text
+
+
 def parse_query(text: str, day: str = "") -> dict:
     normalized = normalize_query_text(text)
     matches = list(_QUERY_DATE.finditer(normalized)) if len(normalized) <= 512 else []
@@ -59,11 +69,12 @@ def parse_query(text: str, day: str = "") -> dict:
         else:
             day = candidate
             normalized = collapse_search_whitespace(normalized[:match.start()] + " " + normalized[match.end():])
+    normalized = asked_name(normalized)
     filters = {}
     literal = normalized
     if len(normalized) <= 512 and (cancer := _CANCER.search(normalized)) and (line := _LINE.search(normalized)):
         filters = {"cancer": cancer[1], "line": line[1]}
-        literal = collapse_search_whitespace(_LINE.sub(" ", _CANCER.sub(" ", normalized, count=1), count=1))
+        literal = asked_name(collapse_search_whitespace(_LINE.sub(" ", _CANCER.sub(" ", normalized, count=1), count=1)))
     route_text = normalized
     if re.search(r"[0-9]", normalized):
         route_text = _QUERY_DATE.sub(" ", _DOSE.sub(lambda match: " " if _DOSE_SIGNATURE.search(match[0]) else match[0], normalized))
