@@ -286,7 +286,7 @@ class ArtifactGrant:
 
 ARTIFACT_GRANTS = (
     ArtifactGrant("search", r"(?:search|documents)-index\.json", "검색 색인", "fields", "search"),
-    ArtifactGrant("search-slices", r"search-slices/(?:scope|(?:pairs|blocks)/[0-9]+)\.json", "검색 색인", "fields", "search-slices"),
+    ArtifactGrant("search-slices", r"search-slices/(?:scope|keys|(?:pairs|blocks)/[0-9]+)\.json", "검색 색인", "fields", "search-slices"),
     ArtifactGrant("lookup", r"search-lookup\.json", "유사 기준 조회", "fields", "lookup"),
     ArtifactGrant("response-origins", r"coverage/search-response-origins\.json", "진료일 검색 판본", "fields", "lookup"),
     ArtifactGrant("source-editions", r"coverage/source-editions\.json", "출처 인가", "fields", "source-editions"),

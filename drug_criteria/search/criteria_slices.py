@@ -1,4 +1,5 @@
-"""Small pieces of the criteria index that let a search page show direct matches before the full index arrives.
+"""Small pieces of the criteria index that let a search page show direct matches, or the criteria similar
+to the query, before the full index arrives.
 
 The pieces are a pure function of the published index and date coverage, so the release check can rebuild them.
 """
@@ -81,6 +82,7 @@ def criteria_slices(criteria: bytes, coverage: bytes) -> tuple[dict, dict[str, b
             buckets[gram_bucket(value, SLICE_BUCKETS)][name][value] = _gaps(positions)
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
+             f"{SLICE_ROOT}keys.json": _encoded({"build": build, "keys": keys}),
              **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},
              **{f"{SLICE_ROOT}blocks/{number}.json": _encoded({"build": build, "criteria": block})
                 for number, block in blocks.items()}}

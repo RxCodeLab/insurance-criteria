@@ -37,7 +37,7 @@ def verify_search_slices(site, files, read_json):
             or any(file["build"] != build for file in content.values())
             or numbers["pairs"] != list(range(PAIR_FILES))
             or numbers["blocks"] != list(range(-(-len({row["key"] for row in rows}) // CRITERIA_PER_BLOCK)))
-            or len(published) != sum(map(len, numbers.values())) + 1):
+            or len(published) != sum(map(len, numbers.values())) + 2):
         raise ValueError("나눈 급여기준 검색 자료의 판본 또는 파일 목록이 일치하지 않습니다.")
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     if content[f"{ROOT}scope.json"] != {"build": build, "coverage": scope}:
@@ -47,7 +47,7 @@ def verify_search_slices(site, files, read_json):
     for field in MEMBER_FIELDS:
         for member in view.get(field, ()):
             members.setdefault(member["item_id"], []).append(member)
-    criteria_count, seen, codes = 0, set(), []
+    criteria_count, seen, codes, keys = 0, set(), [], []
     for number in numbers["blocks"]:
         block = content[f"{ROOT}blocks/{number}.json"]
         if block.keys() != {"build", "criteria"} or (
@@ -61,9 +61,12 @@ def verify_search_slices(site, files, read_json):
                 raise ValueError("나눈 급여기준 검색 자료가 전체 색인과 일치하지 않습니다.")
             seen.update(index for index, _, _ in entries)
             codes.append({code for _, _, row in entries for code in row.get("cited_codes", ())})
+            keys.append(key)
             criteria_count += 1
     if len(seen) != len(rows) or criteria_count != len({row["key"] for row in rows}):
         raise ValueError("나눈 급여기준 검색 자료에 빠지거나 겹친 개정이 있습니다.")
+    if content.get(f"{ROOT}keys.json") != {"build": build, "keys": keys}:
+        raise ValueError("나눈 급여기준 검색 자료의 기준 순서가 일치하지 않습니다.")
     posted = [set() for _ in codes]
     for number in numbers["pairs"]:
         bucket = content[f"{ROOT}pairs/{number}.json"]

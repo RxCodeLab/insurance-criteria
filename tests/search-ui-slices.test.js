@@ -13,7 +13,7 @@ const row = (key, title, body) => ({key, title, body, class_no: '219', class_hea
 const rows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
 
 // Holds each request until release(prefix), so a test can order the arrivals.
-function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, products = false} = {}) {
+function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, products = false, lookup = {}} = {}) {
   const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf('mohw_drug');
   const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
     valid_from: '20250101', valid_to: null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
@@ -21,7 +21,7 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
     response_feeds: {mohw_drug: {feed: 'mohw_drug', scope: 'mohw_drug', first_covered: '20200101', verified_through: '20261231',
       holes: [], historical: 'verified', last_success: '20261231'}}, response_index_sha256: digest(index), response_origins_sha256: 'f'.repeat(64)};
   const scope = encode({...shared, benefit_members: members, date_members: [], response_feed_runs: [[feed, rows.length]]});
-  const files = {'scope.json': {coverage: shared}, 'blocks/0.json': {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]])}};
+  const files = {'scope.json': {coverage: shared}, 'keys.json': {keys: rows.map(({key}) => key)}, 'blocks/0.json': {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]])}};
   rows.forEach((item, position) => {
     for (const text of core.searchableCriterion(item).searchFields) for (const pair of core.slicePairs(text)) {
       const bucket = files[`pairs/${core.sliceBucket(pair)}.json`] ??= {pairs: {}, codes: {}};
@@ -42,7 +42,7 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
     controller: {current: () => selected, select: value => { selected = value }, inForceOnly: () => false, refreshLinks() {}, paintState() {}},
     pin: {content: 'coverage/phase1.json', dataset: {sha256: digest(scope)}},
     fetch: () => held('coverage/phase1.json', {ok: true, arrayBuffer: async () => scope.slice().buffer}),
-  }, {lookup: lookupFixture({...fixture.lookup, ...empty, index_sha256: digest(index)}), criteriaIndex: index, responseDefault: true,
+  }, {lookup: lookupFixture({...fixture.lookup, ...empty, ...lookup, index_sha256: digest(index)}), criteriaIndex: index, responseDefault: true,
     products: products ? {pin: {content: 'hira-products.json', dataset: {sha256: 'a'.repeat(64)}}, fetch: () => new Promise(() => {})} : null,
     stage4b: {}, mobile, slices: {pin: {content: 'search-slices/', dataset: {build, revisions: '4670'}},
       fetch: url => stall && url.includes(stall) ? new Promise(() => {}) : Promise.resolve({ok: true, json: async () => slice(url.replace('search-slices/', '').split('?')[0])}),
@@ -75,6 +75,19 @@ test('direct matches show from slices, without counts, until the full index repl
   assert.equal(run('data.criteria.rows.length'), 3);
   assert.deepEqual(shown(run), [['a', '시행 중']]);
   assert.equal(nodes.get('#catalog-stats').textContent, '수록 이력 3건');
+});
+
+test('similar criteria show from slices when nothing holds the query, and stay when the full index arrives', async () => {
+  const lookup = {targets: [['b', '20250101'], ['c', '20250101']], aliases: {'없는말': [1]}, forms: {}, formless: []};
+  const {run, until, release, waiting} = slicePage('없는말', {lookup});
+  await until('data.criteria.partial===true');
+  assert.ok(!waiting().includes('search-index.json') || run('data.criteria.rows.length') === 1);
+  assert.deepEqual(JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,group.tier]))')), [['c', 'semantic']]);
+  assert.equal(run('countsComplete()'), false);
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false&&data.criteria.state==="ready"');
+  assert.deepEqual(JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,group.tier]))')), [['c', 'semantic']]);
 });
 
 test('a query without a direct match waits for the full index', async () => {

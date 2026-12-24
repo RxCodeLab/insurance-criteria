@@ -26,7 +26,10 @@ async function readSlices(current){
   if(current.slices===key)return;
   current.slices=key;
   const found=await SearchCore.criterionSlices(terms,brand?.[0]||'',sliceFile);
-  if(coreArrived||current!==view||current.slices!==key||!found?.raw.length)return;
+  if(current.slices===key)showFound(current,found,meaning);
+}
+function showFound(current,found,meaning){
+  if(coreArrived||current!==view||!found?.raw.length)return;
   Object.assign(data.criteria,{partial:true,raw:found.raw,meaning});
   useCoverage(found.view);
   applyCriteria();
@@ -39,13 +42,27 @@ async function readSlices(current){
 function refreshSlices(){
   if(!coreArrived&&view.slices&&view.slices!==searchMeaning([view.query]).key)showSlices(view).catch(console.error);
 }
+// No criterion holds the query: show the similar ones. Under a filter the ones left out decide, so the full index answers.
+async function showSimilar(current){
+  if(!data.lookup.value||current!==view||Object.keys(activeFilters).length||coverageDates?.inForceOnly?.())return;
+  // Procedure names from this data can change the meaning, and then the direct matches come first.
+  await showSlices(current);
+  if(current!==view||current.criteria.length)return;
+  const meaning=searchMeaning([current.query]);
+  if(meaning.brand||meaning.terms.length!==1)return;
+  const found=await SearchCore.similarSlices(data.lookup.value,meaning.terms[0],sliceFile);
+  if(meaning.key===searchMeaning([current.query]).key)showFound(current,found,meaning);
+}
 // The full index is large and slow to read on a phone, so it gives the product names up to a second.
 async function earlyResults(current,names){
   await showSlices(current);
   if(current.criteria.length||current!==view)return;
   // A single syllable has no small files, whatever the product names say.
   if(Array.from(SearchCore.compactName(current.query)).length<2)return;
-  await Promise.race([names?.then(()=>current.sliceStep),new Promise(resolve=>setTimeout(resolve,1000))]);
+  const lookup=loadLookup(),second=()=>new Promise(resolve=>setTimeout(resolve,1000));
+  await Promise.race([names?.then(()=>current.sliceStep),second()]);
+  if(current.criteria.length||current!==view)return;
+  await Promise.race([lookup?.then(()=>showSimilar(current)),second()]);
 }
 async function startCore(current){
   // A query typed over another one still gets its small files while the full index has not been asked for.

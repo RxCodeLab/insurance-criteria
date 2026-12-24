@@ -146,7 +146,7 @@ def test_release_check_accepts_the_builder_output(tmp_path):
     assert verify_search_slices(tmp_path, files, json.loads) == {path for path in files if path.startswith(SLICE_ROOT)}
 
 
-@pytest.mark.parametrize("case", ["row", "member", "scope", "code", "position", "missing", "pin", "build", "extra", "last", "blocks"])
+@pytest.mark.parametrize("case", ["row", "member", "scope", "order", "code", "position", "missing", "pin", "build", "extra", "last", "blocks"])
 def test_release_check_rejects_altered_files(tmp_path, case):
     files = published(tmp_path)
 
@@ -162,6 +162,8 @@ def test_release_check_rejects_altered_files(tmp_path, case):
         change(f"{SLICE_ROOT}blocks/2.json", lambda value: value["criteria"][-1][1].clear())
     elif case == "scope":
         change(f"{SLICE_ROOT}scope.json", lambda value: value["coverage"].update(note="비공개"))
+    elif case == "order":
+        change(f"{SLICE_ROOT}keys.json", lambda value: value["keys"].reverse())
     elif case == "code":
         change(bucket, lambda value: value["codes"].update(v999=[1]))
     elif case == "position":

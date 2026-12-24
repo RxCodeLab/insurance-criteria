@@ -622,15 +622,21 @@ function lookupCandidates(lookup,terms,postings){
   return {codes:[...new Set([...posted,...exact('codes',code)])].sort(),
     relations:exact('relations',phrase),semantic:[...new Set(ranked)]};
 }
-function benefitCandidates(lookup,phrase,candidates,rows,state){
+// The words that can find a benefit criterion by its text, or null when that search does not apply.
+function benefitWords(lookup,phrase,candidates){
   const scoring=lookup?.scoring,rule=scoring?.benefit;
   if(!rule||candidates.codes.length||candidates.relations.length||codeKey(phrase)||
-     candidates.semantic.length&&!candidates.semantic[0].startsWith('mohw_benefit:'))return candidates;
+     candidates.semantic.length&&!candidates.semantic[0].startsWith('mohw_benefit:'))return null;
   const terms=scoring.terms,unique=[...new Set(lookupWords(phrase))];
-  if(unique.length>terms.words||queryForms(scoring,unique)[0].size)return candidates;
+  if(unique.length>terms.words||queryForms(scoring,unique)[0].size)return null;
   const words=unique.filter(w=>w.length>=terms.expand_length&&!/^[0-9]+$/.test(w)&&
     !lookup.generic.includes(w)&&!scoring.classes.ignored.includes(classStem(scoring,w)));
-  if(words.length<rule.minimum_hits||words.some(w=>classWord(scoring,classStem(scoring,w))))return candidates;
+  return words.length<rule.minimum_hits||words.some(w=>classWord(scoring,classStem(scoring,w)))?null:words;
+}
+function benefitCandidates(lookup,phrase,candidates,rows,state){
+  const words=benefitWords(lookup,phrase,candidates);
+  if(!words)return candidates;
+  const {terms,benefit:rule}=lookup.scoring;
   const [needed,of]=terms.coverage,frequencies=new Map(words.map(w=>[w,0])),matches=[];
   let count=0;
   for(const row of rows){
@@ -953,34 +959,45 @@ function slicePairs(term){
 }
 // Positions of every criterion that can match a term, the code it spells, or the brand. load(path) resolves a parsed
 // file. Null when only the full index can answer.
+const inEvery=lists=>lists.reduce((found,list)=>{const keep=new Set(list);return found.filter(position=>keep.has(position))});
+async function slicePosted(name,text,load){
+  const gaps=(await load(`pairs/${sliceBucket(text)}.json`))[name];
+  let position=-1;
+  return own(gaps,text)?gaps[text].map(gap=>position+=gap):[];
+}
+const sliceHolding=async(term,load)=>inEvery(await Promise.all(slicePairs(term).map(pair=>slicePosted('pairs',pair,load))));
 async function slicePositions(terms,brand,load){
   if(!terms.length||terms.some(term=>Array.from(term).length<2))return null;
-  const bucket=text=>load(`pairs/${sliceBucket(text)}.json`);
-  const read=async(name,text)=>{
-    const gaps=(await bucket(text))[name];
-    let position=-1;
-    return own(gaps,text)?gaps[text].map(gap=>position+=gap):[];
-  };
-  const holding=async term=>{
-    const lists=await Promise.all(slicePairs(term).map(pair=>read('pairs',pair)));
-    return lists.reduce((found,list)=>{const keep=new Set(list);return found.filter(position=>keep.has(position))});
-  };
+  const holding=term=>sliceHolding(term,load);
   const wanted=terms.flatMap(term=>{
     const compact=/^[가-힣 ]+$/.test(term)?compactName(term):term;
     return compact===term?[holding(term)]:[holding(term),holding(compact)];
   });
   const code=codeKey(terms[0])||terms[0];
-  wanted.push(read('codes',code));
+  wanted.push(slicePosted('codes',code,load));
   if(brand&&Array.from(brand).length>1)wanted.push(holding(brand));
   // Criteria whose title holds every word, however far apart.
   const words=lookupWords(terms[0]).filter(word=>word.length>1&&!ASKING.has(word)&&!/^[0-9]+$/.test(word));
-  if(words.length>1)wanted.push(Promise.all(words.map(holding)).then(lists=>lists.reduce((found,list)=>{
-    const keep=new Set(list);return found.filter(position=>keep.has(position))})));
+  if(words.length>1)wanted.push(Promise.all(words.map(holding)).then(inEvery));
   return [...new Set((await Promise.all(wanted)).flat())].sort((a,b)=>a-b);
 }
 async function criterionSlices(terms,brand,load){
   const positions=await slicePositions(terms,brand,load);
-  if(!positions)return null;
+  return positions&&sliceRecords(positions,load);
+}
+// The criteria the related-criteria data names for a query that no criterion holds. Null when only the full index can
+// tell: a code or relation, or a benefit criterion that is found by reading every text.
+async function similarSlices(lookup,phrase,load){
+  const candidates=lookupCandidates(lookup,[phrase]);
+  if(candidates.codes.length||candidates.relations.length||benefitWords(lookup,phrase,candidates))return null;
+  const words=contentWords(lookup,phrase),shown=candidates.semantic.slice(0,LOOKUP_LIMIT);
+  if(!shown.length&&words.length<2)return null;
+  const [{keys},titled]=await Promise.all([shown.length?load('keys.json'):{keys:[]},
+    words.length>1?Promise.all(words.map(word=>sliceHolding(word,load))).then(inEvery):[]]);
+  const wanted=new Set(shown);
+  return sliceRecords([...new Set([...keys.flatMap((key,position)=>wanted.has(key)?[position]:[]),...titled])].sort((a,b)=>a-b),load);
+}
+async function sliceRecords(positions,load){
   const numbers=[...new Set(positions.map(position=>Math.floor(position/SLICE_CRITERIA)))];
   if(numbers.length>SLICE_BLOCKS)return null;
   const [scope,...blocks]=await Promise.all([load('scope.json'),...numbers.map(number=>load(`blocks/${number}.json`))]);
@@ -1073,6 +1090,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,spacedIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,spacedIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,similarSlices,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

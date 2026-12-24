@@ -155,8 +155,12 @@ async function loadPinned(pin,check,reload){
     return fetchPinned(pin,check,'reload');
   }
 }
-async function loadLookup(reload=false){
-  if(!lookupPin||['loading','ready'].includes(data.lookup.state))return;
+let lookupLoad=null;
+function loadLookup(reload=false){
+  if(lookupPin&&!['loading','ready'].includes(data.lookup.state))lookupLoad=readLookup(reload);
+  return lookupLoad;
+}
+async function readLookup(reload){
   data.lookup.state='loading';
   if(view)renderStatus();
   try{
