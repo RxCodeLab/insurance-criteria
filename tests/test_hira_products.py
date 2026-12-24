@@ -972,15 +972,19 @@ def test_official_english_names_find_listed_products_only_when_they_mean_one_ing
               ("111111114", "마바정", "Aspirin", "Sharedname A Tab.", "급여"),
               ("111111115", "사아정", "Clopidogrel", "Sharedname B Tab.", "급여"),
               ("111111116", "자차정", "Warfarin", "Fracture Tab.", "급여"),
-              ("111111117", "카타정", "Digoxin", "Oldname Tab.", "삭제"))
+              ("111111117", "카타정", "Digoxin", "Oldname Tab.", "삭제"),
+              ("111111118", "파하정", "Metformin", "Own Title Tab.", "급여"))
     rows = [sample | {"insurance_code": code, "ingredient_code": f"{100000 + i}ATB", "name": name, "coverage": coverage}
             for i, (code, name, _, _, coverage) in enumerate(listed)]
     permits = [{"item_seq": str(i), "item_name": name, "main_item_ingr": f"[M{i}]성분{i}", "main_item_ingr_eng": ingredient, "edi_code": code}
                for i, (code, name, ingredient, _, _) in enumerate(listed)]
-    english = {str(i): row[3] for i, row in enumerate(listed)}
+    # A permit that carries another product's insurance code must not lend it its name.
+    permits.append({"item_seq": "99", "item_name": "오기주", "main_item_ingr": "[M99]성분99", "main_item_ingr_eng": "Nivolumab", "edi_code": "111111113"})
+    english = {**{str(i): row[3] for i, row in enumerate(listed)}, "99": "Wrongcode Inj."}
     used = {"key": "used", "title": "골절 (Fracture)", "class_no": "", "effective_date": "20230601", "sequence": "1", "body": "", "aliases": ""}
-    before = product_index(rows, permits, [used], [])
-    index = product_index(rows, permits, [used], [], english_names=english)
+    records = [used, {**used, "key": "titled", "title": "Own Title"}]
+    before = product_index(rows, permits, records, [])
+    index = product_index(rows, permits, records, [], english_names=english)
     names = {"lipitor": "111111111", "lipitorplus": "111111112", "herceptin": "111111113", "sharednamea": "111111114", "sharednameb": "111111115"}
     assert {name: codes for name, codes in index["names"].items() if name not in before["names"]} == {
         name: [code] for name, code in names.items()}

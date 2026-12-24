@@ -91,9 +91,7 @@ class MfdsState:
         if not self.english_path.is_file():
             return {}
         names = json.loads(self.english_path.read_text(encoding="utf-8"))
-        if not isinstance(names, dict) or not all(
-                re.fullmatch(r"[0-9]+", seq) and isinstance(name, str) and name.strip() for seq, name in names.items()):
-            raise ValueError("식약처 영문 제품명 자료 형식이 올바르지 않습니다")
+        validate_english_names(names)
         return names
 
     def save_english_names(self, names: dict[str, str]) -> None:
@@ -116,6 +114,12 @@ class MfdsState:
     @staticmethod
     def next_date(value: str) -> str:
         return (datetime.strptime(value, "%Y%m%d").date() + timedelta(days=1)).strftime("%Y%m%d")
+
+
+def validate_english_names(names):
+    if not isinstance(names, dict) or not names or not all(
+            re.fullmatch(r"[0-9]+", seq) and isinstance(name, str) and name.strip() for seq, name in names.items()):
+        raise ValueError("식약처 영문 제품명 자료 형식이 올바르지 않습니다")
 
 
 def validate_history_queue(queue):

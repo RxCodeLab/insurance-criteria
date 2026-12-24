@@ -175,9 +175,12 @@ def collect(args, state) -> int:
     end_date = today_kst()
     previous_full_run = str((sync or {}).get("last_full_run") or "") or None
 
-    def finish(save_state):
+    def save_english_names():
         if english_names != known_english:
             state.save_english_names(english_names)
+
+    def finish(save_state):
+        save_english_names()
         if budget_exhausted():
             print("--max-items 상한에 도달해 동기화 상태를 갱신하지 않습니다. 다음 실행이 같은 범위를 다시 처리합니다.")
         else:
@@ -248,6 +251,7 @@ def collect(args, state) -> int:
                 break
         with ThreadPoolExecutor(max_workers=args.incremental_workers) as executor:
             list(executor.map(process_row, eligible))
+        save_english_names()
         return True
 
     if args.changes_since:

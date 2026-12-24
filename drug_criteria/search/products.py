@@ -79,15 +79,23 @@ def english_brands(name):
 
 
 def add_english_brands(aliases, product_names, product_cards, rows, permits, english_names, records):
-    """Let an official English name find the listed products it belongs to, when it means one ingredient only."""
+    """Let an official English name find the listed products of its permit, when it means one ingredient only."""
     listed = {row[0]: row[9] for row in rows if row[4] != "삭제" and row[9]}
-    # A word the criteria use themselves stays an ordinary word.
-    used = {word for row in records for word in re.findall(
-        r"[a-z][a-z-]*", normalize_search_text(f"{row['title']} {row.get('body') or ''}"))}
+    names = {row[0]: name_variants(row[1]) for row in rows if row[0] in listed}
+    # A word or a pair of words the criteria use themselves stays ordinary text.
+    used = {compact_name(row["title"]) for row in records}
+    for row in records:
+        words = re.findall(r"[a-z][a-z-]*", normalize_search_text(f"{row['title']} {row.get('body') or ''}"))
+        used.update(words, map("".join, zip(words, words[1:])))
     whole, first = defaultdict(set), defaultdict(set)
     for item in permits:
-        codes = {code for code in re.split(r"[^0-9A-Za-z]+", item.get("edi_code") or "") if code in listed}
-        if codes and (name := english_names.get(item.get("item_seq"))):
+        if not (name := english_names.get(item.get("item_seq"))):
+            continue
+        # The insurance code alone may be wrong, so the Korean product names have to agree too.
+        korean = name_variants(item["item_name"])
+        codes = {code for code in re.split(r"[^0-9A-Za-z]+", item.get("edi_code") or "")
+                 if code in listed and names[code] & korean}
+        if codes:
             brand, word = english_brands(name)
             whole[brand] |= codes
             first[word] |= codes

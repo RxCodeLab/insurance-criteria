@@ -181,6 +181,8 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
             data_root, include_series, hira_book_mode, phase1, series_workers)
         inputs = load_site_inputs(data_root, publication=publication, include_hira=include_hira,
                                   series_documents=series_documents, series_notes=series_notes)
+        if include_hira and semantic_cache is not None and inputs.hira_products and not inputs.english_names:
+            raise PublicationInputError("식약처 영문 제품명 자료(data/mfds/english_names.json)가 없습니다.")
         for kind, subject, *values in inputs.permit_route_drift:
             print(f'허가 경로 근거 변동 {kind} {subject}: {" → ".join(json.dumps(value, ensure_ascii=False) for value in values)}',
                   file=sys.stderr)

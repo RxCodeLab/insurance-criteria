@@ -130,12 +130,14 @@ def test_backfill_resumes_after_last_completed_month(monkeypatch, tmp_path):
         calls.append(params["start_change_date"])
         if params["start_change_date"] == "20200201":
             raise RuntimeError("temporary")
-        return envelope({"totalCount": "0", "items": []})
+        return envelope({"totalCount": "1", "items": [api_item(82, ITEM_ENG_NAME="Saved Tab.")]})
 
     monkeypatch.setattr(client, "http_get", fail_february)
     assert mfds_cli.main(["--changes-since", "20200101", "--skip-history"]) == 1
     state = json.loads(mfds_cli.BACKFILL_PATH.read_text(encoding="utf-8"))
     assert calls == ["20200101", "20200201"]
+    saved = mfds_cli.MfdsState(mfds_cli.SYNC_PATH, mfds_cli.BACKFILL_PATH).load_english_names()
+    assert saved["82"] == "Saved Tab."
     assert state["next_date"] == "20200201"
 
     calls.clear()
@@ -402,6 +404,7 @@ def test_collection_keeps_official_english_names(monkeypatch, tmp_path):
     with contextlib.redirect_stdout(io.StringIO()):
         assert mfds_cli.main(["--full", "--skip-history"]) == 0
     assert state.load_english_names() == {"61": "Keytruda Inj.", "63": "Kept", "64": "Other"}
-    state.english_path.write_text('{"x": "bad"}', encoding="utf-8")
-    with pytest.raises(ValueError):
-        state.load_english_names()
+    for text in ('{"x": "bad"}', "{}"):
+        state.english_path.write_text(text, encoding="utf-8")
+        with pytest.raises(ValueError):
+            state.load_english_names()

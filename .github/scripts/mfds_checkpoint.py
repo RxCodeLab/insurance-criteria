@@ -12,14 +12,15 @@ from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 
 from drug_criteria.infra.common import validate_credential_fields
 from drug_criteria.storage.mfds import read_mfds_cautions, read_mfds_item
-from drug_criteria.storage.mfds_state import validate_history_queue
+from drug_criteria.storage.mfds_state import validate_english_names, validate_history_queue
 
 
 CAUTIONS = "data/cautions/cautions.jsonl"
 SYNC = "data/mfds/sync.json"
 BACKFILL = "data/mfds/backfill.json"
 QUEUE = "data/mfds/history-queue.json"
-STATE_PATHS = (SYNC, BACKFILL, QUEUE)
+ENGLISH = "data/mfds/english_names.json"
+STATE_PATHS = (SYNC, BACKFILL, QUEUE, ENGLISH)
 ITEM_PATH = re.compile(r"data/mfds/items/[0-9]+\.json")
 MAX_CHECKPOINT_BYTES = 1024 ** 3
 
@@ -50,6 +51,8 @@ def validate(root, name, secrets):
         state = validate_credential_fields(json.loads(payload))
         if name == QUEUE:
             validate_history_queue(state)
+        elif name == ENGLISH:
+            validate_english_names(state)
         elif name == SYNC and set(state) == {"last_change_date", "last_full_run"}:
             datetime.strptime(state["last_change_date"], "%Y%m%d")
             if state["last_full_run"] is not None:
