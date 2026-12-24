@@ -203,5 +203,24 @@
         "bytes": 80
       }
     }
+  },
+  {
+    "commit": "4501f8de8cb18e20f16e9bf9afc3cecb911133fa",
+    "reference": "522659b73e9b1e25ecf5a8ef969a38e7d6f9770b",
+    "reason": "수록 범위 페이지 정리와 기준 페이지의 약제 정보 링크, 심평원 표기에 따른 첫 페이지 전송량 증가. 요청 수는 같고 Linux 측정 증가는 합계 29바이트이며 압축 결과의 작은 차이를 감안한 한도.",
+    "deltas": {
+      "index.html": {
+        "requests": 0,
+        "bytes": 40
+      },
+      "coverage/phase1.json": {
+        "requests": 0,
+        "bytes": 40
+      },
+      "total": {
+        "requests": 0,
+        "bytes": 80
+      }
+    }
   }
 ]
