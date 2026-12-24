@@ -309,6 +309,10 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
         item = next((c for c in covered if c["col"] == item_column), None)
         if item and len(covered) >= 3 and covered[0] is item:
             row_fields = {"item": lo, "title": covered[1]["col"], "body": covered[2]["col"]}
+        elif (fields and "item" not in fields and len(covered) == 3 and covered[0]["col"] == lo
+              and covered[1]["col"] < fields["body"] == covered[2]["col"] and covered[0]["row"] == covered[1]["row"] == row):
+            # The last part has no header of its own and splits the title column into item and title.
+            row_fields = {"item": lo, "title": covered[1]["col"], "body": covered[2]["col"]}
         elif fields and "item" not in fields and len(covered) >= 2:
             row_fields = {"title": covered[0]["col"], "body": covered[1]["col"]}
         else:
@@ -587,6 +591,10 @@ def instruction_targets(instruction, entries):
                 for identity in (entry, entry["old_identity"]) if identity
                 if (item := instruction_title(identity["항목"])))
     ]
+    if len(matches) != 1:
+        # The instruction may name a criterion without the explanation its title carries in brackets on the next line.
+        matches = [index for index, entry in enumerate(entries)
+                   if len(key := instruction_title(entry["제목"].split("\n(")[0])) >= 8 and key in normalized]
     return matches if len(matches) == 1 else []
 
 
@@ -736,7 +744,7 @@ def analyze_attachment(path, attachment, *, shadow=False):
         raw = "\n".join(paragraphs)
         if not raw or re.search(r"부\s*칙\s*$", raw):
             # The structure reader keeps numbered articles of the supplement apart from the text before them.
-            raw = _extract_text_payload(path)[0]
+            raw = re.sub(r"(?m)^[ \t]*-[ \t]*\d+[ \t]*-[ \t]*\n?", "", _extract_text_payload(path)[0])
         tables = [side_by_side(table) or table for table in tables]
     instructions = instructions_from(raw)
     heading = common_heading(instructions)

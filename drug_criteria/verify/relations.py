@@ -11,8 +11,10 @@ import unicodedata
 from pypdf import PdfReader
 
 from drug_criteria.contracts.relations import RelationError, finish, validate
+from drug_criteria.parsing.benefit import side_by_side
 from drug_criteria.parsing.documents import ExtractionError, checked_hwp_tables, extract_document
 from drug_criteria.parsing.hira_drug import Popup
+from drug_criteria.parsing.sheet_tables import sheet_tables
 
 
 RAW_ROOTS = ("raw", "raw_benefit", "raw_law_pre2018")
@@ -81,8 +83,11 @@ class Sources:
 
     @lru_cache(maxsize=256)
     def tables(self, path, expected):
+        """The tables as the notice reader numbers them: a sheet per table, and the two editions of a correction side by side."""
         try:
-            return checked_hwp_tables(Path(path), expected)
+            path = Path(path)
+            tables = sheet_tables(path) if path.suffix == ".xlsx" else checked_hwp_tables(path, expected)
+            return [side_by_side(table) or table for table in tables]
         except (ExtractionError, ValueError, OSError):
             return None
 

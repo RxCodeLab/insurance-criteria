@@ -11,6 +11,7 @@ from drug_criteria.parsing.benefit import (
     annex_rows,
     attach_operative_text,
     common_heading,
+    instruction_targets,
     parse_comparison,
 )
 from drug_criteria.parsing.documents import ExtractionError
@@ -296,6 +297,32 @@ def test_item_and_title_cells_moved_by_one_column_still_name_their_criterion():
     assert entries[0]["new_text"].splitlines() == ["1. 감염이 의심되는 경우", "<삭제>", "2. 비급여로 함"]
 
 
+def test_a_part_without_its_own_header_splits_the_title_column_into_item_and_title():
+    header = [(0, "현 행", 1, 4), (4, "개 정", 1, 4)]
+    labels = [(column, label, 1, 2) for column, label in enumerate(["제  목", "세부인정사항"] * 2)]
+    labels = [(column * 2, label, 1, 2) for column, label, _, _ in labels]
+    material = [(0, "Ⅲ. 치료재료\n제2장 검사료", 1, 4), (4, "Ⅲ. 치료재료\n제2장 검사료", 1, 4)]
+    other = [(0, "Ⅳ. 신의료기술로 신청된 항목", 1, 4), (4, "Ⅳ. 신의료기술로 신청된 항목", 1, 4)]
+    entries, failures, _, _ = parse_comparison(grid([
+        header, labels, material,
+        [(0, "풍선카테터의 급여기준", 1, 2), (2, "1개 인정", 1, 2), (4, "풍선카테터의 급여기준", 1, 2), (6, "2개 인정", 1, 2)],
+        other,
+        [(0, "나683 눈물분비검사", 1, 1), (1, "<신 설>", 1, 1), (2, "<신 설>", 1, 2),
+         (4, "나683 눈물분비검사", 1, 1), (5, "비침습적 눈물띠높이검사", 1, 1), (6, "나683의 소정점수를 산정함.", 1, 2)]], cols=8))
+    assert not failures
+    assert [(entry["action"], entry["항목"], entry["제목"], entry["new_text"]) for entry in entries] == [
+        ("변경", "", "풍선카테터의 급여기준", "2개 인정"),
+        ("신설", "나683 눈물분비검사", "비침습적 눈물띠높이검사", "나683의 소정점수를 산정함.")]
+
+
+def test_an_instruction_may_leave_out_the_bracketed_explanation_of_a_title():
+    entries = [{"항목": "", "제목": title, "old_identity": None, "action": "신설"}
+               for title in ("동공부등검사-구심성동공장애검사\n(동공이 광원에 반응하는지 확인하는 경우)", "수술 중 이용료의 급여기준")]
+    named = "Ⅳ. 제1장 기본진료료 중 상기도 근기능운동란 다음에 동공부등검사-구심성동공장애검사란을 신설한다."
+    assert instruction_targets({"text": named}, entries) == [0]
+    assert instruction_targets({"text": "Ⅳ. 제1장 기본진료료 중 다른 검사란을 신설한다."}, entries) == []
+
+
 # --- the day a notice applies from ---
 
 def test_a_supplement_article_sets_the_first_day():
@@ -417,3 +444,27 @@ def test_a_delayed_clause_of_one_criterion_does_not_delay_the_others_of_its_item
     assert scope_matches(clause, named, []) and not scope_matches(clause, other, [])
     assert all(scope_matches("다만 가9 중환자실 입원료 개정규정은", entry, []) for entry in (named, other))
     assert scope_matches("가9 중환자실 입원료, 가15 다학제 통합진료료 항목의 급여기준은", other, [])
+
+
+def test_the_relation_check_reads_a_table_where_the_notice_reader_found_it(tmp_path, monkeypatch):
+    from hashlib import sha256
+    from drug_criteria.verify import relations
+    sheet = tmp_path / "001_대비표.xlsx"
+    workbook(sheet, [[("A", "누999 검사의 급여기준"), ("B", LONG)]])
+    sources = relations.Sources(tmp_path)
+    digest = sha256(sheet.read_bytes()).hexdigest()
+    assert [cell["text"] for cell in sources.tables(str(sheet), digest)[0]["cells"]] == ["누999 검사의 급여기준", LONG]
+
+    def edition(body):
+        return [{"rows": 1, "cols": 2, "cells": [
+            {"row": 0, "col": 0, "rowSpan": 1, "colSpan": 1, "text": "제목"},
+            {"row": 0, "col": 1, "rowSpan": 1, "colSpan": 1, "text": body}]}]
+
+    correction = {"index": 0, "rows": 2, "cols": 2, "cells": [
+        {"row": 0, "col": 0, "rowSpan": 1, "colSpan": 1, "text": "정정 전"},
+        {"row": 0, "col": 1, "rowSpan": 1, "colSpan": 1, "text": "정정 후"},
+        {"row": 1, "col": 0, "rowSpan": 1, "colSpan": 1, "text": "", "nested": edition("1회 인정")},
+        {"row": 1, "col": 1, "rowSpan": 1, "colSpan": 1, "text": "", "nested": edition("2회 인정")}]}
+    monkeypatch.setattr(relations, "checked_hwp_tables", lambda path, expected: [correction])
+    table, = sources.tables(str(tmp_path / "정정.hwp"), "0" * 64)
+    assert {(cell["row"], cell["col"]): cell["text"] for cell in table["cells"]}[1, 3] == "2회 인정"
