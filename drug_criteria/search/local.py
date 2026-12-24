@@ -303,8 +303,11 @@ def title_candidates(lookup, phrase, candidates, rows):
     return replace(candidates, titles=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])))
 
 
-# Everyday words the notices never use, with the name KDCA (독감) and MOHW (스케일링) give for the same thing.
-OFFICIAL_NAMES = {"독감": "인플루엔자", "스케일링": "치석제거"}
+# Everyday words the notices never use, with the official name health authorities and hospitals give for the same thing.
+OFFICIAL_NAMES = {
+    "독감": "인플루엔자", "스케일링": "치석제거", "위내시경": "상부소화관", "수면내시경": "진정내시경", "허리디스크": "추간판",
+    "목디스크": "추간판", "충치": "우식", "신경치료": "근관치료", "축농증": "부비동",
+}
 
 
 def search_words(lookup, phrase):
