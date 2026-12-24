@@ -27,7 +27,7 @@ h1{font-size:1.125rem;font-weight:600;line-height:1.4;margin:0 0 .5rem}
 #search-scope{margin:.35rem 0 0;word-break:keep-all;font-size:.875rem;line-height:1.5;color:var(--muted)}
 #query-help{margin:.2rem 0 0;font-size:.8125rem;line-height:1.4;color:var(--muted)}
 #query-help span{white-space:nowrap;font-variant-numeric:tabular-nums}
-.intro{margin:.5rem 0 0}.examples{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0}
+.intro{margin:.5rem 0 0}.examples{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0}.words{margin:.4rem 0 .9rem}
 .retry{font:inherit;font-weight:600;color:var(--accent);background:var(--bg);border:1px solid var(--control-line);border-radius:var(--radius);min-height:var(--control);padding:.2rem .65rem;cursor:pointer}
 .examples button{font:inherit;font-size:var(--small);color:var(--fg);background:var(--soft);border:1px solid var(--control-line);border-radius:var(--radius);min-height:var(--control);padding:.2rem .65rem;cursor:pointer}
 #results>.block{margin:1.5rem 0 0}

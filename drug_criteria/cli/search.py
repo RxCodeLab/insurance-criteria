@@ -2,6 +2,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 import webbrowser
 from dataclasses import dataclass
 from hashlib import sha256
@@ -632,6 +633,11 @@ def main() -> None:
         criterion_groups = rank_criteria(records, effective, candidates, records_of, brand=brand)
     all_products = product_results(products_index, phrase) if not oncology else []
 
+    def typed_word(typed, word):
+        typed = unicodedata.normalize("NFKC", typed)
+        at = typed.lower().find(word)
+        return word if at < 0 else typed[at:at + len(word)]
+
     def count_word(word):
         products, _ = search_records.read_published_products(
             args.site, key=product_query(word)[0], route=product_route(product_query(word)[0]), exact_key=compact_name(word))
@@ -641,7 +647,8 @@ def main() -> None:
                           and (matches(record, term) or named and title_names_brand(record["title"], named[0]))})
 
     words = [] if stage4b_targets or all_products or any(group.tier != "semantic" for group in criterion_groups) else (
-        offered_words([count_word(word) for word in search_words(lookup, effective)], len(by_key)))
+        [(typed_word(terms[0], word), count) for word, count in
+         offered_words([count_word(word) for word in search_words(lookup, effective)], len(by_key))])
     products = all_products if permitted({"area": "약제", "type": "약가기준 품목"}) else []
     documents = documents if not oncology and permitted({"type": "관련 고시문 및 첨부자료"}) else []
     document_groups = group_documents(documents)

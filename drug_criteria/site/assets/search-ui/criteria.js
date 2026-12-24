@@ -422,10 +422,10 @@ function offeredWords(){
   return current.words.found;
 }
 function wordsNode(found){
-  const node=el('p','‘'+view.query+'’ 전체와 일치하는 급여기준은 없습니다. 낱말로 찾기','examples');
+  const node=el('p','낱말로 찾기','examples words');
   const typed=q.value.normalize('NFKC');
   for(const [word,count] of found){
-    const label=typed.match(new RegExp(word,'i'))?.[0]||word;
+    const at=typed.toLowerCase().indexOf(word),label=at<0?word:typed.slice(at,at+word.length);
     const button=el('button',`${label} ${count.toLocaleString()}개`);
     button.type='button';
     button.addEventListener('click',()=>{q.value=label;commitInput();render();q.focus()});
