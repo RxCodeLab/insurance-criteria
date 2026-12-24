@@ -500,7 +500,7 @@ SPLIT = ("1. 아래와 같은 기준으로 인정함.\n- 아   래 -\n 가. 건�
          "     가)와 나)를 모두 충족하는 경우\n 다. 척추염\n  1) 투여대상\n     3개월 이상인 경우\n", "  2) 평가방법\n   가) 12주 후 평가함.\n")
 
 
-def test_criterion_lines_keep_the_text_and_one_set_of_levels_across_a_table():
+def test_criterion_lines_keep_the_text_and_one_contents_list_across_a_table():
     from drug_criteria.site.presentation.body import body_lines, contents_html, lines_html
     lines = body_lines(*SPLIT)
     contents = contents_html(lines, "r")
@@ -512,7 +512,6 @@ def test_criterion_lines_keep_the_text_and_one_set_of_levels_across_a_table():
     markup = lines_html(lines)
     assert all(f'id="r-item-{number}"' in markup for number in (1, 2, 3))
     assert '<strong class="notice-logic">모두 충족</strong>' in markup
-    assert next(line for line in lines if "평가방법" in line["text"])["level"] == 2
 
 
 def test_contents_list_every_sibling_or_stays_away():
@@ -528,4 +527,4 @@ def test_contents_list_every_sibling_or_stays_away():
 def test_criterion_items_line_up_whatever_space_the_source_uses():
     from drug_criteria.site.presentation.body import body_lines
     lines = body_lines("가) 첫째 항목임.\n\u3000나)\u00a0둘째 항목임.\n다)\u3000셋째 항목임.")
-    assert [(line["kind"], line["level"]) for line in lines] == [("item", 0)] * 3
+    assert [(line["kind"], line["rank"], line["indent"]) for line in lines] == [("item", 3, 0), ("item", 3, 2), ("item", 3, 0)]

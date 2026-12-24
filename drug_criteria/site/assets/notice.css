@@ -1,17 +1,13 @@
 .notice-body{font-weight:400}
 .notice-clause{font-weight:700}
 .notice-subclause{font-weight:600}
-.notice-line{display:block;--indent:calc(var(--level,0)*.85rem);padding-inline-start:var(--indent)}
-.notice-line[data-level="1"]{--level:1}.notice-line[data-level="2"]{--level:2}.notice-line[data-level="3"]{--level:3}
-.notice-line[data-level="4"]{--level:4}.notice-line[data-level="5"]{--level:5}.notice-line[data-level="6"]{--level:6}.notice-line[data-level="7"]{--level:7}
+.notice-line{display:block;--indent:calc(var(--in,0)*.3rem);padding-inline-start:var(--indent)}
 .notice-space{font-size:0}
 :is(.notice-item,.notice-note){padding-inline-start:calc(var(--indent) + 1.5rem);text-indent:-1.5rem;margin-top:.15rem}
 :is(.notice-item,.notice-note)>:is(.notice-clause,.notice-subclause,.notice-mark){display:inline-block;min-width:1.2rem;text-indent:0}
-.notice-text{padding-inline-start:calc(var(--indent) + 1.5rem)}
-.notice-text[data-level="0"]{padding-inline-start:0}
 .notice-note{font-size:.9375rem}
 .notice-heading{font-weight:700;margin-top:.6rem}
-.notice-heading[data-level="0"],.notice-heading[data-level="1"]{font-size:1.0625rem;margin-top:1.1rem}
+.notice-heading[aria-level="4"]{font-size:1.0625rem;margin-top:1.1rem}
 .notice-heading:focus{outline:2px solid var(--accent);outline-offset:2px}
 .notice-heading[id]{scroll-margin-top:1rem}
 .notice-divider{color:var(--muted);font-size:.875rem}

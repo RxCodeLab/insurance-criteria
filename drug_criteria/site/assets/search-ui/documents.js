@@ -103,7 +103,7 @@ function refreshDocuments(){
   const previous=view.documentsSection,wasOpen=previous?.open,focused=previous&&document.activeElement===previous.firstElementChild;
   view.documentsPending=false;
   view.documentsSection=documentsNode(view.documents,effective);
-  if(!view.documentsSection&&wasOpen&&data.documents.state==='ready')
+  if(!view.documentsSection&&(wasOpen||focused)&&data.documents.state==='ready')
     view.documentsSection=documentsSection(details=>details.append(el('p','검색어와 일치하는 문서가 없습니다.','meta')),0);
   if(wasOpen&&view.documentsSection)revealDetails(view.documentsSection);
   placeSection('sec-docs',view.documentsSection);
@@ -120,9 +120,9 @@ function documentsDeferred(current){
   return data.documents.state==='idle'&&!current.documentsWanted&&activeFilters.type!==documentFacets.type&&
     current.criteria.some(group=>group.tier!=='semantic');
 }
+const documentsUnread=current=>phasedSearch&&data.documents.state==='idle'&&current.supporting&&!searchLanes(current).oncology&&needsDocuments(current);
 function offerDocuments(current){
-  const offered=data.documents.state==='idle'&&documentsDeferred(current)&&matchesFilters(documentFacets)&&
-    !searchLanes(current).oncology&&needsDocuments(current);
+  const offered=documentsUnread(current)&&documentsDeferred(current)&&matchesFilters(documentFacets);
   if(offered===Boolean(current.documentsPending))return;
   current.documentsPending=offered;
   current.documentsSection=offered?documentsSection(details=>{
@@ -144,6 +144,7 @@ function ensureDocuments(){
     .catch(e=>{data.documents={rows:null,state:'failed'};refreshDocuments();console.error(e)});
 }
 function retryDocuments(){
+  if(view)view.documentsWanted=true;
   data.documents.state='idle';
   ensureDocuments();
 }

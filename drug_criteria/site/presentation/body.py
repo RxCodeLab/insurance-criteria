@@ -23,120 +23,99 @@ DIVIDER = re.compile(rf"{S}*-{S}*(?:아{S}*래|다{S}*음){S}*-{S}*")
 LOGIC = re.compile(rf"(?:(?:모두|동시에){S}*(?:만족|충족)|(?:중|가운데){S}*(?:하나|한{S}*가지|[1-9]{S}*(?:가지|개)){S}*이상)"
                    rf"(?![^\r\n.,]{{0,20}}(?:지{S}*(?:않|못|아니)|아니|없))")
 SENTENCE = re.compile(rf"(?:[.:,;]|경우|(?<!대상)자|함|임|음|것|이상|이하|미만|초과){S}*$")
-FRAGMENT = re.compile(rf"(?:[을를은는의와과및]|에서|으로|하여|되어|또는|까지|[~∼].*){S}*$|(?:생{S}*략|현행과{S}*같음|삭{S}*제){S}*\)?{S}*$")
+FRAGMENT = re.compile(rf"(?:[을를은는의와과및]|에서|으로|하여|되어|또는|까지|[~∼][^\r\n]*){S}*$|(?:생{S}*략|현행과{S}*같음|삭{S}*제){S}*\)?{S}*$")
 WORDS = re.compile(f"[^{SPACES}]+")
-LIST_CUE = re.compile("다음|아래")
 HEADING_LENGTH = 40
 CONTENTS = range(3, 21)
 CONTENTS_LABEL = 44
+INDENT_LIMIT = 16
 
 
 def _indent(text: str) -> int:
-    return len(re.match(f"{S}*", text)[0])
+    """Columns of leading space; an ideographic space is two wide."""
+    space = re.match(f"{S}*", text)[0]
+    return len(space) + space.count("\u3000")
 
 
 def _words(text: str) -> str:
     return " ".join(WORDS.findall(text))
 
 
-def _announces(item: dict, indent: int) -> bool:
-    return indent - item["indent"] > 1 or bool(LIST_CUE.search(item["text"]))
-
-
-def _parent_depth(path: list[dict], rank: int, ordinal: int, indent: int) -> int:
-    """How many open items stay above a new one.
-
-    The next number of an open list continues that list. A list that starts over in an outer style goes under the item
-    it is indented past only when that item announces a list ("다음", "아래") or the indent is clear (two or more).
-    Without that evidence it replaces the open list of its style.
-    """
-    same = [depth for depth, item in enumerate(path) if item["rank"] == rank]
-    following = [depth for depth in same if path[depth]["ordinal"] + 1 == ordinal]
-    if following:
-        return min(following, key=lambda depth: (abs(path[depth]["indent"] - indent), -depth))
-    if ordinal == 1:
-        inside = next((depth + 1 for depth in reversed(range(len(path))) if path[depth]["indent"] < indent), 0)
-        if inside and (not same or inside > same[-1]) and _announces(path[inside - 1], indent):
-            styled = next((depth for depth, item in enumerate(path) if item["rank"] > rank), len(path))
-            return max(inside, styled) if not same else inside
-    if same:
-        return min(same, key=lambda depth: (abs(path[depth]["indent"] - indent), -depth))
-    return next((depth + 1 for depth in reversed(range(len(path))) if path[depth]["rank"] < rank), 0)
-
-
 def body_lines(*parts: str) -> list[dict]:
-    """Every source line with its level. Joining one part's lines gives that part back unchanged.
+    """Every source line with its marker and the indent the notice gives it.
 
-    Parts are the prose around tables. They share one list, so numbering goes on after a table.
+    Joining one part's lines gives that part back unchanged. Position on screen comes from the source alone: which
+    item a restarted "1)" belongs to is often a reading of the notice, not something its numbering settles.
     """
-    lines, path = [], []
+    lines = []
     for part, match in ((part, match) for part, body in enumerate(parts) for match in LINE.finditer(body)):
         text, end = match.groups()
         if not text and not end:
             continue
-        line = {"text": text, "end": end, "kind": "text", "level": max(len(path) - 1, 0), "marker": None, "part": part,
-                "parent": None}
+        line = {"text": text, "end": end, "kind": "text", "marker": None, "rank": None, "indent": _indent(text), "part": part}
         rank, found = next(((rank, found) for rank, pattern in enumerate(MARKERS) if (found := pattern.match(text))), (0, None))
-        indent = _indent(text)
         if not _words(text):
             line["kind"] = "gap"
         elif found:
-            name = found[2].strip("().")
-            ordinal = int(name) if name.isdigit() else KOREAN_MARKERS.index(name) + 1
-            del path[_parent_depth(path, rank, ordinal, indent):]
-            line.update(kind="item", level=len(path), marker=found, parent=path[-1]["line"] if path else None)
-            path.append({"rank": rank, "ordinal": ordinal, "indent": indent, "text": text, "line": len(lines)})
+            line.update(kind="item", rank=rank, marker=found)
         elif DIVIDER.fullmatch(text):
             line["kind"] = "divider"
-        else:
-            note = NOTE.match(text)
-            if note:
-                line.update(kind="note", marker=note)
-            # Text set further out than the last item belongs to an outer one. Unindented text is often a wrapped line.
-            if path and indent < path[-1]["indent"] and (note or indent):
-                line["level"] = next((depth for depth in reversed(range(len(path))) if path[depth]["indent"] <= indent), 0)
+        elif found := NOTE.match(text):
+            line.update(kind="note", marker=found)
         lines.append(line)
     shown = [line for line in lines if line["kind"] not in ("gap", "divider")]
     for line, following in zip(shown, shown[1:]):
         name = line["text"][line["marker"].end():].strip(STRIP) if line["kind"] == "item" else ""
         line["heading"] = bool(name and len(name) <= HEADING_LENGTH and not SENTENCE.search(name) and not FRAGMENT.search(name)
-                               and _belongs_under(following, line))
+                               and (following["kind"] == "note" or following["indent"] > line["indent"]
+                                    or following["kind"] == "item" and following["rank"] > line["rank"]))
     return lines
 
 
-def _belongs_under(line: dict, heading: dict) -> bool:
-    """A deeper item, a note, or text indented past the heading. Anything else may be the rest of a wrapped line."""
-    if line["kind"] == "item":
-        return line["level"] > heading["level"]
-    return line["kind"] == "note" or _indent(line["text"]) > len(heading["marker"][1])
+def _ordinal(line: dict) -> int:
+    name = line["marker"][2].strip("().")
+    return int(name) if name.isdigit() else KOREAN_MARKERS.index(name) + 1
 
 
 def contents_items(lines: list[dict]) -> list[tuple[dict, int]]:
     """The outermost items when most are headings; otherwise those items with the headed lists under them; or none.
 
-    Every list is shown whole and under its parent, so nothing reads as "not covered".
+    Only for numbering that leaves no doubt: the outer style runs 1, 2, 3 once, and so does the next style inside
+    each outer item. Every list is shown whole and under its parent, so nothing reads as "not covered".
     """
-    groups = {}
-    for number, line in enumerate(lines):
-        if line["kind"] == "item":
-            groups.setdefault(line["parent"], []).append(number)
+    items = [line for line in lines if line["kind"] == "item"]
+    if not items:
+        return []
+    rank = min(line["rank"] for line in items)
+    if items[0]["rank"] != rank:
+        return []
 
-    def distinct(group):
-        return len({lines[number]["marker"][2] for number in group}) == len(group)
+    def running(group):
+        return [_ordinal(line) for line in group] == list(range(1, len(group) + 1))
 
     def titled(group):
-        return distinct(group) and 2 * sum(bool(lines[number].get("heading")) for number in group) >= len(group)
+        return 2 * sum(bool(line.get("heading")) for line in group) >= len(group)
 
-    outer = groups.get(None, [])
+    outer = [line for line in items if line["rank"] == rank]
+    if not running(outer):
+        return []
     if len(outer) in CONTENTS and titled(outer):
-        return [(lines[number], 0) for number in outer]
-    inner = {number: groups[number] for number in outer if len(groups.get(number, [])) > 1 and titled(groups[number])}
-    if not distinct(outer) or not any(len(group) in CONTENTS for group in inner.values()):
+        return [(line, 0) for line in outer]
+    inner = []
+    for line in items:
+        if line["rank"] == rank:
+            inner.append([])
+        elif not inner[-1] or line["rank"] == inner[-1][0]["rank"]:
+            inner[-1].append(line)
+        elif line["rank"] < inner[-1][0]["rank"]:
+            return []
+    listed = [group if len(group) > 1 and titled(group) else [] for group in inner]
+    if not all(running(group) for group in inner if titled(group)) or not any(len(group) in CONTENTS for group in listed):
         return []
     if len(outer) == 1:
-        return [(lines[number], 0) for number in inner[outer[0]]]
-    items = [(lines[item], depth) for number in outer for depth, group in ((0, [number]), (1, inner.get(number, []))) for item in group]
-    return items if len(items) in CONTENTS else []
+        return [(line, 0) for line in listed[0]]
+    entries = [(line, depth) for parent, group in zip(outer, listed) for depth, part in ((0, [parent]), (1, group)) for line in part]
+    return entries if len(entries) in CONTENTS else []
 
 
 def contents_label(line: dict) -> str:
@@ -163,8 +142,9 @@ def lines_html(lines: list[dict]) -> str:
             continue
         anchor = f' id="{line["anchor"]}" tabindex="-1"' if line.get("anchor") else ""
         heading, role = "", ""
+        position = f' style="--in:{min(line["indent"], INDENT_LIMIT)}"' if line["indent"] else ""
         if line.get("heading"):
-            heading, role = " notice-heading", f' role="heading" aria-level="{min(4 + line["level"], 6)}"'
+            heading, role = " notice-heading", f' role="heading" aria-level="{min(4 + line["rank"] // 2, 6)}"'
         content = _prose(text)
         if marker:
             css_class = "notice-mark" if kind == "note" else "notice-clause" if marker[2].endswith(".") else "notice-subclause"
@@ -172,7 +152,7 @@ def lines_html(lines: list[dict]) -> str:
                        f'{_prose(text[marker.end():])}')
         elif space := re.match(f"{S}+", text):
             content = f'<span class="notice-space">{space[0]}</span>{_prose(text[space.end():])}'
-        parts.append(f'<span class="notice-line notice-{kind}{heading}" data-level="{min(line["level"], 7)}"{role}{anchor}>{content}{line["end"]}</span>')
+        parts.append(f'<span class="notice-line notice-{kind}{heading}"{position}{role}{anchor}>{content}{line["end"]}</span>')
     return "".join(parts).replace("\r", "&#13;")
 
 

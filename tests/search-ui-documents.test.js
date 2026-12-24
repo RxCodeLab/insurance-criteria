@@ -218,3 +218,29 @@ for(const found of [true,false])test(`a search with a criterion downloads relate
   assert.equal(document.activeElement,section.firstElementChild);
   assert.match(section.textContent,found?/공식 문서/:/일치하는 문서가 없습니다/);
 });
+
+test('related documents can be chosen as a type before they are read, and a retry reads them again',async()=>{
+  const {createHash}=require('node:crypto');
+  const bytes=new TextEncoder().encode(JSON.stringify({schema_version:1,sources:[],benefit_members:[]}));
+  const coverage={pin:{content:'coverage/phase1.json',dataset:{sha256:createHash('sha256').update(bytes).digest('hex')}},
+    fetch:async()=>({ok:true,arrayBuffer:async()=>bytes}),controller:{current:()=>'',refreshLinks(){}}};
+  const criterion={key:'a',series:'mohw_drug',class_no:'142',title:'토르세미드 기준',body:'본문',action:'',sequence:'1:a',
+    effective_date:'20260101',notice_number:'2026-1'};
+  let failing=true;
+  const {run,calls}=page('?q='+encodeURIComponent('토르세미드'),url=>{
+    if(url==='documents-index.json'&&failing)throw new Error('offline');
+    return url==='search-index.json'?[criterion]:[];
+  },coverage,{filters:true,stage4b:{pinned:()=>({})}});
+  run("showStage4b=current=>{current.stage4bState='ready'}");
+  const settle=async check=>{for(let count=0;count<200&&!run(check);count++)await new Promise(resolve=>setTimeout(resolve,2));assert.ok(run(check),check)};
+  const requested=()=>calls.filter(call=>call.url==='documents-index.json').length;
+  await settle("Boolean(view.supporting&&view.documentsPending)");
+  run("activeFilters={type:criterionFacets(view.criteria[0][0]).type}");
+  assert.equal(run('documentsUnread(view)'),true);
+  run("activeFilters={};view.documentsWanted=true;ensureDocuments()");
+  await settle("data.documents.state==='failed'");
+  failing=false;
+  run('view.documentsWanted=false;retryDocuments()');
+  await settle("data.documents.state==='ready'");
+  assert.equal(requested(),2);
+});
