@@ -15,6 +15,7 @@ PUBLISHED_PLACEMENTS = {
     ("2018-97", "[339]recombinantbloodoagulationfactorix-fcfusionproteineftrenonacogα주사제"):
         "[339]recombinantbloodoagulationfactorix-fcfusionproteineftrenonacogα주사제",
     ("2026-133", "[일반원칙]일회용인공누액제"): "[일반원칙]일회용인공누액제",
+    ("2022-160", "[245]budesonide(micronized)"): "[245]budesonide(micronized)",
 }
 
 

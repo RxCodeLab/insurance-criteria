@@ -968,7 +968,7 @@ def test_same_title_reporting_and_mri_revisions_keep_independent_states(series_i
                      "source_url": f"https://www.law.go.kr/admRulInfoP.do?admRulSeq={sequence}"}],
     } for revision, item, title, domain, sequence, start, unverified, _, _ in cases]
     content, _ = assemble_coverage(PublicationRecords([], []), documents, inputs.series_notes, page_slugs,
-                                   as_of="20261206", reviewed_conflicts=[], reviewed_successions=[])
+                                   as_of="20261206", reviewed_conflicts=[], reviewed_successions=[], reviewed_renames=[])
     members = {row["revision_id"]: row for row in json.loads(content)["benefit_members"]}
     for revision, *_, day, state in cases:
         assert "conflicts" not in members[revision]

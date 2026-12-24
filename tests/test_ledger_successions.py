@@ -5,7 +5,7 @@ import pytest
 
 from drug_criteria.contracts.criteria_constants import norm_title
 from drug_criteria.contracts.ledger_successions import checked_successions
-from drug_criteria.contracts.paths import LEDGER_SUCCESSIONS
+from drug_criteria.contracts.paths import DATA, LEDGER_SUCCESSIONS
 from drug_criteria.l1.benefit_records import item_id, item_key, make_revision, revision_id
 from drug_criteria.l1.hira_guideline import link_revisions as link_guidelines, parse_item
 from drug_criteria.l1.hira_records import timeline
@@ -59,11 +59,16 @@ def drug_split(tmp_path):
 def test_tracked_succession_claims_are_well_formed():
     claims = json.loads(LEDGER_SUCCESSIONS.read_bytes())
     drug, benefit = checked_successions(claims, "mohw_drug"), checked_successions(claims, "mohw_benefit")
-    assert (len(drug), len(benefit)) == (5, 7)
+    # These links came from comparing the printed column with the earlier edition by program; the rest were read one by one.
+    printed_the_same = [row for row in benefit if "표기만 바꾸어 적었다" in row["finding"]]
+    assert (len(drug), len(benefit), len(printed_the_same)) == (5, 81, 71)
     assert {row["evidence"]["notice_no"] for row in drug} == {"2018-280", "2020-17", "2022-160", "2026-133", "2026-222"}
-    assert {row["evidence"]["notice_no"] for row in benefit} == {
-        "2019-221", "2021-183", "2022-283", "2023-56", "2023-228", "2025-130", "2026-107"}
-    assert not {"2018-185"} & {row["predecessor"]["notice_no"] for row in claims}
+    assert {row["evidence"]["notice_no"] for row in benefit if row not in printed_the_same} == {
+        "2019-221", "2021-183", "2021-206", "2022-26", "2022-283", "2023-56", "2023-228", "2024-159", "2025-130", "2026-107"}
+    # The later notices print these three with wording that no collected notice introduced, so each is confirmed for one day only.
+    assert sorted((row["evidence"]["notice_no"], row["predecessor"]["valid_from"], row["unverified_from"])
+                  for row in benefit if "unverified_from" in row) == [
+        ("2021-206", "20181101", "20181102"), ("2022-26", "20181101", "20181102"), ("2024-159", "20180401", "20180402")]
     assert {row["evidence"]["notice_no"] for row in claims if row["treatment"] == "merge"} == {
         "2018-280", "2021-183", "2022-283", "2025-130"}
 
@@ -395,3 +400,11 @@ def test_renamed_criteria_link_both_pages():
     del dates[0]["successor"], dates[1]["predecessor"]
     with pytest.raises(ValueError, match="이름 변경"):
         link_renamed_criteria({}, dates, paths, {"[1]old": "옛 이름", "[1]new": "새 이름"}, claims)
+
+
+def test_a_criterion_filed_under_a_shorter_name_has_a_history():
+    """엔토코트 was filed under a shorter name than its title gives, so its page and card could not say which edition applies."""
+    notices = json.loads((DATA / "versions.json").read_bytes())
+    histories, _ = consolidate_notices(notices, DATA / "normalized", raw=DATA / "raw")
+    edition, = histories["[245]budesonide(micronized)"]
+    assert (edition["valid_from"], edition["valid_to"], edition["source"]["notice_no"]) == ("20220701", None, "2022-160")

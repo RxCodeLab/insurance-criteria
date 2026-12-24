@@ -128,7 +128,7 @@ def replaces(entry, tail):
     before, held = named(entry["old_identity"]["제목"]), named(tail["title"])
     share, printed = letters_shown(entry["old_text"], tail["text"])
     if before == held:
-        return share >= 0.95 or printed < 20
+        return share >= 0.95 or not printed
     return printed >= 40 and share >= 0.95 and (
         before in held or held in before or SequenceMatcher(None, before, held, autojunk=False).ratio() >= 0.8)
 
