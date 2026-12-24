@@ -197,4 +197,5 @@ summary.ingredient-summary::after{display:none}
 .scope-citation{display:block}
 #care-date-scope,.has-results #query-help{display:none}
 .criterion :is(.older,.catalog)>summary{font-size:var(--small)}
+@media(min-width:601px){.criterion :is(.older,.catalog)>summary{padding-block:.2rem}}
 @media(max-width:600px){body.has-results{padding-top:1rem}.has-results #result-counts{flex-wrap:nowrap;gap:0 1rem;margin:.25rem -1rem 0 0;padding-inline-end:2.5rem;scroll-padding-inline:0 2.5rem;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(to left,transparent,#000 2.5rem)}.has-results #result-counts a{flex:none;white-space:nowrap}.has-results #search-filters{margin:.25rem 0 .5rem}.has-results #results>.block:first-child{margin-top:.75rem}}
