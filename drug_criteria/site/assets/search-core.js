@@ -24,9 +24,12 @@ const latinStarts=new Map();
 // 귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one, or to follow an
 // adjective as in 울혈성심부전. 암 ends the name of a cancer, so 암 검사 is in 자궁경부암검사.
 const opensApart=phrase=>/^[가-힣] /.test(phrase),startsAlone=phrase=>opensApart(phrase)&&phrase[0]!=='암';
+// 비소세포폐암 is the opposite of 소세포폐암, and 비호지킨림프종 of 호지킨림프종. The 비 of 마비환자 ends a word.
+const isOpposite=(text,at)=>/(?:(?:(?<![가-힣])|(?<=성))비 ?|(?<![a-z])non[- ]?)$/.test(text.slice(Math.max(at-5,0),at));
 function textAt(text,term){
+  const alone=startsAlone(term);
   let at=text.indexOf(term);
-  if(startsAlone(term))while(at>0&&/[가-힣]/.test(text[at-1])&&text[at-1]!=='성')at=text.indexOf(term,at+1);
+  while(at>0&&(isOpposite(text,at)||alone&&text[at-1]!=='성'&&/[가-힣]/.test(text[at-1])))at=text.indexOf(term,at+1);
   if(at<0||!/^[a-z]{2,4}$/.test(term))return at;
   if(!latinStarts.has(term))latinStarts.set(term,new RegExp(`(?<![a-zà-öø-ɏ])(?:${term}|[emu]${term}(?![a-zà-öø-ɏ]))`));
   const hit=text.match(latinStarts.get(term));
@@ -49,7 +52,7 @@ function spacedIn(text,phrase,compact=compactName(text)){
   const pattern=Array.from(phrase,char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*');
   for(const match of text.matchAll(new RegExp(pattern,'g'))){
     const parts=match[0].split(/\s+/),end=match.index+match[0].length;
-    if(joinsOthers(parts,text[match.index-1]??'',typed))continue;
+    if(isOpposite(text,match.index)||joinsOthers(parts,text[match.index-1]??'',typed))continue;
     if(parts.length<2||(parts[0].length>1||!/[가-힣]/.test(text[match.index-1]??''))&&
       (parts.some(part=>part.length>1)||!/[가-힣]/.test(text[end]??'')))return true;
   }
@@ -72,7 +75,7 @@ function proseAt(text,phrase){
   prosePattern.lastIndex=0;
   for(let match;match=prosePattern.exec(text);){
     const parts=match[0].split(' '),end=match.index+match[0].length,before=text[match.index-1]??'';
-    if(/^[0-9a-z]/.test(match[0])&&/[0-9a-z]/.test(before)||joinsOthers(parts,before,phrase))continue;
+    if(/^[0-9a-z]/.test(match[0])&&/[0-9a-z]/.test(before)||isOpposite(text,match.index)||joinsOthers(parts,before,phrase))continue;
     if(parts.length<2||(parts[0].length>1||!/[가-힣]/.test(before))&&
       (parts.at(-1).length>1||!/[가-힣]/.test(text[end]??'')))return [match.index,end];
   }
@@ -100,9 +103,10 @@ function officialPhrase(names,phrase){
   if(!rule)return phrase;
   // 유전성 혈관부종(HAE) says the same thing twice, and the title 난포자극호르몬 (FSH) 주사제 is written so.
   // 백혈병(AML) means the leukemia the abbreviation names, while B형간염 (HBV) means the disease and not only its virus.
-  const [,before,short='']=phrase.match(/^(.*[가-힣]) ?\(([0-9a-z/ -]+)\)$/i)||[],full=everydayOfficial.get(everydayKey(short))??'',same=everydayKey(full);
-  if(same&&(everydayKey(before).includes(same)||same.startsWith(everydayKey(before))))return before;
-  if(same&&same.endsWith(everydayKey(before)))return full.toLowerCase();
+  const [,before='',short='']=phrase.match(/^(.*[가-힣]) ?\(([0-9a-z/ -]+)\)$/i)||[],full=everydayOfficial.get(everydayKey(short))??'',same=everydayKey(full);
+  const named=everydayKey(before);
+  if(same&&same.endsWith(named)&&same!==named)return full.toLowerCase();
+  if(same&&(named.includes(same)||same.startsWith(named)||named.length>1&&same.includes(named)))return before;
   return phrase.replace(rule,(match,word,ending='')=>{
     // A search phrase is in lower case: HBV is b형간염 바이러스.
     const name=everydayOfficial.get(everydayKey(word)).toLowerCase();
@@ -120,10 +124,13 @@ function filedCancer(record){
   const path=record.series==='hira_onc'?(record.class_header||'').split(' › '):[];
   return path.length>2&&path[1]==='주요 암종별 항암요법'?path[2].replace(/^[\d-]+\.\s*/,'').split('(')[0].trim():'';
 }
-// 폐암 names the chapters 비소세포폐암 and 소세포폐암.
+// 폐암 names the chapters 비소세포폐암 and 소세포폐암, and 소세포폐암 only the second.
 function namesCancer(record,phrase){
   const asked=compactName(phrase);
-  return asked.length>1&&filedCancer(record).split('/').some(name=>compactName(name).endsWith(asked));
+  return asked.length>1&&filedCancer(record).split('/').some(name=>{
+    name=compactName(name);
+    return name.endsWith(asked)&&!name.endsWith('비'+asked);
+  });
 }
 const noticeCode=/^(?:(?:고시|공고)\s*)?제?\s*((?:19|20)[0-9]{2}-[0-9]{1,4})\s*호?$/;
 const codeShape=/^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z]|[0-9]{4}[0-9A-Z]{2}[A-Z]{3}|[A-Z][0-9]{4,5}|[가나다라마바사아자차카타파하거너더러머버서어저처고노도로모보소오조초][0-9]{2,4}(?:[가-힣][0-9]{1,2}|-[0-9]{1,3})?|[A-Z][0-9]{2}(?:\.[0-9]{1,3})?|[A-Z][0-9]{7}|[0-9]{6})$/;
@@ -140,7 +147,7 @@ const queryDate=/(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9
 const queryCancer=/(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁)암|n?sclc)(?!\S)/iu;
 const cancerShort={nsclc:'비소세포폐암',sclc:'소세포폐암'};
 // 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암, but 양성자 암 치료 is two words.
-const cancerApart=/(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))/g;
+const cancerApart=/(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액|골|설|부신|음경|중추신경계|메르켈세포|일차복막|고형) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))/g;
 // HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
 const cancerChapters={대장암:'직결장암'};
 const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;

@@ -57,7 +57,7 @@ _ASKED_NAME = re.compile(r"(?!(?:비?급여|선별급여|(?:건강)?보험|요�
 
 
 # 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암, but 양성자 암 치료 is two words.
-_CANCER_APART = re.compile("(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))")
+_CANCER_APART = re.compile("(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액|골|설|부신|음경|중추신경계|메르켈세포|일차복막|고형) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))")
 
 
 def asked_name(text: str) -> str:
@@ -129,13 +129,22 @@ def korean_phrase(text: str) -> bool:
     return bool(re.fullmatch(r"[가-힣 ]+", text))
 
 
+_OPPOSITE = re.compile("(?:(?:(?<![가-힣])|(?<=성))비 ?|(?<![a-z])non[- ]?)$")
+
+
+def _is_opposite(text: str, at: int) -> bool:
+    """비소세포폐암 is the opposite of 소세포폐암, and 비호지킨림프종 of 호지킨림프종. The 비 of 마비환자 ends a word."""
+    return bool(_OPPOSITE.search(text[max(at - 5, 0):at]))
+
+
 def text_in(text: str, phrase: str) -> bool:
     """CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR or uACR.
     간 수술 must not match 장시간 수술."""
-    if phrase in text and _starts_alone(phrase):
-        return bool(re.search(f"(?:(?<![가-힣])|(?<=성)){re.escape(phrase)}", text))
-    if phrase not in text or not re.fullmatch(r"[a-z]{2,4}", phrase):
-        return phrase in text
+    at, alone = text.find(phrase), _starts_alone(phrase)
+    while at > 0 and (_is_opposite(text, at) or alone and text[at - 1] != "성" and re.match("[가-힣]", text[at - 1])):
+        at = text.find(phrase, at + 1)
+    if at < 0 or not re.fullmatch(r"[a-z]{2,4}", phrase):
+        return at >= 0
     return bool(re.search(rf"(?<![a-zà-öø-ɏ])(?:{phrase}|[emu]{phrase}(?![a-zà-öø-ɏ]))", text))
 
 
@@ -167,7 +176,7 @@ def spaced_in(text: str, phrase: str) -> bool:
     text = unicodedata.normalize("NFKC", text).lower()
     for match in re.finditer(_GAP.join(map(re.escape, phrase)), text):
         parts = _SEARCH_WHITESPACE.split(match[0])
-        if _joins_others(parts, text[:match.start()][-1:], typed):
+        if _is_opposite(text, match.start()) or _joins_others(parts, text[:match.start()][-1:], typed):
             continue
         if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", text[:match.start()][-1:]))
                 and (max(map(len, parts)) > 1 or not re.match("[가-힣]", text[match.end():]))):
@@ -198,7 +207,8 @@ def prose_in(text: str, phrase: str) -> bool:
         return False
     for match in _prose_pattern(phrase).finditer(text):
         parts, before, after = match[0].split(" "), text[:match.start()][-1:], text[match.end():match.end() + 1]
-        if re.match("[0-9a-z]", match[0]) and re.match("[0-9a-z]", before) or _joins_others(parts, before, phrase):
+        if re.match("[0-9a-z]", match[0]) and re.match("[0-9a-z]", before) or _is_opposite(text, match.start()) or _joins_others(
+                parts, before, phrase):
             continue
         if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", before))
                 and (len(parts[-1]) > 1 or not re.match("[가-힣]", after))):
@@ -364,9 +374,9 @@ _CANCER_DRUGS = re.compile(r"(\S+(?:암|종|종양)|\S*백혈병) ?(?:항암제|
 
 
 def names_cancer(record: dict, phrase: str) -> bool:
-    """폐암 names the chapters 비소세포폐암 and 소세포폐암."""
+    """폐암 names the chapters 비소세포폐암 and 소세포폐암, and 소세포폐암 only the second."""
     names, asked = criterion_facets(record).get("cancer", "").split("/"), compact_name(phrase)
-    return len(asked) > 1 and any(compact_name(name).endswith(asked) for name in names)
+    return len(asked) > 1 and any(re.search(f"(?<!비){re.escape(asked)}$", compact_name(name)) for name in names)
 
 
 def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:

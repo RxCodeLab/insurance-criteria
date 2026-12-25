@@ -10,7 +10,7 @@ import pytest
 from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES
 from drug_criteria.search.criteria_slices import SLICE_BUCKETS, SLICE_CRITERIA, SLICE_ROOT, criteria_slices, slice_meta
 from drug_criteria.search.mfds_indexes import gram_bucket
-from drug_criteria.search.query_shape import phrase_in
+from drug_criteria.search.query_shape import criterion_facets, parse_query, phrase_in
 from drug_criteria.verify.source_slices import verify_search_slices
 
 ASSETS = Path(__file__).resolve().parents[1] / "drug_criteria/site/assets"
@@ -252,6 +252,33 @@ def test_a_cancer_with_a_drug_and_an_abbreviation_find_criteria_that_say_so(type
     first = json.loads(done.stdout)["groups"][0]
     assert (first["tier"], first["match"]) == ("whole_phrase", label)
     assert word in first["representative"]["title"] + first["representative"]["body"]
+
+
+@pytest.mark.parametrize(("typed", "chapter"), [
+    ("소세포폐암", "소세포폐암"), ("소세포폐암 atezolizumab", "소세포폐암"), ("SCLC", "소세포폐암"), ("호지킨림프종", "호지킨림프종"),
+    ("호지킨림프종 brentuximab", "호지킨림프종"), ("비호지킨림프종 rituximab", "비호지킨림프종"), ("골 암 항암제", "골암"),
+    ("중추신경계 암 항암제", "중추신경계암")])
+def test_a_cancer_never_lists_its_opposite(typed, chapter):
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if not site:
+        pytest.skip("published site only")
+    done = subprocess.run([sys.executable, "-m", "drug_criteria.cli.search", "--no-open", "--json", "--site", site, typed],
+                          text=True, capture_output=True)
+    assert done.returncode == 0, done.stderr[-1000:]
+    filed = [criterion_facets(group["representative"]).get("cancer") for group in json.loads(done.stdout)["groups"]
+             if group["tier"] == "whole_phrase"]
+    assert filed[0] == chapter
+    assert {"소세포폐암": "비소세포폐암", "호지킨림프종": "비호지킨림프종"}.get(chapter) not in filed
+
+
+def test_a_published_cancer_typed_apart_is_the_same_cancer():
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if not site:
+        pytest.skip("published site only")
+    rows = json.loads((Path(site) / "search-index.json").read_text(encoding="utf-8"))
+    names = {part.strip() for row in rows for part in criterion_facets(row).get("cancer", "").split("/")}
+    for name in sorted(name for name in names if re.fullmatch("[가-힣]+암", name)):
+        assert parse_query(f"{name[:-1]} 암 항암제")["query"] == f"{name} 항암제"
 
 
 @pytest.mark.parametrize("typed", ["유방암", "유방암 항암제", "폐암", "위암 항암제", "간암 1차", "대장암", "대장암 1차", "백혈병 항암제"])

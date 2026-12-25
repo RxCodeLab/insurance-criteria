@@ -36,10 +36,11 @@ def official_phrase(phrase: str) -> str:
     # 유전성 혈관부종(HAE) says the same thing twice, and the title 난포자극호르몬 (FSH) 주사제 is written so.
     # 백혈병(AML) means the leukemia the abbreviation names, while B형간염 (HBV) means the disease and not only its virus.
     if (match := _IN_BRACKETS.fullmatch(phrase)) and (name := _OFFICIAL.get(_key(match[2]))):
-        if _key(name) in _key(match[1]) or _key(name).startswith(_key(match[1])):
-            return match[1]
-        if _key(name).endswith(_key(match[1])):
+        full, named = _key(name), _key(match[1])
+        if full.endswith(named) and full != named:
             return name.lower()
+        if full in named or full.startswith(named) or len(named) > 1 and named in full:
+            return match[1]
 
     def official(match):
         # A search phrase is in lower case: HBV is b형간염 바이러스.

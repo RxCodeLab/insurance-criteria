@@ -131,6 +131,7 @@
 {"word": "PSMA", "official": "전립선특이막항원", "permit": "202401321"},
 {"word": "RA", "official": "류마티스 관절염", "source": "https://www.msdmanuals.com/ko/home/뼈-관절-근육-장애/관절-질환/류마티스-관절염-ra"},
 {"word": "SLE", "official": "전신홍반루푸스", "source": "https://www.ekjm.org/upload/42854946.pdf"},
+{"word": "SCLC", "official": "소세포폐암", "permit": "202303165"},
 {"word": "SMA", "official": "척수성근위축증", "permit": "202104217"},
 {"word": "T2DM", "official": "제2형 당뇨병", "source": "https://koreascience.kr/article/JAKO202111752550571.page"},
 {"word": "TAVI", "official": "경피적 대동맥판 삽입", "source": "https://repository.hira.or.kr/bitstream/2019.oak/742/2/TAVI%20%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%EB%B6%84%EC%84%9D%EC%9D%84%20%ED%86%B5%ED%95%9C%20%EC%9E%AC%ED%8F%89%EA%B0%80%20%EC%97%B0%EA%B5%AC.pdf"},
