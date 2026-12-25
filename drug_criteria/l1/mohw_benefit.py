@@ -180,6 +180,9 @@ def replaces(entry, tail):
     korean = [re.sub(r"[a-z0-9]+$", "", title) for title in (before, held)]
     if korean[0] == korean[1] and len(korean[0]) >= 8 and korean[0] in (before, held):
         before = held
+    # A title that names two materials may name them the other way round.
+    if sorted(before) == sorted(held) and len(held) >= 20:
+        before = held
     if before != held and not (before in held or held in before):
         names = SequenceMatcher(None, before, held, autojunk=False)
         if names.quick_ratio() < 0.8 or names.ratio() < 0.8:

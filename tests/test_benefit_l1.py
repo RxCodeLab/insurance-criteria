@@ -319,6 +319,20 @@ def test_a_numbered_list_is_left_alone_when_the_notice_does_not_fit_it(old, new)
     assert patch_list(old, new, GENES) is None
 
 
+def test_a_title_that_names_its_two_materials_the_other_way_round_stays_one_criterion():
+    """고시 2021-229 amends the two sensors of 2019-83 under a title that names them in the other order."""
+    single, combined = "“경피적 파형변이지수 측정용 SENSOR”", "“메트 헤모글로빈 측정용 SENSOR”"
+    text = f"1. {combined}는 파형변이지수를 포함하여 메트 헤모글로빈 등 다수의 항목을 측정하는 전극으로, 치료기간 중 1개 요양급여함."
+    first = change("측정 재료", "측정 재료", "종전 문구", text, f"{single} 및 {combined}의 급여기준")
+    later = change("측정 재료", "측정 재료", text, text.replace("등 다수", "총 헤모글로빈 등 다수"), f"{combined} 및 {single}의 급여기준")
+    records, issues = consolidate([notice("2019-83", "20190501", "20190429", first), notice("2021-229", "20210901", "20210830", later)])
+    assert len({record["item_id"] for record in records}) == 1 and not issues
+    assert [(record["valid_from"], record["valid_to"]) for record in records][-2:] == [("20190501", "20210901"), ("20210901", None)]
+    other = change("측정 재료", "측정 재료", text, text.replace("1개", "2개"), "“동맥혈 산소포화도 측정용 SENSOR” 및 “메트 헤모글로빈 측정용 SENSOR”의 급여기준")
+    records, _ = consolidate([notice("2019-83", "20190501", "20190429", first), notice("2021-229", "20210901", "20210830", other)])
+    assert len({record["item_id"] for record in records}) == 2
+
+
 def change(old_item, new_item, old, new, title="검사 A 기준"):
     rows = [(0, old_item, 1, 1), (1, title, 1, 1), (2, old, 1, 1)]
     rows += [(3, new_item, 1, 1), (4, title, 1, 1), (5, new, 1, 1)]
