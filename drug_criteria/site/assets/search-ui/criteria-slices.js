@@ -54,7 +54,7 @@ async function showSimilar(current){
   if(current!==view||current.criteria.length)return;
   const meaning=searchMeaning([current.query]);
   if(meaning.brand||meaning.terms.length!==1)return;
-  const found=await SearchCore.similarSlices(data.lookup.value,meaning.terms[0],sliceFile);
+  const found=await SearchCore.similarSlices(data.lookup.value,[meaning.terms[0],meaning.typed].filter(Boolean),sliceFile);
   if(meaning.key===searchMeaning([current.query]).key)showFound(current,found,meaning,true);
 }
 // The full index is large and slow to read on a phone, so it gives the product names and the similar criteria one

@@ -309,7 +309,7 @@ function criterionNode(items){
     if(evidence.textContent)article.append(evidence);
     if(items.matchType.includes('본문')&&!items.matched.link_only){
       const {terms:[query],typed}=criteriaMeaning([view?.query||'']);
-      const snippet=documentMatch(items.matched,[query,typed].filter(Boolean)),start=historicalMatch?null:article.querySelector('.text-start');
+      const snippet=documentMatch(items.matched,[query,typed].filter(Boolean),items.words),start=historicalMatch?null:article.querySelector('.text-start');
       // A card that shows the whole text already shows the words; one that shows the start shows them in its place.
       if(snippet&&start)start.replaceChildren(...snippet.childNodes);
       else if(snippet&&(historicalMatch||!article.querySelector('.criterion-text')))article.append(snippet);
@@ -401,7 +401,7 @@ function effectiveSearchTerms(terms){
 }
 function searchMeaning(terms){
   const effective=effectiveSearchTerms(terms),brand=brandQuery(data.hiraProducts.value,terms[0]||'');
-  const typed=SearchCore.typedName(SearchCore.parseQuery(terms[0]||'').literal,data.hiraProducts.value?.aliases||{},data.lookup.value,everydayWords);
+  const typed=SearchCore.typedName(SearchCore.parseQuery(terms[0]||'').literal,data.hiraProducts.value?.aliases||{},data.lookup.value,everydayWords,writtenWords);
   return {terms:effective,brand,typed,key:JSON.stringify([effective,brand?.[0]??null,typed])};
 }
 const criteriaMeaning=terms=>data.criteria.partial?data.criteria.meaning:searchMeaning(terms);
@@ -438,8 +438,11 @@ function rankedCriteria(terms){
     if(responsePin&&datedStatus()==='ready'&&!records.length&&!brand&&!assignments.size&&!navigational.size)
       candidates=SearchCore.benefitCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],standing);
     if(!brand&&!assignments.size&&!navigational.size&&
-       !records.some(record=>qualifies(record)&&SearchCore.namedInForce(record,effective[0]||'',standing)))
-      candidates=SearchCore.titleCandidates(records.some(qualifies)?null:data.lookup.value,effective[0]||'',candidates,(rows||[]).filter(qualifies),standing);
+       !records.some(record=>qualifies(record)&&SearchCore.namedInForce(record,effective[0]||'',standing))){
+      const silent=records.some(qualifies)?null:data.lookup.value,shown=(rows||[]).filter(qualifies);
+      candidates=SearchCore.titleCandidates(silent,effective[0]||'',candidates,shown,standing);
+      candidates=SearchCore.textCandidates(silent,[effective[0]||'',typed].filter(Boolean),candidates,shown,standing);
+    }
     return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational,typed});
   }
@@ -469,7 +472,7 @@ async function countWord(word){
   const products=hiraProductPin?await hiraQuery(word).catch(()=>null):null;
   const term=criteriaPhrase(SearchCore.parseQuery(word).literal,products?.aliases||{},data.lookup.value,everydayWords);
   const related=lookupCandidates(data.lookup.value,[term],data.criteria.codes).relations.flatMap(key=>data.criteria.byKey.get(key)||[]);
-  const found=[...matchingRecords([term],brandQuery(products,word),SearchCore.typedName(word,products?.aliases||{},data.lookup.value,everydayWords)),...related]
+  const found=[...matchingRecords([term],brandQuery(products,word),SearchCore.typedName(word,products?.aliases||{},data.lookup.value,everydayWords,writtenWords)),...related]
     .filter(record=>dateFiltered(record)&&matchesFilters(criterionFacets(record)));
   return [word,new Set(found.map(record=>record.key)).size];
 }
@@ -555,7 +558,9 @@ function readingNote(){
   const literal=SearchCore.parseQuery(queryTerms()[0]||'').literal;
   const [name]=SearchCore.productQuery(literal),ingredient=data.hiraProducts.value?.aliases?.[name];
   if(ingredient)return ingredient===name?'':`‘${literal}’ → 성분명 ‘${ingredient}’`;
-  return [...SearchCore.everydayNames(everydayWords,literal),...SearchCore.chapterNames(literal)].map(([word,official])=>`‘${word}’ → 고시 용어 ‘${official}’`).join(', ');
+  const [cancer,part]=SearchCore.cancerPart(everydayWords,literal);
+  return [...[...SearchCore.everydayNames(everydayWords,literal),...SearchCore.chapterNames(literal)].map(([word,official])=>`‘${word}’ → 고시 용어 ‘${official}’`),
+    ...part?[`공고에는 ${part} 구분이 없어 ${cancer} 기준을 모두 보입니다.`]:[]].join(', ');
 }
 function syncProcedureNote(section,heading){
   const text=readingNote();

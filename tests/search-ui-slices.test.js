@@ -128,6 +128,22 @@ test('similar criteria show from slices when nothing holds the query, and stay w
   assert.deepEqual(JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,group.tier]))')), [['c', 'semantic']]);
 });
 
+test('a text that holds the words close together shows from slices, ahead of similar criteria, with those words in its text', async () => {
+  const rows = [row('near', '치료재료 급여기준', '인공관절을 넣는 경우 슬관절 통증이 있어야 함'), row('far', '그 밖의 기준', '인공관절' + ' 다른 말'.repeat(20) + ' 슬관절'),
+    row('like', '비슷한 기준', '없음')];
+  const lookup = {targets: rows.map(({key}) => [key, '20250101']), aliases: {'슬관절': [2]}, forms: {}, formless: [0, 1, 2]};
+  const {run, until, release} = slicePage('슬관절 인공관절', {rows, lookup});
+  await until('view.criteria.length>0');
+  const early = shown(run).map(([key]) => key);
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false&&data.criteria.state==="ready"');
+  assert.deepEqual(early, shown(run).map(([key]) => key));
+  assert.equal(early[0], 'near');
+  assert.ok(!early.includes('far'));
+  assert.equal(run('view.criteria[0].matchType'), run('SearchCore.TEXT_WORDS'));
+});
+
 for (const [name, options] of [['missing', {broken: 'keys.json'}], ['outdated', {outdated: 'keys.json'}], ['stalled', {stall: 'keys.json'}]]) {
   test(`a ${name} order file leaves similar criteria to the full index`, async () => {
     const lookup = {targets: [['b', '20250101'], ['c', '20250101']], aliases: {'없는말': [1]}, forms: {}, formless: []};

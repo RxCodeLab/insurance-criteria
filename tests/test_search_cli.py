@@ -460,6 +460,7 @@ def test_a_title_match_needs_no_label_but_other_reasons_keep_theirs():
     group = lambda reason, matched=row: SimpleNamespace(match_type=reason, records=[row, other], matched=matched, tier="whole_phrase")
     assert group_summary(group("제목 문구 일치")) == ""
     assert group_summary(group("다른 이름으로 일치")) == "다른 이름으로 일치"
+    assert group_summary(group("본문에 낱말이 함께 나옴")) == "본문에 낱말이 함께 나옴"
     assert group_summary(group("제목 문구 일치", other)).startswith("다른 판의 제목 문구 일치")
 
 

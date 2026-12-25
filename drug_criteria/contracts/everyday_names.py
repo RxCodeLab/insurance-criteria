@@ -1,4 +1,4 @@
-"""Everyday words and abbreviations the notices do not use, each with the official name for the same thing.
+"""Everyday words and abbreviations, each with the name the notices use for the same thing.
 
 Every row of the table names the drug permit, or the public health page, that gives both words.
 """
@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROWS = json.loads(Path(__file__).with_name("everyday_names.json").read_text(encoding="utf-8"))
 EVERYDAY_NAMES = {row["word"]: row["official"] for row in ROWS}
+# Notices write these words too, so a search keeps the criteria that hold what was typed.
+ALSO_WRITTEN = [row["word"] for row in ROWS if row.get("also_written")]
 # Whole words only: 간질약 is a drug for epilepsy, but 간질성 폐질환 is a lung disease. An ending that names a drug, a test or
 # an operation stays as its own word. An abbreviation is read in either case, but not inside FDG-PET, CAD/CAM or
 # tenofovir AF, nor in MS Contin or PE tube, which name another thing. PET-CT is also written PET/CT and PET CT. The same rule is in search-core.js.

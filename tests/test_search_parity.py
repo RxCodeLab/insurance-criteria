@@ -10,10 +10,11 @@ from drug_criteria.cli import build_site, search as command
 from drug_criteria.cli.ingest import main as run_ingest
 from drug_criteria.contracts.coverage_dates import stands_on
 from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES, ROWS, everyday_names, official_phrase
+from drug_criteria.contracts.lookup_scoring import packed_lookup
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
-from drug_criteria.search.query_shape import criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, prose_in, spaced_in, typed_name, writes_name
+from drug_criteria.search.query_shape import cancer_part, criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, prose_in, spaced_in, typed_name, writes_name
 from drug_criteria.site.home import render_index_page
 from drug_criteria.site.presentation import search_report
 from drug_criteria.storage import search_records
@@ -587,7 +588,7 @@ def test_every_everyday_word_is_given_with_its_official_name_in_its_source():
     assert len(ROWS) == len(EVERYDAY_NAMES) and not EVERYDAY_NAMES.keys() & set(EVERYDAY_NAMES.values())
     for row in ROWS:
         assert re.fullmatch("[가-힣]{2,}|[A-Z][0-9A-Z]{1,4}(-[A-Z]{2})?", row["word"])
-        assert row.keys() in ({"word", "official", "permit"}, {"word", "official", "source"})
+        assert row.keys() - {"also_written"} in ({"word", "official", "permit"}, {"word", "official", "source"})
         if "source" in row:
             assert row["source"].startswith("https://")
             continue
@@ -605,7 +606,7 @@ READINGS = {"충치": "우식", "충치 치료": "우식", "충치치료비": "�
             "중증난치질환": "중증난치질환", "당뇨병": "당뇨병", "중풍 재활": "뇌졸중 재활",
             "COPD": "만성폐쇄성폐질환", "copd 환자": "만성폐쇄성폐질환", "PET검사": "양전자방출단층촬영 검사", "전립선암 PET": "전립선암 양전자방출단층촬영",
             "FDG-PET": "FDG-PET", "PET/CT": "양전자방출단층촬영", "pet ct 검사": "양전자방출단층촬영 검사", "PET-CT 촬영": "양전자방출단층촬영", "PETCT": "양전자방출단층촬영",
-            "양전자방출단층촬영(PET/CT)": "양전자방출단층촬영", "FDG-PET/CT": "FDG-PET/CT", "PET-CTA": "PET-CTA", "T2DM": "제2형 당뇨병", "뇌 CT": "뇌 CT", "PETER": "PETER", "NSCLC 1차": "비소세포폐암 1차",
+            "양전자방출단층촬영(PET/CT)": "양전자방출단층촬영", "FDG-PET/CT": "FDG-PET/CT", "PET-CTA": "PET-CTA", "T2DM": "제2형 당뇨병", "뇌 CT": "뇌 CT", "무릎 인공관절": "슬관절 인공관절", "어깨수술": "견관절 수술", "허리디스크 수술": "요추부 추간판 수술", "허리통증": "요통", "PETER": "PETER", "NSCLC 1차": "비소세포폐암 1차",
             "유전성 혈관부종(HAE)": "유전성 혈관부종", "관상동맥중재술 (PCI)": "관상동맥중재술", "난포자극호르몬 (FSH) 주사제": "난포자극호르몬 (FSH) 주사제",
             "HRT 요법": "호르몬대체요법", "ITI요법": "면역관용요법", "PCI 시술": "관상동맥중재술", "PET촬영": "양전자방출단층촬영", "ICU입원료": "중환자실 입원료",
             "COPD 약": "만성폐쇄성폐질환 약", "tenofovir AF": "tenofovir AF", "CAD CAM": "CAD CAM", "ıcu": "ıcu",
@@ -649,7 +650,7 @@ console.log(JSON.stringify([phrases.map(p=>[core.officialPhrase(names,p),core.cr
 
 
 CANCERS = {"유방암 항암제": "유방암", "폐암 치료제": "폐암", "백혈병 약": "백혈병", "대장암": "직결장암", "대장암 항암제": "직결장암",
-           "대장암 검사": "대장암 검사", "암 치료제": "암 치료제", "골수종 치료제": "골수종", "constructor": "constructor", "__proto__": "__proto__", "면역항암제": "면역항암제", "위암 면역항암제": "위암 면역항암제"}
+           "대장암 검사": "대장암 검사", "암 치료제": "암 치료제", "골수종 치료제": "골수종", "constructor": "constructor", "__proto__": "__proto__", "면역항암제": "면역항암제", "위암 면역항암제": "위암", "폐암 표적치료제": "폐암", "대장암 치료": "직결장암"}
 
 
 def test_the_criterion_a_query_names_leads_in_both_runtimes():
@@ -827,6 +828,64 @@ console.log(JSON.stringify([asked.map(text=>core.typedName(text,names,checked,ev
         groups = search.rank_published(records, phrase, search.Candidates(), lambda key: [row for row in records if row["key"] == key], brand=None,
                                        assignments={}, qualifies=lambda row: True, code="", typed=typed)
         assert browser == [group.records[0]["key"] for group in groups] == wanted[phrase, typed]
+
+
+def test_a_group_of_drugs_the_notices_do_not_set_apart_is_named_in_both_runtimes():
+    asked = {"폐암 표적치료제": ["폐암", "표적치료제"], "위암 면역항암제": ["위암", "면역항암제"], "폐암 항암제": [], "면역항암제": [], "NSCLC 면역항암제": ["비소세포폐암", "면역항암제"]}
+    script = "const core=require(process.argv[1]),[names,asked]=JSON.parse(process.argv[2]);console.log(JSON.stringify(asked.map(text=>core.cancerPart(names,text))))"
+    browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), json.dumps([EVERYDAY_NAMES, list(asked)])],
+                                        check=True, capture_output=True, text=True).stdout)
+    assert browser == [cancer_part(text) for text in asked] == list(asked.values())
+
+
+WORDS_TOGETHER = {
+    # The official reading and what was typed: both are looked for, and the words may stand in either order. The closer pair leads.
+    ("슬관절 인공관절", "무릎 인공관절"): ["title", "typed", "near", "ended"],
+    # 3제 is not 2제 or 13제.
+    ("3제 헬리코박터",): ["three"],
+    # A lone syllable is a word of its own: 뇌 is not in 뇌혈관.
+    ("뇌 조영제",): ["brain"],
+    # The tablet stays out of a search for an injection.
+    ("당뇨병 혈당 주사",): ["shot"],
+    # One word, an exact code or a related criterion has its own way to be found.
+    ("인공관절",): [], ("급여 인공관절",): [],
+}
+
+
+def test_words_close_together_in_a_text_are_found_in_both_runtimes():
+    """무릎 인공관절 found nothing: no text writes the two words side by side."""
+    def row(key, title, body, state="시행 중", date="20250101"):
+        return {"key": key, "title": title, "body": body, "aliases": "", "class_header": "", "class_no": "", "sequence": "1", "series": "",
+                "effective_date": date, "notice_number": "1", "care_state": state}
+    rows = [row("near", "치료재료 급여기준", "인공관절을 넣는 경우 슬관절 통증이 있어야 함"), row("title", "인공관절 치환술", "슬관절에 시행한 경우"),
+            row("typed", "재활 급여기준", "무릎 수술 뒤 인공관절 환자"), row("ended", "인공관절 치환술", "슬관절", state="종료"),
+            row("far", "그 밖의 기준", "인공관절" + " 다른 말" * 20 + " 슬관절"), row("one", "인공관절 재료", "고관절"),
+            row("three", "제균요법", "헬리코박터 감염에 3제 요법"), row("two", "제균요법", "헬리코박터 감염에 2제 요법 또는 13제"),
+            row("brain", "조영제 급여기준", "뇌 촬영"), row("vessel", "조영제 급여기준", "뇌혈관 촬영"),
+            row("shot", "Alpha 주사제", "당뇨병 환자의 혈당"), row("tablet", "Beta 경구제", "당뇨병 환자의 혈당")]
+    fixture = json.loads(LOOKUP_FIXTURE.read_text(encoding="utf-8"))["lookup"]
+    keys = [item["key"] for item in rows]
+    lookup = packed_lookup({**fixture, "targets": [[item["key"], item["effective_date"]] for item in rows], "codes": {}, "relations": {}, "aliases": {},
+                            "terms": {"당뇨병": [1200, [keys.index("shot")]], "혈당": [1200, [keys.index("shot")]]}, "title_terms": {}, "generic": ["급여", "기준"],
+                            "forms": {"injection": [keys.index("shot")]}, "formless": [at for at, key in enumerate(keys) if key not in ("shot", "tablet")]})
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{lookup,rows,asked}=JSON.parse(fs.readFileSync(0)),checked=core.checkedLookup(lookup);
+const records=rows.map(row=>core.searchableCriterion(row)),none={codes:[],relations:[],semantic:[]};
+const read=(phrases,candidates=none)=>(core.textCandidates(checked,phrases,candidates,records,row=>row.care_state).texts||[]).map(({row})=>row.key);
+console.log(JSON.stringify([asked.map(phrases=>read(phrases)),read(asked[0],{...none,codes:['one']})]))"""
+    browser, coded = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+        input=json.dumps({"lookup": lookup, "rows": rows, "asked": list(WORDS_TOGETHER)})).stdout)
+    read = search.checked_lookup(lookup)
+    assert browser == [[item["key"] for item in search.text_candidates(read, phrases, search.Candidates(), rows).texts] for phrases in WORDS_TOGETHER]
+    assert browser == list(WORDS_TOGETHER.values())
+    first, *_ = WORDS_TOGETHER
+    assert coded == [] and not search.text_candidates(read, first, search.Candidates(codes=("one",)), rows).texts
+    # They come after a text that holds the phrase and before the similar ones, and say how they were found.
+    found = search.text_candidates(read, first, search.Candidates(semantic=("one",)), rows)
+    groups = search.rank_published([], first[0], found, lambda key: [item for item in rows if item["key"] == key], brand=None,
+                                   assignments={}, qualifies=lambda item: True, code="")
+    assert [(group.records[0]["key"], group.tier, group.match_type) for group in groups] == [
+        *((key, "whole_phrase", search.TEXT_WORDS) for key in WORDS_TOGETHER[first]), ("one", "semantic", groups[-1].match_type)]
 
 
 def test_asking_for_a_drug_leads_with_drugs_in_both_runtimes():

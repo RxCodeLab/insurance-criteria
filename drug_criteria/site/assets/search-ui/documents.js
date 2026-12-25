@@ -2,12 +2,20 @@ const roleRanks=__ROLE_RANKS__;
 const roleRank=role=>roleRanks[role]??Object.keys(roleRanks).length;
 const byRole=(a,b)=>roleRank(a.role)-roleRank(b.role)||a.ordinal-b.ordinal;
 function groupDocuments(records){return groupsBy(records,'sequence').map(items=>items.sort(byRole)).sort((a,b)=>byNewest(a[0],b[0]))}
-function documentMatch(record,terms){
+function documentMatch(record,terms,words=[]){
   const body=record.body.replace(/\s+/g,' ').trim(),folded=body.toLowerCase();
   let hit;
-  if(terms.some(value=>hit=SearchCore.proseAt(folded,value))){
-    const [at,to]=hit,start=Math.max(0,at-24),end=to+48,match=el('p',undefined,'document-match');
-    match.append(start?'…':'',body.slice(start,at),el('mark',body.slice(at,to)),body.slice(to,end),end<body.length?'…':'');
+  const marks=words.length?(SearchCore.closestWords(folded,words)?.spots||[]).sort((a,b)=>a[0]-b[0]):terms.some(value=>hit=SearchCore.proseAt(folded,value))?[hit]:[];
+  if(marks.length){
+    const end=marks.at(-1)[1]+48,match=el('p',undefined,'document-match');
+    let shown=Math.max(0,marks[0][0]-24);
+    if(shown)match.append('…');
+    for(const [at,to] of marks){
+      if(at<shown)continue;
+      match.append(body.slice(shown,at),el('mark',body.slice(at,to)));
+      shown=to;
+    }
+    match.append(body.slice(shown,end),end<body.length?'…':'');
     return match;
   }
   const date=dateLabel(record.effective_date);

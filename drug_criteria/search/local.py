@@ -11,7 +11,7 @@ from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     CANCER_CHAPTERS, collapse_search_whitespace, compact_name, criterion_facets, criterion_matches_brand, files_opposite, korean_phrase, normalize_query_text as normalize_search_text,
-    phrase_in, prose_in, search_phrase, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
+    phrase_in, prose_in, prose_spots, search_phrase, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
 )
 
 
@@ -100,6 +100,9 @@ WORD_LIMIT = 3
 WORD_SHARE = 0.05
 TIER_LABELS = {"semantic": "유사 기준"}
 TITLE_WORDS = "제목에 낱말 모두 포함"
+TEXT_WORDS = "본문에 낱말이 함께 나옴"
+# How far apart, in characters, the words may stand in a text and still speak of one thing.
+WORDS_APART = 60
 LOOKUP_LIMIT = 10
 SIMILAR_NOTE = "입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다."
 LOOKUP_ORDER = ("score", "date", "target")
@@ -113,6 +116,7 @@ class Candidates:
     relations: tuple[str, ...] = ()
     semantic: tuple[str, ...] = ()
     titles: tuple[dict, ...] = ()
+    texts: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -300,21 +304,28 @@ def filed_title(row):
     return " ".join((row["title"], cancer, *(word for word, chapter in CANCER_CHAPTERS.items() if chapter == cancer)))
 
 
+def _typed_words(phrase):
+    return [word for word in lookup_words(phrase) if word not in ASKING and not word.isdigit()]
+
+
+def _numbers(phrase):
+    """3제 and 2제 name different criteria, so a number has to be there too. So does a lone letter: 비타민 D, A 형 간염."""
+    return [rf"(?<![0-9.]){re.escape(number)}(?![0-9])"
+            for number in re.findall(r"[0-9]+(?:[.~-][0-9]+)*[가-힣a-z%]*", normalize_search_text(phrase))] + [
+            rf"(?<![a-z]){word}(?![a-z])" for word in lookup_words(phrase) if re.fullmatch("[a-z]", word)]
+
+
 def title_candidates(lookup, phrase, candidates, rows):
     """Criteria whose title holds every word, however far apart the words are: those in force first, then titles with every
     typed word before those with every word that says something, then the shortest title. The second kind needs the lookup,
     which is left out when a text already holds the whole phrase."""
-    typed = [word for word in lookup_words(phrase) if word not in ASKING and not word.isdigit()]
+    typed = _typed_words(phrase)
     # A title rarely says the dosage form, so a query that names one keeps the form-checked order.
     telling = content_words(lookup, phrase) if lookup and not query_forms(lookup["scoring"], lookup_words(phrase))[0] else []
     sets = [words for words in (typed, telling) if len(words) > 1 and any(len(word) > 1 for word in words)]
     if not sets or candidates.codes or candidates.relations:
         return candidates
-    # 3제 and 2제 name different criteria, so a number has to be in the title too.
-    numbers = [rf"(?<![0-9.]){re.escape(number)}(?![0-9])"
-               for number in re.findall(r"[0-9]+(?:[.~-][0-9]+)*[가-힣a-z%]*", normalize_search_text(phrase))]
-    # So does a lone letter: 비타민 D, A 형 간염.
-    numbers += [rf"(?<![a-z]){word}(?![a-z])" for word in lookup_words(phrase) if re.fullmatch("[a-z]", word)]
+    numbers = _numbers(phrase)
     found = {}
     for row in rows:
         title, filed = compact_name(row["title"]), filed_title(row)
@@ -325,6 +336,68 @@ def title_candidates(lookup, phrase, candidates, rows):
             if row["key"] not in found or edition < found[row["key"]][0]:
                 found[row["key"]] = edition, (ended, sets[rank] is not typed, len(title), row["key"]), row
     return replace(candidates, titles=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])))
+
+
+def _word_spots(text, word):
+    # A Latin word or a lone syllable has to be a word of its own, as in title_has.
+    own = "a-z" if re.fullmatch("[a-z]+", word) else "가-힣" if len(word) == 1 else None
+    return [match.start() for match in re.finditer(rf"(?<![{own}]){re.escape(word)}(?![{own}])", text)] if own else list(prose_spots(text, word))
+
+
+def text_words(lookup, phrase):
+    """The words a text has to hold: those that say something, or else every typed word but the dosage form and "약"."""
+    scoring, words = lookup["scoring"], content_words(lookup, phrase)
+    _, form_words = query_forms(scoring, lookup_words(phrase))
+    typed = [word for word in _typed_words(phrase) if word not in form_words and word not in scoring["classes"]["ignored"]]
+    return [*(word for word in typed if re.fullmatch("[가-힣]", word)), *(words if len(words) > 1 else [word for word in typed if len(word) > 1])]
+
+
+def closest_words(text, words):
+    """The shortest stretch of a normalized text that holds every word, as the distance between their starts, or None."""
+    spots = [_word_spots(text, word) for word in words]
+    if not all(spots):
+        return None
+    apart = []
+    for start in spots[0]:
+        near = [start, *(min(other, key=lambda spot: (abs(spot - start), spot)) for other in spots[1:])]
+        apart.append(max(near) - min(near))
+    return min(apart, default=0)
+
+
+def text_candidates(lookup, phrases, candidates, rows):
+    """When nothing holds the whole phrase: criteria that hold every word that says something, in the title or close
+    together in the text. phrases are the official reading and, where notices write it too, what was typed.
+
+    Those in force come first, then the asked dosage form, then a drug if one is asked for, then the criterion whose
+    title says the last word (the thing itself: 치매 MRI), more words in the title, words closer together, the shortest title."""
+    if not lookup or candidates.codes or candidates.relations:
+        return candidates
+    scoring, found = lookup["scoring"], {}
+    keys = lambda targets: {lookup["targets"][target][0] for target in targets}
+    for reading, phrase in enumerate(phrases):
+        asked = lookup_words(phrase)[:scoring["terms"]["words"]]
+        words = text_words(lookup, phrase)
+        if len(words) < 2:
+            continue
+        numbers, (forms, form_words) = _numbers(phrase), query_forms(scoring, asked)
+        shaped, formless = keys(target for name in forms for target in lookup["forms"].get(name, ())), keys(lookup["formless"])
+        drug = bool(forms) or drug_asked(scoring, [(word, known_stem(lookup, word)) for word in asked if word not in form_words])
+        for row in rows:
+            if forms and row["key"] not in shaped and row["key"] not in formless:
+                continue
+            filed = filed_title(row)
+            rest = [word for word in words if not title_has(filed, word)]
+            text = normalize_search_text(row["body"]) if rest or numbers else ""
+            apart = closest_words(text, rest) if rest else 0
+            if apart is None or apart > WORDS_APART or not all(re.search(number, compact_name(f"{row['title']} {text}")) for number in numbers):
+                continue
+            ended = not stands(row)
+            edition = ended, -int(row.get("effective_date") or 0), row.get("sequence") or ""
+            if row["key"] not in found or edition < found[row["key"]][0]:
+                found[row["key"]] = edition, (ended, bool(forms) and row["key"] not in shaped,
+                                              drug and not row["key"].startswith(("[", "hira_onc:")), words[-1] in rest, len(rest), apart,
+                                              reading, len(compact_name(row["title"])), row["key"]), row
+    return replace(candidates, texts=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])))
 
 
 def search_words(lookup, phrase):
@@ -343,14 +416,19 @@ def term_points(rule: dict, entry) -> dict[int, int]:
     return {target: weight * rule["scale"] // (rule["offset"] + position) for position, target in enumerate(posting)}
 
 
+def drug_asked(scoring: dict, stems: list[tuple[str, str]]) -> bool:
+    """"치매약" and "B형간염 약" ask for a drug, not for a test that names the disease."""
+    ignored = scoring["classes"]["ignored"]
+    return any(stem in ignored or stem != word and word.startswith(stem) and word[len(stem):] in ignored for word, stem in stems)
+
+
 def term_scores(lookup: dict, words: list[str]) -> list[tuple[int, tuple[int, ...]]]:
     rule = lookup["scoring"]["terms"]
     terms = lookup["terms"]
     forms, form_words = query_forms(lookup["scoring"], words)
     ignored = set(lookup["scoring"]["classes"]["ignored"])
     stems = [(word, known_stem(lookup, word)) for word in words if word not in form_words]
-    # "치매약" and "B형간염 약" ask for a drug, not for a test that names the disease.
-    drug = any(stem in ignored or stem != word and word.startswith(stem) and word[len(stem):] in ignored for word, stem in stems)
+    drug = drug_asked(lookup["scoring"], stems)
     words = [stem for _, stem in stems if stem not in ignored]
     unique = list(dict.fromkeys(words))
     bigrams = [f"{first} {second}" for first, second in zip(words, words[1:])] if rule["bigrams"] else []
@@ -636,6 +714,14 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
             members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
             ranked.append(((2, -7 if in_force(titled) else -4.5, index),
                            CriterionGroup("whole_phrase", members, TITLE_WORDS, titled, matching[0])))
+    for index, row in enumerate(candidates.texts):
+        if found.get(row["key"]):
+            continue
+        editions = records_of(row["key"])
+        if matching := sorted((record for record in editions if qualifies(record)), key=member_key):
+            found[row["key"]] = matching
+            members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
+            ranked.append(((2, 0 if in_force(row) else 1, index), CriterionGroup("whole_phrase", members, TEXT_WORDS, row, matching[0])))
     direct = [group for _, group in sorted(ranked, key=lambda entry: entry[0])]
     for key in candidates.relations:
         if found.get(key):

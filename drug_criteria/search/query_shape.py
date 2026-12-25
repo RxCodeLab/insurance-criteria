@@ -5,7 +5,7 @@ from functools import lru_cache
 from drug_criteria.contracts.criteria_constants import PUMMYEONG
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.coverage_dates import parse_date
-from drug_criteria.contracts.everyday_names import everyday_names, official_phrase
+from drug_criteria.contracts.everyday_names import ALSO_WRITTEN, everyday_names, official_phrase
 from drug_criteria.contracts.procedure_names import name_key
 from drug_criteria.contracts.stage4b import exact_key, known_code
 from drug_criteria.contracts.text_normalization import compact_name
@@ -201,14 +201,10 @@ def _prose_pattern(phrase: str):
     return re.compile(re.sub("(?<=[가-힣])(?=.)|(?<=.)(?=[가-힣])", " ?", re.escape(squeezed(phrase))))
 
 
-def prose_in(text: str, phrase: str) -> bool:
-    """The phrase in a normalized text, whatever the spaces beside its Korean: 만성 폐쇄성 폐질환 is in 만성폐쇄성폐질환.
+def prose_spots(text: str, phrase: str):
+    """Where a phrase stands in a normalized text, whatever the spaces beside its Korean: 만성 폐쇄성 폐질환 is in 만성폐쇄성폐질환.
     Where spaces split the match, a lone character at either end has to be a whole word: 에도반 is not in 에도 반드시.
     A letter or digit that opens the phrase has to start a word: 2형 당뇨병 is not in 제12형당뇨병."""
-    if text_in(text, phrase):
-        return True
-    if len(phrase) > 512 or not re.search("[가-힣]", phrase):
-        return False
     for match in _prose_pattern(phrase).finditer(text):
         parts, before, after = match[0].split(" "), text[:match.start()][-1:], text[match.end():match.end() + 1]
         if re.match("[0-9a-z]", match[0]) and re.match("[0-9a-z]", before) or _is_opposite(text, match.start()) or _joins_others(
@@ -216,8 +212,12 @@ def prose_in(text: str, phrase: str) -> bool:
             continue
         if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", before))
                 and (len(parts[-1]) > 1 or not re.match("[가-힣]", after))):
-            return True
-    return False
+            yield match.start()
+
+
+def prose_in(text: str, phrase: str) -> bool:
+    return text_in(text, phrase) or (len(phrase) <= 512 and bool(re.search("[가-힣]", phrase))
+                                     and any(True for _ in prose_spots(text, phrase)))
 
 
 def phrase_in(field: str, phrase: str) -> bool:
@@ -373,8 +373,9 @@ def procedure_name(phrase: str, lookup: dict | None):
     return names.get(name_key(phrase)) if names else None
 
 
-# "유방암 항암제" asks for the drugs filed under 유방암.
-_CANCER_DRUGS = re.compile(r"(\S+(?:암|종|종양)|\S*백혈병) ?(?:항암제|항암약|항암주사|항암치료|항암요법|항암|치료제|치료약|약)")
+# "유방암 항암제" asks for the drugs filed under 유방암. No official list sets the targeted or immune drugs apart.
+_CANCER_DRUGS = re.compile(r"(\S+(?:암|종|종양)|\S*백혈병) ?(?:(표적치료제|표적치료|표적항암제|면역항암제|면역치료제|면역치료)|"
+                           r"항암제|항암약|항암주사|항암치료|항암요법|항암|치료제|치료약|치료|약)")
 
 
 def names_cancer(record: dict, phrase: str) -> bool:
@@ -408,15 +409,22 @@ def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
     return phrase
 
 
+def cancer_part(phrase: str) -> list[str]:
+    """The cancer and the group of drugs in "폐암 표적치료제", which is answered with every drug for the cancer."""
+    match = _CANCER_DRUGS.fullmatch(official_phrase(phrase))
+    return [match[1], match[2]] if match and match[2] else []
+
+
 def typed_name(phrase: str, aliases: dict, lookup: dict | None = None) -> str:
     """와파린 is searched as warfarin and Cystostomy as 방광루설치술, but a criterion that writes 와파린 or Cystostomy
-    holds what was typed. An abbreviation is read as its Korean term, and some criteria print only the abbreviation."""
+    holds what was typed. So does one that writes 무릎, which is searched as 슬관절. An abbreviation is read as its
+    Korean term, and some criteria print only the abbreviation."""
     key, _ = product_query(phrase)
     if aliases.get(key):
         return key if len(key) > 1 and aliases[key] != key else ""
     if procedure_name(phrase, lookup):
         return name_key(phrase)
-    return phrase if any(word.isascii() for word, _ in everyday_names(phrase)) else ""
+    return phrase if any(word.isascii() or word in ALSO_WRITTEN for word, _ in everyday_names(phrase)) else ""
 
 
 def writes_name(record: dict, typed: str) -> bool:

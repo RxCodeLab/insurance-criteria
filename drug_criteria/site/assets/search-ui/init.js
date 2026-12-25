@@ -4,7 +4,8 @@ const recovery=document.querySelector('#search-recovery'),sectionRecovery=docume
 const barInput=q.parentElement;
 const coveragePin=document.querySelector('meta[name="coverage-phase1"]');
 const phasedSearch=Boolean(coveragePin&&stage4bSite);
-const everydayWords=JSON.parse(document.querySelector('meta[name="everyday-names"]')?.content||'{}');
+const everydayMeta=document.querySelector('meta[name="everyday-names"]'),everydayWords=JSON.parse(everydayMeta?.content||'{}');
+const writtenWords=(everydayMeta?.dataset?.written||'').split(' ');
 const newestNotices=JSON.parse(document.querySelector('meta[name="newest-notices"]')?.content||'{}');
 const coverageDates=typeof coverageDate==='undefined'?null:coverageDate;
 const stickyObserver=new ResizeObserver(updateScrollMargin);

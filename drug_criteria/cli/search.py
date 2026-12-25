@@ -20,7 +20,7 @@ from drug_criteria.contracts.site_series import (
     series_evidence, series_name, stay_line,
 )
 from drug_criteria.search.local import (
-    SIMILAR_NOTE, TIER_LABELS, TITLE_WORDS, CriterionGroup, benefit_candidates, offered_words, search_words, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
+    SIMILAR_NOTE, TIER_LABELS, TITLE_WORDS, CriterionGroup, benefit_candidates, offered_words, search_words, text_candidates, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
     named_in_force, rank_criteria, rank_published, role_rank, search_phrase, stands,
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
@@ -28,7 +28,7 @@ from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET
 from drug_criteria.search.products import price_groups, product_groups, product_results
 from drug_criteria.search.mfds_indexes import published_permits
 from drug_criteria.search.stage4b import material_context, resolve_published, scope_status
-from drug_criteria.search.query_shape import (brand_query, compact_name, criteria_phrase, criterion_facets, facet_matches, parse_query, procedure_name,
+from drug_criteria.search.query_shape import (brand_query, cancer_part, compact_name, criteria_phrase, criterion_facets, facet_matches, parse_query, procedure_name,
                                               product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand, typed_name, writes_name)
 from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header, stage4b_target_lines
 from drug_criteria.site.urls import criterion_path
@@ -647,8 +647,10 @@ def main() -> None:
 
     if coverage and target_day and not (brand or assignments or navigational or any(
             qualifies(record) and named_in_force(record, effective) for record in records)):
-        candidates = title_candidates(None if any(map(qualifies, records)) else lookup, effective, candidates,
-                                      [row for editions in by_key.values() for row in editions if qualifies(row)])
+        silent = lookup if not any(map(qualifies, records)) else None
+        shown = [row for editions in by_key.values() for row in editions if qualifies(row)]
+        candidates = text_candidates(silent, [effective, *([typed] if typed else [])],
+                                     title_candidates(silent, effective, candidates, shown), shown)
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,
                                           assignments=assignments, qualifies=qualifies, code=code, navigational=navigational, typed=typed)
@@ -768,6 +770,8 @@ def main() -> None:
     elif not aliases.get(product_query(parsed["literal"])[0]):
         for word, official in everyday_names(parsed["literal"]):
             print(f"‘{word}’ → 고시 용어 ‘{official}’")
+        if part := cancer_part(parsed["literal"]):
+            print(f"공고에는 {part[1]} 구분이 없어 {part[0]} 기준을 모두 보입니다.")
     if empty is not None and not criterion_groups:
         from drug_criteria.search.response import empty_state_line
         print(f"\n{empty_state_line(empty, published_inputs.coverage['response_feeds'])}")
