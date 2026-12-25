@@ -43,6 +43,7 @@ def source_texts(documents):
             for field in ("title", "body", "source_body", "class_header", "aliases"):
                 if text := entry.get(field):
                     yield text
+            yield from entry.get("addendum", ())
             for table in walk_tables(entry.get("tables", ())):
                 cells = [cell.get("text", "") for cell in table.get("cells", ())]
                 yield from cells

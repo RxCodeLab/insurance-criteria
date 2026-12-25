@@ -249,11 +249,11 @@ def build_html_report(terms: list[str], records: list[dict],
             if record.get("notice_url"):
                 link = (f"<p><a href='{html.escape(record['notice_url'], quote=True)}' target='_blank' rel='noopener'>"
                         f"{html.escape(notice)} 원문 (심평원 게시판)</a></p>" + (link if record.get("book_pages") else ""))
-            details = (series_evidence(record, date_label) + [f"부칙 {article}" for article in record.get("addendum", ())]
-                       + notice_history_lines(record, date_label))
+            details = (series_evidence(record, date_label) + notice_history_lines(record, date_label))
             if record.get("attachment_name"):
                 details.append(attachment_label(record))
             facts = f'<p>{html.escape(" · ".join(details))}</p>' if details else ""
+            facts += "".join(f"<p style='white-space:pre-line'>부칙 {html.escape(article)}</p>" for article in record.get("addendum", ()))
             summary = f"<span class='ver'>{html.escape(heading)}</span>"
             if record.get("link_only"):
                 parts.append(f"<p>{summary}</p>{link}{facts}")

@@ -37,6 +37,11 @@ from tests.site_test_support import normalized_document, search_db_document
 COIL_SUCCESSION = Path(__file__).parent / "fixtures" / "coil_succession.json"
 
 
+def test_the_addendum_of_a_public_notice_is_cleared_like_its_text():
+    assert list(source_texts([{"entries": [{"title": "제목", "body": "본문", "addendum": ["제2조(적용례) 종전대로 한다."]}]}])) == [
+        "제목", "본문", "제2조(적용례) 종전대로 한다."]
+
+
 def test_care_dates_use_korean_midnight_and_strict_calendar():
     assert today_kst(datetime(2026, 12, 5, 14, 59, tzinfo=timezone.utc)) == "20261205"
     assert today_kst(datetime(2026, 12, 5, 15, 0, tzinfo=timezone.utc)) == "20261206"

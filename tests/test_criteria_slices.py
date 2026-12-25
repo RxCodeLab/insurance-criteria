@@ -225,7 +225,7 @@ def test_everyday_words_lead_with_the_right_criterion(typed, leads):
 
 
 @pytest.mark.parametrize(("typed", "respaced"), [("만성 폐쇄성 폐질환", "만성폐쇄성폐질환"), ("유전성 혈관부종", "유전성혈관부종"), ("파킨슨 병", "파킨슨병"), ("유방 암", "유방암"),
-                                                  ("비소세포 폐암", "비소세포폐암"), ("비호지킨 림프종", "비호지킨림프종"), ("급성 골수성 백혈병", "급성골수성백혈병")])
+                                                  ("비소세포 폐암", "비소세포폐암"), ("소세포성 폐암", "소세포폐암"), ("비호지킨 림프종", "비호지킨림프종"), ("급성 골수성 백혈병", "급성골수성백혈병")])
 def test_spacing_does_not_change_the_criteria_found(typed, respaced):
     site = os.environ.get("CRITERIA_SLICE_SITE")
     if not site:
@@ -269,6 +269,20 @@ def test_a_cancer_never_lists_its_opposite(typed, chapter):
              if group["tier"] == "whole_phrase"]
     assert filed[0] == chapter
     assert {"소세포폐암": "비소세포폐암", "호지킨림프종": "비호지킨림프종"}.get(chapter) not in filed
+
+
+@pytest.mark.parametrize(("typed", "opposite"), [
+    ("소세포폐암 키트루다", "비소세포폐암"), ("소세포폐암 면역항암제", "비소세포폐암"), ("소세포성 폐암 방사선", "비소세포폐암"),
+    ("호지킨림프종 면역항암제", "비호지킨림프종"), ("비소세포폐암 면역항암제", "소세포폐암")])
+def test_similar_rows_never_come_from_the_opposite_cancer(typed, opposite):
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if not site:
+        pytest.skip("published site only")
+    done = subprocess.run([sys.executable, "-m", "drug_criteria.cli.search", "--no-open", "--json", "--site", site, typed],
+                          text=True, capture_output=True)
+    assert done.returncode == 0, done.stderr[-1000:]
+    assert opposite not in [criterion_facets(group["representative"]).get("cancer") for group in json.loads(done.stdout)["groups"]
+                            if group["tier"] == "semantic"]
 
 
 def test_a_published_cancer_typed_apart_is_the_same_cancer():

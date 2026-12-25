@@ -10,7 +10,7 @@ from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELD
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
-    CANCER_CHAPTERS, collapse_search_whitespace, compact_name, criterion_facets, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
+    CANCER_CHAPTERS, collapse_search_whitespace, compact_name, criterion_facets, criterion_matches_brand, files_opposite, korean_phrase, normalize_query_text as normalize_search_text,
     phrase_in, prose_in, search_phrase, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
 )
 
@@ -650,7 +650,8 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
         if found.get(key):
             continue
         editions = records_of(key)
-        if records := sorted((record for record in editions if qualifies(record)), key=member_key):
+        records = sorted((record for record in editions if qualifies(record)), key=member_key)
+        if records and not files_opposite(records[0], phrase):
             similar.append(CriterionGroup("semantic", records, "유사 기준", records[0], records[0]))
             if len(similar) == LOOKUP_LIMIT:
                 break

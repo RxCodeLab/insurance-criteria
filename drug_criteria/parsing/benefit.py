@@ -832,7 +832,7 @@ def addendum_clauses(text):
 
 def addendum_articles(text):
     """The articles of an addendum that say whom, how often or until when a text covers, in the notice's own words.
-    An article that only gives a first day is a rule of effective_rules."""
+    An article that only gives a first day is a rule of effective_rules. One that also asks for a filing stays whole."""
     clauses, heads = addendum_clauses(text), []
     if after := AFTER_ADDENDUM.search(clauses):
         clauses = clauses[:after.start()]
@@ -841,8 +841,9 @@ def addendum_articles(text):
             heads.append(match)
     articles = [clauses[head.start():after.start() if after else None] for head, after in zip(heads, [*heads[1:], None])]
     # The text wraps inside words. A line that broke at a space still ends with it.
-    return [{"article": re.sub(r"\n(?!\s*(?:\d+\.|[①-⑳]|[가-하]\.)\s)", "", article).strip()} for article in articles[1:]
-            if not EXPLICIT_START.search(article)]
+    joined = [re.sub(r"\n(?!\s*(?:\d+\.|[①-⑳]|[가-하]\.)\s)", "", article).strip() for article in articles[1:]]
+    return [{"article": re.sub(r"\s*-\s*\d+\s*-$", "", article)} for article in joined
+            if not (start := EXPLICIT_START.search(article)) or "제출하여" in article[:start.end()]]
 
 
 def effective_rules(text):

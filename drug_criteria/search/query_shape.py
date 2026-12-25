@@ -57,7 +57,7 @@ _ASKED_NAME = re.compile(r"(?!(?:비?급여|선별급여|(?:건강)?보험|요�
 
 
 # 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암, but 양성자 암 치료 is two words.
-_CANCER_APART = re.compile("(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액|골|설|부신|음경|중추신경계|메르켈세포|일차복막|고형) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))")
+_CANCER_APART = re.compile("(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액|골|설|부신|음경|중추신경계|메르켈세포|일차복막|고형) (?=암(?![가-힣]))|(?<=소세포)(?: |성 ?)(?=폐 ?암(?![가-힣]))")
 
 
 def asked_name(text: str) -> str:
@@ -132,9 +132,13 @@ def korean_phrase(text: str) -> bool:
 _OPPOSITE = re.compile("(?:(?:(?<![가-힣])|(?<=성))비 ?|(?<![a-z])non[- ]?)$")
 
 
+_OF_THE_NOSE = re.compile("중격|강|부비동|점막|인두|갑개|출혈(?!성)|폐색|충혈|용종|용적|성형|변형|골절|분비물|캐뉼라|내시경")
+
+
 def _is_opposite(text: str, at: int) -> bool:
-    """비소세포폐암 is the opposite of 소세포폐암, and 비호지킨림프종 of 호지킨림프종. The 비 of 마비환자 ends a word."""
-    return bool(_OPPOSITE.search(text[max(at - 5, 0):at]))
+    """비소세포폐암 is the opposite of 소세포폐암, and 비호지킨림프종 of 호지킨림프종. The 비 of 마비환자 ends a word,
+    and the one of 비중격 is the nose."""
+    return bool(_OPPOSITE.search(text[max(at - 5, 0):at])) and not _OF_THE_NOSE.match(text, at)
 
 
 def text_in(text: str, phrase: str) -> bool:
@@ -377,6 +381,14 @@ def names_cancer(record: dict, phrase: str) -> bool:
     """폐암 names the chapters 비소세포폐암 and 소세포폐암, and 소세포폐암 only the second."""
     names, asked = criterion_facets(record).get("cancer", "").split("/"), compact_name(phrase)
     return len(asked) > 1 and any(re.search(f"(?<!비){re.escape(asked)}$", compact_name(name)) for name in names)
+
+
+def files_opposite(record: dict, phrase: str) -> bool:
+    """A regimen for 비소세포폐암 is not similar to "소세포폐암 키트루다", nor the other way round."""
+    asked = compact_name(phrase)
+    return any(name.startswith("비") and text_in(asked, name[1:]) and name not in asked
+               or name and f"비{name}" in asked and not text_in(asked, name)
+               for name in map(compact_name, criterion_facets(record).get("cancer", "").split("/")))
 
 
 def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:

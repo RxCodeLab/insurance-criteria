@@ -656,6 +656,13 @@ def lost_words(text, annex):
             if kind in {"delete", "replace"} and end - start >= 30]
 
 
+def lost_clauses(before, after):
+    """The numbered lines of one text of which the other has less than half."""
+    kept = words_of(after)
+    return [words for opening, words in lines_of_words(before)
+            if opening and len(words) >= 6 and words not in kept and letters_shown(words, after)[0] < 0.5]
+
+
 def enacted_text(entry, held=""):
     """The annex prints the wording that the notice enacts. The comparison beside it may shorten a sentence, carry a
     drafting note or a typing error, or leave out what did not change. Numbers that the word processor generates are
@@ -668,12 +675,20 @@ def enacted_text(entry, held=""):
     if OMISSION.search(printed):
         # What the comparison calls unchanged has to stand in the annex too.
         if not held or body_letters(held) == body_letters(text) or any(
-                letters_shown(part, entry["old_text"])[0] < 0.8 for part in lost_words(held, text)):
+                letters_shown(part, entry["old_text"])[0] < 0.8 for part in lost_words(held, text) + lost_clauses(held, text)):
             return None
     elif not INLINE_DELETION.search(printed) and (
             body_letters(printed) == body_letters(text) or words_of(printed) == words_of(text)):
         return None
-    labels = {words: opening for opening, words in reversed(lines_of_words(printed) + lines_of_words(held)) if words}
+    labels, repeated = {}, set()
+    for source in (held, printed):
+        openings = {}
+        for opening, words in lines_of_words(source):
+            openings.setdefault(words, []).append(opening)
+        labels.update((words, found[0]) for words, found in openings.items() if words)
+        # The same words under two clauses, once without a number, do not tell which number is missing.
+        repeated |= {words for words, found in openings.items() if len(found) > 1}
+    labels = {words: opening for words, opening in labels.items() if words not in repeated}
     lines = []
     for line in text.splitlines():
         opening, words = line_words(line)

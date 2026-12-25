@@ -841,6 +841,8 @@ def test_an_addendum_article_that_gives_no_day_keeps_its_wording():
         "  1. 신선배아 : 2회인 경우 1회\n  2. 동결배아 : 1회",
         "제4조(연령 적용례) 제2조에 따른 대상자는 2018년 6월 30일까지 시작하는 경우 급여대상으로 한다."]
     assert [rule["effective"] for rule in effective_rules(text)] == ["20180101", "20180301"]
+    filing = "제2조(적용례) 인력기준 나.5) 개정규정은 1년 유예하며, ’24년 9월 20일까지 별지 서식을 제출하여 ’24년 10월 1일부터 적용한다."
+    assert [rule["article"] for rule in addendum_articles(head + f"제1조(시행일) 이 고시는 2023년 7월 1일부터 시행한다.\n{filing}\n - 5 -\n")] == [filing]
     assert addendum_articles(head + "이 고시는 2018년 1월 1일부터 시행한다.") == []
 
 
@@ -858,7 +860,9 @@ def test_an_addendum_article_stays_with_the_edition_it_speaks_of():
     screening = named_entry("코로나바이러스감염증-19[핵산증폭법]응급용 선별검사의 급여기준")
     from drug_criteria.l1.benefit_effective import speaks_of
     until = "제2조(유효기간) 코로나바이러스감염증-19 검사의 급여기준은 별도 안내시까지 한시적으로 적용한다."
-    assert [speaks_of(until, entry, []) for entry in (short, screening)] == [True, False]
+    assert [speaks_of(until, entry, []) for entry in (short, screening)] == [True, True]
+    other_test = named_entry("코로나바이러스감염증-19 치료제의 급여기준")
+    assert not speaks_of(until, other_test, [])
     array = named_entry("염색체 마이크로어레이검사의 급여기준", "나600\n염색체검사")
     assert speaks_of("제2조(적용례) 나600 염색체 마이크로어레이검사 세부인정사항 라. 기타 규정에도 불구하고", array, [])
     # A notice of one criterion may call it by another name.
@@ -1023,6 +1027,10 @@ def test_the_enacted_wording_is_kept_where_the_comparison_shortens_or_annotates_
     assert enacted_text(entry, held + "\n다. 전액 본인부담으로 하되 별표에서 정한 대상자는 요양급여를 적용하고 그 비용은 기관이 부담함") is None, "a clause is lost"
     assert enacted_text(dict(entry, operative_text=held), held) is None, "nothing differs"
     assert enacted_text(entry) is None, "nothing to compare with"
+    assert enacted_text(entry, held + "\n다. 야간에는 제외함") is None, "a short clause is lost"
+    # The same line stands under two clauses, once with a number and once without. Neither lends its number to the other.
+    twice = f"가. 준수사항\n전담인력을 지정함\n나. 신고\n1) 전담인력을 지정함\n{LONG}"
+    assert enacted(twice.replace("신고", "신고 (변경)"), twice) == twice
     entry, = amended("종전 본문임", printed)
     row = consolidate([notice("2024-2", "20240101", [dict(entry, operative_text=annex, operative_locator={"table": 0, "rows": [1, 1]})])])[0][-1]
     assert (row["text"], row["source"]["patch_method"]) == ("1. " + annex, "enacted_annex")

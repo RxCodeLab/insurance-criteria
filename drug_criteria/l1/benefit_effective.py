@@ -94,7 +94,12 @@ def speaks_of(article, entry, instructions):
     def letters(text):
         return re.sub(r"\W", "", re.sub(r"\[[^\]]*\]", "", text))
     subject = re.sub(r"의?(?:급여|인정|산정|적용)기준$", "", uncoded(letters(entry["제목"])))
-    return len(subject) >= 8 and subject in letters(article)
+    if len(subject) >= 8 and subject in letters(article):
+        return True
+    # "코로나바이러스감염증-19 검사의 급여기준은" speaks of the screening test (…-19 응급용 선별검사) too.
+    named = re.match(r"제\s*\d+\s*조\s*\([^)]*\)\s*([^.,]{4,60}?)의\s*급여기준은", article)
+    words = [letters(word) for word in named[1].split()] if named else []
+    return len(words) > 1 and len(words[0]) >= 8 and bool(re.fullmatch(".*?".join(map(re.escape, words)), subject))
 
 
 def names_unread(scope, entries, instructions):

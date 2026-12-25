@@ -24,8 +24,10 @@ const latinStarts=new Map();
 // 귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one, or to follow an
 // adjective as in 울혈성심부전. 암 ends the name of a cancer, so 암 검사 is in 자궁경부암검사.
 const opensApart=phrase=>/^[가-힣] /.test(phrase),startsAlone=phrase=>opensApart(phrase)&&phrase[0]!=='암';
-// 비소세포폐암 is the opposite of 소세포폐암, and 비호지킨림프종 of 호지킨림프종. The 비 of 마비환자 ends a word.
-const isOpposite=(text,at)=>/(?:(?:(?<![가-힣])|(?<=성))비 ?|(?<![a-z])non[- ]?)$/.test(text.slice(Math.max(at-5,0),at));
+// 비소세포폐암 is the opposite of 소세포폐암, and 비호지킨림프종 of 호지킨림프종. The 비 of 마비환자 ends a word,
+// and the one of 비중격 is the nose.
+const ofTheNose=/^(?:중격|강|부비동|점막|인두|갑개|출혈(?!성)|폐색|충혈|용종|용적|성형|변형|골절|분비물|캐뉼라|내시경)/;
+const isOpposite=(text,at)=>/(?:(?:(?<![가-힣])|(?<=성))비 ?|(?<![a-z])non[- ]?)$/.test(text.slice(Math.max(at-5,0),at))&&!ofTheNose.test(text.slice(at,at+4));
 function textAt(text,term){
   const alone=startsAlone(term);
   let at=text.indexOf(term);
@@ -132,6 +134,12 @@ function namesCancer(record,phrase){
     return name.endsWith(asked)&&!name.endsWith('비'+asked);
   });
 }
+// A regimen for 비소세포폐암 is not similar to "소세포폐암 키트루다", nor the other way round.
+function filesOpposite(record,phrase){
+  const asked=compactName(phrase);
+  return filedCancer(record).split('/').map(compactName).some(name=>
+    name[0]==='비'&&textIn(asked,name.slice(1))&&!asked.includes(name)||name&&asked.includes('비'+name)&&!textIn(asked,name));
+}
 const noticeCode=/^(?:(?:고시|공고)\s*)?제?\s*((?:19|20)[0-9]{2}-[0-9]{1,4})\s*호?$/;
 const codeShape=/^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z]|[0-9]{4}[0-9A-Z]{2}[A-Z]{3}|[A-Z][0-9]{4,5}|[가나다라마바사아자차카타파하거너더러머버서어저처고노도로모보소오조초][0-9]{2,4}(?:[가-힣][0-9]{1,2}|-[0-9]{1,3})?|[A-Z][0-9]{2}(?:\.[0-9]{1,3})?|[A-Z][0-9]{7}|[0-9]{6})$/;
 const latinFeeCode=/^[A-Z]{2}[0-9]{3,4}$/;
@@ -147,7 +155,7 @@ const queryDate=/(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9
 const queryCancer=/(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁)암|n?sclc)(?!\S)/iu;
 const cancerShort={nsclc:'비소세포폐암',sclc:'소세포폐암'};
 // 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암, but 양성자 암 치료 is two words.
-const cancerApart=/(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액|골|설|부신|음경|중추신경계|메르켈세포|일차복막|고형) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))/g;
+const cancerApart=/(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액|골|설|부신|음경|중추신경계|메르켈세포|일차복막|고형) (?=암(?![가-힣]))|(?<=소세포)(?: |성 ?)(?=폐 ?암(?![가-힣]))/g;
 // HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
 const cancerChapters={대장암:'직결장암'};
 const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;
@@ -930,7 +938,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     if(similar.length>=LOOKUP_LIMIT)break;
     if(found.get(key)?.length)continue;
     const records=recordsOf(key).filter(qualifies).sort(memberOrder);
-    if(records.length){
+    if(records.length&&!filesOpposite(records[0],phrase)){
       Object.assign(records,{tier:'semantic',matchType:'유사 기준',matched:records[0],representative:records[0]});
       similar.push(records);
     }

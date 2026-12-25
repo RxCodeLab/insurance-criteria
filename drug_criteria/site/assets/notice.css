@@ -19,3 +19,4 @@
 .notice-contents li[data-inner]{padding-inline-start:1rem}
 .notice-contents a{display:inline-block;padding-block:.2rem}
 @media(max-width:600px){.notice-contents a{display:flex;align-items:center;min-height:44px;padding-block:0}}
+.addendum p{white-space:pre-line}

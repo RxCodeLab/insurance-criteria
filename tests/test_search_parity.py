@@ -625,7 +625,7 @@ PROSE = [("만성폐쇄성폐질환 환자", "만성 폐쇄성 폐질환", True)
          ("비타민d 검사", "비타민 d", True), ("비타민 d 검사", "비타민d검사", True), ("제2형 당뇨병", "제2형당뇨병", True), ("c형간염", "c형 간염", True),
          ("제12형당뇨병", "2형 당뇨병", False), ("direct검사", "ct 검사", False), ("pd-l1 발현", "pd-l1발현", True), ("pd l1 발현", "pdl1 발현", False),
          ("활성도가 1% 미만", "1%미만", True), ("5 fu(정맥)", "5 fu (정맥)", False),
-         ("비소세포폐암 환자", "소세포폐암", False), ("비소세포폐암 또는 소세포 폐암", "소세포폐암", True), ("전이성비소세포폐암", "소세포폐암", False), ("비호지킨 림프종", "호지킨림프종", False),
+         ("비소세포폐암 환자", "소세포폐암", False), ("비소세포폐암 또는 소세포 폐암", "소세포폐암", True), ("전이성비소세포폐암", "소세포폐암", False), ("비호지킨 림프종", "호지킨림프종", False), ("비중격만곡증 수술", "중격만곡증", True), ("비점막유발시험", "점막유발시험", True), ("비출혈성", "출혈성", False),
          ("비급여대상", "급여대상", False), ("하지마비 환자", "환자", True), ("non-small cell lung cancer", "small cell lung cancer", False), ("비소세포폐암", "폐암", True),
          ("희귀질환자", "귀 질환", False), ("귀질환 검사", "귀 질환", True), ("동종간이식", "간이식", True), ("동종간이식", "간 이식", False), ("울혈성심부전", "심 부전", True), ("울혈성 심 부전", "심 부전", True), ("만성심 부전", "심 부전", True),
          ("3시간 이상 장시간 수술", "간 수술", False), ("장시간 수술 또는 간 수술", "간 수술", True), ("관상동맥 문합부위 수술", "위 수술", False), ("염증성 장 질환", "장 질환", True),
@@ -701,6 +701,28 @@ console.log(JSON.stringify([Object.keys(wanted).map(ranked),cancers.map(phrase=>
     assert filters == parse_query("대장암 1차")["filters"] == {"cancer": "직결장암", "line": "1차"}
 
 
+def test_similar_rows_leave_out_the_opposite_cancer_in_both_runtimes():
+    from drug_criteria.search import local as search
+
+    keys = {"2": "2. 비소세포폐암(NSCLC)", "3": "3. 소세포폐암(SCLC)", "28": "28. 비호지킨림프종(NHL)", "29": "29. 호지킨림프종(HL)", "9": "9. 유방암(Breast Cancer)"}
+    rows = [{"key": f"hira_onc:{key}", "title": "regimen", "body": "", "class_header": f"II. 항암요법 › 주요 암종별 항암요법 › {header}", "class_no": None, "series": "hira_onc", "product_codes": [],
+             "rank_state": "시행 중", "care_state": "시행 중", "state": "", "effective_date": "20260101", "sequence": "1", "ordinal": 0, "block_index": 0} for key, header in keys.items()]
+    rows.append({**rows[0], "key": "mohw_benefit:x", "series": "mohw_benefit", "class_header": "", "coverageMember": {"domain": "행위"}})
+    wanted = {"소세포폐암 키트루다": ["3", "28", "29", "9", "x"], "비소세포폐암 키트루다": ["2", "28", "29", "9", "x"], "호지킨림프종 면역항암제": ["2", "3", "29", "9", "x"],
+              "비호지킨림프종 면역항암제": ["2", "3", "28", "9", "x"], "소세포폐암 비소세포폐암 키트루다": ["2", "3", "28", "29", "9", "x"], "비만 수술": ["2", "3", "28", "29", "9", "x"]}
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{rows,wanted}=JSON.parse(fs.readFileSync(0)),semantic=rows.map(row=>row.key);
+console.log(JSON.stringify(wanted.map(phrase=>core.rankPublished([],phrase,{codes:[],relations:[],semantic},key=>rows.filter(row=>row.key===key),
+  {brand:null,assignments:new Map(),qualifies:()=>true,code:'',state:row=>row.rank_state}).map(group=>group[0].key.split(':')[1]))));"""
+    browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+                                        input=json.dumps({"rows": rows, "wanted": list(wanted)})).stdout)
+    candidates = search.Candidates(semantic=[row["key"] for row in rows])
+    python = [[group.records[0]["key"].split(":")[1] for group in search.rank_published(
+        [], phrase, candidates, lambda key: [row for row in rows if row["key"] == key], brand=None, assignments={}, qualifies=lambda row: True, code="")]
+        for phrase in wanted]
+    assert browser == python == list(wanted.values())
+
+
 def test_after_the_last_check_a_criterion_counts_by_what_was_known_then_in_both_runtimes():
     """A care date later than the last check has no state of its own. A known end or later start still decides which edition applies."""
     proof = [{"checked_through": "20261224"}]
@@ -736,6 +758,7 @@ console.log(JSON.stringify({json.dumps([[member, days] for member, days, _ in ca
 def test_a_cancer_name_typed_apart_or_shortened_is_the_same_cancer_in_both_runtimes():
     """유방 암 showed a dye test first, and NSCLC 1차 ignored the treatment line."""
     asked = {"유방 암": ("유방암", {}), "비소세포 폐암": ("비소세포폐암", {}), "비소세포 폐 암 1차": ("", {"cancer": "비소세포폐암", "line": "1차"}),
+             "소세포성 폐암": ("소세포폐암", {}), "소세포성폐암 1차": ("", {"cancer": "소세포폐암", "line": "1차"}), "비소세포성 폐 암": ("비소세포폐암", {}),
              "양성자 암 치료": ("양성자 암 치료", {}), "건강검진 암 검사": ("건강검진 암 검사", {}), "로봇 암 수술": ("로봇 암 수술", {}), "전이성 유방 암": ("전이성 유방암", {}), "간 암": ("간암", {}),
              "위 암 치료제": ("위암 치료제", {}), "대장 암 2차": ("", {"cancer": "직결장암", "line": "2차"}), "유방 암 급여기준": ("유방암", {}),
              "NSCLC 1차": ("", {"cancer": "비소세포폐암", "line": "1차"}), "SCLC 2차 이상": ("", {"cancer": "소세포폐암", "line": "2차 이상"}),
