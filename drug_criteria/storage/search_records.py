@@ -261,6 +261,15 @@ def published_product_key_hits(public, keys):
     return hits
 
 
+def read_published_finder(public: Path | None = None):
+    """The criterion keys by position and a reader of the finder's files, or nothing on a site without them."""
+    root = (PUBLIC if public is None else public) / "search-slices"
+    if not (root / "find").is_dir():
+        return [], None
+    read = lambda path: json.loads((root / path).read_text(encoding="utf-8"))
+    return read("keys.json")["keys"], lambda number: read(f"find/{number}.json")
+
+
 def read_published_products(public: Path | None = None, *, key="", route="", exact_key="") -> tuple[object | None, LookupProblem | None]:
     index, problem = _read_search_asset(public, "search-products", PRODUCT_INDEX_FILE)
     if not isinstance(index, dict) or index.get("version") != 2:

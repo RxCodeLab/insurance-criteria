@@ -1,7 +1,7 @@
 """Finds criteria from any wording: every pair of letters in the query counts by how rare it is among the criteria.
 
 A criterion is written down as its title, the words people type for it (data/search_words.json), everyday names of the
-official terms in its title, the cancer it is filed under and the start of its text. The build turns this into small
+official terms in its title, its product names, the cancer it is filed under and the start of its text. The build turns this into small
 files, so that a phone ranks everything from a few of them. Nothing here is a rule for a single word, and none of these
 words is ever shown.
 """
@@ -101,13 +101,13 @@ def finder_files(criteria: list[dict], names: dict[str, list[str]], answers: dic
             for number, bucket in enumerate(buckets)}
 
 
-def find(query: str, load, also: str = "", limit: int = FINDER_LIMIT) -> list[int]:
-    """Positions, best first. load(number) gives a parsed file; also is the query read as ingredient names."""
+def find(query: str, load, limit: int = FINDER_LIMIT) -> list[int]:
+    """Positions, best first. load(number) gives a parsed file."""
     word = joined(query)
     if not word:
         return []
     scores = collections.Counter()
-    for piece in sorted(pieces(query) | pieces(also)):
+    for piece in sorted(pieces(query)):
         gaps, values = load(piece_bucket(piece))["pieces"].get(piece, ((), ()))
         position = -1
         for gap, value in zip(gaps, values):

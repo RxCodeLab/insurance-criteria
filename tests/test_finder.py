@@ -30,10 +30,10 @@ def test_a_typed_word_finds_the_criterion_it_was_written_for():
     assert find("비호지킨 림프종", load)[0] == 2
 
 
-def test_the_everyday_name_of_a_title_term_and_an_ingredient_reading_count():
+def test_the_everyday_name_of_a_title_term_and_a_product_name_count():
     assert find("뼈 검사", finder())[0] != 3
     assert find("뼈검", finder({"골밀도검사": ["뼈검사"]})) == [3]
-    assert find("맙테라주", finder(), also="rituximab")[0] == 2
+    assert find("맙테라주", finder())[0] == 2
 
 
 def test_a_checked_word_comes_first_in_its_own_order():
@@ -49,15 +49,14 @@ def test_the_browser_finds_the_same_criteria_in_the_same_order(tmp_path):
     names, answers = {"골밀도검사": ["뼈검사"]}, {"검사": [3, 0], "뼈주사": [3]}
     files = finder_files(CRITERIA, names, answers, "build")
     (tmp_path / "files.json").write_text(json.dumps({path.removeprefix("search-slices/"): json.loads(body) for path, body in files.items()}))
-    queries = [("코골이", ""), ("손저림 검사 보험 되나요", ""), ("ＥＭＧ", ""), ("R-CHOP 1차", ""), ("맙테라주", "rituximab"), ("검사", ""),
-               ("뼈 주사", ""), ("뼈검", ""), ("쿄", ""), ("!!", ""), ("constructor", ""), ("차", ""), ("𠀋검사 İ", "")]
+    queries = ["코골이", "손저림 검사 보험 되나요", "ＥＭＧ", "R-CHOP 1차", "맙테라주", "검사", "뼈 주사", "뼈검", "쿄", "!!", "constructor", "차", "𠀋검사 İ"]
     (tmp_path / "queries.json").write_text(json.dumps(queries))
     core = Path(__file__).resolve().parents[1] / "drug_criteria/site/assets/search-core.js"
     script = ("const fs=require('node:fs'),core=require(process.argv[1]),files=JSON.parse(fs.readFileSync(process.argv[2])),"
               "queries=JSON.parse(fs.readFileSync(process.argv[3]));"
-              "Promise.all(queries.map(([query,also])=>core.findCriteria(query,also,async path=>files[path])))"
+              "Promise.all(queries.map(query=>core.findCriteria(query,async path=>files[path])))"
               ".then(found=>console.log(JSON.stringify(found)))")
     shown = subprocess.run(["node", "-e", script, str(core), str(tmp_path / "files.json"), str(tmp_path / "queries.json")],
                            capture_output=True, text=True, check=True)
     load = lambda number: json.loads(files[f"{FINDER_ROOT}{number}.json"])
-    assert json.loads(shown.stdout) == [find(query, load, also) for query, also in queries]
+    assert json.loads(shown.stdout) == [find(query, load) for query in queries]

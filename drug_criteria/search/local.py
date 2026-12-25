@@ -119,6 +119,7 @@ class Candidates:
     texts: tuple[dict, ...] = ()
     telling: tuple[str, ...] = ()
     near: str = ""  # The word of nearest_word that the rows of semantic share.
+    found: tuple[str, ...] = ()  # What the finder ranks best for the typed words.
 
 
 @dataclass(frozen=True)
@@ -810,7 +811,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
     # only filed under the cancer waits: 폐암 검사 asks for the test.
     written = lambda row: any(title_has(row["title"], word) for word in candidates.telling)
     named = [key for key in candidates.semantic if candidates.texts and any(map(written, records_of(key)))]
-    for key in dict.fromkeys((*named, *(row["key"] for row in candidates.texts), *candidates.semantic)):
+    for key in dict.fromkeys((*candidates.found, *named, *(row["key"] for row in candidates.texts), *candidates.semantic)):
         if found.get(key):
             continue
         editions = records_of(key)

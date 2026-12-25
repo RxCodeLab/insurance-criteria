@@ -325,4 +325,5 @@ def test_every_criterion_of_the_word_file_that_is_published_can_be_found():
     words = {"criteria": {"b": ["연골주사"], "gone": ["옛말"]}, "names": {"관절강": ["무릎속"]}, "answers": {"도가니": ["gone", "b"], "옛말": ["gone"]}}
     _, files = criteria_slices(criteria, coverage, words)
     load = lambda number: json.loads(files[f"{SLICE_ROOT}find/{number}.json"])
-    assert [find(query, load)[:1] for query in ("연골주사", "무릎속", "도가니", "옛말")] == [[2], [2], [2], []]
+    at = json.loads(files[f"{SLICE_ROOT}keys.json"])["keys"].index("b")
+    assert [find(query, load)[:1] for query in ("연골주사", "무릎속", "도가니", "옛말")] == [[at], [at], [at], []]

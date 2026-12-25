@@ -1166,7 +1166,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
   // only filed under the cancer waits: 폐암 검사 asks for the test.
   const written=row=>(candidates.telling||[]).some(word=>titleHas(row.title,word));
   const named=texts.length?candidates.semantic.filter(key=>recordsOf(key).some(written)):[];
-  for(const key of new Set([...named,...texts.map(({row})=>row.key),...candidates.semantic])){
+  for(const key of new Set([...candidates.found||[],...named,...texts.map(({row})=>row.key),...candidates.semantic])){
     if(similar.length>=LOOKUP_LIMIT)break;
     if(found.get(key)?.length)continue;
     const records=recordsOf(key).filter(qualifies).sort(memberOrder);
@@ -1420,12 +1420,12 @@ function finderPieces(text){
   return found;
 }
 const finderBucket=piece=>gramBucket(piece.length<3?piece.padEnd(2):piece[1]+piece.at(-1),SLICE_BUCKETS);
-// Positions of the criteria, best first. also is the query read as ingredient names.
-async function findCriteria(query,also,load){
+// Positions of the criteria, best first.
+async function findCriteria(query,load){
   const word=finderJoined(query);
   if(!word)return [];
   const file=text=>load(`find/${finderBucket(text)}.json`);
-  const pieces=[...new Set([...finderPieces(query),...finderPieces(also||'')])];
+  const pieces=[...finderPieces(query)];
   const [first,...posted]=await Promise.all([file(word).then(({answers})=>own(answers,word)?answers[word]:[]),
     ...pieces.map(piece=>file(piece).then(({pieces})=>own(pieces,piece)?pieces[piece]:[[],[]]))]);
   const scores=new Map();
@@ -1435,6 +1435,15 @@ async function findCriteria(query,also,load){
   }
   const ranked=[...scores].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([position])=>position);
   return [...new Set([...first,...ranked])].slice(0,FINDER_LIMIT);
+}
+// The keys of the criteria found, best first, and their editions.
+async function foundSlices(query,load){
+  const positions=await findCriteria(query,load);
+  if(!positions.length)return {keys:[],raw:[]};
+  const found=await sliceRecords([...positions].sort((a,b)=>a-b),load);
+  const keys=await Promise.all(positions.map(async position=>
+    (await load(`blocks/${Math.floor(position/SLICE_CRITERIA)}.json`)).criteria[position%SLICE_CRITERIA][0][0][2].key));
+  return {...found,keys};
 }
 // A block holding a term holds every fragment of it, so the blocks listed under all of the term's fragments
 // are a complete candidate set. load(path) resolves a parsed file under mfds/. Null when a term has no
@@ -1519,6 +1528,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,codedNames,solidCancer,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,findCriteria,criterionSlices,similarSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,codedNames,solidCancer,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,findCriteria,foundSlices,criterionSlices,similarSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

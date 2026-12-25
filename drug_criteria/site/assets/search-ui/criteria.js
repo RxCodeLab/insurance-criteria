@@ -468,6 +468,7 @@ function rankedCriteria(terms){
       candidates=SearchCore.titleCandidates(silent,effective[0]||'',candidates,shown,standing);
       candidates=SearchCore.textCandidates(silent,[effective[0]||'',reading].filter(Boolean),candidates,shown,standing);
     }
+    if(view?.query===terms.join(' '))candidates={...candidates,found:view.found};
     return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational,typed});
   }

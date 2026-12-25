@@ -57,11 +57,26 @@ async function showSimilar(current){
   const found=await SearchCore.similarSlices(data.lookup.value,[meaning.terms[0],meaning.reading].filter(Boolean),meaning.spoken,sliceFile);
   if(meaning.key===searchMeaning([current.query]).key)showFound(current,found,meaning,true);
 }
+// What the finder ranks best for the typed words, whatever the wording. With the full index in place it only sets the order.
+async function readFinder(current){
+  const found=await SearchCore.foundSlices(SearchCore.parseQuery(current.query).query,sliceFile);
+  if(current!==view)return null;
+  current.found=found.keys;
+  if(coreArrived&&found.keys.length)updateCriteria();
+  return found;
+}
 // The full index is large and slow to read on a phone, so it gives the product names and the similar criteria one
 // second between them.
-async function earlyResults(current,names){
+async function earlyResults(current,names,finding){
   await showSlices(current);
   if(current.criteria.length||current!==view)return;
+  // Under a filter the ones left out decide, so the full index answers.
+  if(!Object.keys(activeFilters).length&&!coverageDates?.inForceOnly?.()){
+    const found=await finding;
+    if(current!==view||current.criteria.length)return;
+    showFound(current,found,searchMeaning([current.query]),true);
+    if(current.criteria.length)return;
+  }
   // A single syllable has no small files, whatever the product names say.
   if(Array.from(SearchCore.compactName(current.query)).length<2)return;
   const lookup=loadLookup(),second=new Promise(resolve=>setTimeout(resolve,1000,true));
@@ -70,6 +85,7 @@ async function earlyResults(current,names){
   await Promise.race([lookup?.then(()=>showSimilar(current)),second]);
 }
 async function startCore(current){
+  const finding=slicePin&&readFinder(current).catch(console.error);
   // A query typed over another one still gets its small files while the full index has not been asked for.
   if(answering){await showSlices(current).catch(console.error);return}
   if(!slicePin||coreStarted)return;
@@ -78,7 +94,7 @@ async function startCore(current){
   data.criteria.state=data.coverage.state='loading';
   const {oncology}=searchLanes(current),{literal,filters}=current.queryShapeCache;
   const names=oncology&&!(literal&&Object.keys(filters).length)?null:loadHiraProducts();
-  await Promise.race([earlyResults(current,names).catch(console.error),new Promise(resolve=>setTimeout(resolve,sliceWait))]);
+  await Promise.race([earlyResults(current,names,finding).catch(console.error),new Promise(resolve=>setTimeout(resolve,sliceWait))]);
   answering=coreStarted=false;
   await loadCore();
 }

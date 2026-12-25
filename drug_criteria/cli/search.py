@@ -4,7 +4,7 @@ import re
 import sys
 import unicodedata
 import webbrowser
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from itertools import groupby
 from pathlib import Path
@@ -25,6 +25,7 @@ from drug_criteria.search.local import (
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
 from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET_LINK, code_shard, resolve_targets
+from drug_criteria.search.finder import find
 from drug_criteria.search.products import coded_names, price_groups, product_groups, product_results
 from drug_criteria.search.mfds_indexes import published_permits
 from drug_criteria.search.stage4b import material_context, resolve_published, scope_status
@@ -666,6 +667,9 @@ def main() -> None:
         shown = [row for editions in by_key.values() for row in editions if qualifies(row)]
         candidates = text_candidates(silent, [effective, *filter(None, [parsed["literal"] if drugs else typed])],
                                      title_candidates(silent, effective, candidates, shown), shown)
+    finder_keys, finder_files = search_records.read_published_finder(target_root)
+    if finder_files:
+        candidates = replace(candidates, found=tuple(finder_keys[position] for position in find(parsed["query"], finder_files)))
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,
                                           assignments=assignments, qualifies=qualifies, code=code, navigational=navigational, typed=typed)

@@ -13,7 +13,7 @@ const row = (key, title, body) => ({key, title, body, class_no: '219', class_hea
 const defaultRows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
 
 // Holds each request until release(prefix), so a test can order the arrivals.
-function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, ended = null, lookup = {}, rows = defaultRows, scope: feedName = 'mohw_drug'} = {}) {
+function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, ended = null, lookup = {}, find = {}, rows = defaultRows, scope: feedName = 'mohw_drug'} = {}) {
   const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf(feedName);
   const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
     valid_from: '20250101', valid_to: key === ended ? '20260101' : null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
@@ -29,9 +29,12 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
       (bucket.pairs[pair] ??= new Set()).add(position);
     }
   });
+  // find maps a typed word to the criteria that the build put first for it.
+  for (const [word, keys] of Object.entries(find)) for (let n = 0; n < core.SLICE_BUCKETS; n++)
+    (files[`find/${n}.json`] ??= {pieces: {}, answers: {}}).answers[word] = keys.map(key => rows.findIndex(item => item.key === key));
   const slice = path => {
     if (path === broken) throw new Error('404');
-    const file = files[path] ?? {pairs: {}, codes: {}};
+    const file = files[path] ?? (path.startsWith('find/') ? {pieces: {}, answers: {}} : {pairs: {}, codes: {}});
     const pairs = Object.fromEntries(Object.entries(file.pairs ?? {}).map(([pair, positions]) =>
       [pair, [...positions].map((position, n, all) => position - (all[n - 1] ?? -1))]));
     return {...file, ...(file.pairs ? {pairs} : {}), build: served};
@@ -231,7 +234,7 @@ test('a new query drops the slices of the previous one', async () => {
   assert.deepEqual(shown(run), [['b', '시행 중']]);
 });
 
-test('the home page loads the full index at once, and a query typed there uses no slices', async () => {
+test('the home page loads the full index at once, and a query typed there reads only the finder files', async () => {
   const {run, until, waiting, release, calls} = slicePage('', {mobile: true});
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.deepEqual(waiting().sort(), ['coverage/phase1.json', 'search-index.json']);
@@ -240,7 +243,7 @@ test('the home page loads the full index at once, and a query typed there uses n
   await release('coverage/phase1.json');
   await until('data.criteria.state==="ready"');
   assert.deepEqual(shown(run), [['a', '시행 중']]);
-  assert.ok(!calls.some(({url}) => url.startsWith('search-slices/')));
+  assert.ok(!calls.some(({url}) => url.startsWith('search-slices/pairs/')));
 });
 
 test('rows and codes of dropped slices cannot answer the next query', async () => {
@@ -345,4 +348,32 @@ test('the home page stops saying that dates are loading once they are in', async
   run('var calls=0;const plain=setStatus;setStatus=(...args)=>{calls++;return plain(...args)}');
   await release('coverage/phase1.json');
   await until('data.coverage.state==="ready"&&calls>0');
+});
+
+test('what the finder ranks best shows before the large files, whatever the wording, and stays', async () => {
+  const {run, until, release, waiting} = slicePage('코골이', {find: {'코골이': ['c', 'a']}});
+  await until('data.criteria.partial===true');
+  assert.deepEqual(shown(run), [['c', '시행 중'], ['a', '시행 중']]);
+  assert.equal(run('view.criteria.every(group=>group.tier==="semantic")'), true);
+  await until('coreStarted');
+  assert.deepEqual(waiting().sort(), ['coverage/phase1.json', 'search-index.json', 'search-lookup.json'].filter(name => waiting().includes(name)));
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false');
+  assert.deepEqual(shown(run), [['c', '시행 중'], ['a', '시행 중']]);
+});
+
+test('a criterion that writes the words stays above the finder order', async () => {
+  const {run, until, release} = slicePage('alpha', {find: {alpha: ['c', 'b', 'a']}});
+  await until('data.criteria.partial===true');
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false');
+  assert.deepEqual(shown(run).map(([key]) => key), ['a', 'c', 'b']);
+});
+
+test('an ended criterion comes after the ones in force', async () => {
+  const {run, until} = slicePage('코골이', {find: {'코골이': ['c', 'a']}, ended: 'c'});
+  await until('data.criteria.partial===true');
+  assert.deepEqual(shown(run).map(([key]) => key), ['a', 'c']);
 });

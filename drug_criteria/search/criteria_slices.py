@@ -59,7 +59,7 @@ def _findable(editions: list[dict], typed: list[str]) -> dict:
     """What the finder reads of a criterion: its newest edition, and the words people type for it."""
     newest = max(editions, key=lambda row: (row["effective_date"] or "", row["sequence"]))
     filed = " ".join((newest.get("class_header") or "").split(" › ")[2:]) if newest.get("series") == "hira_onc" else ""
-    return {"titles": [newest["title"]], "typed": typed, "filed": filed, "body": newest["body"]}
+    return {"titles": [newest["title"]], "typed": typed, "filed": f'{filed} {newest.get("aliases") or ""}', "body": newest["body"]}
 
 
 def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None = None) -> tuple[dict, dict[str, bytes]]:
