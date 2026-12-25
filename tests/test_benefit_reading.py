@@ -394,7 +394,14 @@ def test_a_supplement_article_sets_the_first_day():
     assert first_day(chapter) == "20251001"
     later = "이 고시는 2025년 10월 1일부터 시행한다. 다만 가2 입원료 개정규정은 2026년 1월 1일 이후 시행한다."
     assert first_day(later, "질병군의 산정방법", "가2 입원료") == "20260101"
-    assert not rules("제2조(적용례) 「환자안전법」관련 일부 조항 변경은 2020년 7월 30일부터 소급 적용한다.")
+    assert first_day("이 고시는 2025년 10월 1일부터 시행한다. 다만 가2 입원료 개정규정은 ’26년 1월 1일부터 시행한다.",
+                     "질병군의 산정방법", "가2 입원료") == "20260101"
+    wrapped = issued + "제2조(적용례) 일반사항 중 「국민건강보험법 시행령」 제19조제1항 \n[별표2] 제3호 타목에 따른 본인부담 면제 개정규정은 2025년 9월 1일 진료분부터 적용한다."
+    assert first_day(wrapped, "「국민건강보험법 시행령」 제19조제1항 [별표2] 제3호 타목에 따른 본인부담 면제", "일반사항") == "20250901"
+    form = issued + "[별지 제1호 서식]\n가2 입원료 개정규정은 2026년 1월 1일부터 시행한다."
+    assert first_day(form, "질병군의 산정방법", "가2 입원료") == "20251001", "a form after the last sentence is no addendum"
+    part, = rules("제2조(적용례) 요55 안전관리료란 중 「환자안전법」관련 일부 조항 변경은 2020년 7월 30일부터 소급 적용한다.")
+    assert (part["effective"], part["partial"]) == ("20200730", "「환자안전법」 관련")
     clause = rules("다만 「중환자실 급여기준의 1. 다. 1) 인력기준」의 개정규정은 2027년 1월 1일부터 시행한다.")
     assert "1. 다. 1) 인력기준" in clause[0]["scope"]
 
@@ -777,6 +784,82 @@ def test_an_addendum_exception_that_names_nothing_leaves_the_days_open():
     assert effective_plan(document, entry)[2] == ["20270101", "20270701"]
 
 
+def dated_by(clauses, *entries, date="20181001"):
+    from drug_criteria.parsing.benefit import effective_rules
+
+    rules = effective_rules("고시 일부를 다음과 같이 개정한다.\n검사 A란을 다음과 같이 한다.\n부   칙\n" + clauses)
+    document = {"version": {"시행일자": date}, "entries": list(entries), "effective_rules": rules,
+                "explicit_start_dates": sorted({rule["effective"] for rule in rules})}
+    return [effective_plan(document, entry) for entry in entries]
+
+
+def named_entry(title, item="", path=("Ⅰ. 행위", "제1장 기본진료료"), text=LONG):
+    return {"항목": item, "제목": title, "path": list(path), "old_identity": None, "new_text": text}
+
+
+def test_an_addendum_sentence_reaches_every_criterion_it_lists():
+    heart, teaching = named_entry("심장통합진료료 인정기준"), named_entry("교육ㆍ상담료 급여 기준")
+    other = named_entry("협의진찰료의 산정기준")
+    listed = ("이 고시는 2018년 10월 1일부터 시행한다. 다만, Ⅰ. 행위 제1장 기본진료료 중 심장통합진료료 인정기준란 및 {}란은 "
+              "2018년 9월 28일부터 시행한다.")
+    plans = dated_by(listed.format("교육·상담료 급여기준"), heart, teaching, other)
+    assert [plan[0] for plan in plans] == ["20180928", "20180928", "20181001"] and not any(plan[2] for plan in plans)
+    # One of the two names is nowhere in the notice, so the day may belong to any criterion the sentence does not reach.
+    assert dated_by(listed.format("진료의뢰료 급여기준"), heart, teaching, other)[1][2] == ["20180928", "20181001"]
+    assert dated_by("이 고시는 2018년 10월 1일부터 시행한다. 다만, 심장통합진료료 인정기준을 제외한 개정규정은 2019년 1월 1일부터 시행한다.",
+                    heart, other)[0][2] == ["20181001", "20190101"]
+
+
+def test_an_addendum_that_lists_its_items_with_their_days_is_read():
+    heart = named_entry("심장재활 급여기준", "사45\n심장재활", ("Ⅰ. 행위", "제7장 이학요법료"))
+    emergency = named_entry("응급의료기관 평가 결과 적용방법", "", ("Ⅰ. 행위", "제19장 응급의료수가"))
+    other = named_entry("캡슐내시경검사의 급여기준", "", ("Ⅰ. 행위", "제2장 검사료"))
+    plans = dated_by("이 고시는 2018년 10월 1일부터 시행한다. 다만, 다음 각 호의 개정항목은 각 호에 기재된 날부터 시행한다.\n"
+                     "1. Ⅰ. 행위 제2장 검사료 [별표1] 누591 핵산증폭 나. 정성그룹2 : 2018년 11월 1일\n"
+                     "2. Ⅰ. 행위 제7장 이학요법료 사45 심장재활 급여기준 : 2018년 9월 28일\n"
+                     "3. Ⅰ. 행위 제19장의 개정항목 : 2019년 1월 1일\n", heart, emergency, other)
+    assert [plan[0] for plan in plans] == ["20180928", "20190101", "20181001"]
+    assert not any(plan[2] for plan in plans), "a row of an annex table is no criterion of the comparison"
+
+
+def test_a_part_with_a_day_of_its_own_is_said_on_the_editions_of_the_days_between():
+    title, body = ("요55\n안전관리료", "요양병원 입원환자 안전관리료의 산정기준"), f"{LONG}\n가. 인력\n 1) 전담자\n나. 횟수"
+    first, = read(pair(NOTHING, (*title, body)))
+    second, = read(pair((*title, body), (*title, body.replace("횟수", "산정 횟수"))))
+    third, = read(pair((*title, body.replace("횟수", "산정 횟수")), (*title, body.replace("횟수", "산정하는 횟수"))))
+
+    def history(rule):
+        changed = notice("2021-2", "20210504", [second])
+        changed["effective_rules"] = [{"scope": "이 고시는", "effective": "20210504", "default": True},
+                                      dict(rule, default=False, applies=True)]
+        rows, issues = consolidate([notice("2019-1", "20190101", [first]), changed, notice("2022-3", "20220101", [third])])
+        assert not issues and not any(row["source"].get("end_unknown") for row in rows)
+        return [(row["valid_from"], row["source"].get("date_note", "")) for row in rows]
+
+    scope = "Ⅰ. 요55 요양병원 입원환자 안전관리료의 산정기준란 중 "
+    note = "고시 제2021-2호 중 「환자안전법」 관련 부분은 2020-07-30부터 적용"
+    assert history({"scope": scope + "「환자안전법」 관련 일부 조항 변경은", "effective": "20200730", "partial": "「환자안전법」 관련"}) == [
+        ("20190101", note), ("20210504", note), ("20220101", "")]
+    note = "고시 제2021-2호 중 가.1) 부분은 2022-10-01부터 적용"
+    assert history({"scope": scope + "가.1) 개정규정은 1년 유예하며", "effective": "20221001", "postponed": True}) == [
+        ("20190101", ""), ("20210504", note), ("20220101", note)]
+
+
+def test_a_clause_that_starts_later_is_left_out_when_the_text_before_has_it_under_another_number():
+    form = "시설ㆍ장비를 갖추지 못한 경우는 입원료를 산정할 수 없으며, 통보서를 매분기말 16일부터 20일까지 제출하여야 하고 미제출기관은 최저등급을 적용함"
+    old = f"검사 A는 다음과 같이 함.\n다. 신청방법\n (1) 반올림하여 계산함\n (2) 병상별로 산정함\n (3) {form}."
+    new = f"검사 A는 다음과 같이 함.\n다. 신청방법\n 1) 반올림하여 계산함\n 2) 병상별로 산정함\n 3) 재직일수의 합으로 적용함.\n 4) {form}."
+    entry, = amended(old, new)
+    first, = read(pair(NOTHING, ("검사 A", "검사 A의 급여기준", old)))
+    later = notice("2019-2", "20191001", [entry])
+    later["effective_rules"] = [{"scope": "이 고시는", "effective": "20191001", "default": True},
+                                {"scope": "검사 A의 급여기준 중 다목 3)의 개정사항은", "effective": "20200701", "default": False}]
+    history, issues = consolidate([notice("2018-1", "20180101", [first]), later])
+    assert [(row["valid_from"], "재직일수" in row["text"], row["text"].count("시설ㆍ장비")) for row in history] == [
+        ("20180101", False, 1), ("20191001", False, 1), ("20200701", True, 1)] and not issues
+    assert history[-1]["text"].split() == new.split()
+
+
 def test_two_clauses_of_one_criterion_may_start_on_days_of_their_own():
     old = "검사 A는 다음과 같이 함.\n가. " + LONG + "\n나. 7등급으로 산정함\n다. 한 달마다 산정함"
     new = old.replace("7등급", "4등급").replace("한 달", "15일").replace("비급여로 함", "전액본인부담으로 함")
@@ -846,6 +929,52 @@ def test_the_lines_that_differ_between_the_columns_are_the_only_change():
     assert replace_changed_lines(old, new, held + "\n" + clause) is None, "the line stands in two places"
     longer, shorter = "가. 심정지\n나. 심실빈맥\n다. 다른 방법으로 조절되지 않음", "가. 심정지\n나. 심실빈맥이 발생함"
     assert replace_changed_lines(longer + "\n(이하생략)", shorter + "\n(좌   동)", longer + "\n라. 실신") is None
+
+
+def test_the_enacted_wording_is_kept_where_the_comparison_shortens_or_annotates_it():
+    from drug_criteria.l1.benefit_patch import enacted_text
+
+    def enacted(printed, annex):
+        return enacted_text({"new_text": printed, "old_text": "", "operative_text": annex})
+
+    # The word processor makes the numbers of a list, and the annex reader does not see the first of them.
+    printed = f"1. {LONG}\n<조기시행 관련 라.에 반영>\n2. 혈중 PSA 수치가 0.2ng/mL 이상인 경우"
+    annex = f"{LONG}\n2. 혈중 PSA 수치가 전립선절제술 후 0.2ng/mL 이상인 경우"
+    assert enacted(printed, annex) == "1. " + annex
+    assert enacted(f"1. {LONG}\n<삭 제>", f"1. {LONG}") == f"1. {LONG}"
+    assert enacted(f"1. {LONG}\n2. 횟수", f"{LONG}\n횟수") is None, "only the numbers differ"
+    assert enacted(f"1. {LONG}\n2. {LONG[::-1]}", f"1. {LONG}") is None, "the annex stops early"
+    assert enacted(f"가. {LONG}\n나. 횟수", f"가. {LONG} 횟수를 초과함") is None, "the annex lacks a main clause"
+    entry, = amended("종전 본문임", printed)
+    row = consolidate([notice("2024-2", "20240101", [dict(entry, operative_text=annex, operative_locator={"table": 0, "rows": [1, 1]})])])[0][-1]
+    assert (row["text"], row["source"]["patch_method"]) == ("1. " + annex, "enacted_annex")
+
+
+def test_a_table_printed_in_the_instruction_replaces_the_one_we_hold():
+    from drug_criteria.parsing.benefit import printed_table
+
+    title, foot = "추나요법 요양급여 대상 질환 및 본인부담률", "* 통계청 고시에 따른 분류기호"
+    first = {"path": ["I. 행위", "제14장 한방 시술 및 처치료"], "항목": "", "제목": title, "action": "신설", "old_identity": None, "old_text": "",
+             "new_text": f"[표]\n상병기호* | 본인부담률\nM501 | 50%\nM480, S0034 | 80%\n{foot}",
+             "locator": {"comparison": {"table": 0, "rows": [1, 1], "cells": [(1, 0)]}, "new": {"table": 0, "rows": [1, 1], "cells": [(1, 0)]}}}
+    text = ("고시 일부를 다음과 같이 개정한다.\n\nⅠ. 행위 제13장·제14장 한방 검사·시술 및 처치료의 [별첨3] " + title
+            + "을 아래와 같이 한다\n부      칙\n이 고시는 발령한 날부터 시행한다.")
+    table = grid([[(0, "상병기호*", 1, 1), (1, "본인부담률", 1, 1)], [(0, "M501", 1, 1), (1, "50%", 1, 1)],
+                  [(0, "G905,\nM480, S003", 1, 1), (1, "80%", 1, 1)]], 2)
+    table.update(cellCount=len(table["cells"]), cells=[dict(cell, isHeader=False, nested=[]) for cell in table["cells"]])
+    entries = printed_table(text, [table])
+    rows, issues = consolidate([notice("2019-64", "20190408", [first]), notice("2021-10", "20210114", entries)])
+    assert [(row["valid_from"], row["valid_to"], row["path"]) for row in rows] == [
+        ("20190408", "20210114", first["path"]), ("20210114", None, first["path"])] and not issues
+    assert rows[1]["text"] == f"[표]\n상병기호* | 본인부담률\nM501 | 50%\nG905, M480, S003 | 80%\n{foot}"
+    assert printed_table(text.replace("아래와 같이 한다", "삭제한다."), [table]) == [] == printed_table(text, [])
+
+
+def test_a_correction_that_reaches_no_criterion_is_reported():
+    fixed = notice("2023-2", "20230101", [])
+    fixed["instructions"] = [{"ordinal": 1, "text": "Ⅰ. 행위 제2장 검사료 중 누758-1 항ENA 검사란 중 “항ENA 검사”를 “항핵항체 검사”로 한다."}]
+    fixed["unplaced"] = [{"reason": "", "source": {"notice_no": "2023-2", "attachment_ordinal": 1, "locator": {"instruction": 1}}}]
+    assert "정정한 문구가 있는 기준을 찾지 못함" in [issue["reason"] for issue in consolidate([fixed])[1]]
 
 
 def test_a_new_criterion_that_one_notice_prints_twice_is_held_once():

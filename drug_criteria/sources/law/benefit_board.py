@@ -160,7 +160,7 @@ def board_versions(versions, known, get=http_get):
     """Version records for the benefit notices the law centre leaves out, and what each post turned out to be.
 
     `known` holds the posts read on earlier runs, so a night reads only the new ones."""
-    known = {row["post"]: row for row in known}
+    known = {row["post"]: {field: value for field, value in row.items() if field != "stay_of"} for row in known}
     posts, missing = [], []
     for row in rule_posts(get):
         record = known.get(row["post"])

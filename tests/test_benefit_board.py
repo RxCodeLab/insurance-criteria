@@ -85,6 +85,11 @@ def test_a_stay_posted_since_the_last_review_marks_the_notice_it_names(capsys, m
     monkeypatch.setattr(benefit, "unreviewed_stays", lambda _: waiting)
     _, posts = benefit.with_board_notices(LAW, LAW, [], stays)
     assert posts == [{"post": "7"}, *waiting]
+    # Once it has been reviewed, the mark of the last run goes away.
+    listed = {"post": "1500001", "number": "고시아님", "title": RULE + " 집행정지 해제 안내", "registered": "20261225"}
+    monkeypatch.setattr(benefit_board, "rule_posts", lambda _: [listed])
+    known = [{**listed, "department": "보험급여과", "stay_of": ["2026-247"]}]
+    assert benefit_board.board_versions(LAW, known, None)[1] == [{**listed, "department": "보험급여과"}]
     assert "집행정지 안내 검토 대기 20261225" in capsys.readouterr().out
 
 

@@ -22,9 +22,12 @@ def main():
     parser.add_argument("--stays", type=Path, default=BENEFIT_STAYS, help="검토한 집행정지 목록 경로")
     parser.add_argument("--board", type=Path, default=BENEFIT_BOARD, help="복지부 고시 게시판 목록 경로")
     args = parser.parse_args()
+    stays = read_json(args.stays)
+    reviewed = {stay.get(field) for stay in stays for field in ("post", "lift_post")}
     run(args.versions, args.normalized_dir, args.portal_cache, args.run1, args.output_dir,
-        read_json(args.successions), read_json(args.stays),
-        [post for post in (read_json(args.board) if args.board.exists() else []) if "stay_of" in post])
+        read_json(args.successions), stays,
+        [post for post in (read_json(args.board) if args.board.exists() else [])
+         if "stay_of" in post and post["post"] not in reviewed])
 
 
 if __name__ == "__main__":

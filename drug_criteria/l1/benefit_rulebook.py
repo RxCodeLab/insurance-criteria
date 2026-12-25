@@ -128,6 +128,8 @@ def apply_rulebook(book, histories, aliases, claims, issues):
         if (len(history) == 1 and tail["item_id"] not in seen and tail["source"].get("baseline_origin") == "rulebook"
                 and (place_key(tail["path"], "")[0], letters(tail["text"])) in printed_text):
             # The earlier rule printed one criterion under two titles; this one prints its words once.
+            record_issue(issues, {"source": tail["source"]}, "전문이 같은 문구를 다른 제목으로 한 번만 실음",
+                         item_id=tail["item_id"], revision_id=tail["revision_id"])
             del histories[tail["item_id"]]
             for key in [key for key, identifier in aliases.items() if identifier == tail["item_id"]]:
                 del aliases[key]

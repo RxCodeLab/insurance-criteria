@@ -200,7 +200,7 @@ _NOTICE_PROOF = {"key", "class_no", "notice_number", "effective_date", "sequence
 _BOOK_PROOF = _NOTICE_PROOF | {"attachment_ordinal", "baseline_date", "book_pages", "end_unknown", "link_only",
                               "notice_label", "series", "series_label", "status", "valid_to"}
 SEARCH_PROOF_FIELDS = {
-    "mohw_benefit": _NOTICE_PROOF | {"attachment_name", "attachment_ordinal", "end_unknown", "enacted_by", "notice_issued",
+    "mohw_benefit": _NOTICE_PROOF | {"attachment_name", "attachment_ordinal", "date_note", "end_unknown", "enacted_by", "notice_issued",
                                    "notice_label", "partial", "series", "series_label", "source_locator", "status",
                                    "stay", "unverified_from", "valid_to"},
     "mohw_drug": _NOTICE_PROOF | {"attachment_ordinal", "coverage_ordinal", "stay", "valid_to"},

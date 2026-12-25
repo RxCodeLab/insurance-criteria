@@ -627,6 +627,45 @@ def annex_completes(entry, text):
         line not in shown for line in printed_lines(text) if len(line) > 3)
 
 
+LINE_LABELS = re.compile(rf"[ \t]*(?:(?:{ANY_LABEL}|[①-⑳㉠-㉻➀-➉※▪•○●◦◯◎□■◆▶*]|[-–―·ㆍ∙‧](?=\s))[ \t]*)+")
+
+
+def line_words(line):
+    """The labels that open a line, and its letters and digits."""
+    line = re.sub(r"<\s*(?:신\s*설|삭\s*제|추\s*가|변\s*경)\s*>", "", line)
+    opening = LINE_LABELS.match(line)
+    return opening[0] if opening else "", re.sub(r"[^\w]|[_ㆍᆞ]", "", line[opening.end() if opening else 0:]).casefold()
+
+
+def body_letters(text):
+    return re.sub(r"[^\w]|[_ㆍᆞ]", "", body_key(text))
+
+
+def enacted_text(entry):
+    """The annex prints the wording that the notice enacts. The comparison beside it may shorten a sentence, carry a
+    drafting note or a typing error. Numbers that the word processor generates are missing from some annex lines, so those
+    come from the same line of the comparison. None when the two agree or the annex is not whole."""
+    text, printed = entry.get("operative_text"), entry["new_text"]
+    if (not text or any(mark.search(text) for mark in (OMISSION, ANNEX_REMAINDER, INLINE_DELETION)) or OMISSION.search(printed)
+            or lacks_main_clause(entry, text)):
+        return None
+    table, annex = ([line_words(line) for line in BODY_LAYOUT.sub("", part).splitlines()] for part in (printed, text))
+    left, right = ("".join(words for _, words in lines) for lines in (table, annex))
+    if not INLINE_DELETION.search(printed) and (left == right or body_letters(printed) == body_letters(text)):
+        return None
+    if any(kind in {"delete", "replace"} and end - start >= 30 for kind, start, end, _, _ in
+           SequenceMatcher(None, left, right, autojunk=False).get_opcodes()):
+        return None
+    labels = {words: opening for opening, words in reversed(table) if words}
+    lines = []
+    for line in text.splitlines():
+        opening, words = line_words(line)
+        if words and not opening and (label := labels.get(words)):
+            line = f"{label.rstrip()} {line.lstrip()}"
+        lines.append(line)
+    return "\n".join(lines)
+
+
 QUOTED_REPLACEMENT = re.compile(r'“([^”]+)”(?:을|를)\s*“([^”]+)”(?:으)?로\s*한다')
 
 

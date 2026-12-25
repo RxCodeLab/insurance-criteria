@@ -9,6 +9,7 @@ from drug_criteria.l1.benefit_effective import (
     apply_deferred,
     deferred_comparison,
     effective_plan,
+    parts_dated,
     prepare_deferred,
     split_effective_text,
 )
@@ -18,6 +19,7 @@ from drug_criteria.l1.benefit_patch import (
     annex_matches,
     apply_clause_patch,
     corroborates_successor,
+    enacted_text,
     fill_by_clause_number,
     fill_remainder,
     instruction_patch,
@@ -67,6 +69,9 @@ def complete_amendment(entry, previous, rows, date, following, instructions):
         return entry["operative_text"], {
             "clause_evidence": dict(entry["source"], locator=entry["operative_locator"]),
             "patch_method": "operative_annex"}
+    if enacted := enacted_text(entry):
+        return enacted, {"clause_evidence": dict(entry["source"], locator=entry["operative_locator"]),
+                         "patch_method": "enacted_annex"}
     if not omitted:
         if known and (whole := replace_shown_part(entry["old_text"], new, previous["text"])):
             return whole, {"clause_evidence": previous["source"], "patch_method": "shown_part"}
@@ -238,6 +243,31 @@ def open_history(histories, entry):
         item = named(entry["항목"])
         found = [row for row in found if named(row["source"].get("item") or "") == item]
     return found[0] if len(found) == 1 else None
+
+
+def with_table(text, table):
+    """The criterion with its one table replaced. The lines around the table are not printed again."""
+    lines = text.splitlines()
+    rows = [at for at, line in enumerate(lines) if line.strip() == "[표]" or " | " in line]
+    if not rows or [line.strip() for line in lines].count("[표]") != 1:
+        return table
+    return "\n".join([*lines[:rows[0]], table, *lines[rows[-1] + 1:]])
+
+
+def note_parts(histories, documents, outcomes):
+    """Say on every edition of the days between that a part of the amendment counts from a day of its own."""
+    for document in documents:
+        for entry in document["entries"]:
+            if outcomes.get(id(entry), {}).get("outcome") != "applied":
+                continue
+            for day, words, start in parts_dated(document, entry):
+                note = (f"고시 제{document['version']['발령번호']}호 중 {', '.join(words)} 부분은 "
+                        f"{day[:4]}-{day[4:6]}-{day[6:]}부터 적용")
+                for row in histories[outcomes[id(entry)]["item_id"]]:
+                    if row["valid_from"] == start or row["status"] == "in_force" and (
+                            (row["valid_from"] or "0") < max(start, day) and (row["valid_to"] or "9") > min(start, day)):
+                        held = row["source"].get("date_note")
+                        row["source"]["date_note"] = f"{held}. {note}" if held else note
 
 
 def end_withdrawn(histories, documents):
@@ -520,12 +550,15 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
             continue
         if entry.get("wording"):
             if not (fields := reworded(histories, entry["wording"])):
+                record_issue(issues, entry, "정정한 문구가 있는 기준을 찾지 못함")
                 continue
             entry.update(fields)
         if entry.get("annex_only") and entry["action"] == "변경":
             tail = open_history(histories, entry)
             entry["old_identity"] = tail and {"path": tail["path"], "항목": tail["source"].get("item") or "", "제목": tail["title"]}
             entry.update({"path": tail["path"]} if tail else {"action": "신설"})
+            if tail and entry.get("table_only"):
+                entry["new_text"] = with_table(tail["text"], entry["new_text"])
         if twin := printed_twice(histories, entry, date):
             outcomes[id(entry)] = {"outcome": "applied", "item_id": twin["item_id"],
                                    "revision_id": twin["revision_id"], "valid_from": date}
@@ -664,6 +697,7 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
                                "revision_id": revision["revision_id"], "valid_from": date}
     for book in books:
         apply_rulebook(book, histories, aliases, claims, issues)
+    note_parts(histories, documents, outcomes)
     apply_stays(histories, stays, outcomes, observations)
     flag_waiting(histories, waiting)
     for document in documents:
@@ -705,6 +739,7 @@ def verify_applied(entry, date, revision, full_text):
             or (entry["action"] != "삭제" and align_omissions(entry["new_text"], full_text) is None
                 and not (revision["source"].get("patch_method") == "operative_annex"
                          and (operative_annex_matches(entry, full_text) or annex_completes(entry, full_text)))
+                and not (revision["source"].get("patch_method") == "enacted_annex" and full_text == enacted_text(entry))
                 and not (revision["source"].get("patch_method") in {"operative_instruction", "same_notice_portal"}
                          and annex_matches(entry["new_text"], full_text))
                 and not (revision["source"].get("patch_method") == "clause_numbers"

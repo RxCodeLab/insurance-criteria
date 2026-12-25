@@ -598,7 +598,8 @@ def test_2020_330_deferred_emergency_clause_preserves_2021_21_substitution(benef
                                observations=observations, audit=audit)
     history = [row for row in revisions if row["item_id"] == "mohw_benefit:f9cc4c7e28acfec3f347a655"]
     initial, form_change, deferred, successor = history[-4:]
-    assert initial["revision_id"] == "1b7d0a6c6f86e6c0"
+    assert initial["revision_id"] == "cc8e940a54ac6b9f"
+    assert "산정기준 “가”항에 의거" in initial["text"] and "보안인력 현황" in initial["text"], "as enacted"
     assert [row["valid_from"] for row in history[-4:]] == ["20210101", "20210201", "20220101", "20221222"]
     for previous, row in zip(history[-4:], history[-3:]):
         assert previous["valid_to"] == row["valid_from"]

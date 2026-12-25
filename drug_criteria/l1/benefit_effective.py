@@ -1,4 +1,5 @@
 import re
+from difflib import SequenceMatcher
 
 from drug_criteria.l1.benefit_patch import ANNEX_OMISSION, ANNEX_REMAINDER, INLINE_DELETION, body_key, clause_span, clauses
 from drug_criteria.l1.benefit_records import key_text
@@ -6,7 +7,8 @@ from drug_criteria.parsing.benefit import OMISSION, instruction_title
 
 
 def scope_key(text):
-    return key_text(text).replace("・", "·")
+    # ㆍ becomes ᆞ when the key is made.
+    return re.sub("[・･‧ㆍᆞ]", "·", key_text(text))
 
 
 def uncoded(title):
@@ -14,8 +16,10 @@ def uncoded(title):
 
 
 FORM = re.compile(r"(?:과|와|및|,)?\[?별지제?[\d-]+호?(?:의\d+)?서식\]?")
-CLAUSE_PATH = r"(?:\d+\.|[가-하][.목])(?:\d+[.)]|[가-하][.)])*"
+CLAUSE_PATH = r"(?:\d+\.|[가-하][.목])(?:\d+[.)]|[가-하][.)]|\(\d+\))*"
 ITEM_BOX = re.compile(r"((?!제)[가-힣]\d+(?:-\d+)?[가-힣·]+?)(?:란(?!중)|의?개정)")
+# "제2장 검사료 [별표1] 누591 …" is a row of an annex, which the comparison does not list.
+ANNEX_ROW = re.compile(r"제\d+장[가-힣]*\[별표\d+\]")
 CHAPTER = re.compile(r"([ivx]+\.[가-힣]+?)?(제\d+부[가-힣]*?)?(제\d+장[가-힣]*?)?(?:(?:의|에관한)?개정(?:규정|사항|항목))?은?")
 
 
@@ -33,7 +37,7 @@ def named_clauses(rest):
     """The clauses listed right after a criterion's name: "중 나목 4) 및 다목 5)의 개정사항" lists two."""
     rest, paths = re.sub(r"^(?:란|의|중|세부인정사항)+", "", rest), []
     while match := re.match(rf"({CLAUSE_PATH})(?:및|,)?", rest):
-        paths.append(tuple(label.replace("목", ".") for label in re.findall(r"\d+[.)]|[가-하][.)목]", match[1])))
+        paths.append(tuple(label.replace("목", ".") for label in re.findall(r"\(\d+\)|\d+[.)]|[가-하][.)목]", match[1])))
         rest = rest[match.end():]
     return paths
 
@@ -83,6 +87,33 @@ def scope_covers(scope, entry, instructions):
     return None
 
 
+def names_unread(scope, entries, instructions):
+    """A sentence that names no criterion of the notice, or lists several and names one we cannot find, may mean any of them."""
+    body = scope_body(scope)
+    if (chapter := CHAPTER.fullmatch(body)) and not any(chapter.groups()) or ANNEX_ROW.search(body):
+        return False
+    listed = re.split(r"(?<=란)(?:및|과|와|,)", body)
+    names = [scope, *filter(None, listed)] if len(listed) > 1 else [scope]
+    return any(all(scope_covers(name, entry, instructions) is None for entry in entries) for name in names)
+
+
+def parts_dated(document, entry):
+    """The days an addendum gives to some words of a criterion, for the note on its editions: (day, words, start)."""
+    start, instructions, parts = effective_plan(document, entry)[0], document.get("instructions", []), {}
+    for rule in document.get("effective_rules", []):
+        if not (rule.get("partial") or rule.get("postponed")):
+            continue
+        clauses, part = scope_covers(rule["scope"], entry, instructions), rule.get("partial")
+        if (clauses is None and part and f'{scope_name(entry["항목"])}란의{scope_key(part)}' in scope_body(rule["scope"])
+                and scope_key(part) in scope_key(entry["new_text"])):
+            clauses = []  # "일반사항란의 [별표 2]" dates that table in every general criterion that uses it.
+        if clauses is None or rule["effective"] == start:
+            continue
+        words = [part] if part else ["".join(clause) for clause in clauses]
+        parts.setdefault(rule["effective"], []).extend(words)
+    return [(day, sorted(dict.fromkeys(words)), start) for day, words in sorted(parts.items()) if words]
+
+
 def effective_plan(document, entry):
     """The day an amendment starts, the clauses that start on days of their own, and the days left open."""
     manifest_date = document["version"]["시행일자"]
@@ -91,10 +122,14 @@ def effective_plan(document, entry):
     defaults = ({rule["effective"] for rule in rules if rule["default"] and rule.get("applies")}
                 or {rule["effective"] for rule in rules if rule["default"]})
     default = next(iter(defaults)) if len(defaults) == 1 else manifest_date
-    exceptions = [rule for rule in rules if not rule["default"] and rule["effective"] != default]
+    exceptions = [rule for rule in rules if not rule["default"] and rule["effective"] != default
+                  and not rule.get("partial") and not rule.get("postponed")]
     alternatives = set(document.get("explicit_start_dates", [])) - {manifest_date}
     if len(defaults) > 1 or alternatives and not rules:
         return default, None, sorted(defaults | alternatives | {manifest_date}), None
+    if excluded := [rule for rule in exceptions if re.search(r"제외\s*(?:한|하고)", rule["scope"])]:
+        # The sentence dates everything but what it names.
+        return default, None, sorted({default, *(rule["effective"] for rule in excluded)}), None
     instructions = document.get("instructions", [])
     matched = [(rule, clauses) for rule in exceptions
                if (clauses := scope_covers(rule["scope"], entry, instructions)) is not None]
@@ -103,18 +138,17 @@ def effective_plan(document, entry):
         return default, None, sorted({default, *(rule["effective"] for rule, _ in matched)}), None
     if whole:
         return whole[0]["effective"], None, [], whole[0]
-    # A sentence that names no criterion of the notice may mean any of them.
-    unknown = [rule for rule in exceptions if CHAPTER.fullmatch(scope_body(rule["scope"])) is None
-               or any(CHAPTER.fullmatch(scope_body(rule["scope"])).groups())]
-    unknown = [rule for rule in unknown if all(scope_covers(rule["scope"], other, instructions) is None
-                                               for other in document.get("entries", [entry]))]
-    if unknown:
+    if unknown := [rule for rule in exceptions if names_unread(rule["scope"], document.get("entries", [entry]), instructions)]:
         return default, None, sorted({default, *(rule["effective"] for rule in unknown)}), None
     # A clause that prints its own first day, as in "(’22.1.1.부터 적용)", stays in the text from the start.
     deferred = [(rule, clause) for rule, clauses in matched for clause in clauses
                 if not ((span := clause_span(entry["new_text"], clause))
                         and re.search(r"\([^()]*부터\s*(?:적용|시행)\s*\)", entry["new_text"][slice(*span)]))]
     return default, deferred or None, [], matched[0][0] if matched else None
+
+
+def clause_words(clause):
+    return re.sub(r"^\s*\(?[0-9가-힣]+[.)]", "", body_key(clause))
 
 
 def split_effective_text(text, entry, previous, target):
@@ -126,15 +160,27 @@ def split_effective_text(text, entry, previous, target):
     if entry["action"] != "신설":
         prior = previous["text"] if previous else entry["old_text"]
         old_span = clause_span(prior, target)
+        if not old_span:
+            # The text before may number the clause "(3)" where the new one has "3)".
+            prior = re.sub(r"(?m)^([ \t]*)\((\d+)\)", r"\1 \2)", prior)
+            old_span = clause_span(prior, target)
         if old_span:
             replacement = prior[slice(*old_span)]
             if OMISSION.search(replacement):
                 return None
+            replaced, following = clause_words(replacement), text[span[1]:]
+            if len(replaced) >= 40 and any(
+                    (later := clause_span(following, path[-1:])) and SequenceMatcher(
+                        None, replaced, clause_words(following[slice(*later)]), autojunk=False).ratio() >= 0.8
+                    for _, path, _ in clauses(following)):
+                replacement = ""  # The new clause pushed this one to a later number, where the text still has it.
         elif (target != ("3.",)
               or not re.search(r"(?m)^2\.", text)
               or not entry["old_text"].rstrip().endswith("<신설>")):
             return None
     start, end = span
+    if replacement and text[end:].strip() and not replacement.endswith("\n"):
+        replacement += "\n"
     return (text[:start] + replacement + text[end:]).strip()
 
 

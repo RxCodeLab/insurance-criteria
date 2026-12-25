@@ -14,7 +14,7 @@ from drug_criteria.parsing.sheet_tables import sheet_tables
 from drug_criteria.parsing.table_placement import _nested_cell_lines
 
 
-PARSER_VERSION = "benefit-tables-17"
+PARSER_VERSION = "benefit-tables-18"
 
 
 SHADOW_PARSER_VERSION = "benefit-tables-9-shadow"
@@ -88,10 +88,14 @@ COMPARISON = re.compile(r"신\s*[·․ㆍ]?\s*구\s*조\s*문\s*대\s*비\s*표"
 ADDENDUM = re.compile(r"(?m)^\s*부\s*칙\s*$")
 
 
-# "부터 시행", "이후 시행", "진료분부터 적용" and "이후에 실시하는 요양급여부터 적용" all set a first day.
+# "부터 시행", "이후 시행", "진료분부터 적용" and "이후에 실시하는 요양급여부터 적용" all set a first day. 2024 may be printed ’24.
+DAY = r"(?<!\d)(\d{4}|[’‘']\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일"
 EXPLICIT_START = re.compile(
-    r"(?<!\d)(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*(?=이\s*후|부\s*터|진\s*료\s*분)(?:이\s*후\s*)?"
+    DAY + r"\s*(?=이\s*후|부\s*터|진\s*료\s*분)(?:이\s*후\s*)?"
     r"(?:에\s*실\s*시\s*하\s*는\s*[가-힣]+(?:\s[가-힣]+)?\s*|진\s*료\s*분\s*)?(?:부\s*터\s*)?(?:소\s*급\s*)?(시\s*행|적\s*용)")
+# "다음 각 호의 개정항목은 각 호에 기재된 날부터 시행한다. 1. … : 2018년 9월 28일"
+DAYS_BY_ITEM = re.compile(r"각\s*호에\s*기재된\s*날부터\s*(시행|적용)\s*한다\s*\.")
+DATED_ITEM = re.compile(r"(?ms)^\s*\d{1,2}\.\s+((?:(?!^\s*\d{1,2}\.\s).)+?)\s*:\s*" + DAY)
 ARTICLE = re.compile(r"제\s*\d+\s*조\s*\([^)]*\)")
 
 
@@ -791,6 +795,21 @@ def _instruction_spans(text):
         begin = match.end()
 
 
+def printed_day(groups):
+    year, month, day = groups[:3]
+    try:
+        return date(int(year if year.isdigit() else f"20{year[1:]}"), int(month), int(day)).strftime("%Y%m%d")
+    except ValueError:
+        return None
+
+
+def part_of(scope):
+    """A sentence may date some words of a criterion, not the whole, or keep a clause it prints from applying yet."""
+    if words := re.search(r"(「[^」]+」\s*관련)\s*일부|([“\"‘][^“”\"‘’]+[”\"’])\s*부\s*분\s*$|란의\s*(\[별표\s*\d+\])", scope):
+        return {"partial": " ".join(next(filter(None, words.groups())).replace("\n", "").replace("」", "」 ").split())}
+    return {"postponed": True} if re.search(r"유예", scope) else {}
+
+
 def effective_rules(text):
     start = AMENDMENT.search(text)
     if not start or not (addendum := ADDENDUM.search(text, start.end())):
@@ -798,8 +817,16 @@ def effective_rules(text):
     clauses = text[addendum.end():]
     end = COMPARISON.search(clauses)
     clauses = clauses[:end.start()] if end else clauses
-    clauses = re.split(r"(?m)^\s*\[(?:별지|별표|별첨)", clauses, maxsplit=1)[0]
+    # A form or an annex follows the last sentence. "제1항\n[별표2] 제3호" is still inside one.
+    if form := next((match for match in re.finditer(r"(?m)^\s*\[(?:별지|별표|별첨)", clauses)
+                     if re.search(r"(?:\.|일)\s*(?:-\s*\d+\s*-\s*)?$", clauses[:match.start()])), None):
+        clauses = clauses[:form.start()]
     rules = []
+    if by_item := DAYS_BY_ITEM.search(clauses):
+        rules += [{"effective": day, "scope": match[1].strip(), "default": False,
+                   **({"applies": True} if by_item[1] == "적용" else {}), **part_of(match[1])}
+                  for match in DATED_ITEM.finditer(clauses, by_item.end()) if (day := printed_day(match.groups()[1:]))]
+        clauses = clauses[:by_item.end()]
     begin = 0
     for match in EXPLICIT_START.finditer(clauses):
         scope = re.split(r"한\s*다\s*\.\s", ARTICLE.sub("한다. ", clauses[begin:match.start()]))[-1]
@@ -808,15 +835,10 @@ def effective_rules(text):
         closing = re.match(r"\s*한다\s*\.", clauses[begin:])
         if closing:
             begin += closing.end()
-        try:
-            effective = date(*map(int, match.groups()[:3])).strftime("%Y%m%d")
-        except ValueError:
+        if not (effective := printed_day(match.groups())):
             continue
-        applies = match[4].startswith("적")
-        if applies and re.search(r"관련\s*일부", scope):
-            continue
-        rules.append({"effective": effective, "scope": scope,
-                      "default": bool(re.fullmatch(r"이\s*고시는", scope)), **({"applies": True} if applies else {})})
+        rules.append({"effective": effective, "scope": scope, "default": bool(re.fullmatch(r"이\s*고시는", scope)),
+                      **({"applies": True} if match[4].startswith("적") else {}), **part_of(scope)})
     return rules
 
 
@@ -918,6 +940,25 @@ def annex_entries(instructions, comparisons, annex, titled):
     return found
 
 
+PRINTED_TABLE = re.compile(r"([Ⅰ-ⅫIVX]+\s*[.．]\s*[^\s]+)[^\n]*?의\s*\[별첨\s*\d+\]\s*([^\[\]]{6,80}?)[을를]\s*(?:아래|다음)와\s*같이\s*한다")
+
+
+def printed_table(text, tables):
+    """An instruction may print the whole new table of an annex, "[별첨3] 추나요법 …을 아래와 같이 한다", and give no
+    comparison that can be read. The table replaces the one in the criterion of that title."""
+    start = AMENDMENT.search(text)
+    text = text[start.end():] if start else ""
+    text = text[:addendum.start()] if (addendum := ADDENDUM.search(text)) else text
+    stated = list(PRINTED_TABLE.finditer(text))
+    if len(stated) != 1 or not tables or tables[0]["rows"] < 2:
+        return []
+    cells = tables[0]["cells"]
+    place = locator(tables[0], cells, 0, tables[0]["rows"] - 1)
+    return [{"path": [" ".join(stated[0][1].split())], "항목": "", "제목": " ".join(stated[0][2].split()), "action": "변경",
+             "old_text": "", "new_text": "\n".join(_nested_cell_lines("", [tables[0]])).strip(), "old_identity": None,
+             "annex_only": True, "table_only": True, "locator": {"comparison": place, "new": place}}]
+
+
 def common_heading(instructions):
     """The part and chapter that every instruction names, for a comparison table that prints no heading."""
     found = {match.groups() for item in instructions if (match := INSTRUCTION_HEADING.match(item["text"].strip()))}
@@ -960,5 +1001,7 @@ def analyze_attachment(path, attachment, *, shadow=False):
         annex = annex_rows(tables, comparison_tables[0][0] if comparison_tables else len(tables))
         titled = attach_operative_text(comparisons, annex)
         if entries := annex_entries(instructions, comparisons, annex, titled):
+            comparisons.append((entries, [], len(entries), len(entries)))
+        if not comparisons and (entries := printed_table(raw, tables)):
             comparisons.append((entries, [], len(entries), len(entries)))
     return instructions, comparisons, len(tables), effective_rules(raw)
