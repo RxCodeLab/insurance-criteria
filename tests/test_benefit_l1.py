@@ -45,6 +45,9 @@ def test_benefit_cli_collects_lineage_and_saves_one_version(tmp_path, monkeypatc
 
     monkeypatch.setattr(fetch_law_benefit, "BENEFIT_VERSIONS", versions_path)
     monkeypatch.setattr(fetch_law_benefit, "BENEFIT_LINEAGE", lineage_path)
+    monkeypatch.setattr(fetch_law_benefit, "BENEFIT_BOARD", tmp_path / "board.json")
+    monkeypatch.setattr(fetch, "board_versions", lambda *_: ([], []))
+    monkeypatch.setattr(fetch, "unreviewed_stays", lambda _: [])
     monkeypatch.setattr(fetch, "BENEFIT_RAW", tmp_path / "raw_benefit")
     monkeypatch.setattr(fetch, "api_json", api)
     monkeypatch.setattr(fetch, "require_oc", lambda: "fixture")
