@@ -66,14 +66,31 @@ const squeezed=phrase=>phrase.replace(/(?<=[가-힣]) | (?=[가-힣])/g,'');
 // Where spaces split the match, a lone character at either end has to be a whole word: 에도반 is not in 에도 반드시.
 // A letter or digit that opens the phrase has to start a word: 2형 당뇨병 is not in 제12형당뇨병.
 let prosePattern=null,proseOf='';
+// Notices write 다발성 경화증 and 다발경화증, 강직성 척추염 and 강직척추염.
+const plainName=name=>squeezed(name).replace(/(?<=[가-힣]{2})성(?=[가-힣]{2})/g,'');
+// Official names of one disease that differ in more than that.
+const SAME_NAMES=[['만성신질환','만성신장질환','만성신장병','만성콩팥병'],['골수형성이상증후군','골수이형성증후군'],
+  ['이식편대숙주질환','이식편대숙주병'],['선천성심장질환','선천성심장병']];
+// The plain name typed, then the other official names of the same disease.
+function spellings(phrase){
+  const typed=squeezed(phrase);
+  const others=SAME_NAMES.flatMap(names=>names.filter(name=>typed.includes(name))
+    .flatMap(name=>names.filter(other=>other!==name).map(other=>typed.replaceAll(name,other))));
+  return [...new Set([typed,...others].map(plainName))];
+}
+// The pattern of a name: spaces beside Korean vary, and 성 may stand between two letters on either side.
+const spacedName=name=>Array.from(name,(char,at)=>(!at?'':/^[가-힣]{4}$/.test(name.slice(Math.max(at-2,0),at+2))?'성? ?':
+  /[가-힣]/.test(name.slice(at-1,at+1))?' ?':'')+char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('');
 function *proseSpots(text,phrase){
   if(proseOf!==phrase){
     proseOf=phrase;
-    prosePattern=new RegExp(squeezed(phrase).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/(?<=[가-힣])(?=.)|(?<=.)(?=[가-힣])/g,' ?'),'g');
+    prosePattern=new RegExp(spellings(phrase).map(spacedName).join('|'),'g');
   }
   for(const match of text.matchAll(prosePattern)){
     const parts=match[0].split(' '),end=match.index+match[0].length,before=text[match.index-1]??'';
     if(/^[0-9a-z]/.test(match[0])&&/[0-9a-z]/.test(before)||isOpposite(text,match.index)||joinsOthers(parts,before,phrase))continue;
+    // Another spelling has to start a word: 안정성 협심증 is not 불안정 협심증.
+    if(/[가-힣]/.test(before)&&squeezed(match[0])!==squeezed(phrase))continue;
     if(parts.length<2||(parts[0].length>1||!/[가-힣]/.test(before))&&
       (parts.at(-1).length>1||!/[가-힣]/.test(text[end]??'')))yield [match.index,end];
   }
@@ -128,9 +145,9 @@ function filedCancer(record){
 }
 // 폐암 names the chapters 비소세포폐암 and 소세포폐암, and 소세포폐암 only the second.
 function namesCancer(record,phrase){
-  const asked=compactName(phrase);
+  const asked=plainName(compactName(phrase));
   return asked.length>1&&filedCancer(record).split('/').some(name=>{
-    name=compactName(name);
+    name=plainName(compactName(name));
     return name.endsWith(asked)&&!name.endsWith('비'+asked);
   });
 }
@@ -1198,7 +1215,8 @@ async function slicePosted(name,text,load){
   let position=-1;
   return own(gaps,text)?gaps[text].map(gap=>position+=gap):[];
 }
-const sliceHolding=async(term,load)=>inEvery(await Promise.all(slicePairs(term).map(pair=>slicePosted('pairs',pair,load))));
+const sliceHolding=async(term,load)=>(await Promise.all([...new Set([term,...spellings(term)])].map(async name=>
+  inEvery(await Promise.all(slicePairs(name).map(pair=>slicePosted('pairs',pair,load))))))).flat();
 // Every criterion whose title, or the cancer it is filed under, can hold all the words.
 const titleHolding=(words,load)=>Promise.all(words.map(async word=>own(cancerChapters,word)
   ?(await Promise.all([word,cancerChapters[word]].map(name=>sliceHolding(name,load)))).flat():sliceHolding(word,load))).then(inEvery);

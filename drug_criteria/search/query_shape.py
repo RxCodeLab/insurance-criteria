@@ -196,9 +196,34 @@ def squeezed(phrase: str) -> str:
     return _BESIDE_KOREAN.sub("", phrase)
 
 
+# Notices write 다발성 경화증 and 다발경화증, 강직성 척추염 and 강직척추염.
+_LINKING = re.compile("(?<=[가-힣]{2})성(?=[가-힣]{2})")
+# Official names of one disease that differ in more than that.
+SAME_NAMES = (("만성신질환", "만성신장질환", "만성신장병", "만성콩팥병"), ("골수형성이상증후군", "골수이형성증후군"),
+              ("이식편대숙주질환", "이식편대숙주병"), ("선천성심장질환", "선천성심장병"))
+
+
+def plain_name(name: str) -> str:
+    """A name without spaces, and without the 성 that some notices leave out."""
+    return _LINKING.sub("", squeezed(name))
+
+
+def spellings(phrase: str) -> list[str]:
+    """The plain name typed, then the other official names of the same disease."""
+    typed = squeezed(phrase)
+    others = (typed.replace(name, other) for names in SAME_NAMES for name in names if name in typed for other in names if other != name)
+    return list(dict.fromkeys(map(plain_name, (typed, *others))))
+
+
 @lru_cache(maxsize=64)
 def _prose_pattern(phrase: str):
-    return re.compile(re.sub("(?<=[가-힣])(?=.)|(?<=.)(?=[가-힣])", " ?", re.escape(squeezed(phrase))))
+    def spaced(name):
+        def gap(at):
+            if re.fullmatch("[가-힣]{4}", name[max(at - 2, 0):at + 2]):
+                return "성? ?"
+            return " ?" if re.search("[가-힣]", name[at - 1:at + 1]) else ""
+        return re.escape(name[0]) + "".join(gap(at) + re.escape(name[at]) for at in range(1, len(name)))
+    return re.compile("|".join(map(spaced, spellings(phrase))))
 
 
 def prose_spots(text: str, phrase: str):
@@ -209,6 +234,9 @@ def prose_spots(text: str, phrase: str):
         parts, before, after = match[0].split(" "), text[:match.start()][-1:], text[match.end():match.end() + 1]
         if re.match("[0-9a-z]", match[0]) and re.match("[0-9a-z]", before) or _is_opposite(text, match.start()) or _joins_others(
                 parts, before, phrase):
+            continue
+        # Another spelling has to start a word: 안정성 협심증 is not 불안정 협심증.
+        if re.match("[가-힣]", before) and squeezed(match[0]) != squeezed(phrase):
             continue
         if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", before))
                 and (len(parts[-1]) > 1 or not re.match("[가-힣]", after))):
@@ -380,8 +408,8 @@ _CANCER_DRUGS = re.compile(r"(\S+(?:암|종|종양)|\S*백혈병) ?(?:(표적치
 
 def names_cancer(record: dict, phrase: str) -> bool:
     """폐암 names the chapters 비소세포폐암 and 소세포폐암, and 소세포폐암 only the second."""
-    names, asked = criterion_facets(record).get("cancer", "").split("/"), compact_name(phrase)
-    return len(asked) > 1 and any(re.search(f"(?<!비){re.escape(asked)}$", compact_name(name)) for name in names)
+    names, asked = criterion_facets(record).get("cancer", "").split("/"), plain_name(compact_name(phrase))
+    return len(asked) > 1 and any(re.search(f"(?<!비){re.escape(asked)}$", plain_name(compact_name(name))) for name in names)
 
 
 def files_opposite(record: dict, phrase: str) -> bool:
