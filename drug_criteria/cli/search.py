@@ -28,8 +28,8 @@ from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET
 from drug_criteria.search.products import price_groups, product_groups, product_results
 from drug_criteria.search.mfds_indexes import published_permits
 from drug_criteria.search.stage4b import material_context, resolve_published, scope_status
-from drug_criteria.search.query_shape import (brand_query, cancer_part, compact_name, criteria_phrase, criterion_facets, facet_matches, parse_query, procedure_name,
-                                              product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand, typed_name, writes_name)
+from drug_criteria.search.query_shape import (beside_cancer, brand_query, cancer_part, compact_name, criteria_phrase, criterion_facets, facet_matches, parse_query, procedure_name,
+                                              product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand, typed_name, with_ingredients, writes_name)
 from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header, stage4b_target_lines
 from drug_criteria.site.urls import criterion_path
 from drug_criteria.storage import search_records
@@ -602,9 +602,16 @@ def main() -> None:
         print("경고: 약가기준 품목 자료를 확인할 수 없습니다.", file=sys.stderr)
         products_index = None
     aliases = products_index["aliases"] if products_index else {}
+    drugs = {}
+    if products_index is None and product_problem is None:
+        for word in beside_cancer(parsed["literal"]):
+            shard, _ = search_records.read_published_products(
+                args.site, key=product_query(word)[0], route=product_route(product_query(word)[0]), exact_key=compact_name(word))
+            if ingredient := shard and shard["aliases"].get(product_query(word)[0]):
+                drugs[word] = ingredient
     pair = None if aliases.get(product_query(parsed["literal"])[0]) else procedure_name(parsed["literal"], lookup)
     procedure = {"english": pair[0], "korean": pair[1]} if pair else None
-    effective = criteria_phrase(parsed["literal"], aliases, lookup)
+    effective = with_ingredients(parsed["literal"], drugs) if drugs else criteria_phrase(parsed["literal"], aliases, lookup)
     brand = brand_query(products_index, named)
     typed = typed_name(parsed["literal"], aliases, lookup)
     posted_codes = criterion_code_postings(everything)
@@ -633,7 +640,7 @@ def main() -> None:
                    if row["namespace"] == "criterion" and "assignment_key" in row}
     navigational = {row["item_id"]: row["member_id"] for row in stage4b_targets if row["namespace"] == "criterion"}
     code = code_key(effective)
-    candidates = lookup_candidates(lookup, effective, posted_codes.get(code, ()))
+    candidates = lookup_candidates(lookup, effective, posted_codes.get(code, ()), typed)
     if published_inputs and not (records or brand or assignments or navigational):
         candidates = benefit_candidates(lookup, effective, candidates, (row for editions in by_key.values() for row in editions))
     records_of = lambda key: by_key.get(key, [])
@@ -768,6 +775,9 @@ def main() -> None:
     if pair:
         print(f"고시 영문 행위명: {pair[0]} → {pair[1]}")
     elif not aliases.get(product_query(parsed["literal"])[0]):
+        for word, ingredient in drugs.items():
+            if word != ingredient:
+                print(f"‘{word}’ → 성분명 ‘{ingredient}’")
         for word, official in everyday_names(parsed["literal"]):
             print(f"‘{word}’ → 고시 용어 ‘{official}’")
         if part := cancer_part(parsed["literal"]):

@@ -396,11 +396,13 @@ function effectiveSearchTerms(terms){
   return terms.map(phrase=>{
     const parsed=SearchCore.parseQuery(phrase);
     if(parsed.literal===ownedQuery&&Object.values(ownedFilters).includes(parsed.literal))return '';
-    return criteriaPhrase(parsed.literal,data.hiraProducts.value?.aliases||{},data.lookup.value,everydayWords);
+    const products=data.hiraProducts.value;
+    if(products?.drugs&&products.literal===parsed.literal)return SearchCore.withIngredients(everydayWords,parsed.literal,products.drugs);
+    return criteriaPhrase(parsed.literal,products?.aliases||{},data.lookup.value,everydayWords);
   }).filter(Boolean);
 }
 function searchMeaning(terms){
-  const effective=effectiveSearchTerms(terms),brand=brandQuery(data.hiraProducts.value,terms[0]||'');
+  const effective=effectiveSearchTerms(terms),brand=brandQuery(data.hiraProducts.value,productNamed(terms[0]||''));
   const typed=SearchCore.typedName(SearchCore.parseQuery(terms[0]||'').literal,data.hiraProducts.value?.aliases||{},data.lookup.value,everydayWords,writtenWords);
   return {terms:effective,brand,typed,key:JSON.stringify([effective,brand?.[0]??null,typed])};
 }
@@ -428,7 +430,7 @@ function rankedCriteria(terms){
     lexicalMatch={rows,key,matches:facetOnly?rows||[]:matches};
   }
   const records=lexicalMatch.matches;
-  let candidates=criteriaCandidates(effective);
+  let candidates=criteriaCandidates(effective,typed);
   if(coveragePin&&CoverageDate.valid(coverageDates?.current?.())){
     const parsed=SearchCore.parseQuery(terms[0]||'');
     const qualifies=record=>dateFiltered(record)&&matchesFilters(criterionFacets(record))&&
@@ -559,7 +561,8 @@ function readingNote(){
   const [name]=SearchCore.productQuery(literal),ingredient=data.hiraProducts.value?.aliases?.[name];
   if(ingredient)return ingredient===name?'':`‘${literal}’ → 성분명 ‘${ingredient}’`;
   const [cancer,part]=SearchCore.cancerPart(everydayWords,literal);
-  return [...[...SearchCore.everydayNames(everydayWords,literal),...SearchCore.chapterNames(literal)].map(([word,official])=>`‘${word}’ → 고시 용어 ‘${official}’`),
+  const drugs=[...data.hiraProducts.value?.drugs||[]].filter(([word,name])=>word!==name).map(([word,name])=>`‘${word}’ → 성분명 ‘${name}’`);
+  return [...drugs,...[...SearchCore.everydayNames(everydayWords,literal),...SearchCore.chapterNames(literal)].map(([word,official])=>`‘${word}’ → 고시 용어 ‘${official}’`),
     ...part?[`공고에는 ${part} 구분이 없어 ${cancer} 기준을 모두 보입니다.`]:[]].join(', ');
 }
 function syncProcedureNote(section,heading){

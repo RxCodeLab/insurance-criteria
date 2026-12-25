@@ -6,7 +6,7 @@ from drug_criteria.contracts.criteria_constants import FORM_SUFFIX
 from drug_criteria.contracts.hira_products import PRODUCT_FIELDS, drug_class_no, validate_product
 from drug_criteria.contracts.product_names import ingredient_parts
 from drug_criteria.contracts.criterion_codes import code_key
-from drug_criteria.contracts.ingredient_keys import composition_key
+from drug_criteria.contracts.ingredient_keys import composition_key, korean_core
 from drug_criteria.search.query_shape import (
     compact_name, hira_publication_product_query, normalize_search_text, product_base, product_dose_matches,
     permit_label, product_form, product_name_matches, product_query, product_query_key, query_shape,
@@ -117,8 +117,21 @@ def add_english_brands(aliases, product_names, product_cards, rows, permits, eng
                 break
 
 
+_ESTER = re.compile(r"(?:메실|토실|베실|에텍실)레이트$")
+
+
+def salt_free_names(name):
+    """오시머티닙 for 오시머티닙메실산염, and 아파티닙 for 아파티닙이말레산염: a reader rarely types the salt.
+    염화칼륨 is left alone, since what stands before 칼륨 names no drug."""
+    name, core = compact_name(name), compact_name(korean_core(name))
+    if core == name and not _ESTER.search(name) or not re.search("(?:염|수화물|무수물|레이트)$", name) or not name.startswith(core):
+        return set()
+    core = _ESTER.sub("", core)
+    return {key for key in (core, re.sub("[일이삼디]$", "", core)) if len(key) > 2}
+
+
 def permit_names(permits):
-    aliases, labels, ingredients = defaultdict(set), defaultdict(set), defaultdict(set)
+    aliases, labels, ingredients, salt_free = (defaultdict(set) for _ in range(4))
     for item in permits:
         english = ingredient_parts(item.get("main_item_ingr_eng", ""))
         korean = ingredient_parts(item.get("main_item_ingr", ""))
@@ -137,6 +150,11 @@ def permit_names(permits):
             ingredients[key].add(canonical)
         for key in name_variants(name) | ingredient_keys:
             aliases[key].add(canonical)
+        for key in salt_free_names(korean_name):
+            salt_free[key].add(canonical)
+    # A name the permits print themselves keeps its own meaning.
+    for key in salt_free.keys() - aliases.keys():
+        aliases[key] = salt_free[key]
     return aliases, labels, ingredients
 
 

@@ -299,6 +299,34 @@ for (const mobile of [false, true]) {
 }
 
 
+test('a drug typed beside a cancer is searched by its ingredient, without opening the price list', async () => {
+  const route = core.hiraProductRoute('키트루다');
+  const bucket = lookupFixture({queries: {'키트루다': ['pembrolizumab', '키트루다', 'a'.repeat(64), ['073400340']]}, rows: [], links: {}, criteria: {}});
+  const products = lookupFixture({version: 2, routes: {[route]: bucket.pin.dataset.sha256.slice(0, 32)}});
+  products.pin.content = 'search-products.json';
+  products.shards = true;
+  const pinnedFetch = products.fetch;
+  products.fetch = (url, options) => url.startsWith(`search-products/${route}.json`) ? bucket.fetch(url, options) : pinnedFetch(url, options);
+  const regimen = (key, title, cancer) => ({...criterion, key, title, series: 'hira_onc', class_header: `항암요법 › 주요 암종별 항암요법 › 1. ${cancer}(Cancer)`});
+  for (const query of ['폐암 키트루다', '키트루다 폐암 급여기준']) {
+    const { run, calls } = page('', url => url === 'search-index.json' ? [
+      regimen('hira_onc:1', 'durvalumab', '비소세포폐암'), regimen('hira_onc:2', 'pembrolizumab', '비소세포폐암'), regimen('hira_onc:3', 'pembrolizumab', '흑색종'),
+    ] : [], {}, { products });
+    await settled();
+    commit(run, query);
+    await ready(run);
+    assert.equal(run("effectiveSearchTerms([view.query])[0]"), query.replace('키트루다', 'pembrolizumab').replace(' 급여기준', ''));
+    assert.equal(run('readingNote()'), '‘키트루다’ → 성분명 ‘pembrolizumab’');
+    assert.equal(calls.some(call => call.url.includes('search-products/groups/')), false);
+    assert.equal(run("Boolean(document.getElementById('sec-hira-products'))"), false);
+  }
+});
+
+test('a drug name beside a cancer and a treatment line is read without the filters', async () => {
+  const { run } = page('', () => []);
+  assert.deepEqual(['폐암 키트루다 1차', '키트루다', '폐암 키트루다'].map(query => run(`productNamed(${JSON.stringify(query)})`)), ['키트루다', '키트루다', '폐암 키트루다']);
+});
+
 const { createHash } = require('node:crypto');
 const { join } = require('node:path');
 

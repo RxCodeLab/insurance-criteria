@@ -437,6 +437,21 @@ def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
     return phrase
 
 
+ASKING = {"급여", "기준", "급여기준", "보험"}
+
+
+def beside_cancer(phrase: str) -> list[str]:
+    """The words of "폐암 키트루다" that may each name a drug: notices file a regimen under the cancer by its ingredient."""
+    words = [word for word in official_phrase(phrase).split() if word not in ASKING]
+    others = [word for word in words if not re.search("(?:암|종|종양|백혈병)$", word)]
+    return [word for word in others if len(word) > 1][:3] if len(others) < len(words) else []
+
+
+def with_ingredients(phrase: str, drugs: dict) -> str:
+    """폐암 키트루다 is searched as 폐암 pembrolizumab."""
+    return " ".join(drugs.get(word, word) for word in official_phrase(phrase).split() if word not in ASKING)
+
+
 def cancer_part(phrase: str) -> list[str]:
     """The cancer and the group of drugs in "폐암 표적치료제", which is answered with every drug for the cancer."""
     match = _CANCER_DRUGS.fullmatch(official_phrase(phrase))

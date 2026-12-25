@@ -76,7 +76,8 @@ async function startCore(current){
   answering=true;
   coreStarted=true;
   data.criteria.state=data.coverage.state='loading';
-  const names=searchLanes(current).oncology?null:loadHiraProducts();
+  const {oncology}=searchLanes(current),{literal,filters}=current.queryShapeCache;
+  const names=oncology&&!(literal&&Object.keys(filters).length)?null:loadHiraProducts();
   await Promise.race([earlyResults(current,names).catch(console.error),new Promise(resolve=>setTimeout(resolve,sliceWait))]);
   answering=coreStarted=false;
   await loadCore();

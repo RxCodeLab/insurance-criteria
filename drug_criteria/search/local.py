@@ -10,7 +10,7 @@ from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELD
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
-    CANCER_CHAPTERS, collapse_search_whitespace, compact_name, criterion_facets, criterion_matches_brand, files_opposite, korean_phrase, normalize_query_text as normalize_search_text,
+    ASKING, CANCER_CHAPTERS, collapse_search_whitespace, compact_name, criterion_facets, criterion_matches_brand, files_opposite, korean_phrase, normalize_query_text as normalize_search_text,
     phrase_in, prose_in, prose_spots, search_phrase, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
 )
 
@@ -295,9 +295,6 @@ def title_has(title, word):
     return spaced_in(title, word) if len(word) > 1 else bool(re.search(rf"(?<![가-힣]){re.escape(word)}(?![가-힣])", title))
 
 
-ASKING = {"급여", "기준", "급여기준", "보험"}
-
-
 def filed_title(row):
     """The title, and for a regimen the cancer it is filed under: 유방암 paclitaxel, 대장암 oxaliplatin."""
     cancer = criterion_facets(row).get("cancer", "")
@@ -500,17 +497,21 @@ def term_scores(lookup: dict, words: list[str]) -> list[tuple[int, tuple[int, ..
     return _ranked(lookup, ranked)
 
 
-def lookup_candidates(lookup: dict | None, phrase: str, exact_codes=()) -> Candidates:
+def lookup_candidates(lookup: dict | None, phrase: str, exact_codes=(), typed="") -> Candidates:
+    """typed is the reader's own word (허리) where the phrase has the official one (요추): it finds the similar criteria
+    when the official word finds none."""
     if not phrase:
         return Candidates()
     if not lookup:
         return Candidates(codes=tuple(sorted(exact_codes)))
-    words = lookup_words(phrase)[:lookup["scoring"]["terms"]["words"]]
-
     def keys(indexes):
         return tuple(lookup["targets"][index][0] for index in indexes)
 
-    ranked = [target for target, _ in (*alias_scores(lookup, words), *term_scores(lookup, words))]
+    def similar(text):
+        words = lookup_words(text)[:lookup["scoring"]["terms"]["words"]]
+        return [target for target, _ in (*alias_scores(lookup, words), *term_scores(lookup, words))]
+
+    ranked = similar(phrase) or similar(typed)
     legacy_codes = keys(lookup["codes"].get(code_key(phrase) or phrase, ()))
     return Candidates(
         codes=tuple(sorted(set(exact_codes).union(legacy_codes))),

@@ -106,8 +106,8 @@ function beginHostedCandidates(){
 function criterionRecordsOf(key){
   return (data.criteria.byKey.get(key)||[]).filter(record=>matchesFilters(criterionFacets(record)));
 }
-function criteriaCandidates(terms){
-  const candidates=lookupCandidates(data.lookup.value,terms,data.criteria.codes);
+function criteriaCandidates(terms,typed){
+  const candidates=lookupCandidates(data.lookup.value,terms,data.criteria.codes,typed);
   const hosted=hostedCandidates?.request.query===terms.join(' ')&&
     hostedGate.accepts(hostedCandidates.request,hostedRequest())?hostedCandidates.keys:[];
   return {...candidates,semantic:[...candidates.semantic,...hosted]};

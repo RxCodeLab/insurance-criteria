@@ -6,7 +6,7 @@ function hiraFile(pin,reload){
   if(reload||!hiraFiles.has(key))remember(hiraFiles,key,loadPinned(pin,value=>value,reload),64);
   return hiraFiles.get(key);
 }
-async function hiraQuery(phrase,reload){
+async function hiraQuery(phrase,reload,nameOnly=false){
   const route=hiraProductRoute(phrase);
   if(!route)return null;
   const manifest=await hiraFile(hiraProductPin,reload);
@@ -27,6 +27,7 @@ async function hiraQuery(phrase,reload){
   }
   if(!Object.hasOwn(shard?.queries||{},selected))return null;
   const [canonical,base,group,codes]=shard.queries[selected];
+  if(nameOnly)return canonical;
   const data=group?await read(`groups/${group}`,group):{rows:[],links:{},criteria:{}};
   const wanted=new Set(codes);
   return checkedProducts({version:1,aliases:{[key]:canonical,[base]:canonical},names:{[key]:codes,[base]:codes},
@@ -34,13 +35,27 @@ async function hiraQuery(phrase,reload){
     links:{...data.links,...shard.links},criteria:{...data.criteria,...shard.criteria},
     permits:{...data.permits,...shard.permits}});
 }
+// A cancer type or line typed in the query is a filter, not part of the product's name.
+function productNamed(query){
+  const {literal,filters}=SearchCore.parseQuery(query);
+  return Object.keys(filters).length?literal:query;
+}
+async function namedDrugs(query,reload){
+  const {literal}=SearchCore.parseQuery(query),named=productNamed(query);
+  const index=named?await hiraQuery(named,reload):null;
+  if(index)return index;
+  const words=SearchCore.besideCancer(everydayWords,literal);
+  const names=await Promise.all(words.map(word=>hiraQuery(word,reload,true)));
+  const drugs=new Map(words.flatMap((word,at)=>names[at]?[[word,names[at]]]:[]));
+  return drugs.size?{version:1,aliases:{},names:{},rows:[],links:{},criteria:{},drugs,literal}:null;
+}
 async function loadHiraProducts(reload=false){
   if(!hiraProductPin||!view||['loading','ready'].includes(data.hiraProducts.state))return;
   const current=view;
   data.hiraProducts.state='loading';
   renderStatus();
   try{
-    const index=await hiraQuery(current.query,reload);
+    const index=await namedDrugs(current.query,reload);
     if(current!==view)return;
     data.hiraProducts={state:'ready',value:index};
   }catch(error){

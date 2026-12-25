@@ -14,7 +14,7 @@ from drug_criteria.infra.common import redact_text
 from drug_criteria.contracts.criterion_codes import cited_codes, code_key, criterion_code_postings
 from drug_criteria.search.indexes import criteria_index_bytes
 from drug_criteria.search.local import Candidates, lookup_candidates, rank_criteria, rank_published
-from drug_criteria.search.products import product_groups, product_index, product_results
+from drug_criteria.search.products import product_groups, product_index, product_results, salt_free_names
 from drug_criteria.search.product_shards import gzip_size, product_shards
 from drug_criteria.search.query_shape import brand_query, compact_name, criteria_phrase, product_query, product_query_key, products_first, query_shape
 from drug_criteria.site.presentation.search_report import product_facts
@@ -395,6 +395,20 @@ def test_korean_ingredient_base_and_salt_route_to_the_same_products():
     index = product_index(rows, permits, [], [])
     for query in ("clopidogrel", "클로피도그렐", "클로피도그렐황산염"):
         assert {row["insurance_code"] for row in product_results(index, query)} == {"652101570", "652101571"}
+
+
+def test_a_korean_ingredient_is_found_without_its_salt():
+    _, _, [sample] = products.parse_page(LIPITOR)
+    drugs = [("652101570", "타그리소정80밀리그램", "오시머티닙메실산염", "Osimertinib Mesylate"), ("652101571", "지오트립정40밀리그램", "아파티닙이말레산염", "Afatinib Dimaleate"),
+             ("652101572", "케이콘틴서방정", "염화칼륨", "Potassium Chloride"), ("652101573", "이소켓서방정", "이소소르비드이질산염", "Isosorbide Dinitrate"),
+             ("652101574", "엘로톤정", "이소소르비드일질산염", "Isosorbide Mononitrate")]
+    rows = [sample | {"insurance_code": code, "ingredient_code": f"13690{at}ATB", "name": name} for at, (code, name, _, _) in enumerate(drugs)]
+    permits = [{"item_name": name, "main_item_ingr": f"[M1]{korean}", "main_item_ingr_eng": english} for _, name, korean, english in drugs]
+    index = product_index(rows, permits, [], [])
+    for query, code in (("오시머티닙", "652101570"), ("오시머티닙메실산염", "652101570"), ("아파티닙", "652101571")):
+        assert [row["insurance_code"] for row in product_results(index, query)] == [code]
+    assert salt_free_names("염화칼륨") == salt_free_names("도세탁셀") == set()
+    assert not index["aliases"]["이소소르비드"], "two drugs share the name"
 
 
 def test_lantus_solostar_and_prefilled_glargine_share_a_formulation_group():

@@ -298,6 +298,14 @@ function procedureName(phrase,lookup){
 // "유방암 항암제" asks for the drugs filed under 유방암.
 // No official list sets the targeted or immune drugs for a cancer apart.
 const cancerDrugs=/^(\S+(?:암|종|종양)|\S*백혈병) ?(?:(표적치료제|표적치료|표적항암제|면역항암제|면역치료제|면역치료)|항암제|항암약|항암주사|항암치료|항암요법|항암|치료제|치료약|치료|약)$/;
+// The words of "폐암 키트루다" that may each name a drug: notices file a regimen under the cancer by its ingredient.
+const askedWords=(names,phrase)=>officialPhrase(names,phrase).split(/\s+/).filter(word=>word&&!ASKING.has(word));
+function besideCancer(names,phrase){
+  const words=askedWords(names,phrase),others=words.filter(word=>!/(?:암|종|종양|백혈병)$/.test(word));
+  return others.length<words.length?others.filter(word=>Array.from(word).length>1).slice(0,3):[];
+}
+// 폐암 키트루다 is searched as 폐암 pembrolizumab.
+const withIngredients=(names,phrase,drugs)=>askedWords(names,phrase).map(word=>drugs.get(word)??word).join(' ');
 const cancerPart=(names,phrase)=>{const match=officialPhrase(names,phrase).match(cancerDrugs);return match?.[2]?[match[1],match[2]]:[]};
 const chapterNames=phrase=>Object.entries(cancerChapters).filter(([word])=>word===(phrase.match(cancerDrugs)?.[1]??phrase));
 function criteriaPhrase(phrase,aliases,lookup,everyday={}){
@@ -831,13 +839,20 @@ function criterionCodePostings(rows){
   }
   return postings;
 }
-function lookupCandidates(lookup,terms,postings){
+// typed is the reader's own word (허리) where the phrase has the official one (요추): it finds the similar criteria
+// when the official word finds none.
+function lookupCandidates(lookup,terms,postings,typed=''){
   const code=codeKey(terms[0]||'')||terms[0];
   const posted=postings?.get(code)||[];
   if(!lookup||!terms.length)return {codes:[...posted].sort(),relations:[],semantic:[]};
-  const phrase=terms[0],words=lookupWords(phrase).slice(0,lookup.scoring.terms.words),key=index=>lookup.targets[index][0];
+  const phrase=terms[0],key=index=>lookup.targets[index][0];
   const exact=(name,query)=>own(lookup[name],query)?lookup[name][query].map(key):[];
-  const ranked=[...aliasScores(lookup,words),...termScores(lookup,words)].map(([target])=>key(target));
+  const similar=text=>{
+    const words=lookupWords(text).slice(0,lookup.scoring.terms.words);
+    return [...aliasScores(lookup,words),...termScores(lookup,words)].map(([target])=>key(target));
+  };
+  let ranked=similar(phrase);
+  if(!ranked.length)ranked=similar(typed);
   return {codes:[...new Set([...posted,...exact('codes',code)])].sort(),
     relations:exact('relations',phrase),semantic:[...new Set(ranked)]};
 }
@@ -1242,8 +1257,8 @@ async function criterionSlices(terms,brand,load){
 // The criteria the related-criteria data names for a query that no criterion holds. Null when only the full index can
 // tell: a code or relation, or a benefit criterion that is found by reading every text.
 async function similarSlices(lookup,phrases,load){
-  const [phrase]=phrases;
-  const candidates=lookupCandidates(lookup,[phrase]);
+  const [phrase,typed]=phrases;
+  const candidates=lookupCandidates(lookup,[phrase],null,typed);
   if(candidates.codes.length||candidates.relations.length||benefitWords(lookup,phrase,candidates))return null;
   const read=phrases.map(phrase=>textWords(lookup,phrase)).filter(words=>words.length>1),shown=candidates.semantic.slice(0,LOOKUP_LIMIT);
   const [{keys},held,direct]=await Promise.all([shown.length?load('keys.json'):{keys:[]},
@@ -1344,6 +1359,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

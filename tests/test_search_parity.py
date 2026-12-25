@@ -14,7 +14,7 @@ from drug_criteria.contracts.lookup_scoring import packed_lookup
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
-from drug_criteria.search.query_shape import cancer_part, criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, prose_in, spaced_in, typed_name, writes_name
+from drug_criteria.search.query_shape import beside_cancer, cancer_part, criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, prose_in, spaced_in, typed_name, with_ingredients, writes_name
 from drug_criteria.site.home import render_index_page
 from drug_criteria.site.presentation import search_report
 from drug_criteria.storage import search_records
@@ -725,6 +725,20 @@ console.log(JSON.stringify(wanted.map(phrase=>core.rankPublished([],phrase,{code
         [], phrase, candidates, lambda key: [row for row in rows if row["key"] == key], brand=None, assignments={}, qualifies=lambda row: True, code="")]
         for phrase in wanted]
     assert browser == python == list(wanted.values())
+
+
+def test_a_drug_beside_a_cancer_is_read_as_its_ingredient_in_both_runtimes():
+    drugs = {"키트루다": "pembrolizumab", "허셉틴": "trastuzumab", "퍼제타": "pertuzumab"}
+    phrases = {"폐암 키트루다": (["키트루다"], "폐암 pembrolizumab"), "키트루다 폐암 급여기준": (["키트루다"], "pembrolizumab 폐암"),
+               "유방암 허셉틴 퍼제타": (["허셉틴", "퍼제타"], "유방암 trastuzumab pertuzumab"), "nsclc 키트루다": (["키트루다"], "비소세포폐암 pembrolizumab"),
+               "키트루다": ([], "pembrolizumab"), "당뇨 포시가": ([], "당뇨 포시가"), "폐암": ([], "폐암")}
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{names,drugs,phrases}=JSON.parse(fs.readFileSync(0)),read=new Map(Object.entries(drugs));
+console.log(JSON.stringify(phrases.map(phrase=>[core.besideCancer(names,phrase),core.withIngredients(names,phrase,read)])));"""
+    browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+        input=json.dumps({"names": EVERYDAY_NAMES, "drugs": drugs, "phrases": list(phrases)})).stdout)
+    for (phrase, (words, read)), shown in zip(phrases.items(), browser, strict=True):
+        assert shown == [words, read] == [beside_cancer(phrase), with_ingredients(phrase, drugs)], phrase
 
 
 def test_after_the_last_check_a_criterion_counts_by_what_was_known_then_in_both_runtimes():
