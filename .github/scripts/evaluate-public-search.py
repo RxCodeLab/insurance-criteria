@@ -28,7 +28,7 @@ ORACLE = Path("eval/public_search_v2.jsonl")
 SCHEMA = ORACLE.with_suffix(".schema.json")
 SCOPE = Path("eval/public_search_v2_scope.json")
 PINS = {
-    ORACLE: "2e6ff3eddb21f1fc1084312579b0606da6934e75aaea45dee88d3c20742c4dd6",
+    ORACLE: "5daf7e88c47cf92679fb3e4143a2a7d11d54480fba03bc2f9af72d43d724427c",
     SCHEMA: "76a4cba15565faced190294c7cf36046e58c2c2baaf8de1c4a8d08bb25ad373e",
     SCOPE: "9b49f6f14026f827f755d0152cce52502316db02b7025d31b16ddac3ce29d6ae",
 }
