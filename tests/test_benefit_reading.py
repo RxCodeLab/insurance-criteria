@@ -1015,9 +1015,28 @@ def test_the_enacted_wording_is_kept_where_the_comparison_shortens_or_annotates_
     assert enacted(f"1. {LONG}\n2. 횟수", f"{LONG}\n횟수") is None, "only the numbers differ"
     assert enacted(f"1. {LONG}\n2. {LONG[::-1]}", f"1. {LONG}") is None, "the annex stops early"
     assert enacted(f"가. {LONG}\n나. 횟수", f"가. {LONG} 횟수를 초과함") is None, "the annex lacks a main clause"
+    # What the comparison leaves out as unchanged stands in the annex. The text we hold tells whether it is all there.
+    kept, left_out = "나. 산정기준\n1) 외래에서 30분 이상 관찰한 경우 1일 1회 산정하고 입원료를 산정하는 날에는 따로 산정하지 아니함", "나. (현행과 같음)"
+    held = f"가. 등록하지 않은 환자\n{kept}"
+    entry = {"new_text": f"가. 등록하지 않은 환자\n{left_out}", "old_text": f"가. 등록한 환자\n{left_out}", "operative_text": f"가. 등록하지 않은 암환자\n{kept}"}
+    assert enacted_text(entry, held) == entry["operative_text"]
+    assert enacted_text(entry, held + "\n다. 전액 본인부담으로 하되 별표에서 정한 대상자는 요양급여를 적용하고 그 비용은 기관이 부담함") is None, "a clause is lost"
+    assert enacted_text(dict(entry, operative_text=held), held) is None, "nothing differs"
+    assert enacted_text(entry) is None, "nothing to compare with"
     entry, = amended("종전 본문임", printed)
     row = consolidate([notice("2024-2", "20240101", [dict(entry, operative_text=annex, operative_locator={"table": 0, "rows": [1, 1]})])])[0][-1]
     assert (row["text"], row["source"]["patch_method"]) == ("1. " + annex, "enacted_annex")
+
+
+def test_the_whole_text_counts_from_the_day_its_last_clause_starts():
+    """When the text before a later clause cannot be told, only the days before that clause stay open."""
+    from drug_criteria.l1.benefit_effective import apply_deferred
+
+    operation = {"open_from": "20240101", "full_text": "새 본문", "initial_revision_id": None}
+    held = {"status": "in_force", "text": "옛 본문", "source": {"unverified_from": "20240101", "end_unknown": True}}
+    assert apply_deferred(operation, held) == "새 본문"
+    assert apply_deferred(operation, {**held, "text": "새 본문", "source": {}}) == "새 본문"
+    assert apply_deferred(operation, {**held, "source": {"unverified_from": "20230101"}}) is None, "open for another reason"
 
 
 def test_a_table_printed_in_the_instruction_replaces_the_one_we_hold():

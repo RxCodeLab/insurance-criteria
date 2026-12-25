@@ -31,6 +31,7 @@ from drug_criteria.l1.benefit_patch import (
     replace_shown_part,
     shows_lines,
     shows_printed_clauses,
+    words_of,
 )
 from drug_criteria.l1.benefit_portal import (
     CORROBORATED,
@@ -60,6 +61,16 @@ from drug_criteria.sources.law.benefit import notice_order
 
 
 def complete_amendment(entry, previous, rows, date, following, instructions):
+    """The text an amendment makes. An annex that prints it whole settles what the comparison leaves out."""
+    text, evidence = amended_text(entry, previous, rows, date, following, instructions)
+    if entry["action"] != "삭제" and evidence.get("patch_method") != "operative_annex" and OMISSION.search(entry["new_text"]):
+        if enacted := enacted_text(entry, text or (previous["text"] if previous else "")):
+            return enacted, {"clause_evidence": dict(entry["source"], locator=entry["operative_locator"]),
+                             "patch_method": "enacted_annex"}
+    return text, evidence
+
+
+def amended_text(entry, previous, rows, date, following, instructions):
     new, omitted = entry["new_text"], OMISSION.search(entry["new_text"])
     if entry["action"] == "삭제":
         return new, {}
@@ -661,6 +672,7 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
             if (reason == "개정 본문에 복원할 수 없는 생략 조항이 있음"
                     or uncertain_dates and not destination):
                 pending_aliases[old_key] = pending_aliases[new_key] = identifier
+            certain = dict(source, **evidence)
             source.update(partial=True, unresolved=[reason], end_unknown=True,
                           observation_kind="unresolved_amendment")
             if not status_date:
@@ -673,8 +685,10 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
             outcomes[id(entry)] = {"outcome": "unresolved", "item_id": identifier,
                                    "valid_from": status_date, "reason": reason}
             for part in deferred or ():
-                deferred_operations[id(entry), part[1]] = prepare_deferred(
-                    part, full_text or entry["new_text"], None, source)
+                operation = prepare_deferred(part, full_text or entry["new_text"], None, source)
+                if operation and full_text and part[0]["effective"] == max(rule["effective"] for rule, _ in deferred):
+                    operation.update(open_from=date, full_text=full_text, source=dict(certain, effective_basis=part[0]))
+                deferred_operations[id(entry), part[1]] = operation
             continue
         obsolete = {key for key in (old_key, *pending_aliases)
                     if key != new_key and aliases.get(key) == identifier}
@@ -754,7 +768,8 @@ def verify_applied(entry, date, revision, full_text):
             or (entry["action"] != "삭제" and align_omissions(entry["new_text"], full_text) is None
                 and not (revision["source"].get("patch_method") == "operative_annex"
                          and (operative_annex_matches(entry, full_text) or annex_completes(entry, full_text)))
-                and not (revision["source"].get("patch_method") == "enacted_annex" and full_text == enacted_text(entry))
+                and not (revision["source"].get("patch_method") == "enacted_annex"
+                         and words_of(full_text) == words_of(entry["operative_text"]))
                 and not (revision["source"].get("patch_method") in {"operative_instruction", "same_notice_portal"}
                          and annex_matches(entry["new_text"], full_text))
                 and not (revision["source"].get("patch_method") == "clause_numbers"

@@ -240,6 +240,9 @@ def prepare_deferred(deferred, text, initial, source, *, alone=True):
 
 
 def apply_deferred(operation, tail):
+    if operation.get("open_from") and tail and (tail["source"].get("unverified_from") == operation["open_from"]
+                                                or tail["text"] == operation["full_text"]):
+        return operation["full_text"]  # Only the days before the last clause are open. From now on the whole text counts.
     if (not operation["initial_revision_id"] or not tail or tail["status"] != "in_force"
             or tail["source"].get("end_unknown") or tail["source"].get("partial")):
         return None

@@ -641,22 +641,39 @@ def body_letters(text):
     return re.sub(r"[^\w]|[_ㆍᆞ]", "", body_key(text))
 
 
-def enacted_text(entry):
+def lines_of_words(text):
+    return [line_words(line) for line in BODY_LAYOUT.sub("", OMISSION.sub("", text)).splitlines()]
+
+
+def words_of(text):
+    return "".join(words for _, words in lines_of_words(text))
+
+
+def lost_words(text, annex):
+    """The stretches of 30 letters or more that a text has and the annex has not."""
+    left, right = words_of(text), words_of(annex)
+    return [left[start:end] for kind, start, end, _, _ in SequenceMatcher(None, left, right, autojunk=False).get_opcodes()
+            if kind in {"delete", "replace"} and end - start >= 30]
+
+
+def enacted_text(entry, held=""):
     """The annex prints the wording that the notice enacts. The comparison beside it may shorten a sentence, carry a
-    drafting note or a typing error. Numbers that the word processor generates are missing from some annex lines, so those
-    come from the same line of the comparison. None when the two agree or the annex is not whole."""
+    drafting note or a typing error, or leave out what did not change. Numbers that the word processor generates are
+    missing from some annex lines, so those come from the same line of the comparison or of the text we hold.
+    None when the two agree or the annex is not whole."""
     text, printed = entry.get("operative_text"), entry["new_text"]
-    if (not text or any(mark.search(text) for mark in (OMISSION, ANNEX_REMAINDER, INLINE_DELETION)) or OMISSION.search(printed)
-            or lacks_main_clause(entry, text)):
+    if (not text or any(mark.search(text) for mark in (OMISSION, ANNEX_REMAINDER, INLINE_DELETION))
+            or lacks_main_clause(entry, text) or lost_words(printed, text)):
         return None
-    table, annex = ([line_words(line) for line in BODY_LAYOUT.sub("", part).splitlines()] for part in (printed, text))
-    left, right = ("".join(words for _, words in lines) for lines in (table, annex))
-    if not INLINE_DELETION.search(printed) and (left == right or body_letters(printed) == body_letters(text)):
+    if OMISSION.search(printed):
+        # What the comparison calls unchanged has to stand in the annex too.
+        if not held or body_letters(held) == body_letters(text) or any(
+                letters_shown(part, entry["old_text"])[0] < 0.8 for part in lost_words(held, text)):
+            return None
+    elif not INLINE_DELETION.search(printed) and (
+            body_letters(printed) == body_letters(text) or words_of(printed) == words_of(text)):
         return None
-    if any(kind in {"delete", "replace"} and end - start >= 30 for kind, start, end, _, _ in
-           SequenceMatcher(None, left, right, autojunk=False).get_opcodes()):
-        return None
-    labels = {words: opening for opening, words in reversed(table) if words}
+    labels = {words: opening for opening, words in reversed(lines_of_words(printed) + lines_of_words(held)) if words}
     lines = []
     for line in text.splitlines():
         opening, words = line_words(line)
