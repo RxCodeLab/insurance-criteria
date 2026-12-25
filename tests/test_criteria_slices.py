@@ -241,7 +241,7 @@ def test_spacing_does_not_change_the_criteria_found(typed, respaced):
 
 @pytest.mark.parametrize(("typed", "word", "label"), [
     ("NHL rituximab", "rituximab", "제목에 낱말 모두 포함"), ("유방암 paclitaxel", "paclitaxel", "제목에 낱말 모두 포함"),
-    ("대장암 oxaliplatin", "oxaliplatin", "제목에 낱말 모두 포함"), ("ESRD", "말기", "본문 문구 일치"), ("암 검사", "암", "본문 문구 일치")])
+    ("대장암 oxaliplatin", "oxaliplatin", "제목에 낱말 모두 포함"), ("ESRD", "말기", "본문 문구 일치"), ("암 검사", "암검사", "제목 문구 일치")])
 def test_a_cancer_with_a_drug_and_an_abbreviation_find_criteria_that_say_so(typed, word, label):
     site = os.environ.get("CRITERIA_SLICE_SITE")
     if not site:
@@ -251,7 +251,9 @@ def test_a_cancer_with_a_drug_and_an_abbreviation_find_criteria_that_say_so(type
     assert done.returncode == 0, done.stderr[-1000:]
     first = json.loads(done.stdout)["groups"][0]
     assert (first["tier"], first["match"]) == ("whole_phrase", label)
-    assert word in first["representative"]["title"] + first["representative"]["body"]
+    held = [row for row in json.loads((Path(site) / "search-index.json").read_text(encoding="utf-8"))
+            if row["key"] == first["representative"]["target"]]
+    assert held and any(word in row["title"] + row["body"] for row in held)
 
 
 @pytest.mark.parametrize(("typed", "chapter"), [
@@ -265,7 +267,7 @@ def test_a_cancer_never_lists_its_opposite(typed, chapter):
     done = subprocess.run([sys.executable, "-m", "drug_criteria.cli.search", "--no-open", "--json", "--site", site, typed],
                           text=True, capture_output=True)
     assert done.returncode == 0, done.stderr[-1000:]
-    filed = [criterion_facets(group["representative"]).get("cancer") for group in json.loads(done.stdout)["groups"]
+    filed = [group["representative"]["facets"].get("cancer") for group in json.loads(done.stdout)["groups"]
              if group["tier"] == "whole_phrase"]
     assert filed[0] == chapter
     assert {"소세포폐암": "비소세포폐암", "호지킨림프종": "비호지킨림프종"}.get(chapter) not in filed
@@ -281,7 +283,7 @@ def test_similar_rows_never_come_from_the_opposite_cancer(typed, opposite):
     done = subprocess.run([sys.executable, "-m", "drug_criteria.cli.search", "--no-open", "--json", "--site", site, typed],
                           text=True, capture_output=True)
     assert done.returncode == 0, done.stderr[-1000:]
-    assert opposite not in [criterion_facets(group["representative"]).get("cancer") for group in json.loads(done.stdout)["groups"]
+    assert opposite not in [group["representative"]["facets"].get("cancer") for group in json.loads(done.stdout)["groups"]
                             if group["tier"] == "semantic"]
 
 

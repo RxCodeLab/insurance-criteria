@@ -57,6 +57,8 @@ def test_review_holds_contextual_labels_and_lost_hits():
     result = review(groups, [record], None)
     assert result["contextual"] == [["Long Bone", "하지"]]
     assert [r["pair"] for r in result["candidates"]] == [["Root Planing", "치근활택술"]]
+    spaced = review(groups, [dict(record, title="치석 제거", body="치근 활택술은 따로 산정하지 아니함")], None)
+    assert [r["pair"] for r in spaced["candidates"]] == [["Root Planing", "치근활택술"]], "the notice spaces the name another way"
     result = review(groups, [record, dict(record, key="b", title="Root Planing")], None)
     assert not result["lost"] and [r["pair"] for r in result["candidates"]] == [["Root Planing", "치근활택술"]]
     result = review(groups, [record, dict(record, key="b", title="재Root Planing")], None)

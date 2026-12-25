@@ -61,6 +61,7 @@ def source_candidates(cells, current):
 def review(groups, records, lookup):
     cited = {code for row in records if row.get("series") == "mohw_benefit" for code in row.get("cited_codes", [])}
     text = "\0".join(normalize_search_text(row[field]) for row in records for field in ("title", "body"))
+    unspaced = text.replace(" ", "")
     # Normalize the corpus once. Only English hits need the full Korean matcher.
     fields = ["\0".join([*map(normalize_search_text, phrase_fields(row)), normalize_query_text(row["title"]),
                          normalize_query_text(row.get("aliases") or "")]) for row in records]
@@ -75,7 +76,9 @@ def review(groups, records, lookup):
             continue
         korean = queries.pop()
         mentioned = any(row["key"] in cited for row in rows)
-        if not mentioned and normalize_search_text(korean) not in text:
+        # A notice may space the name another way (러버댐 장착), and the search finds it all the same.
+        name = normalize_search_text(korean)
+        if not (mentioned or name in text or name.replace(" ", "") in unspaced and any(matches(row, name) for row in records)):
             continue
         english = rows[0]["english"]
         effective = criteria_phrase(normalize_query_text(korean), {}, lookup)
