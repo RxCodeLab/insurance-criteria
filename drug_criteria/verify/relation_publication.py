@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import quote
 
+from drug_criteria.contracts.notice_links import board_post, notice_url
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.relations import load_records
 from drug_criteria.contracts.site_series import HIRA_BOOK_URLS
@@ -72,7 +73,8 @@ def evidence_view(item: dict) -> dict | None:
     if publication["mode"] == BODY_MODE:
         view["quote"] = item["quote"]
     if item.get("publisher") == "보건복지부" and item.get("sequence"):
-        view["url"] = LAW_URL + quote(str(item["sequence"]))
+        sequence = str(item["sequence"])
+        view["url"] = notice_url(sequence) if board_post(sequence) else LAW_URL + quote(sequence)
     locator = item.get("locator") or {}
     if post := ONC_POST.fullmatch(str(locator.get("artifact") or "")):
         view["url"] = board_url(ONC, pgmid=ONC_MENU, brdScnBltNo=4, brdBltNo=post[1])

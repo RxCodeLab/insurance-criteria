@@ -47,7 +47,7 @@ def published_response_inputs(criteria, coverage, origins):
         source = {"attachment_sha256": digest, "parser_version": "published-index"}
         if series.startswith("mohw_"):
             sequence_number = sequence.split(":", 1)[0]
-            if not re.fullmatch(r"[0-9]+", sequence_number):
+            if not notice_sequence(sequence_number):
                 continue
             source.update(sequence=sequence_number, attachment_ordinal=ordinal)
         else:

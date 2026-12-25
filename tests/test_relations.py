@@ -823,4 +823,7 @@ def test_two_criteria_in_one_cell_are_told_apart_by_the_row_inside_it():
     assert same_row(first, dict(first)) and not same_row(first, second)
     assert typed_locator(first["locator"])["detail_rows"] == [2, 2]
     assert coverage_locator({side: first["locator"] for side in ("comparison", "old", "new")})
+    # A criterion read from the whole rule has one place, and one withdrawn by an instruction only its number.
+    assert coverage_locator(first["locator"]) and coverage_locator({"instruction": 7})
+    assert not coverage_locator({"instruction": "7"}) and not coverage_locator({"instruction": 7, "table": 1})
     assert not coverage_locator({"new": {**outer, "detail_rows": [2]}}) and not coverage_locator({"new": {**outer, "note": 1}})

@@ -130,6 +130,9 @@ def test_licence_controls_what_evidence_shows():
     assert booklet_evidence["publication"]["mode"] == "쪽 링크만"
     hidden = dict(applies(PREGABALIN)["evidence"][0], publication={"licence": "", "mode": "게시 안 함", "publisher": "보건복지부"})
     assert publication.evidence_view(hidden) is None
+    posted = {**applies(PREGABALIN)["evidence"][0], "publisher": "보건복지부", "sequence": "mohw-1492722"}
+    assert publication.evidence_view(posted)["url"] == (
+        "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1492722")
 
 
 def test_pinned_failures_pass_and_a_new_failure_stops_the_build(tmp_path):

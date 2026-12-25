@@ -50,7 +50,7 @@ function createSearchResponse({compareValues}){
       const record=records[index],origin=origins[index];
       let row=null;
       if(origin&&spec.filters.criterion_feeds.includes(origin.source)&&
-          !(origin.source.startsWith('mohw_')&&!/^[0-9]+$/.test(record.sequence.split(':')[0]))){
+          !(origin.source.startsWith('mohw_')&&!/^(?:mohw-)?[0-9]+$/.test(record.sequence.split(':')[0]))){
         const member=dates.forRecord(record,members)??dates.noticeMember(record);
         // The drug history leaves out reprints and printings that another one replaced the same day.
         const ledger=ledgerOf(!member&&origin.source==='mohw_drug'?{...record,partial:true}:record,member);

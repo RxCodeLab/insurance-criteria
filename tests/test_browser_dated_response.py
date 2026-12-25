@@ -374,6 +374,25 @@ def test_gate_cases_give_the_same_row_states_in_both_runtimes():
         assert Counter(map(tuple, case["members"])) <= computed, case["id"]
 
 
+def test_a_notice_only_the_ministry_board_carries_is_dated_in_both_runtimes():
+    from drug_criteria.search.response import published_dated_states, published_response_inputs
+
+    item, revision = "mohw_benefit:" + "a" * 24, "b" * 16
+    records = [{"key": item, "sequence": f"{number}:{revision}", "title": "검사 A의 급여기준", "body": "본문", "aliases": "",
+                "series": "mohw_benefit", "effective_date": "20190101", "valid_to": ""} for number in ("mohw-347000", "other-1")]
+    origins = [{"source": "mohw_benefit", "artifact_sha256": "1" * 64, "attachment_ordinal": 1}] * 2
+    feed = {"first_covered": "20180101", "verified_through": "20261216", "holes": [], "historical": "verified"}
+    coverage = {"benefit_members": [], "date_members": [], "response_feeds": {"mohw_benefit": feed}}
+    spec = coverage_contract_fields()["response_spec"]
+    result = subprocess.run(["node", "-e", STATES_ENTRY], cwd=ROOT, text=True, capture_output=True, check=True,
+                            input=json.dumps({"records": records, "origins": origins, "coverage": coverage, "spec": spec,
+                                              "days": ["20250601"]}))
+    rows, feeds = published_response_inputs(records, coverage, origins)
+    states, _ = published_dated_states({"date": "20250601", "filters": {"series": ["mohw_benefit"]}}, rows, feeds)
+    assert {str(index): list(value) for index, value in states.items()} == json.loads(result.stdout)["20250601"]["states"]
+    assert [str(index) for index in states] == ["0"]
+
+
 def test_an_oncology_row_outside_its_feed_window_shows_its_own_notice_proof_in_both_runtimes():
     from drug_criteria.search.response import published_dated_states, published_response_inputs
 

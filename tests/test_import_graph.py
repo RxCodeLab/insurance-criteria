@@ -307,7 +307,8 @@ ALLOWED_IMPORTS = {
     "site.targets": {"contracts.coverage_dates", "contracts.hira_products", "contracts.site_series", "search.drug_targets",
                      "contracts.mfds_permits",
                      "search.names", "site.assets", "site.coverage", "site.criterion", "site.data", "site.metadata", "site.urls"},
-    "verify.relation_publication": {"contracts.paths", "contracts.relations", "contracts.site_series", "sources.hira.boards"},
+    "verify.relation_publication": {"contracts.notice_links", "contracts.paths", "contracts.relations", "contracts.site_series",
+                                    "sources.hira.boards"},
     "verify.relations": {"contracts.relations", "parsing.benefit", "parsing.documents", "parsing.hira_drug", "parsing.sheet_tables"},
     "cli.outline_export": {"ingest.outline_export"},
     "cli.parse_benefit": {

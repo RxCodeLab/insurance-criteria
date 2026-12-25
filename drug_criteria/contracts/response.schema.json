@@ -65,7 +65,7 @@
             },
             "sequence": {
               "type": "string",
-              "pattern": "^[0-9]+$"
+              "pattern": "^(?:mohw-)?[0-9]+$"
             },
             "ordinal": {
               "type": "integer",
