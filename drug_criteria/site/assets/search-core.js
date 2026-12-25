@@ -1405,6 +1405,37 @@ async function sliceRecords(positions,load){
   return {raw:entries.map(entry=>entry[2]),view:{...scope.coverage,benefit_members:found.flatMap(([,members])=>members),
     response_feed_runs:entries.map(([,feed])=>[feed,1])}};
 }
+// Finds criteria from any wording: every pair of letters counts by how rare it is among the criteria. The build weighs
+// them (search/finder.py), so that a few small files rank everything. The constants must equal the Python ones.
+const FINDER_LIMIT=10;
+const finderPlain=text=>String(text).normalize('NFKC').toLowerCase();
+const finderJoined=text=>finderPlain(text).replace(/[^0-9a-z가-힣]/g,'');
+function finderPieces(text){
+  const found=new Set();
+  for(const [token] of finderPlain(text).matchAll(/[0-9]+|[a-z]+|[가-힣]+/g)){
+    if(!/[가-힣]/.test(token))found.add('='+token);
+    else if(token.length===1)found.add('^'+token);
+    else for(let i=0;i+1<token.length;i++)found.add(token.slice(i,i+2));
+  }
+  return found;
+}
+const finderBucket=piece=>gramBucket(piece.length<3?piece.padEnd(2):piece[1]+piece.at(-1),SLICE_BUCKETS);
+// Positions of the criteria, best first. also is the query read as ingredient names.
+async function findCriteria(query,also,load){
+  const word=finderJoined(query);
+  if(!word)return [];
+  const file=text=>load(`find/${finderBucket(text)}.json`);
+  const pieces=[...new Set([...finderPieces(query),...finderPieces(also||'')])];
+  const [first,...posted]=await Promise.all([file(word).then(({answers})=>own(answers,word)?answers[word]:[]),
+    ...pieces.map(piece=>file(piece).then(({pieces})=>own(pieces,piece)?pieces[piece]:[[],[]]))]);
+  const scores=new Map();
+  for(const [gaps,values] of posted){
+    let position=-1;
+    gaps.forEach((gap,index)=>{position+=gap;scores.set(position,(scores.get(position)||0)+values[index])});
+  }
+  const ranked=[...scores].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([position])=>position);
+  return [...new Set([...first,...ranked])].slice(0,FINDER_LIMIT);
+}
 // A block holding a term holds every fragment of it, so the blocks listed under all of the term's fragments
 // are a complete candidate set. load(path) resolves a parsed file under mfds/. Null when a term has no
 // indexed fragment (e.g. 'l-'), so only the full index can answer it.
@@ -1488,6 +1519,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,codedNames,solidCancer,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,codedNames,solidCancer,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,findCriteria,criterionSlices,similarSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

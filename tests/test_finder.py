@@ -1,4 +1,6 @@
 import json
+import subprocess
+from pathlib import Path
 
 from drug_criteria.search.finder import FINDER_ROOT, find, finder_files, joined, pieces
 
@@ -41,3 +43,21 @@ def test_a_checked_word_comes_first_in_its_own_order():
 def test_nothing_known_finds_nothing_and_files_are_stable():
     assert find("!!", finder()) == [] and find("쿄", finder()) == []
     assert finder_files(CRITERIA, {}, {}, "a") == finder_files(CRITERIA, {}, {}, "a")
+
+
+def test_the_browser_finds_the_same_criteria_in_the_same_order(tmp_path):
+    names, answers = {"골밀도검사": ["뼈검사"]}, {"검사": [3, 0], "뼈주사": [3]}
+    files = finder_files(CRITERIA, names, answers, "build")
+    (tmp_path / "files.json").write_text(json.dumps({path.removeprefix("search-slices/"): json.loads(body) for path, body in files.items()}))
+    queries = [("코골이", ""), ("손저림 검사 보험 되나요", ""), ("ＥＭＧ", ""), ("R-CHOP 1차", ""), ("맙테라주", "rituximab"), ("검사", ""),
+               ("뼈 주사", ""), ("뼈검", ""), ("쿄", ""), ("!!", ""), ("constructor", ""), ("차", ""), ("𠀋검사 İ", "")]
+    (tmp_path / "queries.json").write_text(json.dumps(queries))
+    core = Path(__file__).resolve().parents[1] / "drug_criteria/site/assets/search-core.js"
+    script = ("const fs=require('node:fs'),core=require(process.argv[1]),files=JSON.parse(fs.readFileSync(process.argv[2])),"
+              "queries=JSON.parse(fs.readFileSync(process.argv[3]));"
+              "Promise.all(queries.map(([query,also])=>core.findCriteria(query,also,async path=>files[path])))"
+              ".then(found=>console.log(JSON.stringify(found)))")
+    shown = subprocess.run(["node", "-e", script, str(core), str(tmp_path / "files.json"), str(tmp_path / "queries.json")],
+                           capture_output=True, text=True, check=True)
+    load = lambda number: json.loads(files[f"{FINDER_ROOT}{number}.json"])
+    assert json.loads(shown.stdout) == [find(query, load, also) for query, also in queries]
