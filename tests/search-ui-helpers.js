@@ -4,7 +4,7 @@ const core = require('../drug_criteria/site/assets/search-core.js');
 
 const script = fs.readFileSync(require.resolve('../drug_criteria/site/assets/search-ui/order.txt'), 'utf8')
   .trim().split('\n').filter(name => !['search-core.js', 'search-response.js'].includes(name))
-  .map(name => fs.readFileSync(require.resolve('../drug_criteria/site/assets/' + name), 'utf8')).join('')
+  .toSpliced(0,0,'table-view.js').map(name => fs.readFileSync(require.resolve('../drug_criteria/site/assets/' + name), 'utf8')).join('')
   .replace('__ACTION_LABELS__', '{}').replace('__ROLE_RANKS__', '{}')
   .replace('__PRODUCT_SUFFIXES__', '[]').replace('__MFDS_BUILD__', '"current"');
 

@@ -305,7 +305,7 @@ ARTIFACT_GRANTS = (
     ArtifactGrant("changes", r"changes/(?:index\.html|atom\.xml)", "급여기준 이력", "pinned"),
     ArtifactGrant("home", r"index\.html", "사이트 홈", "pinned"),
     ArtifactGrant("crawler", r"(?:robots\.txt|sitemap\.xml)", "사이트 경로", "pinned"),
-    ArtifactGrant("static", r"(?:404\.html|favicon\.ico|favicon-32\.png|apple-touch-icon\.png|og\.png)", "사이트 자산", "pinned"),
+    ArtifactGrant("static", r"(?:404\.html|favicon\.ico|favicon-32\.png|apple-touch-icon\.png|og\.png|table-view\.js)", "사이트 자산", "pinned"),
     ArtifactGrant("exact-shells", r"targets/(?:material|material-class|procedure|selective-material)\.html", "정확 조회", "pinned"),
     ArtifactGrant("exact-scripts", r"targets/stage4b-(?:core|page)\.js", "정확 조회", "pinned"),
     ArtifactGrant("mfds-index", r"mfds/(?:search-index|(?:blocks|grams)/[0-9]+)\.json", "식품의약품안전처", "pinned"),

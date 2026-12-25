@@ -11,7 +11,7 @@ from drug_criteria.contracts.stage4b import MANIFEST_PATH
 from drug_criteria.search.drug_targets import TARGET_INDEX
 from drug_criteria.contracts.criteria_constants import ACTION_LABELS, FORM_SUFFIX, ROLE_ORDER
 from drug_criteria.search.names import PRODUCT_STRIPPED, iso_date, title_head
-from drug_criteria.site.assets import ASSETS, compact_css, icon_links, search_script
+from drug_criteria.site.assets import ASSETS, TABLE_SCRIPT, compact_css, icon_links, search_script
 from drug_criteria.site.catalog import catalog_links, catalog_sections
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, scope_markup
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, json_ld, latest_effective_date, social_meta
@@ -149,6 +149,7 @@ def render_index_page(catalog: list[dict], footer_label: str, documents: list[di
         .replace("__SEARCH_CSS__", (ASSETS / "search.css").read_text(encoding="utf-8").rstrip("\n"))
         .replace("__INTRO__", intro_html(documents or [], examples=bool(notes)))
         .replace("__SEARCH_JS__", search_script())
+        .replace("__TABLE_SCRIPT__", f"{TABLE_SCRIPT}?v={sha256((ASSETS / TABLE_SCRIPT).read_bytes()).hexdigest()[:12]}")
         .replace("__ACTION_LABELS__", json.dumps(ACTION_LABELS, ensure_ascii=False, separators=(",", ":")))
         .replace("__ROLE_RANKS__", json.dumps(role_ranks, ensure_ascii=False, separators=(",", ":")))
         .replace("__MFDS_BUILD__", json.dumps(mfds_build))

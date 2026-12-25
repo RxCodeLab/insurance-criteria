@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
 const { page } = require('./search-ui-helpers.js');
 
 const fixture=[
@@ -184,4 +186,28 @@ test('a long criterion in the results lists its conditions and jumps to them', (
   const link=contents.querySelectorAll('.jump-link')[1];
   link.fire('click',{preventDefault(){}});
   assert.match(document.activeElement.textContent,/나\. 관절염/);
+});
+
+test('a table is shown at once and gets its tools when their script has loaded', async () => {
+  const scripts=[],enhanced=[];
+  const node=tag=>({tagName:tag,dataset:{},children:[],style:{setProperty(){}},listeners:{},setAttribute(){},remove(){this.removed=true},
+    append(...items){this.children.push(...items)},addEventListener(type,run){this.listeners[type]=run}});
+  const source=fs.readFileSync(require.resolve('../drug_criteria/site/assets/search-ui/tables.js'),'utf8');
+  const context=vm.createContext({el:node,document:{head:{append:script=>scripts.push(script)}},enhanced});
+  const cells=[[['가',1,1,1],['나',1,1,1]],[['다',1,1,0],['라',1,1,0]]];
+  vm.runInContext(source,context);
+  const draw=()=>{context.cells=cells;return vm.runInContext("renderTable('표',1,cells,{})",context)};
+  assert.equal(draw().children[0].children[0].tagName,'table');
+  assert.equal(scripts.length,1);
+  scripts[0].listeners.error();
+  await new Promise(setImmediate);
+  assert.ok(scripts[0].removed);
+  draw();draw();
+  assert.equal(scripts.length,2);
+  vm.runInContext('const NoticeTables={enhance:section=>enhanced.push(section)}',context);
+  scripts[1].listeners.load();
+  await new Promise(setImmediate);
+  assert.equal(enhanced.length,2);
+  draw();
+  assert.equal(enhanced.length,3);
 });

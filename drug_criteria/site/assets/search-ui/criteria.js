@@ -44,6 +44,7 @@ const TEXT_GAP=/[생중후]\s*략\s*[>)〉》\]]|이하\s*생략|현행과\s*(?:
 const textGapNote=()=>el('p','이 본문에는 빠진 부분이 있습니다. 이전 개정이나 고시 원문에서 확인하세요.','meta');
 function revisionNode(record,latest,primary=false,recent=null,withText=false,first=false){
   const hira=Boolean(record.hira_url);
+  if(record.table_views?.length)loadTableTools().catch(()=>{});
   const revision=el('div',undefined,primary?'criterion-revision is-primary':'criterion-revision');
   Object.assign(revision.dataset,{memberId:record.sequence,targetId:record.key,edition:record.notice_number,
     effective:record.effective_date,linkOnly:String(Boolean(record.link_only)),memberTitle:record.title});

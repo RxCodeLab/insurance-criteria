@@ -6,6 +6,7 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent / "assets"
 SITE_FILES = Path(__file__).resolve().parent / "static"
 OG_IMAGE = "og.png"
+TABLE_SCRIPT = "table-view.js"
 
 
 def icon_links(root: str) -> str:
@@ -34,6 +35,7 @@ def copy_static_files(site_files: Path, *, public: Path) -> None:
 def static_files(site_files: Path):
     if (ASSETS / OG_IMAGE).is_file():
         yield OG_IMAGE, ASSETS / OG_IMAGE
+    yield TABLE_SCRIPT, ASSETS / TABLE_SCRIPT
     for source in site_files.rglob("*"):
         if source.is_file() and source.name != "README.txt":
             yield source.relative_to(site_files).as_posix(), source
