@@ -17,10 +17,12 @@
    "revision_id": "200003021-3a679d92",
    "content_sha256": "3a679d92133e322c4de1ef52210a5e802c883a077daf9ce22df808c4f814517c",
    "ee_text": "1. 원발성고지혈증 : 고콜레스테롤혈증(Ⅱa형), 고콜레스테롤혈증과 고트리글리세라이드혈증의 복합형(Ⅱb형) 2. 고지혈증에 의한 관동맥심질환의 발병 위험성 감소",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003021/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:05Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003021/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:54:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3a679d92133e322c4de1ef52210a5e802c883a077daf9ce22df808c4f814517c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003021/EE"
  ]
 }

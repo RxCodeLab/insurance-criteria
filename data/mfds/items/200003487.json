@@ -17,10 +17,12 @@
    "revision_id": "200003487-66bffb5a",
    "content_sha256": "66bffb5a2d06e8c2abbeca3a0e0e9f0ca210ae60079f82ad80dae46be04b8ea6",
    "ee_text": "다음 질환에서의 기관지경련 및 점액과다분비 : 기관지 천식, 폐기종, 기관지염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003487/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:09Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003487/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:56:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "66bffb5a2d06e8c2abbeca3a0e0e9f0ca210ae60079f82ad80dae46be04b8ea6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003487/EE"
  ]
 }

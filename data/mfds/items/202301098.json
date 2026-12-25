@@ -28,10 +28,18 @@
    "revision_id": "202301098-8518984a",
    "content_sha256": "8518984a38b2332e1e5171d250126ae63938e37e4b7a0e02186143978842c81f",
    "text": "■ 주입해서 사용할 경우 1회 1개, 1일 1~3회 직장(항문)내에 노즐부분을 삽입하고 전량을 천천히 주입한다. ■ 도포해서 사용할 경우 1일 1~3회 환부(질환부위)에 직접 바른다. 이 약은 15세 미만은 사용하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301098/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301098/UD",
+   "official_revision_date": "20230331"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T18:58:28Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "8518984a38b2332e1e5171d250126ae63938e37e4b7a0e02186143978842c81f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301098/UD"
  ]
 }

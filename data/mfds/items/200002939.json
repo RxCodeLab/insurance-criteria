@@ -17,10 +17,12 @@
    "revision_id": "200002939-01de180f",
    "content_sha256": "01de180f8c879f88cba3b6f0407e52b94fa1aa68017d928fc6ac552f6ec83136",
    "ee_text": "본태성고혈압, 협심증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002939/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:04Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002939/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:54:02Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "01de180f8c879f88cba3b6f0407e52b94fa1aa68017d928fc6ac552f6ec83136",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002939/EE"
  ]
 }

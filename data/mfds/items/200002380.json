@@ -17,10 +17,12 @@
    "revision_id": "200002380-80027490",
    "content_sha256": "800274903dd86ed8c01bcd96d50904fb2a9930a8c8e50e950e1fa24d98847c3c",
    "ee_text": "식체(위체), 소화불량",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002380/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:23:55Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002380/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:51:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "800274903dd86ed8c01bcd96d50904fb2a9930a8c8e50e950e1fa24d98847c3c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002380/EE"
  ]
 }

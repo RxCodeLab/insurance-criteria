@@ -28,10 +28,18 @@
    "revision_id": "202301141-a43d886c",
    "content_sha256": "a43d886c0c65975e56cb91387068080c873359055fd5a84a23b39c9e3a73adb9",
    "text": "성인 및 15세 이상 : 아이비엽30%에탄올건조엑스(5~7.5→1)로서 1회 35~52.5 mg을 1일 2~3회 복용한다. 다만, 1일 최대 105 mg을 넘지 않도록 한다. 6~14세 : 이 약으로서 1회 35 mg, 2~5세 : 이 약으로서 1회 17.5 mg을 1일 2회 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301141/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301141/UD",
+   "official_revision_date": "20230405"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T18:59:28Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "a43d886c0c65975e56cb91387068080c873359055fd5a84a23b39c9e3a73adb9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301141/UD"
  ]
 }

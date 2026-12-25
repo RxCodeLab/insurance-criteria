@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "A01AB22",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200002882",
- "history_fetched_at": "2026-08-27T12:01:39Z",
+ "history_fetched_at": "2026-12-25T18:53:33Z",
  "revisions": [
   {
    "revision_id": "200002882-51e1c3f2",
    "content_sha256": "51e1c3f235e06b8a38628ab6774f9e97bd9f8769359f5422de640b9ea5baf940",
    "ee_text": "성인 치주염환자의 치주낭 깊이 감소 및 치은의 증진",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002882/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-27T12:01:39Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002882/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "51e1c3f235e06b8a38628ab6774f9e97bd9f8769359f5422de640b9ea5baf940",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002882/EE"
  ]
 }

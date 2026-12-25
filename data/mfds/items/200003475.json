@@ -17,10 +17,12 @@
    "revision_id": "200003475-d995eb5f",
    "content_sha256": "d995eb5f68a106ee0c3a779544c516a85f40c98f3be057e0681f1b2123e0a755",
    "ee_text": "1. 임신, 분만후, 수유기 및 기생충 감염으로 인한 철 결핍성 빈혈 2. 철 및 비타민B12의 동시결핍에 의한 빈혈 3. 회복기 또는 정신적 과로로 인한 신체허약",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003475/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:09Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003475/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:56:10Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d995eb5f68a106ee0c3a779544c516a85f40c98f3be057e0681f1b2123e0a755",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003475/EE"
  ]
 }

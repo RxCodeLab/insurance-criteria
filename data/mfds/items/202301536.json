@@ -28,10 +28,18 @@
    "revision_id": "202301536-189550e8",
    "content_sha256": "189550e865692b58acc268b2f521a1ce04f9161b499bdd5326be6182d6d09fc0",
    "text": "1. 첨부된 용제 2mL를 본제 바이알에 넣고, 가볍게 흔들어 충분히 녹인다. 2. 충분히 녹은 루미노마크주를 26게이지 바늘이 장착된 주사기에 0.2mL 취한다. 3. 주사부위를 소독한 후 유방초음파로 병변 부위를 확인한다. 4. 주사바늘을 살짝 뒤로 뺀 후 병변 부위에 루미노마크주 0.2mL를 천천히 피하주사한다. 5. 수초간 기다린 후 주사바늘을 빼고, 약 3분간 약하게 압박한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301536/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301536/UD",
+   "official_revision_date": "20230511"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T19:05:10Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "189550e865692b58acc268b2f521a1ce04f9161b499bdd5326be6182d6d09fc0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301536/UD"
  ]
 }

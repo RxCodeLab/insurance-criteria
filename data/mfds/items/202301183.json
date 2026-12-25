@@ -28,10 +28,18 @@
    "revision_id": "202301183-4802e9e0",
    "content_sha256": "4802e9e02ae76474637e889148c10cd316a14d414f7add2891b5a59aad351f22",
    "text": "1. 복용 전 잘 흔든다. 2. 다음의 증상 및 용량에 따라 투여한다. 다만 24시간 이내에 8회 용량(240mL)을 초과하여 복용하지 않는다. ⃝ 성인 및 12세 이상 어린이 : - 설사/여행자 설사 : 30분마다 30mL(1회 용량) 또는 시간당 60mL(2회 용량) 사용하되 2일을 초과하여 사용하지 않는다. - 과식 및 과음 : 30분마다 30mL(1회 용량) ⃝ 12세 미만 어린이: 의사와 상의한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301183/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301183/UD",
+   "official_revision_date": "20230411"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T19:00:01Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "4802e9e02ae76474637e889148c10cd316a14d414f7add2891b5a59aad351f22",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301183/UD"
  ]
 }

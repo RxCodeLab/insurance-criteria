@@ -29,10 +29,18 @@
    "revision_id": "202301311-44e0e48f",
    "content_sha256": "44e0e48fa15de10078bd6a506288a2190477fc8ac34e3b7daecf56d12897c880",
    "text": "만 12세 이상 소아 및 성인 : 1회 1~2정씩 1일 3~4회 (4~6시간 마다) 필요시 복용한다. 1일 최대 4g(8정)을 초과하여 복용하지 않는다. 이 약은 가능한 최단기간동안 최소 유효용량으로 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301311/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301311/UD",
+   "official_revision_date": "20230421"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T19:02:24Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "44e0e48fa15de10078bd6a506288a2190477fc8ac34e3b7daecf56d12897c880",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301311/UD"
  ]
 }

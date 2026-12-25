@@ -28,10 +28,18 @@
    "revision_id": "202301663-56cd94c7",
    "content_sha256": "56cd94c74bfc08bbae1213b6eb939cbe714fc95926ac25e211231b795e200ea2",
    "text": "⦁성인 1)위 십이지장궤양 역류성식도염, 졸링거엘리슨증후군: 록사티딘아세테이트염산염으로서 1회 75mg1일 2회 아침,저녁 식후에 경구 투여한다. 위 십이지장궤양의경우1회 150mg 1일 1회 저녁에 투여 할 수도 있다. 위 십이지장궤양의 경우 대개 4주이내에 치료가 되지만, 증상 소실은 수 일 내에 나타난다.치료를 시작한지 4 주 후에도 완치가 되지않는 환자의 경우에는 동일 용량을 2주간 더 투여해야 한다. 크레아티닌청소율이 20-50ml/분 정도로 신기능이 손상된 환자의 경우에는 1회 75mg 1일1회 저녁에 투여한다. 크레아티닌 청소율이 20ml/분 이하의 경우에는1회75mg 2일 1회 저녁에 투여한다. 2)급성위염,만성위염의급성악화기:1회 75mg1일1회 저녁 식후 또는 취침시 투여한다. 3)마취 전 투여:1회 75mg을 2회(수술전일취침시및수술당일마취도입2시간전) 투여한다. ⦁연령,증상에따라적절히증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301663/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301663/UD",
+   "official_revision_date": "20230524"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T19:06:58Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "56cd94c74bfc08bbae1213b6eb939cbe714fc95926ac25e211231b795e200ea2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301663/UD"
  ]
 }

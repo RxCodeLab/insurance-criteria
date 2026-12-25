@@ -28,10 +28,18 @@
    "revision_id": "202301117-fee89d32",
    "content_sha256": "fee89d32ce185808513e6b93ae06a3e09118b866f3b182e2a93ba69385c81645",
    "text": "1일 1 ~ 수매를 환부에 적당히 붙인다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301117/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301117/UD",
+   "official_revision_date": "20230403"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T18:58:58Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "fee89d32ce185808513e6b93ae06a3e09118b866f3b182e2a93ba69385c81645",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301117/UD"
  ]
 }

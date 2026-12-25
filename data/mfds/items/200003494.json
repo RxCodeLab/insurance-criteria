@@ -17,10 +17,12 @@
    "revision_id": "200003494-6138937f",
    "content_sha256": "6138937fa27263c1362a607ec8bf09390db256d911f7a73c47a4ec42b22af34c",
    "ee_text": "1. 칼슘 결핍증의 예방 및 치료 2. 임산부, 수유부 및 어린이의 칼슘보충",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003494/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:55Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003494/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:56:55Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6138937fa27263c1362a607ec8bf09390db256d911f7a73c47a4ec42b22af34c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003494/EE"
  ]
 }

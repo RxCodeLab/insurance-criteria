@@ -28,10 +28,18 @@
    "revision_id": "202301054-15ed540d",
    "content_sha256": "15ed540d8203af7c34e8404520d1d5c3c67bee1e8da1c491c69d66afe583e6c2",
    "text": "성인 및 만 12세 이상의 소아는 다음 용량을 물과 함께 복용한다. 성인 : 일반적으로 1일 2캡슐을 아침에 복용하거나 1캡슐씩 아침과 점심에 각각 복용한다. 만 12세 이상의 소아 : 일반적으로 1일 1캡슐을 아침에 복용한다. 만 12세 미만의 소아에게는 사용하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301054/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301054/UD",
+   "official_revision_date": "20230329"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T18:57:54Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "15ed540d8203af7c34e8404520d1d5c3c67bee1e8da1c491c69d66afe583e6c2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301054/UD"
  ]
 }

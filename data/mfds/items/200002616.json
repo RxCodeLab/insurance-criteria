@@ -17,10 +17,12 @@
    "revision_id": "200002616-ee722e49",
    "content_sha256": "ee722e49e8748ce73befec24d5ee6ecfea497a6f950baf7c3fd2722a94a3fef5",
    "ee_text": "○ 마그네슘 결핍으로 인한 근육 경련",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002616/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:55Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002616/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:52:34Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ee722e49e8748ce73befec24d5ee6ecfea497a6f950baf7c3fd2722a94a3fef5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002616/EE"
  ]
 }

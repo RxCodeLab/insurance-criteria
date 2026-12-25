@@ -28,10 +28,18 @@
    "revision_id": "202301078-bd8ae0d4",
    "content_sha256": "bd8ae0d48813fdce5951431e677b4d1d5bf7f5d4310fb7ff44b6b596c922a44f",
    "text": "이 약은 투여하기 전에 적절한 지질저하 식이요법을 반드시 실시해야 하며 치료기간 중에도 계속되어야 한다. 이약은 위장장해를 피하기 위하여 식사와 함께 복용한다. 고트리글리세라이드혈증 통상 초회용량은 1일 2g(4캡슐)이며, 필요시 1일 4g까지 증량할 수 있다. 1일 1회 또는 2회 투여한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301078/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301078/UD",
+   "official_revision_date": "20230330"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T18:58:22Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "bd8ae0d48813fdce5951431e677b4d1d5bf7f5d4310fb7ff44b6b596c922a44f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301078/UD"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202301413-e5d78448",
    "content_sha256": "e5d78448c9a11e179a1b8dde4d01e92521f252e585858be2b899ff75e235944e",
    "text": "1) 환부에 1일 1-2회 얇게 바르고 부드럽게 마사지한다. 2) 사용 기간은 2주를 초과해서는 안된다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301413/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301413/UD",
+   "official_revision_date": "20230501"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T19:03:36Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "e5d78448c9a11e179a1b8dde4d01e92521f252e585858be2b899ff75e235944e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301413/UD"
  ]
 }

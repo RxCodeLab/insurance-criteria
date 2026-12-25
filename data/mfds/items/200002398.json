@@ -17,10 +17,12 @@
    "revision_id": "200002398-ac44ae88",
    "content_sha256": "ac44ae8865a33ac9bdfdf3e47c8be018ec721e56d69ccb9e713025a798b4bc74",
    "ee_text": "더위에 의한 열감을 느끼는 목마름, 과음에 의한 황달, 음주 후의 새벽설사, 피가 섞인 대변, 열성 설사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002398/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:57Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002398/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:51:27Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ac44ae8865a33ac9bdfdf3e47c8be018ec721e56d69ccb9e713025a798b4bc74",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002398/EE"
  ]
 }

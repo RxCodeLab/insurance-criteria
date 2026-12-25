@@ -17,10 +17,12 @@
    "revision_id": "200002987-725f133c",
    "content_sha256": "725f133cad49077816752253f51f5d7bfc3ed7664bc13d5318d152928d6af4cc",
    "ee_text": "다음 질환에 의한 비충혈 완화 : 감기, 부비동염, 상기도 알레르기",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002987/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:23:55Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002987/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:54:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "725f133cad49077816752253f51f5d7bfc3ed7664bc13d5318d152928d6af4cc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002987/EE"
  ]
 }

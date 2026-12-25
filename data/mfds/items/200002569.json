@@ -17,10 +17,12 @@
    "revision_id": "200002569-692e79f3",
    "content_sha256": "692e79f316469ccbf60552577320c2a878d68531f3480f0a50684bea244e0488",
    "ee_text": "변비 변비에 따른 다음 증상의 완화 : 식욕부진(식욕감퇴),복부팽만,장내이상발효, 치질",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002569/EE",
+   "ee_doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:33:59Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002569/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:52:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "692e79f316469ccbf60552577320c2a878d68531f3480f0a50684bea244e0488",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002569/EE"
  ]
 }

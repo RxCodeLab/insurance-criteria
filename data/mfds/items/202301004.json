@@ -28,10 +28,18 @@
    "revision_id": "202301004-9ccaabe9",
    "content_sha256": "9ccaabe9cff144f17488f989ae97a21cdefdb6dd6344966ab4ae250e14c7b8e3",
    "text": "이 약의 최소 권장량은 환자에 따라 조절되어야 하며, 식사와 관계없이 투여할 수 있다. ○ 성인 1. 골관절염(퇴행관절염) : 세레콕시브로서 200 mg을 1일 1회, 또는 1회 100 mg씩 1일 2회로 나누어 복용한다. 2. 류마티스관절염 : 세레콕시브로서 1회 100 mg 또는 200 mg을 1일 2회 복용한다. 3. 강직척추염(AS) : 세레콕시브로서 200 mg을 1일 1회, 또는 1회 100 mg씩 1일 2회로 나누어 투여한다. 6 주 후에 효과가 관찰되지 않으면, 1일 400 mg 까지 투여할 수도 있다. 1일 400 mg 투여한지 6 주 후에 효과가 관찰되지 않으면, 다른 치료 방법을 고려해야 한다. 4. 급성 통증 및 원발월경통 : 초기 권장 투여량은 세레콕시브로서 400 mg이며 필요시 투여 첫날에 200 mg을 추가로 투여한다. 투여 둘째 날부터는 필요시 권장량으로서 1회 200 mg씩 1일 2회 투여한다. ○ 간장애 환자 : 중등도의 간장애(Child-Pugh Class II) 환자에 대해서는 용량을 1일 권장량의 약 50%로 감소시켜야 한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301004/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301004/UD",
+   "official_revision_date": "20230322"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T18:57:31Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9ccaabe9cff144f17488f989ae97a21cdefdb6dd6344966ab4ae250e14c7b8e3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301004/UD"
  ]
 }

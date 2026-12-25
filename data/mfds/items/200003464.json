@@ -17,19 +17,22 @@
    "revision_id": "200003464-2bef2935",
    "content_sha256": "2bef2935824328d7d5e4ff7cd343cb4dcc4263423b698684553d6a7ad8cec558",
    "ee_text": "1. 다음 경우의 비타민 A, C, E의 보급 - 육체 피로 - 임신 ㆍ 수유기 - 병중 ㆍ 병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 노년기 2. 이 약에 함유된 비타민 등의 효능 ㆍ 효과는 다음과 같습니다. - 눈의 건조감 완화, 야맹증(밤에 잘 못보는 증상) - 말초혈행장애 및 갱년기시 다음 증상의 완화 - 어깨 ㆍ 목결림, 수족저림 ㆍ 수족냉증(손발이 차가움) - 햇빛 ㆍ 피부병 등에 의한 색소침착(기미, 주근깨)의 완화, 잇몸출혈 ㆍ 비출혈(코피) 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003464/EE",
+   "ee_doc_id": "15",
    "first_observed_at": "2026-08-28T13:23:55Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003464/EE",
+   "official_revision_date": "2021-10-18"
   },
   {
-   "revision_id": "200003464-535ce62c",
-   "content_sha256": "535ce62c5e2c06c80f1b1f7060d59edfdcd7107121a7d9767aad9d923ad855c3",
-   "ee_text": "- 육체 피로 - 임신 ㆍ 수유기 - 병중 ㆍ 병후의 체력저하시 - 노년기 - 눈의 건조감 완화, 야맹증 - 말초혈행장애 및 갱년기시 다음 증상의 완화 - 어깨 ㆍ 목결림, 수족저림 ㆍ 수족냉증 - 햇빛 ㆍ 피부병 등에 의한 색소침착(기미, 주근깨)의 완화, 잇몸출혈 ㆍ 비출혈 예방",
+   "revision_id": "200003464-744f25da",
+   "content_sha256": "744f25da64d35e6c2baeeaf5968c8338e8c84fde00ce4eb48fef012468f21a47",
+   "ee_text": "1. 다음 경우의 비타민 A, C, E의 보급 - 육체 피로 - 임신 ㆍ 수유기 - 병중 ㆍ 병후의 체력저하시 - 노년기 2. 이 약에 함유된 비타민 등의 효능 ㆍ 효과는 다음과 같습니다. - 눈의 건조감 완화, 야맹증 - 말초혈행장애 및 갱년기시 다음 증상의 완화 - 어깨 ㆍ 목결림, 수족저림 ㆍ 수족냉증 - 햇빛 ㆍ 피부병 등에 의한 색소침착(기미, 주근깨)의 완화, 잇몸출혈 ㆍ 비출혈 예방",
    "ee_doc_id": "9",
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:55Z",
-   "last_observed_at": "2026-08-28T13:23:55Z"
+   "last_observed_at": "2026-08-28T13:23:55Z",
+   "normalizer_version": 3
   }
  ],
  "usage_revisions": [
@@ -42,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:56:10Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2bef2935824328d7d5e4ff7cd343cb4dcc4263423b698684553d6a7ad8cec558",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200003464/EE"
  ]
 }

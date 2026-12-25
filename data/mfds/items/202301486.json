@@ -29,10 +29,18 @@
    "revision_id": "202301486-f3265855",
    "content_sha256": "f3265855fa7680172c3b1aca2373b0118f005d04286bf7e1dd9a640ddfd53e9c",
    "text": "성인 : 1일 2회, 1회 1캡슐",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301486/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301486/UD",
+   "official_revision_date": "20230509"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T19:04:25Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f3265855fa7680172c3b1aca2373b0118f005d04286bf7e1dd9a640ddfd53e9c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301486/UD"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202301571-727553fb",
    "content_sha256": "727553fbd96ce52bf9ca8f0fde3c62ac8f5e2c0b0375bb9c84b1ddfd70c778fc",
    "text": "의사의 지시에 따라 적량 사용한다. 보통 40-100%농도에서 비강캐뉼라 또는 마스크를 사용하여 흡입한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301571/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301571/UD",
+   "official_revision_date": "20230516"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-25T19:05:43Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "727553fbd96ce52bf9ca8f0fde3c62ac8f5e2c0b0375bb9c84b1ddfd70c778fc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301571/UD"
  ]
 }

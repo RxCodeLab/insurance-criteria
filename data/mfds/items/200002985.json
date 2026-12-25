@@ -17,10 +17,12 @@
    "revision_id": "200002985-96986368",
    "content_sha256": "9698636863faf6e0cd9fde8eccb3685aba82b159f6213e3945f4ce5b9952243c",
    "ee_text": "(정제)(시럽제) 코감기, 알레르기 및 혈관운동성 코염에 의한 다음 증상의 완화 : 재채기, 콧물, 코막힘, 눈물 (캡슐제) 코감기, 알레르기 및 혈관운동성 코염에 의한 다음 증상의 완화 : 재채기, 콧물, 코막힘",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002985/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:55Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002985/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-25T18:54:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9698636863faf6e0cd9fde8eccb3685aba82b159f6213e3945f4ce5b9952243c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002985/EE"
  ]
 }
