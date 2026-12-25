@@ -159,7 +159,7 @@ def rendered_group(group, phrase, context):
     badge = matched is heading and (group.tier in TIER_LABELS or group.tier == "related" or
             group.match_type in {"본문에서 코드 언급", "기준명·코드 근거 연결", "본문 문구 일치"})
     return {"tier": group.tier, "representative": member(representative), "heading_badge": badge,
-            "match": group.match_type, "matched": member(group.matched or group.records[0]),
+            "match": TIER_LABELS.get(group.tier, group.match_type), "matched": member(group.matched or group.records[0]),
             "members": [member(record) for record in group.records], "summary": group_summary(group, badge),
             "path": carried_action(criterion_path(heading), context)}
 

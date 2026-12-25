@@ -1120,3 +1120,11 @@ console.log(JSON.stringify([read.map(q=>core.criteriaPhrase(core.parseQuery(q).l
                        [group.match_type for group in ranked("mri", [], search.Candidates(near="mri", semantic=("test",)))]]
     assert browser == [list(READ_AS.values()), list(solid.values()), list(share.values()), list(order.values()),
                        {"680900180": "edoxaban", "643602atb": "edoxaban", "645100001": "alpha", "645100002": "beta"}, ["‘MRI’ 관련"]]
+
+
+def test_a_row_found_by_one_word_keeps_the_label_the_page_shows():
+    from drug_criteria.cli.search import rendered_group
+    row = {"key": "a", "title": "뇌 MRI", "sequence": "1", "effective_date": "20240801", "care_state": "시행 중",
+           "page_path": "criteria/a.html", "class_header": "", "class_no": ""}
+    group = search.CriterionGroup("semantic", [row], "‘MRI’ 관련", row, row)
+    assert rendered_group(group, "어깨 mri", {})["match"] == "유사 기준"
