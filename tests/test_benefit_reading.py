@@ -4,7 +4,14 @@ from zipfile import ZipFile
 
 import pytest
 
-from drug_criteria.l1.benefit_patch import annex_completes, fill_by_clause_number, fill_remainder, replace_shown_part
+from drug_criteria.l1.benefit_effective import effective_plan
+from drug_criteria.l1.benefit_patch import (
+    annex_completes,
+    fill_by_clause_number,
+    fill_remainder,
+    replace_changed_lines,
+    replace_shown_part,
+)
 from drug_criteria.l1.mohw_benefit import consolidate
 from drug_criteria.ontology.relations import PUBLISHERS, source_evidence
 from drug_criteria.parsing.benefit import (
@@ -14,6 +21,7 @@ from drug_criteria.parsing.benefit import (
     common_heading,
     instruction_targets,
     parse_comparison,
+    withdraws,
 )
 from drug_criteria.parsing.documents import ExtractionError
 from drug_criteria.parsing.sheet_tables import sheet_tables
@@ -24,6 +32,7 @@ HEADER = [(0, "현 행", 1, 3), (3, "개 정", 1, 3)]
 LABELS = [(i, label, 1, 1) for i, label in enumerate(["항목", "제목", "세부인정사항"] * 2)]
 SECTION = [(0, "Ⅰ. 행위\n제2장 검사료", 1, 6)]
 LONG = "진료상 필요하여 의사의 처방에 따라 실시한 경우에 요양급여를 인정하고 그 밖의 경우에는 비급여로 함"
+NOTHING = ("", "", "")
 
 
 def grid(rows, cols=6):
@@ -85,6 +94,13 @@ def test_a_body_of_deletion_marks_ends_the_criterion():
     assert (entry["action"], entry["new_text"], entry["old_text"]) == ("삭제", "", LONG)
     kept, = amended(LONG, LONG + "\n나. <삭제>")
     assert kept["action"] == "변경"
+
+
+def test_a_table_left_with_its_headings_alone_ends_the_criterion():
+    old = "[표]\n분류항목 | 세부검사 항목명\n라. 분변잠혈 | (01) 정량 (02) 화학적촉매발색법"
+    assert withdraws(old, "[표]\n분류항목 | 세부검사 항목명\n<삭제>")
+    assert not withdraws(old, "[표]\n분류항목 | 세부검사 항목명\n라. 분변잠혈 | <삭제>")
+    assert not withdraws(old, "[표]\n검사명 | 급여기준\n<삭제>")
 
 
 def test_a_cell_across_the_middle_line_opens_the_new_side():
@@ -353,7 +369,6 @@ def test_an_instruction_may_leave_out_the_bracketed_explanation_of_a_title():
 # --- the day a notice applies from ---
 
 def test_a_supplement_article_sets_the_first_day():
-    from drug_criteria.l1.benefit_effective import effective_plan
     from drug_criteria.parsing.benefit import effective_rules
 
     def rules(clauses):
@@ -488,14 +503,14 @@ def test_a_clause_number_printed_with_a_space_before_its_dot_can_be_left_out():
 
 
 def test_a_delayed_clause_of_one_criterion_does_not_delay_the_others_of_its_item():
-    from drug_criteria.l1.benefit_effective import scope_matches
+    from drug_criteria.l1.benefit_effective import scope_covers
     item, path = "가9 중환자실 입원료", ["Ⅰ. 행위", "제1장 기본진료료"]
     named, other = ({"항목": item, "제목": title, "path": path, "old_identity": None}
                     for title in ("중환자실 전담의· 전담전문의 급여기준", "신생아 중환자실 전담전문의의 급여기준"))
     clause = "다만, 「가9 중환자실 입원료 중환자실 전담의･전담전문의 급여기준의 1. 다. 1) 인력기준」의 개정규정은"
-    assert scope_matches(clause, named, []) and not scope_matches(clause, other, [])
-    assert all(scope_matches("다만 가9 중환자실 입원료 개정규정은", entry, []) for entry in (named, other))
-    assert scope_matches("가9 중환자실 입원료, 가15 다학제 통합진료료 항목의 급여기준은", other, [])
+    assert scope_covers(clause, named, []) == [("1.", "다.", "1)")] and scope_covers(clause, other, []) is None
+    assert all(scope_covers("다만 가9 중환자실 입원료 개정규정은", entry, []) == [] for entry in (named, other))
+    assert scope_covers("가9 중환자실 입원료, 가15 다학제 통합진료료 항목의 급여기준은", other, []) == []
 
 
 def test_the_relation_check_reads_a_table_where_the_notice_reader_found_it(tmp_path, monkeypatch):
@@ -730,3 +745,112 @@ def test_a_change_the_same_notice_prints_twice_is_applied_once():
     revisions, issues = consolidate([first, notice("2024-1", "20240101", [whole, again])])
     assert [(row["valid_from"], row["text"]) for row in revisions][-1] == ("20240101", body)
     assert len({row["item_id"] for row in revisions}) == 1 and not issues
+
+
+@pytest.mark.parametrize("scope, first_days", [
+    ("다만, Ⅵ. 요양병원 제3부 요51 요양병원 입원료란과 [별지 제6호 서식]의 개정규정은", ["20270701", "20270701", "20270101"]),
+    ("다만, Ⅵ. 요양병원과 별지 제8호 서식의 개정규정은", ["20270701"] * 3),
+    ("다만, 제3부 요54 격리실 입원료란 중 나. 1)의 개정규정은", ["20270101"] * 3),
+    ("다만, [별지 제1호서식]과 [별지 제1호의2서식]의 개정사항은", ["20270101"] * 3),
+])
+def test_an_addendum_exception_reaches_the_criteria_it_names(scope, first_days):
+    path, instruction = ["Ⅵ. 요양병원 제3부 행위 급여목록"], "Ⅵ. 요양병원 제3부 요51 요양병원 입원료 중 {}란과 {}란을 각각 다음과 같이 한다."
+    titles = ["의사인력 차등적용 관련 기준", "필요인력 별도보상제 관련 기준", "요양병원 격리실 입원료 급여기준"]
+    entries = [{"항목": item, "제목": title, "path": path, "old_identity": None, "new_text": "가. 대상\n나. 산정\n 1) 횟수"}
+               for item, title in zip(("요51\n요양병원 입원료", "", "요54\n격리실 입원료"), titles)]
+    document = {"version": {"시행일자": "20270101"}, "entries": entries, "instructions": [{"text": instruction.format(*titles)}],
+                "effective_rules": [{"scope": "이 고시는", "effective": "20270101", "default": True},
+                                    {"scope": scope, "effective": "20270701", "default": False}]}
+    plans = [effective_plan(document, entry) for entry in entries]
+    assert [plan[0] for plan in plans] == first_days and not any(plan[2] for plan in plans)
+    if "나. 1)" in scope:
+        assert [plan[1] and plan[1][0][1] for plan in plans] == [None, None, ("나.", "1)")]
+        entries[2]["new_text"] = "나. 산정\n 1) 횟수 (’27.7.1.부터 적용)"
+        assert effective_plan(document, entries[2])[1] is None, "the clause prints its own first day"
+
+
+def test_an_addendum_exception_that_names_nothing_leaves_the_days_open():
+    entry = {"항목": "나1 검사", "제목": "나1 검사의 급여기준", "path": ["Ⅰ. 행위"], "old_identity": None, "new_text": LONG}
+    document = {"version": {"시행일자": "20270101"}, "entries": [entry], "effective_rules": [
+        {"scope": "이 고시는", "effective": "20270101", "default": True},
+        {"scope": "다만, 초음파 관련 개정규정은", "effective": "20270701", "default": False}]}
+    assert effective_plan(document, entry)[2] == ["20270101", "20270701"]
+
+
+def test_two_clauses_of_one_criterion_may_start_on_days_of_their_own():
+    old = "검사 A는 다음과 같이 함.\n가. " + LONG + "\n나. 7등급으로 산정함\n다. 한 달마다 산정함"
+    new = old.replace("7등급", "4등급").replace("한 달", "15일").replace("비급여로 함", "전액본인부담으로 함")
+    entry, = amended(old, new)
+    first, = read(pair(NOTHING, ("검사 A", "검사 A의 급여기준", old)))
+    later = notice("2023-2", "20230101", [entry])
+    later["effective_rules"] = [{"scope": "이 고시는", "effective": "20230101", "default": True},
+                                {"scope": "검사 A의 급여기준 중 나목의 개정사항은", "effective": "20230401", "default": False},
+                                {"scope": "검사 A의 급여기준 중 다목의 개정사항은", "effective": "20230701", "default": False}]
+    history = consolidate([notice("2022-1", "20220101", [first]), later])[0]
+    assert [(row["valid_from"], "4등급" in row["text"], "15일" in row["text"], "전액본인부담" in row["text"]) for row in history] == [
+        ("20220101", False, False, False), ("20230101", False, False, True), ("20230401", True, False, True),
+        ("20230701", True, True, True)]
+    assert history[-1]["text"] == new
+
+
+def test_a_correction_without_a_table_changes_the_phrase_it_names():
+    first, = read(pair(NOTHING, ("누758-1\n항ENA 검사", "누758-1\n항ENA 검사의 급여기준", "누758-1 항ENA 검사는 " + LONG)))
+    fixed = notice("2023-2", "20230101", [])
+    fixed["instructions"] = [{"ordinal": 1, "text": "Ⅰ. 행위 제2장 검사료 중 누758-1 항ENA 검사란 중 “누758-1 항ENA 검사”를 “누786-1 항ENA 검사”로 한다."}]
+    fixed["unplaced"] = [{"reason": "", "source": {"notice_no": "2023-2", "attachment_ordinal": 1, "locator": {"instruction": 1}}}]
+    row, = consolidate([notice("2023-1", "20230101", [first]), fixed])[0]
+    assert (row["title"], row["text"][:15]) == ("누786-1 항ENA 검사의 급여기준", "누786-1 항ENA 검사는")
+    assert row["source"]["notice_no"] == "2023-2"
+
+
+def test_a_correction_may_take_the_former_title_back():
+    def table(old_title, new_title, old, new):
+        return read(pair(("누300 검사", old_title, old), ("누300 검사", new_title, new)))
+    plain, longer = "누300 미량알부민 검사의 급여기준", "누300나 미량알부민-정밀면역검사(정량)의 급여기준"
+    first = read(pair(NOTHING, ("누300 검사", plain, LONG)))
+    renamed = table(plain, longer, LONG, LONG + ".")
+    history = consolidate([notice("2023-1", "20230101", first), notice("2023-2", "20230401", renamed),
+                           notice("2023-3", "20230401", table(plain, plain, LONG + ".", LONG + ". 다만, 소아는 제외함"))])[0]
+    assert len({row["item_id"] for row in history}) == 1 and [row["title"] for row in in_force(history)] == [plain]
+
+
+def test_criteria_that_share_their_wording_are_told_apart_by_the_title():
+    def material(name, dot="·"):
+        return "", f"희소{dot}필수 치료재료({name})의 급여기준", f"풍선팽창형 STENT GRAFT인 {name}은 희소·필수 치료재료로 {LONG}"
+    printed = [read(pair(NOTHING, material(name, "ㆍ")))[0] for name in ("BEGRAFT AORTIC", "BEGRAFT PERIPHERAL")]
+    change, = read(pair(material("BEGRAFT PERIPHERAL"), material("BEGRAFT")))
+    history = consolidate([notice("2023-1", "20230101", printed), notice("2023-2", "20230401", [change])])[0]
+    assert sorted(row["title"] for row in in_force(history)) == ["희소·필수 치료재료(BEGRAFT)의 급여기준", "희소ㆍ필수 치료재료(BEGRAFT AORTIC)의 급여기준"]
+
+
+def test_a_stay_nobody_has_read_marks_the_criteria_of_its_notice():
+    first = read(pair(NOTHING, ("검사 A", "검사 A의 급여기준", LONG)))
+    documents = [notice("2023-1", "20230101", first)]
+    row, = consolidate(documents, waiting=[{"registered": "20230301", "stay_of": ["2023-1"]}])[0]
+    assert row["source"]["unverified_from"] == "20230301"
+    row, = consolidate(documents, waiting=[{"registered": "20230301", "stay_of": ["2023-9"]}])[0]
+    assert "unverified_from" not in row["source"]
+
+
+def test_the_lines_that_differ_between_the_columns_are_the_only_change():
+    head = "교육·상담료는 다음의 요건을 모두 충족한 경우 인정함"
+    clause = "   (1) 암환자 : 의료법 제78조에 따른 종양전문간호사 또는 실무경력 3년 이상인 자"
+    held = f"{head}\n가. 대상\n  1) 암환자\n나. 교육팀\n  나) 간호사\n{clause}\n   (2) 심장질환 : 실무경력 3년 이상인 자\n다. 총 80분 이상"
+    old = f"{head}\n가. <생략>\n나. 교육팀\n  나) 간호사\n{clause}\n   (2) <생략>\n다. <생략>"
+    new = old.replace("생략", "현행과 같음").replace("의료법 제78조", "전문간호사 규칙 제2조")
+    assert replace_changed_lines(old, new, held) == held.replace("의료법 제78조", "전문간호사 규칙 제2조")
+    added = old.replace("생략", "현행과 같음").replace(clause, clause + "\n   (1-1) 신설한 줄")
+    assert replace_changed_lines(old, added, held) == held.replace(clause, clause + "\n   (1-1) 신설한 줄")
+    assert replace_changed_lines(old.replace("3년", "5년"), new, held) is None, "another edition stands behind the old column"
+    assert replace_changed_lines(old, new.replace("다. <현행과 같음>", "다. 총 90분 이상"), held) is None
+    assert replace_changed_lines(old, new, held + "\n" + clause) is None, "the line stands in two places"
+    longer, shorter = "가. 심정지\n나. 심실빈맥\n다. 다른 방법으로 조절되지 않음", "가. 심정지\n나. 심실빈맥이 발생함"
+    assert replace_changed_lines(longer + "\n(이하생략)", shorter + "\n(좌   동)", longer + "\n라. 실신") is None
+
+
+def test_a_new_criterion_that_one_notice_prints_twice_is_held_once():
+    def new(title, body):
+        return read(pair(NOTHING, ("나598 유전자 패널검사", title, body)))[0]
+    level, other = "나598 유전자 패널검사(NGS)-Level I의 급여기준", "나598 유전자 패널검사-Level I의 급여기준"
+    assert len(consolidate([notice("2023-1", "20230101", [new(level, LONG), new(other, LONG)])])[0]) == 1
+    assert len(consolidate([notice("2023-1", "20230101", [new(level, "포함됨."), new(other, "포함됨.")])])[0]) == 2

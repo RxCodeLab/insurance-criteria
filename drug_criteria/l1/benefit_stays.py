@@ -69,6 +69,16 @@ def stay_edition(history, at, claim):
     return rows
 
 
+def flag_waiting(histories, posts):
+    """A stay, or its end, that nobody has read yet: from that day the criteria of the notices it names are not certain."""
+    for post in posts:
+        for history in histories.values():
+            for row in history:
+                notices = {row["source"].get("notice_no"), row["source"].get("stay", {}).get("notice_no")}
+                if notices & set(post["stay_of"]) and row["valid_from"] and (not row["valid_to"] or row["valid_to"] > post["registered"]):
+                    flag_uncertainty(row, max(post["registered"], row["valid_from"]))
+
+
 def apply_stays(histories, claims, outcomes, observations):
     for claim in checked_stays(claims):
         for identifier in claim["items"]:

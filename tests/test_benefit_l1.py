@@ -616,7 +616,7 @@ def test_2020_330_deferred_emergency_clause_preserves_2021_21_substitution(benef
     assert merged["locator"]["comparison"]["rows"] == [36, 36]
     assert deferred["source"]["notice_no"] == "2020-330"
     assert "소정점수의 90%" in successor["text"]
-    event, = [target["deferred"] for target in audit[0]["targets"] if "deferred" in target]
+    event, = [event for target in audit[0]["targets"] for event in target.get("deferred", ())]
     assert event["outcome"] == "applied" and event["revision_id"] == deferred["revision_id"]
     assert event["source"]["locator"]["comparison"]["rows"] == [21, 23]
     assert not any(row["revision_id"] == "e0fb38e134378e28" for row in observations)
@@ -631,7 +631,7 @@ def test_deferred_clause_keeps_its_date_when_intervening_text_cannot_be_merged(b
     observations, audit = [], []
     consolidate([benefit_notices["2020-330"], dict(intervening, entries=entries)],
                 observations=observations, audit=audit)
-    event, = [target["deferred"] for target in audit[0]["targets"] if "deferred" in target]
+    event, = [event for target in audit[0]["targets"] for event in target.get("deferred", ())]
     assert (event["effective"], event["outcome"], event["clause"]) == ("20220101", "clause_only", ["3."])
     observation, = [row for row in observations if row["revision_id"] == event["revision_id"]]
     assert observation["source"]["observation_kind"] == "deferred_clause"

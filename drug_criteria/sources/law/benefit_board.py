@@ -1,5 +1,6 @@
 """Benefit notices the law centre does not list, found on the Ministry's own notice board."""
 import re
+from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -19,6 +20,7 @@ EXTRA_FORMATS = frozenset({"xlsx"})
 # The day after the notice of the first whole rule (2017-173) was issued.
 FIRST_DAY = "20170927"
 DRUG_DEPARTMENT = "보험약제과"
+NOTICE_NUMBER = r"제?\s*20\d{2}\s*[-–]\s*\d+\s*호"
 SHOWN_PAGE = re.compile(r'class="current">\s*페이지\s*<strong>(\d+)</strong>\s*/\s*<b>(\d+)</b>')
 
 
@@ -58,11 +60,23 @@ def rule_posts(get=http_get):
 
 
 def unreviewed_stays(stays, get=http_get):
-    """Posts on a court stay, or its end, that are newer than the last review. Those on the drug price list stay out."""
+    """Posts on a court stay, or its end, since the day of the last review, with the notices each one names.
+    Those on the drug price list stay out."""
     reviewed = max((stay["reviewed_on"] for stay in stays), default=FIRST_DAY)
+    read = {stay.get(name) for stay in stays for name in ("post", "lift_post")}
     html = get(board_url(act="list", keyField="TITLE", keyWord="집행정지", nPage=1)).decode("utf-8")
-    return [row for row in listed_rows(html) if row["registered"] > reviewed
-            and not re.search(r"약제\s*급여\s*목록", row["title"])]
+    waiting = [row for row in listed_rows(html) if row["registered"] >= reviewed and row["post"] not in read
+               and not re.search(r"약제\s*급여\s*목록", row["title"])]
+    return [dict(row, stay_of=sorted(set(map(notice_no, re.findall(NOTICE_NUMBER, article(post_page(row["post"], get)))))))
+            for row in waiting]
+
+
+def article(html):
+    """A post without the menus and the neighbouring posts around it."""
+    body = re.search(r'<article class="board_view">(.*?)</article>', html, re.S)
+    if not body:
+        raise ValueError("복지부 고시 게시글의 본문을 확인할 수 없습니다")
+    return plain(body[1])
 
 
 def rule_files(html, post):
@@ -114,9 +128,17 @@ def effective_day(html, post, get=http_get):
 
 
 def same_notice(item, versions):
-    """The law centre has listed a notice of 30 December under the next year's number."""
-    return any(version["발령번호"] == item["발령번호"] or version["발령일자"] == item["발령일자"]
+    """The law centre has listed a notice of 30 December under the next year's number, and the board has printed the
+    number of an earlier year. So the day has to agree too: the two print it up to a month apart."""
+    def days_apart(version):
+        return abs((parse_day(version["발령일자"]) - parse_day(item["발령일자"])).days)
+
+    return any(version["발령번호"] == item["발령번호"] and days_apart(version) <= 45 or version["발령일자"] == item["발령일자"]
                and version["발령번호"].split("-")[-1] == item["발령번호"].split("-")[-1] for version in versions)
+
+
+def parse_day(text):
+    return datetime.strptime(text, "%Y%m%d")
 
 
 def read_post(row, html):
@@ -124,8 +146,10 @@ def read_post(row, html):
     if not department:
         raise ValueError(f"복지부 고시의 담당부서를 확인할 수 없습니다 ({row['post']})")
     record = {**row, "department": plain(department[1])}
-    if re.search(r"고시\s*아님", row["number"]) or not (number := post_number(row, html)):
+    if re.search(r"고시\s*아님", row["number"]) or re.search(r"집행\s*정지", row["title"]):
         return record
+    if not (number := post_number(row, html)):
+        raise ValueError(f"복지부 고시의 발령번호를 확인할 수 없습니다 ({row['post']})")
     issued = set(detail_dates(html)[0])
     if len(issued) != 1:
         raise ValueError(f"복지부 고시의 발령일을 확인할 수 없습니다 ({row['post']})")

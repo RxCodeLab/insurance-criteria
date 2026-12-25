@@ -120,6 +120,15 @@ def test_a_later_rule_that_retitles_a_criterion_continues_it():
     assert len(applied([row("충수절제술 급여기준", text), row("충수절제술의 산정여부", text)], held)[0]) == 2
 
 
+def test_a_criterion_the_earlier_rule_printed_under_two_titles_is_held_once():
+    words = "유방재건은 유방암으로 유방전절제술을 시행한 경우에 요양급여를 인정하며, 그 외 실시한 경우는 비급여대상임."
+    printed, twin = edition("자714 유방재건의 급여기준", "20171001", words), edition("유방재건", "20150401", words, baseline_origin="rulebook")
+    histories, aliases, _ = applied([row("자714 유방재건의 급여기준", words, start="20171001")], printed, twin)
+    assert list(histories) == [printed["item_id"]] and twin["item_id"] not in aliases.values()
+    short = [edition("가 검사", "20171001", "포함됨."), edition("나 검사", "20150401", "포함됨.", baseline_origin="rulebook")]
+    assert len(applied([row("가 검사", "포함됨.", start="20171001")], *short)[0]) == 2
+
+
 def test_a_criterion_of_an_earlier_rule_that_the_later_one_leaves_out_is_unconfirmed_from_then():
     held = edition("충수절제술", "20161101", "산정함.", baseline_origin="rulebook")
     applied([], held)

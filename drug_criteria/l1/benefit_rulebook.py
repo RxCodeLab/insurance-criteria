@@ -121,7 +121,17 @@ def apply_rulebook(book, histories, aliases, claims, issues):
         else:
             record_issue(issues, entry, "전문과 기준 본문의 문구가 다름",
                          agreement=round(letters_shown(row["text"], held_edition["text"])[0], 3), **details)
+    printed_text = {(place_key(row["path"], "")[0], letters(row["text"])) for row in book["rows"]
+                    if len(letters(row["text"])) >= 40}
     for history in [history for group in held.values() for history in group]:
+        tail = history[-1]
+        if (len(history) == 1 and tail["item_id"] not in seen and tail["source"].get("baseline_origin") == "rulebook"
+                and (place_key(tail["path"], "")[0], letters(tail["text"])) in printed_text):
+            # The earlier rule printed one criterion under two titles; this one prints its words once.
+            del histories[tail["item_id"]]
+            for key in [key for key, identifier in aliases.items() if identifier == tail["item_id"]]:
+                del aliases[key]
+            continue
         if history[-1]["item_id"] not in seen and (history[-1]["valid_from"] or "0") <= book["effective"]:
             if history[-1]["source"].get("baseline_origin") == "rulebook":
                 # An earlier rule printed it, this one does not, and no notice says when it ended.

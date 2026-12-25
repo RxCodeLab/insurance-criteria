@@ -13,41 +13,78 @@ def uncoded(title):
     return re.sub(r"^[가-힣]{1,3}\d+[가-힣]?", "", instruction_title(title))
 
 
-def scope_matches(scope, entry, instructions):
-    scope = scope_key(scope)
-    paths = [key_text(part) for part in entry["path"]]
-    titles = {scope_key(identity["제목"]) for identity in (entry, entry["old_identity"]) if identity}
-    item = key_text(entry["항목"])
-    if "보조생식술관련" in scope:
-        return any("보조생식술" in title for title in titles) or (
-            item.startswith("자641") and any(path.startswith("제9장") for path in paths))
+FORM = re.compile(r"(?:과|와|및|,)?\[?별지제?[\d-]+호?(?:의\d+)?서식\]?")
+CLAUSE_PATH = r"(?:\d+\.|[가-하][.목])(?:\d+[.)]|[가-하][.)])*"
+ITEM_BOX = re.compile(r"((?!제)[가-힣]\d+(?:-\d+)?[가-힣·]+?)(?:란(?!중)|의?개정)")
+CHAPTER = re.compile(r"([ivx]+\.[가-힣]+?)?(제\d+부[가-힣]*?)?(제\d+장[가-힣]*?)?(?:(?:의|에관한)?개정(?:규정|사항|항목))?은?")
+
+
+def scope_name(text):
+    """Notices write "검사 A의 급여기준" and "검사 A 급여기준" for one criterion."""
+    return re.sub(r"의(?=(?:급여|인정|산정|적용)기준)", "", scope_key(text))
+
+
+def scope_body(scope):
+    """What an addendum sentence names besides report forms: nothing when it speaks of forms only."""
+    return FORM.sub("", re.sub(r"^(?:다만|단|하고),?", "", scope_name(scope)))
+
+
+def named_clauses(rest):
+    """The clauses listed right after a criterion's name: "중 나목 4) 및 다목 5)의 개정사항" lists two."""
+    rest, paths = re.sub(r"^(?:란|의|중|세부인정사항)+", "", rest), []
+    while match := re.match(rf"({CLAUSE_PATH})(?:및|,)?", rest):
+        paths.append(tuple(label.replace("목", ".") for label in re.findall(r"\d+[.)]|[가-하][.)목]", match[1])))
+        rest = rest[match.end():]
+    return paths
+
+
+def scope_covers(scope, entry, instructions):
+    """None when the sentence does not name the criterion, else the clauses it names: an empty list is all of it."""
+    scope = scope_body(scope)
+    paths = [scope_key(part) for part in entry["path"]]
+    titles = {scope_name(identity["제목"]) for identity in (entry, entry["old_identity"]) if identity}
+    item = scope_name(entry["항목"])
+    for title in sorted(filter(None, titles), key=len, reverse=True):
+        if title in scope:
+            return named_clauses(scope[scope.index(title) + len(title):])
     # "가9 중환자실 입원료 중환자실 전담의 급여기준" names one criterion of the item, "가2 입원료 개정규정" names them all.
-    if any(title and title in scope for title in titles) or re.match(r"[가-힣]{1,3}\d", item) and re.search(
-            re.escape(scope_key(item)) + r"(?=,|및|항목|의?급여기준|의?개정규정)", scope):
-        return True
+    code = re.match(r"([가-힣]{1,3})-?(\d+(?:-\d+)?)(?![가-힣\d-])", entry["항목"].strip())
+    names = [re.escape(item)] if len(item) >= 6 or re.match(r"[가-힣]{1,3}\d", item) else []
+    if code:
+        names.append(rf"(?<![가-힣\d]){code[1]}-?{code[2]}(?=란)")
+    for name in names if item != "일반사항" else ():
+        if match := re.search(rf"{name}(?=,|및|항목|급여기준|란|의?개정|중{CLAUSE_PATH})", scope):
+            rest = scope[match.end():]
+            if clauses := named_clauses(rest):
+                return clauses
+            if not re.match(r"란?중", rest):
+                return []
+    # A table row without its item name: the instruction that amends the criterion prints both.
+    if not item and any(name in printed and title in printed for name in ITEM_BOX.findall(scope) for title in filter(None, titles)
+                        for printed in (scope_name(instruction["text"]) for instruction in instructions)):
+        return []
     names = {uncoded(title) for title in titles}
     if any(len(quoted) >= 8 and quoted in name for name in names
            for quoted in map(uncoded, re.findall(r"[‘“]([^’”]+)[’”]", scope))):
-        return True
-    if chapter := re.fullmatch(r"([ivx]+\.[가-힣]+)(제\d+장)의?개정규정은", scope):
-        return len(paths) > 1 and paths[0] == chapter[1] and paths[1].startswith(chapter[2])
-
-    prefixes = re.findall(r"(?:[ivx]+\.요양병원|제\d+장[가-힣]+?)(?=과별지|(?:의)?개정규정)", scope)
-    is_chapter = bool(re.fullmatch(
-        r"(?:다만,?|단,?)?(?:[ivx]+\.행위)?제\d+장[가-힣]+?의?개정규정은", scope))
-    if is_chapter or "vi.요양병원과별지" in scope:
-        return any(path and path in prefixes for path in paths) or any(
-            prefix in scope_key(instruction["text"]) and any(
-                title and title in scope_key(instruction["text"]) for title in titles)
-            for prefix in prefixes for instruction in instructions)
-    if "자200-2" in scope and "자200-4" in scope:
-        return item.startswith(("자200-2", "자200-4"))
-    if "자49가관혈적추간판제거술" in scope:
-        return any("자49가관혈적추간판제거술" in title for title in titles)
-    return False
+        return []
+    if "보조생식술관련" in scope and (any("보조생식술" in title for title in titles) or (
+            item.startswith("자641") and any(path.startswith("제9장") for path in paths))):
+        return []
+    if chapter := CHAPTER.fullmatch(scope):
+        section, printed = "".join(paths), "".join(scope_key(instruction["text"]) for instruction in instructions)
+        parts = [part for part in chapter.groups() if part]
+        if parts and all(part in section for part in parts):
+            return []
+        # The table may leave out the section that the instructions name.
+        if parts and not any(re.match(r"[ivx]+\.", path) for path in paths) and all(part in printed for part in parts) and any(
+                title and title in scope_name(instruction["text"]) and parts[-1] in scope_key(instruction["text"])
+                for title in titles for instruction in instructions):
+            return []
+    return None
 
 
 def effective_plan(document, entry):
+    """The day an amendment starts, the clauses that start on days of their own, and the days left open."""
     manifest_date = document["version"]["시행일자"]
     rules = document.get("effective_rules", [])
     # "이 고시는 … 진료분부터 적용한다" says from which care the notice counts, whatever day it took effect.
@@ -58,26 +95,30 @@ def effective_plan(document, entry):
     alternatives = set(document.get("explicit_start_dates", [])) - {manifest_date}
     if len(defaults) > 1 or alternatives and not rules:
         return default, None, sorted(defaults | alternatives | {manifest_date}), None
-    matched = [rule for rule in exceptions
-               if scope_matches(rule["scope"], entry, document.get("instructions", []))]
-    if len({rule["effective"] for rule in matched}) > 1:
-        return default, None, sorted({default, *(r["effective"] for r in matched)}), None
-    if not matched:
-        unknown = [rule for rule in exceptions
-                   if not rule.get("applies") and not re.match(r"^(?:다만|단)[, ]", rule["scope"])]
-        return default, None, sorted({default, *(r["effective"] for r in unknown)}) if unknown else [], None
-    rule = matched[0]
-    scope = scope_key(rule["scope"])
-    clause = None
-    if "세부인정사항3." in scope:
-        clause = ("3.",)
-    elif "의1.다.1)인력기준" in scope:
-        clause = ("1.", "다.", "1)")
-    return (default if clause else rule["effective"], (rule, clause) if clause else None, [], rule)
+    instructions = document.get("instructions", [])
+    matched = [(rule, clauses) for rule in exceptions
+               if (clauses := scope_covers(rule["scope"], entry, instructions)) is not None]
+    whole = [rule for rule, clauses in matched if not clauses]
+    if len({rule["effective"] for rule in whole}) > 1 or whole and len(whole) < len(matched):
+        return default, None, sorted({default, *(rule["effective"] for rule, _ in matched)}), None
+    if whole:
+        return whole[0]["effective"], None, [], whole[0]
+    # A sentence that names no criterion of the notice may mean any of them.
+    unknown = [rule for rule in exceptions if CHAPTER.fullmatch(scope_body(rule["scope"])) is None
+               or any(CHAPTER.fullmatch(scope_body(rule["scope"])).groups())]
+    unknown = [rule for rule in unknown if all(scope_covers(rule["scope"], other, instructions) is None
+                                               for other in document.get("entries", [entry]))]
+    if unknown:
+        return default, None, sorted({default, *(rule["effective"] for rule in unknown)}), None
+    # A clause that prints its own first day, as in "(’22.1.1.부터 적용)", stays in the text from the start.
+    deferred = [(rule, clause) for rule, clauses in matched for clause in clauses
+                if not ((span := clause_span(entry["new_text"], clause))
+                        and re.search(r"\([^()]*부터\s*(?:적용|시행)\s*\)", entry["new_text"][slice(*span)]))]
+    return default, deferred or None, [], matched[0][0] if matched else None
 
 
-def split_effective_text(text, entry, previous, deferred):
-    _, target = deferred
+def split_effective_text(text, entry, previous, target):
+    """The text without what the clause changes, for the days before the clause starts."""
     span = clause_span(text, target)
     if span is None:
         return None
@@ -119,7 +160,7 @@ def deferred_comparison(entry, previous, pending):
     return adjusted, excluded
 
 
-def prepare_deferred(deferred, text, initial, source):
+def prepare_deferred(deferred, text, initial, source, *, alone=True):
     rule, path = deferred
     span = clause_span(text, path)
     if not span:
@@ -134,7 +175,7 @@ def prepare_deferred(deferred, text, initial, source):
             "previous_clause": (
                 initial["text"][slice(*old_span)].strip()
                 if initial and (old_span := clause_span(initial["text"], path)) else None),
-            "full_text": text,
+            "full_text": text if alone else None,
             "before": next((labels for match, labels, _ in clauses(text) if match.start() >= end), None),
             "after": next((labels for match, labels, _ in reversed(list(clauses(text)))
                            if match.start() < start and labels[:-1] == path[:-1]), None)}
@@ -144,10 +185,12 @@ def apply_deferred(operation, tail):
     if (not operation["initial_revision_id"] or not tail or tail["status"] != "in_force"
             or tail["source"].get("end_unknown") or tail["source"].get("partial")):
         return None
-    if tail["revision_id"] == operation["initial_revision_id"]:
+    if operation["full_text"] and tail["revision_id"] == operation["initial_revision_id"]:
         return operation["full_text"]
     text, path = tail["text"], operation["path"]
     if span := clause_span(text, path):
+        if body_key(text[slice(*span)].strip()) == body_key(operation["text"]):
+            return text
         if body_key(text[slice(*span)].strip()) != body_key(operation["previous_clause"] or ""):
             return None
         start, end = span

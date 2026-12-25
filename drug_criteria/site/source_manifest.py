@@ -95,7 +95,7 @@ def official_receipt_url(source, url, member=None):
     def numeric(*fields):
         return all(re.fullmatch(r"[0-9]+", query.get(field, "")) for field in fields)
 
-    if source == "mohw_benefit" and (post := query.get("list_no")):
+    if source in {"mohw_benefit", "mohw_relation"} and (post := query.get("list_no")):
         return url == notice_url("mohw-" + post)
     if source.startswith("mohw_"):
         return (is_official_https_url(url, "law.go.kr") and LAW_PATH.fullmatch(path)

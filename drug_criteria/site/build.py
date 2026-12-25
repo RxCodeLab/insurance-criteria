@@ -442,11 +442,11 @@ def approved_catalog(inputs: SiteInputs, books: dict) -> list[dict]:
     newest = {}
     for document in drug_documents:
         version = document["version"]
-        order = version["시행일자"], version["행정규칙일련번호"]
         for row in document["entries"]:
             if not row["class_no"]:
                 continue
             item = row["block_identity"]
+            order = row.get("effective_date") or version["시행일자"], version["행정규칙일련번호"]
             if item not in newest or order > newest[item][0]:
                 newest[item] = order, row
     series_ids = {row["block_identity"] for document in inputs.series_documents for row in document["entries"]

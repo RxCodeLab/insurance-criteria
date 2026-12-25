@@ -24,7 +24,9 @@ from drug_criteria.l1.benefit_patch import (
     lacks_main_clause,
     letters_shown,
     operative_annex_matches,
+    replace_changed_lines,
     replace_shown_part,
+    shows_lines,
     shows_printed_clauses,
 )
 from drug_criteria.l1.benefit_portal import (
@@ -48,8 +50,8 @@ from drug_criteria.l1.benefit_records import (
     record_issue,
     revision_id,
 )
-from drug_criteria.l1.benefit_rulebook import apply_rulebook, claimed_ids, rulebooks
-from drug_criteria.l1.benefit_stays import apply_stays
+from drug_criteria.l1.benefit_rulebook import apply_rulebook, claimed_ids, letters, rulebooks
+from drug_criteria.l1.benefit_stays import apply_stays, flag_waiting
 from drug_criteria.parsing.benefit import LIST_FROM_MIDDLE, OMISSION, instruction_targets, instruction_title, opens_at_later_group
 from drug_criteria.sources.law.benefit import notice_order
 
@@ -79,6 +81,8 @@ def complete_amendment(entry, previous, rows, date, following, instructions):
                    or fill_remainder(entry["old_text"], new, previous["text"]))
         if patched is not None:
             return patched, {"clause_evidence": previous["source"], "patch_method": "clause_numbers"}
+        if patched := replace_changed_lines(entry["old_text"], new, previous["text"]):
+            return patched, {"clause_evidence": previous["source"], "patch_method": "changed_lines"}
     if entry["old_text"] and not OMISSION.search(entry["old_text"]):
         patched = apply_clause_patch(entry["old_text"], new, entry["old_text"])
         if patched is not None:
@@ -143,9 +147,46 @@ def replaces(entry, tail):
     return (share >= 0.95 or not printed) if before == held else (printed >= 40 and share >= 0.95)
 
 
+WORDING = re.compile(r"(.+?)란\s*중\s*[“\"](.+?)[”\"]\s*[을를]\s*[“\"](.+?)[”\"]\s*(?:으로|로)\s*한다\s*\.?", re.S)
+
+
+def wording_entries(document):
+    """A correction may change a phrase in its instruction alone and print no table."""
+    if document["entries"]:
+        return []
+    source = next((issue["source"] for issue in document["unplaced"] if "instruction" in issue["source"].get("locator", {})), None)
+    return [{"path": [], "항목": "", "제목": "", "old_identity": None, "action": "변경", "old_text": "", "new_text": "",
+             "wording": stated.groups(), "locator": {"instruction": instruction["ordinal"]},
+             "source": dict(source, locator={"instruction": instruction["ordinal"]})}
+            for instruction in document.get("instructions", []) if source and (stated := WORDING.fullmatch(instruction["text"].strip()))]
+
+
+def reworded(histories, wording):
+    """The entry fields of the one open criterion that the instruction names and that holds the phrase."""
+    name, old, new = wording
+    phrase = re.compile(r"\s*".join(map(re.escape, re.sub(r"\s+", "", old))))
+    place = instruction_title(name)
+    found = [tail for history in histories.values() if history and (tail := history[-1])["status"] == "in_force" and tail["path"]
+             and key_text(name).split(".")[0] == key_text(tail["path"][0]).split(".")[0] and phrase.search(tail["text"])
+             and any(len(held := instruction_title(printed)) >= 8 and place.endswith(re.sub("의?급여기준$", "", held))
+                     for printed in (tail["title"], tail["source"].get("item") or ""))]
+    if len(found) != 1:
+        return None
+    tail, = found
+    identity = {"path": tail["path"], "항목": tail["source"].get("item") or "", "제목": tail["title"]}
+    return {"path": tail["path"], "old_identity": identity, "old_text": tail["text"],
+            **{field: phrase.sub(new, text) for field, text in (
+                ("항목", identity["항목"]), ("제목", tail["title"]), ("new_text", tail["text"]))}}
+
+
 def respelled(histories, entry, date):
-    """The one open criterion that this notice amends under another spelling."""
+    """The one open criterion that this notice amends under another spelling, or under a title it had before."""
     old = entry["old_identity"]
+
+    def continues(history):
+        tail = history[-1]
+        return replaces(entry, tail) or had_title(history, old["제목"]) and (
+            (shown := letters_shown(entry["old_text"], tail["text"]))[0] >= 0.95 or not shown[1])
 
     def same_part(tail):
         # An edition filed under another part still counts when its title is the same and its text is long.
@@ -159,27 +200,40 @@ def respelled(histories, entry, date):
                  history[-1]["valid_from"] < date or history[-1]["valid_from"] == date
                  and history[-1]["source"]["notice_no"] != entry["source"]["notice_no"])
              and not named(history[-1]["title"]).startswith("각분류항목별")
-             and replaces(entry, history[-1]) and same_part(history[-1])]
+             and continues(history) and same_part(history[-1])]
+    # Criteria for one kind of material share their wording; the title then says which one is meant.
+    found = [row for row in found if named(row["title"]) == named(old["제목"])] or found
     return found[0]["item_id"] if len(found) == 1 else None
 
 
+def had_title(history, title):
+    """One table title serves every fee item, so it names no criterion of its own."""
+    return not named(title).startswith("각분류항목별") and any(named(row["title"]) == named(title) for row in history[:-1])
+
+
 def printed_twice(histories, entry, date):
-    """The edition that another table of the same notice already brought, when this entry only prints it again with a longer title."""
-    title = named(entry["제목"])
-    found = [history[-1] for history in histories.values()
-             if history and entry["action"] == "변경" and history[-1]["valid_from"] == date and history[-1]["status"] == "in_force"
-             and history[-1]["source"]["notice_no"] == entry["source"]["notice_no"]
-             and len(held := named(history[-1]["title"])) >= 8 and title != held and title.startswith(held)
-             and annex_matches(entry["new_text"], history[-1]["text"])]
+    """The edition that another table of the same notice already brought, when this entry only prints it again: with a
+    longer title, or as a new criterion of the same fee item in the same words under another spelling of the title."""
+    title, item = named(entry["제목"]), named(entry["항목"])
+    same_day = [history[-1] for history in histories.values()
+                if history and history[-1]["valid_from"] == date and history[-1]["status"] == "in_force"
+                and history[-1]["source"]["notice_no"] == entry["source"]["notice_no"]]
+    found = [row for row in same_day
+             if entry["action"] == "변경" and len(held := named(row["title"])) >= 8 and title != held and title.startswith(held)
+             and annex_matches(entry["new_text"], row["text"])
+             or entry["action"] == row["action"] == "신설" and item and named(row["source"]["item"]) == item
+             and len(words := letters(entry["new_text"])) >= 40 and row["path"][1:] == entry["path"][1:] and words == letters(row["text"])]
     return found[0] if len(found) == 1 else None
 
 
 def open_history(histories, entry):
-    """A criterion read from the annex has no old column. It continues the one open criterion with its title."""
-    found = [history[-1] for history in histories.values()
-             if history and history[-1]["status"] == "in_force" and named(history[-1]["title"]) == named(entry["제목"])
-             and history[-1]["path"][:1]
-             and key_text(history[-1]["path"][0]).split(".")[0] == key_text(entry["path"][0]).split(".")[0]]
+    """A criterion read from the annex has no old column. It continues the one open criterion with its title, or with a
+    title it had before: a correction may take a new title back."""
+    part = [history for history in histories.values()
+            if history and history[-1]["status"] == "in_force" and history[-1]["path"][:1]
+            and key_text(history[-1]["path"][0]).split(".")[0] == key_text(entry["path"][0]).split(".")[0]]
+    found = ([history[-1] for history in part if named(history[-1]["title"]) == named(entry["제목"])]
+             or [history[-1] for history in part if had_title(history, entry["제목"])])
     if len(found) > 1:
         item = named(entry["항목"])
         found = [row for row in found if named(row["source"].get("item") or "") == item]
@@ -366,7 +420,7 @@ def end_successions(histories, documents, claims):
                 source["successor" if claim["treatment"] == "rename" else "merged_key"]["pending_from"] = pending
 
 
-def consolidate(documents, portal_rows=(), *, observations=None, audit=None, reconciliation=None, successions=(), stays=()):
+def consolidate(documents, portal_rows=(), *, observations=None, audit=None, reconciliation=None, successions=(), stays=(), waiting=()):
     histories = defaultdict(list)
     aliases = {}
     pending_aliases = {}
@@ -380,14 +434,13 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
     outcomes = {}
     for document in documents:
         issues.extend(dict(issue, series=SERIES) for issue in document["unplaced"])
-        for entry in notice_entries(document):
+        for entry in [*notice_entries(document), *wording_entries(document)]:
             start, deferred, uncertain_dates, rule = effective_plan(document, entry)
             order = notice_order(document["version"])[1:]
             events.append((min(uncertain_dates, default=start), order, False, document, entry,
                            start, deferred, uncertain_dates, rule))
-            if deferred:
-                events.append((deferred[0]["effective"], order, True, document, entry,
-                               start, deferred, uncertain_dates, rule))
+            for part in deferred or ():
+                events.append((part[0]["effective"], order, True, document, entry, start, part, uncertain_dates, rule))
             if entry["old_identity"]:
                 old_targets[item_key(entry["old_identity"])].append((start, entry))
     for targets in old_targets.values():
@@ -421,10 +474,10 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
         if later:
             identifier = outcomes[id(entry)]["item_id"]
             history = histories[identifier]
-            operation = deferred_operations.get(id(entry))
-            pending_by_item[identifier].pop(id(entry), None)
+            operation = deferred_operations.get((id(entry), deferred[1]))
+            pending_by_item[identifier].pop((id(entry), deferred[1]), None)
             event = {"effective": date, "clause": list(deferred[1])}
-            outcomes[id(entry)]["deferred"] = event
+            outcomes[id(entry)].setdefault("deferred", []).append(event)
             if operation is None:
                 event["outcome"] = "unresolved"
                 record_issue(issues, entry, "별도 시행 조항의 본문을 확정할 수 없음", item_id=identifier)
@@ -432,7 +485,10 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
             source = operation["source"]
             event.update(text=operation["text"], source=source)
             tail = history[-1] if history else None
-            if text := apply_deferred(operation, tail):
+            text = apply_deferred(operation, tail)
+            if text and text == tail["text"]:
+                event.update(outcome="restated", revision_id=tail["revision_id"])
+            elif text:
                 revision = make_revision(identifier, {"제목": tail["title"], "path": tail["path"]},
                                          date, text, "변경", dict(source, item=tail["source"]["item"],
                                                                 merged_from=tail["revision_id"],
@@ -462,6 +518,10 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
                         "kind": "unapplied_amendment", "effective": date, "source": source,
                     })
             continue
+        if entry.get("wording"):
+            if not (fields := reworded(histories, entry["wording"])):
+                continue
+            entry.update(fields)
         if entry.get("annex_only") and entry["action"] == "변경":
             tail = open_history(histories, entry)
             entry["old_identity"] = tail and {"path": tail["path"], "항목": tail["source"].get("item") or "", "제목": tail["title"]}
@@ -538,10 +598,10 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
         text, evidence = (None, {}) if reason else complete_amendment(
             comparison, replaced or previous, portal, date, following, document.get("instructions", []))
         full_text = text
-        if deferred and text is not None:
-            text = split_effective_text(text, entry, previous, deferred)
-            if text is None:
-                reason = "별도 시행 조항의 시행 전 본문을 확정할 수 없음"
+        for _, clause in deferred or ():
+            text = text and split_effective_text(text, entry, previous, clause)
+        if deferred and text is None and full_text is not None:
+            reason = "별도 시행 조항의 시행 전 본문을 확정할 수 없음"
         if previous and not history:
             history.append(previous)
         if text is None:
@@ -565,9 +625,9 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
             record_issue(issues, observation, reason, item_id=identifier, revision_id=observation["revision_id"])
             outcomes[id(entry)] = {"outcome": "unresolved", "item_id": identifier,
                                    "valid_from": status_date, "reason": reason}
-            if deferred and not uncertain_dates:
-                deferred_operations[id(entry)] = prepare_deferred(
-                    deferred, full_text or entry["new_text"], None, source)
+            for part in deferred or ():
+                deferred_operations[id(entry), part[1]] = prepare_deferred(
+                    part, full_text or entry["new_text"], None, source)
             continue
         obsolete = {key for key in (old_key, *pending_aliases)
                     if key != new_key and aliases.get(key) == identifier}
@@ -590,12 +650,13 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
         if action != "삭제" and opens_at_later_group(entry["제목"], text):
             flag_uncertainty(revision, date)
         if deferred:
-            revision["source"]["deferred_clause"] = list(deferred[1])
-            revision["source"]["deferred_until"] = deferred[0]["effective"]
-            operation = prepare_deferred(deferred, full_text, revision, source)
-            deferred_operations[id(entry)] = operation
+            revision["source"]["deferred_clauses"] = [{"clause": list(clause), "until": rule["effective"]}
+                                                      for rule, clause in deferred]
+        for part in deferred or ():
+            operation = prepare_deferred(part, full_text, revision, source, alone=len(deferred) == 1)
+            deferred_operations[id(entry), part[1]] = operation
             if operation:
-                pending_by_item[identifier][id(entry)] = operation
+                pending_by_item[identifier][id(entry), part[1]] = operation
         verify_applied(comparison, date, revision, full_text)
         revision["supersedes"] = history[-1]["revision_id"] if history else None
         history.append(revision)
@@ -604,6 +665,7 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
     for book in books:
         apply_rulebook(book, histories, aliases, claims, issues)
     apply_stays(histories, stays, outcomes, observations)
+    flag_waiting(histories, waiting)
     for document in documents:
         version = document["version"]
         entries = document["entries"]
@@ -647,6 +709,8 @@ def verify_applied(entry, date, revision, full_text):
                          and annex_matches(entry["new_text"], full_text))
                 and not (revision["source"].get("patch_method") == "clause_numbers"
                          and shows_printed_clauses(entry["new_text"], full_text))
+                and not (revision["source"].get("patch_method") == "changed_lines"
+                         and shows_lines(entry["new_text"], full_text))
                 and not (revision["source"].get("patch_method") == "shown_part"
                          and entry["new_text"].strip() in full_text))
             or entry["action"] == "삭제" and (entry["new_text"] or revision["text"])):

@@ -186,6 +186,10 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
         for kind, subject, *values in inputs.permit_route_drift:
             print(f'허가 경로 근거 변동 {kind} {subject}: {" → ".join(json.dumps(value, ensure_ascii=False) for value in values)}',
                   file=sys.stderr)
+        if phase1:
+            drug_rows = publication_drug_rows(data_root, read_json(LEDGER_SUCCESSIONS))
+            documents = with_own_dates(publication.documents, drug_rows)
+            publication, inputs = replace(publication, documents=documents), replace(inputs, documents=documents)
         lookup = None
         as_of = today_kst() if phase1 or semantic_cache is not None else None
         if semantic_cache is not None:
@@ -201,9 +205,6 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                                                           {"V193": special_target(cost_ledger, "V193")}))
         target_inputs = None
         if phase1:
-            drug_rows = publication_drug_rows(data_root, read_json(LEDGER_SUCCESSIONS))
-            documents = with_own_dates(publication.documents, drug_rows)
-            publication, inputs = replace(publication, documents=documents), replace(inputs, documents=documents)
             relation_dir = data_root / "relations"
             fallback_titles = set()
             if include_series or relation_dir.exists():

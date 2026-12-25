@@ -72,17 +72,35 @@ def test_a_file_name_without_the_particle_still_names_the_rule():
     assert benefit_board.RULE_LETTERS not in benefit_board.letters("요양급여비용 청구방법 세부사항.hwp")
 
 
-def test_a_stay_posted_after_the_last_review_is_named(capsys, monkeypatch):
-    rows = [("1500001", "고시아님", RULE + " 집행정지 해제 안내", "2027-01-05"),
+def test_a_stay_posted_since_the_last_review_marks_the_notice_it_names(capsys, monkeypatch):
+    rows = [("1500001", "고시아님", RULE + " 집행정지 해제 안내", "2026-12-25"),
             ("1500000", "안내", "「약제 급여 목록 및 급여 상한금액표」 집행정지 안내", "2027-01-04"),
-            ("1488892", "고시아님", RULE + " 집행정지 연장 안내", "2026-01-29")]
-    stays = [{"reviewed_on": "20261225"}]
-    waiting = benefit_board.unreviewed_stays(stays, lambda url: listing(rows).encode())
-    assert [row["post"] for row in waiting] == ["1500001"]
-    monkeypatch.setattr(benefit, "board_versions", lambda *_: ([], []))
+            ("1488892", "고시아님", RULE + " 집행정지 연장 안내", "2026-12-25")]
+    stays = [{"reviewed_on": "20261225", "post": "1488892"}]
+    page = ('<title>제2020-1호</title><article class="board_view"><h2>' + RULE + ' (고시 제2026 - 0247호) 집행정지</h2>'
+            '<p>고시 제2026-247호, 제2024-33호</p></article><a>이전글 제2026-250호</a>')
+    waiting = benefit_board.unreviewed_stays(stays, lambda url: (listing(rows) if "act=list" in url else page).encode())
+    assert [(row["post"], row["stay_of"]) for row in waiting] == [("1500001", ["2024-33", "2026-247"])]
+    monkeypatch.setattr(benefit, "board_versions", lambda *_: ([], [{"post": "1500001"}, {"post": "7"}]))
     monkeypatch.setattr(benefit, "unreviewed_stays", lambda _: waiting)
-    benefit.with_board_notices(LAW, LAW, [], stays)
-    assert "집행정지 안내 검토 대기 20270105" in capsys.readouterr().out
+    _, posts = benefit.with_board_notices(LAW, LAW, [], stays)
+    assert posts == [{"post": "7"}, *waiting]
+    assert "집행정지 안내 검토 대기 20261225" in capsys.readouterr().out
+
+
+def test_a_post_that_cannot_be_read_stops_the_collection():
+    row = {"post": "1", "number": "", "registered": "20270105", "title": RULE + " 일부개정"}
+    html = page("1", "보험급여과", "2027-01-05", ["요양급여의 적용기준 및 방법에 관한 세부사항.hwpx"])
+    with pytest.raises(ValueError, match="발령번호"):
+        benefit_board.read_post(row, html)
+    assert "발령번호" not in benefit_board.read_post({**row, "number": "고시아님"}, html)
+    assert "발령번호" not in benefit_board.read_post({**row, "title": RULE + " 집행정지 안내"}, html)
+
+
+def test_an_earlier_number_printed_by_mistake_is_not_the_earlier_notice():
+    held = [{"발령번호": "2026-247", "발령일자": "20261130"}]
+    assert benefit_board.same_notice({"발령번호": "2026-247", "발령일자": "20261231"}, held)
+    assert not benefit_board.same_notice({"발령번호": "2026-247", "발령일자": "20271125"}, held)
 
 
 def test_an_unreachable_board_keeps_the_stored_notices(monkeypatch, capsys):

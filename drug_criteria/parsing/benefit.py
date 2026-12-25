@@ -112,6 +112,12 @@ def mark(value):
     return words.pop() if len(words) == 1 else None
 
 
+def withdraws(old, new):
+    """The new body holds deletion marks alone, or a table keeps its headings with marks under them."""
+    heading = re.match(r"\[표\]\n.*\n", new)
+    return bool(WITHDRAWN.fullmatch(new[heading.end():] if heading and old.startswith(heading[0]) else new))
+
+
 def cell_text(cell):
     return normalize_punctuation("\n".join(_nested_cell_lines(cell["text"], cell.get("nested", []))))
 
@@ -683,7 +689,7 @@ def comparison_with_layout(table, *, extend_body, heading=(), shadow=False):
                   "삭제" if revised.get("marker") == "삭제" else "변경")
         previous = None if "marker" in current else current
         updated = None if "marker" in revised else revised
-        if previous and updated and WITHDRAWN.fullmatch("\n".join(updated["body"])):
+        if previous and updated and withdraws("\n".join(previous["body"]), "\n".join(updated["body"])):
             action, updated = "삭제", None
         target = (updated or previous or {}).copy()
         if previous and updated:
@@ -748,7 +754,8 @@ def instructions_from(text):
 
 
 def instruction_title(value):
-    return re.sub(r"[^\w]|_", "", compact(without_marks(value))).casefold()
+    # ㆍ is a letter to Unicode, but notices write it for the middle dot.
+    return re.sub(r"[^\w]|[_ㆍᆞ]", "", compact(without_marks(value))).casefold()
 
 
 def instruction_targets(instruction, entries):

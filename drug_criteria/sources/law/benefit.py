@@ -405,8 +405,10 @@ def with_board_notices(versions, previous, known, stays=()):
     """Add the notices only the Ministry's board carries. While the board is unreachable the stored ones stay."""
     try:
         missing, posts = board_versions(versions, known)
-        for post in unreviewed_stays(stays) if stays else ():
+        waiting = unreviewed_stays(stays) if stays else []
+        for post in waiting:
             print(f"집행정지 안내 검토 대기 {post['registered']} {post['title']} ({notice_url('mohw-' + post['post'])})", flush=True)
+        posts = [*(row for row in posts if row["post"] not in {post["post"] for post in waiting}), *waiting]
     except RuntimeError as exc:  # Every failed request ends here; an unexpected page is a ValueError and stops the run.
         print("복지부 고시 게시판에 연결할 수 없어 지난 수집 목록을 유지합니다", file=sys.stderr, flush=True)
         note_failure(exc)

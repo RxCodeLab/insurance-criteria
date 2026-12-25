@@ -349,6 +349,71 @@ def fill_by_clause_number(old, new, prior):
     return labels_as_marks(result)
 
 
+BARE_LABEL = r"\(?([0-9]+|[가나다라마바사아자차카타파하]|[A-Za-z])"
+OPENING_LABELS = re.compile(rf"\s*(?:{BARE_LABEL}\s*(?:[.)]|(?=[~∼～]))\s*[~∼～]?\s*)+")
+
+
+def opening_labels(line):
+    """The clause numbers a line opens with, and what follows them: "가. ~ 다. <생략>" opens with 가 and 다."""
+    opening = OPENING_LABELS.match(line)
+    return (re.findall(BARE_LABEL + r"\s*(?=[.)~∼～])", opening[0]), line[opening.end():]) if opening else ([], line)
+
+
+def shows_lines(shown, full):
+    """Whether the full text has every line of a comparison column in order, and every clause that the column leaves out."""
+    letters, starts, position = "", [], 0
+    shown, full = (BODY_LAYOUT.sub("", text) for text in (shown, full))
+    for line in full.splitlines():
+        at = len(letters)
+        for label in opening_labels(line)[0]:
+            starts.append((at, label))
+        letters += compact(line)
+    for line in shown.splitlines():
+        labels, rest = opening_labels(line) if (left_out := OMISSION.search(line)) else ([], line)
+        for label in labels:
+            position = next((at + 1 for at, held in starts if at >= position and held == label), None)
+            if position is None:
+                return False
+        text = compact(OMISSION.sub("", rest))
+        if text and (position := letters.find(text, position) + len(text)) < len(text):
+            return False
+    return True
+
+
+def replace_changed_lines(old, new, prior):
+    """The two columns leave out the same clauses and differ in a few lines. Only those lines of the held edition change.
+
+    A clause missing from the new column is not withdrawn: "(좌 동)" below it covers it, and a withdrawn one says so."""
+    if not prior or OMISSION.search(prior):
+        return None
+    old = NEW_TEXT_MARK.sub("", old)
+    before, after = ([(line, compact(OMISSION.sub("<>", line))) for line in text.splitlines() if line.strip()]
+                     for text in (old, new))
+    numbers = iter(re.findall(r"\d+", prior))
+    if letters_shown(old, prior)[0] < .95 or not all(
+            number in numbers for line, key in before if "<>" not in key for number in re.findall(r"\d+", line)):
+        return None
+    held = [(at, key) for at, letter in enumerate(prior) if (key := compact(letter))]
+    letters, changes = "".join(key for _, key in held), []
+    for kind, first, last, start, stop in SequenceMatcher(
+            None, [key for _, key in before], [key for _, key in after], autojunk=False).get_opcodes():
+        if kind == "equal":
+            continue
+        gone, put = before[first:last], [line for line, _ in after[start:stop]]
+        shown = "".join(key for _, key in gone or before[first - 1:first])  # An added line follows the one above it.
+        dropped = {label for line, _ in gone for label in opening_labels(line)[0]} - {
+            label for line in put for label in opening_labels(line)[0]}
+        if (not shown or letters.count(shown) != 1 or dropped or not put
+                or any("<>" in key for _, key in gone + after[start:stop])):
+            return None
+        at = letters.index(shown)
+        begin, end = held[at][0], held[at + len(shown) - 1][0] + 1
+        changes.append((begin, end, "\n".join(put).strip()) if gone else (end, end, "\n" + "\n".join(put)))
+    for begin, end, text in reversed(changes):
+        prior = prior[:begin] + text + prior[end:]
+    return prior if changes and not OMISSION.search(prior) and shows_lines(new, prior) else None
+
+
 def shows_printed_clauses(new, full):
     """Whether the filled text prints everything the new column prints, in the same order, from start to end."""
     new, full = marks_as_labels(new), marks_as_labels(full)
