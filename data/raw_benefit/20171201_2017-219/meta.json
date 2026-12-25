@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-343000",
+  "시행일자": "20171201",
+  "발령일자": "20171201",
+  "발령번호": "2017-219",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=343000&seq=1",
+   "original_name": "요양급여 적용기준 및 방법에 관한 세부사항 일부개정안(정정).hwp",
+   "stored_name": "001_요양급여 적용기준 및 방법에 관한 세부사항 일부개정안(정정).hwp",
+   "format": "hwp",
+   "role": "other",
+   "size": 32768,
+   "sha256": "54e014bb9716c742b7da09d08085591b67c731e472405acd566a6552d8c6964b",
+   "status": "complete"
+  }
+ ]
+}

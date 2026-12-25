@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-1491065",
+  "시행일자": "20260701",
+  "발령일자": "20260630",
+  "발령번호": "2026-140",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1491065&seq=1",
+   "original_name": "(제2026-140호, 6.30.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.hwpx",
+   "stored_name": "001_(제2026-140호, 6.30.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.hwpx",
+   "format": "hwpx",
+   "role": "other",
+   "size": 43244,
+   "sha256": "faa1ae0412e1c6244c15876d78294690865e95b61653c75b05c6119cb432ef65",
+   "status": "complete"
+  },
+  {
+   "ordinal": 2,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1491065&seq=2",
+   "original_name": "(제2026-140호, 6.30.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.pdf",
+   "stored_name": "002_(제2026-140호, 6.30.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.pdf",
+   "format": "pdf",
+   "role": "other",
+   "size": 167056,
+   "sha256": "8d27419249cc2e6e8f1f101400be2214dcafb928e9fca6910c66a12f99b7941e",
+   "status": "complete"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-344991",
+  "시행일자": "20180601",
+  "발령일자": "20180531",
+  "발령번호": "2018-105",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=344991&seq=1",
+   "original_name": "(2018-105, 18.5.31) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.hwp",
+   "stored_name": "001_(2018-105, 18.5.31) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.hwp",
+   "format": "hwp",
+   "role": "other",
+   "size": 14848,
+   "sha256": "3b8dc944091c16ebdac533a52dd655c9d7866c43e6b5257f402e5c7befc1e95b",
+   "status": "complete"
+  }
+ ]
+}

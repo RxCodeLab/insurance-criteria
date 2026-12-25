@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-1488046",
+  "시행일자": "20251201",
+  "발령일자": "20251127",
+  "발령번호": "2025-193",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1488046&seq=1",
+   "original_name": "(제2025-193호, 11.27.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.hwpx",
+   "stored_name": "001_(제2025-193호, 11.27.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.hwpx",
+   "format": "hwpx",
+   "role": "other",
+   "size": 49192,
+   "sha256": "3415ad4e7436d2d0ea56de4561f6894571ea4b11751ae62f19b9dfc1a8619310",
+   "status": "complete"
+  },
+  {
+   "ordinal": 2,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1488046&seq=2",
+   "original_name": "(제2025-193호, 11.27.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.pdf",
+   "stored_name": "002_(제2025-193호, 11.27.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.pdf",
+   "format": "pdf",
+   "role": "other",
+   "size": 118768,
+   "sha256": "6c209556992195dec51931ac327fce55cb551e790ef7778d88a7fd128bfc3353",
+   "status": "complete"
+  }
+ ]
+}

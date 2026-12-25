@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-343157",
+  "시행일자": "20180101",
+  "발령일자": "20171214",
+  "발령번호": "2017-224",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=343157&seq=1",
+   "original_name": "(2017-224호, 17.12.14) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.hwp",
+   "stored_name": "001_(2017-224호, 17.12.14) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.hwp",
+   "format": "hwp",
+   "role": "other",
+   "size": 16896,
+   "sha256": "ec9a082e2b82ebafbef6f2987c264d5f1f002621f819226e90beb3106ab6b0e8",
+   "status": "complete"
+  },
+  {
+   "ordinal": 2,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=343157&seq=2",
+   "original_name": "(2017-224호, 17.12.14) (별지) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안(별표1,2).xlsx",
+   "stored_name": "002_(2017-224호, 17.12.14) (별지) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안(별표1,2).xlsx",
+   "format": "xlsx",
+   "role": "annex",
+   "size": 99780,
+   "sha256": "b1ee7a473e14866c5516d9ccb6fa0e30845a437428bfe5f8e17983a1f1ce6ef1",
+   "status": "complete"
+  }
+ ]
+}

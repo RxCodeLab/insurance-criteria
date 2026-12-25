@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-1492447",
+  "시행일자": "20261105",
+  "발령일자": "20261105",
+  "발령번호": "2026-230",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492447&seq=1",
+   "original_name": "(제2026 - 230호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwpx",
+   "stored_name": "001_(제2026 - 230호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwpx",
+   "format": "hwpx",
+   "role": "other",
+   "size": 79374,
+   "sha256": "91a25f658e78fa2fa162f1a88318e693d49b6f7bb416ebcaa259ede4533c568a",
+   "status": "complete"
+  },
+  {
+   "ordinal": 2,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1492447&seq=2",
+   "original_name": "(제2026 - 230호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.pdf",
+   "stored_name": "002_(제2026 - 230호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.pdf",
+   "format": "pdf",
+   "role": "other",
+   "size": 899961,
+   "sha256": "e7e5b92ec8dfd4afc30a92eeccd917f9f2760fd5c63be8a1617cc2442dc8527d",
+   "status": "complete"
+  }
+ ]
+}

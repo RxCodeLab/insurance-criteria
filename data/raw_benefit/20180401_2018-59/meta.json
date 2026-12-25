@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-344372",
+  "시행일자": "20180401",
+  "발령일자": "20180329",
+  "발령번호": "2018-59",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=344372&seq=1",
+   "original_name": "(2018-59호, 18.3.29) 요양급여의 적용기준 및 방법에 관한 세부사항_일부개정(안)_최종.hwp",
+   "stored_name": "001_(2018-59호, 18.3.29) 요양급여의 적용기준 및 방법에 관한 세부사항_일부개정(안)_최종.hwp",
+   "format": "hwp",
+   "role": "other",
+   "size": 70144,
+   "sha256": "fce4b02a0b98880f0d0e51d1703ac142e3d5277021e377959c947a0c99b29ea2",
+   "status": "complete"
+  }
+ ]
+}

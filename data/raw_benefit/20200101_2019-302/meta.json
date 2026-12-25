@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-352065",
+  "시행일자": "20200101",
+  "발령일자": "20191226",
+  "발령번호": "2019-302",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=352065&seq=1",
+   "original_name": "★(2019-302, 19.12.26)「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정_수정.hwp",
+   "stored_name": "001_★(2019-302, 19.12.26)「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정_수정.hwp",
+   "format": "hwp",
+   "role": "other",
+   "size": 51712,
+   "sha256": "59e25d85db53715c253c7a98cb827c6235f5ee01a812a6da5f2aec8b3d15da8d",
+   "status": "complete"
+  }
+ ]
+}

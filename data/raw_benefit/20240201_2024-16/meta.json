@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-1480100",
+  "시행일자": "20240201",
+  "발령일자": "20240130",
+  "발령번호": "2024-16",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1480100&seq=1",
+   "original_name": "(2024-16호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.hwpx",
+   "stored_name": "001_(2024-16호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.hwpx",
+   "format": "hwpx",
+   "role": "other",
+   "size": 53578,
+   "sha256": "c89fa999b15765a7550f08447e157a21a5a47fc5708fb728c3ac2dd75e4d70ec",
+   "status": "complete"
+  },
+  {
+   "ordinal": 2,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1480100&seq=2",
+   "original_name": "(2024-16호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.pdf",
+   "stored_name": "002_(2024-16호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.pdf",
+   "format": "pdf",
+   "role": "other",
+   "size": 146234,
+   "sha256": "6713fe3a8da26e88a659515820b61917aa11457a31e9b7a08d7605d5df4a663a",
+   "status": "complete"
+  }
+ ]
+}

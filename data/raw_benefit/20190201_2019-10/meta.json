@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-347445",
+  "시행일자": "20190201",
+  "발령일자": "20190117",
+  "발령번호": "2019-10",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=347445&seq=1",
+   "original_name": "190117 (2019-10호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정(안).hwp",
+   "stored_name": "001_190117 (2019-10호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정(안).hwp",
+   "format": "hwp",
+   "role": "other",
+   "size": 25600,
+   "sha256": "537106ef06d6d0e6724fccb08734caec94a8cfb204a117f7c610bf80a4c8f675",
+   "status": "complete"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-345549",
+  "시행일자": "20180801",
+  "발령일자": "20180730",
+  "발령번호": "2018-156",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=345549&seq=1",
+   "original_name": "(2018-156호, 2018.7.30.) 요양급여의_적용기준_및_방법에_관한_세부사항_고시_일부개정_치료재료.hwp",
+   "stored_name": "001_(2018-156호, 2018.7.30.) 요양급여의_적용기준_및_방법에_관한_세부사항_고시_일부개정_치료재료.hwp",
+   "format": "hwp",
+   "role": "notice",
+   "size": 19456,
+   "sha256": "1c51e519ba21a8536777f4c8afc26ec19ed33b53b26aa9799d9ec49a07f2369d",
+   "status": "complete"
+  }
+ ]
+}

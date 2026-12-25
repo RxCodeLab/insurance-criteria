@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-1488918",
+  "시행일자": "20260201",
+  "발령일자": "20260130",
+  "발령번호": "2026-29",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1488918&seq=1",
+   "original_name": "(제2026-29호, 1.30.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.hwpx",
+   "stored_name": "001_(제2026-29호, 1.30.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.hwpx",
+   "format": "hwpx",
+   "role": "other",
+   "size": 48306,
+   "sha256": "cf6882ce66b92db33709403c1596a92be79fe9c0b2655df51484e59751cf17f9",
+   "status": "complete"
+  },
+  {
+   "ordinal": 2,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=1488918&seq=2",
+   "original_name": "(제2026-29호, 1.30.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.pdf",
+   "stored_name": "002_(제2026-29호, 1.30.) 「요양급여의 적용기준 및 방법에 관한 세부사항」 일부개정.pdf",
+   "format": "pdf",
+   "role": "other",
+   "size": 168844,
+   "sha256": "959df8c69e179ffa4b57cbb24d290a7db45e5c3ba3fdf8d9541260c283a98aaf",
+   "status": "complete"
+  }
+ ]
+}
