@@ -3,7 +3,25 @@ from collections import defaultdict
 from drug_criteria.l1.selective_benefit import CODE_LEVEL_FROM, STATED_FIELDS, code_events, unstated_interval
 
 
-def selective_target_classes(ledger):
+def without_stayed_rates(spans, stay):
+    """While a court stays a rate change, the rate before it applies."""
+    changed = [span for span in spans if span[3]["copay_rate"][1][0] == stay["notice_no"]]
+    before = [span for span in spans if changed and span[2] == changed[0][1]]
+    if len(before) != 1 or str(before[0][3]["copay_rate"][0]).removesuffix("%") != stay["rate"]:
+        raise ValueError(f"집행정지된 본인부담률의 변경 전 값을 확인할 수 없습니다 ({stay['code']})")
+    result = []
+    for scope, start, end, fields in spans:
+        first, last = max(start, stay["from"]), min(end, stay["until"] or end)
+        if fields["copay_rate"][1][0] != stay["notice_no"] or first >= last:
+            result.append([scope, start, end, fields])
+            continue
+        applied = {**fields, "copay_rate": before[0][3]["copay_rate"]}
+        result += [[scope, *days, values] for *days, values in ((start, first, fields), (first, last, applied), (last, end, fields))
+                   if days[0] < days[1]]
+    return result
+
+
+def selective_target_classes(ledger, stays=()):
     first = max(ledger.covered_from, CODE_LEVEL_FROM["material_class"])
     boundaries = {first, ledger.covered_until}
     for edition in ledger.editions:
@@ -40,4 +58,6 @@ def selective_target_classes(ledger):
                 match[2] = end
             else:
                 spans.append([scope, start, end, fields])
+    for stay in stays:
+        result[stay["code"]] = without_stayed_rates(result[stay["code"]], stay)
     return dict(result)

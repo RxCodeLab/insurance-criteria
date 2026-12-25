@@ -89,7 +89,26 @@ def reviewed_inputs():
 
     selective = ledger_from_json(**json.loads((DATA / "ledgers" / "selective_benefit_43592.json").read_bytes()))
     special = ledger_from_json(**json.loads((DATA / "ledgers" / "copay_exception_36368.json").read_bytes()))
-    return load_stage4b(DATA, selective_target_classes(selective), {"V193": special_target(special, "V193")})
+    stays = json.loads((DATA / "coverage" / "rate_stays.json").read_bytes())
+    return load_stage4b(DATA, selective_target_classes(selective, stays), {"V193": special_target(special, "V193")})
+
+
+def test_a_stayed_rate_change_leaves_the_rate_before_it_in_place(reviewed_inputs):
+    from drug_criteria.l1.selective_target_classes import without_stayed_rates
+
+    def rates(code):
+        return [(start, end, fields["copay_rate"][0], fields["copay_rate"][1][0])
+                for _, start, end, fields in reviewed_inputs.selective_classes[code]]
+
+    synovial = rates("250099")
+    assert synovial[:3] == [("20210601", "20240301", "80", "2021-157"), ("20240301", "20240305", "90", "2024-33"),
+                            ("20240305", "20251130", "80", "2021-157")]
+    assert synovial[3][0] == "20251130" and synovial[3][2:] == ("90", "2024-33")
+    knee = rates("250178")
+    assert knee[-2:] == [("20241101", "20250226", "90", "2024-183"), ("20250226", knee[-1][1], "80", "2021-222")]
+    with pytest.raises(ValueError):
+        without_stayed_rates(reviewed_inputs.selective_classes["250099"], {
+            "code": "250099", "notice_no": "2030-1", "from": "20240305", "until": None, "rate": "80"})
 
 
 @pytest.fixture(scope="module")
