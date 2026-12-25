@@ -29,15 +29,24 @@ function textAt(text,term){
   return hit?hit.index+hit[0].length-term.length:-1;
 }
 const textIn=(text,term)=>textAt(text,term)>=0;
+// 귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one.
+// 중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of the sentence.
+function joinsOthers(parts,before,phrase){
+  const typed=phrase.split(' ');
+  if(typed.length>1&&/^[가-힣]$/.test(typed[0])&&/[가-힣]/.test(before))return true;
+  return parts.length>1&&(/^[중시후이등]$/.test(parts[0])&&typed[0]!==parts[0]||parts.at(-1)==='등'&&typed.at(-1)!=='등');
+}
 // Korean spacing varies, but 게실 must not match 환자에게 실시: a lone syllable that opens the match
 // has to start a word, and when the match is all lone syllables the last one has to end one.
 function spacedIn(text,phrase,compact=compactName(text)){
+  const typed=phrase;
   phrase=compactName(phrase);
   if(!compact.includes(phrase))return false;
   text=text.normalize('NFKC').toLowerCase();
   const pattern=Array.from(phrase,char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*');
   for(const match of text.matchAll(new RegExp(pattern,'g'))){
     const parts=match[0].split(/\s+/),end=match.index+match[0].length;
+    if(joinsOthers(parts,text[match.index-1]??'',typed))continue;
     if(parts.length<2||(parts[0].length>1||!/[가-힣]/.test(text[match.index-1]??''))&&
       (parts.some(part=>part.length>1)||!/[가-힣]/.test(text[end]??'')))return true;
   }
@@ -52,7 +61,7 @@ let prosePattern=null,proseOf='';
 function proseAt(text,phrase){
   const at=textAt(text,phrase);
   if(at>=0)return [at,at+phrase.length];
-  if(!/[가-힣]/.test(phrase))return null;
+  if(phrase.length>512||!/[가-힣]/.test(phrase))return null;
   if(proseOf!==phrase){
     proseOf=phrase;
     prosePattern=new RegExp(squeezed(phrase).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/(?<=[가-힣])(?=.)|(?<=.)(?=[가-힣])/g,' ?'),'g');
@@ -60,7 +69,7 @@ function proseAt(text,phrase){
   prosePattern.lastIndex=0;
   for(let match;match=prosePattern.exec(text);){
     const parts=match[0].split(' '),end=match.index+match[0].length,before=text[match.index-1]??'';
-    if(/^[0-9a-z]/.test(match[0])&&/[0-9a-z]/.test(before))continue;
+    if(/^[0-9a-z]/.test(match[0])&&/[0-9a-z]/.test(before)||joinsOthers(parts,before,phrase))continue;
     if(parts.length<2||(parts[0].length>1||!/[가-힣]/.test(before))&&
       (parts.at(-1).length>1||!/[가-힣]/.test(text[end]??'')))return [match.index,end];
   }
@@ -68,20 +77,32 @@ function proseAt(text,phrase){
 }
 const proseIn=(text,phrase)=>proseAt(text,phrase)!==null;
 // Everyday words, whole words only: 간질약 is a drug for epilepsy, but 간질성 폐질환 is a lung disease.
-// Abbreviations in either case, but not inside FDG-PET or PET/CT, which name another thing.
+// Abbreviations in either case, but not inside FDG-PET, PET/CT, CAD/CAM or tenofovir AF, which name another thing.
 // The same rule is in contracts/everyday_names.py.
 let everydayPattern=null,everydayOf=null;
 function everydayRule(names){
   if(everydayOf!==names){
     everydayOf=names;
-    const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>/^[0-9A-Z]+$/.test(name)?`(?<![0-9a-z/+-])${name}(?![0-9a-z/+-]| ct)`:Array.from(name).join(' ?'));
-    everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자)|(약|치료약|치료제|검사|수술|시술|이식|발치))?(?![가-힣])`,'gi'):null;
+    const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>/^[0-9A-Z]+$/.test(name)?`(?<![0-9a-z/+-])(?<!tenofovir )${name}(?![0-9a-z/+-]| ct| cam)`:Array.from(name).join(' ?'));
+    everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자|(약|치료약|치료제|주사|검사|촬영|수술|시술|이식|발치|요법|입원료)))?(?![가-힣])`,'gi'):null;
   }
   return everydayPattern;
 }
 const everydayKey=word=>word.replaceAll(' ','').toUpperCase();
 const everydayNames=(names,phrase)=>{const rule=everydayRule(names);return rule?[...phrase.matchAll(rule)].map(match=>[match[1].toUpperCase(),names[everydayKey(match[1])]]):[]};
-const officialPhrase=(names,phrase)=>{const rule=everydayRule(names);return rule?phrase.replace(rule,(_,word,ending='')=>names[everydayKey(word)]+(ending&&' '+ending)):phrase};
+function officialPhrase(names,phrase){
+  const rule=everydayRule(names),typed=everydayKey(phrase);
+  if(!rule)return phrase;
+  // 유전성 혈관부종(HAE) says the same thing twice, and the title 난포자극호르몬 (FSH) 주사제 is written so.
+  const [,before,short]=phrase.match(/^(.*[가-힣]) ?\(([0-9a-z]+)\)$/i)||[],same=short&&own(names,everydayKey(short))&&everydayKey(names[everydayKey(short)]);
+  if(same&&(everydayKey(before).includes(same)||same.includes(everydayKey(before))))return before;
+  return phrase.replace(rule,(match,word,ending='')=>{
+    const name=names[everydayKey(word)];
+    if(/^[0-9a-z]+$/i.test(word)&&typed.includes(everydayKey(name)))return match;
+    // ITI 요법 is 면역관용요법, and PCI 시술 is 관상동맥중재술.
+    return name.endsWith(ending)||['수술','시술'].includes(ending)&&name.endsWith('술')?name:name+' '+ending;
+  });
+}
 const phraseIn=(field,phrase)=>proseIn(field,phrase)||(koreanPhrase(phrase)&&spacedIn(field,phrase));
 // 고혈압약 starts a word in "고혈압약제", not in "폐동맥고혈압 약제".
 const startsWord=(field,phrase)=>new RegExp('(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))'+Array.from(compactName(phrase),
@@ -104,7 +125,10 @@ function codeKey(phrase){
   return text.match(noticeCode)?.[1]||((codeShape.test(upper)||latinFeeCode.test(upper))?text.toLowerCase():'');
 }
 const queryDate=/(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9]{7})|([12][0-9]{3})년 +([0-9]{1,2})월 +([0-9]{1,2})일)(?!\S)/g;
-const queryCancer=/(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁)암)(?!\S)/u;
+const queryCancer=/(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁)암|n?sclc)(?!\S)/iu;
+const cancerShort={nsclc:'비소세포폐암',sclc:'소세포폐암'};
+// 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암.
+const cancerApart=/(?<=[가-힣]) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))/g;
 // HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
 const cancerChapters={대장암:'직결장암'};
 const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;
@@ -113,6 +137,7 @@ const assignmentCode=/^[가-힣][0-9]{1,4}(?:-[0-9]+)?(?:[가-힣0-9-]|\([가-�
 const feeCode=/^(?=[a-z0-9]*\d)[a-z0-9]{5}(?:[a-z0-9]{3,4})?$/;
 const queryCode=value=>codeKey(value)||((assignmentCode.test(value)||feeCode.test(value)||value==='v193')?value:'');
 function removeQueryFilters(query,keys){
+  query=query.replace(cancerApart,'');
   if(keys.includes('cancer'))query=query.replace(queryCancer,' ');
   if(keys.includes('line'))query=query.replace(queryLine,' ');
   return query.trim().replace(/\s+/g,' ');
@@ -134,9 +159,9 @@ function parseQuery(text,day='',validDate=()=>false){
       inline=true;
     }
   }
-  query=askedName(query);
+  query=askedName(query.replace(cancerApart,''));
   const cancer=query.length<=512&&query.match(queryCancer),line=cancer&&query.match(queryLine);
-  const filters=line?{cancer:cancerChapters[cancer[1]]||cancer[1],line:line[1]}:{};
+  const name=cancer&&(cancerShort[cancer[1]]||cancer[1]),filters=line?{cancer:cancerChapters[name]||name,line:line[1]}:{};
   const literal=line?askedName(normalizeSearchText(query.replace(queryCancer,' ').replace(queryLine,' '))):query;
   const routeText=/[0-9]/.test(query)?query.replace(dosePattern,match=>doseSignature.test(match)?' ':match).replace(queryDate,' '):query;
   const whole=routeText===query?queryCode(query):'',codes=whole?[whole]:[...new Set(routeText.split(' ').map(queryCode).filter(Boolean))];
@@ -410,7 +435,7 @@ const criterionRank=(record,terms)=>{
 const MATCH_TIERS=['exact_code','exact_title_alias','whole_phrase','related','semantic'];
 const TIER_LABELS={semantic:'유사 기준'},TITLE_WORDS='제목에 낱말 모두 포함';
 const SIMILAR_NOTE='입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다.';
-const LOOKUP_LIMIT=10,LOOKUP_VERSION=3,LOOKUP_ORDER=['score','date','target'];
+const LOOKUP_LIMIT=10,LOOKUP_VERSION=4,LOOKUP_ORDER=['score','date','target'];
 const aliasNames=record=>String(record.aliases||'').split(/[\n,]/).map(normalizeSearchText).filter(Boolean);
 const nameFieldsOf=record=>record.nameFields??[normalizeSearchText(record.title),normalizeSearchText(record.aliases||'')];
 // A criterion that names the drug comes before one that only shares its class.
@@ -440,33 +465,40 @@ function validScoring(scoring){
     typeof terms.bigrams==='boolean'&&positiveCounts(Object.fromEntries(counted.map(name=>[name,terms[name]])),counted)&&
     Array.isArray(terms.coverage)&&terms.coverage.length===2&&terms.coverage.every(part=>Number.isInteger(part)&&part>0);
 }
-const postingDigits='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-function unpackTargets(value){
-  if(typeof value!=='string')return value;
-  if(!value.length||value.length%2||/[^A-Za-z0-9_-]/.test(value))throw Error('압축 대상 번호 오류');
-  const targets=[];
-  for(let i=0;i<value.length;i+=2)targets.push(postingDigits.indexOf(value[i])*64+postingDigits.indexOf(value[i+1]));
-  return targets;
-}
-function unpackTerms(rows){
+// The file holds the terms as four columns: the letters shared with the term before, the letters added, the weight, and
+// the targets in order of rank. A target number takes two of these digits in the smallest base that reaches every
+// target. A weight of 0 is the one that follows from the number of targets listed. The targets of a title term are
+// steps from one to the next. The same rule is in contracts/lookup_scoring.py.
+const digitValue=[];
+for(let code=33,value=0;code<127;code++)if(code!==34&&code!==92)digitValue[code]=value++;
+function unpackTerms(columns,size){
+  const wrong=()=>new Error('유사 기준 자료 형식을 확인할 수 없습니다.');
+  if(columns.length!==4||!columns.slice(0,3).every(Array.isArray)||typeof columns[3]!=='string')throw wrong();
+  const [prefixes,suffixes,weights]=columns,lists=prefixes.length?columns[3].split(' '):[],base=Math.ceil(Math.sqrt(size));
+  if([suffixes,weights,lists].some(column=>column.length!==prefixes.length))throw wrong();
   const terms=Object.create(null);
   let previous='';
-  for(const row of rows){
-    const letters=Array.from(previous);
-    if(!Array.isArray(row)||row.length!==4||!Number.isInteger(row[0])||
-      row[0]<0||row[0]>letters.length||typeof row[1]!=='string'||!row[1])
-      throw new Error('유사 기준 자료 형식을 확인할 수 없습니다.');
-    const [prefix,suffix,weight,targets]=row;
+  prefixes.forEach((prefix,row)=>{
+    const letters=Array.from(previous),suffix=suffixes[row],text=lists[row],targets=[];
+    if(!Number.isInteger(prefix)||prefix<0||prefix>letters.length||typeof suffix!=='string'||!suffix||text.length%2)throw wrong();
     const term=letters.slice(0,prefix).join('')+suffix;
-    if(own(terms,term))throw new Error('유사 기준 자료 형식을 확인할 수 없습니다.');
-    terms[term]=[weight,unpackTargets(targets)];
+    if(own(terms,term))throw wrong();
+    for(let i=0;i<text.length;i+=2)targets.push(digitValue[text.charCodeAt(i)]*base+digitValue[text.charCodeAt(i+1)]);
+    terms[term]=[weights[row]||Math.round(Math.log(size/targets.length)*1000),targets];
     previous=term;
-  }
+  });
   return terms;
+}
+function unpackTitles(titles){
+  if(!isPlainObject(titles))throw new Error('유사 기준 자료 형식을 확인할 수 없습니다.');
+  return Object.fromEntries(Object.entries(titles).map(([term,[weight,steps]])=>{
+    let position=-1;
+    return [term,[weight,steps.map(step=>position+=step)]];
+  }));
 }
 function checkedLookup(lookup){
   if(!isPlainObject(lookup)||lookup.version!==LOOKUP_VERSION||!Array.isArray(lookup.targets))throw new Error('유사 기준 자료 형식을 확인할 수 없습니다.');
-  if(Array.isArray(lookup.terms))lookup={...lookup,terms:unpackTerms(lookup.terms)};
+  if(Array.isArray(lookup.terms))lookup={...lookup,terms:unpackTerms(lookup.terms,lookup.targets.length),title_terms:unpackTitles(lookup.title_terms)};
   const size=lookup.targets.length;
   const valid=lookup.targets.every(target=>Array.isArray(target)&&target.length===2&&typeof target[0]==='string'&&typeof target[1]==='string'&&/^(\d{8})?$/.test(target[1]))&&
     typeof lookup.index_sha256==='string'&&/^[0-9a-f]{64}$/.test(lookup.index_sha256)&&validScoring(lookup.scoring)&&

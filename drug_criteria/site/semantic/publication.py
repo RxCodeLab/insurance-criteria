@@ -14,7 +14,9 @@ from urllib.request import urlopen
 
 from drug_criteria.contracts.procedure_names import lookup_procedure_names
 from drug_criteria.contracts.criterion_text import criterion_text
-from drug_criteria.contracts.lookup_scoring import COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS, packed_terms, unpack_terms
+from drug_criteria.contracts.lookup_scoring import (
+    COMMIT, FILE_HASHES, LOOKUP_VERSION, MODEL, SCORING, WEIGHTS, packed_lookup, term_weight, unpacked_lookup,
+)
 from drug_criteria.contracts.lookup_text import (
     BIGRAM_DOCUMENTS, BODY_TERM_DOCUMENTS, GENERIC_SHARE, HANGUL, IDENTIFIER, POSTINGS,
     complications_removed, lookup_words, query_forms, searchable_body,
@@ -83,12 +85,12 @@ def approved_criterion_spans(inputs, as_of):
     newest, active = {}, {}
     for document in (*inputs.documents, *inputs.hira_documents):
         version = document["version"]
-        order = version["시행일자"], version["행정규칙일련번호"]
         attachments = {row["ordinal"]: row for row in document["attachments"]}
         for row in document["entries"]:
             if not row["class_no"] or row.get("series") or row.get("link_only"):
                 continue
             identity = row["block_identity"]
+            order = row.get("effective_date") or version["시행일자"], version["행정규칙일련번호"]
             if identity not in newest or order > newest[identity][0]:
                 newest[identity] = order, row["class_no"]
             if order[0] and order[0] <= as_of and (identity not in active or order > active[identity][0]):
@@ -376,7 +378,7 @@ def term_postings(content, scores, documents, dates, lengths):
             similarity[:len(scores[term])] = scores[term]
         ranked = [int(index) for index in np.lexsort((order, -dates, -similarity, -impact, ~np.array(titled)))
                   if counts[index]][:POSTINGS]
-        postings[term] = [round(math.log(len(documents) / int((counts > 0).sum())) * 1000), ranked]
+        postings[term] = [term_weight(len(documents), int((counts > 0).sum())), ranked]
     return postings
 
 
@@ -393,15 +395,15 @@ def term_similarity(cache_db, terms, encoder, chunk_vectors, counts, *, authorit
 
 
 def verify_lookup_terms(serialized, content, targets, title_terms, generic):
-    value = json.loads(serialized)
-    terms = unpack_terms(value["terms"])
+    value = unpacked_lookup(json.loads(serialized))
+    terms = value["terms"]
     if (value["targets"] != targets or terms.keys() != content.keys() or value["title_terms"] != title_terms
             or value["generic"] != sorted(generic) or value["codes"] or value["relations"]):
         raise ValueError("유사 기준 조회가 승인된 대상 및 용어와 일치하지 않습니다.")
     for term, (weight, rows) in terms.items():
         counts, _ = content[term]
         found = sum(count > 0 for count in counts)
-        if (weight != round(math.log(len(targets) / found) * 1000)
+        if (weight != term_weight(len(targets), found)
                 or len(set(rows)) != min(found, POSTINGS) or len(rows) != len(set(rows))
                 or any(type(row) is not int or not 0 <= row < len(targets) or not counts[row] for row in rows)):
             raise ValueError("유사 기준 용어 위치에 승인된 본문 근거가 없습니다.")
@@ -436,12 +438,12 @@ def build_lookup(items, index, cache, threads, as_of, index_sha256, *, approved_
     query_authority = {"authority": digest(f"{authority}/{index_sha256}".encode())} if authority else {}
     scores = term_similarity(cache / "vectors.sqlite", shared, encoder, chunk_vectors, counts, **query_authority)
     metadata = lookup_metadata(as_of, index_sha256, targets, aliases, title_terms, generic_list, forms, formless)
-    lookup = {**metadata, "procedure_names": lookup_procedure_names(), "terms": packed_terms(term_postings(content, scores, documents,
-                                                              [date for _, date in targets], lengths))}
+    lookup = packed_lookup({**metadata, "procedure_names": lookup_procedure_names(), "terms": term_postings(
+        content, scores, documents, [date for _, date in targets], lengths)})
     content_bytes = (json.dumps(lookup, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     if authority:
         verify_lookup_terms(content_bytes, content, targets, title_terms, generic)
-    print(f"유사 기준 조회 대상 {len(targets)}개 · 용어 {len(lookup['terms'])}개 · 제목 용어 {len(title_terms)}개 · "
+    print(f"유사 기준 조회 대상 {len(targets)}개 · 용어 {len(lookup['terms'][0])}개 · 제목 용어 {len(title_terms)}개 · "
           f"별칭 {len(lookup['aliases'])}개 · {len(content_bytes):,}바이트", flush=True)
     return content_bytes
 

@@ -32,7 +32,8 @@ _DOSE_UNIT = {"마이크로그램": ("mg", .001), "mcg": ("mg", .001), "μg": ("
               "g": ("mg", 1000), "단위": ("iu", 1)}
 _QUERY_DATE = re.compile(r"(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9]{7})|"
                          r"([12][0-9]{3})년 +([0-9]{1,2})월 +([0-9]{1,2})일)(?!\S)")
-_CANCER = re.compile(r"(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁)암)(?!\S)")
+_CANCER = re.compile(r"(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁)암|n?sclc)(?!\S)")
+_CANCER_SHORT = {"nsclc": "비소세포폐암", "sclc": "소세포폐암"}
 # HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
 CANCER_CHAPTERS = {"대장암": "직결장암"}
 _LINE = re.compile(r"(?<!\S)([1-9]차(?: 이상)?)(?!\S)")
@@ -55,6 +56,10 @@ _ASKED_NAME = re.compile(r"(?!(?:비?급여|선별급여|(?:건강)?보험|요�
                          r"(?:(?:건강)?보험 ?)?(?:(?:요양)?급여 ?(?:인정 ?)?기준|급여|(?:인정 ?)?기준)")
 
 
+# 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암.
+_CANCER_APART = re.compile("(?<=[가-힣]) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))")
+
+
 def asked_name(text: str) -> str:
     match = _ASKED_NAME.fullmatch(text)
     return match[1] if match else text
@@ -75,11 +80,12 @@ def parse_query(text: str, day: str = "") -> dict:
         else:
             day = candidate
             normalized = collapse_search_whitespace(normalized[:match.start()] + " " + normalized[match.end():])
-    normalized = asked_name(normalized)
+    normalized = asked_name(_CANCER_APART.sub("", normalized))
     filters = {}
     literal = normalized
     if len(normalized) <= 512 and (cancer := _CANCER.search(normalized)) and (line := _LINE.search(normalized)):
-        filters = {"cancer": CANCER_CHAPTERS.get(cancer[1], cancer[1]), "line": line[1]}
+        name = _CANCER_SHORT.get(cancer[1], cancer[1])
+        filters = {"cancer": CANCER_CHAPTERS.get(name, name), "line": line[1]}
         literal = asked_name(collapse_search_whitespace(_LINE.sub(" ", _CANCER.sub(" ", normalized, count=1), count=1)))
     route_text = normalized
     if re.search(r"[0-9]", normalized):
@@ -130,15 +136,27 @@ def text_in(text: str, phrase: str) -> bool:
     return bool(re.search(rf"(?<![a-zà-öø-ɏ])(?:{phrase}|[emu]{phrase}(?![a-zà-öø-ɏ]))", text))
 
 
+def _joins_others(parts: list[str], before: str, phrase: str) -> bool:
+    """귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one.
+    중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of the sentence."""
+    typed = phrase.split(" ")
+    if len(typed) > 1 and re.fullmatch("[가-힣]", typed[0]) and re.match("[가-힣]", before):
+        return True
+    return len(parts) > 1 and (parts[0] in tuple("중시후이등") and typed[0] != parts[0]
+                               or parts[-1] == "등" and typed[-1] != "등")
+
+
 def spaced_in(text: str, phrase: str) -> bool:
     """Korean spacing varies, but 게실 must not match 환자에게 실시: a lone syllable that opens the match
     has to start a word, and when the match is all lone syllables the last one has to end one."""
-    phrase = compact_name(phrase)
+    typed, phrase = phrase, compact_name(phrase)
     if phrase not in compact_name(text):
         return False
     text = unicodedata.normalize("NFKC", text).lower()
     for match in re.finditer(_GAP.join(map(re.escape, phrase)), text):
         parts = _SEARCH_WHITESPACE.split(match[0])
+        if _joins_others(parts, text[:match.start()][-1:], typed):
+            continue
         if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", text[:match.start()][-1:]))
                 and (max(map(len, parts)) > 1 or not re.match("[가-힣]", text[match.end():]))):
             return True
@@ -164,11 +182,11 @@ def prose_in(text: str, phrase: str) -> bool:
     A letter or digit that opens the phrase has to start a word: 2형 당뇨병 is not in 제12형당뇨병."""
     if text_in(text, phrase):
         return True
-    if not re.search("[가-힣]", phrase):
+    if len(phrase) > 512 or not re.search("[가-힣]", phrase):
         return False
     for match in _prose_pattern(phrase).finditer(text):
         parts, before, after = match[0].split(" "), text[:match.start()][-1:], text[match.end():match.end() + 1]
-        if re.match("[0-9a-z]", match[0]) and re.match("[0-9a-z]", before):
+        if re.match("[0-9a-z]", match[0]) and re.match("[0-9a-z]", before) or _joins_others(parts, before, phrase):
             continue
         if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", before))
                 and (len(parts[-1]) > 1 or not re.match("[가-힣]", after))):

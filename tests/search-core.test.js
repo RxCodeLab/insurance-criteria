@@ -522,7 +522,7 @@ test('a criterion appears once, in its highest tier, and exact hits never fall b
 });
 
 const scoringContract = require('../drug_criteria/contracts/lookup_scoring.json');
-const lookupOf = fields => ({version: 3, index_sha256: '0'.repeat(64), scoring: scoringContract, codes: {}, relations: {},
+const lookupOf = fields => ({version: 4, index_sha256: '0'.repeat(64), scoring: scoringContract, codes: {}, relations: {},
   aliases: {}, title_terms: {}, terms: {}, forms: {}, formless: [], generic: [], ...fields});
 
 test('the 유사 기준 tier is capped and ordered by lookup score, then newest date, then target order', () => {
@@ -630,7 +630,7 @@ test('the lookup is checked before use and its words fold like the build', () =>
 test('prefix-packed lookup terms retain posting order and match legacy scores', () => {
   const terms = {'신장': [3000, [0, 1]], '신장병': [2500, [1, 0]]};
   const lookup = {...lookupFixture.lookup, terms};
-  const packed = {...lookup, terms: [[0, '신장', 3000, [0, 1]], [2, '병', 2500, [1, 0]]]};
+  const packed = {...lookup, terms: [[0, 2], ['신장', '병'], [3000, 2500], '!!!# !#!!'], title_terms: {}};
   const decoded = core.checkedLookup(packed);
   assert.deepStrictEqual({...decoded.terms}, terms);
   assert.deepStrictEqual(core.lookupCandidates(decoded, ['신장병']), core.lookupCandidates(lookup, ['신장병']));
@@ -802,11 +802,14 @@ test('benefit candidates require rare terms in the same in-force edition',()=>{
   assert.deepStrictEqual(run('특수장치 시술',{...pair,series:'hira_drug'}),original.semantic);
 });
 
-test('packed term ids retain posting order and reject partial pairs',()=>{
-  const read=ids=>core.checkedLookup({...lookupFixture.lookup,terms:[[0,'한글',27,ids]]}).terms['한글'];
-  assert.deepStrictEqual(read('ACAAAB'),[27,[2,0,1]]);
-  assert.deepStrictEqual(read([2,0,1]),[27,[2,0,1]]);
-  for(const invalid of ['', 'A','A!','가나','__'])assert.throws(()=>read(invalid));
+test('packed term ids retain posting order, derive a left-out weight and reject what no target has',()=>{
+  const size=lookupFixture.lookup.targets.length,base=Math.ceil(Math.sqrt(size));
+  const read=(ids,weight=27)=>core.checkedLookup({...lookupFixture.lookup,terms:[[0],['한글'],[weight],ids],title_terms:{급여:[50,[1,2]]}});
+  assert.equal(base,4);
+  assert.deepStrictEqual(read('!$!!!#').terms['한글'],[27,[2,0,1]]);
+  assert.deepStrictEqual(read('!$!!!#',0).terms['한글'],[Math.round(Math.log(size/3)*1000),[2,0,1]]);
+  assert.deepStrictEqual(read('!!').title_terms['급여'],[50,[0,2]]);
+  for(const invalid of ['!','! ','가나','~~'])assert.throws(()=>read(invalid),/유사 기준 자료 형식/);
 });
 
 test('a short Latin term counts at the start of a word and not inside another one', () => {

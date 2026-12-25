@@ -604,18 +604,25 @@ READINGS = {"충치": "우식", "충치 치료": "우식", "충치치료비": "�
             "손무좀": "손무좀", "손 무좀": "손 백선", "시험관 아기 시술": "보조생식 시술", "치질 수술": "치핵 수술",
             "중증난치질환": "중증난치질환", "당뇨병": "당뇨병", "중풍 재활": "뇌졸중 재활",
             "COPD": "만성폐쇄성폐질환", "copd 환자": "만성폐쇄성폐질환", "PET검사": "양전자방출단층촬영 검사", "전립선암 PET": "전립선암 양전자방출단층촬영",
-            "FDG-PET": "FDG-PET", "PET/CT": "PET/CT", "pet ct": "pet ct", "PETER": "PETER", "NSCLC 1차": "비소세포폐암 1차"}
+            "FDG-PET": "FDG-PET", "PET/CT": "PET/CT", "pet ct": "pet ct", "PETER": "PETER", "NSCLC 1차": "비소세포폐암 1차",
+            "유전성 혈관부종(HAE)": "유전성 혈관부종", "관상동맥중재술 (PCI)": "관상동맥중재술", "난포자극호르몬 (FSH) 주사제": "난포자극호르몬 (FSH) 주사제",
+            "HRT 요법": "호르몬대체요법", "ITI요법": "면역관용요법", "PCI 시술": "관상동맥중재술", "PET촬영": "양전자방출단층촬영", "ICU입원료": "중환자실 입원료",
+            "COPD 약": "만성폐쇄성폐질환 약", "tenofovir AF": "tenofovir AF", "CAD CAM": "CAD CAM", "ıcu": "ıcu"}
 SPACED = [("환자에게 실시하는 검사", "게실", False), ("대장 게실 수술", "게실", True), ("인공관절 치환술", "관절치환술", True),
           ("전산화 단층영상진단(CT)", "전산화단층", True), ("견관절,\n슬관절", "슬 관절", True), ("구순 구개열", "순구개열", False),
           ("수면 무호흡", "수면무호흡", True), ("검사 시", "검사시", True), ("입원 중인 환자", "입원중", True), ("복합 제제", "복합제", True),
-          ("간 질환", "간질", False), ("간 질", "간질", True), ("치석\n\ufeff제거", "치석제거", True), ("게 실", "게실", True)]
+          ("간 질환", "간질", False), ("간 질", "간질", True), ("치석\n\ufeff제거", "치석제거", True), ("게 실", "게실", True),
+          ("희귀질환자", "귀 질환", False), ("귀질환 검사", "귀 질환", True), ("신장이식", "장 이식", False), ("등 통증", "등 통증", True), ("검사 등 통증", "등통증", False)]
 # A criterion's text, already normalized to lower case and single spaces.
 PROSE = [("만성폐쇄성폐질환 환자", "만성 폐쇄성 폐질환", True), ("인한 유전성 혈관부종(hae)이", "유전성혈관부종", True), ("동종 조혈모세포 이식수술", "조혈모세포이식", True),
          ("수술 후에도 반드시", "에도반", False), ("고혈압 약제", "고혈압약", False), ("고혈압약제", "고혈압약", True), ("고혈압 약", "고혈압약", True),
          ("환자에게 실시", "게실", False), ("간 이식 환자", "간이식", True), ("시간 이식", "간이식", False), ("injection", "ct", False), ("ct 검사", "ct", True),
          ("비타민d 검사", "비타민 d", True), ("비타민 d 검사", "비타민d검사", True), ("제2형 당뇨병", "제2형당뇨병", True), ("c형간염", "c형 간염", True),
          ("제12형당뇨병", "2형 당뇨병", False), ("direct검사", "ct 검사", False), ("pd-l1 발현", "pd-l1발현", True), ("pd l1 발현", "pdl1 발현", False),
-         ("활성도가 1% 미만", "1%미만", True), ("5 fu(정맥)", "5 fu (정맥)", False)]
+         ("활성도가 1% 미만", "1%미만", True), ("5 fu(정맥)", "5 fu (정맥)", False),
+         ("희귀질환자", "귀 질환", False), ("귀질환 검사", "귀 질환", True), ("동종간이식", "간이식", True), ("동종간이식", "간 이식", False),
+         ("6항목 중 환자가", "중환자", False), ("중환자실", "중환자", True), ("병용 시 각 약제", "시각", False), ("손 등 부위", "손등", False), ("손등 부위", "손등", True),
+         ("수술 후 통증", "후 통증", True), ("폐암" * 300, "폐 암" * 300, False)]
 
 
 def test_everyday_words_and_spacing_read_the_same_in_both_runtimes():
@@ -713,6 +720,21 @@ console.log(JSON.stringify({json.dumps([[member, days] for member, days, _ in ca
         assert found == expected == [stands_on(member, day) for day in days], name
     row = {"title": "척추 MRI", "care_state": "해당일 확인 불가"}
     assert search.named_in_force({**row, "standing": "시행 중"}, "척추 mri") and not search.named_in_force(row, "척추 mri")
+
+
+def test_a_cancer_name_typed_apart_or_shortened_is_the_same_cancer_in_both_runtimes():
+    """유방 암 showed a dye test first, and NSCLC 1차 ignored the treatment line."""
+    asked = {"유방 암": ("유방암", {}), "비소세포 폐암": ("비소세포폐암", {}), "비소세포 폐 암 1차": ("", {"cancer": "비소세포폐암", "line": "1차"}),
+             "위 암 치료제": ("위암 치료제", {}), "대장 암 2차": ("", {"cancer": "직결장암", "line": "2차"}), "유방 암 급여기준": ("유방암", {}),
+             "NSCLC 1차": ("", {"cancer": "비소세포폐암", "line": "1차"}), "SCLC 2차 이상": ("", {"cancer": "소세포폐암", "line": "2차 이상"}),
+             "항암 암환자": ("항암 암환자", {}), "암 검진": ("암 검진", {}), "소세포 폐렴": ("소세포 폐렴", {})}
+    source = f"""const search=require('./drug_criteria/site/assets/search-core.js');
+console.log(JSON.stringify([{json.dumps(list(asked))}.map(text=>search.parseQuery(text)).map(q=>[q.literal,q.filters]),
+  search.removeQueryFilters('NSCLC 1차 유지',['cancer','line']),search.removeQueryFilters('유방 암 1차',['cancer'])]))"""
+    browser, *left = json.loads(subprocess.run(["node", "-e", source], check=True, capture_output=True, text=True).stdout)
+    parsed = [parse_query(text) for text in asked]
+    assert browser == [[query["literal"], query["filters"]] for query in parsed] == [list(expected) for expected in asked.values()]
+    assert left == ["유지", "1차"]
 
 
 def test_every_cancer_with_treatment_lines_is_read_from_the_query():

@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 
 from drug_criteria.contracts.criteria_constants import ROLE_ORDER
 from drug_criteria.contracts.procedure_names import procedure_map
-from drug_criteria.contracts.lookup_scoring import LOOKUP_VERSION, unpack_terms
+from drug_criteria.contracts.lookup_scoring import LOOKUP_VERSION, unpacked_lookup
 from drug_criteria.contracts.lookup_text import form_bases, lookup_words, query_forms
 from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELDS
 from drug_criteria.contracts.criterion_codes import code_key
@@ -178,8 +178,7 @@ def checked_lookup(lookup: object) -> dict:
     if (not isinstance(lookup, dict) or lookup.get("version") != LOOKUP_VERSION
             or not isinstance(lookup.get("targets"), list)):
         raise ValueError(message)
-    if isinstance(lookup.get("terms"), list):
-        lookup = {**lookup, "terms": unpack_terms(lookup["terms"])}
+    lookup = unpacked_lookup(lookup)
     size = len(lookup["targets"])
     valid = (
         all(isinstance(target, list) and len(target) == 2 and isinstance(target[0], str)
@@ -200,7 +199,7 @@ def checked_lookup(lookup: object) -> dict:
     )
     if not valid:
         raise ValueError(message)
-    # Older v3 sites have no procedure table. Never trust a precomputed map from the wire.
+    # Test sites have no procedure table. Never trust a precomputed map from the wire.
     if "procedure_names" not in lookup and "procedure_map" not in lookup:
         return lookup
     return {**lookup, "procedure_map": procedure_map(lookup.get("procedure_names", []))}
@@ -641,8 +640,10 @@ def group_documents(records: list[dict]) -> list[list[dict]]:
 
 def matches(record: dict, phrase: str) -> bool:
     return (any(text_in(normalize_search_text(field), phrase) for field in phrase_fields(record))
-            or not record.get("role") and (prose_in(normalize_search_text(record["body"]), phrase) or any(
-                phrase_in(name, phrase) for name in (record["title"], record.get("aliases") or ""))))
+            or not record.get("role") and (
+                any(prose_in(normalize_search_text(field), phrase)
+                    for field in (record["body"], record.get("class_header") or "", class_display(record)))
+                or any(phrase_in(name, phrase) for name in (record["title"], record.get("aliases") or ""))))
 
 
 def query(terms: list[str], records: list[dict] | None = None) -> list[dict]:

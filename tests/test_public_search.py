@@ -709,19 +709,19 @@ def test_dated_rank_preserves_exact_root_child_relation_and_member_dates():
 
 @pytest.mark.parametrize("mutation", ["unauthorized_term", "unauthorized_posting"])
 def test_lookup_terms_reject_unapproved_term_and_posting(mutation):
+    from drug_criteria.contracts.lookup_scoring import packed_lookup
     from drug_criteria.site.semantic.publication import verify_lookup_terms
 
     targets = [["reviewed", "20260101"], ["unrelated", "20260101"]]
     content = {"term": ([1, 0], [True, False])}
-    value = {"targets": targets, "terms": [[0, "term", 693, [0]]], "title_terms": {},
-             "generic": [], "codes": {}, "relations": {}}
-    verify_lookup_terms(encoded(value), content, targets, {}, [])
-    if mutation == "unauthorized_term":
-        value["terms"][0][1] = "restricted"
-    else:
-        value["terms"][0][-1] = [1]
+    def published(term, positions):
+        return encoded(packed_lookup({"targets": targets, "terms": {term: [693, positions]}, "title_terms": {},
+                                      "generic": [], "codes": {}, "relations": {}}))
+
+    verify_lookup_terms(published("term", [0]), content, targets, {}, [])
+    changed = published("restricted", [0]) if mutation == "unauthorized_term" else published("term", [1])
     with pytest.raises(ValueError):
-        verify_lookup_terms(encoded(value), content, targets, {}, [])
+        verify_lookup_terms(changed, content, targets, {}, [])
 
 
 @pytest.mark.parametrize("changed", ["target", "attributes", "source_cells"])
@@ -783,6 +783,10 @@ def test_manifest_receipt_rejects_unrelated_url_parts_and_keeps_faq_id_only_in_l
     assert official_receipt_url("mohw_benefit", law)
     assert not official_receipt_url("mohw_benefit", law + "&extra=text")
     assert not official_receipt_url("mohw_benefit", law + "#text")
+    ministry = "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1492722"
+    assert all(official_receipt_url(series, ministry) for series in ("mohw_benefit", "mohw_relation"))
+    assert not official_receipt_url("mohw_relation", ministry + "&extra=text")
+    assert not official_receipt_url("mohw_drug", ministry)
     board = "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA030023080000&brdScnBltNo=4&brdBltNo=999123456"
     member = content_hash(["hira_faq", "999123456"])
     _, receipt = source_receipt("hira_faq", "a" * 64, "20261212", [member, "title"], member, "title", board, "제목", None)

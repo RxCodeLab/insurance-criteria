@@ -64,7 +64,7 @@ for(const record of rows){
   const position=keys.get(record.key),member=dates.forRecord(record,members),base=core.searchableCriterion(record);
   const shown=member?core.searchableCriterion({...record,title:member.title_display||record.title,
     classDisplay:member.path_display?.join(' › '),coverageMember:member},base):base;
-  for(const item of [base,shown])for(const text of [...item.searchFields,...item.compactNames,item.searchFields[1].replace(/(?<=[가-힣]) | (?=[가-힣])/g,'')])for(const pair of core.slicePairs(text)){
+  for(const item of [base,shown])for(const text of [...item.searchFields,...item.compactNames,...[1,2,10].map(at=>item.searchFields[at].replace(/(?<=[가-힣]) | (?=[가-힣])/g,''))])for(const pair of core.slicePairs(text)){
     checked++;if(!posted.get(pair)?.has(position))missing.push([record.key,pair]);
   }
 }
@@ -104,7 +104,7 @@ def test_every_searched_text_is_covered(tmp_path):
 
 @pytest.mark.parametrize(("terms", "brand", "expected"), [
     (["dapagliflozin"], "", [0, 1]), (["mri 검사-결과"], "", [0, 1]), (["v193"], "", [0, 1]), (["없는말"], "포시가정", [0, 1]),
-    (["관절강내주사"], "", [2]), (["2026-03-02"], "", [2]), (["처치 › 근골격"], "", [2]), (["𠀋"], "", None), (["유전성혈관부종"], "", [2]), (["유전성 혈관 부종"], "", [2]), (["제 2형당뇨병"], "", [0, 1]), (["당뇨병mri"], "", [0, 1]), (["없는말"], "", []),
+    (["관절강내주사"], "", [2]), (["2026-03-02"], "", [2]), (["처치 › 근골격"], "", [2]), (["처치›근골격"], "", [2]), (["𠀋"], "", None), (["유전성혈관부종"], "", [2]), (["유전성 혈관 부종"], "", [2]), (["제 2형당뇨병"], "", [0, 1]), (["당뇨병mri"], "", [0, 1]), (["없는말"], "", []),
 ])
 def test_queries_find_their_criteria(tmp_path, terms, brand, expected):
     _, _, result = browser(tmp_path, [[terms, brand]])
@@ -223,7 +223,8 @@ def test_everyday_words_lead_with_the_right_criterion(typed, leads):
     assert leads in json.loads(done.stdout)["groups"][0]["representative"]["title"]
 
 
-@pytest.mark.parametrize(("typed", "respaced"), [("만성 폐쇄성 폐질환", "만성폐쇄성폐질환"), ("유전성 혈관부종", "유전성혈관부종"), ("파킨슨 병", "파킨슨병")])
+@pytest.mark.parametrize(("typed", "respaced"), [("만성 폐쇄성 폐질환", "만성폐쇄성폐질환"), ("유전성 혈관부종", "유전성혈관부종"), ("파킨슨 병", "파킨슨병"), ("유방 암", "유방암"),
+                                                  ("비소세포 폐암", "비소세포폐암"), ("비호지킨 림프종", "비호지킨림프종"), ("급성 골수성 백혈병", "급성골수성백혈병")])
 def test_spacing_does_not_change_the_criteria_found(typed, respaced):
     site = os.environ.get("CRITERIA_SLICE_SITE")
     if not site:

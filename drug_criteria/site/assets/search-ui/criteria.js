@@ -380,11 +380,11 @@ function filteredCriteria(terms){
   return settleDatedCriteria(rankedCriteria(terms));
 }
 function matchingRecords(effective,brand,typed){
-  const korean=effective.map(term=>/^[가-힣 ]+$/.test(term)?compactName(term):null);
+  const korean=effective.map(term=>/^[가-힣 ]+$/.test(term));
   return (data.criteria.rows||[]).filter(record=>effective.some((term,index)=>
-    record.searchFields.some(field=>SearchCore.textIn(field,term))||SearchCore.proseIn(record.searchFields[1],term)||
+    record.searchFields.some(field=>SearchCore.textIn(field,term))||[1,2,10].some(at=>SearchCore.proseIn(record.searchFields[at],term))||
     record.nameFields.some((field,at)=>SearchCore.proseIn(field,term)||
-      korean[index]&&SearchCore.spacedIn(field,korean[index],record.compactNames[at])))
+      korean[index]&&SearchCore.spacedIn(field,term,record.compactNames[at])))
     ||brand&&titleNamesBrand(record.title,brand[0])||SearchCore.writesName(record,typed));
 }
 function rankedCriteria(terms){

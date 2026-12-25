@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from drug_criteria.contracts.lookup_scoring import SCORING, packed_terms, unpack_terms
+from drug_criteria.contracts.lookup_scoring import SCORING, digit_base, packed_lookup, packed_terms, unpack_terms, unpacked_lookup
 from drug_criteria.search.local import LOOKUP_VERSION, checked_lookup
 from drug_criteria.search.semantic.build import SERIES, current_items
 from drug_criteria.storage.semantic import safe_url
@@ -201,6 +201,21 @@ def lookup_inputs():
     return drug, inputs, criteria_groups(inputs.documents), catalog
 
 
+def test_a_criterion_with_its_own_date_is_approved_from_that_date():
+    """An edition that a court held back starts later than its notice, and pages and approval use the same day."""
+    from drug_criteria.site.data import criteria_groups
+    from drug_criteria.site.semantic import publication
+
+    drug, inputs, _, catalog = lookup_inputs()
+    row, printed = drug["entries"][0], drug["version"]["시행일자"]
+    own = str(int(printed) + 10000)
+    row["effective_date"] = own
+    assert publication.approved_criterion_spans(inputs, printed) == {}
+    item, = publication.current_criteria(criteria_groups(inputs.documents), catalog, own)
+    assert item["valid_from"] == own
+    assert publication.approved_criterion_spans(inputs, own)[row["block_identity"]] == publication.span_receipt(item)
+
+
 def fake_lookup_encoder(monkeypatch, publication, encoded):
     def passage(record):
         encoded.append(record["text"])
@@ -247,7 +262,7 @@ def test_lookup_publication_pins_the_lookup_and_rejects_unapproved_text_before_e
     assert content["codes"] == content["relations"] == {}
     assert json.loads((allowed / "search-index.json").read_bytes())[0]["cited_codes"] == ["2024-1"]
     assert isinstance(content["terms"], list)
-    assert all(value == [1000, [0]] for value in unpack_terms(content["terms"]).values())
+    assert all(value == [1000, [0]] for value in unpack_terms(content["terms"], len(content["targets"])).values())
     digest = file_sha256(allowed / LOOKUP_PATH)
     pin = f'<meta name="search-lookup" content="search-lookup.json" data-sha256="{digest}">'
     home = (allowed / "index.html").read_text(encoding="utf-8")
@@ -426,13 +441,26 @@ def test_lookup_metadata_injection_cannot_authorize_itself(tmp_path, monkeypatch
         verify_lookup(json.loads(candidate), grants, as_of=day, index_sha256=digest, criteria=index)
 
 
-def test_packed_posting_boundaries_order_and_legacy():
-    for targets in ([4095, 0, 63, 64, 4094], [4096, 1], [0]):
-        mapping = {"한글": [27, targets]}
-        rows = packed_terms(mapping)
-        assert isinstance(rows[0][-1], str) == (max(targets) < 4096)
-        assert unpack_terms(rows) == mapping
-        assert unpack_terms([[0, "한글", 27, targets]]) == mapping
-    for invalid in ("", "A", "A!", "가나"):
+def test_packed_terms_keep_every_target_and_their_order():
+    for size in (1, 2, 64, 65, 4096, 4097, 8464):
+        targets = list(dict.fromkeys((size - 1, 0, size // 2, min(size - 1, 63))))
+        mapping = {"한글": [27, targets], "한글문서": [round(math.log(size) * 1000), [0]]}
+        columns = packed_terms(mapping, size)
+        assert columns[0] == [0, 2] and columns[2] == [27, 0]
+        assert unpack_terms(columns, size) == mapping
+    assert digit_base(8464) == 92
+    with pytest.raises(ValueError, match="8,464개를 넘어"):
+        digit_base(8465)
+    assert unpack_terms(packed_terms({}, 5), 5) == {}
+    for invalid in ("!", "! ", '!"', "가나"):
         with pytest.raises(ValueError):
-            unpack_terms([[0, "한글", 27, invalid]])
+            unpack_terms([[0], ["한글"], [27], invalid], 10)
+
+
+def test_packed_title_terms_hold_the_steps_between_targets():
+    lookup = {"targets": [["", ""]] * 9, "terms": {}, "title_terms": {"검사": [300, [0, 1, 8]], "약": [5, []]}}
+    packed = packed_lookup(lookup)
+    assert packed["title_terms"] == {"검사": [300, [1, 1, 7]], "약": [5, []]}
+    assert unpacked_lookup(packed) == lookup and unpacked_lookup(lookup) is lookup
+    with pytest.raises(ValueError):
+        unpacked_lookup({**packed, "title_terms": {"검사": [300, [1, 0]]}})

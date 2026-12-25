@@ -111,9 +111,9 @@ class BookText:
                 raise ValueError(f"{name}:{error.start}") from None
             views = text_views(text, path.suffix)
             if name == "search-lookup.json":
-                terms = json.loads(text).get("terms")
-                if isinstance(terms, list):
-                    views = chain(views, ((0, term) for term in unpack_terms(terms)))
+                lookup = json.loads(text)
+                if isinstance(lookup.get("terms"), list):
+                    views = chain(views, ((0, term) for term in unpack_terms(lookup["terms"], len(lookup["targets"]))))
             for start, fragment in views:
                 for hit in matching_shingles(normalized(fragment), self.prefixes, self.fingerprints):
                     if hit[1] in tolerated:

@@ -100,6 +100,21 @@ test('the spacing of a typed term does not change what the slices and the full i
   assert.deepEqual(shown(run), []);
 });
 
+test('a cancer typed apart lists its drugs from the start, not only the texts that mention it', async () => {
+  const rows = [row('dye', '조영술 급여기준', '비호지킨림프종 환자'),
+    {...row('drug', 'rituximab', '투여 대상'), class_header: 'Ⅰ › 주요 암종별 항암요법 › 31. 비호지킨림프종(NHL)'}];
+  for (const query of ['비호지킨 림프종', '비호지킨림프종']) {
+    const {run, until, release} = slicePage(query, {rows});
+    await until('data.criteria.partial===true');
+    const early = shown(run).map(([key]) => key);
+    await release('search-index.json');
+    await release('coverage/phase1.json');
+    await until('data.criteria.partial===false');
+    assert.deepEqual(early, shown(run).map(([key]) => key), query);
+    assert.deepEqual([...early].sort(), ['drug', 'dye'], query);
+  }
+});
+
 test('similar criteria show from slices when nothing holds the query, and stay when the full index arrives', async () => {
   const lookup = {targets: [['b', '20250101'], ['c', '20250101']], aliases: {'없는말': [1]}, forms: {}, formless: []};
   const {run, until, release, waiting} = slicePage('없는말', {lookup});

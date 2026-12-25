@@ -1095,7 +1095,7 @@ def test_staged_gate_checks_book_text_when_both_output_passes_agree(tmp_path, se
 @pytest.mark.parametrize(("path", "encode"), [
     ("search-lookup.json", lambda text: json.dumps({"terms": {text: [1, [0]]}}, ensure_ascii=False)),
     ("search-lookup.json", lambda text: json.dumps(
-        {"terms": [[0, text[:35], 1, [0]], [35, text[35:], 1, [0]]]}, ensure_ascii=False)),
+        {"targets": [["", ""]], "terms": [[0, 35], [text[:35], text[35:]], [1, 1], "!! !!"]}, ensure_ascii=False)),
     ("sitemap.xml", lambda text: f"<root>{text}</root>"),
     ("assets/review.js", lambda text: 'const text = "' + "".join(f"\\u{ord(char):04x}" for char in text) + '";'),
     ("notes.txt", lambda text: text),
