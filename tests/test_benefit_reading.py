@@ -153,6 +153,18 @@ def test_a_divided_criterion_ends_and_names_both_parts():
     assert ended["moved_to"] == [entry["locator"]["new"] for entry in entries if entry["action"] == "신설"]
 
 
+def test_rows_of_one_title_stay_together_when_the_two_sides_break_at_different_lines():
+    # 2018-302: the old side starts its second criterion a line below the new side.
+    entries = read(
+        [(0, "가25 관리료", 2, 1), (1, "관리료 산정기준", 2, 1), (2, "산정 " + LONG, 1, 1),
+         (3, "가25 관리료", 1, 1), (4, "관리료 산정기준", 1, 1), (5, "새 산정 " + LONG, 1, 1)],
+        [(2, "인력 " + LONG, 2, 1), (3, "", 2, 1), (4, "관리료 인력기준", 2, 1), (5, "새 인력 " + LONG, 2, 1)],
+        [(0, "", 1, 1), (1, "관리료 인력기준", 1, 1)])
+    assert [(entry["제목"], entry["action"], entry["old_text"], entry["new_text"]) for entry in entries] == [
+        ("관리료 산정기준", "변경", "산정 " + LONG, "새 산정 " + LONG),
+        ("관리료 인력기준", "변경", "인력 " + LONG, "새 인력 " + LONG)]
+
+
 # --- annex text ---
 
 def annex(*rows):
@@ -429,6 +441,31 @@ def test_a_correction_that_repeats_a_deletion_of_the_same_day_changes_nothing():
     rows, issues = consolidate([notice("2020-1", "20200201", [gone]), notice("2020-2", "20200201", [dict(gone)])])
     assert [(row["action"], row["valid_from"]) for row in rows] == [("baseline", None), ("삭제", "20200201")]
     assert not issues
+
+
+def test_clause_numbers_are_read_before_a_bracket_and_after_an_odd_space():
+    held = "1.「산정특례 기준」의 대상은 급여로 인정함\n 가. 첫째 대상 환자\n 나. 둘째 대상 환자\n2. 그 밖의 경우는 전액 본인부담"
+    old = "1. 「산정특례 기준」의 대상은 급여로 인정함\n \u2007가. ~ 나. (생략)\n2. (생략)"
+    new = old.replace("급여로 인정함", "급여로 인정함(잠복결핵 제외)").replace("생략", "현행과 같음")
+    assert fill_by_clause_number(old, new, held).split() == (
+        held.replace("1.「", "1. 「").replace("급여로 인정함", "급여로 인정함(잠복결핵 제외)").split())
+
+
+def test_a_clause_may_take_the_text_of_another_current_number():
+    held = "다음 중 하나에 해당하는 경우 인정함\n가. 심박기 교환술\n나. 심율동 전환 제세동기 교환술"
+    old = "다음 중 하나에 해당하는 경우 인정함\n가. <생략>\n<신설>\n나. <생략>"
+    new = "다음 중 하나에 해당하는 경우 인정함\n가. <현행과 같음>\n나. 제세동기 기능향상\n다. <현행 나.와 같음>"
+    assert fill_by_clause_number(old, new, held).split() == (
+        held.replace("나. 심율동", "나. 제세동기 기능향상\n다. 심율동").split())
+
+
+def test_a_last_clause_left_out_by_both_columns_stands_for_the_clauses_after_it():
+    held = "재료별로 다음의 경우에 인정함\n1. 급여대상\n 가. 담낭\n2. 급여개수\n 가. 스텐트: 1개\n3. 초과 사용은 사례별로 인정함"
+    old = "재료별로 다음의 경우에 인정함\n1. 급여대상\n 가. 담낭\n2. <생략>"
+    new = "재료별로 다음의 경우에 인정함\n1. 급여대상\n 가. 담낭\n 나. 췌관\n2. <현행과 같음>"
+    assert fill_by_clause_number(old, new, held).split() == held.replace("2. 급여", "나. 췌관\n2. 급여").split()
+    # A column that goes on after the clause shows the ones it kept.
+    assert fill_by_clause_number(old + "\n4. 넷째", new, held) is None
 
 
 def test_a_clause_number_printed_with_a_space_before_its_dot_can_be_left_out():

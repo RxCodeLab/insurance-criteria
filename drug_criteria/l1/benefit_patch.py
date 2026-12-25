@@ -7,12 +7,13 @@ from drug_criteria.parsing.benefit import OMISSION, compact
 
 
 LABEL = r"(?:[0-9]+|[가-힣A-Za-z])[.)]"
+INDENT = r"[^\S\r\n]*"
 
 
 RANGE = re.compile(rf"^[ \t]*({LABEL})\s*~\s*({LABEL})\s*$")
 
 
-CLAUSE = re.compile(rf"(?m)^[ \t]*({LABEL})(?=\s|$)")
+CLAUSE = re.compile(rf"(?m)^{INDENT}({LABEL})(?=[\s「『“‘]|$)")
 
 
 CLAUSE_LEVEL = {(True, "."): 1, (False, "."): 2, (True, ")"): 3, (False, ")"): 4}
@@ -183,8 +184,8 @@ def apply_clause_patch(old, new, prior):
 
 
 NEW_TEXT_MARK = re.compile(r"(?:[·ㆍ‧･․,][ \t]*)?<\s*(?:신\s*설|추\s*가)\s*>")
-CLAUSE_LINE = re.compile(rf"^[ \t]*((?:{LABEL}[ \t]*)*?)({LABEL}|[0-9]+|[가-힣])\s*[~∼～]\s*({LABEL})[ \t]*$")
-MOVED_CLAUSE = re.compile(rf"[<〈]\s*종\s*전\s*의?\s*({LABEL})\s*[와과]\s*같\s*음\s*[>〉]")
+CLAUSE_LINE = re.compile(rf"^{INDENT}((?:{LABEL}[ \t]*)*?)({LABEL}|[0-9]+|[가-힣])\s*[~∼～]\s*({LABEL})[ \t]*$")
+MOVED_CLAUSE = re.compile(rf"[<〈]\s*(?:종\s*전|현\s*행)\s*의?\s*({LABEL})\s*[와과]\s*같\s*음\s*[>〉]")
 KOREAN_ORDER = "가나다라마바사아자차카타파하"
 
 
@@ -313,6 +314,11 @@ def fill_by_clause_number(old, new, prior):
     sources = [earlier for *_, places in kept for _, earlier in places]
     headings = {heading for *_, heading, _ in [*hidden, *kept] if heading}
     printed = {labels for _, labels, _ in clauses(old)}
+    ending = [cuts[-1][3][-1][1] for cuts, text in ((hidden, old), (kept, new))
+              if cuts and cuts[-1][3] and not text[cuts[-1][1]:].strip()]
+    if len(ending) == 2 and ending[0] == ending[1] and len(ending[0]) == 1 and ending[0] in held:
+        # Both columns stop at the same clause, so the clauses the held edition has after it are left out as well.
+        held[ending[0]] = (*held[ending[0]][:2], len(prior))
     if (not {*left_out, *sources, *headings} <= held.keys() or not left_out <= set(sources)
             or not set(sources) - left_out <= printed):
         return None

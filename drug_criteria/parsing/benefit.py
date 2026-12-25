@@ -517,6 +517,10 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
         body = [c for c in covered if row_fields["body"] <= c["col"] < hi]
         known = {(c["row"], c["col"]) for c in active["cells"]}
         body = [c for c in body if (c["row"], c["col"]) not in known]
+        if active["body"] and any(c["row"] == active["end"] and c["col"] == row_fields["title"] and c["text"].strip()
+                                  for c in by_row.get(active["end"], ())):
+            # A later text that runs on beside the next title is the next criterion's.
+            body = [c for c in body if c["row"] + c["rowSpan"] <= active["end"]]
         active["cells"].extend(body)
         pieces = [cell_text(c).strip() for c in body]
         if any(pieces):
@@ -651,6 +655,13 @@ def comparison_with_layout(table, *, extend_body, heading=(), shadow=False):
             old.append({"marker": "신설", "row": revised["row"], "end": revised["end"], "cells": blank})
     pairs = [(left, right) for left, current in enumerate(old) for right, revised in enumerate(new)
              if current["row"] < revised["end"] and revised["row"] < current["end"]]
+    # The two sides of a table may break their merged rows at different lines. Rows of different titles that only
+    # touch there do not belong together when each stands beside a row of its own title.
+    titled = [(left, right) for left, right in pairs
+              if not {"marker"} & (old[left].keys() | new[right].keys())
+              and instruction_title(old[left]["title"]) == instruction_title(new[right]["title"])]
+    pairs = [(left, right) for left, right in pairs if (left, right) in titled
+             or left not in {own for own, _ in titled} or right not in {own for _, own in titled}]
     left_counts = Counter(left for left, _ in pairs)
     right_counts = Counter(right for _, right in pairs)
     accepted = [(left, right) for left, right in pairs
