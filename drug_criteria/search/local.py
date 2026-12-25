@@ -616,15 +616,17 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
             found[key] = matching
             members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
             direct.append(CriterionGroup("related", members, "관련 기준", matching[0], matching[0]))
+    similar = []
     for key in candidates.semantic:
         if found.get(key):
             continue
         editions = records_of(key)
         if records := sorted((record for record in editions if qualifies(record)), key=member_key):
-            direct.append(CriterionGroup("semantic", records, "유사 기준", records[0], records[0]))
-            if sum(group.tier == "semantic" for group in direct) == LOOKUP_LIMIT:
+            similar.append(CriterionGroup("semantic", records, "유사 기준", records[0], records[0]))
+            if len(similar) == LOOKUP_LIMIT:
                 break
-    return direct
+    # Of the closest rows, those in force on the care date come first. Each part keeps its order by score.
+    return [*direct, *sorted(similar, key=lambda group: not in_force(group.records[0]))]
 
 
 def group_documents(records: list[dict]) -> list[list[dict]]:

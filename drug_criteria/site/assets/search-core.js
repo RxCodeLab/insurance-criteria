@@ -836,7 +836,9 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
       similar.push(records);
     }
   }
-  return [...ordered,...similar];
+  // Of the closest rows, those in force on the care date come first. Each part keeps its order by score.
+  const applies=rows=>state(rows[0])==='시행 중';
+  return [...ordered,...similar.filter(applies),...similar.filter(rows=>!applies(rows))];
 }
 // Kept column-oriented as shipped (build_site.encode_mfds_index): building ~40k row objects is too slow on
 // mobile. Use materializeMfds for rows being drawn.

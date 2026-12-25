@@ -67,6 +67,26 @@ def test_uncovered_rows_rank_by_their_published_membership_in_both_runtimes():
     assert json.loads(subprocess.check_output(["node", "-e", probe, json.dumps(rows)], text=True)) == ["older", "newer"]
 
 
+def test_of_the_similar_rows_those_in_force_on_the_care_date_come_first():
+    states = {"가": "시행 전", "나": "종료", "다": "시행 중", "라": "해당일 확인 불가", "마": "시행 중"}
+    rows = [{"key": key, "sequence": key, "title": key, "body": "", "aliases": "", "effective_date": "20260101",
+             "care_state": state, "rank_state": state} for key, state in states.items()]
+    groups = rank_published([], "없는 말", Candidates(semantic=tuple(states)),
+                            lambda key: [row for row in rows if row["key"] == key],
+                            brand=None, assignments={}, qualifies=lambda row: True, code="")
+    assert [group.records[0]["key"] for group in groups] == ["다", "마", "가", "나", "라"]
+    probe = (
+        "const s=require('./drug_criteria/site/assets/search-core.js');"
+        "const rows=JSON.parse(process.argv[1]);"
+        "const groups=s.rankPublished([],'없는 말',{codes:[],relations:[],semantic:rows.map(row=>row.key)},"
+        "key=>rows.filter(row=>row.key===key),{brand:null,assignments:new Map(),qualifies:()=>true,code:'',"
+        "state:row=>row.rank_state});"
+        "console.log(JSON.stringify(groups.map(group=>group[0].key)));"
+    )
+    assert json.loads(subprocess.check_output(["node", "-e", probe, json.dumps(rows)], text=True)) == [
+        "다", "마", "가", "나", "라"]
+
+
 @pytest.mark.parametrize("mutation", [{"body": "제한된 원문"}, {"aliases": "권한 없는 별칭"},
                                       {"cited_codes": ["자292"]}, {"link_only": False}])
 def test_source_manifest_rejects_restricted_search_fields(mutation):
