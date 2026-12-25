@@ -40,7 +40,7 @@ ARTICLE = re.compile(r"^\s*(제\d+조(?:의\d+)?)\s*\(")
 ROUTE_UNIT = r"(?:서방형|일반형|속방형|복합)?\s*(?:경구|시럽|주사|외용|흡입|점안|좌|비강분무|패취|경피흡수|이식)"
 ROUTES = re.compile(rf"\s*(?:(?:{ROUTE_UNIT}\s*[ㆍ·/,]\s*)*{ROUTE_UNIT}\s*제|복합제|제제)\s*$")
 ROUTE_WORD = re.compile(rf"{ROUTE_UNIT}\s*제")
-OPERATIVE = {"operative_annex", "same_notice_old_cell"}
+OPERATIVE = {"operative_annex", "enacted_annex", "same_notice_old_cell"}
 EXCEPTION = re.compile(r"제외|다만|단,|불구하고")
 
 

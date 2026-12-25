@@ -21,20 +21,22 @@ function documentMayMatch(grams,phrase){
 const koreanPhrase=text=>/^[가-힣 ]+$/.test(text);
 // CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR or uACR.
 const latinStarts=new Map();
+// 귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one, or to follow an
+// adjective as in 울혈성심부전. 암 ends the name of a cancer, so 암 검사 is in 자궁경부암검사.
+const opensApart=phrase=>/^[가-힣] /.test(phrase),startsAlone=phrase=>opensApart(phrase)&&phrase[0]!=='암';
 function textAt(text,term){
-  const at=text.indexOf(term);
+  let at=text.indexOf(term);
+  if(startsAlone(term))while(at>0&&/[가-힣]/.test(text[at-1])&&text[at-1]!=='성')at=text.indexOf(term,at+1);
   if(at<0||!/^[a-z]{2,4}$/.test(term))return at;
   if(!latinStarts.has(term))latinStarts.set(term,new RegExp(`(?<![a-zà-öø-ɏ])(?:${term}|[emu]${term}(?![a-zà-öø-ɏ]))`));
   const hit=text.match(latinStarts.get(term));
   return hit?hit.index+hit[0].length-term.length:-1;
 }
 const textIn=(text,term)=>textAt(text,term)>=0;
-// 귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one, or to follow an
-// adjective as in 울혈성심부전. 중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of the sentence.
-const opensApart=phrase=>/^[가-힣] /.test(phrase);
+// 중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of the sentence.
 function joinsOthers(parts,before,phrase){
   const typed=phrase.split(' ');
-  if(opensApart(phrase)&&before!=='성'&&/[가-힣]/.test(before))return true;
+  if(startsAlone(phrase)&&before!=='성'&&/[가-힣]/.test(before))return true;
   return parts.length>1&&(/^[중시후이등]$/.test(parts[0])&&typed[0]!==parts[0]||parts.at(-1)==='등'&&typed.at(-1)!=='등');
 }
 // Korean spacing varies, but 게실 must not match 환자에게 실시: a lone syllable that opens the match
@@ -78,7 +80,7 @@ function proseAt(text,phrase){
 }
 const proseIn=(text,phrase)=>proseAt(text,phrase)!==null;
 // Everyday words, whole words only: 간질약 is a drug for epilepsy, but 간질성 폐질환 is a lung disease.
-// Abbreviations in either case, but not inside FDG-PET, CAD/CAM or tenofovir AF, which name another thing.
+// Abbreviations in either case, but not inside FDG-PET, CAD/CAM or tenofovir AF, nor in MS Contin or PE tube, which name another thing.
 // PET-CT is also written PET/CT and PET CT.
 // The same rule is in contracts/everyday_names.py.
 let everydayPattern=null,everydayOf=null,everydayOfficial=null;
@@ -87,7 +89,7 @@ function everydayRule(names){
   if(everydayOf!==names){
     everydayOf=names;
     everydayOfficial=new Map(Object.entries(names).map(([word,official])=>[everydayKey(word),official]));
-    const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>/^[0-9A-Z-]+$/.test(name)?`(?<![0-9a-z/+-])(?<!tenofovir )${name.replace('-','[ /-]?')}(?![0-9a-z/+-]| cam)`:Array.from(name).join(' ?'));
+    const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>/^[0-9A-Z-]+$/.test(name)?`(?<![0-9a-z/+-])(?<!tenofovir )${name.replace('-','[ /-]?')}(?![0-9a-z/+-]| cam| contin| tube)`:Array.from(name).join(' ?'));
     everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자|(약|치료약|치료제|주사|검사|촬영|수술|시술|이식|발치|요법|입원료)))?(?![가-힣])`,'gi'):null;
   }
   return everydayPattern;
@@ -97,8 +99,10 @@ function officialPhrase(names,phrase){
   const rule=everydayRule(names),typed=everydayKey(phrase);
   if(!rule)return phrase;
   // 유전성 혈관부종(HAE) says the same thing twice, and the title 난포자극호르몬 (FSH) 주사제 is written so.
-  const [,before,short='']=phrase.match(/^(.*[가-힣]) ?\(([0-9a-z/ -]+)\)$/i)||[],same=everydayKey(everydayOfficial.get(everydayKey(short))??'');
-  if(same&&(everydayKey(before).includes(same)||same.includes(everydayKey(before))))return before;
+  // 백혈병(AML) means the leukemia the abbreviation names, while B형간염 (HBV) means the disease and not only its virus.
+  const [,before,short='']=phrase.match(/^(.*[가-힣]) ?\(([0-9a-z/ -]+)\)$/i)||[],full=everydayOfficial.get(everydayKey(short))??'',same=everydayKey(full);
+  if(same&&(everydayKey(before).includes(same)||same.startsWith(everydayKey(before))))return before;
+  if(same&&same.endsWith(everydayKey(before)))return full.toLowerCase();
   return phrase.replace(rule,(match,word,ending='')=>{
     // A search phrase is in lower case: HBV is b형간염 바이러스.
     const name=everydayOfficial.get(everydayKey(word)).toLowerCase();
@@ -131,8 +135,8 @@ function codeKey(phrase){
 const queryDate=/(?<!\S)(?:([12][0-9]{3})([-/.])([0-9]{2})\2([0-9]{2})|([12][0-9]{7})|([12][0-9]{3})년 +([0-9]{1,2})월 +([0-9]{1,2})일)(?!\S)/g;
 const queryCancer=/(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁)암|n?sclc)(?!\S)/iu;
 const cancerShort={nsclc:'비소세포폐암',sclc:'소세포폐암'};
-// 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암.
-const cancerApart=/(?<=[가-힣]) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))/g;
+// 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암, but 양성자 암 치료 is two words.
+const cancerApart=/(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))/g;
 // HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
 const cancerChapters={대장암:'직결장암'};
 const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;
@@ -141,7 +145,7 @@ const assignmentCode=/^[가-힣][0-9]{1,4}(?:-[0-9]+)?(?:[가-힣0-9-]|\([가-�
 const feeCode=/^(?=[a-z0-9]*\d)[a-z0-9]{5}(?:[a-z0-9]{3,4})?$/;
 const queryCode=value=>codeKey(value)||((assignmentCode.test(value)||feeCode.test(value)||value==='v193')?value:'');
 function removeQueryFilters(query,keys){
-  query=query.replace(cancerApart,'');
+  query=query.replace(cancerApart,(match,organ='')=>organ);
   if(keys.includes('cancer'))query=query.replace(queryCancer,' ');
   if(keys.includes('line'))query=query.replace(queryLine,' ');
   return query.trim().replace(/\s+/g,' ');
@@ -163,7 +167,7 @@ function parseQuery(text,day='',validDate=()=>false){
       inline=true;
     }
   }
-  query=askedName(query.replace(cancerApart,''));
+  query=askedName(query.replace(cancerApart,(match,organ='')=>organ));
   const cancer=query.length<=512&&query.match(queryCancer),line=cancer&&query.match(queryLine);
   const name=cancer&&(cancerShort[cancer[1]]||cancer[1]),filters=line?{cancer:cancerChapters[name]||name,line:line[1]}:{};
   const literal=line?askedName(normalizeSearchText(query.replace(queryCancer,' ').replace(queryLine,' '))):query;

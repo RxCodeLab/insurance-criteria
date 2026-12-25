@@ -56,8 +56,8 @@ _ASKED_NAME = re.compile(r"(?!(?:비?급여|선별급여|(?:건강)?보험|요�
                          r"(?:(?:건강)?보험 ?)?(?:(?:요양)?급여 ?(?:인정 ?)?기준|급여|(?:인정 ?)?기준)")
 
 
-# 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암.
-_CANCER_APART = re.compile("(?<=[가-힣]) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))")
+# 유방 암 is the one word 유방암, and 비소세포 폐암 is 비소세포폐암, but 양성자 암 치료 is two words.
+_CANCER_APART = re.compile("(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액) (?=암(?![가-힣]))|(?<=소세포) (?=폐 ?암(?![가-힣]))")
 
 
 def asked_name(text: str) -> str:
@@ -80,7 +80,7 @@ def parse_query(text: str, day: str = "") -> dict:
         else:
             day = candidate
             normalized = collapse_search_whitespace(normalized[:match.start()] + " " + normalized[match.end():])
-    normalized = asked_name(_CANCER_APART.sub("", normalized))
+    normalized = asked_name(_CANCER_APART.sub(lambda match: match[1] or "", normalized))
     filters = {}
     literal = normalized
     if len(normalized) <= 512 and (cancer := _CANCER.search(normalized)) and (line := _LINE.search(normalized)):
@@ -130,7 +130,10 @@ def korean_phrase(text: str) -> bool:
 
 
 def text_in(text: str, phrase: str) -> bool:
-    """CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR or uACR."""
+    """CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR or uACR.
+    간 수술 must not match 장시간 수술."""
+    if phrase in text and _starts_alone(phrase):
+        return bool(re.search(f"(?:(?<![가-힣])|(?<=성)){re.escape(phrase)}", text))
     if phrase not in text or not re.fullmatch(r"[a-z]{2,4}", phrase):
         return phrase in text
     return bool(re.search(rf"(?<![a-zà-öø-ɏ])(?:{phrase}|[emu]{phrase}(?![a-zà-öø-ɏ]))", text))
@@ -140,12 +143,16 @@ def _opens_apart(phrase: str) -> bool:
     return bool(re.match("[가-힣] ", phrase))
 
 
-def _joins_others(parts: list[str], before: str, phrase: str) -> bool:
+def _starts_alone(phrase: str) -> bool:
     """귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one, or to follow
-    an adjective as in 울혈성심부전. 중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of
-    the sentence."""
+    an adjective as in 울혈성심부전. 암 ends the name of a cancer, so 암 검사 is in 자궁경부암검사."""
+    return _opens_apart(phrase) and phrase[0] != "암"
+
+
+def _joins_others(parts: list[str], before: str, phrase: str) -> bool:
+    """중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of the sentence."""
     typed = phrase.split(" ")
-    if _opens_apart(phrase) and before != "성" and re.match("[가-힣]", before):
+    if _starts_alone(phrase) and before != "성" and re.match("[가-힣]", before):
         return True
     return len(parts) > 1 and (parts[0] in tuple("중시후이등") and typed[0] != parts[0]
                                or parts[-1] == "등" and typed[-1] != "등")

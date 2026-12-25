@@ -594,7 +594,7 @@ def test_every_everyday_word_is_given_with_its_official_name_in_its_source():
         text = re.sub(r"\\s|\s", "", (ROOT / "data/mfds/items" / f"{row['permit']}.json").read_text(encoding="utf-8"))
         word, official = row["word"], row["official"].replace(" ", "")
         if word.isascii():
-            assert re.search(rf"{official}[(（][^)）]{{0,40}}(?<![A-Za-z]){word}(?![A-Za-z])", text), row
+            assert re.search(rf"{official}(?:환자)?[(（][^)）]{{0,40}}(?<![A-Za-z]){word}(?![A-Za-z])", text), row
         else:
             assert any(re.search(rf"{a}[(（][가-힣,，、]*{b}", text) for a, b in ((word, official), (official, word))), row
 
@@ -609,12 +609,13 @@ READINGS = {"충치": "우식", "충치 치료": "우식", "충치치료비": "�
             "유전성 혈관부종(HAE)": "유전성 혈관부종", "관상동맥중재술 (PCI)": "관상동맥중재술", "난포자극호르몬 (FSH) 주사제": "난포자극호르몬 (FSH) 주사제",
             "HRT 요법": "호르몬대체요법", "ITI요법": "면역관용요법", "PCI 시술": "관상동맥중재술", "PET촬영": "양전자방출단층촬영", "ICU입원료": "중환자실 입원료",
             "COPD 약": "만성폐쇄성폐질환 약", "tenofovir AF": "tenofovir AF", "CAD CAM": "CAD CAM", "ıcu": "ıcu",
-            "HBV 검사": "b형간염 바이러스 검사", "B형간염 (HBV)": "B형간염", "DM 약": "당뇨병 약", "T1DM": "T1DM"}
+            "HBV 검사": "b형간염 바이러스 검사", "백혈병(AML)": "급성골수성백혈병", "소아 백혈병(CML)": "소아 백혈병(만성골수성백혈병)", "폐질환 (COPD)": "만성폐쇄성폐질환",
+            "MS Contin": "MS Contin", "PE tube": "PE tube", "ESRD": "말기 신부전", "B형간염 (HBV)": "B형간염", "DM 약": "당뇨병 약", "T1DM": "T1DM"}
 SPACED = [("환자에게 실시하는 검사", "게실", False), ("대장 게실 수술", "게실", True), ("인공관절 치환술", "관절치환술", True),
           ("전산화 단층영상진단(CT)", "전산화단층", True), ("견관절,\n슬관절", "슬 관절", True), ("구순 구개열", "순구개열", False),
           ("수면 무호흡", "수면무호흡", True), ("검사 시", "검사시", True), ("입원 중인 환자", "입원중", True), ("복합 제제", "복합제", True),
           ("간 질환", "간질", False), ("간 질", "간질", True), ("치석\n\ufeff제거", "치석제거", True), ("게 실", "게실", True),
-          ("희귀질환자", "귀 질환", False), ("귀질환 검사", "귀 질환", True), ("신장이식", "장 이식", False), ("등 통증", "등 통증", True), ("검사 등 통증", "등통증", False)]
+          ("희귀질환자", "귀 질환", False), ("귀질환 검사", "귀 질환", True), ("신장이식", "장 이식", False), ("자궁경부암검사", "암 검사", True), ("등 통증", "등 통증", True), ("검사 등 통증", "등통증", False)]
 # A criterion's text, already normalized to lower case and single spaces.
 PROSE = [("만성폐쇄성폐질환 환자", "만성 폐쇄성 폐질환", True), ("인한 유전성 혈관부종(hae)이", "유전성혈관부종", True), ("동종 조혈모세포 이식수술", "조혈모세포이식", True),
          ("수술 후에도 반드시", "에도반", False), ("고혈압 약제", "고혈압약", False), ("고혈압약제", "고혈압약", True), ("고혈압 약", "고혈압약", True),
@@ -622,7 +623,9 @@ PROSE = [("만성폐쇄성폐질환 환자", "만성 폐쇄성 폐질환", True)
          ("비타민d 검사", "비타민 d", True), ("비타민 d 검사", "비타민d검사", True), ("제2형 당뇨병", "제2형당뇨병", True), ("c형간염", "c형 간염", True),
          ("제12형당뇨병", "2형 당뇨병", False), ("direct검사", "ct 검사", False), ("pd-l1 발현", "pd-l1발현", True), ("pd l1 발현", "pdl1 발현", False),
          ("활성도가 1% 미만", "1%미만", True), ("5 fu(정맥)", "5 fu (정맥)", False),
-         ("희귀질환자", "귀 질환", False), ("귀질환 검사", "귀 질환", True), ("동종간이식", "간이식", True), ("동종간이식", "간 이식", False), ("울혈성심부전", "심 부전", True),
+         ("희귀질환자", "귀 질환", False), ("귀질환 검사", "귀 질환", True), ("동종간이식", "간이식", True), ("동종간이식", "간 이식", False), ("울혈성심부전", "심 부전", True), ("울혈성 심 부전", "심 부전", True), ("만성심 부전", "심 부전", True),
+         ("3시간 이상 장시간 수술", "간 수술", False), ("장시간 수술 또는 간 수술", "간 수술", True), ("관상동맥 문합부위 수술", "위 수술", False), ("염증성 장 질환", "장 질환", True),
+         ("심장 질환", "장 질환", False), ("자궁경부암검사", "암 검사", True), ("말기 암환자", "암 환자", True), ("직장암 수술", "암 수술", True),
          ("6항목 중 환자가", "중환자", False), ("중환자실", "중환자", True), ("병용 시 각 약제", "시각", False), ("손 등 부위", "손등", False), ("손등 부위", "손등", True),
          ("수술 후 통증", "후 통증", True), ("폐암" * 300, "폐 암" * 300, False)]
 
@@ -727,6 +730,7 @@ console.log(JSON.stringify({json.dumps([[member, days] for member, days, _ in ca
 def test_a_cancer_name_typed_apart_or_shortened_is_the_same_cancer_in_both_runtimes():
     """유방 암 showed a dye test first, and NSCLC 1차 ignored the treatment line."""
     asked = {"유방 암": ("유방암", {}), "비소세포 폐암": ("비소세포폐암", {}), "비소세포 폐 암 1차": ("", {"cancer": "비소세포폐암", "line": "1차"}),
+             "양성자 암 치료": ("양성자 암 치료", {}), "건강검진 암 검사": ("건강검진 암 검사", {}), "로봇 암 수술": ("로봇 암 수술", {}), "전이성 유방 암": ("전이성 유방암", {}), "간 암": ("간암", {}),
              "위 암 치료제": ("위암 치료제", {}), "대장 암 2차": ("", {"cancer": "직결장암", "line": "2차"}), "유방 암 급여기준": ("유방암", {}),
              "NSCLC 1차": ("", {"cancer": "비소세포폐암", "line": "1차"}), "SCLC 2차 이상": ("", {"cancer": "소세포폐암", "line": "2차 이상"}),
              "항암 암환자": ("항암 암환자", {}), "암 검진": ("암 검진", {}), "소세포 폐렴": ("소세포 폐렴", {})}

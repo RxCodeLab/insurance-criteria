@@ -202,6 +202,7 @@ def test_everyday_words_reach_published_criteria(tmp_path):
     rows = json.loads((Path(site) / "search-index.json").read_text(encoding="utf-8"))
     missing = [word for word, official in EVERYDAY_NAMES.items()
                if not any(phrase_in(f"{row['title']}\n{row['body']}", official)
+                          or phrase_in(row.get("class_header") or "", official)
                           or all(part in row["title"] for part in official.split()) for row in rows)]
     assert not missing
     assert not [word for word, official in EVERYDAY.items() if not any(phrase_in(row["title"], official) for row in rows)]

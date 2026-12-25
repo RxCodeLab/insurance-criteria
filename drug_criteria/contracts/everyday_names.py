@@ -11,9 +11,9 @@ ROWS = json.loads(Path(__file__).with_name("everyday_names.json").read_text(enco
 EVERYDAY_NAMES = {row["word"]: row["official"] for row in ROWS}
 # Whole words only: 간질약 is a drug for epilepsy, but 간질성 폐질환 is a lung disease. An ending that names a drug, a test or
 # an operation stays as its own word. An abbreviation is read in either case, but not inside FDG-PET, CAD/CAM or
-# tenofovir AF, which name another thing. PET-CT is also written PET/CT and PET CT. The same rule is in search-core.js.
+# tenofovir AF, nor in MS Contin or PE tube, which name another thing. PET-CT is also written PET/CT and PET CT. The same rule is in search-core.js.
 _NAME = re.compile(
-    "(?<![가-힣])(" + "|".join(rf"(?<![0-9a-z/+-])(?<!tenofovir ){name.replace('-', '[ /-]?')}(?![0-9a-z/+-]| cam)" if name.isascii() else " ?".join(name)
+    "(?<![가-힣])(" + "|".join(rf"(?<![0-9a-z/+-])(?<!tenofovir ){name.replace('-', '[ /-]?')}(?![0-9a-z/+-]| cam| contin| tube)" if name.isascii() else " ?".join(name)
                               for name in sorted(EVERYDAY_NAMES, key=lambda name: (-len(name), name)))
     + ")(?: ?(?:치료비|치료|환자|(약|치료약|치료제|주사|검사|촬영|수술|시술|이식|발치|요법|입원료)))?(?![가-힣])", re.IGNORECASE | re.ASCII)
 _IN_BRACKETS = re.compile(r"(.*[가-힣]) ?\(([0-9a-z/ -]+)\)", re.IGNORECASE | re.ASCII)
@@ -34,9 +34,12 @@ def everyday_names(phrase: str) -> list[list[str]]:
 def official_phrase(phrase: str) -> str:
     typed = _key(phrase)
     # 유전성 혈관부종(HAE) says the same thing twice, and the title 난포자극호르몬 (FSH) 주사제 is written so.
+    # 백혈병(AML) means the leukemia the abbreviation names, while B형간염 (HBV) means the disease and not only its virus.
     if (match := _IN_BRACKETS.fullmatch(phrase)) and (name := _OFFICIAL.get(_key(match[2]))):
-        if _key(name) in _key(match[1]) or _key(match[1]) in _key(name):
+        if _key(name) in _key(match[1]) or _key(name).startswith(_key(match[1])):
             return match[1]
+        if _key(name).endswith(_key(match[1])):
+            return name.lower()
 
     def official(match):
         # A search phrase is in lower case: HBV is b형간염 바이러스.
