@@ -717,7 +717,9 @@ def comparison_with_layout(table, *, extend_body, heading=(), shadow=False):
                               "제목": normalize_punctuation(previous["title"])} if previous else None),
             "locator": {"comparison": span,
                         "old": locator(table, current["cells"], current["row"], current["end"] - 1),
-                        "new": locator(table, revised["cells"], revised["row"], revised["end"] - 1)},
+                        "new": locator(table, revised["cells"], revised["row"], revised["end"] - 1),
+                        # "<현행과 같음>" in the title cell: the title itself is printed on the old side only.
+                        **({"title_side": "old"} if previous and updated and SAME_LABEL.fullmatch(updated["title"]) else {})},
             **({"moved_to": [locator(table, new[right]["cells"], new[right]["row"], new[right]["end"] - 1)
                              for right in destinations]} if destinations else {}),
         })

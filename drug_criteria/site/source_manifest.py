@@ -146,7 +146,7 @@ def typed_locator(locator):
                 projected[key] = value
             elif key == "block" and isinstance(value, str) and value:
                 projected["block_sha256"] = content_hash(value)
-            elif key == "kind" and value in {"tableCell"}:
+            elif (key, value) in (("kind", "tableCell"), ("title_side", "old")):
                 projected[key] = value
             else:
                 raise ValueError("게시 출처 위치에 허용되지 않은 필드가 있습니다.")

@@ -130,7 +130,7 @@ def source_evidence(row, role, quote, *, side=None, field="text", artifacts=None
         else:
             locator = source["locator"]
             if "comparison" in locator:
-                chosen = side or ("old" if row["action"] == "삭제" else "new")
+                chosen = side or ("old" if row["action"] == "삭제" else field == "title" and locator.get("title_side") or "new")
                 span = locator["comparison"] if field == "item" else locator[chosen]
                 item["side"] = chosen
             else:

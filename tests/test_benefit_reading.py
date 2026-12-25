@@ -6,6 +6,7 @@ import pytest
 
 from drug_criteria.l1.benefit_patch import annex_completes, fill_by_clause_number, fill_remainder, replace_shown_part
 from drug_criteria.l1.mohw_benefit import consolidate
+from drug_criteria.ontology.relations import PUBLISHERS, source_evidence
 from drug_criteria.parsing.benefit import (
     annex_entries,
     annex_rows,
@@ -183,6 +184,18 @@ def test_the_annex_supplies_what_the_table_shortens():
     before, after = consolidate([notice("2023-1", "20230101", [entry])])[0]
     assert (after["text"], after["title"]) == (full, "검사 A의 급여기준")
     assert after["source"]["patch_method"] == "operative_annex"
+
+
+@pytest.mark.parametrize("printed, side", [("<현행과 같음>", "old"), ("검사 A의 급여기준", "new")])
+def test_a_title_is_cited_from_the_column_that_prints_it(printed, side):
+    entry, = amended(LONG, LONG + ".\n나. 소아", title=printed)
+    entry["source"] = {}
+    row = consolidate([notice("2023-1", "20230101", [entry])])[0][-1]
+    row["source"].update(locator=entry["locator"], sequence="20231", attachment_sha256="a" * 64, publisher="보건복지부")
+    assert row["title"] == "검사 A의 급여기준" and typed_locator(entry["locator"])
+    cited = {field: source_evidence(row, "subject", "인용", field=field) for field in ("title", "text")}
+    assert [cited[field]["side"] for field in ("title", "text")] == [side, "new"]
+    assert cited["title"]["locator"]["cells"] == entry["locator"][side]["cells"]
 
 
 def test_a_criterion_printed_only_in_the_annex_is_read():
