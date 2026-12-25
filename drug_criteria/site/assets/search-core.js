@@ -366,7 +366,7 @@ function criteriaPhrase(phrase,aliases,lookup,everyday={}){
   [key]=productQuery(phrase);
   const pair=procedureName(phrase,lookup);
   if(pair){
-    phrase=normalizeSearchText(pair[1]);
+    phrase=wordsApart(lookup,normalizeSearchText(pair[1]),everyday);
     [key]=productQuery(phrase);
   }
   if(lookup&&koreanPhrase(phrase)&&!opensApart(phrase)&&(own(lookup.terms,key)||own(lookup.title_terms,key)))return key;

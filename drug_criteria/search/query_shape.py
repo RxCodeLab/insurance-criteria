@@ -480,7 +480,7 @@ def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
     phrase = CANCER_CHAPTERS.get(phrase, phrase)
     key, _ = product_query(phrase)
     if pair := procedure_name(phrase, lookup):
-        phrase = normalize_query_text(pair[1])
+        phrase = words_apart(lookup, normalize_query_text(pair[1]))  # Arthroscopy finds what 관절경검사 finds.
         key, _ = product_query(phrase)
     if lookup and korean_phrase(phrase) and not _opens_apart(phrase) and (key in lookup["terms"] or key in lookup["title_terms"]):
         return key
