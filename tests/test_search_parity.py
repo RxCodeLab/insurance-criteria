@@ -665,9 +665,10 @@ def test_the_criterion_a_query_names_leads_in_both_runtimes():
             row("mohw_benefit:ray", "골수종 반신조사 급여기준"), chapter("30", "30. 다발골수종(Multiple Myeloma)"),
             row("mohw_benefit:knee", "무릎 자기공명영상진단(MRI)", state="해당일 확인 불가", rank_state="시행 중"), row("mohw_benefit:a-knee", "무릎 MRI view", state="종료"),
             row("mohw_benefit:seen", "환자 관리", "무릎 mri 검사"),
-            chapter("9", "9. 유방암(Breast Cancer)"), chapter("2", "2. 비소세포폐암(NSCLC)"), chapter("7", "7-1. 간암(HCC)"), chapter("10", "10. 난소암 / 난관암(Ovarian)")]
+            chapter("9", "9. 유방암(Breast Cancer)"), chapter("8", "8. 직결장암(Colon and Rectal Cancer)"), chapter("2", "2. 비소세포폐암(NSCLC)"), chapter("7", "7-1. 간암(HCC)"), chapter("10", "10. 난소암 / 난관암(Ovarian)")]
     wanted = {"유방암": "hira_onc:9", "폐암": "hira_onc:2", "간암": "hira_onc:7", "난소암": "hira_onc:10", "뇌 mri": "mohw_benefit:brain", "다발 골수종": "hira_onc:30", "비소세포 폐암": "hira_onc:2",
-              "고혈압약": "mohw_benefit:high", "유방 초음파": "mohw_benefit:new", "척추 수술": "mohw_benefit:whole", "골수종": "hira_onc:30", "무릎 mri": "mohw_benefit:knee"}
+              "고혈압약": "mohw_benefit:high", "유방 초음파": "mohw_benefit:new", "척추 수술": "mohw_benefit:whole", "골수종": "hira_onc:30", "무릎 mri": "mohw_benefit:knee",
+              "유방암 regimen": "hira_onc:9", "난관암 regimen": "hira_onc:10", "대장암 regimen": "hira_onc:8"}
     script = """
 const fs=require('fs'),core=require(process.argv[1]),{rows,wanted,cancers}=JSON.parse(fs.readFileSync(0)),state=row=>row.care_state;
 const ranked=phrase=>{

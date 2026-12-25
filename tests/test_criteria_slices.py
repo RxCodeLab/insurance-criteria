@@ -213,6 +213,7 @@ def test_everyday_words_reach_published_criteria(tmp_path):
     "시험관아기": "보조생식", "간질약": "뇌전증약", "척추 MRI": "척추 자기공명", "뇌 MRI": "뇌, 뇌혈관", "고혈압약": "고혈압약제",
     "골다공증약": "골다공증치료제", "B형간염 약": "B형간염치료제", "에이즈 약": "에이즈치료제", "유방 초음파": "유방·액와부", "인도시아닌그린": "인도시아닌그린", "도네페질": "품명: 아리셉트정 등), 패취제",
     "PET": "양전자방출단층촬영", "GERD": "위식도역류질환", "PAH": "폐동맥고혈압",
+    "NHL rituximab": "rituximab", "유방암 paclitaxel": "paclitaxel", "대장암 oxaliplatin": "oxaliplatin", "ESRD": "", "암 검사": "",
 }.items())
 def test_everyday_words_lead_with_the_right_criterion(typed, leads):
     site = os.environ.get("CRITERIA_SLICE_SITE")

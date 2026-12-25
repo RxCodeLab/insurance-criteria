@@ -115,11 +115,15 @@ const phraseIn=(field,phrase)=>proseIn(field,phrase)||(koreanPhrase(phrase)&&spa
 // 고혈압약 starts a word in "고혈압약제", not in "폐동맥고혈압 약제".
 const startsWord=(field,phrase,end='')=>new RegExp('(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))'+Array.from(compactName(phrase),
   char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')+end).test(field.normalize('NFKC').toLowerCase());
+// The cancer a regimen is filed under.
+function filedCancer(record){
+  const path=record.series==='hira_onc'?(record.class_header||'').split(' › '):[];
+  return path.length>2&&path[1]==='주요 암종별 항암요법'?path[2].replace(/^[\d-]+\.\s*/,'').split('(')[0].trim():'';
+}
 // 폐암 names the chapters 비소세포폐암 and 소세포폐암.
 function namesCancer(record,phrase){
-  const path=(record.class_header||'').split(' › '),asked=compactName(phrase);
-  return record.series==='hira_onc'&&path.length>2&&path[1]==='주요 암종별 항암요법'&&asked.length>1&&
-    path[2].replace(/^[\d-]+\.\s*/,'').split('(')[0].split('/').some(name=>compactName(name).endsWith(asked));
+  const asked=compactName(phrase);
+  return asked.length>1&&filedCancer(record).split('/').some(name=>compactName(name).endsWith(asked));
 }
 const noticeCode=/^(?:(?:고시|공고)\s*)?제?\s*((?:19|20)[0-9]{2}-[0-9]{1,4})\s*호?$/;
 const codeShape=/^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z]|[0-9]{4}[0-9A-Z]{2}[A-Z]{3}|[A-Z][0-9]{4,5}|[가나다라마바사아자차카타파하거너더러머버서어저처고노도로모보소오조초][0-9]{2,4}(?:[가-힣][0-9]{1,2}|-[0-9]{1,3})?|[A-Z][0-9]{2}(?:\.[0-9]{1,3})?|[A-Z][0-9]{7}|[0-9]{6})$/;
@@ -640,8 +644,10 @@ function titleCandidates(lookup,phrase,candidates,rows,state){
   for(const word of lookupWords(phrase))if(/^[a-z]$/.test(word))numbers.push(new RegExp(`(?<![a-z])${word}(?![a-z])`));
   const found=new Map();
   for(const row of rows){
-    const title=compactName(row.title);
-    const held=sets.find(words=>words.every(word=>titleHas(row.title,word)));
+    // The title, and for a regimen the cancer it is filed under: 유방암 paclitaxel, 대장암 oxaliplatin.
+    const title=compactName(row.title),cancer=filedCancer(row);
+    const filed=[row.title,cancer,...Object.keys(cancerChapters).filter(word=>cancerChapters[word]===cancer)].join(' ');
+    const held=sets.find(words=>words.every(word=>titleHas(filed,word)));
     if(!held||!numbers.every(number=>number.test(title)))continue;
     const ended=Number(state(row)!=='시행 중'),edition=[ended,-Number(row.effective_date||0),row.sequence||''];
     if(!found.has(row.key)||compareKeys(edition,found.get(row.key).edition)<0)
@@ -1107,6 +1113,9 @@ async function slicePosted(name,text,load){
   return own(gaps,text)?gaps[text].map(gap=>position+=gap):[];
 }
 const sliceHolding=async(term,load)=>inEvery(await Promise.all(slicePairs(term).map(pair=>slicePosted('pairs',pair,load))));
+// Every criterion whose title, or the cancer it is filed under, can hold all the words.
+const titleHolding=(words,load)=>Promise.all(words.map(async word=>own(cancerChapters,word)
+  ?(await Promise.all([word,cancerChapters[word]].map(name=>sliceHolding(name,load)))).flat():sliceHolding(word,load))).then(inEvery);
 async function slicePositions(terms,brand,load){
   if(!terms.length||terms.some(term=>Array.from(term).length<2))return null;
   const holding=term=>sliceHolding(term,load);
@@ -1119,7 +1128,7 @@ async function slicePositions(terms,brand,load){
   if(brand&&Array.from(brand).length>1)wanted.push(holding(brand));
   // Criteria whose title holds every word, however far apart.
   const typed=lookupWords(terms[0]).filter(word=>!ASKING.has(word)&&!/^[0-9]+$/.test(word)),words=typed.filter(word=>word.length>1);
-  if(typed.length>1&&words.length)wanted.push(Promise.all(words.map(holding)).then(inEvery));
+  if(typed.length>1&&words.length)wanted.push(titleHolding(words,load));
   return [...new Set((await Promise.all(wanted)).flat())].sort((a,b)=>a-b);
 }
 async function criterionSlices(terms,brand,load){
@@ -1133,7 +1142,7 @@ async function similarSlices(lookup,phrase,load){
   if(candidates.codes.length||candidates.relations.length||benefitWords(lookup,phrase,candidates))return null;
   const words=contentWords(lookup,phrase),shown=candidates.semantic.slice(0,LOOKUP_LIMIT);
   const [{keys},titled,direct]=await Promise.all([shown.length?load('keys.json'):{keys:[]},
-    words.length>1?Promise.all(words.map(word=>sliceHolding(word,load))).then(inEvery):[],slicePositions([phrase],'',load)]);
+    words.length>1?titleHolding(words,load):[],slicePositions([phrase],'',load)]);
   const wanted=new Set(shown);
   return sliceRecords([...new Set([...keys.flatMap((key,position)=>wanted.has(key)?[position]:[]),...titled,...direct||[]])].sort((a,b)=>a-b),load);
 }

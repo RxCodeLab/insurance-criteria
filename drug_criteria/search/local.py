@@ -10,7 +10,7 @@ from drug_criteria.contracts.source_authorization import RESPONSE_COVERAGE_FIELD
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
-    collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
+    CANCER_CHAPTERS, collapse_search_whitespace, compact_name, criterion_facets, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
     phrase_in, prose_in, search_phrase, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
 )
 
@@ -294,6 +294,12 @@ def title_has(title, word):
 ASKING = {"급여", "기준", "급여기준", "보험"}
 
 
+def filed_title(row):
+    """The title, and for a regimen the cancer it is filed under: 유방암 paclitaxel, 대장암 oxaliplatin."""
+    cancer = criterion_facets(row).get("cancer", "")
+    return " ".join((row["title"], cancer, *(word for word, chapter in CANCER_CHAPTERS.items() if chapter == cancer)))
+
+
 def title_candidates(lookup, phrase, candidates, rows):
     """Criteria whose title holds every word, however far apart the words are: those in force first, then titles with every
     typed word before those with every word that says something, then the shortest title. The second kind needs the lookup,
@@ -311,8 +317,8 @@ def title_candidates(lookup, phrase, candidates, rows):
     numbers += [rf"(?<![a-z]){word}(?![a-z])" for word in lookup_words(phrase) if re.fullmatch("[a-z]", word)]
     found = {}
     for row in rows:
-        title = compact_name(row["title"])
-        rank = next((rank for rank, words in enumerate(sets) if all(title_has(row["title"], word) for word in words)), None)
+        title, filed = compact_name(row["title"]), filed_title(row)
+        rank = next((rank for rank, words in enumerate(sets) if all(title_has(filed, word) for word in words)), None)
         if rank is not None and all(re.search(number, title) for number in numbers):
             ended = not stands(row)
             edition = ended, -int(row.get("effective_date") or 0), row.get("sequence") or ""
