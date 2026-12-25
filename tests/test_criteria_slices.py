@@ -213,7 +213,6 @@ def test_everyday_words_reach_published_criteria(tmp_path):
     "시험관아기": "보조생식", "간질약": "뇌전증약", "척추 MRI": "척추 자기공명", "뇌 MRI": "뇌, 뇌혈관", "고혈압약": "고혈압약제",
     "골다공증약": "골다공증치료제", "B형간염 약": "B형간염치료제", "에이즈 약": "에이즈치료제", "유방 초음파": "유방·액와부", "인도시아닌그린": "인도시아닌그린", "도네페질": "품명: 아리셉트정 등), 패취제",
     "PET": "양전자방출단층촬영", "GERD": "위식도역류질환", "PAH": "폐동맥고혈압",
-    "NHL rituximab": "rituximab", "유방암 paclitaxel": "paclitaxel", "대장암 oxaliplatin": "oxaliplatin", "ESRD": "", "암 검사": "",
 }.items())
 def test_everyday_words_lead_with_the_right_criterion(typed, leads):
     site = os.environ.get("CRITERIA_SLICE_SITE")
@@ -238,6 +237,21 @@ def test_spacing_does_not_change_the_criteria_found(typed, respaced):
         assert done.returncode == 0, done.stderr[-1000:]
         found.append({group["representative"]["target"] for group in json.loads(done.stdout)["groups"] if group["tier"] != "semantic"})
     assert found[0] == found[1] != set()
+
+
+@pytest.mark.parametrize(("typed", "word", "label"), [
+    ("NHL rituximab", "rituximab", "제목에 낱말 모두 포함"), ("유방암 paclitaxel", "paclitaxel", "제목에 낱말 모두 포함"),
+    ("대장암 oxaliplatin", "oxaliplatin", "제목에 낱말 모두 포함"), ("ESRD", "말기", "본문 문구 일치"), ("암 검사", "암", "본문 문구 일치")])
+def test_a_cancer_with_a_drug_and_an_abbreviation_find_criteria_that_say_so(typed, word, label):
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if not site:
+        pytest.skip("published site only")
+    done = subprocess.run([sys.executable, "-m", "drug_criteria.cli.search", "--no-open", "--json", "--site", site, typed],
+                          text=True, capture_output=True)
+    assert done.returncode == 0, done.stderr[-1000:]
+    first = json.loads(done.stdout)["groups"][0]
+    assert (first["tier"], first["match"]) == ("whole_phrase", label)
+    assert word in first["representative"]["title"] + first["representative"]["body"]
 
 
 @pytest.mark.parametrize("typed", ["유방암", "유방암 항암제", "폐암", "위암 항암제", "간암 1차", "대장암", "대장암 1차", "백혈병 항암제"])
