@@ -50,6 +50,8 @@ def normalize_search_text(text: str) -> str:
     return collapse_search_whitespace(text.lower())
 
 
+# One search reads the same criterion texts once for every word that was typed.
+@lru_cache(maxsize=1 << 16)
 def normalize_query_text(text: str) -> str:
     return collapse_search_whitespace(exact_key(text))
 
