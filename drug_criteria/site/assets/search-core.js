@@ -1059,8 +1059,10 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     ordered.push(members);
   }
   const similar=[],texts=candidates.texts||[];
-  // A title that says the word comes before a text that says every word, and both before the rest.
-  const named=texts.length?candidates.semantic.filter(key=>recordsOf(key).some(titled)):[];
+  // A title that writes the word comes before a text that writes every word, and both before the rest. A regimen that is
+  // only filed under the cancer waits: 폐암 검사 asks for the test.
+  const written=row=>(candidates.telling||[]).some(word=>titleHas(row.title,word));
+  const named=texts.length?candidates.semantic.filter(key=>recordsOf(key).some(written)):[];
   for(const key of new Set([...named,...texts.map(({row})=>row.key),...candidates.semantic])){
     if(similar.length>=LOOKUP_LIMIT)break;
     if(found.get(key)?.length)continue;

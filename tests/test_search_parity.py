@@ -923,6 +923,17 @@ console.log(JSON.stringify([asked.map(phrases=>read(phrases)),read(asked[0],{...
     assert [(group.records[0]["key"], group.tier, group.match_type) for group in groups] == [
         *((key, "whole_phrase", search.TEXT_WORDS) for key in ("title", "ended")),
         *((key, "semantic", groups[-1].match_type) for key in ("one", "typed", "near", "far"))]
+    # 폐암 검사 asks for the test: a regimen that is only filed under the cancer comes after a text that says both words.
+    drugs = [dict(row("[hira]drug", "alpha", ""), key="hira_onc:폐암|alpha", class_header="폐암"), row("test", "Gene 검사", "폐암 환자에게 시행한 검사"),
+             row("named", "폐암 수술", "수술")]
+    asked = search.Candidates(semantic=("hira_onc:폐암|alpha", "named"), texts=(drugs[1],), telling=("폐암",))
+    ranked = search.rank_published([], "폐암 검사", asked, lambda key: [item for item in drugs if item["key"] == key], brand=None,
+                                   assignments={}, qualifies=lambda item: True, code="")
+    listed = subprocess.run(["node", "-e", """const core=require(process.argv[1]),rows=JSON.parse(process.argv[2]).map(row=>core.searchableCriterion(row));
+console.log(JSON.stringify(core.rankPublished([],'폐암 검사',{codes:[],relations:[],semantic:['hira_onc:폐암|alpha','named'],texts:[{row:rows[1],words:[]}],telling:['폐암']},
+  key=>rows.filter(row=>row.key===key),{brand:null,assignments:new Map(),qualifies:()=>true,code:'',state:row=>row.care_state}).map(group=>group[0].key)))""",
+                             str(ASSETS / "search-core.js"), json.dumps(drugs)], check=True, text=True, capture_output=True)
+    assert json.loads(listed.stdout) == [group.records[0]["key"] for group in ranked] == ["named", "test", "hira_onc:폐암|alpha"]
 
 
 def test_asking_for_a_drug_leads_with_drugs_in_both_runtimes():

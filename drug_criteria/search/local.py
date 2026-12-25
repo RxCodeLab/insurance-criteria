@@ -742,8 +742,10 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
             members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
             direct.append(CriterionGroup("related", members, "관련 기준", matching[0], matching[0]))
     similar = []
-    # A title that says the word comes before a text that says every word, and both before the rest.
-    named = [key for key in candidates.semantic if candidates.texts and any(map(titled, records_of(key)))]
+    # A title that writes the word comes before a text that writes every word, and both before the rest. A regimen that is
+    # only filed under the cancer waits: 폐암 검사 asks for the test.
+    written = lambda row: any(title_has(row["title"], word) for word in candidates.telling)
+    named = [key for key in candidates.semantic if candidates.texts and any(map(written, records_of(key)))]
     for key in dict.fromkeys((*named, *(row["key"] for row in candidates.texts), *candidates.semantic)):
         if found.get(key):
             continue
