@@ -70,6 +70,20 @@ def complete_amendment(entry, previous, rows, date, following, instructions):
     return text, evidence
 
 
+SHOWN_LINES = "shown_lines"
+_ADDED_BELOW = re.compile(r"[<〈＜]\s*신\s*설\s*[>〉＞]")
+
+
+def shows_old_lines(previous):
+    """The criterion is known only from what comparison tables print of it: "생략" for the rest, "<신설>" where the new
+    column has more."""
+    if not previous or previous["status"] != "in_force" or previous["source"].get("identity_unknown"):
+        return False
+    before = previous["valid_from"] is None and previous["action"] == "baseline"
+    return (before and bool(previous["source"].get("partial") or _ADDED_BELOW.search(previous["text"]))
+            or previous["source"].get("patch_method") == SHOWN_LINES)
+
+
 def amended_text(entry, previous, rows, date, following, instructions):
     new, omitted = entry["new_text"], OMISSION.search(entry["new_text"])
     if entry["action"] == "삭제":
@@ -662,6 +676,11 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
             reason = "별도 시행 조항의 시행 전 본문을 확정할 수 없음"
         if previous and not history:
             history.append(previous)
+        if text is None and not (reason or deferred or uncertain_dates) and shows_old_lines(previous):
+            # All we hold is the old column with clauses left out. The new column is as short, and it is what applies.
+            text = full_text = entry["new_text"]
+            evidence = {"patch_method": SHOWN_LINES}
+            source.update(partial=True, unresolved=["개정 본문에 복원할 수 없는 생략 조항이 있음"])
         if text is None:
             reason = reason or "개정 본문에 복원할 수 없는 생략 조항이 있음"
             status_date = None if uncertain_dates else date
@@ -776,6 +795,8 @@ def verify_applied(entry, date, revision, full_text):
                          and shows_printed_clauses(entry["new_text"], full_text))
                 and not (revision["source"].get("patch_method") == "changed_lines"
                          and shows_lines(entry["new_text"], full_text))
+                and not (revision["source"].get("patch_method") == SHOWN_LINES and revision["source"].get("partial")
+                         and entry["new_text"] == full_text)
                 and not (revision["source"].get("patch_method") == "shown_part"
                          and entry["new_text"].strip() in full_text))
             or entry["action"] == "삭제" and (entry["new_text"] or revision["text"])):

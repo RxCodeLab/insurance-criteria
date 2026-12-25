@@ -224,17 +224,32 @@ def test_partial_change_and_instruction_boundary():
     observations = []
     records, issues = consolidate([notice("2026-3", "20261201", "20261130", entries)],
                                   observations=observations)
-    assert len(records) == 1 and records[0]["source"]["partial"]
-    assert records[0]["valid_from"] is None and records[0]["source"]["start_unknown"]
-    assert records[0]["valid_to"] is None and records[0]["source"]["end_unknown"]
-    assert records[0]["source"]["unverified_from"] == "20261201"
-    candidate, = observations
-    assert candidate["valid_from"] == "20261201" and candidate["action"] == "변경"
-    assert candidate["source"]["unresolved"] and candidate["text"].endswith("나. 개정")
-    assert len(issues) == 1
+    # Neither column prints the whole text. The new one is what applies from the notice on, and says that it is partial.
+    before, after = records
+    assert before["valid_from"] is None and before["source"]["start_unknown"] and before["valid_to"] == "20261201"
+    assert after["valid_from"] == "20261201" and after["valid_to"] is None and after["action"] == "변경"
+    assert after["text"] == "가. <현행과 같음>\n나. 개정"
+    assert before["source"]["partial"] and after["source"]["partial"] and after["source"]["unresolved"]
+    assert not observations and not issues
 
     with pytest.raises(ValueError, match="후속 개정 없이 종료"):
-        verify_revisions([dict(records[0], valid_to="20261201")])
+        verify_revisions([before])
+
+
+def test_an_old_column_that_only_marks_added_lines_gives_way_to_the_new_one():
+    """고시 2024-176: the old column prints "<신설>" where the new one has the test. A later notice builds on neither."""
+    first = change("누701 약물", "누701 약물", "정밀분광 | <신설>", "정밀분광 | (B1) Adalimumab", "각 분류항목별 세부 검사항목")
+    second = change("누701 약물", "누701 약물", "정밀분광 | (B1) <생략>", "정밀분광 | (B1) <현행과 같음>\n(B2) Infliximab",
+                    "각 분류항목별 세부 검사항목")
+    records, _ = consolidate([notice("2024-176", "20240901", "20240830", first), notice("2025-1", "20250101", "20241230", second)])
+    assert [(record["valid_from"], record["valid_to"]) for record in records] == [
+        (None, "20240901"), ("20240901", "20250101"), ("20250101", None)]
+    assert "<신설>" not in records[1]["text"] and records[2]["text"].endswith("(B2) Infliximab") and records[2]["source"]["partial"]
+    # A text that is held whole stays, and is only unconfirmed from the day of a change that cannot be put in it.
+    whole = change("검사 A", "검사 A", "가. 하나\n나. 둘", "가. 하나\n나. 셋")
+    cut = change("검사 A", "검사 A", "라. <생략>\n마. 없던 줄", "라. <현행과 같음>\n마. 바뀐 줄")
+    records, _ = consolidate([notice("2024-1", "20240101", "20231230", whole), notice("2024-2", "20240201", "20240130", cut)])
+    assert records[-1]["text"] == "가. 하나\n나. 셋" and records[-1]["source"]["unverified_from"] == "20240201"
 
 
 def change(old_item, new_item, old, new, title="검사 A 기준"):
