@@ -379,10 +379,13 @@ def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
     return phrase
 
 
-def typed_name(phrase: str, aliases: dict) -> str:
-    """와파린 is searched as warfarin, but a criterion that writes 와파린 holds what was typed."""
+def typed_name(phrase: str, aliases: dict, lookup: dict | None = None) -> str:
+    """와파린 is searched as warfarin and Cystostomy as 방광루설치술, but a criterion that writes 와파린 or Cystostomy
+    holds what was typed."""
     key, _ = product_query(phrase)
-    return key if len(key) > 1 and aliases.get(key, key) not in ("", key) else ""
+    if aliases.get(key):
+        return key if len(key) > 1 and aliases[key] != key else ""
+    return name_key(phrase) if procedure_name(phrase, lookup) else ""
 
 
 def writes_name(record: dict, typed: str) -> bool:

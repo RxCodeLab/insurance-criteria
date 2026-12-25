@@ -272,10 +272,11 @@ function criteriaPhrase(phrase,aliases,lookup,everyday={}){
   if(lookup&&koreanPhrase(phrase)&&!opensApart(phrase)&&(own(lookup.terms,key)||own(lookup.title_terms,key)))return key;
   return phrase;
 }
-// 와파린 is searched as warfarin, but a criterion that writes 와파린 holds what was typed.
-function typedName(phrase,aliases){
+// 와파린 is searched as warfarin and Cystostomy as 방광루설치술, but a criterion that writes 와파린 or Cystostomy holds what was typed.
+function typedName(phrase,aliases,lookup){
   const [key]=productQuery(phrase);
-  return key.length>1&&own(aliases,key)&&aliases[key]&&aliases[key]!==key?key:'';
+  if(own(aliases,key)&&aliases[key])return key.length>1&&aliases[key]!==key?key:'';
+  return procedureName(phrase,lookup)?nameKey(phrase):'';
 }
 const writesName=({searchFields:[title,body,,,,,aliases]},typed)=>Boolean(typed)&&[title,body,aliases].some(field=>startsWord(field,typed));
 function brandQuery(index,phrase){

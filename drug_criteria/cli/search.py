@@ -606,7 +606,7 @@ def main() -> None:
     procedure = {"english": pair[0], "korean": pair[1]} if pair else None
     effective = criteria_phrase(parsed["literal"], aliases, lookup)
     brand = brand_query(products_index, named)
-    typed = typed_name(parsed["literal"], aliases)
+    typed = typed_name(parsed["literal"], aliases, lookup)
     posted_codes = criterion_code_postings(everything)
     by_key: dict[str, list[dict]] = {}
     records = []
@@ -671,7 +671,7 @@ def main() -> None:
         products, _ = search_records.read_published_products(
             args.site, key=product_query(word)[0], route=product_route(product_query(word)[0]), exact_key=compact_name(word))
         word_aliases = products["aliases"] if products else {}
-        term, word_typed = criteria_phrase(parse_query(word)["literal"], word_aliases, lookup), typed_name(word, word_aliases)
+        term, word_typed = criteria_phrase(parse_query(word)["literal"], word_aliases, lookup), typed_name(word, word_aliases, lookup)
         word_brand = brand_query(products, word)
         related = lookup_candidates(lookup, term).relations
         return word, len({key for key, editions in by_key.items() for record in editions if qualifies(record)

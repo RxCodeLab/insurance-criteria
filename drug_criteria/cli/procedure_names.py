@@ -14,7 +14,7 @@ from drug_criteria.infra.common import atomic_json
 from drug_criteria.parsing.documents import checked_hwp_tables
 from drug_criteria.parsing.fee_list import name_cells
 from drug_criteria.search.local import checked_lookup, matches, phrase_fields
-from drug_criteria.search.query_shape import compact_name, criteria_phrase, normalize_query_text, normalize_search_text, parse_query, product_query
+from drug_criteria.search.query_shape import compact_name, criteria_phrase, normalize_query_text, normalize_search_text, parse_query, product_query, writes_name
 from drug_criteria.search.stage4b import resolve_with_manifest
 from drug_criteria.sources.law.fee_list import ATTACHMENT, NOTICE_URL, fetch_fee_list
 from drug_criteria.storage.search_records import (
@@ -81,7 +81,7 @@ def review(groups, records, lookup):
         effective = criteria_phrase(normalize_query_text(korean), {}, lookup)
         variants = {normalize_query_text(row["english"]) for row in rows}
         hits = {row["key"] for row, field in zip(records, fields) if any(v in field for v in variants)}
-        lost = sorted(k for k in hits if not any(matches(row, effective) for row in by_key[k]))
+        lost = sorted(k for k in hits if not any(matches(row, effective) or writes_name(row, key) for row in by_key[k]))
         if lost:
             losses[english] = lost
         elif len(korean.replace(" ", "")) <= 2:
