@@ -399,6 +399,7 @@ ALLOWED_IMPORTS = {
         "parsing.benefit", "parsing.benefit_rulebook", "parsing.documents", "sources.law.benefit",
         "sources.law.renditions",
     },
+    "l1.benefit_lists": {"l1.benefit_patch"},
     "l1.benefit_patch": {"l1.benefit_records", "parsing.benefit"},
     "l1.benefit_portal": {
         "infra.common", "l1.benefit_patch", "l1.benefit_records", "parsing.benefit", "parsing.hira_drug",
@@ -431,7 +432,7 @@ ALLOWED_IMPORTS = {
     "l1.hira_records": {"contracts.hira_records", "contracts.text_normalization", "infra.checked_files"},
     "l1.mohw_benefit": {
         "contracts.ledger_successions", "contracts.text_normalization", "infra.common", "l1.benefit_effective",
-        "l1.benefit_patch", "l1.benefit_portal", "l1.benefit_records", "l1.benefit_rulebook", "l1.benefit_stays",
+        "l1.benefit_lists", "l1.benefit_patch", "l1.benefit_portal", "l1.benefit_records", "l1.benefit_rulebook", "l1.benefit_stays",
         "parsing.benefit",
         "sources.law.benefit",
     },

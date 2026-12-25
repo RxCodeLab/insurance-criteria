@@ -6,6 +6,7 @@ import sys
 import pytest
 
 from drug_criteria.sources.law import benefit as fetch
+from drug_criteria.l1.benefit_lists import patch_list, shows_list
 from drug_criteria.l1.mohw_benefit import consolidate, verify_revisions
 from drug_criteria.l1.benefit_portal import parse_portal
 from drug_criteria.storage.l1 import write_jsonl
@@ -250,6 +251,72 @@ def test_an_old_column_that_only_marks_added_lines_gives_way_to_the_new_one():
     cut = change("검사 A", "검사 A", "라. <생략>\n마. 없던 줄", "라. <현행과 같음>\n마. 바뀐 줄")
     records, _ = consolidate([notice("2024-1", "20240101", "20231230", whole), notice("2024-2", "20240201", "20240130", cut)])
     assert records[-1]["text"] == "가. 하나\n나. 셋" and records[-1]["source"]["unverified_from"] == "20240201"
+
+
+GENES = """분류항목 | 유전자명
+가. 기본표적증폭 | (01) JAK2 Gene
+나. 중합효소연쇄반응-확장
+ (1) 이중중합효소
+연쇄반응 | (01) TH Gene
+(02) SYT1 Gene
+나. 중합효소연쇄반응-확장
+ (1) 중합효소연쇄반응
+     -교잡반응 | (03) BRAF Gene
+약제 선택 목적 외 비급여
+(04) KRAS Gene
+다. 염기서열분석
+ (6) 12회 이상 | (01) CALR Gene
+(02) TP53 Gene"""
+
+
+@pytest.mark.parametrize(("old", "new", "gone", "put"), [
+    # 고시 2019-80, 2023-121: a number after a range that stays, under the heading as another notice breaks its lines.
+    ("나. 중합효소연쇄반응-확장\n (1) 중합효소연쇄반응-교잡반응 | (03) ~ (04) <생략>\n<신설>",
+     "나. 중합효소연쇄반응-확장\n (1) 중합효소연쇄반응-교잡반응 | (03) ~ (04) <현행과 같음>\n(05) ROS1 Gene\n((별첨) 세부기준 참조)",
+     "(04) KRAS Gene", "(04) KRAS Gene\n(05) ROS1 Gene\n((별첨) 세부기준 참조)"),
+    # 고시 2018-193: the next number, in the group that the notice names.
+    ("나. 중합효소연쇄반응-확장\n (1) 이중중합효소연쇄반응 | (01) ~ (02) <생략>\n<신설>",
+     "나. 중합효소연쇄반응-확장\n (1) 이중중합효소연쇄반응 | (01) ~ (02) <현행과 같음>\n(05) CBFB Gene",
+     "(02) SYT1 Gene", "(02) SYT1 Gene\n(05) CBFB Gene"),
+    # 고시 2018-227: one number with other words, and nothing left out in either column.
+    ("분류항목 | 유전자명\n나. 중합효소연쇄반응-확장\n (1) 중합효소연쇄반응-교잡반응 | (03) BRAF Gene\n약제 선택 목적 외 비급여",
+     "분류항목 | 유전자명\n나. 중합효소연쇄반응-확장\n (1) 중합효소연쇄반응-교잡반응 | (03) BRAF Gene\n약제 선택 및 혈액암 진단 목적 외 비급여",
+     "약제 선택 목적", "약제 선택 및 혈액암 진단 목적"),
+    # 고시 2017-265: the added rows repeat the heading. 고시 2022-283: a note group that is new as a whole.
+    ("[표]\n다. 염기서열분석 (6) 12회 이상 | (01)~(02) <생략>\n다. 염기서열분석 (6) 12회 이상 | <신 설>",
+     "[표]\n다. 염기서열분석 (6) 12회 이상 | (01)∼(02) <현행과 같음>\n다. 염기서열분석 (6) 12회 이상 | (03) CBL Gene\n"
+     "다. 염기서열분석 (6) 12회 이상 | (04) RUNX1 Gene\n다. 염기서열분석\n (6) 12회 이상\n  주. 단일 검사 | (01) IGH gene",
+     "(02) TP53 Gene", "(02) TP53 Gene\n(03) CBL Gene\n(04) RUNX1 Gene\n다. 염기서열분석\n (6) 12회 이상\n  주. 단일 검사 | (01) IGH gene"),
+])
+def test_a_numbered_list_takes_the_numbers_a_notice_prints(old, new, gone, put):
+    listed = patch_list(old, new, GENES)
+    assert GENES.count(gone) == 1 and listed == GENES.replace(gone, put) and shows_list(new, listed)
+
+
+def test_a_list_stays_one_criterion_when_a_notice_spells_its_item_and_title_another_way():
+    """고시 2019-80 writes "분자유전검사 - 나583" and "유전자 검사 항목별" for the list that 2017-173 files as 비유전성 유전자검사."""
+    held = "가. 기본표적증폭 | (01) JAK2 Gene\n(02) TH Gene\n다. 염기서열분석 (6) 12회 이상 | (01) CALR Gene"
+    first = change("나583 비유전성 유전자 검사", "나583 비유전성 유전자 검사", held.replace("CALR", "CAL"), held, "비유전성 유전자검사 항목별 유전자 종류")
+    later = change("분자유전검사-나583 비유전성 유전자검사", "분자유전검사-나583 비유전성 유전자검사", "가. 기본표적증폭 | (01)~(02) <생략>\n<신설>",
+                   "가. 기본표적증폭 | (01)~(02) <현행과 같음>\n(03) ROS1 Gene", "유전자 검사 항목별 유전자 종류")
+    records, issues = consolidate([notice("2018-1", "20180101", "20171230", first), notice("2019-80", "20190501", "20190430", later)])
+    assert len({record["item_id"] for record in records}) == 1 and not issues
+    assert records[-1]["valid_from"] == "20190501" and records[-1]["source"]["patch_method"] == "numbered_list"
+    assert records[-1]["text"] == held.replace("(02) TH Gene", "(02) TH Gene\n(03) ROS1 Gene")
+
+
+@pytest.mark.parametrize(("old", "new"), [
+    ("다. 염기서열분석 (6) 12회 이상 | (01)~(03) <생략>\n<신설>", "다. 염기서열분석 (6) 12회 이상 | (01)~(03) <현행과 같음>\n(04) CBL Gene"),
+    ("다. 염기서열분석 (6) 12회 이상 | (01) <생략>\n<신설>", "다. 염기서열분석 (6) 12회 이상 | (01) <현행과 같음>\n(04) CBL Gene"),
+    ("다. 염기서열분석 (6) 12회 이상 | (01) <생략>\n(02) TP63 Gene", "다. 염기서열분석 (6) 12회 이상 | (01) <현행과 같음>\n(02) TP73 Gene"),
+    ("다. 염기서열분석 (6) 12회 이상 | (01) CALR Gene\n(02) TP53 Gene", "다. 염기서열분석 (6) 12회 이상 | (01) CALR2 Gene"),
+    ("다. 염기서열분석 (6) 12회 이상 | (01)~(02) <생략>\n<신설>", "다. 염기서열분석 (6) 12회 이상 | (01)~(02) <현행과 같음>\n(03) CBL Gene\n설명 | (01) 읽을 수 없는 묶음"),
+    ("다. 염기서열분석 (6) 12회 이상 | (01)~(02) <생략>\n<신설>", "다. 염기서열분석 (6) 12회 이상 | 다음과 같이 한다.\n(01)~(02) <현행과 같음>\n(03) CBL Gene"),
+    ("나. 중합효소연쇄반응-확장 (1) 다른 이름 | (01)~(04) <생략>\n<신설>", "나. 중합효소연쇄반응-확장 (1) 다른 이름 | (01)~(04) <현행과 같음>\n(05) CBL Gene"),
+], ids=["a number it keeps is not held", "a number is skipped", "another old text", "a number disappears", "a heading that cannot be read",
+        "words outside the numbers", "two groups could be meant"])
+def test_a_numbered_list_is_left_alone_when_the_notice_does_not_fit_it(old, new):
+    assert patch_list(old, new, GENES) is None
 
 
 def change(old_item, new_item, old, new, title="검사 A 기준"):

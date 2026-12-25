@@ -14,6 +14,7 @@ from drug_criteria.l1.benefit_effective import (
     speaks_of,
     split_effective_text,
 )
+from drug_criteria.l1.benefit_lists import patch_list, shows_list
 from drug_criteria.l1.benefit_patch import (
     align_omissions,
     annex_completes,
@@ -70,18 +71,19 @@ def complete_amendment(entry, previous, rows, date, following, instructions):
     return text, evidence
 
 
-SHOWN_LINES = "shown_lines"
+SHOWN_LINES, NUMBERED_LIST = "shown_lines", "numbered_list"
 _ADDED_BELOW = re.compile(r"[<〈＜]\s*신\s*설\s*[>〉＞]")
 
 
-def shows_old_lines(previous):
+def shows_old_lines(previous, history):
     """The criterion is known only from what comparison tables print of it: "생략" for the rest, "<신설>" where the new
     column has more."""
     if not previous or previous["status"] != "in_force" or previous["source"].get("identity_unknown"):
         return False
-    before = previous["valid_from"] is None and previous["action"] == "baseline"
-    return (before and bool(previous["source"].get("partial") or _ADDED_BELOW.search(previous["text"]))
-            or previous["source"].get("patch_method") == SHOWN_LINES)
+    first, *later = history or [previous]
+    return (first["valid_from"] is None and first["action"] == "baseline"
+            and bool(first["source"].get("partial") or _ADDED_BELOW.search(first["text"]))
+            and all(row["source"].get("patch_method") in {SHOWN_LINES, NUMBERED_LIST} for row in later))
 
 
 def amended_text(entry, previous, rows, date, following, instructions):
@@ -98,9 +100,15 @@ def amended_text(entry, previous, rows, date, following, instructions):
     if enacted := enacted_text(entry):
         return enacted, {"clause_evidence": dict(entry["source"], locator=entry["operative_locator"]),
                          "patch_method": "enacted_annex"}
+    # A list that opens at "나." is marked unconfirmed from its first day. The rule for lists checks the numbers it holds itself.
+    listing = known or previous and not previous["source"].get("partial") and (
+        previous["source"].get("unverified_from") == previous["valid_from"] is not None)
+    listed = listing and patch_list(entry["old_text"], new, previous["text"])
     if not omitted:
         if known and (whole := replace_shown_part(entry["old_text"], new, previous["text"])):
             return whole, {"clause_evidence": previous["source"], "patch_method": "shown_part"}
+        if listed:
+            return listed, {"clause_evidence": previous["source"], "patch_method": NUMBERED_LIST}
         return (None if LIST_FROM_MIDDLE.search(new) else new), {}
     if replacement := instruction_patch(entry, previous, instructions):
         return replacement
@@ -114,6 +122,8 @@ def amended_text(entry, previous, rows, date, following, instructions):
             return patched, {"clause_evidence": previous["source"], "patch_method": "clause_numbers"}
         if patched := replace_changed_lines(entry["old_text"], new, previous["text"]):
             return patched, {"clause_evidence": previous["source"], "patch_method": "changed_lines"}
+    if listed:
+        return listed, {"clause_evidence": previous["source"], "patch_method": NUMBERED_LIST}
     if entry["old_text"] and not OMISSION.search(entry["old_text"]):
         patched = apply_clause_patch(entry["old_text"], new, entry["old_text"])
         if patched is not None:
@@ -216,6 +226,9 @@ def respelled(histories, entry, date):
 
     def continues(history):
         tail = history[-1]
+        if (codes := FEE_CODE.findall(old["항목"])) and codes == FEE_CODE.findall(tail["source"].get("item") or "") and (
+                patch_list(entry["old_text"], entry["new_text"], tail["text"])):
+            return True
         return replaces(entry, tail) or had_title(history, old["제목"]) and (
             (shown := letters_shown(entry["old_text"], tail["text"]))[0] >= 0.95 or not shown[1])
 
@@ -235,6 +248,9 @@ def respelled(histories, entry, date):
     # Criteria for one kind of material share their wording; the title then says which one is meant.
     found = [row for row in found if named(row["title"]) == named(old["제목"])] or found
     return found[0]["item_id"] if len(found) == 1 else None
+
+
+FEE_CODE = re.compile(r"[가-힣]{1,2}\d{2,4}")
 
 
 def had_title(history, title):
@@ -676,7 +692,7 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
             reason = "별도 시행 조항의 시행 전 본문을 확정할 수 없음"
         if previous and not history:
             history.append(previous)
-        if text is None and not (reason or deferred or uncertain_dates) and shows_old_lines(previous):
+        if text is None and not (reason or deferred or uncertain_dates) and shows_old_lines(previous, history):
             # All we hold is the old column with clauses left out. The new column is as short, and it is what applies.
             text = full_text = entry["new_text"]
             evidence = {"patch_method": SHOWN_LINES}
@@ -795,6 +811,7 @@ def verify_applied(entry, date, revision, full_text):
                          and shows_printed_clauses(entry["new_text"], full_text))
                 and not (revision["source"].get("patch_method") == "changed_lines"
                          and shows_lines(entry["new_text"], full_text))
+                and not (revision["source"].get("patch_method") == NUMBERED_LIST and shows_list(entry["new_text"], full_text))
                 and not (revision["source"].get("patch_method") == SHOWN_LINES and revision["source"].get("partial")
                          and entry["new_text"] == full_text)
                 and not (revision["source"].get("patch_method") == "shown_part"
