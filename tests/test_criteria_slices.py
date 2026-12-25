@@ -25,7 +25,7 @@ def sample():
     rows = [
         row("a", "Dapagliflozin 경구제(품명: 포시가정 10밀리그램 등)", "제2형 당뇨병 ＭＲＩ 검사–결과", aliases="다파글리플로진\n포시가"),
         row("a", "Dapagliflozin 경구제 (급여65720 –76호)", "이전 본문", sequence="90", effective_date="20240101", cited_codes=["v193"]),
-        row("b", "무릎 관절강내 주사", "치환술 𠀋", series="mohw_benefit", sequence="7:r1", notice_number="",
+        row("b", "무릎 관절강내 주사", "치환술 𠀋 유전성 혈관부종", series="mohw_benefit", sequence="7:r1", notice_number="",
             source_url="https://www.law.go.kr", page_path="criteria/b.html"),
         *(row(f"c{number:02}", f"기준 {number}", sequence=str(200 + number)) for number in range(20)),
     ]
@@ -64,7 +64,7 @@ for(const record of rows){
   const position=keys.get(record.key),member=dates.forRecord(record,members),base=core.searchableCriterion(record);
   const shown=member?core.searchableCriterion({...record,title:member.title_display||record.title,
     classDisplay:member.path_display?.join(' › '),coverageMember:member},base):base;
-  for(const item of [base,shown])for(const text of [...item.searchFields,...item.compactNames])for(const pair of core.slicePairs(text)){
+  for(const item of [base,shown])for(const text of [...item.searchFields,...item.compactNames,item.searchFields[1].replace(/(?<=[가-힣]) | (?=[가-힣])/g,'')])for(const pair of core.slicePairs(text)){
     checked++;if(!posted.get(pair)?.has(position))missing.push([record.key,pair]);
   }
 }
@@ -104,7 +104,7 @@ def test_every_searched_text_is_covered(tmp_path):
 
 @pytest.mark.parametrize(("terms", "brand", "expected"), [
     (["dapagliflozin"], "", [0, 1]), (["mri 검사-결과"], "", [0, 1]), (["v193"], "", [0, 1]), (["없는말"], "포시가정", [0, 1]),
-    (["관절강내주사"], "", [2]), (["2026-03-02"], "", [2]), (["처치 › 근골격"], "", [2]), (["𠀋"], "", None), (["없는말"], "", []),
+    (["관절강내주사"], "", [2]), (["2026-03-02"], "", [2]), (["처치 › 근골격"], "", [2]), (["𠀋"], "", None), (["유전성혈관부종"], "", [2]), (["유전성 혈관 부종"], "", [2]), (["제 2형당뇨병"], "", [0, 1]), (["당뇨병mri"], "", [0, 1]), (["없는말"], "", []),
 ])
 def test_queries_find_their_criteria(tmp_path, terms, brand, expected):
     _, _, result = browser(tmp_path, [[terms, brand]])
@@ -191,7 +191,7 @@ def test_release_check_rejects_altered_files(tmp_path, case):
 
 # What someone may type, and what the title or text of a found criterion must say.
 EVERYDAY = {"충치": "우식", "스케일링": "치석제거", "수면내시경": "진정내시경", "신경치료": "근관치료", "이뽑기": "발치", "독감": "인플루엔자", "중풍": "뇌졸중",
-            "시험관아기": "보조생식", "물사마귀": "연속종", "뼈엉성증": "골다공증", "간질": "뇌전증", "쓸개": "담낭", "심장동맥": "관상동맥"}
+            "시험관아기": "보조생식", "물사마귀": "연속종", "뼈엉성증": "골다공증", "간질": "뇌전증", "쓸개": "담낭", "심장동맥": "관상동맥", "GERD": "위식도역류질환", "PCI": "관상동맥중재술", "PAH": "폐동맥고혈압"}
 
 
 def test_everyday_words_reach_published_criteria(tmp_path):
@@ -211,6 +211,7 @@ def test_everyday_words_reach_published_criteria(tmp_path):
     "충치": "우식", "스케일링": "치석제거", "독감 검사": "인플루엔자", "목디스크": "경추부", "허리디스크": "요추부", "연골주사": "hyaluronate",
     "시험관아기": "보조생식", "간질약": "뇌전증약", "척추 MRI": "척추 자기공명", "뇌 MRI": "뇌, 뇌혈관", "고혈압약": "고혈압약제",
     "골다공증약": "골다공증치료제", "B형간염 약": "B형간염치료제", "에이즈 약": "에이즈치료제", "유방 초음파": "유방·액와부", "인도시아닌그린": "인도시아닌그린", "도네페질": "품명: 아리셉트정 등), 패취제",
+    "PET": "양전자방출단층촬영", "GERD": "위식도역류질환", "PAH": "폐동맥고혈압",
 }.items())
 def test_everyday_words_lead_with_the_right_criterion(typed, leads):
     site = os.environ.get("CRITERIA_SLICE_SITE")
@@ -220,6 +221,20 @@ def test_everyday_words_lead_with_the_right_criterion(typed, leads):
                           text=True, capture_output=True)
     assert done.returncode == 0, done.stderr[-1000:]
     assert leads in json.loads(done.stdout)["groups"][0]["representative"]["title"]
+
+
+@pytest.mark.parametrize(("typed", "respaced"), [("만성 폐쇄성 폐질환", "만성폐쇄성폐질환"), ("유전성 혈관부종", "유전성혈관부종"), ("파킨슨 병", "파킨슨병")])
+def test_spacing_does_not_change_the_criteria_found(typed, respaced):
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if not site:
+        pytest.skip("published site only")
+    found = []
+    for query in (typed, respaced):
+        done = subprocess.run([sys.executable, "-m", "drug_criteria.cli.search", "--no-open", "--json", "--site", site, query],
+                              text=True, capture_output=True)
+        assert done.returncode == 0, done.stderr[-1000:]
+        found.append({group["representative"]["target"] for group in json.loads(done.stdout)["groups"] if group["tier"] != "semantic"})
+    assert found[0] == found[1] != set()
 
 
 @pytest.mark.parametrize("typed", ["유방암", "유방암 항암제", "폐암", "위암 항암제", "간암 1차", "대장암", "대장암 1차", "백혈병 항암제"])

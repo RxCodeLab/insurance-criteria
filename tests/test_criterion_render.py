@@ -72,8 +72,9 @@ def test_marstacimab_reflows_for_pages_search_and_markdown():
     assert "활성도가 1% 미만" in html
     assert "고시 원문 표" not in html
     index = build_index([document])
+    raw = entry | {"effective_date": "20261201", "notice_number": "2026-242"}
+    assert not search.matches(raw, "clinical disease activity index") and search.matches(raw, "중증출혈 병력이 확인된")
     for phrase in ("활성도가 1% 미만", "중증출혈 병력이 확인된"):
-        assert not search.matches(entry | {"effective_date": "20261201", "notice_number": "2026-242"}, phrase)
         assert any(row["key"] == entry["block_identity"] for row in search.query([phrase], index))
 
     tree = next(tree for item, tree in entry_trees(document) if item is entry)

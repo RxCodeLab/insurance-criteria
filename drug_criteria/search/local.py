@@ -11,7 +11,7 @@ from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     collapse_search_whitespace, compact_name, criterion_matches_brand, korean_phrase, normalize_query_text as normalize_search_text,
-    phrase_in, search_phrase, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
+    phrase_in, prose_in, search_phrase, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
 )
 
 
@@ -562,7 +562,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
             return 2, -6 if starts_word(record["title"], phrase) else -5, "제목 문구 일치"
         if phrase_in(record.get("aliases") or "", phrase):
             return 2, -4, "다른 이름에 포함"
-        if text_in(normalize_search_text(record["body"]), phrase):
+        if prose_in(normalize_search_text(record["body"]), phrase):
             return 2, -3, "본문 문구 일치"
         if navigational.get(record["key"]) and record["sequence"].endswith(navigational[record["key"]]):
             return 2, -2, "기준명·코드 근거 연결"
@@ -641,7 +641,8 @@ def group_documents(records: list[dict]) -> list[list[dict]]:
 
 def matches(record: dict, phrase: str) -> bool:
     return (any(text_in(normalize_search_text(field), phrase) for field in phrase_fields(record))
-            or any(phrase_in(name, phrase) for name in (record["title"], record.get("aliases") or "")))
+            or not record.get("role") and (prose_in(normalize_search_text(record["body"]), phrase) or any(
+                phrase_in(name, phrase) for name in (record["title"], record.get("aliases") or ""))))
 
 
 def query(terms: list[str], records: list[dict] | None = None) -> list[dict]:

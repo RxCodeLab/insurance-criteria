@@ -12,7 +12,7 @@ from hashlib import sha256
 from drug_criteria.contracts.text_normalization import compact_name
 from drug_criteria.search.criterion_fields import phrase_fields
 from drug_criteria.search.mfds_indexes import gram_bucket
-from drug_criteria.search.query_shape import normalize_query_text
+from drug_criteria.search.query_shape import normalize_query_text, squeezed
 
 
 SLICE_ROOT = "search-slices/"
@@ -44,6 +44,7 @@ def _texts(rows: list[dict], members: list[dict]) -> set[str]:
         for view in (row, *(_dated(row, member) for member in members)):
             texts.update(normalize_query_text(field) for field in phrase_fields(view))
             texts.update(compact_name(normalize_query_text(field)) for field in (view["title"], view.get("aliases") or ""))
+        texts.add(squeezed(normalize_query_text(row["body"])))
     return texts
 
 

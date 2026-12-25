@@ -23,7 +23,8 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
   const scope = encode({...shared, benefit_members: members, date_members: [], response_feed_runs: [[feed, rows.length]]});
   const files = {'scope.json': {coverage: shared}, 'keys.json': {keys: rows.map(({key}) => key)}, 'blocks/0.json': {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]])}};
   rows.forEach((item, position) => {
-    for (const text of core.searchableCriterion(item).searchFields) for (const pair of core.slicePairs(text)) {
+    const {searchFields} = core.searchableCriterion(item);
+    for (const text of [...searchFields, searchFields[1].replaceAll(' ', '')]) for (const pair of core.slicePairs(text)) {
       const bucket = files[`pairs/${core.sliceBucket(pair)}.json`] ??= {pairs: {}, codes: {}};
       (bucket.pairs[pair] ??= new Set()).add(position);
     }
@@ -76,6 +77,27 @@ test('direct matches show from slices, without counts, until the full index repl
   assert.equal(run('data.criteria.rows.length'), 3);
   assert.deepEqual(shown(run), [['a', '시행 중']]);
   assert.equal(nodes.get('#catalog-stats').textContent, '수록 이력 3건');
+});
+
+test('the spacing of a typed term does not change what the slices and the full index show', async () => {
+  const rows = [row('a', 'Alpha 흡입제', '중증 만성폐쇄성폐질환 환자'), row('b', 'Beta 경구제', '수술 후에도 반드시 확인'), row('c', 'Gamma 주사제', '유전성 혈관부종(HAE)')];
+  for (const [query, key] of [['만성 폐쇄성 폐질환', 'a'], ['유전성혈관부종', 'c']]) {
+    const {run, until, release} = slicePage(query, {rows});
+    await until('data.criteria.partial===true');
+    assert.deepEqual(shown(run), [[key, '시행 중']]);
+    await release('search-index.json');
+    await release('coverage/phase1.json');
+    await until('data.criteria.partial===false');
+    assert.deepEqual(shown(run), [[key, '시행 중']]);
+    const {body} = rows.find(item => item.key === key);
+    const [mark] = run(`documentMatch(${JSON.stringify({body, title: ''})},[${JSON.stringify(query)}])`).children.filter(child => child.tagName === 'MARK');
+    assert.equal(mark.textContent.replaceAll(' ', ''), query.replaceAll(' ', ''));
+  }
+  const {run, until, release} = slicePage('에도반', {rows});
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"&&!data.criteria.partial');
+  assert.deepEqual(shown(run), []);
 });
 
 test('similar criteria show from slices when nothing holds the query, and stay when the full index arrives', async () => {

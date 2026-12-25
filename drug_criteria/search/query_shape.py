@@ -1,5 +1,6 @@
 import re
 import unicodedata
+from functools import lru_cache
 
 from drug_criteria.contracts.criteria_constants import PUMMYEONG
 from drug_criteria.contracts.criterion_codes import code_key
@@ -144,8 +145,39 @@ def spaced_in(text: str, phrase: str) -> bool:
     return False
 
 
+_BESIDE_KOREAN = re.compile("(?<=[가-힣]) | (?=[가-힣])")
+
+
+def squeezed(phrase: str) -> str:
+    """The phrase without the spaces beside Korean, which vary: 비타민 D is also written 비타민D."""
+    return _BESIDE_KOREAN.sub("", phrase)
+
+
+@lru_cache(maxsize=64)
+def _prose_pattern(phrase: str):
+    return re.compile(re.sub("(?<=[가-힣])(?=.)|(?<=.)(?=[가-힣])", " ?", re.escape(squeezed(phrase))))
+
+
+def prose_in(text: str, phrase: str) -> bool:
+    """The phrase in a normalized text, whatever the spaces beside its Korean: 만성 폐쇄성 폐질환 is in 만성폐쇄성폐질환.
+    Where spaces split the match, a lone character at either end has to be a whole word: 에도반 is not in 에도 반드시.
+    A letter or digit that opens the phrase has to start a word: 2형 당뇨병 is not in 제12형당뇨병."""
+    if text_in(text, phrase):
+        return True
+    if not re.search("[가-힣]", phrase):
+        return False
+    for match in _prose_pattern(phrase).finditer(text):
+        parts, before, after = match[0].split(" "), text[:match.start()][-1:], text[match.end():match.end() + 1]
+        if re.match("[0-9a-z]", match[0]) and re.match("[0-9a-z]", before):
+            continue
+        if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", before))
+                and (len(parts[-1]) > 1 or not re.match("[가-힣]", after))):
+            return True
+    return False
+
+
 def phrase_in(field: str, phrase: str) -> bool:
-    return text_in(normalize_query_text(field), phrase) or (korean_phrase(phrase) and spaced_in(field, phrase))
+    return prose_in(normalize_query_text(field), phrase) or (korean_phrase(phrase) and spaced_in(field, phrase))
 
 
 def starts_word(field: str, phrase: str) -> bool:

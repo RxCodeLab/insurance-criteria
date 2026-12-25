@@ -43,20 +43,46 @@ function spacedIn(text,phrase,compact=compactName(text)){
   }
   return false;
 }
+// Spaces beside Korean vary: 비타민 D is also written 비타민D.
+const squeezed=phrase=>phrase.replace(/(?<=[가-힣]) | (?=[가-힣])/g,'');
+// Where the phrase stands in a normalized text, whatever the spaces beside its Korean: 만성 폐쇄성 폐질환 is in 만성폐쇄성폐질환.
+// Where spaces split the match, a lone character at either end has to be a whole word: 에도반 is not in 에도 반드시.
+// A letter or digit that opens the phrase has to start a word: 2형 당뇨병 is not in 제12형당뇨병.
+let prosePattern=null,proseOf='';
+function proseAt(text,phrase){
+  const at=textAt(text,phrase);
+  if(at>=0)return [at,at+phrase.length];
+  if(!/[가-힣]/.test(phrase))return null;
+  if(proseOf!==phrase){
+    proseOf=phrase;
+    prosePattern=new RegExp(squeezed(phrase).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/(?<=[가-힣])(?=.)|(?<=.)(?=[가-힣])/g,' ?'),'g');
+  }
+  prosePattern.lastIndex=0;
+  for(let match;match=prosePattern.exec(text);){
+    const parts=match[0].split(' '),end=match.index+match[0].length,before=text[match.index-1]??'';
+    if(/^[0-9a-z]/.test(match[0])&&/[0-9a-z]/.test(before))continue;
+    if(parts.length<2||(parts[0].length>1||!/[가-힣]/.test(before))&&
+      (parts.at(-1).length>1||!/[가-힣]/.test(text[end]??'')))return [match.index,end];
+  }
+  return null;
+}
+const proseIn=(text,phrase)=>proseAt(text,phrase)!==null;
 // Everyday words, whole words only: 간질약 is a drug for epilepsy, but 간질성 폐질환 is a lung disease.
+// Abbreviations in either case, but not inside FDG-PET or PET/CT, which name another thing.
 // The same rule is in contracts/everyday_names.py.
 let everydayPattern=null,everydayOf=null;
 function everydayRule(names){
   if(everydayOf!==names){
     everydayOf=names;
-    const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>Array.from(name).join(' ?'));
-    everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자)|(약|치료약|치료제|검사|수술|시술|이식|발치))?(?![가-힣])`,'g'):null;
+    const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>/^[0-9A-Z]+$/.test(name)?`(?<![0-9a-z/+-])${name}(?![0-9a-z/+-]| ct)`:Array.from(name).join(' ?'));
+    everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자)|(약|치료약|치료제|검사|수술|시술|이식|발치))?(?![가-힣])`,'gi'):null;
   }
   return everydayPattern;
 }
-const everydayNames=(names,phrase)=>{const rule=everydayRule(names);return rule?[...phrase.matchAll(rule)].map(match=>[match[1],names[match[1].replaceAll(' ','')]]):[]};
-const officialPhrase=(names,phrase)=>{const rule=everydayRule(names);return rule?phrase.replace(rule,(_,word,ending='')=>names[word.replaceAll(' ','')]+(ending&&' '+ending)):phrase};
-const phraseIn=(field,phrase)=>textIn(field,phrase)||(koreanPhrase(phrase)&&spacedIn(field,phrase));
+const everydayKey=word=>word.replaceAll(' ','').toUpperCase();
+const everydayNames=(names,phrase)=>{const rule=everydayRule(names);return rule?[...phrase.matchAll(rule)].map(match=>[match[1].toUpperCase(),names[everydayKey(match[1])]]):[]};
+const officialPhrase=(names,phrase)=>{const rule=everydayRule(names);return rule?phrase.replace(rule,(_,word,ending='')=>names[everydayKey(word)]+(ending&&' '+ending)):phrase};
+const phraseIn=(field,phrase)=>proseIn(field,phrase)||(koreanPhrase(phrase)&&spacedIn(field,phrase));
 // 고혈압약 starts a word in "고혈압약제", not in "폐동맥고혈압 약제".
 const startsWord=(field,phrase)=>new RegExp('(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))'+Array.from(compactName(phrase),
   char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')).test(field.normalize('NFKC').toLowerCase());
@@ -774,7 +800,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     if(namesCancer(record,phrase))return [2,state(record)==='시행 중'?-6.5:-3.5,'암종 일치'];
     if(phraseIn(title,phrase))return [2,startsWord(record.title,phrase)?-6:-5,'제목 문구 일치'];
     if(phraseIn(aliases,phrase))return [2,-4,'다른 이름에 포함'];
-    if(textIn(record.searchFields?.[1]??normalizeSearchText(record.body),phrase))return [2,-3,'본문 문구 일치'];
+    if(proseIn(record.searchFields?.[1]??normalizeSearchText(record.body),phrase))return [2,-3,'본문 문구 일치'];
     if(navigational.get(record.key)&&record.sequence.endsWith(navigational.get(record.key)))
       return [2,-2,'기준명·코드 근거 연결'];
     return [2,-1,'검색 문구 일치'];
@@ -1025,7 +1051,7 @@ async function slicePositions(terms,brand,load){
   if(!terms.length||terms.some(term=>Array.from(term).length<2))return null;
   const holding=term=>sliceHolding(term,load);
   const wanted=terms.flatMap(term=>{
-    const compact=/^[가-힣 ]+$/.test(term)?compactName(term):term;
+    const compact=squeezed(term);
     return compact===term?[holding(term)]:[holding(term),holding(compact)];
   });
   const code=codeKey(terms[0])||terms[0];
@@ -1144,6 +1170,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,spacedIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

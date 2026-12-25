@@ -13,7 +13,7 @@ from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES, ROWS, everyda
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
-from drug_criteria.search.query_shape import criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, spaced_in, typed_name, writes_name
+from drug_criteria.search.query_shape import criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, prose_in, spaced_in, typed_name, writes_name
 from drug_criteria.site.home import render_index_page
 from drug_criteria.site.presentation import search_report
 from drug_criteria.storage import search_records
@@ -586,37 +586,50 @@ def test_every_everyday_word_is_given_with_its_official_name_in_its_source():
     """A row rests on the permit that explains one word with the other, or on a public page."""
     assert len(ROWS) == len(EVERYDAY_NAMES) and not EVERYDAY_NAMES.keys() & set(EVERYDAY_NAMES.values())
     for row in ROWS:
-        assert re.fullmatch("[가-힣]{2,}", row["word"])
+        assert re.fullmatch("[가-힣]{2,}|[A-Z]{2,5}", row["word"])
         assert row.keys() in ({"word", "official", "permit"}, {"word", "official", "source"})
         if "source" in row:
             assert row["source"].startswith("https://")
             continue
         text = re.sub(r"\\s|\s", "", (ROOT / "data/mfds/items" / f"{row['permit']}.json").read_text(encoding="utf-8"))
-        assert any(re.search(rf"{a}[(（][가-힣,，、]*{b}", text)
-                   for a, b in ((row["word"], row["official"]), (row["official"], row["word"]))), row
+        word, official = row["word"], row["official"].replace(" ", "")
+        if word.isascii():
+            assert re.search(rf"{official}[(（][^)）]{{0,40}}(?<![A-Za-z]){word}(?![A-Za-z])", text), row
+        else:
+            assert any(re.search(rf"{a}[(（][가-힣,，、]*{b}", text) for a, b in ((word, official), (official, word))), row
 
 
 READINGS = {"충치": "우식", "충치 치료": "우식", "충치치료비": "우식", "독감약": "인플루엔자 약", "독감 검사": "인플루엔자 검사", "허리 디스크": "요추부 추간판", "사랑니발치": "제3대구치 발치",
             "콩팥 이식": "신장 이식", "콩팥이식": "신장 이식", "간질": "뇌전증", "간질 치료제": "뇌전증 치료제", "간질성 폐질환": "간질성 폐질환",
             "손무좀": "손무좀", "손 무좀": "손 백선", "시험관 아기 시술": "보조생식 시술", "치질 수술": "치핵 수술",
-            "중증난치질환": "중증난치질환", "당뇨병": "당뇨병", "중풍 재활": "뇌졸중 재활"}
+            "중증난치질환": "중증난치질환", "당뇨병": "당뇨병", "중풍 재활": "뇌졸중 재활",
+            "COPD": "만성폐쇄성폐질환", "copd 환자": "만성폐쇄성폐질환", "PET검사": "양전자방출단층촬영 검사", "전립선암 PET": "전립선암 양전자방출단층촬영",
+            "FDG-PET": "FDG-PET", "PET/CT": "PET/CT", "pet ct": "pet ct", "PETER": "PETER", "NSCLC 1차": "비소세포폐암 1차"}
 SPACED = [("환자에게 실시하는 검사", "게실", False), ("대장 게실 수술", "게실", True), ("인공관절 치환술", "관절치환술", True),
           ("전산화 단층영상진단(CT)", "전산화단층", True), ("견관절,\n슬관절", "슬 관절", True), ("구순 구개열", "순구개열", False),
           ("수면 무호흡", "수면무호흡", True), ("검사 시", "검사시", True), ("입원 중인 환자", "입원중", True), ("복합 제제", "복합제", True),
           ("간 질환", "간질", False), ("간 질", "간질", True), ("치석\n\ufeff제거", "치석제거", True), ("게 실", "게실", True)]
+# A criterion's text, already normalized to lower case and single spaces.
+PROSE = [("만성폐쇄성폐질환 환자", "만성 폐쇄성 폐질환", True), ("인한 유전성 혈관부종(hae)이", "유전성혈관부종", True), ("동종 조혈모세포 이식수술", "조혈모세포이식", True),
+         ("수술 후에도 반드시", "에도반", False), ("고혈압 약제", "고혈압약", False), ("고혈압약제", "고혈압약", True), ("고혈압 약", "고혈압약", True),
+         ("환자에게 실시", "게실", False), ("간 이식 환자", "간이식", True), ("시간 이식", "간이식", False), ("injection", "ct", False), ("ct 검사", "ct", True),
+         ("비타민d 검사", "비타민 d", True), ("비타민 d 검사", "비타민d검사", True), ("제2형 당뇨병", "제2형당뇨병", True), ("c형간염", "c형 간염", True),
+         ("제12형당뇨병", "2형 당뇨병", False), ("direct검사", "ct 검사", False), ("pd-l1 발현", "pd-l1발현", True), ("pd l1 발현", "pdl1 발현", False),
+         ("활성도가 1% 미만", "1%미만", True), ("5 fu(정맥)", "5 fu (정맥)", False)]
 
 
 def test_everyday_words_and_spacing_read_the_same_in_both_runtimes():
     script = """
-const fs=require('fs'),core=require(process.argv[1]),{names,phrases,spaced}=JSON.parse(fs.readFileSync(0));
+const fs=require('fs'),core=require(process.argv[1]),{names,phrases,spaced,prose}=JSON.parse(fs.readFileSync(0));
 console.log(JSON.stringify([phrases.map(p=>[core.officialPhrase(names,p),core.criteriaPhrase(p,{},null,names),core.everydayNames(names,p)]),
-  spaced.map(([text,phrase])=>core.spacedIn(text,phrase))]));"""
-    read, held = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
-        input=json.dumps({"names": EVERYDAY_NAMES, "phrases": list(READINGS), "spaced": SPACED})).stdout)
+  spaced.map(([text,phrase])=>core.spacedIn(text,phrase)),prose.map(([text,phrase])=>core.proseIn(text,phrase))]));"""
+    read, held, written = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+        input=json.dumps({"names": EVERYDAY_NAMES, "phrases": list(READINGS), "spaced": SPACED, "prose": PROSE})).stdout)
     for (phrase, official), shown in zip(READINGS.items(), read):
         assert official_phrase(phrase) == criteria_phrase(phrase, {}, None) == official, phrase
         assert shown == [official, official, everyday_names(phrase)]
     assert held == [spaced_in(text, phrase) for text, phrase, _ in SPACED] == [found for _, _, found in SPACED]
+    assert written == [prose_in(text, phrase) for text, phrase, _ in PROSE] == [found for _, _, found in PROSE]
 
 
 CANCERS = {"유방암 항암제": "유방암", "폐암 치료제": "폐암", "백혈병 약": "백혈병", "대장암": "직결장암", "대장암 항암제": "직결장암",

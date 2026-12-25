@@ -382,8 +382,9 @@ function filteredCriteria(terms){
 function matchingRecords(effective,brand,typed){
   const korean=effective.map(term=>/^[가-힣 ]+$/.test(term)?compactName(term):null);
   return (data.criteria.rows||[]).filter(record=>effective.some((term,index)=>
-    record.searchFields.some(field=>SearchCore.textIn(field,term))||
-    korean[index]&&record.nameFields.some((field,at)=>SearchCore.spacedIn(field,korean[index],record.compactNames[at])))
+    record.searchFields.some(field=>SearchCore.textIn(field,term))||SearchCore.proseIn(record.searchFields[1],term)||
+    record.nameFields.some((field,at)=>SearchCore.proseIn(field,term)||
+      korean[index]&&SearchCore.spacedIn(field,korean[index],record.compactNames[at])))
     ||brand&&titleNamesBrand(record.title,brand[0])||SearchCore.writesName(record,typed));
 }
 function rankedCriteria(terms){

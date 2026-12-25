@@ -4,12 +4,10 @@ const byRole=(a,b)=>roleRank(a.role)-roleRank(b.role)||a.ordinal-b.ordinal;
 function groupDocuments(records){return groupsBy(records,'sequence').map(items=>items.sort(byRole)).sort((a,b)=>byNewest(a[0],b[0]))}
 function documentMatch(record,terms){
   const body=record.body.replace(/\s+/g,' ').trim(),folded=body.toLowerCase();
-  const term=terms.find(value=>SearchCore.textIn(folded,value));
-  if(term){
-    const hit=SearchCore.textAt(folded,term),start=Math.max(0,hit-24),end=hit+term.length+48;
-    const match=el('p',undefined,'document-match');
-    match.append(start?'…':'',body.slice(start,hit),el('mark',body.slice(hit,hit+term.length)),
-      body.slice(hit+term.length,end),end<body.length?'…':'');
+  let hit;
+  if(terms.some(value=>hit=SearchCore.proseAt(folded,value))){
+    const [at,to]=hit,start=Math.max(0,at-24),end=to+48,match=el('p',undefined,'document-match');
+    match.append(start?'…':'',body.slice(start,at),el('mark',body.slice(at,to)),body.slice(to,end),end<body.length?'…':'');
     return match;
   }
   const date=dateLabel(record.effective_date);
