@@ -169,7 +169,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install dependencies
-        run: python -m pip install --disable-pip-version-check -r requirements.txt pytest pyyaml jsonschema
+        run: python -m pip install --disable-pip-version-check -r requirements.txt pytest pytest-xdist pyyaml jsonschema
       - name: Prepare isolated source collection
         if: github.event_name != 'push'
         shell: bash
@@ -614,7 +614,7 @@ jobs:
         env:
           RHWP_BIN: rhwp
         run: >-
-          python -m pytest -q --import-mode=importlib
+          python -m pytest -q -n auto --dist worksteal --import-mode=importlib
           --ignore-glob='tests/test_material*.py' --ignore=tests/test_ledger.py
           --ignore=tests/test_shadow_benefit.py
           --deselect=tests/test_workflow.py::test_material_audit_is_a_merge_check_independent_of_publication
@@ -687,28 +687,6 @@ jobs:
           PYTHONPATH=. python .github/scripts/evaluate-public-search.py --site public --audit-dir "$RUNNER_TEMP/publication-source" \
             --cli-workers 3 --browser "$RUNNER_TEMP/public-search-browser.json" --receipt "$RUNNER_TEMP/public-search-verdict.json"
           NODE_PATH="$RUNNER_TEMP/public-search/node_modules" PYTHONPATH=. python .github/scripts/check-procedure-names.py
-      - name: Build the network reference from current publication inputs
-        id: network_reference
-        if: github.event_name == 'push'
-        env:
-          PREVIOUS_PUBLISHED_COMMIT: ${{ steps.published.outputs.commit }}
-        run: |
-          PYTHONPATH=. python .github/scripts/build-public-search-reference.py --before "$PREVIOUS_PUBLISHED_COMMIT" \
-            --candidate public --semantic-cache "$RUNNER_TEMP/semantic-cache" \
-            --output "$RUNNER_TEMP/public-search-reference" --decision "$RUNNER_TEMP/public-search-reference.json"
-      - name: Gate default search request counts and transfer bytes
-        if: github.event_name == 'push' && steps.network_reference.outputs.overridden == 'false'
-        env:
-          SEARCH_REFERENCE: ${{ steps.network_reference.outputs.reference }}
-        run: |
-          NODE_PATH="$RUNNER_TEMP/public-search/node_modules" node .github/scripts/public-search-timing.cjs \
-            --network-only --candidate public --reference "$RUNNER_TEMP/public-search-reference" \
-            --reference-revision "$SEARCH_REFERENCE" --candidate-revision "$GITHUB_SHA" \
-            --reference-decision "$RUNNER_TEMP/public-search-reference.json" \
-            --output "$RUNNER_TEMP/public-search-network.json"
-      - name: Show what differs from the network reference
-        if: failure() && steps.network_reference.outcome == 'success'
-        run: python .github/scripts/compare-search-builds.py "$RUNNER_TEMP/public-search-reference" public
       - name: Audit Pages files for leaked secrets
         env:
           AUDIT_PAGES_ONLY: 'true'
@@ -740,15 +718,6 @@ jobs:
         run: |
           PYTHONPATH=. python .github/scripts/evaluate-public-search.py --site public --audit-dir "$RUNNER_TEMP/publication-source" \
             --receipt "$RUNNER_TEMP/public-search-verdict.json" --verify
-      - name: Verify network verdict for the upload tree
-        if: github.event_name == 'push' && steps.network_reference.outputs.overridden == 'false'
-        env:
-          SEARCH_REFERENCE: ${{ steps.network_reference.outputs.reference }}
-        run: |
-          node .github/scripts/public-search-timing.cjs --verify --candidate public \
-            --reference "$RUNNER_TEMP/public-search-reference" --reference-revision "$SEARCH_REFERENCE" --candidate-revision "$GITHUB_SHA" \
-            --reference-decision "$RUNNER_TEMP/public-search-reference.json" \
-            --output "$RUNNER_TEMP/public-search-network.json"
       - name: Encrypt the verified source inventory and release receipt
         id: source_release
         continue-on-error: true

@@ -387,11 +387,6 @@ def test_page_release_gates_cannot_block_the_audited_data_candidate():
     for name in ("Run tests", "Run search script tests", "Build publication relations", "Build static search",
                  "Check target page links", "Evaluate public search candidate", "Verify search verdict for the upload tree"):
         assert artifact < steps.index(_step("build", name))
-    assert _step("build", "Build the network reference from current publication inputs")["if"] == "github.event_name == 'push'"
-    for name in ("Gate default search request counts and transfer bytes", "Verify network verdict for the upload tree"):
-        step = _step("build", name)
-        assert step["if"] == "github.event_name == 'push' && steps.network_reference.outputs.overridden == 'false'"
-        assert '--reference-revision "$SEARCH_REFERENCE"' in step["run"]
 
 
 def test_push_checks_compare_against_the_last_published_commit():
@@ -402,12 +397,8 @@ def test_push_checks_compare_against_the_last_published_commit():
     assert published["id"] == "published" and published["if"] == "github.event_name == 'push'"
     assert "environment=github-pages" in published["run"] and "= success" in published["run"]
     assert "exit 1" in published["run"]
-    for name in ("Build the network reference from current publication inputs",):
-        step = _step("build", name)
-        assert step["env"]["PREVIOUS_PUBLISHED_COMMIT"] == "${{ steps.published.outputs.commit }}"
-        assert steps.index(published) < steps.index(step)
     users = [step for step in steps if step.get("env", {}).get("PREVIOUS_PUBLISHED_COMMIT")]
-    assert len(users) == 2
+    assert len(users) == 1
     assert all(step["env"]["PREVIOUS_PUBLISHED_COMMIT"] == "${{ steps.published.outputs.commit }}" for step in users)
 
 

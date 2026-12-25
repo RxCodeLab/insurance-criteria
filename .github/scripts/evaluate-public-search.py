@@ -27,6 +27,9 @@ from drug_criteria.verify.source_release import tree_files, tree_identity, verif
 ORACLE = Path("eval/public_search_v2.jsonl")
 SCHEMA = ORACLE.with_suffix(".schema.json")
 SCOPE = Path("eval/public_search_v2_scope.json")
+# The compressed size of what a first visit downloads. A phone shows the first result after the home page and a few
+# small files, and the other two follow. Raise a limit only with a measured first-result time under one second.
+TRANSFER_LIMITS = {"index.html": 110_000, "search-index.json": 1_900_000, "search-lookup.json": 400_000}
 PINS = {
     ORACLE: "6182babbf446fc605833d058f9868a44b93b06c6537bb8cc07245a7990e53e78",
     SCHEMA: "76a4cba15565faced190294c7cf36046e58c2c2baaf8de1c4a8d08bb25ad373e",
@@ -86,10 +89,12 @@ def read_oracle():
 
 def site_identity(site, files):
     identity = tree_identity(files)
-    lookup_size = len(gzip.compress((site / "search-lookup.json").read_bytes(), 9, mtime=0))
-    if identity["raw_bytes"] > 700_000_000 or lookup_size > 400_000:
-        raise ValueError("게시 자료가 평가 용량 한도를 초과합니다.")
-    return {**identity, "lookup_gzip_bytes": lookup_size}
+    sizes = {name: len(gzip.compress((site / name).read_bytes(), 9, mtime=0)) for name in TRANSFER_LIMITS}
+    over = [f"{name} {size:,}/{TRANSFER_LIMITS[name]:,}" for name, size in sizes.items() if size > TRANSFER_LIMITS[name]]
+    print("압축 전송량", ", ".join(f"{name} {size:,}" for name, size in sizes.items()))
+    if identity["raw_bytes"] > 700_000_000 or over:
+        raise ValueError(f"게시 자료가 용량 한도를 넘습니다: {', '.join(over) or format(identity['raw_bytes'], ',')}")
+    return {**identity, "lookup_gzip_bytes": sizes["search-lookup.json"]}
 
 
 def read_sources(site, audit_dir, files, *, data_root=DATA):
