@@ -186,7 +186,7 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         emit(LOOKUP_PATH, lookup_bytes)
     response_meta = response_default_meta(DATED_RESPONSE_DEFAULT, source_guard, coverage, lookup_bytes)
     if response_meta:
-        pin, slices = criteria_slices(criteria_bytes, inputs.coverage)
+        pin, slices = criteria_slices(criteria_bytes, inputs.coverage, inputs.search_words)
         response_meta += "\n" + slice_meta(pin)
         for path, content in slices.items():
             emit(path, content)

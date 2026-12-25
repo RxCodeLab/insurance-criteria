@@ -11,6 +11,7 @@ from hashlib import sha256
 
 from drug_criteria.contracts.text_normalization import compact_name
 from drug_criteria.search.criterion_fields import phrase_fields
+from drug_criteria.search.finder import finder_files
 from drug_criteria.search.mfds_indexes import gram_bucket
 from drug_criteria.search.query_shape import normalize_query_text, plain_name, squeezed
 
@@ -54,7 +55,15 @@ def _gaps(positions: list[int]) -> list[int]:
     return [position - previous for previous, position in zip([-1, *positions], positions)]
 
 
-def criteria_slices(criteria: bytes, coverage: bytes) -> tuple[dict, dict[str, bytes]]:
+def _findable(editions: list[dict], typed: list[str]) -> dict:
+    """What the finder reads of a criterion: its newest edition, and the words people type for it."""
+    newest = max(editions, key=lambda row: (row["effective_date"] or "", row["sequence"]))
+    filed = " ".join((newest.get("class_header") or "").split(" › ")[2:]) if newest.get("series") == "hira_onc" else ""
+    return {"titles": [newest["title"]], "typed": typed, "filed": filed, "body": newest["body"]}
+
+
+def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None = None) -> tuple[dict, dict[str, bytes]]:
+    words = search_words or {"criteria": {}, "names": {}, "answers": {}}
     build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:12]
     rows, view = json.loads(criteria), json.loads(coverage)
     feeds = [code for code, count in view["response_feed_runs"] for _ in range(count)]
@@ -83,9 +92,15 @@ def criteria_slices(criteria: bytes, coverage: bytes) -> tuple[dict, dict[str, b
     for name, values in postings.items():
         for value, positions in values.items():
             buckets[gram_bucket(value, SLICE_BUCKETS)][name][value] = _gaps(positions)
+    at = {key: position for position, key in enumerate(keys)}
+    # A criterion can leave the site before its words do.
+    answers = {word: held for word, found in words["answers"].items() if (held := [at[key] for key in found if key in at])}
+    found = finder_files([_findable([row for _, _, row in criteria_rows[key]], words["criteria"].get(key, [])) for key in keys],
+                         words["names"], answers, build)
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
              f"{SLICE_ROOT}keys.json": _encoded({"build": build, "keys": keys}),
+             **found,
              **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},
              **{f"{SLICE_ROOT}blocks/{number}.json": _encoded({"build": build, "criteria": block})
                 for number, block in blocks.items()}}

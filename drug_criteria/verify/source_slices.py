@@ -32,10 +32,10 @@ def verify_search_slices(site, files, read_json):
     build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:12]
     content = {path: read_json((site / path).read_bytes()) for path in published}
     numbers = {kind: sorted(int(path.removeprefix(f"{ROOT}{kind}/").removesuffix(".json"))
-                            for path in published if path.startswith(f"{ROOT}{kind}/")) for kind in ("pairs", "blocks")}
+                            for path in published if path.startswith(f"{ROOT}{kind}/")) for kind in ("pairs", "blocks", "find")}
     if (pins != [f'<meta name="search-slices" content="{ROOT}" data-build="{build}" data-revisions="{len(rows)}">']
             or any(file["build"] != build for file in content.values())
-            or numbers["pairs"] != list(range(PAIR_FILES))
+            or numbers["pairs"] != list(range(PAIR_FILES)) or numbers["find"] != list(range(PAIR_FILES))
             or numbers["blocks"] != list(range(-(-len({row["key"] for row in rows}) // CRITERIA_PER_BLOCK)))
             or len(published) != sum(map(len, numbers.values())) + 2):
         raise ValueError("나눈 급여기준 검색 자료의 판본 또는 파일 목록이 일치하지 않습니다.")
@@ -67,6 +67,16 @@ def verify_search_slices(site, files, read_json):
         raise ValueError("나눈 급여기준 검색 자료에 빠지거나 겹친 개정이 있습니다.")
     if content.get(f"{ROOT}keys.json") != {"build": build, "keys": keys}:
         raise ValueError("나눈 급여기준 검색 자료의 기준 순서가 일치하지 않습니다.")
+    for number in numbers["find"]:
+        bucket = content[f"{ROOT}find/{number}.json"]
+        if bucket.keys() != {"build", "pieces", "answers"} or any(
+                len(gaps) != len(scores) or any(type(score) is not int or not 1 <= score <= 255 for score in scores)
+                for gaps, scores in bucket["pieces"].values()) or any(
+                not found or any(type(position) is not int or not 0 <= position < criteria_count for position in found)
+                for found in bucket["answers"].values()):
+            raise ValueError("나눈 급여기준 검색 자료의 찾기 파일이 올바르지 않습니다.")
+        for _ in _postings({"pieces": {piece: gaps for piece, (gaps, _) in bucket["pieces"].items()}}, "pieces", criteria_count):
+            pass
     posted = [set() for _ in codes]
     for number in numbers["pairs"]:
         bucket = content[f"{ROOT}pairs/{number}.json"]

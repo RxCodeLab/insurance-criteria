@@ -42,6 +42,7 @@ class SiteInputs:
     usage: dict = field(default_factory=dict)
     permit_route_drift: list = field(default_factory=list)
     english_names: dict[str, str] = field(default_factory=dict)
+    search_words: dict = field(default_factory=dict)
 
     @property
     def latest_collected(self) -> str:
@@ -57,6 +58,18 @@ def read_collection_status(path: Path) -> dict:
         return read_collection(path)
     except (ValueError, KeyError, TypeError):
         raise RuntimeError(f"수집 상태 파일 형식이 올바르지 않습니다: {path}") from None
+
+
+def read_search_words(path: Path) -> dict:
+    """Words people type for each criterion, the everyday names of official terms, and the checked answers to a word."""
+    if not path.exists():
+        return {}
+    words = json.loads(path.read_text(encoding="utf-8"))
+    if set(words) != {"criteria", "names", "answers"} or not all(
+            isinstance(key, str) and isinstance(values, list) and all(isinstance(value, str) and value for value in values)
+            for part in words.values() for key, values in part.items()):
+        raise RuntimeError(f"검색어 자료 형식이 올바르지 않습니다: {path}")
+    return words
 
 
 def read_last_success_date(path: Path) -> str:
@@ -104,6 +117,7 @@ def load_site_inputs(data_root: Path, *, publication: PublicationRecords | None 
         permit_links=permit_links,
         permit_route_drift=permit_route_drift,
         english_names=MfdsState(sync_path=data_root / "mfds" / "sync.json").load_english_names(),
+        search_words=read_search_words(data_root / "search_words.json"),
     )
 
 

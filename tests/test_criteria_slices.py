@@ -9,11 +9,13 @@ import pytest
 
 from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES
 from drug_criteria.search.criteria_slices import SLICE_BUCKETS, SLICE_CRITERIA, SLICE_ROOT, criteria_slices, slice_meta
+from drug_criteria.search.finder import find
 from drug_criteria.search.mfds_indexes import gram_bucket
 from drug_criteria.search.query_shape import criterion_facets, parse_query, phrase_in
 from drug_criteria.verify.source_slices import verify_search_slices
 
 ASSETS = Path(__file__).resolve().parents[1] / "drug_criteria/site/assets"
+SEARCH_WORDS = Path(__file__).resolve().parents[1] / "data/search_words.json"
 
 
 def row(key, title, body="본문", **fields):
@@ -81,7 +83,8 @@ for(const record of rows){
 
 def browser(tmp_path, queries=()):
     criteria, coverage = inputs(tmp_path) if not queries else sample()
-    pin, files = criteria_slices(criteria, coverage)
+    site = os.environ.get("CRITERIA_SLICE_SITE") and not queries
+    pin, files = criteria_slices(criteria, coverage, json.loads(SEARCH_WORDS.read_text(encoding="utf-8")) if site else None)
     (tmp_path / "index.json").write_bytes(criteria)
     (tmp_path / "coverage.json").write_bytes(coverage)
     for path, content in files.items():
@@ -146,7 +149,7 @@ def test_release_check_accepts_the_builder_output(tmp_path):
     assert verify_search_slices(tmp_path, files, json.loads) == {path for path in files if path.startswith(SLICE_ROOT)}
 
 
-@pytest.mark.parametrize("case", ["row", "member", "scope", "order", "code", "position", "missing", "pin", "build", "extra", "last", "blocks"])
+@pytest.mark.parametrize("case", ["row", "member", "scope", "order", "code", "position", "missing", "pin", "build", "extra", "last", "blocks", "score", "answer", "found"])
 def test_release_check_rejects_altered_files(tmp_path, case):
     files = published(tmp_path)
 
@@ -174,6 +177,14 @@ def test_release_check_rejects_altered_files(tmp_path, case):
         (tmp_path / "index.html").write_text("", encoding="utf-8")
     elif case == "build":
         change(block, lambda value: value.update(build="0" * 12))
+    elif case in ("score", "answer", "found"):
+        path = next(path for path in files if path.startswith(f"{SLICE_ROOT}find/") and json.loads((tmp_path / path).read_bytes())["pieces"])
+        if case == "score":
+            change(path, lambda value: next(iter(value["pieces"].values()))[1].__setitem__(0, 256))
+        elif case == "answer":
+            change(path, lambda value: value["answers"].update(없는말=[999]))
+        else:
+            change(path, lambda value: next(iter(value["pieces"].values()))[0].__setitem__(0, 999))
     elif case == "last":
         del files[f"{SLICE_ROOT}pairs/{SLICE_BUCKETS - 1}.json"]
     elif case == "blocks":
@@ -306,3 +317,12 @@ def test_a_cancer_leads_with_the_drugs_filed_under_it(typed):
                           text=True, capture_output=True)
     assert done.returncode == 0, done.stderr[-1000:]
     assert json.loads(done.stdout)["groups"][0]["representative"]["target"].startswith("hira_onc:")
+
+
+def test_every_criterion_of_the_word_file_that_is_published_can_be_found():
+    """The words of a criterion bring it back, and words of a criterion that left the site are ignored."""
+    criteria, coverage = sample()
+    words = {"criteria": {"b": ["연골주사"], "gone": ["옛말"]}, "names": {"관절강": ["무릎속"]}, "answers": {"도가니": ["gone", "b"], "옛말": ["gone"]}}
+    _, files = criteria_slices(criteria, coverage, words)
+    load = lambda number: json.loads(files[f"{SLICE_ROOT}find/{number}.json"])
+    assert [find(query, load)[:1] for query in ("연골주사", "무릎속", "도가니", "옛말")] == [[2], [2], [2], []]
