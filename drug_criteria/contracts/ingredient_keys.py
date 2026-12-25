@@ -89,3 +89,20 @@ def korean_core(name):
     while (base := KOREAN_SALT.sub("", name)) != name and base:
         name = base
     return name.replace(".", "")
+
+
+# Two Korean spellings of one drug name: 하이드로/히드로, -마이드/-미드, -니움/-늄, -버/-비르, 이마티닙/이매티닙, 설트랄린/서트랄린.
+# 일산화 and 이산화 stay apart.
+_SOUNDS = [(re.compile(unicodedata.normalize("NFD", pattern)), unicodedata.normalize("NFD", sound)) for pattern, sound in (
+    ("^레베", "레비"), ("친$", "틴"), ("드로네이트$", "드론산"), ("(?:버|비어)$", "비르"), ("ᅵ움", "ᅲᆷ"), ("ᅡ이(?!ᆫ)", "ᅵ"),
+    ("ᅦ이(?![ᆨ-ᇂ])", "ᅦ"), ("[ᅢᅦ]", "ᅡ"), ("ᅲ", "ᅮ"), ("르(?=[^ᄅᆨ-ᇂ])|(?<!이)ᆯ(?=[ᄀ-ᄄᄆ-ᄊᄌ-ᄒ])", ""), ("ᆨ(?=ᄉ)", ""), ("[ᄌᄊ]", "ᄉ"))]
+
+
+def sound_key(name: str) -> str:
+    """One key for the spellings of a Korean drug name, or nothing for a name in other letters."""
+    if not re.fullmatch("[가-힣]{3,}", name):
+        return ""
+    name = unicodedata.normalize("NFD", name)
+    for pattern, sound in _SOUNDS:
+        name = pattern.sub(sound, name)
+    return unicodedata.normalize("NFC", name)

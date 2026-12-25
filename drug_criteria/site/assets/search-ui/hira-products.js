@@ -25,6 +25,11 @@ async function hiraQuery(phrase,reload,nameOnly=false){
     if(route!==exactRoute)shard=await readRoute(route);
     selected=key;
   }
+  if(!Object.hasOwn(shard?.queries||{},selected)){
+    selected=SearchCore.soundKey(key);
+    if(!selected)return null;
+    shard=await readRoute(SearchCore.hiraNameRoute(selected));
+  }
   if(!Object.hasOwn(shard?.queries||{},selected))return null;
   const [canonical,base,group,codes]=shard.queries[selected];
   if(nameOnly)return canonical;

@@ -625,7 +625,7 @@ ALLOWED_IMPORTS = {
         "contracts.collection", "storage.collection",
         "contracts.source_authorization", "contracts.stage4b",
         "contracts.coverage_dates", "storage.hira_snapshot",
-        "contracts.coverage_display", "contracts.criteria_constants", "contracts.hira_products", "contracts.paths", "storage.fingerprints",
+        "contracts.coverage_display", "contracts.criteria_constants", "contracts.hira_products", "contracts.ingredient_keys", "contracts.paths", "storage.fingerprints",
     },
     "storage.shared_qa": {"infra.common"},
     "verify.db": {"contracts.criteria_constants"},

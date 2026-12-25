@@ -14,6 +14,7 @@ from drug_criteria.contracts.stage4b import MANIFEST_VERSION
 from drug_criteria.contracts.source_authorization import REVIEWED_CLAIMS_PATH, valid_reviewed_claim
 from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS, ROLE_ORDER
 from drug_criteria.contracts.hira_products import PRODUCT_DIGEST_LENGTH, PRODUCT_INDEX_FILE, product_route, product_shard_path
+from drug_criteria.contracts.ingredient_keys import sound_key
 from drug_criteria.contracts.paths import BASE, DB_PATH
 from drug_criteria.contracts.collection import FEED_SOURCES
 from drug_criteria.storage.collection import derived_feed_windows, read_collection, source_date
@@ -275,16 +276,12 @@ def read_published_products(public: Path | None = None, *, key="", route="", exa
             return ({"version": 1, "aliases": {}, "names": {}, **read(route, routes[route])}
                     if route in routes else None), None
         exact_key = exact_key or key
-        exact_route = product_route(exact_key)
-        exact_shard = read(exact_route, routes[exact_route]) if exact_route in routes else None
-        if exact_shard is not None and exact_key in exact_shard["queries"]:
-            result, selected = exact_shard, exact_key
-        elif route in routes:
-            result = exact_shard if route == exact_route else read(route, routes[route])
-            selected = key
+        for selected in dict.fromkeys((exact_key, key, sound_key(key))):
+            named_route = product_route(selected)
+            result = read(named_route, routes[named_route]) if named_route in routes else None
+            if result is not None and selected in result["queries"]:
+                break
         else:
-            return None, None
-        if selected not in result["queries"]:
             return None, None
         canonical, base, group, codes = result["queries"][selected]
         data = read(f"groups/{group}", group) if group else {"rows": [], "links": {}, "criteria": {}}

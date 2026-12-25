@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from drug_criteria.cli.fetch_hira_products import collect_products
+from drug_criteria.contracts.ingredient_keys import sound_key
 from drug_criteria.contracts.hira_products import API_FIELDS, PRODUCTS_FILE, PRODUCT_FIELDS, PROVENANCE_FILE, product_route, product_shard_path
 from drug_criteria.infra.common import redact_text
 from drug_criteria.contracts.criterion_codes import cited_codes, code_key, criterion_code_postings
@@ -409,6 +410,31 @@ def test_a_korean_ingredient_is_found_without_its_salt():
         assert [row["insurance_code"] for row in product_results(index, query)] == [code]
     assert salt_free_names("염화칼륨") == salt_free_names("도세탁셀") == set()
     assert not index["aliases"]["이소소르비드"], "two drugs share the name"
+
+
+def test_a_drug_name_spelled_another_way_finds_the_same_products(tmp_path):
+    _, _, [sample] = products.parse_page(LIPITOR)
+    drugs = [("652101570", "글리벡필름코팅정100밀리그램", "이매티닙메실산염", "Imatinib Mesylate"), ("652101571", "히포카정", "바르니디핀염산염", "Barnidipine Hydrochloride"),
+             ("652101572", "코니엘정", "베니디핀염산염", "Benidipine Hydrochloride"), ("652101573", "이마티닙정", "", "")]
+    rows = [sample | {"insurance_code": code, "ingredient_code": f"13690{at}ATB", "name": name} for at, (code, name, _, _) in enumerate(drugs)]
+    permits = [{"item_name": name, "main_item_ingr": f"[M1]{korean}", "main_item_ingr_eng": english} for _, name, korean, english in drugs[:3]]
+    index = product_index(rows[:3], permits, [], [])
+    assert index["aliases"][sound_key("이매티닙")] == "imatinib"
+    assert not index["aliases"].get(sound_key("베니디핀")), "two drugs sound alike"
+    assert index["aliases"]["베니디핀"] == "benidipine"
+
+    def emit(path, content):
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    manifest = product_shards(index, emit)
+    (tmp_path / "search-products.json").write_bytes(manifest)
+    (tmp_path / "index.html").write_text(f'<meta name="search-products" content="search-products.json" data-sha256="{sha256(manifest).hexdigest()}">')
+    for typed in ("이매티닙", "이마티닙", "이메티닙"):
+        found, problem = read_published_products(tmp_path, key=typed, route=product_route(typed))
+        assert (problem, found["aliases"][typed]) == (None, "imatinib")
+        assert [row["insurance_code"] for row in product_results(found, typed)] == ["652101570"]
+    assert read_published_products(tmp_path, key="줄기세포", route=product_route("줄기세포")) == (None, None)
 
 
 def test_lantus_solostar_and_prefilled_glargine_share_a_formulation_group():

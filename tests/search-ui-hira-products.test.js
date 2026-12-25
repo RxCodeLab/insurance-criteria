@@ -322,6 +322,26 @@ test('a drug typed beside a cancer is searched by its ingredient, without openin
   }
 });
 
+test('a drug name spelled another way is read as its ingredient, alone and beside a cancer', async () => {
+  const sound = core.soundKey('이매티닙'), route = core.hiraNameRoute(sound), group = lookupFixture({rows: [], links: {}, criteria: {}});
+  const digest = group.pin.dataset.sha256;
+  const bucket = lookupFixture({queries: {[sound]: ['imatinib', sound, digest, []]}, rows: [], links: {}, criteria: {}});
+  const products = lookupFixture({version: 2, routes: {[route]: bucket.pin.dataset.sha256.slice(0, 32)}});
+  products.pin.content = 'search-products.json';
+  products.shards = true;
+  const pinnedFetch = products.fetch;
+  products.fetch = (url, options) => url.startsWith(`search-products/${route}.json`) ? bucket.fetch(url, options)
+    : url.startsWith('search-products/groups/') ? group.fetch(url, options) : pinnedFetch(url, options);
+  for (const [query, read] of [['이메티닙', 'imatinib'], ['백혈병 이메티닙', '백혈병 imatinib']]) {
+    const { run } = page('', () => [], {}, { products });
+    await settled();
+    commit(run, query);
+    await ready(run);
+    assert.equal(run('effectiveSearchTerms([view.query])[0]'), read);
+    assert.equal(run('readingNote()'), '‘이메티닙’ → 성분명 ‘imatinib’');
+  }
+});
+
 test('a drug name beside a cancer and a treatment line is read without the filters', async () => {
   const { run } = page('', () => []);
   assert.deepEqual(['폐암 키트루다 1차', '키트루다', '폐암 키트루다'].map(query => run(`productNamed(${JSON.stringify(query)})`)), ['키트루다', '키트루다', '폐암 키트루다']);

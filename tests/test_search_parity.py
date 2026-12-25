@@ -10,6 +10,7 @@ from drug_criteria.cli import build_site, search as command
 from drug_criteria.cli.ingest import main as run_ingest
 from drug_criteria.contracts.coverage_dates import stands_on
 from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES, ROWS, everyday_names, official_phrase
+from drug_criteria.contracts.ingredient_keys import sound_key
 from drug_criteria.contracts.lookup_scoring import packed_lookup
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
@@ -725,6 +726,23 @@ console.log(JSON.stringify(wanted.map(phrase=>core.rankPublished([],phrase,{code
         [], phrase, candidates, lambda key: [row for row in rows if row["key"] == key], brand=None, assignments={}, qualifies=lambda row: True, code="")]
         for phrase in wanted]
     assert browser == python == list(wanted.values())
+
+
+SPELLINGS = [("이매티닙", "이마티닙"), ("메토트렉세이트", "메토트렉사트"), ("세마글루티드", "세마글루타이드"), ("시클로스포린", "사이클로스포린"), ("히드로클로로티아지드", "하이드로클로로티아자이드"),
+             ("도세탁셀", "독세탁셀"), ("로사르탄", "로살탄"), ("설트랄린", "서트랄린"), ("발라시클로버", "발라시클로비르"), ("오셀타미비르", "오셀타미비어"), ("인플릭시맵", "인플릭시맙"), ("티오트로퓸", "티오트로피움"),
+             ("졸레드론산", "졸레드로네이트"), ("레비티라세탐", "레베티라세탐"), ("에스시탈로프람", "에스씨탈로프람"), ("로수바스타틴", "로수바스타친"), ("유파다시티닙", "우파다시티닙"), ("카르보플라틴", "카보플라틴")]
+OTHER_DRUGS = [("일산화탄소", "이산화탄소"), ("발간시클로비르", "발라시클로비르"), ("이소소르비드일질산염", "이소소르비드이질산염"), ("에베로리무스", "시롤리무스"), ("답사글리플로진", "엠파글리플로진"), ("니페디핀", "니모디핀"),
+               ("로페라미드", "로라타딘"), ("세프트리악손", "세프타지딤"), ("클로르프로마진", "클로미프라민"), ("프레드니솔론", "프레드니손"), ("에르타페넴", "메로페넴"), ("리팜피신", "리파부틴")]
+
+
+def test_the_spellings_of_one_drug_share_a_key_and_two_drugs_never_do_in_both_runtimes():
+    names = [name for pair in [*SPELLINGS, *OTHER_DRUGS] for name in pair] + ["키트루다", "imatinib", "암", "무릎 주사", "10mg", ""]
+    script = "const fs=require('fs'),core=require(process.argv[1]);console.log(JSON.stringify(JSON.parse(fs.readFileSync(0)).map(core.soundKey)))"
+    browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True, input=json.dumps(names)).stdout)
+    assert browser == [sound_key(name) for name in names]
+    assert all(sound_key(one) == sound_key(other) for one, other in SPELLINGS)
+    assert not any(sound_key(one) == sound_key(other) for one, other in OTHER_DRUGS)
+    assert [sound_key(name) for name in ("imatinib", "암", "무릎 주사", "10mg", "")] == [""] * 5
 
 
 def test_a_drug_beside_a_cancer_is_read_as_its_ingredient_in_both_runtimes():
