@@ -645,7 +645,7 @@ test('query shape and block order match the shared golden cases', () => {
     assert.equal(core.productsFirst(shape, exactCriterion), leads, query);
   }
   assert.equal(core.productQueryKey('리피토 정', queryShapeGolden.names), '리피토');
-  const lookup = {terms: {'고지혈증치료제': [1, []]}, title_terms: {}};
+  const lookup = lookupOf({terms: {'고지혈증치료제': [1, []]}});
   assert.equal(core.criteriaPhrase('고지혈증 치료제', {}, lookup), '고지혈증치료제');
   for (const query of ['키트루다', '펨브롤리주맙', 'pembrolizumab']) {
     assert.equal(core.criteriaPhrase(query, queryShapeGolden.names, null), 'pembrolizumab');

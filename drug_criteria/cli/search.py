@@ -25,7 +25,7 @@ from drug_criteria.search.local import (
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
 from drug_criteria.search.drug_targets import TARGET_CODES, TARGET_INDEX, TARGET_LINK, code_shard, resolve_targets
-from drug_criteria.search.products import price_groups, product_groups, product_results
+from drug_criteria.search.products import coded_names, price_groups, product_groups, product_results
 from drug_criteria.search.mfds_indexes import published_permits
 from drug_criteria.search.stage4b import material_context, resolve_published, scope_status
 from drug_criteria.search.query_shape import (beside_cancer, brand_query, cancer_part, compact_name, criteria_phrase, criterion_facets, facet_matches, parse_query, procedure_name,
@@ -609,14 +609,18 @@ def main() -> None:
                 args.site, key=product_query(word)[0], route=product_route(product_query(word)[0]), exact_key=compact_name(word))
             if ingredient := shard and not shard.get("ordinary") and shard["aliases"].get(product_query(word)[0]):
                 drugs[word] = ingredient
+    posted_codes = criterion_code_postings(everything)
+    # A criterion that prints the code itself is found by the code.
+    typed_code = code_key(parsed["literal"])
+    names = {**(coded_names(products_index) if typed_code and not posted_codes.get(typed_code)
+                and not (lookup or {}).get("codes", {}).get(typed_code) else {}), **aliases}
     pair = None if aliases.get(product_query(parsed["literal"])[0]) else procedure_name(parsed["literal"], lookup)
     procedure = {"english": pair[0], "korean": pair[1]} if pair else None
-    effective = with_ingredients(parsed["literal"], drugs) if drugs else criteria_phrase(parsed["literal"], aliases, lookup)
+    effective = with_ingredients(parsed["literal"], drugs) if drugs else criteria_phrase(parsed["literal"], names, lookup)
     brand = brand_query(products_index, named)
     typed = typed_name(parsed["literal"], aliases, lookup)
     # A criterion for the drug itself writes the name that was typed, and may not say the ingredient: 갑상선암 타이로젠.
     spoken = " ".join(drugs) or typed
-    posted_codes = criterion_code_postings(everything)
     by_key: dict[str, list[dict]] = {}
     records = []
     for raw in everything:
@@ -776,6 +780,8 @@ def main() -> None:
         print("낱말로 찾기: " + ", ".join(f"{word} {count:,}개" for word, count in words))
     if pair:
         print(f"고시 영문 행위명: {pair[0]} → {pair[1]}")
+    elif coded := not aliases and names.get(product_query(parsed["literal"])[0]):
+        print(f"‘{parsed['literal']}’ → 성분명 ‘{coded}’")
     elif not aliases.get(product_query(parsed["literal"])[0]):
         for word, ingredient in drugs.items():
             if word != ingredient:

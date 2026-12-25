@@ -15,7 +15,8 @@ from drug_criteria.contracts.lookup_scoring import packed_lookup
 from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
-from drug_criteria.search.query_shape import beside_cancer, cancer_part, criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, prose_in, spaced_in, typed_name, with_ingredients, writes_name
+from drug_criteria.search.products import coded_names
+from drug_criteria.search.query_shape import beside_cancer, cancer_part, criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, prose_in, solid_cancer, spaced_in, typed_name, with_ingredients, writes_name
 from drug_criteria.site.home import render_index_page
 from drug_criteria.site.presentation import search_report
 from drug_criteria.storage import search_records
@@ -1048,3 +1049,48 @@ def test_a_name_followed_by_criteria_asks_for_the_name_in_both_runtimes():
     browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), json.dumps(list(asked))],
                                         check=True, text=True, capture_output=True).stdout)
     assert browser == [parse_query(text)["literal"] for text in asked] == list(asked.values())
+
+
+READ_AS = {
+    # A code typed with other separators, and the note of a code, which is not a sub-item.
+    "자71가3": "자71가(3)", "자-71-가-(3)": "자71가(3)", "자658주1": "자658주1",
+    # What is asked about a criterion is no part of its name; 비급여 is.
+    "임플란트 가격": "임플란트", "성장호르몬 보험 되나요": "성장호르몬", "인공관절 건강보험 적용": "인공관절", "성장호르몬 비급여": "성장호르몬 비급여",
+    # A word typed against a cancer or another word, only where every part is a word that criteria use.
+    "폐암인공관절": "폐암 인공관절", "슬관절인공관절": "슬관절 인공관절", "슬관절모름": "슬관절모름", "폐암종": "폐암종", "골다공증약": "골다공증약",
+}
+
+
+def test_searches_typed_joined_or_as_questions_are_read_the_same_in_both_runtimes():
+    fixture = json.loads(LOOKUP_FIXTURE.read_text(encoding="utf-8"))["lookup"]
+    names = ["snoring", "test", "knee", "both", "wide", "remark", "ended"]
+    lookup = {**fixture, "targets": [[name, "20250101"] for name in names], "codes": {}, "relations": {}, "aliases": {}, "forms": {},
+              "formless": list(range(len(names))), "generic": ["급여", "기준"], "title_terms": {},
+              "terms": {word: [900, [2]] for word in ("슬관절", "인공관절", "골다공증", "코골이", "수술")}}
+    filed = [("snoring", "수면다원검사", "코골이 환자", "시행 중"), ("test", "조직검사", "수술 뒤", "시행 중"), ("knee", "슬관절 치환", "수술", "시행 중"),
+             ("both", "고혈압치료제 + 고지혈증 치료제 복합제", "", "시행 중"), ("wide", "고혈압약제", "", "시행 중"),
+             ("remark", "혈압계(고혈압 환자용)의 급여기준", "", "시행 중"), ("ended", "고혈압", "", "종료")]
+    rows = [{"key": key, "title": title, "body": body, "aliases": "", "class_header": "", "class_no": "", "sequence": "1", "series": "",
+             "effective_date": "20250101", "notice_number": "1", "care_state": state} for key, title, body, state in filed]
+    products = {"rows": [["680900180", "", "", "643602ATB", *[""] * 5, "edoxaban"], ["645100001", "", "", "111ATB", *[""] * 5, "alpha"],
+                         ["645100002", "", "", "111ATB", *[""] * 5, "beta"], ["645100003", "", "", "222ATB", *[""] * 5, ""]]}
+    solid = {"유방암 촬영": "고형종양 촬영", "유방암": "", "혈액암 촬영": ""}
+    # Two of 30 criteria say 수술, too many to say what is near. One says 코골이.
+    share = {"코골이 수술": ["snoring"], "없는말 수술": [], "없는말": []}
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{lookup,rows,products,read,solid,share,everyday}=JSON.parse(fs.readFileSync(0));
+const records=rows.map(row=>core.searchableCriterion(row)),none={codes:[],relations:[],semantic:[]};
+console.log(JSON.stringify([read.map(q=>core.criteriaPhrase(core.parseQuery(q).literal,{},lookup,everyday)),solid.map(core.solidCancer),
+  share.map(q=>core.textCandidates({...lookup,targets:Array(30).fill(lookup.targets[0])},[q],none,records,row=>row.care_state).semantic),
+  core.rankPublished(records.filter(row=>row.title.includes('고혈압')),'고혈압',none,key=>records.filter(row=>row.key===key),
+    {brand:null,assignments:new Map(),qualifies:()=>true,code:'',state:row=>row.care_state}).map(group=>group[0].key),core.codedNames(products)]));"""
+    browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True, input=json.dumps(
+        {"lookup": lookup, "rows": rows, "products": products, "read": list(READ_AS), "solid": list(solid), "share": list(share), "everyday": EVERYDAY_NAMES})).stdout)
+    many = {**lookup, "targets": lookup["targets"][:1] * 30}
+    ranked = search.rank_published([row for row in rows if "고혈압" in row["title"]], "고혈압", search.Candidates(), lambda key: [row for row in rows if row["key"] == key],
+                                   brand=None, assignments={}, qualifies=lambda row: True, code="")
+    assert browser == [[criteria_phrase(parse_query(text)["literal"], {}, lookup) for text in READ_AS], [solid_cancer(text) for text in solid],
+                       [list(search.text_candidates(many, [text], search.Candidates(), rows).semantic) for text in share],
+                       [group.records[0]["key"] for group in ranked], coded_names(products)]
+    assert browser == [list(READ_AS.values()), list(solid.values()), list(share.values()), ["ended", "wide", "remark", "both"],
+                       {"680900180": "edoxaban", "643602atb": "edoxaban", "645100001": "alpha", "645100002": "beta"}]

@@ -11,7 +11,7 @@ from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     ASKING, CANCER_FILED, collapse_search_whitespace, compact_name, criterion_facets, criterion_matches_brand, files_opposite, korean_phrase, normalize_query_text as normalize_search_text,
-    phrase_in, prose_in, prose_spots, search_phrase, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
+    phrase_in, prose_in, prose_spots, search_phrase, solid_cancer, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
 )
 
 
@@ -367,6 +367,25 @@ def closest_words(text, words):
     return min(apart, default=0)
 
 
+def nearest_word(lookup, phrase, rows):
+    """When no criterion holds all the words: those that hold the word the fewest criteria hold. 코골이 수술 is close to 코골이."""
+    words, found = content_words(lookup, phrase), {}
+    if not words or words == [phrase]:
+        return ()
+    for row in rows:
+        filed, text = filed_title(row), None
+        for word in words:
+            if not (named := title_has(filed, word)):
+                text = normalize_search_text(row["body"]) if text is None else text
+                if closest_words(text, [word]) is None:
+                    continue
+            order = not stands(row), not named, -int(row.get("effective_date") or 0), row["key"]
+            keys = found.setdefault(word, {})
+            keys[row["key"]] = min(order, keys.get(row["key"], order))
+    shares = [(len(found[word]), at, word) for at, word in enumerate(words) if word in found and len(found[word]) <= len(lookup["targets"]) * WORD_SHARE]
+    return tuple(sorted(found[min(shares)[2]], key=found[min(shares)[2]].get)) if shares else ()
+
+
 def text_candidates(lookup, phrases, candidates, rows):
     """When nothing holds the whole phrase: criteria that hold every word that says something, in the title or close
     together in the text. phrases are the official reading and, where notices write it too, what was typed.
@@ -378,7 +397,7 @@ def text_candidates(lookup, phrases, candidates, rows):
         return candidates
     scoring, found = lookup["scoring"], {}
     keys = lambda targets: {lookup["targets"][target][0] for target in targets}
-    for reading, phrase in enumerate(phrases):
+    for reading, phrase in enumerate(dict.fromkeys(filter(None, (*phrases, *map(solid_cancer, phrases))))):
         asked = lookup_words(phrase)[:scoring["terms"]["words"]]
         words = text_words(lookup, phrase)
         numbers, (forms, form_words) = _numbers(phrase), query_forms(scoring, asked)
@@ -401,6 +420,8 @@ def text_candidates(lookup, phrases, candidates, rows):
                 found[row["key"]] = edition, (ended, bool(forms) and row["key"] not in shaped,
                                               drug and not row["key"].startswith(("[", "hira_onc:")), words[-1] in rest, len(rest), apart,
                                               reading, len(compact_name(row["title"])), row["key"]), row
+    if not found and not candidates.titles and not candidates.semantic:
+        return replace(candidates, semantic=nearest_word(lookup, phrases[0], rows))
     return replace(candidates, texts=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])),
                    telling=tuple(dict.fromkeys(word for phrase in phrases for word in content_words(lookup, phrase))))
 
@@ -634,6 +655,19 @@ def named_in_force(record, phrase):
         phrase_in(record["title"], phrase) or phrase_in(record.get("aliases") or "", phrase))
 
 
+_TITLE_REMARKS = re.compile(r"\([^()]*\)|^\s*[가-힣]{1,2}[0-9]{1,4}(?:-[0-9]+)?[가-힣]?(?:\([0-9]+\))?(?=\s)")
+_TITLE_END = re.compile(r"(?:의|시)?\s*(?:(?:세부|요양급여|급여|인정|수가)\s*)*(?:기준|산정방법|여부)$|(?:치료제|약제|병용제)$")
+
+
+def title_length(title: str, phrase: str) -> int:
+    """The letters a title has beside its code, remarks in brackets and an ending such as "의 급여기준" or "치료제". A phrase
+    that starts no word of the title, or stands in a remark, asks for something wider."""
+    name = _TITLE_END.sub("", collapse_search_whitespace(_TITLE_REMARKS.sub(" ", title)))
+    if not phrase_in(name, phrase):
+        name = title
+    return len(compact_name(name)) + (0 if starts_word(name, phrase) else 3)
+
+
 def rank_published(records, phrase, candidates, records_of, *, brand, assignments, qualifies, code, navigational=None, typed=""):
     navigational = navigational or {}
     def in_force(record):
@@ -675,7 +709,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
         if names_cancer(record, phrase):
             return 2, -6.5 if in_force(record) else -3.5, "암종 일치"
         if phrase_in(record["title"], phrase):
-            return 2, -6 if starts_word(record["title"], phrase) else -5, "제목 문구 일치"
+            return 2, -6, "제목 문구 일치"
         if phrase_in(record.get("aliases") or "", phrase):
             return 2, -4, "다른 이름에 포함"
         if prose_in(normalize_search_text(record["body"]), phrase):
@@ -707,7 +741,9 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
         first = representative if representative in qualifying else min(qualifying, key=member_key)
         members = [first, *sorted((record for record in qualifying if record is not first), key=member_key),
                    *sorted((record for record in editions if not qualifies(record)), key=member_key)]
-        ranked.append(((tier, weight, *member_key(best)),
+        # The criterion for the thing itself has the shortest title: 고혈압약제 before 고혈압치료제 + 고지혈증 치료제 복합경구제.
+        ended, *newest = member_key(best)
+        ranked.append(((tier, weight, ended, title_length(best["title"], phrase) if (tier, weight) == (2, -6) else 0, *newest),
                        CriterionGroup("whole_phrase" if tier == 0 and weight > 0 else MATCH_TIERS[tier],
                                       members, label, best, representative)))
     # These are asked for only when no criterion in force is named by the phrase, so they come before a mention in a text.

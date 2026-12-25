@@ -523,6 +523,15 @@ def product_index(products, permits, records, catalog, membership=None, *, permi
             **({"permits": permits_by_product} if permits_by_product else {})}
 
 
+def coded_names(index) -> dict[str, str]:
+    """The ingredient a price or ingredient code stands for: 680900180 is edoxaban. Its criteria are what the code asks for."""
+    found: dict[str, set[str]] = {}
+    for row in index["rows"] if index else ():
+        for code in (row[0], row[3]):
+            found.setdefault(code.lower(), set()).add(row[9])
+    return {code: name for code, names in found.items() if len(names) == 1 for name in names if name}
+
+
 def product_results(index, phrase):
     if not index:
         return []

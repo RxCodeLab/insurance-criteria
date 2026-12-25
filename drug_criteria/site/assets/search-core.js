@@ -28,10 +28,13 @@ const opensApart=phrase=>/^[가-힣] /.test(phrase),startsAlone=phrase=>opensApa
 // and the one of 비중격 is the nose.
 const ofTheNose=/^(?:중격|강|부비동|점막|인두|갑개|출혈(?!성)|폐색|충혈|용종|용적|성형|변형|골절|분비물|캐뉼라|내시경)/;
 const isOpposite=(text,at)=>/(?:(?:(?<![가-힣])|(?<=성))비 ?|(?<![a-z])non[- ]?)$/.test(text.slice(Math.max(at-5,0),at))&&!ofTheNose.test(text.slice(at,at+4));
+// 자71 is not in 자714: the number of a code ends where the phrase ends.
+const runsOn=(text,end,phrase)=>/[가-힣][0-9]+$/.test(phrase)&&/[0-9]/.test(text[end]??'');
 function textAt(text,term){
   const alone=startsAlone(term);
   let at=text.indexOf(term);
-  while(at>0&&(isOpposite(text,at)||alone&&text[at-1]!=='성'&&/[가-힣]/.test(text[at-1])))at=text.indexOf(term,at+1);
+  while(at>=0&&(runsOn(text,at+term.length,term)||at>0&&(isOpposite(text,at)||alone&&text[at-1]!=='성'&&/[가-힣]/.test(text[at-1]))))
+    at=text.indexOf(term,at+1);
   if(at<0||!/^[a-z]{2,4}$/.test(term))return at;
   if(!latinStarts.has(term))latinStarts.set(term,new RegExp(`(?<![a-zà-öø-ɏ])(?:${term}|[emu]${term}(?![a-zà-öø-ɏ]))`));
   const hit=text.match(latinStarts.get(term));
@@ -54,7 +57,7 @@ function spacedIn(text,phrase,compact=compactName(text)){
   const pattern=Array.from(phrase,char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*');
   for(const match of text.matchAll(new RegExp(pattern,'g'))){
     const parts=match[0].split(/\s+/),end=match.index+match[0].length;
-    if(isOpposite(text,match.index)||joinsOthers(parts,text[match.index-1]??'',typed))continue;
+    if(isOpposite(text,match.index)||runsOn(text,end,phrase)||joinsOthers(parts,text[match.index-1]??'',typed))continue;
     if(parts.length<2||(parts[0].length>1||!/[가-힣]/.test(text[match.index-1]??''))&&
       (parts.some(part=>part.length>1)||!/[가-힣]/.test(text[end]??'')))return true;
   }
@@ -88,7 +91,7 @@ function *proseSpots(text,phrase){
   }
   for(const match of text.matchAll(prosePattern)){
     const parts=match[0].split(' '),end=match.index+match[0].length,before=text[match.index-1]??'';
-    if(/^[0-9a-z]/.test(match[0])&&/[0-9a-z]/.test(before)||isOpposite(text,match.index)||joinsOthers(parts,before,phrase))continue;
+    if(/^[0-9a-z]/.test(match[0])&&/[0-9a-z]/.test(before)||isOpposite(text,match.index)||runsOn(text,end,phrase)||joinsOthers(parts,before,phrase))continue;
     // Another spelling has to start a word: 안정성 협심증 is not 불안정 협심증.
     if(/[가-힣]/.test(before)&&squeezed(match[0])!==squeezed(phrase))continue;
     if(parts.length<2||(parts[0].length>1||!/[가-힣]/.test(before))&&
@@ -178,6 +181,7 @@ const cancerChapters={대장암:'직결장암'};
 // The chapter a drug for these cancers is filed in. The chapter is wider, so the name alone is not replaced.
 const cancerFiled={...cancerChapters,방광암:'요로상피암',자궁내막암:'자궁암',뇌종양:'중추신경계암',신경내분비종양:'신경내분비 신생물'};
 const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;
+const lineTreatment=/(?<!\S)([1-9]차(?: 이상)?) 치료(?!\S)/gu;
 const queryWart=/(?<!\S)사마귀\s*제거(?:술)?(?!\S)/u;
 const assignmentCode=/^[가-힣][0-9]{1,4}(?:-[0-9]+)?(?:[가-힣0-9-]|\([가-힣0-9]+\))*$/u;
 const feeCode=/^(?=[a-z0-9]*\d)[a-z0-9]{5}(?:[a-z0-9]{3,4})?$/;
@@ -189,7 +193,13 @@ function removeQueryFilters(query,keys){
   return query.trim().replace(/\s+/g,' ');
 }
 // Every record here is a 급여기준, so "키트루다 급여기준" asks for 키트루다.
-const askedName=text=>text.replace(/^(?!(?:비?급여|선별급여|(?:건강)?보험|요양급여|인정|기준) )(\S*[a-z가-힣]\S*) (?:(?:건강)?보험 ?)?(?:(?:요양)?급여 ?(?:인정 ?)?기준|급여|(?:인정 ?)?기준)$/i,'$1');
+// What a reader asks about a criterion, and no criterion is named by: 임플란트 가격, 성장호르몬 보험 되나요.
+const question=/(?<=\S)(?: (?:(?:건강)?보험 ?)?(?:적용|처리|급여)? ?(?:되나요?|될까요?|되는지|가능한가요|가격|비용|얼마(?:인가요|예요)?)| (?:건강)?보험(?: ?(?:적용|처리))?)+$/;
+// A cancer and the word typed against it are two words: 폐암키트루다, 유방암유전자검사.
+const cancerJoined=/(?<![가-힣])((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁|자궁경부|자궁내막|난소|전립선|방광|두경부|신)암)(?!종|성|세포)(?=[가-힣]{2})/g;
+// 자71가3, 자71가 3 and 자-71-가-(3) are 자71가(3). 자658주1 is the first note of 자658.
+const codeForm=text=>text.replace(/^([가-힣]) ?-?([0-9]{1,4}(?:-[0-9]+)?) ?-?([가나다라마바사아자차카타파하]) ?-?\(?([0-9]{1,2})\)?$/,'$1$2$3($4)');
+const askedName=text=>text.replace(question,'').replace(/^(?!(?:비?급여|선별급여|(?:건강)?보험|요양급여|인정|기준) )(\S*[a-z가-힣]\S*) (?:(?:건강)?보험 ?)?(?:(?:요양)?급여 ?(?:인정 ?)?기준|급여|(?:인정 ?)?기준)$/i,'$1');
 function parseQuery(text,day='',validDate=()=>false){
   let query=normalizeSearchText(text);
   const dates=query.length<=512?[...query.matchAll(queryDate)]:[];
@@ -205,10 +215,10 @@ function parseQuery(text,day='',validDate=()=>false){
       inline=true;
     }
   }
-  query=askedName(query.replace(cancerApart,(match,organ='')=>organ));
+  query=askedName(codeForm(query).replace(cancerApart,(match,organ='')=>organ).replace(cancerJoined,'$1 '));
   const cancer=query.length<=512&&query.match(queryCancer),line=cancer&&query.match(queryLine);
   const name=cancer&&(cancerShort[cancer[1]]||cancer[1]),filters=line?{cancer:cancerChapters[name]||name,line:line[1]}:{};
-  const literal=line?askedName(normalizeSearchText(query.replace(queryCancer,' ').replace(queryLine,' '))):query;
+  const literal=line?askedName(normalizeSearchText(query.replace(lineTreatment,'$1').replace(queryCancer,' ').replace(queryLine,' '))):query;
   const routeText=/[0-9]/.test(query)?query.replace(dosePattern,match=>doseSignature.test(match)?' ':match).replace(queryDate,' '):query;
   const whole=routeText===query?queryCode(query):'',codes=whole?[whole]:[...new Set(routeText.split(' ').map(queryCode).filter(Boolean))];
   const routes=query.length<=512&&queryWart.test(query)?['사마귀제거술']:[];
@@ -293,13 +303,22 @@ function queryShape(phrase,names={},productCodes=new Set(),citations={}){
   if(code&&(productCodes.has(code)||own(citations,code)))return 'code';
   return own(names,productQuery(phrase)[0])?'product':'general';
 }
+// The ingredient a price or ingredient code stands for: 680900180 is edoxaban. Its criteria are what the code asks for.
+function codedNames(index){
+  const found=new Map();
+  for(const row of index?.rows||[])for(const code of [row[0],row[3]]){
+    const key=code.toLowerCase();
+    found.set(key,(found.get(key)||new Set()).add(row[9]));
+  }
+  return Object.fromEntries([...found].filter(([,names])=>names.size===1&&[...names][0]).map(([code,names])=>[code,[...names][0]]));
+}
 const nameKey=text=>normalizeSearchText(text).replace(/[- ]+/g,' ').trim();
 function procedureName(phrase,lookup){
   return lookup?.procedureMap?.get(nameKey(phrase))??null;
 }
 // "유방암 항암제" asks for the drugs filed under 유방암.
 // No official list sets the targeted or immune drugs for a cancer apart.
-const cancerDrugs=/^(\S+(?:암|종|종양)|\S*백혈병) ?(?:(표적치료제|표적치료|표적항암제|면역항암제|면역치료제|면역치료)|항암제|항암약|항암주사|항암치료|항암요법|항암|치료제|치료약|치료|약)$/;
+const cancerDrugs=/^(\S+(?:암|종|종양)|\S*백혈병) ?(?:((?:표적|면역) ?(?:치료제|치료|항암제))|항암 ?(?:제|약|주사|치료|요법)|항암|치료제|치료약|치료|약)$/;
 // The words of "폐암 키트루다" that may each name a drug: notices file a regimen under the cancer by its ingredient.
 const askedWords=(names,phrase)=>officialPhrase(names,phrase).split(/\s+/).filter(word=>word&&!ASKING.has(word));
 const cancerName=/(?:암|종양|백혈병|림프종|골수종|흑색종|육종|세포종|중피종|기스트)$/;
@@ -311,9 +330,36 @@ function besideCancer(names,phrase){
 const withIngredients=(names,phrase,drugs)=>askedWords(names,phrase).map(word=>drugs.get(word)??word).join(' ');
 const cancerPart=(names,phrase)=>{const match=officialPhrase(names,phrase).match(cancerDrugs);return match?.[2]?[match[1],match[2]]:[]};
 const chapterNames=phrase=>Object.entries(cancerChapters).filter(([word])=>word===(phrase.match(cancerDrugs)?.[1]??phrase));
+// Read "무릎인공관절" as "무릎 인공관절": the fewest words that criteria or everyday names write, the longest first.
+// Matching ignores spaces, so nothing the joined word finds is lost. A word with an unknown part, or a part of one
+// syllable, stays as it is. The same rule is in search/query_shape.py.
+let knownFor=null,knownOthers=null;
+function wordsApart(lookup,phrase,everyday){
+  const {classes,forms}=lookup.scoring;
+  if(knownFor!==lookup){
+    everydayRule(everyday);
+    knownFor=lookup;
+    knownOthers=new Set([...lookup.generic,...classes.ignored,...classes.words,...Object.values(forms).flatMap(form=>form.query),...everydayOfficial.keys()]);
+  }
+  const known=word=>own(lookup.terms,word)||own(lookup.title_terms,word)||knownOthers.has(word)||
+    classes.ignored.some(end=>word.endsWith(end)&&own(lookup.terms,word.slice(0,-end.length)));
+  const better=(a,b)=>!b||compareKeys([a.length,...a.map(part=>-part.length)],[b.length,...b.map(part=>-part.length)])<0;
+  return phrase.split(' ').flatMap(word=>{
+    if(!/^[가-힣]{4,}$/.test(word)||known(word))return [word];
+    const best=[[]];
+    for(let end=1;end<=word.length;end++)for(let start=0;start<end-1;start++){
+      if(!best[start]||!known(word.slice(start,end)))continue;
+      const split=[...best[start],word.slice(start,end)];
+      if(better(split,best[end]))best[end]=split;
+    }
+    const split=best[word.length];
+    return split&&split.length<5?split:[word];
+  }).join(' ');
+}
 function criteriaPhrase(phrase,aliases,lookup,everyday={}){
   let [key]=productQuery(phrase);
   if(own(aliases,key)&&aliases[key])return aliases[key];
+  if(lookup)phrase=askedName(wordsApart(lookup,phrase,everyday));
   phrase=officialPhrase(everyday,phrase);
   phrase=phrase.match(cancerDrugs)?.[1]??phrase;
   if(own(cancerChapters,phrase))phrase=cancerChapters[phrase];
@@ -750,10 +796,31 @@ function textWords(lookup,phrase){
 // Those in force come first, then the asked dosage form, then a drug if one is asked for, then the criterion whose
 // title says the last word (the thing itself: 치매 MRI), more words in the title, words closer together, the shortest title.
 // One whose title holds none of the words that say something is only similar: its text may well exclude what was asked.
+// When no criterion holds all the words: those that hold the word the fewest criteria hold. 코골이 수술 is close to 코골이.
+function nearestWord(lookup,phrase,rows,state){
+  const words=contentWords(lookup,phrase),found=new Map(words.map(word=>[word,new Map()]));
+  if(!words.length||words.length===1&&words[0]===phrase)return [];
+  for(const row of rows){
+    const filed=filedTitle(row);
+    for(const word of words){
+      const named=titleHas(filed,word);
+      if(!named&&!closestWords(row.searchFields?.[1]??normalizeSearchText(row.body),[word]))continue;
+      const order=[Number(state(row)!=='시행 중'),Number(!named),-Number(row.effective_date||0),row.key],keys=found.get(word);
+      if(!keys.has(row.key)||compareKeys(order,keys.get(row.key))<0)keys.set(row.key,order);
+    }
+  }
+  const [keys]=[...found.values()].filter(rows=>rows.size&&rows.size<=lookup.targets.length*WORD_SHARE).sort((a,b)=>a.size-b.size);
+  return keys?[...keys].sort((a,b)=>compareKeys(a[1],b[1])).map(([key])=>key):[];
+}
+// A criterion for 고형종양 covers a cancer of any organ: 유방암 양전자방출단층촬영 is also in the criterion for FDG-PET.
+function solidCancer(phrase){
+  const words=phrase.split(' '),general=words.map(word=>/[가-힣]암$/.test(word)&&word!=='혈액암'?'고형종양':word).join(' ');
+  return words.length>1&&general!==phrase?general:'';
+}
 function textCandidates(lookup,phrases,candidates,rows,state){
   if(!lookup||candidates.codes.length||candidates.relations.length)return candidates;
   const scoring=lookup.scoring,found=new Map(),keys=targets=>new Set(targets.map(target=>lookup.targets[target][0]));
-  for(const [reading,phrase] of phrases.entries()){
+  for(const [reading,phrase] of [...new Set([...phrases,...phrases.map(solidCancer)].filter(Boolean))].entries()){
     const asked=lookupWords(phrase).slice(0,scoring.terms.words),words=textWords(lookup,phrase);
     const numbers=numbersIn(phrase);
     if(!words.length||words.length+numbers.length<2)continue;
@@ -773,6 +840,7 @@ function textCandidates(lookup,phrases,candidates,rows,state){
           Array.from(compactName(row.title)).length,row.key]});
     }
   }
+  if(!found.size&&!candidates.titles?.length&&!candidates.semantic.length)return {...candidates,semantic:nearestWord(lookup,phrases[0],rows,state)};
   return {...candidates,texts:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(({row,rest})=>({row,words:rest})),
     telling:[...new Set(phrases.flatMap(phrase=>contentWords(lookup,phrase)))]};
 }
@@ -965,6 +1033,15 @@ const compareKeys=(a,b)=>{
   }
   return 0;
 };
+const titleRemarks=/\([^()]*\)|^\s*[가-힣]{1,2}[0-9]{1,4}(?:-[0-9]+)?[가-힣]?(?:\([0-9]+\))?(?=\s)/g;
+const titleEnd=/(?:의|시)?\s*(?:(?:세부|요양급여|급여|인정|수가)\s*)*(?:기준|산정방법|여부)$|(?:치료제|약제|병용제)$/;
+// The letters a title has beside its code, remarks in brackets and an ending such as "의 급여기준" or "치료제". A phrase
+// that starts no word of the title, or stands in a remark, asks for something wider.
+function titleLength(title,phrase){
+  let name=title.replace(titleRemarks,' ').replace(/\s+/g,' ').trim().replace(titleEnd,'');
+  if(!phraseIn(normalizeSearchText(name),phrase))name=title;
+  return Array.from(compactName(name)).length+(startsWord(name,phrase)?0:3);
+}
 function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qualifies,code,state,navigational=new Map(),typed=''}){
   const memberKey=record=>[Number(state(record)!=='시행 중'),-Number(record.sortEffective||record.effective_date||0),
     record.key,record.sequence,record.attachment_ordinal||0];
@@ -994,7 +1071,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     const [title,aliases]=nameFieldsOf(record);
     // A cancer names its drugs before a test or material for it.
     if(namesCancer(record,phrase))return [2,state(record)==='시행 중'?-6.5:-3.5,'암종 일치'];
-    if(phraseIn(title,phrase))return [2,startsWord(record.title,phrase)?-6:-5,'제목 문구 일치'];
+    if(phraseIn(title,phrase))return [2,-6,'제목 문구 일치'];
     if(phraseIn(aliases,phrase))return [2,-4,'다른 이름에 포함'];
     if(proseIn(record.searchFields?.[1]??normalizeSearchText(record.body),phrase))return [2,-3,'본문 문구 일치'];
     if(navigational.get(record.key)&&record.sequence.endsWith(navigational.get(record.key)))
@@ -1024,7 +1101,9 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     const first=qualifying.includes(representative)?representative:qualifying[0];
     const members=[first,...qualifying.filter(record=>record!==first),...editions.filter(record=>!qualifies(record)).sort(memberOrder)];
     Object.assign(members,{tier:tier===0&&weight>0?'whole_phrase':MATCH_TIERS[tier],matchType:label,matched:best,representative});
-    ranked.push([[tier,weight,...memberKey(best)],members]);
+    // The criterion for the thing itself has the shortest title: 고혈압약제 before 고혈압치료제 + 고지혈증 치료제 복합경구제.
+    const [ended,...newest]=memberKey(best);
+    ranked.push([[tier,weight,ended,tier===2&&weight===-6?titleLength(best.title,phrase):0,...newest],members]);
   }
   // These are asked for only when no criterion in force is named by the phrase, so they come before a mention in a text.
   const titles=new Map((candidates.titles||[]).map((row,index)=>[row.key,[2,state(row)==='시행 중'?-7:-4.5,index]]));
@@ -1385,6 +1464,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,codedNames,solidCancer,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,criterionSlices,similarSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

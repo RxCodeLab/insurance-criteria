@@ -28,6 +28,10 @@ def _key(word: str) -> str:
 _OFFICIAL = {_key(word): official for word, official in EVERYDAY_NAMES.items()}
 
 
+def everyday_words() -> set[str]:
+    return set(_OFFICIAL)
+
+
 def everyday_names(phrase: str) -> list[list[str]]:
     """The everyday words in a query, each with its official name."""
     return [[match[1].upper(), _OFFICIAL[_key(match[1])]] for match in _NAME.finditer(phrase)]

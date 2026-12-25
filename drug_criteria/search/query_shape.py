@@ -5,7 +5,7 @@ from functools import lru_cache
 from drug_criteria.contracts.criteria_constants import PUMMYEONG
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.coverage_dates import parse_date
-from drug_criteria.contracts.everyday_names import ALSO_WRITTEN, everyday_names, official_phrase
+from drug_criteria.contracts.everyday_names import ALSO_WRITTEN, everyday_names, everyday_words, official_phrase
 from drug_criteria.contracts.procedure_names import name_key
 from drug_criteria.contracts.stage4b import exact_key, known_code
 from drug_criteria.contracts.text_normalization import compact_name
@@ -39,6 +39,7 @@ CANCER_CHAPTERS = {"대장암": "직결장암"}
 # The chapter a drug for these cancers is filed in. The chapter is wider, so the name alone is not replaced.
 CANCER_FILED = CANCER_CHAPTERS | {"방광암": "요로상피암", "자궁내막암": "자궁암", "뇌종양": "중추신경계암", "신경내분비종양": "신경내분비 신생물"}
 _LINE = re.compile(r"(?<!\S)([1-9]차(?: 이상)?)(?!\S)")
+_LINE_TREATMENT = re.compile(r"(?<!\S)([1-9]차(?: 이상)?) 치료(?!\S)")
 _WART = re.compile(r"(?<!\S)사마귀\s*제거(?:술)?(?!\S)")
 
 def collapse_search_whitespace(text: str) -> str:
@@ -62,7 +63,21 @@ _ASKED_NAME = re.compile(r"(?!(?:비?급여|선별급여|(?:건강)?보험|요�
 _CANCER_APART = re.compile("(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액|골|설|부신|음경|중추신경계|메르켈세포|일차복막|고형) (?=암(?![가-힣]))|(?<=소세포)(?: |성 ?)(?=폐 ?암(?![가-힣]))")
 
 
+# What a reader asks about a criterion, and no criterion is named by: 임플란트 가격, 성장호르몬 보험 되나요.
+_QUESTION = re.compile(r"(?<=\S)(?: (?:(?:건강)?보험 ?)?(?:적용|처리|급여)? ?(?:되나요?|될까요?|되는지|가능한가요|가격|비용|얼마(?:인가요|예요)?)| (?:건강)?보험(?: ?(?:적용|처리))?)+$")
+# A cancer and the word typed against it are two words: 폐암키트루다, 유방암유전자검사.
+_CANCER_JOINED = re.compile(r"(?<![가-힣])((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁|자궁경부|자궁내막|난소|전립선|방광|두경부|신)암)(?!종|성|세포)(?=[가-힣]{2})")
+_CODE_TYPED = re.compile(r"([가-힣]) ?-?([0-9]{1,4}(?:-[0-9]+)?) ?-?([가나다라마바사아자차카타파하]) ?-?\(?([0-9]{1,2})\)?")
+
+
+def code_form(text: str) -> str:
+    """자71가3, 자71가 3 and 자-71-가-(3) are 자71가(3). 자658주1 is the first note of 자658."""
+    match = _CODE_TYPED.fullmatch(text)
+    return f"{match[1]}{match[2]}{match[3]}({match[4]})" if match else text
+
+
 def asked_name(text: str) -> str:
+    text = _QUESTION.sub("", text)
     match = _ASKED_NAME.fullmatch(text)
     return match[1] if match else text
 
@@ -82,13 +97,13 @@ def parse_query(text: str, day: str = "") -> dict:
         else:
             day = candidate
             normalized = collapse_search_whitespace(normalized[:match.start()] + " " + normalized[match.end():])
-    normalized = asked_name(_CANCER_APART.sub(lambda match: match[1] or "", normalized))
+    normalized = asked_name(_CANCER_JOINED.sub(r"\1 ", _CANCER_APART.sub(lambda match: match[1] or "", code_form(normalized))))
     filters = {}
     literal = normalized
     if len(normalized) <= 512 and (cancer := _CANCER.search(normalized)) and (line := _LINE.search(normalized)):
         name = _CANCER_SHORT.get(cancer[1], cancer[1])
         filters = {"cancer": CANCER_CHAPTERS.get(name, name), "line": line[1]}
-        literal = asked_name(collapse_search_whitespace(_LINE.sub(" ", _CANCER.sub(" ", normalized, count=1), count=1)))
+        literal = asked_name(collapse_search_whitespace(_LINE.sub(" ", _CANCER.sub(" ", _LINE_TREATMENT.sub(r"\1", normalized), count=1), count=1)))
     route_text = normalized
     if re.search(r"[0-9]", normalized):
         route_text = _QUERY_DATE.sub(" ", _DOSE.sub(lambda match: " " if _DOSE_SIGNATURE.search(match[0]) else match[0], normalized))
@@ -143,11 +158,17 @@ def _is_opposite(text: str, at: int) -> bool:
     return bool(_OPPOSITE.search(text[max(at - 5, 0):at])) and not _OF_THE_NOSE.match(text, at)
 
 
+def _runs_on(text: str, end: int, phrase: str) -> bool:
+    """자71 is not in 자714: the number of a code ends where the phrase ends."""
+    return bool(re.search("[가-힣][0-9]+$", phrase)) and text[end:end + 1].isdigit()
+
+
 def text_in(text: str, phrase: str) -> bool:
     """CT must not match injeCTion: two to four Latin letters count at the start of a word, or closing one as in eGFR or uACR.
     간 수술 must not match 장시간 수술."""
     at, alone = text.find(phrase), _starts_alone(phrase)
-    while at > 0 and (_is_opposite(text, at) or alone and text[at - 1] != "성" and re.match("[가-힣]", text[at - 1])):
+    while at >= 0 and (_runs_on(text, at + len(phrase), phrase) or at > 0 and (
+            _is_opposite(text, at) or alone and text[at - 1] != "성" and re.match("[가-힣]", text[at - 1]))):
         at = text.find(phrase, at + 1)
     if at < 0 or not re.fullmatch(r"[a-z]{2,4}", phrase):
         return at >= 0
@@ -182,7 +203,7 @@ def spaced_in(text: str, phrase: str) -> bool:
     text = unicodedata.normalize("NFKC", text).lower()
     for match in re.finditer(_GAP.join(map(re.escape, phrase)), text):
         parts = _SEARCH_WHITESPACE.split(match[0])
-        if _is_opposite(text, match.start()) or _joins_others(parts, text[:match.start()][-1:], typed):
+        if _is_opposite(text, match.start()) or _runs_on(text, match.end(), phrase) or _joins_others(parts, text[:match.start()][-1:], typed):
             continue
         if (len(parts) < 2 or (len(parts[0]) > 1 or not re.match("[가-힣]", text[:match.start()][-1:]))
                 and (max(map(len, parts)) > 1 or not re.match("[가-힣]", text[match.end():]))):
@@ -234,8 +255,8 @@ def prose_spots(text: str, phrase: str):
     A letter or digit that opens the phrase has to start a word: 2형 당뇨병 is not in 제12형당뇨병."""
     for match in _prose_pattern(phrase).finditer(text):
         parts, before, after = match[0].split(" "), text[:match.start()][-1:], text[match.end():match.end() + 1]
-        if re.match("[0-9a-z]", match[0]) and re.match("[0-9a-z]", before) or _is_opposite(text, match.start()) or _joins_others(
-                parts, before, phrase):
+        if re.match("[0-9a-z]", match[0]) and re.match("[0-9a-z]", before) or _is_opposite(text, match.start()) or _runs_on(
+                text, match.end(), phrase) or _joins_others(parts, before, phrase):
             continue
         # Another spelling has to start a word: 안정성 협심증 is not 불안정 협심증.
         if re.match("[가-힣]", before) and squeezed(match[0]) != squeezed(phrase):
@@ -404,8 +425,8 @@ def procedure_name(phrase: str, lookup: dict | None):
 
 
 # "유방암 항암제" asks for the drugs filed under 유방암. No official list sets the targeted or immune drugs apart.
-_CANCER_DRUGS = re.compile(r"(\S+(?:암|종|종양)|\S*백혈병) ?(?:(표적치료제|표적치료|표적항암제|면역항암제|면역치료제|면역치료)|"
-                           r"항암제|항암약|항암주사|항암치료|항암요법|항암|치료제|치료약|치료|약)")
+_CANCER_DRUGS = re.compile(r"(\S+(?:암|종|종양)|\S*백혈병) ?(?:((?:표적|면역) ?(?:치료제|치료|항암제))|"
+                           r"항암 ?(?:제|약|주사|치료|요법)|항암|치료제|치료약|치료|약)")
 
 
 def names_cancer(record: dict, phrase: str) -> bool:
@@ -422,10 +443,37 @@ def files_opposite(record: dict, phrase: str) -> bool:
                for name in map(compact_name, criterion_facets(record).get("cancer", "").split("/")))
 
 
+def words_apart(lookup: dict, phrase: str) -> str:
+    """Read "무릎인공관절" as "무릎 인공관절": the fewest words that criteria or everyday names write, the longest first.
+    Matching ignores spaces, so nothing the joined word finds is lost. A word with an unknown part, or a part of one
+    syllable, stays as it is."""
+    scoring = lookup["scoring"]
+    others = {*lookup["generic"], *scoring["classes"]["ignored"], *scoring["classes"]["words"], *everyday_words(),
+              *(word for form in scoring["forms"].values() for word in form["query"])}
+
+    def known(word):
+        return word in lookup["terms"] or word in lookup["title_terms"] or word in others or any(
+            word.endswith(end) and word[:-len(end)] in lookup["terms"] for end in scoring["classes"]["ignored"])
+
+    def parts(word):
+        if not re.fullmatch(r"[가-힣]{4,}", word) or known(word):
+            return [word]
+        best: dict[int, list[str]] = {0: []}
+        for end in range(1, len(word) + 1):
+            found = [[*best[start], word[start:end]] for start in range(end - 1) if start in best and known(word[start:end])]
+            if found:
+                best[end] = min(found, key=lambda split: (len(split), [-len(part) for part in split]))
+        split = best.get(len(word), [word])
+        return split if len(split) < 5 else [word]
+    return " ".join(part for word in phrase.split(" ") for part in parts(word))
+
+
 def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
     key, _ = product_query(phrase)
     if canonical := aliases.get(key):
         return canonical
+    if lookup:
+        phrase = asked_name(words_apart(lookup, phrase))
     phrase = official_phrase(phrase)
     if cancer := _CANCER_DRUGS.fullmatch(phrase):
         phrase = cancer[1]
@@ -440,6 +488,13 @@ def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
 
 
 ASKING = {"급여", "기준", "급여기준", "보험"}
+
+
+def solid_cancer(phrase: str) -> str:
+    """A criterion for 고형종양 covers a cancer of any organ: 유방암 양전자방출단층촬영 is also in the criterion for FDG-PET."""
+    words = phrase.split()
+    general = ["고형종양" if re.search("[가-힣]암$", word) and word != "혈액암" else word for word in words]
+    return " ".join(general) if len(words) > 1 and general != words else ""
 
 
 _CANCER_NAME = re.compile("(?:암|종양|백혈병|림프종|골수종|흑색종|육종|세포종|중피종|기스트)$")

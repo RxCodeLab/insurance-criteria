@@ -10,6 +10,7 @@ import pytest
 
 from drug_criteria.cli.fetch_hira_products import collect_products
 from drug_criteria.contracts.ingredient_keys import SOUNDS_LIKE, sound_key
+from drug_criteria.contracts.lookup_scoring import CONTRACT_PATH
 from drug_criteria.contracts.hira_products import API_FIELDS, PRODUCTS_FILE, PRODUCT_FIELDS, PROVENANCE_FILE, product_route, product_shard_path
 from drug_criteria.infra.common import redact_text
 from drug_criteria.contracts.criterion_codes import cited_codes, code_key, criterion_code_postings
@@ -44,7 +45,7 @@ def test_query_shapes_and_order():
         assert actual == shape, phrase
         assert products_first(actual, exact_criterion) == leads, phrase
     assert product_query_key("리피토 정", fixture["names"]) == "리피토"
-    lookup = {"terms": {"고지혈증치료제": [1, []]}, "title_terms": {}}
+    lookup = {"terms": {"고지혈증치료제": [1, []]}, "title_terms": {}, "generic": [], "scoring": json.loads(CONTRACT_PATH.read_bytes())}
     assert criteria_phrase("고지혈증 치료제", {}, lookup) == "고지혈증치료제"
     assert {criteria_phrase(phrase, fixture["names"], None)
             for phrase in ("키트루다", "펨브롤리주맙", "pembrolizumab")} == {"pembrolizumab"}
