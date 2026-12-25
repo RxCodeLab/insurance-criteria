@@ -120,6 +120,9 @@ def prior_key(aliases, histories, old_key, entry):
     return next(iter(candidates)) if len(candidates) == 1 else None
 
 
+WITHDRAWS = re.compile(r"((?:(?!신설|변경|각각|[“”\"]).)+?)\s*란?을\s*삭제한다\s*\.?", re.S)
+
+
 def named(title):
     """A title by its letters, without a clause mark or a leading fee code such as 가15."""
     return re.sub(r"^[가-힣]{1,2}\d+", "", instruction_title(re.sub(r"<\s*(?:신설|변경|삭제)\s*>", "", title)))
@@ -128,6 +131,10 @@ def named(title):
 def replaces(entry, tail):
     """The old column of a notice prints the edition we hold, although the item or title is spelled differently."""
     before, held = named(entry["old_identity"]["제목"]), named(tail["title"])
+    # One edition may print the English name after the Korean one, and the other leave it out.
+    korean = [re.sub(r"[a-z0-9]+$", "", title) for title in (before, held)]
+    if korean[0] == korean[1] and len(korean[0]) >= 8 and korean[0] in (before, held):
+        before = held
     if before != held and not (before in held or held in before):
         names = SequenceMatcher(None, before, held, autojunk=False)
         if names.quick_ratio() < 0.8 or names.ratio() < 0.8:
@@ -156,15 +163,60 @@ def respelled(histories, entry, date):
     return found[0]["item_id"] if len(found) == 1 else None
 
 
+def printed_twice(histories, entry, date):
+    """The edition that another table of the same notice already brought, when this entry only prints it again with a longer title."""
+    title = named(entry["제목"])
+    found = [history[-1] for history in histories.values()
+             if history and entry["action"] == "변경" and history[-1]["valid_from"] == date and history[-1]["status"] == "in_force"
+             and history[-1]["source"]["notice_no"] == entry["source"]["notice_no"]
+             and len(held := named(history[-1]["title"])) >= 8 and title != held and title.startswith(held)
+             and annex_matches(entry["new_text"], history[-1]["text"])]
+    return found[0] if len(found) == 1 else None
+
+
 def open_history(histories, entry):
     """A criterion read from the annex has no old column. It continues the one open criterion with its title."""
     found = [history[-1] for history in histories.values()
              if history and history[-1]["status"] == "in_force" and named(history[-1]["title"]) == named(entry["제목"])
-             and history[-1]["path"][:1] and key_text(history[-1]["path"][0]) == key_text(entry["path"][0])]
+             and history[-1]["path"][:1]
+             and key_text(history[-1]["path"][0]).split(".")[0] == key_text(entry["path"][0]).split(".")[0]]
     if len(found) > 1:
         item = named(entry["항목"])
         found = [row for row in found if named(row["source"].get("item") or "") == item]
     return found[0] if len(found) == 1 else None
+
+
+def end_withdrawn(histories, documents):
+    """A notice may withdraw a criterion in its instruction alone, without a row in the table. The words before
+    "란을 삭제한다" are then the item or the title of what we hold."""
+    for document in documents:
+        version = document["version"]
+        date = version["시행일자"]
+        for instruction in document.get("instructions", []):
+            text = instruction["text"].strip()
+            printed = next((entry["source"] for entry in document["entries"]
+                            if entry["source"]["attachment_ordinal"] == instruction.get("attachment_ordinal")), None)
+            if (instruction.get("reviewed_outside") or not printed or not (stated := WITHDRAWS.fullmatch(text))
+                    or instruction.get("target_entries", instruction_targets(instruction, document["entries"]))):
+                continue
+            part, words = key_text(text).split(".")[0], instruction_title(stated[1])
+            held = [history[-1] for history in histories.values()
+                    if history and history[-1]["status"] == "in_force" and history[-1]["valid_from"]
+                    and history[-1]["valid_from"] < date and history[-1]["path"]
+                    and key_text(history[-1]["path"][0]).split(".")[0] == part]
+            items = [row for row in held if len(item := instruction_title(row["source"].get("item") or "")) >= 8
+                     and re.match(r"[가-힣]{1,2}\d", item) and words.endswith(item)]
+            titles = [row for row in held if len(title := instruction_title(row["title"])) >= 12
+                      and SequenceMatcher(None, title, words[-len(title):], autojunk=False).ratio() >= 0.95]
+            for row in items or (titles if len(titles) == 1 else ()):
+                source = dict(printed, item=row["source"].get("item") or "", notice_effective=date,
+                              effective_basis="notice", locator={"instruction": instruction["ordinal"]})
+                ended = make_revision(row["item_id"], {"제목": row["title"], "path": row["path"]}, date, "", "삭제", source)
+                ended["supersedes"], row["valid_to"] = row["revision_id"], date
+                if (row["source"].get("unverified_from") or "") >= date:
+                    del row["source"]["unverified_from"]
+                    row["source"].pop("end_unknown", None)
+                histories[row["item_id"]].append(ended)
 
 
 def flag_unapplied(histories, documents, issues):
@@ -407,6 +459,10 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
             tail = open_history(histories, entry)
             entry["old_identity"] = tail and {"path": tail["path"], "항목": tail["source"].get("item") or "", "제목": tail["title"]}
             entry.update({"path": tail["path"]} if tail else {"action": "신설"})
+        if twin := printed_twice(histories, entry, date):
+            outcomes[id(entry)] = {"outcome": "applied", "item_id": twin["item_id"],
+                                   "revision_id": twin["revision_id"], "valid_from": date}
+            continue
         old_identity = entry["old_identity"]
         new_key = item_key(entry)
         old_key = item_key(old_identity) if old_identity else new_key
@@ -565,6 +621,7 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
         reconciliation.extend(reconciled)
     end_successions(histories, documents, successions)
     link_moved(histories, documents, outcomes, successions)
+    end_withdrawn(histories, documents)
     flag_unapplied(histories, documents, issues)
     revisions = [revision for _, history in sorted(histories.items()) for revision in history]
     verify_revisions(revisions)

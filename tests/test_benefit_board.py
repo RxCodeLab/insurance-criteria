@@ -67,6 +67,24 @@ def test_question_sheets_are_not_taken_for_the_notice(board):
     assert (ordinal, name[:13]) == (1, "(제2026-250호) ")
 
 
+def test_a_file_name_without_the_particle_still_names_the_rule():
+    assert benefit_board.RULE_LETTERS in benefit_board.letters("(제2018-101호) 요양급여 적용기준 및 방법에 관한 세부사항 일부개정.hwp")
+    assert benefit_board.RULE_LETTERS not in benefit_board.letters("요양급여비용 청구방법 세부사항.hwp")
+
+
+def test_a_stay_posted_after_the_last_review_is_named(capsys, monkeypatch):
+    rows = [("1500001", "고시아님", RULE + " 집행정지 해제 안내", "2027-01-05"),
+            ("1500000", "안내", "「약제 급여 목록 및 급여 상한금액표」 집행정지 안내", "2027-01-04"),
+            ("1488892", "고시아님", RULE + " 집행정지 연장 안내", "2026-01-29")]
+    stays = [{"reviewed_on": "20261225"}]
+    waiting = benefit_board.unreviewed_stays(stays, lambda url: listing(rows).encode())
+    assert [row["post"] for row in waiting] == ["1500001"]
+    monkeypatch.setattr(benefit, "board_versions", lambda *_: ([], []))
+    monkeypatch.setattr(benefit, "unreviewed_stays", lambda _: waiting)
+    benefit.with_board_notices(LAW, LAW, [], stays)
+    assert "집행정지 안내 검토 대기 20270105" in capsys.readouterr().out
+
+
 def test_an_unreachable_board_keeps_the_stored_notices(monkeypatch, capsys):
     stored = {"행정규칙일련번호": "mohw-1492722", "시행일자": "20261201", "발령일자": "20261130", "발령번호": "2026-250",
               "행정규칙명": benefit.RULE_NAME}

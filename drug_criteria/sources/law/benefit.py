@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from drug_criteria.contracts.notice_links import board_post, notice_sequence
+from drug_criteria.contracts.notice_links import board_post, notice_sequence, notice_url
 from drug_criteria.contracts.research_paths import BENEFIT_RAW
 from drug_criteria.infra.attachment_refresh import AttachmentRefresh
 from drug_criteria.infra.attachment_urls import validate_attachment_file
@@ -22,7 +22,7 @@ from drug_criteria.infra.common import (
 )
 from drug_criteria.infra.http import FetchSession, current_session
 from drug_criteria.sources.law.benefit_board import (
-    EXTRA_FORMATS, RULE_NAME, STEM, board_attachments, board_versions, same_notice,
+    EXTRA_FORMATS, RULE_NAME, STEM, board_attachments, board_versions, same_notice, unreviewed_stays,
 )
 from drug_criteria.sources.law.drug import (
     LIST_URL,
@@ -401,10 +401,12 @@ def fetch_versions(versions, *, offline, refresh):
                 yield item, attachments
 
 
-def with_board_notices(versions, previous, known):
+def with_board_notices(versions, previous, known, stays=()):
     """Add the notices only the Ministry's board carries. While the board is unreachable the stored ones stay."""
     try:
         missing, posts = board_versions(versions, known)
+        for post in unreviewed_stays(stays) if stays else ():
+            print(f"집행정지 안내 검토 대기 {post['registered']} {post['title']} ({notice_url('mohw-' + post['post'])})", flush=True)
     except RuntimeError as exc:  # Every failed request ends here; an unexpected page is a ValueError and stops the run.
         print("복지부 고시 게시판에 연결할 수 없어 지난 수집 목록을 유지합니다", file=sys.stderr, flush=True)
         note_failure(exc)

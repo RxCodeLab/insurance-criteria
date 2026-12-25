@@ -4,7 +4,7 @@ import unicodedata
 from collections import defaultdict
 
 from drug_criteria.l1.benefit_patch import letters_shown
-from drug_criteria.l1.benefit_records import item_id, item_key, key_text, make_revision, record_issue
+from drug_criteria.l1.benefit_records import flag_uncertainty, item_id, item_key, key_text, make_revision, record_issue
 from drug_criteria.parsing.benefit import instruction_title
 
 
@@ -49,6 +49,17 @@ def open_editions(histories):
     return held
 
 
+def retitled(groups, taken, printed, row):
+    """The criterion that a later rule prints under another title: the same part, start day and wording."""
+    words, part = letters(row["text"]), place_key(row["path"], "")[0]
+    found = [history for (chapter, title), histories in groups.items() if chapter == part and (chapter, title) not in printed
+             for history in histories
+             if history[-1]["item_id"] not in taken and row["start"] and history[-1]["valid_from"] == row["start"]
+             and letters_shown(row["text"], history[-1]["text"])[0] > 0.9 and letters_shown(history[-1]["text"], row["text"])[0] > 0.9]
+    exact = [history for history in found if letters(history[-1]["text"]) == words]
+    return exact if len(exact) == 1 else found if len(found) == 1 else []
+
+
 def printed_edition(identifier, book, row):
     source = dict(book["source"], locator=row["locator"], item=row["항목"], baseline_origin="rulebook",
                   enacted_by=row["notice"], earlier_history_unknown=True)
@@ -60,6 +71,7 @@ def printed_edition(identifier, book, row):
 def apply_rulebook(book, histories, aliases, claims, issues):
     """Add what the rule prints and we do not hold, complete what we hold in part, and report where the words differ."""
     held, seen = open_editions(histories), set()
+    printed = {place_key(row["path"], row["제목"]) for row in book["rows"]}
     for row in book["rows"]:
         if row["start"] and row["start"] > book["effective"]:
             # The rule already prints a criterion that starts later. Its amendment brings it.
@@ -72,6 +84,7 @@ def apply_rulebook(book, histories, aliases, claims, issues):
         if len(found) > 1:
             record_issue(issues, entry, "전문의 기준과 같은 제목의 이력이 여럿임")
             continue
+        found = found or retitled(held, seen, printed, row)
         if not found:
             key = claimed_key(claims, row)
             identifier = item_id(key)
@@ -85,6 +98,7 @@ def apply_rulebook(book, histories, aliases, claims, issues):
         history = found[0]
         held_edition, identifier = history[-1], history[-1]["item_id"]
         seen.add(identifier)
+        aliases.setdefault(item_key(row), identifier)
         source, start = held_edition["source"], held_edition["valid_from"]
         same = letters(held_edition["text"]) == letters(row["text"])
         details = {"item_id": identifier, "revision_id": held_edition["revision_id"]}
@@ -109,5 +123,8 @@ def apply_rulebook(book, histories, aliases, claims, issues):
                          agreement=round(letters_shown(row["text"], held_edition["text"])[0], 3), **details)
     for history in [history for group in held.values() for history in group]:
         if history[-1]["item_id"] not in seen and (history[-1]["valid_from"] or "0") <= book["effective"]:
+            if history[-1]["source"].get("baseline_origin") == "rulebook":
+                # An earlier rule printed it, this one does not, and no notice says when it ended.
+                flag_uncertainty(history[-1], book["effective"])
             record_issue(issues, {"source": dict(book["source"], locator={})}, "전문에서 찾지 못한 기준",
                          item_id=history[-1]["item_id"], revision_id=history[-1]["revision_id"])

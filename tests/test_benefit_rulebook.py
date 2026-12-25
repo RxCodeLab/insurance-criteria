@@ -51,7 +51,7 @@ def test_a_table_of_the_fields_of_one_criterion_is_not_read_as_criteria(printed)
 
 def test_a_heading_cut_short_is_completed_from_the_outline(printed):
     whole = "Ⅳ. 요양급여의 기준에 관한 규칙 제10조에 의거 신청된 항목"
-    rows = printed([table(0, 5, [("", "제목", "포함됨.\n(고시 제2000-73호)")])],
+    rows = printed([table(0, 5, [("", "수술포의 인정 여부", "포함됨.\n(고시 제2000-73호)")])],
                    {(0, 1): "Ⅰ. 행위", (0, 3): whole[:20] + "..."}, [whole, whole + " 665"])
     assert rows[0]["path"] == [whole]
 
@@ -107,6 +107,23 @@ def test_words_that_differ_are_reported_and_neither_side_is_overwritten():
 
 def test_a_held_criterion_the_rule_no_longer_prints_is_reported():
     assert applied([], edition("충수절제술", "20161101", "산정함."))[2] == ["전문에서 찾지 못한 기준"]
+
+
+def test_a_later_rule_that_retitles_a_criterion_continues_it():
+    text = "가. 산정 대상: 충수절제술을 시행한 경우\n나. 횟수: 입원 기간 중 1회"
+    held = edition("충수절제술의 산정여부", "20161101", text)
+    histories, aliases, issues = applied([row("충수절제술 급여기준", text.replace("1회", "1회."))], held)
+    assert list(histories.values()) == [[held]] and not issues
+    assert aliases[item_key(row("충수절제술 급여기준", ""))] == held["item_id"]
+    # Another criterion of that day with other words, and one the rule still prints itself, are not taken for it.
+    assert len(applied([row("충수절제술 급여기준", "전혀 다른 내용")], held)[0]) == 2
+    assert len(applied([row("충수절제술 급여기준", text), row("충수절제술의 산정여부", text)], held)[0]) == 2
+
+
+def test_a_criterion_of_an_earlier_rule_that_the_later_one_leaves_out_is_unconfirmed_from_then():
+    held = edition("충수절제술", "20161101", "산정함.", baseline_origin="rulebook")
+    applied([], held)
+    assert held["source"]["unverified_from"] == "20180701" and held["valid_to"] is None
 
 
 def test_an_amendment_continues_the_criterion_of_the_rule():

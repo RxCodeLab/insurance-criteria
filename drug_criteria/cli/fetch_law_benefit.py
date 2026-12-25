@@ -2,6 +2,7 @@ import argparse
 import sys
 from contextlib import closing, nullcontext
 
+from drug_criteria.contracts.paths import BENEFIT_STAYS
 from drug_criteria.contracts.research_paths import BENEFIT_BOARD, BENEFIT_LINEAGE, BENEFIT_VERSIONS
 from drug_criteria.infra.attachment_refresh import AttachmentRefresh
 from drug_criteria.infra.checked_files import write_checked_json
@@ -33,7 +34,7 @@ def collect(args):
             versions, related = list_versions()
             previous = previous_benefit_versions(BENEFIT_VERSIONS)
             versions, posts = with_board_notices(
-                versions, previous, read_json(BENEFIT_BOARD) if BENEFIT_BOARD.exists() else [])
+                versions, previous, read_json(BENEFIT_BOARD) if BENEFIT_BOARD.exists() else [], read_json(BENEFIT_STAYS))
             verify_lineage(previous, versions, related)
         selected = set(args.seq or ())
         if selected - {item["행정규칙일련번호"] for item in versions}:

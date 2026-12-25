@@ -19,12 +19,15 @@ EXTRA_FORMATS = frozenset({"xlsx"})
 # The day after the notice of the first whole rule (2017-173) was issued.
 FIRST_DAY = "20170927"
 DRUG_DEPARTMENT = "보험약제과"
-RULE_LETTERS = re.sub(r"[^가-힣]", "", STEM)
 SHOWN_PAGE = re.compile(r'class="current">\s*페이지\s*<strong>(\d+)</strong>\s*/\s*<b>(\d+)</b>')
 
 
 def letters(text):
-    return re.sub(r"[^가-힣]", "", text)
+    """Korean letters alone, without 의: file names print 요양급여 적용기준 for 요양급여의 적용기준."""
+    return re.sub(r"[^가-힣]|의", "", text)
+
+
+RULE_LETTERS = letters(STEM)
 
 
 def listed_rows(html):
@@ -38,7 +41,7 @@ def listed_rows(html):
 
 
 def rule_posts(get=http_get):
-    """Every post since 2018 whose title names this rule, as the board lists them."""
+    """Every post since FIRST_DAY whose title names this rule, as the board lists them."""
     posts, page, last = {}, 1, 1
     while page <= last:
         html = get(board_url(act="list", keyField="TITLE", keyWord="세부사항", nPage=page)).decode("utf-8")
@@ -52,6 +55,14 @@ def rule_posts(get=http_get):
         page += 1
     return sorted((row for row in posts.values() if row["registered"] >= FIRST_DAY and RULE_LETTERS in letters(row["title"])),
                   key=lambda row: (row["registered"], int(row["post"])))
+
+
+def unreviewed_stays(stays, get=http_get):
+    """Posts on a court stay, or its end, that are newer than the last review. Those on the drug price list stay out."""
+    reviewed = max((stay["reviewed_on"] for stay in stays), default=FIRST_DAY)
+    html = get(board_url(act="list", keyField="TITLE", keyWord="집행정지", nPage=1)).decode("utf-8")
+    return [row for row in listed_rows(html) if row["registered"] > reviewed
+            and not re.search(r"약제\s*급여\s*목록", row["title"])]
 
 
 def rule_files(html, post):

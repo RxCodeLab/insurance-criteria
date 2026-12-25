@@ -378,7 +378,7 @@ def corroborates_successor(entry, previous, following):
 
 
 ANNEX_OMISSION = re.compile(
-    r"(?:(?:\(\d+\)|[가-힣0-9]+[.)])\s*~\s*(?:\(\d+\)|[가-힣0-9]+[.)])\s*)?"
+    r"(?:(?:\(\d+\)|[가-힣0-9]+[.)]?)\s*~\s*(?:\(\d+\)|[가-힣0-9]+[.)])\s*)?"
     rf"(?:{OMISSION.pattern}|<현\s*행\s*으\s*로\s*유\s*지>)")
 
 

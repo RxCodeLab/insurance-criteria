@@ -14,7 +14,7 @@ from drug_criteria.parsing.sheet_tables import sheet_tables
 from drug_criteria.parsing.table_placement import _nested_cell_lines
 
 
-PARSER_VERSION = "benefit-tables-16"
+PARSER_VERSION = "benefit-tables-17"
 
 
 SHADOW_PARSER_VERSION = "benefit-tables-9-shadow"
@@ -31,6 +31,13 @@ NEW_HEADER = re.compile(r"(?:개정|변경|개선)(?:안|기준|\(안\))?|정정
 
 
 TOP = re.compile(r"^(?:[Ⅰ-Ⅻ]+|[IVX]+)\s*[.．]\s*\S")
+# 2019-80 prints "Ⅲ, 치료재료" and 2019-111 "Ⅲ 치료재료".
+UNDOTTED_TOP = re.compile(r"^([Ⅰ-Ⅻ]+)(?:\s*,|\s)\s*(?=\S)")
+DIVISION = re.compile(r"^제\s*\d+\s*부\s*\S")
+# "2장 검사료" is printed for "제2장 검사료".
+BARE_CHAPTER = re.compile(r"^(\d+)\s*장(?=\s*\S)")
+# The number of an attachment, alone on the line above it.
+ATTACHED = re.compile(r"[(\[<]\s*별첨\s*\d*\s*[)\]>](?:\s*세부기준)?")
 
 
 CHAPTER = re.compile(r"^제\s*\d+(?:[·ㆍ]\d+)?\s*(장|절|관)\s*\S")
@@ -42,12 +49,12 @@ ANNEX = re.compile(r"^[\[<]?(?:별표|별지|별첨)\s*(?:제?\s*\d|[\]>])")
 NUMBERED = re.compile(r"^\d+\s*[.．]\s*\S")
 
 
-MARK = re.compile(r"^[-<〈《\[(]?(신설|삭제)[->〉》\])]?$")
+MARK = re.compile(r"(?:[-<〈《\[(]?(?:신설|삭제)[->〉》\])]?)+")
 # The whole body of a criterion that a notice withdraws, in one or more columns.
 WITHDRAWN = re.compile(r"(?:[<〈《\[(]\s*삭\s*제\s*[>〉》\])][\s|]*)+")
 
 
-SAME = r"(?:현\s*행\s*과\s*(?:같\s*음|동\s*일)|현\s*행\s*유\s*지|변\s*[경동]\s*없\s*음)"
+SAME = r"(?:현\s*행\s*과\s*(?:같\s*음|동\s*일)|현\s*행\s*유\s*지|변\s*[경동]\s*없\s*음|좌\s*동)"
 
 
 OMISSION = re.compile(rf"[<〈《【〔『\[(]\s*(?:이\s*하\s*)?(?:생\s*략|[중전후]\s*략|{SAME})\s*[>〉》】〕』\])]"
@@ -98,6 +105,13 @@ def compact(value):
     return re.sub(r"\s+", "", normalize_punctuation(value))
 
 
+def mark(value):
+    """신설 or 삭제 when the cell holds nothing else, printed once or once per line."""
+    value = compact(value)
+    words = set(re.findall("신설|삭제", value)) if MARK.fullmatch(value) else ()
+    return words.pop() if len(words) == 1 else None
+
+
 def cell_text(cell):
     return normalize_punctuation("\n".join(_nested_cell_lines(cell["text"], cell.get("nested", []))))
 
@@ -108,9 +122,9 @@ def locator(table, cells, start, end):
         row, columns = table["inside"]
         return {"table": table["index"], "rows": [row, row], "detail_rows": [start, end],
                 "cells": sorted({(row, columns[cell["col"] // 2]) for cell in cells})}
-    return {"table": table["index"], "rows": [start, end], "cells": sorted(
-        { (cell["row"], cell["col"]) for cell in cells }
-    )}
+    inner = sorted({cell["inner_row"] for cell in cells if "inner_row" in cell})
+    return {"table": table["index"], "rows": [start, end], **({"detail_rows": [inner[0], inner[-1]]} if inner else {}),
+            "cells": sorted({cell.get("place") or (cell["row"], cell["col"]) for cell in cells})}
 
 
 def side_by_side(table):
@@ -132,11 +146,14 @@ def side_by_side(table):
             "cells": header + cells}
 
 
-def detail_cells(cell):
-    """The rows of the 구분 | 세부기준 table that a "(별첨) 세부기준" cell holds. Each row is a criterion of its own."""
+DETAIL_HEADER, PLAIN_HEADER = ["구분", "세부기준"], ["제목", "세부인정사항"]
+
+
+def detail_cells(cell, headers=(DETAIL_HEADER,)):
+    """The rows of the table that a "(별첨) 세부기준" cell or a cell without text holds. Each row is a criterion of its own."""
     while re.fullmatch(r"(?:\(별첨\)?세부기준\)?)?", compact(cell["text"])) and len(cell.get("nested") or ()) == 1:
         inner = cell["nested"][0]
-        if ([compact(c["text"]) for c in inner["cells"] if c["row"] == 0] == ["구분", "세부기준"]
+        if ([compact(c["text"]) for c in inner["cells"] if c["row"] == 0] in headers
                 and {(c["col"], c["col"] + c["colSpan"]) for c in inner["cells"]} <= {(0, 1), (1, inner["cols"]), (0, inner["cols"])}):
             return [dict(c, colSpan=min(c["colSpan"], 2 - c["col"])) for c in inner["cells"] if c["row"]]
         if len(inner["cells"]) != 1:
@@ -158,15 +175,51 @@ def detail_table(index, row, sides):
             "cells": header + cells, "inside": (row, [col for col, _ in sides])}
 
 
+def spread_details(table):
+    """Beside a header and the old rows below it, one tall new cell may hold as many criteria as a table of their own.
+    Set each of them beside the old row it follows, in order. An old row printed earlier in the table was divided."""
+    columns = next((cols for row in range(min(8, table["rows"]))
+                    if (cols := comparison_columns([c for c in table["cells"] if c["row"] == row]))), None)
+    if not columns:
+        return table
+    (left, middle), (start, end) = columns
+    old = {}
+    for cell in sorted(table["cells"], key=lambda c: (c["row"], c["col"])):
+        if left <= cell["col"] < middle:
+            old.setdefault(cell["row"], []).append(cell)
+    names = {row: tuple(compact(c["text"]) for c in cells[:2]) for row, cells in old.items()}
+    for cell in table["cells"]:
+        rows = range(cell["row"] + 1, cell["row"] + cell["rowSpan"])
+        if (cell["col"], cell["colSpan"]) != (start, end - start) or not field_map(old.get(cell["row"], ()), (left, middle)):
+            continue
+        inner = detail_cells(cell)
+        if (not inner or {c["row"] for c in inner} != {row - cell["row"] for row in rows}
+                or any(len(old.get(row, ())) < 3 for row in rows)):
+            continue
+        divided = {row for row in rows if names[row] in {names[above] for above in names if above < cell["row"]}}
+        place = {"place": (cell["row"], start)}
+        fresh = [dict(cell, rowSpan=1, colSpan=1, text="제목", nested=[], **place),
+                 dict(cell, rowSpan=1, col=start + 1, colSpan=end - start - 1, text="세부인정사항", nested=[], **place)]
+        fresh += [dict(c, row=cell["row"] + c["row"], col=start + c["col"], inner_row=c["row"],
+                       colSpan=1 if c["col"] == 0 else end - start - 1, **place) for c in inner]
+        kept = [dict(c, text="<신설>", nested=[]) if c["row"] in divided and left <= c["col"] < middle else c
+                for c in table["cells"] if c is not cell]
+        return dict(table, cells=kept + fresh)
+    return table
+
+
 def split_details(table, *, count):
     """Take the rows that hold only such cells, one for each side, out of a table: the rest and [(row, its criteria as a table)]."""
     by_row = {}
     for cell in table["cells"]:
         by_row.setdefault(cell["row"], []).append(cell)
     found = []
+    # Only a comparison table without criteria rows of its own holds them as a table on each side.
+    plain = count == 2 and not any(field_map(cells, (0, table["cols"])) for cells in by_row.values())
+    headers = (DETAIL_HEADER, PLAIN_HEADER) if plain else (DETAIL_HEADER,)
     for row, cells in sorted(by_row.items()):
-        sides = [(cell["col"], rows) for cell in cells if (rows := detail_cells(cell))]
-        if len(sides) == count and all(detail_cells(cell) or cell["col"] > sides[-1][0] for cell in cells):
+        sides = [(cell["col"], rows) for cell in cells if (rows := detail_cells(cell, headers))]
+        if len(sides) == count and all(detail_cells(cell, headers) or cell["col"] > sides[-1][0] for cell in cells):
             found.append((row, detail_table(table["index"], row, sides)))
     rows = {row for row, _ in found}
     return (dict(table, cells=[c for c in table["cells"] if c["row"] not in rows]) if rows else table), found
@@ -186,9 +239,14 @@ def heading_path(path, value):
     saw_top = False
     for line in value.splitlines():
         line = line.strip()
-        if not line:
+        if not line or headings and mark(line):
             continue
+        line = BARE_CHAPTER.sub(r"제\1장", UNDOTTED_TOP.sub(r"\1. ", line))
         match = CHAPTER.match(line)
+        if DIVISION.match(line) and not saw_top and headings and headings[0][0] == 0:
+            # "Ⅵ. 요양병원 제2부 …" printed over two rows reads like the same heading printed in one.
+            headings = [(0, re.sub(r"\s+제\s*\d+\s*부\s.*$|\s+일반사항$", "", headings[0][1]) + f" {line}")]
+            continue
         if TOP.match(line):
             level = 0
             saw_top = True
@@ -241,7 +299,7 @@ def shadow_continuation(active, row, values, covered, by_row, bounds, fields):
     body_column = active["body_column"]
     if fields["body"] != body_column or any(
             c["col"] < body_column or c["col"] + c["colSpan"] > hi
-            or ANNEX.match(c["text"].strip()) or MARK.fullmatch(compact(c["text"]))
+            or ANNEX.match(c["text"].strip()) or mark(c["text"])
             or heading_path([], c["text"]) or c.get("nested") for c in values):
         return False
     layout = tuple((c["col"], c["colSpan"]) for c in covered if body_column <= c["col"] < hi)
@@ -274,7 +332,7 @@ def shifted_fields(row, covered, by_row, bounds, fields, path):
             and title["rowSpan"] > 1 and item["text"].strip() and title["text"].strip()
             and body["text"].strip() and not any(c.get("nested") for c in (item, title))
             and not any(pattern.search(title["text"]) for pattern in (OMISSION, ANNEX))
-            and not MARK.fullmatch(compact(title["text"]))):
+            and not mark(title["text"])):
         return None
     opposite = [c for c in sorted(by_row[row], key=lambda c: c["col"]) if c["col"] < lo]
     if len(opposite) < 3:
@@ -315,7 +373,7 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
             by_row.setdefault(row, []).append(cell)
     path, fields = list(heading), None
     records, unresolved, payload_rows = [], [], set()
-    active = None
+    active = attached = None
     section_bounds = dict(sections)
     for row in range(table["rows"]):
         if row in section_bounds:
@@ -336,8 +394,9 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
             active = None
             continue
         new_fields = field_map(anchors, (lo, hi))
-        if new_fields:
-            fields = new_fields
+        if new_fields or fields and "제목" in {compact(c["text"]) for c in anchors if c["col"] in (fields.get("item"), fields["title"])}:
+            # A header may be printed again for one row, with other names for the columns of the text.
+            fields = new_fields or fields
             active = None
             continue
         if not values:
@@ -350,12 +409,31 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
             continue
         if len(values) == 1 and values[0]["col"] == lo and values[0]["colSpan"] >= hi - lo:
             heading = heading_path(path, values[0]["text"])
-            if heading is not None and not MARK.fullmatch(compact(values[0]["text"])):
+            if heading is not None and not mark(values[0]["text"]):
                 path = heading
                 active = None
                 continue
-        payload_rows.add(row)
+            if ATTACHED.fullmatch(values[0]["text"].strip()):
+                active, attached = None, row
+                continue
+            if OMISSION.fullmatch(values[0]["text"].strip()):
+                active = None
+                continue
+            lines = values[0]["text"].strip().splitlines()
+            if attached == row - 1 and len(lines) > 1 and not mark(values[0]["text"]):
+                # An attachment printed in one cell: its title, then its text.
+                payload_rows.add(row)
+                close_marker(records, row)
+                records.append({"row": row, "end": row + values[0]["rowSpan"], "title": lines[0].strip(), "item": "",
+                                "path": [text for _, text in path], "cells": values,
+                                "body": [cell_text(values[0]).split("\n", 1)[1].strip()]})
+                active = None
+                continue
         material = material_fields(path, covered, (lo, hi))
+        if material and compact(covered[0]["text"]) == "제목":
+            active = None
+            continue
+        payload_rows.add(row)
 
         item_column = lo if fields and "item" in fields and not material else None
         item = next((c for c in covered if c["col"] == item_column), None)
@@ -376,21 +454,28 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
                          and all(c["col"] >= row_fields["body"] for c in values)
                          and not opposite_opens(by_row, row, (lo, hi), fields))
         identity_markers = [c for c in values if not row_fields or c["col"] != row_fields.get("item")
-                            or (c["colSpan"] > 1 and MARK.fullmatch(compact(c["text"])))]
-        markers = [MARK.fullmatch(compact(c["text"])) for c in identity_markers]
+                            or (c["colSpan"] > 1 and mark(c["text"]))]
+        markers = [mark(c["text"]) for c in identity_markers]
+        if (markers and all(markers) and records and records[-1].get("marker") == markers[0] and len(set(markers)) == 1
+                and row < records[-1]["end"] and active is None):
+            records[-1]["cells"] = records[-1]["cells"] + values
+            continue
         if (not clause_marker and (active is None or row >= active["end"]) and markers
                 and (row_fields is None or any(c["col"] <= row_fields["title"] for c in identity_markers)
                      or not any(c["col"] == row_fields["title"] for c in values))
-                and all(markers) and len({match[1] for match in markers}) == 1):
+                and all(markers) and len(set(markers)) == 1):
             close_marker(records, row)
-            records.append({"marker": markers[0][1], "row": row,
+            records.append({"marker": markers[0], "row": row,
                             "end": max(c["row"] + c["rowSpan"] for c in values), "cells": values})
             active = None
             continue
         if row_fields is None:
 
+            edges = [c["col"] for c in covered] + [hi]
             row_fields = ({"item": lo, "title": lo + 1, "body": lo + 2} if hi - lo == 3
-                      else {"title": lo, "body": lo + 1} if hi - lo == 2 else None)
+                          else {"title": lo, "body": lo + 1} if hi - lo == 2
+                          else {"item": lo, "title": edges[1], "body": edges[2]}
+                          if len(covered) == 3 and edges[1:] == [c["col"] + c["colSpan"] for c in covered] else None)
         # Some tables move the item and title edges by one column partway down.
         shifted = None
         if active and active.get("shifted_title") in covered and row < active["end"]:
@@ -409,7 +494,7 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
                 row_fields = active["row_fields"]
         if continuation:
             active["end"] = max(active["end"], row + 1)
-        elif not title or not title["text"].strip() or MARK.fullmatch(compact(title["text"])):
+        elif not title or not title["text"].strip() or mark(title["text"]):
             unresolved.append((row, values, "제목 열 또는 셀을 판별할 수 없음"))
             active = None
             continue
@@ -442,7 +527,7 @@ def side_rows(table, bounds, whole_rows, sections=(), *, heading=(), extend_body
 def parse_comparison(table, *, heading=(), shadow=False):
     if shadow:
         return comparison_with_layout(table, heading=heading, extend_body=True, shadow=True)
-    table, details = split_details(table, count=2)
+    table, details = split_details(spread_details(table), count=2)
     result = comparison_without_details(table, heading=heading)
     if result is None or not details:
         return result
@@ -516,6 +601,15 @@ def comparison_with_layout(table, *, extend_body, heading=(), shadow=False):
     shared = {r: c[0]["text"] for r, c in by_row.items()
               if len(c) == 1 and c[0]["colSpan"] == table["cols"]}
     left, right = columns
+    opening = min(row for row, cells in by_row.items() if comparison_columns(cells))
+    for row, cells in by_row.items():
+        # A heading printed once, above the columns of a spreadsheet or on the old side alone, holds for both sides.
+        written = [c for c in cells if c["text"].strip()]
+        if (len(written) == 1 and written[0]["col"] == left[0]
+                and (row < opening or written[0]["colSpan"] >= left[1] - left[0] and written[0]["rowSpan"] == 1
+                     and heading_path([(0, "")], written[0]["text"]) and not mark(written[0]["text"])
+                     and not ANNEX.match(written[0]["text"].strip()))):
+            shared.setdefault(row, written[0]["text"])
     remarks = [c["col"] for row in sorted(by_row)[:8] for c in by_row[row]
                if right[0] < c["col"] < right[1] and compact(c["text"]) == "비고"]
     if remarks:
@@ -785,8 +879,11 @@ def annex_entries(instructions, comparisons, annex, titled):
         for title, rows in annex.items():
             # An instruction may name "간이검사란" for the title "간이검사의 급여기준", and leave out a leading code such as 가15.
             short = re.sub(r"^[가-힣]{1,2}\d+|의?급여기준$", "", title)
+            item = instruction_title(rows[0][1]["item"])
+            coded = re.match(r"[가-힣]{1,2}\d", item) and len(item) >= 8 and item in words and sum(
+                instruction_title(row["item"]) == item for printed in annex.values() for _, row in printed) == 1
             if (title in known or len(rows) != 1 or not heading
-                    or not (len(title) >= 6 and title in words or len(short) >= 12 and short in words)
+                    or not (len(title) >= 6 and title in words or len(short) >= 12 and short in words or coded)
                     or not (whole := whole_annex(*rows[0]))):
                 continue
             known.add(title)

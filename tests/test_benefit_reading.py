@@ -537,3 +537,146 @@ def test_a_table_that_belongs_to_a_criterion_stays_in_its_text():
     table["cells"][-1].update(detail(("성인", "2회"), ("소아", "3회")), text="다음과 같이 함")
     (entry,), issues, _, _ = parse_comparison(table)
     assert not issues and "소아" in entry["new_text"]
+
+
+# --- shapes found in the notices that only the Ministry's board has ---
+
+def test_a_heading_without_its_dot_or_number_word_is_still_a_heading():
+    body = [*pair(("검사 A", "검사 A의 급여기준", "종전"), ("검사 A", "검사 A의 급여기준", "변경"))]
+    for printed, path in ((("Ⅲ, 치료재료\n제2장 검사료",), ["Ⅲ. 치료재료", "제2장 검사료"]),
+                          (("Ⅲ 치료재료\n2장 검사료",), ["Ⅲ. 치료재료", "제2장 검사료"]),
+                          (("Ⅵ. 요양병원 제2부 환자군", "제3부 행위"), ["Ⅵ. 요양병원 제3부 행위"])):
+        table = grid([HEADER, LABELS, *([(0, text, 1, 6)] for text in printed), body])
+        entry, = parse_comparison(table)[0]
+        assert entry["path"] == path
+
+
+def test_a_heading_printed_on_the_old_side_alone_holds_for_both():
+    table = grid([HEADER, LABELS, [(0, "Ⅰ. 행위\n제2장 검사료", 1, 3), (3, "", 1, 3)],
+                  pair(("검사 A", "검사 A의 급여기준", "종전"), ("검사 A", "검사 A의 급여기준", "변경"))])
+    (entry,), failures, _, _ = parse_comparison(table)
+    assert not failures and entry["path"] == entry["old_identity"]["path"] == ["Ⅰ. 행위", "제2장 검사료"]
+
+
+def test_a_mark_printed_once_per_line_or_over_several_rows_is_one_mark():
+    first, second = (("검사 A", "검사 A의 급여기준", LONG), ("검사 B", "검사 B의 급여기준", LONG))
+    entry, = read([(0, "<신설>\n<신설>", 1, 3), *[(3 + n, text, 1, 1) for n, text in enumerate(first)]])
+    assert entry["action"] == "신설"
+    entries = read([(0, "<신설>", 2, 1), (1, "<신설>", 1, 2), *[(3 + n, text, 1, 1) for n, text in enumerate(first)]],
+                   [(1, "<신설>", 1, 2), *[(3 + n, text, 1, 1) for n, text in enumerate(second)]])
+    assert [(entry["action"], entry["제목"]) for entry in entries] == [("신설", first[1]), ("신설", second[1])]
+
+
+def test_an_attachment_printed_in_one_cell_gives_its_title_and_text():
+    entry, = read([(0, "(별첨 1)", 1, 3), (3, "(별첨 1)", 1, 3)],
+                  [(0, "초음파 검사 범위\n가. 상복부", 1, 3), (3, "초음파 검사 범위\n가. 상복부\n나. 하복부", 1, 3)])
+    assert (entry["제목"], entry["old_text"], entry["new_text"]) == ("초음파 검사 범위", "가. 상복부", "가. 상복부\n나. 하복부")
+
+
+def test_a_row_that_only_says_the_rest_is_left_out_is_no_criterion():
+    entries = read(pair(("검사 A", "검사 A의 급여기준", "종전"), ("검사 A", "검사 A의 급여기준", "변경")),
+                   [(0, "<이하 생략>", 1, 3), (3, "<이하 현행과 같음>", 1, 3)])
+    assert [entry["제목"] for entry in entries] == ["검사 A의 급여기준"]
+
+
+def test_a_header_printed_again_is_no_criterion():
+    again = ("항목", "제목", "분류항목")
+    entries = read(pair(again, again), pair(("검사 A", "검사 A의 급여기준", "종전"), ("검사 A", "검사 A의 급여기준", "변경")))
+    assert [entry["제목"] for entry in entries] == ["검사 A의 급여기준"]
+    material = grid([[(0, "현행", 1, 2), (2, "개정", 1, 2)], [(0, "Ⅲ. 치료재료\n1. 일반사항", 1, 2), (2, "Ⅲ. 치료재료\n1. 일반사항", 1, 2)],
+                     [(0, "제 목", 1, 1), (1, "내 용", 1, 1), (2, "제 목", 1, 1), (3, "내 용", 1, 1)],
+                     [(0, "봉합사 급여기준", 1, 1), (1, "종전", 1, 1), (2, "봉합사 급여기준", 1, 1), (3, "변경", 1, 1)]], cols=4)
+    assert [entry["제목"] for entry in parse_comparison(material)[0]] == ["봉합사 급여기준"]
+
+
+def nested(*rows, height=1, width=3):
+    cells = [{"row": row, "col": column, "text": text, "rowSpan": 1, "colSpan": 1} for row, texts in enumerate(rows)
+             for column, text in enumerate(texts)]
+    return {"text": "", "rowSpan": height, "colSpan": width, "nested": [{"rows": len(rows), "cols": 2, "cells": cells}]}
+
+
+def test_criteria_set_in_a_plain_table_on_each_side_are_read():
+    table = grid([[(0, "현 행", 1, 1), (1, "개 정", 1, 1)], [(0, "Ⅲ. 치료재료\n제4장 처치", 1, 1), (1, "Ⅲ. 치료재료\n제4장 처치", 1, 1)]], cols=2)
+    head = ("제목", "세부인정사항")
+    table["cells"] += [{"row": 2, "col": side, **nested(head, ("수술기구 급여기준", text), width=1)}
+                       for side, text in enumerate(("복강경에 인정함", "복강경·흉강경에 인정함"))]
+    table["rows"] = 3
+    entry, = parse_comparison(table)[0]
+    assert (entry["제목"], entry["old_text"], entry["new_text"]) == ("수술기구 급여기준", "복강경에 인정함", "복강경·흉강경에 인정함")
+    assert entry["path"] == ["Ⅲ. 치료재료", "제4장 처치"]
+
+
+def test_criteria_in_one_tall_new_cell_follow_the_old_rows_beside_it():
+    old = [("다335 촬영", "FDG 산정기준", "종전 FDG"), ("다335-2 촬영", "FP-CIT 및 I-123", "종전 뇌")]
+    table = grid([HEADER, LABELS, SECTION, pair(old[1], ("다329 촬영", "I-123 급여기준", "새 I-123")),
+                  LABELS[:3], *([(n, text, 1, 1) for n, text in enumerate(row)] for row in old)])
+    table["cells"].append({"row": 4, "col": 3, **nested(("구분", "세부기준"), ("FDG 급여기준", "새 FDG"), ("FP-CIT 급여기준", "새 뇌"), height=3)})
+    entries, failures, _, _ = parse_comparison(table)
+    assert not failures
+    assert [(e["action"], (e["old_identity"] or {}).get("제목"), e["제목"], e["new_text"]) for e in entries] == [
+        ("변경", "FP-CIT 및 I-123", "I-123 급여기준", "새 I-123"), ("변경", "FDG 산정기준", "FDG 급여기준", "새 FDG"),
+        ("신설", None, "FP-CIT 급여기준", "새 뇌")]
+    assert entries[1]["locator"]["new"] == {"table": 0, "rows": [5, 5], "detail_rows": [1, 1], "cells": [(4, 3)]}
+
+
+def test_a_range_of_clauses_printed_without_a_dot_is_left_out():
+    held = held_since("20240101", "2024-1", "검사 A의 급여기준",
+                      "1. 적응증: 척추측만증\n2. 횟수: 1회\n3. 치료재료: 금속봉(MAGEC ROD)은 별도 산정함.")
+    change = amended("1~2. <생략>\n3. 치료재료: 금속봉(MAGEC ROD)은 별도 산정함.", "1~2. <현행과 같음>\n3. 치료재료: 금속봉은 별도 산정함.")
+    last, = in_force(consolidate([held, notice("2026-1", "20260101", change)])[0])
+    assert last["text"].replace("\n ", "\n") == "1. 적응증: 척추측만증\n2. 횟수: 1회\n3. 치료재료: 금속봉은 별도 산정함."
+
+
+# --- which criterion an amendment belongs to ---
+
+def held_since(date, number, title, text, item="검사 A"):
+    entry, = read([(0, "<신설>", 1, 3), *[(3 + n, value, 1, 1) for n, value in enumerate((item, title, text))]])
+    return notice(number, date, [entry])
+
+
+def sourced(document):
+    for entry in document["entries"]:
+        entry["source"] = dict(entry["source"], publisher="보건복지부", issued="20190101", attachment_sha256="0" * 64)
+    for instruction in document["instructions"]:
+        instruction["attachment_ordinal"] = 1
+    return document
+
+
+@pytest.mark.parametrize("words", [
+    "Ⅰ. 행위 제2장 검사료 중 자100 비중격 교정술란을 삭제한다.", "Ⅰ. 행위 제2장 검사료 중 비중격 교정술 관련 비성형 술의 산정방법란을 삭제한다."])
+def test_a_criterion_withdrawn_by_the_instruction_alone_ends(words):
+    first = held_since("20180101", "2018-1", "비중격 교정술 관련 비성형술의 산정방법", LONG, item="자100 비중격 교정술")
+    other = amended("종전", "변경")
+    after = sourced(notice("2019-1", "20190101", other, instructions=["Ⅰ. 행위 제2장 검사료 중 검사 A란을 다음과 같이 한다.", words]))
+    rows = [row for row in consolidate([first, after])[0] if row["title"].startswith("비중격")]
+    assert [(row["valid_from"], row["valid_to"], row["status"]) for row in rows] == [
+        ("20180101", "20190101", "in_force"), ("20190101", None, "deleted")]
+    assert rows[1]["source"]["locator"] == {"instruction": 2} and rows[1]["source"]["notice_no"] == "2019-1"
+
+
+def test_an_instruction_that_also_adds_or_quotes_withdraws_nothing():
+    first = held_since("20180101", "2018-1", "비중격 교정술의 산정방법", LONG, item="자100 비중격 교정술")
+    for words in ("Ⅰ. 행위 제2장 검사료 중 자99 고정술란을 신설하고 자100 비중격 교정술란을 삭제한다.",
+                  "Ⅳ. 신의료기술 제2장 검사료 중 자100 비중격 교정술란을 삭제한다."):
+        after = sourced(notice("2019-1", "20190101", amended("종전", "변경"), instructions=[words]))
+        assert [row["status"] for row in consolidate([first, after])[0] if row["title"].startswith("비중격")] == ["in_force"]
+
+
+def test_an_edition_with_the_english_name_added_is_the_same_criterion():
+    first = held_since("20180101", "2018-1", "산전 진찰의 해석적 보고 Interpretative Report", "검사료에 포함됨", item="")
+    entry, = amended("<생략>", "<현행과 같음>", title="산전 진찰의 해석적 보고")
+    entry["old_identity"]["제목"] = "산전 진찰의 해석적 보고"
+    last, = in_force(consolidate([first, notice("2020-1", "20200101", [entry])])[0])
+    assert (last["valid_from"], last["text"]) == ("20200101", "검사료에 포함됨")
+
+
+def test_a_change_the_same_notice_prints_twice_is_applied_once():
+    body = "가. 대상: 강박장애\n나. 연령: 18세 이상"
+    first = held_since("20180101", "2018-1", "신경자극기 설치술의 급여기준", body.replace("18세", "만 18세"))
+    whole, = amended("종전", body, title="신경자극기 설치술의 급여기준")
+    whole.update(old_text=body.replace("18세", "만 18세"), old_identity=dict(whole["old_identity"], 제목="신경자극기 설치술의 급여기준"))
+    again, = amended("가. <생략>\n나. 연령: 만 18세 이상", "가. <현행과 같음>\n나. 연령: 18세 이상", title="신경자극기 설치술의 급여기준정술 급여여부")
+    again["old_identity"]["제목"] = "신경자극기 설치술의 급여기준정술 급여여부"
+    revisions, issues = consolidate([first, notice("2024-1", "20240101", [whole, again])])
+    assert [(row["valid_from"], row["text"]) for row in revisions][-1] == ("20240101", body)
+    assert len({row["item_id"] for row in revisions}) == 1 and not issues
