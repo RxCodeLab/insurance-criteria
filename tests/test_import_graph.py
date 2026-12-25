@@ -437,7 +437,7 @@ ALLOWED_IMPORTS = {
     },
     "l1.mohw_drug": {
         "contracts.criteria_constants", "contracts.drug_l1", "contracts.law_fields", "contracts.ledger_successions",
-        "contracts.text_normalization", "infra.checked_files", "infra.common", "parsing.documents",
+        "contracts.notice_links", "contracts.text_normalization", "infra.checked_files", "infra.common", "parsing.documents",
         "parsing.hira_drug", "storage.l1",
     },
     "parsing.annex_boundaries": {

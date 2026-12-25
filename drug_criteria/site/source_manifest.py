@@ -285,7 +285,7 @@ def compile_search_projection(documents, names, headings, *, paths=None, drug_ed
             fields = presentation(entry, body) if presentation else {}
             verify_index_tables(entry, body, fields)
             public = {"title": entry["title"], "body": body, "notice_number": version["발령번호"],
-                      "effective_date": version["시행일자"], "sequence": sequence,
+                      "effective_date": entry.get("effective_date") or version["시행일자"], "sequence": sequence,
                       **fields}
             if class_no:
                 public.update(key=key, class_header=heading, class_no=class_no, action=entry["action"],

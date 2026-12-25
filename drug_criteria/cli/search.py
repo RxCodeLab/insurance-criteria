@@ -17,7 +17,7 @@ from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.stage4b import dated_path
 from drug_criteria.contracts.site_series import (
     attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, notice_on_day,
-    series_evidence, series_name,
+    series_evidence, series_name, stay_line,
 )
 from drug_criteria.search.local import (
     SIMILAR_NOTE, TIER_LABELS, CriterionGroup, benefit_candidates, offered_words, search_words, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
@@ -816,6 +816,8 @@ def main() -> None:
                     print("    " + line)
             else:
                 print(f"  {revision_header(record['effective_date'], record['notice_number'])} · {label}")
+                if record.get("stay"):
+                    print("  " + stay_line(record["stay"], date_label))
     for target in drug_targets:
         reason = f" · {target['reason']}" if target["reason"] else ""
         print(f"약제 정보: {target['label']} ({target['level']}){reason}")

@@ -24,6 +24,22 @@ class PublicationRecords:
     hira_excluded_ids: frozenset[str] = frozenset()
 
 
+def with_own_dates(documents: list[dict], drug_rows: list[dict]) -> list[dict]:
+    """A criterion can take effect on another day than its notice: the addendum or a lifted stay says so."""
+    own = {row["source"]["locator"]: row for row in drug_rows
+           if row["source"].get("effective_exception") or row["source"].get("stay")}
+
+    def dated(sequence, entry):
+        row = own.get(f'{sequence}:{entry["attachment_ordinal"]}:{entry["block_identity"]}')
+        if row is None:
+            return entry
+        stay = row["source"].get("stay")
+        return {**entry, "effective_date": row["valid_from"], **({"stay": stay} if stay else {})}
+
+    return [{**document, "entries": [dated(document["version"]["행정규칙일련번호"], entry) for entry in document["entries"]]}
+            for document in documents]
+
+
 def hira_document(row: dict) -> dict:
     class_no = row["class_no"]
     url = row["popup_url"]

@@ -25,6 +25,7 @@ function criterionPath(record){
 function stayLine(stay){
   const notice=`고시 제${stay.notice_no}호`,day=dateLabel(stay.from);
   if(stay.state==='lifted')return `${day}부터 집행정지되었다가 ${dateLabel(stay.until)} 해제되어 다시 적용됨`;
+  if(stay.state==='delayed')return `${notice}가 ${day}부터 집행정지되었다가 ${dateLabel(stay.until)}부터 적용됨`;
   const effect=stay.effect?` (${stay.effect})`:'';
   const lasting=stay.checked?`. ${dateLabel(stay.checked)}까지 해제 안내 없음`:'';
   return stay.state==='stayed'?`${notice} 중 이 기준이 집행정지되어 ${day}부터 적용되지 않음${effect}${lasting}`

@@ -98,6 +98,8 @@ def stay_line(stay, date_label):
     notice, day = f'고시 제{stay["notice_no"]}호', date_label(stay["from"])
     if stay["state"] == "lifted":
         return f'{day}부터 집행정지되었다가 {date_label(stay["until"])} 해제되어 다시 적용됨'
+    if stay["state"] == "delayed":
+        return f'{notice}가 {day}부터 집행정지되었다가 {date_label(stay["until"])}부터 적용됨'
     effect = f' ({stay["effect"]})' if stay.get("effect") else ""
     lasting = f'. {date_label(stay["checked"])}까지 해제 안내 없음' if stay.get("checked") else ""
     if stay["state"] == "stayed":

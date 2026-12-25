@@ -203,7 +203,7 @@ SEARCH_PROOF_FIELDS = {
     "mohw_benefit": _NOTICE_PROOF | {"attachment_name", "attachment_ordinal", "end_unknown", "enacted_by", "notice_issued",
                                    "notice_label", "partial", "series", "series_label", "source_locator", "status",
                                    "stay", "unverified_from", "valid_to"},
-    "mohw_drug": _NOTICE_PROOF | {"attachment_ordinal", "coverage_ordinal", "valid_to"},
+    "mohw_drug": _NOTICE_PROOF | {"attachment_ordinal", "coverage_ordinal", "stay", "valid_to"},
     "hira_drug": _NOTICE_PROOF | {"attachment_ordinal", "attribution", "valid_to"},
     "hira_onc": _BOOK_PROOF | {"date_note", "notice_checked_through", "notice_deleted", "notice_earlier_unknown",
                              "notice_intervals", "partial", "unverified_from"},

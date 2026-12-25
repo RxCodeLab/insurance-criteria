@@ -7,6 +7,7 @@ from drug_criteria.contracts.criteria_constants import norm_title
 from drug_criteria.contracts.drug_l1 import PUBLISHED_PLACEMENTS, SPACE, item_key
 from drug_criteria.contracts.law_fields import EFFECTIVE, ISSUED, NUMBER, SEQUENCE
 from drug_criteria.contracts.ledger_successions import checked_successions, successor_source
+from drug_criteria.contracts.notice_links import notice_url
 from drug_criteria.contracts.text_normalization import body_key, normalize_punctuation
 from drug_criteria.infra.common import RAW
 from drug_criteria.infra.common import validate_credential_fields
@@ -39,6 +40,14 @@ EFFECTIVE_EXCEPTIONS = {
     }),
     "2020-79": ("20200508", 3, {"[322]액제형철분제제", "[322]철분주사제"}),
     "2024-100": ("20250101", 2, {"[421]gnrhagonist주사제"}),
+}
+
+
+# A new criterion that a court stayed before it took effect. It applies from the day the Ministry's notice of the lifted stay gives.
+STAYED_STARTS = {
+    ("2020-183", "[119]cholinealfoscerate경구ᆞ시럽ᆞ주사제"): {
+        "notice_no": "2020-183", "from": "20200828", "until": "20250921", "state": "delayed", "url": notice_url("mohw-1487451"),
+    },
 }
 
 
@@ -255,6 +264,10 @@ def entries_for_notice(notice, doc, unplaced, exception=None):
         effective = notice[EFFECTIVE]
         if exception and key in exception[1]:
             effective, _, source["effective_exception"] = exception
+        if stay := STAYED_STARTS.get((notice[NUMBER], key)):
+            if action != "신설":
+                raise ValueError("집행정지로 늦게 시행된 기준은 신설이어야 합니다")
+            effective, source["stay"] = stay["until"], dict(stay)
         record = revision(key, effective, action, entry["title"],
                           ["Ⅱ. 약제", entry["class_header"] or f"[{entry['class_no']}]"], entry["body"], source)
         candidates[record["item_id"]].append((record, entry, attachment))
@@ -625,7 +638,8 @@ def validate_sources(records, notices, normalized, portal_items, unplaced):
                 expected, restored, _ = restore_omissions(original, prior)
             exception = EFFECTIVE_EXCEPTIONS.get(notice[NUMBER])
             has_exception = bool(exception and row["item_id"] in exception[2])
-            expected_date = exception[0] if has_exception else notice[EFFECTIVE]
+            stay = STAYED_STARTS.get((notice[NUMBER], row["item_id"]))
+            expected_date = stay["until"] if stay else exception[0] if has_exception else notice[EFFECTIVE]
             expected_action = entry["action"]
             if (expected_action == "" and notice[NUMBER] in UNMARKED_AMENDMENTS
                     or expected_action == "신설" and source.get("action_as_printed") == "신설"):
@@ -633,6 +647,7 @@ def validate_sources(records, notices, normalized, portal_items, unplaced):
             if (source["notice_no"] == notice[NUMBER] and source["issued"] == notice[ISSUED]
                     and row["valid_from"] == expected_date
                     and date_evidence.get("effective") == (expected_date if has_exception else None)
+                    and source.get("stay") == stay
                     and row["action"] == expected_action
                     and source.get("action_as_printed", row["action"]) == entry["action"]
                     and entry["attachment_sha256"] == source["attachment_sha256"]

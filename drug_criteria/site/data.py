@@ -43,7 +43,7 @@ def criteria_groups(documents: list[dict]) -> list[list[dict]]:
                 "body": entry["body"],
                 **({"source_body": entry["source_body"]} if "source_body" in entry else {}),
                 **({"tables": entry["tables"]} if entry.get("tables") else {}),
-                "effective_date": version["시행일자"],
+                "effective_date": entry.get("effective_date") or version["시행일자"],
                 "notice_date": str(version.get("발령일자") or ""),
                 "notice_number": version["발령번호"],
                 **{field: entry[field] for field in SERIES_FIELDS if field in entry},

@@ -272,7 +272,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         current_scope = " data-current-scope" if current_note else ""
         date_role = ' data-notice-role="date"' if stepped else ""
         scope = " data-notice-scope" if stepped else ""
-        evidence = series_evidence(record, iso_date) if series else []
+        evidence = series_evidence(record, iso_date) if series or record.get("stay") else []
         if record.get("stay"):
             evidence.insert(1, f'<a href="{html_escape(record["stay"]["url"])}" target="_blank" rel="noopener">'
                                '복지부 집행정지 안내</a>')

@@ -17,7 +17,7 @@ from drug_criteria.contracts.reviewed_branch_records import load_reviewed_branch
 from drug_criteria.l1.benefit_inputs import verify_reviewed_source_cells
 from drug_criteria.contracts.source_authorization import AUDIT_NAME, RELEASE_NAME, RELEASE_POINTER, encoded
 from drug_criteria.contracts.publication import (
-    HiraPublicationError, PublicationInputError, PublicationRecords, SourceParagraphError,
+    HiraPublicationError, PublicationInputError, PublicationRecords, SourceParagraphError, with_own_dates,
 )
 from drug_criteria.infra.common import atomic_json, file_sha256, today_kst
 from drug_criteria.l1.drug_evidence import publication_drug_rows
@@ -202,6 +202,8 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
         target_inputs = None
         if phase1:
             drug_rows = publication_drug_rows(data_root, read_json(LEDGER_SUCCESSIONS))
+            documents = with_own_dates(publication.documents, drug_rows)
+            publication, inputs = replace(publication, documents=documents), replace(inputs, documents=documents)
             relation_dir = data_root / "relations"
             fallback_titles = set()
             if include_series or relation_dir.exists():

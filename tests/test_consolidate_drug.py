@@ -3,6 +3,7 @@ import json
 import pytest
 
 from drug_criteria.contracts.criteria_constants import norm_title
+from drug_criteria.contracts.publication import with_own_dates
 
 from drug_criteria.l1.mohw_drug import consolidate_notices, link_revisions, validate
 
@@ -444,3 +445,22 @@ def test_superseded_hira_popup_cannot_win_same_date_selection(superseded_first):
     assert [(row["source"]["locator"], row["reason"]) for row in unplaced] == [
         (previous["id"] + "#.view", "HIRA가 표시한 삭제·변경 이전 게시물"),
     ]
+
+
+def test_a_criterion_stayed_before_it_took_effect_starts_when_the_stay_was_lifted(tmp_path):
+    version = notice("1", "2020-183", "20200826", "20200901")
+    title = "Choline Alfoscerate 경구ㆍ시럽ㆍ주사제 (품명: 종근당글리아티린 연질캡슐 등)"
+    save_notice(tmp_path, version, "신설", "허가사항 범위 내에서 인정함", title, "119")
+    history, _ = consolidate_notices([version], tmp_path)
+    row, = link_revisions(history)
+    assert (row["valid_from"], row["source"]["stay"]["from"]) == ("20250921", "20200828")
+
+    document = json.loads((tmp_path / "1.json").read_text(encoding="utf-8"))
+    entry, = with_own_dates([document], [row])[0]["entries"]
+    assert (entry["effective_date"], entry["stay"]) == ("20250921", row["source"]["stay"])
+    row["source"].pop("stay")
+    assert with_own_dates([document], [row]) == [document]
+
+    save_notice(tmp_path, version, "변경", "허가사항 범위 내에서 인정함", title, "119")
+    with pytest.raises(ValueError):
+        consolidate_notices([version], tmp_path)
