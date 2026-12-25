@@ -264,9 +264,9 @@ function render(){
   const productState=phasedSearch?'deferred':products.length?'loading':terms.some(term=>Array.from(term).length<2)?'short':'none';
   const effective=effectiveSearchTerms(terms);
   view={query:terms.join(' '),criteria:filteredCriteria(terms),
-        products:{state:productState},stage4bState:stage4bSite&&CoverageDate.valid(coverageDates?.current())?'pending':'idle',documentTerms:effective.join(' '),documents:matching(data.documents.rows,effective)};
+        products:{state:productState},stage4bState:stage4bSite&&CoverageDate.valid(coverageDates?.current())?'pending':'idle',documentTerms:effective.join(' '),documents:matching(data.documents.rows,documentWords(terms))};
   if(view.criteria.length||matchedProcedure())root.append(criteriaNode(view.criteria));
-  view.documentsSection=documentsNode(view.documents,effective);
+  view.documentsSection=documentsNode(view.documents,documentWords(terms));
   if(view.documentsSection)root.append(view.documentsSection);
   startCore(view);
   if(phasedSearch){
@@ -330,7 +330,7 @@ function renderStatus(){
   const hiraLink=count(hiraCount,'약가','개','sec-hira-products',view.hiraShown?`약가 ${view.hiraShown.toLocaleString()}개`:'약가');
   const links=[
     direct?count(direct,'급여기준','개','sec-criteria',provisional?criteriaCount(view.criteria.filter(items=>items.tier!=='semantic')):null):null,
-    count(similar,direct?'유사 기준':'관련 급여기준','개',direct&&view.criteriaList?.note?.parentElement?'similar-criteria':'sec-criteria'),
+    count(similar,direct?'유사 기준':`${nearWord(view.criteria)}급여기준`,'개',direct&&view.criteriaList?.note?.parentElement?'similar-criteria':'sec-criteria'),
     ...stageMatches.map(([id,title,n])=>count(n,title,'건',id)),
     showDrugTargets()&&document.getElementById('sec-targets')?count(1,'약제 정보','개','sec-targets','약제 정보'):null,
     hiraLink,

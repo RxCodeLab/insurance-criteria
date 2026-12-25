@@ -639,3 +639,13 @@ def test_a_criterion_page_says_when_its_text_leaves_a_part_out():
     assert page.index("현행과 같음") < page.index(TEXT_GAP_NOTE)
     for body in ("가. 급여대상\n나. 산정방법은 다음과 같이 산정함.\n1) 1회", "혈청형검사를 생략할 수 있음."):
         assert TEXT_GAP_NOTE not in criterion.criteria_page({**record, "body": body}, [{**record, "body": body}], "criteria/one.html")
+
+
+def test_a_regimen_changed_after_the_booklet_names_the_notice_for_its_conditions():
+    record = {"series": "hira_onc", "link_only": True, "notice_url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=1", "baseline_date": "20251001",
+              "effective_date": "20260402", "book_pages": [17, 17], "hira_url": "https://www.hira.or.kr/book.pdf", "source_url": "https://www.hira.or.kr/book.pdf"}
+    assert criterion.record_source(record)[1] == "심평원 책자 17쪽 (2025-10-01 기준 PDF)"
+    assert criterion.older_book(record)
+    before = {**record, "effective_date": "20251001"}
+    assert criterion.record_source(before)[1] == "급여 조건: 심평원 책자 17쪽 (PDF)"
+    assert not criterion.older_book(before) and not criterion.older_book({**record, "notice_url": ""})

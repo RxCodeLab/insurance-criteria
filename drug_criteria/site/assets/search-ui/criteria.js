@@ -34,10 +34,13 @@ function stayLine(stay){
 // A criterion in force shows its own text: whole when it is short, otherwise from the start.
 // The first answer shows enough to read its conditions, line by line; the others show what they are about.
 const WHOLE_TEXT=280,TEXT_START=120,FIRST_TEXT=420;
-function textStart(body,first){
-  if(!first)return Array.from(body.replace(/\s+/g,' ').trim()).slice(0,TEXT_START).join('').replace(/\s+\S*$/,'')+' …';
-  const lines=body.split('\n').map(line=>line.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n');
-  return Array.from(lines).slice(0,FIRST_TEXT).join('').replace(/\s+\S*$/,'')+' …';
+function textStart({body,table_views:tables},first){
+  // The first answer stops before a table, which reads as loose words here.
+  const lead=tables?.length?body.slice(0,tables[0][0]).replace(/\[표\]\s*$/,'').trim():body;
+  if(!first||!lead)return Array.from(body.replace(/\s+/g,' ').trim()).slice(0,TEXT_START).join('').replace(/\s+\S*$/,'')+' …';
+  const lines=lead.split('\n').map(line=>line.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n');
+  const letters=Array.from(lines);
+  return (letters.length>FIRST_TEXT?letters.slice(0,FIRST_TEXT).join('').replace(/\s+\S*$/,''):lines)+' …';
 }
 // The same rule as TEXT_GAP in contracts/site_series.py: the published text leaves a part out.
 const TEXT_GAP=/[생중후]\s*략\s*[>)〉》\]]|이하\s*생략|현행과\s*(?:같음|동일)|(?:- 다\s*음 -|다음과 같이 산정함\.|다음과 같은 경우에 (?:시행 시 )?요양급여(?:로 인정)?함\.)\s*$/;
@@ -101,13 +104,15 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false,fir
   let currentNote=null,proofLink;
   if(hira){
     let label=record.attribution?.credit||'건강보험심사평가원 보험인정기준';
+    // The regimen changed after the booklet was made, so the notice prints its conditions, not the booklet.
+    const olderBook=record.series==='hira_onc'&&record.link_only&&record.notice_url&&record.baseline_date&&record.effective_date>record.baseline_date;
     if(record.book_pages){
       const [first,last]=record.book_pages;
-      label=`${record.link_only?'급여 조건: ':''}심평원 책자 ${first===last?first:`${first}~${last}`}쪽 (PDF)`;
+      label=`${record.link_only&&!olderBook?(record.series==='hira_onc'?'급여 조건: ':'본문: '):''}심평원 책자 ${first===last?first:`${first}~${last}`}쪽 (${olderBook?dateLabel(record.baseline_date)+' 기준 ':''}PDF)`;
     }
     const board=record.notice_url&&officialHiraUrl(record.notice_url);
     if(board){
-      const link=el('a',`${criterionNoticeHeading(record)} 원문 (심평원 게시판)`);
+      const link=el('a',`${olderBook?'급여 조건: ':''}${criterionNoticeHeading(record)} 원문 (심평원 게시판)`);
       link.href=board;link.target='_blank';link.rel='noopener';source.append(link);
       proofLink=link;
       if(state?.dataset.steps)link.dataset.noticeRole='link';
@@ -232,7 +237,7 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false,fir
       if(record.series&&record.attribution)revision.append(credit);
       return revision;
     }
-    summary.prepend(el('span',textStart(record.body,first),first?'text-start is-first':'text-start'));
+    summary.prepend(el('span',textStart(record,first),first?'text-start is-first':'text-start'));
     if(!partly&&!gap)summary.children[1].textContent='본문 전체 보기';
   }
   if(record.series&&record.attribution)revision.append(credit);
@@ -343,7 +348,10 @@ function criterionNode(items,first=false){
   if(meta.length)article.append(facts(meta));
   if(newest.aliases&&!newest.book_pages){
     const[ingredient,brands]=newest.aliases.split('\n');
-    article.append(facts([`식약처 허가 성분명: ${ingredient}`,brands&&`허가 품목: ${brands} 등`],'meta names'));
+    const names=facts([`식약처 허가 성분명: ${ingredient}`,brands&&`허가 품목: ${brands} 등`],'meta names');
+    // Found by one of these names, the card says so before its text.
+    if(items.matchType?.startsWith('다른 이름'))heading.after(names);
+    else article.append(names);
   }
   let earlier=null;
   if(items.length>1){
@@ -407,6 +415,11 @@ function effectiveSearchTerms(terms){
     if(products?.drugs&&products.literal===parsed.literal)return SearchCore.withIngredients(everydayWords,parsed.literal,products.drugs);
     return criteriaPhrase(parsed.literal,officialNames(parsed.literal),data.lookup.value,everydayWords);
   }).filter(Boolean);
+}
+// Documents match only the typed spacing, so a joined word is looked for joined as well.
+function documentWords(terms){
+  const effective=effectiveSearchTerms(terms),joined=effective.map(phrase=>phrase.replaceAll(' ',''));
+  return [...new Set([...effective,...terms.map(phrase=>SearchCore.parseQuery(phrase).literal).filter(phrase=>joined.includes(phrase.replaceAll(' ','')))])];
 }
 function searchMeaning(terms){
   const effective=effectiveSearchTerms(terms),brand=brandQuery(data.hiraProducts.value,productNamed(terms[0]||''));
@@ -538,12 +551,14 @@ function criterionTotals(groups){
   }
   return {count,similar:groups.length-count,current,earlier};
 }
+// ‘MRI’ 관련, when one word is all that the rows share.
+const nearWord=groups=>groups[0]?.matchType?.startsWith('‘')?`${groups[0].matchType} `:'관련 ';
 function criteriaCount(groups){
   const {count,similar,current,earlier}=criterionTotals(groups);
   if(filterHost&&groups.length&&!countsComplete())return '급여기준';
   const extra=similar?` · 유사 기준 ${similar.toLocaleString()}개`:'';
   // Rows below are close to what was typed, so the heading does not deny them.
-  if(!count&&similar)return `관련 급여기준 ${similar.toLocaleString()}개`;
+  if(!count&&similar)return `${nearWord(groups)}급여기준 ${similar.toLocaleString()}개`;
   if(!count)return coveragePin&&data.coverage.state!=='ready'?'현재 검색 자료에서 일치하는 급여기준 없음':'일치하는 급여기준 없음';
   const active=current&&current<count?` (${earlier?'마지막 확인일 기준':'진료일에'} 시행 중 ${current.toLocaleString()}개)`:'';
   return `급여기준 ${count.toLocaleString()}개${active}${coveragePin&&data.coverage.state!=='ready'?' (현재 검색 자료)':''}${extra}`;
@@ -665,7 +680,7 @@ function relativeFocus(node,ancestor){
 }
 function restoreCriterion(previous,next,focused){
   const old=criterionParts.get(previous),current=criterionParts.get(next);
-  const detailsOf=revision=>Array.from(revision.children).find(node=>node.tagName==='DETAILS');
+  const detailsOf=revision=>Array.from(revision.children).find(node=>node.className==='rev');
   if(old.earlier?.open&&current.earlier)revealDetails(current.earlier);
   let target=null;
   for(const [key,revision] of old.partsByRevision){

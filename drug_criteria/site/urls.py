@@ -82,6 +82,7 @@ def page_redirects(catalog: list[dict], redirects: dict[str, str]):
 <head>
 <meta charset="utf-8">
 <title>기준 주소 변경</title>
+<script>location.replace("{target}"+location.search+location.hash)</script>
 <meta http-equiv="refresh" content="0; url={target}">
 <link rel="canonical" href="{target}">
 <meta name="robots" content="noindex">

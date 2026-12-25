@@ -1,11 +1,17 @@
 const noticeHeading=/(?:^|(?<=[\r\n]))([ \t]{0,2}(?:[가나다라마바사아자차카타파하]|[1-9][0-9]?)\.)[ \t]+\S[^\r\n]*/g;
 let tableId=0,tableTools=null,tablesReady=typeof NoticeTables!=='undefined';
+const plainTables=new Set();
 // The first page leaves out the tools of a table; a result that has a table fetches them.
 function loadTableTools(){
   return tableTools??=tablesReady?Promise.resolve():new Promise((resolve,reject)=>{
     const script=el('script');
     script.src='__TABLE_SCRIPT__';
-    script.addEventListener('load',()=>{tablesReady=true;resolve()});
+    script.addEventListener('load',()=>{
+      tablesReady=true;
+      for(const enhance of plainTables)enhance();
+      plainTables.clear();
+      resolve();
+    });
     script.addEventListener('error',()=>{tableTools=null;script.remove();reject(new Error('표 도구를 불러오지 못했습니다.'))});
     document.head.append(script);
   });
@@ -79,7 +85,7 @@ function renderTable(caption,headers,rows,identity){
   const enhance=()=>NoticeTables.enhance(section,scroll,title,id,identity,caption,headers,rows);
   // The table reads the same without them.
   if(tablesReady)enhance();
-  else loadTableTools().then(enhance,()=>{});
+  else{plainTables.add(enhance);loadTableTools().catch(()=>{})}
   return section;
 }
 function noticeBody(record,style=true){

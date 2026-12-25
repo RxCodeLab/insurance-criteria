@@ -62,6 +62,7 @@ def test_build_writes_redirects_outside_sitemap_and_search_index(redirect_build)
     assert f'<meta http-equiv="refresh" content="0; url={target}">' in page
     assert f'<link rel="canonical" href="{target}">' in page
     assert '<meta name="robots" content="noindex">' in page
+    assert f'<script>location.replace("{target}"+location.search+location.hash)</script>' in page
     assert f'<a href="{target}">이 기준은 새 주소로 옮겨졌습니다</a>' in page
     assert (public / "criteria" / f"{new_slug}.html").is_file()
     sitemap = (public / "sitemap.xml").read_text(encoding="utf-8")

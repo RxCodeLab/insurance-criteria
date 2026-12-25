@@ -142,6 +142,25 @@ test('the detail layout promotes the supported revision, preserves conflicts, an
   assert.equal(nodes['revision-2'].scrolled, true);
 });
 
+test('the only edition waits closed on a day before it starts', () => {
+  const layout = fs.readFileSync(require.resolve('../drug_criteria/site/assets/criterion-layout.js'), 'utf8');
+  const { element } = page();
+  const current = element('section'), history = element('section'), note = element('p'), edition = element('details'), state = element('span');
+  edition.querySelector = () => state;
+  let change;
+  vm.runInNewContext(layout, {
+    document: { getElementById: id => ({ 'criterion-current': current, 'criterion-history': history, 'criterion-date-status': note })[id],
+      querySelectorAll: () => [edition], addEventListener() {} },
+    window: { addEventListener() {} }, coverageDate: { onChange: callback => { change = callback; } }, location: { hash: '' },
+  });
+  for (const [date, text, open] of [['20260101', '시행 전', false], ['20260301', '시행 중', true], ['20250101', '해당일 확인 불가', true]]) {
+    state.textContent = text;
+    state.dataset.active = String(text === '시행 중');
+    change(date);
+    assert.equal(edition.open, open, text);
+  }
+});
+
 test('a reviewed succession names the other page only on its side of the boundary', () => {
   const read = name => fs.readFileSync(require.resolve(`../drug_criteria/site/assets/${name}`), 'utf8');
   const proof = [{ checked_through: '20261130' }];
@@ -163,6 +182,7 @@ test('a reviewed succession names the other page only on its side of the boundar
     const editions = states.map(state => {
       const details = element('details');
       details.querySelector = () => state;
+      state.closest = () => details;
       return details;
     });
     const listeners = [];
@@ -185,6 +205,22 @@ test('a reviewed succession names the other page only on its side of the boundar
       for (const listener of listeners) listener(date);
       assert.equal(note.textContent, text === 'status' ? spec.status : text, `${spec.relation} ${date}`);
       assert.equal(note.hidden, false);
+    }
+    if (spec.relation === 'predecessor') {
+      // On a day before the start the text closes once. The reader may open it, also when the same day is painted again.
+      const [state] = states, [edition] = editions;
+      const show = date => {
+        state.textContent = coverage.state(spec.members[0], date);
+        state.dataset.active = String(state.textContent === '시행 중');
+        for (const listener of listeners) listener(date);
+      };
+      state.dataset.start = '20191101';
+      edition.open = true; show('20190101');
+      assert.deepEqual([edition.open, state.textContent], [false, '시행 전']);
+      edition.open = true; show('20190101');
+      assert.deepEqual([edition.open, state.textContent], [true, '시행 전']);
+      show('20191101'); show('20190101');
+      assert.equal(edition.open, false);
     }
     for (const listener of listeners) listener('');
     assert.equal(note.hidden, true);

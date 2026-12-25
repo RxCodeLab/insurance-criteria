@@ -207,7 +207,8 @@ test('a table is shown at once and gets its tools when their script has loaded',
   vm.runInContext('const NoticeTables={enhance:section=>enhanced.push(section)}',context);
   scripts[1].listeners.load();
   await new Promise(setImmediate);
-  assert.equal(enhanced.length,2);
-  draw();
+  // The table drawn before the failed attempt gets them too.
   assert.equal(enhanced.length,3);
+  draw();
+  assert.equal(enhanced.length,4);
 });

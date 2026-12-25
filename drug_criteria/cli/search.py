@@ -637,7 +637,9 @@ def main() -> None:
             by_key.setdefault(record["key"], []).append(record)
             if matches(record, effective) or brand and title_names_brand(record["title"], brand[0]) or writes_name(record, typed):
                 records.append(record)
-    documents = [record for record in everything if record.get("role") and matches(record, effective)]
+    # Documents match only the typed spacing, so a joined word is looked for joined as well.
+    joined = [parsed["literal"]] if compact_name(parsed["literal"]) == compact_name(effective) else []
+    documents = [record for record in everything if record.get("role") and any(matches(record, words) for words in (effective, *joined))]
     oncology = bool(filters.get("cancer") or filters.get("line"))
 
     def permitted(facets):

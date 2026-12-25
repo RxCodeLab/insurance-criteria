@@ -16,7 +16,8 @@
     }
     for(const edition of editions){
       if(lead.includes(edition)){
-        edition.open=applicable.length>0||editions.length===1||states.every(state=>!state);
+        const state=states[editions.indexOf(edition)];
+        edition.open=applicable.length>0||editions.length===1&&(state?.dataset.status||state?.textContent)!=='시행 전'||states.every(state=>!state);
       }else{
         history.append(edition);
         edition.open=false;

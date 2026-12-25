@@ -141,6 +141,11 @@ const phraseIn=(field,phrase)=>proseIn(field,phrase)||(koreanPhrase(phrase)&&spa
 // 고혈압약 starts a word in "고혈압약제", not in "폐동맥고혈압 약제".
 const startsWord=(field,phrase,end='')=>new RegExp('(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))'+Array.from(compactName(phrase),
   char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')+end).test(field.normalize('NFKC').toLowerCase());
+// 의치 stands only in the middle of a word in 모의치료.
+const insideWord=(field,phrase)=>{
+  const word=compactName(phrase).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),text=field.normalize('NFKC').toLowerCase();
+  return Array.from(compactName(phrase)).length===2&&new RegExp(`[가-힣]${word}[가-힣]`).test(text)&&!new RegExp(`(?<![가-힣])${word}|${word}(?![가-힣])`).test(text);
+};
 // The cancer a regimen is filed under.
 function filedCancer(record){
   const path=record.series==='hira_onc'?(record.class_header||'').split(' › '):[];
@@ -181,7 +186,7 @@ const cancerChapters={대장암:'직결장암'};
 // The chapter a drug for these cancers is filed in. The chapter is wider, so the name alone is not replaced.
 const cancerFiled={...cancerChapters,방광암:'요로상피암',자궁내막암:'자궁암',뇌종양:'중추신경계암',신경내분비종양:'신경내분비 신생물'};
 const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;
-const lineTreatment=/(?<!\S)([1-9]차(?: 이상)?) 치료(?!\S)/gu;
+const lineTreatment=/(?<!\S)([1-9]차(?: 이상)?) ?(?:치료(?:제|약)?|항암(?:제|약|요법)|약제?)(?!\S)/gu;
 const queryWart=/(?<!\S)사마귀\s*제거(?:술)?(?!\S)/u;
 const assignmentCode=/^[가-힣][0-9]{1,4}(?:-[0-9]+)?(?:[가-힣0-9-]|\([가-힣0-9]+\))*$/u;
 const feeCode=/^(?=[a-z0-9]*\d)[a-z0-9]{5}(?:[a-z0-9]{3,4})?$/;
@@ -194,7 +199,7 @@ function removeQueryFilters(query,keys){
 }
 // Every record here is a 급여기준, so "키트루다 급여기준" asks for 키트루다.
 // What a reader asks about a criterion, and no criterion is named by: 임플란트 가격, 성장호르몬 보험 되나요.
-const question=/(?<=\S)(?: (?:(?:건강)?보험 ?)?(?:적용|처리|급여)? ?(?:되나요?|될까요?|되는지|가능한가요|가격|비용|얼마(?:인가요|예요)?)| (?:건강)?보험(?: ?(?:적용|처리))?)+$/;
+const question=/(?<=\S)(?<!요양급여)(?<!국민)(?: (?:(?:건강)?보험 ?)?(?:적용|처리|급여)? ?(?:되나요?|될까요?|되는지|가능한가요|가격|비용|얼마(?:인가요|예요)?)| (?:건강)?보험(?: ?(?:적용|처리))?| (?:[0-9]+ ?(?:년|달|개월|주|일)에 )?몇 ?(?:개|번|회|년|살|세|개월|일|주|차)(?: ?(?:까지|마다|부터|동안|이상|이내|에))?(?: ?(?:한 ?번|가능))?| (?:언제|어디)(?: ?(?:까지|부터))?)+$/;
 // A cancer and the word typed against it are two words: 폐암키트루다, 유방암유전자검사.
 const cancerJoined=/(?<![가-힣])((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁|자궁경부|자궁내막|난소|전립선|방광|두경부|신)암)(?!종|성|세포)(?=[가-힣]{2})/g;
 // 자71가3, 자71가 3 and 자-71-가-(3) are 자71가(3). 자658주1 is the first note of 자658.
@@ -202,6 +207,7 @@ const codeForm=text=>text.replace(/^([가-힣]) ?-?([0-9]{1,4}(?:-[0-9]+)?) ?-?(
 const askedName=text=>text.replace(question,'').replace(/^(?!(?:비?급여|선별급여|(?:건강)?보험|요양급여|인정|기준) )(\S*[a-z가-힣]\S*) (?:(?:건강)?보험 ?)?(?:(?:요양)?급여 ?(?:인정 ?)?기준|급여|(?:인정 ?)?기준)$/i,'$1');
 function parseQuery(text,day='',validDate=()=>false){
   let query=normalizeSearchText(text);
+  query=query.replace(/[?!\s]+$/,'')||query;
   const dates=query.length<=512?[...query.matchAll(queryDate)]:[];
   let inline=false;
   if(dates.length===1){
@@ -796,22 +802,33 @@ function textWords(lookup,phrase){
 // Those in force come first, then the asked dosage form, then a drug if one is asked for, then the criterion whose
 // title says the last word (the thing itself: 치매 MRI), more words in the title, words closer together, the shortest title.
 // One whose title holds none of the words that say something is only similar: its text may well exclude what was asked.
-// When no criterion holds all the words: those that hold the word the fewest criteria hold. 코골이 수술 is close to 코골이.
+// When no criterion holds all the words: one word and the criteria that have it in their title. The last word is the
+// thing asked about (어깨 MRI); one that too many titles hold gives way to the rarest other. When no title has any, the
+// rarest word, unless more criteria write it than a list can stand for (코골이 수술).
 function nearestWord(lookup,phrase,rows,state){
-  const words=contentWords(lookup,phrase),found=new Map(words.map(word=>[word,new Map()]));
-  if(!words.length||words.length===1&&words[0]===phrase)return [];
-  for(const row of rows){
-    const filed=filedTitle(row);
-    for(const word of words){
-      const named=titleHas(filed,word);
-      if(!named&&!closestWords(row.searchFields?.[1]??normalizeSearchText(row.body),[word]))continue;
-      const order=[Number(state(row)!=='시행 중'),Number(!named),-Number(row.effective_date||0),row.key],keys=found.get(word);
-      if(!keys.has(row.key)||compareKeys(order,keys.get(row.key))<0)keys.set(row.key,order);
+  const words=contentWords(lookup,phrase),none={near:'',semantic:[]};
+  if(!words.length||words.length===1&&words[0]===phrase)return none;
+  const titled=(row,word)=>titleHas(filedTitle(row),word);
+  const written=(row,word)=>Boolean(closestWords(row.searchFields?.[1]??normalizeSearchText(row.body),[word]));
+  const share=lookup.targets.length*WORD_SHARE;
+  for(const [holds,most] of [[titled,share],[written,Math.min(share,3*LOOKUP_LIMIT)]]){
+    const found=new Map(words.map(word=>[word,new Map()]));
+    for(const row of rows){
+      const order=[Number(state(row)!=='시행 중'),-Number(row.effective_date||0),row.key];
+      for(const word of words){
+        const keys=found.get(word);
+        if(holds(row,word)&&(!keys.has(row.key)||compareKeys(order,keys.get(row.key))<0))keys.set(row.key,order);
+      }
     }
+    const usable=words.filter(word=>found.get(word).size&&found.get(word).size<=most);
+    if(!usable.length)continue;
+    const near=holds===titled&&usable.includes(words.at(-1))?words.at(-1):usable.reduce((best,word)=>found.get(word).size<found.get(best).size?word:best);
+    return {near,semantic:[...found.get(near)].sort((a,b)=>compareKeys(a[1],b[1])).map(([key])=>key)};
   }
-  const [keys]=[...found.values()].filter(rows=>rows.size&&rows.size<=lookup.targets.length*WORD_SHARE).sort((a,b)=>a.size-b.size);
-  return keys?[...keys].sort((a,b)=>compareKeys(a[1],b[1])).map(([key])=>key):[];
+  return none;
 }
+// What the rows have in common, when one word is all: ‘MRI’ 관련.
+const nearLabel=word=>word?`‘${/^[a-z0-9-]{2,5}$/.test(word)?word.toUpperCase():word}’ 관련`:TIER_LABELS.semantic;
 // A criterion for 고형종양 covers a cancer of any organ: 유방암 양전자방출단층촬영 is also in the criterion for FDG-PET.
 function solidCancer(phrase){
   const words=phrase.split(' '),general=words.map(word=>/[가-힣]암$/.test(word)&&word!=='혈액암'?'고형종양':word).join(' ');
@@ -840,7 +857,7 @@ function textCandidates(lookup,phrases,candidates,rows,state){
           Array.from(compactName(row.title)).length,row.key]});
     }
   }
-  if(!found.size&&!candidates.titles?.length&&!candidates.semantic.length)return {...candidates,semantic:nearestWord(lookup,phrases[0],rows,state)};
+  if(!found.size&&!candidates.titles?.length&&!candidates.semantic.length)return {...candidates,...nearestWord(lookup,phrases[0],rows,state)};
   return {...candidates,texts:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(({row,rest})=>({row,words:rest})),
     telling:[...new Set(phrases.flatMap(phrase=>contentWords(lookup,phrase)))]};
 }
@@ -1033,14 +1050,19 @@ const compareKeys=(a,b)=>{
   }
   return 0;
 };
-const titleRemarks=/\([^()]*\)|^\s*[가-힣]{1,2}[0-9]{1,4}(?:-[0-9]+)?[가-힣]?(?:\([0-9]+\))?(?=\s)/g;
+const titleRemarks=/\([^()]*\)|^\s*[가-힣]{1,2}[0-9]{1,4}(?:-[0-9]+)?[가-힣]?(?:\([0-9]+\))?(?=\s|[가-힣]{2})/g;
+// How a thing is billed, not whether it is covered.
+const billing=/산정|수가/;
 const titleEnd=/(?:의|시)?\s*(?:(?:세부|요양급여|급여|인정|수가)\s*)*(?:기준|산정방법|여부)$|(?:치료제|약제|병용제)$/;
 // The letters a title has beside its code, remarks in brackets and an ending such as "의 급여기준" or "치료제". A phrase
-// that starts no word of the title, or stands in a remark, asks for something wider.
+// that starts no word of the title, or stands in a remark, asks for something wider: omeprazole is not esomeprazole.
 function titleLength(title,phrase){
+  if(startsWord(title,phrase)&&/^\s*[가-힣]{1,2}[0-9]/.test(phrase)&&compactName(title).startsWith(compactName(phrase)))return 0;
   let name=title.replace(titleRemarks,' ').replace(/\s+/g,' ').trim().replace(titleEnd,'');
-  if(!phraseIn(normalizeSearchText(name),phrase))name=title;
-  return Array.from(compactName(name)).length+(startsWord(name,phrase)?0:3);
+  const named=compactName(title).includes(`(${compactName(phrase)})`);
+  if(!phraseIn(normalizeSearchText(name),phrase)&&!named)name=title;
+  return Array.from(compactName(name)).length+(billing.test(title)&&!billing.test(phrase)?20:0)+
+    (named||startsWord(name,phrase)?0:/[a-z]/.test(phrase)?1000:insideWord(name,phrase)?40:3);
 }
 function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qualifies,code,state,navigational=new Map(),typed=''}){
   const memberKey=record=>[Number(state(record)!=='시행 중'),-Number(record.sortEffective||record.effective_date||0),
@@ -1048,8 +1070,10 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
   const memberOrder=(a,b)=>compareKeys(memberKey(a),memberKey(b));
   // The typed name counts where the official one says nothing: an old alias must not lift an ended criterion.
   // It comes after the same match for the official one: PAH is 폐동맥고혈압 before it is a clearance test.
+  // A title in force that writes the everyday word itself comes before one with the official word: 틀니 before 의치.
   function match(record){
     const found=matchOf(record,phrase);
+    if(found[0]===2&&typed&&!/[a-z]/.test(phrase+typed)&&state(record)==='시행 중'&&phraseIn(nameFieldsOf(record)[0],typed))return [2,-6.25,'제목 문구 일치'];
     if(!typed||found[0]!==2||found[1]!==-1)return found;
     const [tier,rank,reason]=matchOf(record,typed);
     return [tier,rank+.5,reason];
@@ -1103,7 +1127,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     Object.assign(members,{tier:tier===0&&weight>0?'whole_phrase':MATCH_TIERS[tier],matchType:label,matched:best,representative});
     // The criterion for the thing itself has the shortest title: 고혈압약제 before 고혈압치료제 + 고지혈증 치료제 복합경구제.
     const [ended,...newest]=memberKey(best);
-    ranked.push([[tier,weight,ended,tier===2&&weight===-6?titleLength(best.title,phrase):0,...newest],members]);
+    ranked.push([[tier,weight,ended,tier===2&&(weight===-6||weight===-6.25)?titleLength(best.title,weight===-6?phrase:typed):0,...newest],members]);
   }
   // These are asked for only when no criterion in force is named by the phrase, so they come before a mention in a text.
   const titles=new Map((candidates.titles||[]).map((row,index)=>[row.key,[2,state(row)==='시행 중'?-7:-4.5,index]]));
@@ -1147,7 +1171,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     if(found.get(key)?.length)continue;
     const records=recordsOf(key).filter(qualifies).sort(memberOrder);
     if(records.length&&!filesOpposite(records[0],phrase)){
-      Object.assign(records,{tier:'semantic',matchType:'유사 기준',matched:records[0],representative:records[0]});
+      Object.assign(records,{tier:'semantic',matchType:nearLabel(candidates.near),matched:records[0],representative:records[0]});
       similar.push(records);
     }
   }

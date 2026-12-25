@@ -170,8 +170,11 @@ summary.ingredient-summary::after{display:none}
 .criterion [data-text]>.rev>summary{display:block;padding:0;border:0;background:none;font-weight:400}
 [data-text]>.rev>summary::after,.rev[open]>summary>.text-start{display:none}
 .text-start{display:block;color:var(--fg);line-height:1.6}.text-start.is-first{white-space:pre-line}
+@media(max-width:40rem){.text-start.is-first{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}}
 [data-text] :is(.show-body,.hide-body){align-items:center;min-height:var(--control);font-weight:600;color:var(--accent);text-decoration:underline}
 [data-text] .rev:not([open]) .show-body,[data-text] .rev[open] .hide-body{display:flex}
+/* The heading of a list with only similar rows says it once. */
+.criteria:not(:has(>.criterion:not([data-tier=semantic]))) .match-tier{display:none}
 .reading-note{margin:.25rem 0 .75rem;font-size:var(--small)}
 .criteria:has(>.reading-note) [data-match-type^="다른 이름"]>.evidence-summary{display:none}
 .examples+.examples{margin-top:.5rem}

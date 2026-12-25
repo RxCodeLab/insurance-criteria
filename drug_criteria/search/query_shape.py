@@ -39,7 +39,7 @@ CANCER_CHAPTERS = {"대장암": "직결장암"}
 # The chapter a drug for these cancers is filed in. The chapter is wider, so the name alone is not replaced.
 CANCER_FILED = CANCER_CHAPTERS | {"방광암": "요로상피암", "자궁내막암": "자궁암", "뇌종양": "중추신경계암", "신경내분비종양": "신경내분비 신생물"}
 _LINE = re.compile(r"(?<!\S)([1-9]차(?: 이상)?)(?!\S)")
-_LINE_TREATMENT = re.compile(r"(?<!\S)([1-9]차(?: 이상)?) 치료(?!\S)")
+_LINE_TREATMENT = re.compile(r"(?<!\S)([1-9]차(?: 이상)?) ?(?:치료(?:제|약)?|항암(?:제|약|요법)|약제?)(?!\S)")
 _WART = re.compile(r"(?<!\S)사마귀\s*제거(?:술)?(?!\S)")
 
 def collapse_search_whitespace(text: str) -> str:
@@ -64,7 +64,7 @@ _CANCER_APART = re.compile("(?<![가-힣])(유방|비?소세포폐|폐|간|간�
 
 
 # What a reader asks about a criterion, and no criterion is named by: 임플란트 가격, 성장호르몬 보험 되나요.
-_QUESTION = re.compile(r"(?<=\S)(?: (?:(?:건강)?보험 ?)?(?:적용|처리|급여)? ?(?:되나요?|될까요?|되는지|가능한가요|가격|비용|얼마(?:인가요|예요)?)| (?:건강)?보험(?: ?(?:적용|처리))?)+$")
+_QUESTION = re.compile(r"(?<=\S)(?<!요양급여)(?<!국민)(?: (?:(?:건강)?보험 ?)?(?:적용|처리|급여)? ?(?:되나요?|될까요?|되는지|가능한가요|가격|비용|얼마(?:인가요|예요)?)| (?:건강)?보험(?: ?(?:적용|처리))?| (?:[0-9]+ ?(?:년|달|개월|주|일)에 )?몇 ?(?:개|번|회|년|살|세|개월|일|주|차)(?: ?(?:까지|마다|부터|동안|이상|이내|에))?(?: ?(?:한 ?번|가능))?| (?:언제|어디)(?: ?(?:까지|부터))?)+$")
 # A cancer and the word typed against it are two words: 폐암키트루다, 유방암유전자검사.
 _CANCER_JOINED = re.compile(r"(?<![가-힣])((?:비?소세포폐|폐|유방|위|대장|직결장|간|췌장|담도|식도|신장|요로상피|갑상선|자궁|자궁경부|자궁내막|난소|전립선|방광|두경부|신)암)(?!종|성|세포)(?=[가-힣]{2})")
 _CODE_TYPED = re.compile(r"([가-힣]) ?-?([0-9]{1,4}(?:-[0-9]+)?) ?-?([가나다라마바사아자차카타파하]) ?-?\(?([0-9]{1,2})\)?")
@@ -97,6 +97,7 @@ def parse_query(text: str, day: str = "") -> dict:
         else:
             day = candidate
             normalized = collapse_search_whitespace(normalized[:match.start()] + " " + normalized[match.end():])
+    normalized = re.sub(r"[?!\s]+$", "", normalized) or normalized
     normalized = asked_name(_CANCER_JOINED.sub(r"\1 ", _CANCER_APART.sub(lambda match: match[1] or "", code_form(normalized))))
     filters = {}
     literal = normalized
@@ -279,6 +280,14 @@ def starts_word(field: str, phrase: str, end: str = "") -> bool:
     """고혈압약 starts a word in "고혈압약제", not in "폐동맥고혈압 약제"."""
     text = unicodedata.normalize("NFKC", field).lower()
     return bool(re.search(r"(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))" + _GAP.join(map(re.escape, compact_name(phrase))) + end, text))
+
+
+def inside_word(field: str, phrase: str) -> bool:
+    """의치 stands only in the middle of a word in 모의치료."""
+    word = re.escape(compact_name(phrase))
+    text = unicodedata.normalize("NFKC", field).lower()
+    return len(compact_name(phrase)) == 2 and bool(re.search(f"[가-힣]{word}[가-힣]", text)) and not re.search(
+        f"(?<![가-힣]){word}|{word}(?![가-힣])", text)
 
 
 def product_base(text: str) -> str:

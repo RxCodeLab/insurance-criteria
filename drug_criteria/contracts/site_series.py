@@ -150,6 +150,12 @@ def printed_pages(series, page, last_page=None):
     return [page - offset, (last_page or page) - offset]
 
 
+def older_book(record):
+    """The regimen changed after the booklet was made, so the notice prints its conditions, not the booklet."""
+    return bool(record.get("series") == "hira_onc" and record.get("link_only") and record.get("notice_url")
+                and record.get("baseline_date") and (record.get("effective_date") or "") > record["baseline_date"])
+
+
 def book_page_label(record):
     first, last = record["book_pages"]
     return f"책자 {first}쪽" if last == first else f"책자 {first}~{last}쪽"

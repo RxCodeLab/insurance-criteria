@@ -3,12 +3,14 @@ const roleRank=role=>roleRanks[role]??Object.keys(roleRanks).length;
 const byRole=(a,b)=>roleRank(a.role)-roleRank(b.role)||a.ordinal-b.ordinal;
 function groupDocuments(records){return groupsBy(records,'sequence').map(items=>items.sort(byRole)).sort((a,b)=>byNewest(a[0],b[0]))}
 function documentMatch(record,terms,words=[]){
-  const body=record.body.replace(/\s+/g,' ').trim(),folded=body.toLowerCase();
+  const lined=record.body.trim().replace(/\s+/g,space=>space.includes('\n')?'\n':' '),body=lined.replaceAll('\n',' '),folded=body.toLowerCase();
   let hit;
   const marks=words.length?(SearchCore.closestWords(folded,words)?.spots||[]).sort((a,b)=>a[0]-b[0]):terms.some(value=>hit=SearchCore.proseAt(folded,value))?[hit]:[];
   if(marks.length){
     const end=marks.at(-1)[1]+48,match=el('p',undefined,'document-match');
-    let shown=Math.max(0,marks[0][0]-24);
+    // From the start of its line, or else of a word.
+    const first=marks[0][0],line=lined.lastIndexOf('\n',first-1)+1;
+    let shown=first-line<=60?line:Math.min(first,body.indexOf(' ',first-25)+1);
     if(shown)match.append('…');
     for(const [at,to] of marks){
       if(at<shown)continue;
@@ -103,8 +105,8 @@ function documentsSection(build,total){
 function refreshDocuments(){
   const terms=queryTerms();
   if(!view||view.query!==terms.join(' ')){render();return}
-  const effective=effectiveSearchTerms(terms);
-  view.documentTerms=effective.join(' ');
+  const effective=documentWords(terms);
+  view.documentTerms=effectiveSearchTerms(terms).join(' ');
   view.documents=matching(data.documents.rows,effective);
   const previous=view.documentsSection,wasOpen=previous?.open,focused=previous&&document.activeElement===previous.firstElementChild;
   view.documentsPending=false;
@@ -119,7 +121,7 @@ const documentGramPin=document.querySelector('meta[name="document-grams"]');
 let noticeGrams;
 try{noticeGrams=documentGramPin&&atob(documentGramPin.content)}catch{noticeGrams=null}
 function needsDocuments(current){
-  return effectiveSearchTerms([current.query]).some(term=>SearchCore.documentMayMatch(noticeGrams,term));
+  return documentWords([current.query]).some(term=>SearchCore.documentMayMatch(noticeGrams,term));
 }
 // With a criterion on screen, the 1.2 MB notice file waits until the reader opens its section.
 function documentsDeferred(current){

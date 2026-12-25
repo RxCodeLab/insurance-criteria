@@ -11,7 +11,7 @@ from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     ASKING, CANCER_FILED, collapse_search_whitespace, compact_name, criterion_facets, criterion_matches_brand, files_opposite, korean_phrase, normalize_query_text as normalize_search_text,
-    phrase_in, prose_in, prose_spots, search_phrase, solid_cancer, spaced_in, text_in, title_names_brand, names_cancer, starts_word,
+    phrase_in, prose_in, prose_spots, search_phrase, solid_cancer, spaced_in, text_in, title_names_brand, names_cancer, starts_word, inside_word,
 )
 
 
@@ -118,6 +118,7 @@ class Candidates:
     titles: tuple[dict, ...] = ()
     texts: tuple[dict, ...] = ()
     telling: tuple[str, ...] = ()
+    near: str = ""  # The word of nearest_word that the rows of semantic share.
 
 
 @dataclass(frozen=True)
@@ -368,22 +369,31 @@ def closest_words(text, words):
 
 
 def nearest_word(lookup, phrase, rows):
-    """When no criterion holds all the words: those that hold the word the fewest criteria hold. 코골이 수술 is close to 코골이."""
-    words, found = content_words(lookup, phrase), {}
+    """When no criterion holds all the words: one word and the criteria that have it in their title. The last word is the
+    thing asked about (어깨 MRI); one that too many titles hold gives way to the rarest other. When no title has any, the
+    rarest word, unless more criteria write it than a list can stand for (코골이 수술)."""
+    words, body = content_words(lookup, phrase), {}
     if not words or words == [phrase]:
-        return ()
-    for row in rows:
-        filed, text = filed_title(row), None
-        for word in words:
-            if not (named := title_has(filed, word)):
-                text = normalize_search_text(row["body"]) if text is None else text
-                if closest_words(text, [word]) is None:
-                    continue
-            order = not stands(row), not named, -int(row.get("effective_date") or 0), row["key"]
-            keys = found.setdefault(word, {})
-            keys[row["key"]] = min(order, keys.get(row["key"], order))
-    shares = [(len(found[word]), at, word) for at, word in enumerate(words) if word in found and len(found[word]) <= len(lookup["targets"]) * WORD_SHARE]
-    return tuple(sorted(found[min(shares)[2]], key=found[min(shares)[2]].get)) if shares else ()
+        return "", ()
+
+    def titled(row, word):
+        return title_has(filed_title(row), word)
+
+    def written(row, word):
+        text = body.get(id(row)) or body.setdefault(id(row), normalize_search_text(row["body"]))
+        return closest_words(text, [word]) is not None
+    share = len(lookup["targets"]) * WORD_SHARE
+    for holds, most in ((titled, share), (written, min(share, 3 * LOOKUP_LIMIT))):
+        found = {word: {} for word in words}
+        for row in rows:
+            order = not stands(row), -int(row.get("effective_date") or 0), row["key"]
+            for word in words:
+                if holds(row, word):
+                    found[word][row["key"]] = min(order, found[word].get(row["key"], order))
+        if usable := [word for word in words if 0 < len(found[word]) <= most]:
+            word = words[-1] if holds is titled and words[-1] in usable else min(usable, key=lambda word: len(found[word]))
+            return word, tuple(sorted(found[word], key=found[word].get))
+    return "", ()
 
 
 def text_candidates(lookup, phrases, candidates, rows):
@@ -421,7 +431,8 @@ def text_candidates(lookup, phrases, candidates, rows):
                                               drug and not row["key"].startswith(("[", "hira_onc:")), words[-1] in rest, len(rest), apart,
                                               reading, len(compact_name(row["title"])), row["key"]), row
     if not found and not candidates.titles and not candidates.semantic:
-        return replace(candidates, semantic=nearest_word(lookup, phrases[0], rows))
+        near, keys = nearest_word(lookup, phrases[0], rows)
+        return replace(candidates, near=near, semantic=keys)
     return replace(candidates, texts=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])),
                    telling=tuple(dict.fromkeys(word for phrase in phrases for word in content_words(lookup, phrase))))
 
@@ -655,17 +666,31 @@ def named_in_force(record, phrase):
         phrase_in(record["title"], phrase) or phrase_in(record.get("aliases") or "", phrase))
 
 
-_TITLE_REMARKS = re.compile(r"\([^()]*\)|^\s*[가-힣]{1,2}[0-9]{1,4}(?:-[0-9]+)?[가-힣]?(?:\([0-9]+\))?(?=\s)")
+_TITLE_REMARKS = re.compile(r"\([^()]*\)|^\s*[가-힣]{1,2}[0-9]{1,4}(?:-[0-9]+)?[가-힣]?(?:\([0-9]+\))?(?=\s|[가-힣]{2})")
+# How a thing is billed, not whether it is covered.
+_BILLING = re.compile(r"산정|수가")
 _TITLE_END = re.compile(r"(?:의|시)?\s*(?:(?:세부|요양급여|급여|인정|수가)\s*)*(?:기준|산정방법|여부)$|(?:치료제|약제|병용제)$")
 
 
 def title_length(title: str, phrase: str) -> int:
     """The letters a title has beside its code, remarks in brackets and an ending such as "의 급여기준" or "치료제". A phrase
-    that starts no word of the title, or stands in a remark, asks for something wider."""
+    that starts no word of the title, or stands in a remark, asks for something wider: omeprazole is not esomeprazole,
+    의치 is not in 모의치료. Alone in brackets it is the name itself: 자기공명영상진단(MRI). A title on billing comes after
+    one on coverage."""
+    if starts_word(title, phrase) and re.match(r"\s*[가-힣]{1,2}[0-9]", phrase) and compact_name(title).startswith(compact_name(phrase)):
+        return 0
     name = _TITLE_END.sub("", collapse_search_whitespace(_TITLE_REMARKS.sub(" ", title)))
-    if not phrase_in(name, phrase):
+    named = f"({compact_name(phrase)})" in compact_name(title)
+    if not phrase_in(name, phrase) and not named:
         name = title
-    return len(compact_name(name)) + (0 if starts_word(name, phrase) else 3)
+    billing = 20 if _BILLING.search(title) and not _BILLING.search(phrase) else 0
+    return len(compact_name(name)) + billing + (0 if named or starts_word(name, phrase) else 1000 if re.search("[a-z]", phrase)
+                                                else 40 if inside_word(name, phrase) else 3)
+
+
+def near_label(word):
+    """What the rows have in common, when one word is all: ‘MRI’ 관련."""
+    return f"‘{word.upper() if re.fullmatch('[a-z0-9-]{2,5}', word) else word}’ 관련" if word else TIER_LABELS["semantic"]
 
 
 def rank_published(records, phrase, candidates, records_of, *, brand, assignments, qualifies, code, navigational=None, typed=""):
@@ -682,7 +707,10 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
     def match(record):
         # The typed name counts where the official one says nothing: an old alias must not lift an ended criterion.
         # It comes after the same match for the official one: PAH is 폐동맥고혈압 before it is a clearance test.
+        # A title in force that writes the everyday word itself comes before one with the official word: 틀니 before 의치.
         found = match_of(record, phrase)
+        if found[0] == 2 and typed and not re.search("[a-z]", phrase + typed) and in_force(record) and phrase_in(record["title"], typed):
+            return 2, -6.25, "제목 문구 일치"
         if not typed or found[:2] != (2, -1):
             return found
         tier, rank, reason = match_of(record, typed)
@@ -743,7 +771,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
                    *sorted((record for record in editions if not qualifies(record)), key=member_key)]
         # The criterion for the thing itself has the shortest title: 고혈압약제 before 고혈압치료제 + 고지혈증 치료제 복합경구제.
         ended, *newest = member_key(best)
-        ranked.append(((tier, weight, ended, title_length(best["title"], phrase) if (tier, weight) == (2, -6) else 0, *newest),
+        ranked.append(((tier, weight, ended, title_length(best["title"], phrase if weight == -6 else typed) if tier == 2 and weight in (-6, -6.25) else 0, *newest),
                        CriterionGroup("whole_phrase" if tier == 0 and weight > 0 else MATCH_TIERS[tier],
                                       members, label, best, representative)))
     # These are asked for only when no criterion in force is named by the phrase, so they come before a mention in a text.
@@ -788,7 +816,7 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
         editions = records_of(key)
         records = sorted((record for record in editions if qualifies(record)), key=member_key)
         if records and not files_opposite(records[0], phrase):
-            similar.append(CriterionGroup("semantic", records, "유사 기준", records[0], records[0]))
+            similar.append(CriterionGroup("semantic", records, near_label(candidates.near), records[0], records[0]))
             if len(similar) == LOOKUP_LIMIT:
                 break
     # Of the closest rows, those in force on the care date come first. Each part keeps its order by score.

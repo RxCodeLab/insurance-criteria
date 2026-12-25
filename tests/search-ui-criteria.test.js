@@ -141,8 +141,13 @@ test('HIRA book results show dates and official PDF links, with headings in body
   assert.match(links.textContent, /종료일 미확인 본문 일부만 확인/);
   assert.doesNotMatch(links.textContent, /최신|적용 범위/);
   assert.ok(!links.children.some(child => child.tagName === 'DETAILS'));
-  assert.equal(links.children[1].firstElementChild.textContent, '급여 조건: 심평원 책자 1455~1456쪽 (PDF)');
+  assert.equal(links.children[1].firstElementChild.textContent, '본문: 심평원 책자 1455~1456쪽 (PDF)');
+  assert.equal(create({ ...snapshot, series: 'hira_onc', link_only: true }).children[1].firstElementChild.textContent, '급여 조건: 심평원 책자 1455~1456쪽 (PDF)');
   assert.equal(links.children[1].firstElementChild.href, snapshot.hira_url);
+  const changed = create({ ...snapshot, series: 'hira_onc', link_only: true, notice_label: '공고', notice_number: '2026-88', baseline_date: '20251001',
+    effective_date: '20260402', notice_url: 'https://www.hira.or.kr/bbsDummy.do?brdBltNo=1' }).children[1];
+  assert.match(changed.children[0].textContent, /^급여 조건: 공고 제2026-88호 원문/);
+  assert.equal(changed.children.at(-1).textContent, '심평원 책자 1455~1456쪽 (2025-10-01 기준 PDF)');
   const body = create(snapshot);
   const toggle = body.children.find(child => child.tagName === 'DETAILS');
   assert.equal(toggle.firstElementChild.firstElementChild.textContent, '수록 본문 보기');
@@ -951,6 +956,33 @@ test('a criterion in force shows a short text whole and says when only the start
   assert.equal(shown.partial.whole, undefined);
   assert.match(shown.partial.start, /…$/);
   assert.equal(shown.ended, undefined);
+});
+
+test('the first result reads line by line and stops before its table', () => {
+  const {run} = page(), text = `가. 첫 조건\n  나. 둘째   조건\n${'다음 조건을 모두 만족함. '.repeat(40)}`;
+  const start = (record, first) => run(`textStart(${JSON.stringify(record)},${first})`);
+  assert.match(start({body: text}, true), /^가\. 첫 조건\n나\. 둘째 조건\n다음/);
+  assert.equal(start({body: text}, true).includes('\n'), true);
+  assert.equal(start({body: text}, false).includes('\n'), false);
+  const intro = '가. 다음 표에 따라 산정함.\n[표]\n', table = '평가척도 | 기준\nMADRS | 28점';
+  assert.equal(start({body: intro + table, table_views: [[intro.length, intro.length + table.length, 1, []]]}, true), '가. 다음 표에 따라 산정함. …');
+});
+
+test('a passage starts at its line or at a word', () => {
+  const {run} = page(), shown = body => run(`documentMatch(${JSON.stringify({body, title: ''})},['특이단어'])`).textContent;
+  assert.match(shown(`가. 첫 조건을 만족함.\n나. 둘째 조건: 특이단어 환자`), /^…나\. 둘째 조건: 특이단어 환자$/);
+  assert.match(shown(`${'긴 문장이 이어지는 조건 '.repeat(9)}특이단어 환자`), /^…(?:긴|문장이|이어지는|조건) .*특이단어/);
+  assert.equal(shown('특이단어 환자'), '특이단어 환자');
+});
+
+test('a card found by another name says the name before its text', () => {
+  const {run} = page();
+  const order = matchType => run(`(()=>{
+    const row={...${JSON.stringify({...criterion, aliases: '세마글루티드\n오젬픽, 위고비'})}};
+    return criterionNode(Object.assign([row],{representative:row,matched:row,tier:'whole_phrase',matchType:${JSON.stringify(matchType)}}));
+  })()`).children.map(node => String(node.className));
+  assert.ok(order('다른 이름에 포함')[1].includes('names'));
+  assert.ok(order('제목 문구 일치').findIndex(name => name.includes('names')) > 1);
 });
 
 test('a card found by its text shows the matching passage once', async () => {

@@ -8,7 +8,7 @@ from urllib.parse import quote, unquote
 from drug_criteria.contracts.coverage_dates import notice_fragment, revision_fragment, revision_member
 from drug_criteria.contracts.site_series import (
     STAY_ACTIONS, TEXT_GAP, TEXT_GAP_NOTE,
-    addendum_heading, attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, series_evidence,
+    addendum_heading, attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, older_book, series_evidence,
     series_name, series_revision_date,
 )
 from drug_criteria.search.drug_targets import TARGET_LINK
@@ -218,7 +218,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         if series and record.get("notice_url"):
             board = official_hira_url(record["notice_url"])
             source = (f'<a href="{html_escape(board)}" target="_blank" rel="noopener" data-notice-role="link">'
-                      f'{html_escape(notice_heading(record))} 원문 (심평원 게시판)</a>'
+                      f'{"급여 조건: " if older_book(record) else ""}{html_escape(notice_heading(record))} 원문 (심평원 게시판)</a>'
                       + (f' · {source}' if record.get("book_pages") else ""))
             steps = "".join(
                 f'<li id="{notice_fragment(step)}">{html_escape(line)}{successor_markup(step, notice_paths)} '
@@ -233,7 +233,8 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         body, has_sections = ("", False) if record.get("link_only") else criterion_body_html(
             record, hira, revision_id, record["title"])
         if record.get("link_only"):
-            body = '<p class="meta">급여 조건은 이 사이트에 싣지 않으므로 위 심평원 원문에서 확인하세요.</p>'
+            part = "급여 조건은" if record.get("series") == "hira_onc" else "본문은"
+            body = f'<p class="meta">{part} 이 사이트에 싣지 않으므로 위 심평원 원문에서 확인하세요.</p>'
         elif body and TEXT_GAP.search(raw_body):
             body += f'<p class="meta">{TEXT_GAP_NOTE}</p>'
         operative = (f'<pre hidden data-operative-text>\n{html_escape(record["operative_body"])}</pre>'
@@ -375,7 +376,7 @@ def record_source(record: dict) -> tuple[str, str]:
     hira = bool(record.get("hira_url"))
     if record.get("series"):
         url = official_hira_url(record["source_url"]) if hira else record["source_url"]
-        return url, (f'{"급여 조건: " if record.get("link_only") else ""}심평원 {book_page_label(record)} (PDF)' if record.get("book_pages")
+        return url, (f'{"" if older_book(record) else ("급여 조건: " if record.get("series") == "hira_onc" else "본문: ") if record.get("link_only") else ""}심평원 {book_page_label(record)} ({iso_date(record["baseline_date"]) + " 기준 " if older_book(record) else ""}PDF)' if record.get("book_pages")
                      else "심평원 공고 원문" if hira else "보건복지부 보험급여 고시 원문")
     if hira:
         return (official_hira_url(record["hira_url"]),
