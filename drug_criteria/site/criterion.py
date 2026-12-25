@@ -232,7 +232,9 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         raw_body = record["body"]
         body, has_sections = ("", False) if record.get("link_only") else criterion_body_html(
             record, hira, revision_id, record["title"])
-        if body and TEXT_GAP.search(raw_body):
+        if record.get("link_only"):
+            body = '<p class="meta">급여 조건은 이 사이트에 싣지 않으므로 위 심평원 원문에서 확인하세요.</p>'
+        elif body and TEXT_GAP.search(raw_body):
             body += f'<p class="meta">{TEXT_GAP_NOTE}</p>'
         operative = (f'<pre hidden data-operative-text>\n{html_escape(record["operative_body"])}</pre>'
                      if "operative_body" in record else "")
@@ -373,7 +375,7 @@ def record_source(record: dict) -> tuple[str, str]:
     hira = bool(record.get("hira_url"))
     if record.get("series"):
         url = official_hira_url(record["source_url"]) if hira else record["source_url"]
-        return url, (f'{book_page_label(record)} · 심평원 PDF 원문' if record.get("book_pages")
+        return url, (f'{"급여 조건: " if record.get("link_only") else ""}심평원 {book_page_label(record)} (PDF)' if record.get("book_pages")
                      else "심평원 공고 원문" if hira else "보건복지부 보험급여 고시 원문")
     if hira:
         return (official_hira_url(record["hira_url"]),

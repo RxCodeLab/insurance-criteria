@@ -141,7 +141,7 @@ test('HIRA book results show dates and official PDF links, with headings in body
   assert.match(links.textContent, /종료일 미확인 본문 일부만 확인/);
   assert.doesNotMatch(links.textContent, /최신|적용 범위/);
   assert.ok(!links.children.some(child => child.tagName === 'DETAILS'));
-  assert.equal(links.children[1].firstElementChild.textContent, '책자 1455~1456쪽 심평원 PDF 원문');
+  assert.equal(links.children[1].firstElementChild.textContent, '급여 조건: 심평원 책자 1455~1456쪽 (PDF)');
   assert.equal(links.children[1].firstElementChild.href, snapshot.hira_url);
   const body = create(snapshot);
   const toggle = body.children.find(child => child.tagName === 'DETAILS');
@@ -373,7 +373,7 @@ test('pagination restores an open card displaced by the overlay while focus is e
   for(let i=0;i<50&&run('data.coverage.state')!=='ready';i++){
     await new Promise(resolve=>setTimeout(resolve,5));
   }
-  assert.equal(document.activeElement,focused);
+  assert.ok(document.activeElement===focused);
   assert.ok(!section.children.includes(displaced));
   section.children.at(-1).fire('click');
   const restored=[...section.children].find(card=>card.firstElementChild?.textContent===displacedTitle);

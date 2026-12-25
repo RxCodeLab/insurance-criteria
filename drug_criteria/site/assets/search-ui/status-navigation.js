@@ -159,7 +159,8 @@ function stateNotes(empty,localFailures){
       const note=el('p');
       note.append('기준명, 성분명, 제품명, 보험코드, 고시번호 또는 ',el('span','YYYY-MM-DD','nowrap'),' 형식의 시행일로 다시 검색해 보세요.');
       empty.append(el('h2',data.coverage.state==='failed'?'현재 불러온 검색 자료에서 일치 결과 없음':
-        coveragePin?'검색 결과 0건 · 수록 자료에서 찾지 못했습니다':'일치 결과 0건'),note,source,edit);
+        coveragePin?'검색 결과 0건 · 수록 자료에서 찾지 못했습니다':'일치 결과 0건'),
+        note,source,el('p','여기에 없다고 해서 비급여라는 뜻은 아닙니다.'),edit);
     }
     return empty;
   }]);
@@ -329,7 +330,7 @@ function renderStatus(){
   const hiraLink=count(hiraCount,'약가','개','sec-hira-products',view.hiraShown?`약가 ${view.hiraShown.toLocaleString()}개`:'약가');
   const links=[
     direct?count(direct,'급여기준','개','sec-criteria',provisional?criteriaCount(view.criteria.filter(items=>items.tier!=='semantic')):null):null,
-    count(similar,'유사 기준','개',view.criteriaList?.note?.parentElement?'similar-criteria':'sec-criteria'),
+    count(similar,direct?'유사 기준':'관련 급여기준','개',direct&&view.criteriaList?.note?.parentElement?'similar-criteria':'sec-criteria'),
     ...stageMatches.map(([id,title,n])=>count(n,title,'건',id)),
     showDrugTargets()&&document.getElementById('sec-targets')?count(1,'약제 정보','개','sec-targets','약제 정보'):null,
     hiraLink,

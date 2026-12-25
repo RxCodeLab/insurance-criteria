@@ -10,6 +10,11 @@
       if(relation==='successor'?effective<=value:value<effective){
         note.textContent=status;
         note.hidden=false;
+        // The text below did not apply yet: it says so and waits closed behind the link to the earlier criterion.
+        if(relation==='predecessor')for(const state of states)if(state.dataset.start>value){
+          state.textContent='시행 전';
+          state.closest('[data-criterion-edition]').open=false;
+        }
       }
     }
   });

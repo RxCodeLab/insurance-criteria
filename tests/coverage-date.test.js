@@ -151,7 +151,7 @@ test('the date chip opens a labelled editor and Escape or cancel restores the pr
   const {control,toggle,editor,done,cancel}=page.controls;
   assert.equal(control.hidden,false);
   assert.equal(editor.hidden,true);
-  assert.equal(toggle.textContent,'진료일 2026-12-05(오늘) · 바꾸기');
+  assert.equal(toggle.textContent,'진료일 오늘 · 바꾸기');
   toggle.listeners.click();
   assert.equal(toggle.attributes['aria-expanded'],'true');
   assert.equal(editor.hidden,false);
@@ -202,7 +202,7 @@ test('open pages refresh all implicit badges at KST midnight and on visibility, 
   assert.equal(implicit.delay(),1000);
   implicit.tick('2026-12-05T15:00:00Z');
   assert.equal(implicit.input.value,'2026-12-06');
-  assert.equal(implicit.controls.toggle.textContent,'진료일 2026-12-06(오늘) · 바꾸기');
+  assert.equal(implicit.controls.toggle.textContent,'진료일 오늘 · 바꾸기');
   assert.equal(implicit.badges[0].textContent,'종료');
   assert.equal(implicit.newBadge().textContent,'종료');
   implicit.now('2026-12-06T15:00:00Z');
@@ -310,7 +310,7 @@ test('after the last collection the control opens on the checked date and one cl
   today.listeners.click();
   assert.equal(page.input.value,'2026-12-09');
   assert.equal(page.location.search,'?q=coil&date=20261209');
-  assert.equal(toggle.textContent,'진료일 2026-12-09(오늘) · 바꾸기');
+  assert.equal(toggle.textContent,'진료일 오늘 · 바꾸기');
   assert.equal(row.textContent,'2026-12-08까지 시행 중 확인');
   assert.equal(row.dataset.status,'해당일 확인 불가');
   assert.equal(row.dataset.active,'false');
@@ -321,7 +321,7 @@ test('after the last collection the control opens on the checked date and one cl
   assert.equal(page.focused(),toggle);
   const shared=datePage('?date=20261209','2026-12-09T03:00:00Z',[],'/','20261208');
   assert.equal(shared.input.value,'2026-12-09');
-  assert.equal(shared.controls.toggle.textContent,'진료일 2026-12-09(오늘) · 바꾸기');
+  assert.equal(shared.controls.toggle.textContent,'진료일 오늘 · 바꾸기');
   assert.equal(shared.controls.today.hidden,true);
   assert.equal(shared.controls.unchecked.textContent,'오늘(2026-12-09) 자료는 아직 확인 전');
 });
@@ -329,7 +329,7 @@ test('after the last collection the control opens on the checked date and one cl
 test('on or before the collection date, with a chosen date, or with an unusable collection date the control opens as before',()=>{
   const checked=datePage('','2026-12-08T13:00:00Z',[],'/','20261208');
   assert.equal(checked.input.value,'2026-12-08');
-  assert.equal(checked.controls.toggle.textContent,'진료일 2026-12-08(오늘) · 바꾸기');
+  assert.equal(checked.controls.toggle.textContent,'진료일 오늘 · 바꾸기');
   assert.equal(checked.controls.stale.hidden,true);
   assert.equal(checked.controls.today.hidden,true);
   const ahead=datePage('','2026-12-08T13:00:00Z',[],'/','20261210');
@@ -343,7 +343,7 @@ test('on or before the collection date, with a chosen date, or with an unusable 
   for(const unusable of ['','<u>2026','20261399','2026-12-08']){
     const page=datePage('','2026-12-09T03:00:00Z',[],'/',unusable);
     assert.equal(page.input.value,'2026-12-09',unusable);
-    assert.equal(page.controls.toggle.textContent,'진료일 2026-12-09(오늘) · 바꾸기',unusable);
+    assert.equal(page.controls.toggle.textContent,'진료일 오늘 · 바꾸기',unusable);
     assert.equal(page.controls.stale.hidden,true,unusable);
     assert.equal(page.controls.today.hidden,true,unusable);
   }

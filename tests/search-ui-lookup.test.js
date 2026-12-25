@@ -227,8 +227,8 @@ test('only 유사 기준 rows keep the direct count at zero and are not an empty
   const { run, nodes } = page('?q=' + encodeURIComponent(aliases[0]), respond, {}, { lookup });
   await ready(run, ['ready']);
   assert.deepEqual(listed(run), aliases[1]);
-  assert.equal(section(nodes).children[0].textContent, '일치하는 급여기준 없음');
-  assert.equal(counts(nodes), '유사 기준 6개');
+  assert.equal(section(nodes).children[0].textContent, '관련 급여기준 6개');
+  assert.equal(counts(nodes), '관련 급여기준 6개');
   assert.ok(!nodes.get('#status').children.some(node => node.className === 'empty'));
 });
 

@@ -194,7 +194,7 @@ const CoverageDate=(()=>{
         if(okay&&syncInput)input.value=iso(value);
         if(okay)input.removeAttribute('aria-invalid');else input.setAttribute('aria-invalid','true');
         const shown=selected??fallback();
-        toggle.textContent=`진료일 ${iso(shown)}${shown===implicit?'(오늘)':''} · 바꾸기`;
+        toggle.textContent=`진료일 ${shown===implicit?'오늘':iso(shown)} · 바꾸기`;
         const message=okay?'':(addressValue!==null?`주소에 지정된 진료일 "${addressValue}"은(는) 실제 날짜가 아닙니다. `:'입력한 진료일은 실제 날짜가 아닙니다. ')+'달력에서 날짜를 선택하거나 입력란에 표시된 순서대로 다시 입력해 주세요.';
         if(error.textContent!==message)error.textContent=message;
         done.disabled=!okay;
