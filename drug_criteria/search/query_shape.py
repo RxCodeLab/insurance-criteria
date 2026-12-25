@@ -136,11 +136,16 @@ def text_in(text: str, phrase: str) -> bool:
     return bool(re.search(rf"(?<![a-zà-öø-ɏ])(?:{phrase}|[emu]{phrase}(?![a-zà-öø-ɏ]))", text))
 
 
+def _opens_apart(phrase: str) -> bool:
+    return bool(re.match("[가-힣] ", phrase))
+
+
 def _joins_others(parts: list[str], before: str, phrase: str) -> bool:
-    """귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one.
-    중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of the sentence."""
+    """귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one, or to follow
+    an adjective as in 울혈성심부전. 중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of
+    the sentence."""
     typed = phrase.split(" ")
-    if len(typed) > 1 and re.fullmatch("[가-힣]", typed[0]) and re.match("[가-힣]", before):
+    if _opens_apart(phrase) and before != "성" and re.match("[가-힣]", before):
         return True
     return len(parts) > 1 and (parts[0] in tuple("중시후이등") and typed[0] != parts[0]
                                or parts[-1] == "등" and typed[-1] != "등")
@@ -353,8 +358,8 @@ _CANCER_DRUGS = re.compile(r"(\S+(?:암|종|종양)|\S*백혈병) ?(?:항암제|
 
 def names_cancer(record: dict, phrase: str) -> bool:
     """폐암 names the chapters 비소세포폐암 and 소세포폐암."""
-    names = criterion_facets(record).get("cancer", "").split("/")
-    return len(phrase) > 1 and any(name.strip().endswith(phrase) for name in names)
+    names, asked = criterion_facets(record).get("cancer", "").split("/"), compact_name(phrase)
+    return len(asked) > 1 and any(compact_name(name).endswith(asked) for name in names)
 
 
 def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
@@ -369,7 +374,7 @@ def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
     if pair := procedure_name(phrase, lookup):
         phrase = normalize_query_text(pair[1])
         key, _ = product_query(phrase)
-    if lookup and korean_phrase(phrase) and (key in lookup["terms"] or key in lookup["title_terms"]):
+    if lookup and korean_phrase(phrase) and not _opens_apart(phrase) and (key in lookup["terms"] or key in lookup["title_terms"]):
         return key
     return phrase
 

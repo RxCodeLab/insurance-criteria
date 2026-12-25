@@ -10,33 +10,36 @@ from pathlib import Path
 ROWS = json.loads(Path(__file__).with_name("everyday_names.json").read_text(encoding="utf-8"))
 EVERYDAY_NAMES = {row["word"]: row["official"] for row in ROWS}
 # Whole words only: 간질약 is a drug for epilepsy, but 간질성 폐질환 is a lung disease. An ending that names a drug, a test or
-# an operation stays as its own word. An abbreviation is read in either case, but not inside FDG-PET, PET/CT, CAD/CAM or
-# tenofovir AF, which name another thing. The same rule is in search-core.js.
+# an operation stays as its own word. An abbreviation is read in either case, but not inside FDG-PET, CAD/CAM or
+# tenofovir AF, which name another thing. PET-CT is also written PET/CT and PET CT. The same rule is in search-core.js.
 _NAME = re.compile(
-    "(?<![가-힣])(" + "|".join(rf"(?<![0-9a-z/+-])(?<!tenofovir ){name}(?![0-9a-z/+-]| ct| cam)" if name.isascii() else " ?".join(name)
+    "(?<![가-힣])(" + "|".join(rf"(?<![0-9a-z/+-])(?<!tenofovir ){name.replace('-', '[ /-]?')}(?![0-9a-z/+-]| cam)" if name.isascii() else " ?".join(name)
                               for name in sorted(EVERYDAY_NAMES, key=lambda name: (-len(name), name)))
     + ")(?: ?(?:치료비|치료|환자|(약|치료약|치료제|주사|검사|촬영|수술|시술|이식|발치|요법|입원료)))?(?![가-힣])", re.IGNORECASE | re.ASCII)
-_IN_BRACKETS = re.compile(r"(.*[가-힣]) ?\(([0-9a-z]+)\)", re.IGNORECASE | re.ASCII)
+_IN_BRACKETS = re.compile(r"(.*[가-힣]) ?\(([0-9a-z/ -]+)\)", re.IGNORECASE | re.ASCII)
 
 
 def _key(word: str) -> str:
-    return word.replace(" ", "").upper()
+    return re.sub("[ /-]", "", word).upper()
+
+
+_OFFICIAL = {_key(word): official for word, official in EVERYDAY_NAMES.items()}
 
 
 def everyday_names(phrase: str) -> list[list[str]]:
     """The everyday words in a query, each with its official name."""
-    return [[match[1].upper(), EVERYDAY_NAMES[_key(match[1])]] for match in _NAME.finditer(phrase)]
+    return [[match[1].upper(), _OFFICIAL[_key(match[1])]] for match in _NAME.finditer(phrase)]
 
 
 def official_phrase(phrase: str) -> str:
     typed = _key(phrase)
     # 유전성 혈관부종(HAE) says the same thing twice, and the title 난포자극호르몬 (FSH) 주사제 is written so.
-    if (match := _IN_BRACKETS.fullmatch(phrase)) and (name := EVERYDAY_NAMES.get(_key(match[2]))):
+    if (match := _IN_BRACKETS.fullmatch(phrase)) and (name := _OFFICIAL.get(_key(match[2]))):
         if _key(name) in _key(match[1]) or _key(match[1]) in _key(name):
             return match[1]
 
     def official(match):
-        name, ending = EVERYDAY_NAMES[_key(match[1])], match[2] or ""
+        name, ending = _OFFICIAL[_key(match[1])], match[2] or ""
         if match[1].isascii() and _key(name) in typed:
             return match[0]
         # ITI 요법 is 면역관용요법, and PCI 시술 is 관상동맥중재술.

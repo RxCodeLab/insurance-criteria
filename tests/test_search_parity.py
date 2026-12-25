@@ -586,7 +586,7 @@ def test_every_everyday_word_is_given_with_its_official_name_in_its_source():
     """A row rests on the permit that explains one word with the other, or on a public page."""
     assert len(ROWS) == len(EVERYDAY_NAMES) and not EVERYDAY_NAMES.keys() & set(EVERYDAY_NAMES.values())
     for row in ROWS:
-        assert re.fullmatch("[가-힣]{2,}|[A-Z]{2,5}", row["word"])
+        assert re.fullmatch("[가-힣]{2,}|[A-Z][0-9A-Z]{1,4}(-[A-Z]{2})?", row["word"])
         assert row.keys() in ({"word", "official", "permit"}, {"word", "official", "source"})
         if "source" in row:
             assert row["source"].startswith("https://")
@@ -604,7 +604,8 @@ READINGS = {"충치": "우식", "충치 치료": "우식", "충치치료비": "�
             "손무좀": "손무좀", "손 무좀": "손 백선", "시험관 아기 시술": "보조생식 시술", "치질 수술": "치핵 수술",
             "중증난치질환": "중증난치질환", "당뇨병": "당뇨병", "중풍 재활": "뇌졸중 재활",
             "COPD": "만성폐쇄성폐질환", "copd 환자": "만성폐쇄성폐질환", "PET검사": "양전자방출단층촬영 검사", "전립선암 PET": "전립선암 양전자방출단층촬영",
-            "FDG-PET": "FDG-PET", "PET/CT": "PET/CT", "pet ct": "pet ct", "PETER": "PETER", "NSCLC 1차": "비소세포폐암 1차",
+            "FDG-PET": "FDG-PET", "PET/CT": "양전자방출단층촬영", "pet ct 검사": "양전자방출단층촬영 검사", "PET-CT 촬영": "양전자방출단층촬영", "PETCT": "양전자방출단층촬영",
+            "양전자방출단층촬영(PET/CT)": "양전자방출단층촬영", "FDG-PET/CT": "FDG-PET/CT", "PET-CTA": "PET-CTA", "T2DM": "제2형 당뇨병", "뇌 CT": "뇌 CT", "PETER": "PETER", "NSCLC 1차": "비소세포폐암 1차",
             "유전성 혈관부종(HAE)": "유전성 혈관부종", "관상동맥중재술 (PCI)": "관상동맥중재술", "난포자극호르몬 (FSH) 주사제": "난포자극호르몬 (FSH) 주사제",
             "HRT 요법": "호르몬대체요법", "ITI요법": "면역관용요법", "PCI 시술": "관상동맥중재술", "PET촬영": "양전자방출단층촬영", "ICU입원료": "중환자실 입원료",
             "COPD 약": "만성폐쇄성폐질환 약", "tenofovir AF": "tenofovir AF", "CAD CAM": "CAD CAM", "ıcu": "ıcu"}
@@ -620,7 +621,7 @@ PROSE = [("만성폐쇄성폐질환 환자", "만성 폐쇄성 폐질환", True)
          ("비타민d 검사", "비타민 d", True), ("비타민 d 검사", "비타민d검사", True), ("제2형 당뇨병", "제2형당뇨병", True), ("c형간염", "c형 간염", True),
          ("제12형당뇨병", "2형 당뇨병", False), ("direct검사", "ct 검사", False), ("pd-l1 발현", "pd-l1발현", True), ("pd l1 발현", "pdl1 발현", False),
          ("활성도가 1% 미만", "1%미만", True), ("5 fu(정맥)", "5 fu (정맥)", False),
-         ("희귀질환자", "귀 질환", False), ("귀질환 검사", "귀 질환", True), ("동종간이식", "간이식", True), ("동종간이식", "간 이식", False),
+         ("희귀질환자", "귀 질환", False), ("귀질환 검사", "귀 질환", True), ("동종간이식", "간이식", True), ("동종간이식", "간 이식", False), ("울혈성심부전", "심 부전", True),
          ("6항목 중 환자가", "중환자", False), ("중환자실", "중환자", True), ("병용 시 각 약제", "시각", False), ("손 등 부위", "손등", False), ("손등 부위", "손등", True),
          ("수술 후 통증", "후 통증", True), ("폐암" * 300, "폐 암" * 300, False)]
 
@@ -661,7 +662,7 @@ def test_the_criterion_a_query_names_leads_in_both_runtimes():
             row("mohw_benefit:knee", "무릎 자기공명영상진단(MRI)", state="해당일 확인 불가", rank_state="시행 중"), row("mohw_benefit:a-knee", "무릎 MRI view", state="종료"),
             row("mohw_benefit:seen", "환자 관리", "무릎 mri 검사"),
             chapter("9", "9. 유방암(Breast Cancer)"), chapter("2", "2. 비소세포폐암(NSCLC)"), chapter("7", "7-1. 간암(HCC)"), chapter("10", "10. 난소암 / 난관암(Ovarian)")]
-    wanted = {"유방암": "hira_onc:9", "폐암": "hira_onc:2", "간암": "hira_onc:7", "난소암": "hira_onc:10", "뇌 mri": "mohw_benefit:brain",
+    wanted = {"유방암": "hira_onc:9", "폐암": "hira_onc:2", "간암": "hira_onc:7", "난소암": "hira_onc:10", "뇌 mri": "mohw_benefit:brain", "다발 골수종": "hira_onc:30", "비소세포 폐암": "hira_onc:2",
               "고혈압약": "mohw_benefit:high", "유방 초음파": "mohw_benefit:new", "척추 수술": "mohw_benefit:whole", "골수종": "hira_onc:30", "무릎 mri": "mohw_benefit:knee"}
     script = """
 const fs=require('fs'),core=require(process.argv[1]),{rows,wanted,cancers}=JSON.parse(fs.readFileSync(0)),state=row=>row.care_state;

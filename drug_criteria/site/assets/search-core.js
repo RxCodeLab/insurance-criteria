@@ -29,11 +29,12 @@ function textAt(text,term){
   return hit?hit.index+hit[0].length-term.length:-1;
 }
 const textIn=(text,term)=>textAt(text,term)>=0;
-// 귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one.
-// 중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of the sentence.
+// 귀 질환 typed apart is not in 희귀질환: a lone syllable typed as the first word has to start one, or to follow an
+// adjective as in 울혈성심부전. 중환자 is not in 6항목 중 환자, nor 손등 in 손 등: there 중 and 등 are words of the sentence.
+const opensApart=phrase=>/^[가-힣] /.test(phrase);
 function joinsOthers(parts,before,phrase){
   const typed=phrase.split(' ');
-  if(typed.length>1&&/^[가-힣]$/.test(typed[0])&&/[가-힣]/.test(before))return true;
+  if(opensApart(phrase)&&before!=='성'&&/[가-힣]/.test(before))return true;
   return parts.length>1&&(/^[중시후이등]$/.test(parts[0])&&typed[0]!==parts[0]||parts.at(-1)==='등'&&typed.at(-1)!=='등');
 }
 // Korean spacing varies, but 게실 must not match 환자에게 실시: a lone syllable that opens the match
@@ -77,28 +78,30 @@ function proseAt(text,phrase){
 }
 const proseIn=(text,phrase)=>proseAt(text,phrase)!==null;
 // Everyday words, whole words only: 간질약 is a drug for epilepsy, but 간질성 폐질환 is a lung disease.
-// Abbreviations in either case, but not inside FDG-PET, PET/CT, CAD/CAM or tenofovir AF, which name another thing.
+// Abbreviations in either case, but not inside FDG-PET, CAD/CAM or tenofovir AF, which name another thing.
+// PET-CT is also written PET/CT and PET CT.
 // The same rule is in contracts/everyday_names.py.
-let everydayPattern=null,everydayOf=null;
+let everydayPattern=null,everydayOf=null,everydayOfficial=null;
+const everydayKey=word=>word.replace(/[ /-]/g,'').toUpperCase();
 function everydayRule(names){
   if(everydayOf!==names){
     everydayOf=names;
-    const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>/^[0-9A-Z]+$/.test(name)?`(?<![0-9a-z/+-])(?<!tenofovir )${name}(?![0-9a-z/+-]| ct| cam)`:Array.from(name).join(' ?'));
+    everydayOfficial=new Map(Object.entries(names).map(([word,official])=>[everydayKey(word),official]));
+    const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>/^[0-9A-Z-]+$/.test(name)?`(?<![0-9a-z/+-])(?<!tenofovir )${name.replace('-','[ /-]?')}(?![0-9a-z/+-]| cam)`:Array.from(name).join(' ?'));
     everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자|(약|치료약|치료제|주사|검사|촬영|수술|시술|이식|발치|요법|입원료)))?(?![가-힣])`,'gi'):null;
   }
   return everydayPattern;
 }
-const everydayKey=word=>word.replaceAll(' ','').toUpperCase();
-const everydayNames=(names,phrase)=>{const rule=everydayRule(names);return rule?[...phrase.matchAll(rule)].map(match=>[match[1].toUpperCase(),names[everydayKey(match[1])]]):[]};
+const everydayNames=(names,phrase)=>{const rule=everydayRule(names);return rule?[...phrase.matchAll(rule)].map(match=>[match[1].toUpperCase(),everydayOfficial.get(everydayKey(match[1]))]):[]};
 function officialPhrase(names,phrase){
   const rule=everydayRule(names),typed=everydayKey(phrase);
   if(!rule)return phrase;
   // 유전성 혈관부종(HAE) says the same thing twice, and the title 난포자극호르몬 (FSH) 주사제 is written so.
-  const [,before,short]=phrase.match(/^(.*[가-힣]) ?\(([0-9a-z]+)\)$/i)||[],same=short&&own(names,everydayKey(short))&&everydayKey(names[everydayKey(short)]);
+  const [,before,short='']=phrase.match(/^(.*[가-힣]) ?\(([0-9a-z/ -]+)\)$/i)||[],same=everydayKey(everydayOfficial.get(everydayKey(short))??'');
   if(same&&(everydayKey(before).includes(same)||same.includes(everydayKey(before))))return before;
   return phrase.replace(rule,(match,word,ending='')=>{
-    const name=names[everydayKey(word)];
-    if(/^[0-9a-z]+$/i.test(word)&&typed.includes(everydayKey(name)))return match;
+    const name=everydayOfficial.get(everydayKey(word));
+    if(/^[ -~]+$/.test(word)&&typed.includes(everydayKey(name)))return match;
     // ITI 요법 is 면역관용요법, and PCI 시술 is 관상동맥중재술.
     return name.endsWith(ending)||['수술','시술'].includes(ending)&&name.endsWith('술')?name:name+' '+ending;
   });
@@ -109,9 +112,9 @@ const startsWord=(field,phrase)=>new RegExp('(?:(?<![가-힣a-z])|(?<=[0-9][가-
   char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')).test(field.normalize('NFKC').toLowerCase());
 // 폐암 names the chapters 비소세포폐암 and 소세포폐암.
 function namesCancer(record,phrase){
-  const path=(record.class_header||'').split(' › ');
-  return record.series==='hira_onc'&&path.length>2&&path[1]==='주요 암종별 항암요법'&&phrase.length>1&&
-    path[2].replace(/^[\d-]+\.\s*/,'').split('(')[0].split('/').some(name=>name.trim().endsWith(phrase));
+  const path=(record.class_header||'').split(' › '),asked=compactName(phrase);
+  return record.series==='hira_onc'&&path.length>2&&path[1]==='주요 암종별 항암요법'&&asked.length>1&&
+    path[2].replace(/^[\d-]+\.\s*/,'').split('(')[0].split('/').some(name=>compactName(name).endsWith(asked));
 }
 const noticeCode=/^(?:(?:고시|공고)\s*)?제?\s*((?:19|20)[0-9]{2}-[0-9]{1,4})\s*호?$/;
 const codeShape=/^(?:[0-9]{9}|[A-Z][0-9]{8}|[0-9]{8}[A-Z]|[0-9]{4}[0-9A-Z]{2}[A-Z]{3}|[A-Z][0-9]{4,5}|[가나다라마바사아자차카타파하거너더러머버서어저처고노도로모보소오조초][0-9]{2,4}(?:[가-힣][0-9]{1,2}|-[0-9]{1,3})?|[A-Z][0-9]{2}(?:\.[0-9]{1,3})?|[A-Z][0-9]{7}|[0-9]{6})$/;
@@ -266,7 +269,7 @@ function criteriaPhrase(phrase,aliases,lookup,everyday={}){
     phrase=normalizeSearchText(pair[1]);
     [key]=productQuery(phrase);
   }
-  if(lookup&&koreanPhrase(phrase)&&(own(lookup.terms,key)||own(lookup.title_terms,key)))return key;
+  if(lookup&&koreanPhrase(phrase)&&!opensApart(phrase)&&(own(lookup.terms,key)||own(lookup.title_terms,key)))return key;
   return phrase;
 }
 // 와파린 is searched as warfarin, but a criterion that writes 와파린 holds what was typed.
