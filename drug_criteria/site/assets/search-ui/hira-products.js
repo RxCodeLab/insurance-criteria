@@ -15,7 +15,7 @@ async function hiraQuery(phrase,reload,nameOnly=false){
   const read=(name,sha256)=>hiraFile({content:`search-products/${name}.json`,dataset:{sha256}},reload);
   const readRoute=name=>manifest.routes[name]?read(name,manifest.routes[name]):null;
   if(route.startsWith('codes/')){
-    const shard=await readRoute(route);
+    const shard=nameOnly?null:await readRoute(route);
     return shard?checkedProducts({version:1,aliases:{},names:{},...shard}):null;
   }
   const [key]=productQuery(phrase);
@@ -26,13 +26,15 @@ async function hiraQuery(phrase,reload,nameOnly=false){
     selected=key;
   }
   if(!Object.hasOwn(shard?.queries||{},selected)){
-    selected=SearchCore.soundKey(key);
-    if(!selected)return null;
+    // The keys of misspelled ingredients stand apart from the names (ingredient_keys.SOUNDS_LIKE).
+    selected='~'+SearchCore.soundKey(key);
+    if(selected==='~')return null;
     shard=await readRoute(SearchCore.hiraNameRoute(selected));
   }
   if(!Object.hasOwn(shard?.queries||{},selected))return null;
-  const [canonical,base,group,codes]=shard.queries[selected];
-  if(nameOnly)return canonical;
+  const [canonical,base,group,codes,ordinary]=shard.queries[selected];
+  // 스타틴 is a brand, but beside a cancer it is the word that criteria write.
+  if(nameOnly)return ordinary?'':canonical;
   const data=group?await read(`groups/${group}`,group):{rows:[],links:{},criteria:{}};
   const wanted=new Set(codes);
   return checkedProducts({version:1,aliases:{[key]:canonical,[base]:canonical},names:{[key]:codes,[base]:codes},

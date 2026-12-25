@@ -36,6 +36,8 @@ _CANCER = re.compile(r"(?<!\S)((?:비?소세포폐|폐|유방|위|대장|직결�
 _CANCER_SHORT = {"nsclc": "비소세포폐암", "sclc": "소세포폐암"}
 # HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
 CANCER_CHAPTERS = {"대장암": "직결장암"}
+# The chapter a drug for these cancers is filed in. The chapter is wider, so the name alone is not replaced.
+CANCER_FILED = CANCER_CHAPTERS | {"방광암": "요로상피암", "자궁내막암": "자궁암", "뇌종양": "중추신경계암", "신경내분비종양": "신경내분비 신생물"}
 _LINE = re.compile(r"(?<!\S)([1-9]차(?: 이상)?)(?!\S)")
 _WART = re.compile(r"(?<!\S)사마귀\s*제거(?:술)?(?!\S)")
 
@@ -440,10 +442,13 @@ def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
 ASKING = {"급여", "기준", "급여기준", "보험"}
 
 
+_CANCER_NAME = re.compile("(?:암|종양|백혈병|림프종|골수종|흑색종|육종|세포종|중피종|기스트)$")
+
+
 def beside_cancer(phrase: str) -> list[str]:
     """The words of "폐암 키트루다" that may each name a drug: notices file a regimen under the cancer by its ingredient."""
     words = [word for word in official_phrase(phrase).split() if word not in ASKING]
-    others = [word for word in words if not re.search("(?:암|종|종양|백혈병)$", word)]
+    others = [word for word in words if not _CANCER_NAME.search(word)]
     return [word for word in others if len(word) > 1][:3] if len(others) < len(words) else []
 
 
@@ -467,10 +472,13 @@ def typed_name(phrase: str, aliases: dict, lookup: dict | None = None) -> str:
         return key if len(key) > 1 and aliases[key] != key else ""
     if procedure_name(phrase, lookup):
         return name_key(phrase)
-    return phrase if any(word.isascii() or word in ALSO_WRITTEN for word, _ in everyday_names(phrase)) else ""
+    return phrase if any(word.isascii() or word.replace(" ", "") in ALSO_WRITTEN for word, _ in everyday_names(phrase)) else ""
 
 
 def writes_name(record: dict, typed: str) -> bool:
+    # 틀니 is also in 완전틀니, but the drug 로사 is not in 칼로사.
+    if any(word in typed.replace(" ", "") for word in ALSO_WRITTEN):
+        return any(phrase_in(name, typed) for name in (record["title"], record.get("aliases") or "")) or prose_in(normalize_search_text(record["body"]), typed)
     # RA is not in "radiation".
     end = "(?![0-9a-z])" if re.search("[0-9a-z]$", typed) else ""
     return bool(typed) and any(starts_word(field, typed, end) for field in (record["title"], record["body"], record.get("aliases") or ""))

@@ -129,8 +129,8 @@ test('similar criteria show from slices when nothing holds the query, and stay w
 });
 
 test('a text that holds the words close together shows from slices, ahead of similar criteria, with those words in its text', async () => {
-  const rows = [row('near', '치료재료 급여기준', '인공관절을 넣는 경우 슬관절 통증이 있어야 함'), row('far', '그 밖의 기준', '인공관절' + ' 다른 말'.repeat(20) + ' 슬관절'),
-    row('like', '비슷한 기준', '없음')];
+  const rows = [row('near', '인공관절 치료재료 급여기준', '넣는 경우 슬관절 통증이 있어야 함'), row('far', '그 밖의 기준', '인공관절' + ' 다른 말'.repeat(20) + ' 슬관절'),
+    row('like', '비슷한 기준', '없음'), row('buried', '다른 약제', '인공관절과 슬관절에는 인정하지 아니함')];
   const lookup = {targets: rows.map(({key}) => [key, '20250101']), aliases: {'슬관절': [2]}, forms: {}, formless: [0, 1, 2]};
   const {run, until, release} = slicePage('슬관절 인공관절', {rows, lookup});
   await until('view.criteria.length>0');
@@ -142,6 +142,7 @@ test('a text that holds the words close together shows from slices, ahead of sim
   assert.equal(early[0], 'near');
   assert.ok(!early.includes('far'));
   assert.equal(run('view.criteria[0].matchType'), run('SearchCore.TEXT_WORDS'));
+  assert.equal(run('view.criteria.find(group=>group[0].key==="buried").tier'), 'semantic', 'a title that says none of the words is only similar');
 });
 
 for (const [name, options] of [['missing', {broken: 'keys.json'}], ['outdated', {outdated: 'keys.json'}], ['stalled', {stall: 'keys.json'}]]) {

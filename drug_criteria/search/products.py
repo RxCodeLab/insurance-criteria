@@ -6,7 +6,7 @@ from drug_criteria.contracts.criteria_constants import FORM_SUFFIX
 from drug_criteria.contracts.hira_products import PRODUCT_FIELDS, drug_class_no, validate_product
 from drug_criteria.contracts.product_names import ingredient_parts
 from drug_criteria.contracts.criterion_codes import code_key
-from drug_criteria.contracts.ingredient_keys import composition_key, korean_core, sound_key
+from drug_criteria.contracts.ingredient_keys import composition_key, korean_core, SOUNDS_LIKE, sound_key
 from drug_criteria.search.query_shape import (
     compact_name, hira_publication_product_query, normalize_search_text, product_base, product_dose_matches,
     permit_label, product_form, product_name_matches, product_query, product_query_key, query_shape,
@@ -123,6 +123,10 @@ _ESTER = re.compile(r"(?:(?:메실|토실|베실|에텍실|시트)레이트|(?:�
 def salt_free_names(name):
     """오시머티닙 for 오시머티닙메실산염, and 아파티닙 for 아파티닙이말레산염: a reader rarely types the salt.
     염화칼륨 is left alone, since what stands before 칼륨 names no drug."""
+    plain = re.sub(r"\([^()]*\)$", "", name)
+    if plain != name and compact_name(plain):
+        # 소라페닙토실레이트(미분화), 포사코나졸(미분화)
+        return {key for key in salt_free_names(plain) | {compact_name(plain)} if len(key) > 2}
     name, core = compact_name(name), compact_name(korean_core(name))
     if core == name and not _ESTER.search(name) or not re.search("(?:염|화물|무수물|레이트)$", name) or not name.startswith(core):
         return set()
@@ -155,13 +159,35 @@ def permit_names(permits):
     # A name the permits print themselves keeps its own meaning.
     for key in salt_free.keys() - aliases.keys():
         aliases[key] = salt_free[key]
-    # 이마티닙 is read as 이매티닙: the same sounds, written another way.
+    # 이마티닙 is read as 이매티닙: the same sounds, written another way. These keys stand apart from the names, so that
+    # a misspelled ingredient never finds a brand that happens to sound like it.
     for name in ingredients.keys() | salt_free.keys():
         if sound := sound_key(name):
             sounds[sound] |= aliases[name]
-    for key in sounds.keys() - aliases.keys():
-        aliases[key] = sounds[key]
+    for key, owners in sounds.items():
+        aliases[SOUNDS_LIKE + key] = owners
     return aliases, labels, ingredients
+
+
+def ordinary_words(aliases, ingredients, records):
+    """Brand names that a criterion writes without meaning the drug, such as 스타틴, 플라크 and 모반. Beside a cancer
+    they are read as the word they are."""
+    written, texts = defaultdict(set), []
+    for row in records:
+        text = normalize_search_text(f"{row['title']} · {row.get('body') or ''}")
+        for word in set(re.findall("[가-힣]+", text)):
+            written[word].add(len(texts))
+        texts.append(text)
+    korean = defaultdict(set)
+    for name, owners in ingredients.items():
+        for owner in owners:
+            korean[owner] |= {key for key in (name, *salt_free_names(name)) if re.search("[가-힣]", key)}
+    names = ingredients.keys() | {key for found in korean.values() for key in found}
+
+    def means(text, owner):
+        return owner in text or any(name in text for name in korean.get(owner, ()))
+    return {word for word in written.keys() & aliases.keys() - names
+            if any(not any(means(texts[at], owner) for owner in aliases[word]) for at in written[word])}
 
 
 def card_name(value, moiety=None):
@@ -493,6 +519,7 @@ def product_index(products, permits, records, catalog, membership=None, *, permi
     return {"version": 1, "aliases": dict(sorted(resolved.items())),
             "names": {name: sorted(codes) for name, codes in sorted(product_names.items())},
             "rows": rows, "links": links, "criteria": catalog_links,
+            **({"ordinary": ordinary} if (ordinary := sorted(ordinary_words(aliases, ingredients, records))) else {}),
             **({"permits": permits_by_product} if permits_by_product else {})}
 
 

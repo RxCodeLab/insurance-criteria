@@ -607,13 +607,15 @@ def main() -> None:
         for word in beside_cancer(parsed["literal"]):
             shard, _ = search_records.read_published_products(
                 args.site, key=product_query(word)[0], route=product_route(product_query(word)[0]), exact_key=compact_name(word))
-            if ingredient := shard and shard["aliases"].get(product_query(word)[0]):
+            if ingredient := shard and not shard.get("ordinary") and shard["aliases"].get(product_query(word)[0]):
                 drugs[word] = ingredient
     pair = None if aliases.get(product_query(parsed["literal"])[0]) else procedure_name(parsed["literal"], lookup)
     procedure = {"english": pair[0], "korean": pair[1]} if pair else None
     effective = with_ingredients(parsed["literal"], drugs) if drugs else criteria_phrase(parsed["literal"], aliases, lookup)
     brand = brand_query(products_index, named)
     typed = typed_name(parsed["literal"], aliases, lookup)
+    # A criterion for the drug itself writes the name that was typed, and may not say the ingredient: 갑상선암 타이로젠.
+    spoken = " ".join(drugs) or typed
     posted_codes = criterion_code_postings(everything)
     by_key: dict[str, list[dict]] = {}
     records = []
@@ -640,7 +642,7 @@ def main() -> None:
                    if row["namespace"] == "criterion" and "assignment_key" in row}
     navigational = {row["item_id"]: row["member_id"] for row in stage4b_targets if row["namespace"] == "criterion"}
     code = code_key(effective)
-    candidates = lookup_candidates(lookup, effective, posted_codes.get(code, ()), typed)
+    candidates = lookup_candidates(lookup, effective, posted_codes.get(code, ()), spoken)
     if published_inputs and not (records or brand or assignments or navigational):
         candidates = benefit_candidates(lookup, effective, candidates, (row for editions in by_key.values() for row in editions))
     records_of = lambda key: by_key.get(key, [])
@@ -656,7 +658,7 @@ def main() -> None:
             qualifies(record) and named_in_force(record, effective) for record in records)):
         silent = lookup if not any(map(qualifies, records)) else None
         shown = [row for editions in by_key.values() for row in editions if qualifies(row)]
-        candidates = text_candidates(silent, [effective, *([typed] if typed else [])],
+        candidates = text_candidates(silent, [effective, *filter(None, [parsed["literal"] if drugs else typed])],
                                      title_candidates(silent, effective, candidates, shown), shown)
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,

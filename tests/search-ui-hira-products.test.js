@@ -323,7 +323,7 @@ test('a drug typed beside a cancer is searched by its ingredient, without openin
 });
 
 test('a drug name spelled another way is read as its ingredient, alone and beside a cancer', async () => {
-  const sound = core.soundKey('이매티닙'), route = core.hiraNameRoute(sound), group = lookupFixture({rows: [], links: {}, criteria: {}});
+  const sound = '~' + core.soundKey('이매티닙'), route = core.hiraNameRoute(sound), group = lookupFixture({rows: [], links: {}, criteria: {}});
   const digest = group.pin.dataset.sha256;
   const bucket = lookupFixture({queries: {[sound]: ['imatinib', sound, digest, []]}, rows: [], links: {}, criteria: {}});
   const products = lookupFixture({version: 2, routes: {[route]: bucket.pin.dataset.sha256.slice(0, 32)}});

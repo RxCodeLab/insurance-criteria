@@ -175,6 +175,8 @@ const cancerShort={nsclc:'비소세포폐암',sclc:'소세포폐암'};
 const cancerApart=/(?<![가-힣])(유방|비?소세포폐|폐|간|간세포|위|식도|대장|직장|결장|직결장|소장|항문|담도|담낭|췌장|두경부|구강|인두|후두|갑상선|자궁|자궁경부|자궁내막|난소|난관|복막|전립선|고환|방광|신장|신우|요관|요로상피|피부|혈액|골|설|부신|음경|중추신경계|메르켈세포|일차복막|고형) (?=암(?![가-힣]))|(?<=소세포)(?: |성 ?)(?=폐 ?암(?![가-힣]))/g;
 // HIRA files 대장암, cancer of the colon and the rectum, under "직결장암(Colon and Rectal Cancer)".
 const cancerChapters={대장암:'직결장암'};
+// The chapter a drug for these cancers is filed in. The chapter is wider, so the name alone is not replaced.
+const cancerFiled={...cancerChapters,방광암:'요로상피암',자궁내막암:'자궁암',뇌종양:'중추신경계암',신경내분비종양:'신경내분비 신생물'};
 const queryLine=/(?<!\S)([1-9]차(?: 이상)?)(?!\S)/u;
 const queryWart=/(?<!\S)사마귀\s*제거(?:술)?(?!\S)/u;
 const assignmentCode=/^[가-힣][0-9]{1,4}(?:-[0-9]+)?(?:[가-힣0-9-]|\([가-힣0-9]+\))*$/u;
@@ -300,8 +302,9 @@ function procedureName(phrase,lookup){
 const cancerDrugs=/^(\S+(?:암|종|종양)|\S*백혈병) ?(?:(표적치료제|표적치료|표적항암제|면역항암제|면역치료제|면역치료)|항암제|항암약|항암주사|항암치료|항암요법|항암|치료제|치료약|치료|약)$/;
 // The words of "폐암 키트루다" that may each name a drug: notices file a regimen under the cancer by its ingredient.
 const askedWords=(names,phrase)=>officialPhrase(names,phrase).split(/\s+/).filter(word=>word&&!ASKING.has(word));
+const cancerName=/(?:암|종양|백혈병|림프종|골수종|흑색종|육종|세포종|중피종|기스트)$/;
 function besideCancer(names,phrase){
-  const words=askedWords(names,phrase),others=words.filter(word=>!/(?:암|종|종양|백혈병)$/.test(word));
+  const words=askedWords(names,phrase),others=words.filter(word=>!cancerName.test(word));
   return others.length<words.length?others.filter(word=>Array.from(word).length>1).slice(0,3):[];
 }
 // 폐암 키트루다 is searched as 폐암 pembrolizumab.
@@ -329,10 +332,13 @@ function typedName(phrase,aliases,lookup,everyday={},written=[]){
   const [key]=productQuery(phrase);
   if(own(aliases,key)&&aliases[key])return key.length>1&&aliases[key]!==key?key:'';
   if(procedureName(phrase,lookup))return nameKey(phrase);
-  return everydayNames(everyday,phrase).some(([word])=>/^[ -~]+$/.test(word)||written.includes(word))?phrase:'';
+  return everydayNames(everyday,phrase).some(([word])=>/^[ -~]+$/.test(word)||written.includes(word.replaceAll(' ','')))?phrase:'';
 }
 // RA is not in "radiation".
-const writesName=({searchFields:[title,body,,,,,aliases]},typed)=>Boolean(typed)&&[title,body,aliases].some(field=>startsWord(field,typed,/[0-9a-z]$/.test(typed)?'(?![0-9a-z])':''));
+// 틀니 is also in 완전틀니, but the drug 로사 is not in 칼로사.
+const writesName=({searchFields:[title,body,,,,,aliases]},typed,written=[])=>written.some(word=>word&&typed.replaceAll(' ','').includes(word))
+  ?phraseIn(title,typed)||phraseIn(aliases||'',typed)||proseIn(body,typed)
+  :Boolean(typed)&&[title,body,aliases].some(field=>startsWord(field,typed,/[0-9a-z]$/.test(typed)?'(?![0-9a-z])':''));
 function brandQuery(index,phrase){
   if(!index)return null;
   const key=productQueryKey(phrase,index.aliases);
@@ -688,7 +694,7 @@ const numbersIn=phrase=>[...(normalizeSearchText(phrase).match(/[0-9]+(?:[.~-][0
 // The title, and for a regimen the cancer it is filed under: 유방암 paclitaxel, 대장암 oxaliplatin.
 function filedTitle(row){
   const cancer=filedCancer(row);
-  return [row.title,cancer,...Object.keys(cancerChapters).filter(word=>cancerChapters[word]===cancer)].join(' ');
+  return [row.title,cancer,...Object.keys(cancerFiled).filter(word=>cancerFiled[word]===cancer)].join(' ');
 }
 function titleCandidates(lookup,phrase,candidates,rows,state){
   // Titles with every typed word come before those with every word that says something.
@@ -718,8 +724,11 @@ function wordSpots(text,word){
 // The shortest stretch of a normalized text that holds every word: where each word stands, or null.
 function closestWords(text,words){
   if(!words.length)return {spots:[],apart:0};
-  const spots=words.map(word=>wordSpots(text,word));
-  if(spots.some(found=>!found.length))return null;
+  const spots=[];
+  for(const word of words){
+    spots.push(wordSpots(text,word));
+    if(!spots.at(-1).length)return null;
+  }
   let best,apart=Infinity;
   for(const spot of spots[0]){
     const near=[spot,...spots.slice(1).map(other=>other.reduce((a,b)=>Math.abs(b[0]-spot[0])<Math.abs(a[0]-spot[0])?b:a))];
@@ -729,22 +738,26 @@ function closestWords(text,words){
   return {spots:best,apart};
 }
 // The words a text has to hold: those that say something, or else every typed word but the dosage form and "약".
+// None for a lone syllable, which stands for grammar in most texts: "진료과 간", "1년 간", "위 가.".
 function textWords(lookup,phrase){
   const words=contentWords(lookup,phrase),[,formWords]=queryForms(lookup.scoring,lookupWords(phrase));
   const typed=typedWords(phrase).filter(word=>!formWords.has(word)&&!lookup.scoring.classes.ignored.includes(word));
-  return [...typed.filter(word=>/^[가-힣]$/.test(word)),...words.length>1?words:typed.filter(word=>word.length>1)];
+  if(/(?<!\S)[가-힣](?!\S)/.test(phrase))return [];
+  return words.length>1?words:typed.filter(word=>word.length>1);
 }
 // When nothing holds the whole phrase: criteria that hold every word that says something, in the title or close
 // together in the text. phrases are the official reading and, where notices write it too, what was typed.
 // Those in force come first, then the asked dosage form, then a drug if one is asked for, then the criterion whose
 // title says the last word (the thing itself: 치매 MRI), more words in the title, words closer together, the shortest title.
+// One whose title holds none of the words that say something is only similar: its text may well exclude what was asked.
 function textCandidates(lookup,phrases,candidates,rows,state){
   if(!lookup||candidates.codes.length||candidates.relations.length)return candidates;
   const scoring=lookup.scoring,found=new Map(),keys=targets=>new Set(targets.map(target=>lookup.targets[target][0]));
   for(const [reading,phrase] of phrases.entries()){
     const asked=lookupWords(phrase).slice(0,scoring.terms.words),words=textWords(lookup,phrase);
-    if(words.length<2)continue;
-    const numbers=numbersIn(phrase),[forms,formWords]=queryForms(scoring,asked);
+    const numbers=numbersIn(phrase);
+    if(!words.length||words.length+numbers.length<2)continue;
+    const [forms,formWords]=queryForms(scoring,asked);
     const shaped=keys([...forms].flatMap(name=>own(lookup.forms,name)?lookup.forms[name]:[])),formless=keys(lookup.formless);
     const drug=forms.size>0||drugAsked(scoring,asked.filter(word=>!formWords.has(word)).map(word=>[word,knownStem(lookup,word)]));
     for(const row of rows){
@@ -760,7 +773,8 @@ function textCandidates(lookup,phrases,candidates,rows,state){
           Array.from(compactName(row.title)).length,row.key]});
     }
   }
-  return {...candidates,texts:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(({row,rest})=>({row,words:rest}))};
+  return {...candidates,texts:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(({row,rest})=>({row,words:rest})),
+    telling:[...new Set(phrases.flatMap(phrase=>contentWords(lookup,phrase)))]};
 }
 // A criterion in force that the phrase names. Without one, a title that holds every word of the query leads.
 const namedInForce=(record,phrase,state)=>state(record)==='시행 중'&&nameFieldsOf(record).some(field=>phraseIn(field,phrase));
@@ -1024,8 +1038,9 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     Object.assign(members,{tier:'whole_phrase',matchType:TITLE_WORDS,matched:row,representative:matching[0]});
     ranked.push([titles.get(row.key),members]);
   }
+  const titled=row=>(candidates.telling||[]).some(word=>titleHas(filedTitle(row),word));
   for(const [index,{row,words}] of (candidates.texts||[]).entries()){
-    if(found.get(row.key)?.length)continue;
+    if(found.get(row.key)?.length||!titled(row))continue;
     const editions=recordsOf(row.key),matching=editions.filter(qualifies).sort(memberOrder);
     if(!matching.length)continue;
     found.set(row.key,matching);
@@ -1043,8 +1058,10 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     Object.assign(members,{tier:'related',matchType:'관련 기준',matched:matching[0],representative:matching[0]});
     ordered.push(members);
   }
-  const similar=[];
-  for(const key of candidates.semantic){
+  const similar=[],texts=candidates.texts||[];
+  // A title that says the word comes before a text that says every word, and both before the rest.
+  const named=texts.length?candidates.semantic.filter(key=>recordsOf(key).some(titled)):[];
+  for(const key of new Set([...named,...texts.map(({row})=>row.key),...candidates.semantic])){
     if(similar.length>=LOOKUP_LIMIT)break;
     if(found.get(key)?.length)continue;
     const records=recordsOf(key).filter(qualifies).sort(memberOrder);
@@ -1231,7 +1248,7 @@ function slicePairs(term){
 }
 // Positions of every criterion that can match a term, the code it spells, or the brand. load(path) resolves a parsed
 // file. Null when only the full index can answer.
-const inEvery=lists=>lists.reduce((found,list)=>{const keep=new Set(list);return found.filter(position=>keep.has(position))});
+const inEvery=lists=>!lists.length?[]:lists.reduce((found,list)=>{const keep=new Set(list);return found.filter(position=>keep.has(position))});
 async function slicePosted(name,text,load){
   const gaps=(await load(`pairs/${sliceBucket(text)}.json`))[name];
   let position=-1;
@@ -1240,8 +1257,8 @@ async function slicePosted(name,text,load){
 const sliceHolding=async(term,load)=>(await Promise.all([...new Set([term,...spellings(term)])].map(async name=>
   inEvery(await Promise.all(slicePairs(name).map(pair=>slicePosted('pairs',pair,load))))))).flat();
 // Every criterion whose title, or the cancer it is filed under, can hold all the words.
-const titleHolding=(words,load)=>Promise.all(words.map(async word=>own(cancerChapters,word)
-  ?(await Promise.all([word,cancerChapters[word]].map(name=>sliceHolding(name,load)))).flat():sliceHolding(word,load))).then(inEvery);
+const titleHolding=(words,load)=>Promise.all(words.map(async word=>own(cancerFiled,word)
+  ?(await Promise.all([word,cancerFiled[word]].map(name=>sliceHolding(name,load)))).flat():sliceHolding(word,load))).then(inEvery);
 async function slicePositions(terms,brand,load){
   if(!terms.length||terms.some(term=>Array.from(term).length<2))return null;
   const holding=term=>sliceHolding(term,load);
@@ -1263,11 +1280,11 @@ async function criterionSlices(terms,brand,load){
 }
 // The criteria the related-criteria data names for a query that no criterion holds. Null when only the full index can
 // tell: a code or relation, or a benefit criterion that is found by reading every text.
-async function similarSlices(lookup,phrases,load){
-  const [phrase,typed]=phrases;
-  const candidates=lookupCandidates(lookup,[phrase],null,typed);
+async function similarSlices(lookup,phrases,spoken,load){
+  const [phrase]=phrases;
+  const candidates=lookupCandidates(lookup,[phrase],null,spoken);
   if(candidates.codes.length||candidates.relations.length||benefitWords(lookup,phrase,candidates))return null;
-  const read=phrases.map(phrase=>textWords(lookup,phrase)).filter(words=>words.length>1),shown=candidates.semantic.slice(0,LOOKUP_LIMIT);
+  const read=phrases.map(phrase=>[textWords(lookup,phrase),numbersIn(phrase)]).filter(([words,numbers])=>words.length&&words.length+numbers.length>1).map(([words])=>words),shown=candidates.semantic.slice(0,LOOKUP_LIMIT);
   const [{keys},held,direct]=await Promise.all([shown.length?load('keys.json'):{keys:[]},
     Promise.all(read.map(words=>titleHolding(words.filter(word=>word.length>1),load))),slicePositions(phrases,'',load)]);
   const wanted=new Set(shown);

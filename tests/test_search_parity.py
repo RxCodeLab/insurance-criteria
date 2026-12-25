@@ -878,8 +878,8 @@ WORDS_TOGETHER = {
     ("슬관절 인공관절", "무릎 인공관절"): ["title", "typed", "near", "ended"],
     # 3제 is not 2제 or 13제.
     ("3제 헬리코박터",): ["three"],
-    # A lone syllable is a word of its own: 뇌 is not in 뇌혈관.
-    ("뇌 조영제",): ["brain"],
+    # A lone syllable stands for grammar in most texts: "진료과 간", "위 가.".
+    ("뇌 조영제",): [],
     # The tablet stays out of a search for an injection.
     ("당뇨병 혈당 주사",): ["shot"],
     # One word, an exact code or a related criterion has its own way to be found.
@@ -916,11 +916,13 @@ console.log(JSON.stringify([asked.map(phrases=>read(phrases)),read(asked[0],{...
     first, *_ = WORDS_TOGETHER
     assert coded == [] and not search.text_candidates(read, first, search.Candidates(codes=("one",)), rows).texts
     # They come after a text that holds the phrase and before the similar ones, and say how they were found.
-    found = search.text_candidates(read, first, search.Candidates(semantic=("one",)), rows)
+    # A title that says none of the words is only similar, after a similar one whose title does.
+    found = search.text_candidates(read, first, search.Candidates(semantic=("far", "one")), rows)
     groups = search.rank_published([], first[0], found, lambda key: [item for item in rows if item["key"] == key], brand=None,
                                    assignments={}, qualifies=lambda item: True, code="")
     assert [(group.records[0]["key"], group.tier, group.match_type) for group in groups] == [
-        *((key, "whole_phrase", search.TEXT_WORDS) for key in WORDS_TOGETHER[first]), ("one", "semantic", groups[-1].match_type)]
+        *((key, "whole_phrase", search.TEXT_WORDS) for key in ("title", "ended")),
+        *((key, "semantic", groups[-1].match_type) for key in ("one", "typed", "near", "far"))]
 
 
 def test_asking_for_a_drug_leads_with_drugs_in_both_runtimes():

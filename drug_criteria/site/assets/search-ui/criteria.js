@@ -404,7 +404,10 @@ function effectiveSearchTerms(terms){
 function searchMeaning(terms){
   const effective=effectiveSearchTerms(terms),brand=brandQuery(data.hiraProducts.value,productNamed(terms[0]||''));
   const typed=SearchCore.typedName(SearchCore.parseQuery(terms[0]||'').literal,data.hiraProducts.value?.aliases||{},data.lookup.value,everydayWords,writtenWords);
-  return {terms:effective,brand,typed,key:JSON.stringify([effective,brand?.[0]??null,typed])};
+  // A criterion for the drug itself writes the name that was typed, and may not say the ingredient: 갑상선암 타이로젠.
+  const products=data.hiraProducts.value,named=products?.drugs&&products.literal===SearchCore.parseQuery(terms[0]||'').literal?products:null;
+  const spoken=named?[...named.drugs.keys()].join(' '):typed,reading=named?named.literal:typed;
+  return {terms:effective,brand,typed,spoken,reading,key:JSON.stringify([effective,brand?.[0]??null,typed,spoken])};
 }
 const criteriaMeaning=terms=>data.criteria.partial?data.criteria.meaning:searchMeaning(terms);
 let lexicalMatch;
@@ -419,10 +422,10 @@ function matchingRecords(effective,brand,typed){
     record.searchFields.some(field=>SearchCore.textIn(field,term))||[1,2,10].some(at=>SearchCore.proseIn(record.searchFields[at],term))||
     record.nameFields.some((field,at)=>SearchCore.proseIn(field,term)||
       korean[index]&&SearchCore.spacedIn(field,term,record.compactNames[at])))
-    ||brand&&titleNamesBrand(record.title,brand[0])||SearchCore.writesName(record,typed));
+    ||brand&&titleNamesBrand(record.title,brand[0])||SearchCore.writesName(record,typed,writtenWords));
 }
 function rankedCriteria(terms){
-  const {terms:effective,brand,typed,key}=criteriaMeaning(terms);
+  const {terms:effective,brand,typed,spoken,reading,key}=criteriaMeaning(terms);
   const rows=data.criteria.rows;
   if(!lexicalMatch||lexicalMatch.rows!==rows||lexicalMatch.key!==key){
     const matches=matchingRecords(effective,brand,typed);
@@ -430,7 +433,7 @@ function rankedCriteria(terms){
     lexicalMatch={rows,key,matches:facetOnly?rows||[]:matches};
   }
   const records=lexicalMatch.matches;
-  let candidates=criteriaCandidates(effective,typed);
+  let candidates=criteriaCandidates(effective,spoken);
   if(coveragePin&&CoverageDate.valid(coverageDates?.current?.())){
     const parsed=SearchCore.parseQuery(terms[0]||'');
     const qualifies=record=>dateFiltered(record)&&matchesFilters(criterionFacets(record))&&
@@ -443,7 +446,7 @@ function rankedCriteria(terms){
        !records.some(record=>qualifies(record)&&SearchCore.namedInForce(record,effective[0]||'',standing))){
       const silent=records.some(qualifies)?null:data.lookup.value,shown=(rows||[]).filter(qualifies);
       candidates=SearchCore.titleCandidates(silent,effective[0]||'',candidates,shown,standing);
-      candidates=SearchCore.textCandidates(silent,[effective[0]||'',typed].filter(Boolean),candidates,shown,standing);
+      candidates=SearchCore.textCandidates(silent,[effective[0]||'',reading].filter(Boolean),candidates,shown,standing);
     }
     return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational,typed});

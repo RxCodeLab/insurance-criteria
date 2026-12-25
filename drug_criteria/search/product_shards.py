@@ -47,7 +47,7 @@ def product_shards(index, emit, *, limit=PRODUCT_GZIP_LIMIT):
     for name, canonical in index["aliases"].items():
         key = hira_publication_product_key(name, index["aliases"])
         codes = index["names"].get(key, [])
-        buckets[product_route(name)][name] = [canonical, key, groups.get(canonical, ""), codes]
+        buckets[product_route(name)][name] = [canonical, key, groups.get(canonical, ""), codes, *([1] if name in index.get("ordinary", ()) else [])]
 
     def write(route, content):
         sizes[route] = gzip_size(content)
@@ -57,7 +57,7 @@ def product_shards(index, emit, *, limit=PRODUCT_GZIP_LIMIT):
     for route, codes in sorted(by_code.items()):
         write(route, json_bytes(payload(codes)))
     for route, queries in sorted(buckets.items()):
-        extras = {code for canonical, _, _, codes in queries.values() for code in codes
+        extras = {code for canonical, _, _, codes, *_ in queries.values() for code in codes
                   if rows[code][9] != canonical or not canonical}
         write(route, json_bytes({"queries": queries, **payload(extras)}))
         dependencies[route] = max((sizes.get(query[2], 0) for query in queries.values()), default=0)

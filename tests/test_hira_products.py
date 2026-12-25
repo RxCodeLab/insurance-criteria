@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from drug_criteria.cli.fetch_hira_products import collect_products
-from drug_criteria.contracts.ingredient_keys import sound_key
+from drug_criteria.contracts.ingredient_keys import SOUNDS_LIKE, sound_key
 from drug_criteria.contracts.hira_products import API_FIELDS, PRODUCTS_FILE, PRODUCT_FIELDS, PROVENANCE_FILE, product_route, product_shard_path
 from drug_criteria.infra.common import redact_text
 from drug_criteria.contracts.criterion_codes import cited_codes, code_key, criterion_code_postings
@@ -419,8 +419,8 @@ def test_a_drug_name_spelled_another_way_finds_the_same_products(tmp_path):
     rows = [sample | {"insurance_code": code, "ingredient_code": f"13690{at}ATB", "name": name} for at, (code, name, _, _) in enumerate(drugs)]
     permits = [{"item_name": name, "main_item_ingr": f"[M1]{korean}", "main_item_ingr_eng": english} for _, name, korean, english in drugs[:3]]
     index = product_index(rows[:3], permits, [], [])
-    assert index["aliases"][sound_key("이매티닙")] == "imatinib"
-    assert not index["aliases"].get(sound_key("베니디핀")), "two drugs sound alike"
+    assert index["aliases"][SOUNDS_LIKE + sound_key("이매티닙")] == "imatinib"
+    assert not index["aliases"][SOUNDS_LIKE + sound_key("베니디핀")], "two drugs sound alike"
     assert index["aliases"]["베니디핀"] == "benidipine"
 
     def emit(path, content):
