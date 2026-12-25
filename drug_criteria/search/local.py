@@ -253,6 +253,15 @@ def _expanded(lookup: dict, word: str) -> list[str] | None:
     return sorted(term for term in lookup["terms"] if " " not in term and word in term)
 
 
+def compound(lookup: dict, word: str) -> tuple[list, list] | None:
+    """Read "뇌색전필터", which no criterion writes, as "뇌색전" and "필터" in one criterion."""
+    terms = lookup["terms"]
+    if not re.fullmatch(r"[가-힣]+", word):
+        return None
+    return next(((terms[word[:end]], terms[word[end:]]) for end in range(len(word) - 2, 1, -1)
+                 if word[:end] in terms and word[end:] in terms), None)
+
+
 def known_stem(lookup: dict, word: str) -> str:
     """Read "고지혈증약" as "고지혈증": an unknown word loses an ending that search already ignores."""
     word = class_stem(lookup["scoring"], word)
@@ -323,6 +332,11 @@ def offered_words(found, total):
     return [(word, count) for word, count in found if 0 < count <= total * WORD_SHARE][:WORD_LIMIT]
 
 
+def term_points(rule: dict, entry) -> dict[int, int]:
+    weight, posting = entry
+    return {target: weight * rule["scale"] // (rule["offset"] + position) for position, target in enumerate(posting)}
+
+
 def term_scores(lookup: dict, words: list[str]) -> list[tuple[int, tuple[int, ...]]]:
     rule = lookup["scoring"]["terms"]
     terms = lookup["terms"]
@@ -347,17 +361,23 @@ def term_scores(lookup: dict, words: list[str]) -> list[tuple[int, tuple[int, ..
             sources = _expanded(lookup, key)
             if sources == [] and class_word(lookup["scoring"], key):
                 return []
-            if not sources:
+            halves = compound(lookup, key) if sources == [] else None
+            if not sources and not halves:
                 continue
         best: dict[int, int] = {}
-        for source in sources:
-            weight, posting = terms[source]
-            for position, target in enumerate(posting):
-                best[target] = max(best.get(target, 0), weight * rule["scale"] // (rule["offset"] + position))
+        if sources:
+            for source in sources:
+                for target, score in term_points(rule, terms[source]).items():
+                    best[target] = max(best.get(target, 0), score)
+        else:
+            first, second = (term_points(rule, half) for half in halves)
+            best = {target: first[target] + second[target] for target in first if target in second}
+            if not best:
+                continue
         for target, score in best.items():
             scores[target] = scores.get(target, 0) + score
         if " " not in key:
-            weight = min(terms[source][0] for source in sources)
+            weight = min(terms[source][0] for source in sources) if sources else max(half[0] for half in halves)
             total += weight
             for target in best:
                 evidence[target] = evidence.get(target, 0) + weight

@@ -588,6 +588,16 @@ def test_reviewed_oracle_rejects_surface_mutations(fixture, check_prefix, mutati
     assert not evaluator["check_surface"](surface, label, {}, key, witness)
 
 
+def test_no_reviewed_question_forbids_the_edition_it_asks_for():
+    """Joining two criteria into one once left rows that forbade every edition of the criterion they required."""
+    evaluator = runpy.run_path(".github/scripts/evaluate-public-search.py")
+    for label in evaluator["read_oracle"]():
+        wanted = {(a["target_id"], a["public_member_id"]) for a in label["assertions"] if a["kind"] == "member" and a["expected_state"] == "시행 중"}
+        wanted |= {(row["target"], row["member"]) for row in label["discovery"] if row["projection"] == "P"}
+        for row in label["forbidden"]:
+            assert not any(target == row["target"] and row["member"] in (None, member) for target, member in wanted), label["id"]
+
+
 def test_publication_verdict_requires_the_paired_gate_inventory():
     from collections import Counter
 

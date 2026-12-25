@@ -608,7 +608,8 @@ READINGS = {"충치": "우식", "충치 치료": "우식", "충치치료비": "�
             "양전자방출단층촬영(PET/CT)": "양전자방출단층촬영", "FDG-PET/CT": "FDG-PET/CT", "PET-CTA": "PET-CTA", "T2DM": "제2형 당뇨병", "뇌 CT": "뇌 CT", "PETER": "PETER", "NSCLC 1차": "비소세포폐암 1차",
             "유전성 혈관부종(HAE)": "유전성 혈관부종", "관상동맥중재술 (PCI)": "관상동맥중재술", "난포자극호르몬 (FSH) 주사제": "난포자극호르몬 (FSH) 주사제",
             "HRT 요법": "호르몬대체요법", "ITI요법": "면역관용요법", "PCI 시술": "관상동맥중재술", "PET촬영": "양전자방출단층촬영", "ICU입원료": "중환자실 입원료",
-            "COPD 약": "만성폐쇄성폐질환 약", "tenofovir AF": "tenofovir AF", "CAD CAM": "CAD CAM", "ıcu": "ıcu"}
+            "COPD 약": "만성폐쇄성폐질환 약", "tenofovir AF": "tenofovir AF", "CAD CAM": "CAD CAM", "ıcu": "ıcu",
+            "HBV 검사": "b형간염 바이러스 검사", "B형간염 (HBV)": "B형간염", "DM 약": "당뇨병 약", "T1DM": "T1DM"}
 SPACED = [("환자에게 실시하는 검사", "게실", False), ("대장 게실 수술", "게실", True), ("인공관절 치환술", "관절치환술", True),
           ("전산화 단층영상진단(CT)", "전산화단층", True), ("견관절,\n슬관절", "슬 관절", True), ("구순 구개열", "순구개열", False),
           ("수면 무호흡", "수면무호흡", True), ("검사 시", "검사시", True), ("입원 중인 환자", "입원중", True), ("복합 제제", "복합제", True),
@@ -811,6 +812,24 @@ console.log(JSON.stringify(asked.map(q=>core.lookupCandidates(lookup,[q]).semant
         input=json.dumps({"lookup": lookup, "asked": list(asked)})).stdout)
     assert shown == [list(search.lookup_candidates(lookup, phrase).semantic) for phrase in asked]
     assert dict(zip(asked, (found[0] for found in shown))) == asked
+
+
+def test_a_compound_no_criterion_writes_is_read_as_its_two_halves_in_both_runtimes():
+    """뇌색전필터 is in no text, but one criterion holds both 뇌색전 and 필터. One half alone is not enough."""
+    lookup = json.loads(LOOKUP_FIXTURE.read_text())["lookup"]
+    names = ["mohw_benefit:valve", "mohw_benefit:filter", "mohw_benefit:bowel", "mohw_benefit:embolism"]
+    lookup = {**lookup, "targets": [[name, "20250101"] for name in names], "codes": {}, "relations": {}, "aliases": {}, "forms": {},
+              "formless": list(range(len(names))), "generic": [], "title_terms": {},
+              "terms": {"뇌색전": [900, [3, 1]], "필터": [700, [2, 1]], "심장통합진료팀": [900, [0, 1]], "대장": [600, [2]], "입원료": [500, [0]]}}
+    asked = {"뇌색전필터": [names[1]], "뇌색전필터 심장통합진료팀": [names[1]], "심장통합진료팀": [names[0], names[1]],
+             "대장입원료": [], "필터대": []}
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{lookup,asked}=JSON.parse(fs.readFileSync(0));
+console.log(JSON.stringify(asked.map(q=>core.termScores(lookup,core.lookupWords(q)).map(([target,score])=>[target,[...score]]))));"""
+    shown = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+        input=json.dumps({"lookup": lookup, "asked": list(asked)})).stdout)
+    assert shown == [[[target, list(score)] for target, score in search.term_scores(lookup, search.lookup_words(phrase))] for phrase in asked]
+    assert {phrase: [names[target] for target, _ in found] for phrase, found in zip(asked, shown)} == asked
 
 
 def test_everyday_questions_are_read_the_same_way_in_both_runtimes():

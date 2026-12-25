@@ -59,7 +59,9 @@ async function main(){
         if(movement&&first?.path){
           await navigation.goto(new URL(first.path,url).href);
           const link=navigation.locator(`[data-succession] a[href$="${movement.fragment}"]`).first();
-          await link.click();
+          // Editions of one criterion share a page. Only a criterion that moved has a link to follow.
+          if(await link.count())await link.click();
+          else await navigation.evaluate(fragment=>{location.hash=fragment},movement.fragment);
           await navigation.waitForURL(destination=>destination.hash===movement.fragment);
           receipts[row.id].navigation=await navigation.evaluate(({fragment,date})=>{
             const anchor=document.querySelector(fragment);

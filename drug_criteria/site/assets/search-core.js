@@ -100,7 +100,8 @@ function officialPhrase(names,phrase){
   const [,before,short='']=phrase.match(/^(.*[가-힣]) ?\(([0-9a-z/ -]+)\)$/i)||[],same=everydayKey(everydayOfficial.get(everydayKey(short))??'');
   if(same&&(everydayKey(before).includes(same)||same.includes(everydayKey(before))))return before;
   return phrase.replace(rule,(match,word,ending='')=>{
-    const name=everydayOfficial.get(everydayKey(word));
+    // A search phrase is in lower case: HBV is b형간염 바이러스.
+    const name=everydayOfficial.get(everydayKey(word)).toLowerCase();
     if(/^[ -~]+$/.test(word)&&typed.includes(everydayKey(name)))return match;
     // ITI 요법 is 면역관용요법, and PCI 시술 is 관상동맥중재술.
     return name.endsWith(ending)||['수술','시술'].includes(ending)&&name.endsWith('술')?name:name+' '+ending;
@@ -591,6 +592,14 @@ function expandedTerms(lookup,word){
   if(lookup.generic.some(generic=>generic.includes(word)))return null;
   return Object.keys(lookup.terms).filter(term=>!term.includes(' ')&&term.includes(word)).sort();
 }
+// Read "뇌색전필터", which no criterion writes, as "뇌색전" and "필터" in one criterion.
+function compound(lookup,word){
+  if(!/^[가-힣]+$/.test(word))return null;
+  for(let end=word.length-2;end>1;end--)
+    if(own(lookup.terms,word.slice(0,end))&&own(lookup.terms,word.slice(end)))
+      return [lookup.terms[word.slice(0,end)],lookup.terms[word.slice(end)]];
+  return null;
+}
 function knownStem(lookup,word){
   const {classes,terms}=lookup.scoring;
   word=classStem(lookup.scoring,word);
@@ -644,6 +653,8 @@ function searchWords(lookup,phrase){
 }
 const WORD_LIMIT=3,WORD_SHARE=.05;
 const offeredWords=(found,total)=>found.filter(([,count])=>count>0&&count<=total*WORD_SHARE).slice(0,WORD_LIMIT);
+const termPoints=(rule,[weight,posting])=>
+  new Map(posting.map((target,position)=>[target,Math.floor(weight*rule.scale/(rule.offset+position))]));
 function termScores(lookup,allWords){
   const rule=lookup.scoring.terms,terms=lookup.terms;
   const [forms,formWords]=queryForms(lookup.scoring,allWords);
@@ -657,23 +668,26 @@ function termScores(lookup,allWords){
   const scores=new Map(),evidence=new Map(),required=[];
   let total=0;
   for(const key of new Set([...unique,...bigrams])){
-    let sources;
+    let sources,halves;
     if(own(terms,key))sources=[key];
     else if(key.includes(' ')||own(lookup.title_terms,key))continue;
     else{
       sources=expandedTerms(lookup,key);
       if(sources&&!sources.length&&classWord(lookup.scoring,key))return [];
-      if(!sources||!sources.length)continue;
+      if(!sources)continue;
+      if(!sources.length&&!(halves=compound(lookup,key)))continue;
     }
     const best=new Map();
-    for(const source of sources){
-      const [weight,posting]=terms[source];
-      for(const [position,target] of posting.entries())
-        best.set(target,Math.max(best.get(target)||0,Math.floor(weight*rule.scale/(rule.offset+position))));
+    for(const source of sources)for(const [target,score] of termPoints(rule,terms[source]))
+      best.set(target,Math.max(best.get(target)||0,score));
+    if(halves){
+      const [first,second]=halves.map(half=>termPoints(rule,half));
+      for(const [target,score] of first)if(second.has(target))best.set(target,score+second.get(target));
+      if(!best.size)continue;
     }
     for(const [target,score] of best)scores.set(target,(scores.get(target)||0)+score);
     if(!key.includes(' ')){
-      const weight=Math.min(...sources.map(source=>terms[source][0]));
+      const weight=halves?Math.max(...halves.map(([weight])=>weight)):Math.min(...sources.map(source=>terms[source][0]));
       total+=weight;
       for(const target of best.keys())evidence.set(target,(evidence.get(target)||0)+weight);
       if(classWord(lookup.scoring,key))required.push(new Set(best.keys()));

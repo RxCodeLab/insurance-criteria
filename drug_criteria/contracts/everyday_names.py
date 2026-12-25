@@ -39,7 +39,8 @@ def official_phrase(phrase: str) -> str:
             return match[1]
 
     def official(match):
-        name, ending = _OFFICIAL[_key(match[1])], match[2] or ""
+        # A search phrase is in lower case: HBV is b형간염 바이러스.
+        name, ending = _OFFICIAL[_key(match[1])].lower(), match[2] or ""
         if match[1].isascii() and _key(name) in typed:
             return match[0]
         # ITI 요법 is 면역관용요법, and PCI 시술 is 관상동맥중재술.

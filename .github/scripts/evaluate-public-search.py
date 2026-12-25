@@ -28,7 +28,7 @@ ORACLE = Path("eval/public_search_v2.jsonl")
 SCHEMA = ORACLE.with_suffix(".schema.json")
 SCOPE = Path("eval/public_search_v2_scope.json")
 PINS = {
-    ORACLE: "5daf7e88c47cf92679fb3e4143a2a7d11d54480fba03bc2f9af72d43d724427c",
+    ORACLE: "6182babbf446fc605833d058f9868a44b93b06c6537bb8cc07245a7990e53e78",
     SCHEMA: "76a4cba15565faced190294c7cf36046e58c2c2baaf8de1c4a8d08bb25ad373e",
     SCOPE: "9b49f6f14026f827f755d0152cce52502316db02b7025d31b16ddac3ce29d6ae",
 }
@@ -301,6 +301,11 @@ def compare(assertion, surface, label, coverage):
             return (navigation["hash"] == assertion["fragment"] and navigation["anchor"]
                     and navigation["after_state"] == "시행 중"
                     and (not assertion["keep_date"] or navigation["date"] == label["care_date"]))
+        # Editions of one criterion share a page, so the lead result itself reaches the other edition.
+        lead = surface["groups"][0] if surface["groups"] else {"members": [], "path": ""}
+        if (any(member_identity(row, assertion["target_id"], assertion["public_member_id"]) for row in lead["members"])
+                and (not assertion["keep_date"] or "date=" + label["care_date"] in urlsplit(lead["path"]).query)):
+            return True
         return any(urlsplit(link).fragment == assertion["fragment"].removeprefix("#")
                    and (not assertion["keep_date"] or "date=" + label["care_date"] in urlsplit(link).query)
                    for route in surface.get("navigation_routes", surface["routes"]) for key in ("successor", "predecessor")
