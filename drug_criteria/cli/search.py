@@ -222,7 +222,7 @@ def result_layout(stage_sections, groups, price_lead, price_other, price_archive
     if direct:
         section_jumps["sec-criteria"] = ["sec-criteria"]
     if similar:
-        section_jumps.setdefault("sec-criteria", []).append("similar-criteria" if direct < 50 else "sec-criteria")
+        section_jumps.setdefault("sec-criteria", []).append("similar-criteria" if 0 < direct < 50 else "sec-criteria")
     if not direct:
         for name, price_groups in (("sec-hira-products", price_lead), ("sec-hira-other", price_other)):
             if any(row.get("criterion_path") for _, rows in price_groups for row in rows[:3]):
