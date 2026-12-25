@@ -26,12 +26,15 @@ from drug_criteria.site.inputs import SiteInputs
 from drug_criteria.site.urls import page_slugs
 from drug_criteria.verify.book_text import BookText, record_texts, source_texts
 from drug_criteria.verify.coverage import (
-    BENEFIT_SUCCESSIONS, BOOKS, DRUG_REFERENCE_GAPS, LOOKUP_GZIP_LIMIT, assemble_coverage, check_lookup_size,
+    BOOKS, DRUG_REFERENCE_GAPS, LOOKUP_GZIP_LIMIT, assemble_coverage, check_lookup_size,
     drug_date_members, load_registry, validate_staged,
 )
 from drug_criteria.verify.series import load_series, series_document
 from drug_criteria.verify.source_artifacts import valid_coverage
 from tests.site_test_support import normalized_document, search_db_document
+
+
+COIL_SUCCESSION = Path(__file__).parent / "fixtures" / "coil_succession.json"
 
 
 def test_care_dates_use_korean_midnight_and_strict_calendar():
@@ -752,7 +755,7 @@ def coil_inputs(series_inputs):
                      "class_header": domain, "title": "Detachable coil의 급여기준",
                      "valid_to": end}],
     } for item, revision, domain, start, end in revisions]
-    succession, = json.loads(BENEFIT_SUCCESSIONS.read_bytes())
+    succession, = json.loads(COIL_SUCCESSION.read_bytes())
     evidence = succession["source"]
     reviewed = [{"revision_ids": [revisions[0][1], revisions[1][1]], "start": succession["effective"],
                  "end": "20261130", "source": deepcopy(evidence), "reviewed_on": succession["reviewed_on"]}]
@@ -829,7 +832,8 @@ def test_reviewed_coil_succession_closes_procedure_and_links_existing_pages(tmp_
     inputs, documents, reviewed, revisions = coil_inputs
     documents = [*documents, *inputs.series_documents]
     content, _ = assemble_coverage(PublicationRecords([], []), documents, inputs.series_notes, page_slugs,
-                                   as_of="20261206", reviewed_conflicts=[])
+                                   as_of="20261206", reviewed_conflicts=[],
+                                   reviewed_successions=json.loads(COIL_SUCCESSION.read_bytes()))
     members = {member["revision_id"]: member for member in json.loads(content)["benefit_members"]}
     old, new, observation = (members[revision] for _, revision, _, _, _ in revisions)
     assert member_state(old, "20191031") == "시행 중"
@@ -876,7 +880,7 @@ def test_reviewed_coil_succession_closes_procedure_and_links_existing_pages(tmp_
                                     "extra_field", "uncovered"])
 def test_reviewed_coil_succession_fails_closed_on_changed_evidence(coil_inputs, change):
     inputs, documents, reviewed, _ = coil_inputs
-    succession, = json.loads(BENEFIT_SUCCESSIONS.read_bytes())
+    succession, = json.loads(COIL_SUCCESSION.read_bytes())
     conflicts = []
     if change == "prior_hash":
         succession["source"]["revisions"][0]["attachment_sha256"] = "4" * 64
@@ -1125,7 +1129,8 @@ def test_book_text_allows_sentences_quoted_from_published_permit_records(tmp_pat
 def test_detail_uses_stable_revision_anchors_and_links_inside_collapsed_history(tmp_path, coil_inputs):
     inputs, documents, _, revisions = coil_inputs
     content, _ = assemble_coverage(PublicationRecords([], []), documents, inputs.series_notes, page_slugs,
-                                   as_of="20261206", reviewed_conflicts=[])
+                                   as_of="20261206", reviewed_conflicts=[],
+                                   reviewed_successions=json.loads(COIL_SUCCESSION.read_bytes()))
     output = tmp_path / "public"
     build_output(output, replace(inputs, series_documents=documents, coverage=content))
     procedure = (output / f"criteria/mohw-benefit-{revisions[0][0]}.html").read_text()

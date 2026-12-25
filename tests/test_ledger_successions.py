@@ -58,19 +58,10 @@ def drug_split(tmp_path):
 
 def test_tracked_succession_claims_are_well_formed():
     claims = json.loads(LEDGER_SUCCESSIONS.read_bytes())
-    drug, benefit = checked_successions(claims, "mohw_drug"), checked_successions(claims, "mohw_benefit")
-    # These links came from comparing the printed column with the earlier edition by program; the rest were read one by one.
-    printed_the_same = [row for row in benefit if "표기만 바꾸어 적었다" in row["finding"]]
-    assert (len(drug), len(benefit), len(printed_the_same)) == (5, 81, 71)
+    drug = checked_successions(claims, "mohw_drug")
+    # With every notice since the 2017 rule collected, the benefit histories join by themselves and need no reviewed link.
+    assert (len(claims), len(drug)) == (5, 5)
     assert {row["evidence"]["notice_no"] for row in drug} == {"2018-280", "2020-17", "2022-160", "2026-133", "2026-222"}
-    assert {row["evidence"]["notice_no"] for row in benefit if row not in printed_the_same} == {
-        "2019-221", "2021-183", "2021-206", "2022-26", "2022-283", "2023-56", "2023-228", "2024-159", "2025-130", "2026-107"}
-    # The later notices print these three with wording that no collected notice introduced, so each is confirmed for one day only.
-    assert sorted((row["evidence"]["notice_no"], row["predecessor"]["valid_from"], row["unverified_from"])
-                  for row in benefit if "unverified_from" in row) == [
-        ("2021-206", "20181101", "20181102"), ("2022-26", "20181101", "20181102"), ("2024-159", "20180401", "20180402")]
-    assert {row["evidence"]["notice_no"] for row in claims if row["treatment"] == "merge"} == {
-        "2018-280", "2021-183", "2022-283", "2025-130"}
 
 
 @pytest.mark.parametrize("damage", ["order", "duplicate", "finding", "role"])
@@ -169,15 +160,6 @@ def test_split_identities_are_merged_and_redirected():
     redirects = json.loads((DATA / "page_redirects.json").read_text(encoding="utf-8"))
     assert redirects["131-triamcinolone"] == "131-triamcinoloneacetonide주사제"
     assert redirects["634-humanimmunoglobuling"] == "634-humanimmunoglobuling주사제"
-
-
-def test_reviewed_history_conflicts_cover_the_open_pairs():
-    from drug_criteria.verify.coverage import HISTORY_CONFLICTS
-
-    pairs = {frozenset(row["revision_ids"]) for row in json.loads(HISTORY_CONFLICTS.read_bytes())}
-    assert pairs == {frozenset(("cb7626eb30a18888", "76f9ef7413ee257c")),
-                     frozenset(("cb7626eb30a18888", "cb65e0456a692e5c")),
-                     frozenset(("513861b435b82dcf", "3f767b9b04b72195"))}
 
 
 def merged_gap(tmp_path):

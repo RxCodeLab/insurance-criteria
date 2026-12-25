@@ -240,18 +240,25 @@ def flag_unapplied(histories, documents, issues):
 
 
 def link_moved(histories, documents, outcomes, successions):
-    """A notice that merges or divides criteria ends the old one. Its last record names the criteria that took over."""
+    """A notice that merges, divides or moves criteria ends the old one. Its last record names the criteria that took over."""
     merged = {claim["predecessor"]["item_id"]: claim["successor"]["item_id"]
               for claim in checked_successions(successions, SERIES) if claim["treatment"] == "merge"}
     for document in documents:
         for entry in document["entries"]:
-            if not entry.get("moved_to") or outcomes[id(entry)]["outcome"] != "applied":
+            if outcomes[id(entry)]["outcome"] != "applied":
                 continue
-            date, ordinal, ended = (outcomes[id(entry)]["valid_from"], entry["source"]["attachment_ordinal"],
-                                    outcomes[id(entry)]["item_id"])
-            found = [outcomes[id(other)]["item_id"] for place in entry["moved_to"] for other in document["entries"]
-                     if other["action"] != "삭제" and other["source"]["attachment_ordinal"] == ordinal
-                     and plain(other["locator"].get("new")) == plain(place)]
+            if places := entry.get("moved_to"):
+                taking = [other for place in places for other in document["entries"]
+                          if other["action"] != "삭제" and plain(other["locator"].get("new")) == plain(place)
+                          and other["source"]["attachment_ordinal"] == entry["source"]["attachment_ordinal"]]
+            else:
+                # A criterion moved to another chapter is deleted there and printed as new here, under the same title.
+                taking = [other for other in document["entries"] if entry["action"] == "삭제" and other["action"] == "신설"
+                          and named(other["제목"]) == named(entry["제목"])]
+                if len(taking) != 1:
+                    continue
+            date, ended = outcomes[id(entry)]["valid_from"], outcomes[id(entry)]["item_id"]
+            found = [outcomes[id(other)]["item_id"] for other in taking]
             last = next((row for row in histories.get(merged.get(ended, ended), ())
                          if row["status"] == "deleted" and row["valid_from"] == date), None)
             targets = [target for target in dict.fromkeys(merged.get(item, item) for item in found)
