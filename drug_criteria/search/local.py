@@ -534,8 +534,12 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
 
     def match(record):
         # The typed name counts where the official one says nothing: an old alias must not lift an ended criterion.
+        # It comes after the same match for the official one: PAH is 폐동맥고혈압 before it is a clearance test.
         found = match_of(record, phrase)
-        return match_of(record, typed) if typed and found[:2] == (2, -1) else found
+        if not typed or found[:2] != (2, -1):
+            return found
+        tier, rank, reason = match_of(record, typed)
+        return tier, rank + 0.5, reason
 
     def match_of(record, phrase):
         if assignments.get(record["key"]) and record["sequence"].endswith(assignments[record["key"]]):

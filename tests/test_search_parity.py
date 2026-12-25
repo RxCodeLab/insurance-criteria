@@ -766,25 +766,27 @@ def test_criteria_that_write_the_typed_name_are_kept_in_both_runtimes():
     """와파린 is searched as warfarin. A text that writes 와파린 stays, 로사 does not reach 칼로사, and an ended alias leads nothing."""
     names = {"와파린": "warfarin", "로사": "losartan", "도네페질": "donepezil", "키트루다": "키트루다"}
     asked = {"와파린": "와파린", "와파린 5mg": "와파린", "로사": "로사", "키트루다": "", "warfarin": "", "constructor": "", "없음": "",
-             "cystostomy": "cystostomy", "root-planing": "root planing", "cystostomy tube": ""}
+             "cystostomy": "cystostomy", "root-planing": "root planing", "cystostomy tube": "", "pah": "pah", "pah clearance": "pah clearance", "pet/ct": "pet/ct", "우식": "", "충치": ""}
     lookup = dict(json.loads(LOOKUP_FIXTURE.read_text(encoding="utf-8"))["lookup"], procedure_names=[["Cystostomy", "방광루설치술"], ["Root Planing", "치근활택술"]])
     def row(key, title, body="", aliases="", state="시행 중"):
         return {"key": key, "title": title, "body": body, "aliases": aliases, "class_header": "", "class_no": "", "sequence": "1", "series": "",
                 "effective_date": "20250101", "notice_number": "1", "care_state": state}
     rows = [row("text", "항혈전제", "와파린 투여 환자"), row("title", "와 파린 검사"), row("inside", "칼로사 검사", "항와파린제"), row("english", "Warfarin 경구제"),
             row("ended", "Donepezil 패취제", aliases="도네페질", state="종료"), row("now", "Donepezil 경구제"),
-            row("foley", "Cystostomy Foley Change 시 수기료"), row("korean", "방광루 설치술 급여기준"), row("other", "Nephrocystostomy")]
+            row("foley", "Cystostomy Foley Change 시 수기료"), row("korean", "방광루 설치술 급여기준"), row("other", "Nephrocystostomy"),
+            row("clearance", "PAH Clearance 검사"), row("disease", "폐동맥고혈압 약제"), row("gene", "유전자검사", "PAH Gene"), row("longer", "PAHX 검사", "spahn")]
     wanted = {("warfarin", "와파린"): ["english", "title", "text"], ("losartan", "로사"): [], ("donepezil", "도네페질"): ["now", "ended"],
-              ("방광루설치술", "cystostomy"): ["foley", "korean"]}
+              ("방광루설치술", "cystostomy"): ["korean", "foley"],
+              ("폐동맥고혈압", "pah"): ["disease", "clearance", "gene"], ("폐동맥고혈압 clearance", "pah clearance"): ["clearance"]}
     script = """
-const fs=require('fs'),core=require(process.argv[1]),{names,asked,rows,wanted,lookup}=JSON.parse(fs.readFileSync(0)),state=row=>row.care_state,checked=core.checkedLookup(lookup);
-console.log(JSON.stringify([asked.map(text=>core.typedName(text,names,checked)),wanted.map(([phrase,typed])=>{
+const fs=require('fs'),core=require(process.argv[1]),{names,asked,rows,wanted,lookup,everyday}=JSON.parse(fs.readFileSync(0)),state=row=>row.care_state,checked=core.checkedLookup(lookup);
+console.log(JSON.stringify([asked.map(text=>core.typedName(text,names,checked,everyday)),wanted.map(([phrase,typed])=>{
   const records=rows.map(row=>core.searchableCriterion(row)).filter(row=>core.phraseIn(row.searchFields[0],phrase)||core.writesName(row,typed));
   return core.rankPublished(records,phrase,{codes:[],relations:[],semantic:[]},key=>records.filter(row=>row.key===key),
     {brand:null,assignments:new Map(),qualifies:()=>true,code:'',state,typed}).map(group=>group[0].key);
 })]));"""
     read, shown = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
-        input=json.dumps({"names": names, "asked": list(asked), "rows": rows, "wanted": list(wanted), "lookup": lookup})).stdout)
+        input=json.dumps({"names": names, "asked": list(asked), "rows": rows, "wanted": list(wanted), "lookup": lookup, "everyday": EVERYDAY_NAMES})).stdout)
     assert read == [typed_name(text, names, search.checked_lookup(lookup)) for text in asked] == list(asked.values())
     for (phrase, typed), browser in zip(wanted, shown):
         records = [row for row in rows if phrase_in(row["title"], phrase) or writes_name(row, typed)]

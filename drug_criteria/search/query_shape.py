@@ -5,7 +5,7 @@ from functools import lru_cache
 from drug_criteria.contracts.criteria_constants import PUMMYEONG
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.coverage_dates import parse_date
-from drug_criteria.contracts.everyday_names import official_phrase
+from drug_criteria.contracts.everyday_names import everyday_names, official_phrase
 from drug_criteria.contracts.procedure_names import name_key
 from drug_criteria.contracts.stage4b import exact_key, known_code
 from drug_criteria.contracts.text_normalization import compact_name
@@ -203,10 +203,10 @@ def phrase_in(field: str, phrase: str) -> bool:
     return prose_in(normalize_query_text(field), phrase) or (korean_phrase(phrase) and spaced_in(field, phrase))
 
 
-def starts_word(field: str, phrase: str) -> bool:
+def starts_word(field: str, phrase: str, end: str = "") -> bool:
     """고혈압약 starts a word in "고혈압약제", not in "폐동맥고혈압 약제"."""
     text = unicodedata.normalize("NFKC", field).lower()
-    return bool(re.search(r"(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))" + _GAP.join(map(re.escape, compact_name(phrase))), text))
+    return bool(re.search(r"(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))" + _GAP.join(map(re.escape, compact_name(phrase))) + end, text))
 
 
 def product_base(text: str) -> str:
@@ -381,15 +381,19 @@ def criteria_phrase(phrase: str, aliases: dict, lookup: dict | None) -> str:
 
 def typed_name(phrase: str, aliases: dict, lookup: dict | None = None) -> str:
     """와파린 is searched as warfarin and Cystostomy as 방광루설치술, but a criterion that writes 와파린 or Cystostomy
-    holds what was typed."""
+    holds what was typed. An abbreviation is read as its Korean term, and some criteria print only the abbreviation."""
     key, _ = product_query(phrase)
     if aliases.get(key):
         return key if len(key) > 1 and aliases[key] != key else ""
-    return name_key(phrase) if procedure_name(phrase, lookup) else ""
+    if procedure_name(phrase, lookup):
+        return name_key(phrase)
+    return phrase if any(word.isascii() for word, _ in everyday_names(phrase)) else ""
 
 
 def writes_name(record: dict, typed: str) -> bool:
-    return bool(typed) and any(starts_word(field, typed) for field in (record["title"], record["body"], record.get("aliases") or ""))
+    # RA is not in "radiation".
+    end = "(?![0-9a-z])" if re.search("[0-9a-z]$", typed) else ""
+    return bool(typed) and any(starts_word(field, typed, end) for field in (record["title"], record["body"], record.get("aliases") or ""))
 
 
 def brand_query(index, phrase):

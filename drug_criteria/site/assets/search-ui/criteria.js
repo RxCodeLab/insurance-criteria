@@ -369,7 +369,7 @@ function effectiveSearchTerms(terms){
 }
 function searchMeaning(terms){
   const effective=effectiveSearchTerms(terms),brand=brandQuery(data.hiraProducts.value,terms[0]||'');
-  const typed=SearchCore.typedName(SearchCore.parseQuery(terms[0]||'').literal,data.hiraProducts.value?.aliases||{},data.lookup.value);
+  const typed=SearchCore.typedName(SearchCore.parseQuery(terms[0]||'').literal,data.hiraProducts.value?.aliases||{},data.lookup.value,everydayWords);
   return {terms:effective,brand,typed,key:JSON.stringify([effective,brand?.[0]??null,typed])};
 }
 const criteriaMeaning=terms=>data.criteria.partial?data.criteria.meaning:searchMeaning(terms);
@@ -437,7 +437,7 @@ async function countWord(word){
   const products=hiraProductPin?await hiraQuery(word).catch(()=>null):null;
   const term=criteriaPhrase(SearchCore.parseQuery(word).literal,products?.aliases||{},data.lookup.value,everydayWords);
   const related=lookupCandidates(data.lookup.value,[term],data.criteria.codes).relations.flatMap(key=>data.criteria.byKey.get(key)||[]);
-  const found=[...matchingRecords([term],brandQuery(products,word),SearchCore.typedName(word,products?.aliases||{},data.lookup.value)),...related]
+  const found=[...matchingRecords([term],brandQuery(products,word),SearchCore.typedName(word,products?.aliases||{},data.lookup.value,everydayWords)),...related]
     .filter(record=>dateFiltered(record)&&matchesFilters(criterionFacets(record)));
   return [word,new Set(found.map(record=>record.key)).size];
 }

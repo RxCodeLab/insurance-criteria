@@ -108,8 +108,8 @@ function officialPhrase(names,phrase){
 }
 const phraseIn=(field,phrase)=>proseIn(field,phrase)||(koreanPhrase(phrase)&&spacedIn(field,phrase));
 // 고혈압약 starts a word in "고혈압약제", not in "폐동맥고혈압 약제".
-const startsWord=(field,phrase)=>new RegExp('(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))'+Array.from(compactName(phrase),
-  char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')).test(field.normalize('NFKC').toLowerCase());
+const startsWord=(field,phrase,end='')=>new RegExp('(?:(?<![가-힣a-z])|(?<=[0-9][가-힣]))'+Array.from(compactName(phrase),
+  char=>char.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')+end).test(field.normalize('NFKC').toLowerCase());
 // 폐암 names the chapters 비소세포폐암 and 소세포폐암.
 function namesCancer(record,phrase){
   const path=(record.class_header||'').split(' › '),asked=compactName(phrase);
@@ -273,12 +273,15 @@ function criteriaPhrase(phrase,aliases,lookup,everyday={}){
   return phrase;
 }
 // 와파린 is searched as warfarin and Cystostomy as 방광루설치술, but a criterion that writes 와파린 or Cystostomy holds what was typed.
-function typedName(phrase,aliases,lookup){
+// An abbreviation is read as its Korean term, and some criteria print only the abbreviation.
+function typedName(phrase,aliases,lookup,everyday={}){
   const [key]=productQuery(phrase);
   if(own(aliases,key)&&aliases[key])return key.length>1&&aliases[key]!==key?key:'';
-  return procedureName(phrase,lookup)?nameKey(phrase):'';
+  if(procedureName(phrase,lookup))return nameKey(phrase);
+  return everydayNames(everyday,phrase).some(([word])=>/^[ -~]+$/.test(word))?phrase:'';
 }
-const writesName=({searchFields:[title,body,,,,,aliases]},typed)=>Boolean(typed)&&[title,body,aliases].some(field=>startsWord(field,typed));
+// RA is not in "radiation".
+const writesName=({searchFields:[title,body,,,,,aliases]},typed)=>Boolean(typed)&&[title,body,aliases].some(field=>startsWord(field,typed,/[0-9a-z]$/.test(typed)?'(?![0-9a-z])':''));
 function brandQuery(index,phrase){
   if(!index)return null;
   const key=productQueryKey(phrase,index.aliases);
@@ -813,9 +816,12 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     record.key,record.sequence,record.attachment_ordinal||0];
   const memberOrder=(a,b)=>compareKeys(memberKey(a),memberKey(b));
   // The typed name counts where the official one says nothing: an old alias must not lift an ended criterion.
+  // It comes after the same match for the official one: PAH is 폐동맥고혈압 before it is a clearance test.
   function match(record){
     const found=matchOf(record,phrase);
-    return typed&&found[0]===2&&found[1]===-1?matchOf(record,typed):found;
+    if(!typed||found[0]!==2||found[1]!==-1)return found;
+    const [tier,rank,reason]=matchOf(record,typed);
+    return [tier,rank+.5,reason];
   }
   function matchOf(record,phrase){
     if(assignments.get(record.key)&&record.sequence.endsWith(assignments.get(record.key)))return [0,0,'코드 일치'];
