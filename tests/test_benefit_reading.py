@@ -797,6 +797,76 @@ def named_entry(title, item="", path=("Ⅰ. 행위", "제1장 기본진료료"),
     return {"항목": item, "제목": title, "path": list(path), "old_identity": None, "new_text": text}
 
 
+def test_an_exception_from_the_day_of_issue_starts_before_the_rest():
+    from drug_criteria.l1.benefit_effective import parts_dated
+    from drug_criteria.parsing.benefit import effective_rules
+
+    def notice(clauses, *entries):
+        rules = effective_rules("고시 일부를 다음과 같이 개정한다.\n검사 A란을 다음과 같이 한다.\n부   칙\n" + clauses)
+        rules = [dict(rule, effective="20191227") if rule.get("on_issue") else rule for rule in rules]
+        return {"version": {"시행일자": "20200101", "발령일자": "20191227"}, "entries": list(entries), "effective_rules": rules,
+                "explicit_start_dates": sorted({rule["effective"] for rule in rules})}
+
+    chapter = named_entry("일반원칙", path=("VIII. 신의료기술 평가 유예 감염병 체외진단검사",))
+    other = named_entry("나1 검사의 급여기준")
+    clauses = "이 고시는 2020년 1월 1일부터 시행한다. 다만, VIII. 신의료기술 평가 유예 감염병 체외진단검사는 발령한 날부터 시행한다."
+    assert effective_plan(notice(clauses, chapter), chapter)[0] == "20191227"
+    assert effective_plan(notice(clauses, chapter, other), other)[:3] == ("20200101", None, [])
+    assert parts_dated(notice(clauses, chapter), chapter) == []
+
+    clause = named_entry("간호관리료 차등제 적용 기준", "가2\n입원료")
+    clauses = "이 고시는 2020년 1월 1일부터 시행한다. 다만, 제1장 기본진료료 가2 입원료 중 마목은 발령일로부터 시행한다."
+    assert effective_plan(notice(clauses, clause), clause)[:3] == ("20200101", None, [])
+    assert parts_dated(notice(clauses, clause), clause) == [("20191227", ["마."], "20200101")]
+
+    forms = named_entry("응급의료 관리료 산정기준", "응1\n응급의료\n관리료", path=("Ⅰ. 행위", "제19장 응급의료수가"))
+    clauses = ("이 고시는 2020년 1월 1일부터 시행한다. 다만, 가29 입원환자 안전 관리료의 산정기준 및 응-1 응급 의료관리료 산정기준의 "
+               "별지서식 관련 개정규정은 발령한 날부터 시행한다.")
+    assert effective_plan(notice(clauses, forms), forms)[:3] == ("20200101", None, [])
+    assert parts_dated(notice(clauses, forms), forms) == [("20191227", ["별지서식"], "20200101")]
+
+
+def test_an_addendum_article_that_gives_no_day_keeps_its_wording():
+    from drug_criteria.parsing.benefit import addendum_articles, effective_rules
+
+    head = "고시 일부를 다음과 같이 개정한다.\n검사 A란을 다음과 같이 한다.\n부   칙\n"
+    text = head + ("제1조(시행일) 이 고시는 2018년 1월 1일부터 시행한다.\n"
+                   "제2조(횟수 적용례) 보조생식술 급여기준란에도 불구하고 지원받은 \n대상자에게는 다음 각 호에 따라 추가로 제공하며, 본인부담률\n은 종전과 같다.\n"
+                   "  1. 신선배아 : 2회\n인 경우 1회\n  2. 동결배아 : 1회\n"
+                   "제3조(적용례) 나1 검사란의 개정규정은 2018년 3월 1일부터 적용한다.\n"
+                   "제4조(연령 적용례) 제2조에 따른 대상자는 2018년 6월 30일까지 시작하는 경우 급여대상으로 한다.\n\n"
+                   "요양급여의 적용기준 및 방법에 관한 세부사항\n현   행\n개   정\n제5조(다른 문서) 표 안의 글\n")
+    assert [rule["article"] for rule in addendum_articles(text)] == [
+        "제2조(횟수 적용례) 보조생식술 급여기준란에도 불구하고 지원받은 대상자에게는 다음 각 호에 따라 추가로 제공하며, 본인부담률은 종전과 같다.\n"
+        "  1. 신선배아 : 2회인 경우 1회\n  2. 동결배아 : 1회",
+        "제4조(연령 적용례) 제2조에 따른 대상자는 2018년 6월 30일까지 시작하는 경우 급여대상으로 한다."]
+    assert [rule["effective"] for rule in effective_rules(text)] == ["20180101", "20180301"]
+    assert addendum_articles(head + "이 고시는 2018년 1월 1일부터 시행한다.") == []
+
+
+def test_an_addendum_article_stays_with_the_edition_it_speaks_of():
+    from drug_criteria.l1.mohw_benefit import attach_articles
+
+    named, other = named_entry("보조생식술 급여기준"), named_entry("나1 검사의 급여기준")
+    article = "제2조(횟수 적용례) 보조생식술 급여기준란에도 불구하고 1회 추가 제공한다."
+    document = {"version": {"행정규칙일련번호": "7"}, "entries": [named, other], "addendum_articles": [article]}
+    histories = {key: [{"source": {"sequence": "6"}}, {"source": {"sequence": "7"}}] for key in "ab"}
+    outcomes = {id(named): {"outcome": "applied", "item_id": "a"}, id(other): {"outcome": "applied", "item_id": "b"}}
+    attach_articles(histories, [document], outcomes)
+    assert [[row["source"].get("addendum") for row in histories[key]] for key in "ab"] == [[None, [article]], [None, None]]
+    short = named_entry("코로나바이러스감염증-19[실시간역전사중합효소연쇄반응법]검사의 급여기준")
+    screening = named_entry("코로나바이러스감염증-19[핵산증폭법]응급용 선별검사의 급여기준")
+    from drug_criteria.l1.benefit_effective import speaks_of
+    until = "제2조(유효기간) 코로나바이러스감염증-19 검사의 급여기준은 별도 안내시까지 한시적으로 적용한다."
+    assert [speaks_of(until, entry, []) for entry in (short, screening)] == [True, False]
+    array = named_entry("염색체 마이크로어레이검사의 급여기준", "나600\n염색체검사")
+    assert speaks_of("제2조(적용례) 나600 염색체 마이크로어레이검사 세부인정사항 라. 기타 규정에도 불구하고", array, [])
+    # A notice of one criterion may call it by another name.
+    alone = dict(document, entries=[other])
+    attach_articles(histories, [alone], outcomes)
+    assert histories["b"][1]["source"]["addendum"] == [article]
+
+
 def test_an_addendum_sentence_reaches_every_criterion_it_lists():
     heart, teaching = named_entry("심장통합진료료 인정기준"), named_entry("교육ㆍ상담료 급여 기준")
     other = named_entry("협의진찰료의 산정기준")

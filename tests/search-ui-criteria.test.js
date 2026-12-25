@@ -27,6 +27,15 @@ test('a stayed amendment is explained in the same words as the criterion page', 
   }
 });
 
+test('the addendum articles of an edition are named on the card and printed whole inside', () => {
+  const { run } = page();
+  const addendum = ['제2조(적용례) 첫 규정\n  1. 첫 대상', '제3조(연령 적용례) 둘째 규정'];
+  const revision = run(`revisionNode(${JSON.stringify({ ...criterion, effective_date: '20240101', notice_number: '2024-2', addendum })},true)`);
+  const box = revision.children.find(child => child.className === 'catalog addendum');
+  assert.deepEqual(box.children.map(child => child.textContent),
+    ['함께 적용되는 부칙: 제2조(적용례), 제3조(연령 적용례)', ...addendum]);
+});
+
 test('criterion page addresses follow the same rule as the site build', () => {
   const { run } = page();
   for (const [key, path] of Object.entries(require('./fixtures/criterion_paths.json')))

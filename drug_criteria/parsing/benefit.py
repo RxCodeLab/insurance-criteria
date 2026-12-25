@@ -14,7 +14,7 @@ from drug_criteria.parsing.sheet_tables import sheet_tables
 from drug_criteria.parsing.table_placement import _nested_cell_lines
 
 
-PARSER_VERSION = "benefit-tables-18"
+PARSER_VERSION = "benefit-tables-19"
 
 
 SHADOW_PARSER_VERSION = "benefit-tables-9-shadow"
@@ -92,11 +92,15 @@ ADDENDUM = re.compile(r"(?m)^\s*부\s*칙\s*$")
 DAY = r"(?<!\d)(\d{4}|[’‘']\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일"
 EXPLICIT_START = re.compile(
     DAY + r"\s*(?=이\s*후|부\s*터|진\s*료\s*분)(?:이\s*후\s*)?"
-    r"(?:에\s*실\s*시\s*하\s*는\s*[가-힣]+(?:\s[가-힣]+)?\s*|진\s*료\s*분\s*)?(?:부\s*터\s*)?(?:소\s*급\s*)?(시\s*행|적\s*용)")
+    r"(?:에\s*실\s*시\s*하\s*는\s*[가-힣]+(?:\s[가-힣]+)?\s*|진\s*료\s*분\s*)?(?:부\s*터\s*)?(?:소\s*급\s*)?(시\s*행|적\s*용)"
+    r"|(?:발\s*령|고\s*시|공\s*포)\s*(?:한\s*날|일)\s*(?:로\s*)?부\s*터\s*시\s*행")
 # "다음 각 호의 개정항목은 각 호에 기재된 날부터 시행한다. 1. … : 2018년 9월 28일"
 DAYS_BY_ITEM = re.compile(r"각\s*호에\s*기재된\s*날부터\s*(시행|적용)\s*한다\s*\.")
 DATED_ITEM = re.compile(r"(?ms)^\s*\d{1,2}\.\s+((?:(?!^\s*\d{1,2}\.\s).)+?)\s*:\s*" + DAY)
 ARTICLE = re.compile(r"제\s*\d+\s*조\s*\([^)]*\)")
+ARTICLE_HEAD = re.compile(r"(?m)^[ \t]*제\s*(\d+)\s*조\s*\([^)]*\)")
+# The title of the annex, or the head of a comparison table without one.
+AFTER_ADDENDUM = re.compile(r"(?m)^\W*요양급여의\s*적용\s*기준\s*및\s*방법에\s*관한\s*세부\s*사항\W*(?:\[별지.*)?$|^\s*현\s{2,}행\s*$|^\s*항\s*목(?:\s+제\s*목.*)?$")
 
 
 SUPPORTED = {"hwp", "hwpx", "pdf", "xlsx"}
@@ -805,15 +809,17 @@ def printed_day(groups):
 
 def part_of(scope):
     """A sentence may date some words of a criterion, not the whole, or keep a clause it prints from applying yet."""
+    if re.search(r"별지\s*서식\s*관련", scope):
+        return {"partial": "별지서식"}
     if words := re.search(r"(「[^」]+」\s*관련)\s*일부|([“\"‘][^“”\"‘’]+[”\"’])\s*부\s*분\s*$|란의\s*(\[별표\s*\d+\])", scope):
         return {"partial": " ".join(next(filter(None, words.groups())).replace("\n", "").replace("」", "」 ").split())}
-    return {"postponed": True} if re.search(r"유예", scope) else {}
+    return {"postponed": True} if re.search(r"유예\s*하", scope) else {}
 
 
-def effective_rules(text):
+def addendum_clauses(text):
     start = AMENDMENT.search(text)
     if not start or not (addendum := ADDENDUM.search(text, start.end())):
-        return []
+        return ""
     clauses = text[addendum.end():]
     end = COMPARISON.search(clauses)
     clauses = clauses[:end.start()] if end else clauses
@@ -821,7 +827,26 @@ def effective_rules(text):
     if form := next((match for match in re.finditer(r"(?m)^\s*\[(?:별지|별표|별첨)", clauses)
                      if re.search(r"(?:\.|일)\s*(?:-\s*\d+\s*-\s*)?$", clauses[:match.start()])), None):
         clauses = clauses[:form.start()]
-    rules = []
+    return clauses
+
+
+def addendum_articles(text):
+    """The articles of an addendum that say whom, how often or until when a text covers, in the notice's own words.
+    An article that only gives a first day is a rule of effective_rules."""
+    clauses, heads = addendum_clauses(text), []
+    if after := AFTER_ADDENDUM.search(clauses):
+        clauses = clauses[:after.start()]
+    for match in ARTICLE_HEAD.finditer(clauses):
+        if int(match[1]) == len(heads) + 1:
+            heads.append(match)
+    articles = [clauses[head.start():after.start() if after else None] for head, after in zip(heads, [*heads[1:], None])]
+    # The text wraps inside words. A line that broke at a space still ends with it.
+    return [{"article": re.sub(r"\n(?!\s*(?:\d+\.|[①-⑳]|[가-하]\.)\s)", "", article).strip()} for article in articles[1:]
+            if not EXPLICIT_START.search(article)]
+
+
+def effective_rules(text):
+    clauses, rules = addendum_clauses(text), []
     if by_item := DAYS_BY_ITEM.search(clauses):
         rules += [{"effective": day, "scope": match[1].strip(), "default": False,
                    **({"applies": True} if by_item[1] == "적용" else {}), **part_of(match[1])}
@@ -835,9 +860,15 @@ def effective_rules(text):
         closing = re.match(r"\s*한다\s*\.", clauses[begin:])
         if closing:
             begin += closing.end()
+        default = bool(re.fullmatch(r"이\s*고시는", scope))
+        if not match[1]:
+            # "다만, …은 발령한 날부터 시행한다" prints no day: the caller knows when the notice was issued.
+            if not default:
+                rules.append({"effective": None, "on_issue": True, "scope": scope, "default": False, **part_of(scope)})
+            continue
         if not (effective := printed_day(match.groups())):
             continue
-        rules.append({"effective": effective, "scope": scope, "default": bool(re.fullmatch(r"이\s*고시는", scope)),
+        rules.append({"effective": effective, "scope": scope, "default": default,
                       **({"applies": True} if match[4].startswith("적") else {}), **part_of(scope)})
     return rules
 
@@ -1004,4 +1035,4 @@ def analyze_attachment(path, attachment, *, shadow=False):
             comparisons.append((entries, [], len(entries), len(entries)))
         if not comparisons and (entries := printed_table(raw, tables)):
             comparisons.append((entries, [], len(entries), len(entries)))
-    return instructions, comparisons, len(tables), effective_rules(raw)
+    return instructions, comparisons, len(tables), effective_rules(raw) + addendum_articles(raw)

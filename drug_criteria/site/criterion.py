@@ -8,7 +8,7 @@ from urllib.parse import quote, unquote
 from drug_criteria.contracts.coverage_dates import notice_fragment, revision_fragment, revision_member
 from drug_criteria.contracts.site_series import (
     STAY_ACTIONS,
-    attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, series_evidence,
+    addendum_heading, attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, series_evidence,
     series_name, series_revision_date,
 )
 from drug_criteria.search.drug_targets import TARGET_LINK
@@ -286,6 +286,10 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
             terms = f' · {html_escape(attribution["terms"])}' if attribution["terms"] else ""
             credit_html = f'<p class="meta hira-credit"><a href="{credit_url}">{credit}</a>{terms}</p>'
         evidence_html = f'<p class="meta">{" · ".join(evidence)}</p>' if evidence else ""
+        if record.get("addendum"):
+            articles = "".join(f"<p>{html_escape(article)}</p>" for article in record["addendum"])
+            evidence_html += (f'<details class="catalog addendum"><summary>{html_escape(addendum_heading(record))}</summary>'
+                              f"{articles}</details>")
         recent = (f'<span>최근 개정 {html_escape(iso_date(newest["effective_date"]))} 시행</span>'
                   if number == 1 and record is not newest else "")
         heading_html = (

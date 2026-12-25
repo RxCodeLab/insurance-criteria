@@ -170,6 +170,12 @@ function revisionNode(record,latest,primary=false,recent=null){
     evidence.splice(1,0,link);
   }
   if(evidence.length)revision.append(facts(evidence));
+  if(record.addendum){
+    const articles=el('details',undefined,'catalog addendum');
+    articles.append(el('summary','함께 적용되는 부칙: '+record.addendum.map(article=>article.slice(0,article.indexOf(')')+1)).join(', ')),
+      ...record.addendum.map(article=>el('p',article)));
+    revision.append(articles);
+  }
   if(record.notice_history?.length){
     const steps=el('ul');
     for(const step of record.notice_history){

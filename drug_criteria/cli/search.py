@@ -814,6 +814,8 @@ def main() -> None:
                 print("  " + " · ".join(filter(None, facts)))
                 for line in notice_history_lines(record, date_label):
                     print("    " + line)
+                for article in record.get("addendum", ()):
+                    print("    부칙 " + article)
             else:
                 print(f"  {revision_header(record['effective_date'], record['notice_number'])} · {label}")
                 if record.get("stay"):

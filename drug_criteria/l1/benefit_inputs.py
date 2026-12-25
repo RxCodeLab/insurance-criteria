@@ -47,7 +47,7 @@ def parse_notice(version, raw_dir=None, *, require_verified=False, shadow=False)
         return normalized
     attachments = json.loads(meta_path.read_text(encoding="utf-8"))["attachments"]
     seen_entries, seen_instructions, starts = set(), set(), set()
-    normalized["effective_rules"] = []
+    normalized["effective_rules"], normalized["addendum_articles"] = [], []
     for group in attachment_groups(attachments):
         for attachment in group:
             source = source_for(version, attachment)
@@ -67,6 +67,12 @@ def parse_notice(version, raw_dir=None, *, require_verified=False, shadow=False)
         else:
             continue
         for rule in dates:
+            if "article" in rule:
+                if rule["article"] not in normalized["addendum_articles"]:
+                    normalized["addendum_articles"].append(rule["article"])
+                continue
+            if rule.get("on_issue"):
+                rule = dict(rule, effective=version["발령일자"])
             starts.add(rule["effective"])
             normalized["effective_rules"].append(dict(rule, attachment_ordinal=attachment["ordinal"]))
         for instruction in instructions:

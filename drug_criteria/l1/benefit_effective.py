@@ -20,7 +20,7 @@ CLAUSE_PATH = r"(?:\d+\.|[가-하][.목])(?:\d+[.)]|[가-하][.)]|\(\d+\))*"
 ITEM_BOX = re.compile(r"((?!제)[가-힣]\d+(?:-\d+)?[가-힣·]+?)(?:란(?!중)|의?개정)")
 # "제2장 검사료 [별표1] 누591 …" is a row of an annex, which the comparison does not list.
 ANNEX_ROW = re.compile(r"제\d+장[가-힣]*\[별표\d+\]")
-CHAPTER = re.compile(r"([ivx]+\.[가-힣]+?)?(제\d+부[가-힣]*?)?(제\d+장[가-힣]*?)?(?:(?:의|에관한)?개정(?:규정|사항|항목))?은?")
+CHAPTER = re.compile(r"([ivx]+\.[가-힣]+?)?(제\d+부[가-힣]*?)?(제\d+장[가-힣]*?)?(?:(?:의|에관한)?개정(?:규정|사항|항목))?[은는]?")
 
 
 def scope_name(text):
@@ -87,6 +87,16 @@ def scope_covers(scope, entry, instructions):
     return None
 
 
+def speaks_of(article, entry, instructions):
+    """An addendum article may leave out "의 급여기준" or the method in brackets of the criterion it names."""
+    if scope_covers(article, entry, instructions) is not None:
+        return True
+    def letters(text):
+        return re.sub(r"\W", "", re.sub(r"\[[^\]]*\]", "", text))
+    subject = re.sub(r"의?(?:급여|인정|산정|적용)기준$", "", uncoded(letters(entry["제목"])))
+    return len(subject) >= 8 and subject in letters(article)
+
+
 def names_unread(scope, entries, instructions):
     """A sentence that names no criterion of the notice, or lists several and names one we cannot find, may mean any of them."""
     body = scope_body(scope)
@@ -101,7 +111,7 @@ def parts_dated(document, entry):
     """The days an addendum gives to some words of a criterion, for the note on its editions: (day, words, start)."""
     start, instructions, parts = effective_plan(document, entry)[0], document.get("instructions", []), {}
     for rule in document.get("effective_rules", []):
-        if not (rule.get("partial") or rule.get("postponed")):
+        if not (rule.get("partial") or rule.get("postponed") or rule.get("on_issue")):
             continue
         clauses, part = scope_covers(rule["scope"], entry, instructions), rule.get("partial")
         if (clauses is None and part and f'{scope_name(entry["항목"])}란의{scope_key(part)}' in scope_body(rule["scope"])
@@ -141,6 +151,8 @@ def effective_plan(document, entry):
     if unknown := [rule for rule in exceptions if names_unread(rule["scope"], document.get("entries", [entry]), instructions)]:
         return default, None, sorted({default, *(rule["effective"] for rule in unknown)}), None
     # A clause that prints its own first day, as in "(’22.1.1.부터 적용)", stays in the text from the start.
+    # A clause that counts from the day of issue is in force before the rest of the text: a note says so.
+    matched = [(rule, clauses) for rule, clauses in matched if not rule.get("on_issue")]
     deferred = [(rule, clause) for rule, clauses in matched for clause in clauses
                 if not ((span := clause_span(entry["new_text"], clause))
                         and re.search(r"\([^()]*부터\s*(?:적용|시행)\s*\)", entry["new_text"][slice(*span)]))]

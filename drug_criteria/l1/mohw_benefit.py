@@ -11,6 +11,7 @@ from drug_criteria.l1.benefit_effective import (
     effective_plan,
     parts_dated,
     prepare_deferred,
+    speaks_of,
     split_effective_text,
 )
 from drug_criteria.l1.benefit_patch import (
@@ -268,6 +269,19 @@ def note_parts(histories, documents, outcomes):
                             (row["valid_from"] or "0") < max(start, day) and (row["valid_to"] or "9") > min(start, day)):
                         held = row["source"].get("date_note")
                         row["source"]["date_note"] = f"{held}. {note}" if held else note
+
+
+def attach_articles(histories, documents, outcomes):
+    """Keep the addendum's own rules for a criterion, as on who stays covered, with the edition the notice made."""
+    for document in documents:
+        for article in document.get("addendum_articles", []):
+            applied = [entry for entry in document["entries"] if outcomes.get(id(entry), {}).get("outcome") == "applied"]
+            named = [entry for entry in applied if speaks_of(article, entry, document.get("instructions", []))]
+            for entry in named or (applied if len(document["entries"]) == 1 else []):
+                for row in histories[outcomes[id(entry)]["item_id"]]:
+                    if row["source"]["sequence"] == document["version"]["행정규칙일련번호"]:
+                        if article not in row["source"].setdefault("addendum", []):
+                            row["source"]["addendum"].append(article)
 
 
 def end_withdrawn(histories, documents):
@@ -698,6 +712,7 @@ def consolidate(documents, portal_rows=(), *, observations=None, audit=None, rec
     for book in books:
         apply_rulebook(book, histories, aliases, claims, issues)
     note_parts(histories, documents, outcomes)
+    attach_articles(histories, documents, outcomes)
     apply_stays(histories, stays, outcomes, observations)
     flag_waiting(histories, waiting)
     for document in documents:

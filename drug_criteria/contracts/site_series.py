@@ -17,7 +17,7 @@ SERIES_FIELDS = (
     "link_only", "book_pages", "attachment_name", "attachment_ordinal", "source_locator",
     "notice_url", "notice_history", "notice_checked_through", "notice_earlier_unknown", "notice_deleted",
     "notice_intervals",
-    "date_note", "notice_issued", "stay", "enacted_by",
+    "date_note", "notice_issued", "stay", "enacted_by", "addendum",
 )
 STAY_ACTIONS = {"stayed": "집행정지", "lifted": "집행정지 해제", "resumed": "변경 전 기준 적용"}
 HIRA_TERMS = "공공누리 제4유형 (출처 표시 · 상업적 이용금지 · 변경금지)"
@@ -105,6 +105,11 @@ def stay_line(stay, date_label):
     if stay["state"] == "stayed":
         return f"{notice} 중 이 기준이 집행정지되어 {day}부터 적용되지 않음{effect}{lasting}"
     return f"{notice}의 변경이 집행정지({day} 결정)되어 변경 전 기준이 적용됨{effect}{lasting}"
+
+
+def addendum_heading(record):
+    """The addendum articles that hold for this edition, by the names the notice gives them."""
+    return "함께 적용되는 부칙: " + ", ".join(article[:article.index(")") + 1] for article in record["addendum"])
 
 
 def series_evidence(record, date_label):

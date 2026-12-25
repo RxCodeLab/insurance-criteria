@@ -170,7 +170,7 @@ summary.ingredient-summary::after{display:none}
 .criterion-facts .revision-source{margin:0}
 .criterion-regimen{margin:.25rem 0 0;font-weight:600}
 :is(.criterion-area,.criterion-end,.criterion-source){color:var(--muted)}
-.criterion .catalog{margin-top:.5rem}
+.criterion .catalog{margin-top:.5rem}.addendum p{white-space:pre-line}
 .criterion .notice-current-lead{margin:0 0 .5rem}
 .criterion .evidence-summary{margin:.5rem 0 0;font-size:var(--small)}
 @media(max-width:600px){
