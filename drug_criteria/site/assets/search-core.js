@@ -466,7 +466,7 @@ const criterionRank=(record,terms)=>{
 const MATCH_TIERS=['exact_code','exact_title_alias','whole_phrase','related','semantic'];
 const TIER_LABELS={semantic:'유사 기준'},TITLE_WORDS='제목에 낱말 모두 포함';
 const SIMILAR_NOTE='입력한 문구가 그대로 들어 있지 않지만 관련 있을 수 있는 기준입니다.';
-const LOOKUP_LIMIT=10,LOOKUP_VERSION=4,LOOKUP_ORDER=['score','date','target'];
+const LOOKUP_LIMIT=10,LOOKUP_VERSION=5,LOOKUP_ORDER=['score','date','target'];
 const aliasNames=record=>String(record.aliases||'').split(/[\n,]/).map(normalizeSearchText).filter(Boolean);
 const nameFieldsOf=record=>record.nameFields??[normalizeSearchText(record.title),normalizeSearchText(record.aliases||'')];
 // A criterion that names the drug comes before one that only shares its class.
@@ -501,7 +501,7 @@ function validScoring(scoring){
 // target. A weight of 0 is the one that follows from the number of targets listed. The targets of a title term are
 // steps from one to the next. The same rule is in contracts/lookup_scoring.py.
 const digitValue=[];
-for(let code=33,value=0;code<127;code++)if(code!==34&&code!==92)digitValue[code]=value++;
+for(let code=33,value=0;code<127;code++)if(!'"\\?&=/'.includes(String.fromCharCode(code)))digitValue[code]=value++;
 function unpackTerms(columns,size){
   const wrong=()=>new Error('유사 기준 자료 형식을 확인할 수 없습니다.');
   if(columns.length!==4||!columns.slice(0,3).every(Array.isArray)||typeof columns[3]!=='string')throw wrong();

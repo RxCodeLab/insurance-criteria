@@ -119,7 +119,7 @@
   }
  ],
  "lookup": {
-  "version": 4,
+  "version": 5,
   "as_of": "20261207",
   "model": "fixture",
   "commit": "fixture",

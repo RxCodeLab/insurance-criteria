@@ -5,7 +5,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from drug_criteria.contracts.lookup_scoring import SCORING, digit_base, packed_lookup, packed_terms, unpack_terms, unpacked_lookup
+from drug_criteria.contracts.lookup_scoring import DIGITS, SCORING, digit_base, packed_lookup, packed_terms, unpack_terms, unpacked_lookup
+from drug_criteria.infra.common import validate_credential_urls
 from drug_criteria.search.local import LOOKUP_VERSION, checked_lookup
 from drug_criteria.search.semantic.build import SERIES, current_items
 from drug_criteria.storage.semantic import safe_url
@@ -442,19 +443,30 @@ def test_lookup_metadata_injection_cannot_authorize_itself(tmp_path, monkeypatch
 
 
 def test_packed_terms_keep_every_target_and_their_order():
-    for size in (1, 2, 64, 65, 4096, 4097, 8464):
+    for size in (1, 2, 64, 65, 4096, 4097, 7744):
         targets = list(dict.fromkeys((size - 1, 0, size // 2, min(size - 1, 63))))
         mapping = {"한글": [27, targets], "한글문서": [round(math.log(size) * 1000), [0]]}
         columns = packed_terms(mapping, size)
         assert columns[0] == [0, 2] and columns[2] == [27, 0]
         assert unpack_terms(columns, size) == mapping
-    assert digit_base(8464) == 92
-    with pytest.raises(ValueError, match="8,464개를 넘어"):
-        digit_base(8465)
+    assert digit_base(7744) == 88
+    with pytest.raises(ValueError, match="7,744개를 넘어"):
+        digit_base(7745)
     assert unpack_terms(packed_terms({}, 5), 5) == {}
     for invalid in ("!", "! ", '!"', "가나"):
         with pytest.raises(ValueError):
             unpack_terms([[0], ["한글"], [27], invalid], 10)
+
+
+def test_packed_targets_never_read_as_a_web_address():
+    size = len(DIGITS) ** 2
+    for start in range(0, size, 97):
+        targets = list(range(start, min(start + 97, size)))
+        packed = packed_terms({"한글": [27, targets]}, size)[3]
+        assert validate_credential_urls(packed) == packed
+    with pytest.raises(ValueError):
+        validate_credential_urls("b= P3?; HcQ!^XL?Oc RSRB")
+    assert not set(DIGITS) & set('"\\?&=/ ')
 
 
 def test_packed_title_terms_hold_the_steps_between_targets():

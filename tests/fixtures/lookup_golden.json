@@ -2,7 +2,7 @@
  "cases": [
   {
    "lookup": {
-    "version": 4,
+    "version": 5,
     "as_of": "20261208",
     "model": "golden",
     "commit": "golden",
@@ -2795,7 +2795,7 @@
   },
   {
    "lookup": {
-    "version": 4,
+    "version": 5,
     "as_of": "20261208",
     "model": "golden",
     "commit": "golden",

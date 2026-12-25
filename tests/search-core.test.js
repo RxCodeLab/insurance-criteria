@@ -522,7 +522,7 @@ test('a criterion appears once, in its highest tier, and exact hits never fall b
 });
 
 const scoringContract = require('../drug_criteria/contracts/lookup_scoring.json');
-const lookupOf = fields => ({version: 4, index_sha256: '0'.repeat(64), scoring: scoringContract, codes: {}, relations: {},
+const lookupOf = fields => ({version: 5, index_sha256: '0'.repeat(64), scoring: scoringContract, codes: {}, relations: {},
   aliases: {}, title_terms: {}, terms: {}, forms: {}, formless: [], generic: [], ...fields});
 
 test('the 유사 기준 tier is capped and ordered by lookup score, then newest date, then target order', () => {

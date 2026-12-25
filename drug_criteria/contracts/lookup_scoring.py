@@ -6,7 +6,7 @@ from pathlib import Path
 CONTRACT_PATH = Path(__file__).with_name("lookup_scoring.json")
 SCORING = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
 
-LOOKUP_VERSION = 4
+LOOKUP_VERSION = 5
 MODEL = "Xenova/multilingual-e5-small"
 COMMIT = "761b726dd34fb83930e26aab4e9ac3899aa1fa78"
 WEIGHTS = "onnx/model_quantized.onnx"
@@ -19,8 +19,9 @@ FILE_HASHES = {
 # The published file holds the terms as four columns: the letters shared with the term before, the letters added, the
 # weight, and the targets in order of rank. A target number takes two of these digits in the smallest base that
 # reaches every target. A weight of 0 is the one that follows from the number of targets listed. The same rule is in
-# search-core.js.
-DIGITS = "".join(chr(code) for code in range(33, 127) if chr(code) not in '"\\')
+# search-core.js. The characters a web address needs are no digits: the release audit read "XL?Oc" as an address with
+# the key of the law centre.
+DIGITS = "".join(chr(code) for code in range(33, 127) if chr(code) not in '"\\?&=/')
 VALUES = {char: value for value, char in enumerate(DIGITS)}
 _FORMAT = "유사 기준 자료 형식을 확인할 수 없습니다."
 
