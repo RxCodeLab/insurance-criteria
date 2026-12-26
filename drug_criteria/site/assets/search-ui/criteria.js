@@ -470,7 +470,8 @@ function rankedCriteria(terms){
     }
     // Under a filter a criterion that writes the words is the answer.
     const filtered=Object.keys(activeFilters).length||Object.keys(parsed.filters).length;
-    if(view?.query===terms.join(' '))candidates={...candidates,found:view.found&&filtered&&records.some(qualifies)?[]:view.found};
+    if(view?.query===terms.join(' '))candidates={...candidates,
+      found:!view.found||!filtered?view.found:records.some(qualifies)?[]:foundAmong(view,new Set((rows||[]).filter(qualifies).map(({key})=>key)))};
     const ranked=SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational,typed});
     // Until the finder answers, the rows it is about to replace are not shown.

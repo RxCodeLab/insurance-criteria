@@ -63,9 +63,22 @@ async function readFinder(current){
   // A small file that never arrives must not leave the page waiting.
   const late=new Promise((_,reject)=>setTimeout(reject,finderWait,new Error('찾기 파일 응답 시간이 초과되었습니다.')));
   const found=await Promise.race([SearchCore.foundSlices(SearchCore.finderPhrase(current.query),sliceFile),late]).catch(error=>{console.error(error);return {keys:null,raw:[]}});
+  current.scored=found.scored;
   current.found=found.keys;
   if(current===view&&coreArrived)updateCriteria();
   return found;
+}
+// What the finder ranks best among the criteria that pass the filters. The first time it needs the list of all
+// criteria, and until that arrives the finder has not answered.
+function foundAmong(current,shown){
+  const {found,scored}=current;
+  if(!scored||current.finderKeys===null)return found;
+  if(current.finderKeys)return SearchCore.finderRanked(scored,position=>shown.has(current.finderKeys[position])).map(position=>current.finderKeys[position]);
+  current.found=undefined;
+  sliceFile('keys.json').then(({keys})=>keys,error=>{console.error(error);return null}).then(keys=>{
+    Object.assign(current,{finderKeys:keys,found});
+    if(current===view)updateCriteria();
+  });
 }
 async function earlyResults(current,names,finding){
   await showSlices(current);

@@ -21,7 +21,9 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
     response_feeds: {[feedName]: {feed: feedName, scope: feedName, first_covered: '20200101', verified_through: '20261231',
       holes: [], historical: 'verified', last_success: '20261231'}}, response_index_sha256: digest(index), response_origins_sha256: 'f'.repeat(64)};
   const scope = encode({...shared, benefit_members: members, date_members: [], response_feed_runs: [[feed, rows.length]]});
-  const files = {'scope.json': {coverage: shared}, 'keys.json': {keys: rows.map(({key}) => key)}, 'blocks/0.json': {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]])}};
+  const files = {'scope.json': {coverage: shared}, 'keys.json': {keys: rows.map(({key}) => key)}, 
+    ...Object.fromEntries(Array.from({length: Math.ceil(rows.length / 8)}, (_, at) => [`blocks/${at}.json`,
+      {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]]).slice(8 * at, 8 * at + 8)}]))};
   rows.forEach((item, position) => {
     const {searchFields} = core.searchableCriterion(item);
     for (const text of [...searchFields, searchFields[1].replaceAll(' ', '')]) for (const pair of core.slicePairs(text)) {
@@ -409,4 +411,18 @@ test('the files asked for at the top of the page are the ones the search reads',
     const missed = read.filter(url => url.includes('pairs/') && !asked.includes(url));
     assert.ok(missed.length <= 1, `${query} ${missed}`);  // the file of the code
   }
+});
+
+test('under a filter the finder ranks only the criteria that pass it', async () => {
+  const filed = (key, cancer) => ({...row(key, `regimen ${key}`, '투여 대상'), class_header: `Ⅰ › 주요 암종별 항암요법 › ${cancer}`, series: 'hira_onc'});
+  const others = Array.from({length: 12}, (_, n) => filed(`lung${n}`, '20. 비소세포폐암')), rows = [...others, filed('stomach', '9. 위암')];
+  const {run, until, release} = slicePage('듣는약', {rows, find: {듣는약: rows.map(({key}) => key)}});
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"&&!data.criteria.partial&&view.found');
+  assert.equal(shown(run).length, 10);
+  run('activeFilters={cancer:"위암"};updateCriteria()');
+  assert.equal(run('countsComplete()'), false);
+  await until('view.finderKeys');
+  assert.deepEqual(shown(run), [['stomach', '시행 중']]);
 });

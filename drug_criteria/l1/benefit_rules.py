@@ -157,7 +157,7 @@ def build_rows(rule, editions):
                 source = {"publisher": "보건복지부", "notice_no": number, "issued": version["발령일자"],
                           "url": notice_url(version["행정규칙일련번호"]), "sequence": version["행정규칙일련번호"],
                           "attachment_sha256": attachment["sha256"], "attachment_ordinal": attachment["ordinal"],
-                          "locator": {"annex": annex, **place}}
+                          "annex": annex, "locator": place}
                 if articles:
                     source["addendum"] = articles
                 if waiting:

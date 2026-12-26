@@ -670,7 +670,9 @@ def main() -> None:
     finder_keys, finder_files = search_records.read_published_finder(target_root)
     # Under a filter a criterion that writes the words is the answer.
     if finder_files:
-        found = [] if filters and any(map(qualifies, records)) else find(finder_phrase(phrase), finder_files)
+        shown = {row["key"] for editions in by_key.values() for row in editions if qualifies(row)} if filters else set()
+        found = [] if filters and any(map(qualifies, records)) else find(
+            finder_phrase(phrase), finder_files, passes=lambda position: not filters or finder_keys[position] in shown)
         candidates = replace(candidates, found=tuple(finder_keys[position] for position in found))
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,

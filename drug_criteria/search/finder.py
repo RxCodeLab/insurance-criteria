@@ -103,8 +103,8 @@ def finder_files(criteria: list[dict], names: dict[str, list[str]], answers: dic
             for number, bucket in enumerate(buckets)}
 
 
-def find(query: str, load, limit: int = FINDER_LIMIT) -> list[int]:
-    """Positions, best first. load(number) gives a parsed file."""
+def find(query: str, load, limit: int = FINDER_LIMIT, passes=lambda position: True) -> list[int]:
+    """Positions, best first. load(number) gives a parsed file. Under a filter only the criteria that pass it are ranked."""
     word = joined(query)
     if not word:
         return []
@@ -116,7 +116,8 @@ def find(query: str, load, limit: int = FINDER_LIMIT) -> list[int]:
         for gap, value in zip(gaps, values):
             position += gap
             scores[position] += value
-    first = load(piece_bucket(word))["answers"].get(word, [])
+    scores = {position: score for position, score in scores.items() if passes(position)}
+    first = list(filter(passes, load(piece_bucket(word))["answers"].get(word, [])))
     # Below half of the best score the criteria only share common letters with the query.
     # When the best holds less than a quarter of the query, nothing answers it.
     best = max(scores.values(), default=0)

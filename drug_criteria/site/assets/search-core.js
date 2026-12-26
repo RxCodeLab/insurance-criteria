@@ -1429,10 +1429,9 @@ function finderPieces(text){
   return found;
 }
 const finderBucket=piece=>gramBucket(piece.length<3?piece.padEnd(2):piece[1]+piece.at(-1),SLICE_BUCKETS);
-// Positions of the criteria, best first.
-async function findCriteria(query,load){
+async function finderScores(query,load){
   const word=finderJoined(query);
-  if(!word)return [];
+  if(!word)return {first:[],scores:new Map(),asked:0};
   const file=text=>load(`find/${finderBucket(text)}.json`);
   const pieces=[...finderPieces(query)];
   const [first,...posted]=await Promise.all([file(word).then(({answers})=>own(answers,word)?answers[word]:[]),
@@ -1444,12 +1443,17 @@ async function findCriteria(query,load){
     asked+=values.length?Math.max(...values):FINDER_UNKNOWN;
     gaps.forEach((gap,index)=>{position+=gap;scores.set(position,(scores.get(position)||0)+values[index])});
   }
+  return {first,scores,asked};
+}
+// Positions of the criteria, best first. Under a filter only the criteria that pass it are ranked.
+function finderRanked({first,scores,asked},passes=()=>true){
+  const passing=[...scores].filter(([position])=>passes(position));
   // Below half of the best score the criteria only share common letters with the query.
   // When the best holds less than a quarter of the query, nothing answers it.
   let best=0;
-  for(const score of scores.values())if(score>best)best=score;
-  const ranked=[...scores].filter(([,score])=>2*score>=best&&4*best>=asked).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([position])=>position);
-  return [...new Set([...first,...ranked])].slice(0,FINDER_LIMIT);
+  for(const [,score] of passing)if(score>best)best=score;
+  const ranked=passing.filter(([,score])=>2*score>=best&&4*best>=asked).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([position])=>position);
+  return [...new Set([...first.filter(passes),...ranked])].slice(0,FINDER_LIMIT);
 }
 // The keys of the criteria found, best first, and their editions.
 // What was typed besides the filters.
@@ -1458,12 +1462,12 @@ function finderPhrase(text){
   return Object.keys(parsed.filters).length&&parsed.literal?parseQuery(parsed.literal).query:parsed.query;
 }
 async function foundSlices(query,load){
-  const positions=await findCriteria(query,load);
-  if(!positions.length)return {keys:[],raw:[]};
+  const scored=await finderScores(query,load),positions=finderRanked(scored);
+  if(!positions.length)return {keys:[],raw:[],scored};
   const found=await sliceRecords([...positions].sort((a,b)=>a-b),load);
   const keys=await Promise.all(positions.map(async position=>
     (await load(`blocks/${Math.floor(position/SLICE_CRITERIA)}.json`)).criteria[position%SLICE_CRITERIA][0][0][2].key));
-  return {...found,keys};
+  return {...found,keys,scored};
 }
 // A block holding a term holds every fragment of it, so the blocks listed under all of the term's fragments
 // are a complete candidate set. load(path) resolves a parsed file under mfds/. Null when a term has no
@@ -1548,6 +1552,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,codedNames,solidCancer,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,findCriteria,finderPhrase,foundSlices,criterionSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,codedNames,solidCancer,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,finderScores,finderRanked,finderPhrase,foundSlices,criterionSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

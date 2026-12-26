@@ -55,12 +55,13 @@ def test_the_browser_finds_the_same_criteria_in_the_same_order(tmp_path):
     core = Path(__file__).resolve().parents[1] / "drug_criteria/site/assets/search-core.js"
     script = ("const fs=require('node:fs'),core=require(process.argv[1]),files=JSON.parse(fs.readFileSync(process.argv[2])),"
               "queries=JSON.parse(fs.readFileSync(process.argv[3]));"
-              "Promise.all(queries.map(query=>core.findCriteria(query,async path=>files[path])))"
+              "Promise.all(queries.map(async query=>{const scored=await core.finderScores(query,async path=>files[path]);"
+              "return [core.finderRanked(scored),core.finderRanked(scored,position=>position%2===1)]}))"
               ".then(found=>console.log(JSON.stringify(found)))")
     shown = subprocess.run(["node", "-e", script, str(core), str(tmp_path / "files.json"), str(tmp_path / "queries.json")],
                            capture_output=True, text=True, check=True)
     load = lambda number: json.loads(files[f"{FINDER_ROOT}{number}.json"])
-    assert json.loads(shown.stdout) == [find(query, load) for query in queries]
+    assert json.loads(shown.stdout) == [[find(query, load), find(query, load, passes=lambda position: position % 2 == 1)] for query in queries]
 
 
 def test_criteria_that_only_share_common_letters_are_left_out():
@@ -80,3 +81,10 @@ def test_both_runtimes_ask_for_what_was_typed_besides_the_filters():
                             str(core), json.dumps(typed)], capture_output=True, text=True, check=True).stdout
     assert json.loads(shown) == [finder_phrase(text) for text in typed]
     assert finder_phrase("위암 2차 면역치료") == "면역치료"
+
+
+def test_under_a_filter_only_the_criteria_that_pass_it_are_ranked():
+    """A criterion that ranks low among all of them can be the best of those the filter leaves."""
+    assert find("코골이 손저림", finder(), limit=1) == [0]
+    assert find("코골이 손저림", finder(), limit=1, passes=lambda position: position == 1) == [1]
+    assert find("검사", finder(answers={"검사": [3, 0]}), passes=lambda position: position == 0) == [0]
