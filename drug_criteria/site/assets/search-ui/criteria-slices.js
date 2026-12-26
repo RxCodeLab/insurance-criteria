@@ -2,13 +2,17 @@
 const slicePin=document.querySelector('meta[name="search-slices"]');
 const sliceFiles=new Map();
 // One limit for the whole early step, so a stalled small file cannot hold back the full index.
-let sliceWait=3000,finderWait=10000;
+let sliceWait=3000,finderWait=5000;
 let answering=false,coreStarted=false,coreArrived=false,fullCoverage=null;
 function sliceFile(path){
   const {build}=slicePin.dataset;
   if(!sliceFiles.has(path))sliceFiles.set(path,getJson(`${slicePin.content}${path}?v=${build}`).then(file=>{
     if(file.build!==build)throw new Error(`criteria data build ${file.build}`);
     return file;
+  }).catch(error=>{
+    // The next query asks again.
+    sliceFiles.delete(path);
+    throw error;
   }));
   return sliceFiles.get(path);
 }
@@ -21,18 +25,22 @@ function dropSlices(){
 function showSlices(current){
   return current.sliceStep=readSlices(current);
 }
+const plainDay=()=>!Object.keys(activeFilters).length&&!coverageDates?.inForceOnly?.()&&CoverageDate.valid(coverageDates?.current?.())?coverageDates.current():'';
+// The rows depend on the day and the filters too, because a broad word reads only the criteria that lead on a day.
+const sliceKey=({key})=>JSON.stringify([key,plainDay(),activeFilters]);
 async function readSlices(current){
-  const meaning=searchMeaning([current.query]),{terms,brand,typed,key}=meaning;
+  const meaning=searchMeaning([current.query]),{terms,brand,typed}=meaning,key=sliceKey(meaning),day=plainDay();
   if(current.slices===key)return;
   current.slices=key;
   // "대장암 1차" is all filter: its criteria are the ones filed under the cancer.
   const chapter=activeFilters.cancer?.split(' /')[0];
   const found=await SearchCore.criterionSlices(terms.length||!chapter?[...terms,...typed?[typed]:[]]:[chapter],brand?.[0]||'',sliceFile,
-    terms.length&&!Object.keys(activeFilters).length&&!coverageDates?.inForceOnly?.()&&CoverageDate.valid(coverageDates?.current?.())?{typed,day:coverageDates.current()}:null);
+    terms.length&&day?{typed,day}:null);
   if(current.slices===key)showFound(current,found,meaning);
 }
 function showFound(current,found,meaning,complete){
   if(coreArrived||current!==view||!found?.raw.length)return;
+  if(complete)current.whole=[found,meaning];
   Object.assign(data.criteria,{partial:true,raw:found.raw,meaning});
   useCoverage(found.view);
   applyCriteria();
@@ -40,13 +48,14 @@ function showFound(current,found,meaning,complete){
   // The related-criteria data can still find a title in force, so an ended title found by its words waits for it.
   // Among a few criteria the nearest word means nothing, so only complete rows may be merely similar.
   if(lead&&(complete||lead.tier!=='semantic'&&(lead.matchType!==SearchCore.TITLE_WORDS||stands(lead.representative))))return;
+  if(current.whole&&!complete)return showFound(current,...current.whole,true);
   dropSlices();
   updateCriteria();
 }
 // Product names can change what a query means. The rows on screen keep answering the meaning they were fetched
 // for until the rows for the new one arrive.
 function refreshSlices(){
-  if(!coreArrived&&view.slices&&view.slices!==searchMeaning([view.query]).key)showSlices(view).catch(console.error);
+  if(!coreArrived&&view.slices&&view.slices!==sliceKey(searchMeaning([view.query])))showSlices(view).catch(console.error);
 }
 // No criterion holds the query: show the similar ones. Under a filter the ones left out decide, so the full index answers.
 async function showSimilar(current){
@@ -63,7 +72,7 @@ async function showSimilar(current){
 async function readFinder(current){
   // A small file that never arrives must not leave the page waiting.
   const late=new Promise((_,reject)=>setTimeout(reject,finderWait,new Error('찾기 파일 응답 시간이 초과되었습니다.')));
-  const found=await Promise.race([SearchCore.foundSlices(SearchCore.parseQuery(current.query).query,sliceFile),late]).catch(error=>{console.error(error);return {keys:[],raw:[]}});
+  const found=await Promise.race([SearchCore.foundSlices(SearchCore.finderPhrase(current.query),sliceFile),late]).catch(error=>{console.error(error);return {keys:[],raw:[]}});
   current.found=found.keys;
   if(current===view&&coreArrived)updateCriteria();
   return found;

@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const core = require('../drug_criteria/site/assets/search-core.js');
 
-const script = fs.readFileSync(require.resolve('../drug_criteria/site/assets/search-ui/order.txt'), 'utf8')
+const pageScript = fs.readFileSync(require.resolve('../drug_criteria/site/assets/search-ui/order.txt'), 'utf8')
   .trim().split('\n').filter(name => !['search-core.js', 'search-response.js'].includes(name))
   .toSpliced(0,0,'table-view.js').map(name => fs.readFileSync(require.resolve('../drug_criteria/site/assets/' + name), 'utf8')).join('')
   .replace('__ACTION_LABELS__', '{}').replace('__ROLE_RANKS__', '{}')
@@ -146,6 +146,8 @@ function page(search = '', respond = () => [], coverage = {}, {filters = false, 
     setTimeout: (callback, delay, ...args) => setTimeout(callback, delay, ...args).unref(), clearTimeout, matchMedia: query => ({ matches: query.includes('coarse') || (mobile && query.includes('max-width')) }), console,
   });
   const run = code => vm.runInContext(code, context);
+  let script = pageScript;
+  if (slices?.finderWait) script = script.replace('finderWait=5000', `finderWait=${slices.finderWait}`);
   if (coverage.useDateController) {
     run(fs.readFileSync(require.resolve('../drug_criteria/site/assets/coverage-date.js'), 'utf8'));
   }

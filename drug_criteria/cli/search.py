@@ -29,7 +29,7 @@ from drug_criteria.search.finder import find
 from drug_criteria.search.products import coded_names, price_groups, product_groups, product_results
 from drug_criteria.search.mfds_indexes import published_permits
 from drug_criteria.search.stage4b import material_context, resolve_published, scope_status
-from drug_criteria.search.query_shape import (beside_cancer, brand_query, cancer_part, compact_name, criteria_phrase, criterion_facets, facet_matches, parse_query, procedure_name,
+from drug_criteria.search.query_shape import (beside_cancer, brand_query, cancer_part, compact_name, criteria_phrase, criterion_facets, facet_matches, finder_phrase, parse_query, procedure_name,
                                               product_dose_matches, product_name_matches, product_query, product_query_key, title_names_brand, typed_name, with_ingredients, writes_name)
 from drug_criteria.site.presentation.search_report import action_label, build_html_report, product_facts, revision_date, revision_header, stage4b_target_lines
 from drug_criteria.site.urls import criterion_path
@@ -670,7 +670,7 @@ def main() -> None:
     finder_keys, finder_files = search_records.read_published_finder(target_root)
     # Under a filter a criterion that writes the words is the answer.
     if finder_files and not (filters and any(map(qualifies, records))):
-        candidates = replace(candidates, found=tuple(finder_keys[position] for position in find(parsed["query"], finder_files)))
+        candidates = replace(candidates, found=tuple(finder_keys[position] for position in find(finder_phrase(phrase), finder_files)))
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,
                                           assignments=assignments, qualifies=qualifies, code=code, navigational=navigational, typed=typed)

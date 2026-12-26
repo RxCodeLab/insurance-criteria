@@ -11,6 +11,7 @@ on:
       - "*.py"
       - drug_criteria/**
       - data/coverage/*.json
+      - data/search_words.json
       - data/stage4b/**
       - data/ledgers/selective_benefit_43592.json
       - data/ledgers/copay_exception_36368.json

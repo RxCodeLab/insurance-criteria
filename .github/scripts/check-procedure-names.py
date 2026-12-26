@@ -78,7 +78,7 @@ def main(url):
             direct = [[row for row in signature(channel[i]) if row[0] != "semantic"] for i in (a, b)]
             assert direct[0] == direct[1] != []
             assert channel[a]["documents"] == channel[b]["documents"]
-            assert sum(key.startswith("mohw_benefit:") for _, key in signature(channel[a])) >= minimum, en
+            assert sum(key.startswith("mohw_benefit:") for _, key in direct[0]) >= minimum, en
     for channel in (results, browser):
         titles = [g["members"][0]["title"] for g in channel["0"]["groups"]]
         assert titles.index("전처치 없이 산정된 치주질환 수술의 인정기준") < titles.index("전처치 없이 산정된 차105 치은박리소파술 급여기준")

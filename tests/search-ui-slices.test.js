@@ -13,7 +13,7 @@ const row = (key, title, body) => ({key, title, body, class_no: '219', class_hea
 const defaultRows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
 
 // Holds each request until release(prefix), so a test can order the arrivals.
-function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, ended = null, lookup = {}, find = {}, rows = defaultRows, scope: feedName = 'mohw_drug'} = {}) {
+function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, ended = null, lookup = {}, find = {}, finderWait = 0, rows = defaultRows, scope: feedName = 'mohw_drug'} = {}) {
   const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf(feedName);
   const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
     valid_from: '20250101', valid_to: key === ended ? '20260101' : null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
@@ -49,7 +49,7 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
     fetch: () => held('coverage/phase1.json', {ok: true, arrayBuffer: async () => scope.slice().buffer}),
   }, {lookup: lookupFixture({...fixture.lookup, ...empty, ...lookup, index_sha256: digest(index)}), criteriaIndex: index, responseDefault: true,
     products: products ? {pin: {content: 'hira-products.json', dataset: {sha256: 'a'.repeat(64)}}, fetch: () => new Promise(() => {})} : null,
-    stage4b: {}, mobile, slices: {pin: {content: 'search-slices/', dataset: {build, revisions: '4670'}},
+    stage4b: {}, mobile, slices: {finderWait, pin: {content: 'search-slices/', dataset: {build, revisions: '4670'}},
       fetch: url => stall && url.includes(stall) ? new Promise(() => {}) : Promise.resolve({ok: true, json: async () => ({...slice(url.replace('search-slices/', '').split('?')[0]), ...(outdated && url.includes(outdated) ? {build: 'old'} : {})})}),
       hold: held}});
   const pause = () => new Promise(resolve => setTimeout(resolve, 5));
@@ -379,13 +379,11 @@ test('an ended criterion comes after the ones in force', async () => {
 });
 
 test('a finder file that never answers does not leave the page loading', async () => {
-  const {run, until, release} = slicePage('alpha', {stall: 'find/'});
-  run('finderWait=20');
+  const {run, until, release} = slicePage('alpha', {stall: 'find/', finderWait: 20});
   await until('coreStarted');
   await release('search-index.json');
   await release('coverage/phase1.json');
   await until('data.criteria.partial===false');
-  run('readFinder(view)');
   await until('Array.isArray(view.found)');
   assert.deepEqual(shown(run), [['a', '시행 중']]);
 });
@@ -399,5 +397,27 @@ test('a similar criterion is not shown alone before the better ones arrive', asy
   // The same files, arriving after the finder has answered.
   run('dropSlices();view.slices=null;updateCriteria();showSlices(view)');
   await new Promise(resolve => setTimeout(resolve, 30));
+  assert.deepEqual(shown(run).map(([key]) => key), ['c', 'b', 'a']);
+});
+
+test('a filter chosen before the full index arrives reads every criterion again', async () => {
+  const {run, until} = slicePage('alpha');
+  await until('data.criteria.partial===true');
+  const first = run('view.slices');
+  run('activeFilters={area:"기타"};updateCriteria()');
+  await until(`view.slices!==${JSON.stringify(first)}`);
+  run('activeFilters={};updateCriteria()');
+  await until(`view.slices===${JSON.stringify(first)}`);
+});
+
+test('with the full index in place, similar rows wait for the finder', async () => {
+  const {run, until, release} = slicePage('코골이', {find: {'코골이': ['c', 'a']}});
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false');
+  run('const kept=view.found;view.found=undefined;updateCriteria()');
   assert.deepEqual(shown(run), []);
+  assert.equal(run('countsComplete()'), false);
+  run('view.found=kept;updateCriteria()');
+  assert.deepEqual(shown(run).map(([key]) => key), ['c', 'a']);
 });

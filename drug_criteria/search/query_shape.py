@@ -121,6 +121,12 @@ def parse_query(text: str, day: str = "") -> dict:
             "filters": filters}
 
 
+def finder_phrase(text: str) -> str:
+    """What was typed besides the filters."""
+    parsed = parse_query(text)
+    return parse_query(parsed["literal"])["query"] if parsed["filters"] and parsed["literal"] else parsed["query"]
+
+
 def criterion_facets(record):
     series = record.get("series")
     book = {"hira_onc": "심평원 항암요법", "hira_guideline": "심평원 심사지침"}.get(series)

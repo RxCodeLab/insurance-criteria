@@ -88,9 +88,27 @@ def _gaps(positions: list[int]) -> list[int]:
     return [position - previous for previous, position in zip([-1, *positions], positions)]
 
 
-def _findable(editions: list[dict], typed: list[str]) -> dict:
+def _newest(editions: list[dict]) -> dict:
+    return max(editions, key=lambda row: (row["effective_date"] or "", row["sequence"]))
+
+
+def _typed(key: str, title: str, words: dict) -> list[str]:
+    """The words written for a criterion. A regimen's key ends in its number in the book, which can pass to another regimen."""
+    written_for = words.get("titles", {}).get(key)
+    return words["criteria"].get(key, []) if written_for is None or title in written_for else []
+
+
+def word_gaps(criteria: bytes, words: dict) -> tuple[list[str], list[str]]:
+    """Published criteria that no words were written for, and criteria with words that are gone or now hold something else."""
+    editions = collections.defaultdict(list)
+    for row in json.loads(criteria):
+        editions[row["key"]].append(row)
+    silent = {key for key, rows in editions.items() if not _typed(key, _newest(rows)["title"], words)}
+    return sorted(silent - set(words["criteria"])), sorted(set(words["criteria"]) - (set(editions) - silent))
+
+
+def _findable(newest: dict, typed: list[str]) -> dict:
     """What the finder reads of a criterion: its newest edition, and the words people type for it."""
-    newest = max(editions, key=lambda row: (row["effective_date"] or "", row["sequence"]))
     filed = " ".join((newest.get("class_header") or "").split(" › ")[2:]) if newest.get("series") == "hira_onc" else ""
     return {"titles": [newest["title"]], "typed": typed, "filed": f'{filed} {newest.get("aliases") or ""}', "body": newest["body"]}
 
@@ -128,7 +146,8 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
     at = {key: position for position, key in enumerate(keys)}
     # A criterion can leave the site before its words do.
     answers = {word: held for word, found in words["answers"].items() if (held := [at[key] for key in found if key in at])}
-    found = finder_files([_findable([row for _, _, row in criteria_rows[key]], words["criteria"].get(key, [])) for key in keys],
+    newest = [_newest([row for _, _, row in criteria_rows[key]]) for key in keys]
+    found = finder_files([_findable(row, _typed(key, row["title"], words)) for key, row in zip(keys, newest)],
                          words["names"], answers, build)
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),

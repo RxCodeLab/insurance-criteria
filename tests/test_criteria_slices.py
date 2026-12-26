@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES
-from drug_criteria.search.criteria_slices import SLICE_BUCKETS, SLICE_CRITERIA, SLICE_ROOT, criteria_slices, slice_meta
+from drug_criteria.search.criteria_slices import SLICE_BUCKETS, SLICE_CRITERIA, SLICE_ROOT, criteria_slices, slice_meta, word_gaps
 from drug_criteria.search.finder import find
 from drug_criteria.search.mfds_indexes import gram_bucket
 from drug_criteria.search.query_shape import criterion_facets, parse_query, phrase_in
@@ -332,10 +332,23 @@ def test_every_criterion_of_the_word_file_that_is_published_can_be_found():
     assert [find(query, load)[:1] for query in ("연골주사", "무릎속", "도가니", "옛말")] == [[at], [at], [at], []]
 
 
+def test_words_written_for_another_regimen_are_not_used():
+    """A regimen's key ends in its number in the book, and the number can pass to another regimen."""
+    criteria, coverage = sample()
+    words = {"criteria": {"b": ["쿼카별빛"], "gone": ["옛말"]}, "names": {}, "answers": {}, "titles": {"b": ["다른 요법"]}}
+    title = next(item["title"] for item in json.loads(criteria) if item["key"] == "b")
+    for titles, found in ((words["titles"], 0), ({"b": [title]}, 1)):
+        given = {**words, "titles": titles}
+        _, files = criteria_slices(criteria, coverage, given)
+        assert len(find("쿼카별빛", lambda number: json.loads(files[f"{SLICE_ROOT}find/{number}.json"]))) == found
+        silent, unused = word_gaps(criteria, given)
+        assert "b" not in silent and unused == (["gone"] if found else ["b", "gone"])
+
+
 def test_a_broad_word_loads_only_the_criteria_that_lead(tmp_path):
     """Titles decide the first rows, so the texts of the rest wait for the full index."""
     day = "20260303"
-    rows = [row(f"k{number:03}", f"무릎 치료 {'가' * (number % 7)}" if number % 3 else f"기준 {number}", "무릎 환자", series="mohw_benefit",
+    rows = [row(f"k{number:03}", f"무릎 치료 {'가' * (number % 7)}" if number % 3 else f"기준 {number}", "무릎 환자 자71", series="mohw_benefit",
                 sequence=f"{number}:r{number}", effective_date=f"2025{1 + number % 12:02}01") for number in range(200)]
     members = [{"item_id": item["key"], "revision_id": f"r{number}", "valid_from": item["effective_date"], "valid_to": "20260101" if number % 5 == 0 else None,
                 "unverified_from": None, "proof": [{"checked_through": day}], "kind": "operative"} for number, item in enumerate(rows)]
@@ -348,18 +361,23 @@ def test_a_broad_word_loads_only_the_criteria_that_lead(tmp_path):
               "const load=async path=>{asked.add(path);return files[path]};"
               "(async()=>{const show=async plain=>{asked.clear();const found=await core.criterionSlices([process.argv[3]],'',load,plain);"
               "return [[...new Set(found.raw.map(row=>row.key))],[...asked].filter(path=>path.startsWith('blocks/')).length]};"
-              "console.log(JSON.stringify([await show({day:process.argv[4]}),await show(null)]))})()")
+              "console.log(JSON.stringify([await show({day:process.argv[4]}),await show(null),await show({day:'20250601'})]))})()")
 
     def shown(word):
         return json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), str(tmp_path / "files.json"), word, day],
                                          capture_output=True, text=True, check=True).stdout)
-    (lead, few), (everything, many) = shown("유방암")
+    (lead, few), (everything, many), past = shown("유방암")
     assert len(lead) == 10 and few <= 10 < many
-    (lead, few), (everything, many) = shown("무릎")
+    # The file holds one day, so on another day everything is read.
+    assert past == [everything, many]
+    (lead, few), (everything, many), _ = shown("무릎")
     ended = {member["item_id"] for member in members if member["valid_to"]}
     titled = [item for item in rows if "무릎" in item["title"] and item["key"] not in ended]
     order = sorted(titled, key=lambda item: (len(item["title"].replace(" ", "")), -int(item["effective_date"]), item["key"]))
     assert set(lead) == {item["key"] for item in order[:10]} and few <= 10 < many and len(everything) == 200
     # No title says it: the texts decide, so everything is read.
-    (lead, few), (everything, many) = shown("환자")
+    (lead, few), (everything, many), _ = shown("환자")
+    assert len(lead) == len(everything) == 200 and few == many
+    # A text that names a code comes before a title that writes it, and the file has no texts.
+    (lead, few), (everything, many), _ = shown("자71")
     assert len(lead) == len(everything) == 200 and few == many

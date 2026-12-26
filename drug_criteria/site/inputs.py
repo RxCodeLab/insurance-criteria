@@ -61,11 +61,12 @@ def read_collection_status(path: Path) -> dict:
 
 
 def read_search_words(path: Path) -> dict:
-    """Words people type for each criterion, the everyday names of official terms, and the checked answers to a word."""
+    """Words people type for each criterion, the everyday names of official terms, the checked answers to a word, and the
+    titles that the words of a regimen were written for."""
     if not path.exists():
         return {}
     words = json.loads(path.read_text(encoding="utf-8"))
-    if set(words) != {"criteria", "names", "answers"} or not all(
+    if set(words) != {"criteria", "names", "answers", "titles"} or not all(
             isinstance(key, str) and isinstance(values, list) and all(isinstance(value, str) and value for value in values)
             for part in words.values() for key, values in part.items()):
         raise RuntimeError(f"검색어 자료 형식이 올바르지 않습니다: {path}")

@@ -3,6 +3,7 @@ import subprocess
 from pathlib import Path
 
 from drug_criteria.search.finder import FINDER_ROOT, find, finder_files, joined, pieces
+from drug_criteria.search.query_shape import finder_phrase
 
 CRITERIA = [
     {"titles": ["수면다원검사 급여기준"], "typed": ["코골이 검사", "잠잘 때 숨 멈추는 검사"], "filed": "", "body": "수면무호흡증이 의심되는 경우"},
@@ -70,3 +71,12 @@ def test_a_query_that_no_criterion_answers_finds_nothing():
     """One common ending is not an answer: 지수 of 환산지수."""
     assert find("38049 2026 환산지수 검사", finder()) == []
     assert find("환산지수 검사", finder(answers={"환산지수검사": [2]})) == [2]
+
+
+def test_both_runtimes_ask_for_what_was_typed_besides_the_filters():
+    typed = ["위암 2차 면역치료", "유방암 1차 머리 빠짐", "유방암", "임플란트 가격", "키트루다 폐암 1차"]
+    core = Path(__file__).resolve().parents[1] / "drug_criteria/site/assets/search-core.js"
+    shown = subprocess.run(["node", "-e", "const core=require(process.argv[1]);console.log(JSON.stringify(JSON.parse(process.argv[2]).map(core.finderPhrase)))",
+                            str(core), json.dumps(typed)], capture_output=True, text=True, check=True).stdout
+    assert json.loads(shown) == [finder_phrase(text) for text in typed]
+    assert finder_phrase("위암 2차 면역치료") == "면역치료"

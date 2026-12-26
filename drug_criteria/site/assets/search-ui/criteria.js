@@ -471,8 +471,10 @@ function rankedCriteria(terms){
     // Under a filter a criterion that writes the words is the answer.
     const filtered=Object.keys(activeFilters).length||Object.keys(parsed.filters).length;
     if(view?.query===terms.join(' ')&&!(filtered&&records.some(qualifies)))candidates={...candidates,found:view.found};
-    return SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
+    const ranked=SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational,typed});
+    // Until the finder answers, the rows it is about to replace are not shown.
+    return slicePin&&view&&!view.found&&!data.criteria.partial?ranked.filter(({tier})=>tier!=='semantic'):ranked;
   }
   const exactEditions=new Map();
   if(coverageDates?.inForceOnly?.()){

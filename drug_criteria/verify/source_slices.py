@@ -1,6 +1,6 @@
 """Checks the sliced criteria files against the approved index and coverage, without using their builder.
 
-Word-pair lists are checked for range only. tests/test_criteria_slices.py compares them byte for byte on the
+Word-pair lists, finder scores and answers, and the dates of heads.json are checked for form and range only. tests/test_criteria_slices.py compares them byte for byte on the
 built site before upload (update.yml).
 """
 import re

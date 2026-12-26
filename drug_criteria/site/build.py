@@ -1,5 +1,6 @@
 import gzip
 import json
+import sys
 from collections import defaultdict
 from dataclasses import replace
 from hashlib import sha256
@@ -17,7 +18,7 @@ from drug_criteria.contracts.source_authorization import (
     card_links, permit_label_fields, require_product_permit_grant, require_source_role, response_build_id, response_feed_runs, response_page_spec,
     search_join_grant,
 )
-from drug_criteria.search.criteria_slices import criteria_slices, slice_meta
+from drug_criteria.search.criteria_slices import criteria_slices, slice_meta, word_gaps
 from drug_criteria.search.indexes import build_index, criteria_index_bytes, document_grams, document_index_bytes
 from drug_criteria.search.mfds_indexes import product_summary, project_mfds
 from drug_criteria.search.names import criteria_names
@@ -188,6 +189,8 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     if response_meta:
         pin, slices = criteria_slices(criteria_bytes, inputs.coverage, inputs.search_words)
         response_meta += "\n" + slice_meta(pin)
+        for label, keys in zip(("검색어가 없는 기준", "검색어를 쓰지 않는 기준"), word_gaps(criteria_bytes, inputs.search_words) if inputs.search_words else ()):
+            print(f"{label} {len(keys)}개" + "".join(f"\n  {key}" for key in keys[:40]), file=sys.stderr)
         for path, content in slices.items():
             emit(path, content)
     product_digest = ""
