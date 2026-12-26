@@ -37,7 +37,7 @@ def verify_search_slices(site, files, read_json):
             or any(file["build"] != build for file in content.values())
             or numbers["pairs"] != list(range(PAIR_FILES)) or numbers["find"] != list(range(PAIR_FILES))
             or numbers["blocks"] != list(range(-(-len({row["key"] for row in rows}) // CRITERIA_PER_BLOCK)))
-            or len(published) != sum(map(len, numbers.values())) + 5):
+            or len(published) != sum(map(len, numbers.values())) + 6):
         raise ValueError("나눈 급여기준 검색 자료의 판본 또는 파일 목록이 일치하지 않습니다.")
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     if content[f"{ROOT}scope.json"] != {"build": build, "coverage": scope}:
@@ -83,6 +83,13 @@ def verify_search_slices(site, files, read_json):
             for key, head in zip(keys, heads["heads"])) or [
             key for _, key in sorted((head[5], key) for key, head in zip(keys, heads["heads"]))] != sorted(keys):
         raise ValueError("나눈 급여기준 검색 자료의 제목 목록이 전체 색인과 일치하지 않습니다.")
+    past = content[f"{ROOT}past.json"]
+    if past.keys() != {"build", "classes", "heads"} or len(past["heads"]) != criteria_count or any(
+            not spans or len(spans[0]) != 6 or [span[0] for span in spans] != sorted({span[0] for span in spans}) or any(
+                len(span) not in (3, 6) or len(span) == 6 and (
+                    span[3] not in titles[key][0] or span[4] not in titles[key][1] or past["classes"][span[5]] not in titles[key][2]) for span in spans)
+            for key, spans in zip(keys, past["heads"])):
+        raise ValueError("나눈 급여기준 검색 자료의 날짜별 제목 목록이 전체 색인과 일치하지 않습니다.")
     pages = content.get(f"{ROOT}pages.json", {})
     if pages.keys() != {"build", "pages"} or len(pages["pages"]) != criteria_count or any(
             page != [key] if titles[key][3] is None else f"criteria/{page}.html" != titles[key][3]

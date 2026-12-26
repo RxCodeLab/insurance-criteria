@@ -8,6 +8,7 @@ from __future__ import annotations
 import collections
 import json
 import re
+from datetime import date, timedelta
 from hashlib import sha256
 
 from drug_criteria.contracts.coverage_dates import revision_member, stands_on
@@ -24,6 +25,7 @@ SLICE_ROOT = "search-slices/"
 SLICE_BUCKETS = 1024
 SLICE_CRITERIA = 8
 MEMBER_FIELDS = ("benefit_members", "date_members")
+FIRST_DAY = "19000101"
 
 
 def slice_meta(pin: dict) -> str:
@@ -72,12 +74,39 @@ def _head(editions: list[dict], members: dict, day: str) -> list:
     return best[1]
 
 
-def _heads(keys: list[str], criteria_rows: dict, view: dict, day: str) -> dict:
+def _members(view: dict) -> dict:
     members = {}
     for field in MEMBER_FIELDS:
         for member in view.get(field, ()):
             identity = member["item_id"], member["revision_id"]
             members[(*identity, member["attachment_ordinal"]) if member.get("attachment_ordinal") else identity] = member
+    return members
+
+
+def _past(keys: list[str], criteria_rows: dict, members: dict) -> dict:
+    """What _head gives on every day: [first day, start, end, title, other names, class], the last three only when they change.
+    It can change only on a day that the edition or its evidence names, or on the day after one."""
+    classes, heads = {}, []
+    for key in keys:
+        editions, days = [row for _, _, row in criteria_rows[key]], {FIRST_DAY}
+        for row in editions:
+            member = notice_member(row) if row.get("series") == "hira_onc" else (
+                revision_member({**row, "attachment_ordinal": row.get("coverage_ordinal")}, members))
+            for named in {row["effective_date"], *re.findall(r'"([0-9]{8})"', json.dumps(member))}:
+                if re.fullmatch(r"(?:19|20)[0-9]{6}", named or ""):
+                    days |= {named, f"{date.fromisoformat(named) + timedelta(1):%Y%m%d}"}
+        spans, before = [], None
+        for day in sorted(days):
+            title, aliases, path, start, end = found = _head(editions, members, day)
+            if found != before:
+                same = before and found[:3] == before[:3]
+                spans.append([int(day), start, end, *(() if same else (title, aliases, classes.setdefault(path, len(classes))))])
+            before = found
+        heads.append(spans)
+    return {"classes": list(classes), "heads": heads}
+
+
+def _heads(keys: list[str], criteria_rows: dict, members: dict, day: str) -> dict:
     order, classes, heads = {key: place for place, key in enumerate(sorted(keys))}, {}, []
     for key in keys:
         title, aliases, path, start, end = _head([row for _, _, row in criteria_rows[key]], members, day)
@@ -191,11 +220,13 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
     found = finder_files([_findable(row, _typed(key, row["title"], words)) for key, row in zip(keys, newest)],
                          words["names"], answers, build)
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
-    heads = _heads(keys, criteria_rows, view, day or view["as_of"])
+    dated = _members(view)
+    heads = _heads(keys, criteria_rows, dated, day or view["as_of"])
     files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
              f"{SLICE_ROOT}keys.json": _encoded({"build": build, "keys": keys}),
              f"{SLICE_ROOT}drugs.json": _encoded({"build": build, "drugs": _drugs(ingredients, postings["pairs"], heads["heads"])}),
              f"{SLICE_ROOT}heads.json": _encoded({"build": build, **heads, "words": _word_rules(lookup, at)}),
+             f"{SLICE_ROOT}past.json": _encoded({"build": build, **_past(keys, criteria_rows, dated)}),
              f"{SLICE_ROOT}pages.json": _encoded({"build": build, "pages": _pages(keys, criteria_rows)}),
              **found,
              **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},

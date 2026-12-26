@@ -121,6 +121,23 @@ console.log(JSON.stringify(seen))})()'''
         assert known[0] == read[0] and len(known[0]) == 9 and known[1] < read[1]
 
 
+def test_the_titles_of_another_day_are_the_ones_of_a_page_that_opens_on_it(tmp_path):
+    criteria, coverage = inputs(tmp_path)
+    days = ["20190601", "20230601", "20250101", "20250301", "20250302", "20260303", "20270101"]
+    script = '''const core=require(process.argv[1]),fs=require('fs'),at=process.argv[2],read=name=>JSON.parse(fs.readFileSync(at+name));
+const files={'heads.json':read('heads.json'),'past.json':read('past.json')},plain=({classes,heads})=>heads.map(([title,aliases,path,...rest])=>[title,aliases,classes[path],...rest]);
+(async()=>{const wrong=[];for(const day of process.argv.slice(3)){const found=await core.headsOn(day,async name=>files[name]);
+if(found.day!==day||JSON.stringify(plain(found))!==JSON.stringify(plain(read(day+'.json'))))wrong.push(day)}console.log(JSON.stringify(wrong))})()'''
+    for day in ["20260303", *days]:
+        _, files = criteria_slices(criteria, coverage, day=day)
+        (tmp_path / f"{day}.json").write_bytes(files[f"{SLICE_ROOT}heads.json"])
+        if not (tmp_path / "heads.json").exists():
+            for name in ("heads.json", "past.json"):
+                (tmp_path / name).write_bytes(files[f"{SLICE_ROOT}{name}"])
+    done = subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), f"{tmp_path}/", *days], check=True, capture_output=True, text=True)
+    assert json.loads(done.stdout) == []
+
+
 def browser(tmp_path, queries=()):
     criteria, coverage = inputs(tmp_path) if not queries else sample()
     site = os.environ.get("CRITERIA_SLICE_SITE") and not queries
@@ -191,7 +208,7 @@ def test_release_check_accepts_the_builder_output(tmp_path):
     assert verify_search_slices(tmp_path, files, json.loads) == {path for path in files if path.startswith(SLICE_ROOT)}
 
 
-@pytest.mark.parametrize("case", ["row", "member", "scope", "order", "code", "position", "missing", "pin", "build", "extra", "last", "blocks", "score", "answer", "found", "head", "address", "drug"])
+@pytest.mark.parametrize("case", ["row", "member", "scope", "order", "code", "position", "missing", "pin", "build", "extra", "last", "blocks", "score", "answer", "found", "head", "address", "drug", "past"])
 def test_release_check_rejects_altered_files(tmp_path, case):
     files = published(tmp_path)
 
@@ -231,6 +248,8 @@ def test_release_check_rejects_altered_files(tmp_path, case):
         change(f"{SLICE_ROOT}heads.json", lambda value: value["heads"][0].__setitem__(0, "다른 제목"))
     elif case == "drug":
         change(f"{SLICE_ROOT}drugs.json", lambda value: value["drugs"].update(alpha=[999]))
+    elif case == "past":
+        change(f"{SLICE_ROOT}past.json", lambda value: value["heads"][0][0].__setitem__(3, "다른 제목"))
     elif case == "address":
         change(f"{SLICE_ROOT}pages.json", lambda value: value["pages"].__setitem__(0, "elsewhere"))
     elif case == "last":
@@ -410,26 +429,28 @@ def test_a_broad_word_loads_only_the_criteria_that_lead(tmp_path):
     _, files = criteria_slices(json.dumps(rows, ensure_ascii=False).encode(), json.dumps(view).encode())
     (tmp_path / "files.json").write_text(json.dumps({path.removeprefix(SLICE_ROOT): json.loads(body) for path, body in files.items()}))
     script = ("const core=require(process.argv[1]),files=JSON.parse(require('node:fs').readFileSync(process.argv[2])),asked=new Set();"
-              "const load=async path=>{asked.add(path);return files[path]};"
+              "let gone='';const load=async path=>{asked.add(path);if(path===gone)throw Error(path);return files[path]};"
               "(async()=>{const show=async plain=>{asked.clear();const found=await core.criterionSlices([process.argv[3]],'',load,plain);"
               "return [[...new Set(found.raw.map(row=>row.key))],[...asked].filter(path=>path.startsWith('blocks/')).length]};"
-              "console.log(JSON.stringify([await show({day:process.argv[4]}),await show(null),await show({day:'20250601'})]))})()")
+              "console.log(JSON.stringify([await show({day:process.argv[4]}),await show(null),await show({day:'20250601'}),(gone='past.json',await show({day:'20250601'}))]))})()")
 
     def shown(word):
         return json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), str(tmp_path / "files.json"), word, day],
                                          capture_output=True, text=True, check=True).stdout)
-    (lead, few), (everything, many), past = shown("유방암")
+    (lead, few), (everything, many), (then, fewer), unread = shown("유방암")
     assert len(lead) == 10 and few <= 10 < many
-    # The file holds one day, so on another day everything is read.
-    assert past == [everything, many]
-    (lead, few), (everything, many), _ = shown("무릎")
+    # Without the titles of other days everything is read on another day.
+    assert len(then) == 10 and fewer <= 10 and unread == [everything, many]
+    (lead, few), (everything, many), (then, fewer), unread = shown("무릎")
+    began = {item["key"]: item["effective_date"] for item in rows}
+    assert len(then) == 10 and fewer <= 10 and unread == [everything, many] and max(map(began.get, then)) <= "20250601"
     ended = {member["item_id"] for member in members if member["valid_to"]}
     titled = [item for item in rows if "무릎" in item["title"] and item["key"] not in ended]
     order = sorted(titled, key=lambda item: (len(item["title"].replace(" ", "")), -int(item["effective_date"]), item["key"]))
     assert set(lead) == {item["key"] for item in order[:10]} and few <= 10 < many and len(everything) == 200
     # No title says it: the texts decide, so everything is read.
-    (lead, few), (everything, many), _ = shown("환자")
+    (lead, few), (everything, many), *_ = shown("환자")
     assert len(lead) == len(everything) == 200 and few == many
     # A text that names a code comes before a title that writes it, and the file has no texts.
-    (lead, few), (everything, many), _ = shown("자71")
+    (lead, few), (everything, many), *_ = shown("자71")
     assert len(lead) == len(everything) == 200 and few == many

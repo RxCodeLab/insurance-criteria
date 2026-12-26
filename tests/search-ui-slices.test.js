@@ -24,6 +24,9 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
   const files = {'scope.json': {coverage: shared}, 'keys.json': {keys: rows.map(({key}) => key)},
     'heads.json': {day: '20261201', classes: rows.map(item => item.class_header), heads: rows.map((item, at) =>
       [item.title, item.aliases ?? '', at, 20250101, item.key === ended ? 0 : null, at])},
+    'past.json': {classes: rows.map(item => item.class_header), heads: rows.map((item, at) =>
+      [[19000101, 20250101, 0, item.title, item.aliases ?? '', at], [20250101, 20250101, item.key === ended ? 20260101 : null],
+        ...item.key === ended ? [[20260101, 20250101, 0]] : []])},
     'pages.json': {pages: rows.map(item => item.page_path ? item.page_path.slice(9, -5) : [item.key])},
     ...Object.fromEntries(Array.from({length: Math.ceil(rows.length / 8)}, (_, at) => [`blocks/${at}.json`,
       {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]]).slice(8 * at, 8 * at + 8)}]))};
@@ -181,8 +184,15 @@ test('what the finder ranks shows by its titles, the ones in force first', async
   assert.deepEqual(titlesOf(run).map(([title]) => title), ['Beta 경구제', 'Gamma 경구제']);
 });
 
-test('no title shows while a text can still decide the first row, for an ended title, or for another day', async () => {
-  for (const [query, options, day] of [['코일', {find: {코일: ['b']}}], ['alpha', {ended: 'a'}], ['alpha', {}, '20260701'], ['a1234', {}]]) {
+test('the title in force on another day shows before the texts too', async () => {
+  const {run, until} = slicePage('alpha', {stall: 'blocks/', ended: 'a'});
+  run(`coverageDates.select('20250701')`);
+  await until(`document.getElementById('sec-titles')`);
+  assert.deepEqual(titlesOf(run), [['Alpha 경구제', 'criteria/a.html']]);
+});
+
+test('no title shows while a text can still decide the first row, for an ended title, or before its first day', async () => {
+  for (const [query, options, day] of [['코일', {find: {코일: ['b']}}], ['alpha', {ended: 'a'}], ['alpha', {}, '20240701'], ['alpha', {broken: 'past.json'}, '20260701'], ['a1234', {}]]) {
     const {run} = slicePage(query, {stall: 'blocks/', ...options});
     if (day) run(`coverageDates.select('${day}')`);
     await new Promise(resolve => setTimeout(resolve, 60));

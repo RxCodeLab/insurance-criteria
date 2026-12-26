@@ -51,5 +51,7 @@ globalThis.earlyFiles=new Map();
   for(const phrase of new Set([spaced,official]))for(const text of new Set([phrase,phrase.replaceAll(' ','')]))pairs(text,'pairs');
   ask('heads');
   ask('drugs');
+  // The titles of another day than the one the page opens on.
+  if(new URLSearchParams(location.search).get('date')||/(?:^|\s)[12][0-9]{3}(?:[0-9]{4}|[-/.][0-9]{2}[-/.][0-9]{2}|년)(?:\s|$)/.test(query))ask('past');
   ask('pages',{priority:'low'});
 })();
