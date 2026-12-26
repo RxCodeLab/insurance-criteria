@@ -57,28 +57,16 @@ function showFound(current,found,meaning,complete){
 function refreshSlices(){
   if(!coreArrived&&view.slices&&view.slices!==sliceKey(searchMeaning([view.query])))showSlices(view).catch(console.error);
 }
-// No criterion holds the query: show the similar ones. Under a filter the ones left out decide, so the full index answers.
-async function showSimilar(current){
-  if(!data.lookup.value||current!==view||Object.keys(activeFilters).length||coverageDates?.inForceOnly?.())return;
-  // Procedure names from this data can change the meaning, and then the direct matches come first.
-  await showSlices(current);
-  if(current!==view||current.criteria.length)return;
-  const meaning=searchMeaning([current.query]);
-  if(meaning.brand||meaning.terms.length!==1)return;
-  const found=await SearchCore.similarSlices(data.lookup.value,[meaning.terms[0],meaning.reading].filter(Boolean),meaning.spoken,sliceFile);
-  if(meaning.key===searchMeaning([current.query]).key)showFound(current,found,meaning,true);
-}
-// What the finder ranks best for the typed words, whatever the wording. With the full index in place it only sets the order.
+// What the finder ranks best for the typed words, whatever the wording: null when it could not be read.
+// With the full index in place it only sets the order.
 async function readFinder(current){
   // A small file that never arrives must not leave the page waiting.
   const late=new Promise((_,reject)=>setTimeout(reject,finderWait,new Error('찾기 파일 응답 시간이 초과되었습니다.')));
-  const found=await Promise.race([SearchCore.foundSlices(SearchCore.finderPhrase(current.query),sliceFile),late]).catch(error=>{console.error(error);return {keys:[],raw:[]}});
+  const found=await Promise.race([SearchCore.foundSlices(SearchCore.finderPhrase(current.query),sliceFile),late]).catch(error=>{console.error(error);return {keys:null,raw:[]}});
   current.found=found.keys;
   if(current===view&&coreArrived)updateCriteria();
   return found;
 }
-// The full index is large and slow to read on a phone, so it gives the product names and the similar criteria one
-// second between them.
 async function earlyResults(current,names,finding){
   await showSlices(current);
   if(current.criteria.length||current!==view)return;
@@ -88,14 +76,7 @@ async function earlyResults(current,names,finding){
     const [found]=await Promise.all([finding,Promise.race([names?.then(()=>current.sliceStep),new Promise(resolve=>setTimeout(resolve,500))])]);
     if(current!==view||current.criteria.length)return;
     showFound(current,found,searchMeaning([current.query]),true);
-    if(current.criteria.length)return;
   }
-  // A single syllable has no small files, whatever the product names say.
-  if(Array.from(SearchCore.compactName(current.query)).length<2)return;
-  const lookup=loadLookup(),second=new Promise(resolve=>setTimeout(resolve,1000,true));
-  if(await Promise.race([names?.then(()=>current.sliceStep),second])===true)return;
-  if(current.criteria.length||current!==view)return;
-  await Promise.race([lookup?.then(()=>showSimilar(current)),second]);
 }
 async function startCore(current){
   const finding=slicePin&&readFinder(current);

@@ -99,4 +99,10 @@ function placeSection(id,node){
 }
 const queryTerms=()=>searchTerms(committedQuery).map(SearchCore.askedName);
 const matching=(records,terms)=>(records||[]).filter(record=>terms.some(term=>record.searchFields.some(field=>SearchCore.textIn(field,term))));
-const getJson=(url,options)=>fetch(url,options).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()});
+// What early.js has asked for is read once; asking again goes to the network.
+function askedEarly(url){
+  const answer=globalThis.earlyFiles?.get(url);
+  globalThis.earlyFiles?.delete(url);
+  return answer;
+}
+const getJson=(url,options)=>(!options&&askedEarly(url)||fetch(url,options)).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()});

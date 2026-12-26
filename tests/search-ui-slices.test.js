@@ -118,47 +118,26 @@ test('a cancer typed apart lists its drugs from the start, not only the texts th
   }
 });
 
-test('similar criteria show from slices when nothing holds the query, and stay when the full index arrives', async () => {
+test('when the finder finds nothing, the related-criteria data adds no similar rows', async () => {
   const lookup = {targets: [['b', '20250101'], ['c', '20250101']], aliases: {'없는말': [1]}, forms: {}, formless: []};
-  const {run, until, release, waiting} = slicePage('없는말', {lookup});
-  await until('data.criteria.partial===true');
-  assert.ok(!waiting().includes('search-index.json') || run('data.criteria.rows.length') === 1);
-  assert.deepEqual(JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,group.tier]))')), [['c', 'semantic']]);
-  assert.equal(run('countsComplete()'), false);
+  const {run, until, release} = slicePage('없는말', {lookup, finderWait: 900});
   await release('search-index.json');
   await release('coverage/phase1.json');
-  await until('data.criteria.partial===false&&data.criteria.state==="ready"');
-  assert.deepEqual(JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,group.tier]))')), [['c', 'semantic']]);
+  await until('!data.criteria.partial&&data.criteria.state==="ready"&&data.lookup.state==="ready"');
+  assert.deepEqual(shown(run), []);
 });
 
-test('a text that holds the words close together shows from slices, ahead of similar criteria, with those words in its text', async () => {
+test('a text that holds the words close together comes before what the finder finds', async () => {
   const rows = [row('near', '인공관절 치료재료 급여기준', '넣는 경우 슬관절 통증이 있어야 함'), row('far', '그 밖의 기준', '인공관절' + ' 다른 말'.repeat(20) + ' 슬관절'),
     row('like', '비슷한 기준', '없음'), row('buried', '다른 약제', '인공관절과 슬관절에는 인정하지 아니함')];
   const lookup = {targets: rows.map(({key}) => [key, '20250101']), aliases: {'슬관절': [2]}, forms: {}, formless: [0, 1, 2]};
-  const {run, until, release} = slicePage('슬관절 인공관절', {rows, lookup});
-  await until('view.criteria.length>0');
-  const early = shown(run).map(([key]) => key);
+  const {run, until, release} = slicePage('슬관절 인공관절', {rows, lookup, find: {'슬관절인공관절': ['near', 'buried']}});
   await release('search-index.json');
   await release('coverage/phase1.json');
-  await until('data.criteria.partial===false&&data.criteria.state==="ready"');
-  assert.deepEqual(early, shown(run).map(([key]) => key));
-  assert.equal(early[0], 'near');
-  assert.ok(!early.includes('far'));
+  await until('data.criteria.partial===false&&data.criteria.state==="ready"&&data.lookup.state==="ready"');
+  assert.deepEqual(shown(run).map(([key]) => key), ['near', 'buried']);
   assert.equal(run('view.criteria[0].matchType'), run('SearchCore.TEXT_WORDS'));
-  assert.equal(run('view.criteria.find(group=>group[0].key==="buried").tier'), 'semantic', 'a title that says none of the words is only similar');
 });
-
-for (const [name, options] of [['missing', {broken: 'keys.json'}], ['outdated', {outdated: 'keys.json'}], ['stalled', {stall: 'keys.json'}]]) {
-  test(`a ${name} order file leaves similar criteria to the full index`, async () => {
-    const lookup = {targets: [['b', '20250101'], ['c', '20250101']], aliases: {'없는말': [1]}, forms: {}, formless: []};
-    const {run, until, release} = slicePage('없는말', {lookup, ...options});
-    await release('search-index.json');
-    await release('coverage/phase1.json');
-    await until('data.criteria.state==="ready"');
-    assert.equal(Boolean(run('data.criteria.partial')), false);
-    assert.deepEqual(JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,group.tier]))')), [['c', 'semantic']]);
-  });
-}
 
 test('one-syllable words in a query with no match do not stop the full index', async () => {
   const lookup = {targets: [['b', '20250101']], aliases: {}, forms: {}, formless: []};
@@ -169,27 +148,15 @@ test('one-syllable words in a query with no match do not stop the full index', a
   assert.equal(run('data.criteria.rows.length'), 3);
 });
 
-test('a title in force found by its words shows early, an ended one once the related-criteria data is in', async () => {
+test('a title in force found by its words shows early, an ended one with the full index', async () => {
   const early = slicePage('경구제 alpha');
   await early.until('data.criteria.partial===true');
   assert.deepEqual(shown(early.run), [['a', '시행 중']]);
-  const {run, until} = slicePage('경구제 alpha', {ended: 'a'});
-  run('var before=[];const show=showFound;showFound=(...args)=>{show(...args);before.push([data.lookup.state,view.criteria.length])}');
-  await until('data.criteria.partial===true');
-  assert.ok(JSON.parse(run('JSON.stringify(before)')).every(([state, count]) => !count || state === 'ready'));
-  assert.deepEqual(shown(run), [['a', '종료']]);
-});
-
-test('with the related-criteria data in, an ended title leads its similar criteria from the start', async () => {
-  const lookup = {targets: [['b', '20250101'], ['c', '20250101']], aliases: {'경구제 alpha': [1]}, forms: {}, formless: []};
-  const {run, until, release} = slicePage('경구제 alpha', {ended: 'a', lookup});
-  await until('data.criteria.partial===true');
-  const early = shown(run);
-  assert.deepEqual(early, [['a', '종료'], ['c', '시행 중']]);
+  const {run, until, release} = slicePage('경구제 alpha', {ended: 'a'});
   await release('search-index.json');
   await release('coverage/phase1.json');
   await until('data.criteria.partial===false&&data.criteria.state==="ready"');
-  assert.deepEqual(shown(run), early);
+  assert.deepEqual(shown(run), [['a', '종료']]);
 });
 
 test('a cancer and a treatment line show from the slices of that cancer', async () => {
@@ -384,7 +351,7 @@ test('a finder file that never answers does not leave the page loading', async (
   await release('search-index.json');
   await release('coverage/phase1.json');
   await until('data.criteria.partial===false');
-  await until('Array.isArray(view.found)');
+  await until('view.found===null');
   assert.deepEqual(shown(run), [['a', '시행 중']]);
 });
 
@@ -420,4 +387,26 @@ test('with the full index in place, similar rows wait for the finder', async () 
   assert.equal(run('countsComplete()'), false);
   run('view.found=kept;updateCriteria()');
   assert.deepEqual(shown(run).map(([key]) => key), ['c', 'a']);
+});
+
+test('the files asked for at the top of the page are the ones the search reads', async () => {
+  const {readFileSync} = require('node:fs'), {join} = require('node:path'), vm = require('node:vm');
+  const core = require('../drug_criteria/site/assets/search-core.js');
+  const early = readFileSync(join(__dirname, '../drug_criteria/site/assets/early.js'), 'utf8');
+  for (const query of ['코골이 검사', '폐 CT', 'R-CHOP 80세', '유방암', 'HbA1c 연 몇회', '당뇨약', '눈 약']) {
+    const asked = [], read = [];
+    const metas = {'meta[name="search-slices"]': {content: 's/', dataset: {build: 'b'}}, 'meta[name="search-products"]': {content: 'p.json', dataset: {sha256: 'x'}}};
+    const page = {document: {querySelector: name => metas[name]}, location: {search: '?q=' + encodeURIComponent(query)}, URLSearchParams,
+      fetch: url => {asked.push(url);return Promise.resolve()}};
+    page.globalThis = page;
+    vm.runInNewContext(early, page);
+    const load = path => {read.push(`s/${path}?v=b`);return Promise.resolve({answers: {}, pieces: {}, pairs: {}, codes: {}, criteria: []})};
+    await core.foundSlices(core.finderPhrase(query), load);
+    // Without its question words the joined query is another word, so one file may differ.
+    assert.ok(read.filter(url => !asked.includes(url)).length <= 1, query);
+    read.length = 0;
+    await core.criterionSlices([core.searchTerms(query)[0]], '', load);
+    const missed = read.filter(url => url.includes('pairs/') && !asked.includes(url));
+    assert.ok(missed.length <= 1, `${query} ${missed}`);  // the file of the code
+  }
 });

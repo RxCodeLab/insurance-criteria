@@ -20,16 +20,19 @@ async function hiraQuery(phrase,reload,nameOnly=false){
   }
   const [key]=productQuery(phrase);
   const exact=compactName(phrase),exactRoute=SearchCore.hiraNameRoute(exact);
+  // The keys of misspelled ingredients stand apart from the names (ingredient_keys.SOUNDS_LIKE).
+  const sound='~'+SearchCore.soundKey(key),soundRoute=sound==='~'?'':SearchCore.hiraNameRoute(sound);
+  // The files that may be needed next are asked for together, so that a phone waits once.
+  for(const name of [route,soundRoute])if(name)readRoute(name)?.catch(()=>{});
   let shard=await readRoute(exactRoute),selected=exact;
   if(!Object.hasOwn(shard?.queries||{},exact)){
     if(route!==exactRoute)shard=await readRoute(route);
     selected=key;
   }
   if(!Object.hasOwn(shard?.queries||{},selected)){
-    // The keys of misspelled ingredients stand apart from the names (ingredient_keys.SOUNDS_LIKE).
-    selected='~'+SearchCore.soundKey(key);
-    if(selected==='~')return null;
-    shard=await readRoute(SearchCore.hiraNameRoute(selected));
+    selected=sound;
+    if(!soundRoute)return null;
+    shard=await readRoute(soundRoute);
   }
   if(!Object.hasOwn(shard?.queries||{},selected))return null;
   const [canonical,base,group,codes,ordinary]=shard.queries[selected];

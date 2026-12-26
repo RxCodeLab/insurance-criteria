@@ -470,11 +470,11 @@ function rankedCriteria(terms){
     }
     // Under a filter a criterion that writes the words is the answer.
     const filtered=Object.keys(activeFilters).length||Object.keys(parsed.filters).length;
-    if(view?.query===terms.join(' ')&&!(filtered&&records.some(qualifies)))candidates={...candidates,found:view.found};
+    if(view?.query===terms.join(' '))candidates={...candidates,found:view.found&&filtered&&records.some(qualifies)?[]:view.found};
     const ranked=SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational,typed});
     // Until the finder answers, the rows it is about to replace are not shown.
-    return slicePin&&view&&!view.found&&!data.criteria.partial?ranked.filter(({tier})=>tier!=='semantic'):ranked;
+    return slicePin&&view&&view.found===undefined&&!data.criteria.partial?ranked.filter(({tier})=>tier!=='semantic'):ranked;
   }
   const exactEditions=new Map();
   if(coverageDates?.inForceOnly?.()){
@@ -541,7 +541,7 @@ function wordsNode(found){
 function countsComplete(){
   const lanes=phasedSearch&&view?searchLanes(view):{documents:true,products:true,oncology:false};
   const direct=view?.criteria.some(group=>group.tier!=='semantic');
-  return data.criteria.state==='ready'&&!data.criteria.partial&&(!slicePin||Boolean(view?.found))&&(!lanes.documents||data.documents.state==='ready')&&lookupSettled()&&
+  return data.criteria.state==='ready'&&!data.criteria.partial&&(!slicePin||view?.found!==undefined)&&(!lanes.documents||data.documents.state==='ready')&&lookupSettled()&&
     (lanes.oncology&&direct||hiraProductsSettled())&&(!lanes.products||['ready','short','none'].includes(view.products.state))&&
     (!coveragePin||data.coverage.state==='ready')&&(!phasedSearch||view.supporting);
 }

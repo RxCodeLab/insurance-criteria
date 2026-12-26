@@ -421,7 +421,7 @@ def test_product_link_searches_names_without_punctuation():
 def test_search_and_detail_heading_landmarks():
     catalog = [{"class_no": "219", "class_header": "[219] 기타", "title": "시험약", "path": "criteria/drug.html"}]
     page = home.render_index_page(catalog, "")
-    before_script = page.split("<script>", 1)[0]
+    before_script = page.split("</head>", 1)[1].split("<script>", 1)[0]
     assert re.findall(r"<h([1-6])\b", before_script) == ["1"]
     listing = catalog_page.catalog_page(catalog_page.catalog_sections(catalog, {}, None), "", coverage=False).decode()
     assert re.findall(r"<h([1-6])\b", listing) == ["1", "2", "3"]

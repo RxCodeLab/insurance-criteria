@@ -131,7 +131,7 @@ async function fetchPinned(pin,check,cache){
   const read=async()=>{
     const options={signal:controller.signal};
     if(cache)options.cache=cache;
-    const response=await fetch(`${pin.content}?v=${pin.dataset.sha256}`,options);
+    const url=`${pin.content}?v=${pin.dataset.sha256}`,response=await (!cache&&askedEarly(url)||fetch(url,options));
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const bytes=await response.arrayBuffer();
     const hash=await crypto.subtle.digest('SHA-256',bytes);
