@@ -40,7 +40,14 @@ globalThis.earlyFiles=new Map();
   if(joined)ask('find/'+bucket(joined.length<3?joined[0]:joined[1],joined.length<2?' ':joined.at(-1)));
   for(const word of words)if(/[가-힣]/.test(word)&&word.length>1)pairs(word,'find');
   else{const piece=(/[가-힣]/.test(word)?'^':'=')+word;ask('find/'+bucket(piece.length<3?piece[0]:piece[1],piece.at(-1)))}
-  pairs(query.replace(/\s+/g,' '),'pairs');
-  pairs(query.replace(/\s+/g,''),'pairs');
+  // An everyday word is searched as its official term (everydayRule in search-core.js): the files of both.
+  const spaced=query.replace(/\s+/g,' '),names=JSON.parse(document.querySelector('meta[name="everyday-names"]')?.content||'{}');
+  const plain=name=>name.toLowerCase().replace(/[ /-]/g,''),held=plain(spaced);
+  const known=Object.keys(names).filter(name=>held.includes(plain(name))).sort((a,b)=>b.length-a.length).map(name=>[...plain(name)].join('[ /-]?'));
+  const official=known.length?spaced.replace(new RegExp(`(?<![가-힣a-z0-9])(${known.join('|')})(?: ?(?:치료비|치료|환자|(약|치료약|치료제|주사|검사|촬영|수술|시술|이식|발치|요법|입원료)))?(?![가-힣a-z0-9])`,'g'),(match,word,ending='')=>{
+    const name=names[Object.keys(names).find(name=>plain(name)===plain(word))].toLowerCase();
+    return name.endsWith(ending)||/[수시]술/.test(ending)&&name.endsWith('술')?name:name+' '+ending;
+  }):spaced;
+  for(const phrase of new Set([spaced,official]))for(const text of new Set([phrase,phrase.replaceAll(' ','')]))pairs(text,'pairs');
   ask('heads');
 })();

@@ -510,6 +510,27 @@ test('the files asked for at the top of the page are the ones the search reads',
   }
 });
 
+test('the files of an official term are asked for at the top of the page with those of the everyday word', async () => {
+  const {readFileSync} = require('node:fs'), {join} = require('node:path'), vm = require('node:vm');
+  const core = require('../drug_criteria/site/assets/search-core.js');
+  const early = readFileSync(join(__dirname, '../drug_criteria/site/assets/early.js'), 'utf8');
+  const names = Object.fromEntries(JSON.parse(readFileSync(join(__dirname, '../drug_criteria/contracts/everyday_names.json'), 'utf8')).map(({word, official}) => [word, official]));
+  const files = async (query, table) => {
+    const asked = [], read = [], metas = {'meta[name="search-slices"]': {content: 's/', dataset: {build: 'b'}}, 'meta[name="everyday-names"]': {content: JSON.stringify(table)}};
+    const page = {document: {querySelector: name => metas[name]}, location: {search: '?q=' + encodeURIComponent(query)}, URLSearchParams, fetch: url => {asked.push(url);return Promise.resolve()}};
+    page.globalThis = page;
+    vm.runInNewContext(early, page);
+    const official = core.officialPhrase(names, core.parseQuery(query).literal);
+    assert.notEqual(official, query.toLowerCase(), query);
+    await core.criterionSlices([official], '', path => {read.push(`s/${path}?v=b`);return Promise.resolve({pairs: {}, codes: {}, criteria: []})});
+    return new Set(read.filter(url => url.includes('pairs/') && !asked.includes(url))).size;
+  };
+  for (const query of ['가슴 통증', '간질약', '간질 치료', 'ESRD', 'PCI 시술']) {
+    assert.ok(await files(query, names) <= 1, query);  // the file of the code
+    assert.ok(await files(query, {}) > await files(query, names), query);
+  }
+});
+
 test('the files of product names asked for at the top of the page are the ones the search reads', () => {
   const {readFileSync} = require('node:fs'), {join} = require('node:path'), vm = require('node:vm');
   const early = readFileSync(join(__dirname, '../drug_criteria/site/assets/early.js'), 'utf8');
