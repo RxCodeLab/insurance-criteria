@@ -31,7 +31,7 @@ SCOPE = Path("eval/public_search_v2_scope.json")
 # small files, and the other two follow. Raise a limit only with a measured first-result time under one second.
 TRANSFER_LIMITS = {"index.html": 110_000, "search-index.json": 1_900_000, "search-lookup.json": 400_000}
 PINS = {
-    ORACLE: "6182babbf446fc605833d058f9868a44b93b06c6537bb8cc07245a7990e53e78",
+    ORACLE: "7acdfc8ce45eb060fa39abc7e1f4377de2c5ddb026542872e8557227c66495ae",
     SCHEMA: "76a4cba15565faced190294c7cf36046e58c2c2baaf8de1c4a8d08bb25ad373e",
     SCOPE: "9b49f6f14026f827f755d0152cce52502316db02b7025d31b16ddac3ce29d6ae",
 }
