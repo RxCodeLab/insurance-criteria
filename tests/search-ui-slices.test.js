@@ -510,6 +510,18 @@ test('the files asked for at the top of the page are the ones the search reads',
   }
 });
 
+test('the texts of what the finder ranks are asked for before the large file of titles arrives', async () => {
+  const core = require('../drug_criteria/site/assets/search-core.js'), asked = [];
+  const load = path => {
+    asked.push(path);
+    if (path === 'heads.json') return new Promise(() => {});
+    return Promise.resolve({answers: {'코골이': [17]}, pieces: {}});
+  };
+  core.foundSlices('코골이', load);
+  await new Promise(resolve => setTimeout(resolve, 5));
+  assert.ok(asked.includes('blocks/2.json'), asked.join(' '));
+});
+
 test('the files of an official term are asked for at the top of the page with those of the everyday word', async () => {
   const {readFileSync} = require('node:fs'), {join} = require('node:path'), vm = require('node:vm');
   const core = require('../drug_criteria/site/assets/search-core.js');

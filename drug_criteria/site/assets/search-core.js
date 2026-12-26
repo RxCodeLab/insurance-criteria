@@ -1525,12 +1525,16 @@ function wholeTitles(file,{scores},phrase){
   return (titleCandidates(null,phrase,{codes:[],relations:[]},rows,row=>row.stands?'시행 중':'종료').titles||[]).slice(0,TITLED_LIMIT);
 }
 async function foundSlices(query,load,phrase=''){
-  const [scored,file]=await Promise.all([finderScores(query,load),load('heads.json').catch(()=>null)]),positions=finderRanked(scored);
+  const block=position=>load(`blocks/${Math.floor(position/SLICE_CRITERIA)}.json`);
+  const heads=load('heads.json').catch(()=>null),scored=await finderScores(query,load),positions=finderRanked(scored);
+  // The texts are asked for at once: heads.json is large and arrives later.
+  for(const position of positions)block(position).catch(()=>{});
+  const file=await heads;
   if(!positions.length)return {keys:[],raw:[],scored};
   const words=file?.words,titled=words&&phrase?wholeTitles(file,scored,phrase).map(row=>row.position):[];
   const found=await sliceRecords([...new Set([...positions,...titled])].sort((a,b)=>a-b),load);
   const keys=await Promise.all(positions.map(async position=>
-    (await load(`blocks/${Math.floor(position/SLICE_CRITERIA)}.json`)).criteria[position%SLICE_CRITERIA][0][0][2].key));
+    (await block(position)).criteria[position%SLICE_CRITERIA][0][0][2].key));
   return {...found,keys,scored,words,places:new Map(keys.map((key,index)=>[key,positions[index]]))};
 }
 // A block holding a term holds every fragment of it, so the blocks listed under all of the term's fragments
