@@ -1,4 +1,5 @@
 import json
+import re
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -11,6 +12,9 @@ from drug_criteria.storage.collection import read_collection, source_date
 
 
 LEDGER_NAME = "ledgers/hira_onc_notices.json"
+BOOKLET_DATES = "coverage/onc_booklet_dates.json"
+# 제2021-46호: 2021.3.1. beside a regimen in the booklet.
+PRINTED_DAY = re.compile(r"제?\s*((?:19|20)\d\d)\s*-\s*(\d+)\s*호?\s*[:：;,.]?\s*((?:19|20)\d\d)\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})")
 FEED_ID = "hira:onc:notices"
 OPERATION_LABELS = {"new": "문구 시행", "change": "변경", "delete": "삭제"}
 RESTATEMENTS = frozenset({"2014-238"})
@@ -249,3 +253,36 @@ def notice_history(data, origins, as_of, path=None):
                                                            (segment.evidence.attachment, segment.evidence.sha256))
         current[value] = entry
     return current
+
+
+def booklet_dates(data, rows, booklet, dated, as_of):
+    """The day printed beside a regimen in HIRA's booklet, for regimens whose notice the texts of the notices leave open.
+
+    data/coverage/onc_booklet_dates.json lists the regimens whose last printed day is the first day of the notice it names
+    and that no later notice before the booklet prints again. Each is checked against the booklet row and the ledger."""
+    path = data / BOOKLET_DATES
+    if not path.is_file():
+        return {}
+    reviewed = json.loads(path.read_text(encoding="utf-8"))
+    if reviewed["booklet_sha256"] != booklet:
+        raise ValueError("항암요법 기준집이 바뀌어 기준집에 적힌 시행일을 다시 검토해야 합니다")
+    ledger = json.loads((data / LEDGER_NAME).read_text(encoding="utf-8"))
+    editions = {edition["notice"]: edition for edition in ledger["editions"]}
+    checked, caps = proof_horizon(data, min(as_of, previous_day(ledger["covered_until"])))
+    found = {}
+    for row in rows:
+        item = row["item_id"]
+        if item in dated or item not in reviewed["rows"]:
+            continue
+        notice, day = reviewed["rows"][item]
+        printed = max(((f"{year}{int(month):02}{int(date_):02}", f"{issued}-{int(number)}")
+                       for issued, number, year, month, date_ in PRINTED_DAY.findall(row["text"])), default=None)
+        if printed != (day, notice) or editions[notice]["effective_date"] != day:
+            raise ValueError(f"기준집에 적힌 시행일이 공고와 다릅니다 ({item})")
+        cap = caps.get(item)
+        found[item] = {
+            "notice": notice, "url": editions[notice]["url"], "valid_from": day, "valid_to": None, "earlier_unknown": True,
+            "history": [{"effective_date": day, "notice": notice, "url": editions[notice]["url"], "kind": OPERATION_LABELS["new"]}],
+            "intervals": [[day, None]], "checked_through": min(checked, cap) if checked and cap else checked,
+            **({"unverified_from": next_day(cap)} if checked and cap and cap < checked else {})}
+    return found

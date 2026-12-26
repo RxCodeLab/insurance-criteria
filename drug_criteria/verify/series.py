@@ -29,7 +29,7 @@ from drug_criteria.parsing.hira_onc_pdf import (
 from drug_criteria.sources.hira.boards import detail_attachments, notice_detail_hash, validate_detail
 from drug_criteria.sources.hira.cache import decode_cache_text, format_of, missing_attachment
 from drug_criteria.sources.law.benefit import version_dir
-from drug_criteria.verify.onc_notices import UNPROVED_NOTE, notice_additions, notice_history
+from drug_criteria.verify.onc_notices import UNPROVED_NOTE, booklet_dates, notice_additions, notice_history
 
 
 def read_jsonl(path):
@@ -535,8 +535,10 @@ def load_series(data, series, *, hira_book_mode="links", record_book_text=None):
         book_rows, counts["book_unplaced"], counts["book_outside_pages"] = onc_book(data / "raw_hira", links=hira_book_mode == "links")
         dated = notice_history(data, origins, today_kst())
         if dated is not None:
+            printed = booklet_dates(data, book_rows, ONC_DIGEST, dated, today_kst())
+            counts["booklet_dated"] = len(printed)
             for row in book_rows:
-                apply_notice_dates(row, dated.get(row["item_id"]))
+                apply_notice_dates(row, dated.get(row["item_id"]) or printed.get(row["item_id"]))
             counts["notice_dated"] = sum(row["valid_from"] is not None for row in book_rows)
             counts["notice_deleted"] = sum(bool(row["source"].get("notice_deleted")) for row in book_rows)
             counts["notice_unproved"] = sum(bool(row["source"].get("date_note")) for row in book_rows)

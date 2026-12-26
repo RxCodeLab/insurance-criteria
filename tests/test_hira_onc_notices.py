@@ -17,6 +17,7 @@ from drug_criteria.contracts.onc_scope import resolutions
 from drug_criteria.verify.onc_notices import (
     UNPROVED_NOTE, board_notices, intervals, latest_texts, notice_history, proof_horizon, reconciled_through,
 )
+from drug_criteria.verify.onc_notices import booklet_dates
 from drug_criteria.verify.series import apply_notice_dates
 
 
@@ -1035,3 +1036,23 @@ def test_notice_ledger_rebuilds_from_hashed_attachments_with_checkpoints(tmp_pat
         if field["name"] == "row_serial":
             field["value"] = "1"
     assert {issue[4] for issue in unresolved_locators(corpus, [{**revision, "events": [brain]}])} == {"section"}
+
+
+def test_a_day_printed_in_the_booklet_dates_a_regimen_only_while_it_agrees_with_the_notice(tmp_path):
+    write_ledger(tmp_path, synthetic_ledger())
+    (tmp_path / "coverage").mkdir()
+    reviewed = {"booklet_sha256": DIGEST, "rows": {"E": ["2025-256", "20251201"], "F": ["2014-238", "20141201"]}}
+    path = tmp_path / "coverage" / "onc_booklet_dates.json"
+    row = {"item_id": "E", "text": "항암요법: etoposide\n(제2014-238호: 2014.12.1.)\n(개정 제2025-256호: 2025.12.1.)\n투여대상: LD"}
+    assert booklet_dates(tmp_path, [row], DIGEST, {}, "20261208") == {}
+    path.write_text(json.dumps(reviewed), encoding="utf-8")
+    entry = booklet_dates(tmp_path, [row], DIGEST, {}, "20261208")["E"]
+    assert (entry["notice"], entry["valid_from"], entry["valid_to"], entry["earlier_unknown"]) == ("2025-256", "20251201", None, True)
+    assert booklet_dates(tmp_path, [row], DIGEST, {"E": {}}, "20261208") == {}
+    dated = {"source": {"start_unknown": True}}
+    apply_notice_dates(dated, entry)
+    assert dated["valid_from"] == "20251201" and dated["source"]["notice_no"] == "2025-256"
+    with pytest.raises(ValueError, match="다시 검토"):
+        booklet_dates(tmp_path, [row], "b" * 64, {}, "20261208")
+    with pytest.raises(ValueError, match="공고와 다릅니다"):
+        booklet_dates(tmp_path, [{**row, "text": "(제2014-238호: 2014.12.1.)"}], DIGEST, {}, "20261208")
