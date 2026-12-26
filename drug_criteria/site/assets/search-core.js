@@ -108,20 +108,26 @@ const proseIn=(text,phrase)=>proseAt(text,phrase)!==null;
 // Abbreviations in either case, but not inside FDG-PET, CAD/CAM or tenofovir AF, nor in MS Contin or PE tube, which name another thing.
 // PET-CT is also written PET/CT and PET CT.
 // The same rule is in contracts/everyday_names.py.
-let everydayPattern=null,everydayOf=null,everydayOfficial=null;
+let everydayPattern=null,everydayOf=null,everydayOfficial=null,everydayAsked='';
 const everydayKey=word=>word.replace(/[ /-]/g,'').toUpperCase();
-function everydayRule(names){
+// The pattern holds only the words that the phrase can contain: one of the whole table takes long to prepare.
+function everydayRule(names,phrase=''){
   if(everydayOf!==names){
     everydayOf=names;
+    everydayAsked=null;
     everydayOfficial=new Map(Object.entries(names).map(([word,official])=>[everydayKey(word),official]));
-    const words=Object.keys(names).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>/^[0-9A-Z-]+$/.test(name)?`(?<![0-9a-z/+-])(?<!tenofovir )${name.replace('-','[ /-]?')}(?![0-9a-z/+-]| cam| contin| tube)`:Array.from(name).join(' ?'));
+  }
+  const typed=everydayKey(phrase);
+  if(everydayAsked!==typed){
+    everydayAsked=typed;
+    const words=Object.keys(names).filter(name=>typed.includes(everydayKey(name))).sort((a,b)=>b.length-a.length||(a<b?-1:1)).map(name=>/^[0-9A-Z-]+$/.test(name)?`(?<![0-9a-z/+-])(?<!tenofovir )${name.replace('-','[ /-]?')}(?![0-9a-z/+-]| cam| contin| tube)`:Array.from(name).join(' ?'));
     everydayPattern=words.length?new RegExp(`(?<![가-힣])(${words.join('|')})(?: ?(?:치료비|치료|환자|(약|치료약|치료제|주사|검사|촬영|수술|시술|이식|발치|요법|입원료)))?(?![가-힣])`,'gi'):null;
   }
   return everydayPattern;
 }
-const everydayNames=(names,phrase)=>{const rule=everydayRule(names);return rule?[...phrase.matchAll(rule)].map(match=>[match[1].toUpperCase(),everydayOfficial.get(everydayKey(match[1]))]):[]};
+const everydayNames=(names,phrase)=>{const rule=everydayRule(names,phrase);return rule?[...phrase.matchAll(rule)].map(match=>[match[1].toUpperCase(),everydayOfficial.get(everydayKey(match[1]))]):[]};
 function officialPhrase(names,phrase){
-  const rule=everydayRule(names),typed=everydayKey(phrase);
+  const rule=everydayRule(names,phrase),typed=everydayKey(phrase);
   if(!rule)return phrase;
   // 유전성 혈관부종(HAE) says the same thing twice, and the title 난포자극호르몬 (FSH) 주사제 is written so.
   // 백혈병(AML) means the leukemia the abbreviation names, while B형간염 (HBV) means the disease and not only its virus.
