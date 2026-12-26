@@ -1389,20 +1389,41 @@ async function criterionSlices(terms,brand,load,plain=null){
 // A broad word such as 유방암 is in over a hundred files. Titles, other names and dates of all criteria are in one file, and
 // they alone decide the first rows unless few titles in force say the word. Null when the texts have to decide.
 const HEAD_BLOCKS=12,HEAD_ROWS=10;
-async function leadingPositions(positions,phrase,{typed='',day},load){
+async function leadingPositions(positions,phrase,plain,load){
+  const titled=await titledPositions(positions,phrase,plain,load);
+  return !titled||titled.filter(([row])=>row.stands).length<3?null:titled.slice(0,HEAD_ROWS).map(([row])=>row.position).sort((a,b)=>a-b);
+}
+// The edition of a criterion on the day of the file, without its text.
+function headRow({classes,heads},position,day){
+  const [title,aliases,path,start,end,order]=heads[position],class_header=classes[path];
+  return {...searchableCriterion({key:String(order).padStart(6,'0'),title,aliases,class_header,body:'',sequence:'',effective_date:String(start||''),
+    class_no:class_header.match(/^\[(\d+)\]/)?.[1],series:class_header.split(' › ')[1]==='주요 암종별 항암요법'?'hira_onc':''}),
+  position,stands:Boolean(start)&&end!==0&&String(start)<=day&&(end===null||day<String(end))};
+}
+async function titledPositions(positions,phrase,{typed='',day,brand=null},load){
   // The file holds the editions of one day, and no text that names a code.
   if(codeKey(phrase))return null;
-  const {day:opened,classes,heads}=await load('heads.json');
-  if(opened!==day)return null;
-  const rows=positions.map(position=>{
-    const [title,aliases,path,start,end,order]=heads[position],class_header=classes[path];
-    return {...searchableCriterion({key:String(order).padStart(6,'0'),title,aliases,class_header,body:'',sequence:'',effective_date:String(start||''),
-      series:class_header.split(' › ')[1]==='주요 암종별 항암요법'?'hira_onc':''}),position,stands:Boolean(start)&&end!==0&&String(start)<=day&&(end===null||day<String(end))};
-  });
-  const rowsOf=new Map(rows.map(row=>[row.key,[row]]));
-  const titled=rankPublished(rows,phrase,{codes:[],relations:[],semantic:[]},key=>rowsOf.get(key),{brand:null,assignments:new Map(),
+  const file=await load('heads.json');
+  if(file.day!==day)return null;
+  const rows=positions.map(position=>headRow(file,position,day)),rowsOf=new Map(rows.map(row=>[row.key,[row]]));
+  return rankPublished(rows,phrase,{codes:[],relations:[],semantic:[]},key=>rowsOf.get(key),{brand,assignments:new Map(),
     qualifies:()=>true,code:codeKey(phrase),state:row=>row.stands?'시행 중':'종료',typed}).filter(({matchType})=>matchType!=='검색 문구 일치');
-  return titled.filter(([row])=>row.stands).length<3?null:titled.slice(0,HEAD_ROWS).map(([row])=>row.position).sort((a,b)=>a-b);
+}
+// The titles that lead, best first, before any text has arrived. Empty while a text can still decide the first row: a title
+// in force stands before every text, and what the finder ranks stands alone when no criterion holds the words.
+async function firstTitles(terms,query,plain,load){
+  const [phrase]=terms,{brand,day}=plain;
+  if(!phrase)return [];
+  const file=await load('heads.json');
+  // A product name was not asked for in the small files under the name of its ingredient, so every title is looked through.
+  const [positions,scored]=brand?[file.heads.flatMap(([title],position)=>phraseIn(normalizeSearchText(title),phrase)||titleNamesBrand(title,brand[0])?[position]:[])]
+    :await Promise.all([slicePositions(terms,'',load),finderScores(query,load)]);
+  const titled=positions&&await titledPositions(positions,phrase,plain,load);
+  if(!titled)return [];
+  const ended=position=>Number(!headRow(file,position,day).stands);
+  const first=titled.length?titled[0][0].stands?titled.slice(0,HEAD_ROWS).map(([row])=>row.position):[]
+    :positions.length||brand?[]:finderRanked(scored).sort((a,b)=>ended(a)-ended(b));
+  return Object.assign(first.map(position=>[file.heads[position][0],file.heads[position][6]]),{similar:!titled.length});
 }
 async function sliceRecords(positions,load){
   const numbers=[...new Set(positions.map(position=>Math.floor(position/SLICE_CRITERIA)))];
@@ -1552,6 +1573,6 @@ function targetMatches(index,shards,phrase){
   return results;
 }
 const response=(typeof createSearchResponse==='function'?createSearchResponse:require('./search-response.js'))({compareValues});
-return {...response,codedNames,solidCancer,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,finderScores,finderRanked,finderPhrase,foundSlices,criterionSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
+return {...response,codedNames,solidCancer,spacedIn,proseAt,proseIn,everydayNames,officialPhrase,askedName,knownStem,contentWords,titleCandidates,textCandidates,closestWords,searchWords,offeredWords,finderScores,finderRanked,finderPhrase,foundSlices,firstTitles,criterionSlices,namedInForce,chapterNames,besideCancer,withIngredients,cancerPart,typedName,writesName,slicePairs,sliceBucket,SLICE_BUCKETS,SLICE_CRITERIA,benefitCandidates,compareValues,compareKeys,codeKey,parseQuery,removeQueryFilters,documentMayMatch,rankPublished,targetShard,targetMatches,queryShape,productQuery,productDoseMatches,incompleteCombinationDose,productNameMatches,productForm,permitLabel,permitDose,permitSearchTerm,strengthPermits,compactName,hiraProductRoute,hiraNameRoute,soundKey,hiraProductGroups,productQueryKey,nameKey,procedureName,criteriaPhrase,brandQuery,titleNamesBrand,phraseIn,textAt,textIn,productsFirst,checkedProducts,hiraProductResults,MATCH_TIERS,TIER_LABELS,TITLE_WORDS,TEXT_WORDS,SIMILAR_NOTE,LOOKUP_LIMIT,lookupWords,checkedLookup,checkedResponseOrigins,responseFeedOrigins,validFeedRuns,criterionCodePostings,lookupCandidates,aliasScores,termScores,exactTitleOrAlias,productBase,productBaseLabel,baseProductRows,groupRepresentative,shortProductName,numberedLines,MFDS_DETAIL_URL,GRAM_BUCKETS,searchTerms,NOTICE_TERM,FULL_INDEX_BLOCKS,MIN_PRODUCT_TERM,productTerms,gramsOf,gramBucket,candidateBlocks,mergeBlocks,productResults,MFDS_GROUP_LIMIT,CRITERIA_LIMIT,TRUNCATED,dateLabel,criterionNoticeHeading,baseName,brandName,searchableCriterion,distinctClassHeader,byNewest,groupsBy,groupCriteria,buildMfdsIndex,matchMfds,materializeMfds,ingredientParts,ingredientLabel,indicationGroups};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SearchCore;

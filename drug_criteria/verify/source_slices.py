@@ -76,9 +76,11 @@ def verify_search_slices(site, files, read_json):
     for number in numbers["blocks"]:
         for entries, dated in content[f"{ROOT}blocks/{number}.json"]["criteria"]:
             titles[entries[0][2]["key"]] = ({row["title"] for _, _, row in entries} | {member.get("title_display") for member in dated},
-                                            {row.get("aliases") or "" for _, _, row in entries}, {row.get("class_header") or "" for _, _, row in entries})
+                                            {row.get("aliases") or "" for _, _, row in entries}, {row.get("class_header") or "" for _, _, row in entries},
+                                            entries[0][2].get("page_path"))
     if heads.keys() != {"build", "day", "classes", "heads"} or not re.fullmatch(r"\d{8}", heads["day"]) or len(heads["heads"]) != criteria_count or any(
             head[0] not in titles[key][0] or head[1] not in titles[key][1] or heads["classes"][head[2]] not in titles[key][2]
+            or (head[6] != [key] if titles[key][3] is None else f"criteria/{head[6]}.html" != titles[key][3])
             for key, head in zip(keys, heads["heads"])) or [
             key for _, key in sorted((head[5], key) for key, head in zip(keys, heads["heads"]))] != sorted(keys):
         raise ValueError("나눈 급여기준 검색 자료의 제목 목록이 전체 색인과 일치하지 않습니다.")

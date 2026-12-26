@@ -12,7 +12,8 @@ async function hiraQuery(phrase,reload,nameOnly=false){
   const manifest=await hiraFile(hiraProductPin,reload);
   if(manifest?.version===1)return checkedProducts(manifest);
   if(manifest?.version!==2||!manifest.routes)throw Error('약가기준 품목 형식을 확인할 수 없습니다.');
-  const read=(name,sha256)=>hiraFile({content:`search-products/${name}.json`,dataset:{sha256}},reload);
+  // The address carries the version of the list, so that early.js can ask for a file of names before the list has arrived.
+  const read=(name,sha256)=>hiraFile({content:`search-products/${name}.json`,dataset:{sha256,version:hiraProductPin.dataset.sha256}},reload);
   const readRoute=name=>manifest.routes[name]?read(name,manifest.routes[name]):null;
   if(route.startsWith('codes/')){
     const shard=nameOnly?null:await readRoute(route);

@@ -77,7 +77,7 @@ function paged(section,count,limit,drawOne,moreLabel,list=section,onProgress){
   section.append(more);
   draw();
 }
-const SECTION_ORDER=['sec-criteria','sec-stage4b-exact','sec-stage4b-scope','sec-targets','sec-stage4b-material','sec-stage4b-procedure','sec-stage4b-special','sec-hira-products','sec-hira-other','sec-mfds','sec-docs','sec-stage4b-alternates'];
+const SECTION_ORDER=['sec-titles','sec-criteria','sec-stage4b-exact','sec-stage4b-scope','sec-targets','sec-stage4b-material','sec-stage4b-procedure','sec-stage4b-special','sec-hira-products','sec-hira-other','sec-mfds','sec-docs','sec-stage4b-alternates'];
 function orderSections(){
   const paired=view?.hiraNamed&&view.products?.permitBrands?.has(view.hiraNamed);
   const rank=node=>{

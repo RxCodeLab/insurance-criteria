@@ -88,7 +88,28 @@ function foundAmong({found,scored},shown){
   const keys=[...data.criteria.byKey].map(order).sort((a,b)=>SearchCore.compareKeys(a,b)).map(([,,key])=>key);
   return SearchCore.finderRanked(scored,position=>shown.has(keys[position])).map(position=>keys[position]);
 }
+// The titles that will lead, with their links, while the texts are on their way. The cards take their place.
+async function showTitles(current,names){
+  const day=plainDay();
+  if(!day)return;
+  // A product name puts the criteria of its ingredient first.
+  await Promise.race([names,new Promise(resolve=>setTimeout(resolve,400))]);
+  const {terms,brand,typed}=searchMeaning([current.query]);
+  const titles=await SearchCore.firstTitles([...terms,...typed?[typed]:[]],SearchCore.finderPhrase(current.query),{typed,day,brand},sliceFile);
+  if(current!==view||coreArrived||current.criteria.length||!titles.length||day!==plainDay())return;
+  const section=el('section',undefined,'block criteria');section.id='sec-titles';section.dataset.day=day;
+  section.append(el('h2',titles.similar?'관련 급여기준':'급여기준'),...titles.map(([title,path],index)=>{
+    const article=el('article',undefined,'criterion'),heading=el('h3'),link=el('a',title);
+    link.href=typeof path==='string'?`criteria/${path}.html`:criterionPath({key:path[0]});
+    link.dataset.coverageLink='';coverageDates?.carry?.(link);
+    heading.append(link);article.append(heading);
+    if(!index)article.append(el('p','시행일과 본문을 불러오는 중…','meta titles-wait'));
+    return article;
+  }));
+  root.prepend(section);
+}
 async function earlyResults(current,names,finding){
+  showTitles(current,names).catch(console.error);
   await showSlices(current);
   if(current.criteria.length||current!==view)return;
   // Under a filter the ones left out decide, so the full index answers.

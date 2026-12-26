@@ -21,7 +21,9 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
     response_feeds: {[feedName]: {feed: feedName, scope: feedName, first_covered: '20200101', verified_through: '20261231',
       holes: [], historical: 'verified', last_success: '20261231'}}, response_index_sha256: digest(index), response_origins_sha256: 'f'.repeat(64)};
   const scope = encode({...shared, benefit_members: members, date_members: [], response_feed_runs: [[feed, rows.length]]});
-  const files = {'scope.json': {coverage: shared}, 'keys.json': {keys: rows.map(({key}) => key)}, 
+  const files = {'scope.json': {coverage: shared}, 'keys.json': {keys: rows.map(({key}) => key)},
+    'heads.json': {day: '20261201', classes: rows.map(item => item.class_header), heads: rows.map((item, at) =>
+      [item.title, item.aliases ?? '', at, 20250101, item.key === ended ? 0 : null, at, item.page_path ? item.page_path.slice(9, -5) : [item.key]])},
     ...Object.fromEntries(Array.from({length: Math.ceil(rows.length / 8)}, (_, at) => [`blocks/${at}.json`,
       {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]]).slice(8 * at, 8 * at + 8)}]))};
   rows.forEach((item, position) => {
@@ -148,6 +150,43 @@ test('one-syllable words in a query with no match do not stop the full index', a
   await release('coverage/phase1.json');
   await until('data.criteria.state==="ready"');
   assert.equal(run('data.criteria.rows.length'), 3);
+});
+
+// The titles on the page before any card, with their links.
+const titlesOf = run => JSON.parse(run(`JSON.stringify([...document.getElementById('sec-titles')?.children||[]].slice(1).map(node=>[node.children[0].children[0].textContent,node.children[0].children[0].href]))`));
+
+test('a leading title shows with its link before the texts arrive, and the card takes its place', async () => {
+  const rows = [{...defaultRows[0], page_path: 'criteria/alpha-page.html'}, ...defaultRows.slice(1)];
+  const {run, until} = slicePage('alpha', {rows, stall: 'blocks/'});
+  await until(`document.getElementById('sec-titles')`);
+  assert.deepEqual(titlesOf(run), [['Alpha 경구제', 'criteria/alpha-page.html']]);
+  assert.equal(run('view.criteria.length'), 0);
+  const whole = slicePage('alpha', {rows});
+  await whole.until('data.criteria.partial===true');
+  assert.deepEqual(titlesOf(whole.run), []);
+  assert.deepEqual(shown(whole.run), [['a', '시행 중']]);
+});
+
+test('the early titles leave when the day changes', async () => {
+  const {run, until} = slicePage('alpha', {stall: 'blocks/'});
+  await until(`document.getElementById('sec-titles')`);
+  run(`coverageDates.select('20260701');updateCriteria()`);
+  assert.deepEqual(titlesOf(run), []);
+});
+
+test('what the finder ranks shows by its titles, the ones in force first', async () => {
+  const {run, until} = slicePage('듣는약', {stall: 'blocks/', ended: 'c', find: {듣는약: ['c', 'b']}});
+  await until(`document.getElementById('sec-titles')`);
+  assert.deepEqual(titlesOf(run).map(([title]) => title), ['Beta 경구제', 'Gamma 경구제']);
+});
+
+test('no title shows while a text can still decide the first row, for an ended title, or for another day', async () => {
+  for (const [query, options, day] of [['코일', {find: {코일: ['b']}}], ['alpha', {ended: 'a'}], ['alpha', {}, '20260701'], ['a1234', {}]]) {
+    const {run} = slicePage(query, {stall: 'blocks/', ...options});
+    if (day) run(`coverageDates.select('${day}')`);
+    await new Promise(resolve => setTimeout(resolve, 60));
+    assert.deepEqual(titlesOf(run), [], query);
+  }
 });
 
 test('a title in force found by its words shows early, an ended one with the full index', async () => {
@@ -419,6 +458,20 @@ test('the files asked for at the top of the page are the ones the search reads',
     await core.criterionSlices([core.searchTerms(query)[0]], '', load);
     const missed = read.filter(url => url.includes('pairs/') && !asked.includes(url));
     assert.ok(missed.length <= 1, `${query} ${missed}`);  // the file of the code
+  }
+});
+
+test('the files of product names asked for at the top of the page are the ones the search reads', () => {
+  const {readFileSync} = require('node:fs'), {join} = require('node:path'), vm = require('node:vm');
+  const early = readFileSync(join(__dirname, '../drug_criteria/site/assets/early.js'), 'utf8');
+  for (const [query, names] of [['키트루다', ['키트루다']], ['젤잔즈', ['젤잔즈']], ['Keytruda', ['keytruda']], ['무릎 연골 주사', ['무릎연골주사']],
+    ['폐암 키트루다 단독', ['키트루다', '단독']], ['이매티닙', ['이매티닙']], ['약', ['약']]]) {
+    const asked = [], metas = {'meta[name="search-slices"]': {content: 's/', dataset: {build: 'b'}}, 'meta[name="search-products"]': {content: 'p.json', dataset: {sha256: 'x'}}};
+    const page = {document: {querySelector: name => metas[name]}, location: {search: '?q=' + encodeURIComponent(query)}, URLSearchParams, fetch: url => {asked.push(url);return Promise.resolve()}};
+    page.globalThis = page;
+    vm.runInNewContext(early, page);
+    for (const name of names) for (const key of [name, core.soundKey(name) && '~' + core.soundKey(name)]) if (key)
+      assert.ok(asked.includes(`search-products/${core.hiraNameRoute(key)}.json?v=x`), `${query} ${key}`);
   }
 });
 

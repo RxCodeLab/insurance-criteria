@@ -32,7 +32,7 @@ h1{font-size:1.125rem;font-weight:600;line-height:1.4;margin:0 0 .5rem}
 .examples button{font:inherit;font-size:var(--small);color:var(--fg);background:var(--soft);border:1px solid var(--control-line);border-radius:var(--radius);min-height:var(--control);padding:.2rem .65rem;cursor:pointer}
 #results>.block{margin:1.5rem 0 0}
 #results :is(.block,.criterion,.ingredient-group,.product,.notice-table,h2,h3,h4,summary,[tabindex]),#section-recovery .search-failure{scroll-margin-top:var(--search-scroll-margin)}
-.block>h2,.related>summary>h2{font-size:1.375rem;font-weight:700;line-height:1.35;margin:0}.block>h2{margin-bottom:.65rem}#sec-criteria>h2{font-size:1rem;font-weight:600}
+.block>h2,.related>summary>h2{font-size:1.375rem;font-weight:700;line-height:1.35;margin:0}.block>h2{margin-bottom:.65rem}body:has(#sec-titles) #status{display:none}:is(#sec-criteria,#sec-titles)>h2{font-size:1rem;font-weight:600}
 .criterion,.mfds,.related{word-break:keep-all;overflow-wrap:anywhere}
 .criteria>.meta>a{word-break:keep-all}
 .hira-product{margin:.5rem 0;padding:.75rem 1rem;border:1px solid var(--line);border-radius:.375rem;word-break:keep-all;overflow-wrap:anywhere}

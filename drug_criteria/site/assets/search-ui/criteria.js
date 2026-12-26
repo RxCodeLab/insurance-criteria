@@ -766,6 +766,8 @@ function updateCriteria(){
   if(!view||view.query!==terms.join(' ')){render();return}
   refreshSlices();
   view.criteria=filteredCriteria(terms);
+  const titles=document.getElementById('sec-titles');
+  if(view.criteria.length||coreArrived||titles?.dataset.day!==plainDay())titles?.remove();
   if(view.criteria.length&&view.criteriaList){
     reconcileCriteria(view.criteriaList,view.criteria);
   }

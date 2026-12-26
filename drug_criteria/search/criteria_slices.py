@@ -80,7 +80,10 @@ def _heads(keys: list[str], criteria_rows: dict, view: dict, day: str) -> dict:
     order, classes, heads = {key: place for place, key in enumerate(sorted(keys))}, {}, []
     for key in keys:
         title, aliases, path, start, end = _head([row for _, _, row in criteria_rows[key]], members, day)
-        heads.append([title, aliases, classes.setdefault(path, len(classes)), start, end, order[key]])
+        # Without a page address of its own the browser derives it from the key.
+        page = criteria_rows[key][0][2].get("page_path")
+        heads.append([title, aliases, classes.setdefault(path, len(classes)), start, end, order[key],
+                      page.removeprefix("criteria/").removesuffix(".html") if page else [key]])
     return {"day": day, "classes": list(classes), "heads": heads}
 
 

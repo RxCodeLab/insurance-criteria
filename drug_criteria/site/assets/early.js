@@ -15,14 +15,32 @@ globalThis.earlyFiles=new Map();
   const bucket=(a,b)=>(a.codePointAt(0)*65599+b.codePointAt(0))%1024;
   const pairs=(text,folder)=>{const letters=[...text];letters.slice(1).forEach((letter,index)=>ask(`${folder}/${bucket(letters[index],letter)}`))};
   const words=query.match(/[0-9]+|[a-z]+|[가-힣]+/g)||[],joined=words.join('');
+  const sounds=[['^레베','레비'],['친$','틴'],['드로네이트$','드론산'],['(?:버|비어)$','비르'],['ᅵ움','ᅲᆷ'],['ᅡ이(?!ᆫ)','ᅵ'],
+    ['ᅦ이(?![ᆨ-ᇂ])','ᅦ'],['[ᅢᅦ]','ᅡ'],['ᅲ','ᅮ'],['르(?=[^ᄅᆨ-ᇂ])|(?<!이)ᆯ(?=[ᄀ-ᄄᄆ-ᄊᄌ-ᄒ])',''],['ᆨ(?=ᄉ)',''],['[ᄌᄊ]','ᄉ']
+  ].map(([pattern,sound])=>[new RegExp(pattern.normalize('NFD'),'g'),sound.normalize('NFD')]);
+  const soundKey=name=>/^[가-힣]{3,}$/.test(name)?
+    sounds.reduce((text,[pattern,sound])=>text.replace(pattern,sound),name.normalize('NFD')).normalize('NFC'):'';
   const products=document.querySelector('meta[name="search-products"]');
-  if(products)fetchEarly(`${products.content}?v=${products.dataset.sha256}`);
+  if(products){
+    const version='?v='+products.dataset.sha256;
+    fetchEarly(products.content+version);
+    // hiraNameRoute and soundKey in search-core.js: the files of names that the query, or its words beside a cancer, can be in.
+    const file=key=>{
+      const latin=/^[a-z]/.test(key),letters=latin?[...key].slice(0,4):[...key,'\0'].slice(0,2);
+      fetchEarly(`search-products/names/${letters.reduce((bucket,letter)=>(bucket*65599+letter.codePointAt(0))%(latin?128:512),0)+(latin?512:0)}.json${version}`);
+    };
+    const parts=query.split(/\s+/);
+    for(const name of new Set([parts.join(''),.../암|종양|백혈병|림프종|골수종|흑색종|육종|세포종|중피종|기스트/.test(query)?parts.filter(part=>part.length>1&&!/암$/.test(part)):[]])){
+      file(name);
+      const sound=soundKey(name);
+      if(sound)file('~'+sound);
+    }
+  }
   ask('scope');
   if(joined)ask('find/'+bucket(joined.length<3?joined[0]:joined[1],joined.length<2?' ':joined.at(-1)));
   for(const word of words)if(/[가-힣]/.test(word)&&word.length>1)pairs(word,'find');
   else{const piece=(/[가-힣]/.test(word)?'^':'=')+word;ask('find/'+bucket(piece.length<3?piece[0]:piece[1],piece.at(-1)))}
   pairs(query.replace(/\s+/g,' '),'pairs');
   pairs(query.replace(/\s+/g,''),'pairs');
-  // One word is often in too many criteria to read them all.
-  if(words.length===1)ask('heads');
+  ask('heads');
 })();
