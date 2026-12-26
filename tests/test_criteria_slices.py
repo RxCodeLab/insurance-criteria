@@ -91,7 +91,7 @@ def browser(tmp_path, queries=()):
     criteria, coverage = inputs(tmp_path) if not queries else sample()
     site = os.environ.get("CRITERIA_SLICE_SITE") and not queries
     pin, files = criteria_slices(criteria, coverage, json.loads(SEARCH_WORDS.read_text(encoding="utf-8")) if site else None,
-                                 opening_day(site) if site else "")
+                                 opening_day(os.environ["CRITERIA_SLICE_SITE"]) if site else "")
     (tmp_path / "index.json").write_bytes(criteria)
     (tmp_path / "coverage.json").write_bytes(coverage)
     for path, content in files.items():
