@@ -95,6 +95,19 @@ test('simple record rows use implicit column headers and share bytes with the de
   assert.equal((output.detail.match(/= 최저혈액치 모니터링/g)||[]).length,1);
 });
 
+test('a table name that only repeats its first row is kept for screen readers', () => {
+  const {run}=page();
+  const marks=run(`{
+    const identity={title:'교정용 신발류',effective_date:'20221101',notice_number:'2022-244',url:'https://www.law.go.kr/'};
+    const rows=[[['분류',1,1,9],['유형',1,1,1],['기준액(원)',1,1,1]],[['신발류',1,1,8],['맞춤형',1,1,0],['250,000',1,1,0]]];
+    ['교정용 신발류','보조기기 기준액'].map(caption=>{
+      const title=renderTable(caption,1,rows,identity).children[0].children[0];
+      return [title.textContent,title.dataset.repeats];
+    });
+  }`);
+  assert.deepEqual(JSON.parse(JSON.stringify(marks)),[['분류',''],['보조기기 기준액',null]]);
+});
+
 test('assessment rows retain visually labeled primary and supplementary tools', () => {
   const {run}=page();
   const result=run(`{

@@ -539,6 +539,8 @@ const NoticeTables=(()=>{
   function enhance(section,scroll,caption,tableId,identity,fullTitle,headerCount,rows){
     const table=structure(rows,headerCount);
     const title=element('div',displayTitle(fullTitle,identity,table),'table-title');
+    // A name taken from the first row stands right below, so only a screen reader needs it.
+    if(table.records[0]?.some(cell=>shortLine(cell.text)===title.textContent))title.dataset.repeats='';
     title.id=tableId+'-title';
     title.setAttribute('role','heading');
     title.setAttribute('aria-level',section.id?'3':'5');
