@@ -37,13 +37,10 @@ BENEFIT_RULES = {
 # The amendment that dropped an annex with criteria: (rule, its place above) -> notice. Any other annex that goes missing
 # stops the collection.
 ENDED_ANNEXES = {(HOME_CARE, 2): "2015-193", (DEVICES, 2): "2011-127"}
-# Annexes whose text on the law centre's page is not the one in the official file (rule, notice, annex). The page kept the
-# text of an earlier edition; each file continues the ones before and after it. Any other difference stops the collection.
-REVIEWED_DIFFERENCES = {
-    *((HOME_CARE, notice, annex) for notice in ("2016-258", "2018-90", "2018-138", "2018-149", "2018-316", "2020-274", "2021-2")
-      for annex in ("5", "6")),
-    (DEVICES, "2018-137", "2"),
-}
+# Annexes whose text on the law centre's page is neither the one in the official file nor that of an earlier edition
+# (rule, notice, annex). Each file continues the ones before and after it. Any other difference stops the collection.
+REVIEWED_DIFFERENCES = {(HOME_CARE, "2016-258", "5"), (HOME_CARE, "2016-258", "6"), (HOME_CARE, "2020-274", "6"),
+                        (DEVICES, "2018-137", "2")}
 # The law centre prints no addendum for this notice. Any other notice without one stops the collection.
 UNPRINTED_ADDENDA = {"2010-14"}
 RULE_DOMAINS = {"요양비": "요양비", "장애인보조기기": "보조기기", "행위": "행위"}

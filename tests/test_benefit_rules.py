@@ -177,6 +177,14 @@ def first_article(words):
     ("별표 5 및 별표 6의 개정규정은 2027년 3월 1일부터 시행한다.", "20270301", "20270301"),
     ("별표 5 양압기치료 서비스란의 개정규정은 2027년 3월 1일부터 시행한다.", "note", None),
     ("별표 6의 제2호의 개정규정은 2027년 3월 1일부터 시행한다.", None, "note"),
+    ("별표 5·6의 개정규정은 2027년 3월 1일부터 시행한다.", "20270301", "20270301"),
+    ("별표 5, 6의 개정규정은 2027년 3월 1일부터 시행한다.", "20270301", "20270301"),
+    ("별표 5·별표 6의 개정규정은 2027년 3월 1일부터 시행한다.", "20270301", "20270301"),
+    ("[별표 5]의 개정규정은 2027년 3월 1일부터 시행한다.", "20270301", None),
+    ("별표 5(요양비 지급 대상자)의 개정규정은 2027년 3월 1일부터 시행한다.", "20270301", None),
+    ("제7조(요양비의 지급) 및 별표 5의 개정규정은 2027년 3월 1일부터 시행한다.", "20270301", None),
+    ("별표 5는 2027년 3월 1일부터 시행하되, 별표 6은 2027년 7월 1일부터 시행한다.", "20270301", "20270701"),
+    ("별표 6의 개정규정은 이 고시 시행 이후 발급된 처방전부터 적용한다.", None, None),
     ("제7조의 개정규정은 고시 후 3개월이 경과한 날부터 시행한다.", None, None),
 ])
 def test_each_annex_gets_the_day_of_its_own_clause(words, five, six):
@@ -219,3 +227,26 @@ def test_every_part_of_an_annex_has_a_place_that_proves_its_day():
     for _, _, place in divided([table([(0, 0, 1, "구분"), (0, 1, 1, "대상"), (1, 0, 1, "산소치료"), (1, 1, 1, "다음 사람")])], "rows"):
         assert place and coverage_locator(place)
     assert not coverage_locator({"occurrence": "1"}) and not coverage_locator({"table": 0, "rows": []})
+
+
+@pytest.mark.parametrize("text", [
+    "이 고시는 2027년 1월 1일부터 시행하되, 별표 5의 개정규정은 2027년 3월 1일부터 시행한다.",
+    "제1조(시행일) 이 고시는 2027년 1월 1일부터 시행한다. 다만 별표 5의 개정규정은 2027년 3월 1일부터 시행한다.",
+    "제1조(시행일) ① 이 고시는 2027년 1월 1일부터 시행한다. ② 제1항에도 불구하고 별표 5의 개정규정은 2027년 3월 1일부터 시행한다.",
+    "제1조(시행일) 이 고시는 2027년 1월 1일부터 시행한다.제2조(시행일에 관한 특례) 별표 5의 개정규정은 2027년 3월 1일부터 시행한다.",
+])
+def test_a_later_day_is_read_wherever_the_addendum_gives_it(text):
+    assert later_start("부칙 <제2027-1호, 2027. 1. 1.>" + text, "5") == ("20270301", "")
+
+
+def test_a_part_with_a_day_of_its_own_is_noted_beside_the_day_of_the_annex():
+    day, note = later_start(first_article("별표 5는 2027년 3월 1일부터 시행하고, 별표 5 제2호는 2027년 7월 1일부터 시행한다."), "5")
+    assert day == "20270301" and note == "별표 5 제2호는 2027년 7월 1일부터 시행"
+
+
+def test_who_a_new_rule_applies_to_is_shown_and_paperwork_is_not():
+    text = ("부칙 <제2022-1호, 2022. 1. 1.>제1조(시행일) 이 고시는 2022년 1월 1일부터 시행한다. 다만, 별표 6은 이 고시 시행 이후 발급된 처방전부터 적용한다."
+            "제2조(경과조치) 시행일 전에 제3조에 따라 사전승인 없이 이식한 경우에는 종전 규정을 따른다.제3조(서식 변경에 따른 경과조치) 종전 서식을 쓸 수 있다.")
+    assert [article[:9] for article in annex_articles(text, "1", alone=True)] == ["제2조(경과조치)"]
+    assert annex_articles(text, "1") == []
+    assert [article[:8] for article in annex_articles(text, "6")] == ["제1조(시행일)"]

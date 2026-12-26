@@ -70,7 +70,8 @@ async function readFinder(current){
 }
 // What the finder ranks best among the criteria that pass the filters. It numbers the criteria by series, class and key.
 function foundAmong({found,scored},shown){
-  if(!scored)return found;
+  // With part of the index the places are not known yet.
+  if(!scored||data.criteria.partial)return found.filter(key=>shown.has(key));
   const order=([key,[{series='',class_no}]])=>[series,class_no,key];
   const keys=[...data.criteria.byKey].map(order).sort((a,b)=>SearchCore.compareKeys(a,b)).map(([,,key])=>key);
   return SearchCore.finderRanked(scored,position=>shown.has(keys[position])).map(position=>keys[position]);
