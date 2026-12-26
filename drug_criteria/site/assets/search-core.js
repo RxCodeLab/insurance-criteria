@@ -836,7 +836,7 @@ function solidCancer(phrase){
   const words=phrase.split(' '),general=words.map(word=>/[가-힣]암$/.test(word)&&word!=='혈액암'?'고형종양':word).join(' ');
   return words.length>1&&general!==phrase?general:'';
 }
-function textCandidates(lookup,phrases,candidates,rows,state){
+function textCandidates(lookup,phrases,candidates,rows,state,nearest=nearestWord){
   if(!lookup||candidates.codes.length||candidates.relations.length)return candidates;
   const scoring=lookup.scoring,found=new Map(),keys=targets=>new Set(targets.map(target=>lookup.targets[target][0]));
   for(const [reading,phrase] of [...new Set([...phrases,...phrases.map(solidCancer)].filter(Boolean))].entries()){
@@ -859,7 +859,7 @@ function textCandidates(lookup,phrases,candidates,rows,state){
           Array.from(compactName(row.title)).length,row.key]});
     }
   }
-  if(!found.size&&!candidates.titles?.length&&!candidates.semantic.length)return {...candidates,...nearestWord(lookup,phrases[0],rows,state)};
+  if(!found.size&&!candidates.titles?.length&&!candidates.semantic.length)return {...candidates,...nearest?.(lookup,phrases[0],rows,state)};
   return {...candidates,texts:[...found.values()].sort((a,b)=>compareKeys(a.order,b.order)).map(({row,rest})=>({row,words:rest})),
     telling:[...new Set(phrases.flatMap(phrase=>contentWords(lookup,phrase)))]};
 }
@@ -886,7 +886,8 @@ function nearCandidates(words,places,lookup,phrases,candidates,rows,state,everyd
   const asked=[...new Set([officialPhrase(everyday,apart[0]),...apart])];
   read([...asked,...asked.map(solidCancer)]);
   for(const word of asked.flatMap(lookupWords).map(word=>classStem(words.scoring,word)))if(texts.some(text=>text.includes(word)))few.terms[word]=1;
-  const both=(lookup,phrases,rows)=>textCandidates(lookup,phrases,titleCandidates(lookup,phrases[0],candidates,rows,state),rows,state);
+  // The finder has already said which criteria are near, so the nearest word is not looked for.
+  const both=(lookup,phrases,rows)=>textCandidates(lookup,phrases,titleCandidates(lookup,phrases[0],candidates,rows,state),rows,state,null);
   const near=both(few,asked,listed),more=lookup?both(lookup,phrases,rows.filter(row=>!places.has(row.key))):{};
   const whole=titleCandidates(null,asked[0],candidates,rows,state).titles||[],titles=new Map();
   for(const ended of [false,true])for(const row of [...whole,...near.titles||[]])if((state(row)!=='시행 중')===ended&&!titles.has(row.key))titles.set(row.key,row);

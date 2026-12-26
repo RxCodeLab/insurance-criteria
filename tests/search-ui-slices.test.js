@@ -522,6 +522,15 @@ test('the texts of what the finder ranks are asked for before the large file of 
   assert.ok(asked.includes('blocks/2.json'), asked.join(' '));
 });
 
+test('when no listed criterion holds the words the finder order stands and nothing else is added', () => {
+  const core = require('../drug_criteria/site/assets/search-core.js');
+  const words = {scoring: JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../drug_criteria/contracts/lookup_scoring.json'), 'utf8')), generic: [], formless: [], forms: {}};
+  const listed = {key: 'a', title: '어깨 수술', body: '어깨 관절', sequence: '1', effective_date: '20250101'};
+  const near = core.nearCandidates(words, new Map([['a', 3]]), null, ['어깨 힘줄 파열'], {codes: [], relations: [], semantic: [], near: ''}, [listed], () => '시행 중');
+  // telling would raise rows that hold one of the words above the finder's order.
+  assert.deepEqual([near.titles, near.texts, near.telling, near.near, near.semantic], [[], undefined, undefined, '', []]);
+});
+
 test('the files of an official term are asked for at the top of the page with those of the everyday word', async () => {
   const {readFileSync} = require('node:fs'), {join} = require('node:path'), vm = require('node:vm');
   const core = require('../drug_criteria/site/assets/search-core.js');
