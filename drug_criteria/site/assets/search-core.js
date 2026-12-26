@@ -1519,10 +1519,16 @@ function finderPhrase(text){
   return Object.keys(parsed.filters).length&&parsed.literal?parseQuery(parsed.literal).query:parsed.query;
 }
 // Beside them, the criteria whose title holds every typed word (phrase) on the day of heads.json: they lead.
-const TITLED_LIMIT=5,TITLED_SCORED=200;
+const TITLED_LIMIT=5,TITLED_SCORED=100;
+const titledRows=new WeakMap();
 function wholeTitles(file,{scores},phrase){
-  const rows=[...scores].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,TITLED_SCORED).map(([position])=>headRow(file,position,file.day));
-  return (titleCandidates(null,phrase,{codes:[],relations:[]},rows,row=>row.stands?'시행 중':'종료').titles||[]).slice(0,TITLED_LIMIT);
+  // The titles and the cards ask the same thing.
+  const known=titledRows.get(file);
+  if(known?.phrase===phrase)return known.rows;
+  const first=[...scores].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,TITLED_SCORED).map(([position])=>headRow(file,position,file.day));
+  const rows=(titleCandidates(null,phrase,{codes:[],relations:[]},first,row=>row.stands?'시행 중':'종료').titles||[]).slice(0,TITLED_LIMIT);
+  titledRows.set(file,{phrase,rows});
+  return rows;
 }
 async function foundSlices(query,load,phrase=''){
   const block=position=>load(`blocks/${Math.floor(position/SLICE_CRITERIA)}.json`);
