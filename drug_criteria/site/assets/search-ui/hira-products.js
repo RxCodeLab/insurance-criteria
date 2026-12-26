@@ -6,7 +6,7 @@ function hiraFile(pin,reload){
   if(reload||!hiraFiles.has(key))remember(hiraFiles,key,loadPinned(pin,value=>value,reload),64);
   return hiraFiles.get(key);
 }
-async function hiraQuery(phrase,reload,nameOnly=false){
+async function hiraQuery(phrase,reload,nameOnly=false,onName){
   const route=hiraProductRoute(phrase);
   if(!route)return null;
   const manifest=await hiraFile(hiraProductPin,reload);
@@ -36,9 +36,11 @@ async function hiraQuery(phrase,reload,nameOnly=false){
     shard=await readRoute(soundRoute);
   }
   if(!Object.hasOwn(shard?.queries||{},selected))return null;
-  const [canonical,base,group,codes,ordinary]=shard.queries[selected];
+  const [canonical,base,group,codes,ordinary,name,classes]=shard.queries[selected];
   // 스타틴 is a brand, but beside a cancer it is the word that criteria write.
   if(nameOnly)return ordinary?'':canonical;
+  if(group)onName?.(checkedProducts({version:1,aliases:{[key]:canonical,[base]:canonical},names:{[key]:codes,[base]:codes},rows:[],links:{},criteria:{},
+    known:classes&&[name,classes]}));
   const data=group?await read(`groups/${group}`,group):{rows:[],links:{},criteria:{}};
   const wanted=new Set(codes);
   return checkedProducts({version:1,aliases:{[key]:canonical,[base]:canonical},names:{[key]:codes,[base]:codes},
@@ -51,22 +53,27 @@ function productNamed(query){
   const {literal,filters}=SearchCore.parseQuery(query);
   return Object.keys(filters).length?literal:query;
 }
-async function namedDrugs(query,reload){
+async function namedDrugs(query,reload,onName){
   const {literal}=SearchCore.parseQuery(query),named=productNamed(query);
-  const index=named?await hiraQuery(named,reload):null;
+  const index=named?await hiraQuery(named,reload,false,onName):null;
   if(index)return index;
   const words=SearchCore.besideCancer(everydayWords,literal);
   const names=await Promise.all(words.map(word=>hiraQuery(word,reload,true)));
   const drugs=new Map(words.flatMap((word,at)=>names[at]?[[word,names[at]]]:[]));
   return drugs.size?{version:1,aliases:{},names:{},rows:[],links:{},criteria:{},drugs,literal}:null;
 }
-async function loadHiraProducts(reload=false){
+// onName is told as soon as the name is read, before its products.
+async function loadHiraProducts(reload=false,onName){
   if(!hiraProductPin||!view||['loading','ready'].includes(data.hiraProducts.state))return;
   const current=view;
   data.hiraProducts.state='loading';
   renderStatus();
   try{
-    const index=await namedDrugs(current.query,reload);
+    const index=await namedDrugs(current.query,reload,known=>{
+      if(current!==view)return;
+      data.hiraProducts.value=known;
+      onName?.();
+    });
     if(current!==view)return;
     data.hiraProducts={state:'ready',value:index};
   }catch(error){

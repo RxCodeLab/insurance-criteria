@@ -1,10 +1,11 @@
 import gzip
 import json
+import re
 from collections import defaultdict
 from hashlib import sha256
 
 from drug_criteria.contracts.hira_products import PRODUCT_DIGEST_LENGTH, PRODUCT_GZIP_LIMIT, product_route, product_shard_path
-from drug_criteria.search.query_shape import hira_publication_product_key
+from drug_criteria.search.query_shape import brand_query, hira_publication_product_key
 
 
 def json_bytes(value):
@@ -47,7 +48,11 @@ def product_shards(index, emit, *, limit=PRODUCT_GZIP_LIMIT):
     for name, canonical in index["aliases"].items():
         key = hira_publication_product_key(name, index["aliases"])
         codes = index["names"].get(key, [])
-        buckets[product_route(name)][name] = [canonical, key, groups.get(canonical, ""), codes, *([1] if name in index.get("ordinary", ()) else [])]
+        # What a search needs to rank the criteria of a product comes with its name, so that a phone does not wait for the group.
+        brand, classes = brand_query({"aliases": {name: canonical, key: canonical}, "names": {name: codes, key: codes},
+                                      "rows": [rows[code] for code in codes]}, name) or ("", ())
+        buckets[product_route(name)][name] = [canonical, key, groups.get(canonical, ""), codes, int(name in index.get("ordinary", ())),
+                                              "" if re.search(r"[가-힣]", name) else brand, sorted(classes)]
 
     def write(route, content):
         sizes[route] = gzip_size(content)

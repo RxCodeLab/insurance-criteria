@@ -89,8 +89,8 @@ def product_link(value):
 
 
 def product_query(value):
-    return (isinstance(value, list) and len(value) in (4, 5) and value[4:] in ([], [1]) and all(map(string, value[:3]))
-            and (not value[2] or digest(value[2])) and array(value[3], string))
+    return (isinstance(value, list) and len(value) == 7 and value[4] in (0, 1) and all(map(string, (*value[:3], value[5])))
+            and (not value[2] or digest(value[2])) and array(value[3], string) and array(value[6], string))
 
 
 def valid_product_index(path, data, raw):

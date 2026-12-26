@@ -292,7 +292,7 @@ def read_published_products(public: Path | None = None, *, key="", route="", exa
                 break
         else:
             return None, None
-        canonical, base, group, codes, *ordinary = result["queries"][selected]
+        canonical, base, group, codes, ordinary, *_ = result["queries"][selected]
         data = read(f"groups/{group}", group) if group else {"rows": [], "links": {}, "criteria": {}}
         wanted = set(codes)
         permits = {**data.get("permits", {}), **result.get("permits", {})}

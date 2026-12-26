@@ -480,3 +480,12 @@ for (const [query,variants,ids] of [
     assert.equal(run('view.hiraNamed'),undefined);
   });
 }
+
+test('the file of names says the class of a product and its Korean name, as its products do', () => {
+  const rows = [['1', '키트루다주_(1병)', '', 'X', '급여', '', '', '', '', 'pembrolizumab', '', '421'], ['2', '키트루다프리필드주', '', 'X', '삭제', '', '', '', '', 'pembrolizumab', '', '429']];
+  for (const [phrase, known] of [['키트루다주', ['', ['421']]], ['Keytruda', ['키트루다', ['421']]]]) {
+    const key = phrase.toLowerCase(), index = {aliases: {[key]: 'pembrolizumab'}, names: {[key]: ['1', '2']}, rows};
+    assert.deepEqual(core.brandQuery({...index, rows: [], known}, phrase), core.brandQuery(index, phrase), phrase);
+  }
+  assert.equal(core.brandQuery({aliases: {a: 'b'}, names: {a: []}, rows: [], known: ['', []]}, 'a'), null);
+});

@@ -30,7 +30,7 @@ globalThis.earlyFiles=new Map();
       fetchEarly(`search-products/names/${letters.reduce((bucket,letter)=>(bucket*65599+letter.codePointAt(0))%(latin?128:512),0)+(latin?512:0)}.json${version}`);
     };
     const parts=query.split(/\s+/);
-    for(const name of new Set([parts.join(''),.../암|종양|백혈병|림프종|골수종|흑색종|육종|세포종|중피종|기스트/.test(query)?parts.filter(part=>part.length>1&&!/암$/.test(part)):[]])){
+    for(const name of new Set([parts.join(''),.../암|종양|백혈병|림프종|골수종|흑색종|육종|세포종|중피종|기스트|[a-z]{3}/.test(query)?parts.filter(part=>part.length>1&&!/암$/.test(part)):[]])){
       file(name);
       const sound=soundKey(name);
       if(sound)file('~'+sound);

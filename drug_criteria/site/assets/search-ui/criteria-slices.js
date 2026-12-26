@@ -40,14 +40,17 @@ function showSlices(current){
 const plainDay=()=>!Object.keys(activeFilters).length&&!coverageDates?.inForceOnly?.()&&CoverageDate.valid(coverageDates?.current?.())?coverageDates.current():'';
 // The rows depend on the day and the filters too, because a broad word reads only the criteria that lead on a day.
 const sliceKey=({key})=>JSON.stringify([key,plainDay(),activeFilters]);
+function slicesFor({terms,brand,typed}){
+  // "대장암 1차" is all filter: its criteria are the ones filed under the cancer.
+  const chapter=activeFilters.cancer?.split(' /')[0],day=plainDay();
+  return SearchCore.criterionSlices(terms.length||!chapter?[...terms,...typed?[typed]:[]]:[chapter],brand?.[0]||'',sliceFile,
+    terms.length&&day?{typed,day,brand}:null);
+}
 async function readSlices(current){
-  const meaning=searchMeaning([current.query]),{terms,brand,typed}=meaning,key=sliceKey(meaning),day=plainDay();
+  const meaning=searchMeaning([current.query]),key=sliceKey(meaning);
   if(current.slices===key)return;
   current.slices=key;
-  // "대장암 1차" is all filter: its criteria are the ones filed under the cancer.
-  const chapter=activeFilters.cancer?.split(' /')[0];
-  const found=await SearchCore.criterionSlices(terms.length||!chapter?[...terms,...typed?[typed]:[]]:[chapter],brand?.[0]||'',sliceFile,
-    terms.length&&day?{typed,day}:null);
+  const found=await slicesFor(meaning);
   if(current.slices===key)showFound(current,found,meaning);
 }
 function showFound(current,found,meaning,complete){
@@ -88,12 +91,13 @@ function foundAmong({found,scored},shown){
   const keys=[...data.criteria.byKey].map(order).sort((a,b)=>SearchCore.compareKeys(a,b)).map(([,,key])=>key);
   return SearchCore.finderRanked(scored,position=>shown.has(keys[position])).map(position=>keys[position]);
 }
+// A product name puts the criteria of its ingredient first, and beside them what is merely similar is another drug.
+let namesWait=1500;
+const namesRead=names=>Promise.race([names,new Promise(resolve=>setTimeout(resolve,namesWait))]);
 // The titles that will lead, with their links, while the texts are on their way. The cards take their place.
-async function showTitles(current,names){
+async function showTitles(current){
   const day=plainDay();
   if(!day)return;
-  // A product name puts the criteria of its ingredient first.
-  await Promise.race([names,new Promise(resolve=>setTimeout(resolve,400))]);
   const {terms,brand,typed}=searchMeaning([current.query]);
   const titles=await SearchCore.firstTitles([...terms,...typed?[typed]:[]],SearchCore.finderPhrase(current.query),{typed,day,brand},sliceFile);
   if(current!==view||coreArrived||current.criteria.length||!titles.length||day!==plainDay())return;
@@ -109,13 +113,16 @@ async function showTitles(current,names){
   root.prepend(section);
 }
 async function earlyResults(current,names,finding){
-  showTitles(current,names).catch(console.error);
+  // Most queries name no product: their files are asked for while the names are read.
+  slicesFor(searchMeaning([current.query])).catch(()=>{});
+  await namesRead(names);
+  if(current!==view)return;
+  showTitles(current).catch(console.error);
   await showSlices(current);
   if(current.criteria.length||current!==view)return;
   // Under a filter the ones left out decide, so the full index answers.
   if(!Object.keys(activeFilters).length&&!coverageDates?.inForceOnly?.()){
-    // A product name that is recognized puts the criteria of its ingredient first.
-    const [found]=await Promise.all([finding,Promise.race([names?.then(()=>current.sliceStep),new Promise(resolve=>setTimeout(resolve,500))])]);
+    const found=await finding;
     if(current!==view||current.criteria.length)return;
     showFound(current,found,searchMeaning([current.query]),true);
   }
@@ -129,7 +136,7 @@ async function startCore(current){
   coreStarted=true;
   data.criteria.state=data.coverage.state='loading';
   const {oncology}=searchLanes(current),{literal,filters}=current.queryShapeCache;
-  const names=oncology&&!(literal&&Object.keys(filters).length)?null:loadHiraProducts();
+  const names=oncology&&!(literal&&Object.keys(filters).length)?null:new Promise(resolve=>loadHiraProducts(false,resolve).then(resolve,resolve));
   await Promise.race([earlyResults(current,names,finding).catch(console.error),new Promise(resolve=>setTimeout(resolve,sliceWait))]);
   answering=coreStarted=false;
   await loadCore();

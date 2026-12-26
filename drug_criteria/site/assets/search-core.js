@@ -395,6 +395,8 @@ function brandQuery(index,phrase){
   if(!index)return null;
   const key=productQueryKey(phrase,index.aliases);
   const codes=new Set(own(index.names,key)?index.names[key]:[]);
+  // The file of names says it before the products have arrived.
+  if(index.known&&codes.size)return [/[가-힣]/.test(key)?key.replace(productFormEnd,''):index.known[0]||key,new Set(index.known[1])];
   const rows=index.rows.filter(row=>codes.has(row[0]));
   if(!rows.length)return null;
   const current=rows.filter(row=>row[4]!=='삭제');
@@ -1381,6 +1383,11 @@ async function slicePositions(terms,brand,load){
   return [...new Set((await Promise.all(wanted)).flat())].sort((a,b)=>a-b);
 }
 async function criterionSlices(terms,brand,load,plain=null){
+  // The criteria of a product lead by their titles, and the file of titles finds them without the small files of the ingredient.
+  if(plain?.brand&&terms.length){
+    const titled=await titledPositions(await brandPositions(terms[0],plain.brand,load),terms[0],plain,load);
+    if(titled?.[0]?.[0].stands)return sliceRecords(titled.slice(0,HEAD_ROWS).map(([row])=>row.position).sort((a,b)=>a-b),load);
+  }
   const positions=await slicePositions(terms,brand,load);
   const leading=positions&&plain&&!brand&&new Set(positions.map(position=>Math.floor(position/SLICE_CRITERIA))).size>HEAD_BLOCKS
     ?await leadingPositions(positions,terms[0],plain,load):null;
@@ -1409,14 +1416,15 @@ async function titledPositions(positions,phrase,{typed='',day,brand=null},load){
   return rankPublished(rows,phrase,{codes:[],relations:[],semantic:[]},key=>rowsOf.get(key),{brand,assignments:new Map(),
     qualifies:()=>true,code:codeKey(phrase),state:row=>row.stands?'시행 중':'종료',typed}).filter(({matchType})=>matchType!=='검색 문구 일치');
 }
+const brandPositions=async(ingredient,[name],load)=>(await load('heads.json')).heads.flatMap(([title],position)=>
+  phraseIn(normalizeSearchText(title),ingredient)||titleNamesBrand(title,name)?[position]:[]);
 // The titles that lead, best first, before any text has arrived. Empty while a text can still decide the first row: a title
 // in force stands before every text, and what the finder ranks stands alone when no criterion holds the words.
 async function firstTitles(terms,query,plain,load){
   const [phrase]=terms,{brand,day}=plain;
   if(!phrase)return [];
   const file=await load('heads.json');
-  // A product name was not asked for in the small files under the name of its ingredient, so every title is looked through.
-  const [positions,scored]=brand?[file.heads.flatMap(([title],position)=>phraseIn(normalizeSearchText(title),phrase)||titleNamesBrand(title,brand[0])?[position]:[])]
+  const [positions,scored]=brand?[await brandPositions(phrase,brand,load)]
     :await Promise.all([slicePositions(terms,'',load),finderScores(query,load)]);
   const titled=positions&&await titledPositions(positions,phrase,plain,load);
   if(!titled)return [];
