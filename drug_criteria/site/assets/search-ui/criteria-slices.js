@@ -27,7 +27,8 @@ async function readSlices(current){
   current.slices=key;
   // "대장암 1차" is all filter: its criteria are the ones filed under the cancer.
   const chapter=activeFilters.cancer?.split(' /')[0];
-  const found=await SearchCore.criterionSlices(terms.length||!chapter?[...terms,...typed?[typed]:[]]:[chapter],brand?.[0]||'',sliceFile);
+  const found=await SearchCore.criterionSlices(terms.length||!chapter?[...terms,...typed?[typed]:[]]:[chapter],brand?.[0]||'',sliceFile,
+    terms.length&&!Object.keys(activeFilters).length&&!coverageDates?.inForceOnly?.()&&CoverageDate.valid(coverageDates?.current?.())?{typed,day:coverageDates.current()}:null);
   if(current.slices===key)showFound(current,found,meaning);
 }
 function showFound(current,found,meaning,complete){

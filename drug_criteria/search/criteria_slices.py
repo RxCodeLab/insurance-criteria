@@ -9,6 +9,8 @@ import collections
 import json
 from hashlib import sha256
 
+from drug_criteria.contracts.coverage_dates import revision_member, stands_on
+from drug_criteria.contracts.site_series import notice_member
 from drug_criteria.contracts.text_normalization import compact_name
 from drug_criteria.search.criterion_fields import phrase_fields
 from drug_criteria.search.finder import finder_files
@@ -49,6 +51,37 @@ def _texts(rows: list[dict], members: list[dict]) -> set[str]:
         texts.update(squeezed(normalize_query_text(field)) for field in (
             row.get("class_header") or "", *(_dated(row, member)["classDisplay"] for member in members)))
     return texts | set(map(plain_name, texts))
+
+
+def _head(editions: list[dict], members: dict, day: str) -> list:
+    """Title, other names, class, start and end of the edition in force on a day. Without one, the newest, which ends at 0."""
+    best = None
+    for row in editions:
+        member = notice_member(row) if row.get("series") == "hira_onc" else (
+            revision_member({**row, "attachment_ordinal": row.get("coverage_ordinal")}, members))
+        shown = _dated(row, member) if member and row.get("series") != "hira_onc" else row
+        stands = bool(member) and stands_on(member, day)
+        spans = [span for span in (member or {}).get("intervals") or () if len(span) == 2 and (span[0] or "") <= day and (not span[1] or day < span[1])]
+        end = (spans[0][1] if spans else member.get("valid_to")) if stands else 0
+        start = shown["effective_date"] or (member or {}).get("valid_from") or ""
+        found = (stands, start, row["sequence"]), [row["title"] if shown is row else shown["title"], row.get("aliases") or "", row.get("class_header") or "",
+                                                  int(start or 0), int(end) if end else 0 if end == 0 else None]
+        if best is None or found[0] > best[0]:
+            best = found
+    return best[1]
+
+
+def _heads(keys: list[str], criteria_rows: dict, view: dict) -> dict:
+    members = {}
+    for field in MEMBER_FIELDS:
+        for member in view.get(field, ()):
+            identity = member["item_id"], member["revision_id"]
+            members[(*identity, member["attachment_ordinal"]) if member.get("attachment_ordinal") else identity] = member
+    order, classes, heads = {key: place for place, key in enumerate(sorted(keys))}, {}, []
+    for key in keys:
+        title, aliases, path, start, end = _head([row for _, _, row in criteria_rows[key]], members, view["as_of"])
+        heads.append([title, aliases, classes.setdefault(path, len(classes)), start, end, order[key]])
+    return {"classes": list(classes), "heads": heads}
 
 
 def _gaps(positions: list[int]) -> list[int]:
@@ -100,6 +133,7 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
              f"{SLICE_ROOT}keys.json": _encoded({"build": build, "keys": keys}),
+             f"{SLICE_ROOT}heads.json": _encoded({"build": build, **_heads(keys, criteria_rows, view)}),
              **found,
              **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},
              **{f"{SLICE_ROOT}blocks/{number}.json": _encoded({"build": build, "criteria": block})

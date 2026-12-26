@@ -1380,9 +1380,26 @@ async function slicePositions(terms,brand,load){
   if(typed.length>1&&words.length)wanted.push(titleHolding(words,load));
   return [...new Set((await Promise.all(wanted)).flat())].sort((a,b)=>a-b);
 }
-async function criterionSlices(terms,brand,load){
+async function criterionSlices(terms,brand,load,plain=null){
   const positions=await slicePositions(terms,brand,load);
-  return positions&&sliceRecords(positions,load);
+  const leading=positions&&plain&&!brand&&new Set(positions.map(position=>Math.floor(position/SLICE_CRITERIA))).size>HEAD_BLOCKS
+    ?await leadingPositions(positions,terms[0],plain,load):null;
+  return positions&&sliceRecords(leading||positions,load);
+}
+// A broad word such as 유방암 is in over a hundred files. Titles, other names and dates of all criteria are in one file, and
+// they alone decide the first rows unless few titles in force say the word. Null when the texts have to decide.
+const HEAD_BLOCKS=12,HEAD_ROWS=10;
+async function leadingPositions(positions,phrase,{typed='',day},load){
+  const {classes,heads}=await load('heads.json');
+  const rows=positions.map(position=>{
+    const [title,aliases,path,start,end,order]=heads[position],class_header=classes[path];
+    return {...searchableCriterion({key:String(order).padStart(6,'0'),title,aliases,class_header,body:'',sequence:'',effective_date:String(start||''),
+      series:class_header.startsWith('항암요법')?'hira_onc':''}),position,stands:Boolean(start)&&end!==0&&String(start)<=day&&(end===null||day<String(end))};
+  });
+  const rowsOf=new Map(rows.map(row=>[row.key,[row]]));
+  const titled=rankPublished(rows,phrase,{codes:[],relations:[],semantic:[]},key=>rowsOf.get(key),{brand:null,assignments:new Map(),
+    qualifies:()=>true,code:codeKey(phrase),state:row=>row.stands?'시행 중':'종료',typed}).filter(({matchType})=>matchType!=='검색 문구 일치');
+  return titled.filter(([row])=>row.stands).length<3?null:titled.slice(0,HEAD_ROWS).map(([row])=>row.position).sort((a,b)=>a-b);
 }
 // The criteria the related-criteria data names for a query that no criterion holds. Null when only the full index can
 // tell: a code or relation, or a benefit criterion that is found by reading every text.

@@ -37,7 +37,7 @@ def verify_search_slices(site, files, read_json):
             or any(file["build"] != build for file in content.values())
             or numbers["pairs"] != list(range(PAIR_FILES)) or numbers["find"] != list(range(PAIR_FILES))
             or numbers["blocks"] != list(range(-(-len({row["key"] for row in rows}) // CRITERIA_PER_BLOCK)))
-            or len(published) != sum(map(len, numbers.values())) + 2):
+            or len(published) != sum(map(len, numbers.values())) + 3):
         raise ValueError("나눈 급여기준 검색 자료의 판본 또는 파일 목록이 일치하지 않습니다.")
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     if content[f"{ROOT}scope.json"] != {"build": build, "coverage": scope}:
@@ -67,6 +67,17 @@ def verify_search_slices(site, files, read_json):
         raise ValueError("나눈 급여기준 검색 자료에 빠지거나 겹친 개정이 있습니다.")
     if content.get(f"{ROOT}keys.json") != {"build": build, "keys": keys}:
         raise ValueError("나눈 급여기준 검색 자료의 기준 순서가 일치하지 않습니다.")
+    heads = content[f"{ROOT}heads.json"]
+    titles = {}
+    for number in numbers["blocks"]:
+        for entries, dated in content[f"{ROOT}blocks/{number}.json"]["criteria"]:
+            titles[entries[0][2]["key"]] = ({row["title"] for _, _, row in entries} | {member.get("title_display") for member in dated},
+                                            {row.get("aliases") or "" for _, _, row in entries}, {row.get("class_header") or "" for _, _, row in entries})
+    if heads.keys() != {"build", "classes", "heads"} or len(heads["heads"]) != criteria_count or any(
+            head[0] not in titles[key][0] or head[1] not in titles[key][1] or heads["classes"][head[2]] not in titles[key][2]
+            for key, head in zip(keys, heads["heads"])) or [
+            key for _, key in sorted((head[5], key) for key, head in zip(keys, heads["heads"]))] != sorted(keys):
+        raise ValueError("나눈 급여기준 검색 자료의 제목 목록이 전체 색인과 일치하지 않습니다.")
     for number in numbers["find"]:
         bucket = content[f"{ROOT}find/{number}.json"]
         if bucket.keys() != {"build", "pieces", "answers"} or any(

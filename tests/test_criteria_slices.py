@@ -31,7 +31,8 @@ def sample():
             source_url="https://www.law.go.kr", page_path="criteria/b.html"),
         *(row(f"c{number:02}", f"기준 {number}", sequence=str(200 + number)) for number in range(20)),
     ]
-    members = [{"item_id": "b", "revision_id": "r1", "valid_from": "20260302", "kind": "operative",
+    members = [{"item_id": "b", "revision_id": "r1", "valid_from": "20260302", "valid_to": None, "unverified_from": None,
+                "proof": [{"checked_through": "20260303"}], "kind": "operative",
                 "title_display": "슬관절강 내 주사", "path_display": ["처치", "근골격"]}]
     coverage = {"schema_version": 1, "build_id": "x", "as_of": "20260303", "sources": [], "benefit_members": members,
                 "date_members": [], "response_feed_runs": [[0, 2], [1, 1], [-1, len(rows) - 3]]}
@@ -149,7 +150,7 @@ def test_release_check_accepts_the_builder_output(tmp_path):
     assert verify_search_slices(tmp_path, files, json.loads) == {path for path in files if path.startswith(SLICE_ROOT)}
 
 
-@pytest.mark.parametrize("case", ["row", "member", "scope", "order", "code", "position", "missing", "pin", "build", "extra", "last", "blocks", "score", "answer", "found"])
+@pytest.mark.parametrize("case", ["row", "member", "scope", "order", "code", "position", "missing", "pin", "build", "extra", "last", "blocks", "score", "answer", "found", "head"])
 def test_release_check_rejects_altered_files(tmp_path, case):
     files = published(tmp_path)
 
@@ -185,6 +186,8 @@ def test_release_check_rejects_altered_files(tmp_path, case):
             change(path, lambda value: value["answers"].update(없는말=[999]))
         else:
             change(path, lambda value: next(iter(value["pieces"].values()))[0].__setitem__(0, 999))
+    elif case == "head":
+        change(f"{SLICE_ROOT}heads.json", lambda value: value["heads"][0].__setitem__(0, "다른 제목"))
     elif case == "last":
         del files[f"{SLICE_ROOT}pairs/{SLICE_BUCKETS - 1}.json"]
     elif case == "blocks":
@@ -327,3 +330,32 @@ def test_every_criterion_of_the_word_file_that_is_published_can_be_found():
     load = lambda number: json.loads(files[f"{SLICE_ROOT}find/{number}.json"])
     at = json.loads(files[f"{SLICE_ROOT}keys.json"])["keys"].index("b")
     assert [find(query, load)[:1] for query in ("연골주사", "무릎속", "도가니", "옛말")] == [[at], [at], [at], []]
+
+
+def test_a_broad_word_loads_only_the_criteria_that_lead(tmp_path):
+    """Titles decide the first rows, so the texts of the rest wait for the full index."""
+    day = "20260303"
+    rows = [row(f"k{number:03}", f"무릎 치료 {'가' * (number % 7)}" if number % 3 else f"기준 {number}", "무릎 환자", series="mohw_benefit",
+                sequence=f"{number}:r{number}", effective_date=f"2025{1 + number % 12:02}01") for number in range(200)]
+    members = [{"item_id": item["key"], "revision_id": f"r{number}", "valid_from": item["effective_date"], "valid_to": "20260101" if number % 5 == 0 else None,
+                "unverified_from": None, "proof": [{"checked_through": day}], "kind": "operative"} for number, item in enumerate(rows)]
+    view = {"schema_version": 1, "build_id": "x", "as_of": day, "sources": [], "benefit_members": members, "date_members": [], "response_feed_runs": [[0, 200]]}
+    _, files = criteria_slices(json.dumps(rows, ensure_ascii=False).encode(), json.dumps(view).encode())
+    (tmp_path / "files.json").write_text(json.dumps({path.removeprefix(SLICE_ROOT): json.loads(body) for path, body in files.items()}))
+    script = ("const core=require(process.argv[1]),files=JSON.parse(require('node:fs').readFileSync(process.argv[2])),asked=new Set();"
+              "const load=async path=>{asked.add(path);return files[path]};"
+              "(async()=>{const show=async plain=>{asked.clear();const found=await core.criterionSlices([process.argv[3]],'',load,plain);"
+              "return [[...new Set(found.raw.map(row=>row.key))],[...asked].filter(path=>path.startsWith('blocks/')).length]};"
+              "console.log(JSON.stringify([await show({day:process.argv[4]}),await show(null)]))})()")
+
+    def shown(word):
+        return json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), str(tmp_path / "files.json"), word, day],
+                                         capture_output=True, text=True, check=True).stdout)
+    (lead, few), (everything, many) = shown("무릎")
+    ended = {member["item_id"] for member in members if member["valid_to"]}
+    titled = [item for item in rows if "무릎" in item["title"] and item["key"] not in ended]
+    order = sorted(titled, key=lambda item: (len(item["title"].replace(" ", "")), -int(item["effective_date"]), item["key"]))
+    assert set(lead) == {item["key"] for item in order[:10]} and few <= 10 < many and len(everything) == 200
+    # No title says it: the texts decide, so everything is read.
+    (lead, few), (everything, many) = shown("환자")
+    assert len(lead) == len(everything) == 200 and few == many
