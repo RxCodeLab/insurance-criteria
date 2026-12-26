@@ -23,7 +23,8 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
   const scope = encode({...shared, benefit_members: members, date_members: [], response_feed_runs: [[feed, rows.length]]});
   const files = {'scope.json': {coverage: shared}, 'keys.json': {keys: rows.map(({key}) => key)},
     'heads.json': {day: '20261201', classes: rows.map(item => item.class_header), heads: rows.map((item, at) =>
-      [item.title, item.aliases ?? '', at, 20250101, item.key === ended ? 0 : null, at, item.page_path ? item.page_path.slice(9, -5) : [item.key]])},
+      [item.title, item.aliases ?? '', at, 20250101, item.key === ended ? 0 : null, at])},
+    'pages.json': {pages: rows.map(item => item.page_path ? item.page_path.slice(9, -5) : [item.key])},
     ...Object.fromEntries(Array.from({length: Math.ceil(rows.length / 8)}, (_, at) => [`blocks/${at}.json`,
       {criteria: rows.map((item, n) => [[[n, feed, item]], [members[n]]]).slice(8 * at, 8 * at + 8)}]))};
   rows.forEach((item, position) => {
@@ -529,6 +530,13 @@ test('when no listed criterion holds the words the finder order stands and nothi
   const near = core.nearCandidates(words, new Map([['a', 3]]), null, ['어깨 힘줄 파열'], {codes: [], relations: [], semantic: [], near: ''}, [listed], () => '시행 중');
   // telling would raise rows that hold one of the words above the finder's order.
   assert.deepEqual([near.titles, near.texts, near.telling, near.near, near.semantic], [[], undefined, undefined, '', []]);
+});
+
+test('early titles show without waiting for their addresses', async () => {
+  const {run, until} = slicePage('alpha', {stall: 'pages.json', broken: 'blocks/0.json'});
+  await until(`document.getElementById('sec-titles')`);
+  assert.equal(titlesOf(run)[0][0], 'Alpha 경구제');
+  assert.ok(!titlesOf(run)[0][1]);
 });
 
 test('the files of an official term are asked for at the top of the page with those of the everyday word', async () => {

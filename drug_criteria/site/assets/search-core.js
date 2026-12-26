@@ -1475,7 +1475,7 @@ async function firstTitles(terms,query,plain,load){
   const first=titled.length?titled[0][0].stands?titled.slice(0,HEAD_ROWS).map(([row])=>row.position):[]
     :positions.length||brand?[]:[...new Set([...wholeTitles(file,scored,phrase).filter(row=>row.stands).map(row=>row.position),
       ...finderRanked(scored).sort((a,b)=>ended(a)-ended(b))])].slice(0,HEAD_ROWS);
-  return Object.assign(first.map(position=>[file.heads[position][0],file.heads[position][6]]),{similar:!titled.length});
+  return Object.assign(first.map(position=>[file.heads[position][0],position]),{similar:!titled.length});
 }
 async function sliceRecords(positions,load){
   const numbers=[...new Set(positions.map(position=>Math.floor(position/SLICE_CRITERIA)))];

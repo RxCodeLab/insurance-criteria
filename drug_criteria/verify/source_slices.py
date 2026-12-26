@@ -37,7 +37,7 @@ def verify_search_slices(site, files, read_json):
             or any(file["build"] != build for file in content.values())
             or numbers["pairs"] != list(range(PAIR_FILES)) or numbers["find"] != list(range(PAIR_FILES))
             or numbers["blocks"] != list(range(-(-len({row["key"] for row in rows}) // CRITERIA_PER_BLOCK)))
-            or len(published) != sum(map(len, numbers.values())) + 3):
+            or len(published) != sum(map(len, numbers.values())) + 4):
         raise ValueError("나눈 급여기준 검색 자료의 판본 또는 파일 목록이 일치하지 않습니다.")
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     if content[f"{ROOT}scope.json"] != {"build": build, "coverage": scope}:
@@ -80,10 +80,14 @@ def verify_search_slices(site, files, read_json):
                                             entries[0][2].get("page_path"))
     if heads.keys() != {"build", "day", "classes", "heads", "words"} or not re.fullmatch(r"\d{8}", heads["day"]) or len(heads["heads"]) != criteria_count or any(
             head[0] not in titles[key][0] or head[1] not in titles[key][1] or heads["classes"][head[2]] not in titles[key][2]
-            or (head[6] != [key] if titles[key][3] is None else f"criteria/{head[6]}.html" != titles[key][3])
             for key, head in zip(keys, heads["heads"])) or [
             key for _, key in sorted((head[5], key) for key, head in zip(keys, heads["heads"]))] != sorted(keys):
         raise ValueError("나눈 급여기준 검색 자료의 제목 목록이 전체 색인과 일치하지 않습니다.")
+    pages = content.get(f"{ROOT}pages.json", {})
+    if pages.keys() != {"build", "pages"} or len(pages["pages"]) != criteria_count or any(
+            page != [key] if titles[key][3] is None else f"criteria/{page}.html" != titles[key][3]
+            for key, page in zip(keys, pages["pages"])):
+        raise ValueError("나눈 급여기준 검색 자료의 페이지 주소가 전체 색인과 일치하지 않습니다.")
     if (words := heads["words"]) is not None or "search-lookup.json" in files:
         lookup, at = read_json((site / "search-lookup.json").read_bytes()), {key: position for position, key in enumerate(keys)}
         places = lambda targets: sorted(at[key] for key in {lookup["targets"][target][0] for target in targets} if key in at)

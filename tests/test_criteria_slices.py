@@ -201,7 +201,7 @@ def test_release_check_rejects_altered_files(tmp_path, case):
     elif case == "head":
         change(f"{SLICE_ROOT}heads.json", lambda value: value["heads"][0].__setitem__(0, "다른 제목"))
     elif case == "address":
-        change(f"{SLICE_ROOT}heads.json", lambda value: value["heads"][0].__setitem__(6, "elsewhere"))
+        change(f"{SLICE_ROOT}pages.json", lambda value: value["pages"].__setitem__(0, "elsewhere"))
     elif case == "last":
         del files[f"{SLICE_ROOT}pairs/{SLICE_BUCKETS - 1}.json"]
     elif case == "blocks":

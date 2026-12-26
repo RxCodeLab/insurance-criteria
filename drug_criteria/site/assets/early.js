@@ -4,13 +4,13 @@ globalThis.earlyFiles=new Map();
 (()=>{
   const pin=document.querySelector('meta[name="search-slices"]'),query=new URLSearchParams(location.search).get('q')?.normalize('NFKC').toLowerCase().trim();
   if(!pin||!query||query.length>60)return;
-  const fetchEarly=url=>{
+  const fetchEarly=(url,options)=>{
     if(earlyFiles.has(url))return;
-    const answer=fetch(url);
+    const answer=fetch(url,options);
     answer.catch(()=>{});
     earlyFiles.set(url,answer);
   };
-  const ask=path=>fetchEarly(`${pin.content}${path}.json?v=${pin.dataset.build}`);
+  const ask=(path,options)=>fetchEarly(`${pin.content}${path}.json?v=${pin.dataset.build}`,options);
   // The same numbers as gramBucket and finderBucket in search-core.js.
   const bucket=(a,b)=>(a.codePointAt(0)*65599+b.codePointAt(0))%1024;
   const pairs=(text,folder)=>{const letters=[...text];letters.slice(1).forEach((letter,index)=>ask(`${folder}/${bucket(letters[index],letter)}`))};
@@ -50,4 +50,5 @@ globalThis.earlyFiles=new Map();
   }):spaced;
   for(const phrase of new Set([spaced,official]))for(const text of new Set([phrase,phrase.replaceAll(' ','')]))pairs(text,'pairs');
   ask('heads');
+  ask('pages',{priority:'low'});
 })();

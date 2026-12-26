@@ -101,16 +101,22 @@ async function showTitles(current){
   const {terms,brand,typed}=searchMeaning([current.query]);
   const titles=await SearchCore.firstTitles([...terms,...typed?[typed]:[]],SearchCore.finderPhrase(current.query),{typed,day,brand},sliceFile);
   if(current!==view||coreArrived||current.criteria.length||!titles.length||day!==plainDay())return;
-  const section=el('section',undefined,'block criteria');section.id='sec-titles';section.dataset.day=day;
-  section.append(el('h2',titles.similar?'관련 급여기준':'급여기준'),...titles.map(([title,path],index)=>{
+  const links=[],section=el('section',undefined,'block criteria');section.id='sec-titles';section.dataset.day=day;
+  section.append(el('h2',titles.similar?'관련 급여기준':'급여기준'),...titles.map(([title,position],index)=>{
     const article=el('article',undefined,'criterion'),heading=el('h3'),link=el('a',title);
-    link.href=typeof path==='string'?`criteria/${path}.html`:criterionPath({key:path[0]});
-    link.dataset.coverageLink='';coverageDates?.carry?.(link);
+    links.push([link,position]);
     heading.append(link);article.append(heading);
     if(!index)article.append(el('p','시행일과 본문을 불러오는 중…','meta titles-wait'));
     return article;
   }));
   root.prepend(section);
+  // The addresses are a file of their own, so that a title need not wait for them.
+  const {pages}=await sliceFile('pages.json');
+  for(const [link,position] of links){
+    const path=pages[position];
+    link.href=typeof path==='string'?`criteria/${path}.html`:criterionPath({key:path[0]});
+    link.dataset.coverageLink='';coverageDates?.carry?.(link);
+  }
 }
 async function earlyResults(current,names,finding){
   // Most queries name no product: their files are asked for while the names are read.

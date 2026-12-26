@@ -80,11 +80,15 @@ def _heads(keys: list[str], criteria_rows: dict, view: dict, day: str) -> dict:
     order, classes, heads = {key: place for place, key in enumerate(sorted(keys))}, {}, []
     for key in keys:
         title, aliases, path, start, end = _head([row for _, _, row in criteria_rows[key]], members, day)
-        # Without a page address of its own the browser derives it from the key.
-        page = criteria_rows[key][0][2].get("page_path")
-        heads.append([title, aliases, classes.setdefault(path, len(classes)), start, end, order[key],
-                      page.removeprefix("criteria/").removesuffix(".html") if page else [key]])
+        heads.append([title, aliases, classes.setdefault(path, len(classes)), start, end, order[key]])
     return {"day": day, "classes": list(classes), "heads": heads}
+
+
+def _pages(keys: list[str], criteria_rows: dict) -> list:
+    """Page addresses, apart from the titles: they are a third of the bytes, and a title can show before its link."""
+    # Without a page address of its own the browser derives it from the key.
+    pages = [criteria_rows[key][0][2].get("page_path") for key in keys]
+    return [page.removeprefix("criteria/").removesuffix(".html") if page else [key] for key, page in zip(keys, pages)]
 
 
 def _word_rules(lookup: dict | None, at: dict[str, int]) -> dict | None:
@@ -166,6 +170,7 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
     files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
              f"{SLICE_ROOT}keys.json": _encoded({"build": build, "keys": keys}),
              f"{SLICE_ROOT}heads.json": _encoded({"build": build, **_heads(keys, criteria_rows, view, day or view["as_of"]), "words": _word_rules(lookup, at)}),
+             f"{SLICE_ROOT}pages.json": _encoded({"build": build, "pages": _pages(keys, criteria_rows)}),
              **found,
              **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},
              **{f"{SLICE_ROOT}blocks/{number}.json": _encoded({"build": build, "criteria": block})
