@@ -5,7 +5,7 @@ from collections import Counter
 from difflib import SequenceMatcher
 from functools import cache
 
-from drug_criteria.contracts.benefit_rules import BENEFIT_RULES, ENDED_ANNEXES, REVIEWED_DIFFERENCES, UNPRINTED_ADDENDA, annex_division
+from drug_criteria.contracts.benefit_rules import BENEFIT_RULES, DEVICES, ENDED_ANNEXES, HOME_CARE, REVIEWED_DIFFERENCES, UNPRINTED_ADDENDA, annex_division
 from drug_criteria.contracts.notice_links import notice_url
 from drug_criteria.l1.benefit_records import item_id, make_revision
 from drug_criteria.parsing.benefit import printed_day
@@ -87,9 +87,10 @@ def later_start(addendum, number):
     return whole, part
 
 
-def annex_articles(addendum, number, alone=False):
+def annex_articles(addendum, number, one_subject=False):
     """Articles of the addendum that say to whom this annex applies: those that name it, and those that name no annex and
-    are not about paperwork. One that cites an article of the rule is for certain only where the rule has this annex alone.
+    are not about paperwork. One that cites an article of the rule belongs to
+    every annex only where the whole rule is about one subject.
     The one on the first day is left out unless it holds such a sentence too."""
     found = []
     for text in addendum_articles(addendum):
@@ -99,7 +100,7 @@ def annex_articles(addendum, number, alone=False):
             if number in {name for name, _ in annexes_named(rest)}:
                 found.append(text)
         elif number in names or not names and not OFFICE_ARTICLE.search(ARTICLE.match(text)[1]) and (
-                alone or not PROVISION.search(ARTICLE.sub("", text, count=1))):
+                one_subject or not PROVISION.search(ARTICLE.sub("", text, count=1))):
             found.append(text)
     return found
 
@@ -208,7 +209,7 @@ def build_rows(rule, editions):
             annex = annex_number(printed["key"])
             start, waiting = later_start(addendum, annex)
             start = start or date
-            articles = annex_articles(addendum, annex, len(annexes) == 1)
+            articles = annex_articles(addendum, annex, rule not in (HOME_CARE, DEVICES))
             title = RELATED.sub("", " ".join(printed["title"].split()))
             now = {}
             for name, text, place in parts:

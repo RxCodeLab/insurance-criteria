@@ -145,7 +145,7 @@ def test_booklet_gate_checks_every_reviewed_notice_period_and_exact_inventory(fi
     if fixture == "A006":
         assert assertion["notice_only_count"] == 8
         assert Counter(row["state"] for row in members if row["booklet_url"]) == {
-            "시행 중": 46, "종료": 2, "해당일 확인 불가": 42,
+            "시행 중": 65, "종료": 2, "해당일 확인 불가": 23,
         }
     index = next(i for i, row in enumerate(members) if row["notice_period"] and row["booklet_url"])
     row = members[index]

@@ -247,6 +247,6 @@ def test_a_part_with_a_day_of_its_own_is_noted_beside_the_day_of_the_annex():
 def test_who_a_new_rule_applies_to_is_shown_and_paperwork_is_not():
     text = ("부칙 <제2022-1호, 2022. 1. 1.>제1조(시행일) 이 고시는 2022년 1월 1일부터 시행한다. 다만, 별표 6은 이 고시 시행 이후 발급된 처방전부터 적용한다."
             "제2조(경과조치) 시행일 전에 제3조에 따라 사전승인 없이 이식한 경우에는 종전 규정을 따른다.제3조(서식 변경에 따른 경과조치) 종전 서식을 쓸 수 있다.")
-    assert [article[:9] for article in annex_articles(text, "1", alone=True)] == ["제2조(경과조치)"]
+    assert [article[:9] for article in annex_articles(text, "1", one_subject=True)] == ["제2조(경과조치)"]
     assert annex_articles(text, "1") == []
     assert [article[:8] for article in annex_articles(text, "6")] == ["제1조(시행일)"]
