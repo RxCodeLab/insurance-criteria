@@ -78,7 +78,7 @@ def divided(blocks, how):
                 (parts[-1][1] if parts else opening).append(block)
         if not parts or any(letters(block_text(block)) for block in opening):
             raise ExtractionError("별표의 항목 제목을 확인할 수 없습니다")
-        return [(name, joined(body), {"heading": index}) for index, (name, body) in enumerate(parts, 1)]
+        return [(name, joined(body), {"occurrence": index}) for index, (name, body) in enumerate(parts, 1)]
     tables = [block for block in blocks if isinstance(block, dict)]
     if not tables:
         raise ExtractionError("별표에서 표를 찾을 수 없습니다")

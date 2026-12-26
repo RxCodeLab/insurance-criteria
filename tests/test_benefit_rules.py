@@ -9,6 +9,7 @@ from drug_criteria.l1.benefit_rules import (
 )
 from drug_criteria.parsing.benefit_rules import annex_letters, differing_letters, divided, tidy_name
 from drug_criteria.parsing.documents import ExtractionError
+from drug_criteria.site.source_manifest import typed_locator
 
 
 def table(rows, **fields):
@@ -54,12 +55,14 @@ def test_rows_under_one_first_cell_stay_together_with_the_heading_and_the_note()
                      (3, 0, 1, "나. 다리 의지"), (3, 1, 1, "2,260,000"), (4, 0, 1, "비고: 부가세 포함")])]
     arm, leg = divided(blocks, "groups")
     assert arm[0] == "팔 의지" and "930,000" in arm[1] and "1,530,000" in arm[1] and "2,260,000" not in arm[1]
+    assert typed_locator(arm[2]) == {"table": 0, "rows": [1, 2]}
     assert leg[0] == "다리 의지" and "분류 | 기준액" in leg[1] and leg[1].endswith("비고: 부가세 포함")
 
 
 def test_numbered_headings_divide_an_annex_and_other_text_before_them_stops_the_build():
     blocks = ["1-1. 가군 전동휠체어", "보행이 어려운 사람", "4. 전지(이하 이 호에서 “전지”라 한다)", " 가. 1년 6개월이 지난 후"]
     assert [name for name, _, _ in divided(blocks, "headings")] == ["가군 전동휠체어", "전지"]
+    assert [typed_locator(place) for _, _, place in divided(blocks, "headings")] == [{"occurrence": 1}, {"occurrence": 2}]
     with pytest.raises(ExtractionError):
         divided(["머리말이 있는 별표", *blocks], "headings")
     assert tidy_name("바.  다리  보조기") == "다리 보조기"
