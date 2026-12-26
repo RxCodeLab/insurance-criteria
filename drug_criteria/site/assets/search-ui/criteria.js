@@ -537,7 +537,7 @@ function wordsNode(found){
 function countsComplete(){
   const lanes=phasedSearch&&view?searchLanes(view):{documents:true,products:true,oncology:false};
   const direct=view?.criteria.some(group=>group.tier!=='semantic');
-  return data.criteria.state==='ready'&&!data.criteria.partial&&(!lanes.documents||data.documents.state==='ready')&&lookupSettled()&&
+  return data.criteria.state==='ready'&&!data.criteria.partial&&(!slicePin||Boolean(view?.found))&&(!lanes.documents||data.documents.state==='ready')&&lookupSettled()&&
     (lanes.oncology&&direct||hiraProductsSettled())&&(!lanes.products||['ready','short','none'].includes(view.products.state))&&
     (!coveragePin||data.coverage.state==='ready')&&(!phasedSearch||view.supporting);
 }

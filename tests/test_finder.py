@@ -60,3 +60,7 @@ def test_the_browser_finds_the_same_criteria_in_the_same_order(tmp_path):
                            capture_output=True, text=True, check=True)
     load = lambda number: json.loads(files[f"{FINDER_ROOT}{number}.json"])
     assert json.loads(shown.stdout) == [find(query, load) for query in queries]
+
+
+def test_criteria_that_only_share_common_letters_are_left_out():
+    assert find("EMG 검사", finder()) == [1]

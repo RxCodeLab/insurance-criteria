@@ -377,3 +377,15 @@ test('an ended criterion comes after the ones in force', async () => {
   await until('data.criteria.partial===true');
   assert.deepEqual(shown(run).map(([key]) => key), ['a', 'c']);
 });
+
+test('a finder file that never answers does not leave the page loading', async () => {
+  const {run, until, release} = slicePage('alpha', {stall: 'find/'});
+  run('finderWait=20');
+  await until('coreStarted');
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false');
+  run('readFinder(view)');
+  await until('Array.isArray(view.found)');
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+});

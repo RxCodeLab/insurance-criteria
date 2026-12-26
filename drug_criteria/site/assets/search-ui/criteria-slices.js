@@ -2,7 +2,7 @@
 const slicePin=document.querySelector('meta[name="search-slices"]');
 const sliceFiles=new Map();
 // One limit for the whole early step, so a stalled small file cannot hold back the full index.
-let sliceWait=3000;
+let sliceWait=3000,finderWait=10000;
 let answering=false,coreStarted=false,coreArrived=false,fullCoverage=null;
 function sliceFile(path){
   const {build}=slicePin.dataset;
@@ -59,10 +59,11 @@ async function showSimilar(current){
 }
 // What the finder ranks best for the typed words, whatever the wording. With the full index in place it only sets the order.
 async function readFinder(current){
-  const found=await SearchCore.foundSlices(SearchCore.parseQuery(current.query).query,sliceFile);
-  if(current!==view)return null;
+  // A small file that never arrives must not leave the page waiting.
+  const late=new Promise((_,reject)=>setTimeout(reject,finderWait,new Error('찾기 파일 응답 시간이 초과되었습니다.')));
+  const found=await Promise.race([SearchCore.foundSlices(SearchCore.parseQuery(current.query).query,sliceFile),late]).catch(error=>{console.error(error);return {keys:[],raw:[]}});
   current.found=found.keys;
-  if(coreArrived&&found.keys.length)updateCriteria();
+  if(current===view&&coreArrived)updateCriteria();
   return found;
 }
 // The full index is large and slow to read on a phone, so it gives the product names and the similar criteria one
@@ -85,7 +86,7 @@ async function earlyResults(current,names,finding){
   await Promise.race([lookup?.then(()=>showSimilar(current)),second]);
 }
 async function startCore(current){
-  const finding=slicePin&&readFinder(current).catch(console.error);
+  const finding=slicePin&&readFinder(current);
   // A query typed over another one still gets its small files while the full index has not been asked for.
   if(answering){await showSlices(current).catch(console.error);return}
   if(!slicePin||coreStarted)return;

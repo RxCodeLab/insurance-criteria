@@ -1166,12 +1166,13 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
   // only filed under the cancer waits: 폐암 검사 asks for the test.
   const written=row=>(candidates.telling||[]).some(word=>titleHas(row.title,word));
   const named=texts.length?candidates.semantic.filter(key=>recordsOf(key).some(written)):[];
-  for(const key of new Set([...candidates.found||[],...named,...texts.map(({row})=>row.key),...candidates.semantic])){
+  const {found:finder}=candidates;
+  for(const key of finder?.length?finder:new Set([...named,...texts.map(({row})=>row.key),...candidates.semantic])){
     if(similar.length>=LOOKUP_LIMIT)break;
     if(found.get(key)?.length)continue;
     const records=recordsOf(key).filter(qualifies).sort(memberOrder);
     if(records.length&&!filesOpposite(records[0],phrase)){
-      Object.assign(records,{tier:'semantic',matchType:nearLabel(candidates.near),matched:records[0],representative:records[0]});
+      Object.assign(records,{tier:'semantic',matchType:nearLabel(finder?.length?'':candidates.near),matched:records[0],representative:records[0]});
       similar.push(records);
     }
   }
@@ -1433,7 +1434,9 @@ async function findCriteria(query,load){
     let position=-1;
     gaps.forEach((gap,index)=>{position+=gap;scores.set(position,(scores.get(position)||0)+values[index])});
   }
-  const ranked=[...scores].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([position])=>position);
+  // Below half of the best score the criteria only share common letters with the query.
+  const best=Math.max(0,...scores.values());
+  const ranked=[...scores].filter(([,score])=>2*score>=best).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([position])=>position);
   return [...new Set([...first,...ranked])].slice(0,FINDER_LIMIT);
 }
 // The keys of the criteria found, best first, and their editions.

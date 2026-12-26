@@ -114,5 +114,7 @@ def find(query: str, load, limit: int = FINDER_LIMIT) -> list[int]:
             position += gap
             scores[position] += value
     first = load(piece_bucket(word))["answers"].get(word, [])
-    ranked = sorted(scores, key=lambda position: (-scores[position], position))
+    # Below half of the best score the criteria only share common letters with the query.
+    best = max(scores.values(), default=0)
+    ranked = sorted((position for position, score in scores.items() if 2 * score >= best), key=lambda position: (-scores[position], position))
     return list(dict.fromkeys([*first, *ranked]))[:limit]

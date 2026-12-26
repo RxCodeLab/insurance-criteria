@@ -811,13 +811,13 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
     # only filed under the cancer waits: 폐암 검사 asks for the test.
     written = lambda row: any(title_has(row["title"], word) for word in candidates.telling)
     named = [key for key in candidates.semantic if candidates.texts and any(map(written, records_of(key)))]
-    for key in dict.fromkeys((*candidates.found, *named, *(row["key"] for row in candidates.texts), *candidates.semantic)):
+    for key in candidates.found or dict.fromkeys((*named, *(row["key"] for row in candidates.texts), *candidates.semantic)):
         if found.get(key):
             continue
         editions = records_of(key)
         records = sorted((record for record in editions if qualifies(record)), key=member_key)
         if records and not files_opposite(records[0], phrase):
-            similar.append(CriterionGroup("semantic", records, near_label(candidates.near), records[0], records[0]))
+            similar.append(CriterionGroup("semantic", records, near_label("" if candidates.found else candidates.near), records[0], records[0]))
             if len(similar) == LOOKUP_LIMIT:
                 break
     # Of the closest rows, those in force on the care date come first. Each part keeps its order by score.
