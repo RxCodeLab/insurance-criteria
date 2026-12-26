@@ -82,10 +82,16 @@ for(const record of rows){
 """
 
 
+def opening_day(site):
+    """The care date the published search page opens on."""
+    return re.search(r'id="care-date-control" data-collected="(\d{8})"', (Path(site) / "index.html").read_text(encoding="utf-8"))[1]
+
+
 def browser(tmp_path, queries=()):
     criteria, coverage = inputs(tmp_path) if not queries else sample()
     site = os.environ.get("CRITERIA_SLICE_SITE") and not queries
-    pin, files = criteria_slices(criteria, coverage, json.loads(SEARCH_WORDS.read_text(encoding="utf-8")) if site else None)
+    pin, files = criteria_slices(criteria, coverage, json.loads(SEARCH_WORDS.read_text(encoding="utf-8")) if site else None,
+                                 opening_day(site) if site else "")
     (tmp_path / "index.json").write_bytes(criteria)
     (tmp_path / "coverage.json").write_bytes(coverage)
     for path, content in files.items():
@@ -330,6 +336,13 @@ def test_every_criterion_of_the_word_file_that_is_published_can_be_found():
     load = lambda number: json.loads(files[f"{SLICE_ROOT}find/{number}.json"])
     at = json.loads(files[f"{SLICE_ROOT}keys.json"])["keys"].index("b")
     assert [find(query, load)[:1] for query in ("연골주사", "무릎속", "도가니", "옛말")] == [[at], [at], [at], []]
+
+
+def test_a_broad_word_is_quick_on_the_day_the_page_opens_on():
+    site = os.environ.get("CRITERIA_SLICE_SITE")
+    if not site:
+        pytest.skip("published site only")
+    assert json.loads((Path(site) / f"{SLICE_ROOT}heads.json").read_text(encoding="utf-8"))["day"] == opening_day(site)
 
 
 def test_words_written_for_another_regimen_are_not_used():

@@ -1391,8 +1391,9 @@ async function criterionSlices(terms,brand,load,plain=null){
 const HEAD_BLOCKS=12,HEAD_ROWS=10;
 async function leadingPositions(positions,phrase,{typed='',day},load){
   // The file holds the editions of one day, and no text that names a code.
-  if(codeKey(phrase)||(await load('scope.json')).coverage.as_of!==day)return null;
-  const {classes,heads}=await load('heads.json');
+  if(codeKey(phrase))return null;
+  const {day:opened,classes,heads}=await load('heads.json');
+  if(opened!==day)return null;
   const rows=positions.map(position=>{
     const [title,aliases,path,start,end,order]=heads[position],class_header=classes[path];
     return {...searchableCriterion({key:String(order).padStart(6,'0'),title,aliases,class_header,body:'',sequence:'',effective_date:String(start||''),

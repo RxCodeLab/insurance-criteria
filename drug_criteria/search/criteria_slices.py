@@ -71,7 +71,7 @@ def _head(editions: list[dict], members: dict, day: str) -> list:
     return best[1]
 
 
-def _heads(keys: list[str], criteria_rows: dict, view: dict) -> dict:
+def _heads(keys: list[str], criteria_rows: dict, view: dict, day: str) -> dict:
     members = {}
     for field in MEMBER_FIELDS:
         for member in view.get(field, ()):
@@ -79,9 +79,9 @@ def _heads(keys: list[str], criteria_rows: dict, view: dict) -> dict:
             members[(*identity, member["attachment_ordinal"]) if member.get("attachment_ordinal") else identity] = member
     order, classes, heads = {key: place for place, key in enumerate(sorted(keys))}, {}, []
     for key in keys:
-        title, aliases, path, start, end = _head([row for _, _, row in criteria_rows[key]], members, view["as_of"])
+        title, aliases, path, start, end = _head([row for _, _, row in criteria_rows[key]], members, day)
         heads.append([title, aliases, classes.setdefault(path, len(classes)), start, end, order[key]])
-    return {"classes": list(classes), "heads": heads}
+    return {"day": day, "classes": list(classes), "heads": heads}
 
 
 def _gaps(positions: list[int]) -> list[int]:
@@ -113,7 +113,8 @@ def _findable(newest: dict, typed: list[str]) -> dict:
     return {"titles": [newest["title"]], "typed": typed, "filed": f'{filed} {newest.get("aliases") or ""}', "body": newest["body"]}
 
 
-def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None = None) -> tuple[dict, dict[str, bytes]]:
+def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None = None, day: str = "") -> tuple[dict, dict[str, bytes]]:
+    """day is the care date a search page opens on. A broad word is quick on that day."""
     words = search_words or {"criteria": {}, "names": {}, "answers": {}}
     build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:12]
     rows, view = json.loads(criteria), json.loads(coverage)
@@ -152,7 +153,7 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
              f"{SLICE_ROOT}keys.json": _encoded({"build": build, "keys": keys}),
-             f"{SLICE_ROOT}heads.json": _encoded({"build": build, **_heads(keys, criteria_rows, view)}),
+             f"{SLICE_ROOT}heads.json": _encoded({"build": build, **_heads(keys, criteria_rows, view, day or view["as_of"])}),
              **found,
              **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},
              **{f"{SLICE_ROOT}blocks/{number}.json": _encoded({"build": build, "criteria": block})

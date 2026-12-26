@@ -186,8 +186,9 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
             emit(RESPONSE_ORIGINS_PATH, origins)
         emit(LOOKUP_PATH, lookup_bytes)
     response_meta = response_default_meta(DATED_RESPONSE_DEFAULT, source_guard, coverage, lookup_bytes)
+    search_collected = search_checked_through(inputs, groups)
     if response_meta:
-        pin, slices = criteria_slices(criteria_bytes, inputs.coverage, inputs.search_words)
+        pin, slices = criteria_slices(criteria_bytes, inputs.coverage, inputs.search_words, search_collected)
         response_meta += "\n" + slice_meta(pin)
         for label, keys in zip(("검색어가 없는 기준", "검색어를 쓰지 않는 기준"), word_gaps(criteria_bytes, inputs.search_words) if inputs.search_words else ()):
             print(f"{label} {len(keys)}개" + "".join(f"\n  {key}" for key in keys[:40]), file=sys.stderr)
@@ -298,7 +299,6 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     shared = [inputs.coverage, coverage_page(coverage, products=bool(product_digest)).encode()] if coverage is not None else []
     if shared:
         emit("coverage/index.html", shared[1])
-    search_collected = search_checked_through(inputs, groups)
     stage4b_digest, stage4b_assets = (
         stage4b_output(inputs.stage4b, coverage, inputs.relations, inputs.checked_through("benefit"), emit,
                        search_collected)

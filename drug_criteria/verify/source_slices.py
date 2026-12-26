@@ -73,7 +73,7 @@ def verify_search_slices(site, files, read_json):
         for entries, dated in content[f"{ROOT}blocks/{number}.json"]["criteria"]:
             titles[entries[0][2]["key"]] = ({row["title"] for _, _, row in entries} | {member.get("title_display") for member in dated},
                                             {row.get("aliases") or "" for _, _, row in entries}, {row.get("class_header") or "" for _, _, row in entries})
-    if heads.keys() != {"build", "classes", "heads"} or len(heads["heads"]) != criteria_count or any(
+    if heads.keys() != {"build", "day", "classes", "heads"} or not re.fullmatch(r"\d{8}", heads["day"]) or len(heads["heads"]) != criteria_count or any(
             head[0] not in titles[key][0] or head[1] not in titles[key][1] or heads["classes"][head[2]] not in titles[key][2]
             for key, head in zip(keys, heads["heads"])) or [
             key for _, key in sorted((head[5], key) for key, head in zip(keys, heads["heads"]))] != sorted(keys):
