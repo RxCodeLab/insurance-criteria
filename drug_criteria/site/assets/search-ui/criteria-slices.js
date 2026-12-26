@@ -77,7 +77,7 @@ function refreshSlices(){
 async function readFinder(current){
   // A small file that never arrives must not leave the page waiting.
   const late=new Promise((_,reject)=>setTimeout(reject,finderWait,new Error('찾기 파일 응답 시간이 초과되었습니다.')));
-  const found=await Promise.race([SearchCore.foundSlices(SearchCore.finderPhrase(current.query),sliceFile),late]).catch(error=>{console.error(error);return {keys:null,raw:[]}});
+  const found=await Promise.race([SearchCore.foundSlices(SearchCore.finderPhrase(current.query),sliceFile,searchMeaning([current.query]).terms[0]),late]).catch(error=>{console.error(error);return {keys:null,raw:[]}});
   Object.assign(current,{scored:found.scored,wordRules:found.words,places:found.places});
   current.found=found.keys;
   if(current===view&&coreArrived)updateCriteria();

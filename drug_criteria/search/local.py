@@ -444,7 +444,7 @@ def text_candidates(lookup, phrases, candidates, rows):
 
 def near_candidates(lookup, keys, phrases, candidates, rows):
     """The finder says which criteria answer a query (keys), and the words in their titles and texts say in which order.
-    What else holds every word comes after them. The browser orders its first rows with the word rules alone, so a word
+    A title that holds every typed word leads, listed or not. What else holds every word comes last. The browser orders its first rows with the word rules alone, so a word
     counts as known here when one of these criteria writes it (nearCandidates in search-core.js)."""
     keys, rows = list(keys), list(rows)
     listed, scoring = [row for row in rows if row["key"] in set(keys)], lookup["scoring"]
@@ -460,7 +460,13 @@ def near_candidates(lookup, keys, phrases, candidates, rows):
                      if any(word in text for text in texts)}
     both = lambda known, said, held: text_candidates(known, said, title_candidates(known, said[0], candidates, held), held)
     more = both(lookup, phrases, [row for row in rows if row["key"] not in set(keys)])
-    return replace(both(few, asked, listed), semantic=candidates.semantic, near=candidates.near, more=(*more.titles, *more.texts))
+    near, whole = both(few, asked, listed), title_candidates(None, asked[0], candidates, rows).titles
+    titles = {}
+    for ended in (False, True):
+        for row in (*whole, *near.titles):
+            if stands(row) != ended:
+                titles.setdefault(row["key"], row)
+    return replace(near, titles=tuple(titles.values()), semantic=candidates.semantic, near=candidates.near, more=(*more.titles, *more.texts))
 
 
 def search_words(lookup, phrase):

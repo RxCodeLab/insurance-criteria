@@ -936,6 +936,12 @@ console.log(JSON.stringify([order(null,records.filter(({key})=>listed.includes(k
                                    assignments={}, qualifies=lambda item: True, code="")
     assert early == ["title", "ended", "far", "near", "one"]
     assert late == [group.records[0]["key"] for group in ranked] == [*early, "typed"]
+    # A title that holds every typed word leads, although the finder does not list it: 유방암 paclitaxel.
+    seen = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+        input=json.dumps({"lookup": lookup, "rows": rows, "phrases": ["치환술 인공관절"], "listed": ["one"], "rules": rules, "places": places})).stdout)[1]
+    near = replace(search.near_candidates(read, ["one"], ["치환술 인공관절"], search.Candidates(), rows), found=("one",))
+    assert seen == ["title", "ended", "one"] == [group.records[0]["key"] for group in search.rank_published([], "치환술 인공관절", near,
+        lambda key: [item for item in rows if item["key"] == key], brand=None, assignments={}, qualifies=lambda item: True, code="")]
     # "무릎인공관절" is read apart from what the listed criteria write, before and after the lookup has arrived.
     joined = ("무릎인공관절",)
     seen = json.loads(subprocess.run(["node", "-e", script.replace("held,state)", "held,state,JSON.parse(process.argv[2]))"), str(ASSETS / "search-core.js"),

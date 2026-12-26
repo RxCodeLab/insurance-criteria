@@ -865,7 +865,7 @@ function textCandidates(lookup,phrases,candidates,rows,state){
 }
 // The finder says which criteria answer a query, and the words in their titles and texts say in which order. words are the
 // word rules of heads.json and places the finder's positions by key, so the first rows and the full index give one order.
-// What else holds every word comes after them: more. lookup is null when a text already holds the whole phrase.
+// A title that holds every typed word leads, listed or not. What else holds every word comes last: more. lookup is null when a text already holds the whole phrase.
 // A word typed together (관절주사) is read apart when these criteria write its parts.
 function nearCandidates(words,places,lookup,phrases,candidates,rows,state,everyday={}){
   const keys=[...places.keys()],listed=rows.filter(row=>places.has(row.key)),texts=listed.map(row=>normalizeSearchText(`${row.title} ${row.body}`));
@@ -879,7 +879,9 @@ function nearCandidates(words,places,lookup,phrases,candidates,rows,state,everyd
   for(const word of asked.flatMap(lookupWords).map(word=>classStem(words.scoring,word)))if(texts.some(text=>text.includes(word)))few.terms[word]=1;
   const both=(lookup,phrases,rows)=>textCandidates(lookup,phrases,titleCandidates(lookup,phrases[0],candidates,rows,state),rows,state);
   const near=both(few,asked,listed),more=lookup?both(lookup,phrases,rows.filter(row=>!places.has(row.key))):{};
-  return {...near,semantic:candidates.semantic,near:candidates.near,more:[...more.titles||[],...more.texts||[]].map(entry=>entry.row||entry)};
+  const whole=titleCandidates(null,asked[0],candidates,rows,state).titles||[],titles=new Map();
+  for(const ended of [false,true])for(const row of [...whole,...near.titles||[]])if((state(row)!=='시행 중')===ended&&!titles.has(row.key))titles.set(row.key,row);
+  return {...near,titles:[...titles.values()],semantic:candidates.semantic,near:candidates.near,more:[...more.titles||[],...more.texts||[]].map(entry=>entry.row||entry)};
 }
 // A criterion in force that the phrase names. Without one, a title that holds every word of the query leads.
 const namedInForce=(record,phrase,state)=>state(record)==='시행 중'&&nameFieldsOf(record).some(field=>phraseIn(field,phrase));
@@ -1455,7 +1457,8 @@ async function firstTitles(terms,query,plain,load){
   if(!titled)return [];
   const ended=position=>Number(!headRow(file,position,day).stands);
   const first=titled.length?titled[0][0].stands?titled.slice(0,HEAD_ROWS).map(([row])=>row.position):[]
-    :positions.length||brand?[]:finderRanked(scored).sort((a,b)=>ended(a)-ended(b));
+    :positions.length||brand?[]:[...new Set([...wholeTitles(file,scored,phrase).filter(row=>row.stands).map(row=>row.position),
+      ...finderRanked(scored).sort((a,b)=>ended(a)-ended(b))])].slice(0,HEAD_ROWS);
   return Object.assign(first.map(position=>[file.heads[position][0],file.heads[position][6]]),{similar:!titled.length});
 }
 async function sliceRecords(positions,load){
@@ -1515,11 +1518,17 @@ function finderPhrase(text){
   const parsed=parseQuery(text);
   return Object.keys(parsed.filters).length&&parsed.literal?parseQuery(parsed.literal).query:parsed.query;
 }
-async function foundSlices(query,load){
-  const scored=await finderScores(query,load),positions=finderRanked(scored);
+// Beside them, the criteria whose title holds every typed word (phrase) on the day of heads.json: they lead.
+const TITLED_LIMIT=5,TITLED_SCORED=200;
+function wholeTitles(file,{scores},phrase){
+  const rows=[...scores].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,TITLED_SCORED).map(([position])=>headRow(file,position,file.day));
+  return (titleCandidates(null,phrase,{codes:[],relations:[]},rows,row=>row.stands?'시행 중':'종료').titles||[]).slice(0,TITLED_LIMIT);
+}
+async function foundSlices(query,load,phrase=''){
+  const [scored,file]=await Promise.all([finderScores(query,load),load('heads.json').catch(()=>null)]),positions=finderRanked(scored);
   if(!positions.length)return {keys:[],raw:[],scored};
-  const [found,words]=await Promise.all([sliceRecords([...positions].sort((a,b)=>a-b),load),
-    load('heads.json').then(file=>file.words,()=>null)]);
+  const words=file?.words,titled=words&&phrase?wholeTitles(file,scored,phrase).map(row=>row.position):[];
+  const found=await sliceRecords([...new Set([...positions,...titled])].sort((a,b)=>a-b),load);
   const keys=await Promise.all(positions.map(async position=>
     (await load(`blocks/${Math.floor(position/SLICE_CRITERIA)}.json`)).criteria[position%SLICE_CRITERIA][0][0][2].key));
   return {...found,keys,scored,words,places:new Map(keys.map((key,index)=>[key,positions[index]]))};

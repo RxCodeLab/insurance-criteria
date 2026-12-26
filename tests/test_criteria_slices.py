@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from drug_criteria.contracts.everyday_names import EVERYDAY_NAMES
+from drug_criteria.contracts.lookup_scoring import unpacked_lookup
 from drug_criteria.search.criteria_slices import SLICE_BUCKETS, SLICE_CRITERIA, SLICE_ROOT, criteria_slices, slice_meta, word_gaps
 from drug_criteria.search.finder import find
 from drug_criteria.search.mfds_indexes import gram_bucket
@@ -87,11 +88,16 @@ def opening_day(site):
     return re.search(r'id="care-date-control" data-collected="(\d{8})"', (Path(site) / "index.html").read_text(encoding="utf-8"))[1]
 
 
+def word_rules(site):
+    """The related-criteria data, which gives heads.json its word rules."""
+    return unpacked_lookup(json.loads((Path(site) / "search-lookup.json").read_text(encoding="utf-8")))
+
+
 def browser(tmp_path, queries=()):
     criteria, coverage = inputs(tmp_path) if not queries else sample()
     site = os.environ.get("CRITERIA_SLICE_SITE") and not queries
     pin, files = criteria_slices(criteria, coverage, json.loads(SEARCH_WORDS.read_text(encoding="utf-8")) if site else None,
-                                 opening_day(os.environ["CRITERIA_SLICE_SITE"]) if site else "")
+                                 opening_day(os.environ["CRITERIA_SLICE_SITE"]) if site else "", word_rules(os.environ["CRITERIA_SLICE_SITE"]) if site else None)
     (tmp_path / "index.json").write_bytes(criteria)
     (tmp_path / "coverage.json").write_bytes(coverage)
     for path, content in files.items():
