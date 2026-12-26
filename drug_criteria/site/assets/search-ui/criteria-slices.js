@@ -38,7 +38,8 @@ function showFound(current,found,meaning,complete){
   applyCriteria();
   const [lead]=current.criteria;
   // The related-criteria data can still find a title in force, so an ended title found by its words waits for it.
-  if(lead&&(complete||lead.matchType!==SearchCore.TITLE_WORDS||stands(lead.representative)))return;
+  // Among a few criteria the nearest word means nothing, so only complete rows may be merely similar.
+  if(lead&&(complete||lead.tier!=='semantic'&&(lead.matchType!==SearchCore.TITLE_WORDS||stands(lead.representative))))return;
   dropSlices();
   updateCriteria();
 }
@@ -74,7 +75,8 @@ async function earlyResults(current,names,finding){
   if(current.criteria.length||current!==view)return;
   // Under a filter the ones left out decide, so the full index answers.
   if(!Object.keys(activeFilters).length&&!coverageDates?.inForceOnly?.()){
-    const found=await finding;
+    // A product name that is recognized puts the criteria of its ingredient first.
+    const [found]=await Promise.all([finding,Promise.race([names?.then(()=>current.sliceStep),new Promise(resolve=>setTimeout(resolve,500))])]);
     if(current!==view||current.criteria.length)return;
     showFound(current,found,searchMeaning([current.query]),true);
     if(current.criteria.length)return;

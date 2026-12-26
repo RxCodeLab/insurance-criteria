@@ -389,3 +389,15 @@ test('a finder file that never answers does not leave the page loading', async (
   await until('Array.isArray(view.found)');
   assert.deepEqual(shown(run), [['a', '시행 중']]);
 });
+
+test('a similar criterion is not shown alone before the better ones arrive', async () => {
+  // a shares the letter pairs of the query, so its file comes with the direct matches, but the finder ranks it last.
+  const rows = [row('a', 'Alpha 경구제', 'r-hLH r- -c ch ho op'), row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
+  const {run, until} = slicePage('r-chop', {rows, find: {rchop: ['c', 'b', 'a']}});
+  await until('data.criteria.partial===true&&view.criteria.length>0');
+  assert.deepEqual(shown(run).map(([key]) => key), ['c', 'b', 'a']);
+  // The same files, arriving after the finder has answered.
+  run('dropSlices();view.slices=null;updateCriteria();showSlices(view)');
+  await new Promise(resolve => setTimeout(resolve, 30));
+  assert.deepEqual(shown(run), []);
+});
