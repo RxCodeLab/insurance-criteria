@@ -668,7 +668,8 @@ def main() -> None:
         candidates = text_candidates(silent, [effective, *filter(None, [parsed["literal"] if drugs else typed])],
                                      title_candidates(silent, effective, candidates, shown), shown)
     finder_keys, finder_files = search_records.read_published_finder(target_root)
-    if finder_files:
+    # Under a filter a criterion that writes the words is the answer.
+    if finder_files and not (filters and any(map(qualifies, records))):
         candidates = replace(candidates, found=tuple(finder_keys[position] for position in find(parsed["query"], finder_files)))
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,

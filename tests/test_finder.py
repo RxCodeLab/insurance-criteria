@@ -49,7 +49,7 @@ def test_the_browser_finds_the_same_criteria_in_the_same_order(tmp_path):
     names, answers = {"골밀도검사": ["뼈검사"]}, {"검사": [3, 0], "뼈주사": [3]}
     files = finder_files(CRITERIA, names, answers, "build")
     (tmp_path / "files.json").write_text(json.dumps({path.removeprefix("search-slices/"): json.loads(body) for path, body in files.items()}))
-    queries = ["코골이", "손저림 검사 보험 되나요", "ＥＭＧ", "R-CHOP 1차", "맙테라주", "검사", "뼈 주사", "뼈검", "쿄", "!!", "constructor", "차", "𠀋검사 İ"]
+    queries = ["코골이", "손저림 검사 보험 되나요", "ＥＭＧ", "R-CHOP 1차", "맙테라주", "검사", "뼈 주사", "뼈검", "쿄", "!!", "constructor", "차", "𠀋검사 İ", "38049 2026 환산지수 검사", "환산지수 검사", "수면 검사 병원 추천"]
     (tmp_path / "queries.json").write_text(json.dumps(queries))
     core = Path(__file__).resolve().parents[1] / "drug_criteria/site/assets/search-core.js"
     script = ("const fs=require('node:fs'),core=require(process.argv[1]),files=JSON.parse(fs.readFileSync(process.argv[2])),"
@@ -64,3 +64,9 @@ def test_the_browser_finds_the_same_criteria_in_the_same_order(tmp_path):
 
 def test_criteria_that_only_share_common_letters_are_left_out():
     assert find("EMG 검사", finder()) == [1]
+
+
+def test_a_query_that_no_criterion_answers_finds_nothing():
+    """One common ending is not an answer: 지수 of 환산지수."""
+    assert find("38049 2026 환산지수 검사", finder()) == []
+    assert find("환산지수 검사", finder(answers={"환산지수검사": [2]})) == [2]

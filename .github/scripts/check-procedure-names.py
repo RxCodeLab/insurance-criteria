@@ -74,7 +74,9 @@ def main(url):
         assert browser[a]["procedure"] == note and browser[b]["procedure"] is None
         assert results[a]["procedure_name"] == {"english": en, "korean": ko} and results[b]["procedure_name"] is None
         for channel in (results, browser):
-            assert signature(channel[a]) == signature(channel[b])
+            # The similar rows follow the words that were typed. What writes the name is the same for both.
+            direct = [[row for row in signature(channel[i]) if row[0] != "semantic"] for i in (a, b)]
+            assert direct[0] == direct[1] != []
             assert channel[a]["documents"] == channel[b]["documents"]
             assert sum(key.startswith("mohw_benefit:") for _, key in signature(channel[a])) >= minimum, en
     for channel in (results, browser):

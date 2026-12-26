@@ -23,6 +23,8 @@ SCORE_STEPS = 255
 TITLE, TYPED, NAMED, BODY = 1.0, 1.0, 0.3, 0.3
 SATURATION, LENGTH = 1.2, 0.2
 BODY_LETTERS = 400
+# What a pair of letters that no criterion holds counts for in a query.
+UNKNOWN = 153
 
 _TOKEN = re.compile(r"[0-9]+|[a-z]+|[가-힣]+")
 _OUTSIDE = re.compile(r"[^0-9a-z가-힣]")
@@ -106,15 +108,17 @@ def find(query: str, load, limit: int = FINDER_LIMIT) -> list[int]:
     word = joined(query)
     if not word:
         return []
-    scores = collections.Counter()
+    scores, asked = collections.Counter(), 0
     for piece in sorted(pieces(query)):
         gaps, values = load(piece_bucket(piece))["pieces"].get(piece, ((), ()))
+        asked += max(values, default=UNKNOWN)
         position = -1
         for gap, value in zip(gaps, values):
             position += gap
             scores[position] += value
     first = load(piece_bucket(word))["answers"].get(word, [])
     # Below half of the best score the criteria only share common letters with the query.
+    # When the best holds less than a quarter of the query, nothing answers it.
     best = max(scores.values(), default=0)
-    ranked = sorted((position for position, score in scores.items() if 2 * score >= best), key=lambda position: (-scores[position], position))
+    ranked = sorted((position for position, score in scores.items() if 2 * score >= best and 4 * best >= asked), key=lambda position: (-scores[position], position))
     return list(dict.fromkeys([*first, *ranked]))[:limit]

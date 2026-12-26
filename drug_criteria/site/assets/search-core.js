@@ -1425,7 +1425,7 @@ async function sliceRecords(positions,load){
 }
 // Finds criteria from any wording: every pair of letters counts by how rare it is among the criteria. The build weighs
 // them (search/finder.py), so that a few small files rank everything. The constants must equal the Python ones.
-const FINDER_LIMIT=10;
+const FINDER_LIMIT=10,FINDER_UNKNOWN=153;
 const finderPlain=text=>String(text).normalize('NFKC').toLowerCase();
 const finderJoined=text=>finderPlain(text).replace(/[^0-9a-z가-힣]/g,'');
 function finderPieces(text){
@@ -1447,13 +1447,17 @@ async function findCriteria(query,load){
   const [first,...posted]=await Promise.all([file(word).then(({answers})=>own(answers,word)?answers[word]:[]),
     ...pieces.map(piece=>file(piece).then(({pieces})=>own(pieces,piece)?pieces[piece]:[[],[]]))]);
   const scores=new Map();
+  let asked=0;
   for(const [gaps,values] of posted){
     let position=-1;
+    asked+=values.length?Math.max(...values):FINDER_UNKNOWN;
     gaps.forEach((gap,index)=>{position+=gap;scores.set(position,(scores.get(position)||0)+values[index])});
   }
   // Below half of the best score the criteria only share common letters with the query.
-  const best=Math.max(0,...scores.values());
-  const ranked=[...scores].filter(([,score])=>2*score>=best).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([position])=>position);
+  // When the best holds less than a quarter of the query, nothing answers it.
+  let best=0;
+  for(const score of scores.values())if(score>best)best=score;
+  const ranked=[...scores].filter(([,score])=>2*score>=best&&4*best>=asked).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([position])=>position);
   return [...new Set([...first,...ranked])].slice(0,FINDER_LIMIT);
 }
 // The keys of the criteria found, best first, and their editions.
