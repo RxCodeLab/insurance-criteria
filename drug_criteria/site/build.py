@@ -9,6 +9,7 @@ from urllib.parse import quote, unquote
 
 from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
+from drug_criteria.contracts.lookup_scoring import unpacked_lookup
 from drug_criteria.contracts.reviewed_branch_records import reviewed_claims, reviewed_claims_pin
 from drug_criteria.contracts.site_series import series_name
 from drug_criteria.contracts.source_authorization import MANIFEST_PATH as SOURCE_MANIFEST_PATH
@@ -188,7 +189,8 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
     response_meta = response_default_meta(DATED_RESPONSE_DEFAULT, source_guard, coverage, lookup_bytes)
     search_collected = search_checked_through(inputs, groups)
     if response_meta:
-        pin, slices = criteria_slices(criteria_bytes, inputs.coverage, inputs.search_words, search_collected)
+        pin, slices = criteria_slices(criteria_bytes, inputs.coverage, inputs.search_words, search_collected,
+                                      unpacked_lookup(json.loads(lookup_bytes)) if lookup_bytes else None)
         response_meta += "\n" + slice_meta(pin)
         for label, keys in zip(("검색어가 없는 기준", "검색어를 쓰지 않는 기준"), word_gaps(criteria_bytes, inputs.search_words) if inputs.search_words else ()):
             print(f"{label} {len(keys)}개" + "".join(f"\n  {key}" for key in keys[:40]), file=sys.stderr)

@@ -78,12 +78,18 @@ def verify_search_slices(site, files, read_json):
             titles[entries[0][2]["key"]] = ({row["title"] for _, _, row in entries} | {member.get("title_display") for member in dated},
                                             {row.get("aliases") or "" for _, _, row in entries}, {row.get("class_header") or "" for _, _, row in entries},
                                             entries[0][2].get("page_path"))
-    if heads.keys() != {"build", "day", "classes", "heads"} or not re.fullmatch(r"\d{8}", heads["day"]) or len(heads["heads"]) != criteria_count or any(
+    if heads.keys() != {"build", "day", "classes", "heads", "words"} or not re.fullmatch(r"\d{8}", heads["day"]) or len(heads["heads"]) != criteria_count or any(
             head[0] not in titles[key][0] or head[1] not in titles[key][1] or heads["classes"][head[2]] not in titles[key][2]
             or (head[6] != [key] if titles[key][3] is None else f"criteria/{head[6]}.html" != titles[key][3])
             for key, head in zip(keys, heads["heads"])) or [
             key for _, key in sorted((head[5], key) for key, head in zip(keys, heads["heads"]))] != sorted(keys):
         raise ValueError("나눈 급여기준 검색 자료의 제목 목록이 전체 색인과 일치하지 않습니다.")
+    if (words := heads["words"]) is not None or "search-lookup.json" in files:
+        lookup, at = read_json((site / "search-lookup.json").read_bytes()), {key: position for position, key in enumerate(keys)}
+        places = lambda targets: sorted(at[key] for key in {lookup["targets"][target][0] for target in targets} if key in at)
+        if words != {"scoring": lookup["scoring"], "generic": lookup["generic"], "formless": places(lookup["formless"]),
+                     "forms": {name: places(targets) for name, targets in lookup["forms"].items()}}:
+            raise ValueError("나눈 급여기준 검색 자료의 낱말 규칙이 유사 기준 조회와 일치하지 않습니다.")
     for number in numbers["find"]:
         bucket = content[f"{ROOT}find/{number}.json"]
         if bucket.keys() != {"build", "pieces", "answers"} or any(

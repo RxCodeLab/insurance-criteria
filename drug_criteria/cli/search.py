@@ -20,7 +20,7 @@ from drug_criteria.contracts.site_series import (
     series_evidence, series_name, stay_line,
 )
 from drug_criteria.search.local import (
-    SIMILAR_NOTE, TIER_LABELS, TITLE_WORDS, CriterionGroup, benefit_candidates, offered_words, search_words, text_candidates, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
+    SIMILAR_NOTE, TIER_LABELS, TITLE_WORDS, CriterionGroup, benefit_candidates, near_candidates, offered_words, search_words, text_candidates, title_candidates, checked_lookup, collapse_search_whitespace, date_label, group_documents, lookup_candidates, matches,
     named_in_force, rank_criteria, rank_published, role_rank, search_phrase, stands,
 )
 from drug_criteria.contracts.criterion_codes import code_key, criterion_code_postings
@@ -662,12 +662,6 @@ def main() -> None:
         return all(facet_matches(facets, key, value) or key == "type" and value == "급여기준 (전체)"
                    for key, value in filters.items())
 
-    if coverage and target_day and not (brand or assignments or navigational or any(
-            qualifies(record) and named_in_force(record, effective) for record in records)):
-        silent = lookup if not any(map(qualifies, records)) else None
-        shown = [row for editions in by_key.values() for row in editions if qualifies(row)]
-        candidates = text_candidates(silent, [effective, *filter(None, [parsed["literal"] if drugs else typed])],
-                                     title_candidates(silent, effective, candidates, shown), shown)
     finder_keys, finder_files = search_records.read_published_finder(target_root)
     # Under a filter a criterion that writes the words is the answer.
     if finder_files:
@@ -675,6 +669,15 @@ def main() -> None:
         found = [] if filters and any(map(qualifies, records)) else find(
             finder_phrase(phrase), finder_files, passes=lambda position: not filters or finder_keys[position] in shown)
         candidates = replace(candidates, found=tuple(finder_keys[position] for position in found))
+    if coverage and target_day and not (brand or assignments or navigational or any(
+            qualifies(record) and named_in_force(record, effective) for record in records)):
+        silent = lookup if not any(map(qualifies, records)) else None
+        shown = [row for editions in by_key.values() for row in editions if qualifies(row)]
+        phrases = [effective, *filter(None, [parsed["literal"] if drugs else typed])]
+        if silent and candidates.found:
+            candidates = near_candidates(silent, candidates.found, phrases, candidates, shown)
+        else:
+            candidates = text_candidates(silent, phrases, title_candidates(silent, effective, candidates, shown), shown)
     if coverage and target_day:
         criterion_groups = rank_published(records, effective, candidates, records_of, brand=brand,
                                           assignments=assignments, qualifies=qualifies, code=code, navigational=navigational, typed=typed)

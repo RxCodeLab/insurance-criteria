@@ -540,6 +540,7 @@ ALLOWED_IMPORTS = {
     "site.annex": {"contracts.public_paths", "site.criterion", "site.data", "site.metadata"},
     "site.assets": set(),
     "site.build": {
+        "contracts.lookup_scoring",
         "search.criteria_slices",
         "contracts.criterion_codes", "contracts.hira_products", "contracts.reviewed_branch_records", "contracts.site_series", "contracts.source_authorization",
         "search.drug_targets", "search.indexes", "search.mfds_indexes", "search.names",

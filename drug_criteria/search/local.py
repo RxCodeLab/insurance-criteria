@@ -121,6 +121,8 @@ class Candidates:
     near: str = ""  # The word of nearest_word that the rows of semantic share.
     # What the finder ranks best for the typed words, and nothing when nothing answers them. None without a finder.
     found: tuple[str, ...] | None = None
+    # Criteria outside the finder's list that hold every word. They come last.
+    more: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -437,6 +439,23 @@ def text_candidates(lookup, phrases, candidates, rows):
         return replace(candidates, near=near, semantic=keys)
     return replace(candidates, texts=tuple(row for _, _, row in sorted(found.values(), key=lambda entry: entry[1])),
                    telling=tuple(dict.fromkeys(word for phrase in phrases for word in content_words(lookup, phrase))))
+
+
+def near_candidates(lookup, keys, phrases, candidates, rows):
+    """The finder says which criteria answer a query (keys), and the words in their titles and texts say in which order.
+    What else holds every word comes after them. The browser orders its first rows with the word rules alone, so a word
+    counts as known here when one of these criteria writes it (nearCandidates in search-core.js)."""
+    keys, rows = list(keys), list(rows)
+    listed, scoring = [row for row in rows if row["key"] in set(keys)], lookup["scoring"]
+    texts = [normalize_search_text(f"{row['title']} {row['body']}") for row in listed]
+    at = lambda targets: [keys.index(key) for key in keys if key in {lookup["targets"][target][0] for target in targets}]
+    words = {class_stem(scoring, word) for phrase in phrases for word in lookup_words(phrase)}
+    few = {"scoring": scoring, "generic": lookup["generic"], "title_terms": {}, "targets": [[key, ""] for key in keys],
+           "formless": at(lookup["formless"]), "forms": {name: at(targets) for name, targets in lookup["forms"].items()},
+           "terms": {word: 1 for word in words if any(word in text for text in texts)}}
+    both = lambda known, held: text_candidates(known, phrases, title_candidates(known, phrases[0], candidates, held), held)
+    more = both(lookup, [row for row in rows if row["key"] not in set(keys)])
+    return replace(both(few, listed), semantic=candidates.semantic, near=candidates.near, more=(*more.titles, *more.texts))
 
 
 def search_words(lookup, phrase):
@@ -823,7 +842,17 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
             if len(similar) == LOOKUP_LIMIT:
                 break
     # Of the closest rows, those in force on the care date come first. Each part keeps its order by score.
-    return [*direct, *sorted(similar, key=lambda group: not in_force(group.records[0]))]
+    more, taken = [], {group.records[0]["key"] for group in similar}
+    for row in candidates.more:
+        if len(more) == LOOKUP_LIMIT:
+            break
+        if found.get(row["key"]) or row["key"] in taken:
+            continue
+        records = sorted((record for record in records_of(row["key"]) if qualifies(record)), key=member_key)
+        if records and not files_opposite(records[0], phrase):
+            taken.add(row["key"])
+            more.append(CriterionGroup("semantic", records, near_label(""), records[0], records[0]))
+    return [*direct, *sorted(similar, key=lambda group: not in_force(group.records[0])), *more]
 
 
 def group_documents(records: list[dict]) -> list[list[dict]]:

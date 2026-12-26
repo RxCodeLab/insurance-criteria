@@ -462,18 +462,23 @@ function rankedCriteria(terms){
       Object.entries(parsed.filters).every(([key,value])=>filterMatches(criterionFacets(record),key,value));
     const assignments=view?.assignmentDay===coverageDates.current()?view.assignments:new Map();
     const navigational=view?.assignmentDay===coverageDates.current()?view.navigational:new Map();
+    // Under a filter a criterion that writes the words is the answer.
+    const asked=view?.query===terms.join(' '),filtered=Object.keys(activeFilters).length||Object.keys(parsed.filters).length;
+    const places=!asked||!view.found?null:!filtered?view.places||null:records.some(qualifies)?new Map():
+      foundAmong(view,new Set((rows||[]).filter(qualifies).map(({key})=>key)));
     if(responsePin&&datedStatus()==='ready'&&!records.length&&!brand&&!assignments.size&&!navigational.size)
       candidates=SearchCore.benefitCandidates(data.lookup.value,effective[0]||'',candidates,rows||[],standing);
     if(!brand&&!assignments.size&&!navigational.size&&
        !records.some(record=>qualifies(record)&&SearchCore.namedInForce(record,effective[0]||'',standing))){
-      const silent=records.some(qualifies)?null:data.lookup.value,shown=(rows||[]).filter(qualifies);
-      candidates=SearchCore.titleCandidates(silent,effective[0]||'',candidates,shown,standing);
-      candidates=SearchCore.textCandidates(silent,[effective[0]||'',reading].filter(Boolean),candidates,shown,standing);
+      const held=records.some(qualifies),silent=held?null:data.lookup.value,shown=(rows||[]).filter(qualifies);
+      const phrases=[effective[0]||'',reading].filter(Boolean);
+      if(!held&&places?.size&&view.wordRules)candidates=SearchCore.nearCandidates(view.wordRules,places,data.criteria.partial?null:silent,phrases,candidates,shown,standing);
+      else{
+        candidates=SearchCore.titleCandidates(silent,effective[0]||'',candidates,shown,standing);
+        candidates=SearchCore.textCandidates(silent,phrases,candidates,shown,standing);
+      }
     }
-    // Under a filter a criterion that writes the words is the answer.
-    const filtered=Object.keys(activeFilters).length||Object.keys(parsed.filters).length;
-    if(view?.query===terms.join(' '))candidates={...candidates,
-      found:!view.found||!filtered?view.found:records.some(qualifies)?[]:foundAmong(view,new Set((rows||[]).filter(qualifies).map(({key})=>key)))};
+    if(asked)candidates={...candidates,found:places?[...places.keys()]:view.found};
     const ranked=SearchCore.rankPublished(records,effective[0]||'',candidates,key=>data.criteria.byKey.get(key)||[],
       {brand,assignments,qualifies,code:codeKey(effective[0]||''),state:rankState,navigational,typed});
     // Until the finder answers, the rows it is about to replace are not shown.

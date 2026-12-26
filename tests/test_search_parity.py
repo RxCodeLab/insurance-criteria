@@ -1,6 +1,7 @@
 import json
 import re
 import subprocess
+from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
 
@@ -918,6 +919,23 @@ console.log(JSON.stringify([asked.map(phrases=>read(phrases)),read(asked[0],{...
     assert browser == list(WORDS_TOGETHER.values())
     first, *_ = WORDS_TOGETHER
     assert coded == [] and not search.text_candidates(read, first, search.Candidates(codes=("one",)), rows).texts
+    # The finder's list is put in order by the same words, with and without the lookup. What it does not list comes after it.
+    listed, places = ["far", "ended", "near", "title", "one"], {key: at for at, key in enumerate(keys)}
+    rules = {"scoring": read["scoring"], "generic": read["generic"], "forms": {"injection": [places["shot"]]},
+             "formless": [places[key] for key in keys if key not in ("shot", "tablet")]}
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{lookup,rows,phrases,listed,rules,places}=JSON.parse(fs.readFileSync(0)),checked=core.checkedLookup(lookup);
+const records=rows.map(row=>core.searchableCriterion(row)),state=row=>row.care_state,at=new Map(listed.map(key=>[key,places[key]]));
+const order=(lookup,held)=>{const found=core.nearCandidates(rules,at,lookup,phrases,{codes:[],relations:[],semantic:[]},held,state);
+  return core.rankPublished([],phrases[0],{...found,found:listed},key=>held.filter(row=>row.key===key),{brand:null,assignments:new Map(),qualifies:()=>true,code:'',state}).map(([row])=>row.key)};
+console.log(JSON.stringify([order(null,records.filter(({key})=>listed.includes(key))),order(checked,records)]))"""
+    early, late = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True,
+        input=json.dumps({"lookup": lookup, "rows": rows, "phrases": first, "listed": listed, "rules": rules, "places": places})).stdout)
+    near = replace(search.near_candidates(read, listed, first, search.Candidates(), rows), found=tuple(listed))
+    ranked = search.rank_published([], first[0], near, lambda key: [item for item in rows if item["key"] == key], brand=None,
+                                   assignments={}, qualifies=lambda item: True, code="")
+    assert early == ["title", "ended", "far", "near", "one"]
+    assert late == [group.records[0]["key"] for group in ranked] == [*early, "typed"]
     # They come after a text that holds the phrase and before the similar ones, and say how they were found.
     # A title that says none of the words is only similar, after a similar one whose title does.
     found = search.text_candidates(read, first, search.Candidates(semantic=("far", "one")), rows)

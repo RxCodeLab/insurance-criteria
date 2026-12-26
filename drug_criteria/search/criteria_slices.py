@@ -87,6 +87,15 @@ def _heads(keys: list[str], criteria_rows: dict, view: dict, day: str) -> dict:
     return {"day": day, "classes": list(classes), "heads": heads}
 
 
+def _word_rules(lookup: dict | None, at: dict[str, int]) -> dict | None:
+    """What the browser needs to order the criteria of the finder by their words, before the lookup arrives."""
+    if lookup is None:
+        return None
+    places = lambda targets: sorted(at[key] for key in {lookup["targets"][target][0] for target in targets} if key in at)
+    return {"scoring": lookup["scoring"], "generic": lookup["generic"], "formless": places(lookup["formless"]),
+            "forms": {name: places(targets) for name, targets in lookup["forms"].items()}}
+
+
 def _gaps(positions: list[int]) -> list[int]:
     return [position - previous for previous, position in zip([-1, *positions], positions)]
 
@@ -116,8 +125,8 @@ def _findable(newest: dict, typed: list[str]) -> dict:
     return {"titles": [newest["title"]], "typed": typed, "filed": f'{filed} {newest.get("aliases") or ""}', "body": newest["body"]}
 
 
-def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None = None, day: str = "") -> tuple[dict, dict[str, bytes]]:
-    """day is the care date a search page opens on. A broad word is quick on that day."""
+def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None = None, day: str = "", lookup: dict | None = None) -> tuple[dict, dict[str, bytes]]:
+    """day is the care date a search page opens on. A broad word is quick on that day. lookup gives the word rules."""
     words = search_words or {"criteria": {}, "names": {}, "answers": {}}
     build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:12]
     rows, view = json.loads(criteria), json.loads(coverage)
@@ -156,7 +165,7 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
              f"{SLICE_ROOT}keys.json": _encoded({"build": build, "keys": keys}),
-             f"{SLICE_ROOT}heads.json": _encoded({"build": build, **_heads(keys, criteria_rows, view, day or view["as_of"])}),
+             f"{SLICE_ROOT}heads.json": _encoded({"build": build, **_heads(keys, criteria_rows, view, day or view["as_of"]), "words": _word_rules(lookup, at)}),
              **found,
              **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},
              **{f"{SLICE_ROOT}blocks/{number}.json": _encoded({"build": build, "criteria": block})

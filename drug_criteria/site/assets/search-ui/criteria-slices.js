@@ -78,18 +78,18 @@ async function readFinder(current){
   // A small file that never arrives must not leave the page waiting.
   const late=new Promise((_,reject)=>setTimeout(reject,finderWait,new Error('찾기 파일 응답 시간이 초과되었습니다.')));
   const found=await Promise.race([SearchCore.foundSlices(SearchCore.finderPhrase(current.query),sliceFile),late]).catch(error=>{console.error(error);return {keys:null,raw:[]}});
-  current.scored=found.scored;
+  Object.assign(current,{scored:found.scored,wordRules:found.words,places:found.places});
   current.found=found.keys;
   if(current===view&&coreArrived)updateCriteria();
   return found;
 }
 // What the finder ranks best among the criteria that pass the filters. It numbers the criteria by series, class and key.
-function foundAmong({found,scored},shown){
+function foundAmong({found,scored,places},shown){
   // With part of the index the places are not known yet.
-  if(!scored||data.criteria.partial)return found.filter(key=>shown.has(key));
+  if(!scored||data.criteria.partial)return new Map(found.filter(key=>shown.has(key)).map(key=>[key,places?.get(key)]));
   const order=([key,[{series='',class_no}]])=>[series,class_no,key];
   const keys=[...data.criteria.byKey].map(order).sort((a,b)=>SearchCore.compareKeys(a,b)).map(([,,key])=>key);
-  return SearchCore.finderRanked(scored,position=>shown.has(keys[position])).map(position=>keys[position]);
+  return new Map(SearchCore.finderRanked(scored,position=>shown.has(keys[position])).map(position=>[keys[position],position]));
 }
 // A product name puts the criteria of its ingredient first, and beside them what is merely similar is another drug.
 let namesWait=1500;
