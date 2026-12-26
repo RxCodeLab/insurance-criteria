@@ -991,6 +991,11 @@ def printed_table(text, tables):
              "annex_only": True, "table_only": True, "locator": {"comparison": place, "new": place}}]
 
 
+def attachment_tables(path, fmt):
+    tables = sheet_tables(path) if fmt == "xlsx" else _rhwp_json(path, "export-tables")["tables"]
+    return [side_by_side(table) or table for table in tables]
+
+
 def common_heading(instructions):
     """The part and chapter that every instruction names, for a comparison table that prints no heading."""
     found = {match.groups() for item in instructions if (match := INSTRUCTION_HEADING.match(item["text"].strip()))}

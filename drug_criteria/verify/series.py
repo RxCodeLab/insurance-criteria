@@ -13,7 +13,7 @@ from drug_criteria.contracts.onc_titles import (
 from drug_criteria.contracts.paths import BENEFIT_STAYS, LEDGER_SUCCESSIONS
 from drug_criteria.contracts.site_series import SERIES_LABELS, STAY_ACTIONS, hira_attribution, printed_pages
 from drug_criteria.infra.common import file_sha256, today_kst, validate_credential_fields
-from drug_criteria.l1.benefit_inputs import parse_notice
+from drug_criteria.l1.benefit_inputs import notice_tables, parse_notice
 from drug_criteria.l1.benefit_rules import rule_rows
 from drug_criteria.l1.mohw_benefit import consolidate
 from drug_criteria.parsing.hira_dates import dates, notice_no
@@ -26,6 +26,7 @@ from drug_criteria.parsing.hira_onc_history import COMPILATION, COMPILATION_URL,
 from drug_criteria.parsing.hira_onc_pdf import (
     ONC_LINK_SECTIONS, ONC_SECTION_ALIASES, ONC_SECTION_PARENTS, onc_book_sections, onc_tumor_contents, pdf_baseline,
 )
+from drug_criteria.parsing.printed_tables import placed_tables
 from drug_criteria.sources.hira.boards import detail_attachments, notice_detail_hash, validate_detail
 from drug_criteria.sources.hira.cache import decode_cache_text, format_of, missing_attachment
 from drug_criteria.sources.law.benefit import version_dir
@@ -46,7 +47,7 @@ def checked_date(value):
 
 def load_benefit(data):
     versions = json.loads((data / "versions_benefit.json").read_text(encoding="utf-8"))
-    normalized, attachments, instructions = [], {}, {}
+    normalized, attachments, instructions, tables = [], {}, {}, {}
     sequences = set()
     raw = data / "raw_benefit"
     for version in versions:
@@ -56,6 +57,7 @@ def load_benefit(data):
         sequences.add(seq)
         notice = parse_notice(version, raw, require_verified=True)
         normalized.append(notice)
+        tables.update(notice_tables(version, raw))
         meta = (version_dir(version, raw) / "meta.json").read_bytes()
         if sha256(meta).hexdigest() != notice["manifest_sha256"]:
             raise ValueError(f"보험급여 고시 파싱 중 첨부 목록이 바뀌었습니다 ({seq})")
@@ -74,7 +76,7 @@ def load_benefit(data):
                                stays=json.loads(BENEFIT_STAYS.read_bytes()))
     if not rows:
         raise ValueError("보험급여 고시에서 확인된 기준이 없습니다")
-    whole, rules = load_rules(data)
+    whole, rules = load_rules(data, tables)
     if {row["revision_id"] for row in whole} & {row["revision_id"] for row in rows}:
         raise ValueError("보험급여 개정 ID가 중복됩니다")
     documents = []
@@ -87,6 +89,10 @@ def load_benefit(data):
             document["checked_instructions"] = instructions[key]
         documents.append(document)
     documents += [series_document(row, "mohw_benefit", attachment_name=f"별표 {row['source']['annex']}".strip()) for row in whole]
+    for document in documents:
+        for entry in document["entries"]:
+            if placed := placed_tables(entry["body"], tables):
+                entry["tables"] = placed
     counts = dict(series_counts(rows))
     counts.update(revisions=len(rows), ledger_rows=len(rows), unplaced=len(issues),
                   first_issued=min(version["발령일자"] for version in versions),
@@ -99,13 +105,13 @@ def load_benefit(data):
     return documents, counts
 
 
-def load_rules(data):
-    """The criteria of the notices that print their whole rule, and what was read of each notice."""
+def load_rules(data, tables):
+    """The criteria of the notices that print their whole rule, and what was read of each notice. Adds their tables."""
     listing = data / "versions_benefit_rules.json"
     if not listing.exists():
         return [], {}
     versions = validate_credential_fields(json.loads(listing.read_text(encoding="utf-8")))
-    rows, compared = rule_rows(versions, data / "raw_benefit_rules")
+    rows, compared = rule_rows(versions, data / "raw_benefit_rules", tables)
     print("전문 고시 별표 글자 대조: 같음 {same}건, 법제처 본문이 다른 판 {differing}건, 법제처 본문 없음 {unprinted}건".format(
         **{key: compared[key] for key in ("same", "differing", "unprinted")}))
     rules = {}

@@ -4,6 +4,7 @@ import unicodedata
 from collections import Counter
 
 from drug_criteria.parsing.documents import ExtractionError, _document_events, _rhwp_json
+from drug_criteria.parsing.printed_tables import printed_tables
 from drug_criteria.parsing.table_grid import _render_table_grid
 from drug_criteria.parsing.table_placement import _nested_cell_lines
 
@@ -117,6 +118,16 @@ def annex_parts(path, title, how):
             break
         blocks.pop(0)
     return divided(blocks, how), whole
+
+
+def annex_tables(blocks, how):
+    """The tables of an annex as the parts print them."""
+    tables = [block for block in blocks if isinstance(block, dict)]
+    if how == "groups":
+        table = max(tables, key=lambda item: item["rows"] * item["cols"])
+        heading, groups = grouped_rows(table)
+        tables += [rows_table(table, [*range(heading), *rows]) for _, rows in groups]
+    return printed_tables(tables)
 
 
 def annex_letters(blocks):

@@ -111,7 +111,8 @@ UNSAFE_NAMES = {
 
 ALLOWED_IMPORTS = {
     "contracts.benefit_rules": set(),
-    "parsing.benefit_rules": {"parsing.documents", "parsing.table_grid", "parsing.table_placement"},
+    "parsing.benefit_rules": {"parsing.documents", "parsing.printed_tables", "parsing.table_grid", "parsing.table_placement"},
+    "parsing.printed_tables": {"contracts.table_records", "contracts.text_normalization", "parsing.table_grid"},
     "sources.law.benefit_rules": {"contracts.benefit_rules", "infra.checked_files", "infra.common", "sources.law.benefit",
                                   "sources.law.drug"},
     "l1.benefit_rules": {"contracts.benefit_rules", "contracts.notice_links", "l1.benefit_records", "parsing.benefit",
@@ -403,7 +404,7 @@ ALLOWED_IMPORTS = {
     "contracts.notice_links": set(),
     "l1.benefit_inputs": {
         "contracts.notice_links", "contracts.instruction_placements", "contracts.reviewed_branch_records", "infra.common",
-        "parsing.benefit", "parsing.benefit_rulebook", "parsing.documents", "sources.law.benefit",
+        "parsing.benefit", "parsing.benefit_rulebook", "parsing.documents", "parsing.printed_tables", "sources.law.benefit",
         "sources.law.renditions",
     },
     "l1.benefit_lists": {"l1.benefit_patch"},
@@ -667,7 +668,7 @@ ALLOWED_IMPORTS = {
                            "infra.common"},
     "verify.series": {
         "contracts.onc_titles", "contracts.paths", "contracts.site_series", "infra.common", "verify.onc_notices", "l1.benefit_inputs", "l1.benefit_rules", "l1.mohw_benefit",
-        "parsing.hira_dates", "parsing.hira_guideline", "parsing.hira_guideline_pdf", "parsing.hira_onc", "parsing.hira_onc_history", "parsing.hira_onc_pdf", "sources.hira.boards", "sources.hira.cache", "sources.law.benefit",
+        "parsing.hira_dates", "parsing.hira_guideline", "parsing.hira_guideline_pdf", "parsing.hira_onc", "parsing.hira_onc_history", "parsing.hira_onc_pdf", "parsing.printed_tables", "sources.hira.boards", "sources.hira.cache", "sources.law.benefit",
     },
     "verify.tables": {
         "contracts.criteria_constants", "contracts.table_records", "contracts.table_text",

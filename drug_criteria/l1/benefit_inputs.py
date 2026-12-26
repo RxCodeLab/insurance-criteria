@@ -11,11 +11,13 @@ from drug_criteria.parsing.benefit import (
     SHADOW_PARSER_VERSION,
     RANK,
     analyze_attachment,
+    attachment_tables,
     compact,
     instruction_targets,
 )
 from drug_criteria.parsing.benefit_rulebook import CHAPTER_TABLES, rulebook
 from drug_criteria.parsing.documents import ExtractionError
+from drug_criteria.parsing.printed_tables import printed_tables
 from drug_criteria.sources.law.benefit import clean_attachment_url, completed_benefit_meta_valid, version_dir
 from drug_criteria.sources.law.renditions import _normalized_stem
 
@@ -28,6 +30,18 @@ def source_for(version, attachment=None):
             "attachment_sha256": attachment["sha256"] if attachment else None,
             "attachment_ordinal": attachment["ordinal"] if attachment else None,
             "sequence": seq}
+
+
+def notice_tables(version, raw_dir):
+    """The tables of the attachments of a notice, by the text a criterion prints for them."""
+    directory, found = version_dir(version, raw_dir), {}
+    for attachment in json.loads((directory / "meta.json").read_text(encoding="utf-8"))["attachments"]:
+        if attachment["format"] in {"hwp", "hwpx", "xlsx"}:
+            try:
+                found.update(printed_tables(attachment_tables(directory / attachment["stored_name"], attachment["format"])))
+            except (OSError, ExtractionError):
+                continue  # parse_notice reports an attachment that cannot be read
+    return found
 
 
 def parse_notice(version, raw_dir=None, *, require_verified=False, shadow=False):

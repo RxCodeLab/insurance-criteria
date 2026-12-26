@@ -9,7 +9,7 @@ from drug_criteria.contracts.benefit_rules import BENEFIT_RULES, DEVICES, ENDED_
 from drug_criteria.contracts.notice_links import notice_url
 from drug_criteria.l1.benefit_records import item_id, make_revision
 from drug_criteria.parsing.benefit import printed_day
-from drug_criteria.parsing.benefit_rules import annex_parts, differing_letters, letters
+from drug_criteria.parsing.benefit_rules import annex_parts, annex_tables, differing_letters, letters
 from drug_criteria.sources.law.benefit import notice_order
 from drug_criteria.sources.law.benefit_rules import rule_folder
 
@@ -148,8 +148,8 @@ def official_text(value):
     return re.sub(r"<img[^>]*>(?:</img>)?", "", text)
 
 
-def rule_editions(versions, raw):
-    """The annexes with criteria of each edition, by rule, from the oldest."""
+def rule_editions(versions, raw, tables):
+    """The annexes with criteria of each edition, by rule, from the oldest. Their tables are added to those given."""
     read = cache(annex_parts)
     for rule in BENEFIT_RULES:
         editions, earlier = [], {}
@@ -165,6 +165,7 @@ def rule_editions(versions, raw):
                 if index in annexes:
                     raise ValueError(f"한 고시에 같은 별표가 둘 있습니다 ({version['발령번호']})")
                 parts, blocks = read(folder / attachment["stored_name"], annex["title"], how)
+                tables.update(annex_tables(blocks, how))
                 official = official_text(annex["text"])
                 differing = differing_letters(blocks, official) if letters(official) else None
                 # The centre sometimes leaves the text of an earlier edition on the page of a new one.
@@ -241,9 +242,10 @@ def build_rows(rule, editions):
     return rows, compared
 
 
-def rule_rows(versions, raw):
+def rule_rows(versions, raw, tables=None):
+    """The rows of every rule. The tables their texts print are added to the given ones, by text."""
     rows, compared = [], Counter()
-    for rule, editions in rule_editions(versions, raw):
+    for rule, editions in rule_editions(versions, raw, {} if tables is None else tables):
         found, counts = build_rows(rule, editions)
         rows += found
         compared += counts
