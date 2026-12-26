@@ -866,14 +866,19 @@ function textCandidates(lookup,phrases,candidates,rows,state){
 // The finder says which criteria answer a query, and the words in their titles and texts say in which order. words are the
 // word rules of heads.json and places the finder's positions by key, so the first rows and the full index give one order.
 // What else holds every word comes after them: more. lookup is null when a text already holds the whole phrase.
-function nearCandidates(words,places,lookup,phrases,candidates,rows,state){
+// A word typed together (관절주사) is read apart when these criteria write its parts.
+function nearCandidates(words,places,lookup,phrases,candidates,rows,state,everyday={}){
   const keys=[...places.keys()],listed=rows.filter(row=>places.has(row.key)),texts=listed.map(row=>normalizeSearchText(`${row.title} ${row.body}`));
   const at=positions=>keys.flatMap((key,index)=>positions.includes(places.get(key))?[index]:[]);
   const few={scoring:words.scoring,generic:words.generic,title_terms:{},targets:keys.map(key=>[key]),formless:at(words.formless),
     forms:Object.fromEntries(Object.entries(words.forms).map(([name,positions])=>[name,at(positions)])),
-    terms:Object.fromEntries(phrases.flatMap(lookupWords).map(word=>classStem(words.scoring,word)).filter(word=>texts.some(text=>text.includes(word))).map(word=>[word,1]))};
-  const both=(lookup,rows)=>textCandidates(lookup,phrases,titleCandidates(lookup,phrases[0],candidates,rows,state),rows,state);
-  const near=both(few,listed),more=lookup?both(lookup,rows.filter(row=>!places.has(row.key))):{};
+    terms:Object.create(null)};
+  for(const text of texts)for(const [word] of text.matchAll(/[가-힣]{2,}/g))for(const known of formBases(words.scoring,word))few.terms[known]=1;
+  const apart=phrases.map(phrase=>wordsApart(few,phrase,everyday));
+  const asked=[...new Set([officialPhrase(everyday,apart[0]),...apart])];
+  for(const word of asked.flatMap(lookupWords).map(word=>classStem(words.scoring,word)))if(texts.some(text=>text.includes(word)))few.terms[word]=1;
+  const both=(lookup,phrases,rows)=>textCandidates(lookup,phrases,titleCandidates(lookup,phrases[0],candidates,rows,state),rows,state);
+  const near=both(few,asked,listed),more=lookup?both(lookup,phrases,rows.filter(row=>!places.has(row.key))):{};
   return {...near,semantic:candidates.semantic,near:candidates.near,more:[...more.titles||[],...more.texts||[]].map(entry=>entry.row||entry)};
 }
 // A criterion in force that the phrase names. Without one, a title that holds every word of the query leads.

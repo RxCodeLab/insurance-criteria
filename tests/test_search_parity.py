@@ -936,6 +936,15 @@ console.log(JSON.stringify([order(null,records.filter(({key})=>listed.includes(k
                                    assignments={}, qualifies=lambda item: True, code="")
     assert early == ["title", "ended", "far", "near", "one"]
     assert late == [group.records[0]["key"] for group in ranked] == [*early, "typed"]
+    # "무릎인공관절" is read apart from what the listed criteria write, before and after the lookup has arrived.
+    joined = ("무릎인공관절",)
+    seen = json.loads(subprocess.run(["node", "-e", script.replace("held,state)", "held,state,JSON.parse(process.argv[2]))"), str(ASSETS / "search-core.js"),
+        json.dumps(EVERYDAY_NAMES)], check=True, text=True, capture_output=True,
+        input=json.dumps({"lookup": lookup, "rows": rows, "phrases": joined, "listed": listed, "rules": rules, "places": places})).stdout)[0]
+    near = search.near_candidates(read, listed, joined, search.Candidates(), rows)
+    assert seen == [group.records[0]["key"] for group in search.rank_published([], joined[0], replace(near, found=tuple(listed)),
+        lambda key: [item for item in rows if item["key"] == key], brand=None, assignments={}, qualifies=lambda item: True, code="")][:len(seen)]
+    assert seen[0] == "title"
     # They come after a text that holds the phrase and before the similar ones, and say how they were found.
     # A title that says none of the words is only similar, after a similar one whose title does.
     found = search.text_candidates(read, first, search.Candidates(semantic=("far", "one")), rows)

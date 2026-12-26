@@ -517,7 +517,7 @@ ALLOWED_IMPORTS = {
     "search.criterion_fields": {"contracts.site_series"},
     "search.finder": {"search.mfds_indexes"},
     "search.criteria_slices": {"contracts.coverage_dates", "contracts.site_series", "contracts.text_normalization", "search.criterion_fields", "search.finder", "search.mfds_indexes", "search.query_shape"},
-    "search.local": {"contracts.procedure_names", "contracts.criteria_constants", "contracts.lookup_scoring", "contracts.lookup_text",
+    "search.local": {"contracts.everyday_names", "contracts.procedure_names", "contracts.criteria_constants", "contracts.lookup_scoring", "contracts.lookup_text",
                      "contracts.criterion_codes", "contracts.source_authorization", "search.criterion_fields", "search.query_shape", "storage.search_records"},
     "search.response": {"contracts.code_tokens", "contracts.notice_links", "contracts.coverage_dates", "contracts.ontology_checks",
                         "contracts.site_series", "contracts.source_authorization", "contracts.lookup_text"},

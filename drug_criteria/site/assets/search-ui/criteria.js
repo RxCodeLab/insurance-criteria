@@ -472,7 +472,7 @@ function rankedCriteria(terms){
        !records.some(record=>qualifies(record)&&SearchCore.namedInForce(record,effective[0]||'',standing))){
       const held=records.some(qualifies),silent=held?null:data.lookup.value,shown=(rows||[]).filter(qualifies);
       const phrases=[effective[0]||'',reading].filter(Boolean);
-      if(!held&&places?.size&&view.wordRules)candidates=SearchCore.nearCandidates(view.wordRules,places,data.criteria.partial?null:silent,phrases,candidates,shown,standing);
+      if(!held&&places?.size&&view.wordRules)candidates=SearchCore.nearCandidates(view.wordRules,places,data.criteria.partial?null:silent,phrases,candidates,shown,standing,everydayWords);
       else{
         candidates=SearchCore.titleCandidates(silent,effective[0]||'',candidates,shown,standing);
         candidates=SearchCore.textCandidates(silent,phrases,candidates,shown,standing);

@@ -3,6 +3,7 @@ import unicodedata
 from dataclasses import dataclass, replace
 
 from drug_criteria.contracts.criteria_constants import ROLE_ORDER
+from drug_criteria.contracts.everyday_names import official_phrase
 from drug_criteria.contracts.procedure_names import procedure_map
 from drug_criteria.contracts.lookup_scoring import LOOKUP_VERSION, unpacked_lookup
 from drug_criteria.contracts.lookup_text import form_bases, lookup_words, query_forms
@@ -11,7 +12,7 @@ from drug_criteria.contracts.criterion_codes import code_key
 from drug_criteria.search.criterion_fields import class_display, date_label, phrase_fields
 from drug_criteria.search.query_shape import (
     ASKING, CANCER_FILED, collapse_search_whitespace, compact_name, criterion_facets, criterion_matches_brand, files_opposite, korean_phrase, normalize_query_text as normalize_search_text,
-    phrase_in, prose_in, prose_spots, search_phrase, solid_cancer, spaced_in, text_in, title_names_brand, names_cancer, starts_word, inside_word,
+    phrase_in, prose_in, prose_spots, search_phrase, solid_cancer, spaced_in, text_in, title_names_brand, names_cancer, starts_word, inside_word, words_apart,
 )
 
 
@@ -449,13 +450,17 @@ def near_candidates(lookup, keys, phrases, candidates, rows):
     listed, scoring = [row for row in rows if row["key"] in set(keys)], lookup["scoring"]
     texts = [normalize_search_text(f"{row['title']} {row['body']}") for row in listed]
     at = lambda targets: [keys.index(key) for key in keys if key in {lookup["targets"][target][0] for target in targets}]
-    words = {class_stem(scoring, word) for phrase in phrases for word in lookup_words(phrase)}
     few = {"scoring": scoring, "generic": lookup["generic"], "title_terms": {}, "targets": [[key, ""] for key in keys],
            "formless": at(lookup["formless"]), "forms": {name: at(targets) for name, targets in lookup["forms"].items()},
-           "terms": {word: 1 for word in words if any(word in text for text in texts)}}
-    both = lambda known, held: text_candidates(known, phrases, title_candidates(known, phrases[0], candidates, held), held)
-    more = both(lookup, [row for row in rows if row["key"] not in set(keys)])
-    return replace(both(few, listed), semantic=candidates.semantic, near=candidates.near, more=(*more.titles, *more.texts))
+           "terms": {known: 1 for text in texts for word in re.findall("[가-힣]{2,}", text) for known in form_bases(scoring, word)}}
+    # A word typed together (관절주사) is read apart when these criteria write its parts.
+    apart = [words_apart(few, phrase) for phrase in phrases]
+    asked = list(dict.fromkeys((official_phrase(apart[0]), *apart)))
+    few["terms"] |= {word: 1 for phrase in asked for word in (class_stem(scoring, word) for word in lookup_words(phrase))
+                     if any(word in text for text in texts)}
+    both = lambda known, said, held: text_candidates(known, said, title_candidates(known, said[0], candidates, held), held)
+    more = both(lookup, phrases, [row for row in rows if row["key"] not in set(keys)])
+    return replace(both(few, asked, listed), semantic=candidates.semantic, near=candidates.near, more=(*more.titles, *more.texts))
 
 
 def search_words(lookup, phrase):
