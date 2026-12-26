@@ -6,6 +6,7 @@ from drug_criteria.contracts.collection import HIRA_COLLECTION_RECEIPT, SOURCES
 from drug_criteria.contracts.coverage_dates import parse_date
 from drug_criteria.infra.common import validate_credential_fields, validate_notice_dates
 from drug_criteria.sources.law.benefit import benefit_publication_paths
+from drug_criteria.sources.law.benefit_rules import rule_publication_paths
 from drug_criteria.sources.law.drug import completed_meta_valid
 from drug_criteria.verify.law import notice_list_errors
 
@@ -52,6 +53,9 @@ def verify_benefit(data: Path) -> None:
         validate_notice_dates(item)
     for _ in benefit_publication_paths(versions, data / "raw_benefit"):
         pass
+    if (listing := data / "versions_benefit_rules.json").exists():
+        for _ in rule_publication_paths(validate_credential_fields(json.loads(listing.read_bytes())), data / "raw_benefit_rules"):
+            pass
 
 
 def verify_fallbacks(root: Path, succeeded: set[str], checkpoint: dict) -> None:

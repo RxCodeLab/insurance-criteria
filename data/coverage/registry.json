@@ -562,11 +562,12 @@
     ],
     "document_types": [
       "보건복지부 고시",
-      "HWP"
+      "HWP",
+      "HWPX"
     ],
-    "collect_mode": "audit",
-    "publish_mode": "audit",
-    "status": "audit",
+    "collect_mode": "checked",
+    "publish_mode": "full",
+    "status": "published",
     "reuse_basis": "제7조제2호",
     "reference_history": "8판 (연혁 7) · 0/0/0",
     "dependencies": [],
@@ -577,7 +578,8 @@
         "official_url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000217609",
         "role": "official"
       }
-    ]
+    ],
+    "scope_label": "조혈모세포이식 급여기준"
   },
   {
     "id": "65226",
@@ -592,12 +594,11 @@
     "document_types": [
       "보건복지부 고시",
       "HWP",
-      "HWPX",
-      "PDF"
+      "HWPX"
     ],
-    "collect_mode": "audit",
-    "publish_mode": "audit",
-    "status": "audit",
+    "collect_mode": "checked",
+    "publish_mode": "full",
+    "status": "published",
     "reuse_basis": "제7조제2호",
     "reference_history": "4판 (연혁 3) · 2/0/1",
     "dependencies": [],
@@ -608,7 +609,8 @@
         "official_url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000288578",
         "role": "official"
       }
-    ]
+    ],
+    "scope_label": "심실 보조장치 급여기준"
   },
   {
     "id": "26308",
@@ -1035,11 +1037,12 @@
     ],
     "document_types": [
       "보건복지부 고시",
-      "미확인"
+      "HWP",
+      "HWPX"
     ],
-    "collect_mode": "uncollected",
-    "publish_mode": "uncollected",
-    "status": "not_collected",
+    "collect_mode": "checked",
+    "publish_mode": "full",
+    "status": "published",
     "reuse_basis": "제7조제2호",
     "reference_history": "24판 (연혁 23) · 2/0/2",
     "dependencies": [],
@@ -1050,7 +1053,8 @@
         "official_url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000288522",
         "role": "official"
       }
-    ]
+    ],
+    "scope_label": "요양비 지급 기준"
   },
   {
     "id": "28462",
@@ -1064,11 +1068,12 @@
     ],
     "document_types": [
       "보건복지부 고시",
-      "미확인"
+      "HWP",
+      "HWPX"
     ],
-    "collect_mode": "uncollected",
-    "publish_mode": "uncollected",
-    "status": "not_collected",
+    "collect_mode": "checked",
+    "publish_mode": "full",
+    "status": "published",
     "reuse_basis": "제7조제2호",
     "reference_history": "22판 (연혁 21) · 2/0/1",
     "dependencies": [],
@@ -1079,7 +1084,8 @@
         "official_url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000276312",
         "role": "official"
       }
-    ]
+    ],
+    "scope_label": "장애인보조기기 급여 기준"
   },
   {
     "id": "78977",

@@ -43,6 +43,7 @@ BOOKS = {
 }
 PUBLIC_SOURCES = {
     "37382": "published", "2105208": "published", "hira-criteria": "published",
+    "37221": "published", "28462": "published", "28453": "published", "65226": "published",
     "hira-oncology": "link", "hira-guideline": "link", "hira-material-file": "link",
 }
 OFFICIAL_PATHS = {
@@ -682,7 +683,12 @@ def assemble_coverage(publication, series_documents, notes, page_slugs, *, mfds_
     if benefit_note:
         history = (f'{benefit_note["first_issued"]} 발령 고시부터 {horizon}까지 확인 · '
                    f'싣지 않은 변경 {benefit_note["unplaced"]:,}건 · 연속 이력 일부 미확인')
-        note_source(by_id["2105208"], len(members), benefit_note["ledger_rows"], history, "개정")
+        rules = benefit_note.get("rules", {})
+        note_source(by_id["2105208"], len(members) - sum(note["revisions"] for note in rules.values()),
+                    benefit_note["ledger_rows"], history, "개정")
+        for rule, note in rules.items():
+            note_source(by_id[rule], sum(member["item_id"] in note["items"] for member in members.values()), note["revisions"],
+                        f'{note["first_issued"]} 발령 고시부터 {horizon}까지 확인 · 급여 대상과 금액을 정한 별표', "개정")
     for series, (family, url, digest, _, edition) in BOOKS.items():
         if not by_series[series]:
             continue

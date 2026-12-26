@@ -14,6 +14,7 @@ from drug_criteria.contracts.paths import BENEFIT_STAYS, LEDGER_SUCCESSIONS
 from drug_criteria.contracts.site_series import SERIES_LABELS, STAY_ACTIONS, hira_attribution, printed_pages
 from drug_criteria.infra.common import file_sha256, today_kst, validate_credential_fields
 from drug_criteria.l1.benefit_inputs import parse_notice
+from drug_criteria.l1.benefit_rules import rule_rows
 from drug_criteria.l1.mohw_benefit import consolidate
 from drug_criteria.parsing.hira_dates import dates, notice_no
 from drug_criteria.parsing.hira_guideline import GuidelineBody, guideline_date
@@ -73,6 +74,9 @@ def load_benefit(data):
                                stays=json.loads(BENEFIT_STAYS.read_bytes()))
     if not rows:
         raise ValueError("보험급여 고시에서 확인된 기준이 없습니다")
+    whole, rules = load_rules(data)
+    if {row["revision_id"] for row in whole} & {row["revision_id"] for row in rows}:
+        raise ValueError("보험급여 개정 ID가 중복됩니다")
     documents = []
     for row in rows:
         source = row["source"]
@@ -82,6 +86,7 @@ def load_benefit(data):
         if key in instructions:
             document["checked_instructions"] = instructions[key]
         documents.append(document)
+    documents += [series_document(row, "mohw_benefit", attachment_name=f"별표 {row['source']['locator']['annex']}") for row in whole]
     counts = dict(series_counts(rows))
     counts.update(revisions=len(rows), ledger_rows=len(rows), unplaced=len(issues),
                   first_issued=min(version["발령일자"] for version in versions),
@@ -89,7 +94,30 @@ def load_benefit(data):
                   published_end_unknown=counts["end_unknown"],
                   title_unplaced=sum(row["reason"] == "제목 열 또는 셀을 판별할 수 없음" for row in issues),
                   instruction_unplaced=sum(row["reason"] == "개정 지시문을 대비표 항목과 연결할 수 없음" for row in issues))
+    if rules:
+        counts["rules"] = rules
     return documents, counts
+
+
+def load_rules(data):
+    """The criteria of the notices that print their whole rule, and what was read of each notice."""
+    listing = data / "versions_benefit_rules.json"
+    if not listing.exists():
+        return [], {}
+    versions = validate_credential_fields(json.loads(listing.read_text(encoding="utf-8")))
+    rows, compared = rule_rows(versions, data / "raw_benefit_rules")
+    print("전문 고시 별표 글자 대조: 같음 {same}건, 법제처 본문이 다른 판 {differing}건, 법제처 본문 없음 {unprinted}건".format(
+        **{key: compared[key] for key in ("same", "differing", "unprinted")}))
+    rules = {}
+    for version in versions:
+        note = rules.setdefault(version["행정규칙ID"], {"first_issued": version["발령일자"], "items": set(), "revisions": 0})
+        note["first_issued"] = min(note["first_issued"], version["발령일자"])
+    of = {version["행정규칙일련번호"]: version["행정규칙ID"] for version in versions}
+    for row in rows:
+        note = rules[of[row["source"]["sequence"]]]
+        note["items"].add(row["item_id"])
+        note["revisions"] += 1
+    return rows, rules
 
 
 def series_counts(rows):

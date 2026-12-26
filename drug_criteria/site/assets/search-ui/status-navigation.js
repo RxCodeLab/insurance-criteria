@@ -154,7 +154,7 @@ function stateNotes(empty,localFailures){
       source.prepend(scope,' · ');
     }
     if(words.length)empty.append(el('h2','이 문구와 일치하는 결과 없음'),wordsNode(words));
-    else if(scopeValues.length)empty.append(el('h2',`${scopeValues.join(' · ')}에서 일치 결과 0건`),edit,source);
+    else if(scopeValues.length)empty.append(el('h2',`${scopeValues.join(' · ')}에서 일치 결과 0건`),source,el('p','여기에 없다고 해서 비급여라는 뜻은 아닙니다.'),edit);
     else{
       const note=el('p');
       note.append('기준명, 성분명, 제품명, 보험코드, 고시번호 또는 ',el('span','YYYY-MM-DD','nowrap'),' 형식의 시행일로 다시 검색해 보세요.');

@@ -83,7 +83,7 @@ PURE_MODULES = {
     "contracts.reviewed_branch_records", "contracts.product_names", "contracts.public_paths", "search.names", "contracts.relations",
     "verify.site_links",
     "search.response", "contracts.code_tokens", "contracts.ontology_checks",
-    "contracts.quantity_terms", "contracts.list_markers", "contracts.source_authorization", "contracts.treatment_line",
+    "contracts.benefit_rules", "contracts.quantity_terms", "contracts.list_markers", "contracts.source_authorization", "contracts.treatment_line",
     "contracts.portable_patterns",
 }
 PURE_STDLIB = {"decimal", "fractions", "itertools", "json", "operator", "__future__", "bisect", "collections", "collections.abc", "copy", "dataclasses", "hashlib", "re", "typing", "unicodedata", "xml.etree.ElementTree", "html", "html.parser", "datetime", "urllib.parse", "functools"}
@@ -110,6 +110,12 @@ UNSAFE_NAMES = {
 }
 
 ALLOWED_IMPORTS = {
+    "contracts.benefit_rules": set(),
+    "parsing.benefit_rules": {"parsing.documents", "parsing.table_grid", "parsing.table_placement"},
+    "sources.law.benefit_rules": {"contracts.benefit_rules", "infra.checked_files", "infra.common", "sources.law.benefit",
+                                  "sources.law.drug"},
+    "l1.benefit_rules": {"contracts.benefit_rules", "contracts.notice_links", "l1.benefit_records", "parsing.benefit",
+                         "parsing.benefit_rules", "sources.law.benefit", "sources.law.benefit_rules"},
     "sources.law.fee_list": {"sources.law.drug"},
     "cli.procedure_names": {"contracts.stage4b", "search.stage4b", "contracts.criterion_codes", "contracts.procedure_names", "infra.common",
                             "parsing.documents", "parsing.fee_list", "search.local", "search.query_shape",
@@ -265,7 +271,8 @@ ALLOWED_IMPORTS = {
     "cli.fetch_law": {"infra.collection_outcome", "sources.law.drug"},
     "cli.fetch_law_benefit": {
         "infra.collection_outcome",
-        "contracts.paths", "contracts.research_paths", "infra.attachment_refresh", "infra.checked_files", "sources.law.benefit", "storage.l1",
+        "contracts.paths", "contracts.research_paths", "infra.attachment_refresh", "infra.checked_files", "sources.law.benefit",
+        "sources.law.benefit_rules", "storage.l1",
     },
     "cli.fetch_qa_sources": {
         "contracts.paths", "infra.attachment_urls", "infra.checked_files", "infra.common",
@@ -353,7 +360,7 @@ ALLOWED_IMPORTS = {
     "contracts.product_names": set(),
     "contracts.collection": set(),
     "contracts.coverage_dates": set(),
-    "contracts.coverage_display": {"contracts.text_normalization"},
+    "contracts.coverage_display": {"contracts.benefit_rules", "contracts.text_normalization"},
     "contracts.public_paths": set(),
     "contracts.publication": {"contracts.site_series"},
     "contracts.site_series": set(),
@@ -652,14 +659,14 @@ ALLOWED_IMPORTS = {
     },
     "verify.book_text": {"contracts.lookup_scoring", "contracts.table_records"},
     "verify.collection_fallbacks": {"contracts.collection", "contracts.coverage_dates", "infra.common",
-                                    "sources.law.benefit", "sources.law.drug", "verify.law"},
+                                    "sources.law.benefit", "sources.law.benefit_rules", "sources.law.drug", "verify.law"},
     "verify.coverage": {"contracts.coverage_dates", "contracts.notice_links", "contracts.coverage_display", "contracts.hira_products", "contracts.paths",
                         "contracts.onc_titles", "contracts.site_series", "infra.common", "l1.benefit_succession",
                         "contracts.criterion_codes", "contracts.ledger_successions", "contracts.source_authorization", "verify.series"},
     "verify.onc_notices": {"storage.collection", "contracts.coverage_dates", "contracts.ledger", "contracts.onc_scope", "contracts.onc_titles",
                            "infra.common"},
     "verify.series": {
-        "contracts.onc_titles", "contracts.paths", "contracts.site_series", "infra.common", "verify.onc_notices", "l1.benefit_inputs", "l1.mohw_benefit",
+        "contracts.onc_titles", "contracts.paths", "contracts.site_series", "infra.common", "verify.onc_notices", "l1.benefit_inputs", "l1.benefit_rules", "l1.mohw_benefit",
         "parsing.hira_dates", "parsing.hira_guideline", "parsing.hira_guideline_pdf", "parsing.hira_onc", "parsing.hira_onc_history", "parsing.hira_onc_pdf", "sources.hira.boards", "sources.hira.cache", "sources.law.benefit",
     },
     "verify.tables": {

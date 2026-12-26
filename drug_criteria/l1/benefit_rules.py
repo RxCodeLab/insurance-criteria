@@ -1,0 +1,188 @@
+"""The dated history of the criteria in notices that print their whole rule at every amendment."""
+import json
+import re
+from collections import Counter
+from difflib import SequenceMatcher
+from functools import cache
+
+from drug_criteria.contracts.benefit_rules import BENEFIT_RULES, annex_division
+from drug_criteria.contracts.notice_links import notice_url
+from drug_criteria.l1.benefit_records import item_id, make_revision
+from drug_criteria.parsing.benefit import printed_day
+from drug_criteria.parsing.benefit_rules import annex_parts, differing_letters, letters
+from drug_criteria.sources.law.benefit import notice_order
+from drug_criteria.sources.law.benefit_rules import rule_folder
+
+RELATED = re.compile(r"\s*\((?:제[^()]*관련|[^()]*규정에 따른[^()]*)\)\s*$")
+DAY = r"(\d{4}|[`'‘’]\d{2})\s*[.년]\s*(\d{1,2})\s*[.월]\s*(\d{1,2})\s*[.일]?"
+LATER = re.compile(rf"다만\s*,?\s*(?P<scope>[^.]*?(?:\.\s*[^.다]{{0,40}})*?)(?:의\s*)?(?:개정\s*(?:규정|항목|사항))?\s*[은는]\s*{DAY}\s*부터\s*시행")
+ANNEX = re.compile(r"별표\s*(\d+(?:의\s*\d+)?)(?P<part>\s*제\s*\d+\s*호[^,별]*)?")
+ARTICLE = re.compile(r"제\s*\d+\s*조(?:의\s*\d+)?\s*\([^)]*\)")
+
+
+def own_addendum(text, number):
+    """The addendum of this amendment. The law centre prints those of every earlier one before it."""
+    parts = re.split(r"(?=부\s*칙\s*(?:<|&lt;))", text)
+    named = [part for part in parts if re.search(rf"제\s*{re.escape(number)}\s*호", part[:60])]
+    return named[-1] if named else parts[-1] if len(parts) == 1 else ""
+
+
+def annex_number(key):
+    """000402 is annex 4-2 (별표 4의2)."""
+    return f"{int(key[:4])}의{int(key[4:])}" if int(key[4:]) else str(int(key[:4]))
+
+
+def later_start(addendum, number):
+    """The day an annex starts when the addendum gives it one of its own, and the words when only a part of it waits."""
+    for match in LATER.finditer(addendum):
+        day = printed_day(match.groups()[1:])
+        for named in ANNEX.finditer(match["scope"]):
+            if re.sub(r"\s", "", named[1]) == number and day:
+                return (None, match[0]) if named["part"] else (day, "")
+    return None, ""
+
+
+def annex_articles(addendum, number):
+    """Articles of the addendum, other than the one on the first day, that name this annex."""
+    heads = list(ARTICLE.finditer(addendum))
+    texts = [addendum[head.start():after.start() if after else None].strip() for head, after in zip(heads, [*heads[1:], None])]
+    return [" ".join(text.split()) for text in texts
+            if "시행일" not in text[:20] and any(re.sub(r"\s", "", named[1]) == number for named in ANNEX.finditer(text))]
+
+
+def shared_letters(one, other):
+    one, other = letters(one), letters(other)
+    return SequenceMatcher(None, one, other, autojunk=False).find_longest_match().size
+
+
+def renamed_parts(old, new):
+    """A part that took the place of another under a like name is the same criterion. The likest pair goes first."""
+    found = {}
+    keys = [letters(name) for name in old], [letters(name) for name in new]
+    for tag, a, b, c, d in SequenceMatcher(None, *keys, autojunk=False).get_opcodes():
+        if tag != "replace":
+            continue
+        gone = [name for name in old[a:b] if letters(name) not in keys[1]]
+        come = [name for name in new[c:d] if letters(name) not in keys[0]]
+        pairs = sorted(((-shared_letters(before, after), m, n, before, after)
+                        for m, before in enumerate(gone) for n, after in enumerate(come)))
+        for shared, _, _, before, after in pairs:
+            if shared <= -2 and -shared * 10 >= 3 * min(len(letters(before)), len(letters(after))) and before not in found.values() and after not in found:
+                found[after] = before
+    return found
+
+
+def parts_without_heading(parts, held):
+    """A notice may leave out one heading, and the text of that part then stands at the end of the one before it."""
+    names = {letters(name) for name, _, _ in parts}
+    result = list(parts)
+    for name, text in held.items():
+        if letters(name) in names or len(letters(text)) < 40:
+            continue
+        for index, (other, body, place) in enumerate(result):
+            if other != name and body.rstrip().endswith(text.strip()):
+                rest = body.rstrip()[:-len(text.strip())].rstrip()
+                if letters(rest):
+                    result[index:index + 1] = [(other, rest, place), (name, text, place)]
+                    break
+    return result
+
+
+def official_text(value):
+    text = value if isinstance(value, str) else "\n".join(map(official_text, value or ()))
+    return re.sub(r"<img[^>]*>(?:</img>)?", "", text)
+
+
+def rule_editions(versions, raw):
+    """The annexes with criteria of each edition, by rule, from the oldest."""
+    read = cache(annex_parts)
+    for rule in BENEFIT_RULES:
+        editions = []
+        for version in sorted((item for item in versions if item["행정규칙ID"] == rule), key=notice_order):
+            folder = rule_folder(version, raw)
+            meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+            annexes = {}
+            for attachment in meta["attachments"]:
+                annex = meta["annexes"][str(attachment["ordinal"])]
+                index, how = annex_division(rule, annex["title"])
+                if index in annexes:
+                    raise ValueError(f"한 고시에 같은 별표가 둘 있습니다 ({version['발령번호']})")
+                parts, blocks = read(folder / attachment["stored_name"], annex["title"], how)
+                official = official_text(annex["text"])
+                differing = differing_letters(blocks, official) if letters(official) else None
+                annexes[index] = attachment, annex, parts, differing
+            editions.append((version, meta.get("supplement") or "", annexes))
+        yield rule, editions
+
+
+def build_rows(rule, editions):
+    """One row for each edition of a criterion in which its letters differ."""
+    _, path, _ = BENEFIT_RULES[rule]
+    rows, held, compared = [], {}, Counter()
+    seen = set()
+    for version, supplement, annexes in editions:
+        date, number = version["시행일자"], version["발령번호"]
+        addendum = own_addendum(official_text(supplement), number)
+        for index in seen - annexes.keys():
+            # The list of this edition lacks an annex that a later one prints again: nobody knows its text then.
+            if any(index in later for other, _, later in editions if other["시행일자"] > date):
+                for row in held[index].values():
+                    row["source"].setdefault("unverified_from", date)
+            else:
+                for row in held.pop(index).values():
+                    row["valid_to"] = date
+                seen.discard(index)
+        for index, (attachment, printed, parts, differing) in annexes.items():
+            compared["unprinted" if differing is None else "same" if differing <= 4 else "differing"] += 1
+            before = held.setdefault(index, {})
+            parts = parts_without_heading(parts, {name: row["text"] for name, row in before.items() if name})
+            names = [name for name, _, _ in parts]
+            if len(set(map(letters, names))) != len(names):
+                raise ValueError(f"별표에 같은 이름의 항목이 있습니다 ({number})")
+            renamed = renamed_parts(list(before), names)
+            same = {letters(name): name for name in before}
+            annex = annex_number(printed["key"])
+            start, waiting = later_start(addendum, annex)
+            start = start or date
+            articles = annex_articles(addendum, annex)
+            title = RELATED.sub("", " ".join(printed["title"].split()))
+            now = {}
+            for name, text, place in parts:
+                previous = before.pop(renamed.get(name) or same.get(letters(name), name), None)
+                heading = f"{name} ({title})" if name else title
+                if (previous and letters(previous["text"]) == letters(text) and letters(previous["title"]) == letters(heading)
+                        and "unverified_from" not in previous["source"]):
+                    now[name] = previous
+                    continue
+                source = {"publisher": "보건복지부", "notice_no": number, "issued": version["발령일자"],
+                          "url": notice_url(version["행정규칙일련번호"]), "sequence": version["행정규칙일련번호"],
+                          "attachment_sha256": attachment["sha256"], "attachment_ordinal": attachment["ordinal"],
+                          "locator": {"annex": annex, **place}}
+                if articles:
+                    source["addendum"] = articles
+                if waiting:
+                    source["date_note"] = waiting
+                identifier = previous["item_id"] if previous else item_id([rule, index, letters(name), start])
+                action = "변경" if previous else "신설" if index in seen else "baseline"
+                row = make_revision(identifier, {"제목": heading, "path": list(path)}, start, text, action, source)
+                if previous:
+                    row["supersedes"], previous["valid_to"] = previous["revision_id"], start
+                rows.append(row)
+                now[name] = row
+            for row in before.values():
+                row["valid_to"] = start
+            held[index] = now
+            seen.add(index)
+    return rows, compared
+
+
+def rule_rows(versions, raw):
+    rows, compared = [], Counter()
+    for rule, editions in rule_editions(versions, raw):
+        found, counts = build_rows(rule, editions)
+        rows += found
+        compared += counts
+    for row in rows:
+        if row["valid_to"] and row["valid_to"] <= row["valid_from"]:
+            raise ValueError(f"전문 고시 기준의 시행 구간이 올바르지 않습니다 ({row['title']})")
+    return rows, compared

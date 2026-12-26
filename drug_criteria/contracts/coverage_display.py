@@ -1,11 +1,12 @@
 import re
 import unicodedata
 
+from drug_criteria.contracts.benefit_rules import RULE_DOMAINS
 from drug_criteria.contracts.text_normalization import normalize_punctuation
 
 
 BENEFIT_SERIES = "mohw_benefit"
-BENEFIT_DOMAINS = ("행위", "치료재료", "요양병원", "호스피스", "신의료기술", "공공정책수가", "관리급여", "미분류")
+BENEFIT_DOMAINS = ("행위", "치료재료", "요양병원", "호스피스", "신의료기술", "공공정책수가", "관리급여", "요양비", "보조기기", "미분류")
 
 _SECTION = re.compile(
     r"^(I\. 행위|III\. 치료재료|IV\. 국민건강보험 요양급여의 기준에 관한 규칙 제10조에 의거 신의료기술로 신청된 .+"
@@ -34,6 +35,9 @@ def benefit_path(series: str, original_path: tuple[str, ...]) -> tuple[str, tupl
     path = tuple(title_display(part) for part in original_path)
     if not path or series != BENEFIT_SERIES:
         return "미분류", path
+    if path[0] in RULE_DOMAINS:
+        domain = RULE_DOMAINS[path[0]]
+        return domain, (domain, *path[1:])
     root = normalize_punctuation(unicodedata.normalize("NFKC", path[0]))
     match = _SECTION.match(root)
     if not match:

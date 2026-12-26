@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "version": {
+  "행정규칙일련번호": "2000000002549",
+  "시행일자": "20100927",
+  "발령일자": "20100927",
+  "발령번호": "2010-74",
+  "행정규칙명": "장애인보장구 보험급여 기준 등 세부사항"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=4700008",
+   "original_name": "annex-1.hwp",
+   "stored_name": "001_annex-1.hwp",
+   "format": "hwp",
+   "role": "annex",
+   "size": 32768,
+   "sha256": "31127cce9cbd285e03d6a7d25bcff83f5544187825e59596e04f17604364888e",
+   "status": "complete"
+  },
+  {
+   "ordinal": 2,
+   "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=4700011",
+   "original_name": "annex-2.hwp",
+   "stored_name": "002_annex-2.hwp",
+   "format": "hwp",
+   "role": "annex",
+   "size": 32768,
+   "sha256": "41d54602a3776c48f5274099c399dcf65e975035fb32f3d64ef8813cfb52f363",
+   "status": "complete"
+  }
+ ],
+ "annexes": {
+  "1": {
+   "key": "000100",
+   "title": "급여 대상 보장구 및 보험급여의 세부기준 (제2조제1항 관련)",
+   "text": ""
+  },
+  "2": {
+   "key": "000200",
+   "title": "보장구 유형별 처방·검수확인 전문의의 전문과목 (제3조제1항관련)",
+   "text": ""
+  }
+ },
+ "complete": true,
+ "supplement": "부칙 <제2010-74호,2010. 9. 27.>제1조(시행일) 이 고시는 공포한 날부터 시행한다."
+}

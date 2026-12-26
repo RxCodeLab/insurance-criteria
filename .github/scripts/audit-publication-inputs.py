@@ -7,6 +7,7 @@ import sys
 import urllib.parse
 from pathlib import Path
 from drug_criteria.sources.law.benefit import benefit_publication_paths, benefit_withdrawal_paths
+from drug_criteria.sources.law.benefit_rules import rule_publication_paths
 from drug_criteria.contracts.hira_products import PRODUCTS_FILE, PROVENANCE_FILE
 from drug_criteria.storage.hira_products import product_snapshot_path
 from drug_criteria.storage.material_observation import material_edition_paths
@@ -67,6 +68,7 @@ else:
     tracked = {Path(os.fsdecode(name)) for name in git_paths.split(b"\0") if name}
     tracked.update(Path("data") / name for name in (
         "versions.json", "collection.json", "qa_pending.json", "versions_benefit.json", "lineage_benefit.json", "board_benefit.json",
+        "versions_benefit_rules.json",
         PROVENANCE_FILE,
     ))
     if product_snapshot is not None:
@@ -74,6 +76,10 @@ else:
     benefit_raw = Path("data/raw_benefit")
     versions_benefit = json.loads(Path("data/versions_benefit.json").read_text(encoding="utf-8"))
     benefit_paths = set(benefit_publication_paths(versions_benefit, benefit_raw))
+    rules_listing = Path("data/versions_benefit_rules.json")
+    if rules_listing.is_file():
+        benefit_paths.update(rule_publication_paths(json.loads(rules_listing.read_text(encoding="utf-8")),
+                                                    Path("data/raw_benefit_rules")))
     old_benefit_paths = subprocess.check_output(
         ["git", "ls-files", "-z", "--cached", "--", str(benefit_raw)]
     )

@@ -41,7 +41,7 @@ def document_text(path, fmt):
             return "\n".join("".join(paragraph.itertext()) for paragraph in root.findall("./BODY/SECTION/P"))
         except (OSError, ParseError, ValueError) as exc:
             raise ExtractionError("HWPML 본문을 읽을 수 없습니다") from exc
-    return _extract_text_payload(path) if fmt in {"hwp", "hwpx"} else str(extract_pdf(path))
+    return _extract_text_payload(path)[0] if fmt in {"hwp", "hwpx"} else str(extract_pdf(path))
 
 
 def document_renditions(path, fmt):

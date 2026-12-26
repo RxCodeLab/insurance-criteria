@@ -3,7 +3,9 @@ import sys
 from contextlib import closing, nullcontext
 
 from drug_criteria.contracts.paths import BENEFIT_STAYS
-from drug_criteria.contracts.research_paths import BENEFIT_BOARD, BENEFIT_LINEAGE, BENEFIT_VERSIONS
+from drug_criteria.contracts.research_paths import (
+    BENEFIT_BOARD, BENEFIT_LINEAGE, BENEFIT_RULES_RAW, BENEFIT_RULES_VERSIONS, BENEFIT_VERSIONS,
+)
 from drug_criteria.infra.attachment_refresh import AttachmentRefresh
 from drug_criteria.infra.checked_files import write_checked_json
 from drug_criteria.infra.collection_outcome import CollectionFailuresRecorded, note_failure, run_fetch
@@ -11,6 +13,7 @@ from drug_criteria.sources.law.benefit import (
     fetch_portal, fetch_session, fetch_versions, list_versions, previous_benefit_versions, verify_lineage,
     with_board_notices,
 )
+from drug_criteria.sources.law.benefit_rules import collect_rules
 from drug_criteria.storage.l1 import read_json
 
 
@@ -66,6 +69,12 @@ def collect(args):
         write_checked_json(BENEFIT_LINEAGE, related)
         write_checked_json(BENEFIT_VERSIONS, versions)
         write_checked_json(BENEFIT_BOARD, posts)
+        if not selected:
+            try:
+                rules, fetched = collect_rules(BENEFIT_RULES_RAW, BENEFIT_RULES_VERSIONS)
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError):
+                raise SystemExit("요양비·장애인보조기기 등 전문 고시를 수집할 수 없습니다") from None
+            print(f"전문 고시 연혁 {len(rules)}건, 새로 받은 판 {fetched}건", flush=True)
 
 
 if __name__ == "__main__":

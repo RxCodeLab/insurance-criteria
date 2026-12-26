@@ -5,7 +5,7 @@ source_paths() {
   case "$1" in
     law) paths=(data/raw data/versions.json) ;;
     mfds) paths=(data/mfds data/cautions) ;;
-    benefit) paths=(data/raw_benefit data/versions_benefit.json data/lineage_benefit.json data/board_benefit.json) ;;
+    benefit) paths=(data/raw_benefit data/versions_benefit.json data/lineage_benefit.json data/board_benefit.json data/raw_benefit_rules data/versions_benefit_rules.json) ;;
     hira) paths=(data/raw_hira) ;;
     hira_products) paths=(data/hira_products data/hira_products.json data/hira_products.manifest.json) ;;
     *) return 2 ;;

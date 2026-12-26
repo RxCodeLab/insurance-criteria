@@ -1,0 +1,124 @@
+from collections import Counter
+
+import pytest
+
+from drug_criteria.contracts.benefit_rules import BENEFIT_RULES, DEVICES, HOME_CARE, TRANSPLANT, annex_division
+from drug_criteria.contracts.coverage_display import BENEFIT_DOMAINS, benefit_path
+from drug_criteria.l1.benefit_rules import (
+    annex_articles, annex_number, build_rows, later_start, own_addendum, parts_without_heading, renamed_parts,
+)
+from drug_criteria.parsing.benefit_rules import annex_letters, differing_letters, divided, tidy_name
+from drug_criteria.parsing.documents import ExtractionError
+
+
+def table(rows, **fields):
+    cells = [{"row": r, "col": c, "rowSpan": span, "colSpan": 1, "text": text, "isHeader": r == 0}
+             for r, c, span, text in rows]
+    return {"index": 0, "section": 0, "paragraph": 1, "rows": max(r + span for r, _, span, _ in rows),
+            "cols": 1 + max(c for _, c, _, _ in rows), "cells": cells, "cellCount": len(cells), **fields}
+
+
+def edition(day, number, *annexes, supplement=""):
+    return ({"시행일자": day, "발령일자": day, "발령번호": number, "행정규칙일련번호": "21000000" + day[2:]}, supplement, {
+        index: ({"ordinal": index + 1, "sha256": "a" * 64}, {"key": key, "title": title}, parts, 0)
+        for index, key, title, parts in annexes})
+
+
+TARGETS = (0, "000500", "요양비 지급 대상자(제8조 관련)")
+WORDS = "다음 요건을 모두 충족하고 공단에 신청하여 등록한 사람으로서 전문의가 치료가 필요하다고 인정한 사람 가운데 "
+
+
+def test_annexes_with_criteria_are_named_once_and_divide_by_their_kind():
+    assert annex_division(HOME_CARE, "요양비 지급 대상자(제8조 관련)") == (0, "rows")
+    assert annex_division(DEVICES, "보험급여 지급 대상자 기준(제3조제1항 관련)")[1] == "headings"
+    assert annex_division(TRANSPLANT, "조혈모세포이식 실시기관 기준") is None
+    titles = "조혈모세포이식 요양급여 대상자 일반기준", "조혈모세포이식 요양급여 대상자 질병별 기준", "선별급여대상자 요양급여비용 산정방법"
+    assert len({annex_division(TRANSPLANT, title)[0] for title in titles}) == 3
+
+
+def test_every_rule_stands_under_a_domain_of_the_catalogue():
+    for _, path, _ in BENEFIT_RULES.values():
+        domain, shown = benefit_path("mohw_benefit", path)
+        assert domain in BENEFIT_DOMAINS and shown[0] == domain
+
+
+def test_a_table_of_targets_gives_one_criterion_for_each_row():
+    blocks = [table([(0, 0, 1, "구  분"), (0, 1, 1, "대상자"), (1, 0, 1, "산소치료"), (1, 1, 1, "산소포화도 88% 이하"),
+                     (2, 0, 1, "양압기\n치료 서비스"), (2, 1, 1, "무호흡 지수 15 이상")])]
+    assert [(name, text) for name, text, _ in divided(blocks, "rows")] == [
+        ("산소치료", "산소포화도 88% 이하"), ("양압기 치료 서비스", "무호흡 지수 15 이상")]
+
+
+def test_rows_under_one_first_cell_stay_together_with_the_heading_and_the_note():
+    blocks = [table([(0, 0, 1, "분류"), (0, 1, 1, "기준액"), (1, 0, 2, "가. 팔 의지"), (1, 1, 1, "930,000"), (2, 1, 1, "1,530,000"),
+                     (3, 0, 1, "나. 다리 의지"), (3, 1, 1, "2,260,000"), (4, 0, 1, "비고: 부가세 포함")])]
+    arm, leg = divided(blocks, "groups")
+    assert arm[0] == "팔 의지" and "930,000" in arm[1] and "1,530,000" in arm[1] and "2,260,000" not in arm[1]
+    assert leg[0] == "다리 의지" and "분류 | 기준액" in leg[1] and leg[1].endswith("비고: 부가세 포함")
+
+
+def test_numbered_headings_divide_an_annex_and_other_text_before_them_stops_the_build():
+    blocks = ["1-1. 가군 전동휠체어", "보행이 어려운 사람", "4. 전지(이하 이 호에서 “전지”라 한다)", " 가. 1년 6개월이 지난 후"]
+    assert [name for name, _, _ in divided(blocks, "headings")] == ["가군 전동휠체어", "전지"]
+    with pytest.raises(ExtractionError):
+        divided(["머리말이 있는 별표", *blocks], "headings")
+    assert tidy_name("바.  다리  보조기") == "다리 보조기"
+
+
+def test_letters_are_counted_whatever_the_order_of_a_drawn_table():
+    blocks = ["요양비", table([(0, 0, 1, "산소"), (0, 1, 1, "88% 이하")])]
+    assert annex_letters(blocks) == Counter("요양비산소88이하")
+    assert differing_letters(blocks, "┌요양비┐ 88% 산│이하 소") == 0
+    assert differing_letters(blocks, "요양비 산소 89% 이하") == 2
+
+
+def test_the_likest_name_in_the_place_of_another_is_its_new_name():
+    assert renamed_parts(["전동휠체어", "전동스쿠터", "보청기"], ["가군 전동휠체어", "나군 전동휠체어", "의료용 스쿠터", "보청기"]) == {
+        "가군 전동휠체어": "전동휠체어", "의료용 스쿠터": "전동스쿠터"}
+    assert renamed_parts(["전방지지워커", "후방지지워커"], ["전방보행보조차", "후방보행보조차"]) == {
+        "전방보행보조차": "전방지지워커", "후방보행보조차": "후방지지워커"}
+    assert renamed_parts(["전동휠체어 및 전동스쿠터용 전지"], ["이동식전동리프트"]) == {}
+
+
+def test_a_part_whose_heading_the_notice_left_out_is_still_itself():
+    body = WORDS + "일반형 휠체어가 필요한 사람"
+    parts = parts_without_heading([("후방보행차", "강직이 있는 사람\n" + body, {})], {"수동휠체어": body, "후방보행차": "강직이 있는 사람"})
+    assert [(name, text) for name, text, _ in parts] == [("후방보행차", "강직이 있는 사람"), ("수동휠체어", body)]
+
+
+ADDENDUM = ("부칙 <제2020-1호, 2020. 1. 1.>제1조(시행일) 이 고시는 2020년 1월 1일부터 시행한다. 부칙 <제2023-123호, 2023. 7. 1.>"
+            "제1조(시행일) 이 고시는 공포한 날부터 시행한다. 다만, 제7조제2항제5호나목, 별표 5, 별표 6 제4호아목 2), 별지 제2호의7서식 "
+            "개정규정은 2024년 1월 1일부터 시행한다.제2조(적용례) 별표 6의 개정규정은 이 고시 시행 이후 발급된 처방전부터 적용한다.")
+
+
+def test_an_annex_with_its_own_first_day_starts_then_and_a_part_of_one_is_noted():
+    own = own_addendum(ADDENDUM, "2023-123")
+    assert own.startswith("부칙 <제2023-123호")
+    assert later_start(own, "5") == ("20240101", "")
+    day, words = later_start(own, "6")
+    assert day is None and "2024년 1월 1일부터 시행" in words
+    assert later_start(own, "4의2") == (None, "")
+    assert annex_articles(own, "6") == ["제2조(적용례) 별표 6의 개정규정은 이 고시 시행 이후 발급된 처방전부터 적용한다."]
+    assert annex_number("000402") == "4의2" and annex_number("000500") == "5"
+
+
+def test_a_history_follows_letters_not_spaces_and_a_later_day_of_the_annex():
+    rows, _ = build_rows(HOME_CARE, [
+        edition("20200101", "2020-1", (*TARGETS, [("산소치료", WORDS + "가", {})])),
+        edition("20210101", "2021-1", (*TARGETS, [("산소 치료", WORDS + " 가", {}), ("기도흡인기", WORDS + "나", {})])),
+        edition("20230701", "2023-123", (*TARGETS, [("산소치료", WORDS + "다", {})]), supplement=ADDENDUM)])
+    assert [(row["title"], row["valid_from"], row["valid_to"], row["action"]) for row in rows] == [
+        ("산소치료 (요양비 지급 대상자)", "20200101", "20240101", "baseline"),
+        ("기도흡인기 (요양비 지급 대상자)", "20210101", "20240101", "신설"),
+        ("산소치료 (요양비 지급 대상자)", "20240101", None, "변경")]
+    assert rows[0]["item_id"] == rows[2]["item_id"] and rows[2]["supersedes"] == rows[0]["revision_id"]
+
+
+def test_an_edition_whose_list_lacks_the_annex_leaves_its_text_unverified():
+    rows, _ = build_rows(HOME_CARE, [
+        edition("20190701", "2019-1", (*TARGETS, [("산소치료", WORDS, {})])),
+        edition("20200101", "2020-1"),
+        edition("20201201", "2020-2", (*TARGETS, [("산소치료", WORDS, {})]))])
+    first, second = rows
+    assert first["source"]["unverified_from"] == "20200101" and first["valid_to"] == "20201201"
+    assert second["item_id"] == first["item_id"] and "unverified_from" not in second["source"]
