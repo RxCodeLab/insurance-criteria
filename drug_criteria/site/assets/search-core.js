@@ -868,14 +868,23 @@ function textCandidates(lookup,phrases,candidates,rows,state){
 // A title that holds every typed word leads, listed or not. What else holds every word comes last: more. lookup is null when a text already holds the whole phrase.
 // A word typed together (관절주사) is read apart when these criteria write its parts.
 function nearCandidates(words,places,lookup,phrases,candidates,rows,state,everyday={}){
-  const keys=[...places.keys()],listed=rows.filter(row=>places.has(row.key)),texts=listed.map(row=>normalizeSearchText(`${row.title} ${row.body}`));
+  const keys=[...places.keys()],listed=rows.filter(row=>places.has(row.key)),texts=listed.map(row=>row.searchFields?`${row.searchFields[0]} ${row.searchFields[1]}`:normalizeSearchText(`${row.title} ${row.body}`));
   const at=positions=>keys.flatMap((key,index)=>positions.includes(places.get(key))?[index]:[]);
   const few={scoring:words.scoring,generic:words.generic,title_terms:{},targets:keys.map(key=>[key]),formless:at(words.formless),
     forms:Object.fromEntries(Object.entries(words.forms).map(([name,positions])=>[name,at(positions)])),
     terms:Object.create(null)};
-  for(const text of texts)for(const [word] of text.matchAll(/[가-힣]{2,}/g))for(const known of formBases(words.scoring,word))few.terms[known]=1;
+  // Only a word that shares two letters in a row with the query can matter, and the texts are long.
+  const seen=new Set(),read=asked=>{
+    const pairs=[...new Set(asked.flatMap(phrase=>Array.from(phrase.matchAll(/(?=([가-힣]{2}))/g),match=>match[1])))].filter(pair=>!seen.has(pair));
+    if(!pairs.length)return;
+    pairs.forEach(pair=>seen.add(pair));
+    const holding=new RegExp(`[가-힣]*(?:${pairs.join('|')})[가-힣]*`,'g');
+    for(const word of new Set(texts.flatMap(text=>text.match(holding)||[])))for(const known of formBases(words.scoring,word))few.terms[known]=1;
+  };
+  read([...phrases,...phrases.map(phrase=>officialPhrase(everyday,phrase)),...phrases.map(solidCancer)]);
   const apart=phrases.map(phrase=>wordsApart(few,phrase,everyday));
   const asked=[...new Set([officialPhrase(everyday,apart[0]),...apart])];
+  read([...asked,...asked.map(solidCancer)]);
   for(const word of asked.flatMap(lookupWords).map(word=>classStem(words.scoring,word)))if(texts.some(text=>text.includes(word)))few.terms[word]=1;
   const both=(lookup,phrases,rows)=>textCandidates(lookup,phrases,titleCandidates(lookup,phrases[0],candidates,rows,state),rows,state);
   const near=both(few,asked,listed),more=lookup?both(lookup,phrases,rows.filter(row=>!places.has(row.key))):{};
