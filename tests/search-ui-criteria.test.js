@@ -512,7 +512,7 @@ test('the dated representative heading has no badge from an ended body match',()
     return criterionNode(items);
   })()`);
   assert.equal(article.firstElementChild.textContent,'현행 기준');
-  assert.match(article.textContent,/다른 판의 본문 문구 일치.*2022-07-01 종료/);
+  assert.match(article.textContent,/입력한 말은 .+ 개정에 나옵니다 \(.*2022-07-01 종료\)/);
   const excerpt=article.children.find(node=>node.className==='document-match');
   assert.ok(article.children.findIndex(node=>node.className==='meta evidence-summary')<article.children.indexOf(excerpt));
   assert.equal(excerpt.children.find(node=>node.tagName==='MARK').textContent,'티눈제거술');

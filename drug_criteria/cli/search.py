@@ -110,10 +110,11 @@ def group_summary(group, badge=False):
         member = matched.get("coverageMember", {})
         start = member.get("valid_from") or matched["effective_date"]
         end = member.get("valid_to") or matched.get("valid_to")
-        when = ([f"{date_label(start)} 시행"] if start else []) + ([f"{date_label(end)} 종료"] if end else [])
-        summary = ", ".join([f"다른 판의 {summary}", matched["care_state"], *when])
-    # A title match, whole or word by word, is visible in the title itself; the browser card leaves it out too.
-    if (badge and group.tier != "related") or summary in ("제목 문구 일치", TITLE_WORDS):
+        when = ([f"{date_label(start)} 시행"] if start else []) + [f"{date_label(end)} 종료" if end else matched["care_state"]]
+        order = (matched["effective_date"] > heading["effective_date"]) - (matched["effective_date"] < heading["effective_date"])
+        summary = f"입력한 말은 {('다른', '이후', '이전')[order]} 개정에 나옵니다 ({', '.join(when)})"
+    # A title match, whole or word by word, is visible in the title itself, and the cancer beside it; the browser card leaves them out too.
+    if (badge and group.tier != "related") or summary in ("제목 문구 일치", "암종 일치", TITLE_WORDS):
         summary = ""
     return summary
 

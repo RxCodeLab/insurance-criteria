@@ -2,6 +2,8 @@ const roleRanks=__ROLE_RANKS__;
 const roleRank=role=>roleRanks[role]??Object.keys(roleRanks).length;
 const byRole=(a,b)=>roleRank(a.role)-roleRank(b.role)||a.ordinal-b.ordinal;
 function groupDocuments(records){return groupsBy(records,'sequence').map(items=>items.sort(byRole)).sort((a,b)=>byNewest(a[0],b[0]))}
+// The stored text of a table parts its cells with bars.
+const cellsApart=text=>text.replaceAll(' | ',' · ');
 function documentMatch(record,terms,words=[]){
   const lined=record.body.trim().replace(/\s+/g,space=>space.includes('\n')?'\n':' '),body=lined.replaceAll('\n',' '),folded=body.toLowerCase();
   let hit;
@@ -14,10 +16,10 @@ function documentMatch(record,terms,words=[]){
     if(shown)match.append('…');
     for(const [at,to] of marks){
       if(at<shown)continue;
-      match.append(body.slice(shown,at),el('mark',body.slice(at,to)));
+      match.append(cellsApart(body.slice(shown,at)),el('mark',body.slice(at,to)));
       shown=to;
     }
-    match.append(body.slice(shown,end),end<body.length?'…':'');
+    match.append(cellsApart(body.slice(shown,end)),end<body.length?'…':'');
     return match;
   }
   const date=dateLabel(record.effective_date);

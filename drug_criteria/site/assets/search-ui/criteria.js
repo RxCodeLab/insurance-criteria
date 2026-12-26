@@ -264,12 +264,14 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false,fir
   },'rev'));
   return revision;
 }
-function matchEditionLabel(record,type){
+// The card shows one edition, and what was typed stands only in another one.
+function matchEditionLabel(record,shown){
   const member=record.coverageMember;
   const start=member?.valid_from||record.effective_date;
   const end=member?.valid_to||record.valid_to;
-  const when=[start&&dateLabel(start)+' 시행',end&&dateLabel(end)+' 종료'].filter(Boolean).join(', ');
-  return ['다른 판의 '+type,careState(record),when].filter(Boolean).join(', ');
+  const when=[start&&dateLabel(start)+' 시행',end?dateLabel(end)+' 종료':careState(record)].filter(Boolean).join(', ');
+  const other=record.effective_date<shown.effective_date?'이전':record.effective_date>shown.effective_date?'이후':'다른';
+  return `입력한 말은 ${other} 개정에 나옵니다${when&&` (${when})`}`;
 }
 function criterionNode(items,first=false){
   const article=el('article',undefined,'criterion'),newest=items[0],latest=data.criteria.latest.get(newest.key);
@@ -298,7 +300,7 @@ function criterionNode(items,first=false){
       filterHost&&primary&&items.tier!=='semantic',first);
     if(record===items.matched&&record!==newest){
       const link=revision.querySelector('.revision-source > a');
-      const evidence=el('p',matchEditionLabel(record,items.matchType),'meta edition-match');
+      const evidence=el('p',matchEditionLabel(record,newest),'meta edition-match');
       if(link)evidence.append(' ',link.cloneNode(true));
       revision.prepend(evidence);
     }
@@ -309,14 +311,14 @@ function criterionNode(items,first=false){
   const day=coverageDates?.current?.();
   if(items.matchType&&items.tier!=='semantic'){
     article.dataset.matchType=items.matchType;
-    const label=historicalMatch?matchEditionLabel(items.matched,items.matchType):items.matchType;
+    const label=historicalMatch?matchEditionLabel(items.matched,newest):items.matchType;
     const labelled=tierLabel&&!historicalMatch&&items.tier!=='related';
-    // The heading above already shows a title match.
-    const obvious=!historicalMatch&&['제목 문구 일치',SearchCore.TITLE_WORDS].includes(items.matchType);
+    // The heading above already shows a title match, and the line below it the cancer.
+    const obvious=!historicalMatch&&['제목 문구 일치','암종 일치',SearchCore.TITLE_WORDS].includes(items.matchType);
     const evidence=el('p',labelled||obvious?'':label,'meta evidence-summary');
     if(historicalMatch){
       const source=items.matched.source_url||(!items.matched.hira_url&&noticeLink(items.matched.sequence).href);
-      if(source)evidence.append(' ',pinnedTargetLink('일치한 개정 원문',source));
+      if(source)evidence.append(' ',pinnedTargetLink('그 개정 원문',source));
     }
     if(evidence.textContent)article.append(evidence);
     if(items.matchType.includes('본문')&&!items.matched.link_only){

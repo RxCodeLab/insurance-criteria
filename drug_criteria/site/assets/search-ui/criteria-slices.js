@@ -4,9 +4,21 @@ const sliceFiles=new Map();
 // One limit for the whole early step, so a stalled small file cannot hold back the full index.
 let sliceWait=3000,finderWait=5000;
 let answering=false,coreStarted=false,coreArrived=false,fullCoverage=null;
+// How long a small file may stay silent before it is asked for again.
+let askAgain=1000;
+// Of many small files one can fail or get stuck on its way, and all of them are needed. The first answer counts.
+// The second request leaves the browser's cache aside, where it would wait for the first one.
+function getSmall(url){
+  return new Promise((resolve,reject)=>{
+    let second;
+    const again=()=>{clearTimeout(timer);return second||=getJson(url,{cache:'no-store'})};
+    const timer=setTimeout(()=>again().then(resolve,()=>{}),askAgain);
+    getJson(url).then(file=>{clearTimeout(timer);resolve(file)},()=>again().then(resolve,reject));
+  });
+}
 function sliceFile(path){
   const {build}=slicePin.dataset;
-  if(!sliceFiles.has(path))sliceFiles.set(path,getJson(`${slicePin.content}${path}?v=${build}`).then(file=>{
+  if(!sliceFiles.has(path))sliceFiles.set(path,getSmall(`${slicePin.content}${path}?v=${build}`).then(file=>{
     if(file.build!==build)throw new Error(`criteria data build ${file.build}`);
     return file;
   }).catch(error=>{

@@ -281,7 +281,7 @@ def compare(assertion, surface, label, coverage):
     if kind == "historical_match":
         return any(matches(group["representative"]) and edition(group["matched"]) == assertion["matched_id"]
                    and group["matched"]["state"] == assertion["matched_state"]
-                   and group.get("heading_badge") is False and "다른 판의 본문 문구 일치" in group.get("summary", "")
+                   and group.get("heading_badge") is False and "이전 개정에 나옵니다" in group.get("summary", "")
                    and "종료" in group["summary"] for group in surface["groups"])
     if kind == "no_composite":
         if assertion.get("no_numeric"):

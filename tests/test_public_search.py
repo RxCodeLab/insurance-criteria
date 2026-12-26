@@ -376,7 +376,7 @@ def test_reviewed_oracle_rejects_surface_mutations(fixture, check_prefix, mutati
             "representative": {"target": witness["target_id"], "id": witness["public_member_id"],
                                "state": witness["expected_state"]},
             "matched": {"id": witness["matched_id"], "state": "종료"},
-            "members": [], "heading_badge": True, "summary": "다른 판의 본문 문구 일치 · 종료",
+            "members": [], "heading_badge": True, "summary": "입력한 말은 이전 개정에 나옵니다 (2025-01-01 시행, 2025-02-01 종료)",
         }]
     else:
         surface["scope"] = {"dependency": "38049", "state": "미수록", "source_id": "38049",

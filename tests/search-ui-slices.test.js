@@ -13,7 +13,7 @@ const row = (key, title, body) => ({key, title, body, class_no: '219', class_hea
 const defaultRows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
 
 // Holds each request until release(prefix), so a test can order the arrivals.
-function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, broken = null, products = false, outdated = null, ended = null, lookup = {}, find = {}, finderWait = 0, rows = defaultRows, scope: feedName = 'mohw_drug'} = {}) {
+function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, once = null, broken = null, products = false, outdated = null, ended = null, lookup = {}, find = {}, finderWait = 0, rows = defaultRows, scope: feedName = 'mohw_drug'} = {}) {
   const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf(feedName);
   const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
     valid_from: '20250101', valid_to: key === ended ? '20260101' : null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
@@ -52,7 +52,7 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
   }, {lookup: lookupFixture({...fixture.lookup, ...empty, ...lookup, index_sha256: digest(index)}), criteriaIndex: index, responseDefault: true,
     products: products ? {pin: {content: 'hira-products.json', dataset: {sha256: 'a'.repeat(64)}}, fetch: () => new Promise(() => {})} : null,
     stage4b: {}, mobile, slices: {finderWait, pin: {content: 'search-slices/', dataset: {build, revisions: '4670'}},
-      fetch: url => stall && url.includes(stall) ? new Promise(() => {}) : Promise.resolve({ok: true, json: async () => ({...slice(url.replace('search-slices/', '').split('?')[0]), ...(outdated && url.includes(outdated) ? {build: 'old'} : {})})}),
+      fetch: url => once?.length && url.includes(once[0]) ? once.splice(0)[1]() : stall && url.includes(stall) ? new Promise(() => {}) : Promise.resolve({ok: true, json: async () => ({...slice(url.replace('search-slices/', '').split('?')[0]), ...(outdated && url.includes(outdated) ? {build: 'old'} : {})})}),
       hold: held}});
   const pause = () => new Promise(resolve => setTimeout(resolve, 5));
   return {...view, async release(name) {
@@ -63,7 +63,7 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
     }
     throw new Error('no request for ' + name);
   }, waiting: () => waiting.map(([url]) => url), async until(code) {
-    for (let attempt = 0; attempt < 200; attempt++) { if (view.run(code)) return; await pause(); }
+    for (let attempt = 0; attempt < 400; attempt++) { if (view.run(code)) return; await pause(); }
     throw new Error('never true: ' + code);
   }};
 }
@@ -378,6 +378,15 @@ test('a filter chosen before the full index arrives reads every criterion again'
   run('activeFilters={};updateCriteria()');
   await until(`view.slices===${JSON.stringify(first)}`);
 });
+
+for (const [name, first] of [['fails', () => Promise.reject(new Error('dropped'))], ['answers with an error', () => Promise.resolve({ok: false, status: 503})], ['never arrives', () => new Promise(() => {})]])
+  test(`a small file is asked for again when the first request ${name}`, async () => {
+    const {run, until, calls} = slicePage('코골이', {find: {'코골이': ['c', 'a']}, once: ['find/', first]});
+    await until('data.criteria.partial===true');
+    assert.deepEqual(shown(run).map(([key]) => key), ['c', 'a']);
+    const asked = calls.map(({url}) => url).filter(url => url.includes('find/'));
+    assert.equal(asked.length, new Set(asked).size + 1);
+  });
 
 test('with the full index in place, similar rows wait for the finder', async () => {
   const {run, until, release} = slicePage('코골이', {find: {'코골이': ['c', 'a']}});
