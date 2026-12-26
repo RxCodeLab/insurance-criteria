@@ -1,4 +1,6 @@
+import json
 from collections import Counter
+from hashlib import sha256
 
 import pytest
 
@@ -10,6 +12,7 @@ from drug_criteria.l1.benefit_rules import (
 from drug_criteria.parsing.benefit_rules import annex_letters, differing_letters, divided, tidy_name
 from drug_criteria.parsing.documents import ExtractionError
 from drug_criteria.site.source_manifest import typed_locator
+from drug_criteria.sources.law import benefit_rules as collector
 
 
 def table(rows, **fields):
@@ -125,3 +128,39 @@ def test_an_edition_whose_list_lacks_the_annex_leaves_its_text_unverified():
     first, second = rows
     assert first["source"]["unverified_from"] == "20200101" and first["valid_to"] == "20201201"
     assert second["item_id"] == first["item_id"] and "unverified_from" not in second["source"]
+
+
+def test_the_collector_keeps_the_annexes_with_criteria_and_reads_an_edition_once(tmp_path, monkeypatch):
+    listed = {"행정규칙일련번호": "2100000000001", "발령번호": "2020-1", "발령일자": "20200101", "시행일자": "20200101", "행정규칙ID": HOME_CARE,
+              "행정규칙명": BENEFIT_RULES[HOME_CARE][0]}
+    asked, versions = [], [listed]
+    annex = lambda key, title, kind="별표": {"별표키": key, "별표제목": title, "별표구분": kind, "별표내용": [["산소치료"]],
+                                       "별표서식파일링크": "/LSW/flDownload.do?flSeq=1"}
+
+    def download(folder, ordinal, url, name, **_):
+        temporary = folder / "part"
+        temporary.write_bytes(b"annex")
+        return ({"ordinal": ordinal, "source_url": url, "original_name": name, "stored_name": f"{ordinal:03}.hwp", "format": "hwp",
+                 "role": "annex", "size": 5, "sha256": sha256(b"annex").hexdigest(), "status": "complete"}, temporary)
+
+    def detail(url, params):
+        asked.append(params["ID"])
+        return {"AdmRulService": {"부칙": {"부칙내용": "부칙"}, "별표": {"별표단위": [
+            annex("000100", "요양비 지급 대상자(제8조 관련)"), annex("000200", "요양비 청구서 서식", "서식"), annex("000300", "등록 업소의 기준")]}}}
+
+    monkeypatch.setattr(collector, "rule_versions", lambda: versions)
+    monkeypatch.setattr(collector, "require_oc", lambda: "fixture")
+    monkeypatch.setattr(collector, "api_json", detail)
+    monkeypatch.setattr(collector, "validate_detail_version", lambda *_: None)
+    monkeypatch.setattr(collector, "attachment_pairs", lambda *_: [("별표.hwp", "https://www.law.go.kr/flDownload.do?flSeq=1", "")])
+    monkeypatch.setattr(collector, "download_attachment", download)
+    monkeypatch.setattr(collector, "cached_attachments", lambda manifest, _: json.loads(manifest.read_text())["attachments"])
+    listing = tmp_path / "list.json"
+    assert collector.collect_rules(tmp_path / "raw", listing) == (versions, 1)
+    meta = json.loads((collector.rule_folder(listed, tmp_path / "raw") / "meta.json").read_text())
+    assert [annex["title"] for annex in meta["annexes"].values()] == ["요양비 지급 대상자(제8조 관련)"]
+    assert collector.collect_rules(tmp_path / "raw", listing) == (versions, 0) and len(asked) == 1
+    versions.clear()
+    with pytest.raises(ValueError, match="빠진 판"):
+        collector.collect_rules(tmp_path / "raw", listing)
+    assert json.loads(listing.read_text()) == [listed]

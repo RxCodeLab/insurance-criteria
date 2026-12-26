@@ -660,7 +660,7 @@ ALLOWED_IMPORTS = {
     "verify.book_text": {"contracts.lookup_scoring", "contracts.table_records"},
     "verify.collection_fallbacks": {"contracts.collection", "contracts.coverage_dates", "infra.common",
                                     "sources.law.benefit", "sources.law.benefit_rules", "sources.law.drug", "verify.law"},
-    "verify.coverage": {"contracts.coverage_dates", "contracts.notice_links", "contracts.coverage_display", "contracts.hira_products", "contracts.paths",
+    "verify.coverage": {"contracts.benefit_rules", "contracts.coverage_dates", "contracts.notice_links", "contracts.coverage_display", "contracts.hira_products", "contracts.paths",
                         "contracts.onc_titles", "contracts.site_series", "infra.common", "l1.benefit_succession",
                         "contracts.criterion_codes", "contracts.ledger_successions", "contracts.source_authorization", "verify.series"},
     "verify.onc_notices": {"storage.collection", "contracts.coverage_dates", "contracts.ledger", "contracts.onc_scope", "contracts.onc_titles",

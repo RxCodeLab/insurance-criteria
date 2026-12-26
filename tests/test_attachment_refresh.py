@@ -203,6 +203,7 @@ def test_benefit_refresh_limit_blocks_lineage_update(law_notice, monkeypatch, tm
     request.side_effect = refresh_detail
     monkeypatch.setattr(AttachmentRefresh, "reason", lambda *_: None)
     monkeypatch.setattr(fetch_law_benefit, "list_versions", lambda: (versions, []))
+    monkeypatch.setattr(fetch_law_benefit, "collect_rules", lambda *_: ([], 0))
     monkeypatch.setattr(benefit, "board_versions", lambda *_: ([], []))
     monkeypatch.setattr(benefit, "unreviewed_stays", lambda _: [])
     path = tmp_path / "versions.json"

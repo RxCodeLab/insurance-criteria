@@ -26,6 +26,7 @@ def configure_benefit(tmp_path, monkeypatch):
     listing = {"items": items}
     monkeypatch.setattr(sys, "argv", ["fetch_law_benefit"])
     monkeypatch.setattr(fetch_law_benefit, "list_versions", lambda: (listing["items"], []))
+    monkeypatch.setattr(fetch_law_benefit, "collect_rules", lambda *_: ([], 0))
     monkeypatch.setattr(benefit, "board_versions", lambda *_: ([], []))
     monkeypatch.setattr(benefit, "unreviewed_stays", lambda _: [])
     monkeypatch.setattr(fetch_law_benefit, "BENEFIT_VERSIONS", tmp_path / "versions.json")

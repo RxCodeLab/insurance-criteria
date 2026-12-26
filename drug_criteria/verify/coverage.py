@@ -7,6 +7,7 @@ from hashlib import sha256
 from itertools import chain
 from urllib.parse import parse_qsl, quote, unquote, urlsplit
 
+from drug_criteria.contracts.benefit_rules import BENEFIT_RULES
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
 from drug_criteria.contracts.coverage_dates import parse_date, serialize_date, today_kst
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES, benefit_path, title_display
@@ -826,9 +827,12 @@ def validate_staged(staged, coverage: bytes, books: dict, approved: dict[str, st
     drug_rows = [row for row in rows if not row.get("series")]
     counts = {"37382": sum(not row.get("hira_url") for row in drug_rows),
               "hira-criteria": sum(bool(row.get("hira_url")) for row in drug_rows),
-              "2105208": len(benefit_rows), "reviewed-qa": sum(bool(row.get("publisher")) for row in documents)}
+              "reviewed-qa": sum(bool(row.get("publisher")) for row in documents)}
     counts.update({family: sum(row["series"] == series for row in projected_books)
                    for series, (family, _, _, _, _) in BOOKS.items()})
+    whole = {rule: sum(row["class_header"] == " › ".join(path) for row in benefit_rows)
+             for rule, (_, path, _) in BENEFIT_RULES.items()}
+    counts.update(whole, **{"2105208": len(benefit_rows) - sum(whole.values())})
     if any(source["published_count"] != counts[source["id"]] for source in view["sources"] if source["id"] in counts):
         raise ValueError("수록 범위 등록부의 게시 집계와 검색 색인의 수가 다릅니다.")
     return found
