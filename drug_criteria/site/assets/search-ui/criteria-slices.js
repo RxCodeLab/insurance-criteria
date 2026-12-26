@@ -68,17 +68,12 @@ async function readFinder(current){
   if(current===view&&coreArrived)updateCriteria();
   return found;
 }
-// What the finder ranks best among the criteria that pass the filters. The first time it needs the list of all
-// criteria, and until that arrives the finder has not answered.
-function foundAmong(current,shown){
-  const {found,scored}=current;
-  if(!scored||current.finderKeys===null)return found;
-  if(current.finderKeys)return SearchCore.finderRanked(scored,position=>shown.has(current.finderKeys[position])).map(position=>current.finderKeys[position]);
-  current.found=undefined;
-  sliceFile('keys.json').then(({keys})=>keys,error=>{console.error(error);return null}).then(keys=>{
-    Object.assign(current,{finderKeys:keys,found});
-    if(current===view)updateCriteria();
-  });
+// What the finder ranks best among the criteria that pass the filters. It numbers the criteria by series, class and key.
+function foundAmong({found,scored},shown){
+  if(!scored)return found;
+  const order=([key,[{series='',class_no}]])=>[series,class_no,key];
+  const keys=[...data.criteria.byKey].map(order).sort((a,b)=>SearchCore.compareKeys(a,b)).map(([,,key])=>key);
+  return SearchCore.finderRanked(scored,position=>shown.has(keys[position])).map(position=>keys[position]);
 }
 async function earlyResults(current,names,finding){
   await showSlices(current);

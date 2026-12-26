@@ -65,7 +65,11 @@ def verify_search_slices(site, files, read_json):
             criteria_count += 1
     if len(seen) != len(rows) or criteria_count != len({row["key"] for row in rows}):
         raise ValueError("나눈 급여기준 검색 자료에 빠지거나 겹친 개정이 있습니다.")
-    if content.get(f"{ROOT}keys.json") != {"build": build, "keys": keys}:
+    first = {}
+    for row in rows:
+        first.setdefault(row["key"], (row.get("series", ""), row["class_no"], row["key"]))
+    # The browser numbers the criteria by series, class and key.
+    if content.get(f"{ROOT}keys.json") != {"build": build, "keys": keys} or keys != sorted(first, key=first.get):
         raise ValueError("나눈 급여기준 검색 자료의 기준 순서가 일치하지 않습니다.")
     heads = content[f"{ROOT}heads.json"]
     titles = {}

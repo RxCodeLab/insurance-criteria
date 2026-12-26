@@ -422,7 +422,7 @@ test('under a filter the finder ranks only the criteria that pass it', async () 
   await until('data.criteria.state==="ready"&&!data.criteria.partial&&view.found');
   assert.equal(shown(run).length, 10);
   run('activeFilters={cancer:"위암"};updateCriteria()');
-  assert.equal(run('countsComplete()'), false);
-  await until('view.finderKeys');
   assert.deepEqual(shown(run), [['stomach', '시행 중']]);
+  run('activeFilters={};updateCriteria()');
+  assert.equal(shown(run).length, 10);
 });

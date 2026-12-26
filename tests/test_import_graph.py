@@ -271,8 +271,8 @@ ALLOWED_IMPORTS = {
     "cli.fetch_law": {"infra.collection_outcome", "sources.law.drug"},
     "cli.fetch_law_benefit": {
         "infra.collection_outcome",
-        "contracts.paths", "contracts.research_paths", "infra.attachment_refresh", "infra.checked_files", "sources.law.benefit",
-        "sources.law.benefit_rules", "storage.l1",
+        "contracts.paths", "contracts.research_paths", "infra.attachment_refresh", "infra.checked_files", "l1.benefit_rules",
+        "sources.law.benefit", "sources.law.benefit_rules", "storage.l1",
     },
     "cli.fetch_qa_sources": {
         "contracts.paths", "infra.attachment_urls", "infra.checked_files", "infra.common",

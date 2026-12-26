@@ -86,7 +86,7 @@ def load_benefit(data):
         if key in instructions:
             document["checked_instructions"] = instructions[key]
         documents.append(document)
-    documents += [series_document(row, "mohw_benefit", attachment_name=f"별표 {row['source']['annex']}") for row in whole]
+    documents += [series_document(row, "mohw_benefit", attachment_name=f"별표 {row['source']['annex']}".strip()) for row in whole]
     counts = dict(series_counts(rows))
     counts.update(revisions=len(rows), ledger_rows=len(rows), unplaced=len(issues),
                   first_issued=min(version["발령일자"] for version in versions),

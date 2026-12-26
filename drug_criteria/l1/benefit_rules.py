@@ -5,7 +5,7 @@ from collections import Counter
 from difflib import SequenceMatcher
 from functools import cache
 
-from drug_criteria.contracts.benefit_rules import BENEFIT_RULES, annex_division
+from drug_criteria.contracts.benefit_rules import BENEFIT_RULES, ENDED_ANNEXES, REVIEWED_DIFFERENCES, UNPRINTED_ADDENDA, annex_division
 from drug_criteria.contracts.notice_links import notice_url
 from drug_criteria.l1.benefit_records import item_id, make_revision
 from drug_criteria.parsing.benefit import printed_day
@@ -14,40 +14,76 @@ from drug_criteria.sources.law.benefit import notice_order
 from drug_criteria.sources.law.benefit_rules import rule_folder
 
 RELATED = re.compile(r"\s*\((?:제[^()]*관련|[^()]*규정에 따른[^()]*)\)\s*$")
-DAY = r"(\d{4}|[`'‘’]\d{2})\s*[.년]\s*(\d{1,2})\s*[.월]\s*(\d{1,2})\s*[.일]?"
-LATER = re.compile(rf"다만\s*,?\s*(?P<scope>[^.]*?(?:\.\s*[^.다]{{0,40}})*?)(?:의\s*)?(?:개정\s*(?:규정|항목|사항))?\s*[은는]\s*{DAY}\s*부터\s*시행")
-ANNEX = re.compile(r"별표\s*(\d+(?:의\s*\d+)?)(?P<part>\s*제\s*\d+\s*호[^,별]*)?")
+DAY = re.compile(r"(\d{4}|[`'‘’]\d{2})\s*[.년]\s*(\d{1,2})\s*[.월]\s*(\d{1,2})\s*[.일]?\s*$")
+# 별표 5, 별표 4의2, or 별표 alone where a notice has one unnumbered annex.
+ANNEX = re.compile(r"별표\s*(\d+(?:\s*의\s*\d+)?)?")
+ANNEX_RANGE = re.compile(r"별표\s*\d+(?:\s*의\s*\d+)?\s*(?:부터|내지|[~∼～-])")
 ARTICLE = re.compile(r"제\s*\d+\s*조(?:의\s*\d+)?\s*\([^)]*\)")
+ADDENDUM = re.compile(r"(?=부\s*칙\s*(?:\(.{0,200}?\)\s*)?(?:<|&lt;))", re.S)
+PROVISION = re.compile(r"별표|별지|서식|제\s*\d+\s*조")
+NOT_A_PART = re.compile(r"개정|규정|신설|항목|사항|각각|[의은는이가과와및]|\s")
 
 
 def own_addendum(text, number):
     """The addendum of this amendment. The law centre prints those of every earlier one before it."""
-    parts = re.split(r"(?=부\s*칙\s*(?:<|&lt;))", text)
-    named = [part for part in parts if re.search(rf"제\s*{re.escape(number)}\s*호", part[:60])]
-    return named[-1] if named else parts[-1] if len(parts) == 1 else ""
+    parts = [part for part in ADDENDUM.split(text) if letters(part)]
+    named = [part for part in parts if re.search(rf"제\s*{re.escape(number)}\s*호", re.split(r">|&gt;", part)[0])]
+    if parts and not named:
+        raise ValueError(f"고시의 부칙을 찾을 수 없습니다 ({number})")
+    return named[-1] if named else ""
 
 
 def annex_number(key):
-    """000402 is annex 4-2 (별표 4의2)."""
-    return f"{int(key[:4])}의{int(key[4:])}" if int(key[4:]) else str(int(key[:4]))
+    """000402 is annex 4-2 (별표 4의2). A notice with one annex leaves out the number."""
+    number = f"{int(key[:4])}의{int(key[4:])}" if int(key[4:]) else str(int(key[:4]))
+    return "" if number == "0" else number
+
+
+def addendum_articles(addendum):
+    heads = list(ARTICLE.finditer(addendum))
+    return [" ".join(addendum[head.start():after.start() if after else None].split())
+            for head, after in zip(heads, [*heads[1:], None])]
+
+
+def annexes_named(text):
+    """Each annex the text names, and whether it names only a part of it."""
+    for named in ANNEX.finditer(text):
+        rest = re.split(r"[,、]|별표|별지", text[named.end():])[0]
+        yield re.sub(r"\s", "", named[1] or ""), bool(NOT_A_PART.sub("", rest))
 
 
 def later_start(addendum, number):
-    """The day an annex starts when the addendum gives it one of its own, and the words when only a part of it waits."""
-    for match in LATER.finditer(addendum):
-        day = printed_day(match.groups()[1:])
-        for named in ANNEX.finditer(match["scope"]):
-            if re.sub(r"\s", "", named[1]) == number and day:
-                return (None, match[0]) if named["part"] else (day, "")
-    return None, ""
+    """The day an annex starts when the addendum gives it one of its own, and the words when only a part of it waits.
+
+    Any wording this cannot read stops the collection, so that a text is never shown under a day nobody checked."""
+    first = next((text for text in addendum_articles(addendum) if "시행일" in text[:20]), " ".join(addendum.split()))
+    apart = re.search(r"(?:다만|단)\s*,", first)
+    if not apart:
+        return None, ""
+    whole, part = None, ""
+    exception = first[apart.end():]
+    if ANNEX_RANGE.search(exception):
+        raise ValueError(f"부칙이 별표 여러 개의 시행일을 한꺼번에 정했습니다 ({exception[:80]})")
+    clauses = re.split(r"부터\s*(?:시행|적용)(?:한다|하고|하며|하되)?", exception)
+    for clause, following in zip(clauses, [*clauses[1:], None]):
+        if number not in {name for name, _ in annexes_named(clause)}:
+            continue
+        found = DAY.search(clause) if following is not None else None
+        day = printed_day(found.groups()) if found else None
+        if not day:
+            raise ValueError(f"부칙에서 별표 {number}의 시행일을 읽을 수 없습니다 ({clause.strip()[:80]})")
+        scope = clause[:found.start()]
+        if any(name == number and not partly for name, partly in annexes_named(scope)):
+            whole = day
+        else:
+            part = f"{clause.strip(' ,.')}부터 시행"
+    return whole, "" if whole else part
 
 
 def annex_articles(addendum, number):
-    """Articles of the addendum, other than the one on the first day, that name this annex."""
-    heads = list(ARTICLE.finditer(addendum))
-    texts = [addendum[head.start():after.start() if after else None].strip() for head, after in zip(heads, [*heads[1:], None])]
-    return [" ".join(text.split()) for text in texts
-            if "시행일" not in text[:20] and any(re.sub(r"\s", "", named[1]) == number for named in ANNEX.finditer(text))]
+    """Articles of the addendum, other than the one on the first day, that name this annex or no provision at all."""
+    return [text for text in addendum_articles(addendum)
+            if "시행일" not in text[:20] and (number in {name for name, _ in annexes_named(text)} or not PROVISION.search(ARTICLE.sub("", text, 1)))]
 
 
 def shared_letters(one, other):
@@ -102,6 +138,8 @@ def rule_editions(versions, raw):
             folder = rule_folder(version, raw)
             meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
             annexes = {}
+            if not letters(official_text(meta.get("supplement"))) and version["발령번호"] not in UNPRINTED_ADDENDA:
+                raise ValueError(f"고시의 부칙이 비어 있습니다 ({version['발령번호']})")
             for attachment in meta["attachments"]:
                 annex = meta["annexes"][str(attachment["ordinal"])]
                 index, how = annex_division(rule, annex["title"])
@@ -128,10 +166,12 @@ def build_rows(rule, editions):
             if any(index in later for other, _, later in editions if other["시행일자"] > date):
                 for row in held[index].values():
                     row["source"].setdefault("unverified_from", date)
-            else:
+            elif ENDED_ANNEXES.get((rule, index)) == number:
                 for row in held.pop(index).values():
                     row["valid_to"] = date
                 seen.discard(index)
+            else:
+                raise ValueError(f"고시에 실리던 별표가 없습니다. 폐지되었는지 확인해야 합니다 ({number} {BENEFIT_RULES[rule][0]})")
         for index, (attachment, printed, parts, differing) in annexes.items():
             compared["unprinted" if differing is None else "same" if differing <= 4 else "differing"] += 1
             before = held.setdefault(index, {})
@@ -142,6 +182,8 @@ def build_rows(rule, editions):
             renamed = renamed_parts(list(before), names)
             same = {letters(name): name for name in before}
             annex = annex_number(printed["key"])
+            if differing and differing > 4 and (rule, number, annex) not in REVIEWED_DIFFERENCES:
+                raise ValueError(f"별표 파일과 법제처 본문의 글자가 {differing}자 다릅니다 ({number} 별표 {annex})")
             start, waiting = later_start(addendum, annex)
             start = start or date
             articles = annex_articles(addendum, annex)

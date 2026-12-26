@@ -6,6 +6,7 @@ import pytest
 
 from drug_criteria.contracts.benefit_rules import BENEFIT_RULES, DEVICES, HOME_CARE, TRANSPLANT, annex_division
 from drug_criteria.contracts.coverage_display import BENEFIT_DOMAINS, benefit_path
+from drug_criteria.l1 import benefit_rules as reader
 from drug_criteria.l1.benefit_rules import (
     annex_articles, annex_number, build_rows, later_start, own_addendum, parts_without_heading, renamed_parts,
 )
@@ -13,6 +14,7 @@ from drug_criteria.parsing.benefit_rules import annex_letters, differing_letters
 from drug_criteria.parsing.documents import ExtractionError
 from drug_criteria.site.source_manifest import typed_locator
 from drug_criteria.sources.law import benefit_rules as collector
+from drug_criteria.verify.source_artifacts import coverage_locator
 
 
 def table(rows, **fields):
@@ -164,3 +166,56 @@ def test_the_collector_keeps_the_annexes_with_criteria_and_reads_an_edition_once
     with pytest.raises(ValueError, match="빠진 판"):
         collector.collect_rules(tmp_path / "raw", listing)
     assert json.loads(listing.read_text()) == [listed]
+
+
+def first_article(words):
+    return f"부칙 <제2027-1호, 2027. 1. 1.>제1조(시행일) 이 고시는 2027년 1월 1일부터 시행한다. 다만, {words}제2조(적용례) 별표 6은 이후 처방부터 적용한다."
+
+
+@pytest.mark.parametrize("words, five, six", [
+    ("별표 5의 개정규정은 2027년 3월 1일부터 시행하고, 별표 6의 개정규정은 2027년 7월 1일부터 시행한다.", "20270301", "20270701"),
+    ("별표 5 및 별표 6의 개정규정은 2027년 3월 1일부터 시행한다.", "20270301", "20270301"),
+    ("별표 5 양압기치료 서비스란의 개정규정은 2027년 3월 1일부터 시행한다.", "note", None),
+    ("별표 6의 제2호의 개정규정은 2027년 3월 1일부터 시행한다.", None, "note"),
+    ("제7조의 개정규정은 고시 후 3개월이 경과한 날부터 시행한다.", None, None),
+])
+def test_each_annex_gets_the_day_of_its_own_clause(words, five, six):
+    for number, expected in (("5", five), ("6", six)):
+        day, note = later_start(first_article(words), number)
+        assert (day, bool(note)) == ((None, True) if expected == "note" else (expected, False))
+
+
+@pytest.mark.parametrize("words", [
+    "별표 5의 개정규정은 고시 후 3개월이 경과한 날부터 시행한다.",
+    "별표 5의 개정규정은 따로 고시하는 날에 시행한다.",
+    "별표 4부터 별표 6까지의 개정규정은 2027년 3월 1일부터 시행한다.",
+])
+def test_a_later_day_that_cannot_be_read_stops_the_collection(words):
+    with pytest.raises(ValueError, match="시행일을"):
+        later_start(first_article(words), "5")
+
+
+def test_the_addendum_of_a_joint_amendment_and_of_a_notice_with_one_annex_is_read():
+    text = ("부칙 <제2014-171호,2014. 9. 30.>제1조(시행일) 이 고시는 2014년 10월 1일부터 시행한다.제2조(적용례) 별표의 개정규정은 이후 결정부터 적용한다."
+            "부칙 (『위생용품의 규격 등 고시（26개）』일부개정)<제2014-201호,2014. 11. 19.>이 고시는 2015년 1월 1일부터 시행한다.")
+    assert own_addendum(text, "2014-201").startswith("부칙 (『위생용품")
+    assert annex_articles(own_addendum(text, "2014-171"), annex_number("000000")) == ["제2조(적용례) 별표의 개정규정은 이후 결정부터 적용한다."]
+    with pytest.raises(ValueError, match="부칙을 찾을 수 없습니다"):
+        own_addendum(text, "2015-1")
+
+
+def test_an_annex_missing_from_the_newest_edition_ends_only_when_reviewed(monkeypatch):
+    editions = [edition("20190701", "2019-1", (*TARGETS, [("산소치료", WORDS, {})])), edition("20200101", "2020-1")]
+    with pytest.raises(ValueError, match="폐지되었는지"):
+        build_rows(HOME_CARE, editions)
+    monkeypatch.setitem(reader.ENDED_ANNEXES, (HOME_CARE, 0), "2020-1")
+    assert build_rows(HOME_CARE, editions)[0][0]["valid_to"] == "20200101"
+
+
+def test_every_part_of_an_annex_has_a_place_that_proves_its_day():
+    for how in ("whole", "headings"):
+        for _, _, place in divided(["1. 전동휠체어", "다음 사람"], how):
+            assert place and coverage_locator(place)
+    for _, _, place in divided([table([(0, 0, 1, "구분"), (0, 1, 1, "대상"), (1, 0, 1, "산소치료"), (1, 1, 1, "다음 사람")])], "rows"):
+        assert place and coverage_locator(place)
+    assert not coverage_locator({"occurrence": "1"}) and not coverage_locator({"table": 0, "rows": []})

@@ -67,7 +67,7 @@ def rows_table(table, rows):
 def divided(blocks, how):
     """The parts of an annex as (name, text, place). The name of a whole annex is empty."""
     if how == "whole":
-        return [("", joined(blocks), {})]
+        return [("", joined(blocks), {"occurrence": 1})]
     if how == "headings":
         parts, opening = [], []
         for block in blocks:

@@ -179,12 +179,17 @@ def coordinates(values):
 
 
 def coverage_locator(locator):
-    """Both columns of a comparison table, one row of the whole rule, or the number of an instruction.
+    """Both columns of a comparison table, one row of the whole rule, rows of an annex table, the place of a part of an annex,
+    or the number of an instruction.
     title_side says that the earlier column holds the title."""
     if not isinstance(locator, dict):
         return False
     if locator.keys() == {"instruction"}:
         return natural(locator["instruction"])
+    if locator.keys() == {"occurrence"}:
+        return natural(locator["occurrence"])
+    if locator.keys() == {"rows", "table"}:
+        return natural(locator["table"]) and array(locator["rows"], natural) and bool(locator["rows"])
     if "table" in locator:
         locator = {"new": locator}
     if locator.get("title_side", "old") != "old":
