@@ -37,7 +37,7 @@ def verify_search_slices(site, files, read_json):
             or any(file["build"] != build for file in content.values())
             or numbers["pairs"] != list(range(PAIR_FILES)) or numbers["find"] != list(range(PAIR_FILES))
             or numbers["blocks"] != list(range(-(-len({row["key"] for row in rows}) // CRITERIA_PER_BLOCK)))
-            or len(published) != sum(map(len, numbers.values())) + 4):
+            or len(published) != sum(map(len, numbers.values())) + 5):
         raise ValueError("나눈 급여기준 검색 자료의 판본 또는 파일 목록이 일치하지 않습니다.")
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     if content[f"{ROOT}scope.json"] != {"build": build, "coverage": scope}:
@@ -94,6 +94,11 @@ def verify_search_slices(site, files, read_json):
         if words != {"scoring": lookup["scoring"], "generic": lookup["generic"], "formless": places(lookup["formless"]),
                      "forms": {name: places(targets) for name, targets in lookup["forms"].items()}}:
             raise ValueError("나눈 급여기준 검색 자료의 낱말 규칙이 유사 기준 조회와 일치하지 않습니다.")
+    drugs = content[f"{ROOT}drugs.json"]
+    if drugs.keys() != {"build", "drugs"}:
+        raise ValueError("나눈 급여기준 검색 자료의 형식이 올바르지 않습니다.")
+    for _ in _postings(drugs, "drugs", criteria_count):
+        pass
     for number in numbers["find"]:
         bucket = content[f"{ROOT}find/{number}.json"]
         if bucket.keys() != {"build", "pieces", "answers"} or any(

@@ -93,11 +93,39 @@ def word_rules(site):
     return unpacked_lookup(json.loads((Path(site) / "search-lookup.json").read_text(encoding="utf-8")))
 
 
+def ingredients(site):
+    """The ingredient of every product name that can be typed."""
+    return {entry[0] for path in Path(site, "search-products/names").glob("*.json")
+            for entry in json.loads(path.read_text(encoding="utf-8"))["queries"].values() if entry[0]}
+
+
+def test_the_criteria_of_an_ingredient_only_texts_write_are_the_ones_the_small_files_find(tmp_path):
+    rows = [row("a", "Alpha 경구제", "beta gamma 병용"), row("b", "무릎 주사", "beta gamma, 베타 투여"), row("c", "beta gamma 주사제", "본문"),
+            *(row(f"c{number:02}", f"기준 {number}", "zeta 병용", sequence=str(200 + number)) for number in range(9))]
+    coverage = {"schema_version": 1, "build_id": "x", "as_of": "20260303", "sources": [], "benefit_members": [], "date_members": [],
+                "response_feed_runs": [[0, len(rows)]]}
+    _, files = criteria_slices(json.dumps(rows, ensure_ascii=False).encode(), json.dumps(coverage).encode(), day="20260303",
+                               ingredients={"Zeta", "omega", "beta gamma"})
+    for path, content in files.items():
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_bytes(content)
+    drugs = json.loads(files[f"{SLICE_ROOT}drugs.json"])["drugs"]
+    script = '''const core=require(process.argv[1]),fs=require('fs');(async()=>{const seen=[];
+for(const known of [true,false]){const asked=[],load=async path=>{asked.push(path);const file=JSON.parse(fs.readFileSync(process.argv[2]+path));return path==='drugs.json'&&!known?{drugs:{}}:file};
+const found=await core.criterionSlices(['zeta'],'제타',load);seen.push([found.raw.map(row=>row.key),asked.filter(path=>path.startsWith('pairs/')).length])}
+console.log(JSON.stringify(seen))})()'''
+    known, read = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), f"{tmp_path}/{SLICE_ROOT}"],
+                                            check=True, capture_output=True, text=True).stdout)
+    assert sorted(drugs) == ["beta gamma", "zeta"]
+    assert known[0] == read[0] and len(known[0]) == 9 and known[1] < read[1]
+
+
 def browser(tmp_path, queries=()):
     criteria, coverage = inputs(tmp_path) if not queries else sample()
     site = os.environ.get("CRITERIA_SLICE_SITE") and not queries
     pin, files = criteria_slices(criteria, coverage, json.loads(SEARCH_WORDS.read_text(encoding="utf-8")) if site else None,
-                                 opening_day(os.environ["CRITERIA_SLICE_SITE"]) if site else "", word_rules(os.environ["CRITERIA_SLICE_SITE"]) if site else None)
+                                 opening_day(os.environ["CRITERIA_SLICE_SITE"]) if site else "", word_rules(os.environ["CRITERIA_SLICE_SITE"]) if site else None,
+                                 ingredients(os.environ["CRITERIA_SLICE_SITE"]) if site else ())
     (tmp_path / "index.json").write_bytes(criteria)
     (tmp_path / "coverage.json").write_bytes(coverage)
     for path, content in files.items():
@@ -162,7 +190,7 @@ def test_release_check_accepts_the_builder_output(tmp_path):
     assert verify_search_slices(tmp_path, files, json.loads) == {path for path in files if path.startswith(SLICE_ROOT)}
 
 
-@pytest.mark.parametrize("case", ["row", "member", "scope", "order", "code", "position", "missing", "pin", "build", "extra", "last", "blocks", "score", "answer", "found", "head"])
+@pytest.mark.parametrize("case", ["row", "member", "scope", "order", "code", "position", "missing", "pin", "build", "extra", "last", "blocks", "score", "answer", "found", "head", "address", "drug"])
 def test_release_check_rejects_altered_files(tmp_path, case):
     files = published(tmp_path)
 
@@ -200,6 +228,8 @@ def test_release_check_rejects_altered_files(tmp_path, case):
             change(path, lambda value: next(iter(value["pieces"].values()))[0].__setitem__(0, 999))
     elif case == "head":
         change(f"{SLICE_ROOT}heads.json", lambda value: value["heads"][0].__setitem__(0, "다른 제목"))
+    elif case == "drug":
+        change(f"{SLICE_ROOT}drugs.json", lambda value: value["drugs"].update(alpha=[999]))
     elif case == "address":
         change(f"{SLICE_ROOT}pages.json", lambda value: value["pages"].__setitem__(0, "elsewhere"))
     elif case == "last":

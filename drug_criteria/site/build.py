@@ -188,14 +188,6 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         emit(LOOKUP_PATH, lookup_bytes)
     response_meta = response_default_meta(DATED_RESPONSE_DEFAULT, source_guard, coverage, lookup_bytes)
     search_collected = search_checked_through(inputs, groups)
-    if response_meta:
-        pin, slices = criteria_slices(criteria_bytes, inputs.coverage, inputs.search_words, search_collected,
-                                      unpacked_lookup(json.loads(lookup_bytes)) if lookup_bytes else None)
-        response_meta += "\n" + slice_meta(pin)
-        for label, keys in zip(("검색어가 없는 기준", "검색어를 쓰지 않는 기준"), word_gaps(criteria_bytes, inputs.search_words) if inputs.search_words else ()):
-            print(f"{label} {len(keys)}개" + "".join(f"\n  {key}" for key in keys[:40]), file=sys.stderr)
-        for path, content in slices.items():
-            emit(path, content)
     product_digest = ""
     products = None
     if inputs.hira_products or inputs.mfds_items:
@@ -208,6 +200,15 @@ def project_output(inputs: SiteInputs, emit, *, lookup=None, books=None, prepare
         product_bytes = product_shards(products, emit)
         product_digest = sha256(product_bytes).hexdigest()
         emit(PRODUCT_INDEX_FILE, product_bytes)
+    if response_meta:
+        pin, slices = criteria_slices(criteria_bytes, inputs.coverage, inputs.search_words, search_collected,
+                                      unpacked_lookup(json.loads(lookup_bytes)) if lookup_bytes else None,
+                                      set(products["aliases"].values()) if products else ())
+        response_meta += "\n" + slice_meta(pin)
+        for label, keys in zip(("검색어가 없는 기준", "검색어를 쓰지 않는 기준"), word_gaps(criteria_bytes, inputs.search_words) if inputs.search_words else ()):
+            print(f"{label} {len(keys)}개" + "".join(f"\n  {key}" for key in keys[:40]), file=sys.stderr)
+        for path, content in slices.items():
+            emit(path, content)
     if coverage is not None:
         emit("coverage/phase1.json", inputs.coverage)
         if claims_pin:

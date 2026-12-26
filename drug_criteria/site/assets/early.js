@@ -50,5 +50,6 @@ globalThis.earlyFiles=new Map();
   }):spaced;
   for(const phrase of new Set([spaced,official]))for(const text of new Set([phrase,phrase.replaceAll(' ','')]))pairs(text,'pairs');
   ask('heads');
+  ask('drugs');
   ask('pages',{priority:'low'});
 })();

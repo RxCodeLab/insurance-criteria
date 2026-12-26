@@ -1412,6 +1412,15 @@ const titleHolding=(words,load)=>Promise.all(words.map(async word=>own(cancerFil
   ?(await Promise.all([word,cancerFiled[word]].map(name=>sliceHolding(name,load)))).flat():sliceHolding(word,load))).then(inEvery);
 async function slicePositions(terms,brand,load){
   if(!terms.length||terms.some(term=>Array.from(term).length<2))return null;
+  if(brand){
+    // What the ingredient of a product is in, when only texts write it: the build has read its small files already.
+    const {drugs={}}=await load('drugs.json').catch(()=>({}));
+    if(own(drugs,terms[0])){
+      let position=-1;
+      const known=drugs[terms[0]].map(gap=>position+=gap),typed=[...terms.slice(1),...Array.from(brand).length>1?[brand]:[]];
+      return [...new Set([known,...await Promise.all(typed.flatMap(term=>[...new Set([term,squeezed(term)])]).map(term=>sliceHolding(term,load)))].flat())].sort((a,b)=>a-b);
+    }
+  }
   const holding=term=>sliceHolding(term,load);
   const wanted=terms.flatMap(term=>{
     const compact=squeezed(term);

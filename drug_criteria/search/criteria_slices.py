@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import collections
 import json
+import re
 from hashlib import sha256
 
 from drug_criteria.contracts.coverage_dates import revision_member, stands_on
@@ -15,7 +16,7 @@ from drug_criteria.contracts.text_normalization import compact_name
 from drug_criteria.search.criterion_fields import phrase_fields
 from drug_criteria.search.finder import finder_files
 from drug_criteria.search.mfds_indexes import gram_bucket
-from drug_criteria.search.query_shape import normalize_query_text, plain_name, squeezed
+from drug_criteria.search.query_shape import normalize_query_text, plain_name, spellings, squeezed
 
 
 SLICE_ROOT = "search-slices/"
@@ -91,6 +92,27 @@ def _pages(keys: list[str], criteria_rows: dict) -> list:
     return [page.removeprefix("criteria/").removesuffix(".html") if page else [key] for key, page in zip(keys, pages)]
 
 
+def _drugs(ingredients, pairs: dict, heads: list) -> dict[str, list[int]]:
+    """The criteria that can hold an ingredient, for those that no title in force names: a product name then needs
+    one request less. The same positions as slicePositions in search-core.js finds in the pair files."""
+    held = {pair: set(positions) for pair, positions in pairs.items()}
+    titles = "\n".join(normalize_query_text(head[0]) for head in heads if head[3] and head[4] is None)
+
+    def holding(term):
+        return set().union(*(set.intersection(*(held.get(name[at:at + 2], set()) for at in range(len(name) - 1)))
+                             for name in {term, *spellings(term)} if len(name) > 1))
+
+    found = {}
+    for ingredient in sorted(set(map(normalize_query_text, ingredients))):
+        if len(ingredient) < 2 or ingredient in titles:
+            continue
+        words = [word for word in re.findall(r"[a-z]+|[가-힣]+|[0-9]+", ingredient) if not word.isdigit()]
+        apart = set.intersection(*(holding(word) for word in words if len(word) > 1)) if len(words) > 1 and max(map(len, words)) > 1 else set()
+        if positions := holding(ingredient) | holding(squeezed(ingredient)) | apart:
+            found[ingredient] = _gaps(sorted(positions))
+    return found
+
+
 def _word_rules(lookup: dict | None, at: dict[str, int]) -> dict | None:
     """What the browser needs to order the criteria of the finder by their words, before the lookup arrives."""
     if lookup is None:
@@ -129,8 +151,10 @@ def _findable(newest: dict, typed: list[str]) -> dict:
     return {"titles": [newest["title"]], "typed": typed, "filed": f'{filed} {newest.get("aliases") or ""}', "body": newest["body"]}
 
 
-def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None = None, day: str = "", lookup: dict | None = None) -> tuple[dict, dict[str, bytes]]:
-    """day is the care date a search page opens on. A broad word is quick on that day. lookup gives the word rules."""
+def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None = None, day: str = "", lookup: dict | None = None,
+                    ingredients=()) -> tuple[dict, dict[str, bytes]]:
+    """day is the care date a search page opens on. A broad word is quick on that day. lookup gives the word rules.
+    ingredients are those of the products a reader can type."""
     words = search_words or {"criteria": {}, "names": {}, "answers": {}}
     build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:12]
     rows, view = json.loads(criteria), json.loads(coverage)
@@ -167,9 +191,11 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
     found = finder_files([_findable(row, _typed(key, row["title"], words)) for key, row in zip(keys, newest)],
                          words["names"], answers, build)
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
+    heads = _heads(keys, criteria_rows, view, day or view["as_of"])
     files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
              f"{SLICE_ROOT}keys.json": _encoded({"build": build, "keys": keys}),
-             f"{SLICE_ROOT}heads.json": _encoded({"build": build, **_heads(keys, criteria_rows, view, day or view["as_of"]), "words": _word_rules(lookup, at)}),
+             f"{SLICE_ROOT}drugs.json": _encoded({"build": build, "drugs": _drugs(ingredients, postings["pairs"], heads["heads"])}),
+             f"{SLICE_ROOT}heads.json": _encoded({"build": build, **heads, "words": _word_rules(lookup, at)}),
              f"{SLICE_ROOT}pages.json": _encoded({"build": build, "pages": _pages(keys, criteria_rows)}),
              **found,
              **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},
