@@ -339,7 +339,9 @@ def test_a_broad_word_loads_only_the_criteria_that_lead(tmp_path):
                 sequence=f"{number}:r{number}", effective_date=f"2025{1 + number % 12:02}01") for number in range(200)]
     members = [{"item_id": item["key"], "revision_id": f"r{number}", "valid_from": item["effective_date"], "valid_to": "20260101" if number % 5 == 0 else None,
                 "unverified_from": None, "proof": [{"checked_through": day}], "kind": "operative"} for number, item in enumerate(rows)]
-    view = {"schema_version": 1, "build_id": "x", "as_of": day, "sources": [], "benefit_members": members, "date_members": [], "response_feed_runs": [[0, 200]]}
+    rows += [row(f"onc{number:03}", f"요법 {number}", "", series="hira_onc", class_header="Ⅰ. 항암요법 › 주요 암종별 항암요법 › 9. 유방암(Breast Cancer) › 1. 고식적",
+                 notice_checked_through=day) for number in range(120)]
+    view = {"schema_version": 1, "build_id": "x", "as_of": day, "sources": [], "benefit_members": members, "date_members": [], "response_feed_runs": [[0, 200], [1, 120]]}
     _, files = criteria_slices(json.dumps(rows, ensure_ascii=False).encode(), json.dumps(view).encode())
     (tmp_path / "files.json").write_text(json.dumps({path.removeprefix(SLICE_ROOT): json.loads(body) for path, body in files.items()}))
     script = ("const core=require(process.argv[1]),files=JSON.parse(require('node:fs').readFileSync(process.argv[2])),asked=new Set();"
@@ -351,6 +353,8 @@ def test_a_broad_word_loads_only_the_criteria_that_lead(tmp_path):
     def shown(word):
         return json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), str(tmp_path / "files.json"), word, day],
                                          capture_output=True, text=True, check=True).stdout)
+    (lead, few), (everything, many) = shown("유방암")
+    assert len(lead) == 10 and few <= 10 < many
     (lead, few), (everything, many) = shown("무릎")
     ended = {member["item_id"] for member in members if member["valid_to"]}
     titled = [item for item in rows if "무릎" in item["title"] and item["key"] not in ended]

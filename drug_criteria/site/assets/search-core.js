@@ -1394,7 +1394,7 @@ async function leadingPositions(positions,phrase,{typed='',day},load){
   const rows=positions.map(position=>{
     const [title,aliases,path,start,end,order]=heads[position],class_header=classes[path];
     return {...searchableCriterion({key:String(order).padStart(6,'0'),title,aliases,class_header,body:'',sequence:'',effective_date:String(start||''),
-      series:class_header.startsWith('항암요법')?'hira_onc':''}),position,stands:Boolean(start)&&end!==0&&String(start)<=day&&(end===null||day<String(end))};
+      series:class_header.split(' › ')[1]==='주요 암종별 항암요법'?'hira_onc':''}),position,stands:Boolean(start)&&end!==0&&String(start)<=day&&(end===null||day<String(end))};
   });
   const rowsOf=new Map(rows.map(row=>[row.key,[row]]));
   const titled=rankPublished(rows,phrase,{codes:[],relations:[],semantic:[]},key=>rowsOf.get(key),{brand:null,assignments:new Map(),
