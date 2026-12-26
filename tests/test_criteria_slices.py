@@ -111,13 +111,14 @@ def test_the_criteria_of_an_ingredient_only_texts_write_are_the_ones_the_small_f
         (tmp_path / path).write_bytes(content)
     drugs = json.loads(files[f"{SLICE_ROOT}drugs.json"])["drugs"]
     script = '''const core=require(process.argv[1]),fs=require('fs');(async()=>{const seen=[];
-for(const known of [true,false]){const asked=[],load=async path=>{asked.push(path);const file=JSON.parse(fs.readFileSync(process.argv[2]+path));return path==='drugs.json'&&!known?{drugs:{}}:file};
-const found=await core.criterionSlices(['zeta'],'제타',load);seen.push([found.raw.map(row=>row.key),asked.filter(path=>path.startsWith('pairs/')).length])}
+for(const [terms,brand] of [[['zeta'],'제타'],[['zeta','제타'],'']])for(const known of [true,false]){const asked=[],load=async path=>{asked.push(path);const file=JSON.parse(fs.readFileSync(process.argv[2]+path));return path==='drugs.json'&&!known?{drugs:{}}:file};
+const found=await core.criterionSlices(terms,brand,load);seen.push([found.raw.map(row=>row.key),asked.filter(path=>path.startsWith('pairs/')).length])}
 console.log(JSON.stringify(seen))})()'''
-    known, read = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), f"{tmp_path}/{SLICE_ROOT}"],
+    seen = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js"), f"{tmp_path}/{SLICE_ROOT}"],
                                             check=True, capture_output=True, text=True).stdout)
     assert sorted(drugs) == ["beta gamma", "zeta"]
-    assert known[0] == read[0] and len(known[0]) == 9 and known[1] < read[1]
+    for known, read in (seen[:2], seen[2:]):
+        assert known[0] == read[0] and len(known[0]) == 9 and known[1] < read[1]
 
 
 def browser(tmp_path, queries=()):

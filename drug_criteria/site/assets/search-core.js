@@ -1412,8 +1412,8 @@ const titleHolding=(words,load)=>Promise.all(words.map(async word=>own(cancerFil
   ?(await Promise.all([word,cancerFiled[word]].map(name=>sliceHolding(name,load)))).flat():sliceHolding(word,load))).then(inEvery);
 async function slicePositions(terms,brand,load){
   if(!terms.length||terms.some(term=>Array.from(term).length<2))return null;
-  if(brand){
-    // What the ingredient of a product is in, when only texts write it: the build has read its small files already.
+  if(brand||terms.length>1){
+    // A name typed for an ingredient. What the ingredient is in, when only texts write it: the build has read its small files.
     const {drugs={}}=await load('drugs.json').catch(()=>({}));
     if(own(drugs,terms[0])){
       let position=-1;
