@@ -86,8 +86,8 @@ function failurePanel(title,failures){
 }
 function sourceFailures(){
   const failures=[];
-  if(data.criteria.state==='failed')failures.push({id:'criteria',label:'급여기준',
-    message:'급여기준을 불러오지 못했습니다',retry:loadCriteria});
+  if(data.criteria.state==='failed'||data.criteria.restFailed)failures.push({id:'criteria',label:'급여기준',
+    message:data.criteria.state==='failed'?'급여기준을 불러오지 못했습니다':'나머지 급여기준을 불러오지 못했습니다',retry:slicePin?loadCore:loadCriteria});
   const current=view;
   if(current?.stage4bState==='failed')failures.push({id:'stage4b',label:'치료재료·행위·산정특례',
     message:'치료재료·행위·산정특례 자료를 불러오지 못했습니다.',retry:()=>{
@@ -112,7 +112,7 @@ function sourceFailures(){
 function stateNotes(empty,localFailures){
   const notes=[];
   const message=(key,text)=>notes.push([key,()=>el('p',text)]);
-  if(data.criteria.state==='loading'||data.criteria.partial)message('criteria-loading','급여기준 검색 자료를 불러오는 중…');
+  if(data.criteria.state==='loading'||data.criteria.partial&&!data.criteria.restFailed)message('criteria-loading','급여기준 검색 자료를 불러오는 중…');
   if(data.coverage.state==='loading')message('coverage-loading','수록 범위 자료를 불러오는 중…');
   if(view?.stage4bState==='pending')message('stage4b-loading','치료재료·행위·산정특례 자료를 불러오는 중…');
   if(view&&PRODUCT_NOTES[view.products.state])message(`products:${view.products.state}`,PRODUCT_NOTES[view.products.state]);
@@ -193,7 +193,7 @@ const syncUrl=()=>{
   coverageDates?.refreshLinks();
 };
 let renderTimer=null;const scheduleRender=()=>{clearTimeout(renderTimer);renderTimer=setTimeout(render,150)};
-const searchCoreReady=()=>data.criteria.state!=='loading'&&!data.criteria.partial&&(!coveragePin||['ready','failed'].includes(data.coverage.state));
+const searchCoreReady=()=>data.criteria.state!=='loading'&&(!data.criteria.partial||data.criteria.restFailed)&&(!coveragePin||['ready','failed'].includes(data.coverage.state));
 function searchLanes(current){
   const parsed=current.queryShapeCache??=SearchCore.parseQuery(current.query);
   const oncology=Boolean(activeFilters.cancer||activeFilters.line||parsed.filters.cancer);

@@ -30,7 +30,7 @@ function sliceFile(path){
 }
 function dropSlices(){
   if(!data.criteria.partial)return;
-  Object.assign(data.criteria,emptyCriteria(),{partial:false,state:'loading'});
+  Object.assign(data.criteria,emptyCriteria(),{partial:false,state:data.criteria.restFailed?'failed':'loading'});
   if(fullCoverage)useCoverage(fullCoverage);
   else Object.assign(data.coverage,{state:'loading',members:null,responseView:null});
 }
@@ -141,9 +141,12 @@ async function startCore(current){
   answering=coreStarted=false;
   await loadCore();
 }
+// A phone that changes networks drops what it was downloading.
+const twice=load=>load().catch(()=>new Promise(resolve=>setTimeout(resolve,askAgain)).then(load));
 async function loadCore(){
   if(coreStarted)return;
   coreStarted=true;
+  data.criteria.restFailed=false;
   if(!slicePin){
     const criteria=loadCriteria();
     if(coveragePin)loadCoverage();
@@ -154,8 +157,8 @@ async function loadCore(){
   if(!data.criteria.partial)data.criteria.state=data.coverage.state='loading';
   if(view)renderStatus();else setStatus();
   const [criteria,coverage]=await Promise.allSettled([
-    fetchCriteria().then(async loaded=>{await hashCriteria(loaded.bytes);return loaded}),
-    fetchCoverage().then(loaded=>{
+    twice(fetchCriteria).then(async loaded=>{await hashCriteria(loaded.bytes);return loaded}),
+    twice(fetchCoverage).then(loaded=>{
       // Code results need only the dates, so they do not wait for the criteria.
       fullCoverage=loaded;
       if(!data.criteria.partial){
@@ -165,11 +168,27 @@ async function loadCore(){
       return loaded;
     }),
   ]);
+  const failed=[criteria,coverage].find(({status})=>status==='rejected');
+  if(failed&&(criteria===failed||data.criteria.partial)){
+    // The rows on screen stay. The next search, or the button, asks for the rest again.
+    console.error(failed.reason);
+    coreStarted=false;
+    data.criteria.restFailed=true;
+    if(data.criteria.partial&&view?.criteria.length)data.criteria.state='ready';
+    else{
+      dropSlices();
+      data.criteria.state='failed';
+      if(coverage===failed||coverage.status==='rejected')data.coverage.state='failed';
+    }
+    updateCriteria();
+    ensureDocuments();
+    return;
+  }
   coreArrived=true;
   dropSlices();
   if(coverage.status==='fulfilled')useCoverage(coverage.value);
   else{data.coverage.state='failed';console.error(coverage.reason)}
-  if(criteria.status==='fulfilled'){useCriteria(criteria.value);applyCriteria()}
-  else{data.criteria.state='failed';console.error(criteria.reason);updateCriteria()}
+  useCriteria(criteria.value);
+  applyCriteria();
   ensureDocuments();
 }

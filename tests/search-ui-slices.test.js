@@ -44,7 +44,7 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
     return {...file, ...(file.pairs ? {pairs} : {}), build: served};
   };
   const waiting = [];
-  const held = (url, response) => new Promise(resolve => waiting.push([url, () => resolve(response)]));
+  const held = (url, response) => new Promise((resolve, reject) => waiting.push([url, () => resolve(response), () => reject(new Error('network changed'))]));
   let selected = '20261201';
   const empty = {codes: {}, relations: {}, aliases: {}, title_terms: {}, terms: {}, forms: {}, formless: [], generic: []};
   const view = page('?q=' + encodeURIComponent(query), () => [], {
@@ -57,10 +57,10 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
       fetch: url => once?.length && url.includes(once[0]) ? once.splice(0)[1]() : stall && url.includes(stall) ? new Promise(() => {}) : Promise.resolve({ok: true, json: async () => ({...slice(url.replace('search-slices/', '').split('?')[0]), ...(outdated && url.includes(outdated) ? {build: 'old'} : {})})}),
       hold: held}});
   const pause = () => new Promise(resolve => setTimeout(resolve, 5));
-  return {...view, async release(name) {
+  return {...view, async release(name, way = 1) {
     for (let attempt = 0; attempt < 900; attempt++) {
       const at = waiting.findIndex(([url]) => url === name);
-      if (at >= 0) { waiting.splice(at, 1)[0][1](); await pause(); return; }
+      if (at >= 0) { waiting.splice(at, 1)[0][way](); await pause(); return; }
       await pause();
     }
     throw new Error('no request for ' + name);
@@ -426,6 +426,55 @@ for (const [name, first] of [['fails', () => Promise.reject(new Error('dropped')
     const asked = calls.map(({url}) => url).filter(url => url.includes('find/'));
     assert.equal(asked.length, new Set(asked).size + 1);
   });
+
+test('a dropped download of the full index is asked for once more', async () => {
+  const {run, until, release} = slicePage('alpha');
+  run('askAgain=5');
+  await until('data.criteria.partial===true');
+  await release('search-index.json', 2);
+  await release('coverage/phase1.json', 2);
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.partial===false');
+  assert.deepEqual(shown(run), [['a', '시행 중']]);
+  assert.equal(run('sourceFailures().some(({id})=>id==="criteria")'), false);
+});
+
+for (const lost of [['search-index.json'], ['coverage/phase1.json'], ['search-index.json', 'coverage/phase1.json']])
+  test(`rows on screen stay when ${lost.join(' and ')} cannot be had, and the button brings the rest`, async () => {
+    const {run, until, release} = slicePage('alpha');
+    run('askAgain=5');
+    await until('data.criteria.partial===true');
+    for (const name of ['search-index.json', 'coverage/phase1.json']) {
+      if (lost.includes(name)) await release(name, 2);
+      await release(name, lost.includes(name) ? 2 : 1);
+    }
+    await until('data.criteria.restFailed===true');
+    assert.deepEqual(shown(run), [['a', '시행 중']]);
+    assert.ok(run('Boolean(document.getElementById("sec-criteria"))'));
+    assert.equal(run('searchCoreReady()'), true);
+    assert.equal(run('sourceFailures().find(({id})=>id==="criteria").message'), '나머지 급여기준을 불러오지 못했습니다');
+    run('void sourceFailures().find(({id})=>id==="criteria").retry()');
+    assert.deepEqual(shown(run), [['a', '시행 중']]);
+    await release('search-index.json');
+    await release('coverage/phase1.json');
+    await until('data.criteria.partial===false&&data.criteria.state==="ready"');
+    assert.deepEqual(shown(run), [['a', '시행 중']]);
+    assert.equal(run('sourceFailures().some(({id})=>id==="criteria")'), false);
+  });
+
+test('with nothing on screen a lost full index says so, and the button brings it', async () => {
+  const {run, until, release} = slicePage('없는말');
+  run('askAgain=5');
+  for (const name of ['search-index.json', 'search-index.json', 'coverage/phase1.json', 'coverage/phase1.json']) await release(name, 2);
+  await until('data.criteria.state==="failed"');
+  assert.equal(run('sourceFailures().find(({id})=>id==="criteria").message'), '급여기준을 불러오지 못했습니다');
+  run('void sourceFailures().find(({id})=>id==="criteria").retry()');
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('data.criteria.state==="ready"&&data.coverage.state==="ready"');
+});
 
 test('with the full index in place, similar rows wait for the finder', async () => {
   const {run, until, release} = slicePage('코골이', {find: {'코골이': ['c', 'a']}});
