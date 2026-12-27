@@ -221,6 +221,16 @@ def later_starts(notice, document, postponing=None):
     return found
 
 
+def unread_starts(notice, document):
+    """Other start days of the addendum whose criteria are not found, so the day of every criterion is open."""
+    named = {key.split("]", 1)[1] for entry in document["entries"] if entry["class_no"]
+             for key in (entry["block_identity"], norm_title("", entry["title"]))}
+    named |= {row["block_identity"].split("]", 1)[1] for row in document.get("change_rows", ())}
+    return [day for scope, day, _ in _addendum_days(document)
+            if day != notice[EFFECTIVE] and not re.search(r"별지[0-9]+의개정", scope)
+            and not any(name in scope for name in named)]
+
+
 def _addendum_days(document):
     """Each day an addendum gives, with the words before it and its place."""
     for entry in document["entries"]:
@@ -316,7 +326,10 @@ def consolidate_notices(notices, normalized, *, source_bodies=None):
                              "sequence": seq, "notice_no": notice[NUMBER]})
             continue
         later = later_starts(notice, doc, postponing_documents(notice, notices, normalized))
+        unread = unread_starts(notice, doc)
         for record, source_body in entries_for_notice(notice, doc, unplaced, later):
+            if unread and record["item_id"] not in later:
+                mark_partial(record["source"], "부칙의 항목별 시행일 확인 필요")
             if source_bodies is not None:
                 source_bodies[record["source"]["locator"]] = source_body
             events.append((record["valid_from"], notice_order(notice)[1:], record))
