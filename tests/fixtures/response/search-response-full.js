@@ -1,5 +1,6 @@
 function createFullResponse({compareValues,compareKeys,lookupWords,lookupCandidates,ledgerOf,responseEmptyState,
-    responseIdentityValue,responseInventory}){
+    responseInventory}){
+  const {responseIdentityValue}=require('./request-gate.js');
   const publishedIndexCache=new WeakMap();
   async function responseDirectEvidence(request, trusted, spec, grammar, digest){
     const {normalization,checker_tables:tables}=spec;

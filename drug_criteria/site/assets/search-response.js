@@ -1,5 +1,4 @@
 function createSearchResponse({compareValues}){
-  const responseIdentityFields=['query','date','filters','mode','build','session','generation'];
   function ledgerOf(record,member){
     if(!member){
       const end=record.valid_to||null;
@@ -15,29 +14,6 @@ function createSearchResponse({compareValues}){
       ...(ended?{ended_by:'successor',valid_to:segments?.at(-1)?.[1]??null}:
         segments?.length?{segments}:member.valid_to?{ended_by:'successor'}:{}),
       conflicts:member.conflicts,partial:member.partial||member.kind==='observation'};
-  }
-  function responseIdentityValue(value){
-    if(Array.isArray(value))return value.map(responseIdentityValue);
-    if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(
-      key=>[key,responseIdentityValue(value[key])]));
-    return value;
-  }
-  function responseRequestGate(){
-    const fields=responseIdentityFields;
-    let latest=null,generation=0;
-    const key=request=>JSON.stringify(fields.map(field=>responseIdentityValue(request[field])));
-    return {
-      submit(request){
-        const next={...request,generation:++generation};
-        latest=key(next);
-        return next;
-      },
-      invalidate(){latest=null},
-      accepts(request,current){
-        return latest!==null&&request&&key(request)===latest&&
-          key({...current,generation:request.generation})===latest;
-      }
-    };
   }
   const coverageMembers=new WeakMap();
   function datedStateReader(records,origins,coverage,spec,dates,day){
@@ -253,7 +229,6 @@ function createSearchResponse({compareValues}){
       counts.reduce((total,[,count])=>total+count,0),feeds:counts.map(([name])=>name)}:null;
     return {inventory,missing,outside,unplaced,retainedThrough:horizons.includes(null)?null:horizons.sort()[0]??null};
   }
-  return {responseIdentityFields,ledgerOf,datedStateReader,publishedDatedStates,responseEmptyLine,responseEmptyState,responseIdentityValue,responseInventory,
-    responseRequestGate};
+  return {ledgerOf,datedStateReader,publishedDatedStates,responseEmptyLine,responseEmptyState,responseInventory};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=createSearchResponse;

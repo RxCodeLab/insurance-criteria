@@ -306,7 +306,8 @@ def block_header(document, entry, quote):
             return number[0] + text[found[0]:found[0] + len(wanted) - len(number[0])]
         return text[max(0, found[0] - 200):found[0]]
     between = text[at + len(wanted):found[0]]
-    if number and any(other != number[1] for other in CLASS_NUMBER.findall(between)):
+    # General rules are printed before the classes, so "[일반원칙]" after a class heading is a mention in a text.
+    if number and any(other not in {number[1], "일반원칙"} for other in CLASS_NUMBER.findall(between)):
         return between[-200:]
     return text[at:max(found[0], at + len(wanted))]
 

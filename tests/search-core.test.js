@@ -747,7 +747,7 @@ test('the empty line names the observed days of a feed without verified history,
 
 test('the request gate keys replies by the request identity fields of the ranking contract', () => {
   const spec = JSON.parse(require('node:fs').readFileSync(require.resolve('../drug_criteria/contracts/ranking_spec.json'), 'utf8'));
-  assert.deepStrictEqual(core.responseIdentityFields, spec.request_identity.fields);
+  assert.deepStrictEqual(require('./fixtures/response/request-gate.js').responseIdentityFields, spec.request_identity.fields);
 });
 
 test('the dated state reader reads only the records it is asked about and agrees with the full lane', () => {
