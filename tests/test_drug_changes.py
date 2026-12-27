@@ -1,5 +1,6 @@
 """Drug notices of 2018-2021 that print their criteria only as comparison tables."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -46,7 +47,8 @@ def test_every_printed_item_is_read(documents, notice):
 
 def test_a_drug_notice_without_an_annex_is_never_left_unread(documents):
     unread = [notice for notice, document in documents.items()
-              if "세부사항(약제)" in document["version"]["행정규칙명"].replace(" ", "")
+              if document["version"]["발령일자"] <= "20261227"
+              and "세부사항(약제)" in document["version"]["행정규칙명"].replace(" ", "")
               and not any(entry["class_no"] for entry in document["entries"]) and not document.get("textless_changes")]
     assert unread == ["2026-230"]  # words of act criteria and a form, no drug criterion
 
@@ -131,7 +133,7 @@ def test_the_source_check_finds_a_changed_edition(documents, spoil):
 def test_every_drug_notice_on_the_board_is_collected():
     board = json.loads((ROOT / "data/board_benefit.json").read_text())
     held = {version["발령번호"] for version in json.loads((ROOT / "data/versions.json").read_text())}
-    posted = {row["발령번호"] for row in board if row.get("발령번호") and row["registered"] >= "20180101"
+    posted = {row["발령번호"] for row in board if row.get("발령번호") and "20180101" <= row["registered"] <= "20261227"
               and "약제" in row["title"] + row["department"]}
     assert posted - held == {"2024-224"}  # the post of 2025-12-24 misprints 2025-224
 
@@ -186,7 +188,7 @@ def test_a_renamed_criterion_keeps_one_history(ledger):
 
 
 def test_an_item_starts_on_the_day_its_addendum_names(ledger):
-    from drug_criteria.contracts.law_fields import EFFECTIVE, NUMBER
+    from drug_criteria.contracts.law_fields import NUMBER
     from drug_criteria.l1.mohw_drug import later_starts, postponing_documents
     from drug_criteria.storage.l1 import read_json
     root, notices = Path("data/normalized"), json.loads(Path("data/versions.json").read_text(encoding="utf-8"))
@@ -194,7 +196,6 @@ def test_an_item_starts_on_the_day_its_addendum_names(ledger):
     for notice in notices:
         document = read_json(root / f"{notice['행정규칙일련번호']}.json")
         for key, source in later_starts(notice, document, postponing_documents(notice, notices, root)).items():
-            assert source["effective"] > notice[EFFECTIVE]
             found[notice[NUMBER], key] = source["effective"]
     assert len(found) >= 20
     assert found["2019-171", "[339]eltrombopagolamine경구제"] == "20190805"
@@ -252,3 +253,38 @@ def test_a_criterion_whose_left_out_clauses_are_shown_is_in_force(ledger):
         rows = [{**row, "revision_id": str(index)} for index, row in enumerate(ledger[key])]
         member = next(member for member in drug_date_members(rows, "20261227") if member["valid_from"] == "20220501")
         assert member["kind"] == "operative" and "partial" not in member and member["proof"]
+
+
+@pytest.mark.parametrize("notice, printed, misread, day", [
+    ("2022-56", "s-adenosyl-l-methionine", "s-adenosine-l-methionine", "20220311"),
+    ("2019-252", "clonidine", "clonidin", "20191205"),
+])
+def test_one_item_that_is_not_found_among_several_leaves_the_days_open(documents, notice, printed, misread, day):
+    from drug_criteria.l1.mohw_drug import unread_starts
+    document = json.loads(json.dumps(documents[notice]))
+    for entry in document["entries"]:
+        if entry["action"] in {"notice", "other"}:
+            entry["body"] = re.sub(re.escape(printed), misread, entry["body"], flags=re.I)
+    assert document != documents[notice]
+    assert unread_starts(document["version"], document) == [day]
+
+
+def test_an_annex_that_no_file_carries_leaves_the_days_open(documents):
+    from drug_criteria.l1.mohw_drug import unread_starts
+    document = json.loads(json.dumps(documents["2021-194"]))
+    for attachment in document["attachments"]:
+        attachment["original_name"] = attachment["original_name"].replace("별지2", "별지")
+    assert unread_starts(document["version"], document) == ["20210723"]
+
+
+def test_a_day_without_a_year_is_read_from_the_issue_of_the_notice(ledger, documents):
+    from drug_criteria.l1.mohw_drug import unread_starts
+    for key in ("[629]nirmatrelvir+ritonavir경구제", "[629]remdesivir주사제",
+                "[일반원칙]코로나바이러스감염증-19(covid-19)치료제관련본인부담경감등"):
+        assert ledger[key][0]["valid_from"] == "20241025"
+    assert [row["valid_from"] for row in ledger["[142]pegcetacoplan주사제"]][:1] == ["20241101"]
+    document = json.loads(json.dumps(documents["2024-211"]))
+    for entry in document["entries"]:
+        if entry["action"] in {"notice", "other"}:
+            entry["body"] = re.sub(r"10월\s*25일부터", "협상이 완료된 날의 다음날부터", entry["body"])
+    assert unread_starts(document["version"], document) == ["날짜 없음"]

@@ -32,7 +32,7 @@ REPEATED_ANNEX = {"2025-177": {"[259]atosiban주사제", "[391]odevixibat경구�
 
 # A criterion whose start the next notice postponed before it came: its notice and key, the notice that postpones it, the day.
 POSTPONED = {("2021-294", "[119]pitolisanthydrochloride경구제"): ("2021-337", "20220201")}
-LATER_DAY = re.compile(r"([0-9]{4})년([0-9]{1,2})월([0-9]{1,2})일(?:부터|로변경)")
+LATER_DAY = re.compile(r"(?:([0-9]{4})년)?([0-9]{1,2})월([0-9]{1,2})일(?:(?:진료분)?부터|로변경)")
 ADDENDUM_END = re.compile(r"대비표|\[별지|<별지|구분현행|-[0-9]+-변경")
 
 
@@ -208,7 +208,7 @@ def later_starts(notice, document, postponing=None):
     names = {attachment["ordinal"]: SPACE.sub("", attachment.get("original_name", "")) for attachment in document["attachments"]}
     keys = {item_key(notice[NUMBER], entry["block_identity"], entry["title"]): entry for entry in criteria}
     for scope, day, source in _addendum_days(document):
-        if day == notice[EFFECTIVE] and scope.endswith("이고시는"):
+        if day is None or day == notice[EFFECTIVE] and scope.endswith("이고시는"):
             continue
         annex = re.search(r"(별지[0-9]+)의개정", scope)
         for key, entry in keys.items():
@@ -222,17 +222,30 @@ def later_starts(notice, document, postponing=None):
 
 
 def unread_starts(notice, document):
-    """Other start days of the addendum whose criteria are not found, so the day of every criterion is open."""
-    named = {key.split("]", 1)[1] for entry in document["entries"] if entry["class_no"]
-             for key in (entry["block_identity"], norm_title("", entry["title"]))}
+    """Other start days of the addendum that name a criterion not found here, so the day of every criterion is open."""
+    criteria = [entry for entry in document["entries"] if entry["class_no"]]
+    named = {key.split("]", 1)[1] for entry in criteria for key in (entry["block_identity"], norm_title("", entry["title"]))}
     named |= {row["block_identity"].split("]", 1)[1] for row in document.get("change_rows", ())}
-    return [day for scope, day, _ in _addendum_days(document)
-            if day != notice[EFFECTIVE] and not re.search(r"별지[0-9]+의개정", scope)
-            and not any(name in scope for name in named)]
+    files = {attachment["ordinal"]: SPACE.sub("", attachment.get("original_name", "")) for attachment in document["attachments"]}
+
+    def found(scope):
+        if annex := re.search(r"(별지[0-9]+)의개정", scope):
+            return any(annex[1] in files[entry["attachment_ordinal"]] for entry in criteria)
+        # The products end each item, so every part before "(품명" names one; the last part may name one without products.
+        *items, rest = scope.split("(품명")
+        if not items or re.search(r"\[(?:[0-9]{3}|일반원칙)\]", rest):
+            items.append(rest)
+        return all(any(name in item for name in named) for item in items)
+
+    # A notice of comparison rows gives such a criterion no day at all (l1.drug_changes.start_days).
+    return [day or "날짜 없음" for scope, day, _ in _addendum_days(document)
+            if (not document.get("change_rows") if day is None else day != notice[EFFECTIVE] and not found(scope))]
 
 
 def _addendum_days(document):
-    """Each day an addendum gives, with the words before it and its place."""
+    """Each day an addendum gives, with the words before it and its place. A day without a year is the first one from the
+    issue of the notice; a clause for some criteria without any day comes with None."""
+    issued = document["version"][ISSUED]
     for entry in document["entries"]:
         if entry["action"] not in {"notice", "other"} or not re.search(r"부\s*칙", entry["body"]):
             continue
@@ -244,8 +257,13 @@ def _addendum_days(document):
         addendum = ADDENDUM_END.split(SPACE.sub("", re.split(r"부\s*칙", entry["body"])[-1]).casefold())[0]
         cursor = 0
         for match in LATER_DAY.finditer(addendum):
-            yield addendum[cursor:match.start()], "".join((match[1], match[2].zfill(2), match[3].zfill(2))), source
+            year, day = match[1] or issued[:4], match[2].zfill(2) + match[3].zfill(2)
+            if not match[1] and year + day < issued:
+                year = str(int(year) + 1)
+            yield addendum[cursor:match.start()], year + day, source
             cursor = match.end()
+        if undated := re.search(r"(?:다만|단),[^.]*부터(?:적용·?)?시행", addendum[cursor:]):
+            yield undated[0], None, source
 
 
 def postponing_documents(notice, notices, normalized):
