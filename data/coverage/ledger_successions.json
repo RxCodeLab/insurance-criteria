@@ -56,7 +56,7 @@
     "successor": {
       "item_id": "[339]recombinantbloodoagulationfactorix-fcfusionproteineftrenonacogα주사제"
     },
-    "end": "20220801",
+    "end": "20190101",
     "evidence": {
       "notice_no": "2018-280",
       "sequence": "2100000174555",
@@ -66,8 +66,7 @@
       "role": "comparison"
     },
     "reviewed_on": "20261208",
-    "finding": "2018-280 변경대비표의 알프로릭스주 행에서 현행 칸이 2018-97 본문의 2항 이하와 같고, 개정 칸이 1회 최대 투여용량과 투여횟수를 바꾼다. 2018-280에는 별지가 없어 개정 후 전문이 원장에 없으므로 2018-97 본문은 20190101부터 확인되지 않는다. 두 항목 키는 구분 칸의 'coagulation'과 'oagulation' 철자만 다른 같은 기준이며, 2022-184(20220801) 전문부터 다시 확인된다.",
-    "unverified_from": "20190101"
+    "finding": "2018-280 변경대비표의 알프로릭스주 행에서 현행 칸이 2018-97 본문의 2항 이하와 같고, 개정 칸이 1회 최대 투여용량과 투여횟수를 바꾼다. 생략된 1항을 2018-97 본문으로 채운 전문이 20190101부터 이어진다. 두 항목 키는 구분 칸의 'coagulation'과 'oagulation' 철자만 다른 같은 기준이다."
   },
   {
     "series": "mohw_drug",

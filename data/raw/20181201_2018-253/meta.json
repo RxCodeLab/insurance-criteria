@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-346798",
+  "시행일자": "20181201",
+  "발령일자": "20181128",
+  "발령번호": "2018-253",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(약제)"
+ },
+ "attachments": [
+  {
+   "ordinal": 1,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=346798&seq=1",
+   "original_name": "고시개정문 1부.hwp",
+   "stored_name": "001_고시개정문 1부.hwp",
+   "format": "hwp",
+   "role": "notice",
+   "size": 13824,
+   "sha256": "13884b267c2e306c2a9d0b4c8ff8ab63fc9ff429571ff74cba0e19d8d359217b",
+   "status": "complete"
+  },
+  {
+   "ordinal": 2,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=346798&seq=2",
+   "original_name": "181128_18년 11월 약제 급여기준 고시 개정 변경대비표 1부.hwp",
+   "stored_name": "002_181128_18년 11월 약제 급여기준 고시 개정 변경대비표 1부.hwp",
+   "format": "hwp",
+   "role": "comparison",
+   "size": 157184,
+   "sha256": "50cc27f0440ebec2a9074090f82a50b3945067f94e5c16dfab6b49fcfd604b14",
+   "status": "complete"
+  },
+  {
+   "ordinal": 3,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=346798&seq=3",
+   "original_name": "별지1.신설 급여기준 1부.hwp",
+   "stored_name": "003_별지1.신설 급여기준 1부.hwp",
+   "format": "hwp",
+   "role": "annex",
+   "size": 22016,
+   "sha256": "5e85e2c0400e3302c04855daba4760125812298e119a5bbf978f876f594d5845",
+   "status": "complete"
+  },
+  {
+   "ordinal": 4,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=346798&seq=4",
+   "original_name": "별지2.변경 급여기준 1부.hwp",
+   "stored_name": "004_별지2.변경 급여기준 1부.hwp",
+   "format": "hwp",
+   "role": "annex",
+   "size": 102400,
+   "sha256": "bd66dff7389ae84d3c41a41d8a1aaa822fee705de0ac90d70aef42e5f97f7086",
+   "status": "complete"
+  }
+ ]
+}

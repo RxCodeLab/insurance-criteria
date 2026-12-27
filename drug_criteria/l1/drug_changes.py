@@ -161,23 +161,26 @@ def complete_changes(documents):
     Returns the notices whose content changed."""
     held, titles, headers, altered = {}, {}, {}, []
     for document in sorted(documents, key=_order):
+        for entry in document["entries"]:
+            if entry["action"] in ACTIONS and entry["class_no"] and "change" not in entry:
+                plain = "[표]" not in entry["body"] and not OMISSION.search(entry["body"])
+                held[entry["block_identity"]] = entry["body"] if entry["action"] != "삭제" and plain else None
+                titles[re.sub(r"\s", "", entry["title"])] = entry["title"]
+                headers[entry["class_no"]] = entry["class_header"]
         tables = document.get("change_rows")
-        if tables is None:
-            for entry in document["entries"]:
-                if entry["action"] in ACTIONS and entry["class_no"]:
-                    plain = "[표]" not in entry["body"] and not OMISSION.search(entry["body"])
-                    held[entry["block_identity"]] = entry["body"] if entry["action"] != "삭제" and plain else None
-                    titles[re.sub(r"\s", "", entry["title"])] = entry["title"]
-                    headers[entry["class_no"]] = entry["class_header"]
+        if not tables:
             continue
         kept = [entry for entry in document["entries"] if "change" not in entry]
         entries, textless = [], []
+        annexed = any(attachment["role"] == "annex" for attachment in document["attachments"])
         for row, day in zip(tables, start_days(document, tables)):
             identity = row["block_identity"]
             prior = held.get(row["previous_identity"]) or held.get(identity)
+            if annexed and row["action"] != "삭제" and not held.keys() & {identity, row["previous_identity"]}:
+                continue  # The annex prints it under another name.
             if row["action"] == "삭제":
                 result = "", "deleted"
-            elif row.get("nested_tables") or not day:
+            elif annexed or row.get("nested_tables") or not day:
                 result = None
             elif row["action"] == "신설":
                 text = tidy(row["new_text"])

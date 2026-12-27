@@ -2,7 +2,7 @@ import json
 import re
 from urllib.parse import parse_qs, urlsplit
 
-from drug_criteria.contracts.carried_criteria import SEQUENCES
+from drug_criteria.contracts.carried_criteria import SEQUENCES, UNLISTED_SEQUENCES
 from drug_criteria.contracts.criteria_constants import CRITERIA_SCHEMA_VERSION
 from drug_criteria.infra.checked_files import write_checked_json
 from drug_criteria.infra.common import attachment_role, is_official_https_url, validate_notice_dates
@@ -190,7 +190,7 @@ def validate_public_qa(data, documents):
     }
     for document in documents:
         sequence = document["version"]["행정규칙일련번호"]
-        if sequence.startswith("mohw-") and sequence not in SEQUENCES:
+        if sequence.startswith("mohw-") and sequence not in SEQUENCES | UNLISTED_SEQUENCES:
             if (sequence not in standalone or document["version"] != standalone[sequence][1]["version"]
                     or not all("qa_source" in item for item in document["attachments"])):
                 raise ValueError("독립 질의응답 문서가 게시 이용 검토 기록과 일치하지 않습니다")

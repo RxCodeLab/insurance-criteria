@@ -11,7 +11,7 @@ import zipfile
 from xml.etree.ElementTree import iterparse, ParseError
 from pathlib import Path
 
-from drug_criteria.contracts.carried_criteria import VERSIONS
+from drug_criteria.contracts.carried_criteria import UNLISTED, VERSIONS
 from drug_criteria.infra.collection_outcome import note_failure
 from drug_criteria.infra.common import (
     LAW_ATTACHMENT_FORMAT_RANK, RAW, RULE_NAME, api_json, atomic_json, attachment_role,
@@ -186,6 +186,13 @@ def list_versions(*, rule_id=RULE_ID, query=RULE_NAME.removesuffix("(약제)"),
     return uniq
 
 
+def with_board_notices(listed: list[dict]) -> list[dict]:
+    """The law centre's list with the notices that only the Ministry's board has."""
+    numbers = {version["발령번호"] for version in listed}
+    return [*VERSIONS, *sorted([*listed, *(version for version in UNLISTED if version["발령번호"] not in numbers)],
+                               key=lambda version: (version["시행일자"], version["발령일자"]))]
+
+
 def attachment_pairs(links: object, names: object) -> list[tuple[int, str, str]]:
     links = [links] if isinstance(links, str) else list(links or [])
     names = [names] if isinstance(names, str) else list(names or [])
@@ -340,7 +347,7 @@ def main() -> None:
     if not versions:
         raise SystemExit("API가 대상 연혁의 고시 버전을 반환하지 않았습니다")
     print(f"연혁 총 {len(versions)}건 (시행 {versions[0]['시행일자']} ~ {versions[-1]['시행일자']})")
-    atomic_json(RAW.parent / "versions.json", [*VERSIONS, *map(version_metadata, versions)])
+    atomic_json(RAW.parent / "versions.json", with_board_notices(list(map(version_metadata, versions))))
 
     targets = filter_versions(versions, args.changes_since)
     if args.limit:

@@ -244,9 +244,19 @@ def change_errors(document: dict, version_dir: Path, documents: dict[str, dict])
             tables = checked_hwp_tables(version_dir / attachment["stored_name"], attachment["sha256"])
             printed += [{**row, "attachment_ordinal": attachment["ordinal"], "attachment_sha256": attachment["sha256"]}
                         for row in change_rows(tables)]
+    annexed = any(attachment["role"] == "annex" for attachment in document["attachments"])
+    if annexed:
+        titles = {re.sub(r"[\W_]", "", re.split(r"\(\s*품명", entry["title"])[0]).casefold()
+                  for entry in document["entries"] if entry["class_no"] and "change" not in entry}
+        printed = [row for row in printed
+                   if re.sub(r"[\W_]", "", re.split(r"\(\s*품명", row["title"])[0]).casefold() not in titles]
     if rows != printed:
         return ["비교표의 행이 원본과 다릅니다"]
-    if len(entries) + len(document.get("textless_changes", ())) != len(rows):
+    if annexed:
+        rows = [row for row in rows if row["action"] == "삭제"]
+        if len(entries) != len(rows):
+            return ["비교표에만 있는 삭제 기준의 수가 다릅니다"]
+    elif len(entries) + len(document.get("textless_changes", ())) != len(rows):
         return ["비교표의 행 수와 기준 수가 다릅니다"]
     by_place = {(row["attachment_ordinal"], row["locator"]["table"], row["locator"]["row"]): row for row in rows}
     errors = []

@@ -12,7 +12,11 @@ from drug_criteria.contracts.criteria_constants import norm_title
 from drug_criteria.contracts.text_normalization import normalize_punctuation
 
 
-_NOTICES = json.loads(Path(__file__).with_suffix(".json").read_text(encoding="utf-8"))["notices"]
+_RECORDS = json.loads(Path(__file__).with_suffix(".json").read_text(encoding="utf-8"))
+_NOTICES = _RECORDS["notices"]
+# Notices of the years the law centre's list covers that stand only on the Ministry's board. They are read whole.
+UNLISTED = _RECORDS["unlisted"]
+UNLISTED_SEQUENCES = frozenset(version["행정규칙일련번호"] for version in UNLISTED)
 VERSIONS = [notice["version"] for notice in _NOTICES]
 SEQUENCES = frozenset(version["행정규칙일련번호"] for version in VERSIONS)
 _CRITERIA = {sha256: frozenset(pages) for notice in _NOTICES for sha256, pages in notice["criteria"].items()}

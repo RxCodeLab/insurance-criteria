@@ -87,7 +87,7 @@ def _prepare_version(version_dir: Path, meta: dict[str, Any], qa_records=None) -
                     and isinstance(existing.get("attachments"), list)
                     and isinstance(existing.get("entries"), list)
                     and not any("shared_qa" in entry for entry in existing["entries"])
-                    and ("change_rows" in existing) == _prints_changes_only(existing)):
+                    and ("change_rows" in existing) == _has_change_tables(existing)):
                 if all(item.get("parser_status") in ("complete", "not_selected") for item in existing["attachments"]):
                     return existing, False
                 cached_attachments = {item["ordinal"]: item for item in existing["attachments"]
@@ -159,15 +159,29 @@ def _prepare_version(version_dir: Path, meta: dict[str, Any], qa_records=None) -
     normalized = {"schema_version": _SCHEMA_VERSION, "complete": True, "input_fingerprint": fingerprint,
                   "parser_version": PARSER_VERSION, "version": meta["version"],
                   "attachments": output_attachments, "entries": entries}
-    if _prints_changes_only(normalized):
-        normalized["change_rows"] = notice_change_rows(version_dir, output_attachments)
+    if _has_change_tables(normalized):
+        rows = notice_change_rows(version_dir, output_attachments)
+        if any(item["role"] == "annex" for item in output_attachments):
+            rows = unread_rows(rows, entries)
+        normalized["change_rows"] = rows
     return normalized, True
 
 
-def _prints_changes_only(document) -> bool:
-    """A drug notice without an annex. Its criteria stand in a comparison table or inside the notice file."""
-    return bool(re.search(r"세부사항\s*\(약제\)", document["version"].get("행정규칙명", ""))
-                and not any(item["role"] == "annex" for item in document["attachments"]))
+def _has_change_tables(document) -> bool:
+    """A drug notice of the years that print a comparison table. Until July 2021 many have no annex beside it."""
+    version = document["version"]
+    return bool(re.search(r"세부사항\s*\(약제\)", version.get("행정규칙명", ""))
+                and version["시행일자"] >= FIRST_COMPARISON)
+
+
+def unread_rows(rows, entries):
+    """What the comparison table lists and the annexes leave out, mostly deletions of 2018-2020."""
+    read = {_title_letters(entry["title"]) for entry in entries if entry["class_no"]}
+    return [row for row in rows if _title_letters(row["title"]) not in read]
+
+
+def _title_letters(title):
+    return re.sub(r"[\W_]", "", re.split(r"\(\s*품명", title)[0]).casefold()
 
 
 def notice_change_rows(version_dir, attachments):
@@ -325,6 +339,9 @@ def parse_notices(workers: int = 4) -> list[dict[str, Any]]:
     if metadata_error is not None:
         raise metadata_error
     return documents
+
+
+FIRST_COMPARISON = "20180101"
 
 
 def ingest(*, prepare_hira, complete_changes=lambda documents: ()) -> None:
