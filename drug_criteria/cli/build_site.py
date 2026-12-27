@@ -11,6 +11,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from drug_criteria.search.permit_crosswalk import replay_product_permits
+from drug_criteria.contracts.omitted_clauses import OMITTED_CLAUSES
 from drug_criteria.contracts.paths import BASE, DATA, LEDGER_SUCCESSIONS, RATE_STAYS
 from drug_criteria.contracts.site_series import SERIES_LABELS
 from drug_criteria.contracts.reviewed_branch_records import load_reviewed_branch_records
@@ -267,6 +268,7 @@ def publish(data_root: Path, public: Path, *, include_hira: bool = False, replac
                 for row in drug_rows if row["source"].get("restored_lines") and not row["source"].get("partial")
             }
             restricted.allow(restored.values())
+            restricted.allow(row["text"] for row in OMITTED_CLAUSES)
             inputs = replace(inputs, coverage=coverage, restored_drug_text=restored)
             approved = approved_output(inputs, books, lookup=lookup, prepared=target_inputs)
         options = {key: value for key, value in (("lookup", lookup), ("prepared", target_inputs)) if value is not None}

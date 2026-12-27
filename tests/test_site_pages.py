@@ -1,5 +1,6 @@
 from urllib.parse import quote, unquote
 import collections
+import html
 import json
 import re
 import subprocess
@@ -644,6 +645,21 @@ def test_a_criterion_page_says_when_its_text_leaves_a_part_out():
     assert page.index("현행과 같음") < page.index(TEXT_GAP_NOTE)
     for body in ("가. 급여대상\n나. 산정방법은 다음과 같이 산정함.\n1) 1회", "혈청형검사를 생략할 수 있음."):
         assert TEXT_GAP_NOTE not in criterion.criteria_page({**record, "body": body}, [{**record, "body": body}], "criteria/one.html")
+
+
+def test_clauses_left_out_of_a_notice_in_force_are_shown_with_their_source():
+    from drug_criteria.contracts.omitted_clauses import OMITTED_CLAUSES
+    from drug_criteria.contracts.site_series import TEXT_GAP_NOTE
+    for row in OMITTED_CLAUSES:
+        documents = (json.loads(path.read_text(encoding="utf-8")) for path in Path("data/normalized").glob("*.json"))
+        document, = [document for document in documents if document["version"]["발령번호"] == row["notice_number"]]
+        entry, = [entry for entry in document["entries"] if entry["block_identity"] == row["block_identity"]]
+        assert row["replaces"] in entry["body"]
+        record = dict(title=entry["title"], class_no="249", class_header="", sequence="1", action="변경", notice_date="20220429",
+                      notice_number=row["notice_number"], effective_date="20220501", body=entry["body"], identity=row["block_identity"])
+        page = criterion.criteria_page(record, [record], "criteria/one.html")
+        assert html.escape(row["text"]) in page and TEXT_GAP_NOTE not in page
+        assert page.index(entry["body"][:30]) < page.index("심평원 보험인정기준</a>에서 옮겼습니다")
 
 
 def test_a_regimen_changed_after_the_booklet_names_the_notice_for_its_conditions():

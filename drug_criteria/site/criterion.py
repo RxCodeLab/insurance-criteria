@@ -7,6 +7,7 @@ from urllib.parse import quote, unquote
 
 from drug_criteria.contracts.notice_links import notice_page
 from drug_criteria.contracts.coverage_dates import notice_fragment, revision_fragment, revision_member
+from drug_criteria.contracts.omitted_clauses import omitted_clauses
 from drug_criteria.contracts.site_series import (
     STAY_ACTIONS, TEXT_GAP, TEXT_GAP_NOTE,
     addendum_heading, attachment_label, book_page_label, notice_heading, notice_history_lines, notice_member, older_book, series_evidence,
@@ -261,7 +262,12 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
             part = "급여 조건은" if record.get("series") == "hira_onc" else "본문은"
             body = f'<p class="meta">{part} 이 사이트에 싣지 않으므로 위 심평원 원문에서 확인하세요.</p>'
         elif body and TEXT_GAP.search(raw_body):
-            body += f'<p class="meta">{TEXT_GAP_NOTE}</p>'
+            if row := omitted_clauses(record["notice_number"], record.get("identity"), raw_body):
+                body += (f'<p class="meta">고시에 “{html_escape(row["replaces"])}”으로 줄인 항입니다. 같은 고시의 전문을 실은 '
+                         f'<a href="{html_escape(official_hira_url(row["url"]))}" target="_blank" rel="noopener">'
+                         f'심평원 보험인정기준</a>에서 옮겼습니다.</p><pre class="notice-body">\n{html_escape(row["text"])}</pre>')
+            else:
+                body += f'<p class="meta">{TEXT_GAP_NOTE}</p>'
         operative = (f'<pre hidden data-operative-text>\n{html_escape(record["operative_body"])}</pre>'
                      if "operative_body" in record else "")
         incomplete = ' data-operative-incomplete' if record.get("partial") or (member and member.get("partial")) else ""
