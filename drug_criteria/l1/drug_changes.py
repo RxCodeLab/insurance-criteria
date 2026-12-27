@@ -84,6 +84,8 @@ def fill_same_places(old, new, held):
             list(zip(after, before, spans))):
         opening, closing = places[begin][0], places[end - 1][0] + 1
         line = held.rfind("\n", 0, opening) + 1
+        while opening > line and held[opening - 1] in "[(<「『“‘":
+            opening -= 1
         if not held[line:opening].strip(BULLETS):
             opening = line
         closing += len(re.match(r"[^\w\n]*", held[closing:])[0])
@@ -172,7 +174,7 @@ def complete_changes(documents):
             continue
         kept = [entry for entry in document["entries"] if "change" not in entry]
         entries, textless = [], []
-        annexed = any(attachment["role"] == "annex" for attachment in document["attachments"])
+        annexed = any(entry["class_no"] for entry in kept)
         for row, day in zip(tables, start_days(document, tables, annexed)):
             identity = row["block_identity"]
             prior = held.get(row["previous_identity"]) or held.get(identity)

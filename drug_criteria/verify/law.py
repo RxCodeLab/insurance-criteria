@@ -14,6 +14,7 @@ from drug_criteria.contracts.criteria_constants import CRITERIA_SCHEMA_VERSION, 
 from drug_criteria.sources.law.renditions import _fingerprint, select_renditions
 from drug_criteria.parsing.documents import PARSER_VERSION, ExtractionError, RhwpVersionError, checked_hwp_tables, extract_document, reviewed_qa_body
 from drug_criteria.parsing.change_tables import change_rows
+from drug_criteria.parsing.embedded_annex import embedded_entries
 from drug_criteria.parsing.shared_qa import attachment_records, plan_blocks
 from drug_criteria.storage.qa_sources import load_qa_reviews, standalone_qa_metadata, with_qa_attachments
 from drug_criteria.storage.shared_qa import load_records
@@ -199,6 +200,11 @@ def _normalized_provenance(document: dict, meta: dict, version_dir: Path, *, ext
         entries = entries_by_attachment[ordinal]
         record = parsed[ordinal]
         is_annex = attachment["role"] == "annex"
+        if not is_annex and "change_rows" in document and (
+                inside := [entry for entry in entries if entry["class_no"] and "change" not in entry]):
+            if inside != embedded_entries(version_dir / attachment["stored_name"], attachment, extract=extract):
+                raise ValueError(f"고시 파일 안의 별지 기준이 원본과 다릅니다: 첨부 {ordinal}")
+            entries = [entry for entry in entries if entry not in inside]
         matches = attachment_records(qa_records, notice, attachment)
         if is_annex and ordinal in selected_ordinals:
             _verify_table_attachment(version_dir, attachment, record, entries, extract=extract,
@@ -253,7 +259,7 @@ def change_errors(document: dict, version_dir: Path, documents: dict[str, dict])
             tables = checked_hwp_tables(version_dir / attachment["stored_name"], attachment["sha256"])
             printed += [{**row, "attachment_ordinal": attachment["ordinal"], "attachment_sha256": attachment["sha256"]}
                         for row in change_rows(tables)]
-    annexed = any(attachment["role"] == "annex" for attachment in document["attachments"])
+    annexed = any(entry["class_no"] and "change" not in entry for entry in document["entries"])
     if annexed:
         titles = {re.sub(r"[\W_]", "", re.split(r"\(\s*품명", entry["title"])[0]).casefold()
                   for entry in document["entries"] if entry["class_no"] and "change" not in entry}

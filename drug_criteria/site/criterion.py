@@ -121,7 +121,7 @@ def changes_markup(member) -> str:
         f'<p class="meta changed-by">{iso_date(change["effective"])}부터 '
         f'<a href="{html_escape(change["official_url"])}" target="_blank" rel="noopener">'
         f'고시 제{html_escape(change["notice_number"])}호</a>로 일부가 바뀌었습니다. '
-        '고시에 바뀐 부분만 실려 있어 바뀐 뒤의 전문은 싣지 않았습니다.</p>'
+        '바뀐 뒤의 전문은 확인하지 못했습니다. 바뀐 내용은 고시에서 확인하세요.</p>'
         for change in (member or {}).get("changed_by", ()))
 
 

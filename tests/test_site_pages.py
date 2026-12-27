@@ -647,6 +647,17 @@ def test_a_criterion_page_says_when_its_text_leaves_a_part_out():
         assert TEXT_GAP_NOTE not in criterion.criteria_page({**record, "body": body}, [{**record, "body": body}], "criteria/one.html")
 
 
+def test_the_page_search_sends_the_date_in_the_address_at_that_moment(tmp_path):
+    script = re.search(r"<script>(.*?)</script>", assets.search_form())[1]
+    (tmp_path / "form.js").write_text("""let submit;const date={value:'',disabled:true};
+globalThis.document={querySelector:()=>({addEventListener:(_,run)=>{submit=run}})};
+""" + script + """
+const sent=search=>{globalThis.location={search};submit({target:{elements:{date}}});return date.disabled?null:date.value};
+console.log(JSON.stringify([sent('?date=20250301'),sent(''),sent('?date=20240101')]))""", encoding="utf-8")
+    run = subprocess.run(["node", str(tmp_path / "form.js")], capture_output=True, text=True, check=True)
+    assert json.loads(run.stdout) == ["20250301", None, "20240101"]
+
+
 def test_clauses_left_out_of_a_notice_in_force_are_shown_with_their_source():
     from drug_criteria.contracts.omitted_clauses import OMITTED_CLAUSES
     from drug_criteria.contracts.site_series import TEXT_GAP_NOTE

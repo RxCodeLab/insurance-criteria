@@ -387,6 +387,6 @@ def test_renamed_criteria_link_both_pages():
 def test_a_criterion_filed_under_a_shorter_name_has_a_history():
     """엔토코트 was filed under a shorter name than its title gives, so its page and card could not say which edition applies."""
     notices = json.loads((DATA / "versions.json").read_bytes())
-    histories, _ = consolidate_notices(notices, DATA / "normalized", raw=DATA / "raw")
+    histories, _ = consolidate_notices(notices, DATA / "normalized")
     edition, = histories["[245]budesonide(micronized)"]
     assert (edition["valid_from"], edition["valid_to"], edition["source"]["notice_no"]) == ("20220701", None, "2022-160")

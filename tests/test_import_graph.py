@@ -385,10 +385,11 @@ ALLOWED_IMPORTS = {
     "ingest.drug": {
         "contracts.carried_criteria", "contracts.criteria_constants", "contracts.criterion_text",
         "contracts.text_normalization", "infra.common", "ingest.paragraphs", "parsing.criteria_annex",
-        "parsing.change_tables", "parsing.documents", "parsing.shared_qa", "sources.law.renditions", "storage.fingerprints",
+        "parsing.change_tables", "parsing.documents", "parsing.embedded_annex", "parsing.shared_qa", "sources.law.renditions", "storage.fingerprints",
         "storage.normalized", "storage.qa_sources", "storage.shared_qa",
     },
     "l1.drug_changes": {"contracts.law_fields", "l1.benefit_patch", "parsing.benefit"},
+    "parsing.embedded_annex": {"parsing.change_tables", "parsing.criteria_annex", "parsing.documents"},
     "parsing.change_tables": {"contracts.criteria_constants", "contracts.text_normalization"},
     "ingest.outline_export": {"contracts.notice_links", 
         "contracts.table_records", "contracts.table_text", "infra.common", "parsing.outline",
@@ -450,7 +451,7 @@ ALLOWED_IMPORTS = {
     },
     "l1.mohw_drug": {
         "contracts.criteria_constants", "contracts.drug_l1", "contracts.law_fields", "contracts.ledger_successions",
-        "contracts.notice_links", "contracts.text_normalization", "infra.checked_files", "infra.common", "parsing.documents",
+        "contracts.notice_links", "contracts.text_normalization", "infra.checked_files", "infra.common",
         "parsing.hira_drug", "storage.l1",
     },
     "parsing.annex_boundaries": {
@@ -652,7 +653,7 @@ ALLOWED_IMPORTS = {
         "contracts.criteria_constants", "contracts.text_normalization", "infra.common", "l1.drug_evidence",
         "parsing.hira_drug", "storage.hira_snapshot",
     },
-    "verify.law": {"contracts.notice_links", "parsing.change_tables",
+    "verify.law": {"contracts.notice_links", "parsing.change_tables", "parsing.embedded_annex",
         "contracts.criteria_constants", "contracts.text_normalization", "infra.common", "parsing.documents",
         "parsing.shared_qa", "sources.law.renditions", "storage.class_names", "storage.qa_sources", "storage.shared_qa",
         "verify.hira_snapshot", "verify.outline", "verify.tables",

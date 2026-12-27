@@ -25,6 +25,7 @@ from drug_criteria.ingest.paragraphs import with_source_paragraphs
 from drug_criteria.sources.law.renditions import _attachment_path, _canonical, _fingerprint, select_renditions
 from drug_criteria.parsing.documents import PARSER_VERSION, ExtractionError, RhwpVersionError, checked_hwp_tables, extract_document, reviewed_qa_body
 from drug_criteria.parsing.change_tables import change_rows
+from drug_criteria.parsing.embedded_annex import embedded_entries
 from drug_criteria.parsing.shared_qa import attachment_records
 from drug_criteria.storage.qa_sources import load_qa_reviews, standalone_qa_metadata, with_qa_attachments
 from drug_criteria.storage.shared_qa import load_records
@@ -161,7 +162,10 @@ def _prepare_version(version_dir: Path, meta: dict[str, Any], qa_records=None) -
                   "attachments": output_attachments, "entries": entries}
     if _has_change_tables(normalized):
         rows = notice_change_rows(version_dir, output_attachments)
-        if any(item["role"] == "annex" for item in output_attachments):
+        if not any(item["role"] == "annex" for item in output_attachments):
+            for item in output_attachments:
+                entries.extend(embedded_entries(_attachment_path(version_dir, item), item))
+        if any(entry["class_no"] for entry in entries):
             rows = unread_rows(rows, entries)
         normalized["change_rows"] = rows
     return normalized, True

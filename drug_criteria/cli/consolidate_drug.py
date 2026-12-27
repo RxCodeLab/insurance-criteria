@@ -34,7 +34,7 @@ def main():
     notices = read_json(args.data_dir / "versions.json")
     source_bodies = {}
     by_id, unplaced = consolidate_notices(
-        notices, args.data_dir / "normalized", raw=args.data_dir / "raw", source_bodies=source_bodies,
+        notices, args.data_dir / "normalized", source_bodies=source_bodies,
     )
     items = []
     if args.portal.exists():

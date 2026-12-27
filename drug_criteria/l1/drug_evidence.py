@@ -524,7 +524,7 @@ def publication_drug_rows(data_root, successions):
         return []
     notices = json.loads(versions.read_text(encoding="utf-8"))
     normalized = data_root / "normalized"
-    histories, unplaced = consolidate_notices(notices, normalized, raw=data_root / "raw")
+    histories, unplaced = consolidate_notices(notices, normalized)
     portal = data_root / "hira_portal" / "drug_items.json"
     if portal.is_file():
         items = validate_credential_fields(json.loads(portal.read_text(encoding="utf-8"))["items"])

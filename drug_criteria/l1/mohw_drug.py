@@ -9,10 +9,8 @@ from drug_criteria.contracts.law_fields import EFFECTIVE, ISSUED, NUMBER, SEQUEN
 from drug_criteria.contracts.ledger_successions import checked_successions, successor_source
 from drug_criteria.contracts.notice_links import notice_page, notice_url
 from drug_criteria.contracts.text_normalization import body_key, normalize_punctuation
-from drug_criteria.infra.common import RAW
 from drug_criteria.infra.common import validate_credential_fields
 from drug_criteria.infra.checked_files import source_allowed
-from drug_criteria.parsing.documents import extract_document
 from drug_criteria.parsing.hira_drug import date_ok
 from drug_criteria.storage.l1 import read_json
 
@@ -32,15 +30,10 @@ UNMARKED_AMENDMENTS = {"2013-127", "2019-342", "2023-101"}
 REPEATED_ANNEX = {"2025-177": {"[259]atosiban주사제", "[391]odevixibat경구제"}}
 
 
-EFFECTIVE_EXCEPTIONS = {
-    "2019-252": ("20191205", 6, {
-        "[115]methylphenidatehcl서방형경구제", "[115]methylphenidatehcl일반형경구제",
-        "[119]atomoxetinehcl경구제", "[119]clonidinehcl경구제",
-        "[241]somatropin주사제(성장호르몬제)", "[241]somatropin서방형주사제(성장호르몬제)",
-    }),
-    "2020-79": ("20200508", 3, {"[322]액제형철분제제", "[322]철분주사제"}),
-    "2024-100": ("20250101", 2, {"[421]gnrhagonist주사제"}),
-}
+# A criterion whose start the next notice postponed before it came: its notice and key, the notice that postpones it, the day.
+POSTPONED = {("2021-294", "[119]pitolisanthydrochloride경구제"): ("2021-337", "20220201")}
+LATER_DAY = re.compile(r"([0-9]{4})년([0-9]{1,2})월([0-9]{1,2})일(?:부터|로변경)")
+ADDENDUM_END = re.compile(r"대비표|\[별지|<별지|구분현행|-[0-9]+-변경")
 
 
 # A new criterion that a court stayed before it took effect. It applies from the day the Ministry's notice of the lifted stay gives.
@@ -206,34 +199,51 @@ def mark_unplaced(unplaced, reason, source, entry):
                      "title": entry.get("title"), "action": entry.get("action")})
 
 
-def effective_exception(notice, doc, raw):
-    rule = EFFECTIVE_EXCEPTIONS.get(notice[NUMBER])
-    if not rule:
-        return None
-    effective, ordinal, keys = rule
-    if not any(entry["block_identity"] in keys for entry in doc["entries"]):
-        return None
-    attachment = next(a for a in doc["attachments"] if a["ordinal"] == ordinal)
-    raw_file = raw / f"{notice[EFFECTIVE]}_{notice[NUMBER]}" / attachment["stored_name"]
-    if hashlib.sha256(raw_file.read_bytes()).hexdigest() != attachment["sha256"]:
-        raise ValueError("부칙 원본 해시 불일치")
-    text = extract_document(raw_file, attachment["format"])
-    exception = re.search(r"부\s*칙.*?다만,([\s\S]*?)(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일"
-                          r"부터\s*시행한다", SPACE.sub(" ", text))
-    if (not exception or tuple(map(int, exception.groups()[1:])) !=
-            (int(effective[:4]), int(effective[4:6]), int(effective[6:]))):
-        raise ValueError("부칙의 항목별 시행일 불일치")
-    scope = SPACE.sub("", exception[1]).casefold()
-    if any(key.split("]", 1)[1] not in scope for key in keys):
-        raise ValueError("부칙 시행일 적용 항목 불일치")
-    if not source_allowed(attachment["source_url"]):
-        raise ValueError("부칙 출처 URL 확인 필요")
-    source = {"url": attachment["source_url"], "attachment_sha256": attachment["sha256"],
-              "locator": f"{notice[SEQUENCE]}:{ordinal}:부칙", "effective": effective}
-    return effective, keys, source
+def later_starts(notice, document, postponing=None):
+    """Criterion to its own start day and the addendum that gives it: "다만, … 개정 규정은 …부터 시행한다".
+
+    `postponing` holds the documents of the notices in POSTPONED by number."""
+    found = {}
+    criteria = [entry for entry in document["entries"] if entry["class_no"] and "change" not in entry]
+    names = {attachment["ordinal"]: SPACE.sub("", attachment.get("original_name", "")) for attachment in document["attachments"]}
+    keys = {item_key(notice[NUMBER], entry["block_identity"], entry["title"]): entry for entry in criteria}
+    for scope, day, source in _addendum_days(document):
+        if day == notice[EFFECTIVE] and scope.endswith("이고시는"):
+            continue
+        annex = re.search(r"(별지[0-9]+)의개정", scope)
+        for key, entry in keys.items():
+            if key.split("]", 1)[1] in scope or annex and annex[1] in names[entry["attachment_ordinal"]]:
+                found[key] = {**source, "effective": day}
+    for (number, key), (later, day) in POSTPONED.items():
+        if number == notice[NUMBER] and key in keys and postponing:
+            found[key] = next({**source, "effective": day} for scope, printed, source in _addendum_days(postponing[later])
+                              if printed == day and key.split("]", 1)[1] in scope)
+    return found
 
 
-def entries_for_notice(notice, doc, unplaced, exception=None):
+def _addendum_days(document):
+    """Each day an addendum gives, with the words before it and its place."""
+    for entry in document["entries"]:
+        if entry["action"] not in {"notice", "other"} or not re.search(r"부\s*칙", entry["body"]):
+            continue
+        attachment = next(item for item in document["attachments"] if item["ordinal"] == entry["attachment_ordinal"])
+        if not source_allowed(attachment["source_url"]):
+            continue
+        source = {"url": attachment["source_url"], "attachment_sha256": attachment["sha256"],
+                  "locator": f"{document['version'][SEQUENCE]}:{attachment['ordinal']}:부칙"}
+        addendum = ADDENDUM_END.split(SPACE.sub("", re.split(r"부\s*칙", entry["body"])[-1]).casefold())[0]
+        cursor = 0
+        for match in LATER_DAY.finditer(addendum):
+            yield addendum[cursor:match.start()], "".join((match[1], match[2].zfill(2), match[3].zfill(2))), source
+            cursor = match.end()
+
+
+def postponing_documents(notice, notices, normalized):
+    numbers = {later for (number, _), (later, _) in POSTPONED.items() if number == notice[NUMBER]}
+    return {other[NUMBER]: read_json(normalized / f"{other[SEQUENCE]}.json") for other in notices if other[NUMBER] in numbers}
+
+
+def entries_for_notice(notice, doc, unplaced, later=None):
     attachments = {a["ordinal"]: a for a in doc["attachments"]}
     candidates = defaultdict(list)
     for entry in doc["entries"]:
@@ -262,8 +272,8 @@ def entries_for_notice(notice, doc, unplaced, exception=None):
             source["action_as_printed"] = entry["action"]
         key = item_key(notice[NUMBER], entry["block_identity"], entry["title"])
         effective = notice[EFFECTIVE]
-        if exception and key in exception[1]:
-            effective, _, source["effective_exception"] = exception
+        if later and key in later:
+            effective, source["effective_exception"] = later[key]["effective"], dict(later[key])
         if change := entry.get("change"):
             effective, source["change_method"] = change["effective"], change["method"]
         if stay := STAYED_STARTS.get((notice[NUMBER], key)):
@@ -292,7 +302,7 @@ def entries_for_notice(notice, doc, unplaced, exception=None):
                 mark_unplaced(unplaced, "같은 고시의 항목 ID 충돌", record["source"], entry)
 
 
-def consolidate_notices(notices, normalized, raw=RAW, *, source_bodies=None):
+def consolidate_notices(notices, normalized, *, source_bodies=None):
     by_id = defaultdict(list)
     unplaced = []
     events, textless = [], []
@@ -305,8 +315,8 @@ def consolidate_notices(notices, normalized, raw=RAW, *, source_bodies=None):
             unplaced.append({"series": SERIES, "reason": "정규화 고시 또는 메타데이터 확인 필요",
                              "sequence": seq, "notice_no": notice[NUMBER]})
             continue
-        exception = effective_exception(notice, doc, raw)
-        for record, source_body in entries_for_notice(notice, doc, unplaced, exception):
+        later = later_starts(notice, doc, postponing_documents(notice, notices, normalized))
+        for record, source_body in entries_for_notice(notice, doc, unplaced, later):
             if source_bodies is not None:
                 source_bodies[record["source"]["locator"]] = source_body
             events.append((record["valid_from"], notice_order(notice)[1:], record))
@@ -630,12 +640,14 @@ def validate(records):
 
 
 def validate_sources(records, notices, normalized, portal_items, unplaced):
-    official = {}
+    official, starts = {}, {}
     for notice in notices:
         path = normalized / f"{notice[SEQUENCE]}.json"
         if not path.exists():
             continue
-        for entry in read_json(path)["entries"]:
+        document = read_json(path)
+        starts[notice[SEQUENCE]] = later_starts(notice, document, postponing_documents(notice, notices, normalized))
+        for entry in document["entries"]:
             locator = f"{notice[SEQUENCE]}:{entry['attachment_ordinal']}:{entry['block_identity']}"
             official.setdefault(locator, []).append((notice, entry))
     portal = {item["id"] + "#.view": item for item in portal_items}
@@ -664,11 +676,10 @@ def validate_sources(records, notices, normalized, portal_items, unplaced):
                 expected, restored = "", []
             else:
                 expected, restored, _ = restore_omissions(original, prior)
-            exception = EFFECTIVE_EXCEPTIONS.get(notice[NUMBER])
-            has_exception = bool(exception and row["item_id"] in exception[2])
+            later = starts[notice[SEQUENCE]].get(row["item_id"], {}).get("effective")
             stay = STAYED_STARTS.get((notice[NUMBER], row["item_id"]))
             change = entry.get("change", {})
-            expected_date = (stay["until"] if stay else exception[0] if has_exception
+            expected_date = (stay["until"] if stay else later if later
                              else change.get("effective") or notice[EFFECTIVE])
             expected_action = entry["action"]
             if (expected_action == "" and notice[NUMBER] in UNMARKED_AMENDMENTS
@@ -676,7 +687,7 @@ def validate_sources(records, notices, normalized, portal_items, unplaced):
                 expected_action = "변경"
             if (source["notice_no"] == notice[NUMBER] and source["issued"] == notice[ISSUED]
                     and row["valid_from"] == expected_date
-                    and date_evidence.get("effective") == (expected_date if has_exception else None)
+                    and date_evidence.get("effective") == later
                     and source.get("stay") == stay and source.get("change_method") == change.get("method")
                     and row["action"] == expected_action
                     and source.get("action_as_printed", row["action"]) == entry["action"]

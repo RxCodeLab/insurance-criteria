@@ -15,7 +15,7 @@ from drug_criteria.verify.law import change_errors
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
 # Items that the notice or its statement of reasons counts.
-PRINTED = {"2018-174": 31, "2019-93": 32, "2021-26": 16, "2020-271": 1, "2021-189": 1}
+PRINTED = {"2018-174": 31, "2019-93": 32, "2021-26": 16, "2021-189": 1}
 
 
 @pytest.fixture(scope="module")
@@ -169,3 +169,58 @@ def test_a_class_heading_stands_over_a_text_that_mentions_the_general_rules():
     assert block_header(text, entry, "[218] 동맥경화용제").startswith("[218]동맥경화용제")
     other = text.replace("[일반원칙] 항혈전제", "[219] 항혈전제")
     assert not block_header(other, entry, "[218] 동맥경화용제").startswith("[218]동맥경화용제")
+
+
+def test_a_renamed_criterion_keeps_one_history(ledger):
+    from drug_criteria.contracts.criteria_constants import RENAMED, norm_title
+    assert norm_title("219", "Icatibant acetate 주사제 (품명: 피라지르)") == norm_title("219", "Icatibant 주사제 (품명: 피라지르)")
+    assert not set(RENAMED) & set(RENAMED.values())
+    history = ledger
+    assert not set(RENAMED) & set(history)
+    days = {key: [row["valid_from"] for row in history[key]] for key in RENAMED.values()}
+    assert days["[429]anagrelideacetate"] == ["20181201", "20191101"]
+    assert days["[219]icatibant주사제"] == ["20180901", "20210301", "20241201"]
+    assert days["[269]tacrolimus외용제"] == ["20181201", "20190101", "20190401", "20200501"]
+    assert "45만/μL 이상" in history["[429]anagrelideacetate"][-1]["text"]
+    assert "2회분까지" in history["[219]icatibant주사제"][1]["text"]
+
+
+def test_an_item_starts_on_the_day_its_addendum_names(ledger):
+    from drug_criteria.contracts.law_fields import EFFECTIVE, NUMBER
+    from drug_criteria.l1.mohw_drug import later_starts, postponing_documents
+    from drug_criteria.storage.l1 import read_json
+    root, notices = Path("data/normalized"), json.loads(Path("data/versions.json").read_text(encoding="utf-8"))
+    found = {}
+    for notice in notices:
+        document = read_json(root / f"{notice['행정규칙일련번호']}.json")
+        for key, source in later_starts(notice, document, postponing_documents(notice, notices, root)).items():
+            assert source["effective"] > notice[EFFECTIVE]
+            found[notice[NUMBER], key] = source["effective"]
+    assert len(found) == 20
+    assert found["2019-171", "[339]eltrombopagolamine경구제"] == "20190805"
+    assert found["2021-194", "[399]avocadosoyaunsaponifiables경구제"] == "20210723"
+    assert found["2022-56", "[219]vitisviniferaext.경구제"] == "20220311"
+    assert found["2025-169", "[일반원칙]당뇨병용제"] == "20251024"
+    assert [row["valid_from"] for row in ledger["[119]pitolisanthydrochloride경구제"]] == ["20220201"]
+
+
+def test_the_annex_inside_a_notice_file_is_read_whole():
+    whole = {}
+    for path in Path("data/normalized").glob("*.json"):
+        document = json.loads(path.read_text(encoding="utf-8"))
+        if "change_rows" in document and not any(item["role"] == "annex" for item in document["attachments"]):
+            entries = [entry for entry in document["entries"] if entry["class_no"] and "change" not in entry]
+            if entries:
+                whole[document["version"]["발령번호"]] = entries
+    assert {number: len(entries) for number, entries in whole.items()} == {
+        "2020-195": 4, "2020-217": 6, "2020-244": 9, "2020-265": 11, "2020-271": 1, "2020-305": 7}
+    assert all(entry["action"] in {"신설", "변경"} for entries in whole.values() for entry in entries)
+    bedaquiline, = [entry for entry in whole["2020-265"] if "bedaquiline" in entry["block_identity"]]
+    assert "○ 투여 기준" in bedaquiline["body"] and "어느 하나에 해당" not in bedaquiline["body"]
+
+
+def test_a_filled_clause_keeps_its_opening_bracket():
+    from drug_criteria.l1.drug_changes import fill_same_places
+    held = "가. 투여대상 환자\n[복합제] 흡입제 두 가지\n나. 투여기간 12주"
+    assert "[복합제] 흡입제" in fill_same_places(
+        "가. 투여대상 환자\n(생략)\n나. 투여기간 12주", "가. 투여대상 환자\n(현행과 같음)\n나. 투여기간 24주", held)

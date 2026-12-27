@@ -24,10 +24,10 @@ REVEAL_SCRIPT = ("<script>(()=>{const reveal=()=>{const target=document.getEleme
 # A search started on a page of one criterion or drug keeps the date of that page.
 SEARCH_FORM = ('<form class="page-search" role="search" action="../__UP__"><input name="q" type="search" required '
                'aria-label="급여기준 검색" placeholder="다른 급여기준 검색" enterkeyhint="search">'
+               '<input name="date" type="hidden" disabled>'
                "<button>검색</button></form><script>document.querySelector('.page-search').addEventListener('submit',event=>{"
-               "const value=new URLSearchParams(location.search).get('date');if(!value)return;"
-               "const date=event.target.elements.date??event.target.appendChild(document.createElement('input'));"
-               "date.type='hidden';date.name='date';date.value=value})</script>")
+               "const date=event.target.elements.date;date.value=new URLSearchParams(location.search).get('date')??'';"
+               "date.disabled=!date.value})</script>")
 
 
 def search_form(root: str = "../") -> str:

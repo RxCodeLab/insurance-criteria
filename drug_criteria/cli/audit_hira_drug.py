@@ -76,7 +76,7 @@ def main():
     inventory = collect_details(portal, drug, data_root=args.data_dir, notice_cache=notice_cache)
     inventory.update(metadata)
     notices = read_json(args.data_dir / "versions.json")
-    local, unplaced = consolidate_notices(notices, args.data_dir / "normalized", raw=args.data_dir / "raw")
+    local, unplaced = consolidate_notices(notices, args.data_dir / "normalized")
     inventory["current_reference_issues"] = audit_current_references(local, inventory["items"], notices)
     flag_reference_gaps(local, inventory["current_reference_issues"], unplaced)
     rows = end_successions(link_revisions(local), read_json(LEDGER_SUCCESSIONS), notices, args.data_dir / "normalized")

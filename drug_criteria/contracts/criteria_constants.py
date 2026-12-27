@@ -65,13 +65,29 @@ def mfds_history_complete(item: dict, spec: DocSpec) -> bool:
                 and item.get(spec.history_revision) == mfds_history_revision(revisions[0], spec))
 
 
+# The same criterion under the name an earlier notice printed: a salt, a class number or a spelling that a later notice
+# changed in a row of its comparison table without ending the criterion.
+RENAMED = {
+    "[142]basilizimab주사제": "[142]basiliximab주사제",  # 2018-234 → 2019-210
+    "[218]clopidogrelnapadisilatemonohydrate경구제": "[218]clopidogrel경구제",  # 2018-253 → 2020-79
+    "[219]icatibantacetate주사제": "[219]icatibant주사제",  # 2018-174 → 2021-65
+    "[219]sevelamerhcl400mg,800mg경구제": "[219]sevelamercarbonate경구제",  # 2018-174 → 2025-15
+    "[232]프로톤펌프억제주사제omeprazolesodium": "[232]프로톤펌프억제주사제pantoprazolesodium",  # 2018-58 → 2022-160
+    "[269]tacrolimushydrate외용제": "[269]tacrolimus외용제",  # 2018-280 → 2019-57
+    "[429]anagrelide경구제": "[429]anagrelideacetate",  # 2018-253 → 2019-240
+    "[729]exametazime주사제": "[431]exametazime주사제",  # 2018-253 → 2019-21
+}
+
+
 def norm_title(class_no: str, title: str) -> str:
     """Item identity: the title before (품명, lowercased without spaces or middle dots.
 
     NFKC folds compatibility characters (Ⅷ→VIII, ㎍→μg) so spelling variants across notices stay one history.
     """
     head = re.split(r"\(품명", title)[0]
-    return f"[{class_no}]" + re.sub(r"[\s·ㆍ]+", "", unicodedata.normalize("NFKC", head)).lower()
+    key = f"[{class_no}]" + re.sub(r"[\s·ㆍ]+", "", unicodedata.normalize("NFKC", head)).lower()
+    return RENAMED.get(key, key)
+
 
 def term_groups_from_titles(titles: Iterable[str]) -> list[tuple[str, list[str]]]:
     """제목 → (성분 검색어, 품명 예시 fallback) 목록.
