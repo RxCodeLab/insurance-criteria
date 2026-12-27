@@ -26,7 +26,7 @@ ACTIONS = {"신설", "변경", "삭제"}
 AUXILIARY = {"notice", "reason", "comparison", "qa", "transition", "other", "annex"}
 
 
-UNMARKED_AMENDMENTS = {"2019-342", "2023-101"}
+UNMARKED_AMENDMENTS = {"2013-127", "2019-342", "2023-101"}
 
 
 REPEATED_ANNEX = {"2025-177": {"[259]atosiban주사제", "[391]odevixibat경구제"}}
