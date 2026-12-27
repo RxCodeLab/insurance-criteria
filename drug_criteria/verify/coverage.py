@@ -12,6 +12,7 @@ from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
 from drug_criteria.contracts.coverage_dates import parse_date, serialize_date, today_kst
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES, benefit_path, title_display
 from drug_criteria.contracts.notice_links import notice_page, notice_sequence, notice_url
+from drug_criteria.contracts.omitted_clauses import omitted_clauses
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.onc_titles import public_title_unknown
 from drug_criteria.contracts.site_series import SERIES_FIELDS
@@ -472,8 +473,9 @@ def drug_date_members(rows, horizon):
             continue
         if not re.fullmatch(r"[0-9a-f]{64}", source["attachment_sha256"]):
             continue
-        kind = ("deletion" if row["status"] == "deleted" else
-                "observation" if source.get("partial") else "operative")
+        # The page shows the clauses this notice leaves out, from HIRA's text of the same notice.
+        partial = source.get("partial") and not omitted_clauses(source["notice_no"], item, row["text"])
+        kind = "deletion" if row["status"] == "deleted" else "observation" if partial else "operative"
         unverified = min((successor.get("effective") or start for successor in
                           source.get("unverified_successors", ())), default=None)
         reviewed = gaps.get((locator, source["attachment_sha256"]))
@@ -491,7 +493,7 @@ def drug_date_members(rows, horizon):
             "attachment_sha256": source["attachment_sha256"], "kind": kind, "valid_from": start,
             "ledger_revision_id": row["revision_id"], "supersedes": row.get("supersedes"),
             "valid_to": end, "unverified_from": unverified,
-            **({"partial": True} if source.get("partial") else {}),
+            **({"partial": True} if partial else {}),
             **({"changed_by": changes} if changes else {}),
             "proof": [{"checked_through": horizon}] if kind in ("operative", "deletion") and start <= horizon else [],
             "official_url": notice_page(sequence),

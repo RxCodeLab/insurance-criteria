@@ -238,3 +238,10 @@ def test_a_start_day_for_an_item_that_is_not_found_leaves_the_days_open(document
     document = json.loads(json.dumps(documents["2024-100"]).replace("GnRH agonist", "GnRH other"))
     document["entries"] = [entry for entry in document["entries"] if "gnrh" not in entry["block_identity"]]
     assert unread_starts(document["version"], document) == ["20250101"]
+
+
+def test_a_criterion_whose_left_out_clauses_are_shown_is_in_force(ledger):
+    for key in ("[249]난포자극호르몬(fsh)주사제", "[249]menotrophin주사제"):
+        rows = [{**row, "revision_id": str(index)} for index, row in enumerate(ledger[key])]
+        member = next(member for member in drug_date_members(rows, "20261227") if member["valid_from"] == "20220501")
+        assert member["kind"] == "operative" and "partial" not in member and member["proof"]
