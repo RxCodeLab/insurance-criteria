@@ -147,7 +147,9 @@ def _comparison_columns(table: dict) -> set[int] | None:
 def _criterion_headings(table: dict) -> list[tuple[dict, dict]]:
     headings = [(cell, re.sub(r"\s+", "", cell["text"])) for cell in table["cells"]]
     divisions = [cell for cell, text in headings if text == "구분"]
-    details = [cell for cell, text in headings if text.startswith("세부인정기준")]
+    top = [text for cell, text in headings if cell["row"] == 0]
+    details = [cell for cell, text in headings
+               if text.startswith("세부인정기준") or top == ["구분", "개정"] and cell["row"] == 0 and text == "개정"]
     return [(division, detail) for division in divisions for detail in details
             if division["row"] < detail["row"] + detail["rowSpan"]
             and detail["row"] < division["row"] + division["rowSpan"]]

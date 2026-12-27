@@ -26,12 +26,14 @@ RE_PRODUCT_TITLE_TAIL = re.compile(
 RE_STRENGTH_TITLE_TAIL = re.compile(r"^\d+(?:\.\d+)?\s*(?:mg|밀리그램)\b", re.I)
 RE_DISPLACED_LABEL_END = re.compile(r"(?:등[ \t]*\)|[가-힣A-Za-z0-9-]+[ \t]*\n[ \t]*\))(?=\n|$)")
 GENERAL_TITLE_LINE_MAX = 12
+# The heading row of an annex table; notice 2013-210 calls the text column "개정".
+TABLE_HEADINGS = (["구분", "세부인정기준및방법"], ["구분", "개정"])
 
 
 def _is_layout_artifact(line: str) -> bool:
     """Page numbers, table headers and blank lines."""
     compact = re.sub(r"\s+", "", line)
-    return not compact or compact in {"구분", "세부인정기준및방법"} or RE_PAGE_NUMBER.fullmatch(line.strip()) is not None
+    return not compact or compact in {*TABLE_HEADINGS[0], *TABLE_HEADINGS[1]} or RE_PAGE_NUMBER.fullmatch(line.strip()) is not None
 
 
 def _artifact_follows(lines: list[str], start: int, window: int = 4) -> bool:
@@ -77,7 +79,7 @@ def _page_title_continuation(lines: list[str], page: int) -> tuple[list[str], in
     if start >= len(lines):
         return None
     table_header = [re.sub(r"\s+", "", line) for line in lines[page + 1:start]]
-    if table_header != ["구분", "세부인정기준및방법"]:
+    if table_header not in TABLE_HEADINGS:
         return None
     label = start + 1 if RE_DOSAGE_FORM.fullmatch(lines[start].strip()) else start
     end = _product_label_end(lines, label)
@@ -180,7 +182,7 @@ def _restore_title_tail(
         if not RE_PAGE_NUMBER.fullmatch(line.strip()):
             continue
         header = [re.sub(r"\s+", "", line) for line in source_lines[page + 1:page + 3]]
-        if header != ["구분", "세부인정기준및방법"]:
+        if header not in TABLE_HEADINGS:
             continue
         after_header = "\n".join(
             line if keep_wrap_spacing else line.rstrip() for line in source_lines[page + 3:page + 8]

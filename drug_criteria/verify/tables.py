@@ -7,7 +7,7 @@ from itertools import zip_longest
 from pathlib import Path
 from typing import Iterable
 
-from drug_criteria.contracts.carried_criteria import carried
+from drug_criteria.contracts.carried_criteria import carried, reads_part
 from drug_criteria.parsing.criteria_annex import parse_annex_entries
 from drug_criteria.contracts.criteria_constants import RE_PUMMYEONG
 from drug_criteria.parsing.documents import ExtractionError, PositionedTable, RhwpVersionError, extract_document
@@ -297,23 +297,24 @@ def _verify_table_attachment(version_dir: Path, attachment: dict, record: dict, 
         text = extract(version_dir / attachment["stored_name"], attachment["format"], annex=True)
         source_count = len(getattr(text, "tables", ()))
         stored_count = record.get("table_count", 0)
-        if type(stored_count) is not int or stored_count != source_count:
+        if type(stored_count) is not int or stored_count != source_count and not reads_part(attachment):
             raise ValueError(f"{mismatch} (원본 표 {source_count}개, 정규화 표 {stored_count}개)")
         expected_entries, expected, ownership, warnings = parse_annex_entries(
             text, attachment, qa_records, notice=notice, inspect=True,
         )
         if qa_warnings is not None:
             qa_warnings.extend(warnings)
-        read = carried(expected_entries, attachment)
-        ownership_errors = _row_ownership_errors(
-            getattr(text, "tables", ()), entries if read is expected_entries else expected_entries, ownership)
+        read, expected = carried(expected_entries, expected, attachment)
+        # Where only some criteria are read, each has to match its own table cell instead (carried).
+        ownership_errors = [] if reads_part(attachment) else _row_ownership_errors(
+            getattr(text, "tables", ()), entries, ownership)
         if ownership_errors:
             raise ValueError(f"첨부 {ordinal} 원본 표 행 귀속 오류: " + " / ".join(ownership_errors))
     except RhwpVersionError:
         raise
     except ExtractionError as exc:
         raise ValueError(f"별지 원본 첨부를 다시 파싱하지 못했습니다: 첨부 {ordinal} ({exc})") from exc
-    stored = (entries, record.get("unattached_tables", []), record.get("cell_tables"))
-    reparsed = (read, expected.get("unattached_tables", []), expected.get("cell_tables"))
+    stored = (entries, stored_count, record.get("unattached_tables", []), record.get("cell_tables"))
+    reparsed = (read, expected.get("table_count", 0), expected.get("unattached_tables", []), expected.get("cell_tables"))
     if json.dumps(stored, sort_keys=True) != json.dumps(reparsed, sort_keys=True):
         raise ValueError(mismatch)

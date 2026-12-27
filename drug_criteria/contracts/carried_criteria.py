@@ -8,6 +8,7 @@ import json
 import re
 from pathlib import Path
 
+from drug_criteria.contracts.criteria_constants import norm_title
 from drug_criteria.contracts.text_normalization import normalize_punctuation
 
 
@@ -21,36 +22,44 @@ def _letters(text):
     return re.sub(r"\s", "", normalize_punctuation(text))
 
 
-def _own_cell(entry):
+def _own_cell(entry, tables):
     """The title cell and the text cell of the criterion in the annex, which prints each criterion as one table row."""
     title = _letters(entry["title"])[:12]
-    for table in entry.get("tables", ()):
+    for table in tables:
         cells = {(cell["row"], cell["col"]): cell["text"] for cell in table["cells"]}
         for (row, column), name in cells.items():
             if column == 0 and cells.get((row, 1), "").strip():
                 name = re.sub(r"^\s*\[[^]]*]\s*", "", normalize_punctuation(name))
                 if _letters(name).startswith(title):
-                    return name, normalize_punctuation(cells[row, 1])
+                    return name.strip(), normalize_punctuation(cells[row, 1]).strip()
+    raise ValueError(f"이어서 적용되는 기준의 표 칸을 찾지 못했습니다: {entry['title']}")
 
 
-def _as_printed(entry):
-    """The page text of these annexes runs on into the heading of the next class, so the cell decides."""
-    cell = _own_cell(entry)
-    if cell is None or _letters(cell[1]) == _letters(entry["body"]):
-        return entry
-    title, body = cell[0].strip(), cell[1].strip()
-    kept = {key: value for key, value in entry.items() if key != "source_body"}
-    return {**kept, "title": title if entry["title"].count("(") > entry["title"].count(")") else entry["title"], "body": body,
-            "tables": [table for table in entry["tables"] if table.get("layout")],
-            "line_cells": [-1] * len(body.split("\n"))}
+def _as_printed(entry, loose):
+    """The page text of these annexes breaks lines and runs on into the heading of the next class, so the cell decides."""
+    title, body = _own_cell(entry, [*entry.get("tables", ()), *loose])
+    kept = {key: value for key, value in entry.items() if key not in {"source_body", "tables"}}
+    if _letters(title) != _letters(entry["title"]) and norm_title(entry["class_no"], title) == entry["block_identity"]:
+        kept["title"] = title
+    if entry.get("tables") and _letters(body) == _letters(entry["body"]):
+        return {**entry, "title": kept["title"]}
+    layout = [table for table in entry.get("tables", ()) if table.get("layout")]
+    return {**kept, "body": body, **({"tables": layout} if layout else {}), "line_cells": [-1] * len(body.split("\n"))}
 
 
-def carried(entries, attachment):
-    """The entries of an annex that are read: all of them, unless the annex is one of the older notices."""
+def reads_part(attachment):
+    """Whether only some criteria of the annex are read."""
+    return attachment["sha256"] in _CRITERIA
+
+
+def carried(entries, record, attachment):
+    """The entries of an annex that are read and its record: all of them, unless the annex is one of the older notices."""
     kept = _CRITERIA.get(attachment["sha256"])
     if kept is None:
-        return entries
+        return entries, record
     entries = [entry for entry in entries if entry["block_identity"] in kept]
     if {entry["block_identity"] for entry in entries} != kept or len(entries) != len(kept):
         raise ValueError(f"이어서 적용되는 기준을 별지에서 찾지 못했습니다: {attachment['original_name']}")
-    return list(map(_as_printed, entries))
+    entries = [_as_printed(entry, record.get("unattached_tables", ())) for entry in entries]
+    count = len({table["index"] for entry in entries for table in entry.get("tables", ())})
+    return entries, {**record, "table_count": count, "unattached_tables": []}

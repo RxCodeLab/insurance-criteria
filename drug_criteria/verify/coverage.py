@@ -465,9 +465,11 @@ def drug_date_members(rows, horizon):
         source = row["source"]
         start, end = row["valid_from"], row["valid_to"]
         locator = source.get("locator")
-        if not (start and isinstance(locator, str) and re.fullmatch(r"\d+:\d+:.+", locator)):
+        if not (start and isinstance(locator, str) and re.fullmatch(r"[^:]+:\d+:.+", locator)):
             continue
         sequence, ordinal, item = locator.split(":", 2)
+        if not notice_sequence(sequence):
+            continue
         if not re.fullmatch(r"[0-9a-f]{64}", source["attachment_sha256"]):
             continue
         kind = ("deletion" if row["status"] == "deleted" else

@@ -30,6 +30,17 @@
    "size": 19456,
    "sha256": "6c40cb6695ba8bd085c8501cbfb63b87a832e85da3e5faceb56d9629a847f7f6",
    "status": "complete"
+  },
+  {
+   "ordinal": 7,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=321814&seq=7",
+   "original_name": "별지4_변경.hwp",
+   "stored_name": "007_별지4_변경.hwp",
+   "format": "hwp",
+   "role": "annex",
+   "size": 322560,
+   "sha256": "9c60a8ea96b941baa27e0d9b2111b5da76196148488efa6a9d395546efeeeb9a",
+   "status": "complete"
   }
  ]
 }

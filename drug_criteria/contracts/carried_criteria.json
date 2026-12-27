@@ -55,6 +55,7 @@
      "[239]dexpanthenol주사제": 407,
      "[239]somatostatinacetate주사제": 410,
      "[241]terlipressinacetate주사제": 425,
+     "[245]triamcinoloneacetonide주사제": 430,
      "[247]levonorgestrol제제": 439,
      "[252]methylergonovinemaleate주사제": 452,
      "[259]alfuzosin경구제": 453,
@@ -158,6 +159,9 @@
    "criteria": {
     "6c40cb6695ba8bd085c8501cbfb63b87a832e85da3e5faceb56d9629a847f7f6": {
      "[439]자가지방유래중간엽줄기세포": 597
+    },
+    "9c60a8ea96b941baa27e0d9b2111b5da76196148488efa6a9d395546efeeeb9a": {
+     "[232]lafutidine경구제": 396
     }
    }
   },

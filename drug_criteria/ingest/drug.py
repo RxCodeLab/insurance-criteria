@@ -131,8 +131,9 @@ def _prepare_version(version_dir: Path, meta: dict[str, Any], qa_records=None) -
             record["parser_status"] = "complete"
             if attachment["role"] == "annex":
                 annex, details, _, _ = parse_annex_entries(text, attachment, confirmed.get(attachment["ordinal"], ()))
+                annex, details = carried(annex, details, attachment)
                 record.update(details)
-                entries.extend(carried(annex, attachment))
+                entries.extend(annex)
             else:
                 identity = f"__{attachment['role']}__{attachment['sha256']}"
                 entries.append({"action": attachment["role"], "class_no": "", "class_header": "",

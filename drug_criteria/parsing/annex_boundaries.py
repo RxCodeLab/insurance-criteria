@@ -9,6 +9,7 @@ from drug_criteria.contracts.criteria_constants import RE_ANNEX_START, RE_PUMMYE
 from drug_criteria.contracts.text_normalization import normalize_punctuation
 from drug_criteria.parsing.annex_titles import (
     GENERAL_TITLE_LINE_MAX,
+    TABLE_HEADINGS,
     RE_BODY_START,
     RE_CLASS_HEADER,
     RE_INLINE_DOSAGE_TITLE,
@@ -36,10 +37,10 @@ from drug_criteria.parsing.table_placement import matrix_tables, replace_flat_ma
 
 RE_ACTION = re.compile(r"\[\s*(신\s*설|변\s*경|삭\s*제)\s*\]")
 RE_ACTION_HEADING = re.compile(
-    r"(?:(?:[ⅠⅡⅢⅣⅤ]\.\s*약제\s*)?(?:\.|\d+\.)\s*약제별\s*세부인정\s*기준\s*및\s*방법\s*)?"
+    r"(?:(?:[ⅠⅡⅢⅣⅤ]\.\s*약제\s*)?(?:\.|\d+\.)\s*(?:약제별\s*세부인정\s*기준\s*및\s*방법|일반\s*원칙)\s*)?"
     + RE_ACTION.pattern
 )
-RE_ACTION_HEADING_START = re.compile(r"^(?:[ⅠⅡⅢⅣⅤ]\.(?:$|\s*약제)|(?:\d+\.|\.)(?:$|\s*약제별))")
+RE_ACTION_HEADING_START = re.compile(r"^(?:[ⅠⅡⅢⅣⅤ]\.(?:$|\s*약제)|(?:\d+\.|\.)(?:$|\s*약제별|\s*일반\s*원칙))")
 MIN_ANNEX_SECTION_CHARS = 200
 
 
@@ -52,8 +53,7 @@ def _clean_body(lines: list[str], class_no: str, title: str, *, keep_wrap_spacin
         compact_base_title,
         f"[{class_no}]{compact_title}",
         f"[{class_no}]{compact_base_title}",
-        "구분",
-        "세부인정기준및방법",
+        *TABLE_HEADINGS[0], *TABLE_HEADINGS[1],
     }
     cleaned: list[str] = []
     for line in lines:
@@ -100,7 +100,7 @@ def _table_header_before(lines: list[str], start: int) -> bool:
     previous = [re.sub(r"\s+", "", line) for line in lines[max(0, start - 6):start] if line.strip()]
     if previous and RE_CLASS_HEADER.fullmatch(previous[-1]):
         previous.pop()
-    return previous[-2:] == ["구분", "세부인정기준및방법"]
+    return previous[-2:] in TABLE_HEADINGS
 
 
 def split_blocks(text: str) -> list[dict[str, str]]:
