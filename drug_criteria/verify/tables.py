@@ -7,6 +7,7 @@ from itertools import zip_longest
 from pathlib import Path
 from typing import Iterable
 
+from drug_criteria.contracts.carried_criteria import carried
 from drug_criteria.parsing.criteria_annex import parse_annex_entries
 from drug_criteria.contracts.criteria_constants import RE_PUMMYEONG
 from drug_criteria.parsing.documents import ExtractionError, PositionedTable, RhwpVersionError, extract_document
@@ -303,7 +304,9 @@ def _verify_table_attachment(version_dir: Path, attachment: dict, record: dict, 
         )
         if qa_warnings is not None:
             qa_warnings.extend(warnings)
-        ownership_errors = _row_ownership_errors(getattr(text, "tables", ()), entries, ownership)
+        read = carried(expected_entries, attachment)
+        ownership_errors = _row_ownership_errors(
+            getattr(text, "tables", ()), entries if read is expected_entries else expected_entries, ownership)
         if ownership_errors:
             raise ValueError(f"첨부 {ordinal} 원본 표 행 귀속 오류: " + " / ".join(ownership_errors))
     except RhwpVersionError:
@@ -311,6 +314,6 @@ def _verify_table_attachment(version_dir: Path, attachment: dict, record: dict, 
     except ExtractionError as exc:
         raise ValueError(f"별지 원본 첨부를 다시 파싱하지 못했습니다: 첨부 {ordinal} ({exc})") from exc
     stored = (entries, record.get("unattached_tables", []), record.get("cell_tables"))
-    reparsed = (expected_entries, expected.get("unattached_tables", []), expected.get("cell_tables"))
+    reparsed = (read, expected.get("unattached_tables", []), expected.get("cell_tables"))
     if json.dumps(stored, sort_keys=True) != json.dumps(reparsed, sort_keys=True):
         raise ValueError(mismatch)

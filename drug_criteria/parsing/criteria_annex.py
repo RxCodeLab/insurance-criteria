@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections import Counter
 
 from drug_criteria.contracts.criteria_constants import norm_title
@@ -45,6 +46,10 @@ def _rendered_line_cells(entry, cells):
         positions.append(next(iter(matches)) if len(matches) == 1 else -1)
         offset += len(line) + 1
     return positions
+
+
+# A criterion whose whole new text is "< 삭 제 >" has ended, also when the annex heads it as a change.
+_ONLY_DELETED = re.compile(r"\s*[<〈]?\s*삭\s*제\s*[>〉]?\s*")
 
 
 def parse_annex_entries(text: str, attachment: dict, qa_records=(), *, notice="", inspect=False):
@@ -131,6 +136,8 @@ def parse_annex_entries(text: str, attachment: dict, qa_records=(), *, notice=""
             start = end
     row_counts: Counter[tuple[str, str]] = Counter()
     for block in parsed:
+        if _ONLY_DELETED.fullmatch(block["body"]):
+            block["action"] = "삭제"
         key = norm_title(block["class_no"], block["title"])
         identity = _PUBLISHED_IDENTITIES.get((attachment["sha256"], key), key)
         block_key = identity, block["action"]

@@ -26,6 +26,7 @@ from drug_criteria.parsing.documents import PARSER_VERSION, ExtractionError, Rhw
 from drug_criteria.parsing.shared_qa import attachment_records
 from drug_criteria.storage.qa_sources import load_qa_reviews, standalone_qa_metadata, with_qa_attachments
 from drug_criteria.storage.shared_qa import load_records
+from drug_criteria.contracts.carried_criteria import carried
 from drug_criteria.contracts.text_normalization import normalize_punctuation
 
 _REQUIRED_ROLES = {"annex", "notice"}
@@ -131,7 +132,7 @@ def _prepare_version(version_dir: Path, meta: dict[str, Any], qa_records=None) -
             if attachment["role"] == "annex":
                 annex, details, _, _ = parse_annex_entries(text, attachment, confirmed.get(attachment["ordinal"], ()))
                 record.update(details)
-                entries.extend(annex)
+                entries.extend(carried(annex, attachment))
             else:
                 identity = f"__{attachment['role']}__{attachment['sha256']}"
                 entries.append({"action": attachment["role"], "class_no": "", "class_header": "",

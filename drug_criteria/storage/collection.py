@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from drug_criteria.contracts.carried_criteria import SEQUENCES
 from drug_criteria.contracts.collection import FEED_HISTORY_FILES, FEED_SOURCES, SOURCES
 from drug_criteria.contracts.coverage_dates import parse_date, valid_feed_window
 from drug_criteria.infra.common import atomic_json
@@ -84,7 +85,8 @@ def history_start(data: Path, feed: str, day: str) -> str | None:
     name, raw = FEED_HISTORY_FILES[feed]
     try:
         versions = json.loads((data / name).read_text(encoding="utf-8"))
-        listed = sorted((version["시행일자"], version["행정규칙일련번호"]) for version in versions)
+        listed = sorted((version["시행일자"], version["행정규칙일련번호"]) for version in versions
+                        if version["행정규칙일련번호"] not in SEQUENCES)
         for start, _ in listed:
             parse_date(start)
     except (OSError, KeyError, TypeError, ValueError):

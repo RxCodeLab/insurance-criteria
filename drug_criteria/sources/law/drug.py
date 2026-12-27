@@ -11,6 +11,7 @@ import zipfile
 from xml.etree.ElementTree import iterparse, ParseError
 from pathlib import Path
 
+from drug_criteria.contracts.carried_criteria import VERSIONS
 from drug_criteria.infra.collection_outcome import note_failure
 from drug_criteria.infra.common import (
     LAW_ATTACHMENT_FORMAT_RANK, RAW, RULE_NAME, api_json, atomic_json, attachment_role,
@@ -339,7 +340,7 @@ def main() -> None:
     if not versions:
         raise SystemExit("API가 대상 연혁의 고시 버전을 반환하지 않았습니다")
     print(f"연혁 총 {len(versions)}건 (시행 {versions[0]['시행일자']} ~ {versions[-1]['시행일자']})")
-    atomic_json(RAW.parent / "versions.json", [version_metadata(version) for version in versions])
+    atomic_json(RAW.parent / "versions.json", [*VERSIONS, *map(version_metadata, versions)])
 
     targets = filter_versions(versions, args.changes_since)
     if args.limit:

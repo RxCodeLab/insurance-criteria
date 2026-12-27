@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "complete": true,
+ "version": {
+  "행정규칙일련번호": "mohw-321814",
+  "시행일자": "20140101",
+  "발령일자": "20131231",
+  "발령번호": "2013-210",
+  "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(약제)"
+ },
+ "attachments": [
+  {
+   "ordinal": 2,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=321814&seq=2",
+   "original_name": "고시문.hwp",
+   "stored_name": "002_고시문.hwp",
+   "format": "hwp",
+   "role": "notice",
+   "size": 30720,
+   "sha256": "3609340e5c4e54cb6bbe8fde4c9b27155cc2566a0a2165defddaa85b30b65ffa",
+   "status": "complete"
+  },
+  {
+   "ordinal": 5,
+   "source_url": "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=321814&seq=5",
+   "original_name": "별지2_신설.hwp",
+   "stored_name": "005_별지2_신설.hwp",
+   "format": "hwp",
+   "role": "annex",
+   "size": 19456,
+   "sha256": "6c40cb6695ba8bd085c8501cbfb63b87a832e85da3e5faceb56d9629a847f7f6",
+   "status": "complete"
+  }
+ ]
+}

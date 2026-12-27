@@ -30,7 +30,7 @@ RHWP_VERSION = "0.8.4"
 _MAX_RHWP_OUTPUT = 128 * 1024 * 1024
 _MAX_STDERR = 8 * 1024
 _HEADER = re.compile(r"^\[(?:\d{3}|일반원칙)\](?:\s+\S.*)?$")
-_PAGE_NUMBER = re.compile(r"^\s*-\s*\d+\s*-\s*$")
+_PAGE_NUMBER = re.compile(r"^\s*[-－]\s*\d+\s*[-－]\s*$")
 _CIRCLED_NUMBERS = {0xF02B1 + index: 0x2460 + index for index in range(20)}
 _ACTION = re.compile(r"\[\s*(신\s*설|변\s*경|삭\s*제)\s*\]")
 def _is_class_header(line: str) -> bool:

@@ -1,0 +1,229 @@
+{
+ "confirmed_by": "건강보험심사평가원 「요양급여의 적용기준 및 방법에 관한 세부사항(약제)」 2026년 7월판의 쪽",
+ "notices": [
+  {
+   "version": {
+    "행정규칙일련번호": "mohw-321702",
+    "시행일자": "20130901",
+    "발령일자": "20130829",
+    "발령번호": "2013-127",
+    "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(약제)"
+   },
+   "criteria": {
+    "8befa7102c2da14ad2938235163db094b0dddd05b4609c566d297a6343cb93e2": {
+     "[113]carbamazepine경구제": 135,
+     "[113]tetrabenazine경구제": 139,
+     "[114]propacetamolhcl주사제": 143,
+     "[117]bupropion100mg경구제": 147,
+     "[117]bupropionhcl150mg경구제": 147,
+     "[117]tandospirone경구제": 156,
+     "[119]amantadine경구제": 159,
+     "[121]levobupivacainehcl25mg주사제": 190,
+     "[123]glycopyrrolate주사제": 193,
+     "[123]oxybutynin경구제": 193,
+     "[131]tafluprost외용제": 201,
+     "[131]tosufloxacintosylate외용제": 201,
+     "[131]verteporfin주사제": 202,
+     "[132]ciprofloxacinhcl+dexamethasone외용제": 206,
+     "[132]fluticasonefuroate외용제": 206,
+     "[132]micronizedciclesonide외용제": 206,
+     "[141]desloratadine경구제": 207,
+     "[141]piprinhydrinate제제": 207,
+     "[142]leflunomide경구제": 258,
+     "[149]pemirolastpotassium시럽제": 313,
+     "[212]arotinololhcl경구제": 315,
+     "[212]esmololhcl주사제": 315,
+     "[212]pilsicainidehcl경구제": 316,
+     "[214]doxazosin경구제": 321,
+     "[214]zofenoprilcalcium경구제": 331,
+     "[218]lovastatin경구제": 343,
+     "[219]citicoline경구제": 355,
+     "[219]citicoline주사제": 355,
+     "[219]dobesilatecalcium경구제": 356,
+     "[219]milrinone주사제": 363,
+     "[219]pentoxifylline경구제": 364,
+     "[219]tirofibanhcl": 368,
+     "[222]acetylcysteine흡입액": 373,
+     "[222]ciclesonide외용제": 374,
+     "[222]salbutamolsulfate흡입액": 376,
+     "[222]salbutamol경구제": 376,
+     "[229]sivelestatsodiumhydrate주사제": 391,
+     "[232]irsogladinemaleate경구제": 402,
+     "[232]roxatidineacetatehcl경구제": 402,
+     "[238]sodiumdocusate,d-sorbitol복합제제": 406,
+     "[239]beclomethasonedipropionate경구제": 407,
+     "[239]dexpanthenol주사제": 407,
+     "[239]somatostatinacetate주사제": 410,
+     "[241]terlipressinacetate주사제": 425,
+     "[247]levonorgestrol제제": 439,
+     "[252]methylergonovinemaleate주사제": 452,
+     "[259]alfuzosin경구제": 453,
+     "[259]fesoterodinefumarate경구제": 454,
+     "[259]tamsulosinhcl경구제": 456,
+     "[259]tolterodine경구제": 456,
+     "[264]capsaicin외용제": 461,
+     "[269]calcipotriol외용제": 465,
+     "[269]tacalcitol20.87mcg/g외용제": 465,
+     "[311]calcitriol경구제": 467,
+     "[311]calcitriol주사제": 467,
+     "[316]수용성비타민.엽산복합성분경구제": 469,
+     "[322]ironacetyl-transferrin200mg경구제": 472,
+     "[325]l-leucine,l-phenylalanine,l-methionine등주사제": 476,
+     "[325]α-keto-dl-isoleucinecalcium67.0mg외9종경구제": 477,
+     "[332]thrombin제제": 482,
+     "[333]heparin주사제": 492,
+     "[333]nadroparine주사제": 493,
+     "[339]g-csf주사제filgrastim": 505,
+     "[339]hydroxyethylstarch함유제제": 506,
+     "[339]ticlopidinehcl경구제": 519,
+     "[341]복막투석액": 521,
+     "[349]calciumchloride외(안내수술용평형염액)": 522,
+     "[392]deferasirox경구제": 529,
+     "[392]leucovorincalcium주사제": 530,
+     "[392]sodiumthiosulfate주사제": 530,
+     "[392]zincacetate경구제": 530,
+     "[395]galsulfase주사제": 539,
+     "[395]idursulfase주사제": 539,
+     "[399]bromocryptinemesylate경구제": 546,
+     "[399]lactulose경구제[전문의약품]": 554,
+     "[399]nitisinone경구제": 557,
+     "[399]thiocticacid주사제": 561,
+     "[421]etoposide제제": 567,
+     "[421]megestrolacetate": 574,
+     "[421]tamoxifen경구제": 585,
+     "[421]vincristinsulfate주사제": 586,
+     "[421]상황균사체엑스경구제": 565,
+     "[429]thymomodulin경구제": 590,
+     "[431]chromium(51cr)edetate1mci": 592,
+     "[431]indiumchloride(111in)3.3mci,pentetreotide10mcg주사제": 593,
+     "[431]thallium-201주사제": 594,
+     "[611]teicoplanin주사제": 643,
+     "[612]amikacinsulfate주사제": 646,
+     "[613]kanamycinsulfate주사제": 648,
+     "[617]bleomycinhcl주사제": 654,
+     "[617]mitomycin-c주사제": 654,
+     "[618]cefazolinsod.주사제": 655,
+     "[618]ertapenem주사제": 657,
+     "[618]gentamicinsulfate주사제": 657,
+     "[618]rifaximin경구제": 658,
+     "[621]sulfadiazine단일성분경구제": 663,
+     "[621]sulfasalazine경구제": 665,
+     "[629]darunavirethanolate433.64mg경구제": 673,
+     "[629]etravirine경구제": 674,
+     "[629]famciclovir250mg경구제": 675,
+     "[629]gemifloxacinmesylate경구제": 676,
+     "[629]lomefloxacin경구제": 685,
+     "[629]ofloxacin제제": 689,
+     "[629]tosufloxacin경구제": 698,
+     "[629]valacyclovirhcl경구제": 698,
+     "[631]free-driedrabiesvaccineproducedonverocellline,inactivatedandpurified≥2.5i.u(orwhole-virusrabiesantigen)주사제": 701,
+     "[634]humanbloodcoagulationfactorviii250i.u,500i.u,1,000i.u(asvon-willebrandfactor125i.u,250i.u,500i.u)주사제": 716,
+     "[634]humanbloodcoagulationfactorviii250i.u,500i.u주사제": 716,
+     "[634]igm고함유사람면역글로불린주사제": 733,
+     "[634]immunoglobulinanti-d(rh)600,1500,5000iu주사제": 733,
+     "[634]immunoglobuling,humancytomegalo-virus주사제": 735,
+     "[635]tuberculinpurifiedproteinderivative": 737,
+     "[636]rabieshumanimmunoglobulin300i.u주사제": 738,
+     "[641]atovaquone250mg,proguanilhcl100mg경구제": 765,
+     "[641]metronidazole주사제": 765,
+     "[641]pyrimethamine": 765,
+     "[641]pyrimethamine+sulfadoxine복합경구제": 766,
+     "[641]pyronaridine+artesunate복합경구제": 767,
+     "[721]bariumsulfate제제": 768,
+     "[821]alfentanilhcl주사제": 772,
+     "[821]sufentanilcitrate주사제": 774,
+     "[일반원칙]probiotics(정장생균제)": 129,
+     "[일반원칙]기관지천식치료용흡입제": 97,
+     "[일반원칙]뇌대사제제및뇌순환계용약주사제": 97,
+     "[일반원칙]동일성분의약품중복처방관리에관한기준": 104,
+     "[일반원칙]비타민제": 113,
+     "[일반원칙]암질환이아닌환자에서의조혈모세포이식전처치요법(conditioningtherapy)": 114,
+     "[일반원칙]주사제의자가주사및장기처방": 115,
+     "[일반원칙]진해거담제": 115,
+     "[일반원칙]폐경기증후군에투여하는약제": 118,
+     "[일반원칙]폐경후호르몬요법인정기준": 117,
+     "[일반원칙]필수경구약제": 121,
+     "[일반원칙]항생제": 122
+    }
+   }
+  },
+  {
+   "version": {
+    "행정규칙일련번호": "mohw-321814",
+    "시행일자": "20140101",
+    "발령일자": "20131231",
+    "발령번호": "2013-210",
+    "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(약제)"
+   },
+   "criteria": {
+    "6c40cb6695ba8bd085c8501cbfb63b87a832e85da3e5faceb56d9629a847f7f6": {
+     "[439]자가지방유래중간엽줄기세포": 597
+    }
+   }
+  },
+  {
+   "version": {
+    "행정규칙일련번호": "mohw-321852",
+    "시행일자": "20140201",
+    "발령일자": "20140128",
+    "발령번호": "2014-17",
+    "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(약제)"
+   },
+   "criteria": {
+    "2745e0c1669ba6eec91b11bc54134f71041326f96269f80f83f67bbb477f9d3c": {
+     "[219]kallidinogenase경구제": 359,
+     "[392]betaineanhydrous180g경구제": 528
+    }
+   }
+  },
+  {
+   "version": {
+    "행정규칙일련번호": "mohw-321883",
+    "시행일자": "20140301",
+    "발령일자": "20140226",
+    "발령번호": "2014-34",
+    "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(약제)"
+   },
+   "criteria": {
+    "4692c0f73a12dae53b56a3b21070cffe8e223f33db5abf146261c28db0e975a8": {
+     "[일반원칙]고지혈증치료제": 87
+    },
+    "1349384d130a6ba8630cca070135dcb4f9dce719aeba45e54b8b4620d8051e68": {
+     "[217]trimetazidine경구제": 334,
+     "[613]rifabutin경구제": 648
+    },
+    "0e38fac390847d6496b1e62a9007dc0da7b619d8a108d80880da3a136c2d47e8": {
+     "[220]fluticasonepropionate+formoterol흡입제": 375
+    }
+   }
+  },
+  {
+   "version": {
+    "행정규칙일련번호": "mohw-321939",
+    "시행일자": "20140601",
+    "발령일자": "20140526",
+    "발령번호": "2014-75",
+    "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(약제)"
+   },
+   "criteria": {
+    "e781a632b5c9eb1aca3d8e3c87829d43957119dfae88dcac578315a33eec0ab0": {
+     "[232]artemisiaasiatica95%ethanolext.경구제": 398
+    }
+   }
+  },
+  {
+   "version": {
+    "행정규칙일련번호": "mohw-322017",
+    "시행일자": "20140901",
+    "발령일자": "20140827",
+    "발령번호": "2014-140",
+    "행정규칙명": "요양급여의 적용기준 및 방법에 관한 세부사항(약제)"
+   },
+   "criteria": {
+    "bb40c26736712e5d92a4916ae975e63895942f5dd40207486f62f2d83f083334": {
+     "[114]자오가.우슬.방풍.두충.구척.흑두건조엑스(20→1)300mg": 140
+    }
+   }
+  }
+ ]
+}
