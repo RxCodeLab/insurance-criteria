@@ -590,9 +590,10 @@ def test_manifest_receipt_rejects_unrelated_url_parts_and_keeps_faq_id_only_in_l
     assert not official_receipt_url("mohw_benefit", law + "&extra=text")
     assert not official_receipt_url("mohw_benefit", law + "#text")
     ministry = "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1492722"
-    assert all(official_receipt_url(series, ministry) for series in ("mohw_benefit", "mohw_relation"))
+    assert all(official_receipt_url(series, ministry) for series in ("mohw_benefit", "mohw_relation", "mohw_drug"))
     assert not official_receipt_url("mohw_relation", ministry + "&extra=text")
-    assert not official_receipt_url("mohw_drug", ministry)
+    assert not official_receipt_url("mohw_drug", ministry + "&extra=text")
+    assert not official_receipt_url("hira_guideline", ministry)
     board = "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA030023080000&brdScnBltNo=4&brdBltNo=999123456"
     member = content_hash(["hira_faq", "999123456"])
     _, receipt = source_receipt("hira_faq", "a" * 64, "20261212", [member, "title"], member, "title", board, "제목", None)

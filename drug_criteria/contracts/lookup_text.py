@@ -2,7 +2,7 @@ import re
 import unicodedata
 
 
-POSTINGS = 64
+POSTINGS = 40
 BODY_TERM_DOCUMENTS = 2
 BIGRAM_DOCUMENTS = 3
 GENERIC_SHARE = 0.1
