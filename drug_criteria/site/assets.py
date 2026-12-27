@@ -1,5 +1,5 @@
 import re
-import shutil
+from hashlib import sha256
 from pathlib import Path
 
 
@@ -7,6 +7,7 @@ ASSETS = Path(__file__).resolve().parent / "assets"
 SITE_FILES = Path(__file__).resolve().parent / "static"
 OG_IMAGE = "og.png"
 TABLE_SCRIPT = "table-view.js"
+DIFF_SCRIPT = "revision-diff.js"
 
 
 def icon_links(root: str) -> str:
@@ -39,19 +40,20 @@ def compact_css(name: str) -> str:
 
 
 def copy_static_files(site_files: Path, *, public: Path) -> None:
-    for path, source in static_files(site_files):
+    for path, content in static_files(site_files):
         target = public / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
+        target.write_bytes(content)
 
 
 def static_files(site_files: Path):
     if (ASSETS / OG_IMAGE).is_file():
-        yield OG_IMAGE, ASSETS / OG_IMAGE
-    yield TABLE_SCRIPT, ASSETS / TABLE_SCRIPT
+        yield OG_IMAGE, (ASSETS / OG_IMAGE).read_bytes()
+    yield TABLE_SCRIPT, (ASSETS / TABLE_SCRIPT).read_bytes()
+    yield DIFF_SCRIPT, diff_script().encode()
     for source in site_files.rglob("*"):
         if source.is_file() and source.name != "README.txt":
-            yield source.relative_to(site_files).as_posix(), source
+            yield source.relative_to(site_files).as_posix(), source.read_bytes()
 
 
 def inline_script(text: str) -> str:
@@ -61,6 +63,20 @@ def inline_script(text: str) -> str:
     """
     code = "\n".join(line for line in map(str.strip, text.splitlines()) if line and not line.startswith("//"))
     return re.sub(r"\n(?=[}\])])", "", re.sub(r"(?<=[{;,(\[])\n", "", code))
+
+
+def page_script(name: str) -> str:
+    return inline_script((ASSETS / name).read_text(encoding="utf-8"))
+
+
+def diff_script() -> str:
+    return page_script("revision-diff-core.js") + "\n" + page_script("revision-diff.js")
+
+
+def diff_link() -> str:
+    """The comparison runs only when a reader opens it, so the pages share one file that does not hold up the text."""
+    version = sha256(diff_script().encode()).hexdigest()[:12]
+    return f'<script src="../{DIFF_SCRIPT}?v={version}" defer></script>'
 
 
 def search_script() -> str:

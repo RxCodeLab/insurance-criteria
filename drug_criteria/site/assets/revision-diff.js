@@ -19,7 +19,7 @@
   }
   const label=kind=>({ins:'추가',del:'삭제',edit:'변경'})[kind];
   for(const details of document.querySelectorAll('[data-diff-previous]')){
-    details.addEventListener('toggle',()=>{
+    const compare=()=>{
       if(!details.open||details.childElementCount>1)return;
       const article=details.closest('article');
       const prior=document.getElementById(details.dataset.diffPrevious).closest('[data-criterion-edition],article');
@@ -50,6 +50,9 @@
         row.append(textNode(kind,values.join(' | ')));
         details.append(row);
       }
-    });
+    };
+    details.addEventListener('toggle',compare);
+    // A reader can open it before this file has arrived.
+    compare();
   }
 })();

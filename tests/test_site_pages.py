@@ -622,7 +622,9 @@ def test_the_published_script_only_loses_notes_and_spacing(tmp_path):
 
     files = (ASSETS / "search-ui" / "order.txt").read_text(encoding="utf-8").splitlines()
     for name, source in (("search", "".join((ASSETS / name).read_text(encoding="utf-8") for name in files)),
-                         ("date", (ASSETS / "coverage-date.js").read_text(encoding="utf-8"))):
+                         *((name, (ASSETS / name).read_text(encoding="utf-8")) for name in (
+                             "coverage-date.js", "table-view.js", "criterion-layout.js", "criterion-succession.js",
+                             "target-page.js", "revision-diff-core.js", "revision-diff.js"))):
         lines = source.splitlines()
         # Joining lines is safe only while no template, string or note runs up to the end of one.
         assert all(len(re.findall(r"(?<!\\)`", line)) % 2 == 0 and not line.endswith("\\") for line in lines)

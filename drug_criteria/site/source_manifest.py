@@ -642,11 +642,9 @@ def compile_target_fields(target, *, products, permits, faq, fetched, checked, f
         return f"{value[:4]}-{value[4:6]}-{value[6:8]}" if len(value) >= 8 else ""
 
     def status(kind, start, end, horizon, *, unverified="", points=None):
-        fields = {"kind": kind, "start": start, "end": end, "checked": horizon, "unverified": unverified,
-                  "known-from": "", "conflicts": "[]", "intervals": "[]"}
-        if points is not None:
-            fields["points"] = points
-        return fields
+        # The page leaves out an empty field, as state_markup does.
+        fields = {"kind": kind, "start": start, "end": end, "checked": horizon, "unverified": unverified, "points": points}
+        return {name: value for name, value in fields.items() if value}
 
     def authorize(parts, source, edition, checksum, locator, owner, attribution, transform):
         use = "target-display"

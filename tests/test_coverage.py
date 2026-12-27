@@ -17,6 +17,7 @@ from drug_criteria.contracts.coverage_display import benefit_path, title_display
 from drug_criteria.contracts.publication import PublicationRecords
 from drug_criteria.contracts.site_series import series_evidence
 from drug_criteria.site import build as site_build
+from drug_criteria.site.assets import diff_link, diff_script
 from drug_criteria.site.build import approved_output, build_output
 from drug_criteria.site.changes import atom_feed, change_page
 from drug_criteria.site.coverage import coverage_page
@@ -137,8 +138,7 @@ def test_generated_revision_toggle_renders_effective_text_and_marks_table_merges
     html = criteria_page(record, [record, older], "criteria/item.html", coverage_members={})
     assert f'data-diff-previous="{revision_fragment(older)}"' in html
     assert '<summary>직전 개정(<span class="date">2025-01-01 시행</span>)과 비교</summary>' in html
-    scripts = [script for script in re.findall(r"<script(?: [^>]*)?>(.*?)</script>", html, re.S)
-               if "const RevisionDiff=" in script]
+    assert "const RevisionDiff=" not in html and diff_link() in html
     subprocess.run(["node", "-e", """
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
@@ -169,7 +169,7 @@ newArticle.querySelectorAll = selector => selector==='.notice-body' ? [{textCont
   : [{closest:()=>null,rows:[{cells:[{textContent:'검사',rowSpan:2,colSpan:1}]}]}];
 toggle();
 assert.ok(marked(panel.children).includes('검사 (2행 병합)'));
-"""], input="\n".join(scripts), text=True, check=True)
+"""], input=diff_script(), text=True, check=True)
 
 
 def test_benefit_state_requires_positive_evidence_and_excludes_deletion():

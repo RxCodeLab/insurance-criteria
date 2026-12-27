@@ -15,7 +15,7 @@ from drug_criteria.contracts.site_series import (
 )
 from drug_criteria.search.drug_targets import TARGET_LINK
 from drug_criteria.search.names import HANGUL, iso_date, title_head
-from drug_criteria.site.assets import ASSETS, compact_css, icon_links, search_form
+from drug_criteria.site.assets import compact_css, diff_link, icon_links, page_script, search_form
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
 from drug_criteria.site.data import criterion_collection_source
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, json_ld, social_meta
@@ -387,7 +387,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
     parts.append("</main>\n<footer>" + FOOTER_LABEL_PLACEHOLDER + '<a href="'
                  + REPO_URL + '">데이터 수집·검증 과정 보기</a></footer>')
     if any('class="notice-table"' in part for part in parts):
-        parts.append(f'<script>{(ASSETS / "table-view.js").read_text(encoding="utf-8")}'
+        parts.append(f'<script>{page_script("table-view.js")}\n'
                      'for(const article of document.querySelectorAll("article[data-title]")){'
                      'const {title,date,notice,url}=article.dataset;'
                      'for(const table of article.querySelectorAll(".notice-table"))'
@@ -395,12 +395,11 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
                      '}</script>')
     if layout:
         parts.append(date_script())
-        parts.append(f'<script>{(ASSETS / "criterion-layout.js").read_text(encoding="utf-8")}</script>')
+        parts.append(f'<script>{page_script("criterion-layout.js")}</script>')
         if succession_links:
-            parts.append(f'<script>{(ASSETS / "criterion-succession.js").read_text(encoding="utf-8")}</script>')
+            parts.append(f'<script>{page_script("criterion-succession.js")}</script>')
     if any_diffs:
-        parts.append('<script>' + '\n'.join((ASSETS / file).read_text(encoding="utf-8")
-                                             for file in ("revision-diff-core.js", "revision-diff.js")) + '</script>')
+        parts.append(diff_link())
     parts.append("</body></html>")
     return chr(10).join(parts)
 

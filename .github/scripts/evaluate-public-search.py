@@ -30,6 +30,8 @@ SCOPE = Path("eval/public_search_v2_scope.json")
 # The compressed size of what a first visit downloads. A phone shows the first result after the home page and a few
 # small files, and the other two follow. Raise a limit only with a measured first-result time under one second.
 TRANSFER_LIMITS = {"index.html": 110_000, "search-index.json": 1_900_000, "search-lookup.json": 400_000}
+# GitHub Pages takes a site of up to 1 GB. Before raising this, look for text that every page repeats.
+SITE_LIMIT = 700_000_000
 PINS = {
     ORACLE: "7acdfc8ce45eb060fa39abc7e1f4377de2c5ddb026542872e8557227c66495ae",
     SCHEMA: "76a4cba15565faced190294c7cf36046e58c2c2baaf8de1c4a8d08bb25ad373e",
@@ -91,8 +93,9 @@ def site_identity(site, files):
     identity = tree_identity(files)
     sizes = {name: len(gzip.compress((site / name).read_bytes(), 9, mtime=0)) for name in TRANSFER_LIMITS}
     over = [f"{name} {size:,}/{TRANSFER_LIMITS[name]:,}" for name, size in sizes.items() if size > TRANSFER_LIMITS[name]]
-    print("압축 전송량", ", ".join(f"{name} {size:,}" for name, size in sizes.items()))
-    if identity["raw_bytes"] > 700_000_000 or over:
+    print("압축 전송량", ", ".join(f"{name} {size:,}" for name, size in sizes.items()),
+          f"· 사이트 전체 {identity['raw_bytes']:,}/{SITE_LIMIT:,}")
+    if identity["raw_bytes"] > SITE_LIMIT or over:
         raise ValueError(f"게시 자료가 용량 한도를 넘습니다: {', '.join(over) or format(identity['raw_bytes'], ',')}")
     return {**identity, "lookup_gzip_bytes": sizes["search-lookup.json"]}
 

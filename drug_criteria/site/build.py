@@ -382,7 +382,7 @@ def budget(path: str, content: bytes, limit: int) -> None:
 
 
 def approved_output(inputs: SiteInputs, books: dict, *, lookup=None, prepared=None) -> dict[str, str]:
-    manifest = {path: sha256(source.read_bytes()).hexdigest() for path, source in static_files(SITE_FILES)}
+    manifest = {path: sha256(content).hexdigest() for path, content in static_files(SITE_FILES)}
 
     def approve(path, content):
         manifest[path] = sha256(content).hexdigest()

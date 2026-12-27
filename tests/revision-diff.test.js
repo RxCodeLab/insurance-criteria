@@ -45,3 +45,31 @@ test('a sentence that only breaks at another place has not changed',()=>{
     prose(['6개월 이상 지속되는 만성 중증 판상건선 환자로 다음 조건을 모두 충족하는 경우']));
   assert.deepEqual(found.map(({kind,parts})=>[kind,parts.filter(part=>part.kind!=='same')]),[['edit',[{kind:'ins',text:'모두'}]]]);
 });
+
+test('a comparison that was opened before its script arrived is filled once',()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  const node=tag=>({tag,textContent:'',children:[],append(...items){this.children.push(...items)},
+    get childElementCount(){return this.children.length}});
+  const article=text=>({dataset:{title:'기준'},matches:()=>true,
+    querySelector:()=>({textContent:text}),querySelectorAll:()=>[]});
+  const run=open=>{
+    let toggle;
+    const current=article('새 문장'),before=article('이전 문장');
+    const panel={...node('details'),open,dataset:{diffPrevious:'r1'},closest:()=>current,
+      addEventListener:(type,callback)=>{toggle=callback}};
+    Object.defineProperty(panel,'childElementCount',{get(){return this.children.length}});
+    panel.children.push(node('summary'));
+    const document={querySelectorAll:()=>[panel],createElement:node,getElementById:()=>({closest:()=>before})};
+    const read=name=>fs.readFileSync(require.resolve(`../drug_criteria/site/assets/${name}`),'utf8');
+    vm.runInNewContext(read('revision-diff-core.js')+read('revision-diff.js'),{document});
+    return {panel,toggle};
+  };
+  const opened=run(true);
+  assert.equal(opened.panel.children.length,2);
+  opened.toggle();
+  assert.equal(opened.panel.children.length,2);
+  const closed=run(false);
+  assert.equal(closed.panel.children.length,1);
+  closed.panel.open=true;closed.toggle();
+  assert.equal(closed.panel.children.length,2);
+});

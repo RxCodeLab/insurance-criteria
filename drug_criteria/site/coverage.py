@@ -3,7 +3,7 @@ import re
 from html import escape
 
 from drug_criteria.search.names import iso_date
-from drug_criteria.site.assets import ASSETS, compact_css, icon_links, inline_script
+from drug_criteria.site.assets import compact_css, icon_links, page_script
 
 
 MODE_LABELS = {"full": "내용 수록", "link": "공식 자료 링크"}
@@ -42,7 +42,7 @@ def coverage_style() -> str:
 
 
 def date_script() -> str:
-    return "<script>" + inline_script((ASSETS / "coverage-date.js").read_text(encoding="utf-8")) + "</script>"
+    return "<script>" + page_script("coverage-date.js") + "</script>"
 
 
 def date_control(*, search=False, collected: str = "") -> str:
@@ -70,8 +70,8 @@ def state_markup(member: dict) -> str:
     proof = max((item["checked_through"] for item in member["proof"]), default="")
     fields = {"kind": member["kind"], "start": member["valid_from"], "end": member["valid_to"],
               "unverified": member["unverified_from"], "known-from": member.get("known_from"), "checked": proof,
-              "conflicts": json.dumps(member.get("conflicts", []), separators=(",", ":")),
-              "intervals": json.dumps(member.get("intervals", []), separators=(",", ":"))}
+              "conflicts": member.get("conflicts") and json.dumps(member["conflicts"], separators=(",", ":")),
+              "intervals": member.get("intervals") and json.dumps(member["intervals"], separators=(",", ":"))}
     if member.get("earlier_unknown"):
         fields["earlier-unknown"] = "true"
     if member.get("steps"):
@@ -79,7 +79,8 @@ def state_markup(member: dict) -> str:
         fields["notice-label"] = member["notice_label"]
     if member["kind"] == "snapshot":
         fields["points"] = ",".join(item["checked_through"] for item in member["proof"])
-    attributes = " ".join(f'data-{name}="{escape(value or "")}"' for name, value in fields.items())
+    # coverage-date.js reads a missing field as an empty one.
+    attributes = " ".join(f'data-{name}="{escape(value)}"' for name, value in fields.items() if value)
     return f'<span class="coverage-state" data-coverage-state {attributes} hidden></span>'
 
 
