@@ -206,32 +206,18 @@
    "sequence": "2100000221352:e604d8074067ace8",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "cells": [
-     [
-      167,
-      0
-     ],
-     [
-      167,
-      1
-     ],
-     [
-      167,
-      2
-     ]
-    ],
-    "rows": [
-     167,
-     167
-    ],
-    "table": 120
-   },
    "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
    "status": "in_force",
    "title": "당뇨병성 족부병변시 포비돈요오드액 담금처치의 급여기준",
-   "valid_to": "20230329"
+   "valid_to": "20230329",
+   "source_position": {
+    "table": 120,
+    "rows": [
+     167,
+     167
+    ]
+   }
   },
   {
    "action": "변경",
@@ -251,88 +237,18 @@
    "sequence": "2100000221352:782f9afd16530bde",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       167,
-       0
-      ],
-      [
-       167,
-       1
-      ],
-      [
-       167,
-       2
-      ],
-      [
-       167,
-       3
-      ],
-      [
-       167,
-       5
-      ],
-      [
-       167,
-       7
-      ]
-     ],
-     "rows": [
-      167,
-      167
-     ],
-     "table": 120
-    },
-    "new": {
-     "cells": [
-      [
-       167,
-       3
-      ],
-      [
-       167,
-       5
-      ],
-      [
-       167,
-       7
-      ]
-     ],
-     "rows": [
-      167,
-      167
-     ],
-     "table": 120
-    },
-    "old": {
-     "cells": [
-      [
-       167,
-       0
-      ],
-      [
-       167,
-       1
-      ],
-      [
-       167,
-       2
-      ]
-     ],
-     "rows": [
-      167,
-      167
-     ],
-     "table": 120
-    }
-   },
    "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
    "status": "in_force",
    "title": "당뇨병발에 포비돈요오드액 담금처치 실시 시 급여기준",
-   "valid_to": ""
+   "valid_to": "",
+   "source_position": {
+    "table": 120,
+    "rows": [
+     167,
+     167
+    ]
+   }
   },
   {
    "action": "수록 기준",
@@ -353,32 +269,18 @@
    "sequence": "2100000207629:d6599cea7ab264fd",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "cells": [
-     [
-      32,
-      0
-     ],
-     [
-      32,
-      1
-     ],
-     [
-      32,
-      2
-     ]
-    ],
-    "rows": [
-     32,
-     32
-    ],
-    "table": 22
-   },
    "source_name": "(제2021-342호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000207629",
    "status": "in_force",
    "title": "가정형 호스피스전문기관 인력 기준",
-   "valid_to": "20220101"
+   "valid_to": "20220101",
+   "source_position": {
+    "table": 22,
+    "rows": [
+     32,
+     32
+    ]
+   }
   },
   {
    "action": "삭제",
@@ -398,88 +300,18 @@
    "sequence": "2100000207629:b41f23cb793611df",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       32,
-       0
-      ],
-      [
-       32,
-       1
-      ],
-      [
-       32,
-       2
-      ],
-      [
-       32,
-       3
-      ],
-      [
-       32,
-       4
-      ],
-      [
-       32,
-       5
-      ]
-     ],
-     "rows": [
-      32,
-      32
-     ],
-     "table": 22
-    },
-    "new": {
-     "cells": [
-      [
-       32,
-       3
-      ],
-      [
-       32,
-       4
-      ],
-      [
-       32,
-       5
-      ]
-     ],
-     "rows": [
-      32,
-      36
-     ],
-     "table": 22
-    },
-    "old": {
-     "cells": [
-      [
-       32,
-       0
-      ],
-      [
-       32,
-       1
-      ],
-      [
-       32,
-       2
-      ]
-     ],
-     "rows": [
-      32,
-      32
-     ],
-     "table": 22
-    }
-   },
    "source_name": "(제2021-342호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000207629",
    "status": "deleted",
    "title": "가정형 호스피스전문기관 인력 기준",
-   "valid_to": ""
+   "valid_to": "",
+   "source_position": {
+    "table": 22,
+    "rows": [
+     32,
+     32
+    ]
+   }
   },
   {
    "action": "신설",
@@ -499,88 +331,18 @@
    "sequence": "2100000197530:eb0b264850170b06",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       19,
-       0
-      ],
-      [
-       19,
-       1
-      ],
-      [
-       19,
-       4
-      ],
-      [
-       19,
-       8
-      ],
-      [
-       19,
-       10
-      ],
-      [
-       19,
-       11
-      ]
-     ],
-     "rows": [
-      19,
-      19
-     ],
-     "table": 15
-    },
-    "new": {
-     "cells": [
-      [
-       19,
-       8
-      ],
-      [
-       19,
-       10
-      ],
-      [
-       19,
-       11
-      ]
-     ],
-     "rows": [
-      19,
-      19
-     ],
-     "table": 15
-    },
-    "old": {
-     "cells": [
-      [
-       19,
-       0
-      ],
-      [
-       19,
-       1
-      ],
-      [
-       19,
-       4
-      ]
-     ],
-     "rows": [
-      19,
-      19
-     ],
-     "table": 15
-    }
-   },
    "source_name": "(2021-21호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정(2월시행).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000197530",
    "status": "in_force",
    "title": "누641나(1) 주. Toxoplasma IgG 항체 결합력 검사의 급여기준",
-   "valid_to": "20210701"
+   "valid_to": "20210701",
+   "source_position": {
+    "table": 15,
+    "rows": [
+     19,
+     19
+    ]
+   }
   },
   {
    "action": "변경",
@@ -600,88 +362,18 @@
    "sequence": "2100000202405:e10f2b4cbf2a7c69",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       6,
-       0
-      ],
-      [
-       6,
-       1
-      ],
-      [
-       6,
-       3
-      ],
-      [
-       6,
-       5
-      ],
-      [
-       6,
-       6
-      ],
-      [
-       6,
-       7
-      ]
-     ],
-     "rows": [
-      6,
-      6
-     ],
-     "table": 11
-    },
-    "new": {
-     "cells": [
-      [
-       6,
-       5
-      ],
-      [
-       6,
-       6
-      ],
-      [
-       6,
-       7
-      ]
-     ],
-     "rows": [
-      6,
-      6
-     ],
-     "table": 11
-    },
-    "old": {
-     "cells": [
-      [
-       6,
-       0
-      ],
-      [
-       6,
-       1
-      ],
-      [
-       6,
-       3
-      ]
-     ],
-     "rows": [
-      6,
-      6
-     ],
-     "table": 11
-    }
-   },
    "source_name": "(2021-183호,'21.6.29.발령)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정안(7월시행)_최종.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000202405",
    "status": "in_force",
    "title": "누641나(1)주Toxoplasma IgG 항체 결합력 \n검사의 \n급여기준",
-   "valid_to": ""
+   "valid_to": "",
+   "source_position": {
+    "table": 11,
+    "rows": [
+     6,
+     6
+    ]
+   }
   },
   {
    "action": "수록 기준",
@@ -703,33 +395,19 @@
    "sequence": "2100000224676:4c892317fe0bc5d9",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "cells": [
-     [
-      17,
-      0
-     ],
-     [
-      17,
-      1
-     ],
-     [
-      17,
-      2
-     ]
-    ],
-    "rows": [
-     17,
-     17
-    ],
-    "table": 27
-   },
    "source_name": "(제2023-102호) 요양급여의 적용기준 및 방법에 관한 세부사항_일부개정.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000224676",
    "status": "in_force",
    "title": "심장재활 급여기준",
    "unverified_from": "20230601",
-   "valid_to": ""
+   "valid_to": "",
+   "source_position": {
+    "table": 27,
+    "rows": [
+     17,
+     17
+    ]
+   }
   },
   {
    "action": "수록 기준",
@@ -749,32 +427,18 @@
    "sequence": "2100000221352:df6c82b8bba65606",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "cells": [
-     [
-      9,
-      0
-     ],
-     [
-      9,
-      1
-     ],
-     [
-      10,
-      1
-     ]
-    ],
-    "rows": [
-     9,
-     10
-    ],
-    "table": 121
-   },
    "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
    "status": "in_force",
    "title": "경막외 신경차단술 중 피하매몰 저장기펌프 \n삽입술에 의한 방법 시 \n사용하는 지속적 \n경막외블록크용(PORT& CATHETER)\n치료재료 급여기준",
-   "valid_to": "20230329"
+   "valid_to": "20230329",
+   "source_position": {
+    "table": 121,
+    "rows": [
+     9,
+     10
+    ]
+   }
   },
   {
    "action": "변경",
@@ -794,88 +458,18 @@
    "sequence": "2100000221352:3f767b9b04b72195",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       9,
-       0
-      ],
-      [
-       9,
-       1
-      ],
-      [
-       9,
-       2
-      ],
-      [
-       9,
-       3
-      ],
-      [
-       10,
-       1
-      ],
-      [
-       10,
-       3
-      ]
-     ],
-     "rows": [
-      9,
-      10
-     ],
-     "table": 121
-    },
-    "new": {
-     "cells": [
-      [
-       9,
-       2
-      ],
-      [
-       9,
-       3
-      ],
-      [
-       10,
-       3
-      ]
-     ],
-     "rows": [
-      9,
-      10
-     ],
-     "table": 121
-    },
-    "old": {
-     "cells": [
-      [
-       9,
-       0
-      ],
-      [
-       9,
-       1
-      ],
-      [
-       10,
-       1
-      ]
-     ],
-     "rows": [
-      9,
-      10
-     ],
-     "table": 121
-    }
-   },
    "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
    "status": "in_force",
    "title": "지속적 경막외블록크용(PORT& CATHETER)\n치료재료의 급여기준",
-   "valid_to": ""
+   "valid_to": "",
+   "source_position": {
+    "table": 121,
+    "rows": [
+     9,
+     10
+    ]
+   }
   },
   {
    "action": "수록 기준",
@@ -898,32 +492,18 @@
    "sequence": "2100000206546:d6426662a8fde28f",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "cells": [
-     [
-      40,
-      0
-     ],
-     [
-      40,
-      2
-     ],
-     [
-      40,
-      3
-     ]
-    ],
-    "rows": [
-     40,
-     40
-    ],
-    "table": 10
-   },
    "source_name": "(제2021-291호) 요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(12월시행).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000206546",
    "status": "in_force",
    "title": "부정맥\n고주파절제술(RFA) 또는 냉각절제술을 각각 2 부위 이상의 병변에 시행시 수기료\n산정방법",
-   "valid_to": "20211201"
+   "valid_to": "20211201",
+   "source_position": {
+    "table": 10,
+    "rows": [
+     40,
+     40
+    ]
+   }
   },
   {
    "action": "변경",
@@ -945,88 +525,18 @@
    "sequence": "2100000206546:68eae501ac968662",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       40,
-       0
-      ],
-      [
-       40,
-       2
-      ],
-      [
-       40,
-       3
-      ],
-      [
-       40,
-       5
-      ],
-      [
-       40,
-       6
-      ],
-      [
-       40,
-       7
-      ]
-     ],
-     "rows": [
-      40,
-      40
-     ],
-     "table": 10
-    },
-    "new": {
-     "cells": [
-      [
-       40,
-       5
-      ],
-      [
-       40,
-       6
-      ],
-      [
-       40,
-       7
-      ]
-     ],
-     "rows": [
-      40,
-      40
-     ],
-     "table": 10
-    },
-    "old": {
-     "cells": [
-      [
-       40,
-       0
-      ],
-      [
-       40,
-       2
-      ],
-      [
-       40,
-       3
-      ]
-     ],
-     "rows": [
-      40,
-      40
-     ],
-     "table": 10
-    }
-   },
    "source_name": "(제2021-291호) 요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(12월시행).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000206546",
    "status": "in_force",
    "title": "부정맥\n고주파절제술(RFA) 또는 냉각절제술을 각각 2 부위 이상의 병변에 시행시 수기료\n산정방법",
-   "valid_to": "20230329"
+   "valid_to": "20230329",
+   "source_position": {
+    "table": 10,
+    "rows": [
+     40,
+     40
+    ]
+   }
   },
   {
    "action": "변경",
@@ -1048,104 +558,18 @@
    "sequence": "2100000221352:4d04f957ac7f7ebc",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       315,
-       0
-      ],
-      [
-       315,
-       1
-      ],
-      [
-       315,
-       2
-      ],
-      [
-       315,
-       3
-      ],
-      [
-       315,
-       5
-      ],
-      [
-       315,
-       7
-      ],
-      [
-       316,
-       2
-      ],
-      [
-       316,
-       7
-      ]
-     ],
-     "rows": [
-      315,
-      316
-     ],
-     "table": 120
-    },
-    "new": {
-     "cells": [
-      [
-       315,
-       3
-      ],
-      [
-       315,
-       5
-      ],
-      [
-       315,
-       7
-      ],
-      [
-       316,
-       7
-      ]
-     ],
-     "rows": [
-      315,
-      316
-     ],
-     "table": 120
-    },
-    "old": {
-     "cells": [
-      [
-       315,
-       0
-      ],
-      [
-       315,
-       1
-      ],
-      [
-       315,
-       2
-      ],
-      [
-       316,
-       2
-      ]
-     ],
-     "rows": [
-      315,
-      316
-     ],
-     "table": 120
-    }
-   },
    "source_name": "(제2023-56호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정_(최종).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000221352",
    "status": "in_force",
    "title": "자654 부정맥의 고주파절제술\n(RFA) 또는 자654-1 부정맥의 냉각절제술을 각각 2부위 이상의 병변에 시행 시 \n수가 산정방법",
-   "valid_to": "20260501"
+   "valid_to": "20260501",
+   "source_position": {
+    "table": 120,
+    "rows": [
+     315,
+     316
+    ]
+   }
   }
  ],
  "origins": [

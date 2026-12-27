@@ -4397,33 +4397,19 @@
    "sequence": "2100000189979:ea9e36158b1f85ac",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "cells": [
-     [
-      3,
-      0
-     ],
-     [
-      3,
-      3
-     ],
-     [
-      3,
-      5
-     ]
-    ],
-    "rows": [
-     3,
-     3
-    ],
-    "table": 1
-   },
    "source_name": "(2020-94호_2020.05.12)_「요양급여의_적용기준_및_방법에_관한_세부사항」_일부개정(안).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000189979",
    "status": "in_force",
    "title": "무탐침 정위기법의 급여기준",
    "valid_to": "20200601",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 1,
+    "rows": [
+     3,
+     3
+    ]
+   }
   },
   {
    "action": "변경",
@@ -4446,90 +4432,20 @@
    "sequence": "2100000189979:1a4906ea1dd97da2",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       3
-      ],
-      [
-       3,
-       5
-      ],
-      [
-       3,
-       9
-      ],
-      [
-       3,
-       11
-      ],
-      [
-       3,
-       13
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 1
-    },
-    "new": {
-     "cells": [
-      [
-       3,
-       9
-      ],
-      [
-       3,
-       11
-      ],
-      [
-       3,
-       13
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 1
-    },
-    "old": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       3
-      ],
-      [
-       3,
-       5
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 1
-    }
-   },
    "source_name": "(2020-94호_2020.05.12)_「요양급여의_적용기준_및_방법에_관한_세부사항」_일부개정(안).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000189979",
    "status": "in_force",
    "title": "자485 무탐침 정위기법의 급여기준",
    "unverified_from": "20210101",
    "valid_to": "",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 1,
+    "rows": [
+     3,
+     3
+    ]
+   }
   },
   {
    "action": "신설",
@@ -4549,89 +4465,19 @@
    "sequence": "2100000182484:7846783fb5feefb9",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       2
-      ],
-      [
-       3,
-       3
-      ],
-      [
-       3,
-       4
-      ],
-      [
-       3,
-       5
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 2
-    },
-    "new": {
-     "cells": [
-      [
-       3,
-       3
-      ],
-      [
-       3,
-       4
-      ],
-      [
-       3,
-       5
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 2
-    },
-    "old": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       2
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 2
-    }
-   },
    "source_name": "(2019-212호)요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000182484",
    "status": "in_force",
    "title": "치매관련 척도 및 선별검사-치매정신증상척도-간편형(NPI-Q)의 급여기준",
    "valid_to": "",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 2,
+    "rows": [
+     3,
+     3
+    ]
+   }
   },
   {
    "action": "수록 기준",
@@ -4650,33 +4496,19 @@
    "sequence": "2100000191909:78ea9548653db020",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "cells": [
-     [
-      3,
-      0
-     ],
-     [
-      3,
-      2
-     ],
-     [
-      3,
-      3
-     ]
-    ],
-    "rows": [
-     3,
-     3
-    ],
-    "table": 9
-   },
    "source_name": "(2020-163호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000191909",
    "status": "in_force",
    "title": "「국민건강보험법 시행령」 제19조제1항 [별표2] 제3호 타목에 따른 급여 적용범위(본인부담 면제)",
    "valid_to": "20210101",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 9,
+    "rows": [
+     3,
+     3
+    ]
+   }
   },
   {
    "action": "변경",
@@ -4695,89 +4527,19 @@
    "sequence": "2100000191909:eea8a0092831f7e5",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       2
-      ],
-      [
-       3,
-       3
-      ],
-      [
-       3,
-       4
-      ],
-      [
-       3,
-       5
-      ],
-      [
-       3,
-       7
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 9
-    },
-    "new": {
-     "cells": [
-      [
-       3,
-       4
-      ],
-      [
-       3,
-       5
-      ],
-      [
-       3,
-       7
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 9
-    },
-    "old": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       2
-      ],
-      [
-       3,
-       3
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 9
-    }
-   },
    "source_name": "(2020-163호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000191909",
    "status": "in_force",
    "title": "「국민건강보험법 시행령」 제19조제1항 [별표2] 제3호 타목 1)에 따른 급여 적용범위(본인부담 면제)",
    "valid_to": "20210201",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 9,
+    "rows": [
+     3,
+     3
+    ]
+   }
   },
   {
    "action": "변경",
@@ -4796,105 +4558,19 @@
    "sequence": "2100000197530:c65217910048ce74",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       4
-      ],
-      [
-       3,
-       8
-      ],
-      [
-       3,
-       10
-      ],
-      [
-       3,
-       11
-      ],
-      [
-       4,
-       4
-      ],
-      [
-       4,
-       11
-      ]
-     ],
-     "rows": [
-      3,
-      4
-     ],
-     "table": 15
-    },
-    "new": {
-     "cells": [
-      [
-       3,
-       8
-      ],
-      [
-       3,
-       10
-      ],
-      [
-       3,
-       11
-      ],
-      [
-       4,
-       11
-      ]
-     ],
-     "rows": [
-      3,
-      4
-     ],
-     "table": 15
-    },
-    "old": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       4
-      ],
-      [
-       4,
-       4
-      ]
-     ],
-     "rows": [
-      3,
-      4
-     ],
-     "table": 15
-    }
-   },
    "source_name": "(2021-21호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정(2월시행).hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000197530",
    "status": "in_force",
    "title": "「국민건강보험법 시행령」 제19조제1항 [별표2] 제3호 타목 1)에 따른 급여 적용범위(본인부담 면제)",
    "valid_to": "20250101",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 15,
+    "rows": [
+     3,
+     4
+    ]
+   }
   },
   {
    "action": "변경",
@@ -4914,89 +4590,19 @@
    "sequence": "2100000252422:daeb44d1fdbbd1ba",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       2
-      ],
-      [
-       3,
-       5
-      ],
-      [
-       3,
-       6
-      ],
-      [
-       3,
-       7
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 21
-    },
-    "new": {
-     "cells": [
-      [
-       3,
-       5
-      ],
-      [
-       3,
-       6
-      ],
-      [
-       3,
-       7
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 21
-    },
-    "old": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       2
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 21
-    }
-   },
    "source_name": "★1231_(제2024-297호, 12.31.) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwpx",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000252422",
    "status": "in_force",
    "title": "「국민건강보험법 시행령」 제19조제1항 [별표2] 제3호 타목 1)에 따른 급여 적용범위\n(본인부담 면제)",
    "valid_to": "20250701",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 21,
+    "rows": [
+     3,
+     3
+    ]
+   }
   },
   {
    "action": "변경",
@@ -5017,90 +4623,20 @@
    "sequence": "2100000261122:8a5eabbb5faa31fb",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       2
-      ],
-      [
-       3,
-       5
-      ],
-      [
-       3,
-       6
-      ],
-      [
-       3,
-       7
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 6
-    },
-    "new": {
-     "cells": [
-      [
-       3,
-       5
-      ],
-      [
-       3,
-       6
-      ],
-      [
-       3,
-       7
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 6
-    },
-    "old": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       2
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 6
-    }
-   },
    "source_name": "(제2025-113호¸ 6.30.) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwpx",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000261122",
    "status": "in_force",
    "title": "「국민건강보험법 시행령」 제19조제1항 [별표2] 제3호 타목 1)에 따른 급여 적용범위\n(본인부담 면제)",
    "unverified_from": "20260101",
    "valid_to": "",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 6,
+    "rows": [
+     3,
+     3
+    ]
+   }
   },
   {
    "action": "수록 기준",
@@ -5120,33 +4656,19 @@
    "sequence": "2100000232084:3308f0503c8a8f35",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "cells": [
-     [
-      14,
-      0
-     ],
-     [
-      14,
-      1
-     ],
-     [
-      14,
-      2
-     ]
-    ],
-    "rows": [
-     14,
-     14
-    ],
-    "table": 7
-   },
    "source_name": "(제2023-228호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(12월 시행)_최종.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000232084",
    "status": "in_force",
    "title": "안면골 골절 정복술\n(관골, 하악과두) <신설>을 위한 무탐침정위기법",
    "valid_to": "20231201",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 7,
+    "rows": [
+     14,
+     14
+    ]
+   }
   },
   {
    "action": "변경",
@@ -5166,89 +4688,19 @@
    "sequence": "2100000232084:57216739454d7d54",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       14,
-       0
-      ],
-      [
-       14,
-       1
-      ],
-      [
-       14,
-       2
-      ],
-      [
-       14,
-       4
-      ],
-      [
-       14,
-       5
-      ],
-      [
-       14,
-       6
-      ]
-     ],
-     "rows": [
-      14,
-      14
-     ],
-     "table": 7
-    },
-    "new": {
-     "cells": [
-      [
-       14,
-       4
-      ],
-      [
-       14,
-       5
-      ],
-      [
-       14,
-       6
-      ]
-     ],
-     "rows": [
-      14,
-      14
-     ],
-     "table": 7
-    },
-    "old": {
-     "cells": [
-      [
-       14,
-       0
-      ],
-      [
-       14,
-       1
-      ],
-      [
-       14,
-       2
-      ]
-     ],
-     "rows": [
-      14,
-      14
-     ],
-     "table": 7
-    }
-   },
    "source_name": "(제2023-228호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(12월 시행)_최종.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000232084",
    "status": "in_force",
    "title": "안면골 골절 정복술\n(관골, 하악과두), 안와재건을 위한 무탐침정위기법",
    "valid_to": "",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 7,
+    "rows": [
+     14,
+     14
+    ]
+   }
   },
   {
    "action": "신설",
@@ -5269,89 +4721,19 @@
    "sequence": "2100000278454:fcd0eecdd890e48e",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       2
-      ],
-      [
-       3,
-       3
-      ],
-      [
-       3,
-       4
-      ],
-      [
-       3,
-       5
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 1
-    },
-    "new": {
-     "cells": [
-      [
-       3,
-       3
-      ],
-      [
-       3,
-       4
-      ],
-      [
-       3,
-       5
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 1
-    },
-    "old": {
-     "cells": [
-      [
-       3,
-       0
-      ],
-      [
-       3,
-       1
-      ],
-      [
-       3,
-       2
-      ]
-     ],
-     "rows": [
-      3,
-      3
-     ],
-     "table": 1
-    }
-   },
    "source_name": "(제2026-107호¸ 4.30.) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwpx",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000278454",
    "status": "in_force",
    "title": "성인 시상면 불균형\n(Adult sagittal imbalance) 수술의 인정기준",
    "valid_to": "",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 1,
+    "rows": [
+     3,
+     3
+    ]
+   }
   },
   {
    "action": "신설",
@@ -5371,81 +4753,19 @@
    "sequence": "2100000191909:09fa16f6b62a5f6f",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       8,
-       4
-      ],
-      [
-       9,
-       2
-      ],
-      [
-       9,
-       3
-      ],
-      [
-       9,
-       5
-      ],
-      [
-       9,
-       7
-      ]
-     ],
-     "rows": [
-      9,
-      9
-     ],
-     "table": 9
-    },
-    "new": {
-     "cells": [
-      [
-       8,
-       4
-      ],
-      [
-       9,
-       5
-      ],
-      [
-       9,
-       7
-      ]
-     ],
-     "rows": [
-      9,
-      9
-     ],
-     "table": 9
-    },
-    "old": {
-     "cells": [
-      [
-       9,
-       2
-      ],
-      [
-       9,
-       3
-      ]
-     ],
-     "rows": [
-      9,
-      9
-     ],
-     "table": 9
-    }
-   },
    "source_name": "(2020-163호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000191909",
    "status": "in_force",
    "title": "너701 증상 및 행동 평가 척도의 급여기준",
    "valid_to": "20250701",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 9,
+    "rows": [
+     9,
+     9
+    ]
+   }
   },
   {
    "action": "변경",
@@ -5465,105 +4785,19 @@
    "sequence": "2100000261122:e2d879cf136c44c4",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       10,
-       0
-      ],
-      [
-       10,
-       1
-      ],
-      [
-       10,
-       2
-      ],
-      [
-       10,
-       5
-      ],
-      [
-       10,
-       6
-      ],
-      [
-       10,
-       7
-      ],
-      [
-       11,
-       2
-      ],
-      [
-       11,
-       7
-      ]
-     ],
-     "rows": [
-      10,
-      11
-     ],
-     "table": 6
-    },
-    "new": {
-     "cells": [
-      [
-       10,
-       5
-      ],
-      [
-       10,
-       6
-      ],
-      [
-       10,
-       7
-      ],
-      [
-       11,
-       7
-      ]
-     ],
-     "rows": [
-      10,
-      11
-     ],
-     "table": 6
-    },
-    "old": {
-     "cells": [
-      [
-       10,
-       0
-      ],
-      [
-       10,
-       1
-      ],
-      [
-       10,
-       2
-      ],
-      [
-       11,
-       2
-      ]
-     ],
-     "rows": [
-      10,
-      11
-     ],
-     "table": 6
-    }
-   },
    "source_name": "(제2025-113호¸ 6.30.) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwpx",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000261122",
    "status": "in_force",
    "title": "너701 증상 및 행동 평가 척도의 급여기준",
    "valid_to": "",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 6,
+    "rows": [
+     10,
+     11
+    ]
+   }
   },
   {
    "action": "신설",
@@ -5583,89 +4817,19 @@
    "sequence": "2100000214821:61d80a3cb766421d",
    "series": "mohw_benefit",
    "series_label": "보험급여",
-   "source_locator": {
-    "comparison": {
-     "cells": [
-      [
-       12,
-       0
-      ],
-      [
-       12,
-       1
-      ],
-      [
-       12,
-       2
-      ],
-      [
-       12,
-       4
-      ],
-      [
-       12,
-       5
-      ],
-      [
-       12,
-       6
-      ]
-     ],
-     "rows": [
-      12,
-      12
-     ],
-     "table": 6
-    },
-    "new": {
-     "cells": [
-      [
-       12,
-       4
-      ],
-      [
-       12,
-       5
-      ],
-      [
-       12,
-       6
-      ]
-     ],
-     "rows": [
-      12,
-      12
-     ],
-     "table": 6
-    },
-    "old": {
-     "cells": [
-      [
-       12,
-       0
-      ],
-      [
-       12,
-       1
-      ],
-      [
-       12,
-       2
-      ]
-     ],
-     "rows": [
-      12,
-      12
-     ],
-     "table": 6
-    }
-   },
    "source_name": "(제2022-225호)_요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwp",
    "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000214821",
    "status": "in_force",
    "title": "안면골 골절 정복술(관골, 하악과두)을 위한 무탐침정위기법",
    "valid_to": "20231201",
-   "body": ""
+   "body": "",
+   "source_position": {
+    "table": 6,
+    "rows": [
+     12,
+     12
+    ]
+   }
   }
  ],
  "origins": [

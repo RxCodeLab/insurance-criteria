@@ -11,7 +11,7 @@ from drug_criteria.contracts.onc_titles import (
     disambiguate, dropped_words, item_parts, regimen_field, regimen_head, regimen_title, title_unknown,
 )
 from drug_criteria.contracts.paths import BENEFIT_STAYS, LEDGER_SUCCESSIONS
-from drug_criteria.contracts.site_series import SERIES_LABELS, STAY_ACTIONS, hira_attribution, printed_pages
+from drug_criteria.contracts.site_series import SERIES_LABELS, STAY_ACTIONS, hira_attribution, printed_pages, source_position
 from drug_criteria.infra.common import file_sha256, today_kst, validate_credential_fields
 from drug_criteria.l1.benefit_inputs import notice_tables, parse_notice
 from drug_criteria.l1.benefit_rules import rule_rows
@@ -325,7 +325,8 @@ def series_document(row, series, *, hira_book_mode="links", attachment_name=None
         else:
             evidence["attribution"] = source["attribution"]
     else:
-        evidence.update(attachment_name=attachment_name, attachment_ordinal=ordinal, source_locator=locator)
+        evidence.update(attachment_name=attachment_name, attachment_ordinal=ordinal, source_locator=locator,
+                        source_position=source_position(locator))
     item = str(row["item_id"])
     key = item if item.startswith(series + ":") else f"{series}:{item}"
     label = SERIES_LABELS[series]

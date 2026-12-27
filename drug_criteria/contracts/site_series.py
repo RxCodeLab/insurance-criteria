@@ -19,7 +19,7 @@ def series_name(label):
 SERIES_FIELDS = (
     "series", "series_label", "source_url", "notice_label", "valid_to", "end_unknown",
     "unverified_from", "partial", "status", "page_path", "baseline_date", "attribution",
-    "link_only", "book_pages", "attachment_name", "attachment_ordinal", "source_locator",
+    "link_only", "book_pages", "attachment_name", "attachment_ordinal", "source_position",
     "notice_url", "notice_history", "notice_checked_through", "notice_earlier_unknown", "notice_deleted",
     "notice_intervals",
     "date_note", "notice_issued", "stay", "enacted_by", "addendum",
@@ -161,9 +161,14 @@ def book_page_label(record):
     return f"책자 {first}쪽" if last == first else f"책자 {first}~{last}쪽"
 
 
-def attachment_label(record):
-    locator = record["source_locator"]
+def source_position(locator):
+    """The table and rows a reader can look up. The cells of the locator are for the checks only."""
     span = locator.get("comparison", locator)
+    return {key: span[key] for key in ("table", "rows") if key in span}
+
+
+def attachment_label(record):
+    span = record["source_position"]
     rows = span.get("rows", [])
     parts = [f'첨부 {record["attachment_ordinal"]}번 · {record["attachment_name"]}']
     if "table" in span:

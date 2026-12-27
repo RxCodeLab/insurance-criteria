@@ -15,72 +15,18 @@
     "sequence": "2100000183598:15004de20c70c07f",
     "series": "mohw_benefit",
     "series_label": "보험급여",
-    "source_locator": {
-      "comparison": {
-        "cells": [
-          [
-            9,
-            0
-          ],
-          [
-            9,
-            1
-          ],
-          [
-            9,
-            2
-          ],
-          [
-            9,
-            4
-          ]
-        ],
-        "rows": [
-          9,
-          9
-        ],
-        "table": 8
-      },
-      "new": {
-        "cells": [
-          [
-            9,
-            2
-          ],
-          [
-            9,
-            4
-          ]
-        ],
-        "rows": [
-          9,
-          9
-        ],
-        "table": 8
-      },
-      "old": {
-        "cells": [
-          [
-            9,
-            0
-          ],
-          [
-            9,
-            1
-          ]
-        ],
-        "rows": [
-          9,
-          9
-        ],
-        "table": 8
-      }
-    },
     "source_name": "(제2019-221호_2019.10.14)「요양급여의_적용기준_및_방법에_관한_세부사항」일부개정(최종).hwp",
     "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000183598",
     "status": "in_force",
     "title": "Detachable coil의 급여기준",
-    "valid_to": ""
+    "valid_to": "",
+    "source_position": {
+      "table": 8,
+      "rows": [
+        9,
+        9
+      ]
+    }
   },
   "8732d8065f91e8cb": {
     "action": "변경",
@@ -98,72 +44,18 @@
     "sequence": "2100000215506:8732d8065f91e8cb",
     "series": "mohw_benefit",
     "series_label": "보험급여",
-    "source_locator": {
-      "comparison": {
-        "cells": [
-          [
-            4,
-            0
-          ],
-          [
-            4,
-            1
-          ],
-          [
-            4,
-            2
-          ],
-          [
-            4,
-            3
-          ]
-        ],
-        "rows": [
-          4,
-          4
-        ],
-        "table": 2
-      },
-      "new": {
-        "cells": [
-          [
-            4,
-            2
-          ],
-          [
-            4,
-            3
-          ]
-        ],
-        "rows": [
-          4,
-          4
-        ],
-        "table": 2
-      },
-      "old": {
-        "cells": [
-          [
-            4,
-            0
-          ],
-          [
-            4,
-            1
-          ]
-        ],
-        "rows": [
-          4,
-          4
-        ],
-        "table": 2
-      }
-    },
     "source_name": "(2022-248호) 요양급여의 적용기준 및 방법에 관한 세부사항 일부개정안.hwp",
     "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000215506",
     "status": "in_force",
     "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
-    "valid_to": ""
+    "valid_to": "",
+    "source_position": {
+      "table": 2,
+      "rows": [
+        4,
+        4
+      ]
+    }
   },
   "9b092549b9c0a395": {
     "action": "변경",
@@ -181,72 +73,18 @@
     "sequence": "2100000214140:9b092549b9c0a395",
     "series": "mohw_benefit",
     "series_label": "보험급여",
-    "source_locator": {
-      "comparison": {
-        "cells": [
-          [
-            15,
-            0
-          ],
-          [
-            15,
-            2
-          ],
-          [
-            15,
-            3
-          ],
-          [
-            15,
-            5
-          ]
-        ],
-        "rows": [
-          15,
-          15
-        ],
-        "table": 10
-      },
-      "new": {
-        "cells": [
-          [
-            15,
-            3
-          ],
-          [
-            15,
-            5
-          ]
-        ],
-        "rows": [
-          15,
-          15
-        ],
-        "table": 10
-      },
-      "old": {
-        "cells": [
-          [
-            15,
-            0
-          ],
-          [
-            15,
-            2
-          ]
-        ],
-        "rows": [
-          15,
-          15
-        ],
-        "table": 10
-      }
-    },
     "source_name": "(제2022-204호)_요양급여의 적용기준 및 방법에 관한 세부사항 일부개정.hwp",
     "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000214140",
     "status": "in_force",
     "title": "뇌전증 진단용 SEEG Electrode 등의 급여기준",
-    "valid_to": "20221101"
+    "valid_to": "20221101",
+    "source_position": {
+      "table": 10,
+      "rows": [
+        15,
+        15
+      ]
+    }
   },
   "c4f39aa09c4dae7c": {
     "action": "변경",
@@ -264,88 +102,18 @@
     "sequence": "2100000226308:c4f39aa09c4dae7c",
     "series": "mohw_benefit",
     "series_label": "보험급여",
-    "source_locator": {
-      "comparison": {
-        "cells": [
-          [
-            23,
-            0
-          ],
-          [
-            23,
-            1
-          ],
-          [
-            23,
-            2
-          ],
-          [
-            23,
-            4
-          ],
-          [
-            23,
-            6
-          ],
-          [
-            23,
-            7
-          ]
-        ],
-        "rows": [
-          23,
-          23
-        ],
-        "table": 9
-      },
-      "new": {
-        "cells": [
-          [
-            23,
-            4
-          ],
-          [
-            23,
-            6
-          ],
-          [
-            23,
-            7
-          ]
-        ],
-        "rows": [
-          23,
-          23
-        ],
-        "table": 9
-      },
-      "old": {
-        "cells": [
-          [
-            23,
-            0
-          ],
-          [
-            23,
-            1
-          ],
-          [
-            23,
-            2
-          ]
-        ],
-        "rows": [
-          23,
-          23
-        ],
-        "table": 9
-      }
-    },
     "source_name": "(제2023-121호)_요양급여의_적용기준_및_방법에_관한_세부사항_일부개정(7월 시행).hwp",
     "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000226308",
     "status": "in_force",
     "title": "자14-1 티눈제거술의 급여기준",
-    "valid_to": ""
+    "valid_to": "",
+    "source_position": {
+      "table": 9,
+      "rows": [
+        23,
+        23
+      ]
+    }
   },
   "cc6b80bb09bea8ed": {
     "action": "변경",
@@ -363,71 +131,17 @@
     "sequence": "2100000180620:cc6b80bb09bea8ed",
     "series": "mohw_benefit",
     "series_label": "보험급여",
-    "source_locator": {
-      "comparison": {
-        "cells": [
-          [
-            23,
-            0
-          ],
-          [
-            23,
-            2
-          ],
-          [
-            23,
-            3
-          ],
-          [
-            23,
-            5
-          ]
-        ],
-        "rows": [
-          23,
-          23
-        ],
-        "table": 4
-      },
-      "new": {
-        "cells": [
-          [
-            23,
-            3
-          ],
-          [
-            23,
-            5
-          ]
-        ],
-        "rows": [
-          23,
-          23
-        ],
-        "table": 4
-      },
-      "old": {
-        "cells": [
-          [
-            23,
-            0
-          ],
-          [
-            23,
-            2
-          ]
-        ],
-        "rows": [
-          23,
-          23
-        ],
-        "table": 4
-      }
-    },
     "source_name": "(2019-131호_2019.6.27)「요양급여의_적용기준_및_방법에_관한_세부사항」일부개정.hwp",
     "source_url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000180620",
     "status": "in_force",
     "title": "Detachable coil의 급여기준",
-    "valid_to": "20191101"
+    "valid_to": "20191101",
+    "source_position": {
+      "table": 4,
+      "rows": [
+        23,
+        23
+      ]
+    }
   }
 }

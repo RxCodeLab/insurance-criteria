@@ -163,7 +163,7 @@ function revisionNode(record,latest,primary=false,recent=null,withText=false,fir
   if(currentNote){source.append(currentNote);coverageDates?.paintState(state);}
   let attachment;
   if(record.attachment_name){
-    const locator=record.source_locator.comparison||record.source_locator;
+    const locator=record.source_position;
     const position=[`첨부 ${record.attachment_ordinal}번`,record.attachment_name];
     if('table' in locator)position.push(`표 ${locator.table}`);
     if(locator.rows?.length){

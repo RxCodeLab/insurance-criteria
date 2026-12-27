@@ -254,7 +254,7 @@ test('an expanded benefit revision shows its attachment and extraction location 
   const { run } = page();
   const revision = run("revisionNode({ ...searchableCriterion(" + JSON.stringify(criterion) + "),"
     + " series: 'mohw_benefit', attachment_name: '공식 첨부.hwp', source_name: '공식 첨부.hwp',"
-    + " attachment_ordinal: 3, source_locator: { comparison: { table: 9, rows: [23] } } }, true)");
+    + " attachment_ordinal: 3, source_position: { table: 9, rows: [23] } }, true)");
   const details = revision.children.find(child => child.tagName === 'DETAILS');
   details.open = true;
   details.fire('toggle');
