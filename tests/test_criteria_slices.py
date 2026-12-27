@@ -239,7 +239,7 @@ def test_release_check_rejects_altered_files(tmp_path, case):
     elif case in ("score", "answer", "found"):
         path = next(path for path in files if path.startswith(f"{SLICE_ROOT}find/") and json.loads((tmp_path / path).read_bytes())["pieces"])
         if case == "score":
-            change(path, lambda value: next(iter(value["pieces"].values()))[1].__setitem__(0, 256))
+            change(path, lambda value: next(iter(value["pieces"].values()))[1].__setitem__(0, 1021))
         elif case == "answer":
             change(path, lambda value: value["answers"].update(없는말=[999]))
         else:

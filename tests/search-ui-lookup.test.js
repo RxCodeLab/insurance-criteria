@@ -308,7 +308,7 @@ test('유사 기준 titles link to their pages and carry the label in the link',
   }
 });
 
-test('a lookup that arrives after the query changed ranks only the current query and hosted replies for old queries are ignored', async () => {
+test('a lookup that arrives after the query changed ranks only the current query', async () => {
   const lookup = lookupFixture(fixture.lookup);
   lookup.hold = true;
   const { run } = page('?q=' + encodeURIComponent(diabetes[0]), respond, {}, { lookup });
@@ -318,15 +318,6 @@ test('a lookup that arrives after the query changed ranks only the current query
   lookup.release();
   await ready(run, ['ready']);
   assert.deepEqual(listed(run), aliases[1]);
-  assert.equal(run(`receiveHostedCandidates('당뇨병',['related-hit'])`), false);
-  assert.deepEqual(listed(run), aliases[1]);
-  run('var firstHosted=beginHostedCandidates(),secondHosted=beginHostedCandidates()');
-  assert.equal(run(`receiveHostedCandidates(secondHosted,['title-hit','alias-token','code-hit'])`), true);
-  assert.deepEqual(listed(run), [...aliases[1], ['semantic', 'title-hit'], ['semantic', 'code-hit']]);
-  assert.equal(run(`receiveHostedCandidates(firstHosted,['related-hit'])`), false);
-  assert.deepEqual(listed(run), [...aliases[1], ['semantic', 'title-hit'], ['semantic', 'code-hit']]);
   run(`q.value='당뇨병';commitInput();render()`);
   assert.deepEqual(listed(run), diabetes[1]);
-  run(`q.value=${JSON.stringify(aliases[0])};commitInput();render()`);
-  assert.equal(run(`receiveHostedCandidates(secondHosted,['related-hit'])`), false);
 });

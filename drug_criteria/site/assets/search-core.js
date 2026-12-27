@@ -1520,7 +1520,7 @@ async function sliceRecords(positions,load){
 }
 // Finds criteria from any wording: every pair of letters counts by how rare it is among the criteria. The build weighs
 // them (search/finder.py), so that a few small files rank everything. The constants must equal the Python ones.
-const FINDER_LIMIT=10,FINDER_UNKNOWN=153;
+const FINDER_LIMIT=10,FINDER_UNKNOWN=612;
 const finderPlain=text=>String(text).normalize('NFKC').toLowerCase();
 const finderJoined=text=>finderPlain(text).replace(/[^0-9a-z가-힣]/g,'');
 function finderPieces(text){

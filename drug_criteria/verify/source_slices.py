@@ -109,7 +109,7 @@ def verify_search_slices(site, files, read_json):
     for number in numbers["find"]:
         bucket = content[f"{ROOT}find/{number}.json"]
         if bucket.keys() != {"build", "pieces", "answers"} or any(
-                len(gaps) != len(scores) or any(type(score) is not int or not 1 <= score <= 255 for score in scores)
+                len(gaps) != len(scores) or any(type(score) is not int or not 1 <= score <= 1020 for score in scores)
                 for gaps, scores in bucket["pieces"].values()) or any(
                 not found or any(type(position) is not int or not 0 <= position < criteria_count for position in found)
                 for found in bucket["answers"].values()):

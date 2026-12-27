@@ -30,7 +30,6 @@ if(initialQuery!==null){q.value=initialQuery;ownedQuery=SearchCore.parseQuery(q.
 let committedQuery=q.value,composing=false;
 const controlsFilters=()=>({...manualFilters,...ownedFilters});
 function applyQuery(explicit){
-  invalidateHostedCandidates();
   invalidateDatedResponse();
   const parsed=SearchCore.parseQuery(q.value,coverageDates?.current?.(),coverageDates?.select?CoverageDate.valid:undefined);
   const inline=Object.keys(parsed.filters).length>0;
@@ -60,7 +59,6 @@ else if(initialQuery!==null)syncUrl();
 if(responsePin)coverageDates?.resolveStates?.((element,day)=>datedBadges.has(element)&&datedStatus()==='ready'?datedEntry(datedBadges.get(element),day):undefined);
 coverageDates?.onChange?.(day=>{
   shownSearch=location.search;
-  invalidateHostedCandidates();
   invalidateDatedResponse();
   if(view){updateHiraPriceDates(day);updateCriteria()}
 });

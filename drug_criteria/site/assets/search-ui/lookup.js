@@ -1,5 +1,4 @@
 const lookupPin=document.querySelector('meta[name="search-lookup"]');
-let hostedCandidates=null,hostedGate=null,hostedSession=0;
 const responsePin=document.querySelector('meta[name="search-response"]');
 let activeDatedResponse=null,datedStates=null,datedRows=null,datedIndex=null,datedPainted=null;
 function criteriaWithheld(){
@@ -84,39 +83,11 @@ function settleDatedCriteria(groups){
   activeDatedResponse={state:groups.length?'answered':empty.state,empty,groups,totals:criterionTotals(groups)};
   return groups;
 }
-function hostedRequest(){
-  const lookup=data.lookup.value;
-  return {query:view?.query,date:coverageDates?.current?.()??lookup?.as_of??null,
-    filters:{...activeFilters,state:coverageDates?.inForceOnly?.()?['시행 중']:[]},
-    mode:'default',build:data.coverage.build??lookup?.index_sha256??null,session:String(hostedSession)};
-}
-function invalidateHostedCandidates(){
-  hostedCandidates=null;
-  hostedGate?.invalidate();
-}
-function beginHostedCandidates(){
-  if(!view)return null;
-  if(!hostedGate){
-    hostedGate=SearchCore.responseRequestGate();
-    hostedSession++;
-  }
-  hostedCandidates=null;
-  return hostedGate.submit(hostedRequest());
-}
 function criterionRecordsOf(key){
   return (data.criteria.byKey.get(key)||[]).filter(record=>matchesFilters(criterionFacets(record)));
 }
 function criteriaCandidates(terms,typed){
-  const candidates=lookupCandidates(data.lookup.value,terms,data.criteria.codes,typed);
-  const hosted=hostedCandidates?.request.query===terms.join(' ')&&
-    hostedGate.accepts(hostedCandidates.request,hostedRequest())?hostedCandidates.keys:[];
-  return {...candidates,semantic:[...candidates.semantic,...hosted]};
-}
-function receiveHostedCandidates(request,keys){
-  if(!view||!hostedGate?.accepts(request,hostedRequest())||!Array.isArray(keys))return false;
-  hostedCandidates={request,keys:keys.filter(key=>typeof key==='string')};
-  updateCriteria();
-  return true;
+  return lookupCandidates(data.lookup.value,terms,data.criteria.codes,typed);
 }
 const lookupSettled=()=>!lookupPin||['ready','failed'].includes(data.lookup.state);
 let lookupTimeout=15000;

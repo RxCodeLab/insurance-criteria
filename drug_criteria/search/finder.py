@@ -19,12 +19,12 @@ FINDER_ROOT = "search-slices/find/"
 # These must equal the ones in drug_criteria/site/assets/search-core.js.
 FINDER_BUCKETS = 1024
 FINDER_LIMIT = 10
-SCORE_STEPS = 255
+SCORE_STEPS = 1020
 TITLE, TYPED, NAMED, BODY = 1.0, 1.0, 0.3, 0.3
 SATURATION, LENGTH = 1.2, 0.2
 BODY_LETTERS = 400
 # What a pair of letters that no criterion holds counts for in a query.
-UNKNOWN = 153
+UNKNOWN = 612
 
 _TOKEN = re.compile(r"[0-9]+|[a-z]+|[가-힣]+")
 _OUTSIDE = re.compile(r"[^0-9a-z가-힣]")
