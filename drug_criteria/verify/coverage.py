@@ -481,6 +481,8 @@ def drug_date_members(rows, horizon):
             unverified = min(unverified or reviewed, reviewed)
         if source.get("end_unknown") and not end and not unverified:
             unverified = start
+        changes = [{"effective": change["effective"], "notice_number": change["notice_no"], "official_url": change["url"]}
+                   for change in source.get("unverified_successors", ()) if change.get("changed_clauses_only")]
         initial = first[row["item_id"]]
         unknown = initial["action"] != "신설" or initial["source"].get("baseline_missing")
         yield {
@@ -490,6 +492,7 @@ def drug_date_members(rows, horizon):
             "ledger_revision_id": row["revision_id"], "supersedes": row.get("supersedes"),
             "valid_to": end, "unverified_from": unverified,
             **({"partial": True} if source.get("partial") else {}),
+            **({"changed_by": changes} if changes else {}),
             "proof": [{"checked_through": horizon}] if kind in ("operative", "deletion") and start <= horizon else [],
             "official_url": notice_page(sequence),
             "notice_number": source["notice_no"], "action": row["action"],

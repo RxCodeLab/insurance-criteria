@@ -247,7 +247,7 @@ def valid_coverage(data):
                "regime", "reuse_basis", "scope_label", "status"}
     fields = {
         "benefit_members": members | {"conflicts", "domain", "moved_to", "page_path", "path_display", "title_display"},
-        "date_members": members | {"action", "attachment_ordinal", "earlier_unknown", "ledger_revision_id", "partial", "supersedes"},
+        "date_members": members | {"action", "attachment_ordinal", "changed_by", "earlier_unknown", "ledger_revision_id", "partial", "supersedes"},
         "sources": sources,
     }
     response = RESPONSE_FIELDS
@@ -273,6 +273,9 @@ def valid_coverage(data):
     for family in ("benefit_members", "date_members"):
         for member in data.get(family, []):
             proof = member.get("proof", [])
+            if "changed_by" in member and not (member["changed_by"] and known_records(
+                    member["changed_by"], {"effective", "notice_number", "official_url"})):
+                return False
             anchors = [member[key] for key in ("predecessor", "successor") if key in member]
             if "moved_to" in member:
                 if not array(member["moved_to"], lambda link: isinstance(link, dict)) or not member["moved_to"]:

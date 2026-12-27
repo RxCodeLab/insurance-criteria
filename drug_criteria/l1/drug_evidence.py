@@ -131,6 +131,20 @@ def matching_mohw_copies(row, by_identity):
             yield mohw_copy_evidence(version, entry)
 
 
+def words_and_signs(text):
+    return re.findall(r"[^\W_]|[%±<>≤≥≠=×÷]", normalize("NFKC", normalize_punctuation(text)))
+
+
+def completed_copy(row, same_title):
+    """The edition a comparison table prints whole, from the same notice. The day is the one the notice gives, and the
+    two copies can differ in class, spacing and bullets."""
+    words = words_and_signs(row["text"])
+    for version, entry in same_title:
+        if "change" in entry and version["발령번호"] == row["notice_no"] and words == words_and_signs(entry["body"]):
+            return mohw_copy_evidence(version, entry)
+    return None
+
+
 def mohw_copy_evidence(version, entry):
     return {
         "item_id": entry["block_identity"],
@@ -192,7 +206,7 @@ def mohw_exclusion(row, index, as_of, *, warn=warn_class_change):
         effective, (year, number) = max(trusted)
         return {"reason_code": "mohw_successor", "successor_notice": f"{year}-{number}",
                 "successor_effective": effective}
-    copy = next(matching_mohw_copies(row, by_identity), None)
+    copy = next(matching_mohw_copies(row, by_identity), None) or completed_copy(row, by_stem[stem])
     if copy:
         return {"reason_code": "mohw_copy", "mohw_copy": copy}
     return None

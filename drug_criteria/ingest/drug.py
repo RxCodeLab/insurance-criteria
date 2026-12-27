@@ -3,6 +3,7 @@ from __future__ import annotations
 import fcntl
 import json
 import os
+import re
 import sqlite3
 import tempfile
 from collections import defaultdict, deque
@@ -22,7 +23,8 @@ from drug_criteria.storage.normalized import NORMALIZED
 from drug_criteria.storage.fingerprints import normalized_set_sha256
 from drug_criteria.ingest.paragraphs import with_source_paragraphs
 from drug_criteria.sources.law.renditions import _attachment_path, _canonical, _fingerprint, select_renditions
-from drug_criteria.parsing.documents import PARSER_VERSION, ExtractionError, RhwpVersionError, extract_document, reviewed_qa_body
+from drug_criteria.parsing.documents import PARSER_VERSION, ExtractionError, RhwpVersionError, checked_hwp_tables, extract_document, reviewed_qa_body
+from drug_criteria.parsing.change_tables import change_rows
 from drug_criteria.parsing.shared_qa import attachment_records
 from drug_criteria.storage.qa_sources import load_qa_reviews, standalone_qa_metadata, with_qa_attachments
 from drug_criteria.storage.shared_qa import load_records
@@ -84,12 +86,15 @@ def _prepare_version(version_dir: Path, meta: dict[str, Any], qa_records=None) -
                     and existing.get("parser_version") == PARSER_VERSION
                     and isinstance(existing.get("attachments"), list)
                     and isinstance(existing.get("entries"), list)
-                    and not any("shared_qa" in entry for entry in existing["entries"])):
+                    and not any("shared_qa" in entry for entry in existing["entries"])
+                    and ("change_rows" in existing) == _prints_changes_only(existing)):
                 if all(item.get("parser_status") in ("complete", "not_selected") for item in existing["attachments"]):
                     return existing, False
                 cached_attachments = {item["ordinal"]: item for item in existing["attachments"]
                                       if item.get("parser_status") == "complete"}
                 for entry in existing["entries"]:
+                    if "change" in entry:
+                        continue
                     cached_entries[entry["attachment_ordinal"]].append(entry)
                 selected = {item["ordinal"] for item in existing["attachments"] if item["selected"]}
         except (OSError, json.JSONDecodeError, AttributeError, KeyError, TypeError):
@@ -154,7 +159,23 @@ def _prepare_version(version_dir: Path, meta: dict[str, Any], qa_records=None) -
     normalized = {"schema_version": _SCHEMA_VERSION, "complete": True, "input_fingerprint": fingerprint,
                   "parser_version": PARSER_VERSION, "version": meta["version"],
                   "attachments": output_attachments, "entries": entries}
+    if _prints_changes_only(normalized):
+        normalized["change_rows"] = notice_change_rows(version_dir, output_attachments)
     return normalized, True
+
+
+def _prints_changes_only(document) -> bool:
+    """A drug notice without an annex. Its criteria stand in a comparison table or inside the notice file."""
+    return bool(re.search(r"세부사항\s*\(약제\)", document["version"].get("행정규칙명", ""))
+                and not any(item["role"] == "annex" for item in document["attachments"]))
+
+
+def notice_change_rows(version_dir, attachments):
+    return [{**row, "attachment_ordinal": attachment["ordinal"], "attachment_sha256": attachment["sha256"]}
+            for attachment in attachments
+            if attachment["role"] in {"notice", "comparison", "other"} and attachment["format"] == "hwp"
+            and "qa_source" not in attachment
+            for row in change_rows(checked_hwp_tables(_attachment_path(version_dir, attachment), attachment["sha256"]))]
 
 
 def _write_version(normalized: dict[str, Any]) -> None:
@@ -306,7 +327,7 @@ def parse_notices(workers: int = 4) -> list[dict[str, Any]]:
     return documents
 
 
-def ingest(*, prepare_hira) -> None:
+def ingest(*, prepare_hira, complete_changes=lambda documents: ()) -> None:
     parent_fd = os.open(DATA.parent, os.O_RDONLY)
     try:
         fcntl.flock(parent_fd, fcntl.LOCK_EX)
@@ -314,6 +335,8 @@ def ingest(*, prepare_hira) -> None:
         run.unlink(missing_ok=True)
 
         documents = parse_notices()
+        for document in complete_changes(documents):
+            _write_version(document)
         prepare_hira(documents, DATA)
         versions, entries = _rebuild_database(documents)
         files = (NORMALIZED / f"{document['version']['행정규칙일련번호']}.json" for document in documents)

@@ -7,7 +7,7 @@ from drug_criteria.contracts.criteria_constants import norm_title
 from drug_criteria.contracts.drug_l1 import PUBLISHED_PLACEMENTS, SPACE, item_key
 from drug_criteria.contracts.law_fields import EFFECTIVE, ISSUED, NUMBER, SEQUENCE
 from drug_criteria.contracts.ledger_successions import checked_successions, successor_source
-from drug_criteria.contracts.notice_links import notice_url
+from drug_criteria.contracts.notice_links import notice_page, notice_url
 from drug_criteria.contracts.text_normalization import body_key, normalize_punctuation
 from drug_criteria.infra.common import RAW
 from drug_criteria.infra.common import validate_credential_fields
@@ -264,6 +264,8 @@ def entries_for_notice(notice, doc, unplaced, exception=None):
         effective = notice[EFFECTIVE]
         if exception and key in exception[1]:
             effective, _, source["effective_exception"] = exception
+        if change := entry.get("change"):
+            effective, source["change_method"] = change["effective"], change["method"]
         if stay := STAYED_STARTS.get((notice[NUMBER], key)):
             if action != "신설":
                 raise ValueError("집행정지로 늦게 시행된 기준은 신설이어야 합니다")
@@ -293,7 +295,7 @@ def entries_for_notice(notice, doc, unplaced, exception=None):
 def consolidate_notices(notices, normalized, raw=RAW, *, source_bodies=None):
     by_id = defaultdict(list)
     unplaced = []
-    events = []
+    events, textless = [], []
     for notice in sorted(notices, key=notice_order):
         seq = notice[SEQUENCE]
         path = normalized / f"{seq}.json"
@@ -308,6 +310,8 @@ def consolidate_notices(notices, normalized, raw=RAW, *, source_bodies=None):
             if source_bodies is not None:
                 source_bodies[record["source"]["locator"]] = source_body
             events.append((record["valid_from"], notice_order(notice)[1:], record))
+        textless.extend(change_reference(notice, doc, change) for change in doc.get("textless_changes", ())
+                        if change["effective"])
     for _, _, record in sorted(events, key=lambda event: event[:2]):
         history = by_id[record["item_id"]]
         prior = history[-1] if history else None
@@ -333,7 +337,9 @@ def consolidate_notices(notices, normalized, raw=RAW, *, source_bodies=None):
                 unplaced[-1]["prior_source"] = prior["source"]
                 mark_partial(source, "삭제 이후 재신설 근거 확인 필요")
         if action != "삭제":
-            body, restored, unresolved = restore_omissions(record["text"], prior)
+            # The text held is not the one this notice changed when a notice between them changed it.
+            current = None if prior and changed_between(textless, prior, record["valid_from"]) else prior
+            body, restored, unresolved = restore_omissions(record["text"], current)
             if restored:
                 source["restored_lines"] = restored
                 source["restored_from"] = {k: prior["source"][k] for k in
@@ -355,7 +361,29 @@ def consolidate_notices(notices, normalized, raw=RAW, *, source_bodies=None):
             mark_unplaced(unplaced, "동일 시행일 후속 고시로 대체", prior["source"], prior)
             unplaced[-1].update(valid_from=prior["valid_from"], text=prior["text"], status=prior["status"])
         history.append(record)
+    for history in by_id.values():
+        for index, row in enumerate(history):
+            until = history[index + 1]["valid_from"] if index + 1 < len(history) else None
+            if row["status"] == "in_force" and (changes := changed_between(textless, row, until)):
+                row["source"]["unverified_successors"] = [
+                    {key: value for key, value in change.items() if key != "items"} for change in changes]
     return dict(by_id), unplaced
+
+
+def change_reference(notice, document, change):
+    """A notice that changed a criterion on a day and prints only the changed clauses."""
+    attachment = next(item for item in document["attachments"] if item["ordinal"] == change["attachment_ordinal"])
+    return {"items": {change["item_id"], change["previous_item_id"]}, "notice_no": notice[NUMBER],
+            "effective": change["effective"], "url": notice_page(notice[SEQUENCE]), "changed_clauses_only": True,
+            "locator": f"{notice[SEQUENCE]}:{change['attachment_ordinal']}:{change['item_id']}",
+            "attachment_sha256": attachment["sha256"]}
+
+
+def changed_between(textless, row, until):
+    """The changes without a text after an edition starts and before the next one does."""
+    return sorted((change for change in textless if row["item_id"] in change["items"]
+                   and row["valid_from"] < change["effective"] and (until is None or change["effective"] < until)),
+                  key=lambda change: change["effective"])
 
 
 def attach_predecessors(by_id, portal_items):
@@ -639,7 +667,9 @@ def validate_sources(records, notices, normalized, portal_items, unplaced):
             exception = EFFECTIVE_EXCEPTIONS.get(notice[NUMBER])
             has_exception = bool(exception and row["item_id"] in exception[2])
             stay = STAYED_STARTS.get((notice[NUMBER], row["item_id"]))
-            expected_date = stay["until"] if stay else exception[0] if has_exception else notice[EFFECTIVE]
+            change = entry.get("change", {})
+            expected_date = (stay["until"] if stay else exception[0] if has_exception
+                             else change.get("effective") or notice[EFFECTIVE])
             expected_action = entry["action"]
             if (expected_action == "" and notice[NUMBER] in UNMARKED_AMENDMENTS
                     or expected_action == "신설" and source.get("action_as_printed") == "신설"):
@@ -647,7 +677,7 @@ def validate_sources(records, notices, normalized, portal_items, unplaced):
             if (source["notice_no"] == notice[NUMBER] and source["issued"] == notice[ISSUED]
                     and row["valid_from"] == expected_date
                     and date_evidence.get("effective") == (expected_date if has_exception else None)
-                    and source.get("stay") == stay
+                    and source.get("stay") == stay and source.get("change_method") == change.get("method")
                     and row["action"] == expected_action
                     and source.get("action_as_printed", row["action"]) == entry["action"]
                     and entry["attachment_sha256"] == source["attachment_sha256"]

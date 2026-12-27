@@ -114,6 +114,16 @@ def succession_markup(link, here=None) -> str:
             f'<a href="{href}" data-coverage-link>{html_escape(target["title_display"])} · {domain}</a></p>')
 
 
+def changes_markup(member) -> str:
+    """The notices that changed this edition later and print only the changed clauses."""
+    return "".join(
+        f'<p class="meta changed-by">{iso_date(change["effective"])}부터 '
+        f'<a href="{html_escape(change["official_url"])}" target="_blank" rel="noopener">'
+        f'고시 제{html_escape(change["notice_number"])}호</a>로 일부가 바뀌었습니다. '
+        '고시에 바뀐 부분만 실려 있어 바뀐 뒤의 전문은 싣지 않았습니다.</p>'
+        for change in (member or {}).get("changed_by", ()))
+
+
 def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | None = None,
                   related: list[tuple[str, str]] = (), siblings: list[tuple[str, str]] = (),
                   heading: str | None = None, class_label: str | None = None, *,
@@ -303,6 +313,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
             terms = f' · {html_escape(attribution["terms"])}' if attribution["terms"] else ""
             credit_html = f'<p class="meta hira-credit"><a href="{credit_url}">{credit}</a>{terms}</p>'
         evidence_html = f'<p class="meta">{" · ".join(evidence)}</p>' if evidence else ""
+        evidence_html += changes_markup(member)
         if record.get("addendum"):
             articles = "".join(f"<p>{html_escape(article)}</p>" for article in record["addendum"])
             evidence_html += (f'<details class="catalog addendum"><summary>{html_escape(addendum_heading(record))}</summary>'

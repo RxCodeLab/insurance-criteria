@@ -1,5 +1,6 @@
 from drug_criteria.contracts.publication import SourceParagraphError
 from drug_criteria.ingest.drug import ingest
+from drug_criteria.l1.drug_changes import complete_changes
 from drug_criteria.parsing.documents import RhwpVersionError
 from drug_criteria.verify import hira_snapshot
 
@@ -10,7 +11,7 @@ def prepare_hira(documents, data_root):
 
 def main() -> None:
     try:
-        ingest(prepare_hira=prepare_hira)
+        ingest(prepare_hira=prepare_hira, complete_changes=complete_changes)
     except (RhwpVersionError, SourceParagraphError) as exc:
         raise SystemExit(str(exc)) from None
 

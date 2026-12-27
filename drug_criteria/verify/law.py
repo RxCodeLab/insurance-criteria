@@ -12,7 +12,8 @@ from drug_criteria.storage.class_names import resolve_class_headings
 from drug_criteria.infra.common import has_credential_query, is_official_https_url, validate_notice_dates
 from drug_criteria.contracts.criteria_constants import CRITERIA_SCHEMA_VERSION, RE_ANNEX_START, RE_PUMMYEONG, norm_title
 from drug_criteria.sources.law.renditions import _fingerprint, select_renditions
-from drug_criteria.parsing.documents import PARSER_VERSION, ExtractionError, RhwpVersionError, extract_document, reviewed_qa_body
+from drug_criteria.parsing.documents import PARSER_VERSION, ExtractionError, RhwpVersionError, checked_hwp_tables, extract_document, reviewed_qa_body
+from drug_criteria.parsing.change_tables import change_rows
 from drug_criteria.parsing.shared_qa import attachment_records, plan_blocks
 from drug_criteria.storage.qa_sources import load_qa_reviews, standalone_qa_metadata, with_qa_attachments
 from drug_criteria.storage.shared_qa import load_records
@@ -174,6 +175,8 @@ def _normalized_provenance(document: dict, meta: dict, version_dir: Path, *, ext
             raise ValueError(f"첨부파일의 출처 파싱 정보가 올바르지 않습니다: {ordinal}")
     entries_by_attachment = defaultdict(list)
     for entry in document["entries"]:
+        if "change" in entry:
+            continue
         ordinal = entry["attachment_ordinal"]
         if type(ordinal) is not int:
             raise ValueError("항목의 첨부파일 순번은 정수여야 합니다")
@@ -223,6 +226,53 @@ def _normalized_provenance(document: dict, meta: dict, version_dir: Path, *, ext
                 qa_warnings.append(f"{notice}호 첨부 {ordinal} ({attachment['stored_name']}): 질의응답을 확인할 수 없습니다 ({exc})")
             plan_blocks(text, (), matches, {}, {}, notice, attachment, qa_warnings)
         verify_line_cells(record, entries)
+
+
+def _lines(text):
+    return [line for line in (re.sub(r"[\W_]", "", part) for part in text.split("\n")) if line]
+
+
+def change_errors(document: dict, version_dir: Path, documents: dict[str, dict]) -> list[str]:
+    """Editions completed from a comparison table, checked against the table and the editions before them."""
+    entries = [entry for entry in document["entries"] if "change" in entry]
+    rows = document.get("change_rows")
+    if rows is None:
+        return ["비교표 없는 고시에 비교표에서 만든 기준이 있습니다"] if entries else []
+    printed = []
+    for attachment in document["attachments"]:
+        if attachment["role"] in {"notice", "comparison", "other"} and attachment["format"] == "hwp" and "qa_source" not in attachment:
+            tables = checked_hwp_tables(version_dir / attachment["stored_name"], attachment["sha256"])
+            printed += [{**row, "attachment_ordinal": attachment["ordinal"], "attachment_sha256": attachment["sha256"]}
+                        for row in change_rows(tables)]
+    if rows != printed:
+        return ["비교표의 행이 원본과 다릅니다"]
+    if len(entries) + len(document.get("textless_changes", ())) != len(rows):
+        return ["비교표의 행 수와 기준 수가 다릅니다"]
+    by_place = {(row["attachment_ordinal"], row["locator"]["table"], row["locator"]["row"]): row for row in rows}
+    errors = []
+    for entry in entries:
+        place = entry["change"]["locator"]
+        row = by_place.get((entry["attachment_ordinal"], place["table"], place["row"]))
+        if (row is None or (entry["block_identity"], entry["action"]) != (row["block_identity"], row["action"])
+                or entry["attachment_sha256"] != row["attachment_sha256"]):
+            errors.append(f"비교표에 없는 기준입니다: {entry['title']}")
+            continue
+        if entry["action"] == "삭제":
+            if entry["body"]:
+                errors.append(f"삭제된 기준에 본문이 있습니다: {entry['title']}")
+            continue
+        body, new = "".join(_lines(entry["body"])), _lines(row["new_text"])
+        keys = {row["block_identity"], row["previous_identity"]}
+        source = "".join(_lines(row["new_text"]) + _lines(row["old_text"])) + "|" + "|".join(
+            "".join(_lines(prior["body"])) for other in documents.values() for prior in other["entries"]
+            if prior["block_identity"] in keys and prior is not entry)
+        marks = re.compile(r"생략|현행과같음|추가|신설|삭제")
+        lost = [line for line in new if not marks.search(line) and line not in body]
+        # A clause that stays can take a new number: "다. (생략)" beside "라. (현행과 같음)".
+        invented = [line for line in _lines(entry["body"]) if line not in source and line[1:] not in source]
+        if lost or invented:
+            errors.append(f"비교표와 다른 본문입니다: {entry['title']} 누락={lost[:2]} 추가={invented[:2]}")
+    return errors
 
 
 def validate_law(
@@ -302,6 +352,8 @@ def validate_law(
             normalized[sequence] = document
         except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
             errors.append(f"{path}: {exc}")
+    for sequence, document in normalized.items():
+        errors.extend(f"{sequence}: {error}" for error in change_errors(document, source_dirs[sequence], normalized))
     if set(metas) != set(normalized):
         missing = sorted(set(metas) - set(normalized))
         extra = sorted(set(normalized) - set(metas))
