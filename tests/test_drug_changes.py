@@ -126,3 +126,46 @@ def test_the_source_check_finds_a_changed_edition(documents, spoil):
     else:
         document["entries"].remove(entry)
     assert change_errors(document, folder(document), everything)
+
+
+def test_every_drug_notice_on_the_board_is_collected():
+    board = json.loads((ROOT / "data/board_benefit.json").read_text())
+    held = {version["발령번호"] for version in json.loads((ROOT / "data/versions.json").read_text())}
+    posted = {row["발령번호"] for row in board if row.get("발령번호") and row["registered"] >= "20180101"
+              and "약제" in row["title"] + row["department"]}
+    assert posted - held == {"2024-224"}  # the post of 2025-12-24 misprints 2025-224
+
+
+def test_a_notice_missing_from_the_law_centre_is_read_from_the_board(documents):
+    actions = [entry["action"] for entry in documents["2018-253"]["entries"]]
+    # The notice counts 6 new, 45 changed and 38 deleted criteria.
+    assert (actions.count("신설"), actions.count("변경")) == (6, 45)
+    titles = [entry["title"] for entry in documents["2018-253"]["entries"] if entry["action"] == "신설"]
+    assert any(title.startswith("Clopidogrel napadisilate") and "(Besylate)" in title for title in titles)
+
+
+@pytest.mark.parametrize("notice, words", [
+    ("2019-171", ["strontium"]), ("2019-191", ["Fosphenytoin"]), ("2020-17", ["Epinephrine", "Phenoxybenzamine"])])
+def test_a_deletion_that_only_the_comparison_prints_ends_the_criterion(documents, notice, words):
+    deleted = [entry["title"].lower() for entry in documents[notice]["entries"]
+               if entry["action"] == "삭제" and "change" in entry]
+    for word in words:
+        assert any(word.lower() in title for title in deleted), (word, deleted)
+
+
+def test_the_page_names_the_notice_that_changed_part_of_an_edition():
+    from drug_criteria.site.criterion import changes_markup
+
+    page = changes_markup({"changed_by": [{"effective": "20190607", "notice_number": "2019-93", "official_url": "https://www.law.go.kr/x?a=1&b=2"}]})
+    assert "2019-06-07부터" in page and "고시 제2019-93호" in page and "a=1&amp;b=2" in page
+    assert changes_markup(None) == changes_markup({}) == ""
+
+
+def test_a_class_heading_stands_over_a_text_that_mentions_the_general_rules():
+    from drug_criteria.verify.relations import block_header
+
+    text = "[218] 동맥경화용제\n가나정\n[일반원칙] 항혈전제 범위 내에서 인정함.\n다라정\n허가사항 범위 내에서 인정함."
+    entry = {"title": "다라정", "body": "허가사항 범위 내에서 인정함."}
+    assert block_header(text, entry, "[218] 동맥경화용제").startswith("[218]동맥경화용제")
+    other = text.replace("[일반원칙] 항혈전제", "[219] 항혈전제")
+    assert not block_header(other, entry, "[218] 동맥경화용제").startswith("[218]동맥경화용제")
