@@ -359,6 +359,7 @@ ALLOWED_IMPORTS = {
     "contracts.mfds_paths": {"contracts.paths"},
     "contracts.paths": set(),
     "contracts.product_names": set(),
+    "contracts.carried_criteria": {"contracts.text_normalization"},
     "contracts.collection": set(),
     "contracts.coverage_dates": set(),
     "contracts.coverage_display": {"contracts.benefit_rules", "contracts.text_normalization"},
@@ -381,8 +382,8 @@ ALLOWED_IMPORTS = {
     "infra.common": {"contracts.paths", "infra.http"},
     "infra.http": set(),
     "ingest.drug": {
-        "contracts.criteria_constants", "contracts.criterion_text", "contracts.text_normalization",
-        "infra.common", "ingest.paragraphs", "parsing.criteria_annex",
+        "contracts.carried_criteria", "contracts.criteria_constants", "contracts.criterion_text",
+        "contracts.text_normalization", "infra.common", "ingest.paragraphs", "parsing.criteria_annex",
         "parsing.documents", "parsing.shared_qa", "sources.law.renditions", "storage.fingerprints",
         "storage.normalized", "storage.qa_sources", "storage.shared_qa",
     },
@@ -599,7 +600,7 @@ ALLOWED_IMPORTS = {
         "contracts.notice_links", "infra.attachment_urls", "infra.common", "parsing.benefit", "parsing.documents",
         "parsing.hira_dates", "sources.law.drug", "sources.law.mohw",
     },
-    "sources.law.drug": {"infra.collection_outcome", "infra.common", "infra.pagination"},
+    "sources.law.drug": {"contracts.carried_criteria", "infra.collection_outcome", "infra.common", "infra.pagination"},
     "sources.law.mohw": {
         "infra.attachment_urls", "infra.checked_files", "infra.common", "parsing.documents",
         "parsing.hira_dates", "sources.law.drug", "sources.law.renditions",
@@ -619,7 +620,7 @@ ALLOWED_IMPORTS = {
         "contracts.criteria_constants", "contracts.mfds_permits", "infra.clock", "infra.common", "parsing.mfds_text",
     },
     "storage.class_names": {"contracts.paths"},
-    "storage.collection": {"contracts.collection", "contracts.coverage_dates", "infra.common"},
+    "storage.collection": {"contracts.carried_criteria", "contracts.collection", "contracts.coverage_dates", "infra.common"},
     "storage.criteria_db": {"infra.common"},
     "storage.fingerprints": {"infra.common"},
     "storage.hira_snapshot": {"infra.common"},
@@ -672,7 +673,7 @@ ALLOWED_IMPORTS = {
         "parsing.hira_dates", "parsing.hira_guideline", "parsing.hira_guideline_pdf", "parsing.hira_onc", "parsing.hira_onc_history", "parsing.hira_onc_pdf", "parsing.printed_tables", "sources.hira.boards", "sources.hira.cache", "sources.law.benefit",
     },
     "verify.tables": {
-        "contracts.criteria_constants", "contracts.table_records", "contracts.table_text",
+        "contracts.carried_criteria", "contracts.criteria_constants", "contracts.table_records", "contracts.table_text",
         "parsing.criteria_annex", "parsing.documents",
     },
 }
