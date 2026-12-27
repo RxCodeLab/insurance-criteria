@@ -323,7 +323,7 @@ def test_target_uses_only_its_sources_and_the_oldest_for_its_default_date(monkey
 def test_target_page_has_every_block_with_row_states_and_sources():
     pages = page_inputs()
     page = pages["targets/drug/pregabalin.html"]
-    for heading in ("① 진료일에 시행 중인 급여기준", "② 개정 이력", "③ 관련 근거", "④ 약가기준 품목", "⑤ 식약처 허가"):
+    for heading in ("① 진료일에 시행 중인 급여기준", "② 개정 이력", "③ 관련 기준", "④ 약가기준 품목", "⑤ 식약처 허가"):
         assert heading in page
     assert "⑥" not in page and 'id="target-hira"' not in page
     first = page.split('id="target-criteria"', 1)[1].split("</section>", 1)[0]
@@ -397,7 +397,7 @@ def test_tracked_mismatch_list_holds_both_names():
 
 def test_regimen_rows_link_the_booklet_page_without_its_text():
     page = page_inputs()["targets/drug/etoposide.html"]
-    assert "#page=50" in page and "항암요법 구성 약제" in page and "책자 17쪽" in page
+    assert "#page=50" in page and "책자 17쪽" in page
     assert REGIMEN_QUOTE not in page
 
 
@@ -470,11 +470,28 @@ def test_one_regimen_row_lists_each_relation_notice_and_interval():
     markup, member = regimen_row(projected, {}, "20261208")
     assert markup.count("<li") == 1 and REGIMEN_QUOTE not in markup
     assert "제2025-210호 2025-10-01~2026-04-01" in markup and "제2026-88호 2026-04-02 시행" in markup
-    assert "</span> 항암요법 구성 약제 · " in markup
-    assert markup.endswith(" · 고시별 시행 기간 제2026-88호 2026-04-02 시행, 제2025-210호 2025-10-01~2026-04-01</p></li>")
+    assert "</span> 고시별 시행 기간 제2026-88호 2026-04-02 시행, 제2025-210호 2025-10-01~2026-04-01 · <a" in markup
     alone, _ = regimen_row(projected[-1:], {}, "20261208")
     assert "고시별 시행 기간" not in alone and re.search(r"</span> 제[\d-]+호 \d{4}-\d\d-\d\d", alone)
     assert "신장암(Kidney Cancer)" not in markup and member["valid_from"] == "20251001" and member["valid_to"] is None
+
+
+def test_regimens_are_listed_under_their_cancers():
+    from drug_criteria.site import targets
+
+    base = regimen()
+    headers = {"a": "Ⅰ. 항암요법 › 주요 암종별 항암요법 › 9. 유방암(Breast Cancer) › 1. 고식적요법(palliative) › 가. 투여단계: 1차(first-line)",
+               "b": "Ⅰ. 항암요법 › 주요 암종별 항암요법 › 2. 비소세포폐암(Non-Small Cell Lung Cancer)", "c": ""}
+    lookup = {f"hira_onc:{key}": ({"title": f"요법 {key}", "class_header": header}, None, f"criteria/{key}.html")
+              for key, header in headers.items()}
+    grouped = {("hira_onc", key): [base | {"subject": {"series": "hira_onc", "id": key, "type": "regimen"}, "evidence": []}] for key in headers}
+    rows, body = targets.regimen_groups(grouped, lookup, "20261208")
+    assert len(rows) == 3 and re.findall(r"<h3>(.*?)</h3>", body) == ["비소세포폐암", "유방암", targets.OTHER_REGIMENS]
+    assert "</span> 고식적요법 · 1차 · " in body and "<details" not in body
+    many = {("hira_onc", f"a{number}"): grouped["hira_onc", "a"] for number in range(targets.OPEN_REGIMENS + 1)}
+    assert f"<summary>유방암 {len(many)}건</summary>" in targets.regimen_groups(many, lookup, "20261208")[1]
+    assert targets.heading_words("40. 기타 항암제 병용요법 (기존 항암요법 본인일부부담)") == "기타 항암제 병용요법 (기존 항암요법 본인일부부담)"
+    assert targets.heading_words("10. 난소암 / 난관암 (Ovarian Cancer / Fallopian Tube Cancer) (목차: 난소암/난관암)") == "난소암 / 난관암"
 
 
 def test_discretionary_rows_run_like_benefit_rows_and_keep_their_label():
@@ -544,7 +561,7 @@ def test_candidate_row_names_its_own_notice_and_marks_previous_edition_evidence(
     [projected] = publication.publishable([record], [], located([record]))
     markup, _ = relation_row(projected, {}, candidate=True)
     assert "</span> 2026-04-02 시행 · 제2026-88호 · " in markup
-    assert "이전 판 위치 · " in markup
+    assert " (이전 판)</a>" in markup
 
 
 def test_candidate_row_keeps_its_own_notice_when_its_regimen_row_has_none(monkeypatch):
@@ -558,7 +575,7 @@ def test_candidate_row_keeps_its_own_notice_when_its_regimen_row_has_none(monkey
     regimen = {"series": "hira_onc", "notice_number": "", "effective_date": ""}
     monkeypatch.setattr(targets, "node_markup", lambda node, lookup, open_text: ("nivolumab", (regimen, None)))
     markup, _ = targets.relation_row(projected, {}, candidate=True)
-    assert "</span> 2026-04-02 시행 · 제2026-88호 · " in markup and "후보 · <a" in markup and ">이전 판 위치 · " in markup
+    assert "</span> 2026-04-02 시행 · 제2026-88호 · " in markup and "후보 · <a" in markup and " (이전 판)</a>" in markup
 
 
 def test_large_mixtures_get_names_in_their_own_order_only():
@@ -755,7 +772,7 @@ def test_faq_block_follows_relations_and_numbers_stay_consecutive():
                           fetched_on="20241208", mfds_checked="20241208", collected="20241208", day="20241208", faq=faq)
     order = [page.index(f'id="target-{key}"') for key in ("relations", "faq", "products", "permits", "empty")]
     assert order == sorted(order)
-    assert "① 관련 근거" in page and "② 심평원 항암제 FAQ" in page and "④ 식약처 허가" in page
+    assert "① 관련 기준" in page and "② 심평원 항암제 FAQ" in page and "④ 식약처 허가" in page
     assert '<a href="#target-faq">② 심평원 항암제 FAQ <span data-jump-count>1</span></a>' in page
     assert "이 사이트에 자료 없음: 진료일에 시행 중인 급여기준 · 심평원 약제 기준 · 개정 이력" in page
     assert "심평원 「<a href=" in page and "제목에 이 약제가" not in page

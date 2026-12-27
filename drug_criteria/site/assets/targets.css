@@ -7,6 +7,7 @@
 .target-rows{list-style:none;padding:0;margin:.5rem 0}
 .target-rows li{padding:.5rem 0;border-top:1px solid var(--line);word-break:keep-all;overflow-wrap:anywhere}
 .target-rows li .meta{margin:.125rem 0 0;font-size:.875rem;line-height:1.5}
+.target-block h3{font-size:1rem;margin:.75rem 0 0}
 .target-more>summary{cursor:pointer;padding:.625rem 1.25rem .625rem 0;line-height:1.5}
 .target-block .date{white-space:nowrap}
 @media(max-width:600px){.target-rows a{padding-block:.6rem}}

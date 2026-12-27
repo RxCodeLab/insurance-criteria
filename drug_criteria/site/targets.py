@@ -35,6 +35,9 @@ CANDIDATE_LABELS = {"regimen_title": "항암요법 이름이 같은 후보", "ti
 BODY_MODE = "본문 게시 가능"
 EVIDENCE_LABELS = {"본문 게시 가능": "원문", "쪽 링크만": "책자", "번호·날짜·링크만": "원문 링크"}
 LATER = ("시행 전", "종료", "이력 상충", "해당일 확인 불가")
+OTHER_REGIMENS = "암종 구분이 없는 요법"
+# More regimens than this are folded by cancer.
+OPEN_REGIMENS = 8
 COVERED = "급여"
 RUNNING = (COVERED, "임의불가")
 EXPORT_ONLY = "수출용"
@@ -127,8 +130,8 @@ def evidence_links(record: dict) -> list[str]:
     own = record["subject"].get("notice_no")
     views = (view for view, _, _ in record["source_cells"]) if "source_cells" in record else record["evidence"]
     return list(dict.fromkeys(
-        link(item["url"], ("이전 판 위치 · " if own and item.get("notice_no") and item["notice_no"] != own else "")
-             + evidence_label(item))
+        link(item["url"], evidence_label(item)
+             + (" (이전 판)" if own and item.get("notice_no") and item["notice_no"] != own else ""))
         for item in views if item.get("url")))
 
 
@@ -191,7 +194,37 @@ def regimen_member(records: list[dict], checked: str) -> dict | None:
             "proof": [{"checked_through": checked}]}
 
 
-def regimen_row(records: list[dict], lookup: dict, checked: str) -> tuple[str, dict | None]:
+def heading_words(part: str) -> str:
+    """'가. 투여단계: 1차(first-line)' is 1차, '9. 유방암(Breast Cancer)' is 유방암."""
+    part = re.sub(r"^\[(.*)\]$", r"\1", re.sub(r"^(?:\d+|[가-하])\.\s*", "", part.strip()))
+    return re.sub(r"\s*\((?:목차:|[^()가-힣]*[A-Za-z])[^()]*\)", "", re.sub(r"^투여단계\s*:\s*", "", part)).strip()
+
+
+def regimen_place(records: list[dict], lookup: dict) -> tuple[tuple, str, str]:
+    """Where the book files a regimen: its order there, the cancer, and the purpose and line of treatment."""
+    subject = max(records, key=lambda record: (record["interval"]["start"] or "", record["id"]))["subject"]
+    found = lookup.get(subject.get("revision_id") or "") or lookup.get(f'{subject.get("series")}:{subject["id"]}')
+    path = (found[0].get("class_header") or "").split(" › ") if found else []
+    if len(path) < 3:
+        return (1, 0), OTHER_REGIMENS, ""
+    number = re.match(r"\d+", path[2])
+    return (0, int(number[0]) if number else 0), heading_words(path[2]), " · ".join(filter(None, map(heading_words, path[3:])))
+
+
+def regimen_groups(by_regimen: dict, lookup: dict, checked: str) -> tuple[list[tuple], str]:
+    """The regimens of a drug under the cancers that the book files them under."""
+    groups = defaultdict(list)
+    for _, records in sorted(by_regimen.items()):
+        order, cancer, stage = regimen_place(records, lookup)
+        groups[order, cancer].append(regimen_row(records, lookup, checked, stage))
+    rows = [row for _, made in sorted(groups.items()) for row in made]
+    opened = len(rows) <= OPEN_REGIMENS
+    parts = [(f'<h3>{escape(cancer)}</h3><ul class="target-rows">{"".join(row[0] for row in made)}</ul>' if opened else
+              folded(f"{cancer} {len(made):,}건", [row[0] for row in made])) for (_, cancer), made in sorted(groups.items())]
+    return rows, "".join(parts)
+
+
+def regimen_row(records: list[dict], lookup: dict, checked: str, stage: str = "") -> tuple[str, dict | None]:
     records = sorted(records, key=lambda record: (record["interval"]["start"] or "", record["id"]))
     newest = records[-1]
     subject = newest["subject"]
@@ -210,10 +243,9 @@ def regimen_row(records: list[dict], lookup: dict, checked: str) -> tuple[str, d
             "~" + iso_date(serialize_date(parse_date(interval["end"]) - timedelta(days=1))) if interval.get("end") else " 시행")
         notice = f'제{record["subject"]["notice_no"]}호 ' if record["subject"].get("notice_no") else ""
         steps.append(escape(notice + span))
-    indication = subject.get("indication") or ""
     # The status follows the chosen care date, so with several periods none of them may sit beside it.
     single, several = (steps[0], "") if len(steps) == 1 else ("", f"고시별 시행 기간 {', '.join(reversed(steps))}")
-    meta = [single, escape(indication) if indication else "", "항암요법 구성 약제", *evidence_links(newest), several]
+    meta = [escape(stage), single, several, *evidence_links(newest)]
     return (f'<li data-target-row>{title}'
             f'<p class="meta">{member_mark(member)} {" · ".join(part for part in meta if part)}</p></li>'), member
 
@@ -454,7 +486,7 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
     for record in target["regimens"]:
         by_regimen[(record["subject"].get("series"), record["subject"]["id"])].append(record)
     hira_checked = checked_through("hira") if checked_through else collected
-    regimen_rows = [regimen_row(records, lookup, hira_checked) for _, records in sorted(by_regimen.items())]
+    regimen_rows, regimen_body = regimen_groups(by_regimen, lookup, hira_checked)
     related_rows = list({row[0]: row for row in (relation_row(record, lookup) for record in
                                                  sorted(target["related"], key=lambda record: record["id"]))}.values())
     candidate_rows = list(dict.fromkeys(relation_row(record, lookup, candidate=True)[0] for record in
@@ -481,7 +513,7 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
     combinations = target_links(sorted(target.get("combinations", ())), slugs, labels)
     parts_links = target_links([part for part in target["parts"] if part in slugs], slugs, labels)
     description = (f"{label}({level})의 진료일 기준 급여기준, 약가기준 품목 {len(product_rows):,}개, "
-                   f"식약처 허가 {len(permit_rows):,}건과 관련 근거")
+                   f"식약처 허가 {len(permit_rows):,}건과 관련 기준")
     canonical = SITE_URL + path
     head = [
         "<!doctype html>",
@@ -519,9 +551,11 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
         ("target-hira", "심평원 약제 기준", hira_rows, len(hira_rows),
          {"note": "건강보험심사평가원 약제 급여기준" if hira_rows else ""}),
         ("target-history", "개정 이력", history_rows, len(history_rows), {"body": history_body}),
-        ("target-relations", "관련 근거", [*regimen_rows, *related_rows], len(regimen_rows) + len(related_rows),
-         {"note": "원문 대조를 통과한 확정 관계만 싣습니다. 항암요법은 건강보험심사평가원 책자의 쪽 링크만 겁니다.",
-          "extra": candidate_list(candidate_rows)}),
+        *([("target-regimens", "항암요법", regimen_rows, len(regimen_rows),
+            {"body": regimen_body, "note": "이 약제가 들어간 요법을 암종별로 묶었습니다. 급여 조건은 심평원 원문에서 확인하세요."})]
+          if regimen_rows else []),
+        ("target-relations", "관련 기준", related_rows, len(related_rows),
+         {"note": "이 약제의 기준이 인용하거나 이어받은 기준" if related_rows else "", "extra": candidate_list(candidate_rows)}),
         *([("target-faq", "심평원 항암제 FAQ", faq_rows, len(faq_rows),
             {"note": f'심평원 「{link(FAQ_BOARD, "암질환 사용약제 및 요법 FAQ")}」 게시물로 연결합니다. '
                      '게시판에 공공누리 표시가 없어 본문은 싣지 않습니다.'})] if faq_rows else []),

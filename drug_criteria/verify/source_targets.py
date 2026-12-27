@@ -54,7 +54,7 @@ class TargetFields(HTMLParser):
                 address = urlsplit(href)
             except ValueError:
                 raise ValueError("약제 대상의 원천 주소를 해석할 수 없습니다 (targets/drug/).") from None
-            if HIRA_BOOK.fullmatch(address.path) or (self.section == "target-relations" and (address.scheme or address.netloc)):
+            if HIRA_BOOK.fullmatch(address.path) or (self.section in ("target-regimens", "target-relations") and (address.scheme or address.netloc)):
                 self.relation_links[href] += 1
             if self.row is not None:
                 self.row[2].append(href)
