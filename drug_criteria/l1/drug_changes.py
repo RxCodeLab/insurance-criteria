@@ -123,7 +123,7 @@ def completed(old, new, held):
     return None
 
 
-def start_days(document, rows):
+def start_days(document, rows, annexed=False):
     """The day each row starts. None where the addendum names no day, such as "협상이 완료된 날의 다음날"."""
     notice = next((entry["body"] for entry in document["entries"]
                    if entry["action"] in {"notice", "other"} and re.search(r"부\s*칙", entry["body"])), "")
@@ -140,7 +140,7 @@ def start_days(document, rows):
             continue
         named = [index for index, row in enumerate(rows)
                  if letters(re.split(r"\(품명", row["title"])[0]) in said]
-        if not named:
+        if not named and not annexed:
             raise ValueError(f"부칙의 항목별 시행일을 읽지 못했습니다: {document['version'][NUMBER]}")
         for index in named:
             days[index] = day
@@ -173,7 +173,7 @@ def complete_changes(documents):
         kept = [entry for entry in document["entries"] if "change" not in entry]
         entries, textless = [], []
         annexed = any(attachment["role"] == "annex" for attachment in document["attachments"])
-        for row, day in zip(tables, start_days(document, tables)):
+        for row, day in zip(tables, start_days(document, tables, annexed)):
             identity = row["block_identity"]
             prior = held.get(row["previous_identity"]) or held.get(identity)
             if annexed and row["action"] != "삭제" and not held.keys() & {identity, row["previous_identity"]}:
