@@ -5,7 +5,7 @@ import pytest
 
 from drug_criteria.contracts.coverage_dates import member_state, parse_date, serialize_date
 from drug_criteria.contracts.paths import DATA
-from drug_criteria.contracts.publication import PublicationRecords, hira_document
+from drug_criteria.contracts.publication import BASELINE_CLASSES, PublicationRecords, hira_document
 from drug_criteria.l1.drug_evidence import REVIEWED_WITHDRAWALS
 from drug_criteria.site.urls import page_slugs
 from drug_criteria.storage.hira_snapshot import read_snapshot
@@ -137,3 +137,14 @@ def test_refresh_checks_the_withdrawal_notice_and_date(tmp_path):
         assert not verify_withdrawal({**evidence, **change}, carvedilol["text"], tmp_path, "20151201/0005/1")
     with pytest.raises(ValueError, match="삭제 고시 원문"):
         verify_withdrawal(REVIEWED_WITHDRAWALS["20170701/0013/1"], "", tmp_path, "20170701/0013/1")
+
+
+def test_every_criterion_without_a_printed_class_has_a_reviewed_one():
+    rows = json.loads((DATA / "hira_drug_baselines.json").read_text(encoding="utf-8"))
+    unknown = {row["item_id"]: row for row in rows if row["class_no"] == "미상"}
+    assert unknown.keys() == BASELINE_CLASSES.keys()
+    for name, reviewed in BASELINE_CLASSES.items():
+        entry, = hira_document(unknown[name])["entries"]
+        assert (entry["class_no"], entry["class_header"], entry["block_identity"]) == (
+            reviewed["class_no"], f'[{reviewed["class_no"]}]', name)
+        assert reviewed["class_no"].isdigit() and reviewed["evidence"]

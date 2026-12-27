@@ -1,7 +1,13 @@
+import json
 from dataclasses import dataclass
 from hashlib import sha256
+from pathlib import Path
 
 from drug_criteria.contracts.site_series import notice_attribution
+
+
+# HIRA's popup of these criteria prints no class. The notice, or the page of HIRA's book given as evidence, does.
+BASELINE_CLASSES = json.loads(Path(__file__).with_name("baseline_classes.json").read_text(encoding="utf-8"))
 
 
 class SourceParagraphError(RuntimeError):
@@ -41,7 +47,7 @@ def with_own_dates(documents: list[dict], drug_rows: list[dict]) -> list[dict]:
 
 
 def hira_document(row: dict) -> dict:
-    class_no = row["class_no"]
+    class_no = BASELINE_CLASSES.get(row["item_id"], row)["class_no"]
     url = row["popup_url"]
     checksum = row["popup_sha256"]
     revision = sha256(f"{row['item_id']}|{row['effective']}|{row['text']}".encode()).hexdigest()[:16]
