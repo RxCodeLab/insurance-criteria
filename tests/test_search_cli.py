@@ -418,7 +418,7 @@ def test_cli_report_orders_newest_first_with_footer():
     assert "최근 갱신: 2026-07-29" in dated
     assert f'<form action="{SITE_URL}" method="get">' in report
     assert "최신 데이터에서 검색" in report
-    assert notice_page("2026-42") in report
+    assert search_report.notice_page("2026-42") in report
     assert "국가법령정보센터 원문 보기" in report
     assert "비공식" not in report
     assert report.index("새 제목") < report.index("옛 제목")
