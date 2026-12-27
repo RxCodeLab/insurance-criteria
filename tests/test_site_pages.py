@@ -671,6 +671,8 @@ def test_clauses_left_out_of_a_notice_in_force_are_shown_with_their_source():
         page = criterion.criteria_page(record, [record], "criteria/one.html")
         assert html.escape(row["text"]) in page and TEXT_GAP_NOTE not in page
         assert page.index(entry["body"][:30]) < page.index("심평원 보험인정기준</a>에서 옮겼습니다")
+        compared = page.split("data-operative-text>", 1)[1].split("</pre>", 1)[0]
+        assert html.escape(row["text"]) in compared and row["replaces"] not in compared
 
 
 def test_a_regimen_changed_after_the_booklet_names_the_notice_for_its_conditions():

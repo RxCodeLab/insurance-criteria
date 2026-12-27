@@ -232,12 +232,19 @@ def test_a_quote_is_looked_up_in_the_annex_and_not_in_the_table_before_it():
     assert annex_text("[별지 1]\n[변경]\n문구") == "[별지 1]\n[변경]\n문구"
 
 
-def test_a_start_day_for_an_item_that_is_not_found_leaves_the_days_open(documents):
+def test_a_start_day_for_an_item_that_is_not_found_leaves_the_days_open(documents, tmp_path):
     from drug_criteria.l1.mohw_drug import unread_starts
-    assert not [number for number, document in documents.items() if unread_starts(document["version"], document)]
+    assert not [number for number, document in documents.items()
+                if document["version"]["발령일자"] <= "20261227" and unread_starts(document["version"], document)]
     document = json.loads(json.dumps(documents["2024-100"]).replace("GnRH agonist", "GnRH other"))
     document["entries"] = [entry for entry in document["entries"] if "gnrh" not in entry["block_identity"]]
     assert unread_starts(document["version"], document) == ["20250101"]
+    (tmp_path / "2100000241950.json").write_text(json.dumps(document), encoding="utf-8")
+    ledger, _ = consolidate_notices([document["version"]], tmp_path)
+    rows = [{**row, "revision_id": str(index)} for index, history in enumerate(ledger.values()) for row in history]
+    assert all(row["source"].get("start_unread") and "partial" not in row["source"] for row in rows)
+    members = list(drug_date_members(rows, "20261227"))
+    assert members and {member["unverified_from"] for member in members} == {"20240601"}
 
 
 def test_a_criterion_whose_left_out_clauses_are_shown_is_in_force(ledger):

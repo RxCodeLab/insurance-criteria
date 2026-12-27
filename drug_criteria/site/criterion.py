@@ -261,15 +261,17 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         if record.get("link_only"):
             part = "급여 조건은" if record.get("series") == "hira_onc" else "본문은"
             body = f'<p class="meta">{part} 이 사이트에 싣지 않으므로 위 심평원 원문에서 확인하세요.</p>'
-        elif body and TEXT_GAP.search(raw_body):
+        operative_body = record.get("operative_body")
+        if body and not record.get("link_only") and TEXT_GAP.search(raw_body):
             if row := omitted_clauses(record["notice_number"], record.get("identity"), raw_body):
+                operative_body = raw_body.replace(row["replaces"], row["text"])
                 body += (f'<p class="meta">고시에 “{html_escape(row["replaces"])}”으로 줄인 항입니다. 같은 고시의 전문을 실은 '
                          f'<a href="{html_escape(official_hira_url(row["url"]))}" target="_blank" rel="noopener">'
                          f'심평원 보험인정기준</a>에서 옮겼습니다.</p><pre class="notice-body">\n{html_escape(row["text"])}</pre>')
             else:
                 body += f'<p class="meta">{TEXT_GAP_NOTE}</p>'
-        operative = (f'<pre hidden data-operative-text>\n{html_escape(record["operative_body"])}</pre>'
-                     if "operative_body" in record else "")
+        operative = (f'<pre hidden data-operative-text>\n{html_escape(operative_body)}</pre>'
+                     if operative_body is not None else "")
         incomplete = ' data-operative-incomplete' if record.get("partial") or (member and member.get("partial")) else ""
         diff = ""
         preceding = chain.get(member.get("supersedes")) if chain and member else None

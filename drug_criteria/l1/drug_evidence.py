@@ -297,7 +297,7 @@ def candidate_exclusion(ledger, item, same_item, unresolved, as_of):
         return "unknown_effective"
     if source.get("partial") or not ledger["text"].strip():
         return "incomplete_text"
-    if (any(source.get(key) for key in ("end_unknown", "unverified_successors", "successor_reference", "unresolved"))
+    if (any(source.get(key) for key in ("end_unknown", "start_unread", "unverified_successors", "successor_reference", "unresolved"))
             or ledger["item_id"] in unresolved):
         return "unverified_history"
     if (ledger["action"] != "baseline" or ledger["status"] != "in_force"

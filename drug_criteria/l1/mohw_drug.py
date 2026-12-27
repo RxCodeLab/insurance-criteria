@@ -327,9 +327,11 @@ def consolidate_notices(notices, normalized, *, source_bodies=None):
             continue
         later = later_starts(notice, doc, postponing_documents(notice, notices, normalized))
         unread = unread_starts(notice, doc)
+        if unread:
+            print(f"부칙 시행일 검토 대기 {notice['발령번호']}호: {', '.join(unread)} 시행 항목을 찾지 못했습니다")
         for record, source_body in entries_for_notice(notice, doc, unplaced, later):
             if unread and record["item_id"] not in later:
-                mark_partial(record["source"], "부칙의 항목별 시행일 확인 필요")
+                record["source"]["start_unread"] = True
             if source_bodies is not None:
                 source_bodies[record["source"]["locator"]] = source_body
             events.append((record["valid_from"], notice_order(notice)[1:], record))

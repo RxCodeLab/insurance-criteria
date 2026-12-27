@@ -481,7 +481,7 @@ def drug_date_members(rows, horizon):
         reviewed = gaps.get((locator, source["attachment_sha256"]))
         if reviewed and start < reviewed and (not end or reviewed < end):
             unverified = min(unverified or reviewed, reviewed)
-        if source.get("end_unknown") and not end and not unverified:
+        if source.get("end_unknown") and not end and not unverified or source.get("start_unread"):
             unverified = start
         changes = [{"effective": change["effective"], "notice_number": change["notice_no"], "official_url": change["url"]}
                    for change in source.get("unverified_successors", ()) if change.get("changed_clauses_only")]
