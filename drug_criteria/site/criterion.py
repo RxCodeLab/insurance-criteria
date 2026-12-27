@@ -14,7 +14,7 @@ from drug_criteria.contracts.site_series import (
 )
 from drug_criteria.search.drug_targets import TARGET_LINK
 from drug_criteria.search.names import HANGUL, iso_date, title_head
-from drug_criteria.site.assets import ASSETS, compact_css, icon_links
+from drug_criteria.site.assets import ASSETS, compact_css, icon_links, search_form
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
 from drug_criteria.site.data import criterion_collection_source
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, json_ld, social_meta
@@ -182,14 +182,14 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         f"<style>{compact_css('site.css')}{compact_css('notice.css')}{compact_css('criterion.css')}</style>"
         + (coverage_style() if layout else "") + "</head><body>",
         f'<nav class="crumbs meta"><a href="../"{coverage_link}>{site_name}</a> › '
-        f'{crumb}</nav>',
+        f'{crumb}</nav>{search_form()}',
         f"<main><h1>{html_escape(title)}</h1>",
     ]
-    if drug:
-        parts.append(f'<p class="ingredient-search"><a href="../{html_escape(drug["target"])}"{coverage_link}>'
-                     f'{html_escape(drug["label"])} {TARGET_LINK}</a></p>')
+    drug_link = (f'<a href="../{html_escape(drug["target"])}"{coverage_link}>{html_escape(drug["label"])} {TARGET_LINK}</a>'
+                 if drug else "")
     if layout:
         parts.append(date_control(collected=collected))
+    context = []
     if layout:
         sections = [("criterion-current", "기준")]
         if len(items) > 1:
@@ -202,7 +202,11 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         parts.append('<div class="criterion-layout">')
         if len(sections) > 1 and long_page:
             links = "".join(f'<li><a href="#{key}">{label}</a></li>' for key, label in sections)
-            parts.append(f'<nav class="criterion-jump" aria-label="구역 바로가기"><ul>{links}</ul></nav>')
+            if drug_link:
+                links += f"<li>{drug_link}</li>"
+            parts.append(f'<nav class="criterion-jump" aria-label="바로가기"><ul>{links}</ul></nav>')
+        elif drug_link:
+            parts.append(f'<p class="ingredient-search">{drug_link}</p>')
         parts.append('<div class="criterion-sections"><section id="criterion-current">'
                      '<h2 tabindex="-1">기준</h2><p id="criterion-date-status" class="meta" role="status" hidden></p>')
         parts.extend(succession_markup(link, current.get("domain") if current else None) for link in succession_links)
@@ -212,7 +216,8 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
             for fragment, record in zip(fragments, items, strict=True)
         )
         parts.append(f'<details class="catalog"><summary>시행일별 이력 {len(items)}건</summary><ul>{revisions}</ul></details>')
-    context = []
+    if drug_link and not layout:
+        parts.append(f'<p class="ingredient-search">{drug_link}</p>')
     if not series and not layout:
         label = "기준 1건 수록" if len(items) == 1 and newest.get("hira_url") else f"개정 이력 {len(items)}건"
         context.append(f'<p class="meta">{label}</p>')

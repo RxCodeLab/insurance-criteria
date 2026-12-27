@@ -19,6 +19,7 @@ DATE_CONTROL = (
     '<button id="care-date-toggle" type="button" aria-controls="care-date-editor" '
     'aria-expanded="false" aria-describedby="care-date-scope"></button>'
     '<span id="care-date-scope">__CARE_DATE_SCOPE__</span>'
+    '<button id="care-date-latest" type="button" hidden>최신으로</button>'
     '__IN_FORCE_ONLY__'
     '<div id="care-date-editor" hidden><label for="care-date">진료일</label> '
     '<input id="care-date" type="date" min="0001-01-01" max="9999-12-31" '

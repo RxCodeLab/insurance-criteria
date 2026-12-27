@@ -55,3 +55,11 @@ article>.hira-credit a{display:inline;font:inherit}
 .revision-diff del{color:var(--del)}
 .revision-diff-row{padding:.2rem .55rem;border-inline-start:2px solid var(--line)}
 @media(max-width:600px){body{padding-top:1rem}.criterion-jump li:first-child{display:none}article a{padding-block:.6rem}.criterion-edition :is(.notice-body,.notice-content){background:none;padding:0}}
+
+.page-search{display:flex;gap:.4rem;margin:0 0 1rem}
+.page-search>*{box-sizing:border-box;min-height:var(--control);font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--control-line);border-radius:var(--radius);padding:.2rem .65rem}
+.page-search input{flex:1;min-width:0;max-width:28rem}
+.page-search button{background:var(--soft);cursor:pointer}
+@media(max-width:600px){.crumbs a{display:inline;min-height:0}.crumbs{margin-bottom:.5rem}
+.criterion-jump ul{flex-wrap:nowrap;overflow-x:auto;margin-inline-end:-1rem;padding-inline-end:1rem;scrollbar-width:none;mask-image:linear-gradient(to left,transparent,#000 1rem)}
+.criterion-jump a{white-space:nowrap}}

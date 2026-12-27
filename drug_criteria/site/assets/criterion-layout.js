@@ -6,6 +6,8 @@
   const states=editions.map(edition=>edition.querySelector('[data-coverage-state]'));
   const UNDECIDED=['해당일 확인 불가','이력 상충'];
   let previousDate;
+  // A phone shows the text first; the list of its items opens on a tap.
+  if(globalThis.innerWidth>600)for(const contents of document.querySelectorAll('.notice-contents>details'))contents.open=true;
   coverageDate.onChange(value=>{
     if(value===previousDate)return;
     previousDate=value;

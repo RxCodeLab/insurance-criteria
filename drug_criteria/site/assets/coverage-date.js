@@ -118,7 +118,7 @@ const CoverageDate=(()=>{
     const cancel=document.getElementById('care-date-cancel');
     const error=document.getElementById('care-date-error');
     const inForceOnly=document.getElementById('in-force-only');
-    const stale=document.getElementById('care-date-stale'),todayUse=document.getElementById('care-date-today');
+    const stale=document.getElementById('care-date-stale'),todayUse=document.getElementById('care-date-today'),latest=document.getElementById('care-date-latest');
     const unchecked=document.getElementById('care-date-unchecked'),checkedThrough=document.getElementById('care-date-collected');
     const originalHrefs=new WeakMap(),listeners=[];
     let stateResolver=null;
@@ -200,7 +200,8 @@ const CoverageDate=(()=>{
         done.disabled=!okay;
       }
       const behind=okay&&valid(collected)&&collected<implicit,onCollected=behind&&selected===null;
-      if(stale)stale.hidden=!(onCollected||behind&&value===implicit);
+      if(stale){stale.hidden=!(onCollected||behind&&value===implicit);stale.className=onCollected?'usual':'';}
+      if(latest)latest.hidden=selected===null||selected===fallback()||!editor?.hidden;
       if(unchecked)unchecked.textContent=`오늘(${iso(implicit)}) 자료는 아직 확인 전`;
       // The button beside it already names that day.
       if(checkedThrough)checkedThrough.hidden=onCollected;
@@ -227,6 +228,7 @@ const CoverageDate=(()=>{
       function showEditor(open){
         editor.hidden=!open;
         toggle.hidden=open;
+        if(latest)latest.hidden=open||selected===null||selected===fallback();
         toggle.setAttribute('aria-expanded',String(open));
       }
       function finish(revert){
@@ -270,6 +272,12 @@ const CoverageDate=(()=>{
         (editor.hidden?toggle:input).focus();
       });
       cancel.addEventListener('click',()=>finish(true));
+      latest?.addEventListener('click',()=>{
+        input.value='';
+        onDateEdit();
+        paint();
+        toggle.focus();
+      });
       editor.addEventListener('keydown',event=>{
         if(event.key!=='Escape'||event.defaultPrevented)return;
         event.preventDefault();

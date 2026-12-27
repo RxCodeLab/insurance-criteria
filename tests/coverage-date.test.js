@@ -77,14 +77,14 @@ function datePage(search='', time='2026-12-05T14:59:59Z', links=[], path='/', co
     focus(){focused=this},
     setAttribute(name,value){this.attributes[name]=value},
     removeAttribute(name){delete this.attributes[name]}};
-  const ids=['control','toggle','editor','done','cancel','error',...(collected===undefined?[]:['stale','today','unchecked','collected'])];
+  const ids=['control','toggle','editor','done','cancel','error',...(collected===undefined?[]:['stale','today','latest','unchecked','collected'])];
   for(const id of ids){
     controls[id]={hidden:id==='control'||id==='editor',attributes:{},listeners:{},
       addEventListener(type,callback){this.listeners[type]=callback},
       setAttribute(name,value){this.attributes[name]=value},
       focus(){focused=this}};
   }
-  if(collected!==undefined){controls.control.dataset={collected};for(const id of ['stale','today','unchecked','collected'])controls[id].hidden=true;}
+  if(collected!==undefined){controls.control.dataset={collected};for(const id of ['stale','today','latest','unchecked','collected'])controls[id].hidden=true;}
   const {error}=controls,badges=[],notes=[];
   const badge=()=>({dataset:{kind:'operative',start:'20261205',end:'20261206',checked:'20261206'}});
   badges.push(badge());
@@ -339,6 +339,12 @@ test('on or before the collection date, with a chosen date, or with an unusable 
   assert.equal(chosen.input.value,'2026-12-01');
   assert.equal(chosen.controls.toggle.textContent,'진료일 2026-12-01 · 바꾸기');
   assert.equal(chosen.controls.stale.hidden,true);
+  // A chosen day can be left with one tap.
+  assert.equal(ahead.controls.latest.hidden,true);
+  assert.equal(chosen.controls.latest.hidden,false);
+  chosen.controls.latest.listeners.click();
+  assert.equal(chosen.controls.toggle.textContent,'진료일 2026-12-08 · 바꾸기');
+  assert.equal(chosen.controls.latest.hidden,true);
   assert.equal(datePage('?date=20261399','2026-12-09T03:00:00Z',[],'/','20261208').controls.stale.hidden,true);
   for(const unusable of ['','<u>2026','20261399','2026-12-08']){
     const page=datePage('','2026-12-09T03:00:00Z',[],'/',unusable);

@@ -78,7 +78,10 @@ function contentsNode(lines){
     item.append(jump(contentsLabel(line),line.anchor));
     list.append(item);
   });
-  nav.append(el('p','이 기준의 항목'),list);
+  const contents=el('details');
+  contents.open=globalThis.innerWidth>600;
+  contents.append(el('summary',`이 기준의 항목 ${items.length}개`),list);
+  nav.append(contents);
   return nav;
 }
 function appendProse(node,text){

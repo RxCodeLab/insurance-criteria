@@ -411,8 +411,13 @@ def test_product_link_searches_names_without_punctuation():
     assert "약제 정보 보기" not in page
     drug = {"target": "targets/drug/tiotropium.html", "label": "Tiotropium"}
     linked = criterion.criteria_page(newest, [newest], "criteria/x.html", names, coverage_members={}, drug=drug)
-    assert ('</h1>\n<p class="ingredient-search"><a href="../targets/drug/tiotropium.html" data-coverage-link>'
-            'Tiotropium 약제 정보 보기</a></p>') in linked
+    drug_link = '<a href="../targets/drug/tiotropium.html" data-coverage-link>Tiotropium 약제 정보 보기</a>'
+    assert f'<p class="ingredient-search">{drug_link}</p>' in linked and linked.count(drug_link) == 1
+    longer = criterion.criteria_page(newest, [newest], "criteria/x.html", names, [("일반원칙", "y.html")],
+                                     [("다른 기준", "z.html")], coverage_members={}, drug=drug)
+    assert f"<li>{drug_link}</li></ul></nav>" in longer and longer.count(drug_link) == 1
+    # A reader can search again from the page.
+    assert '<form class="page-search" role="search" action="../">' in linked and 'name="q" type="search"' in linked
     combo = {**newest, "title": "Nirmatrelvir+ Ritonavir 경구제 (품명: 팍스로비드정)"}
     page = criterion.criteria_page(combo, [combo], "criteria/y.html", {"ingredient": "니르마트렐비르 + 리토나비르", "brands": []})
     assert 'href="../?q=Nirmatrelvir"' in page

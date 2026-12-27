@@ -36,7 +36,7 @@ function stayLine(stay){
 const WHOLE_TEXT=280,TEXT_START=120,FIRST_TEXT=420;
 function textStart({body,table_views:tables},first){
   // The first answer stops before a table, which reads as loose words here.
-  const lead=tables?.length?body.slice(0,tables[0][0]).replace(/\[표\]\s*$/,'').trim():body;
+  const lead=tables?.length?body.slice(0,tables[0][0]).replace(/(?:\s*(?:\[표\]|-\s*아\s*래\s*-))+\s*$/,'').trim():body;
   if(!first||!lead)return Array.from(body.replace(/\s+/g,' ').trim()).slice(0,TEXT_START).join('').replace(/\s+\S*$/,'')+' …';
   const lines=lead.split('\n').map(line=>line.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n');
   const letters=Array.from(lines);
@@ -666,6 +666,7 @@ function criteriaNode(groups){
     return section;
   }
   const heading=el('h2',criteriaCount(groups));heading.tabIndex=-1;
+  heading.setAttribute('aria-live','polite');
   section.append(heading);
   const more=el('button',undefined,'more');more.type='button';
   section.append(more);

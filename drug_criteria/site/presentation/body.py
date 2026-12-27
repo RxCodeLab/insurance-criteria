@@ -165,7 +165,7 @@ def contents_html(lines: list[dict], prefix: str) -> str:
         links.append(f'<li{" data-inner" if depth else ""}><a href="#{line["anchor"]}">{html_escape(contents_label(line))}</a></li>')
     if not links:
         return ""
-    return f'<nav class="notice-contents" aria-label="이 기준의 항목"><p>이 기준의 항목</p><ul>{"".join(links)}</ul></nav>'
+    return f'<nav class="notice-contents" aria-label="이 기준의 항목"><details><summary>이 기준의 항목 {len(links)}개</summary><ul>{"".join(links)}</ul></details></nav>'
 
 
 def table_html(view: dict, anchor: str) -> str:

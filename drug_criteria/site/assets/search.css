@@ -2,7 +2,7 @@
 @media(prefers-color-scheme:dark){
   .has-results{--answer-surface:#1b293c;--answer-rule:#729fda;--answer-action:#9ac2ff;--answer-action-text:#14223a;--ingredient-open:#252f3c;--ingredient-rule:#76879e}
 }
-h1{font-size:1.125rem;font-weight:600;line-height:1.4;margin:0 0 .5rem}
+h1{font-size:1.375rem;font-weight:700;line-height:1.35;margin:0 0 .5rem}
 #q{width:100%;min-height:52px;box-sizing:border-box;padding:.5rem .8rem;font:inherit;font-size:1.25rem;font-weight:600;line-height:1.35;color:var(--fg);background:var(--bg);border:1px solid var(--muted);border-radius:.375rem}
 #q:focus{border-color:var(--accent)}#q::placeholder{color:var(--muted);opacity:1}
 .has-results h1{font-size:.875rem;font-weight:400;line-height:1.5;color:var(--muted)}
@@ -218,4 +218,4 @@ summary.ingredient-summary::after{display:none}
 .has-results #query-help{display:none}
 .criterion :is(.older,.catalog)>summary{font-size:var(--small)}
 @media(min-width:601px){.criterion :is(.older,.catalog)>summary{padding-block:.2rem}}
-@media(max-width:600px){body.has-results{padding-top:1rem}.has-results #search-scope{display:none}.has-results #result-counts{flex-wrap:nowrap;gap:0 .8rem;margin:.25rem -1rem 0 0;padding-inline-end:1rem;scroll-padding-inline:0 1rem;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(to left,transparent,#000 1rem)}.has-results #result-counts .jump-link::after{content:none}.has-results #result-counts a{flex:none;white-space:nowrap}.has-results #search-filters{margin:.25rem 0 .5rem}.has-results #results>.block:first-child{margin-top:.75rem}}
+@media(max-width:600px){.has-results .usual{display:none}body.has-results{padding-top:1rem}.has-results #search-scope{display:none}.has-results #result-counts{flex-wrap:nowrap;gap:0 .8rem;margin:.25rem -1rem 0 0;padding-inline-end:1rem;scroll-padding-inline:0 1rem;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(to left,transparent,#000 1rem)}.has-results #result-counts .jump-link::after{content:none}.has-results #result-counts a{flex:none;white-space:nowrap}.has-results #search-filters{margin:.25rem 0 .5rem}.has-results #results>.block:first-child{margin-top:.75rem}}
