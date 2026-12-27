@@ -637,6 +637,13 @@ def test_the_published_script_only_loses_notes_and_spacing(tmp_path):
         subprocess.run(["node", "--check", str(tmp_path / f"{name}.js")], check=True)
 
 
+def test_every_shared_file_of_the_site_may_be_published():
+    from drug_criteria.contracts.source_authorization import artifact_grant
+    files = dict(assets.static_files(assets.SITE_FILES))
+    assert {assets.TABLE_SCRIPT, assets.DIFF_SCRIPT} <= files.keys()
+    assert {artifact_grant(path).family for path in files} == {"static"}
+
+
 def test_a_criterion_page_says_when_its_text_leaves_a_part_out():
     from drug_criteria.contracts.site_series import TEXT_GAP, TEXT_GAP_NOTE
     script = Path("drug_criteria/site/assets/search-ui/criteria.js").read_text(encoding="utf-8")
