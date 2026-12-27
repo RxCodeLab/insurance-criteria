@@ -18,11 +18,21 @@ def _criteria_table(table):
     return table["cols"] == 2 and heads.get(0) == "구분" and heads.get(1) == "세부인정기준및방법"
 
 
+def _first_line(lines):
+    return next((at for at in range(len(lines) - 1)
+                 if START.fullmatch(lines[at].strip()) and re.match(r"\s*Ⅱ\.\s*약제", lines[at + 1])), None)
+
+
+def annex_text(text):
+    """The text of a notice file from its annex on, or all of it."""
+    lines = text.split("\n")
+    return "\n".join(lines[_first_line(lines) or 0:])
+
+
 def embedded_annex(text):
     """The part of an extracted notice that is its annex, or None."""
     lines = text.split("\n")
-    first = next((at for at in range(len(lines) - 1)
-                  if START.fullmatch(lines[at]) and re.match(r"Ⅱ\.\s*약제", lines[at + 1])), None)
+    first = _first_line(lines)
     if first is None:
         return None
     tables = [item for item in text.tables if item.start >= first and _criteria_table(item.table)]

@@ -224,3 +224,9 @@ def test_a_filled_clause_keeps_its_opening_bracket():
     held = "가. 투여대상 환자\n[복합제] 흡입제 두 가지\n나. 투여기간 12주"
     assert "[복합제] 흡입제" in fill_same_places(
         "가. 투여대상 환자\n(생략)\n나. 투여기간 12주", "가. 투여대상 환자\n(현행과 같음)\n나. 투여기간 24주", held)
+
+
+def test_a_quote_is_looked_up_in_the_annex_and_not_in_the_table_before_it():
+    from drug_criteria.parsing.embedded_annex import annex_text
+    assert annex_text("변경대비표\n옛 문구\n[별지 2]\nⅡ. 약제 2. 약제별\n새 문구") == "[별지 2]\nⅡ. 약제 2. 약제별\n새 문구"
+    assert annex_text("[별지 1]\n[변경]\n문구") == "[별지 1]\n[변경]\n문구"

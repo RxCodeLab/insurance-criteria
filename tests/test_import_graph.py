@@ -318,7 +318,7 @@ ALLOWED_IMPORTS = {
                      "search.names", "site.assets", "site.coverage", "site.criterion", "site.data", "site.metadata", "site.urls"},
     "verify.relation_publication": {"contracts.notice_links", "contracts.paths", "contracts.relations", "contracts.site_series",
                                     "sources.hira.boards"},
-    "verify.relations": {"contracts.relations", "parsing.benefit", "parsing.documents", "parsing.hira_drug", "parsing.sheet_tables"},
+    "verify.relations": {"contracts.relations", "parsing.benefit", "parsing.documents", "parsing.embedded_annex", "parsing.hira_drug", "parsing.sheet_tables"},
     "cli.outline_export": {"ingest.outline_export"},
     "cli.parse_benefit": {
         "contracts.research_paths", "infra.checked_files", "infra.common", "l1.benefit_inputs",

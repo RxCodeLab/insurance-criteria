@@ -13,6 +13,7 @@ from pypdf import PdfReader
 from drug_criteria.contracts.relations import RelationError, finish, validate
 from drug_criteria.parsing.benefit import side_by_side
 from drug_criteria.parsing.documents import ExtractionError, checked_hwp_tables, extract_document
+from drug_criteria.parsing.embedded_annex import annex_text
 from drug_criteria.parsing.hira_drug import Popup
 from drug_criteria.parsing.sheet_tables import sheet_tables
 
@@ -141,7 +142,7 @@ class Sources:
                 if "change" in entry:
                     text = self.changed_row(str(path), expected, entry)
                     return (text, "row", None) if text else (None, None, "해시된 첨부에서 비교표의 행을 찾지 못함")
-                document = self.document_text(str(path), form)
+                document = annex_text(self.document_text(str(path), form))
                 if evidence.get("field") == "class_header":
                     header = block_header(document, entry, evidence["quote"])
                     if header is None:

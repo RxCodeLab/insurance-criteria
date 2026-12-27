@@ -291,7 +291,7 @@ def change_errors(document: dict, version_dir: Path, documents: dict[str, dict])
         source = "".join(_lines(row["new_text"]) + _lines(row["old_text"])) + "|" + "|".join(
             "".join(_lines(prior["body"])) for other in documents.values() for prior in other["entries"]
             if prior["block_identity"] in keys and prior is not entry)
-        marks = re.compile(r"생략|현행과같음|추가|신설|삭제")
+        marks = re.compile(r"생략|현행과(?:같음|동일)|추가|신설|삭제")
         lost = [line for line in new if not marks.search(line) and line not in body]
         # A clause that stays can take a new number: "다. (생략)" beside "라. (현행과 같음)".
         invented = [line for line in _lines(entry["body"]) if line not in source and line[1:] not in source]

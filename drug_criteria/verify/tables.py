@@ -82,7 +82,9 @@ def table_errors(document: dict) -> list[str]:
         by_index = defaultdict(list)
         for table in tables:
             by_index[table["index"]].append(table)
-        if len(by_index) != attachment.get("table_count", 0) or any(
+        # An annex inside a notice file is read beside the other tables of that file (verify.law reads it again).
+        counted = attachment.get("table_count", 0 if attachment.get("role", "annex") == "annex" else len(by_index))
+        if len(by_index) != counted or any(
             not _distinct_source_rows(group) for group in by_index.values() if len(group) > 1
         ):
             errors.append(f"{notice}호 첨부 {ordinal}: 원본 표 수와 정규화 표 수가 다릅니다")
