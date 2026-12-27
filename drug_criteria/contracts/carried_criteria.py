@@ -31,7 +31,7 @@ def _own_cell(entry, tables):
             if column == 0 and cells.get((row, 1), "").strip():
                 name = re.sub(r"^\s*\[[^]]*]\s*", "", normalize_punctuation(name))
                 if _letters(name).startswith(title):
-                    return name.strip(), normalize_punctuation(cells[row, 1]).strip()
+                    return " ".join(name.split()), normalize_punctuation(cells[row, 1]).strip()
     raise ValueError(f"이어서 적용되는 기준의 표 칸을 찾지 못했습니다: {entry['title']}")
 
 
