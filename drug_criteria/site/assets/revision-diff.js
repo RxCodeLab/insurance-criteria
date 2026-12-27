@@ -17,7 +17,7 @@
     node.textContent=text;
     return node;
   }
-  const label=kind=>kind==='ins'?'추가':'삭제';
+  const label=kind=>({ins:'추가',del:'삭제',edit:'변경'})[kind];
   for(const details of document.querySelectorAll('[data-diff-previous]')){
     details.addEventListener('toggle',()=>{
       if(!details.open||details.childElementCount>1)return;
@@ -32,9 +32,9 @@
       if(!diff.prose.length&&!diff.rows.length)details.append(textNode('p','본문과 표의 변경 사항이 없습니다.'));
       if(diff.prose.length){
         const list=document.createElement('ul');
-        for(const {kind,text} of diff.prose){
+        for(const {kind,text,parts} of diff.prose){
           const item=textNode('li',`${label(kind)} `);
-          item.append(textNode(kind,text));
+          for(const part of parts||[{kind,text}])item.append(part.kind==='same'?part.text:textNode(part.kind,part.text),' ');
           list.append(item);
         }
         details.append(list);

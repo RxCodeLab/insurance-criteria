@@ -50,6 +50,7 @@ article>.hira-credit a{display:inline;font:inherit}
 }
 .revision-diff{margin:.65rem 0;overflow-wrap:anywhere}
 .revision-diff summary{cursor:pointer;font-weight:600}
+.revision-diff .date{white-space:nowrap}
 .revision-diff ins{color:var(--fg);background:var(--soft);text-decoration:underline}
 .revision-diff del{color:var(--del)}
 .revision-diff-row{padding:.2rem .55rem;border-inline-start:2px solid var(--line)}

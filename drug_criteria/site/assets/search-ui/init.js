@@ -67,6 +67,25 @@ coverageDates?.onChange?.(day=>{
 if(slicePin)showCatalogSize(slicePin.dataset.revisions);
 // A page opened on a query starts with the slices; the home page loads the full index while the reader types.
 if(!slicePin||!view)loadCore();
+// Back from a page: the link that was followed returns to its place on the screen, as results arrive above it.
+addEventListener('click',event=>{
+  const link=event.target.closest?.('a[href]'),card=link?.closest('article,section');
+  if(card)try{sessionStorage.setItem('left-at',JSON.stringify([location.search,link.getAttribute('href'),card.getBoundingClientRect().top]))}catch{}
+});
+if(globalThis.performance?.getEntriesByType?.('navigation')[0]?.type==='back_forward'){
+  let place;
+  try{place=JSON.parse(sessionStorage.getItem('left-at'))}catch{}
+  if(place?.[0]===location.search){
+    history.scrollRestoration='manual';
+    const follow=new ResizeObserver(()=>{
+      const card=[...document.querySelectorAll('a[href]')].find(link=>link.getAttribute('href')===place[1])?.closest('article,section');
+      if(card)scrollBy(0,card.getBoundingClientRect().top-place[2]);
+    });
+    follow.observe(document.body);
+    // The reader's own movement ends it.
+    for(const type of ['wheel','touchstart','pointerdown','keydown'])addEventListener(type,()=>{follow.disconnect();history.scrollRestoration='auto'},{once:true,passive:true});
+  }
+}
 // Back after a cancer button: the address says what to show, including the date and the query.
 addEventListener('popstate',()=>{if(location.search!==shownSearch)location.reload()});
 const handleInput=()=>{applyQuery(false);scheduleRender()};

@@ -40,12 +40,50 @@ const RevisionDiff=(()=>{
     }
     return {lines,rows};
   }
+  // One line in both wordings, word by word: null when they share less than half of their letters.
+  function reworded(before,after){
+    const old=before.split(' '),next=after.split(' '),letters=words=>words.join('').length;
+    const edits=changed(old,next),dropped=new Set(),added=new Set();
+    for(const {kind,index} of edits)(kind==='del'?dropped:added).add(index);
+    const kept=letters(old.filter((_,index)=>!dropped.has(index)));
+    if(4*kept<letters(old)+letters(next))return null;
+    const parts=[],put=(kind,word)=>{if(parts.at(-1)?.kind===kind)parts.at(-1).text+=' '+word;else parts.push({kind,text:word})};
+    for(let i=0,j=0;i<old.length||j<next.length;){
+      if(dropped.has(i))put('del',old[i++]);
+      else if(added.has(j))put('ins',next[j++]);
+      else{put('same',next[j++]);i++}
+    }
+    return parts;
+  }
+  // Changed lines that stand in the same place in both editions and say nearly the same are one reworded line.
+  function pairLines(old,next){
+    const found=[],edits=changed(old,next);
+    let i=0,j=0,del=[],ins=[];
+    const settle=()=>{
+      for(const index of del){
+        const at=ins.findIndex(other=>reworded(old[index],next[other]));
+        if(at<0){found.push({kind:'del',text:old[index]});continue}
+        for(const other of ins.splice(0,at))found.push({kind:'ins',text:next[other]});
+        const [other]=ins.splice(0,1);
+        found.push({kind:'edit',text:next[other],parts:reworded(old[index],next[other])});
+      }
+      for(const index of ins)found.push({kind:'ins',text:next[index]});
+      del=[];ins=[];
+    };
+    for(const {kind,index} of edits){
+      const same=index-(kind==='del'?i:j);
+      if(same){settle();i+=same;j+=same}
+      if(kind==='del'){del.push(index);i++}else{ins.push(index);j++}
+    }
+    settle();
+    return found;
+  }
   function compare(before,after){
     const old=splitText(before.prose),next=splitText(after.prose);
     const oldRows=[...old.rows,...before.rows],newRows=[...next.rows,...after.rows];
     const rowKey=row=>JSON.stringify([normalize(row.caption),row.cells.map(normalize),row.spans||[]]);
     return {
-      prose:changed(old.lines,next.lines).map(({kind,index})=>({kind,text:(kind==='ins'?next.lines:old.lines)[index]})),
+      prose:pairLines(old.lines,next.lines),
       rows:changed(oldRows.map(rowKey),newRows.map(rowKey)).map(({kind,index})=>
         ({kind,...(kind==='ins'?newRows:oldRows)[index]})),
     };

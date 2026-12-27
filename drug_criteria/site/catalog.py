@@ -30,6 +30,8 @@ def _href(path: str) -> str:
 
 
 def class_sort_key(class_no: str) -> tuple:
+    if class_no == "미상":
+        return (2, 0)
     return (0, 0) if not class_no.isdigit() else (1, int(class_no))
 
 

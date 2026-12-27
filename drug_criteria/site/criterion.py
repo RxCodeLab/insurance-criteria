@@ -245,8 +245,10 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         if not chain and number < len(items):
             preceding = number
         if preceding is not None and not (record.get("link_only") or items[preceding].get("link_only")):
+            before = items[preceding]["effective_date"]
+            named = f'(<span class="date">{iso_date(before)} 시행</span>)' if before else ""
             diff = (f'<details class="revision-diff" data-diff-previous="{fragments[preceding]}">'
-                    '<summary>직전 개정과 비교</summary></details>')
+                    f'<summary>직전 개정{named}과 비교</summary></details>')
             any_diffs = True
         revision_title = (f'<p class="revision-title">{html_escape(record["title"])}</p>'
                           if not layout and record["title"] != title else "")

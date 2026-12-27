@@ -136,6 +136,7 @@ def test_generated_revision_toggle_renders_effective_text_and_marks_table_merges
     older = {**record, "sequence": "00", "notice_number": "2025-1", "effective_date": "20250101"}
     html = criteria_page(record, [record, older], "criteria/item.html", coverage_members={})
     assert f'data-diff-previous="{revision_fragment(older)}"' in html
+    assert '<summary>직전 개정(<span class="date">2025-01-01 시행</span>)과 비교</summary>' in html
     scripts = [script for script in re.findall(r"<script(?: [^>]*)?>(.*?)</script>", html, re.S)
                if "const RevisionDiff=" in script]
     subprocess.run(["node", "-e", """
@@ -159,8 +160,8 @@ const document = {querySelectorAll:()=>[panel], createElement:node,
 vm.runInNewContext(fs.readFileSync(0,'utf8'), {document});
 assert.equal(typeof toggle,'function','generated toggle must have a handler');
 toggle();
-const marked = branch => branch.flatMap(n=>['ins','del'].includes(n.tag)?[n.textContent]:marked(n.children));
-assert.deepEqual(marked(panel.children).slice(0,2), ['이전 이름','새 이름']);
+const marked = branch => branch.filter(n=>n.tag).flatMap(n=>['ins','del'].includes(n.tag)?[n.textContent]:marked(n.children));
+assert.deepEqual(marked(panel.children).slice(0,2), ['이전','새']);
 assert.ok(marked(panel.children).includes('검사'));
 panel.children=[];
 newArticle.querySelector = ()=>null;
