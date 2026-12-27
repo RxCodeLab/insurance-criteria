@@ -104,7 +104,7 @@ const CoverageDate=(()=>{
   }
   function init(){
     const input=document.getElementById('care-date'),initial=new URLSearchParams(location.search);
-    const initialDate=initial.get('date');
+    const initialDate=initial.get('date')?.replace(/^(\d{4})-(\d\d)-(\d\d)$/,'$1$2$3')??null;
     let selected=valid(initialDate)?initialDate:null;
     let implicit=today(),invalidEdit=initialDate!==null&&!selected,midnightTimer,previous=selected;
     let addressValue=invalidEdit?initialDate.slice(0,20):null;

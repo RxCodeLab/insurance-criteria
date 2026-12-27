@@ -2,9 +2,8 @@ import json
 import re
 from hashlib import sha256
 from pathlib import Path
-from urllib.parse import quote
 
-from drug_criteria.contracts.notice_links import board_post, notice_url
+from drug_criteria.contracts.notice_links import notice_page
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.relations import load_records
 from drug_criteria.contracts.site_series import HIRA_BOOK_URLS
@@ -25,7 +24,6 @@ ENDPOINT_FIELDS = frozenset({"type", "id", "label", "series", "notice_no", "revi
                              "item_id", "resolution", "assignment", "level", "publisher", "scheme", "value", "parts"})
 ASSIGNMENT_FIELDS = {"start", "end", "start_unknown", "end_unknown", "reason"}
 ROUTES = {"경구제", "주사제", "외용제", "흡입제", "점안제", "점이제", "비강분무제", "구강정", "좌제", "패취제"}
-LAW_URL = "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq="
 ONC_POST = re.compile(r"onc/attachments/(\d+)-\d+\.bin")
 
 
@@ -74,7 +72,7 @@ def evidence_view(item: dict) -> dict | None:
         view["quote"] = item["quote"]
     if item.get("publisher") == "보건복지부" and item.get("sequence"):
         sequence = str(item["sequence"])
-        view["url"] = notice_url(sequence) if board_post(sequence) else LAW_URL + quote(sequence)
+        view["url"] = notice_page(sequence)
     locator = item.get("locator") or {}
     if post := ONC_POST.fullmatch(str(locator.get("artifact") or "")):
         view["url"] = board_url(ONC, pgmid=ONC_MENU, brdScnBltNo=4, brdBltNo=post[1])

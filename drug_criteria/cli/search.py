@@ -8,8 +8,9 @@ from dataclasses import dataclass, replace
 from hashlib import sha256
 from itertools import groupby
 from pathlib import Path
-from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from drug_criteria.contracts.notice_links import notice_page
 from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, product_route
 from drug_criteria.contracts.coverage_dates import member_state, parse_date, stands_on, state_label
 from drug_criteria.contracts.everyday_names import everyday_names
@@ -138,8 +139,7 @@ def rendered_group(group, phrase, context):
         step = notice_on_day(notice.get("steps"), context.get("date")) if notice else None
         notice_url = step["url"] if step else record.get("notice_url")
         url = (notice_url if record.get("hira_url") else record.get("source_url")) or (
-            record.get("source_url") or record.get("hira_url")) or (
-            "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + quote(str(record["sequence"]), safe=""))
+            record.get("source_url") or record.get("hira_url")) or notice_page(record["sequence"])
         return {"id": record["sequence"], "target": record["key"], "state": state,
                 "effective": record["effective_date"], "title": record["title"], "url": url,
                 "path": criterion_path(record), "link_only": bool(record.get("link_only")),
@@ -771,7 +771,7 @@ def main() -> None:
                           **({"criteria_state": criteria_state(criterion_groups, empty)} if empty is not None else {}),
                          "section_order": sections, "words": words, "jumps": jumps, "alternate_links": alternate_links, "documents": [[str(row["sequence"]), row["role"], row["ordinal"], " ".join(row["title"].split()),
                               group[0].get("source_page") if str(group[0]["sequence"]).startswith("mohw-") and group[0].get("source_page")
-                              else "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + quote(str(group[0]["sequence"]), safe="")]
+                              else notice_page(group[0]["sequence"])]
                             for group in document_groups for row in group]},
                          ensure_ascii=False))
         return

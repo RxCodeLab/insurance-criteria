@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.parse import quote
 
+from drug_criteria.contracts.notice_links import notice_page
 from drug_criteria.infra.common import DATA, atomic_json
 from drug_criteria.storage.fingerprints import matches_ingest_run
 from drug_criteria.storage.criteria_db import IngestedWrapsError, database_snapshot, with_ingested_wraps
@@ -44,7 +44,7 @@ def _form_cell_fact(cell):
 
 def _table_fact_records(document, sequence):
     notice = document["version"]["발령번호"]
-    source_url = "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + quote(str(sequence), safe="")
+    source_url = notice_page(sequence)
     for entry in document["entries"]:
         if entry["class_no"]:
             kind = "급여기준"

@@ -7,6 +7,7 @@ import pytest
 from drug_criteria.contracts import carried_criteria
 from drug_criteria.contracts.carried_criteria import SEQUENCES, VERSIONS, carried
 from drug_criteria.parsing.criteria_annex import parse_annex_entries
+from drug_criteria.site.criterion import reprinted
 from drug_criteria.storage.collection import history_start
 
 
@@ -99,3 +100,27 @@ def test_a_page_number_between_wide_dashes_is_not_text():
     text = ANNEX + "허가사항 범위 내에서 아래와 같은 기준으로 투여 시\n－66－\n요양급여를 인정함."
     entry, = parse_annex_entries(text, {"ordinal": 1, "sha256": "1" * 64})[0]
     assert entry["body"] == "허가사항 범위 내에서 아래와 같은 기준으로 투여 시\n요양급여를 인정함."
+
+
+def test_a_criterion_listed_as_new_again_with_the_same_text_is_a_reprint():
+    first = {"action": "신설", "effective_date": "20251001", "body": "허가사항 범위 내에서\n인정함."}
+    again = {"action": "신설", "effective_date": "20251101", "body": "허가사항 범위  내에서 인정함."}
+    assert reprinted(again, [again, first]) and not reprinted(first, [again, first])
+    assert not reprinted({**again, "body": "4주기까지 인정함."}, [again, first])
+    assert not reprinted(again, [again, {**first, "action": "삭제"}])
+
+
+def test_a_board_notice_links_to_its_own_post_everywhere():
+    from drug_criteria.contracts.notice_links import board_file, notice_page
+    from drug_criteria.site.criterion import record_source
+    from drug_criteria.site.source_manifest import official_receipt_url
+    from drug_criteria.verify.law import _validate_normalized_links
+
+    page = notice_page("mohw-321702")
+    assert page.startswith("https://www.mohw.go.kr/board.es?") and page.endswith("list_no=321702")
+    assert notice_page("2100000288992").endswith("/LSW/admRulLsInfoP.do?admRulSeq=2100000288992")
+    assert record_source({"sequence": "mohw-321702"})[0] == page and official_receipt_url("mohw_drug", page)
+    file = "https://www.mohw.go.kr/boardDownload.es?bid=0026&list_no=321702&seq=2"
+    assert board_file("mohw-321702", file) and not board_file("mohw-321814", file) and not board_file("2100000288992", file)
+    assert not board_file("mohw-321702", file + "&key=1")
+    _validate_normalized_links({"source_url": file}, {file})

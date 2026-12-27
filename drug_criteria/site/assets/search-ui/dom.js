@@ -25,7 +25,7 @@ const versionHeader=(record,separator=' ')=>{
   if(notice&&(!record.hira_url||record.series))header.append(separator,el('span',notice,'revision-date'));
   return header;
 };
-const noticeLink=(seq,label='국가법령정보센터 원문')=>{const a=el('a',label);a.href=`https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=${encodeURIComponent(seq)}`;a.target='_blank';a.rel='noopener';return a};
+const noticeLink=(seq,label='국가법령정보센터 원문')=>{const a=el('a',label);const post=/^mohw-(\d+)$/.exec(seq);if(post)a.textContent=label.replace('국가법령정보센터','보건복지부');a.href=post?`https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=${post[1]}`:`https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=${encodeURIComponent(seq)}`;a.target='_blank';a.rel='noopener';return a};
 const officialHiraCriteriaLink=()=>{
   const link=el('a','심평원 보험인정기준');
   link.href='https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000410';

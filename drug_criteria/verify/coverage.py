@@ -11,7 +11,7 @@ from drug_criteria.contracts.benefit_rules import BENEFIT_RULES
 from drug_criteria.contracts.hira_products import PRODUCT_INDEX_FILE
 from drug_criteria.contracts.coverage_dates import parse_date, serialize_date, today_kst
 from drug_criteria.contracts.coverage_display import BENEFIT_SERIES, benefit_path, title_display
-from drug_criteria.contracts.notice_links import notice_sequence, notice_url
+from drug_criteria.contracts.notice_links import notice_page, notice_sequence, notice_url
 from drug_criteria.contracts.paths import DATA
 from drug_criteria.contracts.onc_titles import public_title_unknown
 from drug_criteria.contracts.site_series import SERIES_FIELDS
@@ -489,7 +489,7 @@ def drug_date_members(rows, horizon):
             "valid_to": end, "unverified_from": unverified,
             **({"partial": True} if source.get("partial") else {}),
             "proof": [{"checked_through": horizon}] if kind in ("operative", "deletion") and start <= horizon else [],
-            "official_url": f"https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq={sequence}",
+            "official_url": notice_page(sequence),
             "notice_number": source["notice_no"], "action": row["action"],
         }
 

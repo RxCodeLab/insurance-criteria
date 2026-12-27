@@ -12,7 +12,7 @@ from drug_criteria.contracts.criteria_constants import MAX_BODY_CHARS
 from drug_criteria.contracts.criterion_text import criterion_text
 from drug_criteria.contracts.site_series import BOOK_PAGE_OFFSETS, HIRA_BOOK_URLS, SERIES_FIELDS
 from drug_criteria.contracts.mfds_permits import permit_detail_url
-from drug_criteria.contracts.notice_links import notice_url
+from drug_criteria.contracts.notice_links import notice_page, notice_url
 from drug_criteria.contracts.onc_titles import ONC_SECTION_ALIASES
 from drug_criteria.contracts.public_paths import annex_page_path
 from drug_criteria.contracts.public_search import ALIAS_ITEMS, WART_ITEM
@@ -95,7 +95,7 @@ def official_receipt_url(source, url, member=None):
     def numeric(*fields):
         return all(re.fullmatch(r"[0-9]+", query.get(field, "")) for field in fields)
 
-    if source in {"mohw_benefit", "mohw_relation"} and (post := query.get("list_no")):
+    if source in {"mohw_benefit", "mohw_drug", "mohw_notice", "mohw_relation"} and (post := query.get("list_no")):
         return url == notice_url("mohw-" + post)
     if source.startswith("mohw_"):
         return (is_official_https_url(url, "law.go.kr") and LAW_PATH.fullmatch(path)
@@ -554,8 +554,7 @@ def manifest(coverage, criteria_bytes, *, has_lookup=False, index=(), stage=None
         if not row["class_no"]:
             reviewed = bool(row.get("publisher"))
             series = "reviewed_qa" if reviewed else "mohw_notice"
-            url = row.get("source_page") or (
-                "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + str(row["sequence"]))
+            url = row.get("source_page") or notice_page(row["sequence"])
             locator = [row.get("source_ordinal") or row["ordinal"], row["key"]]
             fields = {"title": row["title"], "body": row["body"]}
             if row.get("table_views"):
@@ -570,8 +569,7 @@ def manifest(coverage, criteria_bytes, *, has_lookup=False, index=(), stage=None
         if not series:
             series = "hira_drug" if row.get("hira_url") else "mohw_drug"
         roles = SOURCE_POLICY[series]["roles"]
-        url = row.get("source_url") or row.get("hira_url") or (
-            "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + str(row["sequence"]))
+        url = row.get("source_url") or row.get("hira_url") or notice_page(row["sequence"])
         for role, field in (("title", "title"), ("heading", "class_header"), ("body", "body"), ("alias", "aliases")):
             if role in roles and row.get(field):
                 save(series, row["source_sha256"], row["notice_number"] or str(row["sequence"]),

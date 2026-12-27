@@ -477,3 +477,12 @@ test('in a list row the lead sentence is appended after the status and date',asy
   assert.match(appended[0].textContent,/2026-\u206012-\u206008까지/);
   assert.equal(note.textContent,' 이후 변경 없음');
 });
+
+test('an address may write the care date with or without hyphens',()=>{
+  for(const search of ['?date=20230601','?date=2023-06-01']){
+    const page=datePage(search);
+    assert.equal(page.controller.current(),'20230601');
+    assert.equal(page.error.textContent??'','');
+  }
+  assert.equal(datePage('?date=2023-13-01').controller.current(),'');
+});

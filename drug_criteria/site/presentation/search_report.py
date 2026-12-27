@@ -2,6 +2,7 @@ import html
 import re
 import urllib.parse
 
+from drug_criteria.contracts.notice_links import notice_page
 from drug_criteria.contracts.criteria_constants import ACTION_LABELS
 from drug_criteria.contracts.hira_products import PRODUCT_CARD_PREVIEW, SOURCE_CREDIT, SOURCE_PAGE
 from drug_criteria.contracts.mfds_permits import permit_detail_url
@@ -26,11 +27,6 @@ def footer_html(latest: tuple[str, str] | None = None) -> str:
         date = f"{latest[0][:4]}-{latest[0][4:6]}-{latest[0][6:8]}"
         updated = f"최근 갱신: {date} · "
     return f'<footer>{updated}<a href="{REPO_URL}">데이터 수집·검증 과정 보기</a></footer>'
-
-
-def notice_url(sequence: str) -> str:
-    """국가법령정보센터의 행정규칙 상세(원문) 공개 링크."""
-    return f"https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq={urllib.parse.quote(str(sequence))}"
 
 
 def action_label(action: str) -> str:
@@ -238,7 +234,7 @@ def build_html_report(terms: list[str], records: list[dict],
                 if attribution["terms"]:
                     credit += f' · {html.escape(attribution["terms"])}'
                 credit += "</p>"
-            url = record.get("source_url") or record.get("hira_url") or notice_url(record["sequence"])
+            url = record.get("source_url") or record.get("hira_url") or notice_page(record["sequence"])
             heading = " · ".join(filter(None, (effective, notice, "" if record.get("book_pages") or record.get("notice_url") else label)))
             link_label = ("심평원 PDF 원문 보기" if record.get("book_pages")
                           else "건강보험심사평가원 원문 보기" if record.get("hira_url")
@@ -272,7 +268,7 @@ def build_html_report(terms: list[str], records: list[dict],
                 f"<span class='act'>{html.escape(action_label(role))}</span>"
                 for role in sorted({record["role"] for record in items}, key=role_rank))
             address = (head.get("source_page") if head["sequence"].startswith("mohw-") else None)
-            address = html.escape(address or notice_url(head["sequence"]), quote=True)
+            address = html.escape(address or notice_page(head["sequence"]), quote=True)
             parts.append(
                 f"<p class='revision'>{html.escape(revision_header(head['effective_date'], head['notice_number']))}"
                 f" · {badges} · <a href='{address}' target='_blank' rel='noopener'>원문</a></p>")

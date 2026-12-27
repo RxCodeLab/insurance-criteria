@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
 
+from drug_criteria.contracts.notice_links import notice_page
 from drug_criteria.contracts.procedure_names import lookup_procedure_names
 from drug_criteria.contracts.criterion_text import criterion_text
 from drug_criteria.contracts.lookup_scoring import (
@@ -71,7 +72,7 @@ def span_receipt(item):
 def source_item(identity, record, page):
     source = record.get("hira_url")
     notice = (official_hira_url(source) if source else
-              "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + quote(str(record["sequence"])))
+              notice_page(record["sequence"]))
     if not safe_url(notice):
         raise ValueError(f"의미 검색에 필요한 공식 출처 주소가 없습니다 ({identity})")
     return {

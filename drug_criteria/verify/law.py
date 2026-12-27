@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Iterable
 
+from drug_criteria.contracts.notice_links import board_file
 from drug_criteria.storage.class_names import resolve_class_headings
 from drug_criteria.infra.common import has_credential_query, is_official_https_url, validate_notice_dates
 from drug_criteria.contracts.criteria_constants import CRITERIA_SCHEMA_VERSION, RE_ANNEX_START, RE_PUMMYEONG, norm_title
@@ -286,7 +287,7 @@ def validate_law(
             if document["version"] != metas[sequence]["version"]:
                 raise ValueError("정규화 문서의 고시 정보가 원본 매니페스트와 다릅니다")
             reviewed_urls = {attachment["source_url"] for attachment in metas[sequence]["attachments"]
-                             if "qa_source" in attachment}
+                             if "qa_source" in attachment or board_file(sequence, attachment["source_url"])}
             _validate_normalized_links(document, reviewed_urls)
             _normalized_provenance(document, metas[sequence], source_dirs[sequence], extract=extract,
                                    qa_records=qa_records, qa_warnings=outline_warnings)

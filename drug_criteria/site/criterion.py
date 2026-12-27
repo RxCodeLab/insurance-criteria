@@ -5,6 +5,7 @@ import re
 from html import escape as html_escape
 from urllib.parse import quote, unquote
 
+from drug_criteria.contracts.notice_links import notice_page
 from drug_criteria.contracts.coverage_dates import notice_fragment, revision_fragment, revision_member
 from drug_criteria.contracts.site_series import (
     STAY_ACTIONS, TEXT_GAP, TEXT_GAP_NOTE,
@@ -61,8 +62,17 @@ def stale_notice(record: dict, member: dict | None, newest_notices: dict | None)
                 and str(record["sequence"]).split(":")[0] != newest)
 
 
+def reprinted(record: dict, items: list[dict]) -> bool:
+    """A notice that lists a criterion as new again although an earlier one already holds the same text."""
+    if record.get("action") != "신설" or record.get("series") or not record.get("effective_date"):
+        return False
+    earlier = [item for item in items if (item.get("effective_date") or "9") < record["effective_date"]]
+    before = max(earlier, key=lambda item: item["effective_date"], default=None)
+    return bool(before and before["action"] != "삭제" and "".join(before["body"].split()) == "".join(record["body"].split()))
+
+
 def page_description(items: list[dict], names: dict | None) -> str:
-    newest = items[0]
+    newest = next(record for record in items if not reprinted(record, items))
     if newest.get("series"):
         return f'{series_name(newest["series_label"])} · {newest["title"]} · 수록 이력 {len(items)}건'
     name = (title_head(newest["title"]) or newest["title"]) + korean_suffix(names)
@@ -264,6 +274,8 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
             badge += state_markup(member)
         elif layout and notice_member(record):
             badge += state_markup(notice_member(record))
+        elif layout and reprinted(record, items):
+            badge += '<span class="badge">이전 고시와 같은 내용</span>'
         elif layout:
             badge += '<span class="coverage-state">해당일 확인 불가</span>'
         notice = "" if hira and not series else notice_heading(record)
@@ -276,6 +288,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         current_scope = " data-current-scope" if current_note else ""
         date_role = ' data-notice-role="date"' if stepped else ""
         scope = " data-notice-scope" if stepped else ""
+        reprint = " data-reprint" if reprinted(record, items) else ""
         evidence = series_evidence(record, iso_date) if series or record.get("stay") else []
         if record.get("stay"):
             evidence.insert(1, f'<a href="{html_escape(record["stay"]["url"])}" target="_blank" rel="noopener">'
@@ -313,7 +326,7 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
             if number == 2:
                 parts.append('</section><section id="criterion-history"><h2 tabindex="-1">개정 이력</h2>')
             opened = " open" if number == 1 else ""
-            parts.append(f'<details class="criterion-edition"{scope}{current_scope} data-criterion-edition{opened}>'
+            parts.append(f'<details class="criterion-edition"{scope}{current_scope} data-criterion-edition{reprint}{opened}>'
                          f'<summary>{heading_html}</summary>')
             heading_html = ""
         parts.append(
@@ -383,7 +396,7 @@ def record_source(record: dict) -> tuple[str, str]:
     if hira:
         return (official_hira_url(record["hira_url"]),
                 record.get("attribution", {}).get("credit", "건강보험심사평가원 보험인정기준"))
-    return "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=" + quote(str(record["sequence"])), "보건복지부 고시 원문"
+    return notice_page(record["sequence"]), "보건복지부 고시 원문"
 
 
 GENERAL_CLASS = "[일반원칙]"

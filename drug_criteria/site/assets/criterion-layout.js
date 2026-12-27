@@ -23,7 +23,7 @@
         edition.open=false;
       }
     }
-    const uncertain=states.some(state=>!state||['이력 상충','해당일 확인 불가'].includes(state.dataset.status||state.textContent));
+    const uncertain=states.some((state,index)=>!state&&!('reprint' in editions[index].dataset)||state&&['이력 상충','해당일 확인 불가'].includes(state.dataset.status||state.textContent));
     const leadState=states[editions.indexOf(lead[0])];
     const provenDay=leadState?.dataset.provenState==='시행 중'?leadState.dataset.provenDate:'';
     note.textContent=!value?'':applicable.length?'선택한 진료일에 시행 중':
@@ -36,7 +36,7 @@
   function undecided(){
     const rank=state=>UNDECIDED.indexOf(state?.dataset.status||state?.textContent);
     const open=editions.map((edition,index)=>[edition,states[index]]).filter(([,state])=>rank(state)>=0);
-    if(!open.length)return editions[0];
+    if(!open.length)return editions.find(edition=>!('reprint' in edition.dataset));
     const key=state=>[rank(state),state.dataset.checked||'',state.dataset.start||''];
     return open.reduce((best,item)=>{
       const [a,b]=[key(item[1]),key(best[1])];
