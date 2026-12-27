@@ -231,10 +231,12 @@ def unread_starts(notice, document):
     def found(scope):
         if annex := re.search(r"(별지[0-9]+)의개정", scope):
             return any(annex[1] in files[entry["attachment_ordinal"]] for entry in criteria)
-        # The products end each item, so every part before "(품명" names one; the last part may name one without products.
-        *items, rest = scope.split("(품명")
-        if not items or re.search(r"\[(?:[0-9]{3}|일반원칙)\]", rest):
-            items.append(rest)
+        # A class heading starts an item and its products end it.
+        heading = r"\[(?:[0-9]{3}|일반원칙)\]"
+        *parts, rest = scope.split("(품명")
+        if not parts or re.search(heading, rest):
+            parts.append(rest)
+        items = [item for part in parts for item in (re.split(heading, part)[1:] or [part])]
         return all(any(name in item for name in named) for item in items)
 
     # A notice of comparison rows gives such a criterion no day at all (l1.drug_changes.start_days).
@@ -262,7 +264,7 @@ def _addendum_days(document):
                 year = str(int(year) + 1)
             yield addendum[cursor:match.start()], year + day, source
             cursor = match.end()
-        if undated := re.search(r"(?:다만|단),[^.]*부터(?:적용·?)?시행", addendum[cursor:]):
+        if undated := re.search(r"(?:다만|단),.*?부터(?:적용·?)?시행", addendum[cursor:]):
             yield undated[0], None, source
 
 

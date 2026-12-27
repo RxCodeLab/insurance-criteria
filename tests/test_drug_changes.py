@@ -258,6 +258,8 @@ def test_a_criterion_whose_left_out_clauses_are_shown_is_in_force(ledger):
 @pytest.mark.parametrize("notice, printed, misread, day", [
     ("2022-56", "s-adenosyl-l-methionine", "s-adenosine-l-methionine", "20220311"),
     ("2019-252", "clonidine", "clonidin", "20191205"),
+    ("2024-211", "nirmatrelvir", "nirmatrelvr", "20241025"),
+    ("2024-211", "본인부담 경감", "본인부담금 경감", "20241025"),
 ])
 def test_one_item_that_is_not_found_among_several_leaves_the_days_open(documents, notice, printed, misread, day):
     from drug_criteria.l1.mohw_drug import unread_starts
@@ -267,6 +269,15 @@ def test_one_item_that_is_not_found_among_several_leaves_the_days_open(documents
             entry["body"] = re.sub(re.escape(printed), misread, entry["body"], flags=re.I)
     assert document != documents[notice]
     assert unread_starts(document["version"], document) == [day]
+
+
+def test_a_clause_without_a_day_is_seen_past_a_full_stop_in_a_name(documents):
+    from drug_criteria.l1.mohw_drug import _addendum_days
+    document = json.loads(json.dumps(documents["2022-56"]))
+    for entry in document["entries"]:
+        if entry["action"] in {"notice", "other"}:
+            entry["body"] = re.sub(r"2022년\s*3월\s*1[01]일부터", "협상이 완료된 날의 다음날부터", entry["body"])
+    assert None in [day for _, day, _ in _addendum_days(document)]
 
 
 def test_an_annex_that_no_file_carries_leaves_the_days_open(documents):
