@@ -104,11 +104,18 @@ def entry_boundary_errors(document: dict) -> list[str]:
 
 def revision_title_errors(documents: Iterable[dict]) -> list[str]:
     groups: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    # A cell of a comparison table holds the title alone, so it cannot break off early. A longer title there is a product
+    # added later, unless the shorter one left a product name at the start of its text.
+    whole_titles, broken = set(), set()
     for document in documents:
         notice = document["version"]["발령번호"]
         for entry in document["entries"]:
             if entry["class_no"]:
                 revision = (entry["title"], notice)
+                if "change" in entry:
+                    whole_titles.add(revision)
+                elif "품명" in entry["body"][:150]:
+                    broken.add(revision)
                 groups[entry["block_identity"]].append(revision)
                 key = norm_title(entry["class_no"], entry["title"])
                 if key != entry["block_identity"]:
@@ -117,7 +124,9 @@ def revision_title_errors(documents: Iterable[dict]) -> list[str]:
     for revisions in groups.values():
         for title, notice in revisions:
             longer = next(((other, source) for other, source in revisions
-                           if len(other) > len(title) and other.startswith(title)), None)
+                           if len(other) > len(title) and other.startswith(title)
+                           and (title, notice) not in whole_titles
+                           and not ((other, source) in whole_titles and (title, notice) not in broken)), None)
             if longer:
                 other, source = longer
                 errors.add(f"{notice}호 항목 제목이 같은 기준의 {source}호 제목 앞부분에서 끝납니다: {title} → {other}")

@@ -20,7 +20,7 @@ _DOSAGE_FORM = r"(?:(?:복합)?(?:경구|주사|흡입|외용)제|제제|패취�
 RE_INLINE_DOSAGE_TITLE = re.compile(rf"{_DRUG_HEAD}\s*{_DOSAGE_FORM}")
 RE_KOREAN_DOSAGE_TITLE = re.compile(rf"[가-힣][가-힣A-Za-z0-9.%+αβⅧ, /\t-]*\s+{_DOSAGE_FORM}")
 RE_PRODUCT_TITLE_TAIL = re.compile(
-    rf"(?:{_DRUG_HEAD}\s*(?:{_DOSAGE_FORM}\s*)?|{_DOSAGE_FORM}\s*)?{_PRODUCT_LABEL}"
+    rf"(?:{_DRUG_HEAD}\s*(?:\([A-Za-z ]+\)\s*)?(?:{_DOSAGE_FORM}\s*)?|{_DOSAGE_FORM}\s*)?{_PRODUCT_LABEL}"
     r"(?:,[ \t]*|(?=[ \t]*(?:\n|$)))"
 )
 RE_STRENGTH_TITLE_TAIL = re.compile(r"^\d+(?:\.\d+)?\s*(?:mg|밀리그램)\b", re.I)

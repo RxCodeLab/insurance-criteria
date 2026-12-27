@@ -138,6 +138,9 @@ class Sources:
                 entry = self.normalized.get((evidence["sequence"], attachment["ordinal"], locator["block"]))
                 if not entry or entry.get("attachment_sha256") != expected:
                     return None, None, "블록 식별자 없음"
+                if "change" in entry:
+                    text = self.changed_row(str(path), expected, entry)
+                    return (text, "row", None) if text else (None, None, "해시된 첨부에서 비교표의 행을 찾지 못함")
                 document = self.document_text(str(path), form)
                 if evidence.get("field") == "class_header":
                     header = block_header(document, entry, evidence["quote"])
@@ -188,6 +191,20 @@ class Sources:
         if cells is None:
             return None, None, "표 위치의 요법 행 없음"
         return "\n".join(text for cell in cells for text in cell_texts(cell)), "row", None
+
+    def changed_row(self, path, expected, entry):
+        """A criterion completed from a comparison table: its own row there names it, and verify.law.change_errors
+        checks the completed text against that row and the editions before it."""
+        place, tables = entry["change"]["locator"], self.tables(path, expected)
+        table = next((table for table in tables or () if table["index"] == place["table"]), None)
+        cells = table["cells"] if table else ()
+        row = "\n".join(text for cell in cells if cell["row"] <= place["row"] < cell["row"] + cell["rowSpan"]
+                        for text in cell_texts(cell))
+        printed = "\n".join(text for cell in cells for text in cell_texts(cell))
+        named = folded(re.split(r"\(\s*품명", entry["title"])[0]) in folded(row)
+        if not named or f'[{entry["class_no"]}]' not in re.sub(r"\s", "", printed):
+            return None
+        return "\n".join((row, entry["title"], entry["class_header"], entry["body"]))
 
     def decision_pair(self, evidence, rows=None):
         if self.root is None:
