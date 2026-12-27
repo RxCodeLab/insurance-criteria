@@ -68,18 +68,24 @@ if(slicePin)showCatalogSize(slicePin.dataset.revisions);
 // A page opened on a query starts with the slices; the home page loads the full index while the reader types.
 if(!slicePin||!view)loadCore();
 // Back from a page: the link that was followed returns to its place on the screen, as results arrive above it.
+const sameLinks=href=>[...document.querySelectorAll('a[href]')].filter(link=>link.getAttribute('href')===href);
 addEventListener('click',event=>{
-  const link=event.target.closest?.('a[href]'),card=link?.closest('article,section');
-  if(card)try{sessionStorage.setItem('left-at',JSON.stringify([location.search,link.getAttribute('href'),card.getBoundingClientRect().top]))}catch{}
+  const link=event.target.closest?.('a[href]'),card=link?.closest('article,section'),href=link?.getAttribute('href');
+  if(!link||link.target==='_blank'||href[0]==='#')return;
+  try{
+    if(card)sessionStorage.setItem('left-at',JSON.stringify([location.search,href,card.getBoundingClientRect().top,sameLinks(href).indexOf(link)]));
+    else sessionStorage.removeItem('left-at');
+  }catch{}
 });
 if(globalThis.performance?.getEntriesByType?.('navigation')[0]?.type==='back_forward'){
   let place;
   try{place=JSON.parse(sessionStorage.getItem('left-at'))}catch{}
   if(place?.[0]===location.search){
-    history.scrollRestoration='manual';
     const follow=new ResizeObserver(()=>{
-      const card=[...document.querySelectorAll('a[href]')].find(link=>link.getAttribute('href')===place[1])?.closest('article,section');
-      if(card)scrollBy(0,card.getBoundingClientRect().top-place[2]);
+      const card=sameLinks(place[1])[place[3]]?.closest('article,section');
+      if(!card)return;
+      history.scrollRestoration='manual';
+      scrollBy(0,card.getBoundingClientRect().top-place[2]);
     });
     follow.observe(document.body);
     // The reader's own movement ends it.

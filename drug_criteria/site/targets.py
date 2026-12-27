@@ -196,7 +196,7 @@ def regimen_member(records: list[dict], checked: str) -> dict | None:
 
 def heading_words(part: str) -> str:
     """'가. 투여단계: 1차(first-line)' is 1차, '9. 유방암(Breast Cancer)' is 유방암."""
-    part = re.sub(r"^\[(.*)\]$", r"\1", re.sub(r"^(?:\d+|[가-하])\.\s*", "", part.strip()))
+    part = re.sub(r"^\[(.*)\]$", r"\1", re.sub(r"^(?:[\d-]+|[가-하])\.\s*", "", part.strip()))
     return re.sub(r"\s*\((?:목차:|[^()가-힣]*[A-Za-z])[^()]*\)", "", re.sub(r"^투여단계\s*:\s*", "", part)).strip()
 
 

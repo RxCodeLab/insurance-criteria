@@ -27,3 +27,21 @@ test('a reworded line marks only its changed words, and lines that share little 
   for(const [other,line] of [['ins',long],['del',long.replace('성인','18세 이상')]])
     assert.equal(found[1].parts.filter(({kind})=>kind!==other).map(({text})=>text).join(' '),line);
 });
+
+test('a clause that moved to another number is not shown as another rule',()=>{
+  const prose=lines=>({prose:[lines.join('\n')],rows:[]});
+  const shown=(before,after)=>compare(prose(before),prose(after)).prose.map(({kind,text})=>[kind,text]);
+  const copay='허가사항 범위를 초과하여 아래와 같은 경우에는 약값 전액을 환자가 부담토록 함.';
+  const covered='허가사항 범위를 초과하여 아래와 같은 기준으로 투여 시 요양급여를 인정함.';
+  assert.deepEqual(shown([`2. ${copay}`],[`2. ${covered}`,`3. ${copay}`]),[['ins',`2. ${covered}`],['edit',`3. ${copay}`]]);
+  assert.deepEqual(shown(['나. 10mg 경구제'],['나. 20mg 경구제','다. 10mg 경구제']),[['ins','나. 20mg 경구제'],['edit','다. 10mg 경구제']]);
+});
+
+test('a sentence that only breaks at another place has not changed',()=>{
+  const prose=lines=>({prose:[lines.join('\n')],rows:[]});
+  assert.deepEqual(compare(prose(['6개월 이상 지속되는 만 4세 이상의 만성 중증 판상건선 환자로','다음 조건을 충족하는 경우']),
+    prose(['6개월 이상 지속되는 만 4세 이상의','만성 중증 판상건선 환자로 다음 조건을 충족하는 경우'])).prose,[]);
+  const {prose:found}=compare(prose(['6개월 이상 지속되는 만성 중증 판상건선 환자로','다음 조건을 충족하는 경우']),
+    prose(['6개월 이상 지속되는 만성 중증 판상건선 환자로 다음 조건을 모두 충족하는 경우']));
+  assert.deepEqual(found.map(({kind,parts})=>[kind,parts.filter(part=>part.kind!=='same')]),[['edit',[{kind:'ins',text:'모두'}]]]);
+});

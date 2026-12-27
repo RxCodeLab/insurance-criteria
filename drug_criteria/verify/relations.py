@@ -222,6 +222,7 @@ class Sources:
 
 
 CLASS_NUMBER = re.compile(r"\[(\d{3}|일반원칙)\]")
+FIRST_ROWS = {"구분세부인정기준및방법", "구분개정"}
 
 
 def block_start(text, entry, fold=folded):
@@ -280,9 +281,13 @@ def block_header(document, entry, quote):
     wanted = folded(quote)
     before = text[:found[0] + len(wanted)]
     at = before.rfind(wanted)
-    if at == -1:
-        return text[max(0, found[0] - 200):found[0]]
     number = CLASS_NUMBER.match(wanted)
+    if at == -1:
+        # A general rule has its own name as its heading, and some annexes print the table's first row between the two.
+        tag = text.rfind(number[0], 0, found[0]) if number and number[1] == "일반원칙" else -1
+        if tag != -1 and text[tag + len(number[0]):found[0]] in FIRST_ROWS:
+            return number[0] + text[found[0]:found[0] + len(wanted) - len(number[0])]
+        return text[max(0, found[0] - 200):found[0]]
     between = text[at + len(wanted):found[0]]
     if number and any(other != number[1] for other in CLASS_NUMBER.findall(between)):
         return between[-200:]

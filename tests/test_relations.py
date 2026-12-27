@@ -829,3 +829,11 @@ def test_two_criteria_in_one_cell_are_told_apart_by_the_row_inside_it():
     assert coverage_locator(first["locator"]) and coverage_locator({"instruction": 7})
     assert not coverage_locator({"instruction": "7"}) and not coverage_locator({"instruction": 7, "table": 1})
     assert not coverage_locator({"new": {**outer, "detail_rows": [2]}}) and not coverage_locator({"new": {**outer, "note": 1}})
+
+
+def test_a_general_rule_is_found_under_its_heading_across_the_first_row_of_the_table():
+    entry = {"title": "고지혈증치료제", "body": "허가사항 범위 내에서 아래와 같은 기준으로 투여시 요양급여를 인정함."}
+    quote = "[일반원칙] 고지혈증치료제"
+    printed = "Ⅱ. 약제 1. 일반원칙 [변경]\n[일반원칙]\n{}\n고지혈증치료제\n" + entry["body"]
+    for row, held in (("구  분\n세부인정기준 및 방법", True), ("구 분\n개 정", True), ("골다공증치료제", False)):
+        assert bool(checking.found_in(quote, checking.block_header(printed.format(row), entry, quote))) == held
