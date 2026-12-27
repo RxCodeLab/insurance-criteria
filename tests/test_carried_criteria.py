@@ -132,10 +132,10 @@ def test_a_board_notice_links_to_its_own_post_everywhere():
 
 def test_every_older_criterion_is_in_force_today_and_unknown_before_its_notice():
     from drug_criteria.contracts.coverage_dates import member_state
-    from drug_criteria.contracts.publication import publication_drug_rows
+    from drug_criteria.l1.drug_evidence import publication_drug_rows
     from drug_criteria.verify.coverage import drug_date_members
 
-    rows = publication_drug_rows(DATA)
+    rows = publication_drug_rows(DATA, json.loads((DATA / "coverage" / "ledger_successions.json").read_text(encoding="utf-8")))
     members = {member["item_id"]: member for member in drug_date_members(rows, "20261226")
                if member["revision_id"] in SEQUENCES}
     names = {name for notice in NOTICES for pages in notice["criteria"].values() for name in pages}

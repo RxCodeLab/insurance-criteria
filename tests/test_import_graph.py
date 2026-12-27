@@ -359,7 +359,7 @@ ALLOWED_IMPORTS = {
     "contracts.mfds_paths": {"contracts.paths"},
     "contracts.paths": set(),
     "contracts.product_names": set(),
-    "contracts.carried_criteria": {"contracts.text_normalization"},
+    "contracts.carried_criteria": {"contracts.criteria_constants", "contracts.text_normalization"},
     "contracts.collection": set(),
     "contracts.coverage_dates": set(),
     "contracts.coverage_display": {"contracts.benefit_rules", "contracts.text_normalization"},
@@ -631,7 +631,7 @@ ALLOWED_IMPORTS = {
     "storage.mfds_state": {"infra.common"},
     "storage.product_identity": {"contracts.hira_products", "contracts.mfds_permits", "infra.common", "storage.hira_products"},
     "storage.normalized": {"contracts.criteria_constants", "contracts.paths"},
-    "storage.qa_sources": {"contracts.criteria_constants", "infra.checked_files", "infra.common"},
+    "storage.qa_sources": {"contracts.carried_criteria", "contracts.criteria_constants", "infra.checked_files", "infra.common"},
     "storage.hira_products": {"contracts.hira_products", "infra.checked_files", "infra.common"},
     "storage.search_records": {
         "contracts.collection", "storage.collection",
