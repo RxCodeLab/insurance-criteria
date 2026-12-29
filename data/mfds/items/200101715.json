@@ -17,10 +17,12 @@
    "revision_id": "200101715-5d0999fb",
    "content_sha256": "5d0999fb1cbedd067b133aa9ad1b9639cdf4a2463b9fadbac9fe93a5baa69dec",
    "ee_text": "악성 림프종(림프육종, 호지킨병 및 비호지킨병), 소화기암(위암, 간암, 직장암, 담낭 및 담관암, 결장암, 췌장암), 급성골수성백혈병, 연조직골육종, 유방암, 난소암, 폐암, 기관지암, 방광암, 윌름즈종양",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101715/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:16Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101715/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:08:08Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5d0999fb1cbedd067b133aa9ad1b9639cdf4a2463b9fadbac9fe93a5baa69dec",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101715/EE"
  ]
 }

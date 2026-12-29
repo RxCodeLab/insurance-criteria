@@ -28,10 +28,18 @@
    "revision_id": "202302651-693da71f",
    "content_sha256": "693da71f285dd03fdfb9c949537f10f971aa4bb4ae77730bd34630cfa1567fe0",
    "text": "만 12세 이상 및 성인 : 1일 2회, 1회 20 mL 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302651/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:31Z",
-   "last_observed_at": "2026-12-13T05:27:31Z"
+   "last_observed_at": "2026-12-13T05:27:31Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302651/UD",
+   "official_revision_date": "20230905"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T22:09:22Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "693da71f285dd03fdfb9c949537f10f971aa4bb4ae77730bd34630cfa1567fe0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302651/UD"
  ]
 }

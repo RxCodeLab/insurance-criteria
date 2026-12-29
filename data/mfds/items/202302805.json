@@ -28,10 +28,18 @@
    "revision_id": "202302805-a0886f72",
    "content_sha256": "a0886f72ddee7ff5147c4f7392da33728d3f028a83015f227212ca0f055a9154",
    "text": "이 약의 권장 용량은 1일 1회 5mg이다. 식사에 관계없이 투여할 수 있다. 인슐린 혹은 인슐린 분비촉진제(설포닐우레아 등)와 병용투여되는 경우 저혈당의 위험을 최소화시키기 위하여 더 낮은 용량의 인슐린 및 인슐린 분비촉진제 투여가 필요할 수도 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302805/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302805/UD",
+   "official_revision_date": "20230922"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T22:13:29Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "a0886f72ddee7ff5147c4f7392da33728d3f028a83015f227212ca0f055a9154",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302805/UD"
  ]
 }

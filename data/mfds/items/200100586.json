@@ -17,19 +17,22 @@
    "revision_id": "200100586-40ca8433",
    "content_sha256": "40ca8433d999b2c5c18ac3eb26e8a150b264e73060482948b0c19e515073179e",
    "ee_text": "1. 괴혈병의 예방과 치료 2. 비타민 C의 요구량이 증가하는 소모성 질환 1) 임신·수유기 및 병중 병후(병을 앓는 동안이나 회복 후)의 체력저하 2) 육체피로 3. 다음 질환 중 비타민 C 결핍으로 추정되는 경우 1) 잇몸출혈, 비출혈(코피), 혈뇨 등의 모세관출혈 2) 햇빛·피부병 등에 의한 색소침착(기미, 주근깨) 3) 흡수불량",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100586/EE",
+   "ee_doc_id": "15",
    "first_observed_at": "2026-08-28T13:23:58Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100586/EE",
+   "official_revision_date": "2019-08-26"
   },
   {
-   "revision_id": "200100586-1967e124",
-   "content_sha256": "1967e1240c697f255b2a93d3bda97fc34895ac0ee2d0d6ce74a34110003ff3e8",
-   "ee_text": "1) 임신·수유기 및 병중 병후의 체력저하 2) 육체피로 1) 잇몸출혈, 비출혈, 혈뇨 등의 모세관출혈 2) 햇빛·피부병 등에 의한 색소침착(기미, 주근깨) 3) 흡수불량",
+   "revision_id": "200100586-d6364daf",
+   "content_sha256": "d6364dafd482b9a3c21cf16c56518003f9b93087ddc4274d0d3c2a8e286bd9a6",
+   "ee_text": "1. 괴혈병의 예방과 치료 2. 비타민 C의 요구량이 증가하는 소모성 질환 1) 임신·수유기 및 병중 병후의 체력저하 2) 육체피로 3. 다음 질환 중 비타민 C 결핍으로 추정되는 경우 1) 잇몸출혈, 비출혈, 혈뇨 등의 모세관출혈 2) 햇빛·피부병 등에 의한 색소침착(기미, 주근깨) 3) 흡수불량",
    "ee_doc_id": "10",
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:58Z",
-   "last_observed_at": "2026-08-28T13:23:58Z"
+   "last_observed_at": "2026-08-28T13:23:58Z",
+   "normalizer_version": 3
   }
  ],
  "usage_revisions": [
@@ -42,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T21:59:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "40ca8433d999b2c5c18ac3eb26e8a150b264e73060482948b0c19e515073179e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100586/EE"
  ]
 }

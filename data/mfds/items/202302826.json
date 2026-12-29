@@ -38,10 +38,28 @@
    "revision_id": "202302826-5c4d9df1",
    "content_sha256": "5c4d9df11f76ed64cfd33f870f8b92a4591e3c490dc5dd1f7e17f5b6b8d3082e",
    "text": "환부(질환부위)에 1일 수회 적당량 바른다. 필요에 따라 드레싱 또는 붕대로 덮어 준다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302826/UD",
+   "doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302826/UD",
+   "official_revision_date": "20240130"
+  },
+  {
+   "revision_id": "202302826-a3833714",
+   "content_sha256": "a38337148191ca8c15f7faef98b5c23b475db95ef265aeefb1c50e5064635878",
+   "text": "환부에 1일 수회 환부에 적당량 바른다. 필요에 따라 드레싱 또는 붕대로 덮어 준다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20230926",
+   "first_observed_at": "2026-12-29T22:14:07Z",
+   "last_observed_at": "2026-12-29T22:14:07Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T22:14:07Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5c4d9df11f76ed64cfd33f870f8b92a4591e3c490dc5dd1f7e17f5b6b8d3082e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302826/UD"
  ]
 }

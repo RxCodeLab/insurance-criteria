@@ -28,10 +28,18 @@
    "revision_id": "202303001-26be41dc",
    "content_sha256": "26be41dc4318d4e2552b32f4e024806234f268afafe5965e6fc2c8a92bdfa795",
    "text": "캡슐제 제조시 의약품의 충전에 사용",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303001/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303001/UD",
+   "official_revision_date": "20231027"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T22:17:04Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "26be41dc4318d4e2552b32f4e024806234f268afafe5965e6fc2c8a92bdfa795",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303001/UD"
  ]
 }

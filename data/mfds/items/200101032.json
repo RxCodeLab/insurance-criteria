@@ -17,10 +17,12 @@
    "revision_id": "200101032-eb0bd1db",
    "content_sha256": "eb0bd1dbd305a78550edb02d4c2bbe5e347a913cb39d247ac2aba1e5fec55e88",
    "ee_text": "점액분비장애로 인한 급, 만성호흡기질환 : 급, 만성기관지염, 천식성기관지염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101032/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:03Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101032/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:03:33Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "eb0bd1dbd305a78550edb02d4c2bbe5e347a913cb39d247ac2aba1e5fec55e88",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101032/EE"
  ]
 }

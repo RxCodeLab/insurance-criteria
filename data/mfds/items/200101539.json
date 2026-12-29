@@ -17,10 +17,12 @@
    "revision_id": "200101539-a6165bb5",
    "content_sha256": "a6165bb543d3d1fbfb39a18db0813e9bfdef55fbb5703a31eada77c1df6f675b",
    "ee_text": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 식체(체함)(위체(체함)), 구역, 구토, 위통, 신트림",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101539/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:13Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101539/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:07:05Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a6165bb543d3d1fbfb39a18db0813e9bfdef55fbb5703a31eada77c1df6f675b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101539/EE"
  ]
 }

@@ -12,7 +12,7 @@
  "edi_code": "650500671",
  "atc_code": "B05XA03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200100636",
- "history_fetched_at": "2026-08-28T13:23:58Z",
+ "history_fetched_at": "2026-12-29T22:00:42Z",
  "revisions": [
   {
    "revision_id": "200100636-b79f3eae",
@@ -24,13 +24,14 @@
    "normalizer_version": 3
   },
   {
-   "revision_id": "200100636-d04b1aca",
-   "content_sha256": "d04b1aca90d61e28eed91b5681e782633cef15dc60a19e8e95c8ef3b33df7715",
-   "ee_text": "*키트주사제 주사제의 용해 희석제 *3% 주사제 전해질 및 수분의 빠른 공급 특히 다음과 같은 경우에 사용한다. - 저나트륨혈증 또는 저염소혈증 - 반복적인 관장에 의한 과량의 수분섭취 또는 경요도전립선절제술중 개방정맥동으로의 관류액 관류에 따라 세포외액이 격렬히 희석된 경우 - 중증 염분고갈시의 응급처치 *11.7% 주사제 전해질 보액의 전해질 보정(저나트륨혈증, 저염소혈증)",
+   "revision_id": "200100636-e1b3ed4e",
+   "content_sha256": "e1b3ed4e2746d82638eac976b97a42afc53abf87f26313945243ce06bed52611",
+   "ee_text": "*0.45, 0.9% 주사제 1. 수분 및 전해질 결핍시의 보급(나트륨 결핍, 염소 결핍) 2. 주사제의 용해 희석제 *키트주사제 주사제의 용해 희석제 *3% 주사제 전해질 및 수분의 빠른 공급 특히 다음과 같은 경우에 사용한다. - 저나트륨혈증 또는 저염소혈증 - 반복적인 관장에 의한 과량의 수분섭취 또는 경요도전립선절제술중 개방정맥동으로의 관류액 관류에 따라 세포외액이 격렬히 희석된 경우 - 중증 염분고갈시의 응급처치 *11.7% 주사제 전해질 보액의 전해질 보정(저나트륨혈증, 저염소혈증)",
    "ee_doc_id": "4",
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:58Z",
-   "last_observed_at": "2026-08-28T13:23:58Z"
+   "last_observed_at": "2026-08-28T13:23:58Z",
+   "normalizer_version": 3
   }
  ],
  "usage_revisions": [
@@ -43,5 +44,10 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b79f3eae45007703eafaaa92f7b12bbd91fbfdf1877d0e67f9f6272aba7026f8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100636/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202303014-8ffa43b8",
    "content_sha256": "8ffa43b8b13f38fbba2a013d067717019351801e8921f3a4cd4f092dfe75424f",
    "text": "성인에서의 상용량은 라베프라졸나트륨으로서 5mg을 1일 1회 경구 투여하는 것이다. - 간장애 환자 간경변 환자에서 간성뇌증의 이상반응이 보고되었다. 따라서 신중히 투여하여야 한다. - 소아 소아에 대한 안전성이 확립되어 있지 않다. - 고령자 간기능이 저하되어 있는 경우가 많으므로 신중히 투여한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303014/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303014/UD",
+   "official_revision_date": "20231030"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T22:17:09Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "8ffa43b8b13f38fbba2a013d067717019351801e8921f3a4cd4f092dfe75424f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303014/UD"
  ]
 }

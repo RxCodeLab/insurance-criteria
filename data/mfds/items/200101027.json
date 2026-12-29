@@ -17,10 +17,12 @@
    "revision_id": "200101027-b4182fd2",
    "content_sha256": "b4182fd2263c39dbb1420966ee399ae728977d28b346471ac45ae2b571220822",
    "ee_text": "혈전증에 의한 합병증을 포함한 혈전색전질환 예방과 치료 및 혈소판 응집억제 - 외과수술후 심부정맥 혈전증 및 폐색전증의 예방 - 동맥경화성 기능장애의 예방 - 불안정 협심증으로 인한 급성 심근경색의 예방 - 혈관수술후 혈전증 - 일과성 허혈에 의한 뇌혈관장애 또는 가역적 불완전 신경결핍을 나타내는 뇌혈관장애의 예방 및 증상개선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101027/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:02Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101027/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:03:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b4182fd2263c39dbb1420966ee399ae728977d28b346471ac45ae2b571220822",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101027/EE"
  ]
 }

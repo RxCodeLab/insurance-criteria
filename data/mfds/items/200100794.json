@@ -17,10 +17,12 @@
    "revision_id": "200100794-bd7dd901",
    "content_sha256": "bd7dd901e42e5b45eefef0a9123f9c295957c375b61b7520adc8a39e03444ee7",
    "ee_text": "- 감기 또는 알레르기성 및 혈관운동성 비염에 의한 다음증상의 완화 ; 재채기, 콧물, 코막힘, 눈물 - 부비동염에 의한 비충혈의 일시적 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100794/EE",
+   "ee_doc_id": "18",
    "first_observed_at": "2026-08-28T13:23:58Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100794/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:01:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bd7dd901e42e5b45eefef0a9123f9c295957c375b61b7520adc8a39e03444ee7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100794/EE"
  ]
 }

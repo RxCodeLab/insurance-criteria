@@ -17,10 +17,12 @@
    "revision_id": "200100638-d3b37f35",
    "content_sha256": "d3b37f3537ab321247f2e2d4b142f872d352cef8988cdf45924ed8ede02ba6f0",
    "ee_text": "(경구 : 정제) 다음의 경우 출혈의 방지 및 치료: 태반만출 후, 분만 후, 유산 후 출혈, 자궁퇴축부전 (주사제) 다음의 경우 출혈의 방지 및 치료: 태반만출 후, 분만 후, 제왕절개술 후, 유산 후 출혈, 자궁퇴축부전",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100638/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:56Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100638/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:00:43Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d3b37f3537ab321247f2e2d4b142f872d352cef8988cdf45924ed8ede02ba6f0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100638/EE"
  ]
 }

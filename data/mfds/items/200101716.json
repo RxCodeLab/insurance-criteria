@@ -17,10 +17,12 @@
    "revision_id": "200101716-4cfa3fab",
    "content_sha256": "4cfa3fab0e1c289606d741008aeffde7355b56d006030d4a155a5ea2a477fa53",
    "ee_text": "신기능검사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101716/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:16Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101716/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:08:09Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4cfa3fab0e1c289606d741008aeffde7355b56d006030d4a155a5ea2a477fa53",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101716/EE"
  ]
 }

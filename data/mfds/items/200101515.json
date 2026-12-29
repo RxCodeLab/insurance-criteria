@@ -17,10 +17,12 @@
    "revision_id": "200101515-ff1d3a59",
    "content_sha256": "ff1d3a599b7cf1c552a1a2af92f457fc5265c30b00434868aac2735898595421",
    "ee_text": "근골격계 질환에 수반하는 동통(통증)성 연축(뒤당김/수축) : 요배통증(허리, 등 통증), 경견완증후군(목어깨팔증후군), 견관절(어깨관절) 주위염, 변행성 척추증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101515/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:12Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101515/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:06:36Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ff1d3a599b7cf1c552a1a2af92f457fc5265c30b00434868aac2735898595421",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101515/EE"
  ]
 }

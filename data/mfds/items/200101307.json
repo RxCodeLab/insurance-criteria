@@ -17,10 +17,12 @@
    "revision_id": "200101307-413ea307",
    "content_sha256": "413ea307433834a45a24b90d8be60cfec2c2f350f64522516700365b13507b4e",
    "ee_text": "1. 각종 질환에 따르는 급성 저혈압 또는 쇽의 보조치료(심근경색에 의한 쇽, 패혈증으로 인한 쇽, 아나필락시성쇽, 순환 혈액량 저하에 따르는 급성 저혈압 또는 쇽, 전신마취시의 급성 저혈압 등) 2. 심정지의 보조치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101307/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:05Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101307/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:04:55Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "413ea307433834a45a24b90d8be60cfec2c2f350f64522516700365b13507b4e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101307/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200101513-1ef5de1e",
    "content_sha256": "1ef5de1e6d29176dc1ca23d76a677fd1a6fe8160f4d6e7a5d3fb7c2123239296",
    "ee_text": "1. 대뇌외상증후군(어지러움, 두통)의 개선 2. 허혈성 뇌경색 3. 고령자의 인지력 장애(집중력.기억력 장애) 증상의 개선",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101513/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:12Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101513/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:06:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1ef5de1e6d29176dc1ca23d76a677fd1a6fe8160f4d6e7a5d3fb7c2123239296",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101513/EE"
  ]
 }

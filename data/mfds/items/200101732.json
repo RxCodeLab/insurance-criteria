@@ -17,10 +17,12 @@
    "revision_id": "200101732-85d2351b",
    "content_sha256": "85d2351b61a14eee364d1c0c1a2baf680df4aee523c4ba8b2f20d2e08214279c",
    "ee_text": "기관지 천식, 만성폐쇄성기관지염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101732/EE",
+   "ee_doc_id": "19",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:16Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101732/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:08:10Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "85d2351b61a14eee364d1c0c1a2baf680df4aee523c4ba8b2f20d2e08214279c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101732/EE"
  ]
 }

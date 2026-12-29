@@ -17,10 +17,12 @@
    "revision_id": "200101326-7516a10a",
    "content_sha256": "7516a10aea063f60f5a54596988b289dc79981ca36002810e7b7f2af5bab7351",
    "ee_text": "1. 플루오로우라실 치료 후 재발성, 진행성인 전이성 직장암 또는 결장암 2. 선행요법 경험이 없는 진행성 직장암 또는 결장암 환자에 플루오로우라실 및 폴리네이트칼슘과 병용요법 3. 위암(수술불능 또는 재발) 4. 소세포폐암 5. 진행성 비소세포폐암",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101326/EE",
+   "ee_doc_id": "23",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:06Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101326/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T22:05:25Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7516a10aea063f60f5a54596988b289dc79981ca36002810e7b7f2af5bab7351",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101326/EE"
  ]
 }

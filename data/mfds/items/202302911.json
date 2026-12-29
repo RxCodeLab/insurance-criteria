@@ -28,10 +28,18 @@
    "revision_id": "202302911-c7f223fd",
    "content_sha256": "c7f223fdafeb989daa537fbfbecbcc8704cada29e3c1bf0283843c09a258f88e",
    "text": "성인 : 이 약을 4-6시간 간격으로 결막낭내에 1-2방울 점안한다. 초기 24-48시간 동안은 2시간 간격으로 1-2방울 투여하고 증상이 개선되면 점차 감량하조기에 투여중지하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302911/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302911/UD",
+   "official_revision_date": "20231013"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T22:15:13Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "c7f223fdafeb989daa537fbfbecbcc8704cada29e3c1bf0283843c09a258f88e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302911/UD"
  ]
 }
