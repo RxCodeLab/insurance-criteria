@@ -12,7 +12,15 @@
  "edi_code": "642302861",
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199600297",
+ "material_name": "총량 : 1앰플2밀리리터|성분명 : 디클로페낙나트륨|분량 : 75|단위 : 밀리그램|규격 : KP|성분정보 :",
+ "pack_unit": "2밀리리터 x 50앰플",
+ "chart": "무색 또는 미황색의 액체가 충전된 갈색 앰플제",
  "history_fetched_at": "2026-12-16T06:15:07Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a0f80c2bc9ca12244b97415319098c266d9e08e656f9d3eeee3e777647853ea1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600297/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199600297-a0f80c2b",
@@ -36,10 +44,5 @@
    "first_observed_at": "2026-12-13T05:25:11Z",
    "last_observed_at": "2026-12-13T05:25:11Z"
   }
- ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a0f80c2bc9ca12244b97415319098c266d9e08e656f9d3eeee3e777647853ea1",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199600297/EE"
  ]
 }

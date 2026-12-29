@@ -12,15 +12,20 @@
  "edi_code": "649800311",
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200103036",
+ "material_name": "총량 : 1밀리리터 중|성분명 : 디클로페낙β-디메틸아미노에탄올|분량 : 45|단위 : 밀리그램|규격 : KP|성분정보 :",
+ "pack_unit": "1앰플(2mL)×100",
+ "chart": "갈색 앰플에 든 무색 ~ 미황색의 투명한 액",
  "revisions": [
   {
    "revision_id": "200103036-b93f8791",
    "content_sha256": "b93f8791a8a7d77a05484978290b89531cbc43ec3c06fd22e22dd6e0297224c2",
    "ee_text": "다음 질환에 사용할 수 있다. 1. 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염 2. 외상후ㆍ수술후 염증 및 동통, 급성통풍, 신 및 간산통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103036/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:33Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103036/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +38,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:40:24Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b93f8791a8a7d77a05484978290b89531cbc43ec3c06fd22e22dd6e0297224c2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103036/EE"
  ]
 }

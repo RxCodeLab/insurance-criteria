@@ -17,10 +17,12 @@
    "revision_id": "200005803-09e9cb40",
    "content_sha256": "09e9cb40a20ae65c7cba1e8b806a9ec8812ddca7f1a18225b40f7fdb1b35a6d0",
    "ee_text": "체질이 허약한 사람으로 쉽게 피로를 느끼고 흥분하기 쉬운 사람의 다음과 같은 증상 : 신경질, 불면증, 소아야뇨증, 야제증(夜啼症, 어린이가 밤에 우는 증상), 눈의 피로",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005803/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005803/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:49:18Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "09e9cb40a20ae65c7cba1e8b806a9ec8812ddca7f1a18225b40f7fdb1b35a6d0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005803/EE"
  ]
 }

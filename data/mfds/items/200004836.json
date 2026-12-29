@@ -17,10 +17,12 @@
    "revision_id": "200004836-c9320aef",
    "content_sha256": "c9320aef27e8708e4aabb24dfab6578b17ecc961a3430682aa74c9aceafb4ae4",
    "ee_text": "긁힌 상처, 베인 상처, 창상면의 살균·소독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004836/EE",
+   "ee_doc_id": "16",
    "first_observed_at": "2026-08-28T13:23:56Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004836/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:43:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c9320aef27e8708e4aabb24dfab6578b17ecc961a3430682aa74c9aceafb4ae4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004836/EE"
  ]
 }

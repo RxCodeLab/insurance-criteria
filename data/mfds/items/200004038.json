@@ -17,10 +17,12 @@
    "revision_id": "200004038-740071b1",
    "content_sha256": "740071b116a6732717c496a74e3222808ddee341760d076fc705f761ba64d02c",
    "ee_text": "1. 고콜레스테롤 혈증의 개선 2. 고콜레스테롤 혈증에 수반되는 말초혈행장애(수족냉증,저림)의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004038/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-28T13:23:55Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004038/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:40:30Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "740071b116a6732717c496a74e3222808ddee341760d076fc705f761ba64d02c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004038/EE"
  ]
 }

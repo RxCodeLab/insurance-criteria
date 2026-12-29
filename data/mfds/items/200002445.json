@@ -12,6 +12,15 @@
  "edi_code": "645600641",
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200002445",
+ "material_name": "총량 : 1밀리리터 중|성분명 : 디클로페낙β-디메틸아미노에탄올|분량 : 45|단위 : 밀리그램|규격 : KP|성분정보 :",
+ "pack_unit": "2ml/앰플 x 50",
+ "chart": "무색 내지 미황색의 투명한 용액이 든 갈색 앰플",
+ "history_fetched_at": "2026-12-25T18:51:59Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b93f8791a8a7d77a05484978290b89531cbc43ec3c06fd22e22dd6e0297224c2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002445/EE"
+ ],
  "revisions": [
   {
    "revision_id": "200002445-b93f8791",
@@ -35,11 +44,5 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
- ],
- "history_fetched_at": "2026-12-25T18:51:59Z",
- "history_fetched_at_verified": true,
- "history_revision": [
-  "b93f8791a8a7d77a05484978290b89531cbc43ec3c06fd22e22dd6e0297224c2",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200002445/EE"
  ]
 }

@@ -38,10 +38,28 @@
    "revision_id": "202301701-912e4217",
    "content_sha256": "912e42175abd7398149c25af80896da46960a5d4b726dab573f5f6fe7e553f24",
    "text": "저녁에 적용 부위에 적당량을 바른 후 다음날 아침 물로 씻어 제거한다. 발한(땀이 남)이 멈출 때까지는 매일 밤 한번씩 사용하고 증상이 호전(나아짐)될 경우에는 일주일에 1～2회로 줄인다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301701/UD",
+   "doc_id": "3",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:28Z",
-   "last_observed_at": "2026-12-13T05:27:28Z"
+   "last_observed_at": "2026-12-13T05:27:28Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301701/UD",
+   "official_revision_date": "20231130"
+  },
+  {
+   "revision_id": "202301701-1beec46d",
+   "content_sha256": "1beec46d40d67038e93c04dbfc33dd5d77da64781c3201a6805c35e22d2f1c5e",
+   "text": "저녁에 적용 부위에 적당량을 바른 후 다음날 아침 물로 씻어 제거한다. 발한이 멈출 때까지는 매일 밤 한번씩 사용하고 증상이 호전될 경우에는 일주일에 1～2회로 줄인다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20230530",
+   "first_observed_at": "2026-12-28T22:51:20Z",
+   "last_observed_at": "2026-12-28T22:51:20Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-28T22:51:20Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "912e42175abd7398149c25af80896da46960a5d4b726dab573f5f6fe7e553f24",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301701/UD"
  ]
 }

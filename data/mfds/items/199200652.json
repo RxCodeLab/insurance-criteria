@@ -12,6 +12,9 @@
  "edi_code": "650500521",
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199200652",
+ "material_name": "총량 : 1mL 중|성분명 : 디클로페낙나트륨|분량 : 37.5|단위 : 밀리그램|규격 : 별규|성분정보 :",
+ "pack_unit": "50앰플/상자[2밀리리터/앰플*50]",
+ "chart": "갈색 앰플내에 무색-거의 무색의 맑은액이 든 주사제.",
  "history_fetched_at": "2026-12-11T08:31:45Z",
  "history_fetched_at_verified": true,
  "history_revision": [

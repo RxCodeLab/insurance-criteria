@@ -28,10 +28,18 @@
    "revision_id": "202301717-30677e05",
    "content_sha256": "30677e057a07a15a096a262bd47c4d1c7eb12d70183225e77c7e7ecf359479e4",
    "text": "이 약의 최적 1일 용량은 혈청 칼슘 수치를 근거로 환자별로 신중히 결정되어야 한다. 초기용량은 칼시페디올로서 1주 300~350μg으로 매일 또는 격일 투여한다. 생화학적 검사치 및 임상증상에 충분한 반응이 나타나지 않을 경우, 4주 간격으로 용량을 증량한다. 용량 결정을 위한 적정기간 중 혈청 칼슘 수치는 매주 측정되어야 하고, 고칼슘혈증이 발생되면 혈청 칼슘 수치가 정상으로 돌아올 때까지 투여를 중지해야 한다. 정상 혈청 칼슘 수치로 측정된 일부의 환자는 이 약으로서 20μg을 격일로, 대부분의 환자는 50~100μg을 매일, 또는 100~200μg을 격일로 투여한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301717/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:29Z",
-   "last_observed_at": "2026-12-13T05:27:29Z"
+   "last_observed_at": "2026-12-13T05:27:29Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301717/UD",
+   "official_revision_date": "20230531"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-28T22:51:35Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "30677e057a07a15a096a262bd47c4d1c7eb12d70183225e77c7e7ecf359479e4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301717/UD"
  ]
 }

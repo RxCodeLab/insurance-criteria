@@ -17,10 +17,12 @@
    "revision_id": "200005676-37f4bfaa",
    "content_sha256": "37f4bfaadfba85ef92b018a0ace6a9ec54b9abf8c6d82a4c6e9ec88ba74434f2",
    "ee_text": "정신불안이 있고, 두근거림, 불면 등을 동반하는 다음의 증상 : 고혈압의 동반증상(두근거림, 불안, 불면), 신경과민, 갱년기 신경과민, 야제증(夜啼症, 어린이가 밤에 우는 증상)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005676/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:56Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005676/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:48:08Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "37f4bfaadfba85ef92b018a0ace6a9ec54b9abf8c6d82a4c6e9ec88ba74434f2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005676/EE"
  ]
 }

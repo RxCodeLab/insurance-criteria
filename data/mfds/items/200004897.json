@@ -17,10 +17,12 @@
    "revision_id": "200004897-dc6fe82c",
    "content_sha256": "dc6fe82c855b888c0a04641417ebd9805e3316d9a4bb7e6de4af5b818dc5ae3f",
    "ee_text": "유기인 제제의 중독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004897/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:20Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004897/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:43:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "dc6fe82c855b888c0a04641417ebd9805e3316d9a4bb7e6de4af5b818dc5ae3f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004897/EE"
  ]
 }

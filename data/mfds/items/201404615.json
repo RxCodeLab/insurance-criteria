@@ -12,16 +12,21 @@
  "edi_code": "649404640",
  "atc_code": "M01AE19",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201404615",
- "history_fetched_at": "2026-08-27T12:15:04Z",
+ "material_name": "총량 : 1정(240.02mg) 중|성분명 : 록소프로펜나트륨수화물|분량 : 68.1|단위 : 밀리그램|규격 : JP|성분정보 : 무수물로서 60mg",
+ "pack_unit": "30정/병,100정/병",
+ "chart": "연분홍의 원형정제",
+ "history_fetched_at": "2026-12-28T22:40:25Z",
  "revisions": [
   {
    "revision_id": "201404615-0199c0f1",
    "content_sha256": "0199c0f1a44ff2f36de4baa9bafddfb01047663df7d53999fc8ca74070d62d2a",
    "ee_text": "1. 다음 질환 및 증상의 소염ㆍ진통 만성 류마티스관절염, 골관절염(퇴행관절염), 요통, 견관절주위염, 경견완증후군 2. 수술후, 외상(상처)후 및 발치(이를 뽑는)후의 소염ㆍ진통 3. 다음 질환의 해열ㆍ진통 급성 상기도염(급성기관지염을 수반한 급성 상기도염을 포함)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404615/EE",
+   "ee_doc_id": "4",
    "first_observed_at": "2026-08-27T12:15:04Z",
    "last_observed_at": "2026-11-28T21:15:19Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404615/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +39,10 @@
    "first_observed_at": "2026-12-13T05:25:56Z",
    "last_observed_at": "2026-12-13T05:25:56Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0199c0f1a44ff2f36de4baa9bafddfb01047663df7d53999fc8ca74070d62d2a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/201404615/EE"
  ]
 }

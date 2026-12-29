@@ -17,10 +17,12 @@
    "revision_id": "200005684-a7ca55d6",
    "content_sha256": "a7ca55d6efca1caf1958cfe67e97f94fa06595fa306ec7ba7002c51cf86a1941",
    "ee_text": "허리 부위 부종(부기), 기침",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005684/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005684/EE",
+   "official_revision_date": "2019-03-26"
   },
   {
    "revision_id": "200005684-74c2d867",
@@ -51,5 +53,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:48:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a7ca55d6efca1caf1958cfe67e97f94fa06595fa306ec7ba7002c51cf86a1941",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005684/EE"
  ]
 }

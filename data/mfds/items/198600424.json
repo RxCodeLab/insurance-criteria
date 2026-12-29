@@ -12,6 +12,9 @@
  "edi_code": "654000481",
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198600424",
+ "material_name": "총량 : 1 앰플 (2mL) 중|성분명 : 디클로페낙나트륨|분량 : 75.0|단위 : 밀리그램|규격 : USP|성분정보 :",
+ "pack_unit": "2ml/앰플 x 50",
+ "chart": "무색 또는 미황색의 액체가 충진된 갈색 앰플제임.",
  "history_fetched_at": "2026-12-07T18:51:09Z",
  "history_fetched_at_verified": true,
  "history_revision": [

@@ -12,16 +12,27 @@
  "edi_code": "671707620",
  "atc_code": "B01AF03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202204317",
+ "material_name": "총량 : 1정416밀리그램|성분명 : 에독사반베실산염수화물|분량 : 79.29|단위 : 밀리그램|규격 : 별규|성분정보 : 에독사반(으)로서 60 밀리그램",
+ "pack_unit": "30정/병",
+ "chart": "노란색의 원형 필름코팅정",
  "revisions": [
   {
    "revision_id": "202204317-a47a9c2c",
    "content_sha256": "a47a9c2c07a8c3ab5c8bb702bcd5113465a99a4c6f5f2f3ae5db55cbc0eee55b",
    "ee_text": "1. 비판막성 심방세동 환자에서 뇌졸중 및 전신색전증의 위험 감소 2. 심재성 정맥혈전증 및 폐색전증의 치료 3. 심재성 정맥혈전증 및 폐색전증의 재발 위험 감소",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204317/EE",
+   "ee_doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:47:37Z",
-   "last_observed_at": "2026-12-13T05:27:24Z"
+   "last_observed_at": "2026-12-13T05:27:24Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204317/EE",
+   "official_revision_date": "2022-12-01"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-22T19:42:55Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f6edd8357fa0b4ba4fa28bffc87d9195d376d75ffe1a90ac8f0667638a3e575d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204317/UD"
  ],
  "usage_revisions": [
   {
@@ -44,10 +55,10 @@
    "last_observed_at": "2026-12-22T19:42:55Z"
   }
  ],
- "usage_history_fetched_at": "2026-12-22T19:42:55Z",
- "usage_history_fetched_at_verified": true,
- "usage_history_revision": [
-  "f6edd8357fa0b4ba4fa28bffc87d9195d376d75ffe1a90ac8f0667638a3e575d",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204317/UD"
+ "history_fetched_at": "2026-12-28T22:40:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a47a9c2c07a8c3ab5c8bb702bcd5113465a99a4c6f5f2f3ae5db55cbc0eee55b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202204317/EE"
  ]
 }

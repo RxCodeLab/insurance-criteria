@@ -17,10 +17,12 @@
    "revision_id": "200005857-6627fbda",
    "content_sha256": "6627fbda4b28fe75cb3a8767f392d791859df42170c9e5f5bc7c354e0aa793ec",
    "ee_text": "명치가 답답하고, 때때로 구역, 구토가 있고, 식욕부진(식욕감퇴) 하며, 배에서 소리가 나고, 묽은 변 또는 설사 경향이 있는 사람의 다음 증상 : 급·만성 위장카타르, 발효설사, 소화불량, 위하수(위처짐), 신경성 위염, 위장허약, 숙취, 트림, 속쓰림, 구내염(입안염), 신경과민",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005857/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005857/EE",
+   "official_revision_date": "2019-04-30"
   },
   {
    "revision_id": "200005857-f3bb9f81",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:50:28Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6627fbda4b28fe75cb3a8767f392d791859df42170c9e5f5bc7c354e0aa793ec",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005857/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200005812-b2e37eb4",
    "content_sha256": "b2e37eb4ee9e771d901972f7ec637b8aab29719e47c719d5d656f8cae06b128b",
    "ee_text": "피부가 건조하고 안색이 좋지 않은 체질로 위장장애가 없는 사람의 다음 증상 : 산후 또는 유산 후의 피로회복, 월경불순, 냉증, 동창(언 상처), 기미",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005812/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005812/EE",
+   "official_revision_date": "2021-07-22"
   },
   {
    "revision_id": "200005812-7b1f93e0",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:49:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b2e37eb4ee9e771d901972f7ec637b8aab29719e47c719d5d656f8cae06b128b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005812/EE"
  ]
 }

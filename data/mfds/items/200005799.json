@@ -17,10 +17,12 @@
    "revision_id": "200005799-e88cb64f",
    "content_sha256": "e88cb64fb4075af0760104dae5a1465efd0f922aca444df5f57f8aecb96172cc",
    "ee_text": "체질이 허약한 여성으로 어깨가 결리며 피로하기 쉽고, 정신불안 등의 정신신경증상, 때때로 변비가 있는 사람의 다음 증상 : 냉증, 허약체질, 월경불순, 월경곤란, 갱년기장애",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005799/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005799/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:49:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e88cb64fb4075af0760104dae5a1465efd0f922aca444df5f57f8aecb96172cc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005799/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200004840-af60da01",
    "content_sha256": "af60da01727ee4318c45dcfe5ffd14ddcba6e0c56b393c27cef9e4a1ab1c1ab2",
    "ee_text": "(4% 액제) 수술시 수술자 및 보건위생종사자의 손 소독 (5% 액제) - 손 및 피부의 소독 - 수술부위의 피부소독 - 의료용구의 소독 - 가구, 기구 등의 소독 - 피부의 창상부위 소독 (20% 액제) - 손 및 피부의 소독 - 수술부위의 피부소독 - 의료용구의 소독 - 가구, 기구 등의 소독 - 피부의 창상부위 소독 - 산부인과, 비뇨기과에서의 외음, 외성기의 피부소독 (크림제) 좁은 범위 피부의 창상부위 소독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004840/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:56Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004840/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:43:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "af60da01727ee4318c45dcfe5ffd14ddcba6e0c56b393c27cef9e4a1ab1c1ab2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004840/EE"
  ]
 }

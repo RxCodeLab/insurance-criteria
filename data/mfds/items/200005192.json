@@ -17,10 +17,12 @@
    "revision_id": "200005192-9bb6189f",
    "content_sha256": "9bb6189f24cc1843a73e1043ef6a2d827f48b82dcc399cc2bce7a8e9f2a3c7a7",
    "ee_text": "부비동염, 만성비염, 만성편도염, 여드름",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005192/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:56Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005192/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:44:09Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9bb6189f24cc1843a73e1043ef6a2d827f48b82dcc399cc2bce7a8e9f2a3c7a7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005192/EE"
  ]
 }

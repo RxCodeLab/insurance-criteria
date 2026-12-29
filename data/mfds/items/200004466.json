@@ -17,10 +17,12 @@
    "revision_id": "200004466-43b4cd9e",
    "content_sha256": "43b4cd9edb2eda2fff43d56bbe3d7f8b80df40509734e7331c66b2517844c3a1",
    "ee_text": "정력감퇴, 음위증, 음부소양증(세균 또는 진균 감염 제외), 요통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004466/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:56Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004466/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:41:50Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "43b4cd9edb2eda2fff43d56bbe3d7f8b80df40509734e7331c66b2517844c3a1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004466/EE"
  ]
 }

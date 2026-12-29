@@ -12,6 +12,9 @@
  "edi_code": "649803111",
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198701689",
+ "material_name": "총량 : 1밀리리터 중|성분명 : 디클로페낙나트륨|분량 : 37.5|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 1밀리리터 중|성분명 : 디클로페낙나트륨|분량 : 37.5|단위 : 밀리그램|규격 : USP|성분정보 :",
+ "pack_unit": "1앰플(2mL) x 100, (수출용) 1앰플(2mL) x 50",
+ "chart": "무색투명한 용액이 든 무색투명한 앰플 (수출용: 무색투명한 용액이 든 갈색앰플)",
  "history_fetched_at": "2026-12-07T20:09:10Z",
  "history_fetched_at_verified": true,
  "history_revision": [

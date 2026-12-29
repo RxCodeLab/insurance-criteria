@@ -17,10 +17,12 @@
    "revision_id": "200005809-4b8747cc",
    "content_sha256": "4b8747cc774c5d1643a02ec6f22510f9e130a136a053115136e46ab97967eeba",
    "ee_text": "위장이 허약하며 하지(다리)가 냉하고 어지러움, 두통 등의 증상",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005809/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005809/EE",
+   "official_revision_date": "2019-05-02"
   },
   {
    "revision_id": "200005809-53376cf5",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:49:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4b8747cc774c5d1643a02ec6f22510f9e130a136a053115136e46ab97967eeba",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005809/EE"
  ]
 }

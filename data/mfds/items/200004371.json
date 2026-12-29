@@ -17,10 +17,12 @@
    "revision_id": "200004371-f19822d8",
    "content_sha256": "f19822d80032c24234e5e9c4d971621239cb9e4e61ceed17ca39ab10c4c971ce",
    "ee_text": "- 위궤양, 십이지장궤양 - 미란성 또는 궤양성 위식도역류질환 - 위식도역류질환의 증상 완화 - 위식도역류질환의 장기간 유지요법 - 헬리코박터필로리에 감염된 소화기 궤양 환자에 대한 항생제 병용요법 - 졸링거 엘리슨 증후군",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004371/EE",
+   "ee_doc_id": "22",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:15Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004371/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:41:49Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f19822d80032c24234e5e9c4d971621239cb9e4e61ceed17ca39ab10c4c971ce",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200004371/EE"
  ]
 }

@@ -12,7 +12,15 @@
  "edi_code": "657801731",
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199702363",
+ "material_name": "총량 : 1밀리리터 중|성분명 : 디클로페낙나트륨|분량 : 37.5|단위 : 밀리그램|규격 : USP|성분정보 :",
+ "pack_unit": "2mL/앰플 x 50앰플",
+ "chart": "무색투명한 용액이 든 갈색의 앰플",
  "history_fetched_at": "2026-12-20T02:00:43Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a0f80c2bc9ca12244b97415319098c266d9e08e656f9d3eeee3e777647853ea1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702363/EE"
+ ],
  "revisions": [
   {
    "revision_id": "199702363-a0f80c2b",
@@ -36,10 +44,5 @@
    "first_observed_at": "2026-12-13T05:25:12Z",
    "last_observed_at": "2026-12-13T05:25:12Z"
   }
- ],
- "history_fetched_at_verified": true,
- "history_revision": [
-  "a0f80c2bc9ca12244b97415319098c266d9e08e656f9d3eeee3e777647853ea1",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/199702363/EE"
  ]
 }

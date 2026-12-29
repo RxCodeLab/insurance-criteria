@@ -12,16 +12,21 @@
  "edi_code": "",
  "atc_code": "M01AB05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200807920",
- "history_fetched_at": "2026-08-27T12:41:30Z",
+ "material_name": "총량 : 1밀리리터 중|성분명 : 디클로페낙나트륨|분량 : 25.0|단위 : 밀리그램|규격 : USP|성분정보 :",
+ "pack_unit": "3mL × 5앰플",
+ "chart": "무색투명한 액이 들어있는 무색투명한 앰플",
+ "history_fetched_at": "2026-12-28T22:40:25Z",
  "revisions": [
   {
    "revision_id": "200807920-49f4a285",
    "content_sha256": "49f4a28523a84f452522dbac87014cb43c2e223886393e866479333e0e74f736",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 수술후 . 외상후 염증 및 동통, 급성통풍, 신 및 간산통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807920/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-27T12:41:30Z",
    "last_observed_at": "2026-11-28T21:15:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807920/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +39,10 @@
    "first_observed_at": "2026-12-13T05:25:35Z",
    "last_observed_at": "2026-12-13T05:25:35Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "49f4a28523a84f452522dbac87014cb43c2e223886393e866479333e0e74f736",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200807920/EE"
  ]
 }

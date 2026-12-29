@@ -17,10 +17,12 @@
    "revision_id": "200005841-cc18cd96",
    "content_sha256": "cc18cd96c1dba4c8e2785459346849fc1749c35e6bcc279cbdeff35e480b58f5",
    "ee_text": "허약체질, 피로회복, 과로, 자한(自汗, 정신이 멀쩡하고 움직이지도 않았는데 저절로 땀이 나는 증상), 병중병후(병을 앓는 동안이나 회복 후)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005841/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005841/EE",
+   "official_revision_date": "2021-07-22"
   },
   {
    "revision_id": "200005841-ff9e97e1",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-28T22:49:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cc18cd96c1dba4c8e2785459346849fc1749c35e6bcc279cbdeff35e480b58f5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005841/EE"
  ]
 }

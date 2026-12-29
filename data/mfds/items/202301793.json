@@ -28,10 +28,18 @@
    "revision_id": "202301793-031ec045",
    "content_sha256": "031ec045479eec592c5639dfca881bd8408b506a13e27d691a6dadff87ed5039",
    "text": "이 약은 로베글리타존황산염 0.5 mg과 시타글립틴 100 mg을 투여하는 제2형 당뇨병 환자에게 식사와 관계없이 1일 1회 1정 투여할 수 있다. 특수 집단 신장애 환자 이 약 투여 전 및 투여 후 주기적으로 신장기능의 평가가 권장된다. - 추정 사구체 여과율[estimated glomerular filtration rate(eGFR)]이 45 mL/min/1.73m2 이상인 경우 용량 조절은 필요하지 않다. - 추정 사구체 여과율(eGFR)이 45 mL/min/1.73 m2 미만인 경우에는 이 약이 권장되지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301793/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:29Z",
-   "last_observed_at": "2026-12-13T05:27:29Z"
+   "last_observed_at": "2026-12-13T05:27:29Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301793/UD",
+   "official_revision_date": "20230609"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-28T22:52:41Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "031ec045479eec592c5639dfca881bd8408b506a13e27d691a6dadff87ed5039",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202301793/UD"
  ]
 }
