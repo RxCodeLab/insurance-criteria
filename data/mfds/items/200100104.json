@@ -17,10 +17,12 @@
    "revision_id": "200100104-8048aa1e",
    "content_sha256": "8048aa1e9cce20e69987f4b8771484976a1301f2a224aedb9e46c05d1bdcdd43",
    "ee_text": "1. 중증 감염증으로서 원인균의 결정을 기다리기가 곤란한 질환 : 세균성폐염, 기관지폐염 2. 혼합감염이라고 충분히 고려되거나 원인균의 결정이 곤란한 질환 : 기관지 확장증·만성기관지염·폐기종 및 기관지천식의 감염시, 폐화농증, 농흉, 폐결핵2차감염 3. 복잡성 요로감염증(카테터를 유치한 경우는 제외한다.)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100104/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:47Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100104/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:16:52Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8048aa1e9cce20e69987f4b8771484976a1301f2a224aedb9e46c05d1bdcdd43",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100104/EE"
  ]
 }

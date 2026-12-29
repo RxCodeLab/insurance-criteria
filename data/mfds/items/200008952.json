@@ -17,10 +17,12 @@
    "revision_id": "200008952-40add6b9",
    "content_sha256": "40add6b93c1a3951fe37c9a48e84e4ec004c82394a4dc52fc36ff65dd0a8eb6f",
    "ee_text": "다음 질환의 증상 완화 1. 알레르기성 비염 2. 만성 특발성 두드러기",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008952/EE",
+   "ee_doc_id": "16",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:37Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008952/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:12:50Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "40add6b93c1a3951fe37c9a48e84e4ec004c82394a4dc52fc36ff65dd0a8eb6f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008952/EE"
  ]
 }

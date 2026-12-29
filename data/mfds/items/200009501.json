@@ -17,10 +17,12 @@
    "revision_id": "200009501-0af612aa",
    "content_sha256": "0af612aab9a245135fd5aa14c9b9344043c0c127e6dced8a5d0c155e7fd59abd",
    "ee_text": "1. 식욕부진, 자양 강장, 허약체질, 만성 알코올 중독시 2. 육체피로, 병중·병후, 발열성 소모성 질환, 임신·수유기 등의 영양 보급",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009501/EE",
+   "ee_doc_id": "2",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009501/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:15:29Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0af612aab9a245135fd5aa14c9b9344043c0c127e6dced8a5d0c155e7fd59abd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009501/EE"
  ]
 }

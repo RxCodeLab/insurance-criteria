@@ -21,6 +21,16 @@
    "first_observed_at": "2026-08-28T13:23:58Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
    "normalizer_version": 3
+  },
+  {
+   "revision_id": "200100331-69eac9aa",
+   "content_sha256": "69eac9aaa773ad89e9bffce4baefc99a23cdf78b5bf7cbfca8e0418ab76c2e83",
+   "ee_text": "1. 당이 포함되어 있지 않는 투석액으로는 혈당치 관리가 곤란한 환자 2. 다른 탄산수소형 투석액으로는 고칼륨혈증, 고마그네슘혈증의 개선이 불충분한 경우 또는 고칼슘혈증을 일으킬 수 있는 경우",
+   "ee_doc_id": "29",
+   "normalizer_version": 3,
+   "official_revision_date": "2005-07-30",
+   "first_observed_at": "2026-12-29T20:18:16Z",
+   "last_observed_at": "2026-12-29T20:18:16Z"
   }
  ],
  "usage_revisions": [
@@ -33,5 +43,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:18:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c236cb4deaff55bb62635d616a3fc7beb7e5ad714b771744d9fad516c77f93c6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100331/EE"
  ]
 }

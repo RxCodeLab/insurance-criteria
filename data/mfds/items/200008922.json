@@ -17,10 +17,12 @@
    "revision_id": "200008922-81a0436f",
    "content_sha256": "81a0436f43d184fc26d5bcd33fb3260c0fd166ca6f5a0de23fd22e5393beaea8",
    "ee_text": "가. 부신 신티그램에 의한 부신 질환 부위의 위치 진단",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008922/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:35Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008922/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:12:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "81a0436f43d184fc26d5bcd33fb3260c0fd166ca6f5a0de23fd22e5393beaea8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008922/EE"
  ]
 }

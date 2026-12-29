@@ -17,10 +17,12 @@
    "revision_id": "200008757-970431f8",
    "content_sha256": "970431f8b55f75e171f3e6e0ed078535fceeb0db94dc809be0034562fb6b9ae0",
    "ee_text": "의료기구 (내시경 등)의 살균소독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008757/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:31Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008757/EE",
+   "official_revision_date": "2019-11-25"
   },
   {
    "revision_id": "200008757-2a4c96f9",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:11:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "970431f8b55f75e171f3e6e0ed078535fceeb0db94dc809be0034562fb6b9ae0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008757/EE"
  ]
 }

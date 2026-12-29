@@ -17,10 +17,12 @@
    "revision_id": "200008737-de697a45",
    "content_sha256": "de697a45a95b218fc40d6c5da58543200a3d5ffb52b5dc0e22583dc2780b7cb4",
    "ee_text": "1. 호지킨병 2. 특이형의 비호지킨림프종 3. 만성림프모구백혈병 4. Waldenstrom´s 거대글로불린혈증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008737/EE",
+   "ee_doc_id": "17",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:30Z",
-   "last_observed_at": "2026-12-13T05:25:14Z"
+   "last_observed_at": "2026-12-13T05:25:14Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008737/EE",
+   "official_revision_date": "2023-01-30"
   },
   {
    "revision_id": "200008737-8a1d2c27",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:11:04Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "de697a45a95b218fc40d6c5da58543200a3d5ffb52b5dc0e22583dc2780b7cb4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008737/EE"
  ]
 }

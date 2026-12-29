@@ -17,10 +17,12 @@
    "revision_id": "200009030-7df485fc",
    "content_sha256": "7df485fc7c4b27de896e03689b8becc30a29aedc5f85aabb03a9487f137519ae",
    "ee_text": "1) 안압상승 2) 만성 개방각 녹내장",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009030/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:39Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009030/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:13:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7df485fc7c4b27de896e03689b8becc30a29aedc5f85aabb03a9487f137519ae",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009030/EE"
  ]
 }

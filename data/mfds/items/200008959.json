@@ -17,10 +17,12 @@
    "revision_id": "200008959-c5ecca3a",
    "content_sha256": "c5ecca3aa4a7ebb14884a37bd6d840dcfe00f15f0668b2d4ffd72e720a27ed21",
    "ee_text": "- 집중력 및 주의력 저하, 기억력감퇴 - 다음과 같은 말초 동맥 순환장애 증상의 개선 : 현기증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008959/EE",
+   "ee_doc_id": "13",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008959/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:12:51Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c5ecca3aa4a7ebb14884a37bd6d840dcfe00f15f0668b2d4ffd72e720a27ed21",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008959/EE"
  ]
 }

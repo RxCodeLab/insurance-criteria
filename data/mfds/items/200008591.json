@@ -17,19 +17,22 @@
    "revision_id": "200008591-58307cfe",
    "content_sha256": "58307cfe5c5c4ec28f75df1a13aa11d7e57d2ff3fcfeb2315f8ec918d21c3023",
    "ee_text": "1. 두통, 치통, 인후통, 생리통, 근육 및 관절의 통증, 요통, 경미한 관절염 통증의 증상완화 2. 감기로 인한 통증 및 열 증상의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008591/EE",
+   "ee_doc_id": "17",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008591/EE",
+   "official_revision_date": "2020-11-10"
   },
   {
-   "revision_id": "200008591-98329fd8",
-   "content_sha256": "98329fd864c190e1c715639d6600b264a56d3686f0ef4de0e4af87b63539a301",
-   "ee_text": "류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 감기로 인한 발열 및 동통, 치통, 두통, 월경통, 신경통, 요통, 관절통, 근육통 류마티열, 섬유조직증식증, 수술후 동통, 인후통, 염좌통, 좌골신경통",
+   "revision_id": "200008591-1f6f09f6",
+   "content_sha256": "1f6f09f6e25c46b4e1345792c38061a736e7ebd9b3b779bf3edac383de3e175b",
+   "ee_text": "1. 주효능ㆍ효과 류마티양 관절염, 골관절염(퇴행성 관절질환), 강직성 척추염, 감기로 인한 발열 및 동통, 치통, 두통, 월경통, 신경통, 요통, 관절통, 근육통 2. 다음 질환에도 사용할 수 있다. 류마티열, 섬유조직증식증, 수술후 동통, 인후통, 염좌통, 좌골신경통",
    "ee_doc_id": "9",
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:23:57Z",
-   "last_observed_at": "2026-08-28T13:23:57Z"
+   "last_observed_at": "2026-08-28T13:23:57Z",
+   "normalizer_version": 3
   }
  ],
  "usage_revisions": [
@@ -42,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:11:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "58307cfe5c5c4ec28f75df1a13aa11d7e57d2ff3fcfeb2315f8ec918d21c3023",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008591/EE"
  ]
 }

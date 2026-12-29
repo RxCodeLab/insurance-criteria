@@ -17,10 +17,12 @@
    "revision_id": "200009385-93790d87",
    "content_sha256": "93790d877aa1f9a85e6e33db41fa91e7f41cf5e5c2caf5a6ddca7da388d7a6bb",
    "ee_text": "1. 다음의 처치를 위한 사슴의 진정 및 보정을 위하여 사용함 - 녹용절단, 이표부착, 백신 접종, 정액채취, 수정란 이식, 방사선 촬영, 외과처치, 산과 처치, 약물투여 2. 전신마취를 위한 전처치에 사용",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009385/EE",
+   "ee_doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:16Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009385/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:14:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "93790d877aa1f9a85e6e33db41fa91e7f41cf5e5c2caf5a6ddca7da388d7a6bb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009385/EE"
  ]
 }

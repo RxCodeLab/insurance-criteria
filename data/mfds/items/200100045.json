@@ -17,10 +17,12 @@
    "revision_id": "200100045-f83421c6",
    "content_sha256": "f83421c632cfebb308850fb611900d099fc6e2d0f76a28bfd25e880f0c8472fd",
    "ee_text": "1.췌장염의 급성 증상(급성 췌장염,만성 췌장염의 급성 악화,수술 후의 급성 췌장염,췌장관 조영후의 급성 췌장염,외상성 췌장염)의 개선 2.범발성 혈관내 혈액응고증(DIC) 3.출혈성병변 또는 출혈경향이 있는 환자의 혈액체외 순환시 관류혈액의 응고방지(혈액투석 및 혈장 분리법).",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100045/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:46Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100045/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:16:05Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f83421c632cfebb308850fb611900d099fc6e2d0f76a28bfd25e880f0c8472fd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100045/EE"
  ]
 }

@@ -12,17 +12,28 @@
  "edi_code": "642308720",
  "atc_code": "A10BD29",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202300030",
- "history_fetched_at": "2026-08-27T12:55:07Z",
+ "material_name": "총량 : 1정520밀리그램|성분명 : 다파글리플로진프로판디올수화물|분량 : 12.3|단위 : 밀리그램|규격 : 별규|성분정보 : 다파글리플로진(으)로서 10 밀리그램;총량 : 1정520밀리그램|성분명 : 시타글립틴인산염수화물|분량 : 128.5|단위 : 밀리그램|규격 : EP|성분정보 : 시타글립틴(으)로서 100 밀리그램",
+ "pack_unit": "30정/상자[10정/PTP*3]",
+ "chart": "베이지색의 타원형의 필름코팅정",
+ "history_fetched_at": "2026-12-29T20:08:33Z",
  "revisions": [
   {
    "revision_id": "202300030-e6437141",
    "content_sha256": "e6437141f57ef7b19e02c169c80b2d395092e0155c02b16df7e9864c26312182",
    "ee_text": "이 약은 시타글립틴과 다파글리플로진의 병용투여가 적합한 제2형 당뇨병 환자의 혈당 조절을 향상시키기 위해 식사요법 및 운동요법의 보조제로 투여한다.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300030/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T12:55:07Z",
    "last_observed_at": "2026-12-13T05:27:25Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300030/EE",
+   "official_revision_date": "2023-01-03"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-23T19:21:05Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "6f731eaa3ad55409fb2833058922b6eb1d32e7fac5ad8e58c9d48d540cf7995e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300030/UD"
  ],
  "usage_revisions": [
   {
@@ -37,10 +48,9 @@
    "official_revision_date": "20230103"
   }
  ],
- "usage_history_fetched_at": "2026-12-23T19:21:05Z",
- "usage_history_fetched_at_verified": true,
- "usage_history_revision": [
-  "6f731eaa3ad55409fb2833058922b6eb1d32e7fac5ad8e58c9d48d540cf7995e",
-  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300030/UD"
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e6437141f57ef7b19e02c169c80b2d395092e0155c02b16df7e9864c26312182",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202300030/EE"
  ]
 }

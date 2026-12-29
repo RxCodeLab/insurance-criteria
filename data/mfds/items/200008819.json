@@ -17,10 +17,12 @@
    "revision_id": "200008819-3ac2e05e",
    "content_sha256": "3ac2e05e07e0e1395c3978bd9090fbf3531007b0567182c09087f02781aada6f",
    "ee_text": "옥시테트라사이클린염산염 및 폴리믹신B 감수성균에 의한 결막과 각막을 포함한 표재성 안감염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008819/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:32Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008819/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:12:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3ac2e05e07e0e1395c3978bd9090fbf3531007b0567182c09087f02781aada6f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008819/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200008914-8ead4351",
    "content_sha256": "8ead43517694d2b897f968ff995f7bb35609efa86e666b841111e12992e5ef1c",
    "ee_text": "1. 진단용 방사성의약품인 디메르캅토숙신산테크네튬(99mTc) 주사액의 조제용 2. 디메르캅토숙신산테크네튬(99mTc) 주사액의 효능ㆍ효과 : 신장 신티 그래피에 의한 신장 질환의 진단",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008914/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:34Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008914/EE",
+   "official_revision_date": "2022-05-11"
   },
   {
    "revision_id": "200008914-e44c5ad1",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:12:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8ead43517694d2b897f968ff995f7bb35609efa86e666b841111e12992e5ef1c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008914/EE"
  ]
 }

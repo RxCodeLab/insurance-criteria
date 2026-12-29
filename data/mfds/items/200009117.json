@@ -17,10 +17,12 @@
    "revision_id": "200009117-546a7ddc",
    "content_sha256": "546a7ddc5b21ab06e68a6111ecf41c5b6bdf691b59b1c7e2698e0c113a7ff1b7",
    "ee_text": "방광 요로상피내암(CIS) 및 Ta 또는 T1단계의 초기나 재발의 표재성 요로상피 세포암의 경요도절제술(TUR) 후 보조요법",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009117/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:42Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009117/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:14:51Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "546a7ddc5b21ab06e68a6111ecf41c5b6bdf691b59b1c7e2698e0c113a7ff1b7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009117/EE"
  ]
 }

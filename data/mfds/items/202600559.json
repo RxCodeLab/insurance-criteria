@@ -12,15 +12,20 @@
  "edi_code": "052402390",
  "atc_code": "A11CC03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202600559",
+ "material_name": "총량 : 1정85밀리그램|성분명 : 알파칼시돌|분량 : 0.001|단위 : 밀리그램|규격 : EP|성분정보 :",
+ "pack_unit": "30정/병, 100정/병",
+ "chart": "흰색의 원형 정제",
  "revisions": [
   {
    "revision_id": "202600559-9cfb3110",
    "content_sha256": "9cfb3110d42145f41e679ff69dc04f9955eab173be76f5bd690d320d7f76c9d8",
    "ee_text": "1. 다음 질환에 있어서 비타민 D 대사이상에 수반되는 증상 (저칼슘혈증, 테타니, 뼈의 통증, 뼈의 병변 등)의 개선 - 만성신부전, 부갑상선기능저하증, 비타민 D 저항성 구루병·골연화증 2. 골다공증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600559/EE",
+   "ee_doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:04:49Z",
-   "last_observed_at": "2026-12-13T05:27:44Z"
+   "last_observed_at": "2026-12-13T05:27:44Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600559/EE",
+   "official_revision_date": "2026-02-24"
   }
  ],
  "usage_revisions": [
@@ -33,5 +38,11 @@
    "first_observed_at": "2026-12-13T05:27:44Z",
    "last_observed_at": "2026-12-13T05:27:44Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:08:34Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9cfb3110d42145f41e679ff69dc04f9955eab173be76f5bd690d320d7f76c9d8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202600559/EE"
  ]
 }

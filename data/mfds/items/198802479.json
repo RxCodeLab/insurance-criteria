@@ -12,15 +12,20 @@
  "edi_code": "",
  "atc_code": "R06AA09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198802479",
+ "material_name": "총량 : 1정158.525밀리그램|성분명 : 독시라민숙신산염|분량 : 25|단위 : 밀리그램|규격 : USP|성분정보 :",
+ "pack_unit": "10정(10정/PTP X 1)",
+ "chart": "흰색의 타원형 필름코팅정",
  "revisions": [
   {
    "revision_id": "198802479-e94d0d17",
    "content_sha256": "e94d0d174a2681e0de6603dea1cf2cb1441ba85c602ec49cf046f97b35e362ca",
    "ee_text": "불면증의 보조치료 및 진정",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802479/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:23:42Z",
    "last_observed_at": "2026-12-13T05:25:08Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802479/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +38,11 @@
    "first_observed_at": "2026-12-13T05:25:08Z",
    "last_observed_at": "2026-12-13T05:25:08Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:08:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e94d0d174a2681e0de6603dea1cf2cb1441ba85c602ec49cf046f97b35e362ca",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/198802479/EE"
  ]
 }

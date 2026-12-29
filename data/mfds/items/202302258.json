@@ -28,10 +28,18 @@
    "revision_id": "202302258-3a592cb3",
    "content_sha256": "3a592cb30d67a3759ee7d399efb14dca5427e4f345720418d6591ba50cb1bddb",
    "text": "1일 수회 환부에 적당량을 바른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302258/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:29Z",
-   "last_observed_at": "2026-12-13T05:27:29Z"
+   "last_observed_at": "2026-12-13T05:27:29Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302258/UD",
+   "official_revision_date": "20230726"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T20:19:49Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3a592cb30d67a3759ee7d399efb14dca5427e4f345720418d6591ba50cb1bddb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302258/UD"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202302626-46290312",
    "content_sha256": "46290312b2ac8f7d9efad61ee22a2960005c9157ecf1ef1ee60887d9ae1e1520",
    "text": "1일 4회, 매 식후 및 취침전에 복용한다. 또한, 필요에 따라 1일 6회까지 복용할 수 있으나, 이러한 경우에는 약 4시간의 간격을 둔다. 만 15세 이상 : 10mL",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302626/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:31Z",
-   "last_observed_at": "2026-12-13T05:27:31Z"
+   "last_observed_at": "2026-12-13T05:27:31Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302626/UD",
+   "official_revision_date": "20230904"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T20:28:45Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "46290312b2ac8f7d9efad61ee22a2960005c9157ecf1ef1ee60887d9ae1e1520",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302626/UD"
  ]
 }

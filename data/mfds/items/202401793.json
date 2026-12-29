@@ -12,16 +12,21 @@
  "edi_code": "",
  "atc_code": "D11AX",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401793",
- "history_fetched_at": "2026-08-27T13:17:27Z",
+ "material_name": "총량 : 1정298.23밀리그램|성분명 : 두타스테리드|분량 : 0.2|단위 : 밀리그램|규격 : 별규|성분정보 :",
+ "pack_unit": "30정/상자[(10정/PTPX3)]",
+ "chart": "노란색의 장방형 필름코팅정제",
+ "history_fetched_at": "2026-12-29T20:08:33Z",
  "revisions": [
   {
    "revision_id": "202401793-ca1af49a",
    "content_sha256": "ca1af49a97b3213872362b8b742fd1fb7806115426fa1386e965fc8c211d57a1",
    "ee_text": "성인 남성(18∼50세)의 남성형 탈모(androgenetic alopecia)의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401793/EE",
+   "ee_doc_id": "1",
    "first_observed_at": "2026-08-27T13:17:27Z",
    "last_observed_at": "2026-11-28T21:15:33Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401793/EE",
+   "official_revision_date": "2024-07-24"
   }
  ],
  "usage_revisions": [
@@ -34,5 +39,10 @@
    "first_observed_at": "2026-12-13T05:27:36Z",
    "last_observed_at": "2026-12-13T05:27:36Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ca1af49a97b3213872362b8b742fd1fb7806115426fa1386e965fc8c211d57a1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401793/EE"
  ]
 }

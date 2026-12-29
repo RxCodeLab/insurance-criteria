@@ -17,10 +17,12 @@
    "revision_id": "200005861-2cf0f999",
    "content_sha256": "2cf0f999ed92b276da39525af70e09622357525df36ddd54ee0328e0d8849b14",
    "ee_text": "감기(체표부는 차고 속에 열이 많은)로 인한 발열, 오한, 번조(가슴이 답답하고 불안초조한 증상 등)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005861/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:14Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005861/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:14Z",
    "last_observed_at": "2026-12-13T05:25:14Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:08:37Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2cf0f999ed92b276da39525af70e09622357525df36ddd54ee0328e0d8849b14",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200005861/EE"
  ]
 }

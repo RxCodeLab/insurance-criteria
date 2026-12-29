@@ -17,10 +17,12 @@
    "revision_id": "200009328-0223f395",
    "content_sha256": "0223f39588e3680f56ffffa640da6ada77e0f936c372f0bbfa7967e928af70f5",
    "ee_text": "1. 갑상선 기능 항진증의 치료 2. 갑상선암 및 전이소의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009328/EE",
+   "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009328/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:14:54Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0223f39588e3680f56ffffa640da6ada77e0f936c372f0bbfa7967e928af70f5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009328/EE"
  ]
 }

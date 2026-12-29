@@ -17,10 +17,12 @@
    "revision_id": "200009072-c4423024",
    "content_sha256": "c44230244fe8d4d7914bff4210558c84c2347449237086b3af400a07948b0173",
    "ee_text": "면역기능이 저하된 고령 환자의 인플루엔자 백신접종시의 보조요법",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009072/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:40Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009072/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:14:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c44230244fe8d4d7914bff4210558c84c2347449237086b3af400a07948b0173",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009072/EE"
  ]
 }

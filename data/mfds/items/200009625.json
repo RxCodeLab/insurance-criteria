@@ -17,10 +17,12 @@
    "revision_id": "200009625-a0a66e3b",
    "content_sha256": "a0a66e3b88e3c51a8948b35a27981cc5887cf8e68358c0b19b0e7e593aa3ddce",
    "ee_text": "혈관운동성, 알러지성 비염 및 감기에 관련된 비염 증상의 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009625/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:45Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009625/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:16:01Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a0a66e3b88e3c51a8948b35a27981cc5887cf8e68358c0b19b0e7e593aa3ddce",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009625/EE"
  ]
 }

@@ -7,21 +7,26 @@
  "permit_date": "20050331",
  "cancel_date": "",
  "status": "정상",
- "main_item_ingr": "[M040353]아세트아미노펜",
+ "main_item_ingr": "[M040353]아세트아미노펜|[M040353]아세트아미노펜",
  "main_item_ingr_eng": "Acetaminophen",
  "edi_code": "657801970",
  "atc_code": "N02BE01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200502086",
- "history_fetched_at": "2026-08-27T12:57:39Z",
+ "material_name": "총량 : 1정786밀리그램|성분명 : 아세트아미노펜|분량 : 325|단위 : 밀리그램|규격 : KP|성분정보 : ;총량 : 1정786밀리그램|성분명 : 아세트아미노펜|분량 : 325|단위 : 밀리그램|규격 : KP|성분정보 :",
+ "pack_unit": "500정/병",
+ "chart": "흰색의 장방형 필름코팅정",
+ "history_fetched_at": "2026-12-29T20:08:32Z",
  "revisions": [
   {
    "revision_id": "200502086-aaf8e34d",
    "content_sha256": "aaf8e34dc51fcc8cb9c0ead716699f4933810b8012785fdc95b5d6883149dc42",
    "ee_text": "해열 및 감기에 의한 동통(통증)과 두통, 치통, 근육통, 허리동통(통증), 생리통, 관절통의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502086/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-27T12:57:39Z",
-   "last_observed_at": "2026-11-28T21:15:13Z",
-   "normalizer_version": 3
+   "last_observed_at": "2026-12-29T20:08:32Z",
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502086/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +39,10 @@
    "first_observed_at": "2026-12-13T05:25:24Z",
    "last_observed_at": "2026-12-13T05:25:24Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "aaf8e34dc51fcc8cb9c0ead716699f4933810b8012785fdc95b5d6883149dc42",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200502086/EE"
  ]
 }

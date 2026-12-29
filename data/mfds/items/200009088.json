@@ -17,10 +17,12 @@
    "revision_id": "200009088-56bf7f37",
    "content_sha256": "56bf7f37e566dc4b73cfb4e280f1cd4bdd2db8f42fc528d1feef73beedbc6ef4",
    "ee_text": "신증, 요로결석증의 보조요법",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009088/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:41Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009088/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:14:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "56bf7f37e566dc4b73cfb4e280f1cd4bdd2db8f42fc528d1feef73beedbc6ef4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200009088/EE"
  ]
 }

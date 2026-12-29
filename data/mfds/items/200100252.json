@@ -17,10 +17,12 @@
    "revision_id": "200100252-b6b4a595",
    "content_sha256": "b6b4a59585451ec7a8b44d836e7c0ebd75c3c737c4acf75ecfe706b7e60cc25d",
    "ee_text": "탈수증, 수술전후 등의 수분ㆍ전해질 보급",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100252/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:23:57Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100252/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:17:42Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b6b4a59585451ec7a8b44d836e7c0ebd75c3c737c4acf75ecfe706b7e60cc25d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200100252/EE"
  ]
 }

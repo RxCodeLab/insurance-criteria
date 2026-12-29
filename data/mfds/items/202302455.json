@@ -28,10 +28,18 @@
    "revision_id": "202302455-0ea0d6ff",
    "content_sha256": "0ea0d6ff6f77a91af1484d68020328186082140bd03958a8bf0c38c7b2852ae7",
    "text": "만 12세 이상 및 성인 :１일 1회, 1회 20mL, 식간에(식사때와 식사때 사이에)복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302455/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:30Z",
-   "last_observed_at": "2026-12-13T05:27:30Z"
+   "last_observed_at": "2026-12-13T05:27:30Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302455/UD",
+   "official_revision_date": "20230818"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T20:24:04Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "0ea0d6ff6f77a91af1484d68020328186082140bd03958a8bf0c38c7b2852ae7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302455/UD"
  ]
 }

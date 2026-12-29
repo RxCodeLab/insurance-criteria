@@ -28,10 +28,18 @@
    "revision_id": "202302436-df5516c9",
    "content_sha256": "df5516c9275117be98defd9470e0b2faeb89f103fa9a87998cccd16d05d07f38",
    "text": "성인 1회 1정씩 1일 3회 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302436/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:30Z",
-   "last_observed_at": "2026-12-13T05:27:30Z"
+   "last_observed_at": "2026-12-13T05:27:30Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302436/UD",
+   "official_revision_date": "20230814"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-29T20:24:00Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "df5516c9275117be98defd9470e0b2faeb89f103fa9a87998cccd16d05d07f38",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202302436/UD"
  ]
 }

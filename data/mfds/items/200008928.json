@@ -17,10 +17,12 @@
    "revision_id": "200008928-fe1e4b48",
    "content_sha256": "fe1e4b482c2a853149f239202497129cdf0323f312cf367b202a900a8729f0f1",
    "ee_text": "(제너레이터) 울트라테크네카우제너레이터/큐리움울트라테크네코에프엠제너레이터 (새한산업) 1. 진단용 방사성의약품인 과테크네튬산나트륨(99mTc) 주사액의 조제용 2. 과테크네튬산나트륨(99mTc)주사액의 효능.효과 1) 뇌종양 및 뇌혈관 장애의 진단 2) 갑상선 질환의 진단 3) 타액선 질환의 진단 4) 이소성 위점막 질환의 진단",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008928/EE",
+   "ee_doc_id": "22",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:35Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008928/EE",
+   "official_revision_date": "2022-05-26"
   },
   {
    "revision_id": "200008928-5d9600dd",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:12:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fe1e4b482c2a853149f239202497129cdf0323f312cf367b202a900a8729f0f1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008928/EE"
  ]
 }

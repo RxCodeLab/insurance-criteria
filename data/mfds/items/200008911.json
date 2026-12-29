@@ -17,10 +17,12 @@
    "revision_id": "200008911-ed425f93",
    "content_sha256": "ed425f936493dfc46570d329f8563d67e6ba73b29ca64bc604ccc4396d7c610b",
    "ee_text": "1. 진단용 방사성의약품인 메틸렌디포스폰산테크네튬(99mTc) 주사액의 조제용 2. 메틸렌디포스폰산테크네튬(99mTc) 주사액의 효능ㆍ효과 : 뼈 신티 그래 피에 의한 골격 질환의 진단",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008911/EE",
+   "ee_doc_id": "12",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:34:33Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008911/EE",
+   "official_revision_date": "2022-03-29"
   },
   {
    "revision_id": "200008911-313cb341",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-29T20:12:14Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ed425f936493dfc46570d329f8563d67e6ba73b29ca64bc604ccc4396d7c610b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200008911/EE"
  ]
 }
