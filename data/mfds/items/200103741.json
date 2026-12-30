@@ -17,10 +17,12 @@
    "revision_id": "200103741-f002ca8b",
    "content_sha256": "f002ca8b274e5c8899e1e8e7f55134431f29316a47a83bd9632fba2f9247b416",
    "ee_text": "만성 C형 간염에서 인터페론 알파 2b주사와 병용투여",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103741/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:39Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103741/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:52:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f002ca8b274e5c8899e1e8e7f55134431f29316a47a83bd9632fba2f9247b416",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103741/EE"
  ]
 }

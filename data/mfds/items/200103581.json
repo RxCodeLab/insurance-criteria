@@ -17,10 +17,12 @@
    "revision_id": "200103581-c77bf53f",
    "content_sha256": "c77bf53fd610b01c887543826df97ad59b00cd5ceaa2e247529d887624881f5e",
    "ee_text": "1. 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 견통 등), 수족저림, 변비, 눈의 피로 2. 다음 경우의 비타민 B 1 보급 : 육체피로, 임신, 수유기, 병중.병후의 체력저하기",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103581/EE",
+   "ee_doc_id": "2",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103581/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:51:38Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c77bf53fd610b01c887543826df97ad59b00cd5ceaa2e247529d887624881f5e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103581/EE"
  ]
 }

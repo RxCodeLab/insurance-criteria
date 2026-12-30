@@ -17,10 +17,12 @@
    "revision_id": "200103349-3a3964b2",
    "content_sha256": "3a3964b2b5cc023a83ce79789a0377fb3d4573037f2743c30ac9f79209f53d70",
    "ee_text": "1. 심장 신티그래피에 의한 심장질환의 진단 2. 갈색세포종의 진단 3. 신경아세포종의 진단",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103349/EE",
+   "ee_doc_id": "5",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:36Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103349/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:50:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3a3964b2b5cc023a83ce79789a0377fb3d4573037f2743c30ac9f79209f53d70",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103349/EE"
  ]
 }

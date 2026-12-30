@@ -28,10 +28,18 @@
    "revision_id": "202303390-1192b7f6",
    "content_sha256": "1192b7f6fed1e7d2bd949129d0b5cc96be551de75ab38c588ad3e9a028c4f9c2",
    "text": "1일 1회 1정, 식사전 복용",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303390/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303390/UD",
+   "official_revision_date": "20231220"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T19:59:14Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "1192b7f6fed1e7d2bd949129d0b5cc96be551de75ab38c588ad3e9a028c4f9c2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303390/UD"
  ]
 }

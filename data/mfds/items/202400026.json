@@ -29,10 +29,18 @@
    "revision_id": "202400026-b67f5d27",
    "content_sha256": "b67f5d27719a07a200b059fbb39e237ee5b4f94283e17b77389aa55db9e6b1c7",
    "text": "1일 1 ∼ 수회(여러 차례), 1회 1매씩 환부(질환부위)에 붙인다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400026/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400026/UD",
+   "official_revision_date": "20240104"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T20:01:02Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "b67f5d27719a07a200b059fbb39e237ee5b4f94283e17b77389aa55db9e6b1c7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400026/UD"
  ]
 }

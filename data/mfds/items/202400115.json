@@ -28,10 +28,18 @@
    "revision_id": "202400115-dc835bcc",
    "content_sha256": "dc835bcca1479af973de1af15a806ee6a1db6f6780634d21b689ff205c94a48f",
    "text": "1일 3회 복용하되, 복용간격을 4시간 이상으로 한다. - 만 15세 이상 및 성인: 1회 20.0 mL (1포) - 만 11세 이상 ~ 만 15세 미만: 1회 13.3mL (2/3포) - 만 8세 이상 ~ 만 11세 미만: 1회 10.0 mL (1/2포) - 만 5세 이상 ~ 만 8세 미만: 1회 6.7 mL (1/3포) - 만 3세 이상 ~ 만 5세 미만: 1회 5 mL (1/4포) - 만 1세 이상 ~ 만 3세 미만: 1회 4 mL (1/5포)",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400115/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400115/UD",
+   "official_revision_date": "20240117"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T20:02:07Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "dc835bcca1479af973de1af15a806ee6a1db6f6780634d21b689ff205c94a48f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400115/UD"
  ]
 }

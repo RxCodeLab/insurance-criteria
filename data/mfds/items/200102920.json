@@ -17,10 +17,12 @@
    "revision_id": "200102920-36489408",
    "content_sha256": "36489408d5f3ce200d4d4efcec4fd5aebb5f3bc9a85e620ab3158d78b219861a",
    "ee_text": "◯ 다음 경우의 비타민 A, D, B1, B2, C 의 보급 : - 육체피로 - 임신•수유기 - 병중•병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 발육기 - 노년기 - 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. • 눈의 건조감의 완화 • 야맹증(밤에 잘 못보는 증상) • 뼈, 이의 발육불량 • 구루병의 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102920/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102920/EE",
+   "official_revision_date": "2018-07-16"
   },
   {
    "revision_id": "200102920-c3157d9e",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:48:41Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "36489408d5f3ce200d4d4efcec4fd5aebb5f3bc9a85e620ab3158d78b219861a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200102920/EE"
  ]
 }

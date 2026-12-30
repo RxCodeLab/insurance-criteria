@@ -28,10 +28,28 @@
    "revision_id": "202400117-28b9440b",
    "content_sha256": "28b9440b1cb1105786c41363bb8bd9ab00fac4854d0a8786b87297aaeb3f8b2e",
    "text": "만 15세 이상 : 1회 2캡슐, 1일 3회 복용 만 11세 이상 ~ 만 15세 미만: 1회 2캡슐, 1일 2회 복용 만 8세 이상 ~ 만 11세 미만: 1회 1캡슐, 1일 3회 복용 복용 간격을 4시간 이상으로 한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400117/UD",
+   "doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400117/UD",
+   "official_revision_date": "20250317"
+  },
+  {
+   "revision_id": "202400117-535f437f",
+   "content_sha256": "535f437f64fbfc7d7e448b318a6e5f197d79a76e93d3fae30b91abe524e34b63",
+   "text": "만 15세 이상 : 1회 2캡슐, 1일 3회 복용 만 8세 이상 ~ 만 15세 미만 : 1회 1캡슐, 1일 3회 복용 복용 간격을 4시간 이상으로 한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20240117",
+   "first_observed_at": "2026-12-30T20:02:08Z",
+   "last_observed_at": "2026-12-30T20:02:08Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T20:02:08Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "28b9440b1cb1105786c41363bb8bd9ab00fac4854d0a8786b87297aaeb3f8b2e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400117/UD"
  ]
 }

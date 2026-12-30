@@ -17,10 +17,12 @@
    "revision_id": "200103348-f165cdfd",
    "content_sha256": "f165cdfd28c700f2b906f06172c4eb518c7554dfb44dcebaf74e1107c153a319",
    "ee_text": "1. 갑상선 신티그래피에 의한 갑상선질환의 진단 2. 갑상선 섭취율에 의한 갑상선 기능의 검사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103348/EE",
+   "ee_doc_id": "2",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103348/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:50:34Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f165cdfd28c700f2b906f06172c4eb518c7554dfb44dcebaf74e1107c153a319",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103348/EE"
  ]
 }

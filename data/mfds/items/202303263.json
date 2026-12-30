@@ -28,10 +28,18 @@
    "revision_id": "202303263-2ee7a249",
    "content_sha256": "2ee7a249cb01706306c646430a06a64f518d6dc9c6691b648d7c4443cff89c22",
    "text": "만 15세 이상 및 성인: 1일 3회, 1회 1포씩 공복시를 피하여 복용하고 복용간격은 4시간 이상으로 한다",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303263/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303263/UD",
+   "official_revision_date": "20231201"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T19:57:08Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2ee7a249cb01706306c646430a06a64f518d6dc9c6691b648d7c4443cff89c22",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303263/UD"
  ]
 }

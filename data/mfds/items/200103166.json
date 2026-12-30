@@ -17,10 +17,12 @@
    "revision_id": "200103166-b15d6f03",
    "content_sha256": "b15d6f039c5738e8b0cc756ca7e7de565ff341a2d1b660ce19db553c28959402",
    "ee_text": "1. 뇌혈관 및 말초순환장애 2. 와상(염좌, 골절, 타박, 좌상 등), 수술 후의 연부 종창으로 인한 염증의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103166/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:35Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103166/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:49:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b15d6f039c5738e8b0cc756ca7e7de565ff341a2d1b660ce19db553c28959402",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103166/EE"
  ]
 }

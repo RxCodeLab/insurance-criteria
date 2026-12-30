@@ -28,10 +28,18 @@
    "revision_id": "202303359-6d98cee9",
    "content_sha256": "6d98cee9f4b4ff30fe7deef881dd8fca7c5334b66791ab7227954ce2bb6130a4",
    "text": "1. 성인: 1) 위궤양, 십이지장궤양 : 통상 성인에게 1일 1회 10/350mg을 경구 투여한다. 통상 위궤양에는 8주까지, 십이지장궤양에는 6주까지 투여한다. 2) 미란성 또는 궤양성 위식도역류질환 : 1일 1회 10/350mg을 4~8주간 투여한다. 프로톤펌프억제제(PPI, proton pump inhibitor)를 8주간 투여 후에도 치료되지 않은 경우, 추가로 8주간 10/350mg을 1일 2회 경구 투여할 수 있다. 3) 위식도역류질환의 증상 완화 : 1일 1회 10/350mg을 투여한다. 4주간 투여 후에도 증상이 조절되지 않는 경우, 추가 진료가 필요하다. 증상이 소실된 후에는, 필요시 10/350mg을 1일 1회 투여하는 on-demand 요법을 사용하여 이후에 나타나는 증상을 조절할 수 있다. 4) 위식도역류질환의 장기간 유지요법 : 환자에 따라 1일 10/350mg을 경구 투여한다. 2. 간장애 환자: 간경변 환자에서 간성뇌증의 이상반응이 보고되었다. 따라서 신중히 투여하여야 한다. 3. 고령자: 간기능이 저하되어 있는 경우가 많으므로 신중히 투여한다. 4. 소아: 소아에 대한 안전성이 확립되어 있지 않다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303359/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303359/UD",
+   "official_revision_date": "20231218"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T19:58:38Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "6d98cee9f4b4ff30fe7deef881dd8fca7c5334b66791ab7227954ce2bb6130a4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303359/UD"
  ]
 }

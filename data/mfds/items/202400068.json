@@ -28,10 +28,18 @@
    "revision_id": "202400068-edeadc61",
    "content_sha256": "edeadc61c4d9f0fcc202c38fe21e9b18759fb3761b265c6a645792336dc44563",
    "text": "이 약 6mg을 항암화학요법 이후 약 24시간 후에 피하주사한다. 소아에 대한 사용은 제한되어 있다. 말기 신장애 환자를 포함한 신장애 환자에게 용량 변경은 추천되지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400068/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400068/UD",
+   "official_revision_date": "20240109"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T20:01:28Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "edeadc61c4d9f0fcc202c38fe21e9b18759fb3761b265c6a645792336dc44563",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400068/UD"
  ]
 }

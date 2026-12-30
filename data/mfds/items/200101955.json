@@ -17,10 +17,12 @@
    "revision_id": "200101955-1d8ad717",
    "content_sha256": "1d8ad7175395429583ea7705c6c9410f1fceeb89190754108d9511b83c9248f4",
    "ee_text": "감기에 의한 두통, 발열, 기침",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101955/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:58Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101955/EE",
+   "official_revision_date": "2009-04-30"
   },
   {
    "revision_id": "200101955-ba471e66",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:43:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1d8ad7175395429583ea7705c6c9410f1fceeb89190754108d9511b83c9248f4",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200101955/EE"
  ]
 }

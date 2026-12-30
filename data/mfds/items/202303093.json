@@ -28,10 +28,18 @@
    "revision_id": "202303093-4d13e80a",
    "content_sha256": "4d13e80a4f1b4780068f046d7ee02cd63ae31f5beda124aff1c436ec54b7db36",
    "text": "보통 성인 1회 2캡슐을 1일 3회 식전 또는 식간에(식사때와 식사때 사이에)복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303093/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303093/UD",
+   "official_revision_date": "20231108"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T19:53:26Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "4d13e80a4f1b4780068f046d7ee02cd63ae31f5beda124aff1c436ec54b7db36",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303093/UD"
  ]
 }

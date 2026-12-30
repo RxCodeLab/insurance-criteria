@@ -17,10 +17,12 @@
    "revision_id": "200103374-343df25d",
    "content_sha256": "343df25defdb8eb4d3f40a03dbd5ea6b31b00a70f34453624e5ff8bc00a257ca",
    "ee_text": "감기, 고초열, 부비강염, 상기도 알레르기에 의한 비충혈의 일시적 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103374/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:37Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103374/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:50:37Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "343df25defdb8eb4d3f40a03dbd5ea6b31b00a70f34453624e5ff8bc00a257ca",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103374/EE"
  ]
 }

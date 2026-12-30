@@ -17,10 +17,12 @@
    "revision_id": "200103708-bc02c896",
    "content_sha256": "bc02c8961e98a41eff59baf2e1a035b479ed8420111f135f99d89103114728e1",
    "ee_text": "다음 경우의 비타민 B1, B2, B6의 보급 - 임신ㆍ수유기 - 병중ㆍ병후 체력 저하시 이 약에 함유된 비타민의 효능ㆍ효과는 다음과 같다. - 다음 증상의 완화: 신경통, 근육통, 관절통(요통, 견통 등), 구각염, 구순염, 구내염, 설염, 습진, 피부염 - 각기 - 눈의 피로",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103708/EE",
+   "ee_doc_id": "2",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103708/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:51:42Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bc02c8961e98a41eff59baf2e1a035b479ed8420111f135f99d89103114728e1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103708/EE"
  ]
 }

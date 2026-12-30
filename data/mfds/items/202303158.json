@@ -28,10 +28,18 @@
    "revision_id": "202303158-3b556947",
    "content_sha256": "3b55694728c59d03ddffccb124f9519f99630b39c687307381d0103b976a0334",
    "text": "1일 수회(여러 차례) 적당량을 환부(질환 부위)에 바르거나 가제 등에 묻혀서 붙인다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303158/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:32Z",
-   "last_observed_at": "2026-12-13T05:27:32Z"
+   "last_observed_at": "2026-12-13T05:27:32Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303158/UD",
+   "official_revision_date": "20231116"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T19:54:57Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3b55694728c59d03ddffccb124f9519f99630b39c687307381d0103b976a0334",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202303158/UD"
  ]
 }

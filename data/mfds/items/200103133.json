@@ -17,10 +17,12 @@
    "revision_id": "200103133-ae3312c9",
    "content_sha256": "ae3312c95979e45484a9f6d76f23eb1a405256392fbdcd40fe9ab64c0a4ee393",
    "ee_text": "중증 말라리아, 뇌성 말라리아와 다양한 약물내성 말라리아를 포함한 모든 말라리아",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103133/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:34Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103133/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:49:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ae3312c95979e45484a9f6d76f23eb1a405256392fbdcd40fe9ab64c0a4ee393",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103133/EE"
  ]
 }

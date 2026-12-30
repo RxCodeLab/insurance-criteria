@@ -17,10 +17,12 @@
    "revision_id": "200103582-b788bf11",
    "content_sha256": "b788bf111c98bd69c692f422c1a99a178f47b941bd12b0eff0687c63ebf2a65a",
    "ee_text": "다음 질환의 안압하강 : 개방각 녹내장, 만성폐쇄각 녹내장, 고안압증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103582/EE",
+   "ee_doc_id": "3",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:37Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103582/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:51:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b788bf111c98bd69c692f422c1a99a178f47b941bd12b0eff0687c63ebf2a65a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103582/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200103889-2ef16846",
    "content_sha256": "2ef16846dc62b2bb6807da231a4076b813b71c825c019bc0848fb53a5a943b7d",
    "ee_text": "○ 유방암 1. 전이성 유방암 또는 재발성 유방암의 1차 치료 ○ 폐암 1. 국소 진행성 또는 전이성 비소세포폐암의 1차 치료 ○ 난소암 1. 다른 화학요법제와 병용하여 1차 요법제로 사용",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103889/EE",
+   "ee_doc_id": "23",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:41Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103889/EE",
+   "official_revision_date": "2017-12-28"
   },
   {
    "revision_id": "200103889-c3790db7",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:52:50Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2ef16846dc62b2bb6807da231a4076b813b71c825c019bc0848fb53a5a943b7d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103889/EE"
  ]
 }

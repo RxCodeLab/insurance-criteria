@@ -17,10 +17,12 @@
    "revision_id": "200103238-925457e8",
    "content_sha256": "925457e8579a1df6a15cb811ad404e1bbc486cd6957b7a589c3fc43c757fb1e8",
    "ee_text": "다음 증상의 진통·소염[항염] : 삠, 타박상, 근육통, 관절통, 골절통, 요[허리]통, 어깨 결림, 동창[언 상처]",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103238/EE",
+   "ee_doc_id": "35",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103238/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T19:49:49Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "925457e8579a1df6a15cb811ad404e1bbc486cd6957b7a589c3fc43c757fb1e8",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103238/EE"
  ]
 }
