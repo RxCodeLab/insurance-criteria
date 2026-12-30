@@ -28,10 +28,18 @@
    "revision_id": "202400338-9b4e0bbb",
    "content_sha256": "9b4e0bbbe37e6bd5e149ce515df35419bf2d4c7d89dfdccb6e43bb8e472c4789",
    "text": "성인 : 레보드로프로피진으로서 1회 60 mg을 1일 3회 적어도 6시간 간격을 두고 경구투여한다. 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400338/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400338/UD",
+   "official_revision_date": "20240216"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:02:34Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "9b4e0bbbe37e6bd5e149ce515df35419bf2d4c7d89dfdccb6e43bb8e472c4789",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400338/UD"
  ]
 }

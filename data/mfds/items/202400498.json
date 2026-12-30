@@ -28,10 +28,18 @@
    "revision_id": "202400498-723d4925",
    "content_sha256": "723d4925aefadeb666177bb63680dfea4bd6c8bb0815819b8d852853be3c8477",
    "text": "용기의 끝 부분을 앞뒤로 완전히 구부린 다음 당겨서 개봉한다. 필요시 증상이 있는 눈에 1~2방울씩 점안하고 점안후 남은 액과 용기는 버린다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400498/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400498/UD",
+   "official_revision_date": "20240308"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:06:21Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "723d4925aefadeb666177bb63680dfea4bd6c8bb0815819b8d852853be3c8477",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400498/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200108349-598622ab",
    "content_sha256": "598622abd18d56fff8b3c263c53c6ad15aa901dd4c7f5623d6bef5fcad38118b",
    "ee_text": "녹내장, 고안압증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108349/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:43Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108349/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:50:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "598622abd18d56fff8b3c263c53c6ad15aa901dd4c7f5623d6bef5fcad38118b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108349/EE"
  ]
 }

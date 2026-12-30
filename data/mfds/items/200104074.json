@@ -17,10 +17,12 @@
    "revision_id": "200104074-c4a26d29",
    "content_sha256": "c4a26d29b5c97dab90757abe57855f3d9d1360f836a23db4c996ed1aac9645ce",
    "ee_text": "흉복통(심하부 긴장압통), 기관지염, 늑간신경통(갈비뼈 사이 신경통)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104074/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104074/EE",
+   "official_revision_date": "2019-06-04"
   },
   {
    "revision_id": "200104074-47489c10",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:49:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c4a26d29b5c97dab90757abe57855f3d9d1360f836a23db4c996ed1aac9645ce",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104074/EE"
  ]
 }

@@ -38,10 +38,28 @@
    "revision_id": "202400324-5c0c73cf",
    "content_sha256": "5c0c73cf155a3298adff3612b897651c10755d9e9bb9aeb232dc4a20451a4d19",
    "text": "약면의 박리(벗겨내기)지를 떼어낸 후 1일 2회 환부(질환부위)에 부착한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400324/UD",
+   "doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400324/UD",
+   "official_revision_date": "20240215"
+  },
+  {
+   "revision_id": "202400324-ff4bbe51",
+   "content_sha256": "ff4bbe514b97b3b38146c7a2247c224a7b76b297dbfe22c2fe5484880485426d",
+   "text": "약면의 박리지를 떼어낸 후 1일 2회 환부에 부착한다.",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20240214",
+   "first_observed_at": "2026-12-30T22:02:31Z",
+   "last_observed_at": "2026-12-30T22:02:31Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:02:31Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5c0c73cf155a3298adff3612b897651c10755d9e9bb9aeb232dc4a20451a4d19",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400324/UD"
  ]
 }

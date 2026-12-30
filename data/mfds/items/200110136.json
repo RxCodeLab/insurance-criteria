@@ -17,10 +17,12 @@
    "revision_id": "200110136-22846d57",
    "content_sha256": "22846d5765ba9126a22a6d0411b132a3fe47a6bfeaf98c872d968ce3fa0b950c",
    "ee_text": "급성골수성백혈병, 급성림프성백혈병, 만성골수성백혈병(모세포 단계), 적백혈병, 수막성백혈병, 소아의 비호지킨 림프종",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200110136/EE",
+   "ee_doc_id": "19",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:59Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200110136/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:55:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "22846d5765ba9126a22a6d0411b132a3fe47a6bfeaf98c872d968ce3fa0b950c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200110136/EE"
  ]
 }

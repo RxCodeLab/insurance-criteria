@@ -17,10 +17,12 @@
    "revision_id": "200104087-77cecf48",
    "content_sha256": "77cecf4881b064c69278c14cac2b5d951be089b75882816e3d6b270a1e0c9cf1",
    "ee_text": "야윈형으로 복부(배부분)근육이 이완하는 경향이 있고, 위통 또는 복통(배아픔)이 있으며, 때때로 속쓰림, 트림, 식욕감퇴(식욕부진), 구역 등을 수반하는 다음 증상 : 신경성 위염, 만성 위염, 위무력",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104087/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104087/EE",
+   "official_revision_date": "2020-02-28"
   },
   {
    "revision_id": "200104087-cf22bb6e",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:50:06Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "77cecf4881b064c69278c14cac2b5d951be089b75882816e3d6b270a1e0c9cf1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104087/EE"
  ]
 }

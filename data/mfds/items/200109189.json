@@ -17,10 +17,12 @@
    "revision_id": "200109189-e76cc25f",
    "content_sha256": "e76cc25feafdf6aef146d94a704c6308bfa8a7c74b7fc8de995bc0efbbf34127",
    "ee_text": "1. 종양의 치료(조혈기관의 장애를 동반한 악성종양질환 포함), 종양수술후 재발의 예방, 전암성 병변 2. 악성 흉막삼출",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109189/EE",
+   "ee_doc_id": "20",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:52Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109189/EE",
+   "official_revision_date": "2023-11-22"
   },
   {
    "revision_id": "200109189-d5059e32",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:53:41Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "e76cc25feafdf6aef146d94a704c6308bfa8a7c74b7fc8de995bc0efbbf34127",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109189/EE"
  ]
 }

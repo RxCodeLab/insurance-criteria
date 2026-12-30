@@ -17,10 +17,12 @@
    "revision_id": "200108815-cd9a5196",
    "content_sha256": "cd9a5196446b1ef0fa3eef8131182b760ac754d2d23234696bb5d43c5813ba8a",
    "ee_text": "1. 유효균종 황색포도구균, 폐렴연쇄구균, 화농성연쇄구균(A군), 기타 연쇄구균속, 헤모필루스 인플루엔자, 헤모필루스 파라인플루엔자, 브란하멜라 카타라시스, 박테로이드 후라질리스, 대장균, 백일해균, 파라백일해균, 보렐리아 부르그도르페리, 헤모필루스 듀크레이, 임균, 트라코마 클라미디아, 레지오넬라 뉴모필라, 마이코플라스마 폐렴균, 마이코플라스마 호미니스, 캄필러박터속, 톡소플라스마 곤디어, 매독 트레포네마 2. 적응증 지역사회획득성 폐렴 골반감염증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108815/EE",
+   "ee_doc_id": "20",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-06T21:44:17Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108815/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:51:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cd9a5196446b1ef0fa3eef8131182b760ac754d2d23234696bb5d43c5813ba8a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108815/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202400585-eea9e196",
    "content_sha256": "eea9e196b6fc1fe0032038c38a833ab9c7ab089d0e87933aab0fe88bf81f32b6",
    "text": "만 15세 이상 성인 : 1회 1포(4.2g) 만 11세 이상 ~ 만 15세 미만 : 1회 2/3포 만 7세 이상 ~ 만 11세 미만 : 1회 1/2포 만 3세 이상 ~ 만 7세 미만 : 1회 1/3포 상기량을 1일 2회를 한도로 하여 되도록이면 공복(빈 속)시에 복용한다. 복용간격은 4시간 이상으로 한다. 다만, 초회는 최소량을 복용하고 변의 모양과 상태를 보면서 조금씩 증량(양을 늘림) 또는 감량(줄임)한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400585/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400585/UD",
+   "official_revision_date": "20240321"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:07:31Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "eea9e196b6fc1fe0032038c38a833ab9c7ab089d0e87933aab0fe88bf81f32b6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400585/UD"
  ]
 }

@@ -29,10 +29,18 @@
    "revision_id": "202400305-2f3e2046",
    "content_sha256": "2f3e2046bd40c40f2ae897d07f7d0c1631e19a07dfe9b68063b2a2b70040ae37",
    "text": "보통 성인 (만 15세 이상) 1회 1포 만 11세 이상 ~ 만 15세 미만 : 1회 2/3포 만 7세 이상 ~ 만 11세 미만 : 1회 1/2포 만 3세 이상 ~ 만 7세 미만 : 1회 1/3포 만 2세 이상 ~ 만 3세 미만 : 1회 1/4포 1일 3회 식후 30분에 복용한다. 만 2세 미만에게는 투여하지 않는다. 다만, 꼭 필요할 경우 의사의 진료를 받는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400305/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400305/UD",
+   "official_revision_date": "20240208"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:01:59Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "2f3e2046bd40c40f2ae897d07f7d0c1631e19a07dfe9b68063b2a2b70040ae37",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400305/UD"
  ]
 }

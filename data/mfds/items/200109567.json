@@ -12,16 +12,18 @@
  "edi_code": "665600031",
  "atc_code": "S01AE05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200109567",
- "history_fetched_at": "2026-08-27T11:59:31Z",
+ "history_fetched_at": "2026-12-30T21:54:17Z",
  "revisions": [
   {
    "revision_id": "200109567-dceb8135",
    "content_sha256": "dceb81357034a33e2406c94d29ab3e50431dabfb2df5f110a015401e8de155b7",
    "ee_text": "<적응균종> 이 약에 감수성이 있는 포도구균속, 연쇄상구균속, 폐렴구균, 소구균속, 장구균속, 코리네박테리움속, 슈도모나스속, 스테노트로포모나스 (산토모나스) 말토필리아 , 녹농균, 혈호균속[인플루엔자균, Haemophilus aegyptius (Koch-Weeks)], 모락셀라속, 세라티아속, 클렙시엘라속, 프로테우스속, 모르가넬라-모르가니, 아시네토박터속, 엔테로박터속, 아크네균 <적응증> 안검염, 맥립종, 누낭염, 결막염, 검판선염, 각막염, 각막궤양, 안과 수술시의 무균화요법",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109567/EE",
+   "ee_doc_id": "15",
    "first_observed_at": "2026-08-27T11:59:31Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109567/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "dceb81357034a33e2406c94d29ab3e50431dabfb2df5f110a015401e8de155b7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109567/EE"
  ]
 }

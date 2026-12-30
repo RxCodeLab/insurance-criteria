@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "R05X",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200103916",
- "history_fetched_at": "2026-08-27T12:57:10Z",
+ "history_fetched_at": "2026-12-30T21:49:00Z",
  "revisions": [
   {
    "revision_id": "200103916-57d20b4d",
    "content_sha256": "57d20b4d063f7bbf11e91213b3225627c6831930939573658da7bf0b66f8bcab",
    "ee_text": "감기의 제증상 (콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통)완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103916/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-27T12:57:10Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103916/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "57d20b4d063f7bbf11e91213b3225627c6831930939573658da7bf0b66f8bcab",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103916/EE"
  ]
 }

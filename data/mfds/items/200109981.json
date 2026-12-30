@@ -17,10 +17,12 @@
    "revision_id": "200109981-c4f24d7d",
    "content_sha256": "c4f24d7d53cb9c83b1ad81dda33063091797dd7f06ebeac2f73411f47cd3a2e2",
    "ee_text": "전신마취, 국소마취제 및 흡입마취제와의 병용, 정신신경과에서의 전격요법(電擊療法)시의 마취, 국소마취제 중독·파상풍·자간(子癎) 등에 수반되는 경련, 정신신경과에서의 진단(마취 Interview)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109981/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:58Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109981/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:55:22Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c4f24d7d53cb9c83b1ad81dda33063091797dd7f06ebeac2f73411f47cd3a2e2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109981/EE"
  ]
 }

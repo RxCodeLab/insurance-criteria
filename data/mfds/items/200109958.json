@@ -17,10 +17,12 @@
    "revision_id": "200109958-fbe5af36",
    "content_sha256": "fbe5af361a00c89397e70fb9af247536406e820429968f3e5457b116c2e6c0f5",
    "ee_text": "마약성 진통제 사용이 필요한 중등도 및 심한 통증의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109958/EE",
+   "ee_doc_id": "8",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:57Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109958/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:55:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "fbe5af361a00c89397e70fb9af247536406e820429968f3e5457b116c2e6c0f5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109958/EE"
  ]
 }

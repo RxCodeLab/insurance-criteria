@@ -28,10 +28,18 @@
    "revision_id": "202400358-e7da85e9",
    "content_sha256": "e7da85e98d5c7e0bdbebb51172ee39588e66c7e3c7d95d8eb2828dfc3ae6038a",
    "text": "성인 :농글리세린으로서 1회 15g(30ml)을 항문내 주입한다. 소아 : 6-11세 1회 10g(20ml), 1-5세 1회 5g(10ml) 1세 미만 1회 2.5g(5ml)을 항문내 주입한다. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400358/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400358/UD",
+   "official_revision_date": "20240219"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:03:04Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "e7da85e98d5c7e0bdbebb51172ee39588e66c7e3c7d95d8eb2828dfc3ae6038a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400358/UD"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202400385-43538471",
    "content_sha256": "43538471334f6fcba8550ae10a6e82ba31088d4141423b378d7a662db0799bad",
    "text": "만 15세 이상의 성인 1회 1정, 1일 3회",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400385/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400385/UD",
+   "official_revision_date": "20240222"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:03:09Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "43538471334f6fcba8550ae10a6e82ba31088d4141423b378d7a662db0799bad",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400385/UD"
  ]
 }

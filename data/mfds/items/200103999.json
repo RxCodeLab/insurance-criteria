@@ -17,10 +17,12 @@
    "revision_id": "200103999-1ff0141c",
    "content_sha256": "1ff0141c7258428e5d12b1f1430877912044e880d0064fe28cd4c469266b9734",
    "ee_text": "- 손 및 피부의 소독 - 수술부위의 피부소독 - 수술부위의 점막소독 - 피부ㆍ점막의 창상부위 소독 - 의료 용구의 소독 - 수술실 병실 가구 기구 물품 등의 소독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103999/EE",
+   "ee_doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:42Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103999/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:49:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "1ff0141c7258428e5d12b1f1430877912044e880d0064fe28cd4c469266b9734",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200103999/EE"
  ]
 }

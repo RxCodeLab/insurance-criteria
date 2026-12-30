@@ -17,10 +17,12 @@
    "revision_id": "200104061-cacf4c0c",
    "content_sha256": "cacf4c0c5d62f2b6c2d9b922f05da8706eafd9378a85943e9fe9151b23d30f32",
    "ee_text": "체질 허약으로 피로하기 쉽고 혈색이 좋지 않으며 복통(배아픔), 두근거림, 손발이 화끈거리거나 냉하고 빈뇨 또는 다뇨(소변량 과다) 등을 수반하는 증상 : 소아허약체질, 피로권태, 신경질, 만성위장염, 소아야뇨증, 야제증(어린이가 밤에 울고 보채는 증상)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104061/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104061/EE",
+   "official_revision_date": "2021-05-28"
   },
   {
    "revision_id": "200104061-fc05f4df",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:49:05Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cacf4c0c5d62f2b6c2d9b922f05da8706eafd9378a85943e9fe9151b23d30f32",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200104061/EE"
  ]
 }

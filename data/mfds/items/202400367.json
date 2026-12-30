@@ -28,10 +28,18 @@
    "revision_id": "202400367-54af2c6b",
    "content_sha256": "54af2c6b9ea4e3c002df7aa3454ff610dca7fe2b088e074f0938075645eb33ff",
    "text": "1 일 1 회 감염된 손발톱 전체에 바른다. 이 약은 외용이므로 눈, 경구, 질 내에 사용해서는 안 된다. 손발톱 및 인접한 피부에만 사용한다. 이 약을 바르기 전에 손발톱을 깨끗이 씻은 후 완전히 건조시킨다. 뚜껑을 열고 병을 아래로 기울여 브러시 전체에 용액이 스며들게 한다. 손발톱과 피부가 맞닿아 있는 부분 등 손발톱 전체를 브러시를 사용해 바른다. 이 때 병의 측면을 세게 누르거나 손발톱에 대고 브러시를 강하게 누르거나 문지르지 않는다. 바른 후에는 완전히 건조시킨다. 사용 후에는 뚜껑을 끝까지 돌려 닫는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400367/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400367/UD",
+   "official_revision_date": "20240221"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:03:05Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "54af2c6b9ea4e3c002df7aa3454ff610dca7fe2b088e074f0938075645eb33ff",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400367/UD"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202400227-4fa97584",
    "content_sha256": "4fa97584253c81374707fca6b6f3daf9d2b9e5ee0c78c3d70d7f50e8fa34facc",
    "text": "1) 모발과 두피를 완전히 건조시킨 후, 이 약 0.5 ∼ 1 mL를 1일 2회(아침, 저녁), 최소 4개월 동안, 환부에만 바른다. 2) 1일 총 투여량이 2 mL를 초과하지 않는다. 3) 이 약의 사용 중단 후에는 탈모가 재발될 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400227/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400227/UD",
+   "official_revision_date": "20240130"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:00:48Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "4fa97584253c81374707fca6b6f3daf9d2b9e5ee0c78c3d70d7f50e8fa34facc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400227/UD"
  ]
 }

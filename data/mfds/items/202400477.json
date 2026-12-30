@@ -28,10 +28,18 @@
    "revision_id": "202400477-fd2d7c36",
    "content_sha256": "fd2d7c36a0c19ee1b1708b16860a1860a78a467a6ec4b54effadc24f39480dc0",
    "text": "1. 수혈세트를 사용하여 정맥으로 투여한다. 2. 사용량은 임상소견과 원인에 따라 결정된다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400477/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:33Z",
-   "last_observed_at": "2026-12-13T05:27:33Z"
+   "last_observed_at": "2026-12-13T05:27:33Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400477/UD",
+   "official_revision_date": "20240306"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-30T22:05:52Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "fd2d7c36a0c19ee1b1708b16860a1860a78a467a6ec4b54effadc24f39480dc0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400477/UD"
  ]
 }

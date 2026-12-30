@@ -12,16 +12,18 @@
  "edi_code": "624900221",
  "atc_code": "H05BX02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108806",
- "history_fetched_at": "2026-08-27T11:09:56Z",
+ "history_fetched_at": "2026-12-30T21:51:52Z",
  "revisions": [
   {
    "revision_id": "200108806-bcd37970",
    "content_sha256": "bcd379709fe48ef8dd83c91fb548727a7ba42bbca999eb5a2ad744a846151a62",
    "ee_text": "(주사제) 만성신부전과 관련된 이차적 부갑상샘기능항진증의 치료 및 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108806/EE",
+   "ee_doc_id": "13",
    "first_observed_at": "2026-08-27T11:09:56Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108806/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bcd379709fe48ef8dd83c91fb548727a7ba42bbca999eb5a2ad744a846151a62",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108806/EE"
  ]
 }

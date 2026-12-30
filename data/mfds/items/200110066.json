@@ -17,10 +17,12 @@
    "revision_id": "200110066-7006e250",
    "content_sha256": "7006e250f7cd9d1f14e837d78e222d3df2cd74cbb173d301e206aa482207c9bd",
    "ee_text": "ㆍ성인 : 알레르기비염, 담마진, 피부질환(습진·피부염, 양진, 피부소양증, 심상성건선)에 따른 가려움증 ㆍ소아 : 알레르기비염, 담마진, 피부질환(습진·피부염, 피부소양증)에 따른 가려움증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200110066/EE",
+   "ee_doc_id": "15",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:58Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200110066/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:55:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7006e250f7cd9d1f14e837d78e222d3df2cd74cbb173d301e206aa482207c9bd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200110066/EE"
  ]
 }

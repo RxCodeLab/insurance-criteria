@@ -17,10 +17,12 @@
    "revision_id": "200108432-6a274372",
    "content_sha256": "6a27437217cf3a916d8f6ef0de0f65a56a51034017916514810820dbea946feb",
    "ee_text": "인공신장기의 투석액 통로에서 유기침전물, 지방, 단백질 제거",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108432/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:45Z",
-   "last_observed_at": "2026-12-13T05:25:15Z"
+   "last_observed_at": "2026-12-13T05:25:15Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108432/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:50:42Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "6a27437217cf3a916d8f6ef0de0f65a56a51034017916514810820dbea946feb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108432/EE"
  ]
 }

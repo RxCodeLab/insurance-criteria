@@ -17,10 +17,12 @@
    "revision_id": "200108738-9ed80394",
    "content_sha256": "9ed803949fd0b912b1752467c77e93353ff02de8da809ebb92fadbaeed4a23b9",
    "ee_text": "코점막 분비물 또는 화농(곪음)성으로 인한 코막힘에 비강(코안)세척",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108738/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:47Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108738/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:51:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9ed803949fd0b912b1752467c77e93353ff02de8da809ebb92fadbaeed4a23b9",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108738/EE"
  ]
 }

@@ -12,16 +12,18 @@
  "edi_code": "650001210",
  "atc_code": "J05AR01",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108711",
- "history_fetched_at": "2026-08-27T11:55:21Z",
+ "history_fetched_at": "2026-12-30T21:51:17Z",
  "revisions": [
   {
    "revision_id": "200108711-f82ef4cb",
    "content_sha256": "f82ef4cb030f3c9cee19a19b2829343f2ee648f31c80952ae78fc65d4e6adceb",
    "ee_text": "단독 혹은 다른 항레트로바이러스제와 병용으로 HIV 감염증 치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108711/EE",
+   "ee_doc_id": "23",
    "first_observed_at": "2026-08-27T11:55:21Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108711/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f82ef4cb030f3c9cee19a19b2829343f2ee648f31c80952ae78fc65d4e6adceb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108711/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200108678-91821ea3",
    "content_sha256": "91821ea3b36ca412661bbb59678d894e53f5476e180a190bae2ab180c28813ac",
    "ee_text": "발기부전 (erectile dysfunction)의 치료 시알리스 (CIALIS)가 효과적이려면, 성적자극(sexual stimulation)을 필요로 한다. 시알리스는 여성에 의한 사용을 그 적응증으로 하지 않는다.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108678/EE",
+   "ee_doc_id": "33",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108678/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:50:44Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "91821ea3b36ca412661bbb59678d894e53f5476e180a190bae2ab180c28813ac",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108678/EE"
  ]
 }

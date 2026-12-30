@@ -17,10 +17,12 @@
    "revision_id": "200109317-3e183440",
    "content_sha256": "3e1834402911cc171305d207309a5b135e5f19481f5f8b3d78a76133f44cc7e0",
    "ee_text": "급성백혈병, 호지킨병, 림프육종, 세망세포육종, 신경모세포종, 횡문근육종, 윌름즈종양(Wilms'tumor) 등의 치료 시 다른 항암제와 병용요법",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109317/EE",
+   "ee_doc_id": "9",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:55Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109317/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:54:14Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3e1834402911cc171305d207309a5b135e5f19481f5f8b3d78a76133f44cc7e0",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109317/EE"
  ]
 }

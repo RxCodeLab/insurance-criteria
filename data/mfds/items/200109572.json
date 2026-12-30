@@ -17,10 +17,12 @@
    "revision_id": "200109572-5fb3371c",
    "content_sha256": "5fb3371c069be1e294838fb149e6bbb1e06f725eb11f90cf4826ef7ef928b98b",
    "ee_text": "수술, 절단, 화상, 사고후의 비대성ㆍ켈로이드성, 운동제한성 또는 미용적 피부손상시의 상처 및 흉터, 외상(상처)성 경축(경련과 수축이 일어나 수축상태가 지속되는 현상), 상흔성 협착(좁아짐)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109572/EE",
+   "ee_doc_id": "28",
    "normalizer_version": 3,
    "first_observed_at": "2026-11-05T18:33:19Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109572/EE",
+   "official_revision_date": "2026-11-03"
   },
   {
    "revision_id": "200109572-8a0061c1",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:54:17Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5fb3371c069be1e294838fb149e6bbb1e06f725eb11f90cf4826ef7ef928b98b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109572/EE"
  ]
 }

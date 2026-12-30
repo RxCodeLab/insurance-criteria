@@ -17,10 +17,12 @@
    "revision_id": "200109955-3bd494c5",
    "content_sha256": "3bd494c562ccd8529d7db4370f31d1f9c5d9bc13e11baebc540600d08d497654",
    "ee_text": "1. 다음 질환에 사용할 수 있다. 중등도 및 심한 동통, 마취보조제로서 수술전후 및 분만시 동통",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109955/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:57Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109955/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:54:53Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3bd494c562ccd8529d7db4370f31d1f9c5d9bc13e11baebc540600d08d497654",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109955/EE"
  ]
 }

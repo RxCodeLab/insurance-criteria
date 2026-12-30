@@ -17,10 +17,12 @@
    "revision_id": "200109264-aaa279ba",
    "content_sha256": "aaa279ba91927e4b35ac1958f96844a253d2ce29dcc260e94bc583648ca19afb",
    "ee_text": "보조생식술을 위해 과 배란 유도(COH)를 받는 여성에서의 조기 LH의 급증 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109264/EE",
+   "ee_doc_id": "17",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:35:55Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109264/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:53:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "aaa279ba91927e4b35ac1958f96844a253d2ce29dcc260e94bc583648ca19afb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200109264/EE"
  ]
 }

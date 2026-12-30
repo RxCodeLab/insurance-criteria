@@ -17,10 +17,12 @@
    "revision_id": "200108347-254b4fc2",
    "content_sha256": "254b4fc2e82c37febc9c4027c31bdcd8a831ade7aafcbc45971f61e2394241df",
    "ee_text": "안구건조증이나 바람·태양에 노출되어 생기는 화끈거리는 증상, 자극감, 불쾌감을 일시적으로 완화시킴, 안구 자극감을 예방하기 위하여 사용할 수 있음.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108347/EE",
+   "ee_doc_id": "15",
    "first_observed_at": "2026-08-28T13:23:59Z",
    "last_observed_at": "2026-12-13T05:25:15Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108347/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:15Z",
    "last_observed_at": "2026-12-13T05:25:15Z"
   }
+ ],
+ "history_fetched_at": "2026-12-30T21:50:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "254b4fc2e82c37febc9c4027c31bdcd8a831ade7aafcbc45971f61e2394241df",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200108347/EE"
  ]
 }
