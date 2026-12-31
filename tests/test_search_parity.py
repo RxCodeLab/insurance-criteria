@@ -18,7 +18,7 @@ from drug_criteria.contracts.site_series import hira_attribution
 from drug_criteria.ingest import drug as ingest
 from drug_criteria.search import local as search
 from drug_criteria.search.products import coded_names
-from drug_criteria.search.query_shape import beside_cancer, cancer_part, criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, prose_in, solid_cancer, spaced_in, typed_name, with_ingredients, writes_name
+from drug_criteria.search.query_shape import beside_cancer, brand_query, cancer_part, criteria_phrase, criterion_facets, facet_matches, parse_query, phrase_in, prose_in, solid_cancer, spaced_in, typed_name, with_ingredients, writes_name
 from drug_criteria.site.home import render_index_page
 from drug_criteria.site.presentation import search_report
 from drug_criteria.storage import search_records
@@ -1161,3 +1161,46 @@ def test_a_row_found_by_one_word_keeps_the_label_the_page_shows():
            "page_path": "criteria/a.html", "class_header": "", "class_no": ""}
     group = search.CriterionGroup("semantic", [row], "‘MRI’ 관련", row, row)
     assert rendered_group(group, "어깨 mri", {})["match"] == "유사 기준"
+
+
+def test_a_confirmed_product_name_gets_no_similar_criteria_in_both_runtimes():
+    """Beside the criteria of a product, what is merely similar is another drug. Without a product name the list stays as it was."""
+    def row(key, title, body="", aliases="", cited=()):
+        return {"key": key, "title": title, "body": body, "aliases": aliases, "class_header": "", "class_no": "219" if key == "named" else "114", "sequence": "1",
+                "series": "", "effective_date": "20250101", "notice_number": "1", "care_state": "시행 중", "cited_codes": list(cited)}
+    direct = [row("named", "Alphanib 경구제 (품명: 알파정)"), row("titled", "Alphanib 병용 요법"), row("aliased", "Beta 경구제", aliases="alphanib 외"),
+              row("body", "Gamma 경구제", "alphanib 투여 후")]
+    rows = [*direct, row("coded", "코드 기준", cited=("a1234",)), row("related", "관련 약제"), row("similar", "Delta 경구제"), row("found", "Epsilon 경구제"), row("more", "Zeta 경구제")]
+    index = {"aliases": {"알파정": "alphanib"}, "names": {"알파정": ["1"]},
+             "rows": [["1", "알파정10밀리그램", "", "", "급여", "", "", "", "", "alphanib", "", "219"]]}
+    held = {"codes": ["coded"], "relations": ["related"], "semantic": ["similar", "body", "related"]}
+    cases = [[query, found] for query in ("알파정", "alphanib", "없는정") for found in (None, [], ["found", "named"])]
+    script = """
+const fs=require('fs'),core=require(process.argv[1]),{rows,direct,index,held,cases}=JSON.parse(fs.readFileSync(0));
+const records=rows.map(core.searchableCriterion),recordsOf=key=>records.filter(row=>row.key===key),matched=()=>records.filter(row=>direct.includes(row.key));
+console.log(JSON.stringify(cases.map(([query,found])=>{
+  const brand=core.brandQuery(index,query),candidates={...held,found,more:recordsOf('more')};
+  return [Boolean(brand),core.rankPublished(matched(),'alphanib',candidates,recordsOf,
+    {brand,assignments:new Map([['coded','1']]),qualifies:()=>true,code:'',state:row=>row.care_state}).map(group=>[group[0].key,group.tier]),
+    core.groupCriteria(matched(),['alphanib'],candidates,recordsOf,brand).map(group=>[group[0].key,group.tier])]})))"""
+    browser = json.loads(subprocess.run(["node", "-e", script, str(ASSETS / "search-core.js")], check=True, text=True, capture_output=True, input=json.dumps(
+        {"rows": rows, "direct": [item["key"] for item in direct], "index": index, "held": held, "cases": cases})).stdout)
+    records_of = lambda key: [item for item in rows if item["key"] == key]
+    python = []
+    for query, found in cases:
+        brand = brand_query(index, query)
+        candidates = search.Candidates(**{name: tuple(keys) for name, keys in held.items()}, found=None if found is None else tuple(found), more=tuple(records_of("more")))
+        published = search.rank_published(direct, "alphanib", candidates, records_of, brand=brand, assignments={"coded": "1"}, qualifies=lambda item: True, code="")
+        python.append([bool(brand), *([[group.records[0]["key"], group.tier] for group in groups]
+                                      for groups in (published, search.rank_criteria(direct, "alphanib", candidates, records_of, brand=brand)))])
+    assert browser == python
+    for (query, found), (brand, published, grouped) in zip(cases, python):
+        assert brand == (query == "알파정")
+        kept = {"coded", "related", *(item["key"] for item in direct)}
+        for groups in (published, grouped):
+            assert groups[0] == ["coded", "exact_code"] and groups[len(kept) - 1] == ["related", "related"]
+            assert {key for key, _ in groups[:len(kept)]} == kept
+        shown = ["similar"] if found is None else [key for key in found if key == "found"]
+        assert [key for key, _ in published[len(kept):]] == ([] if brand else [*shown, "more"])
+        assert [key for key, _ in grouped[len(kept):]] == ([] if brand else ["similar"])
+        assert brand == all(tier != "semantic" for _, tier in [*published, *grouped])

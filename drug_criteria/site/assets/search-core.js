@@ -1049,6 +1049,7 @@ function groupCriteria(records,terms=[],candidates={codes:[],relations:[],semant
   }
   const ordered=[...groups.values()].sort((a,b)=>MATCH_TIERS.indexOf(a.tier)-MATCH_TIERS.indexOf(b.tier)||
     ranks.get(b)-ranks.get(a)||byNewest(a[0],b[0]));
+  if(brand)return ordered;
   const similar=[];
   for(const key of candidates.semantic){
     if(similar.length>=LOOKUP_LIMIT)break;
@@ -1190,6 +1191,7 @@ function rankPublished(records,phrase,candidates,recordsOf,{brand,assignments,qu
     Object.assign(members,{tier:'related',matchType:'관련 기준',matched:matching[0],representative:matching[0]});
     ordered.push(members);
   }
+  if(brand)return ordered;
   const similar=[],texts=candidates.texts||[];
   // A title that writes the word comes before a text that writes every word, and both before the rest. A regimen that is
   // only filed under the cancer waits: 폐암 검사 asks for the test.

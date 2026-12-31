@@ -672,6 +672,8 @@ def rank_criteria(records: list[dict], phrase: str = "", candidates: Candidates 
     ranked.sort(key=lambda entry: (entry[2][0]["effective_date"], entry[2][0]["sequence"]), reverse=True)
     ranked.sort(key=lambda entry: (MATCH_TIERS.index(entry[0]), -entry[1]))
     ordered = [CriterionGroup(level, items) for level, _, items in ranked]
+    if brand:  # Beside the criteria of a product, what is merely similar is another drug.
+        return ordered
     similar = []
     for key in candidates.semantic:
         if len(similar) >= LOOKUP_LIMIT:
@@ -837,6 +839,8 @@ def rank_published(records, phrase, candidates, records_of, *, brand, assignment
             found[key] = matching
             members = [*matching, *sorted((record for record in editions if not qualifies(record)), key=member_key)]
             direct.append(CriterionGroup("related", members, "관련 기준", matching[0], matching[0]))
+    if brand:
+        return direct
     similar = []
     # A title that writes the word comes before a text that writes every word, and both before the rest. A regimen that is
     # only filed under the cancer waits: 폐암 검사 asks for the test.

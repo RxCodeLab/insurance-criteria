@@ -30,9 +30,10 @@ function sliceFile(path){
 }
 function dropSlices(){
   if(!data.criteria.partial)return;
-  Object.assign(data.criteria,emptyCriteria(),{partial:false,state:data.criteria.restFailed?'failed':'loading'});
+  const {restFailed,meaning}=data.criteria;
+  Object.assign(data.criteria,emptyCriteria(),{partial:false,state:restFailed?'failed':'loading'});
   if(fullCoverage)useCoverage(fullCoverage);
-  else Object.assign(data.coverage,{state:'loading',members:null,responseView:null});
+  else Object.assign(data.coverage,{state:restFailed&&meaning.brand?'failed':'loading',members:null,responseView:null});
 }
 function showSlices(current){
   return current.sliceStep=readSlices(current);
@@ -69,8 +70,21 @@ function showFound(current,found,meaning,complete){
 }
 // Product names can change what a query means. The rows on screen keep answering the meaning they were fetched
 // for until the rows for the new one arrive.
+// Once a product is confirmed, the rows and titles on screen answer as its own at once: what was merely similar goes.
 function refreshSlices(){
-  if(!coreArrived&&view.slices&&view.slices!==sliceKey(searchMeaning([view.query])))showSlices(view).catch(console.error);
+  if(coreArrived||!view.slices)return;
+  const meaning=searchMeaning([view.query]),{criteria}=data;
+  if(view.slices===sliceKey(meaning))return;
+  if(meaning.brand){
+    const titles=document.getElementById('sec-titles');
+    if(titles?.similar)titles.remove();
+    if(view.whole)view.whole[1]=meaning;
+    if(criteria.partial&&!criteria.meaning.brand){
+      criteria.meaning=meaning;
+      if(!rankedCriteria(queryTerms()).length)dropSlices();
+    }
+  }
+  showSlices(view).catch(console.error);
 }
 // What the finder ranks best for the typed words, whatever the wording: null when it could not be read.
 // With the full index in place it only sets the order.
@@ -100,8 +114,8 @@ async function showTitles(current){
   if(!day)return;
   const {terms,brand,typed}=searchMeaning([current.query]);
   const titles=await SearchCore.firstTitles([...terms,...typed?[typed]:[]],SearchCore.finderPhrase(current.query),{typed,day,brand},sliceFile);
-  if(current!==view||coreArrived||current.criteria.length||!titles.length||day!==plainDay())return;
-  const links=[],section=el('section',undefined,'block criteria');section.id='sec-titles';section.dataset.day=day;
+  if(current!==view||coreArrived||current.criteria.length||!titles.length||day!==plainDay()||titles.similar&&searchMeaning([current.query]).brand)return;
+  const links=[],section=el('section',undefined,'block criteria');section.id='sec-titles';section.dataset.day=day;section.similar=titles.similar;
   section.append(el('h2',titles.similar?'관련 급여기준':'급여기준'),...titles.map(([title,position],index)=>{
     const article=el('article',undefined,'criterion'),heading=el('h3'),link=el('a',title);
     links.push([link,position]);
@@ -142,7 +156,10 @@ async function startCore(current){
   coreStarted=true;
   data.criteria.state=data.coverage.state='loading';
   const {oncology}=searchLanes(current),{literal,filters}=current.queryShapeCache;
-  const names=oncology&&!(literal&&Object.keys(filters).length)?null:new Promise(resolve=>loadHiraProducts(false,resolve).then(resolve,resolve));
+  const names=oncology&&!(literal&&Object.keys(filters).length)?null:new Promise(resolve=>loadHiraProducts(false,()=>{
+    resolve();
+    if(searchMeaning([current.query]).brand)updateCriteria();
+  }).then(resolve,resolve));
   await Promise.race([earlyResults(current,names,finding).catch(console.error),new Promise(resolve=>setTimeout(resolve,sliceWait))]);
   answering=coreStarted=false;
   await loadCore();

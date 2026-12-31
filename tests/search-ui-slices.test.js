@@ -13,7 +13,7 @@ const row = (key, title, body) => ({key, title, body, class_no: '219', class_hea
 const defaultRows = [{...row('a', 'Alpha 경구제', '코일 본문'), cited_codes: ['a1234']}, row('b', 'Beta 경구제', '다른 본문'), row('c', 'Gamma 경구제', '세 번째')];
 
 // Holds each request until release(prefix), so a test can order the arrivals.
-function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, once = null, broken = null, products = false, outdated = null, ended = null, lookup = {}, find = {}, finderWait = 0, rows = defaultRows, scope: feedName = 'mohw_drug'} = {}) {
+function slicePage(query, {build = 'b1', served = build, mobile = false, stall = null, once = null, broken = null, products = false, slow = null, outdated = null, ended = null, lookup = {}, find = {}, finderWait = 0, rows = defaultRows, scope: feedName = 'mohw_drug'} = {}) {
   const index = encode(rows), feed = responseSpec.filters.criterion_feeds.indexOf(feedName);
   const members = rows.map(({key}) => ({item_id: key, revision_id: '100', attachment_ordinal: 1, kind: 'operative',
     valid_from: '20250101', valid_to: key === ended ? '20260101' : null, unverified_from: null, proof: [{checked_through: '20261201'}]}));
@@ -56,9 +56,16 @@ function slicePage(query, {build = 'b1', served = build, mobile = false, stall =
     pin: {content: 'coverage/phase1.json', dataset: {sha256: digest(scope)}},
     fetch: () => held('coverage/phase1.json', {ok: true, arrayBuffer: async () => scope.slice().buffer}),
   }, {lookup: lookupFixture({...fixture.lookup, ...empty, ...lookup, index_sha256: digest(index)}), criteriaIndex: index, responseDefault: true,
-    products: products ? {pin: {content: 'hira-products.json', dataset: {sha256: 'a'.repeat(64)}}, fetch: () => new Promise(() => {})} : null,
+    products: products ? {pin: {content: 'hira-products.json', dataset: {sha256: products === true ? 'a'.repeat(64) : digest(encode(products))}}, shards: true,
+      fetch: url => {
+        const file = url.startsWith('search-products/') ? products.files[url.slice(16).split('.')[0]] : products;
+        if (products === true || !file) return new Promise(() => {});
+        const response = {ok: true, arrayBuffer: async () => encode(file).buffer};
+        return slow?.test(url) ? held(url.split('?')[0], response) : Promise.resolve(response);
+      }} : null,
     stage4b: {}, mobile, slices: {finderWait, pin: {content: 'search-slices/', dataset: {build, revisions: '4670'}},
-      fetch: url => once?.length && url.includes(once[0]) ? once.splice(0)[1]() : stall && url.includes(stall) ? new Promise(() => {}) : Promise.resolve({ok: true, json: async () => ({...slice(url.replace('search-slices/', '').split('?')[0]), ...(outdated && url.includes(outdated) ? {build: 'old'} : {})})}),
+      fetch: url => once?.length && url.includes(once[0]) ? once.splice(0)[1]() : stall && url.includes(stall) ? new Promise(() => {}) : (response => slow?.test(url) ? held(url.split('?')[0], response) : Promise.resolve(response))(
+        {ok: true, json: async () => ({...slice(url.replace('search-slices/', '').split('?')[0]), ...(outdated && url.includes(outdated) ? {build: 'old'} : {})})}),
       hold: held}});
   const pause = () => new Promise(resolve => setTimeout(resolve, 5));
   return {...view, async release(name, way = 1) {
@@ -596,4 +603,204 @@ test('under a filter the finder ranks only the criteria that pass it', async () 
   assert.deepEqual(shown(run), [['stomach', '시행 중']]);
   run('activeFilters={};updateCriteria()');
   assert.equal(shown(run).length, 10);
+});
+
+const brandIndex = {version: 1, aliases: {'알파정': 'alphanib', '베타정': 'betanib'}, names: {'알파정': ['1'], '베타정': ['2']},
+  rows: [['1', '알파정10밀리그램', '', '', '급여', '', '', '', '', 'alphanib', '', '219'], ['2', '베타정10밀리그램', '', '', '급여', '', '', '', '', 'betanib', '', '219']],
+  links: {}, criteria: {}};
+const brandRows = [row('named', 'Alphanib 경구제 (품명: 알파정)', '투여 대상'), row('body', '병용 요법', 'alphanib 병용'), row('related', 'Gamma 경구제', '세 번째'),
+  row('found', 'Delta 경구제', '네 번째'), row('looked', 'Epsilon 경구제', '다섯 번째')];
+const brandLookup = {targets: brandRows.map(({key}) => [key, '20250101']), relations: {alphanib: [2]}, aliases: {alphanib: [4], betanib: [4]}};
+const brandPage = (query, options = {}) => slicePage(query, {rows: brandRows, products: brandIndex, lookup: brandLookup,
+  find: Object.fromEntries(['알파정', '베타정', 'alphanib', 'betanib'].map(word => [word, ['found', 'named']])), ...options});
+const tiers = run => JSON.parse(run('JSON.stringify(view.criteria.map(group=>[group[0].key,group.tier]))'));
+async function whole({release, until}) {
+  await release('search-index.json');
+  await release('coverage/phase1.json');
+  await until('!data.criteria.partial&&data.criteria.state==="ready"&&data.lookup.state==="ready"&&data.hiraProducts.state==="ready"&&view.found!==undefined');
+}
+
+test('a confirmed product name shows its direct and related criteria and nothing merely similar', async () => {
+  const view = brandPage('알파정');
+  await view.until('data.criteria.partial===true&&view.criteria.length>0');
+  await view.until('view.found?.length===2');
+  view.run('updateCriteria()');
+  assert.ok(view.run('Boolean(searchMeaning([view.query]).brand)'));
+  const early = tiers(view.run);
+  assert.deepEqual([early[0], early.some(([, tier]) => tier === 'semantic')], [['named', 'exact_title_alias'], false]);
+  await whole(view);
+  assert.deepEqual(tiers(view.run), [['named', 'exact_title_alias'], ['body', 'exact_title_alias'], ['related', 'related']]);
+});
+
+test('a confirmed product name without a criterion shows no similar one, early or with the full index', async () => {
+  const view = brandPage('베타정');
+  view.run('var seen=[];const drawn=updateCriteria;updateCriteria=(...args)=>{const kept=drawn(...args);seen.push(...view.criteria.map(([first])=>first.key));return kept}');
+  await whole(view);
+  assert.deepEqual(tiers(view.run), []);
+  assert.equal(view.run('seen.join()'), '');
+});
+
+test('without the finder a confirmed product name gets no similar criteria from the related-criteria data', async () => {
+  for (const [query, expected] of [['알파정', ['named', 'body', 'related']], ['베타정', []]]) {
+    const view = brandPage(query, {stall: 'find/', finderWait: 20});
+    await whole(view);
+    assert.equal(view.run('view.found'), null);
+    assert.deepEqual(tiers(view.run).map(([key]) => key), expected, query);
+  }
+});
+
+test('a query that is no product name keeps its similar criteria, with and without the finder', async () => {
+  for (const [options, similar] of [[{}, 'found'], [{stall: 'find/', finderWait: 20}, 'looked']]) {
+    const view = brandPage('alphanib', options);
+    await whole(view);
+    assert.equal(view.run('searchMeaning([view.query]).brand'), null);
+    assert.deepEqual(tiers(view.run).slice(-2), [['related', 'related'], [similar, 'semantic']]);
+  }
+});
+
+// The name of the product arrives after the page has stopped waiting for it.
+const lateName = (query, options = {}) => {
+  // The page waits 1.5 seconds for a name, from the moment it opens. A test need not.
+  const real = globalThis.setTimeout;
+  globalThis.setTimeout = (call, delay, ...args) => real(call, delay === 1500 ? 10 : delay, ...args);
+  let view;
+  try { view = brandPage(query, {slow: /hira-products/, ...options}); } finally { globalThis.setTimeout = real; }
+  return {...view, name: async () => {
+    await view.release('hira-products.json');
+    await view.until('Boolean(searchMeaning([view.query]).brand)');
+    await new Promise(resolve => setTimeout(resolve, 30));
+  }};
+};
+const keysOf = run => tiers(run).map(([key]) => key);
+
+test('a product name that arrives late takes the similar criteria away while the full index is still out', async () => {
+  const view = lateName('베타정');
+  await view.until('view.criteria.length>0');
+  assert.deepEqual(tiers(view.run), [['found', 'semantic'], ['named', 'semantic']]);
+  await view.name();
+  assert.deepEqual([tiers(view.run), view.run('data.criteria.partial'), view.run('data.criteria.state')], [[], false, 'loading']);
+  await whole(view);
+  assert.deepEqual(tiers(view.run), []);
+});
+
+test('a product name that arrives late takes the similar criteria away before and after the full index is lost', async t => {
+  const real = core.criterionSlices;
+  t.after(() => { core.criterionSlices = real; });
+  for (const first of [true, false]) for (const lost of [['search-index.json'], ['search-index.json', 'coverage/phase1.json']]) {
+    core.criterionSlices = (terms, brand, load, plain) => !first && brand ? real(['delta'], '', load) : real(terms, brand, load, plain);
+    const view = lateName('베타정');
+    view.run('askAgain=5');
+    await view.until('view.criteria.length>0');
+    if (first) await view.name();
+    for (const file of ['search-index.json', 'coverage/phase1.json']) {
+      if (lost.includes(file)) await view.release(file, 2);
+      await view.release(file, lost.includes(file) ? 2 : 1);
+    }
+    await view.until('data.criteria.restFailed===true');
+    if (!first) await view.name();
+    assert.deepEqual([tiers(view.run), view.run('data.criteria.state')], [[], 'failed'], `${first} ${lost}`);
+    assert.deepEqual([view.run('data.coverage.state'), view.run('searchCoreReady()')], [lost.length === 2 ? 'failed' : 'ready', true]);
+    assert.equal(view.run('sourceFailures().find(({id})=>id==="criteria").message'), '급여기준을 불러오지 못했습니다');
+    view.run('void sourceFailures().find(({id})=>id==="criteria").retry()');
+    await whole(view);
+    assert.deepEqual(tiers(view.run), []);
+  }
+});
+
+test('small files without a direct match do not bring the similar criteria back, nor do files that never answer', async t => {
+  const real = core.criterionSlices;
+  t.after(() => { core.criterionSlices = real; });
+  for (const answer of [load => real(['delta'], '', load), () => new Promise(() => {}), async () => { throw new Error('404'); }]) {
+    core.criterionSlices = (terms, brand, load, plain) => brand ? answer(load) : real(terms, brand, load, plain);
+    const view = lateName('베타정');
+    await view.until('view.criteria.length>0&&Boolean(view.whole)');
+    await view.name();
+    assert.deepEqual([tiers(view.run), view.run('data.criteria.partial')], [[], false]);
+  }
+});
+
+test('a product name that arrives late keeps the direct criteria on screen, whatever the small files do next', async t => {
+  const real = core.criterionSlices;
+  t.after(() => { core.criterionSlices = real; });
+  // Its text writes the typed name, and the finder lists it beside the similar ones.
+  const rows = [...brandRows, row('written', 'Zeta 경구제', '알파정 투여 후')];
+  for (const [answer, last] of [[real, ['named']], [() => new Promise(() => {}), ['named', 'written']]]) {
+    core.criterionSlices = (terms, brand, load, plain) => brand ? answer(terms, brand, load, plain) : real(terms, brand, load, plain);
+    const view = lateName('알파정', {rows, find: {'알파정': ['found', 'written', 'named']}});
+    await view.until('view.criteria.length>0');
+    assert.deepEqual(keysOf(view.run), ['named', 'written']);
+    view.run('var least=9;const drawn=updateCriteria;updateCriteria=(...args)=>{const kept=drawn(...args);least=Math.min(least,view.criteria.length);return kept}');
+    await view.name();
+    assert.deepEqual([keysOf(view.run), view.run('least>0')], [last, true]);
+  }
+});
+
+test('a direct criterion among what the finder ranked stays when the product name arrives late', async t => {
+  const real = core.criterionSlices;
+  t.after(() => { core.criterionSlices = real; });
+  // Before the name nothing holds the typed word; the name says which of the finder's criteria is its own.
+  const rows = [row('own', 'Betanib 경구제', '투여 대상'), ...brandRows];
+  const options = {rows, find: {'베타정': ['found', 'own']}, lookup: {}};
+  for (const answer of [real, (terms, brand, load) => real(['delta'], '', load), () => new Promise(() => {})]) {
+    core.criterionSlices = (terms, brand, load, plain) => brand ? answer(terms, brand, load, plain) : real(terms, brand, load, plain);
+    const view = lateName('베타정', options);
+    await view.until('view.criteria.length>0');
+    assert.deepEqual(tiers(view.run), [['found', 'semantic'], ['own', 'semantic']]);
+    await view.name();
+    assert.deepEqual(tiers(view.run), [['own', 'exact_title_alias']]);
+  }
+});
+
+test('early titles that are merely similar leave with the late product name and do not come after it', async () => {
+  const drawn = lateName('베타정', {stall: 'blocks/'});
+  await drawn.until(`document.getElementById('sec-titles')`);
+  assert.deepEqual(titlesOf(drawn.run).map(([title]) => title), ['Delta 경구제', 'Alphanib 경구제 (품명: 알파정)']);
+  await drawn.name();
+  assert.deepEqual(titlesOf(drawn.run), []);
+  const waiting = lateName('베타정', {slow: /hira-products|heads/, stall: 'blocks/'});
+  await waiting.until('Boolean(view.slices)');
+  await waiting.name();
+  await waiting.release('search-slices/heads.json');
+  await new Promise(resolve => setTimeout(resolve, 30));
+  assert.deepEqual(titlesOf(waiting.run), []);
+  const direct = lateName('알파정', {stall: 'blocks/'});
+  await direct.until(`document.getElementById('sec-titles')`);
+  await direct.name();
+  assert.deepEqual(titlesOf(direct.run).map(([title]) => title), ['Alphanib 경구제 (품명: 알파정)']);
+});
+
+test('the name alone confirms a product, before the file of its products arrives', async () => {
+  const route = core.hiraNameRoute('베타정'), group = 'e'.repeat(64);
+  const shard = {queries: {'베타정': ['betanib', '베타', group, ['2'], false, '베타', ['219']]}, rows: [], links: {}, criteria: {}};
+  const products = {version: 2, routes: {[route]: digest(encode(shard))}, files: {[route]: shard}};
+  for (const [options, ready] of [[{}, 'view.criteria.length>0'], [{stall: 'blocks/'}, `document.getElementById('sec-titles')`], [{}, 'coreArrived&&view.criteria.length>0']]) {
+    const view = lateName('베타정', {products, ...options});
+    if (ready.startsWith('core')) for (const file of ['search-index.json', 'coverage/phase1.json']) await view.release(file);
+    await view.until(ready);
+    await view.name();
+    assert.deepEqual([view.run('data.hiraProducts.state'), tiers(view.run), titlesOf(view.run)], ['loading', [], []], ready);
+  }
+});
+
+test('a late reply about a product cannot change the next query or the full index', async t => {
+  const real = core.criterionSlices;
+  t.after(() => { core.criterionSlices = real; });
+  let late;
+  core.criterionSlices = (terms, brand, load, plain) => brand ? new Promise(resolve => { late = () => real(['delta'], '', load).then(resolve); }) : real(terms, brand, load, plain);
+  const next = brandPage('베타정');
+  await next.until('Boolean(view.slices)&&Boolean(searchMeaning([view.query]).brand)');
+  next.run('q.value="gamma";commitInput();render()');
+  await next.until('view.criteria.length>0');
+  const before = tiers(next.run);
+  assert.deepEqual(before[0], ['related', 'whole_phrase']);
+  late();
+  await new Promise(resolve => setTimeout(resolve, 30));
+  assert.deepEqual(tiers(next.run), before);
+  const full = lateName('베타정');
+  await full.until('view.criteria.length>0');
+  await full.name();
+  await whole(full);
+  late();
+  await new Promise(resolve => setTimeout(resolve, 30));
+  assert.deepEqual([full.run('data.criteria.rows.length'), full.run('data.criteria.partial'), tiers(full.run)], [5, false, []]);
 });
