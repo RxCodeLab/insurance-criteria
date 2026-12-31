@@ -3,6 +3,7 @@ import os
 import re
 import subprocess
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -191,6 +192,24 @@ def test_build_identifies_both_inputs():
     assert 0 <= gram_bucket("v1", SLICE_BUCKETS) < SLICE_BUCKETS
 
 
+@pytest.mark.parametrize("case", ["criteria", "coverage", "day", "words", "lookup", "ingredients"])
+def test_build_changes_with_every_input_that_changes_the_files(case):
+    criteria, coverage = sample()
+    given = {"criteria": criteria, "coverage": coverage, "search_words": {"criteria": {"b": ["연골주사"]}, "names": {}, "answers": {}}, "day": "20260303",
+             "lookup": {"scoring": {"k": 1}, "generic": ["검사"], "targets": [["a"], ["b"]], "formless": [0], "forms": {"주사": [1]}}, "ingredients": ("없는성분",)}
+    changed = {"criteria": criteria.replace("치환술".encode(), "성형술".encode()), "coverage": coverage.replace(b'"x"', b'"y"'),
+               "search_words": {"criteria": {"b": ["무릎주사"]}, "names": {}, "answers": {}}, "day": "20240601",
+               "lookup": {**given["lookup"], "formless": [1]}, "ingredients": ("혈관부종",)}
+    name = {"words": "search_words"}.get(case, case)
+    pin, files = criteria_slices(**given)
+    assert criteria_slices(**given) == (pin, files)
+    other, moved = criteria_slices(**{**given, name: changed[name]})
+    payloads = [{path: {**json.loads(content), "build": ""} for path, content in found.items()} for found in (files, moved)]
+    assert payloads[0] != payloads[1] and other["build"] != pin["build"]
+    # The release check reads a file and writes it again to work out the build.
+    assert all(json.dumps(json.loads(content), ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" == content.decode() for content in moved.values())
+
+
 def published(tmp_path):
     criteria, coverage = sample()
     pin, files = criteria_slices(criteria, coverage)
@@ -264,6 +283,34 @@ def test_release_check_rejects_altered_files(tmp_path, case):
         (tmp_path / f"{SLICE_ROOT}pairs/{SLICE_BUCKETS}.json").write_text(
             json.dumps({"build": build, "pairs": {}, "codes": {}}), encoding="utf-8")
     with pytest.raises(ValueError, match="나눈 급여기준"):
+        verify_search_slices(tmp_path, files, json.loads)
+
+
+@pytest.mark.parametrize("case", ["finder", "heads", "pairs", "pins", "index"])
+def test_release_check_rejects_well_formed_files_of_another_build(tmp_path, case):
+    """Every pin agrees with the others and every file has the right form, but the pin is not the one of these files."""
+    files = published(tmp_path)
+    paths = [path for path in files if path.startswith(SLICE_ROOT)]
+    values = {path: json.loads((tmp_path / path).read_bytes()) for path in paths}
+    if case == "finder":
+        scores = next(iter(next(value["pieces"] for path, value in values.items() if "/find/" in path and value["pieces"]).values()))[1]
+        scores[0] = scores[0] % 1020 + 1
+    elif case == "heads":
+        values[f"{SLICE_ROOT}heads.json"]["heads"][0][3] += 1
+    elif case == "pairs":
+        next(value["pairs"] for path, value in values.items() if "/pairs/" in path and value["pairs"]).popitem()
+    elif case == "index":
+        (tmp_path / "search-index.json").write_bytes((tmp_path / "search-index.json").read_bytes() + b" ")
+    else:
+        build = values[paths[0]]["build"]
+        other = sha256(b"".join(sha256((tmp_path / path).read_bytes()).digest() for path in ("search-index.json", "coverage/phase1.json"))).hexdigest()[:12]
+        for value in values.values():
+            value["build"] = other
+        home = (tmp_path / "index.html").read_text(encoding="utf-8")
+        (tmp_path / "index.html").write_text(home.replace(build, other), encoding="utf-8")
+    for path, value in values.items():
+        (tmp_path / path).write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ValueError, match="판본"):
         verify_search_slices(tmp_path, files, json.loads)
 
 

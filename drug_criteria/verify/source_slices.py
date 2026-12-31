@@ -1,8 +1,10 @@
 """Checks the sliced criteria files against the approved index and coverage, without using their builder.
 
-Word-pair lists, finder scores and answers, and the dates of heads.json are checked for form and range only. tests/test_criteria_slices.py compares them byte for byte on the
+Word-pair lists, finder scores and answers, and the dates of heads.json are checked for form and range, and against the build that names
+all files. tests/test_criteria_slices.py compares them byte for byte on the
 built site before upload (update.yml).
 """
+import json
 import re
 from hashlib import sha256
 from itertools import accumulate
@@ -29,7 +31,8 @@ def verify_search_slices(site, files, read_json):
         return published
     criteria, coverage = (site / "search-index.json").read_bytes(), (site / "coverage/phase1.json").read_bytes()
     rows, view = read_json(criteria), read_json(coverage)
-    build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:12]
+    # The build the home page names. The last check works it out from the files.
+    build = "".join(re.findall(r'data-build="([0-9a-f]{12})"', "".join(pins)))
     content = {path: read_json((site / path).read_bytes()) for path in published}
     numbers = {kind: sorted(int(path.removeprefix(f"{ROOT}{kind}/").removesuffix(".json"))
                             for path in published if path.startswith(f"{ROOT}{kind}/")) for kind in ("pairs", "blocks", "find")}
@@ -128,4 +131,11 @@ def verify_search_slices(site, files, read_json):
                 posted[position].add(code)
     if posted != codes:
         raise ValueError("나눈 급여기준 검색 자료의 코드 연결이 전체 색인과 일치하지 않습니다.")
+    digest = sha256(sha256(criteria).digest() + sha256(coverage).digest())
+    for path in sorted(published):
+        payload = {name: value for name, value in content[path].items() if name != "build"}
+        encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+        digest.update(sha256(path.encode()).digest() + sha256(encoded.encode()).digest())
+    if digest.hexdigest()[:12] != build:
+        raise ValueError("나눈 급여기준 검색 자료의 판본 또는 파일 목록이 일치하지 않습니다.")
     return published

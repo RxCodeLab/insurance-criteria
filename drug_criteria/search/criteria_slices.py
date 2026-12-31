@@ -185,7 +185,6 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
     """day is the care date a search page opens on. A broad word is quick on that day. lookup gives the word rules.
     ingredients are those of the products a reader can type."""
     words = search_words or {"criteria": {}, "names": {}, "answers": {}}
-    build = sha256(sha256(criteria).digest() + sha256(coverage).digest()).hexdigest()[:12]
     rows, view = json.loads(criteria), json.loads(coverage)
     feeds = [code for code, count in view["response_feed_runs"] for _ in range(count)]
     members = collections.defaultdict(list)
@@ -209,7 +208,7 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
         for name, values in found.items():
             for value in values:
                 postings[name][value].append(position)
-    buckets = [{"build": build, "pairs": {}, "codes": {}} for _ in range(SLICE_BUCKETS)]
+    buckets = [{"pairs": {}, "codes": {}} for _ in range(SLICE_BUCKETS)]
     for name, values in postings.items():
         for value, positions in values.items():
             buckets[gram_bucket(value, SLICE_BUCKETS)][name][value] = _gaps(positions)
@@ -218,18 +217,22 @@ def criteria_slices(criteria: bytes, coverage: bytes, search_words: dict | None 
     answers = {word: held for word, found in words["answers"].items() if (held := [at[key] for key in found if key in at])}
     newest = [_newest([row for _, _, row in criteria_rows[key]]) for key in keys]
     found = finder_files([_findable(row, _typed(key, row["title"], words)) for key, row in zip(keys, newest)],
-                         words["names"], answers, build)
+                         words["names"], answers, "")
     scope = {key: value for key, value in view.items() if key not in {*MEMBER_FIELDS, "response_feed_runs"}}
     dated = _members(view)
     heads = _heads(keys, criteria_rows, dated, day or view["as_of"])
-    files = {f"{SLICE_ROOT}scope.json": _encoded({"build": build, "coverage": scope}),
-             f"{SLICE_ROOT}keys.json": _encoded({"build": build, "keys": keys}),
-             f"{SLICE_ROOT}drugs.json": _encoded({"build": build, "drugs": _drugs(ingredients, postings["pairs"], heads["heads"])}),
-             f"{SLICE_ROOT}heads.json": _encoded({"build": build, **heads, "words": _word_rules(lookup, at)}),
-             f"{SLICE_ROOT}past.json": _encoded({"build": build, **_past(keys, criteria_rows, dated)}),
-             f"{SLICE_ROOT}pages.json": _encoded({"build": build, "pages": _pages(keys, criteria_rows)}),
-             **found,
-             **{f"{SLICE_ROOT}pairs/{number}.json": _encoded(bucket) for number, bucket in enumerate(buckets)},
-             **{f"{SLICE_ROOT}blocks/{number}.json": _encoded({"build": build, "criteria": block})
-                for number, block in blocks.items()}}
-    return {"build": build, "revisions": len(rows)}, files
+    files = {f"{SLICE_ROOT}scope.json": {"coverage": scope},
+             f"{SLICE_ROOT}keys.json": {"keys": keys},
+             f"{SLICE_ROOT}drugs.json": {"drugs": _drugs(ingredients, postings["pairs"], heads["heads"])},
+             f"{SLICE_ROOT}heads.json": {**heads, "words": _word_rules(lookup, at)},
+             f"{SLICE_ROOT}past.json": _past(keys, criteria_rows, dated),
+             f"{SLICE_ROOT}pages.json": {"pages": _pages(keys, criteria_rows)},
+             **{path: {name: value for name, value in json.loads(content).items() if name != "build"} for path, content in found.items()},
+             **{f"{SLICE_ROOT}pairs/{number}.json": bucket for number, bucket in enumerate(buckets)},
+             **{f"{SLICE_ROOT}blocks/{number}.json": {"criteria": block} for number, block in blocks.items()}}
+    # The browser keeps a file under this name, so it covers the path and content of every file. verify/source_slices.py works it out again.
+    digest = sha256(sha256(criteria).digest() + sha256(coverage).digest())
+    for path in sorted(files):
+        digest.update(sha256(path.encode()).digest() + sha256(_encoded(files[path])).digest())
+    build = digest.hexdigest()[:12]
+    return {"build": build, "revisions": len(rows)}, {path: _encoded({**file, "build": build}) for path, file in files.items()}
