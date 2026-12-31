@@ -39,6 +39,15 @@ def compact_css(name: str) -> str:
     return "".join((ASSETS / name).read_text(encoding="utf-8").splitlines())
 
 
+def detail_css(tables: bool) -> str:
+    """The styles that criterion and drug pages share; a page without a notice table leaves the table rules out."""
+    site = compact_css("site.css")
+    if not tables:
+        start = site.index(".notice-table{")
+        site = site[:start] + site[site.index("footer{", start):]
+    return site + compact_css("notice.css") + compact_css("criterion.css")
+
+
 def copy_static_files(site_files: Path, *, public: Path) -> None:
     for path, content in static_files(site_files):
         target = public / path

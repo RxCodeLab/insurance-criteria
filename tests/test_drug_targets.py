@@ -13,6 +13,7 @@ from drug_criteria.search.drug_targets import (
     TARGET_CODES, TARGET_INDEX, assemble_targets, code_shard, permit_mismatches, resolve_targets, target_files,
     target_slugs,
 )
+from drug_criteria.site import assets
 from drug_criteria.site.targets import permit_member, product_member, target_pages
 from drug_criteria.verify import relation_publication as publication
 
@@ -340,6 +341,14 @@ def test_target_page_has_every_block_with_row_states_and_sources():
     assert "품목기준코드 2" in page and '<span class="date">취하 2024-05-01</span>' in page
     assert "바닥글" in page
     assert len(gzip.compress(page.encode())) < 150_000
+
+
+def test_target_page_leaves_out_the_table_rules_and_keeps_its_own_style_last():
+    page = page_inputs()["targets/drug/pregabalin.html"]
+    assert (f"<style>{assets.detail_css(tables=False)}{assets.compact_css('targets.css')}</style>"
+            f"<style>{assets.compact_css('coverage.css')}</style></head><body>") in page
+    assert page.count("<style>") == 2 and 'rel="stylesheet"' not in page
+    assert ".table-scroll{" not in page and 'class="notice-table"' not in page
 
 
 def test_candidates_sit_in_a_folded_list_outside_the_block_summary():

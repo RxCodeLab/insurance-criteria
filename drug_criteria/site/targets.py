@@ -11,7 +11,7 @@ from drug_criteria.contracts.hira_products import SOURCE_CREDIT, SOURCE_PAGE
 from drug_criteria.contracts.site_series import book_page_label, notice_heading, notice_member, printed_pages
 from drug_criteria.search.drug_targets import TARGET_TYPES, target_path
 from drug_criteria.search.names import FORM_MARKERS, brand_name, iso_date, title_form
-from drug_criteria.site.assets import compact_css, icon_links, page_script, search_form
+from drug_criteria.site.assets import compact_css, detail_css, icon_links, page_script, search_form
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
 from drug_criteria.site.criterion import CURRENT_NOTE, kind_date, record_source, source_name, stale_notice
 from drug_criteria.site.data import criterion_collection_source
@@ -526,7 +526,7 @@ def target_page(target: dict, slug: str, *, lookup: dict, products: dict, permit
         f'<link rel="canonical" href="{escape(canonical)}">',
         json_ld({"@context": "https://schema.org", "@type": "WebPage", "@id": canonical, "url": canonical,
                  "name": f"{label} · 약제 정보", "description": description, "inLanguage": "ko"}),
-        f"<style>{compact_css('site.css')}{compact_css('notice.css')}{compact_css('criterion.css')}{compact_css('targets.css')}</style>"
+        f"<style>{detail_css(tables=False)}{compact_css('targets.css')}</style>"
         + coverage_style() + "</head><body>",
         f'<nav class="crumbs meta"><a href="{ROOT}" data-coverage-link>급여기준 변경 이력 검색</a> › 약제 정보</nav>{search_form(ROOT)}',
         f"<main><h1>{escape(label)}</h1>",

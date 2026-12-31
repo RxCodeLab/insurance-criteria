@@ -15,7 +15,7 @@ from drug_criteria.contracts.site_series import (
 )
 from drug_criteria.search.drug_targets import TARGET_LINK
 from drug_criteria.search.names import HANGUL, iso_date, title_head
-from drug_criteria.site.assets import compact_css, diff_link, icon_links, page_script, search_form
+from drug_criteria.site.assets import detail_css, diff_link, icon_links, page_script, search_form
 from drug_criteria.site.coverage import coverage_style, date_control, date_script, state_markup
 from drug_criteria.site.data import criterion_collection_source
 from drug_criteria.site.metadata import FOOTER_LABEL_PLACEHOLDER, json_ld, social_meta
@@ -180,8 +180,9 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         *social_meta(heading, description, canonical, "article"),
         f'<link rel="canonical" href="{html_escape(canonical)}">',
         json_ld({"@context": "https://schema.org", "@graph": graph}),
-        f"<style>{compact_css('site.css')}{compact_css('notice.css')}{compact_css('criterion.css')}</style>"
-        + (coverage_style() if layout else "") + "</head><body>",
+    ]
+    style_at = len(parts)
+    parts += [
         f'<nav class="crumbs meta"><a href="../"{coverage_link}>{site_name}</a> › '
         f'{crumb}</nav>{search_form()}',
         f"<main><h1>{html_escape(title)}</h1>",
@@ -386,7 +387,9 @@ def criteria_page(newest: dict, items: list[dict], url_path: str, names: dict | 
         parts.append("</div></div>")
     parts.append("</main>\n<footer>" + FOOTER_LABEL_PLACEHOLDER + '<a href="'
                  + REPO_URL + '">데이터 수집·검증 과정 보기</a></footer>')
-    if any('class="notice-table"' in part for part in parts):
+    tables = any('class="notice-table"' in part for part in parts)
+    parts.insert(style_at, f"<style>{detail_css(tables)}</style>" + (coverage_style() if layout else "") + "</head><body>")
+    if tables:
         parts.append(f'<script>{page_script("table-view.js")}\n'
                      'for(const article of document.querySelectorAll("article[data-title]")){'
                      'const {title,date,notice,url}=article.dataset;'

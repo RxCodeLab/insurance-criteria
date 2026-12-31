@@ -20,6 +20,7 @@ from drug_criteria.site import home
 from drug_criteria.site import inputs
 from drug_criteria.site import metadata
 from drug_criteria.site import urls
+from drug_criteria.site.presentation.body import table_html
 from drug_criteria.storage import class_names
 from tests.site_test_support import normalized_document
 
@@ -642,6 +643,38 @@ def test_every_shared_file_of_the_site_may_be_published():
     files = dict(assets.static_files(assets.SITE_FILES))
     assert {assets.TABLE_SCRIPT, assets.DIFF_SCRIPT} <= files.keys()
     assert {artifact_grant(path).family for path in files} == {"static"}
+
+
+def test_only_the_table_rules_leave_the_shared_style():
+    full = "".join(assets.compact_css(name) for name in ("site.css", "notice.css", "criterion.css"))
+    assert assets.detail_css(tables=True) == full
+    before, rest = full.split(".notice-table{", 1)
+    block, after = rest.split("footer{", 1)
+    assert assets.detail_css(tables=False) == before + "footer{" + after
+    selectors = re.findall(r"([^{}]+)\{", ".notice-table{" + block)
+    assert all(re.search(r"table|data-qa|data-matrix|^@media", selector) for selector in selectors)
+    assert block.count("{") + 1 == block.count("}")
+
+
+@pytest.mark.parametrize("members", [None, {}])
+@pytest.mark.parametrize("tables", [False, True])
+def test_a_criterion_page_carries_the_table_rules_only_with_a_table(monkeypatch, members, tables):
+    record = site_data.criteria_groups([normalized_document()])[0][0]
+    if tables:
+        cell = {"colSpan": 1, "rowSpan": 1, "check": False, "scope": None, "first": True, "text": "footer{"}
+        table = table_html({"rows": [[cell]], "headers": 0, "caption": ".notice-table{"}, "table-1")
+        monkeypatch.setattr(criterion, "criterion_body_html", lambda *args: (table, False))
+    page = criterion.criteria_page(record, [record], "criteria/drug.html", coverage_members=members)
+    own = "" if members is None else f"<style>{assets.compact_css('coverage.css')}</style>"
+    assert f'</script>\n<style>{assets.detail_css(tables)}</style>{own}</head><body>\n<nav class="crumbs meta">' in page
+    assert page.count("<style>") == (1 if members is None else 2) and 'rel="stylesheet"' not in page
+    assert (".table-scroll{" in page) == ("NoticeTables.detail(" in page) == tables
+    if tables:
+        assert table in page
+
+
+def test_the_home_page_keeps_the_table_rules():
+    assert assets.compact_css("site.css") + assets.compact_css("notice.css") in home.render_index_page([], "")
 
 
 def test_a_criterion_page_says_when_its_text_leaves_a_part_out():
