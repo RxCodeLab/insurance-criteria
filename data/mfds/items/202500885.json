@@ -12,26 +12,67 @@
  "edi_code": "",
  "atc_code": "J07BB02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202500885",
+ "material_name": "총량 : 1프리필드시린지0.5밀리리터|성분명 : 정제불활화인플루엔자바이러스항원A형[A/Missouri/11/2025 (H1N1)pdm09-like strain (A/Switzerland/6849/2025, IVR-278)]|분량 : 60|단위 : 마이크로그램|규격 : 별규|성분정보 : ;총량 : 1프리필드시린지0.5밀리리터|성분명 : 정제불활화인플루엔자바이러스항원A형[A/Darwin/1454/2025 (H3N2)-like strain (A/Michigan/105/2025, SAN-049A)]|분량 : 60|단위 : 마이크로그램|규격 : 별규|성분정보 : ;총량 : 1프리필드시린지0.5밀리리터|성분명 : 정제불활화인플루엔자바이러스항원B형[B/Tokyo/EIS13-175/2025-like strain (B/Tokyo/EIS13-175/2025, wild type)]|분량 : 60|단위 : 마이크로그램|규격 : 별규|성분정보 :",
+ "pack_unit": "1프리필드시린지/상자[프리필드시린지(0.5mL)],10프리필드시린지/상자[프리필드시린지(0.5mL)]",
+ "chart": "무색의 백탁 액상제제로서 무색투명한 프리필드시린지에 든 주사제",
  "revisions": [
+  {
+   "revision_id": "202500885-9997727e",
+   "content_sha256": "9997727e17842dd87a138ae7b3b40207cf9f8dc7e15e121a8ffa498ffbad50dc",
+   "ee_text": "50세 이상의 성인에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스에 의해 유발되는 인플루엔자 질환의 예방",
+   "ee_doc_id": "10",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-31T20:59:31Z",
+   "last_observed_at": "2026-12-31T20:59:31Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500885/EE",
+   "official_revision_date": "2026-12-31"
+  },
   {
    "revision_id": "202500885-d0b35bee",
    "content_sha256": "d0b35bee81b5b8ce8b28fdf44fd036a0ca28bc97ee127251a9bbf92916162ad6",
    "ee_text": "65세 이상의 고령자에서 이 백신에 함유된 인플루엔자 A형 바이러스들 및 인플루엔자 B형 바이러스에 의해 유발되는 인플루엔자 질환의 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500885/EE",
+   "ee_doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T09:03:49Z",
-   "last_observed_at": "2026-12-13T05:27:39Z"
+   "last_observed_at": "2026-12-13T05:27:39Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500885/EE",
+   "official_revision_date": "2025-04-14"
   }
  ],
  "usage_revisions": [
   {
+   "revision_id": "202500885-f9c54ea2",
+   "content_sha256": "f9c54ea2bcaa8da4d702a3665044aacf9e278a2b5fe7b68ad5245ad23166a3a5",
+   "text": "1. 투여 일정 및 용량 50세 이상의 성인에게 0.5mL를 1회 접종하며, 같은 용량으로 매년 1회 접종한다. 2. 투여 방법 이 백신은 삼각근에 근육 주사한다. 둔부 또는 신경이 많은 부위에는 주사하지 않는다.",
+   "doc_id": "10",
+   "normalizer_version": 3,
+   "first_observed_at": "2026-12-31T20:59:31Z",
+   "last_observed_at": "2026-12-31T20:59:31Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500885/UD",
+   "official_revision_date": "20261231"
+  },
+  {
    "revision_id": "202500885-9ff78d6a",
    "content_sha256": "9ff78d6ada7e944b1b0417d2675873f507160219fdf62d1ccb59fa878624b02b",
    "text": "1. 투여 일정 및 용량 65세 이상의 고령자에게 0.5mL를 1회 접종하며, 같은 용량으로 매년 1회 접종한다. 2. 투여 방법 이 백신은 삼각근에 근육 주사한다. 둔부 또는 신경이 많은 부위에는 주사하지 않는다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500885/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:39Z",
-   "last_observed_at": "2026-12-13T05:27:39Z"
+   "last_observed_at": "2026-12-13T05:27:39Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500885/UD",
+   "official_revision_date": "20250414"
   }
+ ],
+ "history_fetched_at": "2026-12-31T20:59:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9997727e17842dd87a138ae7b3b40207cf9f8dc7e15e121a8ffa498ffbad50dc",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500885/EE"
+ ],
+ "usage_history_fetched_at": "2026-12-31T20:59:31Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f9c54ea2bcaa8da4d702a3665044aacf9e278a2b5fe7b68ad5245ad23166a3a5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202500885/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200200610-26c2eb7c",
    "content_sha256": "26c2eb7c391350b9d47ffa6c9e113595951a9025cf188eed348192bd836235b1",
    "ee_text": "내치핵",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200610/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:04Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200610/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:02:47Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "26c2eb7c391350b9d47ffa6c9e113595951a9025cf188eed348192bd836235b1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200610/EE"
  ]
 }

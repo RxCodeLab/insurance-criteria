@@ -28,10 +28,18 @@
    "revision_id": "202400847-818e2bf9",
    "content_sha256": "818e2bf9c79e3d133d29d704d7ed4844e099bb7360f40642ba6c43d26b4072da",
    "text": "성인 1회 1-2정, 1일 2회 동통(통증) 또는 발작시에 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400847/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400847/UD",
+   "official_revision_date": "20240415"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-31T21:15:52Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "818e2bf9c79e3d133d29d704d7ed4844e099bb7360f40642ba6c43d26b4072da",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400847/UD"
  ]
 }

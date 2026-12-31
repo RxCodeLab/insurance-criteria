@@ -17,10 +17,12 @@
    "revision_id": "200200486-0e3fa406",
    "content_sha256": "0e3fa4069fc5db57ad53e1e5d67171bb439b8972c3512aa941b7bb83870e75de",
    "ee_text": "다른 치료법으로 잘 치료되지 않는 중증의 여드름(결절성, 낭포성, 응괴성), 특히 체간 병변과 관련된 낭포성 및 응괴성 여드름",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200486/EE",
+   "ee_doc_id": "11",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:03Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200486/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:02:10Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0e3fa4069fc5db57ad53e1e5d67171bb439b8972c3512aa941b7bb83870e75de",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200486/EE"
  ]
 }

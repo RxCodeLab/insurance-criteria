@@ -12,15 +12,20 @@
  "edi_code": "646002760",
  "atc_code": "R06AE09",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200803737",
+ "material_name": "총량 : 1정(103mg) 중|성분명 : 레보세티리진염산염|분량 : 5.0|단위 : 밀리그램|규격 : USP|성분정보 :",
+ "pack_unit": "국내용 - 30정/병,국내용 - 300정/병,국내용 - 500정/병,수출용 - 100정/상자[10정/PTPx10]",
+ "chart": "흰색 또는 미황색의 타원형 필름코팅정",
  "revisions": [
   {
    "revision_id": "200803737-3bd80402",
    "content_sha256": "3bd80402071fe194bdba710f31b9902c259a60f109459e4b4831683774a5b79c",
    "ee_text": "다음 질환의 증상 완화 1. 계절성 알레르기성 비염 또는 다년성 알레르기성 비염(지속적 알레르기성 비염 포함) 2. 만성 특발성 두드러기 3. 가려움증을 동반한 피부염 및 습진(하이드로코티손 외용제와 병용)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803737/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:24:16Z",
    "last_observed_at": "2026-12-13T05:25:33Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803737/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +38,11 @@
    "first_observed_at": "2026-12-13T05:25:33Z",
    "last_observed_at": "2026-12-13T05:25:33Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T20:59:31Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3bd80402071fe194bdba710f31b9902c259a60f109459e4b4831683774a5b79c",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200803737/EE"
  ]
 }

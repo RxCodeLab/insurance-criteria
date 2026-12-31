@@ -29,10 +29,18 @@
    "revision_id": "202400698-f14d2c52",
    "content_sha256": "f14d2c522a2df044a3e8911d85ce5960429925348990d5cc2b3656aa474066d5",
    "text": "만 19세 이상 및 성인 : 1일 1회 1정 복용",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400698/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400698/UD",
+   "official_revision_date": "20240329"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-31T21:13:23Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f14d2c522a2df044a3e8911d85ce5960429925348990d5cc2b3656aa474066d5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400698/UD"
  ]
 }

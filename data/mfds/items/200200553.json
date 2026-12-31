@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "N02BE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200553",
- "history_fetched_at": "2026-08-27T12:57:13Z",
+ "history_fetched_at": "2026-12-31T21:02:15Z",
  "revisions": [
   {
    "revision_id": "200200553-f97ebd04",
    "content_sha256": "f97ebd04d2fa7ea15773d7883b11ae82d19433521e9c17d9095e6a68ff540b78",
    "ee_text": "요통, 좌골신경통,류마치스성 통증, 말초신경증, 말초 및 기관의 다발성 신경염, 류마치스성 관절 및 말초관절의 신경염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200553/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-27T12:57:13Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200553/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f97ebd04d2fa7ea15773d7883b11ae82d19433521e9c17d9095e6a68ff540b78",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200553/EE"
  ]
 }

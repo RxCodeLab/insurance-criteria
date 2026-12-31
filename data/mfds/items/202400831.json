@@ -28,10 +28,18 @@
    "revision_id": "202400831-7539c934",
    "content_sha256": "7539c9343dbb31a75915d7080afbea442efd7575c0fbba3dfd36ac80444e738f",
    "text": "* 120 mg ○ 성인 및 12세 이상 청소년 : 펙소페나딘염산염으로서 1일 1회 120 mg을 식사전 물과 함께 경구 투여한다. ○ 고령자, 간부전 환자는 용법ㆍ용량 조정이 필요 없다. ○ 신부전 환자는 시작용량으로서 1일 1회 60 mg을 식사전 물과 함께 경구 투여한다. ○ 12세 미만 어린이 환자 : 이 약에 대한 안전성 및 유효성이 확보되지 않았다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400831/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400831/UD",
+   "official_revision_date": "20240412"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-31T21:15:23Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "7539c9343dbb31a75915d7080afbea442efd7575c0fbba3dfd36ac80444e738f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400831/UD"
  ]
 }

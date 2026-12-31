@@ -17,10 +17,12 @@
    "revision_id": "200200327-c99a2389",
    "content_sha256": "c99a2389eaf6fb7e3e8e772a3298315ecd83d534309468966fa5e4d1cd83d442",
    "ee_text": "기관지천식, 기관지연축을 수반하는 만성기관지염, 폐기종 및 기타 폐질환",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200327/EE",
+   "ee_doc_id": "10",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:02Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200327/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:00:11Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "c99a2389eaf6fb7e3e8e772a3298315ecd83d534309468966fa5e4d1cd83d442",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200327/EE"
  ]
 }

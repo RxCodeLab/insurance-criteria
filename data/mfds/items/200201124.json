@@ -17,10 +17,12 @@
    "revision_id": "200201124-bef85d47",
    "content_sha256": "bef85d47224b82ae30c98800f2233112ed8a35b393254e02570858f122dd6700",
    "ee_text": "코르티코이드에 반응하는 피부질환의 가려움 및 염증의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201124/EE",
+   "ee_doc_id": "13",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:09Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201124/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:06:59Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "bef85d47224b82ae30c98800f2233112ed8a35b393254e02570858f122dd6700",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201124/EE"
  ]
 }

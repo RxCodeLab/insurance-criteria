@@ -17,10 +17,12 @@
    "revision_id": "200201015-97581d9a",
    "content_sha256": "97581d9ac50e49a6ee12c1839cf2bb504e73ab43f501469427e9569fd0f6dc90",
    "ee_text": "정장, 변비, 묽은변, 복부팽만감, 장내이상발효",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201015/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:08Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201015/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:06:09Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "97581d9ac50e49a6ee12c1839cf2bb504e73ab43f501469427e9569fd0f6dc90",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201015/EE"
  ]
 }

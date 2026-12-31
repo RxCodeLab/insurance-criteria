@@ -17,10 +17,12 @@
    "revision_id": "200201181-b50c1a4d",
    "content_sha256": "b50c1a4dc31b2aaab4d4ecc28c4102a294e0203e1401a581d0283e57c85fa49b",
    "ee_text": "1. 아토피습진으로 인한 가려움 완화 2. 당뇨신경병증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201181/EE",
+   "ee_doc_id": "18",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:10Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201181/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:07:34Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b50c1a4dc31b2aaab4d4ecc28c4102a294e0203e1401a581d0283e57c85fa49b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201181/EE"
  ]
 }

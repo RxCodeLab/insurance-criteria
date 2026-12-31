@@ -17,10 +17,12 @@
    "revision_id": "200200611-411a2550",
    "content_sha256": "411a25501876d61095024e08f717b7eed81d9e2076c394a59ddc5d6d5ca4b08f",
    "ee_text": "재발성 또는 만성요로감염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200611/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:04Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200611/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:02:48Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "411a25501876d61095024e08f717b7eed81d9e2076c394a59ddc5d6d5ca4b08f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200611/EE"
  ]
 }

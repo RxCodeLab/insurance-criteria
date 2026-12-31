@@ -17,10 +17,12 @@
    "revision_id": "200201106-5a762feb",
    "content_sha256": "5a762feba365605a62b33512472fe0d1bb3fb64e5740318b0576c9d54bfcdc74",
    "ee_text": "다음 경우의 비타민 A, E, B1, B2, B6, C, D 의 보급 - 육체피로, 병중 ·병후의 체력저하시, 임신 ·수유기, 발육기, 노년기 등의 영양보급 - 눈의 건조감의 완화, 야맹증 - 뼈, 이의 발육불량, 구루병의 예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201106/EE",
+   "ee_doc_id": "5",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201106/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:06:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "5a762feba365605a62b33512472fe0d1bb3fb64e5740318b0576c9d54bfcdc74",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201106/EE"
  ]
 }

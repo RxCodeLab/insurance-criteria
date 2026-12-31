@@ -28,10 +28,28 @@
    "revision_id": "202401031-85e1690a",
    "content_sha256": "85e1690a5be1e701a19a6cf0d61760a28cf083df9f388f9caa8c8613ef3e3e06",
    "text": "필요 시 각각의 눈에 1회 1방울 1일 수회(여러 차례) 점안(눈에 넣음)한다. 점안(눈에 넣음) 후 남은액과 용기는 버린다(1회용 제제).",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401031/UD",
+   "doc_id": "2",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401031/UD",
+   "official_revision_date": "20240614"
+  },
+  {
+   "revision_id": "202401031-9a1d9f66",
+   "content_sha256": "9a1d9f66fa3c78c8f0993debf6deb0401084d96ab18770666b7956997600d9ee",
+   "text": "필요 시 각각의 눈에 1회 1방울 1일 수회 점안한다. 점안 후 남은액과 용기는 버린다(1회용 제제).",
+   "doc_id": "1",
+   "normalizer_version": 3,
+   "official_revision_date": "20240429",
+   "first_observed_at": "2026-12-31T21:18:44Z",
+   "last_observed_at": "2026-12-31T21:18:44Z"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-31T21:18:44Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "85e1690a5be1e701a19a6cf0d61760a28cf083df9f388f9caa8c8613ef3e3e06",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401031/UD"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200201173-30ea1eb6",
    "content_sha256": "30ea1eb64012abd1343d9a5b93bfc0ae36ef9460f2a6578c5837c409225a05d2",
    "ee_text": "근골격계 질환에 수반하는 근이완, 진통 및 소염작용 : 근염, 골절, 좌상, 염좌(특히 외상성 또는 염증성 부종이 있을 때)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201173/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:09Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201173/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:07:32Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "30ea1eb64012abd1343d9a5b93bfc0ae36ef9460f2a6578c5837c409225a05d2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201173/EE"
  ]
 }

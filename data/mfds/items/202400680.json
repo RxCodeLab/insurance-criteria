@@ -28,10 +28,18 @@
    "revision_id": "202400680-5e60c0d1",
    "content_sha256": "5e60c0d14e68507ae0ec04595c5057f0cbe4005bd7e55de056e69aacbe7dc4c6",
    "text": "필요 시 각각의 눈에 1회 1방울 1일 수회 점안한다. 점안 후 남은액과 용기는 버린다(1회용 제제). 개봉한 후에는 4주까지만 사용한다. (무보존제 다회용에 한함).",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400680/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400680/UD",
+   "official_revision_date": "20240328"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-31T21:12:47Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5e60c0d14e68507ae0ec04595c5057f0cbe4005bd7e55de056e69aacbe7dc4c6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400680/UD"
  ]
 }

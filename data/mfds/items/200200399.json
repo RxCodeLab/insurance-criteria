@@ -17,10 +17,12 @@
    "revision_id": "200200399-b006db8e",
    "content_sha256": "b006db8e1181d4edf8f2261ad01e7efa6202fb3e050c96f66367c2ac3aa5d02d",
    "ee_text": "방광카타르, 요도염, 신장(콩팥)병, 신증(콩팥증)후군, 부종(부기)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200399/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200399/EE",
+   "official_revision_date": "2020-04-09"
   },
   {
    "revision_id": "200200399-4388d26b",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:01:02Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b006db8e1181d4edf8f2261ad01e7efa6202fb3e050c96f66367c2ac3aa5d02d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200399/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200201108-3fa50687",
    "content_sha256": "3fa506874cd1c055078c7edd5617ac54ff4f44ac9c76b66417d12d35941637e3",
    "ee_text": "1. 주효능 효과 다음 질환의 기도폐쇄성 장애에 의한 호흡곤란 등 여러 증상의 완화 : 기관지천식, 급성기관지염, 천식성기관지염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201108/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:08Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201108/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:06:56Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3fa506874cd1c055078c7edd5617ac54ff4f44ac9c76b66417d12d35941637e3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201108/EE"
  ]
 }

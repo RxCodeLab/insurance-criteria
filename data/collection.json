@@ -1,19 +1,19 @@
 {
  "last_success_date": "20261223",
  "source_dates": {
-  "law": "20261231",
-  "mfds": "20261231",
+  "law": "20270101",
+  "mfds": "20270101",
   "benefit": "20261225",
   "hira": "20261229",
-  "hira_products": "20261231"
+  "hira_products": "20270101"
  },
  "feeds": {
   "mohw_drug": {
    "feed": "mohw_drug",
    "scope": "보건복지부 약제 고시",
    "first_covered": "20180101",
-   "verified_through": "20261231",
-   "last_success": "20261231",
+   "verified_through": "20270101",
+   "last_success": "20270101",
    "holes": [],
    "historical": "verified"
   },

@@ -17,10 +17,12 @@
    "revision_id": "200201403-2d8319a0",
    "content_sha256": "2d8319a0245974a86b63420be74d2ae3867edf6e497147f64a42af37d7340ed1",
    "ee_text": "1. 성인의 식도, 위·십이지장과 관련된 통증의 완화 2. 성인의 급·만성 설사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201403/EE",
+   "ee_doc_id": "58",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:12Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201403/EE",
+   "official_revision_date": "2026-07-06"
   },
   {
    "revision_id": "200201403-cea0003d",
@@ -53,5 +55,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:09:15Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2d8319a0245974a86b63420be74d2ae3867edf6e497147f64a42af37d7340ed1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201403/EE"
  ]
 }

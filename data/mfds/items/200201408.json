@@ -12,7 +12,7 @@
  "edi_code": "644303870",
  "atc_code": "C07AG02",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201408",
- "history_fetched_at": "2026-08-27T12:27:36Z",
+ "history_fetched_at": "2026-12-31T21:09:17Z",
  "revisions": [
   {
    "revision_id": "200201408-584d6e99",
@@ -22,6 +22,16 @@
    "first_observed_at": "2026-08-27T12:27:36Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
    "normalizer_version": 3
+  },
+  {
+   "revision_id": "200201408-d92ae30d",
+   "content_sha256": "d92ae30d6cad9deb81b7d01ed4b09ff8b1cfe7b07faf6ea6436bafa055c2461f",
+   "ee_text": "1. 본태고혈압 2. 만성 안정협심증",
+   "ee_doc_id": "11",
+   "normalizer_version": 3,
+   "official_revision_date": "2017-09-23",
+   "first_observed_at": "2026-12-31T21:09:17Z",
+   "last_observed_at": "2026-12-31T21:09:17Z"
   }
  ],
  "usage_revisions": [
@@ -34,5 +44,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "584d6e991ed155b9ec6e33a1d36e82d54a6184e2cf3d28826ae2d72051289228",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201408/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200200774-4395d41a",
    "content_sha256": "4395d41a0e0e27119d95468b79d63c7f8bd4d9b409ddf90fa0cbce9ccf6a5eb6",
    "ee_text": "1. 피부사상균, 효모균, 곰팡이성 진균(곰팡이)에 의한 지간(손, 발가락사이)형 족부백선(발백선증, 무좀) 2. 지루성 피부염(두피)의 국소치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200774/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:06Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200774/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:04:26Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4395d41a0e0e27119d95468b79d63c7f8bd4d9b409ddf90fa0cbce9ccf6a5eb6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200774/EE"
  ]
 }

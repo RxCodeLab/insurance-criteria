@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "S01L",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200200323",
- "history_fetched_at": "2026-08-27T13:50:15Z",
+ "history_fetched_at": "2026-12-31T21:00:09Z",
  "revisions": [
   {
    "revision_id": "200200323-476a34fa",
    "content_sha256": "476a34fab0ce0fa8504fe5d3dc2931da7a60628f243aadd471542a2c6976a32d",
    "ee_text": "1. 당뇨병에 의한 망막변성 및 눈의 혈관장애 개선 2. 야맹증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200323/EE",
+   "ee_doc_id": "30",
    "first_observed_at": "2026-08-27T13:50:15Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200323/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "476a34fab0ce0fa8504fe5d3dc2931da7a60628f243aadd471542a2c6976a32d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200323/EE"
  ]
 }

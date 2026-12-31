@@ -17,10 +17,12 @@
    "revision_id": "200200841-89891782",
    "content_sha256": "898917829be6794242228723d66486e6e857a66d6a616f46f5f732d90699f26a",
    "ee_text": "위염, 위산과다, 속쓰림, 위십이지장궤양, 역류성 식도염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200841/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:06Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200841/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:04:59Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "898917829be6794242228723d66486e6e857a66d6a616f46f5f732d90699f26a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200841/EE"
  ]
 }

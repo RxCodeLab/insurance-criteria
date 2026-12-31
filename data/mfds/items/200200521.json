@@ -17,10 +17,12 @@
    "revision_id": "200200521-88a76371",
    "content_sha256": "88a763716347aa9d27c9bc8dd46918cef3c8ee5c3491602cc371ef166d3a094d",
    "ee_text": "1. 주효능효과 위 십이지장 궤양, 역류성식도염, 폴링거-엘리슨 증후군, 상부소화관 출혈(소화성 궤양, 급성스트레스 궤양, 출혈성 위염에 의한)재발성 궤양",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200521/EE",
+   "ee_doc_id": "3",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:04Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200521/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:02:15Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "88a763716347aa9d27c9bc8dd46918cef3c8ee5c3491602cc371ef166d3a094d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200521/EE"
  ]
 }

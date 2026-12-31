@@ -17,10 +17,12 @@
    "revision_id": "200201126-99520176",
    "content_sha256": "9952017676d29ac549f0691334697910887833bdcd2e9d8cc50154e7e9944483",
    "ee_text": "다음 질환을 포함하는 모든 형태의 피부염 및 습진 : 아토피피부염, 광피부염, 자극성 및 알레르기피부염(기저귀발진을 포함), 지루피부염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201126/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:09Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201126/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:07:00Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9952017676d29ac549f0691334697910887833bdcd2e9d8cc50154e7e9944483",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201126/EE"
  ]
 }

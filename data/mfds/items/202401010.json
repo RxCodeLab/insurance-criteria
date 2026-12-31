@@ -28,10 +28,18 @@
    "revision_id": "202401010-49aaa8fb",
    "content_sha256": "49aaa8fb1fc9da214cec5fefd3f8fae8774a4ea39f4f0153b3bd45b4f3b18fed",
    "text": "성인 및 12세 이상의 소아 ; 1일 3회, 1회 1정을 식후에 복용한다. 치료 초기 또는 중증의 경우에는 하루 최대 5정까지 증량할 수 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401010/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401010/UD",
+   "official_revision_date": "20240429"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-31T21:18:12Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "49aaa8fb1fc9da214cec5fefd3f8fae8774a4ea39f4f0153b3bd45b4f3b18fed",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401010/UD"
  ]
 }

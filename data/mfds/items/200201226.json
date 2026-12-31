@@ -17,10 +17,12 @@
    "revision_id": "200201226-341c554f",
    "content_sha256": "341c554fa1200762a0096c80a65c96a07c7dddaccce750b948802a55e9a0e76e",
    "ee_text": "심근경색, 외상, 내독성 패혈증, 수술후 신장애, 만성심대상부전증(울혈성심부전)으로 인한 쇽, 핍뇨, 무뇨증, 심박출량 감소로 인한 저혈압",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201226/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201226/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:08:06Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "341c554fa1200762a0096c80a65c96a07c7dddaccce750b948802a55e9a0e76e",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201226/EE"
  ]
 }

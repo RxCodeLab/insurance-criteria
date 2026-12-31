@@ -17,10 +17,12 @@
    "revision_id": "200201191-d577ec39",
    "content_sha256": "d577ec39128b6ecb15842ab598678f768eb65af583efc64fd275fa63eb0399ae",
    "ee_text": "당뇨병성 신경증, 대상포진에 의한 신경통, 류마티스성 관절염, 골관절염에 수반하는 통증의 일시적인 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201191/EE",
+   "ee_doc_id": "14",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:10Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201191/EE",
+   "official_revision_date": "2012-12-30"
   },
   {
    "revision_id": "200201191-6c235af0",
@@ -43,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:08:03Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "d577ec39128b6ecb15842ab598678f768eb65af583efc64fd275fa63eb0399ae",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201191/EE"
  ]
 }

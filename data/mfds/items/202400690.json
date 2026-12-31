@@ -28,10 +28,18 @@
    "revision_id": "202400690-3d8f97cb",
    "content_sha256": "3d8f97cbd03c856c480f4bfbf83dc88bb65810e5cafcebddab944e60393fcc73",
    "text": "이 약의 권장 용량은 1일 1회 리나글립틴으로 5mg 이다(리나글립틴베실산염 6.67mg). 식사에 관계없이 투여할 수 있다. 인슐린 혹은 인슐린 분비촉진제(설포닐우레아 등)와 병용투여되는 경우 저혈당의 위험을 최소화시키기 위하여 더 낮은 용량의 인슐린 및 인슐린 분비촉진제 투여가 필요할 수도 있다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400690/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400690/UD",
+   "official_revision_date": "20240329"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-31T21:12:48Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "3d8f97cbd03c856c480f4bfbf83dc88bb65810e5cafcebddab944e60393fcc73",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400690/UD"
  ]
 }

@@ -38,10 +38,18 @@
    "revision_id": "202400648-5bbdb976",
    "content_sha256": "5bbdb976bb3cc8f5689c254c87f786df4648562b4e84f223b733f53589b31dd2",
    "text": "만 15세 이상 및 성인 : 1회 1정, 1일 3회 식후 30분에 복용한다. 만 11세 이상 - 만 15세 미만 : 1회 1정, 1일 2회 또는 1회 2정, 1일 1회 식후 30분 에 복용한다. 만 8세 이상 - 만 11세 미만 : 1일 1회 1정 식후 30분에 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400648/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400648/UD",
+   "official_revision_date": "20240326"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-31T21:11:52Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "5bbdb976bb3cc8f5689c254c87f786df4648562b4e84f223b733f53589b31dd2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400648/UD"
  ]
 }

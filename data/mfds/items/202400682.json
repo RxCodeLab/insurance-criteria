@@ -28,10 +28,18 @@
    "revision_id": "202400682-6165c17c",
    "content_sha256": "6165c17c56d1514fd30f6795a030de4215e5214c59596b39d070bf18ed9eed3f",
    "text": "필요시 증상이 있는 눈에 1∼2 방울 점안한다. 점안 후 남은 액과 용기는 버린다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400682/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:34Z",
-   "last_observed_at": "2026-12-13T05:27:34Z"
+   "last_observed_at": "2026-12-13T05:27:34Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400682/UD",
+   "official_revision_date": "20240329"
   }
+ ],
+ "usage_history_fetched_at": "2026-12-31T21:12:48Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "6165c17c56d1514fd30f6795a030de4215e5214c59596b39d070bf18ed9eed3f",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202400682/UD"
  ]
 }

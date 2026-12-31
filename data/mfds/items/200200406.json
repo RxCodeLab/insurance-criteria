@@ -17,19 +17,22 @@
    "revision_id": "200200406-2d056f0d",
    "content_sha256": "2d056f0d92b50b9f86dff993eafc9c4f949f0d92b649888c3e60ed7cdae27e65",
    "ee_text": "1. 다음 경우의 비타민 B2, B6, C 보급 - 육체피로, - 임신·수유기 - 병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 - 이 약에 함유된 비타민 등의 효능 · 효과는 다음과 같다. · 다음증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200406/EE",
+   "ee_doc_id": "24",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200406/EE",
+   "official_revision_date": "2021-11-03"
   },
   {
-   "revision_id": "200200406-70a3e898",
-   "content_sha256": "70a3e8988f86e736309c9e038a14acd945dad1a05cfaf1f8dc34b30a5ea53f87",
-   "ee_text": "육체피로, 임신⦁수유기, 병중⦁병후 체력저하시 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
+   "revision_id": "200200406-98028be3",
+   "content_sha256": "98028be33e05b49b749838e274d01cbec2881325976fbfb8e502ddb1923560f6",
+   "ee_text": "1. 다음 경우의 비타민 B2, B6의 보급 육체피로, 임신⦁수유기, 병중⦁병후 체력저하시 2. 다음 증상의 완화 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
    "ee_doc_id": "10",
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-28T13:24:00Z",
-   "last_observed_at": "2026-08-28T13:24:00Z"
+   "last_observed_at": "2026-08-28T13:24:00Z",
+   "normalizer_version": 3
   }
  ],
  "usage_revisions": [
@@ -42,5 +45,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:01:02Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2d056f0d92b50b9f86dff993eafc9c4f949f0d92b649888c3e60ed7cdae27e65",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200406/EE"
  ]
 }

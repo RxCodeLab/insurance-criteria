@@ -17,10 +17,12 @@
    "revision_id": "200200771-ba95b825",
    "content_sha256": "ba95b82578042e9f1c3444fda44427a520be97e420eea9cefe2ee394c7a93bc6",
    "ee_text": "본태고혈압",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200771/EE",
+   "ee_doc_id": "24",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:05Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200771/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:04:23Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ba95b82578042e9f1c3444fda44427a520be97e420eea9cefe2ee394c7a93bc6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200200771/EE"
  ]
 }

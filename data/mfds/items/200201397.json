@@ -17,10 +17,12 @@
    "revision_id": "200201397-0414c643",
    "content_sha256": "0414c643b5e383ae87299682faa10a5b46d6ea512eb066aab4dccf9d781a634a",
    "ee_text": "기침의 완화",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201397/EE",
+   "ee_doc_id": "21",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:12Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201397/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2026-12-31T21:09:14Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "0414c643b5e383ae87299682faa10a5b46d6ea512eb066aab4dccf9d781a634a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201397/EE"
  ]
 }
