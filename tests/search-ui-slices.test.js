@@ -591,6 +591,49 @@ test('the files of product names asked for at the top of the page are the ones t
   }
 });
 
+// What early.js asks for when the page opens on the query.
+function askedAtTop(query) {
+  const {readFileSync} = require('node:fs'), {join} = require('node:path'), vm = require('node:vm');
+  const asked = [], metas = {'meta[name="search-slices"]': {content: 's/', dataset: {build: 'b'}}, 'meta[name="search-products"]': {content: 'p.json', dataset: {sha256: 'x'}},
+    'meta[name="everyday-names"]': {content: JSON.stringify({'가슴 통증': '흉통'})}};
+  const page = {document: {querySelector: name => metas[name]}, location: {search: '?q=' + encodeURIComponent(query)}, URLSearchParams, fetch: url => {asked.push(url);return Promise.resolve()}};
+  page.globalThis = page;
+  vm.runInNewContext(readFileSync(join(__dirname, '../drug_criteria/site/assets/early.js'), 'utf8'), page);
+  return asked;
+}
+const ofNames = urls => urls.filter(url => /^s\/pairs\/|^search-products\/names\//.test(url)).sort();
+const finderFiles = async query => {
+  const read = [];
+  await core.finderScores(query, path => {read.push(`s/${path}?v=b`);return Promise.resolve({answers: {}, pieces: {}})});
+  return read;
+};
+
+test('a date typed beside other words is left out of the names and pairs asked for at the top, and of nothing else', async () => {
+  const {valid} = require('../drug_criteria/site/assets/coverage-date.js');
+  for (const [query, alone] of [['20250601 키트루다', '키트루다'], ['키트루다 2025-06-01', '키트루다'], ['2025.06.01 Keytruda', 'keytruda'], ['키트루다 2025/06/01 100mg', '키트루다 100mg'],
+    ['2025년 6월 1일 무릎 연골  주사', '무릎 연골 주사'], ['폐암 20240229 키트루다', '폐암 키트루다'], ['자71 20250601', '자71'], ['가슴 통증 20250601', '가슴 통증'],
+    ['2025–06–01 키트루다', '키트루다'], ['키트루다 2025-06-01?', '키트루다']]) {
+    const parsed = core.parseQuery(query, '', valid), asked = askedAtTop(query);
+    assert.deepEqual([parsed.inline, parsed.query], [true, core.parseQuery(alone).query], query);
+    assert.deepEqual(ofNames(asked), ofNames(askedAtTop(alone)), query);
+    for (const url of await finderFiles(query)) assert.ok(asked.includes(url), `${query} ${url}`);
+    // The joined word without its date is another word, so one file may differ.
+    assert.ok((await finderFiles(core.finderPhrase(parsed.query))).filter(url => !asked.includes(url)).length <= 1, query);
+    for (const name of ['scope', 'heads', 'drugs', 'pages', ...query.includes('–') || query.endsWith('?') ? [] : ['past']]) assert.ok(asked.includes(`s/${name}.json?v=b`), `${query} ${name}`);
+  }
+});
+
+test('a date alone, an impossible one, two dates, codes and doses stay in what is asked for at the top', () => {
+  const {valid} = require('../drug_criteria/site/assets/coverage-date.js');
+  for (const query of ['20250601', '2025-06-01', '20250601?', '키트루다 20250230', '20230229 키트루다', '키트루다 2025-13-01', '키트루다 2025-06/01', '20250601 키트루다 20250701', '640000010 키트루다',
+    '고시 2025-117', '키트루다 100mg', '키트루다20250601', '2025년6월1일 키트루다']) {
+    const asked = askedAtTop(query), typed = query.replace('?', '');
+    assert.equal(core.parseQuery(query, '', valid).inline, false, query);
+    for (const pair of core.slicePairs(typed)) assert.ok(asked.includes(`s/pairs/${core.sliceBucket(pair)}.json?v=b`), `${query} ${pair}`);
+    assert.ok(asked.includes(`search-products/${core.hiraNameRoute(typed.replaceAll(' ', ''))}.json?v=x`), query);
+  }
+});
+
 test('under a filter the finder ranks only the criteria that pass it', async () => {
   const filed = (key, cancer) => ({...row(key, `regimen ${key}`, '투여 대상'), class_header: `Ⅰ › 주요 암종별 항암요법 › ${cancer}`, series: 'hira_onc'});
   const others = Array.from({length: 12}, (_, n) => filed(`lung${n}`, '20. 비소세포폐암')), rows = [...others, filed('stomach', '9. 위암')];
@@ -803,4 +846,64 @@ test('a late reply about a product cannot change the next query or the full inde
   late();
   await new Promise(resolve => setTimeout(resolve, 30));
   assert.deepEqual([full.run('data.criteria.rows.length'), full.run('data.criteria.partial'), tiers(full.run)], [5, false, []]);
+});
+
+// Counts how often the row that no brand here names is read: once for each scan of the titles.
+const scanned = (heads, at) => {
+  const counted = {reads: 0};
+  counted.heads = new Proxy(heads, {get: (rows, name) => { if (name === String(at)) counted.reads++; return Reflect.get(rows, name); }});
+  return counted;
+};
+
+test('the titles and the cards of a product share one scan of the titles', async () => {
+  const today = scanned(brandRows.map((item, at) => [item.title, '', at, 20250101, null, at]), 4);
+  const file = {build: 'b1', day: '20261201', classes: brandRows.map(item => item.class_header), heads: today.heads};
+  const view = brandPage('알파정', {stall: 'blocks/', once: ['heads.json', () => Promise.resolve({ok: true, json: async () => file})]});
+  await view.until(`document.getElementById('sec-titles')`);
+  await view.until('sliceFiles.has("blocks/0.json")');
+  assert.deepEqual(titlesOf(view.run), [['Alphanib 경구제 (품명: 알파정)', 'criteria/named.html']]);
+  assert.equal(today.reads, 1);
+});
+
+test('the shared titles of a product are those of its day, its name and its build', async () => {
+  const build = (title = 'Alphanib 경구제 (품명: 알파정)') => ({
+    'heads.json': {day: '20261201', classes: ['[219] 기타', '[421] 기타'], heads: [[title, '', 0, 20250101, null, 0], ['Betanib 경구제 (품명: 베타정)', '', 0, 20250101, null, 1],
+      ['Alphanib 주사제', '', 1, 20250101, 20260101, 2], ['Zeta 경구제', '', 0, 20250101, null, 3]]},
+    'past.json': {classes: ['[219] 기타', '[421] 기타'], heads: [[[20250101, 20250101, null, title, '', 0]], [[20250101, 20250101, null, 'Betanib 경구제 (품명: 베타정)', '', 0]],
+      [[20250101, 20250101, 20260101, 'Alphanib 주사제', '', 1], [20260101, 20250101, 0]], [[20250101, 20250101, null, 'Zeta 경구제', '', 0]]]},
+    'scope.json': {coverage: {}}, 'drugs.json': {drugs: {}}, 'blocks/0.json': {criteria: [0, 1, 2, 3].map(at => [[[at, 0, {key: at}]], []])}});
+  const files = build(), today = scanned(files['heads.json'].heads, 3), broken = new Set();
+  files['heads.json'].heads = today.heads;
+  const reader = files => async path => { if (broken.has(path)) throw new Error('404'); return files[path] ?? {pairs: {}, codes: {}}; };
+  const load = reader(files), day = '20261201', then = '20250701';
+  const plain = (name, classes, day, typed = '') => ({typed, day, brand: [name, new Set(classes)]});
+  const titles = async (phrase, plain, from = load) => { const found = await core.firstTitles([phrase], phrase, plain, from); return [found.map(([title]) => title), found.similar]; };
+  const cards = async (phrase, plain, from = load) => (await core.criterionSlices([phrase], plain.brand[0], from, plain)).raw.map(({key}) => key);
+  const alpha = () => plain('알파', ['219'], day);
+  // A file that fails is asked for again.
+  broken.add('heads.json');
+  await assert.rejects(titles('alphanib', alpha()));
+  broken.clear();
+  // Both ask at the same moment, each with its own copy of the brand.
+  const [shownTitles, shownCards] = await Promise.all([titles('alphanib', alpha()), cards('alphanib', alpha())]);
+  assert.deepEqual([shownTitles, shownCards, today.reads], [[['Alphanib 경구제 (품명: 알파정)', 'Alphanib 주사제'], false], [0, 2], 1]);
+  assert.deepEqual([await titles('alphanib', alpha()), await cards('alphanib', alpha()), today.reads], [shownTitles, shownCards, 1]);
+  // Any other question is answered on its own, and its answer is the one of a page that asks nothing else.
+  const others = [['alphanib', ['알파', ['421'], day]], ['alphanib', ['알파', ['219'], day, '알파정']], ['alphanib', ['없음', ['219'], day]], ['betanib', ['알파', ['219'], day]], ['betanib', ['베타', ['219'], day]]];
+  for (const [at, [phrase, asked]] of others.entries()) {
+    assert.deepEqual(await titles(phrase, plain(...asked)), await titles(phrase, plain(...asked), reader(build())), phrase + asked);
+    assert.equal(today.reads, at + 2);
+  }
+  assert.deepEqual(await titles('gammanib', plain('감마', ['219'], day)), [[], true]);
+  // Another day has its own titles, and they are missing only as long as their file is.
+  broken.add('past.json');
+  assert.deepEqual(await titles('alphanib', plain('알파', ['219'], then)), [[], undefined]);
+  broken.clear();
+  const past = await core.headsOn(then, load), counted = scanned(past.heads, 3);
+  past.heads = counted.heads;
+  assert.deepEqual(await Promise.all([titles('alphanib', plain('알파', ['421'], then)), cards('alphanib', plain('알파', ['421'], then))]),
+    [[['Alphanib 경구제 (품명: 알파정)', 'Alphanib 주사제'], false], [0, 2]]);
+  assert.equal(counted.reads, 1);
+  assert.deepEqual(await titles('alphanib', alpha()), shownTitles);
+  assert.deepEqual((await titles('alphanib', alpha(), reader(build('Alphanib 새 제목'))))[0], ['Alphanib 새 제목', 'Alphanib 주사제']);
 });

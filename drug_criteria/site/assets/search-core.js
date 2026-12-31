@@ -1430,7 +1430,7 @@ async function slicePositions(terms,brand,load){
 async function criterionSlices(terms,brand,load,plain=null){
   // The criteria of a product lead by their titles, and the file of titles finds them without the small files of the ingredient.
   if(plain?.brand&&terms.length){
-    const titled=await titledPositions(await brandPositions(terms[0],plain.brand,plain.day,load),terms[0],plain,load);
+    const titled=await titledPositions(null,terms[0],plain,load);
     if(titled?.[0]?.[0].stands)return sliceRecords(titled.slice(0,HEAD_ROWS).map(([row])=>row.position).sort((a,b)=>a-b),load);
   }
   const positions=await slicePositions(terms,brand,load);
@@ -1473,31 +1473,36 @@ async function headsOn(day,load){
   dayHeads.set(past,file);
   return file;
 }
+// Without positions the titles of the product are ranked, once for the titles and the cards, which ask the same thing.
+const brandTitles=new WeakMap();
 async function titledPositions(positions,phrase,{typed='',day,brand=null},load){
   // The file holds the editions of one day, and no text that names a code.
   if(codeKey(phrase))return null;
   const file=await headsOn(day,load);
   if(file.day!==day)return null;
+  const key=!positions&&JSON.stringify([phrase,typed,day,brand[0],...brand[1]]),known=brandTitles.get(file);
+  if(key&&known?.key===key)return known.titled;
+  positions??=file.heads.flatMap(([title],position)=>phraseIn(normalizeSearchText(title),phrase)||titleNamesBrand(title,brand[0])?[position]:[]);
   const rows=positions.map(position=>headRow(file,position,day)),rowsOf=new Map(rows.map(row=>[row.key,[row]]));
-  return rankPublished(rows,phrase,{codes:[],relations:[],semantic:[]},key=>rowsOf.get(key),{brand,assignments:new Map(),
+  const titled=rankPublished(rows,phrase,{codes:[],relations:[],semantic:[]},key=>rowsOf.get(key),{brand,assignments:new Map(),
     qualifies:()=>true,code:codeKey(phrase),state:row=>row.stands?'시행 중':'종료',typed}).filter(({matchType})=>matchType!=='검색 문구 일치');
+  if(key)brandTitles.set(file,{key,titled});
+  return titled;
 }
-const brandPositions=async(ingredient,[name],day,load)=>(await headsOn(day,load)).heads.flatMap(([title],position)=>
-  phraseIn(normalizeSearchText(title),ingredient)||titleNamesBrand(title,name)?[position]:[]);
 // The titles that lead, best first, before any text has arrived. Empty while a text can still decide the first row: a title
 // in force stands before every text, and what the finder ranks stands alone when no criterion holds the words.
 async function firstTitles(terms,query,plain,load){
   const [phrase]=terms,{brand,day}=plain;
   if(!phrase)return [];
   const file=await headsOn(day,load);
-  const [positions,scored]=brand?[await brandPositions(phrase,brand,day,load)]
+  const [positions,scored]=brand?[]
     :await Promise.all([slicePositions(terms,'',load),finderScores(query,load)]);
-  const titled=positions&&await titledPositions(positions,phrase,plain,load);
+  const titled=(brand||positions)&&await titledPositions(positions,phrase,plain,load);
   if(!titled)return [];
   const ended=position=>Number(!headRow(file,position,day).stands);
   const first=titled.length?titled[0][0].stands?titled.slice(0,HEAD_ROWS).map(([row])=>row.position):[]
     // What the finder ranks is ranked by the titles of the day the page opens on.
-    :positions.length||brand||file!==await load('heads.json')?[]:[...new Set([...wholeTitles(file,scored,phrase).filter(row=>row.stands).map(row=>row.position),
+    :brand||positions.length||file!==await load('heads.json')?[]:[...new Set([...wholeTitles(file,scored,phrase).filter(row=>row.stands).map(row=>row.position),
       ...finderRanked(scored).sort((a,b)=>ended(a)-ended(b))])].slice(0,HEAD_ROWS);
   return Object.assign(first.map(position=>[file.heads[position][0],position]),{similar:!titled.length});
 }
