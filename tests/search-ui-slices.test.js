@@ -592,11 +592,11 @@ test('the files of product names asked for at the top of the page are the ones t
 });
 
 // What early.js asks for when the page opens on the query.
-function askedAtTop(query) {
+function askedAtTop(query, more = '') {
   const {readFileSync} = require('node:fs'), {join} = require('node:path'), vm = require('node:vm');
   const asked = [], metas = {'meta[name="search-slices"]': {content: 's/', dataset: {build: 'b'}}, 'meta[name="search-products"]': {content: 'p.json', dataset: {sha256: 'x'}},
     'meta[name="everyday-names"]': {content: JSON.stringify({'가슴 통증': '흉통'})}};
-  const page = {document: {querySelector: name => metas[name]}, location: {search: '?q=' + encodeURIComponent(query)}, URLSearchParams, fetch: url => {asked.push(url);return Promise.resolve()}};
+  const page = {document: {querySelector: name => metas[name]}, location: {search: '?q=' + encodeURIComponent(query) + more}, URLSearchParams, fetch: url => {asked.push(url);return Promise.resolve()}};
   page.globalThis = page;
   vm.runInNewContext(readFileSync(join(__dirname, '../drug_criteria/site/assets/early.js'), 'utf8'), page);
   return asked;
@@ -619,7 +619,7 @@ test('a date typed beside other words is left out of the names and pairs asked f
     for (const url of await finderFiles(query)) assert.ok(asked.includes(url), `${query} ${url}`);
     // The joined word without its date is another word, so one file may differ.
     assert.ok((await finderFiles(core.finderPhrase(parsed.query))).filter(url => !asked.includes(url)).length <= 1, query);
-    for (const name of ['scope', 'heads', 'drugs', 'pages', ...query.includes('–') || query.endsWith('?') ? [] : ['past']]) assert.ok(asked.includes(`s/${name}.json?v=b`), `${query} ${name}`);
+    for (const name of ['scope', 'heads', 'drugs', 'pages', 'past']) assert.ok(asked.includes(`s/${name}.json?v=b`), `${query} ${name}`);
   }
 });
 
@@ -629,6 +629,7 @@ test('a date alone, an impossible one, two dates, codes and doses stay in what i
     '고시 2025-117', '키트루다 100mg', '키트루다20250601', '2025년6월1일 키트루다']) {
     const asked = askedAtTop(query), typed = query.replace('?', '');
     assert.equal(core.parseQuery(query, '', valid).inline, false, query);
+    assert.deepEqual(['', '&date=20250601'].map(more => askedAtTop(query, more).includes('s/past.json?v=b')), [false, true], query);
     for (const pair of core.slicePairs(typed)) assert.ok(asked.includes(`s/pairs/${core.sliceBucket(pair)}.json?v=b`), `${query} ${pair}`);
     assert.ok(asked.includes(`search-products/${core.hiraNameRoute(typed.replaceAll(' ', ''))}.json?v=x`), query);
   }

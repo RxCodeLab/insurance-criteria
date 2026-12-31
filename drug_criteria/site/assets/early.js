@@ -2,7 +2,7 @@
 // here and not needed costs nothing else: search-ui/criteria-slices.js decides what is read and shown.
 globalThis.earlyFiles=new Map();
 (()=>{
-  const pin=document.querySelector('meta[name="search-slices"]'),query=new URLSearchParams(location.search).get('q')?.normalize('NFKC').toLowerCase().trim();
+  const pin=document.querySelector('meta[name="search-slices"]'),params=new URLSearchParams(location.search),query=params.get('q')?.normalize('NFKC').toLowerCase().trim();
   if(!pin||!query||query.length>60)return;
   const fetchEarly=(url,options)=>{
     if(earlyFiles.has(url))return;
@@ -55,7 +55,6 @@ globalThis.earlyFiles=new Map();
   for(const phrase of new Set([spaced,official]))for(const text of new Set([phrase,phrase.replaceAll(' ','')]))pairs(text,'pairs');
   ask('heads');
   ask('drugs');
-  // The titles of another day than the one the page opens on.
-  if(new URLSearchParams(location.search).get('date')||/(?:^|\s)[12][0-9]{3}(?:[0-9]{4}|[-/.][0-9]{2}[-/.][0-9]{2}|년)(?:\s|$)/.test(query))ask('past');
+  if(params.get('date')||undated!==query)ask('past');
   ask('pages',{priority:'low'});
 })();
