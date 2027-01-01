@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "C07CB03",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202131",
- "history_fetched_at": "2026-08-27T12:27:07Z",
+ "history_fetched_at": "2027-01-01T21:29:55Z",
  "revisions": [
   {
    "revision_id": "200202131-f5de4319",
    "content_sha256": "f5de43194093da461a59c6b7b7985e7ba1927c86ac648c5766f5eeea5afba976",
    "ee_text": "고혈압",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202131/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-27T12:27:07Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202131/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f5de43194093da461a59c6b7b7985e7ba1927c86ac648c5766f5eeea5afba976",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202131/EE"
  ]
 }

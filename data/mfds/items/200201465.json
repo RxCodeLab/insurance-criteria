@@ -17,10 +17,12 @@
    "revision_id": "200201465-67f6dfed",
    "content_sha256": "67f6dfed450683ba49ea53d5d7cb99184cc1a6ecf0984face3d2223f93e217fd",
    "ee_text": "(주사제) 1. 엽산대사길항제의 독성 경감 2. 진행성대장암에서의 5-Fluorouracil(5-FU)과의 병용투여 (정제) 엽산대사길항제의 독성 경감",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201465/EE",
+   "ee_doc_id": "7",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:12Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201465/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:25:08Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "67f6dfed450683ba49ea53d5d7cb99184cc1a6ecf0984face3d2223f93e217fd",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201465/EE"
  ]
 }

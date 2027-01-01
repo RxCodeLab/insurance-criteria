@@ -12,25 +12,28 @@
  "edi_code": "643600900",
  "atc_code": "A02BX05",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202791",
- "history_fetched_at": "2026-08-27T11:56:58Z",
+ "history_fetched_at": "2027-01-01T21:33:49Z",
  "revisions": [
   {
    "revision_id": "200202791-a2ee337d",
    "content_sha256": "a2ee337d40654e8fb84abf8745022b95d842fdab6163a2a08682a95f7f52a55a",
    "ee_text": "위·십이지장 궤양 환자에서 헬리코박터파일로리 박멸을 위한 항생제 병용요법",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202791/EE",
+   "ee_doc_id": "21",
    "first_observed_at": "2026-08-27T11:56:58Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202791/EE",
+   "official_revision_date": "2022-03-10"
   },
   {
-   "revision_id": "200202791-88081ec4",
-   "content_sha256": "88081ec46651ab4674c99ad454769782ed00e3c22ceea86b7b589fd71dfe1431",
-   "ee_text": "위 . 십이지장궤양",
+   "revision_id": "200202791-c78fe2cf",
+   "content_sha256": "c78fe2cff207298c36e9b926e80004852069bd169c62b9c8daa857d6849411a5",
+   "ee_text": "1. 주효능 효과 위.십이지장궤양",
    "ee_doc_id": "13",
    "official_revision_date": "2017-09-23",
    "first_observed_at": "2026-08-27T11:56:58Z",
-   "last_observed_at": "2026-08-27T11:56:58Z"
+   "last_observed_at": "2026-08-27T11:56:58Z",
+   "normalizer_version": 3
   }
  ],
  "usage_revisions": [
@@ -43,5 +46,10 @@
    "first_observed_at": "2026-12-13T05:25:17Z",
    "last_observed_at": "2026-12-13T05:25:17Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a2ee337d40654e8fb84abf8745022b95d842fdab6163a2a08682a95f7f52a55a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202791/EE"
  ]
 }

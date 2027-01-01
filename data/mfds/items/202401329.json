@@ -28,10 +28,18 @@
    "revision_id": "202401329-fc000218",
    "content_sha256": "fc00021847ebef9b85f867616692eef33579cc71c663bab28dfb41bddf3fdca2",
    "text": "만 15세 이상 1회 2정을 1일 3회 공복(빈 속)시를 피하여 복용한다. 복용간격은 4시간이상으로 한다",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401329/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:35Z",
-   "last_observed_at": "2026-12-13T05:27:35Z"
+   "last_observed_at": "2026-12-13T05:27:35Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401329/UD",
+   "official_revision_date": "20240529"
   }
+ ],
+ "usage_history_fetched_at": "2027-01-01T21:37:54Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "fc00021847ebef9b85f867616692eef33579cc71c663bab28dfb41bddf3fdca2",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401329/UD"
  ]
 }

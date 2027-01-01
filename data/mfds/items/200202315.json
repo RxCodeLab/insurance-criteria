@@ -17,10 +17,12 @@
    "revision_id": "200202315-9b2f48fb",
    "content_sha256": "9b2f48fb5036207ac331766becaaefbe5652bc1dd9bb52fc6f6082f184eb2e52",
    "ee_text": "류마티스 관절염, 골관절염, 배통(등 통증), 두통, 월경통, 외상(상처)후 소염(항염)ㆍ진통, 유행성 감기로 인한 발열 및 통증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202315/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202315/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:31:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9b2f48fb5036207ac331766becaaefbe5652bc1dd9bb52fc6f6082f184eb2e52",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202315/EE"
  ]
 }

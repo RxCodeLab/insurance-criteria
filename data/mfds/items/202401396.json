@@ -28,10 +28,18 @@
    "revision_id": "202401396-bde7f5ab",
    "content_sha256": "bde7f5ab8d4839338c79496c159e67578c2568eafc7337086d97e449986da4b6",
    "text": "1회 15mL 1일 2회 약 1분동안 양치질하며, 의치로 인한 구내염의 경우에는 의치를 1일 2회 15분간 담가 세척한다. 연령, 증상에 따라 적절히 증감한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401396/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:35Z",
-   "last_observed_at": "2026-12-13T05:27:35Z"
+   "last_observed_at": "2026-12-13T05:27:35Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401396/UD",
+   "official_revision_date": "20240605"
   }
+ ],
+ "usage_history_fetched_at": "2027-01-01T21:39:33Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "bde7f5ab8d4839338c79496c159e67578c2568eafc7337086d97e449986da4b6",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401396/UD"
  ]
 }

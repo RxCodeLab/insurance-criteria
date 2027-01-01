@@ -17,10 +17,12 @@
    "revision_id": "200201616-b1d919d7",
    "content_sha256": "b1d919d704f1c6745fe2c54b754c51bf881fe986de843d41bb14ce789ed964ab",
    "ee_text": "간실증(肝實證 : 옆구리 밑과 아랫배가 아프며 화를 잘 내는 증상)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201616/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201616/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:26:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b1d919d704f1c6745fe2c54b754c51bf881fe986de843d41bb14ce789ed964ab",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201616/EE"
  ]
 }

@@ -28,10 +28,18 @@
    "revision_id": "202401410-83dd7636",
    "content_sha256": "83dd76367cfa1185ecdd755a2aa212b49b51a043e931d4a763a94d0731f217db",
    "text": "(정제) 성인 : 1회 1정 소아(12 〜 14세) : 1회 1/2정 1일 3회 식후에 복용한다. (캡슐제) 성인 : 1회 1캅셀 소아(12 〜 14세) : 1회 1/2캅셀 1일 3회 식후에 복용한다. (시럽제) 성인 및 12세 이상의 소아 : 1회 10 mL 12세 미만 소아 : 의사의 진료를 받는다. 1일 3회 식후에 복용한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401410/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:35Z",
-   "last_observed_at": "2026-12-13T05:27:35Z"
+   "last_observed_at": "2026-12-13T05:27:35Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401410/UD",
+   "official_revision_date": "20240605"
   }
+ ],
+ "usage_history_fetched_at": "2027-01-01T21:39:36Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "83dd76367cfa1185ecdd755a2aa212b49b51a043e931d4a763a94d0731f217db",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401410/UD"
  ]
 }

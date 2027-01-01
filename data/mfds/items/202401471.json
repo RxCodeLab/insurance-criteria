@@ -28,10 +28,18 @@
    "revision_id": "202401471-10344ebd",
    "content_sha256": "10344ebd9f38965776d7f19bbcd6f8b9b3495a96d060f2eb499150c5083329ef",
    "text": "캡슐제 제조시 의약품의 충진에 사용",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401471/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:35Z",
-   "last_observed_at": "2026-12-13T05:27:35Z"
+   "last_observed_at": "2026-12-13T05:27:35Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401471/UD",
+   "official_revision_date": "20240619"
   }
+ ],
+ "usage_history_fetched_at": "2027-01-01T21:40:56Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "10344ebd9f38965776d7f19bbcd6f8b9b3495a96d060f2eb499150c5083329ef",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401471/UD"
  ]
 }

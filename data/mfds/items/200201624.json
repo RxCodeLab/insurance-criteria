@@ -17,10 +17,12 @@
    "revision_id": "200201624-2d8c1d2d",
    "content_sha256": "2d8c1d2d105636870e6cf4751914940a6a615e4fd897c1be36c7cc1d5f7fa26d",
    "ee_text": "소음인의 울광병 초기 증상(발열, 오한, 무한(無汗))",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201624/EE",
+   "ee_doc_id": "11",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201624/EE",
+   "official_revision_date": "2010-04-09"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:26:16Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "2d8c1d2d105636870e6cf4751914940a6a615e4fd897c1be36c7cc1d5f7fa26d",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201624/EE"
  ]
 }

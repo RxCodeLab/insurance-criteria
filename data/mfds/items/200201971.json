@@ -12,16 +12,18 @@
  "edi_code": "",
  "atc_code": "N02BE51",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201971",
- "history_fetched_at": "2026-08-27T12:57:18Z",
+ "history_fetched_at": "2027-01-01T21:29:05Z",
  "revisions": [
   {
    "revision_id": "200201971-8a4c8113",
    "content_sha256": "8a4c81139deac7805520846df11c55fd0d4fbbbd2101287602b5f2b6d9209246",
    "ee_text": "*두통,치통,발치후 동통,인후통,귀의 통증,관절통,신경통,요통,근육통,견통,타박통,골절통,염좌통,월경통(생리통),외상통의 진통 *오한,발열시의 해열",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201971/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-27T12:57:18Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201971/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "8a4c81139deac7805520846df11c55fd0d4fbbbd2101287602b5f2b6d9209246",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201971/EE"
  ]
 }

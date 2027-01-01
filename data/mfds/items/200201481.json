@@ -17,10 +17,12 @@
    "revision_id": "200201481-f9af3c92",
    "content_sha256": "f9af3c922905a7e89cbfea02288c713737de259128215c279075132cf885a0b3",
    "ee_text": "○ 다음 경우의 비타민 D의 보급 - 임신ㆍ수유기 - 발육기 - 노년기 - 이 약에 함유된 비타민 등의 효능ㆍ효과는 다음과 같다. ㆍ뼈, 이의 발육불량 ㆍ구루병의 예방 ○ 칼슘결핍 및 기타 칼슘의 보급",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201481/EE",
+   "ee_doc_id": "26",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201481/EE",
+   "official_revision_date": "2026-05-11"
   },
   {
    "revision_id": "200201481-d094042e",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:25:12Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f9af3c922905a7e89cbfea02288c713737de259128215c279075132cf885a0b3",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201481/EE"
  ]
 }

@@ -17,10 +17,12 @@
    "revision_id": "200202423-dc03f3ab",
    "content_sha256": "dc03f3abf43415a9ed48df8a08df1d7de2f0b69181b76ae1e8c66e60cc623004",
    "ee_text": "설사, 복통을 수반하는 설사, 식체, 묽은 변, 토사",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202423/EE",
+   "ee_doc_id": "15",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202423/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:32:39Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "dc03f3abf43415a9ed48df8a08df1d7de2f0b69181b76ae1e8c66e60cc623004",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202423/EE"
  ]
 }

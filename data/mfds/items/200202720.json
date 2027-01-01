@@ -17,10 +17,12 @@
    "revision_id": "200202720-9db36f22",
    "content_sha256": "9db36f22a16614557b6bd237a7cec1c4194d7273e6bc8beda217048bc8da1cbf",
    "ee_text": "치주치료 후 치은염, 경·중등도 치주염의 보조치료",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202720/EE",
+   "ee_doc_id": "17",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202720/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:33:13Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "9db36f22a16614557b6bd237a7cec1c4194d7273e6bc8beda217048bc8da1cbf",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202720/EE"
  ]
 }

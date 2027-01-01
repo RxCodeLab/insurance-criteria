@@ -17,10 +17,12 @@
    "revision_id": "200201841-7d1d43b8",
    "content_sha256": "7d1d43b8b612c309d6bfe432e4d3887a0b050c426d00a447ff691fdf4840135a",
    "ee_text": "수술시 수술자 및 보건위생종사자의 손 소독",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201841/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201841/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:28:08Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7d1d43b8b612c309d6bfe432e4d3887a0b050c426d00a447ff691fdf4840135a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201841/EE"
  ]
 }

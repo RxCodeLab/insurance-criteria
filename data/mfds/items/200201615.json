@@ -17,10 +17,12 @@
    "revision_id": "200201615-778ac4a1",
    "content_sha256": "778ac4a1ea81826a38ef272a20086c66e5608f97d1b32c90663dc488ffd17ef5",
    "ee_text": "타박상으로 인한 부은 것 및 통증",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201615/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201615/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:26:15Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "778ac4a1ea81826a38ef272a20086c66e5608f97d1b32c90663dc488ffd17ef5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201615/EE"
  ]
 }

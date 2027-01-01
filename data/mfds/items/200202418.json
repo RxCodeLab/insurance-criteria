@@ -17,10 +17,12 @@
    "revision_id": "200202418-cd1de02e",
    "content_sha256": "cd1de02edd35a1ba92e1e180845341501c73777329e46bc64aabb31499ce8c34",
    "ee_text": "○ 유효균종 대장균, 폐렴간균, 프로테우스, 박테로이드, 펩토구균, 펩토연쇄구균, 황색포도구균 ○ 적응증 - 패혈증 - 기관지염, 기관지확장증(감염 시), 폐렴, 만성호흡기 질환의 2차 감염, 폐농양, 농흉 - 담관염, 담낭염, 복막염 - 신우신염, 방광염 - 바토린선염, 자궁내감염, 자궁부속기염, 골반사강염, 자궁주위염 - 악골주위 연조직염, 악염 - 수술 시 감염예방",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202418/EE",
+   "ee_doc_id": "4",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:22Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202418/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:32:10Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "cd1de02edd35a1ba92e1e180845341501c73777329e46bc64aabb31499ce8c34",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202418/EE"
  ]
 }

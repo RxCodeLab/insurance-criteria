@@ -28,10 +28,18 @@
    "revision_id": "202401355-f1dcdb60",
    "content_sha256": "f1dcdb60026956013332030b624de572c02e04820a9b31c87ca3d95f6d56a1ca",
    "text": "성인의 1일 권장용량은 감염의 정도에 따라 200mg～400mg이며, 단회 또는 2회 분할 투여합니다. 신장 장애: 크레아티닌 청소율 복용량 ≥ 20 mL/분 정상 복용량 〈20 mL / 분 ≥ 200 mg (매일) ※ 환자 : 지속적 외래 복막 투석 또는 혈액투석을 유지하고 있는 환자는 크레아티닌 청소율이 20mL/min 미만인 환자와 동일한 권고사항을 따라야 한다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401355/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:35Z",
-   "last_observed_at": "2026-12-13T05:27:35Z"
+   "last_observed_at": "2026-12-13T05:27:35Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401355/UD",
+   "official_revision_date": "20240531"
   }
+ ],
+ "usage_history_fetched_at": "2027-01-01T21:38:43Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f1dcdb60026956013332030b624de572c02e04820a9b31c87ca3d95f6d56a1ca",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401355/UD"
  ]
 }

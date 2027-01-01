@@ -28,10 +28,18 @@
    "revision_id": "202401325-f1b44659",
    "content_sha256": "f1b44659ce1ab45e4ddefd217d4d7bf32905b802794acd669c00249dc72e3542",
    "text": "성 인 : 궤양성 대장염의 급성 발병 치료 시 메살라진으로서 1일 3g 1일 1회 경구 투여한다. 이 약은 씹어서 복용해서는 안된다. 이 약은 충분한 물과 함께 씹지 말고 삼켜야 한다. 급성 치료 및 장기 치료 모두에서 이 약은 원하는 치료 효과를 얻기 위해 지속적으로 사용하고, 사용 기간은 의사의 지시에 따른다.",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401325/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:35Z",
-   "last_observed_at": "2026-12-13T05:27:35Z"
+   "last_observed_at": "2026-12-13T05:27:35Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401325/UD",
+   "official_revision_date": "20240529"
   }
+ ],
+ "usage_history_fetched_at": "2027-01-01T21:37:51Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "f1b44659ce1ab45e4ddefd217d4d7bf32905b802794acd669c00249dc72e3542",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401325/UD"
  ]
 }

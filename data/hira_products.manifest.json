@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "fetched_on": "20270101",
+ "fetched_on": "20270102",
  "endpoint": "https://apis.data.go.kr/B551182/dgamtCrtrInfoService1.2",
  "operation": "getDgamtList",
  "query": {},

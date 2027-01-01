@@ -17,10 +17,12 @@
    "revision_id": "200202573-98e2cde1",
    "content_sha256": "98e2cde11d0de12a1297dd839b1a13955499afc11da4a6e296af1773e1136cc1",
    "ee_text": "*다음 경우의 비타민E, B 1 , B 2 , B 6 의 보급 -육체피로 -임신·수유기 -병중·병후(병을 앓는 동안이나 회복 후)의 체력저하시 -노년기 *이 약에 함유된 비타민 등의 효능·효과는 다음과 같다. ㆍ 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등), 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염 ㆍ 각기, 눈의피로, ㆍ 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨·목결림, 수족저림, 수족냉증(손 발이 차가움) *마그네슘결핍으로 인한 근육경련",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202573/EE",
+   "ee_doc_id": "38",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202573/EE",
+   "official_revision_date": "2017-09-23"
   },
   {
    "revision_id": "200202573-0a5139a8",
@@ -41,5 +43,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:32:41Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "98e2cde11d0de12a1297dd839b1a13955499afc11da4a6e296af1773e1136cc1",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202573/EE"
  ]
 }

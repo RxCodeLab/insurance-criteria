@@ -12,16 +12,18 @@
  "edi_code": "643501041",
  "atc_code": "D01AE15",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200202198",
- "history_fetched_at": "2026-08-27T12:43:27Z",
+ "history_fetched_at": "2027-01-01T21:30:28Z",
  "revisions": [
   {
    "revision_id": "200202198-f0ae216c",
    "content_sha256": "f0ae216c55024fb88dc4518845e5124b81875ad7f0d544466a775b92fb5429bb",
    "ee_text": "1. Trichophyton(T. rubrum, T. mentagrophytes, T. verrucosum, T. violaceum), Microsporum canis 및 Epidermophyton floccosum과 같은 피부사상균에 의한 피부진균감염증 : 족부백선, 고부백선(완선), 체부백선 2. Pityrosporum orbiculare (Malassezia furfur)에 의한 어루러기",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202198/EE",
+   "ee_doc_id": "14",
    "first_observed_at": "2026-08-27T12:43:27Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202198/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f0ae216c55024fb88dc4518845e5124b81875ad7f0d544466a775b92fb5429bb",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202198/EE"
  ]
 }

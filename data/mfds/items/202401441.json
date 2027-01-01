@@ -28,10 +28,18 @@
    "revision_id": "202401441-424bc9ec",
    "content_sha256": "424bc9ecbc256c83c5ed93b2b891e0e40876377ae674cc698e79f169d81868d7",
    "text": "만 8세 이상 및 성인 : 1회 1캡슐, 1일 1회 복용",
-   "doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401441/UD",
+   "doc_id": "1",
    "normalizer_version": 3,
    "first_observed_at": "2026-12-13T05:27:35Z",
-   "last_observed_at": "2026-12-13T05:27:35Z"
+   "last_observed_at": "2026-12-13T05:27:35Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401441/UD",
+   "official_revision_date": "20240613"
   }
+ ],
+ "usage_history_fetched_at": "2027-01-01T21:40:23Z",
+ "usage_history_fetched_at_verified": true,
+ "usage_history_revision": [
+  "424bc9ecbc256c83c5ed93b2b891e0e40876377ae674cc698e79f169d81868d7",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/202401441/UD"
  ]
 }

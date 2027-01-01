@@ -17,10 +17,12 @@
    "revision_id": "200201666-4e7b8e95",
    "content_sha256": "4e7b8e95451ff100ecb8f30e1f1a844ff487cc98c29670de39d6e9f02c6ed098",
    "ee_text": "비교적 체력이 있고, 하복부 근육이 긴장하는 경향이 있는 사람의 다음 증상 : 배뇨통, 잔뇨감, 혼탁뇨, 대하",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201666/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201666/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:27:20Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "4e7b8e95451ff100ecb8f30e1f1a844ff487cc98c29670de39d6e9f02c6ed098",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201666/EE"
  ]
 }

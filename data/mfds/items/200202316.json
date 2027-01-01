@@ -17,10 +17,12 @@
    "revision_id": "200202316-b437f1e4",
    "content_sha256": "b437f1e44081a9519c1baa5fa40a48df0ede50dbf1ac0cb044896d08117106c5",
    "ee_text": "다음 경우의 비타민 보급 : 허약체질, 식욕부진, 영양불량, 소모성 질환, 육체피로, 임신 수유기, 발육기 및 노년기 병중 병후의 자양강장, 피로회복",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202316/EE",
+   "ee_doc_id": "6",
    "normalizer_version": 3,
    "first_observed_at": "2026-09-08T08:36:21Z",
-   "last_observed_at": "2026-12-13T05:25:16Z"
+   "last_observed_at": "2026-12-13T05:25:16Z",
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202316/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:31:35Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "b437f1e44081a9519c1baa5fa40a48df0ede50dbf1ac0cb044896d08117106c5",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202316/EE"
  ]
 }

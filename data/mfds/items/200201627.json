@@ -17,10 +17,12 @@
    "revision_id": "200201627-f1adc908",
    "content_sha256": "f1adc908773934db8715803751f2f50dad8ac7bc0a9ad0e353460ac23e076041",
    "ee_text": "태음인의 식체(위체), 비만(痞滿), 설사, 중풍",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201627/EE",
+   "ee_doc_id": "10",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201627/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:26:17Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "f1adc908773934db8715803751f2f50dad8ac7bc0a9ad0e353460ac23e076041",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201627/EE"
  ]
 }

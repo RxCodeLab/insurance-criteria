@@ -17,10 +17,12 @@
    "revision_id": "200201644-a17ec9b0",
    "content_sha256": "a17ec9b05edd1268de6c648165916b29fb1c2ea8b33eda62a8a724fb85b5eb04",
    "ee_text": "만성두통의 증상완화(중년이후, 또는 고혈압의 경향이 있는 경우)",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201644/EE",
+   "ee_doc_id": "9",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201644/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:26:46Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "a17ec9b05edd1268de6c648165916b29fb1c2ea8b33eda62a8a724fb85b5eb04",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201644/EE"
  ]
 }

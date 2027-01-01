@@ -17,10 +17,12 @@
    "revision_id": "200202736-ec708d09",
    "content_sha256": "ec708d09437a0d10f1f84cb7994709ac43334d53c9937884784999d905900a89",
    "ee_text": "- 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 견통 등), 각기, 눈의 피로, 구각염, 구순염, 구내염, 설염, 습진, 피부염 - 비타민B1,B2,B6보급 : 육체피로,임신,수유기,병중.병후의 체력저하시",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202736/EE",
+   "ee_doc_id": "12",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202736/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:33:15Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "ec708d09437a0d10f1f84cb7994709ac43334d53c9937884784999d905900a89",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200202736/EE"
  ]
 }

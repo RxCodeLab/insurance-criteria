@@ -12,16 +12,18 @@
  "edi_code": "646200890",
  "atc_code": "C07AB07",
  "source_url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200201524",
- "history_fetched_at": "2026-08-27T12:27:28Z",
+ "history_fetched_at": "2027-01-01T21:25:43Z",
  "revisions": [
   {
    "revision_id": "200201524-3b0c0f95",
    "content_sha256": "3b0c0f953dfd338da110b2e894b2b68cf6f06e71de2b038e0e52aab52ea05a7a",
    "ee_text": "1. 고혈압, 협심증 2. 좌심실 수축기능이 저하된 안정형 만성 심부전의 치료 : 이 약은 ACE저해제 및 이뇨제, 그리고 필요에 따라 강심배당체와 병용한다.",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201524/EE",
+   "ee_doc_id": "6",
    "first_observed_at": "2026-08-27T12:27:28Z",
    "last_observed_at": "2026-11-28T21:15:11Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201524/EE",
+   "official_revision_date": "2017-09-23"
   }
  ],
  "usage_revisions": [
@@ -34,5 +36,10 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "3b0c0f953dfd338da110b2e894b2b68cf6f06e71de2b038e0e52aab52ea05a7a",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201524/EE"
  ]
 }

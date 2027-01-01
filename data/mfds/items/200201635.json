@@ -17,10 +17,12 @@
    "revision_id": "200201635-55842bc8",
    "content_sha256": "55842bc86661b3ecff6059b04f3337c1c907c09bc53116a44d0147685013d83b",
    "ee_text": "인후, 식도부위의 이물감, 두근거림, 어지러움, 구역 등을 동반하는 다음의 증상 : 소아천식, 기관지천식, 기관지염, 기침, 정신불안",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201635/EE",
+   "ee_doc_id": "8",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201635/EE",
+   "official_revision_date": "2009-04-30"
   }
  ],
  "usage_revisions": [
@@ -33,5 +35,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:26:19Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "55842bc86661b3ecff6059b04f3337c1c907c09bc53116a44d0147685013d83b",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201635/EE"
  ]
 }

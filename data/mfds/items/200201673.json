@@ -17,10 +17,12 @@
    "revision_id": "200201673-7b80799a",
    "content_sha256": "7b80799aac2565cb824871aa5f7794ce80fabb28d259d7c6b7f8cdf6d1bb9332",
    "ee_text": "기관지천식",
-   "ee_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201673/EE",
+   "ee_doc_id": "7",
    "first_observed_at": "2026-08-28T13:24:00Z",
    "last_observed_at": "2026-12-13T05:25:16Z",
-   "normalizer_version": 3
+   "normalizer_version": 3,
+   "api_doc_id": "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201673/EE",
+   "official_revision_date": "2009-04-30"
   },
   {
    "revision_id": "200201673-c6bd317d",
@@ -42,5 +44,11 @@
    "first_observed_at": "2026-12-13T05:25:16Z",
    "last_observed_at": "2026-12-13T05:25:16Z"
   }
+ ],
+ "history_fetched_at": "2027-01-01T21:27:21Z",
+ "history_fetched_at_verified": true,
+ "history_revision": [
+  "7b80799aac2565cb824871aa5f7794ce80fabb28d259d7c6b7f8cdf6d1bb9332",
+  "HTTPS://NEDRUG.MFDS.GO.KR/PBP/CMN/PDFDOWNLOAD/200201673/EE"
  ]
 }
